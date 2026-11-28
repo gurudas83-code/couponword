@@ -49,6 +49,13 @@ body.category-research{margin:0;background:#f6f8f6;color:#172b29;font:16px/1.65 
 .cr-compare-label input{width:17px;height:17px}
 .cr-guidance,.cr-comparison,.cr-detail{background:white;border:1px solid #dce6de;border-radius:17px;padding:clamp(1.3rem,3vw,2.5rem);margin-top:2rem}
 .cr-guidance ul,.cr-detail ul{padding-left:1.4rem}
+.cr-accessory-guide{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr);gap:1.2rem;align-items:stretch;margin:0 0 2rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid #c7ddd0;border-radius:18px;background:linear-gradient(120deg,#edf7f0,#fffaf1)}
+.cr-accessory-guide h2{margin:.15rem 0 .6rem;color:#193f35}
+.cr-accessory-guide p{margin:.35rem 0;color:#4b6258}
+.cr-accessory-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.cr-accessory-guide-grid a{display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;padding:1rem;border:1px solid #cfe1d5;border-radius:13px;background:#fff;color:#193f35;text-decoration:none;min-height:120px}
+.cr-accessory-guide-grid a:hover{border-color:#176355;box-shadow:0 5px 16px rgba(30,66,51,.08);transform:translateY(-1px)}
+.cr-accessory-guide-grid strong{font-size:1rem}.cr-accessory-guide-grid span{font-size:.82rem;line-height:1.45;color:#53675c}
 .cr-detail{max-width:890px;margin:1rem auto 0}
 .cr-lead{font-size:1.13rem;color:#53645c}
 .cr-meta{display:flex;gap:.55rem;flex-wrap:wrap}
@@ -74,6 +81,8 @@ body.category-research{margin:0;background:#f6f8f6;color:#172b29;font:16px/1.65 
 .cr-footer p{max-width:1180px;margin:.6rem auto;font-size:.82rem}
 .cr-footer a{color:#dbefe4}
 @media(max-width:640px){.cr-header nav{padding:.8rem 1rem;gap:.7rem}.cr-header nav a{font-size:.79rem}.cr-header .cr-logo{flex-basis:100%}.cr-shell{padding:1rem}.cr-hero{border-radius:14px}.cr-grid{grid-template-columns:1fr}.cr-filters{display:grid}.cr-card{padding:1rem}}
+@media(max-width:820px){.cr-accessory-guide{grid-template-columns:1fr}.cr-accessory-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.cr-accessory-guide-grid{grid-template-columns:1fr}.cr-accessory-guide-grid a{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 /* Clear retailer path on TV/earbuds pages, without simulated buy buttons. */

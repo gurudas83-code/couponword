@@ -180,13 +180,22 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <h3>What our TV pages call a review</h3>
 <p>These pages currently provide manufacturer-sourced specifications and buying cautions, not hands-on or lab-tested reviews. We do not assign star ratings or “best” labels without comparable test evidence. Check each fact at its linked manufacturer source.</p>
 </section>""" if category == "tvs" else ""
+    accessory_guide = """
+<section class="cr-accessory-guide" aria-labelledby="accessory-guide-title">
+<div><p class="cr-eyebrow">START HERE BEFORE YOU BUY</p><h2 id="accessory-guide-title">Choose the accessory by the job it must do.</h2><p>Use the category first, then check the exact connector, charging protocol, fit and warranty. These cards are source-backed research—not live deals or automatic compatibility claims.</p></div>
+<div class="cr-accessory-guide-grid">
+<a href="#cr-type"><strong>Chargers</strong><span>Check USB-C PD/PPS, wattage and cable rating for your phone or laptop.</span></a>
+<a href="#cr-type"><strong>Earbuds</strong><span>Compare fit, ANC claims, codecs, microphones and battery conditions.</span></a>
+<a href="#cr-type"><strong>Power banks</strong><span>Check usable capacity, output ports, recharge input, Wh and airline limits.</span></a>
+</div></section>""" if category == "accessories" else ""
     body = f'''<p class="cr-crumb"><a href="/">Home</a> / {esc(title)}</p>
 <section class="cr-hero"><p class="cr-eyebrow">India · evidence-first research</p>
 <h1>{esc(title)}, with the sources visible.</h1>
 <p>{esc(meta["description"])}</p>
 <p class="cr-muted">{len(items)} source-reviewed models · {sum(len(r["specifications"]) for r in items)} documented facts · No verified live offers</p>
-<div class="cr-actions"><a class="cr-primary" href="/phones/">Phone research</a>
+<div class="cr-actions"><a class="cr-primary" href="#cr-explore-title">{'Browse accessories' if category == 'accessories' else 'Browse televisions'}</a>
 <a href="/{other}/">Explore {'televisions' if other == 'tvs' else 'mobile accessories'}</a></div></section>
+{accessory_guide}
 <section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Explore documented products</h2>
 <p>Filter by manufacturer or product type. Compare up to three <strong>same-type</strong> models side by side using source-backed facts. This is <strong>not</strong> a ranking, price comparison, or compatibility guarantee.</p>
 <form class="cr-filters" id="cr-filters" role="search">
