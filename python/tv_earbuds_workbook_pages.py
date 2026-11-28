@@ -223,7 +223,7 @@ def card(item):
 <div class="cr-card-head"><span class="cr-tag">{esc(item["brand"])}</span><span class="cr-check">Source-reviewed</span></div>
 <h3><a href="{esc(route)}">{esc(item["model"])}</a></h3><dl class="cr-facts">{first}</dl>
 <p class="cw-who"><strong>Who it’s for:</strong> {esc(who_its_for(item))}</p>
-<ul class="cw-retailer-prices">{accessory_retailer_choices(item)}</ul>
+<ul class="cw-retailer-prices">{accessory_retailer_choices(item)}</ul>{observation_control(item)}
 <div class="cr-card-foot"><a href="{esc(route)}">Detailed research</a><label class="cr-compare-label"><input type="checkbox" data-compare="{esc(item["id"].lower())}"> Compare</label></div></article>'''
     fields = research_specifications(item)
     summary = "; ".join(str(f["label"]) + ": " + str(f["value"]) for f in fields)
