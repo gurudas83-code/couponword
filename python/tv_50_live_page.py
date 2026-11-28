@@ -20,9 +20,11 @@ def unit(value, suffix):
         return "Not verified"
     # Remove repeated trailing units before adding one canonical suffix.
     text = re.sub(rf"(?:{re.escape(suffix)})+$", "", text, flags=re.I).strip()
-    if text.casefold() in {"unverified", "not verified", "unknown", "n/a", "none"}:
+    text = re.sub(rf"(?<=[A-Za-z]){re.escape(suffix)}$", "", text, flags=re.I).strip()
+    if text.casefold() in {"unverified", "not verified", "unknown", "n/a", "none"} or not re.match(r"\d", text):
         return "Not verified"
-    return text if re.search(rf"\b{re.escape(suffix)}\b", text, re.I) else text + suffix
+    text = re.sub(rf"(\d+(?:\.\d+)?)\s*{re.escape(suffix)}(?:\s*{re.escape(suffix)})+", rf"\1{suffix}", text, flags=re.I)
+    return text if re.search(re.escape(suffix), text, re.I) else text + suffix
 
 def public_notes(value):
     text = str(value or "").strip()
@@ -44,11 +46,16 @@ def load_50_rows():
         if key in seen: continue
         seen.add(key)
         row = dict(item)
+        raw_notes = str(row.get("notes") or "")
         row["catalogue"] = "50-model catalogue"
         row["refresh"] = unit(row.get("refresh"), "Hz")
         row["audio"] = unit(row.get("audio"), "W")
+        if row.get("code") == "55C6K":
+            row["refresh"] = "144Hz claim; Croma lists 120Hz"
         row["notes"] = public_notes(row.get("notes"))
-        row["status"] = "Verified source" if "source-backed" in str(row.get("status", "")).casefold() else "Review required"
+        evidence = f"{row.get('status', '')} {raw_notes}".casefold()
+        partial_markers = ("not verified", "unverified", "verify", "conflict", "third-party", "exact sku", "model code unresolved", "claim")
+        row["status"] = "Partially verified" if any(marker in evidence for marker in partial_markers) else ("Verified source" if "source-backed" in evidence or "pass" in evidence else "Review required")
         rows.append(row)
     if len(rows) != 50: raise ValueError(f"Expected 50 unique rows, found {len(rows)}")
     return rows
@@ -56,7 +63,7 @@ def load_50_rows():
 def visual(index):
     h = hue(index)
     return (f'<div class="tv50-visual" style="--a:hsl({h:.1f} 56% 92%);--b:hsl({(h + 34) % 360:.1f} 66% 78%)" role="img" aria-label="AI-generated illustrative TV visual, not an exact product photo">'
-            '<img class="tv50-image" src="/assets/tv-illustrations/tv-3d-ai.png" alt="AI-generated 3D TV illustration, not an exact product photo">'
+            f'<img class="tv50-image" style="filter:hue-rotate({(index * 23) % 360}deg) drop-shadow(0 13px 15px #0b1f3a45)" src="/assets/tv-illustrations/tv-3d-ai.png" alt="AI-generated 3D TV illustration, not an exact product photo">'
             '<small>AI-generated image · not an exact product photo</small></div>')
 
 def retailer_url(item, key, host, path):
@@ -65,6 +72,12 @@ def retailer_url(item, key, host, path):
         query = quote(f"{item.get('brand', '')} {item.get('code') or item.get('model', '')}")
         return f"https://{host}/{path}{query}"
     return url
+
+def retailer_label(item, key, label):
+    url = str(item.get(key) or "")
+    if key == "flipkart" and url and "/search?q=" not in url and "/p/" not in url:
+        return "Browse"
+    return label
 
 def load_20_rows():
     data = json.loads(DATA20.read_text(encoding="utf-8")); rows = []
@@ -83,9 +96,10 @@ def category_records():
 def card(item, index):
     price = f"₹{int(item['observedPrice']):,} · dated research reference" if item.get("observedPrice") else "Price not verified live"
     spec = " · ".join(x for x in [item.get("technology"),item.get("resolution"),item.get("refresh"),item.get("hdr"),item.get("os"),item.get("audio")] if x)
-    links = "".join(f'<a href="{esc(url)}" target="_blank" aria-label="Open {label} listing for {esc(item.get("model"))}" rel="noopener noreferrer nofollow"><strong>{label}</strong><span>View price / listing ↗</span></a>' for key,label,host,path in [("flipkart","Flipkart","flipkart.com","search?q="),("amazon","Amazon","amazon.in","s?k="),("croma","Croma","croma.com","search/?text=")] for url in [retailer_url(item,key,host,path)])
-    return f'''<article class="tv50-card" data-search="{esc((item.get('brand','')+' '+item.get('model','')+' '+spec).lower())}" data-brand="{esc(item.get('brand'))}" data-tech="{esc(item.get('technology'))}" data-refresh="{esc(item.get('refresh'))}" data-size="{esc(item.get('size'))}">
-{visual(index)}<div class="tv50-copy"><div class="tv50-meta"><p class="eyebrow">{esc(item.get('brand'))} · {esc(item.get('size'))}″</p><span class="catalogue-badge">{esc(item.get('catalogue'))}</span></div><h2>{esc(item.get('model'))}</h2><p class="code">{esc(item.get('code'))}</p><p>{esc(spec or 'Specifications listed in source-backed research sheet.')}</p><p class="price">{esc(price)}</p><p class="status">{esc(item.get('status'))}</p><div class="links">{links}</div><label class="card-compare"><input type="checkbox" data-card-compare="{esc(item.get('code') or item.get('model'))}"> Add to compare</label><details><summary>Public notes and source</summary><p><a href="{esc(item.get('official'))}" target="_blank" rel="noopener noreferrer nofollow">Official / technical source</a></p><p>{esc(item.get('notes'))}</p></details></div></article>'''
+    links = "".join(f'<a href="{esc(url)}" target="_blank" aria-label="Open {retailer_label(item,key,label)} listing for {esc(item.get("model"))}" rel="noopener noreferrer nofollow"><strong>{retailer_label(item,key,label)}</strong><span>{"Browse retailer" if retailer_label(item,key,label) == "Browse" else "View price / listing"} ↗</span></a>' for key,label,host,path in [("flipkart","Flipkart","flipkart.com","search?q="),("amazon","Amazon","amazon.in","s?k="),("croma","Croma","croma.com","search/?text=")] for url in [retailer_url(item,key,host,path)])
+    source = f'<a href="{esc(item.get("official"))}" target="_blank" rel="noopener noreferrer nofollow">Source ↗</a>' if item.get("official") else '<span class="source-missing">Source link not provided</span>'
+    return f'''<article class="tv50-card" data-search="{esc((item.get('brand','')+' '+item.get('model','')+' '+spec).lower())}" data-brand="{esc(item.get('brand'))}" data-tech="{esc(item.get('technology'))}" data-refresh="{esc(item.get('refresh'))}" data-size="{esc(item.get('size'))}" data-status="{esc(item.get('status'))}" data-price="{esc(item.get('observedPrice') or 0)}">
+{visual(index)}<div class="tv50-copy"><div class="tv50-meta"><p class="eyebrow">{esc(item.get('brand'))} · {esc(item.get('size'))}″</p><span class="catalogue-badge">{esc(item.get('catalogue'))}</span></div><h2>{esc(item.get('model'))}</h2><p class="code">Model: {esc(item.get('code'))}</p><p>{esc(spec or 'Specifications listed in source-backed research sheet.')}</p><p class="price">{esc(price)}</p><p class="status">{esc(item.get('status'))}</p><div class="links">{links}</div><label class="card-compare"><input type="checkbox" data-card-compare="{esc(item.get('code') or item.get('model'))}"> Add to compare</label><details><summary>Public notes and source</summary><p>{source}</p><p>{esc(item.get('notes'))}</p></details></div></article>'''
 
 def compatibility_block(records):
     cards = []
@@ -119,13 +133,14 @@ def build(output_root=None):
         html_doc = html_doc.replace("TV DISCOVERY LAB · 70-MODEL RESEARCH CATALOGUE", "TV DISCOVERY LAB · 50-UNIQUE-MODEL CATALOGUE")
         html_doc = html_doc.replace("50-market research candidates and 20 source-reviewed models, with room-size guidance, display technology help, evidence labels and retailer research links.", "50 unique India-market TV models with room-size guidance, display technology filters, evidence labels and retailer research links.")
         html_doc = html_doc.replace("पहले viewing distance और room size देखें, फिर technology चुनें और आखिर में model compare करें।", "Start with viewing distance and room size, then filter by technology and compare the right model.")
+        html_doc = html_doc.replace("</body>", '<footer class="shell"><p>Research catalogue only: prices and stock are dated references, not live offers. Retailer links open search or product pages; confirm the exact model before purchase.</p><p>Coupon World participates in affiliate programmes, including Amazon Associates, where applicable.</p></footer></body>')
         old_filters = '<div class="filters"><input id="q" placeholder="Search brand, model or technology" aria-label="Search TVs"><select id="size"><option value="">All sizes</option><option>32</option><option>43</option><option>50</option><option>55</option><option>65</option><option>75</option></select><span id="count" aria-live="polite"></span></div>'
         brand_options = ''.join(f'<option value="{esc(brand)}">{esc(brand)}</option>' for brand in sorted({str(row.get("brand") or "").strip() for row in rows if row.get("brand")}))
-        new_filters = f'<div class="filters"><input id="q" placeholder="Search brand or model" aria-label="Search TVs"><select id="size"><option value="">All sizes</option><option>32</option><option>43</option><option>50</option><option>55</option><option>65</option><option>75</option></select><select id="brand-filter" aria-label="Filter by brand"><option value="">All brands</option>{brand_options}</select><select id="tech-filter" aria-label="Filter by panel technology"><option value="">All panel types</option><option>LED/LCD</option><option>QLED</option><option>Mini-LED</option><option>OLED</option><option>QNED</option></select><select id="refresh-filter" aria-label="Filter by refresh rate"><option value="">All refresh rates</option><option value="60">60Hz</option><option value="120">120Hz+</option></select><span id="count" aria-live="polite"></span></div>'
+        new_filters = f'<div class="filters"><input id="q" placeholder="Search brand or model" aria-label="Search TVs"><select id="size"><option value="">All sizes</option><option>32</option><option>43</option><option>50</option><option>55</option><option>65</option><option>75</option></select><select id="brand-filter" aria-label="Filter by brand"><option value="">All brands</option>{brand_options}</select><select id="tech-filter" aria-label="Filter by panel technology"><option value="">All panel types</option><option>LED/LCD</option><option>QLED</option><option>Mini-LED</option><option>OLED</option><option>QNED</option></select><select id="refresh-filter" aria-label="Filter by refresh rate"><option value="">All refresh rates</option><option value="60">60Hz</option><option value="120">120Hz+</option></select><select id="verified-filter" aria-label="Filter by evidence"><option value="">All evidence</option><option value="verified">Verified only</option></select><select id="sort-filter" aria-label="Sort TV models"><option value="verified">Verified first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select><span id="count" aria-live="polite"></span></div>'
         html_doc = html_doc.replace(old_filters, new_filters)
         html_doc = html_doc.replace('</style>', 'html,body{max-width:100%;overflow-x:hidden}.card-compare{display:block;margin:10px 0;color:#0f3d70;font-size:12px;font-weight:800}.all-compare{margin:22px 0;padding:18px;border:1px solid #bae6fd;border-radius:16px;background:#eff6ff}.all-compare span{display:inline-block;margin:4px;padding:7px 10px;border-radius:8px;background:#fff;color:#0f3d70;font-weight:800}.compatibility{width:100%;max-width:100%;overflow:hidden}.compatibility *{max-width:100%}.cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:100%}.cr-card{min-width:0;overflow-wrap:anywhere;padding:12px;border:1px solid #dbeafe;border-radius:12px;background:#fff}.cr-card h3{font-size:15px;overflow-wrap:anywhere}.cr-card p{overflow-wrap:anywhere}.cr-comparison-table,.cr-comparison-table table{display:block;width:100%;max-width:100%;overflow:hidden;table-layout:fixed}.cr-comparison-table td{white-space:normal;overflow-wrap:anywhere;word-break:break-word}@media(max-width:520px){.cr-grid{grid-template-columns:1fr}.compatibility{width:100%;max-width:100%}}</style>', 1)
         compare_panel = '<section id="all-compare" class="all-compare" hidden><h2>Compare selected TVs</h2><p id="all-compare-status"></p><div id="all-compare-list"></div></section>'
-        compare_script = '<script>window.addEventListener("DOMContentLoaded",()=>{const all=[...document.querySelectorAll(".tv50-card")],q=document.querySelector("#q"),s=document.querySelector("#size"),b=document.querySelector("#brand-filter"),t=document.querySelector("#tech-filter"),r=document.querySelector("#refresh-filter"),count=document.querySelector("#count");const apply=()=>{let n=0;all.forEach(c=>{const ok=(!q.value||c.dataset.search.includes(q.value.toLowerCase()))&&(!s.value||c.dataset.size===s.value)&&(!b.value||c.dataset.brand===b.value)&&(!t.value||c.dataset.tech.toLowerCase().includes(t.value.toLowerCase()))&&(!r.value||(r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")));c.hidden=!ok;if(ok)n++});count.textContent=n+" TV models shown"};[q,s,b,t,r].forEach(x=>x.addEventListener("input",apply));document.querySelectorAll("[data-card-compare]").forEach(x=>x.addEventListener("change",()=>{const selected=[...document.querySelectorAll("[data-card-compare]:checked")].slice(0,3),panel=document.querySelector("#all-compare");panel.hidden=selected.length<2;document.querySelector("#all-compare-status").textContent=selected.length+" selected · choose up to 3 models";document.querySelector("#all-compare-list").innerHTML=selected.map(x=>`<span>${x.closest(".tv50-card").querySelector("h2").textContent}</span>`).join(" · ")}));apply()});</script>'
+        compare_script = '<script>window.addEventListener("DOMContentLoaded",()=>{const root=document.querySelector("#grid"),all=[...document.querySelectorAll(".tv50-card")],q=document.querySelector("#q"),s=document.querySelector("#size"),b=document.querySelector("#brand-filter"),t=document.querySelector("#tech-filter"),r=document.querySelector("#refresh-filter"),v=document.querySelector("#verified-filter"),o=document.querySelector("#sort-filter"),count=document.querySelector("#count");const verified=c=>c.dataset.status.toLowerCase()==="verified source";const apply=()=>{const x=q.value.toLowerCase().trim();const visible=all.filter(c=>(!x||c.dataset.search.includes(x))&&(!s.value||c.dataset.size===s.value)&&(!b.value||c.dataset.brand===b.value)&&(!t.value||c.dataset.tech.toLowerCase().includes(t.value.toLowerCase()))&&(!r.value||(r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")))&&(!v.value||verified(c)));const order=[...all].sort((a,b)=>{if(o.value==="price-low"||o.value==="price-high"){const ap=Number(a.dataset.price)||Infinity,bp=Number(b.dataset.price)||Infinity;return o.value==="price-low"?ap-bp:bp-ap}return Number(verified(b))-Number(verified(a))});order.forEach(c=>root.appendChild(c));let n=0;all.forEach(c=>{const ok=visible.includes(c);c.hidden=!ok;if(ok)n++});count.textContent=n+" TV models shown"};[q,s,b,t,r,v,o].forEach(x=>x.addEventListener("input",apply));[s,b,t,r,v,o].forEach(x=>x.addEventListener("change",apply));document.querySelectorAll("[data-card-compare]").forEach(x=>x.addEventListener("change",()=>{const selected=[...document.querySelectorAll("[data-card-compare]:checked")].slice(0,3),panel=document.querySelector("#all-compare");panel.hidden=selected.length<2;document.querySelector("#all-compare-status").textContent=selected.length+" selected · choose up to 3 models";document.querySelector("#all-compare-list").innerHTML=selected.map(x=>`<span>${x.closest(".tv50-card").querySelector("h2").textContent}</span>`).join(" · ")}));apply()});</script>'
         html_doc = html_doc.replace('</main><script>', compare_panel + '</main>' + compare_script + '<script>', 1)
         (folder / "index.html").write_text(html_doc,encoding="utf-8")
     sitemap = destination / "sitemap.xml"
