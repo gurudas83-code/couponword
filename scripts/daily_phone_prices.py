@@ -23,6 +23,7 @@ from scripts.refresh_api_comparison import FIELDS
 from build_multi_retailer_public import build_observation_snapshot, observation_url
 from quickcommerce_flipkart_adapter import _tokens
 from python.category_research_pages import doc, esc
+from python.phone_research_pages import slug_for
 
 ROUTE = "/seo/india-30-phone-price-watch.html"
 UPCOMING_ROUTE = "/phones/upcoming-india/"
@@ -207,7 +208,7 @@ def render_store(row, store, observed, now, name="", *, lowest=False, listed_pri
                     f'{label_prefix}<a class="{price_class}" href="{esc(url)}">₹{price:,.0f}</a> '
                     f'<span>{esc(variant)}</span>'
                 )
-            details = ("<br>".join(items) if items else "No matching in-stock offer found") + f"<br>{label}"
+            details = ("<br>".join(items) if items else "No in-stock match in this check · use the retailer link") + f"<br>{label}"
     return f'<li>{actions}<small>{details}</small></li>'
 
 
@@ -302,13 +303,53 @@ def render_spec_dialog(dialog_id, name, card, reviewed):
     return (
         f'<dialog id="{dialog_id}" class="phone-watch-dialog" aria-labelledby="{dialog_id}-title">'
         '<form method="dialog"><button type="submit" autofocus>Close</button></form>'
-        f'<h2 id="{dialog_id}-title">{esc(name)}</h2>'
+        f'<div class="modal-title" id="{dialog_id}-title">{esc(name)}</div>'
         '<h3>Phone specifications</h3><dl>' + specs + '</dl>'
         '<h3>Prices by retailer and variant</h3>'
-        '<p>Match RAM, storage and colour before comparing offers. '
-        'Store references may require a PIN or a fresh stock check.</p>'
         '<div class="phone-watch-dialog-prices"></div></dialog>'
     )
+
+
+def card_spec_summary(card):
+    """Return a compact source-backed summary without inventing missing fields."""
+    specs = card.get("specifications") or {}
+    def value(*keys):
+        for key in keys:
+            entry = specs.get(key) or {}
+            raw = entry.get("value") if isinstance(entry, dict) else entry
+            if raw not in (None, "", [], {}):
+                text = str(raw)
+                units = {"display_inches": "in", "display_refresh_max_hz": "Hz",
+                         "battery_mah_typical": "mAh", "wired_charging_max_w": "W",
+                         "rear_main_mp": "MP"}
+                if key in units and re.fullmatch(r"\d+(?:\.\d+)?", text):
+                    return text + " " + units[key]
+                return text
+        return ""
+    groups = [
+        value("chipset"),
+        " · ".join(x for x in (value("display_type_description", "display_type"), value("display_size_description", "display_inches"), value("display_refresh_description", "display_refresh_max_hz")) if x),
+        " / ".join(x for x in (value("battery_capacity_description", "battery_mah_typical"), value("charging_description", "wired_charging_max_w")) if x),
+        value("rear_camera_system", "rear_main_mp"),
+    ]
+    return " · ".join(x for x in groups if x)
+
+
+def render_watch_schema(rows, cards):
+    elements = []
+    for index, row in enumerate(rows, 1):
+        card = cards[row["model_key"]]
+        name = f'{card["brand"]} {card["model"]}'.strip()
+        anchor = re.sub(r"[^a-z0-9]+", "-", row["model_key"]).strip("-")
+        elements.append({"@type": "ListItem", "position": index, "name": name,
+                         "url": "https://coupon-world.in" + ROUTE + "#watch-" + anchor})
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": "India Top 30 Phones · Price Watch",
+         "url": "https://coupon-world.in" + ROUTE,
+         "inLanguage": "en-IN"},
+        {"@type": "ItemList", "name": "India Top 30 phone price watch", "numberOfItems": len(elements),
+         "itemListElement": elements}
+    ]}
 
 
 def render_home_watch(output, rows, cards, media, stores, now):
@@ -429,6 +470,16 @@ def publish(output, snapshot_path=None):
             label = "Store price reference" if has_reference else "Check price and stock"
             badge = f'<span class="phone-watch-status no-price">{label}</span>'
         model_details = render_research(model_research, research["reviewed_on"], bool(price_candidates))
+        if not model_details:
+            summary = card_spec_summary(card)
+            model_details = f'<p class="phone-watch-specs">{esc(summary) if summary else "Manufacturer specifications are available in the dialog."}</p>'
+        phone_slug = slug_for(card)
+        phone_page = output / "phones" / phone_slug / "index.html"
+        internal_link = (
+            f'<p class="phone-watch-internal-link"><a href="/phones/{esc(phone_slug)}/">Full specs &amp; analysis →</a></p>'
+            if phone_page.is_file() else
+            f'<p class="phone-watch-internal-link"><a href="/?q={quote_plus(name)}#mobileResearchSearch">Search this model in phone research →</a></p>'
+        )
         shop_links = "".join(
             render_store(
                 row, store, observations.get(store, {}), now, name,
@@ -441,7 +492,7 @@ def publish(output, snapshot_path=None):
         groups[group].append(
             f'<article class="phone-watch-card" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + render_image(media.get(key, {}), output, name, dialog_id, key) +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
-            f'{model_details}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul></div>' +
+            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul></div>' +
             render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {})) + '</article>'
         )
     render_home_watch(output, rows, cards, media, stores, now)
@@ -474,6 +525,24 @@ def publish(output, snapshot_path=None):
         " ".join(f'<a href="#{key}">{esc(title.split(" · ")[-1])} ({len(groups[key])})</a>'
                  for key, (title, _) in group_titles.items()) + '</nav></aside>'
     )
+    price_rows = []
+    for row in rows[:10]:
+        key = row["model_key"]
+        card = cards[key]
+        name = f'{card["brand"]} {card["model"]}'.strip()
+        candidates = []
+        for store in PLATFORMS:
+            _, prices = displayable_prices(store, stores.get(key, {}).get(store, {}), now)
+            if prices:
+                candidates.append((prices[0][0], store))
+        if candidates:
+            amount, store = min(candidates)
+            price_text = f'₹{amount:,.0f}'
+        else:
+            store, price_text = "Check retailer", "Not currently observed"
+        anchor = re.sub(r"[^a-z0-9]+", "-", key).strip("-")
+        price_rows.append(f'<tr><th scope="row"><a href="#watch-{anchor}">{esc(name)}</a></th><td>{esc(card.get("product_type") or "Phone")}</td><td>{esc(card_spec_summary(card) or "See card details")}</td><td>{price_text}</td><td>{esc(store)}</td></tr>')
+    page += '<section class="phone-watch-summary" aria-labelledby="phone-watch-summary-title"><h2 id="phone-watch-summary-title">Quick comparison: 10 currently observed examples</h2><p>Prices below are dated observations for the selected variant and PIN, not a quality ranking or a guaranteed checkout offer.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th>Category</th><th>Key documented specs</th><th>Lowest observed</th><th>Store</th></tr></thead><tbody>' + "".join(price_rows) + '</tbody></table></div></section>'
     for key, (title, description) in group_titles.items():
         page += (
             f'<section id="{key}" class="phone-watch-priority" aria-labelledby="{key}-title">'
@@ -483,7 +552,7 @@ def publish(output, snapshot_path=None):
         )
     target = output / ROUTE.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
-    html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, {"@context": "https://schema.org", "@type": "WebPage"})
+    html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, render_watch_schema(rows, cards))
     target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v1"><script defer src="/assets/phone-watch-dialog.js"></script>\n</head>'), encoding="utf-8")
     target = output / SNAPSHOT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
