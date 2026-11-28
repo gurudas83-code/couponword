@@ -182,7 +182,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 </section>""" if category == "tvs" else ""
     accessory_guide = """
 <section class="cr-accessory-guide" aria-labelledby="accessory-guide-title">
-<div><p class="cr-eyebrow">START HERE BEFORE YOU BUY</p><h2 id="accessory-guide-title">Choose the accessory by the job it must do.</h2><p>Use the category first, then check the exact connector, charging protocol, fit and warranty. These cards are source-backed research—not live deals or automatic compatibility claims.</p></div>
+<div><p class="cr-eyebrow">START HERE BEFORE YOU BUY</p><h2 id="accessory-guide-title">Choose the accessory by the job it must do.</h2><p>Use the category first, then check the exact connector, charging protocol, fit and warranty. These cards are source-backed research—not live deals or automatic compatibility claims.</p><p class="cr-muted"><strong>Dated price references:</strong> any retailer amount is a research reference, not a current offer.</p></div>
 <div class="cr-accessory-guide-grid">
 <a href="#cr-type"><strong>Chargers</strong><span>Check USB-C PD/PPS, wattage and cable rating for your phone or laptop.</span></a>
 <a href="#cr-type"><strong>Earbuds</strong><span>Compare fit, ANC claims, codecs, microphones and battery conditions.</span></a>
