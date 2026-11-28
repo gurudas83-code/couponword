@@ -93,19 +93,115 @@ def category_records():
     data = json.loads(DATA_CATEGORY.read_text(encoding="utf-8"))
     return [{"slug":x["slug"],"brand":x["brand"],"model":x["model"],"product_type":x["product_type"],"specifications":x["specifications"],"source_grade":x["review_status"]} for x in data.get("records", []) if x.get("category") == "tvs"]
 
+REVIEWED_CODES = {
+    ("LG", "43UT80506LA"): "lg-43ut80506la",
+    ("Sony", "K-43S20"): "sony-k-43s20-bravia-2",
+    ("Xiaomi", "L43MB-AFIN"): "xiaomi-tv-a-2025-43",
+}
+
+POPUP_ASSETS = """<style>
+.tv-spec-dialog{width:min(900px,94vw);max-height:90dvh;border:1px solid #bfd2df;border-radius:16px;padding:18px;color:#102a43;background:white}
+.tv-spec-dialog::backdrop{background:#071a33b3}
+.tv-spec-dialog form{display:flex;justify-content:flex-end}
+.tv-spec-dialog iframe{display:block;width:100%;height:60dvh;border:1px solid #d7e2ea;border-radius:8px}
+.tv-spec-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tv-spec-facts div{border-top:1px solid #d7e2ea;padding-top:8px}
+.tv-spec-facts dt{font-weight:700}
+.tv-spec-facts dd{margin:4px 0 0}
+.tv-spec-button,.tv-spec-dialog button{cursor:pointer;background:#075985;color:white;border:0;border-radius:8px;padding:9px 14px;font:inherit}
+</style><script>
+document.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-tv-spec]");
+    if (!trigger) return;
+    const dialog = document.getElementById(trigger.dataset.tvSpec);
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    event.preventDefault();
+    const frame = dialog.querySelector("iframe[data-src]");
+    if (frame && !frame.hasAttribute("src")) frame.src = frame.dataset.src;
+    dialog.showModal();
+});
+</script>"""
+
+
+XIAOMI_REVIEW = {
+    "L55MC-IN": ("S", 55, "1226 × 312 × 769 mm", "11.6 kg", True),
+    "L65MC-IN": ("S", 65, "1445 × 391 × 901 mm", "16 kg", False),
+    "L75MC-IN": ("S", 75, "1667 × 391 × 1026 mm", "22.7 kg", True),
+    "L55MC-FSMIN": ("FX", 55, "1226 × 274 × 775 mm", "11.4 kg", False),
+    "L65MC-FSMIN": ("FX", 65, "1445 × 312 × 901 mm", "17 kg", False),
+}
+
+
+def xiaomi_popup_body(code):
+    series, size, dimensions, weight, code_confirmed = XIAOMI_REVIEW[code]
+    source = f"https://www.mi.com/in/product/xiaomi-tv-{series.lower()}-mini-led-series/specs/"
+    facts = [
+        ("Display size", f"{size} inches"),
+        ("Panel / backlight", "QD Mini-LED"),
+        ("Resolution", "3840 × 2160 (4K UHD)"),
+        ("Refresh rate", "60 Hz, with separate DLG 120 Hz mode"),
+        ("Dimensions with stand (W × D × H)", dimensions),
+        ("Weight without stand", weight),
+    ]
+    if series == "FX":
+        facts.extend([
+            ("Smart platform", "Fire TV"),
+            ("Speaker output", "20 W"),
+            ("Ports", "3 HDMI (1 eARC), 2 USB 2.0"),
+        ])
+    rows = "".join(f"<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>" for label, value in facts)
+    identity = (
+        f'<p>India model code: {esc(code)}. <a href="https://www.mi.com/in/product/xiaomi-tv-s-mini-led-series/buy/?gid={4224101093 if size == 55 else 4224101095}">Xiaomi India model label</a></p>'
+        if code_confirmed else
+        '<p>Xiaomi India confirms the series and screen size. The exact catalogue SKU still needs manufacturer confirmation.</p>'
+    )
+    return (
+        f'<p class="eyebrow">Xiaomi India · Manufacturer specifications</p>{identity}'
+        f'<h4>Specifications and evidence</h4><dl class="tv-spec-facts">{rows}</dl>'
+        f'<p><a href="{source}">Open original manufacturer specifications ↗</a></p>'
+        '<h4>What to check before buying</h4>'
+        '<p>Use the stand dimensions to check furniture fit. Confirm the exact model code and input mode if you need 120 Hz gaming.</p>'
+    )
+
+
+def spec_popup(dialog_id, name, slug=None, code=None):
+    route = f"/tvs/{slug}/" if slug else ""
+    body = (
+        f'<iframe data-src="{esc(route)}" title="{esc(name)} manufacturer specifications"></iframe>'
+        f'<p><a href="{esc(route)}">Open full specification page</a></p>'
+        if route else
+        '<p>Exact India model specifications are pending manufacturer review.</p>'
+    )
+    if code in XIAOMI_REVIEW:
+        body = xiaomi_popup_body(code)
+    return (
+        f'<dialog class="tv-spec-dialog" id="{dialog_id}" aria-labelledby="{dialog_id}-title">'
+        '<form method="dialog"><button autofocus>Close</button></form>'
+        f'<h3 id="{dialog_id}-title">{esc(name)}</h3>{body}</dialog>'
+    )
+
+
 def card(item, index):
     price = f"₹{int(item['observedPrice']):,} · dated research reference" if item.get("observedPrice") else "Price not verified live"
     spec = " · ".join(x for x in [item.get("technology"),item.get("resolution"),item.get("refresh"),item.get("hdr"),item.get("os"),item.get("audio")] if x)
     links = "".join(f'<a href="{esc(url)}" target="_blank" aria-label="Open {retailer_label(item,key,label)} listing for {esc(item.get("model"))}" rel="noopener noreferrer nofollow"><strong>{retailer_label(item,key,label)}</strong><span>{"Browse retailer" if retailer_label(item,key,label) == "Browse" else "View price / listing"} ↗</span></a>' for key,label,host,path in [("flipkart","Flipkart","flipkart.com","search?q="),("amazon","Amazon","amazon.in","s?k="),("croma","Croma","croma.com","search/?text=")] for url in [retailer_url(item,key,host,path)])
     source = f'<a href="{esc(item.get("official"))}" target="_blank" rel="noopener noreferrer nofollow">Source ↗</a>' if item.get("official") else '<span class="source-missing">Source link not provided</span>'
+    dialog_id = f"tv-spec-{index}"
+    slug = REVIEWED_CODES.get((item.get("brand"), item.get("code")))
+    popup = spec_popup(dialog_id, item.get("model"), slug, item.get("code"))
     return f'''<article class="tv50-card" data-search="{esc((item.get('brand','')+' '+item.get('model','')+' '+spec).lower())}" data-brand="{esc(item.get('brand'))}" data-tech="{esc(item.get('technology'))}" data-refresh="{esc(item.get('refresh'))}" data-size="{esc(item.get('size'))}" data-status="{esc(item.get('status'))}" data-price="{esc(item.get('observedPrice') or 0)}">
-{visual(index)}<div class="tv50-copy"><div class="tv50-meta"><p class="eyebrow">{esc(item.get('brand'))} · {esc(item.get('size'))}″</p><span class="catalogue-badge">{esc(item.get('catalogue'))}</span></div><h2>{esc(item.get('model'))}</h2><p class="code">Model: {esc(item.get('code'))}</p><p>{esc(spec or 'Specifications listed in source-backed research sheet.')}</p><p class="price">{esc(price)}</p><p class="status">{esc(item.get('status'))}</p><div class="links">{links}</div><label class="card-compare"><input type="checkbox" data-card-compare="{esc(item.get('code') or item.get('model'))}"> Add to compare</label><details><summary>Public notes and source</summary><p>{source}</p><p>{esc(item.get('notes'))}</p></details></div></article>'''
+{visual(index)}<div class="tv50-copy"><div class="tv50-meta"><p class="eyebrow">{esc(item.get('brand'))} · {esc(item.get('size'))}″</p><span class="catalogue-badge">{esc(item.get('catalogue'))}</span></div><h2>{esc(item.get('model'))}</h2><p class="code">Model: {esc(item.get('code'))}</p><p>{esc(spec or 'Specifications listed in source-backed research sheet.')}</p><button class="tv-spec-button" type="button" aria-haspopup="dialog" data-tv-spec="{dialog_id}">View specifications</button><p class="price">{esc(price)}</p><p class="status">{esc(item.get('status'))}</p><div class="links">{links}</div><label class="card-compare"><input type="checkbox" data-card-compare="{esc(item.get('code') or item.get('model'))}"> Add to compare</label><details><summary>Public notes and source</summary><p>{source}</p><p>{esc(item.get('notes'))}</p></details></div>{popup}</article>'''
 
 def compatibility_block(records):
     cards = []
     for record in records:
         summary = " · ".join(str(x.get("value")) for x in record.get("specifications", [])[:3])
         cards.append(f'<article class="cr-card" data-search="{esc((record["brand"] + " " + record["model"]).lower())}" data-type="Televisions"><h3><a href="/tvs/{esc(record["slug"])}/">{esc(record["model"])}</a></h3><p>{esc(summary)}</p><label><input type="checkbox" data-compare="{esc(record["slug"])}"> Compare</label></article>')
+    for index, record in enumerate(records):
+        dialog_id = f"tv-reviewed-{index}"
+        cards[index] = cards[index].replace(
+            '<h3><a href=', f'<h3><a aria-haspopup="dialog" data-tv-spec="{dialog_id}" href=', 1
+        ) + spec_popup(dialog_id, record["model"], record["slug"])
     rows = "".join('<tr><td>Source-backed field</td><td>Documented in manufacturer research</td></tr>' for _ in range(5))
     interaction = '<script>window.addEventListener("DOMContentLoaded",()=>{const cq=document.querySelector("#cr-query");const cc=[...document.querySelectorAll("#cr-grid .cr-card")];cq.addEventListener("input",()=>{const q=cq.value.toLowerCase();cc.forEach(c=>c.hidden=q&&!c.dataset.search.includes(q));});document.querySelectorAll("#cr-grid input[data-compare]").forEach(x=>x.addEventListener("change",()=>{if(document.querySelectorAll("#cr-grid input[data-compare]:checked").length>=2)document.querySelector("#cr-comparison").hidden=false;}));});</script>'
     return interaction + '<section class="compatibility"><h2>Source-reviewed TV shortlist</h2><p>These four manufacturer-reviewed models remain available for the comparison workflow.</p><label>Search reviewed models <input id="cr-query" type="search" placeholder="Brand or model"></label><div id="cr-grid" class="cr-grid">' + "".join(cards) + f'</div><section id="cr-comparison" class="cr-comparison" hidden><h3>Compare documented specifications</h3><div id="cr-comparison-table"><table><tbody>{rows}</tbody></table></div></section></section>'
@@ -128,6 +224,7 @@ def build(output_root=None):
     for folder,canonical in [(destination / "tvs","/tvs/"),(destination / "tvs" / "india-50","/tvs/")]:
         folder.mkdir(parents=True,exist_ok=True)
         html_doc = page(rows,canonical)
+        html_doc = html_doc.replace("</head>", POPUP_ASSETS + "</head>", 1)
         html_doc = html_doc.replace("<title>TV Discovery Lab · 70 TVs | Coupon World</title>", "<title>TV Discovery Lab · 50 TVs | Coupon World</title>")
         html_doc = html_doc.replace("One India TV discovery catalogue combining 50 research candidates and 20 source-reviewed models, with size guidance and retailer research links.", "50 unique India-market TV models with size guidance, display technology filters and retailer research links.")
         html_doc = html_doc.replace("TV DISCOVERY LAB · 70-MODEL RESEARCH CATALOGUE", "TV DISCOVERY LAB · 50-UNIQUE-MODEL CATALOGUE")
