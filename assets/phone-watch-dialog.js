@@ -11,7 +11,7 @@ document.addEventListener("click", (event) => {
     const image = card.querySelector(".phone-watch-image").cloneNode(true);
     const imageButton = image.querySelector("button");
     imageButton.replaceWith(imageButton.firstElementChild);
-    dialog.querySelector("h2").after(image);
+    document.getElementById(dialog.getAttribute("aria-labelledby")).after(image);
     const reference = card.querySelector(".phone-watch-reference");
     if (reference) prices.append(reference.cloneNode(true));
     prices.append(card.querySelector(".phone-watch-details ul").cloneNode(true));

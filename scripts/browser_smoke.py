@@ -666,7 +666,7 @@ def run(root: Path):
                         title.click()
                         dialog = card.locator("dialog")
                         assert dialog.is_visible(), width
-                        assert dialog.locator("h2").inner_text() == title.inner_text(), width
+                        assert dialog.locator(".modal-title").inner_text() == title.inner_text(), width
                         assert dialog.get_by_role("link", name="Battery source").count() + dialog.get_by_role("link", name="Battery and charging source").count() == 1, width
                         assert dialog.locator(".phone-watch-store-link").count() == 3, width
                         page.keyboard.press("Escape")
