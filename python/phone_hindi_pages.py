@@ -134,7 +134,8 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
     robots = "index,follow,max-image-preview:large" if indexed else "noindex,follow"
     jsonld = json.dumps(graph, ensure_ascii=False).replace("<", "\\u003c")
     alts = (f'<link rel="alternate" hreflang="en-IN" href="{esc(en_url)}">'
-            f'<link rel="alternate" hreflang="hi-IN" href="{esc(canonical)}">') if en_path else ""
+            f'<link rel="alternate" hreflang="hi-IN" href="{esc(canonical)}">'
+            f'<link rel="alternate" hreflang="x-default" href="{esc(en_url)}">') if en_path else ""
     return f'''<!doctype html><html lang="hi-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Coupon World</title>

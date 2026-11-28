@@ -182,7 +182,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 </section>""" if category == "tvs" else ""
     accessory_guide = """
 <section class="cr-accessory-guide" aria-labelledby="accessory-guide-title">
-<div><p class="cr-eyebrow">START HERE BEFORE YOU BUY</p><h2 id="accessory-guide-title">Choose the accessory by the job it must do.</h2><p>Use the category first, then check the exact connector, charging protocol, fit and warranty. These cards are source-backed research—not live deals or automatic compatibility claims.</p><p class="cr-muted"><strong>Dated price references:</strong> any retailer amount is a research reference, not a current offer.</p></div>
+<div><p class="cr-eyebrow">START HERE BEFORE YOU BUY</p><h2 id="accessory-guide-title">Choose the accessory by the job it must do.</h2><p>Start with the decision you need to make: the right connector, charging standard, fit, sound use-case or power capacity. Then open the category and compare the documented details that matter for your device.</p><p class="cr-muted">Use the model cards to move from a broad category to an exact product identity, source and compatibility check.</p></div>
 <div class="cr-accessory-guide-grid">
 <a href="#cr-type"><strong>Chargers</strong><span>Check USB-C PD/PPS, wattage and cable rating for your phone or laptop.</span></a>
 <a href="#cr-type"><strong>Earbuds</strong><span>Compare fit, ANC claims, codecs, microphones and battery conditions.</span></a>
@@ -192,12 +192,12 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <section class="cr-hero"><p class="cr-eyebrow">India · evidence-first research</p>
 <h1>{esc(title)}, with the sources visible.</h1>
 <p>{esc(meta["description"])}</p>
-<p class="cr-muted">{len(items)} source-reviewed models · {sum(len(r["specifications"]) for r in items)} documented facts · No verified live offers</p>
+<p class="cr-muted">{len(items)} source-reviewed models · {sum(len(r["specifications"]) for r in items)} documented facts · Start with the decision, then verify the exact model.</p>
 <div class="cr-actions"><a class="cr-primary" href="#cr-explore-title">{'Browse accessories' if category == 'accessories' else 'Browse televisions'}</a>
 <a href="/{other}/">Explore {'televisions' if other == 'tvs' else 'mobile accessories'}</a></div></section>
 {accessory_guide}
-<section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Explore documented products</h2>
-<p>Filter by manufacturer or product type. Compare up to three <strong>same-type</strong> models side by side using source-backed facts. This is <strong>not</strong> a ranking, price comparison, or compatibility guarantee.</p>
+<section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Find the right accessory for your setup</h2>
+<p>Filter by manufacturer or product type, then compare up to three <strong>same-type</strong> models side by side. Start with the facts relevant to your phone, laptop, console or listening habits and follow the linked source before buying.</p>
 <form class="cr-filters" id="cr-filters" role="search">
 <label>Search features or models <input type="search" id="cr-query" placeholder="Brand, model or documented feature" autocomplete="off"></label>
 <label>Manufacturer <select id="cr-brand"><option value="">All brands</option>{options(brands)}</select></label>
