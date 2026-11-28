@@ -182,15 +182,17 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Coupon World</title>
 <meta name="description" content="{esc(description)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="alternate" hreflang="en-IN" href="{esc(canonical)}">
 <link rel="alternate" hreflang="hi-IN" href="{esc(SITE + "/hi" + path)}">
-<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Coupon World"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{esc(FALLBACK_IMAGE)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:alt" content="Coupon World smartphone research and comparison">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(FALLBACK_IMAGE)}">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-921WL91ZGW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-921WL91ZGW");</script>
 <script defer src="/assets/discovery-analytics.js?v=20261104"></script>
@@ -205,7 +207,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 .mobile-fact-media a{{display:block;border-radius:10px}}
 .mobile-fact-media img{{display:block;width:100%;height:clamp(140px,36vw,180px);object-fit:contain;border-radius:10px;background:#eff4ef}}
 .mobile-fact-media figcaption{{margin-top:.35rem;font-size:.75rem;line-height:1.4;overflow-wrap:anywhere}}
-.mobile-fact-brand-nav{{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}}
+.mobile-fact-brand-nav{{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;padding:.6rem 0;background:#fff}}
 .mobile-fact-brand-nav a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:1px solid #c8d4df;border-radius:8px}}
 .mobile-fact-table-wrap{{overflow-x:auto}}
 .mobile-fact-table{{border-collapse:collapse;width:100%;font-size:.95rem}}
@@ -278,7 +280,28 @@ def render_card(card: dict, *, image_root: Path | None = None) -> str:
             f'<img src="{esc(url)}" {image_style}alt="{esc(alt)}" loading="lazy" decoding="async"></a>'
             f'<figcaption>{credit}</figcaption></figure>'
         )
-    return f'<article class="mobile-fact-card">{image}<h3>{link(path, title)}</h3><p>{facts or "Documented specification sources available"}</p><p class="mobile-fact-small">{len(accepted_specs(card))} source-linked fields · Research, not a live offer</p></article>'
+    return f'<article class="mobile-fact-card">{image}<h3>{link(path, title)}</h3><p>{facts or "Documented specification sources available"}</p><p><a href="{esc(path)}">View full specifications →</a></p></article>'
+
+
+def quick_compare_table(cards: list[dict]) -> str:
+    """Render a factual, crawlable comparison table without ranking claims."""
+    preferred = (
+        "apple|iphone 17", "apple|iphone 16", "google|pixel 10", "oneplus|13",
+        "oneplus|13r", "iqoo|13", "redmi|note 14 5g", "samsung|galaxy a36 5g",
+        "samsung|galaxy a56 5g", "samsung|galaxy s26 ultra", "vivo|x200 pro",
+        "xiaomi|14 ultra",
+    )
+    by_key = {str(card.get("model_key")): card for card in cards}
+    selected = [by_key[key] for key in preferred if key in by_key]
+    if not selected:
+        selected = sorted(cards, key=lambda card: model_title(card).casefold())[:12]
+    rows = []
+    for card in selected:
+        facts = summary_fields(card, maximum=3)
+        cells = "<br>".join(f"<strong>{esc(label)}:</strong> {esc(value)}" for label, value in facts)
+        path = HUB + slug_for(card) + "/"
+        rows.append(f"<tr><th scope=\"row\"><a href=\"{esc(path)}\">{esc(model_title(card))}</a></th><td>{cells or 'Documented specifications available'}</td><td><a href=\"{esc(path)}\">View full specs →</a></td></tr>")
+    return '<section class="phone-quick-compare"><h2>Quick comparison: selected phones</h2><p>These are documented starting points, not an overall ranking. Open each model page for original manufacturer sources, exact-variant cautions and missing fields.</p><div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Selected phone specifications</caption><thead><tr><th scope="col">Model</th><th scope="col">Documented highlights</th><th scope="col">Research page</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></section>'
 
 
 def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) -> str:
@@ -471,9 +494,9 @@ def render_model(card: dict, related: list[dict]) -> str:
 
 
 def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
-    title = "Smartphone specifications with original sources"
-    description = (f"Browse {len(cards)} curated India smartphone research pages with manufacturer-linked facts, "
-                   "exact-variant cautions, missing fields and independent retailer searches.")
+    title = f"{len(cards)} Best Smartphones in India (2026): Specs & Comparison"
+    description = (f"Compare manufacturer-linked specifications for {len(cards)} curated smartphones in India, "
+                   "from value 5G phones to flagship models, with exact-variant cautions and missing evidence visible.")
     by_brand: dict[str, list[dict]] = {}
     for card in cards:
         by_brand.setdefault(str(card["brand"]).title(), []).append(card)
@@ -489,6 +512,7 @@ def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
 <p>These pages reflect the existing research database, not all phones sold today. No phone on this hub has a certified live offer or an independent overall winner from this page. More models will be published only after sufficient source-backed fields pass the existing evidence checks.</p></aside>
 <p>{link("/guides/phone-budget-guides/", "Browse budget and priority guides")} · {link("/#mobileResearchSearch", "Search all 232 research models")}</p>
 <nav class="mobile-fact-brand-nav" aria-label="Browse phones by brand">{brand_links}</nav>
+{quick_compare_table(cards)}
 {sections}
 <section><h2>What to compare before buying</h2><p>Use the linked manufacturer specifications to verify processor, display, connectivity and physical memory. Then inspect comparable independent tests for camera, battery and gaming. A missing lab result is not a poor result; it is unknown evidence. Compare the exact India RAM and storage configuration at the retailer.</p></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
@@ -565,3 +589,4 @@ def render_phone_research_pages(destination: Path) -> list[str]:
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print(f"curated source-linked phone pages: {len(selected)}, hub: {HUB}")
     return urls
+
