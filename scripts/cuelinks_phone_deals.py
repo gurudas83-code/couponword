@@ -9,6 +9,16 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+# Merchant copy sometimes adds pressure ("Hurry, this offer is for a short time
+# only!"). The site shows no urgency claims, so such sentences are dropped; the
+# real end date is shown on every card instead.
+URGENCY = re.compile(r"(?i)\b(hurry|short time|limited (?:time|stock|period|offer)|only \d+ left|few (?:left|units)|ends? soon|don'?t miss|grab (?:it|now|fast)|last chance|selling fast|act now)\b")
+
+
+def strip_urgency(text: str) -> str:
+    sentences = re.split(r"(?<=[.!?])\s+", " ".join(str(text or "").split()))
+    return " ".join(s for s in sentences if s and not URGENCY.search(s)).strip()
+
 
 def render_phone_deals():
     key = os.environ.get("CUELINKS_API_KEY")
@@ -34,7 +44,9 @@ def render_phone_deals():
                 if not isinstance(row, dict) or not isinstance(row.get("id"), int):
                     continue
                 title = str(row.get("title") or "").strip()
-                description = str(row.get("description") or "").strip()
+                if URGENCY.search(title):
+                    title = strip_urgency(title) or title
+                description = strip_urgency(row.get("description"))
                 terms = str(row.get("terms") or "").strip()
                 scope = title + " " + description
                 if not re.search(r"\b(?:smartphones?|mobile phones?|handsets?)\b", scope, re.I):

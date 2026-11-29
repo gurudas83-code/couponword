@@ -82,7 +82,7 @@ jobs:
           python -m py_compile python/category_research_pages.py
           node --check assets/category-research.js
       - name: Unit-test production health probe contract
-        run: python -m unittest -v test_runtime_health_probe test_indexnow_submit test_homepage_picks test_page_seo_ai_audit
+        run: python -m unittest -v test_runtime_health_probe test_indexnow_submit test_homepage_picks test_page_seo_ai_audit test_cuelinks_urgency
       - name: Run smartphone recommendation and evidence regression tests
         run: |
           python -m unittest -v             test_phase_g_ranking_contract             test_mobile_research_inventory_visibility             test_mobile_independent_tests             test_publication_policy test_mobile_query_answers test_research_usability test_phone_guides_release test_phone_research_seo test_top30_pilot_seo test_hindi_seo_quality test_seo_index_hygiene             test_recommendation_timeout_guard test_phase_g_frontend_offer test_frontend_recommendation_layout test_final_mobile_release_ui
