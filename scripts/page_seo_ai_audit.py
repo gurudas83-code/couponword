@@ -47,7 +47,7 @@ CHECKS = {
     "sitemap": ("critical", "Indexable page is in sitemap; noindex page is not"),
 }
 FAKE = re.compile(r"(?i:best seller|only \d+ left|hurry|limited stock|\d(?:\.\d)? ?★|\b\d+ (?:ratings|reviews)\b|lorem|\bTBD\b|\{\{|\}\}|\bundefined\b|\bNaN\b)|\bDo not claim that\b")
-DATE = re.compile(r"(?i)(updated|reviewed|checked|last|snapshot|अपडेट|जाँच|समीक्षा|दिनांक)[^<]{0,60}?(20\d\d-\d\d-\d\d|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* 20\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2},? 20\d\d)")
+DATE = re.compile(r"(?i)(updated|reviewed|checked|last|snapshot|observed|record|अपडेट|जाँच|जांच|समीक्षा|दिनांक|रिकॉर्ड|देखा गया)[^<]{0,60}?(20\d\d-\d\d-\d\d|\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* 20\d\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* \d{1,2},? 20\d\d)")
 
 
 def text_of(fragment: str) -> str:
@@ -137,7 +137,12 @@ def audit(root: Path) -> dict:
             types = []
         if not types:
             fails.append("schema")
-        if not DATE.search(body) and '"dateModified"' not in markup:
+        # Dates are often wrapped in <time>/<strong>, so look in the visible text as well as the markup.
+        h1_text = text_of(body[: (re.search(r"</h1>", body, re.I) or re.search(r"$", body)).end()])
+        near_top = text[len(h1_text): len(h1_text) + 400] if h1_text and text.startswith(h1_text[:20]) else text[:600]
+        # A dated eyebrow just above the H1 counts as a byline too.
+        byline_date = re.search(r"\b\d{1,2} (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* 20\d\d\b|\b20\d\d-\d\d-\d\d\b", h1_text[-160:] + " " + near_top, re.I)
+        if not (DATE.search(body) or DATE.search(text) or byline_date or re.search(r"<time\b[^>]*datetime=", body, re.I)) and '"dateModified"' not in markup:
             fails.append("date")
         if words < 300:
             fails.append("words")

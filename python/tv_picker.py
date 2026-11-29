@@ -16,6 +16,29 @@ SIZE_GUIDES = {
     65: ("करीब 10 फ़ुट पर 65 इंच से शुरुआत करें।", "65 इंच TV लगाते समय क्या नापें?", "दीवार या स्टैंड की चौड़ाई, mounting clearance और delivery का रास्ता नापें।"),
     75: ("करीब 12 फ़ुट या उससे ज़्यादा दूरी पर 75 इंच से शुरुआत करें।", "75 इंच TV खरीदने से पहले क्या जाँचें?", "दरवाज़े और लिफ़्ट से box निकलेगा या नहीं, wall mount की क्षमता और installation की शर्तें retailer से पक्की करें।"),
 }
+SIZE_CHECKS = {
+    32: ("ज़्यादातर 32 इंच TV HD (1366×768) होते हैं; 5 फ़ुट की दूरी पर यह काफ़ी है, 4K की ज़रूरत नहीं।",
+         "Smart OS में आपके OTT apps (Hotstar, Prime Video, YouTube) उपलब्ध हैं या नहीं, यह जाँचें।",
+         "दीवार पर लगाना हो तो bracket box में है या अलग से खरीदना है, यह retailer से पूछें।"),
+    43: ("43 इंच पर 4K और Full HD दोनों मिलते हैं; 6 फ़ुट से पास बैठते हैं तो 4K का फ़र्क़ दिखता है।",
+         "कम से कम 2 HDMI port देखें — set-top box और soundbar/console दोनों के लिए।",
+         "Speaker की वॉट क्षमता से ज़्यादा ज़रूरी है कि आवाज़ साफ़ हो; छोटे कमरे में 20–24 W आम तौर पर काफ़ी है।"),
+    55: ("55 इंच पर 4K standard है; HDR10 के साथ Dolby Vision या HDR10+ streaming content में मदद करते हैं।",
+         "PS5/Xbox के लिए native 120 Hz और HDMI 2.1 (4K 120 Hz input) दोनों पक्के करें; MEMC या DLG वाला “120 Hz” native नहीं होता।",
+         "Soundbar लगाना है तो HDMI eARC port देखें।"),
+    65: ("65 इंच पर backlight का फ़र्क़ ज़्यादा दिखता है; तेज़ रोशनी वाले कमरे में Mini-LED या QLED, अँधेरे कमरे में OLED बेहतर रहता है।",
+         "Stand की चौड़ाई और टेबल का साइज़ नापें; कई 65 इंच TV के पैर किनारों पर होते हैं।",
+         "Delivery के लिए दरवाज़े और लिफ़्ट से box निकलेगा या नहीं, पहले देख लें।"),
+    75: ("75 इंच पर कमज़ोर upscaling और backlight की कमियाँ साफ़ दिखती हैं; panel type और local dimming पर ध्यान दें।",
+         "दीवार की मज़बूती और wall-mount bracket की क्षमता TV के वज़न से ज़्यादा होनी चाहिए।",
+         "Installation की शर्तें और warranty (panel पर अलग warranty है या नहीं) retailer से पक्की करें।"),
+}
+
+
+def screen_cm(size):
+    return round(size * 0.8716 * 2.54), round(size * 0.4903 * 2.54)
+
+
 DISTANCES = ((5, 32, 32), (6, 40, 43), (8, 50, 55), (10, 65, 65), (12, 75, None))
 USES = {
     "gaming": ("गेमिंग / PS5", "दर्ज native refresh कम से कम 120 Hz, और HDMI 2.1 या HDMI पर 4K 120 Hz+ input की पुष्टि।"),
@@ -195,6 +218,7 @@ def page(rows, updated):
     return head(title, description, "/tvs/", schema) + f'''<body><main class="tv-shell">
 <nav><a href="/">Coupon World</a> · <a href="/tvs/how-to-choose/">TV buying guide</a></nav>
 <section class="hero"><h1>India में सही Smart TV चुनें — 32 से 75 inch, 50 models compare करें</h1>
+<p class="hero-answer">सीधा जवाब: पहले बैठने की दूरी से size चुनें — करीब 6 फ़ुट पर 43 इंच, 8 फ़ुट पर 50–55 इंच, 10 फ़ुट पर 65 इंच — फिर कमरे की रोशनी के हिसाब से panel (तेज़ रोशनी में Mini-LED या QLED, अँधेरे कमरे में फ़िल्मों के लिए OLED), और PS5/Xbox के लिए native 120 Hz व HDMI 2.1 देखें।</p>
 <nav class="actions"><a href="#size-guide">दूरी से चुनें</a><a href="#picker">इस्तेमाल से चुनें</a></nav></section>
 <section id="picker"><h2>अपना TV चुनें</h2><form id="tv-picker" hidden>
 <label>बैठने की दूरी <select name="distance"><option value="">सभी दूरियाँ</option>{distances}</select></label>
@@ -292,6 +316,8 @@ def publish_sizes(destination, rows):
             f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="/tvs/">सभी TVs compare करें</a></nav>'
             f'<h1>{esc(title)}</h1><p class="byline">TV catalogue में सबसे नई निर्माता-स्रोत जाँच: {esc(latest_check())}</p><p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर spec manufacturer या retailer source से लिया गया है, जो field पक्का नहीं है वह नहीं दिखाया गया।</p>'
             f'<p><a href="/tvs/tv-size-calculator/">कमरे का आकार जाँचें</a> · <a href="/tvs/?distance={next(d for d, lo, hi in DISTANCES if lo <= size <= (hi or 999))}">Picker में यह size खोलें</a></p>'
+            f'<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {screen_cm(size)[0]} सेमी चौड़ी और {screen_cm(size)[1]} सेमी ऊँची होती है (frame और stand अलग)। दीवार पर दोनों तरफ़ कम से कम 15 सेमी और ऊपर 20 सेमी जगह छोड़ें।</p>'
+            f'<h2>{size} इंच TV खरीदने से पहले क्या देखें</h2><ul>{"".join(f"<li>{esc(item)}</li>" for item in SIZE_CHECKS[size])}</ul>'
             f'<h2>{size} इंच के मॉडल</h2><div class="tv-grid">{"".join(size_card(row) for row in matches)}</div>'
             '<p><small>Affiliate links — खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही। Prices तभी दिखाए जाएँगे जब तारीख और retailer source दर्ज हों।</small></p>'
             f'<h2>अक्सर पूछा जाने वाला सवाल</h2><h3>{esc(question)}</h3><p>{esc(answer)}</p>'

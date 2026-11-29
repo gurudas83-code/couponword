@@ -49,7 +49,24 @@ def publish(destination: Path):
     choice_markup = '<section class="choice-flow"><h2>Before you buy: make the decision in 3 clicks</h2><div class="choice-tabs" role="tablist"><button type="button" data-choice="size" aria-selected="true">1 · Television size</button><button type="button" data-choice="tech" aria-selected="false">2 · Technology</button><button type="button" data-choice="use" aria-selected="false">3 · Best for your room</button></div><div id="choicePanel" class="choice-panel" aria-live="polite"></div></section>'
     lab_markup = '<div id="techLab" class="tech-lab" data-tech="miniled"><div class="lab-stage"><div class="lab-beam"></div><div class="lab-tv"><div class="lab-screen"><div class="lab-dots">' + ''.join('<span></span>' for _ in range(32)) + '</div></div><div class="lab-backlight"></div></div><div class="lab-callout">Light path is simplified for learning</div></div><div class="lab-copy"><h3>Science view: <span id="labFlow">many small LED zones dim independently → LCD shutter → screen.</span></h3><p>Think of the screen as a controlled light system. The visual changes with the tab: backlight layers for LED/QLED/Mini LED, or self-lit pixels for OLED.</p><div class="lab-legend"><span class="zone">Backlight / zones</span><span class="quantum">Quantum-dot colour</span><span class="self">Self-lit pixels</span></div></div></div>'
     body = body.replace('<p class="eyebrow">TV knowledge portal · India</p><h1>How to choose your TV for bedroom, living room or hall</h1><p>Start with the room, viewing distance and wall—not the brand name. Then choose the display technology that matches your light, content and budget.</p>', hero_markup, 1)
-    body = body.replace(STYLE + '<div class="tvguide-layout"', WORLD_STYLE + STYLE + LAB_STYLE + choice_markup + '<div class="tvguide-layout"', 1)
+    answer_markup = (
+        '<section class="tv-answer"><p class="byline">Updated 29 Nov 2026</p>'
+        '<p><strong>Short answer:</strong> pick the size from your viewing distance first (about 43 inch at 6 ft, 50–55 inch at 8 ft, '
+        '65 inch at 10 ft), then the panel for your room light (Mini LED or QLED for bright rooms, OLED for dark-room films), and look for '
+        'native 120 Hz with HDMI 2.1 only if you play on a PS5, Xbox or PC.</p></section>'
+    )
+    beyond_markup = (
+        '<section class="tv-beyond"><h2>Beyond the panel: the other specs that matter</h2>'
+        '<h3>Resolution</h3><p>4K UHD (3840 × 2160) is standard from 43 inch up. Most 32-inch TVs are HD (1366 × 768), which is fine at a normal 5 ft distance.</p>'
+        '<h3>Refresh rate</h3><p>TV broadcasts in India are 50 Hz, so a 50/60 Hz panel shows them correctly. Native 120 Hz helps consoles and PC games; '
+        'a “120 Hz” figure reached with motion smoothing (MEMC) or dual-line gate (DLG) is not native.</p>'
+        '<h3>HDR</h3><p>HDR10 is the baseline. Dolby Vision and HDR10+ add scene-by-scene data that streaming apps use, but the benefit depends on how bright the TV can get.</p>'
+        '<h3>Smart platform</h3><p>Google TV, Tizen, webOS and Fire TV all carry the main Indian OTT apps; check that the ones you pay for are listed and how long the maker supports updates.</p>'
+        '<h3>Ports</h3><p>Count HDMI ports for a set-top box, console and soundbar. eARC on one port sends full-quality audio to a soundbar; HDMI 2.1 is needed for 4K at 120 Hz.</p>'
+        '<h3>Sound</h3><p>Built-in speakers are usually 20–40 W. A “Dolby Atmos” label means the TV decodes Atmos, not that it has upward-firing speakers; a soundbar on eARC is the usual upgrade.</p>'
+        '</section>'
+    )
+    body = body.replace(STYLE + '<div class="tvguide-layout"', answer_markup + WORLD_STYLE + STYLE + LAB_STYLE + choice_markup + beyond_markup + '<div class="tvguide-layout"', 1)
     body = body.replace('<div class="tech-card tech-note">', lab_markup + '<div class="tech-card tech-note">', 1)
     route_dir = destination / "tvs" / "how-to-choose"
     route_dir.mkdir(parents=True, exist_ok=True)
