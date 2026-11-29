@@ -144,6 +144,8 @@ def hindi_summary(card: dict, model: str) -> str:
     return (f'<p class="cw-summary"><strong>सीधा जवाब:</strong> निर्माता के स्रोतों के अनुसार {esc(model)} में {esc(listed)} दर्ज है। '
             'ये आँकड़े हार्डवेयर बताते हैं, असली प्रदर्शन नहीं; खरीदने से पहले भारत का सटीक मॉडल, RAM/स्टोरेज और आज की कीमत विक्रेता पर जाँचें।</p>')
 
+STATUS_HI = {"OFFICIAL_VERIFIED": "निर्माता स्रोत से जाँचा गया", "PARTIALLY_VERIFIED": "आंशिक रूप से जाँचा गया"}
+
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
@@ -337,11 +339,11 @@ def build(destination: Path) -> dict:
              route, eng, main))
         routes.append(route)
         phone_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(model)}</h3>'
-                           f'<p>{len(specs)} तकनीकी फ़ील्ड · {esc(card.get("status"))}</p>'
+                           f'<p>{len(specs)} तकनीकी फ़ील्ड · {STATUS_HI.get(card.get("status"), "जाँच जारी")}</p>'
                            '<span>विवरण देखें →</span></a>')
     phone_main = ('<h1>50 स्मार्टफोन के स्रोत-सहित स्पेसिफिकेशन</h1>'
-                  '<p class="lead">उन्हीं 50 संपादकीय स्वीकृत मॉडलों के तकनीकी तथ्य हिंदी में, '
-                  'मूल निर्माता लिंक और अनिश्चित जानकारी के साथ। केवल स्रोत होने से वास्तविक प्रदर्शन विजेता प्रमाणित नहीं होता।</p>'
+                  '<p class="lead">अंग्रेज़ी पेज वाले वही 50 फोन, अब आसान हिंदी में। हर फोन के साथ कंपनी के अपने स्पेसिफिकेशन पेज का लिंक है, '
+                  'और जो बात अभी पक्की नहीं हुई वह साफ़ लिखी है। यह रैंकिंग नहीं है: सिर्फ़ स्पेसिफिकेशन देखकर कोई फोन “सबसे अच्छा” साबित नहीं होता।</p>'
                   '<div class="guide-grid">' + "".join(phone_cards) + '</div>')
     save(destination, PHONE_HUB, doc("हिंदी स्मार्टफोन स्पेसिफिकेशन", "भारत के 50 शोधित फोन: निर्माता स्रोत और सटीक विवरण।",
          PHONE_HUB, "/phones/", phone_main, schema_type="CollectionPage"))
