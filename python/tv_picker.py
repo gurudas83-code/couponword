@@ -115,6 +115,9 @@ def head(title, description, canonical, schema=None, *, noindex=False):
         f'<meta name="robots" content="{"noindex" if noindex else "index"},follow">'
         f'<link rel="canonical" href="{SITE}{canonical}">'
         f'<meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{SITE}{canonical}">'
+        f'<meta property="og:description" content="{esc(description)}">'
+        f'<meta property="og:image" content="{SITE}/assets/tv-picker-og.png">'
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
         '<link rel="stylesheet" href="/assets/tv-picker.css">'
         + (f'<script type="application/ld+json">{structured}</script>' if structured else "") + "</head>"
     )
