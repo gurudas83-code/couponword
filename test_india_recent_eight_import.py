@@ -18,7 +18,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                          {"motorola signature 27", "karbonn rebel", "karbonn rebel pro", "oppo find x10", "oppo find x10 pro max",
                           "oppo f35 5g", "oppo f35 pro 5g", "vivo v80",
                           "vivo x fold6", "vivo s2 fe", "samsung galaxy f70 5g",
-                          "redmi redmi 17c 5g", "realme p4s lite", "redmi a5"})
+                          "redmi 17c 5g", "realme p4s lite", "redmi a5"})
         self.assertEqual(len(APPROVED), 14)
         for card in payload["model_cards"]:
             self.assertEqual(card["status"], "RESEARCH_ONLY")
@@ -33,7 +33,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
             self.assertEqual(card["research_checked_at"], reviewed)
-            if card["model_key"] in {"samsung|galaxy f70 5g", "redmi|redmi 17c 5g", "realme|p4s lite"}:
+            if card["model_key"] in {"samsung|galaxy f70 5g", "redmi|17c 5g", "realme|p4s lite"}:
                 self.assertGreaterEqual(len(card["specifications"]), 5)
             self.assertEqual(card["verified_retailer_links"], [])
             self.assertEqual(card["frozen_variant_ids"], [])

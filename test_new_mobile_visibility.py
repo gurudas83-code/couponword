@@ -11,7 +11,7 @@ from python.india_missing_eight_pages import import_eight
 from python.india_recent_eight_import import APPROVED, HUB, MODE, PUBLIC_DATA_NAME, build_recent
 
 ROOT = Path(__file__).resolve().parent
-THREE = {"samsung|galaxy f70 5g", "redmi|redmi 17c 5g", "realme|p4s lite"}
+THREE = {"samsung|galaxy f70 5g", "redmi|17c 5g", "realme|p4s lite"}
 
 
 class NewMobileVisibleTests(unittest.TestCase):
