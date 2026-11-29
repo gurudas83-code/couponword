@@ -146,11 +146,14 @@ def card(row, index):
         dialog = spec_popup(dialog_id, name, existing, row.get("code"))
     else:
         dialog = ""
-    compare = esc(json.dumps({"name": name, "specs": data, "amazon": urls["amazon"]}, ensure_ascii=False))
+    # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
+    compare = json.dumps({"name": name, "specs": {k: v for k, v in data.items() if v}, "amazon": urls["amazon"]},
+                         ensure_ascii=False, separators=(",", ":"))
+    compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
     specs = "".join(f'<div><dt>{key}</dt><dd>{esc(data[key])}</dd></div>' for key in ("Resolution", "Refresh", "HDR", "OS") if data[key])
     badges = "".join(f'<span>{esc(USES[key][0])}</span>' for key in tags)
     return (
-        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record="{compare}">'
+        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
         f'<div class="badges"><span>{esc(data["Size"])}</span><span>{esc(data["Panel"])}</span></div>'
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges">{badges}</div><dl>{specs}</dl>'
         f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर कीमत देखें ↗</a>'
@@ -160,6 +163,14 @@ def card(row, index):
         f'<a href="{esc(path)}" data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog">पूरी specs</a>'
         f'<label class="compare-choice" hidden><input type="checkbox"> तुलना में जोड़ें</label>{dialog}</article>'
     )
+
+
+def research_payload():
+    """Machine-readable reviewed records that scripts/quality_audit.py verifies on the hub."""
+    records = category_records()
+    payload = json.dumps({"category": "tvs", "records": records}, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026")
+    anchors = "".join(f'<span data-model="{esc(record["slug"])}" hidden></span>' for record in records)
+    return anchors + f'<script type="application/json" id="cr-payload">{payload}</script>' + compatibility_block(records)
 
 
 def page(rows, updated):
@@ -201,7 +212,7 @@ def page(rows, updated):
 <p><a href="/tvs/tv-size-calculator/">3D size calculator</a></p></section>
 <nav aria-label="स्क्रीन साइज गाइड">{' · '.join(f'<a href="/tvs/{size}-inch/">{size} इंच TV</a>' for size in SIZE_GUIDES)}</nav>
 <section><h2>अक्सर पूछे जाने वाले सवाल</h2>{questions}</section>
-{compatibility_block(category_records())}
+{research_payload()}
 <dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
 <footer><p>Coupon World affiliate programmes में participate करता है, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p><p>Last updated <time datetime="{updated}">{updated}</time></p></footer>
 </main><script defer src="/assets/tv-picker.js"></script></body></html>'''

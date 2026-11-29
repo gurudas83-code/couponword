@@ -39,7 +39,9 @@ class GSC404MigrationTests(unittest.TestCase):
     def test_sitemap_and_technical_product_count_do_not_expand(self):
         # Two intentionally indexable research entry points (price watch and
         # upcoming India phones) are now included in the generated sitemap.
-        self.assertEqual(len(self.public_urls), 201)
+        # Five TV screen-size guides (/tvs/{32,43,55,65,75}-inch/) are
+        # intentional, source-backed entry points added with the TV picker.
+        self.assertEqual(len(self.public_urls), 206)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,

@@ -27,6 +27,9 @@ class TVPickerRelease(unittest.TestCase):
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
             self.assertEqual(schema["@graph"][0]["numberOfItems"], 50)
             self.assertEqual(schema["@graph"][1]["@type"], "FAQPage")
+            payload = json.loads(re.search(r'<script type="application/json" id="cr-payload">(.*?)</script>', markup, re.S)[1])
+            self.assertGreaterEqual(len(payload["records"]), 4)
+            self.assertEqual(markup.count('data-model="'), len(payload["records"]))
             routes = set()
             for row in load_50_rows():
                 route = model_route(row)
