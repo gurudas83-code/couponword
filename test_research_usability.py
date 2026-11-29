@@ -13,7 +13,7 @@ class UsabilityTests(unittest.TestCase):
         self.assertIn('CPU clock', specification_label('chipset', item))
         self.assertIn('CPU क्लॉक', specification_label('chipset', item, hindi=True))
         self.assertEqual(item['label'], 'Chipset')  # source record stays intact
-        for key, value, expected in [('display_inches', 6.7, '6.7 in'),
+        for key, value, expected in [('display_inches', 6.7, '6.7 inch'),
                                      ('display_refresh_max_hz', 120, '120 Hz'),
                                      ('battery_mah_typical', 5000, '5000 mAh')]:
             self.assertEqual(specification_value(key, {'value': value}), expected)

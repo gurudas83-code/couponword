@@ -132,7 +132,10 @@ def specification_value(key: str, item: dict) -> str:
         return value + " mAh"
     if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
         value = value[:-1].rstrip()
-    units = {"display_inches": "in", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
+    if key == "display_resolution":
+        # One style for every phone; the pixel numbers and their order stay as recorded.
+        value = re.sub(r"^(\d{3,4})\s*[x×*]\s*(\d{3,4})$", r"\1 x \2", value.strip())
+    units = {"display_inches": "inch", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
              "rear_ultrawide_mp": "MP", "rear_telephoto_mp": "MP", "front_mp": "MP",
              "battery_mah_typical": "mAh", "wired_charging_max_w": "W",
              "security_support_years": "years", "os_upgrade_generations": "Android generations"}
