@@ -41,7 +41,8 @@ class GSC404MigrationTests(unittest.TestCase):
         # upcoming India phones) are now included in the generated sitemap.
         # Five TV screen-size guides (/tvs/{32,43,55,65,75}-inch/) are
         # intentional, source-backed entry points added with the TV picker.
-        self.assertEqual(len(self.public_urls), 206)
+        # 2026-11-29: 19 reviewed question answers x EN/HI = 38 more URLs.
+        self.assertEqual(len(self.public_urls), 244)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,

@@ -765,6 +765,10 @@ def build(output: Path) -> Path:
     print("Generated sitemap cleanup:", sitemap_report["retained"], "retained,", sitemap_report["removed"], "stale removed")
     _write_discovery_release_manifest(output)
 
+    # Homepage entry block: source-checked phones by budget and TVs by size.
+    from python.homepage_picks import inject as inject_homepage_picks
+    inject_homepage_picks(output)
+
     from python.affiliate_links import tag_public_artifact
     tag_public_artifact(output)
 
