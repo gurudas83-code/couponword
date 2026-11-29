@@ -2,6 +2,7 @@
 import html
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -90,21 +91,30 @@ def budget_lane_widgets(destination, guide, hindi=False):
                     observed.append((price, offer, row, card, link))
     items = []
     prefix = "/hi" if hindi else ""
+    previous_pick = None
+    def seen_date(value):
+        try:
+            return datetime.fromisoformat(str(value).replace("Z", "+00:00")).strftime("%-d %b %Y")
+        except ValueError:
+            return str(value)[:10] or ("हाल में" if hindi else "recently")
     for cap in caps:
         candidates = [row for row in observed if row[0] < cap]
         if candidates:
             price, offer, row, card, link = sorted(candidates, key=lambda item: (relevance(item[3]), item[0]), reverse=True)[0]
+            if previous_pick == (card.get("model_key"), price):
+                continue
+            previous_pick = (card.get("model_key"), price)
+            store = str(offer.get("retailer") or "").strip().title() or ("दुकान" if hindi else "the retailer")
             slug = slug_for(card)
             detail = f'{prefix}/phones/{slug}/' if (Path(destination) / "phones" / slug / "index.html").is_file() else f'{prefix}/phones/'
-            items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">Under ₹{cap:,}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f} observed</strong> · {esc(str(offer.get("availability", "in stock")))}</p><p class="budget-lane-meta">{esc(str(row.get("variant", "Exact variant")))} · checked {esc(str(offer.get("observed_at", "recently")))}</p><a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">Open retailer listing</a></article>')
+            items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f}</strong> {("· " + esc(store) + " पर स्टॉक में दिखा") if hindi else ("· in stock on " + esc(store))}</p><p class="budget-lane-meta">{esc(re.sub(r"\s*·\s*SKU\s+\S+", "", str(row.get("variant", "Exact variant"))))} · {"देखा गया" if hindi else "seen"} {esc(seen_date(offer.get("observed_at", "")))}</p><a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{(esc(store) + " पर देखें") if hindi else ("Open on " + esc(store))}</a></article>')
         else:
-            items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">Under ₹{cap:,}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
-    label = focus_terms[0].casefold()
-    heading = "Observed phone prices by budget" if label == "phone" else f"Observed {label} phone prices by budget"
+            items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
+    heading = "बजट के हिसाब से हाल में दिखी कीमतें" if hindi else "Recently seen phone prices by budget"
     if budget_match:
         cap_label = f"₹{caps[0]:,}"
         heading = f"{cap_label} से कम के दर्ज फोन मूल्य" if hindi else f"Observed phone prices below {cap_label}"
-    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>Based on saved in-stock retailer observations. Re-check the exact variant, price, stock and delivery before buying.</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
+    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>{"ये कीमतें किसी तारीख़ पर दुकान की साइट पर स्टॉक में दिखी थीं। आज की कीमत, वेरिएंट और डिलीवरी खरीदने से पहले दोबारा जाँचें।" if hindi else "These prices were seen in stock on the store’s site on the date shown. Prices change, so check the version, price and delivery before you buy."}</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
 
 
 def decision_support(guide):
