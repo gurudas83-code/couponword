@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
 
 from python.tv_50_live_page import build, load_50_rows
-from python.tv_picker import DISTANCES, model_route, shop_urls, use_tags
+from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, shop_urls, source_kind, use_tags
 
 
 class TVPickerRelease(unittest.TestCase):
@@ -67,10 +67,28 @@ class TVPickerRelease(unittest.TestCase):
 
     def test_manufacturer_overrides(self):
         rows = {row.get("code"): row for row in load_50_rows()}
-        self.assertIn("claim", rows["QA55QN90FAULXL"]["refresh"])
+        self.assertIn("120Hz per retailer", rows["QA55QN90FAULXL"]["refresh"])
+        self.assertIsNone(native_refresh(rows["QA55QN90FAULXL"]))
         self.assertNotIn("gaming", use_tags(rows["QA55QN90FAULXL"]))
         for code in ("OLED55C6PLA", "OLED55G6PLA", "K-55XR80M2", "QA55QN80HAULXL", "65Q6C"):
             self.assertIn("gaming", use_tags(rows[code]), code)
+
+    def test_detail_pages_label_sources_and_art(self):
+        self.assertEqual(source_kind("https://www.samsung.com/in/tvs/x/"), "Manufacturer page")
+        self.assertEqual(source_kind("https://www.croma.com/x/p/1"), "Retailer listing")
+        self.assertEqual(source_kind("https://www.smartprix.com/tvs/x"), "Third-party spec listing")
+        self.assertEqual(source_kind(""), "")
+        rows = load_50_rows()
+        for row in rows:
+            markup = detail_page(row, rows, "")
+            self.assertIn('content="noindex,follow"', markup)
+            self.assertIn("tv-3d-960.webp", markup)
+            self.assertIn("Illustration", markup)
+            if not row.get("official"):
+                self.assertIn("model-specific page दर्ज नहीं", markup)
+            if "smartprix" in str(row.get("official")):
+                self.assertIn("Third-party spec listing", markup)
+                self.assertNotIn("Manufacturer page", markup)
 
     def test_size_guides(self):
         from python.tv_picker import SIZE_GUIDES
