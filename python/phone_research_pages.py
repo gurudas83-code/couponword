@@ -303,7 +303,7 @@ def quick_compare_table(cards: list[dict]) -> str:
         cells = "<br>".join(f"<strong>{esc(label)}:</strong> {esc(value)}" for label, value in facts)
         path = HUB + slug_for(card) + "/"
         rows.append(f"<tr><th scope=\"row\"><a href=\"{esc(path)}\">{esc(model_title(card))}</a></th><td>{cells or 'Documented specifications available'}</td><td><a href=\"{esc(path)}\">View full specs →</a></td></tr>")
-    return '<section class="phone-quick-compare"><h2>Quick comparison: selected phones</h2><p>These are documented starting points, not an overall ranking. Open each model page for original manufacturer sources, exact-variant cautions and missing fields.</p><div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Selected phone specifications</caption><thead><tr><th scope="col">Model</th><th scope="col">Documented highlights</th><th scope="col">Research page</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></section>'
+    return '<section class="phone-quick-compare"><h2>Quick comparison: selected phones</h2><p>A quick side-by-side to get you started. This is not a ranking. Open any phone for its full specs, the official source and anything we couldn’t confirm yet.</p><div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Selected phone specifications</caption><thead><tr><th scope="col">Model</th><th scope="col">Documented highlights</th><th scope="col">Research page</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></section>'
 
 
 def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) -> str:
@@ -514,13 +514,13 @@ def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / Phone specifications</nav>
 <div class="eyebrow">SMARTPHONE RESEARCH / INDIA</div><h1>Smartphone specifications in India (2026)</h1>
 <p class="lead">{esc(description)}</p>{update_note}
-<aside class="mobile-fact-note"><strong>Editorially selected, source-linked records.</strong>
-<p>These pages reflect the existing research database, not all phones sold today. No phone on this hub has a certified live offer or an independent overall winner from this page. More models will be published only after sufficient source-backed fields pass the existing evidence checks.</p></aside>
+<aside class="mobile-fact-note"><strong>Hand-picked phones, every spec linked to its source.</strong>
+<p>This isn’t every phone on sale in India, only the ones we have checked against the maker’s own spec page so far. Prices change daily, so you won’t find a certified live offer here, and we don’t crown a single "best" phone. New models are added once their key specs are confirmed.</p></aside>
 <p>{link("/guides/phone-budget-guides/", "Browse budget and priority guides")} · {link("/#mobileResearchSearch", "Search the full catalogue on Home")}</p>
 <nav class="mobile-fact-brand-nav" aria-label="Browse phones by brand">{brand_links}</nav>
 {quick_compare_table(cards)}
 {sections}
-<section><h2>What to compare before buying</h2><p>Use the linked manufacturer specifications to verify processor, display, connectivity and physical memory. Then inspect comparable independent tests for camera, battery and gaming. A missing lab result is not a poor result; it is unknown evidence. Compare the exact India RAM and storage configuration at the retailer.</p></section>'''
+<section><h2>What to compare before buying</h2><p>Start with the maker’s spec sheet: processor, display, connectivity and RAM/storage. For camera, battery and gaming, look for independent tests. If we haven’t found a test yet, that means we don’t know, not that the phone is weak. Before you pay, make sure the exact RAM/storage version sold in India is the one you want.</p></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": title, "url": SITE + HUB,
          "description": description, "mainEntity": {"@type": "ItemList",
