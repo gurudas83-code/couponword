@@ -16955,10 +16955,10 @@
           "applicability": "MODEL_SHARED"
         },
         "rear_main_mp": {
-          "value": 5,
+          "value": 8,
           "label": "Main camera",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
-          "checked_at": "2026-11-03",
+          "checked_at": "2026-11-29",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
         },
@@ -16970,11 +16970,19 @@
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
         },
+        "display_refresh_max_hz": {
+          "value": 90,
+          "label": "Max refresh rate",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_at": "2026-11-29",
+          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "applicability": "MODEL_SHARED"
+        },
         "network_support": {
-          "value": "5G",
+          "value": "4G LTE (5G not listed)",
           "label": "Network support",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
-          "checked_at": "2026-11-03",
+          "checked_at": "2026-11-29",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
         }

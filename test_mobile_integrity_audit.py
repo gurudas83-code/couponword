@@ -43,7 +43,9 @@ class MobileIntegrityAuditTests(unittest.TestCase):
         dates = [card["research_checked_at"] for card in self.catalogue["model_cards"]]
         self.assertIn("2026-11-03", dates)
         self.assertIn("2026-11-04", dates)
-        self.assertTrue(all(date in ("2026-11-03", "2026-11-04", "2026-11-21") for date in dates))
+        # 2026-11-29: Redmi A3 re-checked on mi.com/in (rear 8 MP, 4G only, 90 Hz).
+        self.assertTrue(all(date in ("2026-11-03", "2026-11-04", "2026-11-21", "2026-11-29") for date in dates))
+        self.assertEqual(dates.count("2026-11-29"), 1)
         self.assertEqual(dates.count("2026-11-21"), 5)
         # 86 workbook references + five new reviewed snapshots - mismatched
         # A5x 4G/5G legacy source removed: historical only, never live offers.
