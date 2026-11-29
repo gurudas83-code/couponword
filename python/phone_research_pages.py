@@ -221,7 +221,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 </head><body><a class="skip" href="#content">Skip to content</a>
 <header><nav aria-label="Main navigation"><a class="brand" href="/">CW <span>Coupon World</span></a>
 <a href="/phones/">Phone specifications</a><a href="/hi{path}" lang="hi">हिंदी</a><a href="/guides/phone-budget-guides/">Buying guides</a><a href="/seo/top-30-phone-research-india.html">Top 30 research</a>
-<a href="/#mobileResearchSearch">Find a phone</a></nav></header>
+<a href="/#mobileResearchSearch">Search the full catalogue on Home</a></nav></header>
 <main id="content" class="page-shell">{body}{feedback_markup("phone_specification")}</main>
 <script defer src="/assets/page-feedback.js?v=20261112"></script>
 <footer class="page-shell"><p>{link("/", "Home")} · {link(HUB, "Phone specification hub")} · {link("/seo/phone-research-evidence-method.html", "Evidence methodology")}</p>
@@ -265,7 +265,7 @@ def render_card(card: dict, *, image_root: Path | None = None) -> str:
         if apple_url := APPLE_ILLUSTRATIONS.get(slug_for(card)):
             url = apple_url
             alt = f"AI illustration of {title}"
-            credit = "AI-generated image"
+            credit = "AI-generated illustration"
         elif photo_url.startswith("/assets/") and (image_root / photo_url.lstrip("/")).is_file():
             url = photo_url
             alt = title
@@ -273,14 +273,16 @@ def render_card(card: dict, *, image_root: Path | None = None) -> str:
         else:
             url = "/assets/phone-illustrations/generic-3d-0.webp"
             alt = ""
-            credit = "AI-generated 3D image · Not an actual product photo"
+            credit = "AI-generated illustration"
         image_style = 'style="filter:hue-rotate(-10deg)" ' if url.endswith("/generic-3d-0.webp") else ""
         image = (
             f'<figure class="mobile-fact-media"><a href="{esc(path)}" aria-label="View {esc(title)} specifications">'
             f'<img src="{esc(url)}" {image_style}alt="{esc(alt)}" loading="lazy" decoding="async"></a>'
             f'<figcaption>{credit}</figcaption></figure>'
         )
-    return f'<article class="mobile-fact-card">{image}<h3>{link(path, title)}</h3><p>{facts or "Documented specification sources available"}</p><p><a href="{esc(path)}">View full specifications →</a></p></article>'
+    checked = dated(card.get("research_checked_at"))
+    check_note = f'<p class="mobile-fact-small">Specs checked: <time datetime="{checked}">{checked}</time></p>' if checked else ""
+    return f'<article class="mobile-fact-card">{image}<h3>{link(path, title)}</h3><p>{facts or "Documented specification sources available"}</p>{check_note}<p><a href="{esc(path)}">View full specifications →</a></p></article>'
 
 
 def quick_compare_table(cards: list[dict]) -> str:
@@ -494,23 +496,27 @@ def render_model(card: dict, related: list[dict]) -> str:
 
 
 def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
-    title = f"{len(cards)} Best Smartphones in India (2026): Specs & Comparison"
-    description = (f"Compare manufacturer-linked specifications for {len(cards)} curated smartphones in India, "
-                   "from value 5G phones to flagship models, with exact-variant cautions and missing evidence visible.")
+    title = f"{len(cards)} Smartphones in India (2026): Specs"
+    description = (f"Compare specs for {len(cards)} smartphones in India. Check display, chipset, battery and exact variants using original manufacturer sources.")
+    checked_dates = [checked for card in cards if (checked := dated(card.get("research_checked_at")))]
+    latest = max(checked_dates, default=None)
+    update_note = f'<p class="mobile-fact-small">Latest specification check: <time datetime="{latest}">{latest}</time></p>' if latest else ""
     by_brand: dict[str, list[dict]] = {}
     for card in cards:
-        by_brand.setdefault(str(card["brand"]).title(), []).append(card)
-    groups = sorted(by_brand.items())
+        brand = str(card["brand"])
+        brand = {"iqoo": "iQOO", "oneplus": "OnePlus", "realme": "realme", "poco": "POCO"}.get(brand.casefold(), brand)
+        by_brand.setdefault(brand, []).append(card)
+    groups = sorted(by_brand.items(), key=lambda group: group[0].casefold())
     brand_links = "".join(link(f"#brand-{index}", brand) for index, (brand, _) in enumerate(groups, 1))
     sections = "".join(f'<section id="brand-{index}"><h2>{esc(brand)} phones</h2><div class="mobile-fact-grid">'
                        + "".join(render_card(c, image_root=image_root) for c in sorted(rows, key=lambda r: model_title(r).casefold()))
                        + "</div></section>" for index, (brand, rows) in enumerate(groups, 1))
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / Phone specifications</nav>
-<div class="eyebrow">SMARTPHONE RESEARCH / INDIA</div><h1>Smartphone specifications with original sources</h1>
-<p class="lead">{esc(description)}</p>
+<div class="eyebrow">SMARTPHONE RESEARCH / INDIA</div><h1>Smartphone specifications in India (2026)</h1>
+<p class="lead">{esc(description)}</p>{update_note}
 <aside class="mobile-fact-note"><strong>Editorially selected, source-linked records.</strong>
 <p>These pages reflect the existing research database, not all phones sold today. No phone on this hub has a certified live offer or an independent overall winner from this page. More models will be published only after sufficient source-backed fields pass the existing evidence checks.</p></aside>
-<p>{link("/guides/phone-budget-guides/", "Browse budget and priority guides")} · {link("/#mobileResearchSearch", "Search all 232 research models")}</p>
+<p>{link("/guides/phone-budget-guides/", "Browse budget and priority guides")} · {link("/#mobileResearchSearch", "Search the full catalogue on Home")}</p>
 <nav class="mobile-fact-brand-nav" aria-label="Browse phones by brand">{brand_links}</nav>
 {quick_compare_table(cards)}
 {sections}
