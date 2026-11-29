@@ -315,7 +315,7 @@ def build(destination: Path) -> dict:
             retailer_search.append(f'<a href="{esc(u)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{esc(label)}</a>')
         main = (f'<article><div class="eyebrow">स्रोत-सहित तकनीकी जानकारी / भारत</div>'
                 f'<h1>{esc(model)} के स्पेसिफिकेशन</h1>'
-                f'<p class="lead">{esc(model)} के {len(specs)} स्रोत-जुड़े तकनीकी विवरण, '
+                f'<p class="lead">{esc(model)} के {len(rows)} स्रोत-जुड़े तकनीकी विवरण, '
                 'अपूर्ण जानकारी और खरीदने से पहले सटीक वेरिएंट की जाँच।</p>'
                 + hindi_summary(card, model) +
                 '<aside class="note"><strong>यह शोध है, खरीद की रैंकिंग नहीं।</strong>'
@@ -343,11 +343,11 @@ def build(destination: Path) -> dict:
                 '<section><h2>प्रमाण की पद्धति</h2><p><a href="/hi/seo/phone-research-evidence-method.html">'
                 'हम डेटा की विश्वसनीयता कैसे आँकते हैं</a>। इस पेज पर स्वयं डिवाइस टेस्ट करने का दावा नहीं है।</p></section></article>')
         save(destination, route, doc(f"{model} के स्पेसिफिकेशन",
-             f"{model} — निर्माता स्रोतों वाले {len(specs)} तकनीकी विवरण और अपूर्ण जानकारी हिंदी में।",
+             f"{model} — निर्माता स्रोतों वाले {len(rows)} तकनीकी विवरण और अपूर्ण जानकारी हिंदी में।",
              route, eng, main))
         routes.append(route)
         phone_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(model)}</h3>'
-                           f'<p>{len(specs)} तकनीकी फ़ील्ड · {STATUS_HI.get(card.get("status"), "जाँच जारी")}</p>'
+                           f'<p>{len(rows)} तकनीकी फ़ील्ड · {STATUS_HI.get(card.get("status"), "जाँच जारी")}</p>'
                            '<span>विवरण देखें →</span></a>')
     phone_main = ('<h1>50 स्मार्टफोन के स्रोत-सहित स्पेसिफिकेशन</h1>' + '<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: ' + esc(guides["updated"]) + '</p>' +
                   '<p class="lead">अंग्रेज़ी पेज वाले वही 50 फोन, अब आसान हिंदी में। हर फोन के साथ कंपनी के अपने स्पेसिफिकेशन पेज का लिंक है, '
