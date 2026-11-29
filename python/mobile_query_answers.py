@@ -55,6 +55,17 @@ INDEX_REVIEW_QUERIES = {
     "phone under 25000 with AMOLED OIS and 8GB RAM", "5G mobile under 30000",
     "gaming phone under 30000",
     "best battery phone under 35000", "Galaxy A36 vs Galaxy A56",
+    # 2026-11-29: second reviewed batch, Hindi/Hinglish shopper wordings from the
+    # historical query log. Each still needs >=2 manufacturer-documented matches.
+    "camera mast hona chahiye 20k tak", "gaming phone under 20k", "phone for BGMI under 25000",
+    "phone under 20k camera achha but battery more important",
+    "long software updates phone under 18000 parents ke liye", "25000 tak 8GB RAM mobile college use",
+    "camera sabse acha under 30k", "40000 tak compact phone mobile daily use", "phone with long updates under 40000",
+    "Samsung ya OnePlus phone under 30000", "OIS camera phone under 25000", "fast charging phone under 20000",
+    "best processor phone under 25000", "phone with clean UI under 25000",
+    "Samsung preferred but battery more important under 25k", "best camera phone under 40000",
+    "best battery phone under 50000", "simple phone with good battery for parents", "Samsung only phone under 30000",
+    "Samsung phone with good camera and battery",
 }
 
 EDITORIAL_TITLES = {
@@ -70,6 +81,25 @@ EDITORIAL_TITLES = {
  'gaming phone under 30000':('Gaming phones under ₹30,000: hardware and test evidence','₹30,000 से कम के गेमिंग फोन: हार्डवेयर और परीक्षण'),
  'best battery phone under 35000':('Battery-focused phones under ₹35,000: evidence and trade-offs','₹35,000 से कम में बैटरी प्राथमिकता वाले फोन'),
  'galaxy a36 vs galaxy a56':('Samsung Galaxy A36 5G vs Galaxy A56 5G: sourced comparison','Samsung Galaxy A36 5G बनाम Galaxy A56 5G: स्रोत आधारित तुलना'),
+ 'camera mast hona chahiye 20k tak':('Camera-first phones under ₹20,000: what the specs show','₹20,000 तक अच्छे कैमरे वाले फोन: स्पेसिफिकेशन क्या बताते हैं'),
+ 'gaming phone under 20k':('Gaming phones under ₹20,000: chipset, refresh rate and cooling checks','₹20,000 से कम के गेमिंग फोन: चिपसेट, रिफ्रेश रेट और कूलिंग'),
+ 'phone for bgmi under 25000':('Phones for BGMI under ₹25,000: hardware to check','₹25,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
+ 'phone under 20k camera achha but battery more important':('Battery first, good camera: phones under ₹20,000','₹20,000 से कम: बैटरी पहले, कैमरा भी अच्छा'),
+ 'long software updates phone under 18000 parents ke liye':('Phones for parents under ₹18,000 with long software updates','माता-पिता के लिए ₹18,000 तक लंबे अपडेट वाले फोन'),
+ '25000 tak 8gb ram mobile college use':('8GB RAM phones for college under ₹25,000','कॉलेज के लिए ₹25,000 तक 8GB RAM वाले फोन'),
+ 'camera sabse acha under 30k':('Camera-focused phones under ₹30,000: sensor and OIS evidence','₹30,000 से कम कैमरा-केंद्रित फोन: सेंसर और OIS'),
+ '40000 tak compact phone mobile daily use':('Compact phones under ₹40,000 for daily use','रोज़ाना इस्तेमाल के लिए ₹40,000 तक के कॉम्पैक्ट फोन'),
+ 'samsung ya oneplus phone under 30000':('Samsung or OnePlus under ₹30,000: documented options','₹30,000 से कम Samsung या OnePlus: दस्तावेज़ित विकल्प'),
+ 'ois camera phone under 25000':('Phones with OIS under ₹25,000','₹25,000 से कम OIS कैमरा वाले फोन'),
+ 'fast charging phone under 20000':('Fast-charging phones under ₹20,000: watts and charger-in-box','₹20,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
+ 'best processor phone under 25000':('Phones under ₹25,000 by chipset: what the processor tells you','₹25,000 से कम फोन: प्रोसेसर से क्या पता चलता है'),
+ 'phone with clean ui under 25000':('Clean-software phones under ₹25,000','₹25,000 से कम साफ़ सॉफ़्टवेयर वाले फोन'),
+ 'samsung preferred but battery more important under 25k':('Samsung phones under ₹25,000 with battery first','₹25,000 तक Samsung, बैटरी को प्राथमिकता'),
+ 'best camera phone under 40000':('Camera-focused phones under ₹40,000: sourced specs','₹40,000 से कम कैमरा-केंद्रित फोन: स्रोत आधारित'),
+ 'best battery phone under 50000':('Battery-focused phones under ₹50,000','₹50,000 से कम बैटरी प्राथमिकता वाले फोन'),
+ 'simple phone with good battery for parents':('Simple phones with good battery for parents','माता-पिता के लिए सरल और अच्छी बैटरी वाले फोन'),
+ 'samsung only phone under 30000':('Samsung phones under ₹30,000: documented options','₹30,000 से कम Samsung फोन: दस्तावेज़ित विकल्प'),
+ 'samsung phone with good camera and battery':('Samsung phones with strong camera and battery specs','अच्छे कैमरा और बैटरी वाले Samsung फोन'),
 }
 
 # Editorial advice is deliberately topic-specific. Manufacturer specifications
