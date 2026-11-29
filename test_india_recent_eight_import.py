@@ -27,6 +27,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertTrue(all(field["source_url"] == card["manufacturer_page"]
                                 for field in card["specifications"].values()))
             reviewed = "2026-11-25" if card["model_key"] == "redmi|a5" else "2026-11-22" if card["model_key"] == "motorola|signature 27" else "2026-11-18"
+            if card["model_key"] == "vivo|x fold6":
+                reviewed = "2026-11-29"
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
             self.assertEqual(card["research_checked_at"], reviewed)
@@ -75,10 +77,17 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
-                self.assertIn("AI-generated · two views of the same model", content)
+                if card["model_key"] == "vivo|x fold6":
+                    for marker in ("India Research Status", "Not an actual product photo",
+                                   "2504 × 2312", "2528 × 1120", "Galaxy Z Fold7",
+                                   "vivo X Fold6 foldable smartphone research illustration"):
+                        self.assertIn(marker, content)
+                    self.assertNotIn("₹", content)
+                else:
+                    self.assertIn("AI-generated · two views of the same model", content)
+                    self.assertIn("Current price unavailable", content)
                 self.assertGreaterEqual(content.count('class="cr-fact"'), 2)
                 self.assertIn('name="robots" content="noindex,follow"', content)
-                self.assertIn("Current price unavailable", content)
                 self.assertIn('Maker source', content)
 
 

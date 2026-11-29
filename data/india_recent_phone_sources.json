@@ -179,18 +179,34 @@
       "facts": [
         "6,900 mAh typical battery"
       ],
-      "evidence": "vivo announced India sales on 13 October 2026. Current stock is unconfirmed. Technical specification fields individually reviewed against official India manufacturer page on 18 November 2026; retailer stock/price not verified.",
+      "evidence": "vivo announced India sales on 13 October 2026. Specifications were rechecked on the official India parameter page on 29 November 2026. Current retailer price and stock were not checked.",
       "photo_reuse": {
         "status": "COMMERCIAL_PERMISSION_NOT_ESTABLISHED",
         "review_source": "https://vivonewsroom.in/press-release/vivo-next-2026-marks-a-new-chapter-in-vivos-premium-journey-with-v80-x-fold6-s2-fe-originos-7-and-vivo-vision-discovery-edition12-mixed-reality-mr-headset/"
       },
       "reviewed_specs": {
         "chipset": "Dimensity 9500 Super Edition",
-        "display_type_description": "Foldable inner display and cover display; see official India display table for panel details",
+        "display_type_description": "8.02-inch main AMOLED and 6.51-inch cover AMOLED",
         "battery_capacity_description": "6900 mAh typical; supports 80 W FlashCharge",
-        "india_variant_description": "12 GB RAM / 512 GB storage"
+        "india_variant_description": "12 GB LPDDR5X Ultra RAM / 512 GB UFS 4.1 storage",
+        "main_display_resolution": "2504 × 2312",
+        "cover_display_resolution": "2528 × 1120",
+        "display_refresh_rate": "120 Hz",
+        "rear_camera_system": "200 MP main with OIS + 50 MP telephoto with OIS + 50 MP wide-angle",
+        "front_cameras": "20 MP fixed focus on each display",
+        "folded_dimensions": "157.16 × 74.26 × 9.40 mm",
+        "unfolded_dimensions": "157.16 × 145.66 × 4.40 mm",
+        "weight": "228 g excluding main-display protective films",
+        "ingress_protection": "IP58 / IP59 / IPX8 / IPX9",
+        "operating_system": "Android 17 / OriginOS 7",
+        "5g_bands": "n1/n2/n3/n5/n7/n8/n12/n18/n20/n25/n26/n28/n34/n38/n39/n40/n41/n48/n66/n75/n77/n78/n79",
+        "sim": "Two nano-SIM slots; 5G + 5G Dual SIM Dual Active",
+        "nfc": "Supported",
+        "usb": "USB Type-C, USB 3.2",
+        "in_box": "USB power adapter, Type-C cable, phone case, applied protective film, eject tool, guide and warranty card",
+        "india_manufacturer": "vivo Mobile India Private Limited, Plot No. 8, Sector 24, Yamuna Expressway Area, Gautam Buddha Nagar, Uttar Pradesh 201310, India"
       },
-      "reviewed_on": "2026-11-18"
+      "reviewed_on": "2026-11-29"
     },
     {
       "name": "vivo S2 FE",
