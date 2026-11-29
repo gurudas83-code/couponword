@@ -68,7 +68,7 @@
       "specifications": {
         "chipset": {
           "label": "Chipset",
-          "value": ": MediaTek Helio G36 | Higher clock speed up to 2.2GHz",
+          "value": "MediaTek Helio G36 (up to 2.2GHz)",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
           "source_type": "official_manufacturer_page",
           "applicability": "MODEL_SHARED",
@@ -78,7 +78,7 @@
         },
         "display_type_description": {
           "label": "Display technology",
-          "value": "Size : 17.04cm(6.71-inch) Resolution : 1650 x 720 Max refresh rate : Touch Sampling rate : Peak Brightness : Display : : 90Hz : 180Hz : 500nits : Corning® Gorilla® Glass 3",
+          "value": "17.04cm (6.71-inch), 1650 x 720, 90Hz max refresh, 180Hz touch sampling, 500 nits peak, Corning Gorilla Glass 3",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
           "source_type": "official_manufacturer_page",
           "applicability": "MODEL_SHARED",
@@ -88,7 +88,7 @@
         },
         "display_resolution_description": {
           "label": "Display resolution",
-          "value": ": 1650 x 720",
+          "value": "1650 x 720",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
           "source_type": "official_manufacturer_page",
           "applicability": "MODEL_SHARED",
