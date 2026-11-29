@@ -1,6 +1,7 @@
 """Render the curated phone-guide collection; never generate offers or scores."""
 import html
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -15,7 +16,6 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 def budget_examples(destination, guide, hindi=False):
-    import re
     from python.phone_research_pages import eligible, model_title, slug_for, summary_fields
     match = re.fullmatch(r"phones-under-(\d+)", guide["slug"])
     if not match:
@@ -52,6 +52,9 @@ def budget_lane_widgets(destination, guide, hindi=False):
     """Show budget slots from the saved retailer observations, with gates visible."""
     from python.phone_research_pages import model_title, slug_for
     caps = (10000, 15000, 20000, 25000, 30000, 35000, 40000, 50000, 70000)
+    budget_match = re.fullmatch(r"phones-under-(\d+)", str(guide.get("slug", "")))
+    if budget_match:
+        caps = (int(budget_match[1]),)
     catalogue = json.loads((Path(destination) / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
     cards = catalogue.get("model_cards") or []
     by_name = {(str(c.get("brand", "")).casefold(), str(c.get("model", "")).casefold()): c for c in cards}
@@ -96,8 +99,12 @@ def budget_lane_widgets(destination, guide, hindi=False):
             items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">Under ₹{cap:,}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f} observed</strong> · {esc(str(offer.get("availability", "in stock")))}</p><p class="budget-lane-meta">{esc(str(row.get("variant", "Exact variant")))} · checked {esc(str(offer.get("observed_at", "recently")))}</p><a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">Open retailer listing</a></article>')
         else:
             items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">Under ₹{cap:,}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
-    label = focus_terms[0].title()
-    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">Observed {esc(label)} phones by budget</h2><p>Selected from saved in-stock retailer observations with {esc(label.casefold())}-related evidence where available. These are not quality rankings; re-check exact variant, price, stock and delivery before buying.</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
+    label = focus_terms[0].casefold()
+    heading = "Observed phone prices by budget" if label == "phone" else f"Observed {label} phone prices by budget"
+    if budget_match:
+        cap_label = f"₹{caps[0]:,}"
+        heading = f"{cap_label} से कम के दर्ज फोन मूल्य" if hindi else f"Observed phone prices below {cap_label}"
+    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>Based on saved in-stock retailer observations. Re-check the exact variant, price, stock and delivery before buying.</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
 
 
 def decision_support(guide):
