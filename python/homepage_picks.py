@@ -79,6 +79,9 @@ def pick_phones(cards: list[dict], pages: set[str]) -> list[tuple[str, list[dict
 def phone_card(card: dict, band: str = "") -> str:
     slug, name = slug_for(card), f'{card["brand"]} {card["model"]}'
     price, retailer, day = reference(card)
+    ref = card.get("research_budget_reference") or {}
+    ram, storage = ref.get("ram_gb"), ref.get("storage_gb")
+    variant = f" for {ram} GB + {storage} GB" if isinstance(ram, int) and isinstance(storage, int) else ""
     facts = []
     if chipset(card):
         facts.append(chipset(card))
@@ -93,7 +96,7 @@ def phone_card(card: dict, band: str = "") -> str:
     return (
         f'<article class="cw-pick">{badge}<h4><a href="/phones/{esc(slug)}/">{esc(name)}</a></h4>'
         f'<ul>{"".join(f"<li>{esc(f)}</li>" for f in facts)}</ul>'
-        f'<p class="cw-pick-price">₹{price:,} on {esc(retailer)} · checked {esc(day)} · not today\'s price</p>'
+        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · checked {esc(day)} · not today\'s price</p>'
         f'<a class="cw-pick-cta" href="{esc(amazon_link(card))}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
         f'<a class="cw-pick-more" href="/phones/{esc(slug)}/">Full specifications</a></article>'
     )

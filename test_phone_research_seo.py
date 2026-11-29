@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from python.phone_research_pages import (
+    display_specs,
     EDITORIAL_MODEL_KEYS, CORE_EDITORIAL_KEYS, REVIEWED_ADDITIONS, HUB, SITE, accepted_specs, eligible, model_title, slug_for, model_decision_lens,
 )
 from python.under25_seo_pages import EN as UNDER25_EN, CATEGORY_TEXT as UNDER25_CATEGORIES, valid_data as under25_data, pth as under25_path
@@ -130,7 +131,8 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertEqual(page.canonicals, [url])
             self.assertEqual(page.h1s, 1)
             self.assertIn(name, html)
-            self.assertGreaterEqual(html.count(">Manufacturer source</a>"), len(accepted_specs(card)))
+            # Rows that repeat another row's fact in a different format are merged; every shown row keeps its source link.
+            self.assertGreaterEqual(html.count(">Manufacturer source</a>"), len(display_specs(accepted_specs(card))))
             self.assertGreater(len(" ".join(page.text_bits).split()), 170)
             self.assertIn("Unknowns and purchasing limitations", html)
             self.assertIn("No physical hands-on testing", html)

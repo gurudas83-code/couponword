@@ -45,7 +45,11 @@ def publish_search_demand(destination: Path) -> str:
     coverage_rows = []
     for item in selected:
         key = f'{item["brand"]} {item["model"]}'.casefold()
-        match = next((value for name, value in published.items() if name in key or key in name), None)
+        # Exact name first, then the longest overlapping name, so "iPhone 17 Pro"
+        # is not reported as the shorter "iPhone 17".
+        candidates = [name for name in published if name in key or key in name]
+        best = key if key in published else max(candidates, key=len, default=None)
+        match = published[best] if best else None
         label = match[0] if match else f'{item["brand"]} {item["model"]}'
         tier = item.get("google_demand_tier", "historical planning signal")
         if match:
@@ -117,7 +121,7 @@ TOP30_FILE = ROOT / "data/top30_research_pilot_20261113.json"
 # Updated only after a substantive editorial change, not on each rebuild.
 TOP30_REVIEW_DATE = "2026-11-20"
 TOP30_GROUPS = (
-    ("EDITORIAL", "Under-₹25,000 editorial research intake (prices unverified)", "₹25,000 रिसर्च सूची से चुने मॉडल (कीमतें सत्यापित नहीं)"),
+    ("EDITORIAL", "More phones from our under-₹25,000 research list (prices not checked)", "₹25,000 रिसर्च सूची से चुने मॉडल (कीमतें सत्यापित नहीं)"),
     ("MARKET", "Models cited in India market reports", "भारतीय बाजार रिपोर्टों में उल्लिखित मॉडल"),
     ("HISTORICAL_DEMAND", "Historical search-demand research", "ऐतिहासिक सर्च-डिमांड पर आधारित रिसर्च"),
     ("CONTROL", "Comparison and consistency baselines", "तुलना और परिणाम-जाँच के संदर्भ मॉडल"),
@@ -217,8 +221,8 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
                 target = exact_page if is_published else research_url
                 status = (("निर्माता-स्रोत वाला विस्तृत पेज" if hindi else "Source-linked model page")
                           if is_published else
-                          ("मॉडल का रिसर्च रिकॉर्ड; अलग SEO पेज अभी स्वीकृत नहीं" if hindi
-                           else "Research record; standalone SEO page not yet approved"))
+                          ("इस मॉडल का अलग पेज अभी नहीं; रिसर्च टूल में देखें" if hindi
+                           else "No separate model page yet; open it in phone research"))
                 facts = []
                 for key, item in specs[:3]:
                     label = specification_label(key, item, hindi=hindi)
@@ -411,7 +415,7 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
         )
         note = (f'{published_count} मॉडल पर मौजूदा स्वीकृत स्रोत-पेज हैं; शेष के लिए रिसर्च टूल खोलें।'
                 if hindi else
-                f'{published_count} models already have evidence-approved canonical pages; the remaining models link to research rather than unsupported SEO detail URLs.')
+                f'{published_count} models have their own source-linked page. The rest open in our phone research tool, because we do not yet have enough sourced detail for a separate page.')
         # Real buyer questions link to the existing validated guides/filter engine.
         # Dated budget references are not current checkout prices or best-phone scores.
         budgets = (10000, 15000, 20000, 25000, 30000)

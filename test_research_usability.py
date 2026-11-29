@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from python.phone_research_pages import specification_label, specification_value
-from python.phone_guides import budget_examples
+from python.phone_guides import budget_examples, readable_check_date
 
 ROOT = Path(__file__).resolve().parent
 
@@ -34,7 +34,7 @@ class UsabilityTests(unittest.TestCase):
                 if f'/phones/{slug_for(card)}/' in research_examples:
                     ref = card['research_budget_reference']
                     self.assertLess(ref['reference_price_inr'], cap)
-                    self.assertIn(str(ref['checked_at']), research_examples)
+                    self.assertIn(readable_check_date(ref['checked_at']), research_examples)
             self.assertIn('budget-lanes', english)
             self.assertIn('Under ₹', english)
             if research_examples:

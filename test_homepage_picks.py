@@ -36,7 +36,8 @@ class HomepagePicksTests(unittest.TestCase):
         prices = re.findall(r'<p class="cw-pick-price">([^<]*)</p>', self.block)
         self.assertTrue(prices)
         for line in prices:
-            self.assertRegex(line, r"₹[\d,]+ on [A-Za-z ]+ · checked \d{1,2} [A-Z][a-z]{2} \d{4} · not today")
+            self.assertIn(" GB + ", line, "price must name the RAM + storage variant it was checked for")
+            self.assertRegex(line, r"₹[\d,]+(?: for \d+ GB \+ \d+ GB)? on [A-Za-z ]+ · checked \d{1,2} [A-Z][a-z]{2} \d{4} · not today")
 
     def test_internal_links_exist_and_no_fake_claims(self):
         for href in set(re.findall(r'href="(/(?:phones|tvs)/[^"]+/)"', self.block)):

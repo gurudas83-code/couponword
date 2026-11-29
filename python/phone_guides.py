@@ -2,6 +2,7 @@
 import html
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -41,11 +42,25 @@ def budget_examples(destination, guide, hindi=False):
         facts = " · ".join(f"{esc(k)}: {esc(v)}" for k,v in summary_fields(card, 3))
         ref = card["research_budget_reference"]
         date_label = "बजट प्रमाण की जाँच" if hindi else "Budget evidence checked"
-        date = esc(ref["checked_at"])
+        iso = re.search(r"\d{4}-\d{2}-\d{2}", str(ref["checked_at"]))
+        date = esc(readable_check_date(ref["checked_at"]))
+        if iso:
+            date = f'<time datetime="{iso.group(0)}">{date}</time>'
         parts.append(f'<li><h3><a href="{path}">{esc(title)}</a></h3><p>{facts}</p><p>{date_label}: {date}. '
                      + ("सीमा: वास्तविक बैटरी रनटाइम और कैमरा गुणवत्ता सिर्फ इन आँकड़ों से तय नहीं होते।" if hindi else "Trade-off to check: these specifications do not establish real battery runtime or camera quality.")
                      + '</p></li>')
     return f'<section class="budget-examples"><h2>{heading}</h2><p>{note}</p><ul>'+"".join(parts)+'</ul></section>' + budget_lane_widgets(destination, guide, hindi)
+
+
+def readable_check_date(value) -> str:
+    """'IST 2026-11-03 16:09:56' or '2026-11-21' -> '3 Nov 2026'; anything else unchanged."""
+    match = re.search(r"(\d{4}-\d{2}-\d{2})", str(value))
+    if not match:
+        return str(value)
+    try:
+        return datetime.strptime(match.group(1), "%Y-%m-%d").strftime("%-d %b %Y")
+    except ValueError:
+        return str(value)
 
 
 def budget_lane_widgets(destination, guide, hindi=False):
@@ -90,21 +105,30 @@ def budget_lane_widgets(destination, guide, hindi=False):
                     observed.append((price, offer, row, card, link))
     items = []
     prefix = "/hi" if hindi else ""
+    previous_pick = None
+    def seen_date(value):
+        try:
+            return datetime.fromisoformat(str(value).replace("Z", "+00:00")).strftime("%-d %b %Y")
+        except ValueError:
+            return str(value)[:10] or ("हाल में" if hindi else "recently")
     for cap in caps:
         candidates = [row for row in observed if row[0] < cap]
         if candidates:
             price, offer, row, card, link = sorted(candidates, key=lambda item: (relevance(item[3]), item[0]), reverse=True)[0]
+            if previous_pick == (card.get("model_key"), price):
+                continue
+            previous_pick = (card.get("model_key"), price)
+            store = str(offer.get("retailer") or "").strip().title() or ("दुकान" if hindi else "the retailer")
             slug = slug_for(card)
             detail = f'{prefix}/phones/{slug}/' if (Path(destination) / "phones" / slug / "index.html").is_file() else f'{prefix}/phones/'
-            items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">Under ₹{cap:,}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f} observed</strong> · {esc(str(offer.get("availability", "in stock")))}</p><p class="budget-lane-meta">{esc(str(row.get("variant", "Exact variant")))} · checked {esc(str(offer.get("observed_at", "recently")))}</p><a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">Open retailer listing</a></article>')
+            items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f}</strong> {("· " + esc(store) + " पर स्टॉक में दिखा") if hindi else ("· in stock on " + esc(store))}</p><p class="budget-lane-meta">{esc(re.sub(r"\s*·\s*SKU\s+\S+", "", str(row.get("variant", "Exact variant"))))} · {"देखा गया" if hindi else "seen"} {esc(seen_date(offer.get("observed_at", "")))}</p><a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{(esc(store) + " पर देखें") if hindi else ("Open on " + esc(store))}</a></article>')
         else:
-            items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">Under ₹{cap:,}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
-    label = focus_terms[0].casefold()
-    heading = "Observed phone prices by budget" if label == "phone" else f"Observed {label} phone prices by budget"
+            items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
+    heading = "बजट के हिसाब से हाल में दिखी कीमतें" if hindi else "Recently seen phone prices by budget"
     if budget_match:
         cap_label = f"₹{caps[0]:,}"
         heading = f"{cap_label} से कम के दर्ज फोन मूल्य" if hindi else f"Observed phone prices below {cap_label}"
-    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>Based on saved in-stock retailer observations. Re-check the exact variant, price, stock and delivery before buying.</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
+    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>{"ये कीमतें किसी तारीख़ पर दुकान की साइट पर स्टॉक में दिखी थीं। आज की कीमत, वेरिएंट और डिलीवरी खरीदने से पहले दोबारा जाँचें।" if hindi else "These prices were seen in stock on the store’s site on the date shown. Prices change, so check the version, price and delivery before you buy."}</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
 
 
 def decision_support(guide):
@@ -175,7 +199,11 @@ def render_phone_guides(destination):
         content=f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{HUB}">Phone guides</a> / Guide</nav><article><div class="eyebrow">THE PHONE EDIT / BUYING GUIDE</div><h1>{esc(p['title'])}</h1><p class="lead">{esc(p['intro'])}</p><p class="byline">By {esc(data['editor'])} · Updated <time datetime="{data['updated']}">{esc(data['updated'])}</time></p><aside class="note"><strong>Research, with the limits visible.</strong><p>This is an editorial buying guide based on saved research, not a hands-on review or a live-offer list. Budget references are dated. No current price, stock or performance winner is certified here.</p></aside><section class="quick-answer" aria-label="Quick answer"><h2>{esc(p["reader_question"])}</h2><p>{esc(p["quick_answer"])}</p></section>{decision_support(p)}{toc}{sections}{budget_examples(destination, p)}<section class="action"><h2>Turn the guide into a shortlist</h2><p>Open the existing research tool with “{esc(p['query'])}”. Add your budget, physical RAM, storage or excluded brand. Inspect each source and any missing information, then compare up to three matching phones. No condition is silently relaxed.</p><a class="button" href="{esc(query)}">Explore matching research ↗</a> <a class="button" href="/compare/">Compare exact variants ↗</a><p><a href="{esc(amazon)}" rel="sponsored nofollow noopener noreferrer" target="_blank">Search Amazon (affiliate link)</a> · Confirm the selected variant and current offer at the retailer.</p></section><section><h2>Sources and how to verify</h2><p>Follow the specification sources on each research card for the exact model. Independent measurements retain their original source, tested unit and conditions. A research checking date does not imply that a lab test or retailer price was measured that day.</p><ul><li><a href="/guides/smartphone-buying-guide/">Standard smartphone buying checklist</a></li><li><a href="/seo/phone-research-evidence-method.html">Coupon World evidence method and limitations</a></li><li><a href="/phones/">Curated phone specifications with original sources</a></li>{evidence_links}</ul></section></article><section class="related"><h2>Continue your research</h2>{cards(related)}</section>'''
         article={'@context':'https://schema.org','@graph':[{'@type':'Article','headline':p['title'],'description':p['intro'],'dateModified':data['updated'],'datePublished':data['updated'],'author':{'@type':'Organization','name':data['editor']},'publisher':{'@type':'Organization','name':'Coupon World'},'mainEntityOfPage':BASE+path},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'Phone guides','item':BASE+HUB},{'@type':'ListItem','position':3,'name':p['title'],'item':BASE+path}]}]}
         target=destination/path.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True)
-        description=p['intro'].split('. ')[0]+'.'
+        sentences=[s.strip().rstrip('.')+'.' for s in p['intro'].split('. ') if s.strip()]
+        description=sentences[0]
+        for sentence in sentences[1:]:
+            if len(description)>=110 or len(description)+1+len(sentence)>160: break
+            description+=' '+sentence
         target.write_text(document(p['title'],description,path,content,article),encoding='utf-8')
     hub=destination/HUB.lstrip('/');hub.mkdir(parents=True,exist_ok=True)
     content='<div class="eyebrow">COUPON WORLD / SMARTPHONE RESEARCH</div><h1>Make a more informed phone choice.</h1><p class="lead">20 practical guides. Start with your budget, explore a priority, or resolve a specific buying question. Every guide links back to the existing research and comparison tool.</p><p><a href="/phones/">Explore source-linked phone specifications</a> for curated documented models, or search all 232 records in the research tool.</p><aside class="note">Updated 4 November 2026. These guides explain documented features and evidence gaps; they do not claim live prices or tested winners. Prepared with AI assistance against saved research; no hands-on testing is claimed.</aside><p><a href="/seo/india-smartphone-search-demand.html">See how historical search-demand signals shape our editorial coverage →</a></p>'

@@ -67,7 +67,7 @@ def load_50_rows():
         row["refresh"] = unit(row.get("refresh"), "Hz")
         row["speaker_watts"], row["audio_formats"] = split_audio(row.pop("audio", None))
         if row.get("code") == "55C6K":
-            row["refresh"] = "144Hz claim; Croma lists 120Hz"
+            row["refresh"] = "Up to 144Hz claimed; Croma lists 120Hz"
         row["notes"] = public_notes(row.get("notes"))
         evidence = f"{row.get('status', '')} {raw_notes}".casefold()
         partial_markers = ("not verified", "unverified", "verify", "conflict", "third-party", "exact sku", "model code unresolved", "claim")

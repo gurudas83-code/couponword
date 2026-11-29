@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 from python.phone_guides import budget_examples
 from python.phone_research_pages import (
     EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, model_decision_lens,
+    display_specs, missing_labels,
 )
 
 SITE = "https://coupon-world.in"
@@ -117,7 +118,15 @@ SPEC_LABELS = {
  "network_support": "नेटवर्क समर्थन", "security_update_policy": "सुरक्षा अपडेट नीति",
  "os_update_policy": "OS अपडेट नीति", "ram_gb": "भौतिक RAM", "storage_gb": "स्टोरेज",
  "ip_rating": "IP सुरक्षा रेटिंग", "bluetooth": "ब्लूटूथ", "weight_g": "वज़न",
- "nfc": "NFC समर्थन", "wifi": "वाई-फाई", "ois": "ऑप्टिकल इमेज स्थिरीकरण"
+ "nfc": "NFC समर्थन", "wifi": "वाई-फाई", "ois": "OIS (कैमरा स्टेबिलाइज़ेशन)",
+ "battery_and_charging": "बैटरी और चार्जिंग", "battery_capacity_description": "बैटरी क्षमता",
+ "charging_description": "चार्जिंग", "wired_charging_max_w": "वायर्ड चार्जिंग",
+ "display_type_description": "डिस्प्ले की जानकारी", "display_size_description": "स्क्रीन का आकार",
+ "display_resolution_description": "स्क्रीन रेजोल्यूशन", "display_refresh_description": "रिफ्रेश रेट",
+ "durability": "मज़बूती / IP रेटिंग", "front_mp": "फ्रंट कैमरा", "front_camera_system": "फ्रंट कैमरा",
+ "rear_camera_system": "रियर कैमरा", "rear_ultrawide_mp": "अल्ट्रा-वाइड कैमरा", "rear_telephoto_mp": "टेलीफोटो कैमरा",
+ "launch_android": "लॉन्च के समय Android", "operating_system": "ऑपरेटिंग सिस्टम",
+ "os_upgrade_generations": "OS अपग्रेड", "security_support_years": "सिक्योरिटी अपडेट"
 }
 
 
@@ -143,6 +152,8 @@ def hindi_summary(card: dict, model: str) -> str:
     listed = ", ".join(parts[:-1]) + (" और " if len(parts) > 1 else "") + parts[-1]
     return (f'<p class="cw-summary"><strong>सीधा जवाब:</strong> निर्माता के स्रोतों के अनुसार {esc(model)} में {esc(listed)} दर्ज है। '
             'ये आँकड़े हार्डवेयर बताते हैं, असली प्रदर्शन नहीं; खरीदने से पहले भारत का सटीक मॉडल, RAM/स्टोरेज और आज की कीमत विक्रेता पर जाँचें।</p>')
+
+STATUS_HI = {"OFFICIAL_VERIFIED": "निर्माता स्रोत से जाँचा गया", "PARTIALLY_VERIFIED": "आंशिक रूप से जाँचा गया"}
 
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
@@ -264,7 +275,7 @@ def build(destination: Path) -> dict:
         eng = "/phones/" + slug + "/"
         rows = []
         specs = accepted_specs(card)
-        for key, item in specs:
+        for key, item in display_specs(specs):
             label = SPEC_LABELS.get(key, str(item.get("label") or key.replace("_", " ")))
             corrected_label = specification_label(key, item, hindi=True)
             if corrected_label != specification_label(key, item):
@@ -280,9 +291,9 @@ def build(destination: Path) -> dict:
             source = str(item["source_url"])
             rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                         f'<td><a href="{esc(source)}" rel="noopener noreferrer" target="_blank">मूल निर्माता स्रोत</a>'
-                        f' {esc(checked)}</td></tr>')
+                        + (f' · जाँच: {esc(checked)}' if checked else '') + '</td></tr>')
         missing = card.get("missing_specifications") or []
-        missing_text = ", ".join(SPEC_LABELS.get(k, str(k).replace("_", " ")) for k in missing[:8])
+        missing_text = ", ".join(missing_labels(card, specs, hindi=True))
         retailer_search = []
         direct_by_retailer = {
             str(item.get("retailer") or "").casefold(): item
@@ -308,20 +319,19 @@ def build(destination: Path) -> dict:
                 'अपूर्ण जानकारी और खरीदने से पहले सटीक वेरिएंट की जाँच।</p>'
                 + hindi_summary(card, model) +
                 '<aside class="note"><strong>यह शोध है, खरीद की रैंकिंग नहीं।</strong>'
-                '<p>निर्माता का मॉडल-स्तरीय स्रोत हर भारतीय RAM/स्टोरेज विकल्प की पहचान,'
-                ' वास्तविक कैमरा गुणवत्ता, बैटरी रनटाइम, गेमिंग FPS, कीमत या स्टॉक प्रमाणित नहीं करता।</p></aside>'
+                '<p>कंपनी के स्पेसिफिकेशन पेज से यह पक्का नहीं होता कि भारत में कौन-से RAM/स्टोरेज वेरिएंट मिलते हैं, कैमरा कितना अच्छा है, बैटरी कितनी चलेगी, गेम में कितने FPS आएँगे, या आज कीमत और स्टॉक क्या है।</p></aside>'
                 f'<p class="byline">स्रोतों की रिसर्च जाँच: {esc(card.get("research_checked_at") or "तिथि उपलब्ध नहीं")}</p>'
                 + model_decision_lens(card, hindi=True) +
                 '<section><h2>निर्माता से दर्ज स्पेसिफिकेशन</h2>'
                 '<div class="mobile-fact-table-wrap"><table class="mobile-fact-table">'
                 '<thead><tr><th>तकनीकी जानकारी</th><th>दर्ज मान</th><th>प्रमाण</th></tr></thead>'
                 '<tbody>' + "".join(rows) + '</tbody></table></div>'
-                '<p>तकनीकी मानों को स्रोत जैसा दर्ज किया गया है; अंग्रेज़ी में दिए गए मॉडल और फीचर नाम'
-                ' पहचान की सटीकता के लिए रखे गए हैं।</p></section>'
+                '<p>स्पेसिफिकेशन कंपनी के पेज से जैसे के तैसे लिए गए हैं; मॉडल और फीचर के नाम अंग्रेज़ी में रखे हैं'
+                ' ताकि पहचानने में गलती न हो।</p></section>'
                 '<section><h2>अपूर्ण जानकारी और सावधानियाँ</h2>'
-                f'<p>{esc(missing_text) if missing_text else "नए फ़ील्ड की अनुपस्थिति से सम्पूर्ण सत्यापन सिद्ध नहीं होता।"}</p>'
-                '<p>पुराने रिटेलर मूल्य केवल बजट की प्रारंभिक जाँच में सहायक हो सकते हैं। '
-                'प्रदर्शन स्कोर में मूल्य का भार शून्य है। किसी भी पुराने भाव को वर्तमान ऑफर न मानें।</p>'
+                f'<p>{("ये बातें अभी कंपनी के पेज से पक्की नहीं हुईं: " + esc(missing_text) + "।") if missing_text else "मुख्य स्पेसिफिकेशन हमारे पास हैं, फिर भी खरीदने से पहले अपना वेरिएंट ज़रूर जाँचें।"}</p>'
+                '<p>पुरानी कीमत से बस अंदाज़ा मिलता है कि फोन आपके बजट के आसपास है या नहीं। '
+                'परफॉर्मेंस में कीमत नहीं गिनी जाती। किसी पुरानी कीमत को आज का ऑफर न मानें।</p>'
                 '<p>खरीदने से पहले भौतिक RAM, स्टोरेज, भारत का मॉडल नंबर, वारंटी, विक्रेता और '
                 'डिलीवरी की स्वतंत्र पुष्टि करें।</p></section>'
                 '<section><h2>इस मॉडल की तुलना करें</h2>'
@@ -337,11 +347,11 @@ def build(destination: Path) -> dict:
              route, eng, main))
         routes.append(route)
         phone_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(model)}</h3>'
-                           f'<p>{len(specs)} तकनीकी फ़ील्ड · {esc(card.get("status"))}</p>'
+                           f'<p>{len(specs)} तकनीकी फ़ील्ड · {STATUS_HI.get(card.get("status"), "जाँच जारी")}</p>'
                            '<span>विवरण देखें →</span></a>')
     phone_main = ('<h1>50 स्मार्टफोन के स्रोत-सहित स्पेसिफिकेशन</h1>'
-                  '<p class="lead">उन्हीं 50 संपादकीय स्वीकृत मॉडलों के तकनीकी तथ्य हिंदी में, '
-                  'मूल निर्माता लिंक और अनिश्चित जानकारी के साथ। केवल स्रोत होने से वास्तविक प्रदर्शन विजेता प्रमाणित नहीं होता।</p>'
+                  '<p class="lead">अंग्रेज़ी पेज वाले वही 50 फोन, अब आसान हिंदी में। हर फोन के साथ कंपनी के अपने स्पेसिफिकेशन पेज का लिंक है, '
+                  'और जो बात अभी पक्की नहीं हुई वह साफ़ लिखी है। यह रैंकिंग नहीं है: सिर्फ़ स्पेसिफिकेशन देखकर कोई फोन “सबसे अच्छा” साबित नहीं होता।</p>'
                   '<div class="guide-grid">' + "".join(phone_cards) + '</div>')
     save(destination, PHONE_HUB, doc("हिंदी स्मार्टफोन स्पेसिफिकेशन", "भारत के 50 शोधित फोन: निर्माता स्रोत और सटीक विवरण।",
          PHONE_HUB, "/phones/", phone_main, schema_type="CollectionPage"))

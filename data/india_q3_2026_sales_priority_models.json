@@ -152,7 +152,7 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
         }
       ],
-      "notes": "Already exists in the research catalogue; source is the exact India Samsung device page.",
+      "notes": "Specs are from Samsung’s India page for this exact phone.",
       "price_inr": null,
       "stock": null,
       "merchant_offer_eligible": false,
@@ -188,7 +188,7 @@
         },
         {
           "label": "Rear camera",
-          "value": "13 MP (maker parameter camera entry)",
+          "value": "13 MP",
           "source_url": "https://www.vivo.com/in/product/productSpecification?id=825"
         },
         {
@@ -207,7 +207,7 @@
           "source_url": "https://www.vivo.com/in/product/productSpecification?id=825"
         }
       ],
-      "notes": "Official vivo India page contains inconsistent camera auxiliary text; camera resolution here follows its primary camera specification entry. Validate before certified exact variant.",
+      "notes": "vivo’s India page describes the extra rear camera inconsistently; the camera figure here is the main camera listed in vivo’s spec table.",
       "price_inr": null,
       "stock": null,
       "merchant_offer_eligible": false,

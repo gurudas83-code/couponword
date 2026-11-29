@@ -24,6 +24,16 @@ PUBLIC_DATA_NAME = "india_recent_manufacturer_research.json"
 HUB = "/phones/new-india-mobiles/"
 
 
+
+_FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "display_refresh_description": "Refresh rate",
+                "battery_capacity_description": "Battery", "india_variant_description": "India versions",
+                "rear_camera_system": "Rear camera", "front_camera_system": "Front camera", "operating_system": "Software"}
+
+
+def _field_name(key: str) -> str:
+    return _FIELD_NAMES.get(key, key.replace("_", " ").capitalize())
+
+
 def detail_route(model_key: str) -> str:
     from python.new_mobile_media import slug
     return HUB + slug(model_key) + "/"
@@ -214,7 +224,7 @@ def _hub(cards: list[dict]) -> str:
         display = _name(card)
         sources = card["source_urls"][0]
         facts = "".join(
-            '<li>' + escape(key.replace("_", " ").title()) + ': ' +
+            '<li>' + escape(_field_name(key)) + ': ' +
             escape(str(field["value"])) + "</li>"
             for key, field in list(card["specifications"].items())[:4]
         )
@@ -230,7 +240,7 @@ def _hub(cards: list[dict]) -> str:
             '<p><a href="' + escape(sources, quote=True) +
             '" rel="noopener noreferrer" target="_blank">Manufacturer source</a></p>' +
             '<p><a href="/?q=' + q + '#mobileResearchSearch">Compare in Coupon World research</a></p>' +
-            '<p>Price: unavailable — no current exact-SKU API evidence.</p></article>'
+            '<p>Price: not shown yet. Check the store links for today’s price.</p></article>'
         )
     body = (
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> / New India research</p>'
@@ -246,7 +256,7 @@ def _hub(cards: list[dict]) -> str:
         '<section><div class="cr-grid">' + "".join(items) + '</div></section>'
     )
     return doc(
-        "New India Smartphones 2026 — Manufacturer Source Research | Coupon World",
+        "New India Smartphones 2026 — Specs from Official Sources",
         "Additional manufacturer-linked India smartphones with source references, documented facts and research-only retailer checks.",
         HUB, body, schema("Recent India smartphone manufacturer research", HUB, "phones")
     )
@@ -369,7 +379,7 @@ def _detail_page(card: dict) -> str:
     fold6 = card["model_key"] == "vivo|x fold6"
     route = detail_route(card["model_key"])
     specs = "".join(
-        '<div class="cr-fact"><dt>' + escape(key.replace("_", " ").title()) +
+        '<div class="cr-fact"><dt>' + escape(_field_name(key)) +
         '</dt><dd>' + escape(str(field["value"])) + ' · <a href="' +
         escape(field["source_url"], quote=True) +
         '" rel="noopener noreferrer" target="_blank">Maker source</a></dd></div>'

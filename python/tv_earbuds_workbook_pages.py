@@ -8,6 +8,7 @@ ranking can be inferred from an editorial workbook or retailer search URL.
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -112,8 +113,14 @@ def dated_reference(item):
     for store in ("flipkart", "croma"):
         info = item["retailers"].get(store, {})
         if info.get("price_inr") is not None and info.get("checked_at"):
-            return "₹" + format(round(info["price_inr"]), ",") + " on " + store.title()
+            return "₹" + format(round(info["price_inr"]), ",") + " on " + store.title() + " (" + short_date(info["checked_at"]) + ")"
     return ""
+
+def short_date(value):
+    try:
+        return date.fromisoformat(str(value)[:10]).strftime("%-d %b %Y")
+    except ValueError:
+        return str(value)
 
 def amazon_cta(info, model):
     url = clean_url(info.get("retailer_research_url"))
@@ -125,7 +132,7 @@ def accessory_retailer_choices(item):
         info = item["retailers"].get(store, {})
         url = clean_url(info.get("retailer_research_url"))
         if info.get("price_inr") is not None and info.get("checked_at"):
-            label = "₹" + format(round(info["price_inr"]), ",") + " on " + store.title()
+            label = "₹" + format(round(info["price_inr"]), ",") + " on " + store.title() + " · " + short_date(info["checked_at"])
         else:
             label = "Search on " + store.title()
         choices.append('<li><a class="cw-retailer-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">' + esc(label) + ' ↗</a></li>')
@@ -153,12 +160,12 @@ def earbud_table(items):
                     return esc(fields[label.casefold()])
             return ""
         rows.append('<tr><th scope="row">' + esc(item["model"]) + '</th><td>' + esc(item["brand"]) + '</td><td>' + cell("ANC type / status", "Claimed max ANC dB") + '</td><td>' + cell("Drivers") + '</td><td>' + cell("IP rating") + '</td><td>' + esc(dated_reference(item)) + '</td></tr>')
-    return '<div class="cw-table-wrap"><table class="cw-earbud-table"><caption>20-earbud specification summary; blank cells mean the workbook did not publish that field.</caption><thead><tr><th>Model</th><th>Brand</th><th>ANC / claim</th><th>Driver</th><th>IP rating</th><th>Non-Amazon dated reference</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
+    return '<div class="cw-table-wrap"><table class="cw-earbud-table"><caption>20-earbud specification summary; blank cells mean we don’t have that spec yet.</caption><thead><tr><th>Model</th><th>Brand</th><th>ANC / claim</th><th>Driver</th><th>IP rating</th><th>Non-Amazon dated reference</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
 
 def earbud_groups(items):
     groups = [
         ("Budget wireless earbuds to research in India", items[:5], "Everyday models and lower-price candidates; no performance ranking is implied."),
-        ("ANC earbuds to research under ₹5,000", items[5:10], "Use dated Flipkart/Croma references only where shown; Amazon prices are never hardcoded."),
+        ("More ANC earbuds to research", items[5:10], "Use dated Flipkart/Croma references only where shown; Amazon prices are not shown here."),
         ("Mid-range ANC earbuds to compare", items[10:15], "Compare ANC type, codec, fit and battery claims before considering price."),
         ("Premium and flagship earbuds to research", items[15:], "Premium positioning is editorial grouping, not a verified best-buy or value ranking."),
     ]
@@ -268,14 +275,14 @@ def hub(category, items):
                             ensure_ascii=False).replace("<", "\\u003c").replace("&","\\u0026")
     is_earbuds = category == "accessories"
     listing = earbud_groups(items) if is_earbuds else '<div class="cr-grid" id="cr-grid">' + ''.join(card(x) for x in items) + '</div>'
-    direct_answer = '''<section class="cw-direct-answer" aria-labelledby="cw-answer-title"><p class="cr-eyebrow">QUICK ANSWER · INDIA BUYING GUIDE</p><h2 id="cw-answer-title">Which wireless earbuds should you research first?</h2><p>For a budget starting point, OnePlus Nord Buds 3r and realme Buds T310 have the clearest documented everyday and ANC fields in this workbook. For mid-range ANC research, OnePlus Nord Buds 4 Pro, OPPO Enco Air5 Pro and OnePlus Buds 4 expose stronger documented ANC, codec or battery details. Premium candidates include Apple AirPods 4 with ANC, Samsung Galaxy Buds3 Pro and Sony WF-1000XM6; verify fit, phone compatibility, warranty and today’s retailer price before buying.</p><p class="cw-group-note">This is an evidence-led shortlist, not a performance ranking. “Best” depends on fit, device ecosystem, noise environment and independent testing.</p></section>''' if is_earbuds else ""
+    direct_answer = '''<section class="cw-direct-answer" aria-labelledby="cw-answer-title"><p class="cr-eyebrow">QUICK ANSWER · INDIA BUYING GUIDE</p><h2 id="cw-answer-title">Which wireless earbuds should you research first?</h2><p>For a budget starting point, OnePlus Nord Buds 3r and realme Buds T310 have the most complete everyday and ANC specs in this list. For mid-range ANC research, OnePlus Nord Buds 4 Pro, OPPO Enco Air5 Pro and OnePlus Buds 4 expose stronger documented ANC, codec or battery details. Premium candidates include Apple AirPods 4 with ANC, Samsung Galaxy Buds3 Pro and Sony WF-1000XM6; verify fit, phone compatibility, warranty and today’s retailer price before buying.</p><p class="cw-group-note">This is an evidence-led shortlist, not a performance ranking. “Best” depends on fit, device ecosystem, noise environment and independent testing.</p></section>''' if is_earbuds else ""
     comparison_table = earbud_table(items) if is_earbuds else ""
-    compliance_note = '''<section class="cr-guidance"><h2>Affiliate, price and evidence note</h2><p>Amazon prices are not displayed because no authorized live Amazon India API quote is connected. Use the <strong>Check Latest Price on Amazon</strong> button to see the current retailer page; availability, payable price and delivery can change.</p><p><strong>Dated price references:</strong> Flipkart and Croma amounts are shown only where recorded. Dated price references are not current offers. Missing fields are omitted rather than guessed.</p></section>''' if is_earbuds else '''<section class="cr-guidance"><h2>Price evidence and safety</h2><p>Amazon: no authorized live-price API connected; any attributed historical Amazon quotes stay out of public price promotion. Flipkart/Croma: amounts shown are dated public references, may vary by colour, seller, region or delivery address. Missing quote means unknown—not zero or unavailable.</p><p>Research order is the workbook's editorial order. It is not a verified Top 20 performance ranking. Performance rank continues to exclude price (0% weight), and no product is declared purchase-eligible by this page.</p></section>'''
+    compliance_note = '''<section class="cr-guidance"><h2>Affiliate, price and evidence note</h2><p>Amazon prices are not displayed because no authorized live Amazon India API quote is connected. Use the <strong>Check Latest Price on Amazon</strong> button to see the current retailer page; availability, payable price and delivery can change.</p><p><strong>Dated price references:</strong> Flipkart and Croma amounts are shown only where recorded. Dated price references are not current offers. Missing fields are omitted rather than guessed.</p></section>''' if is_earbuds else '''<section class="cr-guidance"><h2>Price evidence and safety</h2><p>Amazon: no authorized live-price API connected; any attributed historical Amazon quotes stay out of public price promotion. Flipkart/Croma: amounts shown are dated public references, may vary by colour, seller, region or delivery address. Missing quote means unknown—not zero or unavailable.</p><p>The order is our editorial order, not a Top 20 ranking. Price plays no part in the order, and this page doesn’t tell you which one to buy.</p></section>'''
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(category)}/">{esc(category.title())}</a> / Research shortlist</p>
 <section class="cr-hero">
 <p class="cr-eyebrow">India · 5 November 2026 · Dated research snapshot</p>
 <h1>{esc(title)}</h1>
-<p>Research all 20 models from the Coupon World comparison workbook, check specifications and open independently labelled verified-product links or retailer searches for Amazon, Flipkart and Croma.</p>\n<p class="cw-buying-steps"><strong>How to use:</strong> Choose a model → check its specification and exact size/variant → open a verified listing or a labelled retailer search. Confirm today's price and stock at the retailer.</p>
+<p>All 20 models in one place. Check the specs, then open a store link for Amazon, Flipkart or Croma. Links marked “Verified product” go to the exact model; the others are store searches.</p>\n<p class="cw-buying-steps"><strong>How to use:</strong> Choose a model → check its specification and exact size/variant → open a verified listing or a labelled retailer search. Confirm today's price and stock at the retailer.</p>
 <p><strong>Important:</strong> The reference prices are not live API quotes. No stock, exact purchase eligibility, independent sound/picture quality ranking, or retailer checkout is certified here.</p>
 <p><a href="/{esc(category)}/">Return to the source-reviewed category hub</a></p>
 {('<figure class="cw-licensed-tv-photo"><img src="https://c.pxhere.com/photos/af/b7/photo-156633.jpg!d" alt="Generic television in a room, CC0 public-domain editorial photograph; not one of the listed TV models" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="640"><figcaption>Illustrative television photograph, not a listed model. <a href="https://pxhere.com/en/photo/156633" rel="noopener noreferrer nofollow" target="_blank">Photo source and CC0 public-domain license: PxHere</a>.</figcaption></figure><style>.cw-licensed-tv-photo{max-width:780px;margin:20px auto 24px}.cw-licensed-tv-photo img{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:18px;box-shadow:0 10px 28px #0002}.cw-licensed-tv-photo figcaption{font-size:12px;color:inherit;opacity:.82;margin-top:8px;text-align:center}</style>' if category == "tvs" else "")}
@@ -289,7 +296,7 @@ def hub(category, items):
 <button type="reset">Clear</button></form>
 <p id="cr-status" role="status">20 researched models shown.</p>
 {TV_VISUAL_CSS if category == "tvs" else ""}\n{listing}
-<p id="cr-no-results" hidden>No matching model in this curated 20-product workbook.</p></section>
+<p id="cr-no-results" hidden>No model in this list of 20 matches your search.</p></section>
 {comparison_table}
 <section class="cr-comparison" id="cr-comparison" hidden>
 <h2>Compare documented product specifications</h2><p id="cr-comparison-status" role="status"></p><div class="cr-scroll" id="cr-comparison-table"></div>
@@ -337,18 +344,18 @@ def detail(item):
 <article class="cr-detail">
 <p class="cr-eyebrow">{esc(item["brand"])} · Research-only model</p>
 <h1>{esc(item["model"])}</h1>\n{TV_VISUAL_CSS if cat == "tvs" else ""}\n{visual}
-<p class="cr-lead">Specifications and dated retailer references from the comparison workbook. Not an independently tested recommendation or real-time buyable offer.</p>
+<p class="cr-lead">Specs and dated store prices we collected. We haven’t tested this product, and prices here aren’t live.</p>
 <p><b>Evidence grade:</b> {esc(item["source_grade"])} · <b>Model code:</b> {esc(item.get("model_code") or "Not established")}</p>
 <h2>Documented / researched specifications</h2>
 <dl class="cr-detail-facts">{fields}</dl>
-<p>These fields were compiled in the workbook and have not all been individually confirmed for the exact Indian retail SKU. {sources}</p>\n{editorial}
+<p>We collected these specs from the sources linked below; not every one has been confirmed for the exact version sold in India. {sources}</p>\n{editorial}
 <section id="cw-retailer-detail"><h2>Amazon, Flipkart and Croma</h2>
 <p>Only links marked <strong>Verified product</strong> have an independently matched product identity. Links marked <strong>Search model</strong> are retailer searches, not exact-product buy buttons. No current stock or shipping guarantee is made.</p>
 <div class="cr-scroll"><table class="cr-compare-table"><thead><tr><th>Retailer</th><th>Dated quoted reference</th><th>Research link</th></tr></thead><tbody>{merchant}</tbody></table></div></section>
 {observation_control(item)}
 <section><h2>Why this product may be considered</h2><p>{esc(item["buyer_use_case"] or "Model-specific suitability remains under review.")}</p></section>
 <section><h2>Important gaps and buyer checks</h2><p>{esc(item["evidence_caveat"])}</p>
-<ul><li>Confirm the precise model suffix and screen size / earbud colour and features</li>
+<ul><li>{"Confirm the precise model suffix, screen size and features" if cat == "tvs" else "Confirm the precise model suffix, earbud colour and features"}</li>
 <li>Check manufacturer model page and Indian warranty before purchase</li>
 <li>Verify current payable price, availability and delivery at the retailer</li>
 <li>Do not infer performance winners from manufacturer specs or dated price differences</li></ul></section>
