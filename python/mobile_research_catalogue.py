@@ -1117,7 +1117,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "durability": "IP69, IP68 and IP66 water and dust resistance.",
     },
     "oppo|f31 pro plus": {
-        "display_type_description": "17.27cm flexible AMOLED display with 120Hz refresh rate and FHD+ 2800 × 1280 resolution.",
+        "display_type_description": "17.27cm flexible AMOLED display with 120Hz refresh rate and 2800 × 1280 resolution.",
         "rear_camera_system": "50MP OIS main and 2MP monochrome cameras.",
         "front_camera_system": "32MP front camera.",
         "battery_and_charging": "7000mAh battery with 80W SUPERVOOC charging.",
@@ -1132,7 +1132,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "durability": "IP69K, IP68 and IP66 water and dust resistance.",
     },
     "oppo|find x9 5g": {
-        "display_type_description": "16.74cm flexible AMOLED display with 120Hz refresh rate and FHD+ 2760 × 1256 resolution.",
+        "display_type_description": "16.74cm flexible AMOLED display with 120Hz refresh rate and 2760 × 1256 resolution.",
         "rear_camera_system": "50MP OIS wide, 50MP autofocus ultra-wide, 50MP OIS telephoto and 2MP monochrome cameras.",
         "front_camera_system": "32MP front camera.",
         "battery_and_charging": "7025mAh battery with 80W wired and 50W AIRVOOC wireless charging.",
