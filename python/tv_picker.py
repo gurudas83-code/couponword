@@ -140,6 +140,12 @@ def fields(row):
     }
 
 
+TV_ART = ('<figure class="tv-art"><img src="/assets/tv-illustrations/tv-3d-960.webp" '
+          'srcset="/assets/tv-illustrations/tv-3d-480.webp 480w, /assets/tv-illustrations/tv-3d-960.webp 960w" '
+          'sizes="(min-width: 900px) 460px, 92vw" width="960" height="640" fetchpriority="high" '
+          'alt="Smart TV का 3D illustration"><figcaption>Illustration — किसी खास brand या model की photo नहीं।</figcaption></figure>')
+
+
 def head(title, description, canonical, schema=None, *, noindex=False):
     structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c") if schema else ""
     return (
@@ -164,6 +170,7 @@ def card(row, index):
     path = model_route(row)
     tags = use_tags(row)
     dialog_id = f"tv-spec-{index}"
+    pending = '<span class="pending">जाँच बाकी</span>' if row.get("status") == "Review required" or not clean(row.get("official")) else ""
     existing = REVIEWED_CODES.get((row["brand"], row.get("code")))
     if existing or row.get("code") in XIAOMI_REVIEW:
         dialog = spec_popup(dialog_id, name, existing, row.get("code"))
@@ -177,7 +184,7 @@ def card(row, index):
     badges = "".join(f'<span>{esc(USES[key][0])}</span>' for key in tags)
     return (
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
-        f'<div class="badges"><span>{esc(data["Size"])}</span><span>{esc(data["Panel"])}</span></div>'
+        f'<div class="badges"><span>{esc(data["Size"])}</span><span>{esc(data["Panel"])}</span>{pending}</div>'
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges">{badges}</div><dl>{specs}</dl>'
         f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर कीमत देखें ↗</a>'
         '<small>Affiliate link · खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही।</small>'
@@ -217,9 +224,9 @@ def page(rows, updated):
     distances = "".join(f'<option value="{band[0]}" data-min="{band[1]}" data-max="{band[2] or ""}">{band[0]} फ़ुट</option>' for band in DISTANCES)
     return head(title, description, "/tvs/", schema) + f'''<body><main class="tv-shell">
 <nav><a href="/">Coupon World</a> · <a href="/tvs/how-to-choose/">TV buying guide</a></nav>
-<section class="hero"><h1>India में सही Smart TV चुनें — 32 से 75 inch, 50 models compare करें</h1>
+<section class="hero has-art"><div><h1>India में सही Smart TV चुनें — 32 से 75 inch, 50 models compare करें</h1>
 <p class="hero-answer">सीधा जवाब: पहले बैठने की दूरी से size चुनें — करीब 6 फ़ुट पर 43 इंच, 8 फ़ुट पर 50–55 इंच, 10 फ़ुट पर 65 इंच — फिर कमरे की रोशनी के हिसाब से panel (तेज़ रोशनी में Mini-LED या QLED, अँधेरे कमरे में फ़िल्मों के लिए OLED), और PS5/Xbox के लिए native 120 Hz व HDMI 2.1 देखें।</p>
-<nav class="actions"><a href="#size-guide">दूरी से चुनें</a><a href="#picker">इस्तेमाल से चुनें</a></nav></section>
+<nav class="actions"><a href="#size-guide">दूरी से चुनें</a><a href="#picker">इस्तेमाल से चुनें</a></nav></div>{TV_ART}</section>
 <section id="picker"><h2>अपना TV चुनें</h2><form id="tv-picker" hidden>
 <label>बैठने की दूरी <select name="distance"><option value="">सभी दूरियाँ</option>{distances}</select></label>
 <label>मुख्य इस्तेमाल <select name="use"><option value="">सभी इस्तेमाल</option>{options}</select></label>
@@ -260,15 +267,64 @@ def publish_details(destination, rows):
             if 'id="tv-detail-retailers"' not in markup:
                 target.write_text(markup.replace("</main>", shopping + "</main>", 1), encoding="utf-8")
             continue
-        name = f'{row["brand"]} {row["model"]}'
-        specs = "".join(f"<dt>{key}</dt><dd>{esc(value)}</dd>" for key, value in fields(row).items() if value)
-        source = clean(row.get("official"))
-        source_link = f'<p><a href="{esc(source)}">Research source ↗</a></p>' if urlsplit(source).scheme == "https" else ""
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(head(name, "Source-linked TV research and evidence notes.", path, noindex=True) +
-            f'<body><main class="tv-shell"><a href="/tvs/">TV catalogue</a><h1>{esc(name)}</h1>'
-            f'<p>{esc(row.get("status"))}</p><dl>{specs}</dl>{source_link}'
-            f'<p>{esc(row.get("notes"))}</p>{shopping}</main></body></html>', encoding="utf-8")
+        target.write_text(detail_page(row, rows, shopping), encoding="utf-8")
+
+
+MAKER_DOMAINS = ("lg.com", "samsung.com", "sony.co.in", "sony.com", "mi.com", "tcl.com", "hisense-india.com", "hisense.com",
+                 "realme.com", "motorola.com", "haier.com", "acer.com", "lumio.in", "thomsontv.in", "vutvs.com")
+RETAILER_DOMAINS = ("amazon.in", "flipkart.com", "croma.com", "reliancedigital.in", "vijaysales.com")
+STATUS_TEXT = {
+    "Verified source": ("ok", "निर्माता स्रोत से मिलाया गया", "नीचे के specs निर्माता (manufacturer) के India page से मिलाए गए हैं।"),
+    "Partially verified": ("", "आंशिक रूप से जाँचा गया", "कुछ fields पक्के हैं, कुछ पर अलग-अलग स्रोत अलग बात कहते हैं — नोट्स पढ़ें और खरीदने से पहले retailer page पर model code मिलाएँ।"),
+    "Review required": ("review", "जाँच बाकी", "यह model अभी research सूची में है; सही India SKU और specs की पुष्टि बाकी है। खरीदने से पहले निर्माता का page ज़रूर देखें।"),
+}
+
+
+def source_kind(url):
+    host = urlsplit(url).hostname or ""
+    if any(host == domain or host.endswith("." + domain) for domain in RETAILER_DOMAINS):
+        return "Retailer listing"
+    if any(host == domain or host.endswith("." + domain) for domain in MAKER_DOMAINS):
+        return "Manufacturer page"
+    return "Third-party spec listing" if host else ""
+
+
+def detail_page(row, rows, shopping):
+    from python.tv_50_live_page import SPEC_OVERRIDES
+    name = f'{row["brand"]} {row["model"]}'
+    path = model_route(row)
+    size = int(row["size"])
+    specs = "".join(f'<tr><th scope="row">{key}</th><td>{esc(value)}</td></tr>' for key, value in fields(row).items() if value)
+    if row.get("code"):
+        specs = f'<tr><th scope="row">Model code</th><td>{esc(row["code"])}</td></tr>' + specs
+    status_class, status_label, status_note = STATUS_TEXT.get(row.get("status"), STATUS_TEXT["Review required"])
+    source = clean(row.get("official"))
+    kind = source_kind(source) if urlsplit(source).scheme == "https" else ""
+    source_html = (f'<p><strong>स्रोत:</strong> {esc(kind)} — <a href="{esc(source)}" rel="nofollow noopener">{esc(urlsplit(source).hostname)} ↗</a></p>'
+                   if kind else '<p><strong>स्रोत:</strong> अभी कोई model-specific page दर्ज नहीं है।</p>')
+    checked = next((o["checked"] for o in SPEC_OVERRIDES if o["code"] == row.get("code")), "")
+    byline = f'निर्माता page से दोबारा जाँचा: <time datetime="{checked}">{checked}</time>' if checked else f'TV catalogue अपडेट: {esc(latest_check())}'
+    width, height = screen_cm(size)
+    band = next(((d, lo, hi) for d, lo, hi in DISTANCES if lo <= size <= (hi or 999)), None)
+    distance = f"लगभग {band[0]} फ़ुट या उससे ज़्यादा दूरी" if band else "कमरे की दूरी नापकर"
+    checks = "".join(f"<li>{esc(item)}</li>" for item in SIZE_CHECKS.get(size, ()))
+    size_link = f'<a href="/tvs/{size}-inch/">सभी {size} इंच TVs</a> · ' if size in SIZE_GUIDES else ""
+    peers = [other for other in rows if int(other["size"]) == size and other is not row][:4]
+    peer_html = "".join(f'<li><a href="{esc(model_route(other))}">{esc(other["brand"] + " " + other["model"])}</a></li>' for other in peers)
+    notes = clean(row.get("notes")).strip(" ;")
+    return (head(f"{name} specs India", f"{name}: {size} इंच TV के specs, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।", path, noindex=True) +
+        f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="/tvs/">सभी TVs</a></nav>'
+        f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
+        f'<p><span class="status {status_class}">{status_label}</span></p><p>{status_note}</p></div>{TV_ART}</section>'
+        f'<section class="panel"><h2>Specs</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
+        f'<p><small>जो field किसी स्रोत में पक्का नहीं मिला, वह यहाँ नहीं दिखाया गया।</small></p>{source_html}'
+        + (f'<p><strong>नोट:</strong> {esc(notes)}</p>' if notes else "") + '</section>'
+        f'<section><h2>{size} इंच आपके कमरे के लिए</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (frame अलग)। '
+        f'इसे {distance} से देखना आरामदायक रहता है।</p>' + (f"<ul>{checks}</ul>" if checks else "") +
+        f'<p>{size_link}<a href="/tvs/tv-size-calculator/">Size calculator</a></p></section>'
+        + (f'<section><h2>इसी साइज़ के दूसरे TV</h2><ul>{peer_html}</ul></section>' if peer_html else "") +
+        shopping + '</main></body></html>')
 
 
 def size_card(row):

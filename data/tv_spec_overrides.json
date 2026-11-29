@@ -10,6 +10,6 @@
     {"code": "65Q6C", "official": "https://www.tcl.com/in/en/tvs/65q6c", "checked": "2026-11-29",
      "set": {"hdmi": "HDMI 2.1 (manufacturer gaming feature; port count not listed)"}},
     {"code": "QA55QN90FAULXL", "official": "https://www.samsung.com/in/tvs/qled-tv/qn90f-55-inch-neo-qled-4k-mini-led-smart-tv-qa55qn90faulxl/", "checked": "2026-11-29",
-     "set": {"refresh": "165Hz claim (Motion Xcelerator; native refresh not stated)", "hdmi": "4 (4K 165Hz, PC games)"}}
+     "set": {"refresh": "120Hz per retailer spec tables (Croma); Samsung India lists Motion Xcelerator 165Hz", "hdmi": "4 (4K 165Hz, PC games)"}}
   ]
 }
