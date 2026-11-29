@@ -334,6 +334,16 @@ def _detail_page(card: dict) -> str:
                       'No exact-variant, fresh, publisher-authorized API price has passed verification. '
                       'Retailer prices, stock, delivery location and warranty must be checked on their websites.</p>')
         editorial = ""
+    if card["model_key"] == "redmi|a5":
+        dated_note = ""
+        links = links.replace("Search Amazon for this model", "Check Latest Price on Amazon")
+        price_note = (
+            '<p><strong>Current price unavailable on this page.</strong> '
+            'Check Amazon for the current price of the 3 GB RAM / 64 GB variant.</p>'
+            '<p>Flipkart availability was not confirmed on '
+            '<time datetime="2026-11-29">29 November 2026</time>. '
+            'Check the variant and delivery PIN on Flipkart.</p>'
+        )
     body = (
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB +
         '">New India mobiles</a> / ' + escape(name) + '</p>'

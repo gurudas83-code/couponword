@@ -74,6 +74,9 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 content = detail.read_text(encoding="utf-8")
                 if card["model_key"] == "redmi|a5":
                     self.assertIn("Generic illustration — not a product photo", html)
+                    self.assertIn("Check Latest Price on Amazon", content)
+                    self.assertIn("Flipkart availability was not confirmed", content)
+                    self.assertNotIn("Dated budget reference", content)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
