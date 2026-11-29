@@ -471,13 +471,13 @@
 
   function specValue(key, item) {
     var value = item && item.value;
-    if (key === "display_inches") return value + " in";
-    if (key === "display_refresh_max_hz") return value + " Hz";
-    if (["rear_main_mp", "rear_ultrawide_mp", "front_mp"].indexOf(key) >= 0) return value + " MP";
-    if (key === "battery_mah_typical") return value + " mAh";
-    if (key === "wired_charging_max_w") return value + " W";
-    if (key === "os_upgrade_generations") return value + " Android generations";
-    if (key === "security_support_years") return value + " years";
+    // Same display style as the phone detail pages; the recorded numbers are never changed.
+    if (key === "ois" && /^(yes|no)$/i.test(String(value))) return String(value).charAt(0).toUpperCase() + String(value).slice(1).toLowerCase();
+    if (key === "display_resolution" && value != null) return String(value).trim().replace(/^(\d{3,4})\s*[x×*]\s*(\d{3,4})$/, "$1 x $2");
+    var units = {display_inches: "inch", display_refresh_max_hz: "Hz", rear_main_mp: "MP", rear_ultrawide_mp: "MP",
+      rear_telephoto_mp: "MP", front_mp: "MP", battery_mah_typical: "mAh", wired_charging_max_w: "W",
+      os_upgrade_generations: "Android generations", security_support_years: "years"};
+    if (units[key] && /^[0-9]+(?:\.[0-9]+)?$/.test(String(value))) return value + " " + units[key];
     return value;
   }
 
