@@ -120,6 +120,30 @@ SPEC_LABELS = {
  "nfc": "NFC समर्थन", "wifi": "वाई-फाई", "ois": "ऑप्टिकल इमेज स्थिरीकरण"
 }
 
+
+def hindi_summary(card: dict, model: str) -> str:
+    """A direct, source-backed answer paragraph for search and AI answer engines."""
+    def val(key):
+        item = (card.get("specifications") or {}).get(key)
+        return item.get("value") if isinstance(item, dict) else None
+    parts = []
+    chip = str(val("chipset") or "").replace("®", "").replace("™", "").strip().rstrip(".").lstrip(": ")
+    if chip and any(ch.isalpha() for ch in chip.replace("GHz", "")):
+        parts.append(f"{chip} चिपसेट")
+    if val("display_inches"):
+        hz = val("display_refresh_max_hz")
+        parts.append(f"{val('display_inches')}-इंच" + (f" {hz} Hz" if hz else "") + " डिस्प्ले")
+    if val("battery_mah_typical"):
+        watts = val("wired_charging_max_w")
+        parts.append(f"{val('battery_mah_typical')} mAh बैटरी" + (f" ({watts} W चार्जिंग)" if watts else ""))
+    if val("rear_main_mp"):
+        parts.append(f"{val('rear_main_mp')} MP मुख्य कैमरा")
+    if not parts:
+        return ""
+    listed = ", ".join(parts[:-1]) + (" और " if len(parts) > 1 else "") + parts[-1]
+    return (f'<p class="cw-summary"><strong>सीधा जवाब:</strong> निर्माता के स्रोतों के अनुसार {esc(model)} में {esc(listed)} दर्ज है। '
+            'ये आँकड़े हार्डवेयर बताते हैं, असली प्रदर्शन नहीं; खरीदने से पहले भारत का सटीक मॉडल, RAM/स्टोरेज और आज की कीमत विक्रेता पर जाँचें।</p>')
+
 def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
@@ -282,6 +306,7 @@ def build(destination: Path) -> dict:
                 f'<h1>{esc(model)} के स्पेसिफिकेशन</h1>'
                 f'<p class="lead">{esc(model)} के {len(specs)} स्रोत-जुड़े तकनीकी विवरण, '
                 'अपूर्ण जानकारी और खरीदने से पहले सटीक वेरिएंट की जाँच।</p>'
+                + hindi_summary(card, model) +
                 '<aside class="note"><strong>यह शोध है, खरीद की रैंकिंग नहीं।</strong>'
                 '<p>निर्माता का मॉडल-स्तरीय स्रोत हर भारतीय RAM/स्टोरेज विकल्प की पहचान,'
                 ' वास्तविक कैमरा गुणवत्ता, बैटरी रनटाइम, गेमिंग FPS, कीमत या स्टॉक प्रमाणित नहीं करता।</p></aside>'

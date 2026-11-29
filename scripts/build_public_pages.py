@@ -801,6 +801,9 @@ def build(output: Path) -> Path:
             markup = markup.replace("</head>", '<link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"></head>', 1)
             markup = re.sub(r"<body\b", '<body data-cw-theme="navy-mint"', markup, count=1)
             page.write_text(markup, encoding="utf-8")
+    # Site-wide search / AI-search baseline (OG image, titles, descriptions, JSON-LD, llms.txt).
+    from python.seo_polish import polish as seo_polish
+    seo_polish(output)
     _validate_public_content(output)
     return output
 
