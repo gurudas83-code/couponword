@@ -1417,7 +1417,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "256GB / 512GB / 1TB; physical RAM not published",
+      "physical_variant_note": "256GB, 512GB, 1TB; physical RAM not published",
       "research_budget_reference": null
     },
     {
@@ -1898,7 +1898,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "256GB / 512GB / 1TB; physical RAM not published",
+      "physical_variant_note": "256GB, 512GB, 1TB; physical RAM not published",
       "research_budget_reference": null
     },
     {
@@ -2029,7 +2029,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "256GB / 512GB / 1TB / 2TB; physical RAM not published",
+      "physical_variant_note": "256GB, 512GB, 1TB, 2TB; physical RAM not published",
       "research_budget_reference": null
     },
     {
@@ -2374,7 +2374,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "256GB / 512GB / 1TB / 2TB",
+      "physical_variant_note": "256GB, 512GB, 1TB, 2TB",
       "research_budget_reference": {
         "ram_gb": null,
         "storage_gb": 256,
@@ -2518,7 +2518,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "256GB / 512GB / 1TB / 2TB",
+      "physical_variant_note": "256GB, 512GB, 1TB, 2TB",
       "research_budget_reference": null
     },
     {
@@ -21910,7 +21910,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "256GB / 512GB / 1TB",
+      "physical_variant_note": "256GB, 512GB, 1TB",
       "research_budget_reference": null
     },
     {
