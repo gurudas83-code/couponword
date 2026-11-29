@@ -191,8 +191,9 @@ jobs:
           from pathlib import Path
           from urllib.request import urlopen
 
-          snapshot = Path(os.environ["CW_DAILY_PRICE_SNAPSHOT"])
+          snapshot = Path("public/data/india_daily_price_watch_snapshot.json")
           expected = json.loads(snapshot.read_text(encoding="utf-8"))
+          fields = ("attempted_on", "calls_attempted", "run_status")
           url = "https://coupon-world.in/data/india_daily_price_watch_snapshot.json"
           for attempt in range(10):
               try:
