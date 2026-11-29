@@ -8,6 +8,7 @@ ranking can be inferred from an editorial workbook or retailer search URL.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -103,6 +104,29 @@ def quote_text(info, store):
     return "₹" + format(round(value), ",") + " · dated " + esc(info.get("checked_at")) \
         if value is not None else "Not verified"
 
+EARBUD_LABELS = {
+    "buds+case anc off (h)": ("Battery with case, ANC off", " h"),
+    "buds+case anc on (h)": ("Battery with case, ANC on", " h"),
+    "buds battery anc off (h)": ("Earbuds alone, ANC off", " h"),
+    "claimed max anc db": ("Claimed max ANC", " dB"),
+}
+
+def display_spec(field):
+    """Readable label and unit for an earbud spec; the recorded number is not changed."""
+    label, value = str(field["label"]), str(field["value"])
+    known = EARBUD_LABELS.get(label.casefold())
+    if known and re.fullmatch(r"\d+(?:\.\d+)?", value.strip()):
+        return {**field, "label": known[0], "value": value.strip() + known[1]}
+    if label.casefold() == "drivers":
+        value = re.sub(r"(\d)\s*\+\s*(\d)", r"\1 + \2", value)
+        value = re.sub(r"(\d)mm\b", r"\1 mm", value)
+    return {**field, "label": label, "value": value}
+
+def display_name(item):
+    model = str(item["model"])
+    brand = str(item["brand"])
+    return model if model.casefold().startswith(brand.casefold()) else brand + " " + model
+
 def public_specs(item):
     hidden = {"unknown", "unverified", "not verified", "n/a", "none", ""}
     return [field for field in research_specifications(item)
@@ -153,7 +177,7 @@ def who_its_for(item):
 def earbud_table(items):
     rows = []
     for item in items:
-        fields = {str(field["label"]).casefold(): str(field["value"]) for field in public_specs(item)}
+        fields = {str(field["label"]).casefold(): str(display_spec(field)["value"]) for field in public_specs(item)}
         def cell(*labels):
             for label in labels:
                 if label.casefold() in fields:
@@ -224,7 +248,7 @@ TV_VISUAL_CSS = """<style>
 def card(item):
     route = model_route(item)
     if item["category"] == "accessories":
-        fields = public_specs(item)
+        fields = [display_spec(field) for field in public_specs(item)]
         first = "".join("<dt>" + esc(field["label"]) + "</dt><dd>" + esc(field["value"]) + "</dd>" for field in fields[:5])
         return f'''<article class="cr-card cw-earbud-card" data-model="{esc(item["id"].lower())}" data-brand="{esc(item["brand"])}" data-type="{esc(item["product_type"])}" data-search="{esc((item["brand"] + " " + item["model"] + " " + " ".join(str(field["value"]) for field in fields)).casefold())}">
 <div class="cr-card-head"><span class="cr-tag">{esc(item["brand"])}</span><span class="cr-check">Source-reviewed</span></div>
@@ -262,7 +286,7 @@ def item_payload(item):
     return {
         "slug": item["id"].lower(), "brand":item["brand"],
         "model":item["model"], "product_type":item["product_type"],
-        "specifications": public_specs(item) if item["category"] == "accessories" else research_specifications(item),
+        "specifications": [display_spec(field) for field in public_specs(item)] if item["category"] == "accessories" else research_specifications(item),
         "source_grade":item["source_grade"],
     }
 
@@ -314,7 +338,7 @@ def detail(item):
     fields = "".join(
         '<div class="cr-fact"><dt>'+esc(spec["label"])+
         '</dt><dd>'+esc(spec["value"])+'</dd></div>'
-        for spec in item["specifications"])
+        for spec in (display_spec(field) if cat == "accessories" else field for field in item["specifications"]))
     original_source=clean_url(item.get("source_url"))
     sources='<a target="_blank" rel="noopener noreferrer nofollow" href="'+esc(original_source)+'">Review recorded source</a>' \
        if urlsplit(original_source).scheme == "https" else "No product-specific source certified"
@@ -343,7 +367,7 @@ def detail(item):
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(cat)}/">{esc(cat.title())}</a> / <a href="{esc(list_route(cat))}">20-model shortlist</a> / {esc(item["model"])}</p>
 <article class="cr-detail">
 <p class="cr-eyebrow">{esc(item["brand"])} · Research-only model</p>
-<h1>{esc(item["model"])}</h1>\n{TV_VISUAL_CSS if cat == "tvs" else ""}\n{visual}
+<h1>{esc(display_name(item))}</h1>\n{TV_VISUAL_CSS if cat == "tvs" else ""}\n{visual}
 <p class="cr-lead">Specs and dated store prices we collected. We haven’t tested this product, and prices here aren’t live.</p>
 <p><b>Evidence grade:</b> {esc(item["source_grade"])} · <b>Model code:</b> {esc(item.get("model_code") or "Not established")}</p>
 <h2>Documented / researched specifications</h2>
@@ -362,9 +386,9 @@ def detail(item):
 <p><a href="{esc(list_route(cat))}">Back to 20-model comparison</a></p></article>'''
     # All 40 workbook model pages stay accessible but noindex pending exact-
     # model/field review. Prevent scaling thin, unverified SEO pages.
-    page=doc(item["model"]+" research India",item["brand"]+" "+item["model"]+
+    page=doc(display_name(item)+" research India",display_name(item)+
              " manufacturer, editorial and dated retailer references for India.",
-             route,body,schema(item["model"],route,cat),OBSERVATION_ASSETS)
+             route,body,schema(display_name(item),route,cat),OBSERVATION_ASSETS)
     return page.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"',1)
 
