@@ -24,7 +24,10 @@ def unit(value, suffix):
     if text.casefold() in {"unverified", "not verified", "unknown", "n/a", "none"} or not re.match(r"\d", text):
         return "Not verified"
     text = re.sub(rf"(\d+(?:\.\d+)?)\s*{re.escape(suffix)}(?:\s*{re.escape(suffix)})+", rf"\1{suffix}", text, flags=re.I)
-    return text if re.search(re.escape(suffix), text, re.I) else text + suffix
+    return re.sub(
+        rf"^(\d+(?:\.\d+)?)(?:\s*{re.escape(suffix)})?",
+        rf"\g<1>{suffix}", text, count=1, flags=re.I,
+    )
 
 def public_notes(value):
     text = str(value or "").strip()
@@ -46,6 +49,8 @@ def load_50_rows():
         if key in seen: continue
         seen.add(key)
         row = dict(item)
+        # The legacy catalogue lacks per-observation dates and retailer provenance.
+        row["observedPrice"] = None
         raw_notes = str(row.get("notes") or "")
         row["catalogue"] = "50-model catalogue"
         row["refresh"] = unit(row.get("refresh"), "Hz")
@@ -238,6 +243,14 @@ def build(output_root=None):
         html_doc = html_doc.replace('</style>', 'html,body{max-width:100%;overflow-x:hidden}.card-compare{display:block;margin:10px 0;color:#0f3d70;font-size:12px;font-weight:800}.all-compare{margin:22px 0;padding:18px;border:1px solid #bae6fd;border-radius:16px;background:#eff6ff}.all-compare span{display:inline-block;margin:4px;padding:7px 10px;border-radius:8px;background:#fff;color:#0f3d70;font-weight:800}.compatibility{width:100%;max-width:100%;overflow:hidden}.compatibility *{max-width:100%}.cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:100%}.cr-card{min-width:0;overflow-wrap:anywhere;padding:12px;border:1px solid #dbeafe;border-radius:12px;background:#fff}.cr-card h3{font-size:15px;overflow-wrap:anywhere}.cr-card p{overflow-wrap:anywhere}.cr-comparison-table,.cr-comparison-table table{display:block;width:100%;max-width:100%;overflow:hidden;table-layout:fixed}.cr-comparison-table td{white-space:normal;overflow-wrap:anywhere;word-break:break-word}@media(max-width:520px){.cr-grid{grid-template-columns:1fr}.compatibility{width:100%;max-width:100%}}</style>', 1)
         compare_panel = '<section id="all-compare" class="all-compare" hidden><h2>Compare selected TVs</h2><p id="all-compare-status"></p><div id="all-compare-list"></div></section>'
         compare_script = '<script>window.addEventListener("DOMContentLoaded",()=>{const root=document.querySelector("#grid"),all=[...document.querySelectorAll(".tv50-card")],q=document.querySelector("#q"),s=document.querySelector("#size"),b=document.querySelector("#brand-filter"),t=document.querySelector("#tech-filter"),r=document.querySelector("#refresh-filter"),v=document.querySelector("#verified-filter"),o=document.querySelector("#sort-filter"),count=document.querySelector("#count");const verified=c=>c.dataset.status.toLowerCase()==="verified source";const apply=()=>{const x=q.value.toLowerCase().trim();const visible=all.filter(c=>(!x||c.dataset.search.includes(x))&&(!s.value||c.dataset.size===s.value)&&(!b.value||c.dataset.brand===b.value)&&(!t.value||c.dataset.tech.toLowerCase().includes(t.value.toLowerCase()))&&(!r.value||(r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")))&&(!v.value||verified(c)));const order=[...all].sort((a,b)=>{if(o.value==="price-low"||o.value==="price-high"){const ap=Number(a.dataset.price)||Infinity,bp=Number(b.dataset.price)||Infinity;return o.value==="price-low"?ap-bp:bp-ap}return Number(verified(b))-Number(verified(a))});order.forEach(c=>root.appendChild(c));let n=0;all.forEach(c=>{const ok=visible.includes(c);c.hidden=!ok;if(ok)n++});count.textContent=n+" TV models shown"};[q,s,b,t,r,v,o].forEach(x=>x.addEventListener("input",apply));[s,b,t,r,v,o].forEach(x=>x.addEventListener("change",apply));document.querySelectorAll("[data-card-compare]").forEach(x=>x.addEventListener("change",()=>{const selected=[...document.querySelectorAll("[data-card-compare]:checked")].slice(0,3),panel=document.querySelector("#all-compare");panel.hidden=selected.length<2;document.querySelector("#all-compare-status").textContent=selected.length+" selected · choose up to 3 models";document.querySelector("#all-compare-list").innerHTML=selected.map(x=>`<span>${x.closest(".tv50-card").querySelector("h2").textContent}</span>`).join(" · ")}));apply()});</script>'
+        html_doc = html_doc.replace('<option value="60">60Hz</option>', '<option value="50">50Hz</option><option value="60">60Hz</option>')
+        compare_script = compare_script.replace(
+            'r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")',
+            'matchesRefresh(c.dataset.refresh,r.value)',
+        ).replace(
+            'const apply=()=>',
+            'const matchesRefresh=(text,filter)=>{const match=/^(\\d+(?:\\.\\d+)?)Hz(?:$|\\s)/i.exec(text);if(!match||/claim|verify|third-party|retailer|conflict/i.test(text))return false;const hz=Number(match[1]);return filter==="120"?hz>=120:hz===Number(filter)};const apply=()=>',
+        )
         html_doc = html_doc.replace('</main><script>', compare_panel + '</main>' + compare_script + '<script>', 1)
         (folder / "index.html").write_text(html_doc,encoding="utf-8")
     sitemap = destination / "sitemap.xml"
