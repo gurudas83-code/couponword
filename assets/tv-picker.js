@@ -7,18 +7,24 @@ const bar = document.querySelector("#compare-bar");
 function applyFilters(readUrl = false) {
     const params = new URLSearchParams(location.search);
     if (readUrl) {
-        for (const key of ["size", "use", "hz"]) picker.elements[key].value = params.get(key) || "";
+        for (const key of ["distance", "use", "hz"]) picker.elements[key].value = params.get(key) || "";
     }
-    const { size, use, hz } = picker.elements;
+    const { distance, use, hz } = picker.elements;
+    const band = distance.selectedOptions[0];
+    const size = params.get("size");
     let count = 0;
     for (const card of cards) {
-        card.hidden = Boolean((size.value && card.dataset.size !== size.value) ||
+        const inches = Number(card.dataset.size);
+        const outsideBand = distance.value && (inches < Number(band.dataset.min) ||
+            (band.dataset.max && inches > Number(band.dataset.max)));
+        card.hidden = Boolean((distance.value ? outsideBand : readUrl && size && card.dataset.size !== size) ||
             (use.value && !card.dataset.use.split(" ").includes(use.value)) ||
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
     }
-    document.querySelector("#tv-count").textContent = count + " TV models shown";
-    for (const field of [size, use, hz]) {
+    document.querySelector("#tv-count").textContent = count + " टीवी दिख रहे हैं";
+    if (!readUrl) params.delete("size");
+    for (const field of [distance, use, hz]) {
         if (field.value) params.set(field.name, field.value);
         else params.delete(field.name);
     }
@@ -33,7 +39,7 @@ function updateCompare() {
     const selected = inputs.flatMap((input, index) => input.checked ? [JSON.parse(cards[index].dataset.compareRecord)] : []);
     for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
     bar.hidden = compare.hidden = selected.length < 2;
-    bar.querySelector("span").textContent = selected.length + " selected";
+    bar.querySelector("span").textContent = selected.length + " टीवी चुने";
     const table = document.createElement("table");
     function addRow(label, values, header = false) {
         const row = table.insertRow();
@@ -56,7 +62,7 @@ function updateCompare() {
         const link = document.createElement("a");
         link.href = item.amazon;
         link.rel = "sponsored nofollow";
-        link.textContent = "Check Amazon";
+        link.textContent = "Amazon पर कीमत देखें";
         return link;
     }));
     compare.querySelector(".table-scroll").replaceChildren(table);

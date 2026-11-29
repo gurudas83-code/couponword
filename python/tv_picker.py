@@ -9,14 +9,14 @@ from python.tv_50_live_page import (
 )
 
 SITE = "https://coupon-world.in"
-DISTANCES = ((5, 32), (6, 43), (8, 55), (10, 65), (12, 75))
+DISTANCES = ((5, 32, 32), (6, 40, 43), (8, 50, 55), (10, 65, 65), (12, 75, None))
 USES = {
-    "gaming": ("Gaming / PS5", "Documented native 120 Hz or higher and explicit HDMI 2.1."),
-    "bright": ("Bright room", "QD Mini-LED, Mini-LED or QLED panel category. Check reflections separately."),
-    "movies": ("Movies", "Dolby Vision support or an OLED panel."),
-    "bedroom": ("Bedroom", "32 to 43 inch screen."),
-    "sound": ("Sound", "At least 40 W speaker output or Dolby Atmos support."),
-    "cricket": ("Cricket", "Documented native refresh of at least 120 Hz."),
+    "gaming": ("गेमिंग / PS5", "दर्ज native refresh कम से कम 120 Hz और HDMI 2.1 की पुष्टि।"),
+    "bright": ("रोशनी वाला कमरा", "QD Mini-LED, Mini-LED या QLED। स्क्रीन पर पड़ने वाली चमक भी जाँचें।"),
+    "movies": ("फ़िल्में", "Dolby Vision या OLED पैनल।"),
+    "bedroom": ("बेडरूम", "32 से 43 इंच की स्क्रीन।"),
+    "sound": ("आवाज़", "कम से कम 40 W स्पीकर आउटपुट या Dolby Atmos।"),
+    "cricket": ("क्रिकेट", "दर्ज native refresh कम से कम 120 Hz।"),
 }
 FAQ = (
     ("QLED और Mini-LED में क्या फर्क है?", "QLED colour layer को बताता है। Mini-LED backlight को बताता है। कुछ TVs दोनों इस्तेमाल करते हैं।"),
@@ -30,6 +30,10 @@ FAQ = (
 def clean(value):
     value = str(value or "").strip()
     return "" if value.casefold() in {"unknown", "not verified", "unverified", "n/a", "none"} else value
+
+
+def distance_bounds(label):
+    return f"{label[1]}+" if label[2] is None else f"{label[1]}-{label[2]}"
 
 
 def native_refresh(row):
@@ -101,7 +105,7 @@ def fields(row):
     return {
         "Size": f'{row["size"]} inch', "Panel": panel(row),
         "Resolution": resolution, "Refresh": clean(row.get("refresh")),
-        "HDR": clean(row.get("hdr")), "OS": clean(row.get("os")),
+        "HDR": clean(row.get("hdr")), "OS": clean(row.get("os")), "HDMI": clean(row.get("hdmi")),
         "Sound": " · ".join(filter(None, [f"{watts:g} W" if watts is not None else "", clean(row.get("audio_formats"))])),
     }
 
@@ -142,12 +146,12 @@ def card(row, index):
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record="{compare}">'
         f'<div class="badges"><span>{esc(data["Size"])}</span><span>{esc(data["Panel"])}</span></div>'
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges">{badges}</div><dl>{specs}</dl>'
-        f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर price देखें ↗</a>'
+        f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर कीमत देखें ↗</a>'
         '<small>Affiliate link · खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही।</small>'
         f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
         f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a></p>'
         f'<a href="{esc(path)}" data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog">पूरी specs</a>'
-        f'<label class="compare-choice" hidden><input type="checkbox"> Compare में जोड़ें</label>{dialog}</article>'
+        f'<label class="compare-choice" hidden><input type="checkbox"> तुलना में जोड़ें</label>{dialog}</article>'
     )
 
 
@@ -164,28 +168,27 @@ def page(rows, updated):
         ]},
         {"@type": "CollectionPage", "url": SITE + "/tvs/", "dateModified": updated, "name": title},
     ]}
-    options = "".join(f'<option value="{key}">{esc(label)}</option>' for key, (label, _) in USES.items())
-    rules = "".join(f"<li><strong>{esc(label)}</strong> — {esc(rule)}</li>" for label, rule in USES.values())
-    sizes = "".join(f'<tr><th scope="row">{distance} ft</th><td>{size} inch</td></tr>' for distance, size in DISTANCES)
+    available = {tag for row in rows for tag in use_tags(row)}
+    options = "".join(f'<option value="{key}">{esc(label)}</option>' for key, (label, _) in USES.items() if key in available)
+    rules = "".join(f"<li><strong>{esc(label)}</strong> — {esc(rule)}</li>" for key, (label, rule) in USES.items() if key in available)
+    sizes = "".join(f'<tr><th scope="row">{band[0]} फ़ुट</th><td>{distance_bounds(band).replace("32-32", "32").replace("65-65", "65")} इंच</td></tr>' for band in DISTANCES)
     questions = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in FAQ)
-    distances = "".join(f'<option value="{size}">{distance} ft</option>' for distance, size in DISTANCES)
+    distances = "".join(f'<option value="{band[0]}" data-min="{band[1]}" data-max="{band[2] or ""}">{band[0]} फ़ुट</option>' for band in DISTANCES)
     return head(title, description, "/tvs/", schema) + f'''<body><main class="tv-shell">
 <nav><a href="/">Coupon World</a> · <a href="/tvs/how-to-choose/">TV buying guide</a></nav>
 <section class="hero"><h1>India में सही Smart TV चुनें — 32 से 75 inch, 50 models compare करें</h1>
-<nav class="actions"><a href="#size-guide">कमरे के size से चुनें</a><a href="#budget-note">Budget से चुनें</a><a href="#use-guide">Use से चुनें</a></nav></section>
-<section id="picker"><h2>Quick picker</h2><form id="tv-picker" hidden>
-<label>बैठने की दूरी <select name="size"><option value="">कोई भी दूरी</option>{distances}</select></label>
-<label>Budget <select name="budget" disabled><option> Dated prices का इंतज़ार है</option></select></label>
-<label>मुख्य use <select name="use"><option value="">कोई भी use</option>{options}</select></label>
-<label>Native refresh <select name="hz"><option value="">All refresh rates</option><option value="50">50Hz</option><option value="60">60Hz</option><option value="120">120Hz+</option></select></label>
-<button type="reset">Clear</button></form>
-<p id="budget-note">Prices not shown until dated and sourced. Retailer पर अपना आज का budget check करें।</p>
+<nav class="actions"><a href="#size-guide">दूरी से चुनें</a><a href="#picker">इस्तेमाल से चुनें</a></nav></section>
+<section id="picker"><h2>अपना TV चुनें</h2><form id="tv-picker" hidden>
+<label>बैठने की दूरी <select name="distance"><option value="">सभी दूरियाँ</option>{distances}</select></label>
+<label>मुख्य इस्तेमाल <select name="use"><option value="">सभी इस्तेमाल</option>{options}</select></label>
+<label>Native refresh <select name="hz"><option value="">सभी दरें</option><option value="50">50Hz</option><option value="60">60Hz</option><option value="120">120Hz+</option></select></label>
+<button type="reset">फ़िल्टर हटाएँ</button></form>
 <noscript><p><a href="#size-guide">Distance guide</a> · <a href="#use-guide">Use rules</a> · <a href="#grid">सभी TV देखें</a></p></noscript></section>
-<section id="use-guide"><h2>आपके लिए किस तरह का TV?</h2><ul>{rules}</ul></section>
+<details id="use-guide"><summary>इस्तेमाल के हिसाब से TV कैसे चुने गए?</summary><ul>{rules}</ul></details>
 <section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">50 TVs</h2><p id="tv-count" aria-live="polite"></p>
 <div id="grid" class="tv-grid">{''.join(card(row, i) for i, row in enumerate(rows))}</div></section>
-<section id="tv-compare" hidden><h2>Compare selected TVs</h2><div class="table-scroll"></div></section>
-<aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">Compare देखें</a></aside>
+<section id="tv-compare" hidden><h2>चुने हुए टीवी की तुलना</h2><div class="table-scroll"></div></section>
+<aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">तुलना देखें</a></aside>
 <section id="size-guide"><h2>दूरी से TV size चुनें</h2><p>ये starting points हैं। दीवार और furniture की जगह भी नापें।</p>
 <table><thead><tr><th>Viewing distance</th><th>Suggested size</th></tr></thead><tbody>{sizes}</tbody></table>
 <p><a href="/tvs/tv-size-calculator/">3D size calculator</a></p></section>
@@ -200,7 +203,19 @@ def publish_details(destination, rows):
     for row in rows:
         path = model_route(row)
         target = destination / path.strip("/") / "index.html"
+        urls = shop_urls(row)
+        shopping = (
+            '<section id="tv-detail-retailers" style="margin-block:20px">'
+            f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर कीमत देखें ↗</a></p>'
+            '<p>Affiliate link — खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही।</p>'
+            f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
+            f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a></p>'
+            '<p><a href="/tvs/">सभी TVs compare करें</a></p></section>'
+        )
         if target.exists():
+            markup = target.read_text(encoding="utf-8")
+            if 'id="tv-detail-retailers"' not in markup:
+                target.write_text(markup.replace("</main>", shopping + "</main>", 1), encoding="utf-8")
             continue
         name = f'{row["brand"]} {row["model"]}'
         specs = "".join(f"<dt>{key}</dt><dd>{esc(value)}</dd>" for key, value in fields(row).items() if value)
@@ -210,4 +225,4 @@ def publish_details(destination, rows):
         target.write_text(head(name, "Source-linked TV research and evidence notes.", path, noindex=True) +
             f'<body><main class="tv-shell"><a href="/tvs/">TV catalogue</a><h1>{esc(name)}</h1>'
             f'<p>{esc(row.get("status"))}</p><dl>{specs}</dl>{source_link}'
-            f'<p>{esc(row.get("notes"))}</p></main></body></html>', encoding="utf-8")
+            f'<p>{esc(row.get("notes"))}</p>{shopping}</main></body></html>', encoding="utf-8")

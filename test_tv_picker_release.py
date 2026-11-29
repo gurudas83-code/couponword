@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
 
 from python.tv_50_live_page import build, load_50_rows
-from python.tv_picker import model_route, shop_urls, use_tags
+from python.tv_picker import DISTANCES, model_route, shop_urls, use_tags
 
 
 class TVPickerRelease(unittest.TestCase):
@@ -31,13 +31,19 @@ class TVPickerRelease(unittest.TestCase):
             for row in load_50_rows():
                 route = model_route(row)
                 routes.add(route)
-                self.assertTrue((root / route.strip("/") / "index.html").is_file())
+                detail = (root / route.strip("/") / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(detail.count("tag=guru07cc-21"), 1)
+                self.assertIn("tv-detail-retailers", detail)
+                self.assertTrue(any(low <= int(row["size"]) and (high is None or int(row["size"]) <= high)
+                                    for _, low, high in DISTANCES))
                 urls = shop_urls(row)
                 for retailer, host in (("amazon", "amazon.in"), ("flipkart", "flipkart.com"), ("croma", "croma.com")):
                     url = urlsplit(urls[retailer])
                     self.assertIn(url.hostname, {host, "www." + host})
                     self.assertEqual(parse_qs(url.query).get("tag"), ["guru07cc-21"] if retailer == "amazon" else None)
             self.assertEqual(len(routes), 50)
+            for key in ("gaming", "bright", "movies", "bedroom", "sound", "cricket"):
+                self.assertEqual(f'<option value="{key}">' in markup, any(key in use_tags(row) for row in load_50_rows()))
 
     def test_tags(self):
         row = {"size": 43, "technology": "QD Mini-LED", "refresh": "120Hz",

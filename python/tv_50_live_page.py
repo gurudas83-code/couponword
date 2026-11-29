@@ -56,6 +56,8 @@ def load_50_rows():
         if key in seen: continue
         seen.add(key)
         row = dict(item)
+        if row.get("code") == "OLED55C6PLA" and row.get("official") == "https://www.lg.com/in/tv-soundbars/oled-evo/oled55c6pla/":
+            row["hdmi"] = "HDMI 2.1"
         # The legacy catalogue lacks per-observation dates and retailer provenance.
         row["observedPrice"] = None
         raw_notes = str(row.get("notes") or "")
