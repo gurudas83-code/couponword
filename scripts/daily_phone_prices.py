@@ -193,7 +193,7 @@ def render_store(row, store, observed, now, name="", *, lowest=False, listed_pri
     if not checked:
         details = "Open product listing" if store == "Croma" and row.get("croma_id") else f"Search on {store}"
     else:
-        label = esc(checked.strftime("%d %b, %H:%M IST"))
+        label = esc(checked.strftime("%d %b %Y, %H:%M IST"))
         if not timedelta(0) <= now - checked <= PRICE_MAX_AGE:
             details = f"Refresh pending · last checked {label}"
         else:
@@ -386,7 +386,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
             f'<div class="cw-watch-tile-copy"><span class="cw-watch-freshness" data-watch-status>Retailer stock observed</span>'
             f'<h3><a href="{esc(target)}">{esc(name)}</a></h3><p>{esc(variant)}</p>'
             f'<p class="cw-watch-amount" data-watch-amount>₹{amount:,.0f}</p>'
-            f'<p class="cw-watch-time">{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b, %H:%M IST")}</time> · PIN 110001</p>'
+            f'<p class="cw-watch-time">{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time> · PIN 110001</p>'
             f'<a class="btn btn-primary" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer">Check price at {esc(retailer)} ↗</a>'
             f'<a class="cw-watch-specs" href="{esc(target)}">Specifications &amp; other stores →</a></div></article>'
         )
