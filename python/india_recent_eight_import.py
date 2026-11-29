@@ -6,6 +6,7 @@ current prices, scores or image licences. The original 232 cards remain frozen.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from shutil import copyfile
 from html import escape
@@ -27,7 +28,33 @@ HUB = "/phones/new-india-mobiles/"
 
 _FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "display_refresh_description": "Refresh rate",
                 "battery_capacity_description": "Battery", "india_variant_description": "India versions",
-                "rear_camera_system": "Rear camera", "front_camera_system": "Front camera", "operating_system": "Software"}
+                "rear_camera_system": "Rear camera", "front_camera_system": "Front camera", "operating_system": "Software",
+                "charging_description": "Charging", "memory_storage_description": "Memory and storage",
+                "display_size_description": "Display size", "display_resolution_description": "Resolution",
+                "battery_and_charging": "Battery and charging", "network_support": "Network",
+                "sim": "SIM", "5g_bands": "5G bands", "nfc": "NFC", "usb": "USB"}
+
+
+
+LEGACY_ROUTES = {
+    "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-17c-5g/",
+}
+
+
+def _redirect_page(new_route: str) -> str:
+    url = "https://coupon-world.in" + new_route
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Page moved | Coupon World</title>'
+            '<meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="{url}">'
+            f'<meta http-equiv="refresh" content="0; url={new_route}">'
+            f'<script>location.replace({json.dumps(new_route)})</script></head>'
+            f'<body><p>This page has moved to <a href="{new_route}">{url}</a>.</p></body></html>')
+
+def _unit_style(text: str) -> str:
+    """Same unit style on every phone: '6000 mAh', '120 Hz' (format only, never the number)."""
+    return re.sub(r"(\d)(mAh|Hz)\b", r"\1 \2", str(text))
 
 
 def _field_name(key: str) -> str:
@@ -225,7 +252,7 @@ def _hub(cards: list[dict]) -> str:
         sources = card["source_urls"][0]
         facts = "".join(
             '<li>' + escape(_field_name(key)) + ': ' +
-            escape(str(field["value"])) + "</li>"
+            escape(_unit_style(field["value"])) + "</li>"
             for key, field in list(card["specifications"].items())[:4]
         )
         q = quote(display, safe="")
@@ -340,8 +367,8 @@ def _manufacturer_editorial(card, name):
     evidence = ("Earlier India review. Current manufacturer listing has limited readable detail."
                 if review["historical_specs"] else "Reviewed against the linked India manufacturer source.")
     highlights = "".join(
-        f'<div><dt>{escape(key.replace("_", " ").title())}</dt>'
-        f'<dd>{escape(facts[key]["value"])}</dd></div>' for key in review["highlights"]
+        f'<div><dt>{escape(_field_name(key))}</dt>'
+        f'<dd>{escape(_unit_style(facts[key]["value"]))}</dd></div>' for key in review["highlights"]
     )
     rival = review["comparison_model"]
     rival_brand, rival_model, _ = APPROVED[rival]
@@ -380,7 +407,7 @@ def _detail_page(card: dict) -> str:
     route = detail_route(card["model_key"])
     specs = "".join(
         '<div class="cr-fact"><dt>' + escape(_field_name(key)) +
-        '</dt><dd>' + escape(str(field["value"])) + ' · <a href="' +
+        '</dt><dd>' + escape(_unit_style(field["value"])) + ' · <a href="' +
         escape(field["source_url"], quote=True) +
         '" rel="noopener noreferrer" target="_blank">Maker source</a></dd></div>'
         for key, field in card["specifications"].items()
@@ -425,8 +452,8 @@ def _detail_page(card: dict) -> str:
     else:
         intro = '<p>Manufacturer-linked smartphone research · exact India retail variants and availability not certified.</p>'
         price_note = ('<p class="cr-muted"><strong>Current price unavailable.</strong> '
-                      'No exact-variant, fresh, publisher-authorized API price has passed verification. '
-                      'Retailer prices, stock, delivery location and warranty must be checked on their websites.</p>')
+                      'We don’t have a recent price for this exact version yet. '
+                      'Check the price, stock, delivery to your PIN code and warranty on the store’s website.</p>')
         editorial = ""
     if card.get("detail_review"):
         intro, editorial = _manufacturer_editorial(card, name)
@@ -482,6 +509,12 @@ def publish_recent(destination: Path) -> dict:
         path = destination / detail_route(card["model_key"]).lstrip("/") / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(_detail_page(card), encoding="utf-8")
+    # Old URLs that were renamed: keep them working for visitors and search
+    # engines with a noindex page that points to the new address.
+    for old, new in LEGACY_ROUTES.items():
+        stub = destination / old.lstrip("/") / "index.html"
+        stub.parent.mkdir(parents=True, exist_ok=True)
+        stub.write_text(_redirect_page(new), encoding="utf-8")
     target = destination / "data" / PUBLIC_DATA_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
