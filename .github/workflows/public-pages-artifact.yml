@@ -2,9 +2,14 @@ name: Build public GitHub Pages artifact
 
 on:
   workflow_dispatch:
+    inputs:
+      refresh_top30:
+        description: "Collect today's Top 30 retailer prices before deploying"
+        type: boolean
+        default: true
   schedule:
-    # Daily at 17:13 IST, ahead of the 18:00–19:00 IST target window.
-    - cron: "43 11 * * *"
+    # Start the daily price refresh at 17:00 IST (11:30 UTC).
+    - cron: "30 11 * * *"
   push:
     branches:
       - main
@@ -47,10 +52,16 @@ jobs:
       - name: Restore and refresh the daily India phone watch
         env:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
-          COLLECT: ${{ github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'push' && github.event.head_commit.message == 'Activate daily India 30-phone price watch')) }}
+          COLLECT: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Activate daily India 30-phone price watch')) }}
         run: |
           args=()
-          if [[ "$COLLECT" == "true" ]]; then args+=(--collect); fi
+          if [[ "$COLLECT" == "true" ]]; then
+            if [[ -z "$QUICKCOMMERCE_API_KEY" ]]; then
+              echo "::error::QUICKCOMMERCE_API_KEY is missing; today's prices could not be checked."
+              exit 1
+            fi
+            args+=(--collect)
+          fi
           python scripts/daily_phone_prices.py --output "$RUNNER_TEMP/india-daily-prices.json" "${args[@]}"
           echo "CW_DAILY_PRICE_SNAPSHOT=$RUNNER_TEMP/india-daily-prices.json" >> "$GITHUB_ENV"
       - name: Build allow-listed public artifact
@@ -170,6 +181,32 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify the live Top 30 price snapshot
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Activate daily India 30-phone price watch'))
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          snapshot = Path(os.environ["CW_DAILY_PRICE_SNAPSHOT"])
+          expected = json.loads(snapshot.read_text(encoding="utf-8"))
+          url = "https://coupon-world.in/data/india_daily_price_watch_snapshot.json"
+          for attempt in range(10):
+              try:
+                  with urlopen(f"{url}?run=${{ github.run_id }}-{attempt}", timeout=10) as response:
+                      live = json.load(response)
+                  if live == expected:
+                      print({key: live.get(key) for key in ("attempted_on", "calls_attempted", "run_status")})
+                      break
+              except (OSError, ValueError):
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit("The live Top 30 price snapshot does not match this build.")
+          PY
       - name: Notify IndexNow (Bing, Yandex) of changed pages
         continue-on-error: true
         run: python scripts/indexnow_submit.py submit --urls-file "$RUNNER_TEMP/indexnow-urls.json"
