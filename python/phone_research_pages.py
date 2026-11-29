@@ -278,6 +278,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="alternate" hreflang="en-IN" href="{esc(canonical)}">
 <link rel="alternate" hreflang="hi-IN" href="{esc(SITE + "/hi" + path)}">
+<link rel="alternate" hreflang="x-default" href="{esc(canonical)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Coupon World"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
