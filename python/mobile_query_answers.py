@@ -19,7 +19,7 @@ from xml.etree import ElementTree as ET
 
 from python.intent_engine import parse_query
 from python.affiliate_links import amazon_link
-from python.phone_research_pages import accepted_specs, eligible, model_title, slug_for, specification_label, specification_value
+from python.phone_research_pages import accepted_specs, display_specs, eligible, model_title, slug_for, specification_label, specification_value
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://coupon-world.in"
@@ -405,19 +405,26 @@ def constraints(g,hi):
         m=re.fullmatch(r'(\d+)gb_(ram|storage)',value)
         if m:return f'{m[1]}GB '+(('भौतिक RAM' if hi else 'physical RAM') if m[2]=='ram' else ('अंदरूनी स्टोरेज' if hi else 'internal storage'))
         if value.startswith('brand_'):return value[6:].title()
+        tokens={'5g':('5G','5G'),'120hz_display':('120Hz display','120Hz डिस्प्ले'),'120hz display':('120Hz display','120Hz डिस्प्ले'),
+                'gamer':('Gaming','गेमिंग'),'professional':('Office work','ऑफिस का काम'),'student':('Student','स्टूडेंट'),
+                'value_for_money':('Value for money','पैसा वसूल'),'value for money':('Value for money','पैसा वसूल')}
+        if value.casefold() in tokens:return tokens[value.casefold()][int(hi)]
+        if '|' in value:return ' '.join(w.upper() if any(ch.isdigit() for ch in w) else w.capitalize() for w in value.replace('|',' ').split())
         return value.replace('_',' ').replace('|',' / ')
     fields=[]
-    if g["cap"] is not None:fields.append(("सख्त ऊपरी सीमा" if hi else "Strict budget cap",f'Below INR {g["cap"]:,}'))
-    if g["lower"] is not None:fields.append(("न्यूनतम सीमा" if hi else "Inclusive lower bound",f'INR {g["lower"]:,}'))
-    for key,en,hn in [("brands","Brand scope (subject to preferences/exclusions)","ब्रांड दायरा"),("must","Mandatory requirements","अनिवार्य शर्तें"),("preferred","Preferences; not proven superiority","पसंद; श्रेष्ठता प्रमाणित नहीं"),("avoid","Excluded requirements","बहिष्कृत शर्तें"),("target","Reference model","मूल मॉडल"),("persona","Use case","उपयोग"),("qualifier","Additional question","अतिरिक्त जरूरत")]:
+    if g["cap"] is not None:fields.append(("अधिकतम बजट" if hi else "Budget limit",(f'₹{g["cap"]:,} से कम' if hi else f'Below ₹{g["cap"]:,}')))
+    if g["lower"] is not None:fields.append(("न्यूनतम बजट" if hi else "Lowest price considered",f'₹{g["lower"]:,}'))
+    for key,en,hn in [("brands","Brand scope (subject to preferences/exclusions)","ब्रांड दायरा"),("must","Mandatory requirements","अनिवार्य शर्तें"),("preferred","Preferences; not proven superiority","पसंद; श्रेष्ठता प्रमाणित नहीं"),("avoid","Not wanted","ये नहीं चाहिए"),("target","Reference model","मूल मॉडल"),("persona","Use case","उपयोग"),("qualifier","Additional question","अतिरिक्त जरूरत")]:
         value=g[key]
+        if key=="brands" and value and g.get("avoid") and set(value if isinstance(value,list) else [value])<=set(g["avoid"] if isinstance(g["avoid"],list) else [g["avoid"]]):
+            continue
         if value:fields.append((hn if hi else en, ", ".join(readable(x) for x in value) if isinstance(value,list) else readable(value)))
     if g.get('pair'):fields.append(('तुलना के मॉडल' if hi else 'Explicit comparison models',', '.join(readable(x) for x in g['pair'])))
     return '<dl>'+''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k,v in fields)+'</dl>'
 
 def model_card(card,hi=False):
     ref=card.get("research_budget_reference") or {}
-    fields=[(k,v) for k,v in accepted_specs(card) if maker_url(v.get("source_url"))]
+    fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     order={k:i for i,k in enumerate(("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating"))}
     fields.sort(key=lambda kv:order.get(kv[0],100))
     cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v))}</th><td>{esc(specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
@@ -531,7 +538,7 @@ def publish_answers(destination):
                 body+='<section><h2>Reference phone (not certified within this budget)</h2>'+(''.join(model_card(c,hi) for c in targets[:1]) or '<p>The reference model lacks sufficient manufacturer-linked fields in this record. No comparison winner is asserted.</p>')+'</section>'
             body+=f'<section><h2>{"चुनाव का व्यावहारिक तरीका" if hi else "How to make this particular decision"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
             if rows:
-                body+=f'<section><h2>{"दस्तावेज़ित विकल्प और सीमाएँ" if hi else "Documented examples and their limits"}</h2><p>{len(rows)} records; displaying {min(len(rows),6)}, alphabetically. Preference satisfaction and performance superiority are not certified.</p>'+''.join(model_card(c,hi) for c in rows[:6])+'</section>'
+                body+=f'<section><h2>{"दस्तावेज़ित विकल्प और सीमाएँ" if hi else "Documented examples and their limits"}</h2><p>{(f"{len(rows)} फोन आपकी ज़रूरी शर्तों पर खरे हैं। नीचे {min(len(rows),6)} फोन A–Z क्रम में हैं; यह रैंकिंग नहीं है।") if hi else (f"{len(rows)} phones match your must-haves. Showing {min(len(rows),6)} in A–Z order; this is not a ranking, and we haven’t tested which is best for your priority.")}</p>'+''.join(model_card(c,hi) for c in rows[:6])+'</section>'
                 if g.get('pair'):
                     missing=set(g['pair'])-{c['model_key'] for c in rows}
                     if missing:body+='<p>Comparison model without sufficient source fields: '+esc(', '.join(sorted(missing)))+'. No substitute model has been selected.</p>'

@@ -1185,14 +1185,14 @@ APPLE_MODEL_SUPPLEMENTS = {
         "chipset": "MediaTek Dimensity 8400-Ultra.",
         "rear_camera_system": "50MP OIS main and 8MP ultra-wide cameras.",
         "front_camera_system": "20MP front camera.",
-        "battery_and_charging": "6000mAh battery with 90W HyperCharge.",
+        "battery_and_charging": "90W HyperCharge; India model 6550mAh typical battery (global model 6000mAh).",
     },
     "poco|x7 pro 5g": {
         "display_type_description": "6.67-inch 1.5K AMOLED display with up to 120Hz refresh rate.",
         "chipset": "MediaTek Dimensity 8400-Ultra.",
         "rear_camera_system": "50MP OIS main and 8MP ultra-wide cameras.",
         "front_camera_system": "20MP front camera.",
-        "battery_and_charging": "6000mAh battery with 90W HyperCharge.",
+        "battery_and_charging": "90W HyperCharge; India model 6550mAh typical battery (global model 6000mAh).",
     },
     "poco|x8 5g": {
         "display_type_description": "6.83-inch 1.5K AMOLED display with up to 120Hz refresh rate.",

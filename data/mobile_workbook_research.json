@@ -7028,7 +7028,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "8GB+256GB | 12GB+256GB (family listing)",
+      "physical_variant_note": "8GB+256GB | 12GB+256GB (listed for the model family; check India availability)",
       "research_budget_reference": null
     },
     {
@@ -7271,7 +7271,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "8GB+128GB | 8GB+256GB | 12GB+256GB (family listing)",
+      "physical_variant_note": "8GB+128GB | 8GB+256GB | 12GB+256GB (listed for the model family; check India availability)",
       "research_budget_reference": null
     },
     {
@@ -8038,7 +8038,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "12GB+256GB (family listing)",
+      "physical_variant_note": "12GB+256GB (listed for the model family; check India availability)",
       "research_budget_reference": null
     },
     {
@@ -13837,7 +13837,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "8GB+256GB | 12GB+256GB | 12GB+512GB — GLOBAL PAGE; confirm India variant",
+      "physical_variant_note": "8GB+256GB | 12GB+256GB | 12GB+512GB (from the global page; check the India version)",
       "research_budget_reference": {
         "ram_gb": 8,
         "storage_gb": 256,
@@ -13981,7 +13981,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "GLOBAL PAGE; confirm India variant",
+      "physical_variant_note": "From the global page; check the India version before buying.",
       "research_budget_reference": {
         "ram_gb": 8,
         "storage_gb": 256,
@@ -16924,7 +16924,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "ALIAS CANDIDATE Redmi 13 5G",
+      "physical_variant_note": "Check the exact RAM/storage version on the Xiaomi India page before buying.",
       "research_budget_reference": null
     },
     {

@@ -99,19 +99,94 @@ def value_text(value: object) -> str:
 def specification_label(key: str, item: dict, hindi: bool = False) -> str:
     value = value_text(item.get("value"))
     if key == "chipset" and re.search(r"ghz", value, re.I) and not re.search(r"snapdragon|exynos|dimensity|bionic|tensor|mediatek|unisoc", value, re.I):
-        return "CPU क्लॉक (चिपसेट नाम अपुष्ट)" if hindi else "CPU clock (chipset name unconfirmed)"
+        return "प्रोसेसर (CPU क्लॉक; चिपसेट का नाम पक्का नहीं)" if hindi else "Processor (CPU clock; chip name not confirmed)"
     if "display_type" in key and re.search(r"colou?r depth|16m", value, re.I):
-        return "स्क्रीन रंग गहराई" if hindi else "Display colour depth"
+        return "स्क्रीन के रंग" if hindi else "Display colours"
     return str(item.get("label") or key.replace("_", " ").title())
 
 
 def specification_value(key: str, item: dict) -> str:
     value = value_text(item.get("value"))
+    value = re.sub(r"^Colou?r Depth \(Main Display\)\s*", "", value, flags=re.I)
+    if key == "display_type_description" and re.fullmatch(r"16M", value):
+        value = "16 million colours"
+    if key == "ois" and value.upper() in ("YES", "NO"):
+        value = value.capitalize()
+    if key == "display_type":
+        value = re.sub(r"^\d+(?:\.\d+)?\s*(?:inch|in|\")\s+", "", value)
+    if key in ("battery_capacity_description",) and re.fullmatch(r"[0-9]+", value):
+        return value + " mAh"
+    if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
+        value = value[:-1].rstrip()
     units = {"display_inches": "in", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
              "rear_ultrawide_mp": "MP", "rear_telephoto_mp": "MP", "front_mp": "MP",
              "battery_mah_typical": "mAh", "wired_charging_max_w": "W",
              "security_support_years": "years", "os_upgrade_generations": "Android generations"}
     return value + " " + units[key] if key in units and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value) else value
+
+
+_CONCEPTS = [
+    ("chipset", ("chipset",), None, "Chipset", "चिपसेट"),
+    ("gpu", ("gpu",), r"\b(?:GPU|Adreno|Mali|Immortalis|PowerVR)\b", "GPU", "GPU"),
+    ("display_type", ("display_type", "display_type_description"), r"AMOLED|OLED|LCD|LTPO|IPS", "Display type", "स्क्रीन का प्रकार"),
+    ("display_size", ("display_inches", "display_size_description"), None, "Display size", "स्क्रीन का आकार"),
+    ("display_resolution", ("display_resolution", "display_resolution_description"), r"\d{3,4}\s?[x×*]\s?\d{3,4}|\bQ?HD\+?|FHD|1\.5K", "Display resolution", "स्क्रीन रेज़ोल्यूशन"),
+    ("refresh", ("display_refresh_max_hz", "display_refresh_description"), r"\d+\s?Hz", "Refresh rate", "रिफ्रेश रेट"),
+    ("main_camera", ("rear_main_mp",), r"\d+\s?MP", "Main camera", "मुख्य कैमरा"),
+    ("ultrawide", ("rear_ultrawide_mp",), r"ultra-?wide", "Ultra-wide camera", "अल्ट्रा-वाइड कैमरा"),
+    ("telephoto", ("rear_telephoto_mp",), r"telephoto|periscope", "Telephoto camera", "टेलीफोटो कैमरा"),
+    ("ois", ("ois",), r"\bOIS\b", "OIS", "OIS"),
+    ("front_camera", ("front_mp", "front_camera_system"), None, "Front camera", "फ्रंट कैमरा"),
+    ("battery", ("battery_mah_typical", "battery_capacity_description"), r"\d[\d,]*\s?mAh", "Battery capacity", "बैटरी क्षमता"),
+    ("charging", ("wired_charging_max_w", "charging_description"), r"\d+\s?W\b", "Charging speed", "चार्जिंग स्पीड"),
+    ("os", ("operating_system", "launch_android"), r"Android|iOS|One UI|HyperOS|ColorOS|OxygenOS|Funtouch|realme UI|Hello UI|Nothing OS", "Operating system", "ऑपरेटिंग सिस्टम"),
+    ("os_updates", ("os_upgrade_generations",), None, "OS upgrade promise", "OS अपग्रेड का वादा"),
+    ("security", ("security_support_years", "security_update_policy"), None, "Security update period", "सिक्योरिटी अपडेट अवधि"),
+    ("ip", ("ip_rating", "durability"), r"\bIP[X\d]\d", "Water/dust rating (IP)", "पानी/धूल रेटिंग (IP)"),
+    ("network", ("network_support",), r"\b5G\b", "Network support", "नेटवर्क सपोर्ट"),
+]
+
+
+def display_specs(specs: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
+    """Drop rows that repeat another row's fact in a different format."""
+    values = {key: specification_value(key, item) for key, item in specs}
+    def num(text):
+        found = re.findall(r"[0-9]+(?:\.[0-9]+)?", text.replace(",", ""))
+        return [float(x) for x in found]
+    drop = set()
+    pairs = [("battery_capacity_description", "battery_mah_typical"), ("display_refresh_description", "display_refresh_max_hz"),
+             ("front_camera_system", "front_mp"), ("display_resolution", "display_resolution_description")]
+    for extra, base in pairs:
+        if extra in values and base in values and num(values[extra])[:2] == num(values[base])[:2]:
+            drop.add(extra)
+    seen = set()
+    result = []
+    for key, item in specs:
+        marker = (specification_label(key, item).casefold(), values[key].casefold())
+        if key in drop or marker in seen:
+            continue
+        seen.add(marker)
+        result.append((key, item))
+    return result
+
+
+def missing_labels(card: dict, specs: list[tuple[str, dict]], hindi: bool = False) -> list[str]:
+    """Human labels for facts not yet documented, skipping facts already stated elsewhere on the page."""
+    present = {key for key, _ in specs}
+    text = " ".join(specification_value(key, item) for key, item in specs) + " " + model_title(card)
+    apple = str(card.get("brand", "")).casefold() == "apple"
+    out = []
+    for name, keys, pattern, en, hi in _CONCEPTS:
+        if present.intersection(keys):
+            continue
+        if pattern and re.search(pattern, text, re.I):
+            continue
+        if name == "os" and apple:
+            continue
+        if not set(card.get("missing_specifications") or []).intersection(keys):
+            continue
+        out.append(hi if hindi else en)
+    return out
 
 
 def dated(value: object) -> str | None:
@@ -353,7 +428,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     if compact:
         return '<div class="cw-decision-lens"><strong>' + esc(heading) + ':</strong><ul>' + "".join(evidence) + '</ul><p>' + esc(question) + '</p></div>'
     return ('<section class="cw-decision-lens"><h2>' +
-            ("खरीद से पहले इस मॉडल में क्या जाँचें?" if hindi else "A useful comparison question for this model") +
+            ("खरीद से पहले इस मॉडल में क्या जाँचें?" if hindi else "What to check on this model") +
             '</h2><h3>' + esc(heading) + '</h3><ul>' +
             "".join(evidence) + '</ul><p>' + esc(question) + '</p></section>')
 
@@ -369,16 +444,15 @@ def render_model(card: dict, related: list[dict]) -> str:
     checked_sources = ""
     if review:
         checked_sources = (
-            '<p class="mobile-fact-small">Additional manufacturer source checked '
+            '<p class="mobile-fact-small">We re-checked the maker’s page on '
             + esc(review["review_date"])
-            + ' for model identity. The individual field values remain saved manufacturer-source '
-              'research and are not a new hands-on verification. '
+            + ' to confirm this is the right model. '
             + esc(review["known_limitations"]) + '</p>'
         )
     headline = f"{title} specifications in India"
-    description = f"Explore documented {title} specifications, original manufacturer source links, missing evidence and exact-variant cautions. No live price or stock claims."
+    description = f"{title} specs for India: display, chipset, camera, battery and charging, each linked to the maker’s page, plus what to check before buying."
     rows = []
-    for key, item in specs:
+    for key, item in display_specs(specs):
         label = specification_label(key, item)
         value = specification_value(key, item)
         source = str(item["source_url"])
@@ -386,10 +460,10 @@ def render_model(card: dict, related: list[dict]) -> str:
         source_note = f'<span class="mobile-fact-small">Checked {esc(checked)}</span>' if checked else ""
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                     f'<td>{link(source, "Manufacturer source", "noopener noreferrer")} {source_note}</td></tr>')
-    missing = card.get("missing_specifications") or []
-    incomplete = ", ".join(str(key).replace("_", " ").title() for key in missing[:8])
-    missing_para = (f"<p>Not yet documented in this research: {esc(incomplete)}."
-                    f'{" Further fields remain unverified." if len(missing)>8 else ""}</p>') if missing else "<p>No additional fields are listed as missing in the current research export; that does not certify completeness.</p>"
+    missing = missing_labels(card, specs)
+    incomplete = ", ".join(missing)
+    missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
+                    if missing else "<p>We have the main specs for this phone, but always check the exact version you buy.</p>")
     c = card.get("research_budget_reference")
     budget_text = ('A dated retailer observation exists in the research dataset; it is used only as a budget-screening reference, '
                    'not a current price, stock signal or performance-ranking input.' if c else
@@ -465,7 +539,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <h1>{esc(headline)}</h1>
 <p class="lead">{esc(description)}</p>
 <div class="mobile-fact-note"><strong>Research, not a purchase recommendation.</strong>
-<p>Manufacturer-linked model facts appear below. A source-linked model specification does not certify every India RAM/storage configuration, hands-on performance, current availability or an exact retail listing. These pages never rank phones by dated prices.</p></div>
+<p>Below are this phone’s specs, each linked to the maker’s own page. Specs don’t tell you how the phone feels in use, which RAM/storage versions are in stock, or today’s price, so check those at the store. We never rank phones by price.</p></div>
 {date_label}
 {checked_sources}
 {photo_html}
@@ -474,8 +548,8 @@ def render_model(card: dict, related: list[dict]) -> str:
 <section><h2>Key documented facts</h2><ul>{facts}</ul>
 <p>Use the exact source links in the table; a headline battery capacity or megapixel count does not establish real-world battery or camera quality.</p></section>
 <section><h2>Specifications and original sources</h2>
-<p>{len(specs)} fields have source links in the saved research record. If a model has multiple memory variants, verify the exact one on the manufacturer's India page before choosing.</p>
-<div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Documented model-level specifications, not a tested review</caption>
+<p>{len(display_specs(specs))} specs, each with a link to where we found it. If the phone comes in more than one RAM/storage version, check the one you want on the maker’s India page.</p>
+<div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Specs from the maker, not a hands-on review</caption>
 <thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
@@ -483,7 +557,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A Croma link may lead only to the general phone category; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
-<section><h2>How this record was prepared</h2><p>Coupon World organizes source-linked manufacturer research. This is not a claim of first-hand phone ownership, testing, or an independent lab benchmark. Further evidence and corrections may change the record. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
+<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": headline, "url": canonical,
