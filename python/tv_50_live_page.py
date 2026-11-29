@@ -206,7 +206,10 @@ def build(output_root=None):
     markup = picker_page(rows, updated).replace("</head>", POPUP_ASSETS + "</head>", 1)
     for folder in (destination / "tvs", destination / "tvs" / "india-50"):
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "index.html").write_text(markup, encoding="utf-8")
+        # /tvs/india-50/ is a legacy alias of the hub: keep it reachable but out of the index.
+        alias = folder.name == "india-50"
+        page_markup = markup.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1) if alias else markup
+        (folder / "index.html").write_text(page_markup, encoding="utf-8")
     sitemap = destination / "sitemap.xml"
     if sitemap.exists():
         ns="http://www.sitemaps.org/schemas/sitemap/0.9"; ET.register_namespace("",ns); tree=ET.parse(sitemap); root=tree.getroot()

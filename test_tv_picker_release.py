@@ -24,6 +24,11 @@ class TVPickerRelease(unittest.TestCase):
             self.assertIn("<noscript>", markup)
             self.assertIn("Viewing distance", markup)
             self.assertNotRegex(markup, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
+            self.assertIn('content="noindex,follow"', (root / "tvs/india-50/index.html").read_text(encoding="utf-8"))
+            for detail in root.glob("tvs/*/index.html"):
+                detail_markup = detail.read_text(encoding="utf-8")
+                if "amazon.in" in detail_markup:
+                    self.assertIn("As an Amazon Associate I earn from qualifying purchases", detail_markup, detail)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
             self.assertEqual(schema["@graph"][0]["numberOfItems"], 50)
             self.assertEqual(schema["@graph"][1]["@type"], "FAQPage")

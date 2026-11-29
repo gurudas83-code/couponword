@@ -226,7 +226,7 @@ def publish_details(destination, rows):
         shopping = (
             '<section id="tv-detail-retailers" style="margin-block:20px">'
             f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर कीमत देखें ↗</a></p>'
-            '<p>Affiliate link — खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही।</p>'
+            '<p>Affiliate link — खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही। As an Amazon Associate I earn from qualifying purchases.</p>'
             f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
             f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a></p>'
             '<p><a href="/tvs/">सभी TVs compare करें</a></p></section>'

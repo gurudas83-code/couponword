@@ -565,9 +565,9 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
              "Compare the documented facts for your own needs, then check exact RAM/storage, current availability and final prices at the retailer.") +
             '</p>' + links + '</section></article></main>' +
             '<footer class="cw-pilot-wrap">' +
-            ("संपादकीय शोध; न कोई नया परफॉर्मेंस रैंक, न लाइव कीमत या स्टॉक का दावा।"
+            ("संपादकीय शोध; न कोई नया परफॉर्मेंस रैंक, न लाइव कीमत या स्टॉक का दावा। As an Amazon Associate I earn from qualifying purchases."
              if hindi else
-             "Editorial research only. No current price, stock, measured-performance winner or independently certified top-30 sales rank.") +
+             "Editorial research only. No current price, stock, measured-performance winner or independently certified top-30 sales rank. As an Amazon Associate I earn from qualifying purchases.") +
             '</footer></body></html>'
         )
         target = destination / path.lstrip("/")
