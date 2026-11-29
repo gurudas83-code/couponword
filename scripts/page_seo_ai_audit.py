@@ -162,7 +162,8 @@ def audit(root: Path) -> dict:
             fails.append("affiliate")
         if len(markup.encode()) > 150_000:
             fails.append("size")
-        if FAKE.search(text):
+        fake = FAKE.search(text)
+        if fake:
             fails.append("clean")
         in_sitemap = url in sitemap
         if indexable != in_sitemap:
@@ -176,6 +177,7 @@ def audit(root: Path) -> dict:
             "title": title, "title_len": len(title), "description_len": len(desc), "words": words,
             "schema_types": sorted(set(map(str, types))), "amazon_links": len(amazon),
             "inbound_links": len(inbound.get(url, ())), "kb": round(len(markup.encode()) / 1024),
+            "clean_match": text[max(0, fake.start() - 60): fake.end() + 60] if fake else "",
         })
     robots_txt = (root / "robots.txt").read_text(encoding="utf-8") if (root / "robots.txt").exists() else ""
     site = {
@@ -214,6 +216,9 @@ def main(argv: list[str] | None = None) -> int:
     print("indexable failures:", json.dumps(dict(sorted(report["indexable_failures"].items(), key=lambda x: -x[1]))))
     critical = [r["url"] for r in idx if r["critical"]]
     print("pages with critical issues:", len(critical))
+    for r in idx:
+        if r["critical"]:
+            print("  CRITICAL", r["url"], r["critical"], r.get("clean_match") or "")
     return 1 if (args.fail_on_critical and critical) else 0
 
 
