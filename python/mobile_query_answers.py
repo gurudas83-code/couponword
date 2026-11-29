@@ -82,7 +82,7 @@ EDITORIAL_TITLES = {
  'best battery phone under 35000':('Battery-focused phones under ₹35,000: evidence and trade-offs','₹35,000 से कम में बैटरी प्राथमिकता वाले फोन'),
  'galaxy a36 vs galaxy a56':('Samsung Galaxy A36 5G vs Galaxy A56 5G: sourced comparison','Samsung Galaxy A36 5G बनाम Galaxy A56 5G: स्रोत आधारित तुलना'),
  'camera mast hona chahiye 20k tak':('Camera-first phones under ₹20,000: what the specs show','₹20,000 तक अच्छे कैमरे वाले फोन: स्पेसिफिकेशन क्या बताते हैं'),
- 'gaming phone under 20k':('Gaming phones under ₹20,000: chipset, refresh rate and cooling checks','₹20,000 से कम के गेमिंग फोन: चिपसेट, रिफ्रेश रेट और कूलिंग'),
+ 'gaming phone under 20k':('Gaming phones under ₹20,000: chipset and refresh-rate checks','₹20,000 से कम के गेमिंग फोन: चिपसेट और रिफ्रेश रेट'),
  'phone for bgmi under 25000':('Phones for BGMI under ₹25,000: hardware to check','₹25,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
  'phone under 20k camera achha but battery more important':('Battery first, good camera: phones under ₹20,000','₹20,000 से कम: बैटरी पहले, कैमरा भी अच्छा'),
  'long software updates phone under 18000 parents ke liye':('Phones for parents under ₹18,000 with long software updates','माता-पिता के लिए ₹18,000 तक लंबे अपडेट वाले फोन'),

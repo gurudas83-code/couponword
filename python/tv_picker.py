@@ -263,6 +263,13 @@ def size_card(row):
     )
 
 
+def latest_check():
+    from python.tv_50_live_page import SPEC_OVERRIDES
+    day = max(o["checked"] for o in SPEC_OVERRIDES)
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    return f"{int(day[8:])} {months[int(day[5:7]) - 1]} {day[:4]}"
+
+
 def publish_sizes(destination, rows):
     for size, (intro, question, answer) in SIZE_GUIDES.items():
         path = f"/tvs/{size}-inch/"
@@ -283,7 +290,7 @@ def publish_sizes(destination, rows):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(head(title, description, path, schema, noindex=len(matches) < 3) +
             f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="/tvs/">सभी TVs compare करें</a></nav>'
-            f'<h1>{esc(title)}</h1><p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर spec manufacturer या retailer source से लिया गया है, जो field पक्का नहीं है वह नहीं दिखाया गया।</p>'
+            f'<h1>{esc(title)}</h1><p class="byline">TV catalogue में सबसे नई निर्माता-स्रोत जाँच: {esc(latest_check())}</p><p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर spec manufacturer या retailer source से लिया गया है, जो field पक्का नहीं है वह नहीं दिखाया गया।</p>'
             f'<p><a href="/tvs/tv-size-calculator/">कमरे का आकार जाँचें</a> · <a href="/tvs/?distance={next(d for d, lo, hi in DISTANCES if lo <= size <= (hi or 999))}">Picker में यह size खोलें</a></p>'
             f'<h2>{size} इंच के मॉडल</h2><div class="tv-grid">{"".join(size_card(row) for row in matches)}</div>'
             '<p><small>Affiliate links — खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही। Prices तभी दिखाए जाएँगे जब तारीख और retailer source दर्ज हों।</small></p>'
