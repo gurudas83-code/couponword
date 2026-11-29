@@ -29,6 +29,16 @@ def unit(value, suffix):
         rf"\g<1>{suffix}", text, count=1, flags=re.I,
     )
 
+def split_audio(value):
+    text = str(value or "").strip()
+    if text.casefold() in {"", "unknown", "unverified", "not verified", "n/a", "none"}:
+        return None, ""
+    match = re.match(r"^(\d+(?:\.\d+)?)\s*W*\b\s*", text, re.I)
+    if not match:
+        return None, text
+    return float(match[1]), text[match.end():].lstrip(" ·,;-")
+
+
 def public_notes(value):
     text = str(value or "").strip()
     text = re.sub(r"\s*\|\s*2026-11-10:.*?(?=\||$)", "", text, flags=re.I)
@@ -54,7 +64,7 @@ def load_50_rows():
         raw_notes = str(row.get("notes") or "")
         row["catalogue"] = "50-model catalogue"
         row["refresh"] = unit(row.get("refresh"), "Hz")
-        row["audio"] = unit(row.get("audio"), "W")
+        row["speaker_watts"], row["audio_formats"] = split_audio(row.pop("audio", None))
         if row.get("code") == "55C6K":
             row["refresh"] = "144Hz claim; Croma lists 120Hz"
         row["notes"] = public_notes(row.get("notes"))
@@ -187,8 +197,10 @@ def spec_popup(dialog_id, name, slug=None, code=None):
 
 
 def card(item, index):
+    watts = item.get("speaker_watts")
+    speaker_label = f"{watts:g} W" if watts is not None else ""
     price = f"₹{int(item['observedPrice']):,} · dated research reference" if item.get("observedPrice") else "Price not verified live"
-    spec = " · ".join(x for x in [item.get("technology"),item.get("resolution"),item.get("refresh"),item.get("hdr"),item.get("os"),item.get("audio")] if x)
+    spec = " · ".join(x for x in [item.get("technology"),item.get("resolution"),item.get("refresh"),item.get("hdr"),item.get("os"),speaker_label,item.get("audio_formats")] if x)
     links = "".join(f'<a href="{esc(url)}" target="_blank" aria-label="Open {retailer_label(item,key,label)} listing for {esc(item.get("model"))}" rel="noopener noreferrer nofollow"><strong>{retailer_label(item,key,label)}</strong><span>{"Browse retailer" if retailer_label(item,key,label) == "Browse" else "View price / listing"} ↗</span></a>' for key,label,host,path in [("flipkart","Flipkart","flipkart.com","search?q="),("amazon","Amazon","amazon.in","s?k="),("croma","Croma","croma.com","search/?text=")] for url in [retailer_url(item,key,host,path)])
     source = f'<a href="{esc(item.get("official"))}" target="_blank" rel="noopener noreferrer nofollow">Source ↗</a>' if item.get("official") else '<span class="source-missing">Source link not provided</span>'
     dialog_id = f"tv-spec-{index}"
@@ -238,11 +250,11 @@ def build(output_root=None):
         html_doc = html_doc.replace("</body>", '<footer class="shell"><p>Research catalogue only: prices and stock are dated references, not live offers. Retailer links open search or product pages; confirm the exact model before purchase.</p><p>Coupon World participates in affiliate programmes, including Amazon Associates, where applicable.</p></footer></body>')
         old_filters = '<div class="filters"><input id="q" placeholder="Search brand, model or technology" aria-label="Search TVs"><select id="size"><option value="">All sizes</option><option>32</option><option>43</option><option>50</option><option>55</option><option>65</option><option>75</option></select><span id="count" aria-live="polite"></span></div>'
         brand_options = ''.join(f'<option value="{esc(brand)}">{esc(brand)}</option>' for brand in sorted({str(row.get("brand") or "").strip() for row in rows if row.get("brand")}))
-        new_filters = f'<div class="filters"><input id="q" placeholder="Search brand or model" aria-label="Search TVs"><select id="size"><option value="">All sizes</option><option>32</option><option>43</option><option>50</option><option>55</option><option>65</option><option>75</option></select><select id="brand-filter" aria-label="Filter by brand"><option value="">All brands</option>{brand_options}</select><select id="tech-filter" aria-label="Filter by panel technology"><option value="">All panel types</option><option>LED/LCD</option><option>QLED</option><option>Mini-LED</option><option>OLED</option><option>QNED</option></select><select id="refresh-filter" aria-label="Filter by refresh rate"><option value="">All refresh rates</option><option value="60">60Hz</option><option value="120">120Hz+</option></select><select id="verified-filter" aria-label="Filter by evidence"><option value="">All evidence</option><option value="verified">Verified only</option></select><select id="sort-filter" aria-label="Sort TV models"><option value="verified">Verified first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select><span id="count" aria-live="polite"></span></div>'
+        new_filters = f'<div class="filters"><input id="q" placeholder="Search brand or model" aria-label="Search TVs"><select id="size"><option value="">All sizes</option><option>32</option><option>43</option><option>50</option><option>55</option><option>65</option><option>75</option></select><select id="brand-filter" aria-label="Filter by brand"><option value="">All brands</option>{brand_options}</select><select id="tech-filter" aria-label="Filter by panel technology"><option value="">All panel types</option><option>LED/LCD</option><option>QLED</option><option>Mini-LED</option><option>OLED</option><option>QNED</option></select><select id="refresh-filter" aria-label="Filter by refresh rate"><option value="">All refresh rates</option><option value="60">60Hz</option><option value="120">120Hz+</option></select><select id="verified-filter" aria-label="Filter by evidence"><option value="">All evidence</option><option value="verified">Verified only</option></select><span id="count" aria-live="polite"></span></div>'
         html_doc = html_doc.replace(old_filters, new_filters)
         html_doc = html_doc.replace('</style>', 'html,body{max-width:100%;overflow-x:hidden}.card-compare{display:block;margin:10px 0;color:#0f3d70;font-size:12px;font-weight:800}.all-compare{margin:22px 0;padding:18px;border:1px solid #bae6fd;border-radius:16px;background:#eff6ff}.all-compare span{display:inline-block;margin:4px;padding:7px 10px;border-radius:8px;background:#fff;color:#0f3d70;font-weight:800}.compatibility{width:100%;max-width:100%;overflow:hidden}.compatibility *{max-width:100%}.cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:100%}.cr-card{min-width:0;overflow-wrap:anywhere;padding:12px;border:1px solid #dbeafe;border-radius:12px;background:#fff}.cr-card h3{font-size:15px;overflow-wrap:anywhere}.cr-card p{overflow-wrap:anywhere}.cr-comparison-table,.cr-comparison-table table{display:block;width:100%;max-width:100%;overflow:hidden;table-layout:fixed}.cr-comparison-table td{white-space:normal;overflow-wrap:anywhere;word-break:break-word}@media(max-width:520px){.cr-grid{grid-template-columns:1fr}.compatibility{width:100%;max-width:100%}}</style>', 1)
         compare_panel = '<section id="all-compare" class="all-compare" hidden><h2>Compare selected TVs</h2><p id="all-compare-status"></p><div id="all-compare-list"></div></section>'
-        compare_script = '<script>window.addEventListener("DOMContentLoaded",()=>{const root=document.querySelector("#grid"),all=[...document.querySelectorAll(".tv50-card")],q=document.querySelector("#q"),s=document.querySelector("#size"),b=document.querySelector("#brand-filter"),t=document.querySelector("#tech-filter"),r=document.querySelector("#refresh-filter"),v=document.querySelector("#verified-filter"),o=document.querySelector("#sort-filter"),count=document.querySelector("#count");const verified=c=>c.dataset.status.toLowerCase()==="verified source";const apply=()=>{const x=q.value.toLowerCase().trim();const visible=all.filter(c=>(!x||c.dataset.search.includes(x))&&(!s.value||c.dataset.size===s.value)&&(!b.value||c.dataset.brand===b.value)&&(!t.value||c.dataset.tech.toLowerCase().includes(t.value.toLowerCase()))&&(!r.value||(r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")))&&(!v.value||verified(c)));const order=[...all].sort((a,b)=>{if(o.value==="price-low"||o.value==="price-high"){const ap=Number(a.dataset.price)||Infinity,bp=Number(b.dataset.price)||Infinity;return o.value==="price-low"?ap-bp:bp-ap}return Number(verified(b))-Number(verified(a))});order.forEach(c=>root.appendChild(c));let n=0;all.forEach(c=>{const ok=visible.includes(c);c.hidden=!ok;if(ok)n++});count.textContent=n+" TV models shown"};[q,s,b,t,r,v,o].forEach(x=>x.addEventListener("input",apply));[s,b,t,r,v,o].forEach(x=>x.addEventListener("change",apply));document.querySelectorAll("[data-card-compare]").forEach(x=>x.addEventListener("change",()=>{const selected=[...document.querySelectorAll("[data-card-compare]:checked")].slice(0,3),panel=document.querySelector("#all-compare");panel.hidden=selected.length<2;document.querySelector("#all-compare-status").textContent=selected.length+" selected · choose up to 3 models";document.querySelector("#all-compare-list").innerHTML=selected.map(x=>`<span>${x.closest(".tv50-card").querySelector("h2").textContent}</span>`).join(" · ")}));apply()});</script>'
+        compare_script = '<script>window.addEventListener("DOMContentLoaded",()=>{const root=document.querySelector("#grid"),all=[...document.querySelectorAll(".tv50-card")],q=document.querySelector("#q"),s=document.querySelector("#size"),b=document.querySelector("#brand-filter"),t=document.querySelector("#tech-filter"),r=document.querySelector("#refresh-filter"),v=document.querySelector("#verified-filter"),count=document.querySelector("#count");const verified=c=>c.dataset.status.toLowerCase()==="verified source";const apply=()=>{const x=q.value.toLowerCase().trim();const visible=all.filter(c=>(!x||c.dataset.search.includes(x))&&(!s.value||c.dataset.size===s.value)&&(!b.value||c.dataset.brand===b.value)&&(!t.value||c.dataset.tech.toLowerCase().includes(t.value.toLowerCase()))&&(!r.value||(r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")))&&(!v.value||verified(c)));const order=[...all].sort((a,b)=>{return Number(verified(b))-Number(verified(a))});order.forEach(c=>root.appendChild(c));let n=0;all.forEach(c=>{const ok=visible.includes(c);c.hidden=!ok;if(ok)n++});count.textContent=n+" TV models shown"};[q,s,b,t,r,v].forEach(x=>x.addEventListener("input",apply));[s,b,t,r,v].forEach(x=>x.addEventListener("change",apply));document.querySelectorAll("[data-card-compare]").forEach(x=>x.addEventListener("change",()=>{const selected=[...document.querySelectorAll("[data-card-compare]:checked")].slice(0,3),panel=document.querySelector("#all-compare");panel.hidden=selected.length<2;document.querySelector("#all-compare-status").textContent=selected.length+" selected · choose up to 3 models";document.querySelector("#all-compare-list").innerHTML=selected.map(x=>`<span>${x.closest(".tv50-card").querySelector("h2").textContent}</span>`).join(" · ")}));apply()});</script>'
         html_doc = html_doc.replace('<option value="60">60Hz</option>', '<option value="50">50Hz</option><option value="60">60Hz</option>')
         compare_script = compare_script.replace(
             'r.value==="60"?c.dataset.refresh.includes("60"):!c.dataset.refresh.includes("60")',
@@ -256,7 +268,10 @@ def build(output_root=None):
     sitemap = destination / "sitemap.xml"
     if sitemap.exists():
         ns="http://www.sitemaps.org/schemas/sitemap/0.9"; ET.register_namespace("",ns); tree=ET.parse(sitemap); root=tree.getroot()
-        for url in ("https://coupon-world.in/tvs/","https://coupon-world.in/tvs/india-50/"):
+        for entry in root.findall(f"{{{ns}}}url"):
+            if entry.findtext(f"{{{ns}}}loc") == "https://coupon-world.in/tvs/india-50/":
+                root.remove(entry)
+        for url in ("https://coupon-world.in/tvs/",):
             if not any(node.text == url for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc")):
                 node=ET.SubElement(root,f"{{{ns}}}url"); ET.SubElement(node,f"{{{ns}}}loc").text=url
         tree.write(sitemap,encoding="utf-8",xml_declaration=True)
