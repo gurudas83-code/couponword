@@ -56,6 +56,16 @@ class TVPickerRelease(unittest.TestCase):
             self.assertNotIn("gaming", use_tags(dict(row, refresh=refresh)))
         self.assertNotIn("gaming", use_tags(dict(row, hdmi="3 HDMI")))
         self.assertNotIn("sound", use_tags(dict(row, speaker_watts=20)))
+        self.assertIn("gaming", use_tags(dict(row, hdmi="4 (4K 120Hz, eARC, VRR, ALLM)")))
+        self.assertIn("gaming", use_tags(dict(row, hdmi="4 (4K 144Hz)")))
+        self.assertNotIn("gaming", use_tags(dict(row, hdmi="4 (4K 60Hz)")))
+
+    def test_manufacturer_overrides(self):
+        rows = {row.get("code"): row for row in load_50_rows()}
+        self.assertIn("claim", rows["QA55QN90FAULXL"]["refresh"])
+        self.assertNotIn("gaming", use_tags(rows["QA55QN90FAULXL"]))
+        for code in ("OLED55C6PLA", "OLED55G6PLA", "K-55XR80M2", "QA55QN80HAULXL", "65Q6C"):
+            self.assertIn("gaming", use_tags(rows[code]), code)
 
     def test_size_guides(self):
         from python.tv_picker import SIZE_GUIDES

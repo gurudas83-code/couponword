@@ -18,7 +18,7 @@ SIZE_GUIDES = {
 }
 DISTANCES = ((5, 32, 32), (6, 40, 43), (8, 50, 55), (10, 65, 65), (12, 75, None))
 USES = {
-    "gaming": ("गेमिंग / PS5", "दर्ज native refresh कम से कम 120 Hz और HDMI 2.1 की पुष्टि।"),
+    "gaming": ("गेमिंग / PS5", "दर्ज native refresh कम से कम 120 Hz, और HDMI 2.1 या HDMI पर 4K 120 Hz+ input की पुष्टि।"),
     "bright": ("रोशनी वाला कमरा", "QD Mini-LED, Mini-LED या QLED। स्क्रीन पर पड़ने वाली चमक भी जाँचें।"),
     "movies": ("फ़िल्में", "Dolby Vision या OLED पैनल।"),
     "bedroom": ("बेडरूम", "32 से 43 इंच की स्क्रीन।"),
@@ -68,7 +68,7 @@ def use_tags(row):
     tech = panel(row)
     fast = hz is not None and hz >= 120
     return [key for key, passed in {
-        "gaming": fast and bool(re.search(r"\bHDMI\s*2\.1\b", clean(row.get("hdmi")), re.I)),
+        "gaming": fast and bool(re.search(r"\bHDMI\s*2\.1\b|\b4K\s*1(?:[2-9]\d)\s*Hz\b|\b4K1[2-9]\d\b", clean(row.get("hdmi")), re.I)),
         "bright": tech in {"QD Mini-LED", "Mini-LED", "QLED"},
         "movies": tech == "OLED" or "dolby vision" in clean(row.get("hdr")).casefold(),
         "bedroom": 32 <= int(row.get("size") or 0) <= 43,

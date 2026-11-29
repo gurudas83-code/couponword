@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA50 = ROOT / "data" / "tv_50_catalogue.json"
 DATA20 = ROOT / "data" / "india_tv_earbuds_40_catalogue.json"
 DATA_CATEGORY = ROOT / "data" / "category_research_verified.json"
+SPEC_OVERRIDES = json.loads((ROOT / "data" / "tv_spec_overrides.json").read_text(encoding="utf-8"))["overrides"]
 
 def esc(value): return html.escape(str(value or ""), quote=True)
 def unit(value, suffix):
@@ -56,11 +57,9 @@ def load_50_rows():
         if key in seen: continue
         seen.add(key)
         row = dict(item)
-        if row.get("code") == "OLED55C6PLA" and row.get("official") == "https://www.lg.com/in/tv-soundbars/oled-evo/oled55c6pla/":
-            row["hdmi"] = "HDMI 2.1"
-        if row.get("code") == "K-55XR80M2" and row.get("official") == "https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications":
-            row["hdmi"] = "HDMI 2.1 features: 4K120, eARC, VRR, ALLM and SBTM"
-            row["refresh"] = "120"
+        for override in SPEC_OVERRIDES:
+            if row.get("code") == override["code"] and row.get("official") == override["official"]:
+                row.update(override["set"])
         # The legacy catalogue lacks per-observation dates and retailer provenance.
         row["observedPrice"] = None
         raw_notes = str(row.get("notes") or "")

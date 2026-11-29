@@ -1,0 +1,15 @@
+{
+  "_note": "Manufacturer-page corrections applied on top of tv_50_catalogue.json. An override applies only when both code and official URL match the catalogue row.",
+  "overrides": [
+    {"code": "OLED55C6PLA", "official": "https://www.lg.com/in/tv-soundbars/oled-evo/oled55c6pla/", "checked": "2026-11-29",
+     "set": {"hdmi": "HDMI 2.1"}},
+    {"code": "K-55XR80M2", "official": "https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications", "checked": "2026-11-29",
+     "set": {"hdmi": "HDMI 2.1 features: 4K120, eARC, VRR, ALLM and SBTM", "refresh": "120"}},
+    {"code": "OLED55G6PLA", "official": "https://www.lg.com/in/tv-soundbars/oled-evo/oled55g6pla/", "checked": "2026-11-29",
+     "set": {"hdmi": "4 (4K 120Hz, eARC, VRR, ALLM)"}},
+    {"code": "65Q6C", "official": "https://www.tcl.com/in/en/tvs/65q6c", "checked": "2026-11-29",
+     "set": {"hdmi": "HDMI 2.1 (manufacturer gaming feature; port count not listed)"}},
+    {"code": "QA55QN90FAULXL", "official": "https://www.samsung.com/in/tvs/qled-tv/qn90f-55-inch-neo-qled-4k-mini-led-smart-tv-qa55qn90faulxl/", "checked": "2026-11-29",
+     "set": {"refresh": "165Hz claim (Motion Xcelerator; native refresh not stated)", "hdmi": "4 (4K 165Hz, PC games)"}}
+  ]
+}
