@@ -39,7 +39,7 @@ def budget_examples(destination, guide, hindi=False):
     for card in selected[:6]:
         title = model_title(card)
         path = ("/hi" if hindi else "") + "/phones/" + slug_for(card) + "/"
-        facts = " · ".join(f"{esc(k)}: {esc(v)}" for k,v in summary_fields(card, 3))
+        facts = " · ".join(f"{esc(k)}: {esc(v)}" for k,v in summary_fields(card, 3, hindi))
         ref = card["research_budget_reference"]
         date_label = "बजट प्रमाण की जाँच" if hindi else "Budget evidence checked"
         iso = re.search(r"\d{4}-\d{2}-\d{2}", str(ref["checked_at"]))
