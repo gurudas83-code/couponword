@@ -27,6 +27,9 @@ class TVPickerRelease(unittest.TestCase):
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
             self.assertEqual(schema["@graph"][0]["numberOfItems"], 50)
             self.assertEqual(schema["@graph"][1]["@type"], "FAQPage")
+            payload = json.loads(re.search(r'<script type="application/json" id="cr-payload">(.*?)</script>', markup, re.S)[1])
+            self.assertGreaterEqual(len(payload["records"]), 4)
+            self.assertEqual(markup.count('data-model="'), len(payload["records"]))
             routes = set()
             for row in load_50_rows():
                 route = model_route(row)
@@ -53,6 +56,24 @@ class TVPickerRelease(unittest.TestCase):
             self.assertNotIn("gaming", use_tags(dict(row, refresh=refresh)))
         self.assertNotIn("gaming", use_tags(dict(row, hdmi="3 HDMI")))
         self.assertNotIn("sound", use_tags(dict(row, speaker_watts=20)))
+
+    def test_size_guides(self):
+        from python.tv_picker import SIZE_GUIDES
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            rows = load_50_rows()
+            for size in SIZE_GUIDES:
+                markup = (root / f"tvs/{size}-inch/index.html").read_text(encoding="utf-8")
+                count = sum(int(row["size"]) == size for row in rows)
+                self.assertEqual(markup.count('class="tv50-card"'), count)
+                self.assertEqual(len(re.findall(r'href="https://www\.amazon\.in/[^"]*tag=guru07cc-21', markup)), count)
+                self.assertIn("As an Amazon Associate", markup)
+                self.assertEqual(markup.count("<h1>"), 1)
+                self.assertNotRegex(markup, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
+                json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
+                robots = re.search(r'name="robots" content="([^"]+)"', markup)[1]
+                self.assertEqual(robots.startswith("noindex"), count < 3)
 
 
 if __name__ == "__main__":
