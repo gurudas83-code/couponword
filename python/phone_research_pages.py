@@ -82,8 +82,15 @@ def slug_for(card: dict) -> str:
     return re.sub(r"[^a-z0-9]+", "-", label.casefold()).strip("-")
 
 
+# A few imported records carry a lowercase brand ("lava", "samsung"); show the
+# manufacturer's own spelling. Brands styled lowercase by the maker stay as-is.
+BRAND_DISPLAY = {"lava": "Lava", "samsung": "Samsung"}
+
+
 def model_title(card: dict) -> str:
-    return f'{card["brand"]} {card["model"]}'.strip()
+    brand = str(card.get("brand") or "").strip()
+    brand = BRAND_DISPLAY.get(brand, brand)
+    return f'{brand} {card["model"]}'.strip()
 
 
 def value_text(value: object) -> str:
