@@ -36,6 +36,9 @@ REVIEWED_SPECS = {
     "chipset", "display_type_description", "display_refresh_description",
     "battery_capacity_description", "charging_description", "rear_camera_system", "india_variant_description",
     "front_camera_system", "memory_storage_description", "operating_system", "durability", "audio", "colour_options",
+    "main_display_resolution", "cover_display_resolution", "display_refresh_rate", "front_cameras",
+    "folded_dimensions", "unfolded_dimensions", "weight", "ingress_protection",
+    "5g_bands", "sim", "nfc", "usb", "in_box", "india_manufacturer",
 }
 APPROVED = {
     "Motorola Signature 27": ("motorola", "signature 27", "motorola.in"),
@@ -243,9 +246,43 @@ def _hub(cards: list[dict]) -> str:
     )
 
 
+def _fold6_editorial(card):
+    checked = date.fromisoformat(card["research_checked_at"]).strftime("%d %B %Y")
+    status = f"""
+<section aria-labelledby="fold6-status"><h2 id="fold6-status">vivo X Fold6 — India Research Status</h2>
+<dl class="cr-detail-facts">
+<div><dt>India variant</dt><dd>12 GB RAM + 512 GB storage</dd></div>
+<div><dt>Manufacturer specifications</dt><dd>Verified against vivo India</dd></div>
+<div><dt>Current retailer price</dt><dd>Not checked</dd></div>
+<div><dt>Stock and availability</dt><dd>Not independently verified</dd></div>
+<div><dt>Hands-on testing</dt><dd>Not performed</dd></div>
+<div><dt>Last specification check</dt><dd>{checked}</dd></div></dl></section>
+<section><h2>Key specifications</h2><dl class="cr-detail-facts">
+<div><dt>Main display</dt><dd>8.02-inch AMOLED</dd></div>
+<div><dt>Cover display</dt><dd>6.51-inch AMOLED</dd></div>
+<div><dt>Processor</dt><dd>Dimensity 9500 Super Edition</dd></div>
+<div><dt>Battery and charging</dt><dd>6,900 mAh typical · up to 80 W FlashCharge</dd></div></dl></section>
+"""
+    notes = f"""
+<section><h2>What is confirmed</h2><p>vivo India lists one 12 GB / 512 GB configuration. The India spec sheet documents both displays, cameras, radio bands, IP ratings and box contents.</p></section>
+<section><h2>What is not confirmed</h2><p>Current price, local stock, delivery, seller warranty and hands-on performance have not been independently checked.</p></section>
+<section><h2>Pros based on specifications</h2><ul><li>The large inner screen gives documents and split-screen apps more space, while the cover display is available for quick tasks.</li><li>The box includes a power adapter and case. The main and telephoto cameras list optical stabilisation.</li></ul></section>
+<section><h2>Limitations</h2><p>The phone is 9.40 mm thick when folded and weighs 228 g before the main-screen protective films. Up to 80 W requires the original charging equipment, and IP ratings describe controlled tests. Actual runtime, camera results and hinge durability need separate testing.</p></section>
+<section><h2>vivo X Fold6 vs Samsung Galaxy Z Fold7</h2><p>Compare the India specifications for these two exact models. The X Fold6 lists an 8.02-inch inner display, 6,900 mAh typical battery and a 9.40 mm folded thickness. The Galaxy Z Fold7 lists an 8.0-inch inner display, 4,400 mAh typical battery and an 8.9 mm folded thickness. Consider the vivo if listed battery capacity matters more, or the Samsung if folded thickness matters more. Battery capacity alone does not establish runtime.</p><p><a href="https://www.samsung.com/in/smartphones/galaxy-z-fold7/">Samsung India Galaxy Z Fold7 source</a></p></section>
+<section><h2>FAQ</h2>
+<details><summary>Does the India version include a charger and case?</summary><p>Yes. vivo India lists a USB power adapter, Type-C cable and phone case.</p></details>
+<details><summary>What is the configuration in India?</summary><p>vivo India lists 12 GB physical RAM and 512 GB storage.</p></details>
+<details><summary>Does it support dual 5G SIMs?</summary><p>vivo lists two nano-SIM slots and 5G + 5G Dual SIM Dual Active. Network functionality depends on your carrier and software.</p></details>
+<details><summary>Has the current price been checked?</summary><p>No. Confirm the exact India configuration, stock and checkout price with the seller.</p></details></section>
+<section><h2>Official source and last checked date</h2><p>Specifications checked {checked}. <a href="{escape(card["manufacturer_page"], quote=True)}">vivo India official specifications</a></p></section>
+"""
+    return status, notes
+
+
 def _detail_page(card: dict) -> str:
     """Model identity and documented facts; not thin indexable SEO or a priced offer."""
     name = _name(card)
+    fold6 = card["model_key"] == "vivo|x fold6"
     route = detail_route(card["model_key"])
     specs = "".join(
         '<div class="cr-fact"><dt>' + escape(key.replace("_", " ").title()) +
@@ -268,12 +305,26 @@ def _detail_page(card: dict) -> str:
         escape(ref["source_url"], quote=True) + '" rel="noopener noreferrer nofollow" target="_blank">' +
         escape(ref["retailer"]) + '</a>. Current price and local availability unverified.</p>') if ref else ""
     visual = _review_views(card, name, linked=False)
+    if fold6:
+        status, editorial = _fold6_editorial(card)
+        visual = visual.replace('alt="Two illustrated views of vivo X Fold6"',
+                                'alt="vivo X Fold6 foldable smartphone research illustration"').replace(
+            '<figcaption>AI-generated · two views of the same model</figcaption>',
+            '<figcaption><strong>AI-generated illustration · Not an actual product photo</strong></figcaption>')
+        intro = '<p>Specifications verified; live price and stock not checked.</p>' + status
+        price_note = ('<p>Current retailer price is not shown because a fresh exact-SKU price check is unavailable. '
+                      'Check Amazon, Flipkart or <a href="https://shop.vivo.com/in/">vivo Store</a> before purchasing.</p>')
+    else:
+        intro = '<p>Manufacturer-linked smartphone research · exact India retail variants and availability not certified.</p>'
+        price_note = ('<p class="cr-muted"><strong>Current price unavailable.</strong> '
+                      'No exact-variant, fresh, publisher-authorized API price has passed verification. '
+                      'Retailer prices, stock, delivery location and warranty must be checked on their websites.</p>')
+        editorial = ""
     body = (
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB +
         '">New India mobiles</a> / ' + escape(name) + '</p>'
         '<article class="cr-detail"><h1>' + escape(name) + '</h1>'
-        '<p>Manufacturer-linked smartphone research · exact India retail variants '
-        'and availability not certified.</p>'
+        + intro
         + visual
         + '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>'
         + '<h2>Specifications</h2>' +
@@ -281,16 +332,13 @@ def _detail_page(card: dict) -> str:
          '<p>Manufacturer model source is recorded; technical fields are pending '
          'source-by-source verification. Do not assume missing specifications.</p>') +
         '<h2>Price and availability</h2>'
-        '<p class="cr-muted"><strong>Current price unavailable.</strong> '
-        'No exact-variant, fresh, publisher-authorized API price has passed verification. '
-        'Retailer prices, stock, delivery location and warranty must be checked on their websites.</p>'
-        + dated_note + '<h2>Check retailer listings</h2><ul>' + links + '</ul>'
+        + price_note + ("" if fold6 else dated_note) + '<h2>Check retailer listings</h2><ul>' + links + '</ul>'
         '<p><a href="' + escape(card["manufacturer_page"], quote=True) +
         '" rel="noopener noreferrer" target="_blank">Official manufacturer page '
         '(product photography and specifications)</a></p>'
         '<p>Search results are not verified SKU listings and do not constitute '
-        'a price comparison. As an Amazon Associate we may earn from qualifying purchases.</p>'
-        '</article>'
+        'a price comparison. As an Amazon Associate I earn from qualifying purchases.</p>'
+        + editorial + '</article>'
     )
     html = doc(name + " — manufacturer-source India specifications",
                "India manufacturer-source specifications and retailer searches for " +
