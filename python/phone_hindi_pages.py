@@ -186,11 +186,11 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <a href="{HUB}">मोबाइल गाइड</a><a href="{PHONE_HUB}">फोन स्पेसिफिकेशन</a>
 <a href="{BUDGET_HUB}">बजट</a>{f'<a hreflang="en" href="{esc(en_path)}">English</a>' if en_path else ""}</nav></header>
 <main id="main"><p class="crumbs"><a href="/">होम</a> / <a href="{HUB}">हिंदी गाइड</a></p>
-{main}</main><footer><a href="{HUB}">सभी हिंदी गाइड</a> · <a href="/guides/phone-budget-guides/">English guides</a>
+{main}</main><footer><a href="{HUB}">सभी हिंदी गाइड</a> · <a href="/guides/phone-budget-guides/">English में गाइड</a>
 <p>यह शोध-आधारित जानकारी है, स्वयं फोन इस्तेमाल करके किया गया परीक्षण नहीं।
 पुराने मूल्य का अर्थ आज की कीमत या स्टॉक की पुष्टि नहीं है।
 कुछ विक्रेता खोज लिंक संबद्ध (affiliate) हो सकते हैं; योग्य खरीद पर हमें कमीशन मिल सकता है।</p>
-<p>As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/">Affiliate disclosure</a></p></footer></body></html>'''
+<p>As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/">एफ़िलिएट जानकारी</a></p></footer></body></html>'''
 
 def save(destination: Path, route: str, text: str) -> None:
     path = destination / route.lstrip("/")

@@ -109,7 +109,14 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
         return "प्रोसेसर (CPU क्लॉक; चिपसेट का नाम पक्का नहीं)" if hindi else "Processor (CPU clock; chip name not confirmed)"
     if "display_type" in key and re.search(r"colou?r depth|16m", value, re.I):
         return "स्क्रीन के रंग" if hindi else "Display colours"
-    return str(item.get("label") or key.replace("_", " ").title())
+    label = str(item.get("label") or key.replace("_", " ").title())
+    if key == "display_type_description" and label == "Display technology":
+        # The short display_type row already uses "Display technology".
+        return "डिस्प्ले की जानकारी" if hindi else "Display details"
+    if hindi:
+        from python.phone_hindi_pages import SPEC_LABELS
+        return SPEC_LABELS.get(key, label)
+    return label
 
 
 def specification_value(key: str, item: dict) -> str:
@@ -125,7 +132,10 @@ def specification_value(key: str, item: dict) -> str:
         return value + " mAh"
     if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
         value = value[:-1].rstrip()
-    units = {"display_inches": "in", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
+    if key == "display_resolution":
+        # One style for every phone; the pixel numbers and their order stay as recorded.
+        value = re.sub(r"^(\d{3,4})\s*[x×*]\s*(\d{3,4})$", r"\1 x \2", value.strip())
+    units = {"display_inches": "inch", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
              "rear_ultrawide_mp": "MP", "rear_telephoto_mp": "MP", "front_mp": "MP",
              "battery_mah_typical": "mAh", "wired_charging_max_w": "W",
              "security_support_years": "years", "os_upgrade_generations": "Android generations"}
@@ -310,7 +320,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <p class="mobile-fact-small">Editorial research only. No physical hands-on testing, current retailer price, stock or purchase eligibility is asserted. As an Amazon Associate I earn from qualifying purchases. Retailer searches may contain affiliate links; verify exact variants and prices on the retailer.</p></footer></body></html>'''
 
 
-def summary_fields(card: dict, maximum: int = 3) -> list[tuple[str, str]]:
+def summary_fields(card: dict, maximum: int = 3, hindi: bool = False) -> list[tuple[str, str]]:
     wanted = (
         "chipset", "display_type", "display_inches", "display_refresh_max_hz",
         "battery_mah_typical", "rear_main_mp", "security_update_policy",
@@ -320,7 +330,7 @@ def summary_fields(card: dict, maximum: int = 3) -> list[tuple[str, str]]:
     for key in wanted:
         value = specs.get(key)
         if isinstance(value, dict) and value_text(value.get("value")):
-            result.append((specification_label(key, value), specification_value(key, value)))
+            result.append((specification_label(key, value, hindi=hindi), specification_value(key, value)))
         if len(result) == maximum:
             break
     return result

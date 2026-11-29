@@ -19,6 +19,7 @@ from xml.etree import ElementTree as ET
 
 from python.intent_engine import parse_query
 from python.affiliate_links import amazon_link
+from python.phone_guides import readable_check_date
 from python.phone_research_pages import accepted_specs, display_specs, eligible, model_title, slug_for, specification_label, specification_value
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -424,6 +425,9 @@ def constraints(g,hi):
             'easy_to_use':('Ease of use','उपयोग में आसानी'),
             'large_display':('Large display preference','बड़ी स्क्रीन की पसंद'),
             'compact_phone':('Compact handling preference','छोटे आकार और पकड़ की पसंद'),
+            'good call quality':('Good call quality','अच्छी कॉल क्वालिटी'),
+            'good_call_quality':('Good call quality','अच्छी कॉल क्वालिटी'),
+            'parent':('Parent','माता-पिता'),
         }
         if value in names:return names[value][int(hi)]
         m=re.fullmatch(r'(\d+)gb_(ram|storage)',value)
@@ -451,17 +455,18 @@ def model_card(card,hi=False):
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     order={k:i for i,k in enumerate(("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating"))}
     fields.sort(key=lambda kv:order.get(kv[0],100))
-    cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v))}</th><td>{esc(specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
+    cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v,hindi=hi))}</th><td>{esc({"Yes":"हाँ","No":"नहीं"}.get(specification_value(k,v),specification_value(k,v)) if hi else specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
     memory=(f'{ref["ram_gb"]}GB RAM / {ref["storage_gb"]}GB storage' if ref.get("ram_gb") and ref.get("storage_gb") else ("वेरिएंट का बजट प्रमाण उपलब्ध नहीं" if hi else "No exact-memory budget reference"))
     links=[]
     for item in card.get("retailer_search_links") or []:
         url=amazon_link(str(item.get("url") or ""))
         if urlsplit(url).hostname not in {"www.amazon.in","www.flipkart.com","www.croma.com"}:continue
-        label=("Browse Croma category" if item["retailer"]=="Croma" else "Search "+item["retailer"])
+        label=(("Croma की श्रेणी देखें" if hi else "Browse Croma category") if item["retailer"]=="Croma" else (item["retailer"]+" पर खोजें" if hi else "Search "+item["retailer"]))
         links.append(f'<a href="{esc(url)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{esc(label)}</a>')
     dates=sorted({str(v.get("checked_at") or v.get("checked_date") or "") for _,v in fields if v.get("checked_at") or v.get("checked_date")})
-    dates_text=", ".join(dates) or str(card.get("research_checked_at") or "Not recorded")
-    ref_link=(f'<a href="{esc(amazon_link(ref["source_url"]))}" rel="sponsored nofollow noopener noreferrer" target="_blank">Dated retailer evidence (not a current offer)</a>' if str(ref.get('source_url','')).startswith('https://') else '')
+    dates_text=", ".join(readable_check_date(d) for d in dates) or (readable_check_date(card["research_checked_at"]) if card.get("research_checked_at") else ("दर्ज नहीं" if hi else "Not recorded"))
+    ref_checked=readable_check_date(ref["checked_at"]) if ref.get("checked_at") else ("उपलब्ध नहीं" if hi else "Not available")
+    ref_link=(f'<a href="{esc(amazon_link(ref["source_url"]))}" rel="sponsored nofollow noopener noreferrer" target="_blank">{"तारीख़ वाला पुराना विक्रेता प्रमाण (आज का ऑफर नहीं)" if hi else "Dated retailer evidence (not a current offer)"}</a>' if str(ref.get('source_url','')).startswith('https://') else '')
     # The workbook reference is intentionally not presented as today's price.
     # Give the shopper an exact-variant, server-side live check instead. The
     # paid key remains on Render; the static Pages site only sends the model
@@ -484,9 +489,9 @@ def model_card(card,hi=False):
         '</section>'
     )
     return (f'<article class="answer-model"><h3>{esc(model_title(card))}</h3><p>{esc(memory)}</p>'
-            f'<p>{"बजट प्रमाण जाँच" if hi else "Budget evidence checked"}: {esc(ref.get("checked_at") or "Not available")}. '
+            f'<p>{"बजट प्रमाण जाँच" if hi else "Budget evidence checked"}: {esc(ref_checked)}. '
             f'{"स्पेक रिकॉर्ड जाँच" if hi else "Saved specification checks"}: {esc(dates_text)}. {ref_link}</p>'
-            '<div class="table-wrap"><table><caption>Manufacturer-linked model facts; exact India SKU still requires confirmation</caption><thead><tr><th>Field</th><th>Value</th><th>Evidence</th></tr></thead><tbody>'+cells+'</tbody></table></div>'
+            '<div class="table-wrap"><table><caption>'+("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation")+'</caption><thead><tr>'+("<th>जानकारी</th><th>मान</th><th>स्रोत</th>" if hi else "<th>Field</th><th>Value</th><th>Evidence</th>")+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
             + live_panel + '<p class="retail">'+" · ".join(links)+'</p><p>'
             + ("ये खोज/ब्राउज़ लिंक हैं, सटीक ऑफर नहीं। Croma सामान्य श्रेणी खोल सकता है। कीमत, मेमोरी, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "Search/browse destinations, not verified exact offers. Croma may open a general category. Confirm memory, price, stock and delivery at the retailer.")+'</p></article>')
 
@@ -520,7 +525,7 @@ def document(title,body,path,hi,indexed,canonical=None):
              f'<li><a href="/phones/">{"स्रोत-आधारित मोबाइल स्पेसिफिकेशन" if hi else "Source-linked phone specifications"}</a></li>'
              f'<li><a href="/compare/">{"मोबाइल तुलना" if hi else "Phone comparisons"}</a></li>'
              f'<li><a href="/guides/">{"खरीद गाइड" if hi else "Buying guides"}</a></li></ul></aside>')
-    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(title)} — sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded."><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">COUPON WORLD / SOURCE-LINKED ANSWERS</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">About our research and corrections</a> · <a href="/seo/phone-research-evidence-method.html">Evidence method</a></p><p>Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(title)} — {"निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded."}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
 
 def publish_answers(destination):
     dest=Path(destination)
@@ -555,25 +560,25 @@ def publish_answers(destination):
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             answer=description(g,rows,hi)
-            body=f'<h1>{esc(title)}</h1><p class="byline">Coupon World editorial research · Answer reviewed {REVIEWED}</p><section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Direct answer"}</h2><p>{esc(answer)}</p></section>'
+            body=f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p><section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Direct answer"}</h2><p>{esc(answer)}</p></section>'
             body+=f'<section><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
             if g['action']=='compare_against_model':
                 targets=[c for c in cards if norm(c['model'])==norm(g['target']) and documented(c)]
-                body+='<section><h2>Reference phone (not certified within this budget)</h2>'+(''.join(model_card(c,hi) for c in targets[:1]) or '<p>The reference model lacks sufficient manufacturer-linked fields in this record. No comparison winner is asserted.</p>')+'</section>'
+                body+='<section><h2>'+('तुलना वाला मूल फोन (इस बजट में प्रमाणित नहीं)' if hi else 'Reference phone (not certified within this budget)')+'</h2>'+(''.join(model_card(c,hi) for c in targets[:1]) or ('<p>इस रिकॉर्ड में मूल मॉडल के लिए निर्माता स्रोत वाली पर्याप्त जानकारी नहीं है। कोई विजेता नहीं चुना गया।</p>' if hi else '<p>The reference model lacks sufficient manufacturer-linked fields in this record. No comparison winner is asserted.</p>'))+'</section>'
             body+=f'<section><h2>{"चुनाव का व्यावहारिक तरीका" if hi else "How to make this particular decision"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
             if rows:
                 body+=f'<section><h2>{"दस्तावेज़ित विकल्प और सीमाएँ" if hi else "Documented examples and their limits"}</h2><p>{(f"{len(rows)} फोन आपकी ज़रूरी शर्तों पर खरे हैं। नीचे {min(len(rows),6)} फोन A–Z क्रम में हैं; यह रैंकिंग नहीं है।") if hi else (f"{len(rows)} phones match your must-haves. Showing {min(len(rows),6)} in A–Z order; this is not a ranking, and we haven’t tested which is best for your priority.")}</p>'+''.join(model_card(c,hi) for c in rows[:6])+'</section>'
                 if g.get('pair'):
                     missing=set(g['pair'])-{c['model_key'] for c in rows}
-                    if missing:body+='<p>Comparison model without sufficient source fields: '+esc(', '.join(sorted(missing)))+'. No substitute model has been selected.</p>'
+                    if missing:body+='<p>'+('इस मॉडल के लिए पर्याप्त स्रोत जानकारी नहीं: ' if hi else 'Comparison model without sufficient source fields: ')+esc(', '.join(sorted(missing)))+('। इसकी जगह कोई दूसरा मॉडल नहीं चुना गया।</p>' if hi else '. No substitute model has been selected.</p>')
             else:
-                body+='<section><h2>What is missing before a recommendation is defensible</h2><p>We need a manufacturer-linked exact model, a dated price reference for the requested memory configuration, and evidence for every mandatory feature. A zero-result research snapshot is not a nationwide availability finding.</p></section>'
+                body+=('<section><h2>सुझाव देने से पहले क्या चाहिए</h2><p>निर्माता स्रोत वाला सटीक मॉडल, माँगे गए RAM/स्टोरेज की तारीख़ वाली कीमत, और हर ज़रूरी फ़ीचर का प्रमाण चाहिए। हमारे रिकॉर्ड में मेल न मिलने का मतलब यह नहीं कि ऐसा फोन भारत में नहीं बिकता।</p></section>' if hi else '<section><h2>What is missing before a recommendation is defensible</h2><p>We need a manufacturer-linked exact model, a dated price reference for the requested memory configuration, and evidence for every mandatory feature. A zero-result research snapshot is not a nationwide availability finding.</p></section>')
             body+='<section><h2>'+('खरीद से पहले अंतिम जाँच' if hi else 'Before paying')+'</h2><p>'+esc(ADVICE['budget'][int(hi)])+'</p><p>'+('मूल्य का प्रदर्शन स्कोर में भार 0% है। स्पेसिफिकेशन, स्वतंत्र परीक्षण और विक्रेता के ऑफर अलग प्रमाण हैं।' if hi else 'Price has 0% weight in performance scoring. Manufacturer specifications, independent tests and retailer offers answer different questions.')+'</p></section>'
-            body+='<section><h2>Source context reviewed for this guide</h2><p>These background source checks do not refresh every saved specification or price date in the model tables.</p><ul>'+''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in SOURCE_NOTES)+'</ul></section>'
+            body+=('<section><h2>इस जवाब के लिए देखे गए स्रोत</h2><p>इन स्रोतों की जाँच से ऊपर की टेबल की हर स्पेसिफिकेशन या कीमत की तारीख़ नई नहीं होती।</p><ul>' if hi else '<section><h2>Source context reviewed for this guide</h2><p>These background source checks do not refresh every saved specification or price date in the model tables.</p><ul>')+''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in SOURCE_NOTES)+'</ul></section>'
             if existing:
-                body+=f'<p><a href="{("/hi" if hi else "")+existing}">Read the established budget guide</a></p>'
+                body+=f'<p><a href="{("/hi" if hi else "")+existing}">{"इस बजट की पूरी गाइड पढ़ें" if hi else "Read the established budget guide"}</a></p>'
             if not indexed:
-                body+='<p class="note">Research limitations remain: some evidence is incomplete, or a dedicated buying guide already covers this decision. Use the original sources and check the exact variant before choosing.</p>'
+                body+=('<p class="note">रिसर्च की सीमाएँ बाकी हैं: कुछ प्रमाण अधूरे हैं, या इस फ़ैसले के लिए अलग खरीद गाइड पहले से है। चुनने से पहले मूल स्रोत और सटीक वेरिएंट जाँचें।</p>' if hi else '<p class="note">Research limitations remain: some evidence is incomplete, or a dedicated buying guide already covers this decision. Use the original sources and check the exact variant before choosing.</p>')
             # Only reviewed, evidence-backed groups become public answer pages.
             # The remaining historical groups stay in the coverage ledger and
             # are deliberately not emitted as crawlable page permutations.
@@ -595,18 +600,18 @@ def publish_answers(destination):
         if hi:
             intro=(f'<p>किसी ठोस सवाल से शुरू करें। यहाँ {count} सवालों के जवाब हैं; हर जवाब में ज़रूरी शर्तें, पसंद, तारीख़ वाले बजट प्रमाण और अनजानी बातें साफ़ लिखी हैं। '
                    'ये जवाब लाइव कीमत, जाँचा हुआ सबसे अच्छा फोन या सर्च वॉल्यूम का दावा नहीं करते।</p>'
-                   f'<p>समीक्षा {REVIEWED} · <a href="/hi/phones/">स्रोत-सहित फोन</a> · <a href="/hi/compare/">फोन तुलना</a></p>')
+                   f'<p>समीक्षा {readable_check_date(REVIEWED)} · <a href="/hi/phones/">स्रोत-सहित फोन</a> · <a href="/hi/compare/">फोन तुलना</a></p>')
             method=('<h2>ये जवाब कैसे बनते हैं</h2><p>कोई सवाल तभी जवाब-पेज बनता है जब कम से कम दो फोन उसकी हर ज़रूरी शर्त निर्माता के दस्तावेज़ों से पूरी करते हों। '
                     'जिस सवाल का प्रमाण किसी दूसरे जवाब जैसा ही हो, उसे अलग पेज नहीं बनाया जाता। कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखती हैं।</p>')
         else:
             intro=(f'<p>Start with a concrete buying question. {count} questions are answered here; each answer keeps mandatory conditions, preferences, dated references and unknowns visible. '
                    'They do not claim live prices, a tested best phone or measured search volume.</p>'
-                   f'<p>Reviewed {REVIEWED} · <a href="/phones/">Source-linked models</a> · <a href="/compare/">Model comparisons</a></p>')
+                   f'<p>Reviewed {readable_check_date(REVIEWED)} · <a href="/phones/">Source-linked models</a> · <a href="/compare/">Model comparisons</a></p>')
             method=('<h2>How these answers are built</h2><p>A question becomes an answer page only when at least two phones meet every mandatory condition from manufacturer documents. '
                     'A question whose evidence would duplicate another answer does not get its own page. Prices appear only with the retailer and the date they were seen.</p>')
         body=f'<h1>{title}</h1>{intro}{sections}{method}<p><a href="{HI if hi else EN}coverage/">{"सवालों की कवरेज और प्रमाण की कमियाँ" if hi else "Question coverage and evidence gaps"}</a></p>'
         save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True))
-        table=''.join((f'<tr><td><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></td>' if x["indexable"] else f'<tr><td>{esc(x["question"])}</td>') + f'<td>{len(x["matched_model_keys"])}</td><td>{"Reviewed research answer" if x["indexable"] else "Evidence gap or existing guide"}</td></tr>' for x in ledger)
+        table=''.join((f'<tr><td><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></td>' if x["indexable"] else f'<tr><td>{esc(x["question"])}</td>') + f'<td>{len(x["matched_model_keys"])}</td><td>{("समीक्षित रिसर्च जवाब" if hi else "Reviewed research answer") if x["indexable"] else ("प्रमाण की कमी या मौजूदा गाइड" if hi else "Evidence gap or existing guide")}</td></tr>' for x in ledger)
         body='<h1>Question coverage and evidence gaps</h1><p>The recovered historical file contains 334 groups representing 1,000 wordings. Additional benchmark and remembered questions are reconciled by semantic requirements. The separate synthetic regression corpus and advertising keyword permutations are not evidence of search demand or automatic page-publication targets.</p><div class="table-wrap"><table><thead><tr><th>Question</th><th>Documented matches</th><th>Index status</th></tr></thead><tbody>'+table+'</tbody></table></div>'
         path=(HI if hi else EN)+'coverage/'
         save(dest,path,document('Question coverage',body,path,hi,False))

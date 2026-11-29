@@ -107,7 +107,7 @@
     display_resolution_description: "Display resolution",
     display_refresh_max_hz: "Refresh rate",
     display_refresh_description: "Refresh rate",
-    display_type_description: "Display technology",
+    display_type_description: "Display details",
     rear_main_mp: "Main camera",
     rear_ultrawide_mp: "Ultrawide camera",
     rear_telephoto_mp: "Telephoto camera",
