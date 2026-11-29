@@ -58,6 +58,9 @@ def load_50_rows():
         row = dict(item)
         if row.get("code") == "OLED55C6PLA" and row.get("official") == "https://www.lg.com/in/tv-soundbars/oled-evo/oled55c6pla/":
             row["hdmi"] = "HDMI 2.1"
+        if row.get("code") == "K-55XR80M2" and row.get("official") == "https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications":
+            row["hdmi"] = "HDMI 2.1 features: 4K120, eARC, VRR, ALLM and SBTM"
+            row["refresh"] = "120"
         # The legacy catalogue lacks per-observation dates and retailer provenance.
         row["observedPrice"] = None
         raw_notes = str(row.get("notes") or "")
@@ -194,12 +197,13 @@ def compatibility_block(records):
     return interaction + '<section class="compatibility"><h2>Source-reviewed TV shortlist</h2><p>These four manufacturer-reviewed models remain available for the comparison workflow.</p><label>Search reviewed models <input id="cr-query" type="search" placeholder="Brand or model"></label><div id="cr-grid" class="cr-grid">' + "".join(cards) + f'</div><section id="cr-comparison" class="cr-comparison" hidden><h3>Compare documented specifications</h3><div id="cr-comparison-table"><table><tbody>{rows}</tbody></table></div></section></section>'
 
 def build(output_root=None):
-    from python.tv_picker import page as picker_page, publish_details
+    from python.tv_picker import SIZE_GUIDES, page as picker_page, publish_details, publish_sizes
 
     rows = load_50_rows()
     destination = Path(output_root) if output_root else ROOT / "public"
     updated = "2026-11-29"
     publish_details(destination, rows)
+    publish_sizes(destination, rows)
     markup = picker_page(rows, updated).replace("</head>", POPUP_ASSETS + "</head>", 1)
     for folder in (destination / "tvs", destination / "tvs" / "india-50"):
         folder.mkdir(parents=True, exist_ok=True)
@@ -210,7 +214,7 @@ def build(output_root=None):
         for entry in root.findall(f"{{{ns}}}url"):
             if entry.findtext(f"{{{ns}}}loc") == "https://coupon-world.in/tvs/india-50/":
                 root.remove(entry)
-        for url in ("https://coupon-world.in/tvs/",):
+        for url in ("https://coupon-world.in/tvs/", *(f"https://coupon-world.in/tvs/{size}-inch/" for size in SIZE_GUIDES)):
             if not any(node.text == url for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc")):
                 node=ET.SubElement(root,f"{{{ns}}}url"); ET.SubElement(node,f"{{{ns}}}loc").text=url
         tree.write(sitemap,encoding="utf-8",xml_declaration=True)

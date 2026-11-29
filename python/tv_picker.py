@@ -9,6 +9,12 @@ from python.tv_50_live_page import (
 )
 
 SITE = "https://coupon-world.in"
+SIZE_GUIDES = {
+    32: ("करीब 5 फ़ुट की दूरी से शुरू करें।", "क्या 32 इंच TV छोटे बेडरूम में ठीक है?", "छोटे कमरे में स्क्रीन और स्टैंड की चौड़ाई नापें। पास से बैठते हैं तो resolution भी देखें।"),
+    43: ("करीब 6 फ़ुट की दूरी पर 40–43 इंच से शुरुआत करें।", "43 इंच में Full HD और 4K कैसे चुनें?", "पास से इस्तेमाल या 4K streaming के लिए 4K देखें। सामान्य HD content के लिए upscaling भी जाँचें।"),
+    55: ("करीब 8 फ़ुट पर 50–55 इंच से शुरुआत करें।", "55 इंच में गेमिंग के लिए क्या देखें?", "Console के लिए native refresh और HDMI पर 4K120 input की पुष्टि करें।"),
+    65: ("करीब 10 फ़ुट पर 65 इंच से शुरुआत करें।", "65 इंच TV लगाते समय क्या नापें?", "दीवार या स्टैंड की चौड़ाई, mounting clearance और delivery का रास्ता नापें।"),
+}
 DISTANCES = ((5, 32, 32), (6, 40, 43), (8, 50, 55), (10, 65, 65), (12, 75, None))
 USES = {
     "gaming": ("गेमिंग / PS5", "दर्ज native refresh कम से कम 120 Hz और HDMI 2.1 की पुष्टि।"),
@@ -192,6 +198,7 @@ def page(rows, updated):
 <section id="size-guide"><h2>दूरी से TV size चुनें</h2><p>ये starting points हैं। दीवार और furniture की जगह भी नापें।</p>
 <table><thead><tr><th>Viewing distance</th><th>Suggested size</th></tr></thead><tbody>{sizes}</tbody></table>
 <p><a href="/tvs/tv-size-calculator/">3D size calculator</a></p></section>
+<nav aria-label="स्क्रीन साइज गाइड">{' · '.join(f'<a href="/tvs/{size}-inch/">{size} इंच TV</a>' for size in SIZE_GUIDES)}</nav>
 <section><h2>अक्सर पूछे जाने वाले सवाल</h2>{questions}</section>
 {compatibility_block(category_records())}
 <dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
@@ -226,3 +233,20 @@ def publish_details(destination, rows):
             f'<body><main class="tv-shell"><a href="/tvs/">TV catalogue</a><h1>{esc(name)}</h1>'
             f'<p>{esc(row.get("status"))}</p><dl>{specs}</dl>{source_link}'
             f'<p>{esc(row.get("notes"))}</p>{shopping}</main></body></html>', encoding="utf-8")
+
+
+def publish_sizes(destination, rows):
+    for size, (intro, question, answer) in SIZE_GUIDES.items():
+        path = f"/tvs/{size}-inch/"
+        title = f"{size} इंच Smart TV India · मॉडल और खरीद गाइड"
+        choices = "".join(
+            f'<li><a href="{model_route(row)}">{esc(row["brand"])} {esc(row["model"])}</a></li>'
+            for row in rows if int(row["size"]) == size
+        )
+        target = destination / path.strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(head(title, intro, path) +
+            f'<body><main class="tv-shell"><a href="/tvs/">सभी TVs compare करें</a><h1>{esc(title)}</h1>'
+            f'<p>{esc(intro)}</p><p><a href="/tvs/tv-size-calculator/">कमरे का आकार जाँचें</a></p>'
+            f'<h2>{size} इंच के मॉडल</h2><ul>{choices}</ul><h2>अक्सर पूछा जाने वाला सवाल</h2>'
+            f'<h3>{esc(question)}</h3><p>{esc(answer)}</p></main></body></html>', encoding="utf-8")
