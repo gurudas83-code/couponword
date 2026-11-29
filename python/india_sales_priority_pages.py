@@ -23,6 +23,11 @@ OFFICIAL_HOSTS = {
  "OPPO":"oppo.com", "Apple":"apple.com", "POCO":"mi.com"
 }
 
+
+def display_name(row):
+    brand=str(row.get("brand") or "").strip(); model=str(row.get("model") or "").strip()
+    return model if model.casefold().startswith(brand.casefold()+" ") else (brand+" "+model).strip()
+
 def _identity(model):
     return (str(model.get("brand") or "").lower(), str(model.get("model") or "").lower())
 
@@ -81,7 +86,7 @@ def model_route(row):
     return ROUTE+slug(row)+"/"
 
 def _detail(row):
-    title=row["brand"]+" "+row["model"]
+    title=display_name(row)
     route=model_route(row)
     facts="".join('<div class="cr-fact"><dt>'+esc(f["label"])+
       '</dt><dd>'+esc(f["value"])+
@@ -120,7 +125,7 @@ def _hub(data):
              '</dt><dd>'+esc(f["value"])+'</dd></div>' for f in row["specs"][:3])
         items.append('<article class="cr-card"><div class="cr-card-head"><span class="cr-tag">'+
             esc(row["brand"])+'</span><span class="cr-check">'+esc(state)+'</span></div><h3>'+
-            '<a href="'+model_route(row)+'">'+esc(row["brand"]+" "+row["model"])+
+            '<a href="'+model_route(row)+'">'+esc(display_name(row))+
             '</a></h3><p class="cr-muted">Industry report: '+esc(row["market_report_name"])+
             '</p><dl class="cr-facts">'+summary+
             '</dl><p>'+esc(row["notes"])+'</p><div class="cr-card-foot">'+
