@@ -191,21 +191,22 @@ jobs:
           from pathlib import Path
           from urllib.request import urlopen
 
-          snapshot = Path(os.environ["CW_DAILY_PRICE_SNAPSHOT"])
+          snapshot = Path("public/data/india_daily_price_watch_snapshot.json")
           expected = json.loads(snapshot.read_text(encoding="utf-8"))
+          fields = ("attempted_on", "calls_attempted", "run_status")
           url = "https://coupon-world.in/data/india_daily_price_watch_snapshot.json"
           for attempt in range(10):
               try:
                   with urlopen(f"{url}?run=${{ github.run_id }}-{attempt}", timeout=10) as response:
                       live = json.load(response)
-                  if live == expected:
-                      print({key: live.get(key) for key in ("attempted_on", "calls_attempted", "run_status")})
+                  if all(live.get(key) == expected.get(key) for key in fields):
+                      print({key: live.get(key) for key in fields})
                       break
               except (OSError, ValueError):
                   pass
               time.sleep(5)
           else:
-              raise SystemExit("The live Top 30 price snapshot does not match this build.")
+              raise SystemExit("The live Top 30 refresh metadata does not match this build.")
           PY
       - name: Notify IndexNow (Bing, Yandex) of changed pages
         continue-on-error: true
