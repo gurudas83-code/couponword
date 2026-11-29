@@ -164,10 +164,10 @@
     return Object.keys(values).sort(function (a, b) { return Number(a) - Number(b) || a.localeCompare(b); });
   }
 
-  function fillSelect(select, values, label) {
+  function fillSelect(select, values, label, names) {
     if (!select) return;
     select.innerHTML = '<option value="">' + escapeHtml(label) + '</option>' + values.map(function (value) {
-      return '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>';
+      return '<option value="' + escapeHtml(value) + '">' + escapeHtml((names && names[value]) || value) + '</option>';
     }).join("");
   }
 
@@ -352,7 +352,8 @@
     fillSelect(inventoryBrand, Array.from(new Set(inventoryCards.map(function (card) { return card.brand; }))).sort(), "All brands");
     fillSelect(inventoryRam, optionValues(rows, "ram_gb"), "All RAM");
     fillSelect(inventoryStorage, optionValues(rows, "storage_gb"), "All storage");
-    fillSelect(inventoryStatus, ["OFFICIAL_VERIFIED", "PARTIALLY_VERIFIED", "RESEARCH_ONLY", "NEEDS_VERIFICATION"], "All evidence statuses");
+    fillSelect(inventoryStatus, ["OFFICIAL_VERIFIED", "PARTIALLY_VERIFIED", "RESEARCH_ONLY", "NEEDS_VERIFICATION"], "All evidence statuses",
+      {OFFICIAL_VERIFIED: "Manufacturer evidence", PARTIALLY_VERIFIED: "Partial specifications", RESEARCH_ONLY: "Research only", NEEDS_VERIFICATION: "Needs verification"});
     renderInventory();
   }
 
