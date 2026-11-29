@@ -42,11 +42,25 @@ def budget_examples(destination, guide, hindi=False):
         facts = " · ".join(f"{esc(k)}: {esc(v)}" for k,v in summary_fields(card, 3))
         ref = card["research_budget_reference"]
         date_label = "बजट प्रमाण की जाँच" if hindi else "Budget evidence checked"
-        date = esc(ref["checked_at"])
+        iso = re.search(r"\d{4}-\d{2}-\d{2}", str(ref["checked_at"]))
+        date = esc(readable_check_date(ref["checked_at"]))
+        if iso:
+            date = f'<time datetime="{iso.group(0)}">{date}</time>'
         parts.append(f'<li><h3><a href="{path}">{esc(title)}</a></h3><p>{facts}</p><p>{date_label}: {date}. '
                      + ("सीमा: वास्तविक बैटरी रनटाइम और कैमरा गुणवत्ता सिर्फ इन आँकड़ों से तय नहीं होते।" if hindi else "Trade-off to check: these specifications do not establish real battery runtime or camera quality.")
                      + '</p></li>')
     return f'<section class="budget-examples"><h2>{heading}</h2><p>{note}</p><ul>'+"".join(parts)+'</ul></section>' + budget_lane_widgets(destination, guide, hindi)
+
+
+def readable_check_date(value) -> str:
+    """'IST 2026-11-03 16:09:56' or '2026-11-21' -> '3 Nov 2026'; anything else unchanged."""
+    match = re.search(r"(\d{4}-\d{2}-\d{2})", str(value))
+    if not match:
+        return str(value)
+    try:
+        return datetime.strptime(match.group(1), "%Y-%m-%d").strftime("%-d %b %Y")
+    except ValueError:
+        return str(value)
 
 
 def budget_lane_widgets(destination, guide, hindi=False):
