@@ -8,6 +8,7 @@ ranking can be inferred from an editorial workbook or retailer search URL.
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -112,8 +113,14 @@ def dated_reference(item):
     for store in ("flipkart", "croma"):
         info = item["retailers"].get(store, {})
         if info.get("price_inr") is not None and info.get("checked_at"):
-            return "₹" + format(round(info["price_inr"]), ",") + " on " + store.title()
+            return "₹" + format(round(info["price_inr"]), ",") + " on " + store.title() + " (" + short_date(info["checked_at"]) + ")"
     return ""
+
+def short_date(value):
+    try:
+        return date.fromisoformat(str(value)[:10]).strftime("%-d %b %Y")
+    except ValueError:
+        return str(value)
 
 def amazon_cta(info, model):
     url = clean_url(info.get("retailer_research_url"))
@@ -125,7 +132,7 @@ def accessory_retailer_choices(item):
         info = item["retailers"].get(store, {})
         url = clean_url(info.get("retailer_research_url"))
         if info.get("price_inr") is not None and info.get("checked_at"):
-            label = "₹" + format(round(info["price_inr"]), ",") + " on " + store.title()
+            label = "₹" + format(round(info["price_inr"]), ",") + " on " + store.title() + " · " + short_date(info["checked_at"])
         else:
             label = "Search on " + store.title()
         choices.append('<li><a class="cw-retailer-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">' + esc(label) + ' ↗</a></li>')
