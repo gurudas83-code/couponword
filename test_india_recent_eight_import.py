@@ -24,11 +24,12 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertEqual(card["status"], "RESEARCH_ONLY")
             self.assertEqual(set(card["specifications"]), set(card["available_specification_fields"]))
             self.assertGreaterEqual(len(card["specifications"]), 2)
-            self.assertTrue(all(field["source_url"] == card["manufacturer_page"]
+            allowed_sources = {card["manufacturer_page"]}
+            if card["model_key"] == "vivo|v80":
+                allowed_sources.add("https://shop.vivo.com/in/product/10373")
+            self.assertTrue(all(field["source_url"] in allowed_sources
                                 for field in card["specifications"].values()))
-            reviewed = "2026-11-29" if card["model_key"] == "redmi|a5" else "2026-11-22" if card["model_key"] == "motorola|signature 27" else "2026-11-18"
-            if card["model_key"] == "vivo|x fold6":
-                reviewed = "2026-11-29"
+            reviewed = "2026-11-22" if card["model_key"] == "motorola|signature 27" else "2026-11-29"
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
             self.assertEqual(card["research_checked_at"], reviewed)
@@ -97,6 +98,12 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 else:
                     self.assertIn("AI-generated · two views of the same model", content)
                     self.assertIn("Current price unavailable", content)
+                if card.get("detail_review"):
+                    for marker in ("India Research Status", "Key specifications", "What is confirmed",
+                                   "What is not confirmed", "Pros based on specifications", "Limitations",
+                                   "Price and availability", "FAQ", "Official source and last checked date"):
+                        self.assertIn(marker, content)
+                    self.assertEqual(len(card["detail_review"]["highlights"]), 4)
                 self.assertGreaterEqual(content.count('class="cr-fact"'), 2)
                 self.assertIn('name="robots" content="noindex,follow"', content)
                 self.assertIn('Maker source', content)

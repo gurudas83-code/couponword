@@ -130,7 +130,12 @@ def build_recent() -> dict:
             raise ValueError("Unreviewed specification field: " + name)
         if any(not isinstance(value, str) or not value.strip() for value in facts.values()):
             raise ValueError("Empty manufacturer specification: " + name)
-        specs = {key: {"value": value, "source_url": item["source"], "checked_at": item.get("reviewed_on") or "2026-11-07"}
+        spec_sources = item.get("spec_sources", {})
+        if any(key not in facts or url not in (item["source"], item.get("store"))
+               for key, url in spec_sources.items()):
+            raise ValueError("Unapproved field-level manufacturer source: " + name)
+        specs = {key: {"value": value, "source_url": spec_sources.get(key, item["source"]),
+                       "checked_at": item.get("reviewed_on") or "2026-11-07"}
                  for key, value in facts.items()}
         refkey = "recent-source|" + key
         query = quote(name, safe="")
@@ -150,6 +155,7 @@ def build_recent() -> dict:
             "specifications": specs, "missing_specifications": [],
             "available_specification_fields": list(specs),
             "recent_source_intake": True,
+            "detail_review": item.get("detail_review"),
             "research_checked_at": item.get("reviewed_on") or "2026-11-07",
             "api_probe_eligible": item.get("api_probe_eligible", True),
             "api_probe_note": item.get("api_probe_note"),
@@ -231,8 +237,7 @@ def _hub(cards: list[dict]) -> str:
         '<section class="cr-hero"><p class="cr-eyebrow">INDIA SMARTPHONE RESEARCH · NOVEMBER 2026</p>'
         f'<h1>{len(cards)} additional India smartphones — official manufacturer sources</h1>'
         '<p>These are additional model-family research records beyond the original 232 phones, '
-        'not a sales ranking or verified shopping inventory. Three models newly reviewed '
-        'on 18 November are Samsung Galaxy F70 5G, REDMI 17C 5G and realme P4s Lite.</p>'
+        'with model-by-model specifications, buying notes, comparisons and retailer links.</p>'
         '<p>Manufacturer-stated specifications are linked to their evidence pages. '
         'Coverage varies by model; missing details must not be inferred. No independent '
         'hands-on test, checkout price, availability or manufacturer-image reuse right is implied.</p>'
@@ -314,6 +319,50 @@ def _redmi_a5_editorial(card):
     return status, notes
 
 
+def _manufacturer_editorial(card, name):
+    review = card["detail_review"]
+    facts = card["specifications"]
+    source = escape(card["manufacturer_page"], quote=True)
+    checked = date.fromisoformat(card["research_checked_at"]).strftime("%d %B %Y")
+    variant = facts.get(review["variant_field"])
+    variant_text = (escape(variant["value"]) if variant
+                    else "Exact RAM and storage pairings require confirmation with the manufacturer.")
+    evidence = ("Earlier India review. Current manufacturer listing has limited readable detail."
+                if review["historical_specs"] else "Reviewed against the linked India manufacturer source.")
+    highlights = "".join(
+        f'<div><dt>{escape(key.replace("_", " ").title())}</dt>'
+        f'<dd>{escape(facts[key]["value"])}</dd></div>' for key in review["highlights"]
+    )
+    rival = review["comparison_model"]
+    rival_brand, rival_model, _ = APPROVED[rival]
+    rival_url = detail_route(rival_brand + "|" + rival_model)
+    status = f"""
+<section aria-labelledby="maker-status"><h2 id="maker-status">{escape(name)} &mdash; India Research Status</h2>
+<dl class="cr-detail-facts">
+<div><dt>India variants</dt><dd>{variant_text}</dd></div>
+<div><dt>Manufacturer specifications</dt><dd>{evidence}</dd></div>
+<div><dt>Retailer prices</dt><dd>Check the exact variant on the retailer listing.</dd></div>
+<div><dt>Stock and availability</dt><dd>Confirm with your delivery PIN.</dd></div>
+<div><dt>Hands-on testing</dt><dd>Not performed</dd></div>
+<div><dt>Last specification check</dt><dd>{checked}</dd></div></dl></section>
+<section><h2>Key specifications</h2><dl class="cr-detail-facts">{highlights}</dl></section>
+"""
+    notes = f"""
+<section><h2>What is confirmed</h2><p>The specification table links each listed value to its India manufacturer source. {evidence}</p></section>
+<section><h2>What is not confirmed</h2><p>Checkout price, local stock, seller warranty and hands-on performance require separate checks.</p></section>
+<section><h2>Pros based on specifications</h2><p>{escape(review["pros"])}</p></section>
+<section><h2>Limitations</h2><p>{escape(review["limitations"])}</p></section>
+<section><h2>{escape(name)} vs {escape(rival)}</h2><p>{escape(review["comparison"])}</p>
+<p><a href="{rival_url}">See {escape(rival)} specifications and sources</a></p></section>
+<section><h2>FAQ</h2>
+<details><summary>{escape(review["question"])}</summary><p>{escape(review["answer"])}</p></details>
+<details><summary>Which India variant can I buy?</summary><p>{variant_text} Check the seller's listing for the exact configuration.</p></details>
+<details><summary>Where can I check the price and stock?</summary><p>Use the retailer links above and enter your PIN code to check delivery and checkout price.</p></details></section>
+<section><h2>Official source and last checked date</h2><p>Specifications last checked {checked}. <a href="{source}">India manufacturer source</a></p></section>
+"""
+    return status, notes
+
+
 def _detail_page(card: dict) -> str:
     """Model identity and documented facts; not thin indexable SEO or a priced offer."""
     name = _name(card)
@@ -369,6 +418,8 @@ def _detail_page(card: dict) -> str:
                       'No exact-variant, fresh, publisher-authorized API price has passed verification. '
                       'Retailer prices, stock, delivery location and warranty must be checked on their websites.</p>')
         editorial = ""
+    if card.get("detail_review"):
+        intro, editorial = _manufacturer_editorial(card, name)
     if card["model_key"] == "redmi|a5":
         status, editorial = _redmi_a5_editorial(card)
         intro = '<p>Specifications verified for both India variants.</p>' + status
