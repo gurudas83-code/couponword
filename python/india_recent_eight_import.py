@@ -39,6 +39,7 @@ REVIEWED_SPECS = {
     "main_display_resolution", "cover_display_resolution", "display_refresh_rate", "front_cameras",
     "folded_dimensions", "unfolded_dimensions", "weight", "ingress_protection",
     "5g_bands", "sim", "nfc", "usb", "in_box", "india_manufacturer",
+    "dimensions", "network_bands", "wireless_connectivity", "navigation", "security", "video_recording", "sensors", "launch_year",
 }
 APPROVED = {
     "Motorola Signature 27": ("motorola", "signature 27", "motorola.in"),
@@ -279,6 +280,40 @@ def _fold6_editorial(card):
     return status, notes
 
 
+def _redmi_a5_editorial(card):
+    checked = date.fromisoformat(card["research_checked_at"]).strftime("%d %B %Y")
+    source = escape(card["manufacturer_page"], quote=True)
+    status = f"""
+<section aria-labelledby="a5-status"><h2 id="a5-status">Redmi A5 — India Research Status</h2>
+<dl class="cr-detail-facts">
+<div><dt>India variants</dt><dd>3 GB RAM + 64 GB or 4 GB RAM + 128 GB</dd></div>
+<div><dt>Manufacturer specifications</dt><dd>Verified against Xiaomi India</dd></div>
+<div><dt>Retailer prices</dt><dd>Check the retailer for the current price</dd></div>
+<div><dt>Stock and availability</dt><dd>Delivery PIN and variant dependent</dd></div>
+<div><dt>Hands-on testing</dt><dd>Not performed</dd></div>
+<div><dt>Last specification check</dt><dd>{checked}</dd></div></dl></section>
+<section><h2>Key specifications</h2><dl class="cr-detail-facts">
+<div><dt>Display</dt><dd>6.88-inch HD+ with up to 120 Hz in supported apps</dd></div>
+<div><dt>Processor and network</dt><dd>Octa-core up to 1.8 GHz · Dual 4G</dd></div>
+<div><dt>Cameras</dt><dd>32 MP rear main · 8 MP front</dd></div>
+<div><dt>Battery and charging</dt><dd>5,200 mAh typical · 15 W USB-C</dd></div></dl></section>
+"""
+    notes = f"""
+<section><h2>What is confirmed</h2><p>Xiaomi India lists both RAM and storage combinations, dual 4G, microSD expansion and a 15 W adapter.</p></section>
+<section><h2>What is not confirmed</h2><p>Checkout price, delivery stock, seller warranty and hands-on performance remain unverified. Xiaomi India describes the CPU speed and core count without naming the chipset on its specification sheet.</p></section>
+<section><h2>Pros based on specifications</h2><ul><li>The 6.88-inch screen gives messages and videos more room. Supported apps can use up to 120 Hz.</li><li>microSD support can add room for media. The 3.5 mm jack supports wired headphones without an adapter.</li></ul></section>
+<section><h2>Limitations</h2><p>The phone supports up to 4G, and the 1650 × 720 display has HD+ resolution. The base model has 3 GB of physical RAM. IP52 covers limited dust and drip protection. Actual battery life and camera quality require testing.</p></section>
+<section><h2>Redmi A5 vs Redmi A4 5G</h2><p>Both have 6.88-inch HD+ screens with up to 120 Hz. The A5 has a 5,200 mAh typical battery, 15 W charging and dual 4G. The A4 5G has a 5,160 mAh typical battery, supports 18 W charging and adds standalone 5G on listed bands. Choose based on your carrier's 5G support and the price of the exact variant.</p><p><a href="https://www.mi.com/in/product/redmi-a4-5g/specs/">Xiaomi India Redmi A4 5G specifications</a></p></section>
+<section><h2>FAQ</h2>
+<details><summary>Does the Redmi A5 support 5G?</summary><p>It supports 4G, 3G and 2G.</p></details>
+<details><summary>Does the Redmi A5 come with a charger?</summary><p>Xiaomi India lists a 15 W adapter and a USB Type-C cable in the box.</p></details>
+<details><summary>Which India variant should I choose?</summary><p>The 4 GB / 128 GB version gives you more physical RAM and internal storage. Both versions support microSD expansion up to 2 TB.</p></details>
+<details><summary>Does every app run at 120 Hz?</summary><p>Xiaomi specifies up to 120 Hz for supported apps. The refresh rate can change with use.</p></details></section>
+<section><h2>Official source and last checked date</h2><p>Specifications checked {checked}. <a href="{source}">Xiaomi India official specifications</a></p></section>
+"""
+    return status, notes
+
+
 def _detail_page(card: dict) -> str:
     """Model identity and documented facts; not thin indexable SEO or a priced offer."""
     name = _name(card)
@@ -335,6 +370,8 @@ def _detail_page(card: dict) -> str:
                       'Retailer prices, stock, delivery location and warranty must be checked on their websites.</p>')
         editorial = ""
     if card["model_key"] == "redmi|a5":
+        status, editorial = _redmi_a5_editorial(card)
+        intro = '<p>Specifications verified for both India variants.</p>' + status
         dated_note = ""
         links = links.replace("Search Amazon for this model", "Check Latest Price on Amazon")
         price_note = (

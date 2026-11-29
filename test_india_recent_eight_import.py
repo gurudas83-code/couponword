@@ -26,7 +26,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertGreaterEqual(len(card["specifications"]), 2)
             self.assertTrue(all(field["source_url"] == card["manufacturer_page"]
                                 for field in card["specifications"].values()))
-            reviewed = "2026-11-25" if card["model_key"] == "redmi|a5" else "2026-11-22" if card["model_key"] == "motorola|signature 27" else "2026-11-18"
+            reviewed = "2026-11-29" if card["model_key"] == "redmi|a5" else "2026-11-22" if card["model_key"] == "motorola|signature 27" else "2026-11-18"
             if card["model_key"] == "vivo|x fold6":
                 reviewed = "2026-11-29"
             self.assertTrue(all(field["checked_at"] == reviewed
@@ -77,6 +77,14 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertIn("Check Latest Price on Amazon", content)
                     self.assertIn("Flipkart availability was not confirmed", content)
                     self.assertNotIn("Dated budget reference", content)
+                    for marker in ("India Research Status", "Key specifications",
+                                   "What is confirmed", "What is not confirmed",
+                                   "Pros based on specifications", "Limitations",
+                                   "Redmi A5 vs Redmi A4 5G", "FAQ",
+                                   "Official source and last checked date",
+                                   "240 Hz touch sampling", "Bluetooth 5.2",
+                                   "Virtual proximity", "29 November 2026"):
+                        self.assertIn(marker, content)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
