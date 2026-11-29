@@ -455,10 +455,11 @@
       "evidence": "Samsung India product page identifies Galaxy F70 5G, 4GB/128GB example SKU; other variants require independent listing verification.",
       "reviewed_on": "2026-11-29",
       "reviewed_specs": {
-        "chipset": "Octa-core CPU, 2.4GHz / 2.0GHz",
+        "chipset": "Exynos 1330 (Samsung lists an octa-core CPU at 2.4 GHz / 2.0 GHz)",
         "display_type_description": "16.91 cm Super AMOLED, FHD+ 1080 × 2340",
         "display_refresh_description": "90Hz",
         "battery_capacity_description": "5000mAh typical",
+        "charging_description": "25 W fast charging; Samsung notes the charger is sold separately",
         "india_variant_description": "Samsung example: 4GB RAM / 128GB storage",
         "rear_camera_system": "50 MP + 5 MP + 2 MP; rear optical stabilisation listed",
         "front_camera_system": "13 MP, f/2.0",
@@ -468,7 +469,7 @@
         "wireless_connectivity": "Dual-band Wi-Fi 5 and Bluetooth 5.3",
         "nfc": "Supported on the reviewed SKU",
         "usb": "USB Type-C, USB 2.0",
-        "operating_system": "Android",
+        "operating_system": "Android 16 (Samsung's user manual for this model is labelled Android 16)",
         "5g_bands": "Sub-6 FDD n1/n3/n5/n7/n8/n26/n28/n66; TDD n40/n41/n77/n78"
       },
       "detail_review": {

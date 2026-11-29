@@ -53,7 +53,7 @@ APPROVED = {
     "vivo X Fold6": ("vivo", "x fold6", "vivo.com"),
     "vivo S2 FE": ("vivo", "s2 fe", "vivo.com"),
     "Samsung Galaxy F70 5G": ("samsung", "galaxy f70 5g", "samsung.com"),
-    "REDMI 17C 5G": ("redmi", "redmi 17c 5g", "mi.com"),
+    "REDMI 17C 5G": ("redmi", "17c 5g", "mi.com"),
     "Redmi A5": ("redmi", "a5", "mi.com"),
     "realme P4s Lite": ("realme", "p4s lite", "realme.com"),
 }
@@ -447,7 +447,7 @@ def _detail_page(card: dict) -> str:
         + price_note + ("" if fold6 else dated_note) + '<h2>Check retailer listings</h2><ul>' + links + '</ul>'
         '<p><a href="' + escape(card["manufacturer_page"], quote=True) +
         '" rel="noopener noreferrer" target="_blank">Official manufacturer page '
-        '(product photography and specifications)</a></p>'
+        '(specifications and the maker\'s own product photos)</a></p>'
         '<p>Search results are not verified SKU listings and do not constitute '
         'a price comparison. As an Amazon Associate I earn from qualifying purchases.</p>'
         + editorial + '</article>'
