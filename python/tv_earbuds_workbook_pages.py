@@ -158,7 +158,7 @@ def earbud_table(items):
 def earbud_groups(items):
     groups = [
         ("Budget wireless earbuds to research in India", items[:5], "Everyday models and lower-price candidates; no performance ranking is implied."),
-        ("ANC earbuds to research under ₹5,000", items[5:10], "Use dated Flipkart/Croma references only where shown; Amazon prices are never hardcoded."),
+        ("More ANC earbuds to research", items[5:10], "Use dated Flipkart/Croma references only where shown; Amazon prices are never hardcoded."),
         ("Mid-range ANC earbuds to compare", items[10:15], "Compare ANC type, codec, fit and battery claims before considering price."),
         ("Premium and flagship earbuds to research", items[15:], "Premium positioning is editorial grouping, not a verified best-buy or value ranking."),
     ]
@@ -348,7 +348,7 @@ def detail(item):
 {observation_control(item)}
 <section><h2>Why this product may be considered</h2><p>{esc(item["buyer_use_case"] or "Model-specific suitability remains under review.")}</p></section>
 <section><h2>Important gaps and buyer checks</h2><p>{esc(item["evidence_caveat"])}</p>
-<ul><li>Confirm the precise model suffix and screen size / earbud colour and features</li>
+<ul><li>{"Confirm the precise model suffix, screen size and features" if cat == "tvs" else "Confirm the precise model suffix, earbud colour and features"}</li>
 <li>Check manufacturer model page and Indian warranty before purchase</li>
 <li>Verify current payable price, availability and delivery at the retailer</li>
 <li>Do not infer performance winners from manufacturer specs or dated price differences</li></ul></section>
