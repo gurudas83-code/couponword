@@ -312,17 +312,21 @@ def _detail_page(card: dict) -> str:
             '<figcaption>AI-generated · two views of the same model</figcaption>',
             '<figcaption><strong>AI-generated illustration · Not an actual product photo</strong></figcaption>')
         intro = '<p>Specifications verified for the India variant.</p>' + status
-        links = links.replace('Search Amazon for this model', 'Check Latest Price on Amazon')
+        amazon_search = next(x["url"] for x in card["retailer_search_links"] if x["retailer"] == "amazon")
+        links = links.replace(
+            escape(amazon_search, quote=True),
+            "https://www.amazon.in/dp/B0HK47QMVT?tag=guru07cc-21",
+        ).replace('Search Amazon for this model', 'Check Latest Price on Amazon (Nebula Teal)')
         price_note = (
             '<p>Listed prices for Prism Black, 12 GB RAM + 512 GB storage, checked '
             '<time datetime="2026-11-29">29 November 2026</time>.</p>'
-            '<ul><li><a href="https://shop.vivo.com/in/product/10372">vivo India Store</a>'
+            '<ul><li><a href="https://shop.vivo.com/in/product/10372?from=X+Fold6">vivo India Store</a>'
             ' &middot; <strong>&#8377;2,19,999</strong></li>'
             '<li><a href="https://www.flipkart.com/vivo-x-fold-6-prism-black-512-gb/p/'
             'itm4dc035f6d765a?pid=MOBHRAZJ7PQSDATE">Flipkart</a>'
             ' &middot; <strong>&#8377;2,19,999</strong></li></ul>'
-            '<p><strong>Current price unavailable for Amazon.</strong> '
-            'Confirm checkout price and availability for your PIN code.</p>'
+            '<p><strong>Current price unavailable here for Amazon.</strong> '
+            'See the Amazon listing for its current price. Confirm availability for your PIN code.</p>'
         )
     else:
         intro = '<p>Manufacturer-linked smartphone research · exact India retail variants and availability not certified.</p>'
