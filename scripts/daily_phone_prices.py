@@ -321,7 +321,9 @@ def card_spec_summary(card):
                 text = str(raw)
                 units = {"display_inches": "in", "display_refresh_max_hz": "Hz",
                          "battery_mah_typical": "mAh", "wired_charging_max_w": "W",
-                         "rear_main_mp": "MP"}
+                         "rear_main_mp": "MP", "battery_capacity_description": "mAh",
+                         "display_refresh_description": "Hz", "charging_description": "W",
+                         "display_size_description": "in"}
                 if key in units and re.fullmatch(r"\d+(?:\.\d+)?", text):
                     return text + " " + units[key]
                 return text
@@ -542,7 +544,8 @@ def publish(output, snapshot_path=None):
             store, price_text = "Check retailer", "Not currently observed"
         anchor = re.sub(r"[^a-z0-9]+", "-", key).strip("-")
         price_rows.append(f'<tr><th scope="row"><a href="#watch-{anchor}">{esc(name)}</a></th><td>{esc(card.get("product_type") or "Phone")}</td><td>{esc(card_spec_summary(card) or "See card details")}</td><td>{price_text}</td><td>{esc(store)}</td></tr>')
-    page += '<section class="phone-watch-summary" aria-labelledby="phone-watch-summary-title"><h2 id="phone-watch-summary-title">Quick comparison: 10 currently observed examples</h2><p>Prices below are dated observations for the selected variant and PIN, not a quality ranking or a guaranteed checkout offer.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th>Category</th><th>Key documented specs</th><th>Lowest observed</th><th>Store</th></tr></thead><tbody>' + "".join(price_rows) + '</tbody></table></div></section>'
+    observed_rows = sum('Not currently observed' not in row for row in price_rows)
+    page += '<section class="phone-watch-summary" aria-labelledby="phone-watch-summary-title"><h2 id="phone-watch-summary-title">Quick comparison: first ' + str(len(price_rows)) + ' phones (' + str(observed_rows) + ' with a recent store price)</h2><p>Prices below are dated observations for the selected variant and PIN, not a quality ranking or a guaranteed checkout offer.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th>Category</th><th>Key documented specs</th><th>Lowest observed</th><th>Store</th></tr></thead><tbody>' + "".join(price_rows) + '</tbody></table></div></section>'
     for key, (title, description) in group_titles.items():
         page += (
             f'<section id="{key}" class="phone-watch-priority" aria-labelledby="{key}-title">'
