@@ -51,7 +51,7 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 self.assertIn('name="robots" content="noindex,follow"', html)
                 self.assertIn(row["research_art_url"], html)
                 self.assertIn("Current price unavailable", html)
-                amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] == "vivo|x fold6" else "Search Amazon")
+                amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] in {"vivo|x fold6", "redmi|a5"} else "Search Amazon")
                 self.assertIn(amazon_cta, html)
                 self.assertIn("Search Flipkart", html)
                 self.assertIn("Search Croma", html)
