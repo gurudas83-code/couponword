@@ -54,7 +54,7 @@ TECHNICAL_FIELD_LABELS = {
     "network_support": "5G/network support",
     "display_size_description": "Display size",
     "display_resolution_description": "Display resolution",
-    "display_type_description": "Display technology",
+    "display_type_description": "Display details",
     "display_refresh_description": "Refresh rate",
     "rear_camera_system": "Rear camera system",
     "front_camera_system": "Front camera system",
