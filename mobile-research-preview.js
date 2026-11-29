@@ -440,7 +440,8 @@
               Array.isArray(card.frozen_variant_ids) && !card.frozen_variant_ids.length &&
               card.specifications && Object.values(card.specifications).every(function (field) {
                 return field && typeof field.value === "string" && field.value.trim() &&
-                  field.source_url === card.manufacturer_page;
+                  (field.source_url === card.manufacturer_page ||
+                    (card.source_urls || []).includes(field.source_url));
               });
           }) && recent.records.every(function (row) {
             return row.status === "RESEARCH_ONLY" && !recordIds.has(row.record_key);
