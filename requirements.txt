@@ -3,6 +3,6 @@ Flask-Cors==6.0.5
 gunicorn>=23.0,<24.0
 requests>=2.32,<3.0
 beautifulsoup4>=4.12,<5.0
-lxml>=5.0,<7.0
+lxml>=5.0,!=6.2.1,<7.0  # 6.2.1 shipped without a Python 3.12 wheel (build fails on the Pages runner)
 Pillow>=11.0,<13.0
 tavily-python>=0.7,<1.0
