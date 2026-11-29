@@ -1,0 +1,53 @@
+"""Contracts for the catalogue generated through the production entry point."""
+import json
+import re
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
+
+from python.tv_50_live_page import build, load_50_rows
+from python.tv_picker import model_route, shop_urls, use_tags
+
+
+class TVPickerRelease(unittest.TestCase):
+    def test_catalogue_artifact(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertEqual(build(root), 50)
+            target = root / "tvs/index.html"
+            markup = target.read_text(encoding="utf-8")
+            self.assertLess(target.stat().st_size, 120_000)
+            self.assertEqual(markup.count("<h1>"), 1)
+            self.assertEqual(markup.count('class="tv50-card"'), 50)
+            self.assertEqual(markup.count('rel="sponsored nofollow">Amazon'), 50)
+            self.assertIn("<noscript>", markup)
+            self.assertIn("Viewing distance", markup)
+            self.assertNotRegex(markup, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
+            schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
+            self.assertEqual(schema["@graph"][0]["numberOfItems"], 50)
+            self.assertEqual(schema["@graph"][1]["@type"], "FAQPage")
+            routes = set()
+            for row in load_50_rows():
+                route = model_route(row)
+                routes.add(route)
+                self.assertTrue((root / route.strip("/") / "index.html").is_file())
+                urls = shop_urls(row)
+                for retailer, host in (("amazon", "amazon.in"), ("flipkart", "flipkart.com"), ("croma", "croma.com")):
+                    url = urlsplit(urls[retailer])
+                    self.assertIn(url.hostname, {host, "www." + host})
+                    self.assertEqual(parse_qs(url.query).get("tag"), ["guru07cc-21"] if retailer == "amazon" else None)
+            self.assertEqual(len(routes), 50)
+
+    def test_tags(self):
+        row = {"size": 43, "technology": "QD Mini-LED", "refresh": "120Hz",
+               "hdmi": "HDMI 2.1", "hdr": "Dolby Vision", "speaker_watts": 40}
+        self.assertEqual(set(use_tags(row)), {"gaming", "bright", "movies", "bedroom", "sound", "cricket"})
+        for refresh in ("120Hz claim; verify", "60Hz (DLG 120Hz)", "Not verified"):
+            self.assertNotIn("gaming", use_tags(dict(row, refresh=refresh)))
+        self.assertNotIn("gaming", use_tags(dict(row, hdmi="3 HDMI")))
+        self.assertNotIn("sound", use_tags(dict(row, speaker_watts=20)))
+
+
+if __name__ == "__main__":
+    unittest.main()

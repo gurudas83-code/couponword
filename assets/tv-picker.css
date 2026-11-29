@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f4f8f8; color: #102a34; font: 1rem/1.55 system-ui,sans-serif; }
+.tv-shell { width: min(1200px, 100%); margin: auto; padding: 20px 16px 95px; }
+.tv-shell section, .tv-shell footer { margin-block: 28px; }
+.hero { border-radius: 20px; padding: clamp(20px, 5vw, 52px); color: #fff; background: #123940; }
+h1 { font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.15; }
+a { color: #00635a; }
+.actions, #tv-picker, .badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions a, .primary, #compare-bar a { min-height: 44px; display: inline-flex; align-items: center; border-radius: 8px; padding: 9px 14px; background: #00635a; color: white; font-weight: 700; }
+.actions a { background: white; color: #00635a; }
+button, select { min-height: 44px; font: inherit; }
+#tv-picker label { display: grid; }
+.tv-grid, .cr-grid { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+.tv50-card, .cr-card { padding: 16px; border: 1px solid #ccdeda; border-radius: 12px; background: #fff; overflow-wrap: anywhere; }
+.tv50-card h3 { margin-block: 8px; }
+.badges span { background: #e4f3ee; color: #17473d; border-radius: 8px; padding: 2px 8px; font-size: .8rem; }
+.badges span:empty { display: none; }
+dt { font-weight: 700; }
+dd { margin-inline-start: 0; }
+.tv50-card dl div { display: grid; grid-template-columns: 6rem 1fr; gap: 4px; }
+.tv50-card small, .compare-choice { display: block; margin-top: 8px; }
+#compare-bar { position: fixed; inset: auto 0 0; background: #123940; color: white; padding: 10px 16px; z-index: 3; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid #ccdeda; padding: 8px; text-align: left; }
+.tv-spec-dialog { width: min(760px, 94vw); max-height: 88dvh; border: 1px solid #ccdeda; border-radius: 12px; }
+.tv-spec-dialog::backdrop { background: #102a3499; }
+.tv-spec-dialog iframe { width: 100%; height: 58dvh; border: 0; }
+summary { cursor: pointer; padding-block: 8px; }
+@media (min-width: 900px) { .tv-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }

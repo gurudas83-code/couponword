@@ -69,6 +69,7 @@ jobs:
         run: |
           python -m unittest -v test_category_research_release
           python -m unittest -v test_tv_earbuds_40_release
+          python -m unittest -v test_tv_picker_release
           python -m unittest -v test_india_sales_priority_release
           python -m unittest -v test_india_missing_eight_release
           python -m unittest -v test_under25_seo_release
