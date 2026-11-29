@@ -219,7 +219,7 @@ TYPE_CHECKS = {
     "Earbuds": ("Check which codecs your phone supports (AAC, LDAC, LHDC); a codec the phone lacks falls back to SBC.",
                 "Earbud water resistance (IP rating) usually does not cover the charging case.",
                 "Noise-cancellation and battery figures are the maker's test conditions; real use with ANC on is shorter."),
-    "Chargers": ("Match the charging standard to your phone: Samsung's 25 W and above need USB PD with PPS; many phones charge slower on other standards.",
+    "Chargers": ("Match the charging standard to your phone (USB PD, PPS or the phone maker's own fast-charge protocol); on a different standard most phones charge slower.",
                  "Check whether a USB-C to USB-C cable is in the box; older phones may need a different cable.",
                  "Rated wattage is the maximum; phones step the power down as the battery fills."),
     "Power banks": ("Advertised mAh is measured at the cell voltage; the energy you get out at 5 V is noticeably lower.",
@@ -232,7 +232,10 @@ TYPE_CHECKS = {
 
 
 def answer_html(item: dict) -> str:
-    facts = [f"{spec['label'].lower()} {spec['value']}" for spec in item["specifications"][:4]]
+    def lower_label(label: str) -> str:
+        # Keep acronyms such as "USB PD / PPS" or "HDR" as written.
+        return label if label[:2].isupper() else label[:1].lower() + label[1:]
+    facts = [f"{lower_label(spec['label'])} {spec['value']}" for spec in item["specifications"][:4]]
     listed = "; ".join(facts)
     kind = item["product_type"].lower().rstrip("s")
     article = "an" if kind[:1] in "aeiou" else "a"
@@ -271,8 +274,8 @@ def product_html(item: dict) -> str:
  · <a href="/phones/">Explore the existing smartphone research</a>
  · <a href="/guides/about-coupon-world/">Read our disclosure</a></p></section>
 </article>'''
-    return doc(title + " specs India", "Manufacturer-sourced " + title +
-               " specifications, limitations and original evidence for India. No live merchant price or unverified performance claims.",
+    return doc(title + " specs India", title +
+               ": maker-listed specifications, limits and open questions for India. No live price or untested claims.",
                route, body, schema(title, route, item["category"]))
 
 def publish_category_research_pages(destination: Path) -> list[str]:
