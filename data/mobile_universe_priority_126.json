@@ -313,7 +313,7 @@
     {
       "priority": 17,
       "brand": "Apple",
-      "model": "iPhone 16E (iPhone SE 4)",
+      "model": "iPhone 16e",
       "variant": "8GB/128GB",
       "ram_gb": 8,
       "storage_gb": 128,
@@ -427,7 +427,7 @@
     {
       "priority": 23,
       "brand": "Apple",
-      "model": "iPhone 16E 256GB",
+      "model": "iPhone 16e 256GB",
       "variant": "8GB/256GB",
       "ram_gb": 8,
       "storage_gb": 256,
