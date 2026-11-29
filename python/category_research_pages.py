@@ -214,6 +214,39 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
               '<script defer src="/assets/category-research.js"></script>')
     return doc(title, meta["description"], route, body, schema(title, route), script)
 
+
+TYPE_CHECKS = {
+    "Earbuds": ("Check which codecs your phone supports (AAC, LDAC, LHDC); a codec the phone lacks falls back to SBC.",
+                "Earbud water resistance (IP rating) usually does not cover the charging case.",
+                "Noise-cancellation and battery figures are the maker's test conditions; real use with ANC on is shorter."),
+    "Chargers": ("Match the charging standard to your phone: Samsung's 25 W and above need USB PD with PPS; many phones charge slower on other standards.",
+                 "Check whether a USB-C to USB-C cable is in the box; older phones may need a different cable.",
+                 "Rated wattage is the maximum; phones step the power down as the battery fills."),
+    "Power banks": ("Advertised mAh is measured at the cell voltage; the energy you get out at 5 V is noticeably lower.",
+                    "Airlines limit power banks by their Wh rating and allow them only in cabin baggage; check your airline's current rule before flying.",
+                    "Match the output protocol (USB PD, Quick Charge) to your phone to get the advertised fast charging."),
+    "Televisions": ("Measure the viewing distance and wall width first; see the TV size calculator.",
+                    "For PS5 or Xbox at 4K 120 Hz you need native 120 Hz and an HDMI 2.1 input; check both on the maker page.",
+                    "Count HDMI ports for a set-top box, soundbar (eARC) and console."),
+}
+
+
+def answer_html(item: dict) -> str:
+    facts = [f"{spec['label'].lower()} {spec['value']}" for spec in item["specifications"][:4]]
+    listed = "; ".join(facts)
+    kind = item["product_type"].lower().rstrip("s")
+    article = "an" if kind[:1] in "aeiou" else "a"
+    return (f'<p class="cr-answer"><strong>Short answer:</strong> the {esc(item["model"])} is {article} '
+            f'{esc(kind)} from {esc(item["brand"])}. Its maker lists {esc(listed)}. '
+            'Today\'s price and stock are not shown here; check them at the retailer.</p>')
+
+
+def checks_html(item: dict) -> str:
+    checks = TYPE_CHECKS.get(item["product_type"])
+    if not checks:
+        return ""
+    return "<section><h2>Before you buy</h2><ul>" + "".join("<li>" + esc(c) + "</li>" for c in checks) + "</ul></section>"
+
 def product_html(item: dict) -> str:
     route = "/" + item["category"] + "/" + item["slug"] + "/"
     title = item["model"]
@@ -221,6 +254,7 @@ def product_html(item: dict) -> str:
     body = f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(item["category"])}/">{esc(item["category"].title())}</a> / {esc(title)}</p>
 <article class="cr-detail"><p class="cr-eyebrow">{esc(item["product_type"])} · India manufacturer research</p>
 <h1>{esc(title)}</h1>
+{answer_html(item)}
 <p class="cr-lead">Documented specifications, source links, buying considerations and unknowns. This is not a lab-tested review or verified current retailer offer.</p>
 <div class="cr-meta"><span>Manufacturer: {esc(item["brand"])}</span>
 <span>Source checked: {esc(item["reviewed_at"])}</span>
@@ -230,13 +264,14 @@ def product_html(item: dict) -> str:
 <p><a class="cr-primary" href="{esc(item["source_url"])}" target="_blank" rel="noopener noreferrer">Open original manufacturer specifications</a></p>
 <section><h2>What these facts mean</h2><p>{esc(item["decision_note"])}</p>
 <p><strong>Compatibility / exact-variant caution:</strong> {esc(item["compatibility_caution"])}</p></section>
+{checks_html(item)}
 <section><h2>Not yet verified</h2><ul>{unknowns}</ul>
 <p>Current price, retailer inventory, cashback, exact cable/console/device compatibility and third-party performance claims are not inferred from this record.</p></section>
 <section><h2>Continue researching</h2><p><a href="/{esc(item["category"])}/">Compare more {esc(item["category"])}</a>
  · <a href="/phones/">Explore the existing smartphone research</a>
  · <a href="/guides/about-coupon-world/">Read our disclosure</a></p></section>
 </article>'''
-    return doc(title + " specifications India", "Manufacturer-sourced " + title +
+    return doc(title + " specs India", "Manufacturer-sourced " + title +
                " specifications, limitations and original evidence for India. No live merchant price or unverified performance claims.",
                route, body, schema(title, route, item["category"]))
 

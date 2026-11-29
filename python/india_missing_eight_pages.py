@@ -238,7 +238,10 @@ Omdia’s report describes shipment drivers by brand.</p>
 <p>All eight phones are searchable in the Coupon World catalogue. Open a model below for its specifications and sources.
 Check the exact variant, price and availability with the retailer.</p>
 <p><a href="/#mobileResearchSearch">Search all phones</a></p></section>
-<section><h2>Phones and specifications</h2><div class="cr-grid">{''.join(items)}</div></section>'''
+<section><h2>Phones and specifications</h2><div class="cr-grid">{''.join(items)}</div></section>
+<section><h2>What this list is, and what it is not</h2><p>These are phones named in two published India market reports, so they are models many buyers will meet in shops.
+It is not a sales ranking, a performance ranking or a buying recommendation: the reports count sales or shipments, not quality.
+Each model page links every specification to the manufacturer page it came from, and shows a price only with its retailer and date.</p></section>'''
     return doc("8 phones from India market reports",
       "Explore specifications for eight phones selected from Counterpoint India sales and Omdia India shipment coverage in 2026.",
       HUB, body, schema("India smartphone market coverage", HUB, "phones")).replace(

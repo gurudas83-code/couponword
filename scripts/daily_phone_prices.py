@@ -580,19 +580,22 @@ def publish(output, snapshot_path=None):
     )
     target = output / UPCOMING_ROUTE.lstrip("/") / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
+    # No upcoming model is tracked yet, so the page is a status note for visitors,
+    # not a search landing page: keep it out of the index and the sitemap.
     target.write_text(doc("Upcoming Phones in India", "Manufacturer-confirmed India launch checks and price publication rules.",
-                          UPCOMING_ROUTE, launch_page, {"@context": "https://schema.org", "@type": "WebPage"}), encoding="utf-8")
+                          UPCOMING_ROUTE, launch_page, {"@context": "https://schema.org", "@type": "WebPage"})
+                      .replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"', 1), encoding="utf-8")
 
-    # Both generated watch pages are indexable, linked from the homepage and
-    # useful entry points. Keep them in the generated sitemap so the
-    # indexability audit does not report an avoidable orphan.
+    # The price watch is indexable, linked from the homepage and a useful entry
+    # point. Keep it in the generated sitemap so the indexability audit does not
+    # report an avoidable orphan. (The upcoming page is noindex; see above.)
     sitemap = output / "sitemap.xml"
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns)
     tree = ET.parse(sitemap)
     root = tree.getroot()
     existing = {node.text for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc") if node.text}
-    for route in (ROUTE, UPCOMING_ROUTE):
+    for route in (ROUTE,):
         url = "https://coupon-world.in" + route
         if url in existing:
             continue
