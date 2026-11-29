@@ -253,7 +253,7 @@ def _fold6_editorial(card):
 <dl class="cr-detail-facts">
 <div><dt>India variant</dt><dd>12 GB RAM + 512 GB storage</dd></div>
 <div><dt>Manufacturer specifications</dt><dd>Verified against vivo India</dd></div>
-<div><dt>Current retailer price</dt><dd>Not checked</dd></div>
+<div><dt>Retailer prices</dt><dd>vivo Store and Flipkart checked 29 November 2026</dd></div>
 <div><dt>Stock and availability</dt><dd>Not independently verified</dd></div>
 <div><dt>Hands-on testing</dt><dd>Not performed</dd></div>
 <div><dt>Last specification check</dt><dd>{checked}</dd></div></dl></section>
@@ -265,7 +265,7 @@ def _fold6_editorial(card):
 """
     notes = f"""
 <section><h2>What is confirmed</h2><p>vivo India lists one 12 GB / 512 GB configuration. The India spec sheet documents both displays, cameras, radio bands, IP ratings and box contents.</p></section>
-<section><h2>What is not confirmed</h2><p>Current price, local stock, delivery, seller warranty and hands-on performance have not been independently checked.</p></section>
+<section><h2>What is not confirmed</h2><p>Amazon pricing, local stock, delivery, seller warranty and hands-on performance have not been independently checked.</p></section>
 <section><h2>Pros based on specifications</h2><ul><li>The large inner screen gives documents and split-screen apps more space, while the cover display is available for quick tasks.</li><li>The box includes a power adapter and case. The main and telephoto cameras list optical stabilisation.</li></ul></section>
 <section><h2>Limitations</h2><p>The phone is 9.40 mm thick when folded and weighs 228 g before the main-screen protective films. Up to 80 W requires the original charging equipment, and IP ratings describe controlled tests. Actual runtime, camera results and hinge durability need separate testing.</p></section>
 <section><h2>vivo X Fold6 vs Samsung Galaxy Z Fold7</h2><p>Compare the India specifications for these two exact models. The X Fold6 lists an 8.02-inch inner display, 6,900 mAh typical battery and a 9.40 mm folded thickness. The Galaxy Z Fold7 lists an 8.0-inch inner display, 4,400 mAh typical battery and an 8.9 mm folded thickness. Consider the vivo if listed battery capacity matters more, or the Samsung if folded thickness matters more. Battery capacity alone does not establish runtime.</p><p><a href="https://www.samsung.com/in/smartphones/galaxy-z-fold7/">Samsung India Galaxy Z Fold7 source</a></p></section>
@@ -273,7 +273,7 @@ def _fold6_editorial(card):
 <details><summary>Does the India version include a charger and case?</summary><p>Yes. vivo India lists a USB power adapter, Type-C cable and phone case.</p></details>
 <details><summary>What is the configuration in India?</summary><p>vivo India lists 12 GB physical RAM and 512 GB storage.</p></details>
 <details><summary>Does it support dual 5G SIMs?</summary><p>vivo lists two nano-SIM slots and 5G + 5G Dual SIM Dual Active. Network functionality depends on your carrier and software.</p></details>
-<details><summary>Has the current price been checked?</summary><p>No. Confirm the exact India configuration, stock and checkout price with the seller.</p></details></section>
+<details><summary>Has the current price been checked?</summary><p>Yes, for vivo Store and Flipkart. Confirm the checkout price and stock with the seller.</p></details></section>
 <section><h2>Official source and last checked date</h2><p>Specifications checked {checked}. <a href="{escape(card["manufacturer_page"], quote=True)}">vivo India official specifications</a></p></section>
 """
     return status, notes
@@ -311,10 +311,19 @@ def _detail_page(card: dict) -> str:
                                 'alt="vivo X Fold6 foldable smartphone research illustration"').replace(
             '<figcaption>AI-generated · two views of the same model</figcaption>',
             '<figcaption><strong>AI-generated illustration · Not an actual product photo</strong></figcaption>')
-        intro = '<p>Specifications verified; live price and stock not checked.</p>' + status
-        price_note = ('<p><strong>Current price unavailable.</strong> '
-                      'Current retailer price is not shown because a fresh exact-SKU price check is unavailable. '
-                      'Check Amazon, Flipkart or <a href="https://shop.vivo.com/in/">vivo Store</a> before purchasing.</p>')
+        intro = '<p>Specifications verified for the India variant.</p>' + status
+        links = links.replace('Search Amazon for this model', 'Check Latest Price on Amazon')
+        price_note = (
+            '<p>Listed prices for Prism Black, 12 GB RAM + 512 GB storage, checked '
+            '<time datetime="2026-11-29">29 November 2026</time>.</p>'
+            '<ul><li><a href="https://shop.vivo.com/in/product/10372">vivo India Store</a>'
+            ' &middot; <strong>&#8377;2,19,999</strong></li>'
+            '<li><a href="https://www.flipkart.com/vivo-x-fold-6-prism-black-512-gb/p/'
+            'itm4dc035f6d765a?pid=MOBHRAZJ7PQSDATE">Flipkart</a>'
+            ' &middot; <strong>&#8377;2,19,999</strong></li></ul>'
+            '<p><strong>Current price unavailable for Amazon.</strong> '
+            'Confirm checkout price and availability for your PIN code.</p>'
+        )
     else:
         intro = '<p>Manufacturer-linked smartphone research · exact India retail variants and availability not certified.</p>'
         price_note = ('<p class="cr-muted"><strong>Current price unavailable.</strong> '
@@ -343,7 +352,8 @@ def _detail_page(card: dict) -> str:
     )
     html = doc(name + " — manufacturer-source India specifications",
                "India manufacturer-source specifications and retailer searches for " +
-               name + "; prices are unavailable until verified.",
+               name + ("; dated vivo Store and Flipkart prices." if fold6
+                       else "; prices are unavailable until verified."),
                route, body, schema(name, route, "phones"))
     return html.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"', 1)
