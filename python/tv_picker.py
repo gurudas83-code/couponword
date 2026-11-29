@@ -14,6 +14,7 @@ SIZE_GUIDES = {
     43: ("करीब 6 फ़ुट की दूरी पर 40–43 इंच से शुरुआत करें।", "43 इंच में Full HD और 4K कैसे चुनें?", "पास से इस्तेमाल या 4K streaming के लिए 4K देखें। सामान्य HD content के लिए upscaling भी जाँचें।"),
     55: ("करीब 8 फ़ुट पर 50–55 इंच से शुरुआत करें।", "55 इंच में गेमिंग के लिए क्या देखें?", "Console के लिए native refresh और HDMI पर 4K120 input की पुष्टि करें।"),
     65: ("करीब 10 फ़ुट पर 65 इंच से शुरुआत करें।", "65 इंच TV लगाते समय क्या नापें?", "दीवार या स्टैंड की चौड़ाई, mounting clearance और delivery का रास्ता नापें।"),
+    75: ("करीब 12 फ़ुट या उससे ज़्यादा दूरी पर 75 इंच से शुरुआत करें।", "75 इंच TV खरीदने से पहले क्या जाँचें?", "दरवाज़े और लिफ़्ट से box निकलेगा या नहीं, wall mount की क्षमता और installation की शर्तें retailer से पक्की करें।"),
 }
 DISTANCES = ((5, 32, 32), (6, 40, 43), (8, 50, 55), (10, 65, 65), (12, 75, None))
 USES = {
@@ -235,18 +236,47 @@ def publish_details(destination, rows):
             f'<p>{esc(row.get("notes"))}</p>{shopping}</main></body></html>', encoding="utf-8")
 
 
+def size_card(row):
+    data = fields(row)
+    urls = shop_urls(row)
+    name = f'{row["brand"]} {row["model"]}'
+    specs = "".join(f"<div><dt>{key}</dt><dd>{esc(data[key])}</dd></div>" for key in ("Panel", "Resolution", "Refresh", "HDR", "OS", "Sound") if data[key])
+    badges = "".join(f"<span>{esc(USES[key][0])}</span>" for key in use_tags(row))
+    return (
+        f'<article class="tv50-card"><h3><a href="{esc(model_route(row))}">{esc(name)}</a></h3>'
+        f'<div class="badges">{badges}</div><dl>{specs}</dl>'
+        f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">Amazon पर कीमत देखें ↗</a>'
+        f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a> · '
+        f'<a href="{esc(model_route(row))}">पूरी specs</a></p></article>'
+    )
+
+
 def publish_sizes(destination, rows):
     for size, (intro, question, answer) in SIZE_GUIDES.items():
         path = f"/tvs/{size}-inch/"
         title = f"{size} इंच Smart TV India · मॉडल और खरीद गाइड"
-        choices = "".join(
-            f'<li><a href="{model_route(row)}">{esc(row["brand"])} {esc(row["model"])}</a></li>'
-            for row in rows if int(row["size"]) == size
-        )
+        matches = [row for row in rows if int(row["size"]) == size]
+        description = f"{len(matches)} source-linked {size} इंच TVs: panel, refresh rate, HDR, OS और sound compare करें। {intro}"
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "ItemList", "numberOfItems": len(matches), "itemListElement": [
+                {"@type": "ListItem", "position": index, "url": SITE + model_route(row), "name": f'{row["brand"]} {row["model"]}'}
+                for index, row in enumerate(matches, 1)
+            ]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+            ]},
+        ]}
+        others = " · ".join(f'<a href="/tvs/{other}-inch/">{other} इंच</a>' for other in SIZE_GUIDES if other != size)
         target = destination / path.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(head(title, intro, path) +
-            f'<body><main class="tv-shell"><a href="/tvs/">सभी TVs compare करें</a><h1>{esc(title)}</h1>'
-            f'<p>{esc(intro)}</p><p><a href="/tvs/tv-size-calculator/">कमरे का आकार जाँचें</a></p>'
-            f'<h2>{size} इंच के मॉडल</h2><ul>{choices}</ul><h2>अक्सर पूछा जाने वाला सवाल</h2>'
-            f'<h3>{esc(question)}</h3><p>{esc(answer)}</p></main></body></html>', encoding="utf-8")
+        target.write_text(head(title, description, path, schema, noindex=len(matches) < 3) +
+            f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="/tvs/">सभी TVs compare करें</a></nav>'
+            f'<h1>{esc(title)}</h1><p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर spec manufacturer या retailer source से लिया गया है, जो field पक्का नहीं है वह नहीं दिखाया गया।</p>'
+            f'<p><a href="/tvs/tv-size-calculator/">कमरे का आकार जाँचें</a> · <a href="/tvs/?distance={next(d for d, lo, hi in DISTANCES if lo <= size <= (hi or 999))}">Picker में यह size खोलें</a></p>'
+            f'<h2>{size} इंच के मॉडल</h2><div class="tv-grid">{"".join(size_card(row) for row in matches)}</div>'
+            '<p><small>Affiliate links — खरीदने पर हमें commission मिल सकता है, आपके लिए कीमत वही। Prices तभी दिखाए जाएँगे जब तारीख और retailer source दर्ज हों।</small></p>'
+            f'<h2>अक्सर पूछा जाने वाला सवाल</h2><h3>{esc(question)}</h3><p>{esc(answer)}</p>'
+            f'<nav aria-label="दूसरे साइज">दूसरे साइज: {others}</nav>'
+            '<footer><p>Coupon World affiliate programmes में participate करता है, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p></footer>'
+            '</main></body></html>', encoding="utf-8")
