@@ -312,7 +312,8 @@ def _detail_page(card: dict) -> str:
             '<figcaption>AI-generated · two views of the same model</figcaption>',
             '<figcaption><strong>AI-generated illustration · Not an actual product photo</strong></figcaption>')
         intro = '<p>Specifications verified; live price and stock not checked.</p>' + status
-        price_note = ('<p>Current retailer price is not shown because a fresh exact-SKU price check is unavailable. '
+        price_note = ('<p><strong>Current price unavailable.</strong> '
+                      'Current retailer price is not shown because a fresh exact-SKU price check is unavailable. '
                       'Check Amazon, Flipkart or <a href="https://shop.vivo.com/in/">vivo Store</a> before purchasing.</p>')
     else:
         intro = '<p>Manufacturer-linked smartphone research · exact India retail variants and availability not certified.</p>'
