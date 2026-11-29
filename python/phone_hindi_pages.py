@@ -154,7 +154,8 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 {main}</main><footer><a href="{HUB}">सभी हिंदी गाइड</a> · <a href="/guides/phone-budget-guides/">English guides</a>
 <p>यह शोध-आधारित जानकारी है, स्वयं फोन इस्तेमाल करके किया गया परीक्षण नहीं।
 पुराने मूल्य का अर्थ आज की कीमत या स्टॉक की पुष्टि नहीं है।
-कुछ विक्रेता खोज लिंक संबद्ध (affiliate) हो सकते हैं; योग्य खरीद पर हमें कमीशन मिल सकता है।</p></footer></body></html>'''
+कुछ विक्रेता खोज लिंक संबद्ध (affiliate) हो सकते हैं; योग्य खरीद पर हमें कमीशन मिल सकता है।</p>
+<p>As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/">Affiliate disclosure</a></p></footer></body></html>'''
 
 def save(destination: Path, route: str, text: str) -> None:
     path = destination / route.lstrip("/")
