@@ -23,6 +23,8 @@ for import_path in (ROOT, ROOT / "python"):
 PUBLIC_FILES = (
     "index.html", "style.css", "app.js", "mobile-research-preview.js", "coupons.json", "CNAME",
     "robots.txt", "sitemap.xml", "google54faf165096b5622.html", "buying-guides.html", "buying-guides.js",
+    # IndexNow ownership key (scripts/indexnow_submit.py).
+    "c4de64799d6b2f35f3dc7fb21247aa55.txt",
 )
 PUBLIC_DATA_FILES = ("data/seo-pages.json", "data/mobile_research_preview.json", "data/retailer_price_observations.json")
 PUBLIC_DIRECTORIES = ("assets", "seo", "guides")
