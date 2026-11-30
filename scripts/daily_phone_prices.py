@@ -236,7 +236,7 @@ def render_image(media, output, name, dialog_id, model_key):
 def render_research(research, review_date, has_api_price):
     if not research:
         return ""
-    specs = " · ".join(esc(value) for value in research["specs"])
+    specs = " · ".join(esc(_tidy_mp(str(value))) for value in research["specs"])
     details = (f'<p class="phone-watch-specs">{specs} · '
                f'<a href="{esc(research["spec_source"])}">Official specs</a></p>')
     if has_api_price:
@@ -284,12 +284,14 @@ SPEC_FIELDS = (
 
 
 def _tidy_mp(text):
-    """Write "50.0 MP" as "50 MP" like the phone pages; the number is unchanged."""
+    """Write "50.0 MP" as "50 MP" and "6,000 mAh" as "6000 mAh" like the phone
+    pages; the number is unchanged."""
+    text = re.sub(r"\b(\d{1,2}),(\d{3})(?=\s?mAh\b)", r"\1\2", text)
     return re.sub(r"\b(\d+)\.0(?=\s?MP\b)", r"\1", text)
 
 
 def render_spec_dialog(dialog_id, name, card, reviewed):
-    fields = {label: (value, reviewed["source"]) for label, value in reviewed.get("fields", {}).items()}
+    fields = {label: (_tidy_mp(str(value)), reviewed["source"]) for label, value in reviewed.get("fields", {}).items()}
     catalogue_specs = card["specifications"]
     for key, label, unit in SPEC_FIELDS:
         entry = catalogue_specs.get(key, {})
@@ -515,7 +517,7 @@ def publish(output, snapshot_path=None):
         '<h1>India Top 30 Phones · Price Watch</h1>'
         '<p>Compare prices for 30 phones in India and check offers on Amazon, Flipkart and Croma. '
         'Coupon World selects these models using India market reports and manufacturer product pages.</p>'
-        f'<p><strong>All {total} phones are listed below.</strong> At the {updated_at} page update, '
+        f'<p><strong>All {total} phones are listed below.</strong> As of the {updated_at} page update, '
         f'{in_stock_count} had a retailer price with stock confirmed within the previous 36 hours for Delhi PIN 110001. '
         f'{reference_count} had a store price reference with stock to be confirmed, and {check_count} had '
         'retailer links to check the price.</p>'

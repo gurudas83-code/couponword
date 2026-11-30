@@ -30,7 +30,7 @@ def publish_search_demand(destination: Path) -> str:
     # Only link to pages that the current editorial publication already
     # supports. Do not create thin pages just because a keyword seed exists.
     published = {
-        "vivo t4x": ("Vivo T4X 5G", "/phones/vivo-t4x-5g/"),
+        "vivo t4x": ("vivo T4x 5G", "/phones/vivo-t4x-5g/"),
         "apple iphone 16": ("Apple iPhone 16", "/phones/apple-iphone-16/"),
         "apple iphone 17": ("Apple iPhone 17", "/phones/apple-iphone-17/"),
         "apple iphone 17 pro": ("Apple iPhone 17 Pro", "/phones/apple-iphone-17-pro/"),

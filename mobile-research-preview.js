@@ -478,6 +478,10 @@
       rear_telephoto_mp: "MP", front_mp: "MP", battery_mah_typical: "mAh", wired_charging_max_w: "W",
       os_upgrade_generations: "Android generations", security_support_years: "years"};
     if (units[key] && /^[0-9]+(?:\.[0-9]+)?$/.test(String(value))) return value + " " + units[key];
+    // Same unit spacing as the phone pages ("5200mAh" -> "5200 mAh", "15W" -> "15 W"); numbers unchanged.
+    if (typeof value === "string") {
+      return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\*(\d{3,4})\b/g, "$1 x $2");
+    }
     return value;
   }
 
