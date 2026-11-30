@@ -92,21 +92,21 @@ def _detail(row):
       '</dt><dd>'+esc(f["value"])+
       ' <a href="'+esc(f["source_url"])+'" rel="noopener noreferrer" target="_blank">Manufacturer source</a></dd></div>'
       for f in row["specs"])
-    status="Already present in core phone catalogue" if row["repository_snapshot_status"]=="EXISTING_232_MODEL" else "New manufacturer-reviewed research candidate"
+    status="Also in our main phone list" if row["repository_snapshot_status"]=="EXISTING_232_MODEL" else "New addition, specs from the maker"
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> /
 <a href="{ROUTE}">India Q3 2026 market research</a> / {esc(title)}</p>
 <article class="cr-detail"><p class="cr-eyebrow">Model-level market research · {esc(status)}</p>
 <h1>{esc(title)}</h1>
-<p class="cr-lead">Cited by industry analysis as part of a model or series contributing to Q3 2026 India shipments. This is NOT a ranked bestseller position or verified exact RAM/storage sale.</p>
+<p class="cr-lead">Industry analysts named this phone (or its series) among the models behind India smartphone shipments in Q3 2026. That is not a bestseller rank, and it does not tell you which RAM/storage version sold.</p>
 <h2>Manufacturer-sourced technical facts</h2><dl class="cr-detail-facts">{facts}</dl>
 <p><a href="{esc(row["official_spec_url"])}" target="_blank" rel="noopener noreferrer">View original maker specifications</a></p>
 <h2>Important model and sales limitations</h2><p>{esc(row["notes"])}</p>
-<ul><li>Market research names a model family or series, not the exact colour, RAM/storage or variant sales rank</li>
-<li>No authorized live price, retailer stock, commission, purchase link or performance score has been added</li>
+<ul><li>The market report names a model or series, not a colour, RAM/storage version or sales rank</li>
+<li>This page shows no live price, stock, buy link or performance score</li>
 <li>Manufacturer claims are not independent measurements of battery life, camera quality or gaming</li>
-<li>Confirm exact Indian SKU and retailer terms before buying</li></ul>
+<li>Check the exact Indian model and the seller's terms before you buy</li></ul>
 <p>Sales source: <a href="{esc(row["source_report_url"])}" target="_blank" rel="noopener noreferrer">Omdia India Q3 2026 report</a></p>
-<p><a href="{ROUTE}">Return to market coverage audit</a> · <a href="/phones/">Browse phone specifications</a></p>
+<p><a href="{ROUTE}">Back to India Q3 2026 market research</a> · <a href="/phones/">Browse phone specifications</a></p>
 </article>'''
     content=doc(title+" India model research",
       "India model-level manufacturer facts and Q3 2026 shipment-signal research for "+title+". No ranked sales figures or live prices.",

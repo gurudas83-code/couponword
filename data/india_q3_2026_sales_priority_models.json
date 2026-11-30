@@ -537,7 +537,7 @@
           "source_url": "https://www.mi.com/global/product/poco-x8/specs/"
         }
       ],
-      "notes": "Omdia cites POCO X8; maker source is GLOBAL, not a certified India configuration. India exact variant and battery require verification.",
+      "notes": "Omdia names the POCO X8. The specs here come from POCO’s global page, so check the India version’s variants and battery before buying.",
       "price_inr": null,
       "stock": null,
       "merchant_offer_eligible": false,

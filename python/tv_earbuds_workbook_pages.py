@@ -154,6 +154,9 @@ def display_spec(field):
     if label.casefold() == "drivers":
         value = re.sub(r"(\d)\s*\+\s*(\d)", r"\1 + \2", value)
         value = re.sub(r"(\d)mm\b", r"\1 mm", value)
+    if label.casefold() == "codecs":
+        # Same list style as the other accessory pages: "LHDC 5.0 / AAC / SBC".
+        value = re.sub(r"\s*/\s*", " / ", value)
     return {**field, "label": label, "value": value}
 
 def display_name(item):
