@@ -22,6 +22,8 @@ SCRIPT = r"""<script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const sizes = [32, 43, 50, 55, 65, 75, 85, 98];
+  const HI = document.documentElement.lang.startsWith('hi');
+  const ft = HI ? 'फ़ुट' : 'ft', inch = HI ? 'इंच' : 'in';
   const calc = () => {
     const distance = Math.max(2, Number($('distance').value) || 8);
     const wallW = Math.max(3, Number($('wallW').value) || 10);
@@ -37,17 +39,19 @@ SCRIPT = r"""<script>
     const diagonal = size;
     const width = diagonal * 0.8716;
     const height = diagonal * 0.4903;
-    $('recommended').textContent = `${size}-inch`;
+    $('recommended').textContent = HI ? `${size} इंच` : `${size}-inch`;
     $('tvSizeBadge').textContent = `${size}″ TV`;
-    $('details').textContent = `Approx. screen ${width.toFixed(1)}″ wide × ${height.toFixed(1)}″ high; target envelope ${Math.round(target)}″. Keep at least 6″ side and 8″ top clearance.`;
-    $('calcDistance').textContent = `${distance} ft / ${distanceIn.toFixed(0)} in`;
-    $('calcTarget').textContent = `${target.toFixed(0)} in target diagonal`;
-    $('calcWallCap').textContent = `${Math.min(maxDiagByWallW, maxDiagByWallH).toFixed(0)} in wall limit`;
-    $('calcChosen').textContent = `${size} in snapped recommendation`;
+    $('details').textContent = HI
+      ? `स्क्रीन लगभग ${width.toFixed(1)}″ चौड़ी × ${height.toFixed(1)}″ ऊँची; लक्ष्य ${Math.round(target)}″। किनारों पर कम से कम 6″ और ऊपर 8″ जगह छोड़ें।`
+      : `Approx. screen ${width.toFixed(1)}″ wide × ${height.toFixed(1)}″ high; target envelope ${Math.round(target)}″. Keep at least 6″ side and 8″ top clearance.`;
+    $('calcDistance').textContent = `${distance} ${ft} / ${distanceIn.toFixed(0)} ${inch}`;
+    $('calcTarget').textContent = HI ? `${target.toFixed(0)} इंच का लक्ष्य` : `${target.toFixed(0)} in target diagonal`;
+    $('calcWallCap').textContent = HI ? `दीवार के हिसाब से अधिकतम ${Math.min(maxDiagByWallW, maxDiagByWallH).toFixed(0)} इंच` : `${Math.min(maxDiagByWallW, maxDiagByWallH).toFixed(0)} in wall limit`;
+    $('calcChosen').textContent = HI ? `${size} इंच (नज़दीकी आम साइज़)` : `${size} in snapped recommendation`;
     $('room').style.setProperty('--tv-w', `${Math.min(76, Math.max(26, width / (wallW*12) * 100))}%`);
     $('room').style.setProperty('--tv-h', `${Math.min(54, Math.max(22, height / (wallH*12) * 100))}%`);
-    $('distanceLabel').textContent = `${distance} ft`;
-    $('roomLabel').textContent = `${size}″ TV • ${distance} ft viewing distance`;
+    $('distanceLabel').textContent = `${distance} ${ft}`;
+    $('roomLabel').textContent = HI ? `${size}″ TV • ${distance} फ़ुट की दूरी` : `${size}″ TV • ${distance} ft viewing distance`;
   };
   ['distance','wallW','wallH','roomHeight','roomWidth'].forEach(id => $(id)?.addEventListener('input', calc));
   $('calcButton')?.addEventListener('click', calc);
@@ -67,19 +71,61 @@ def size_for(distance_ft: float) -> int:
     return max([s for s in SIZES if s <= target] or [32])
 
 
-def size_table() -> str:
+def size_table(lang: str = "en") -> str:
     rows = []
     for ft in (4, 5, 6, 7, 8, 9, 10, 12, 14):
         size = size_for(ft)
         w, h = round(size * 0.8716 * 2.54), round(size * 0.4903 * 2.54)
-        rows.append(f"<tr><td>{ft} ft ({round(ft * 0.3048, 1)} m)</td><td>{size}-inch</td><td>{w} × {h} cm</td></tr>")
+        if lang == "hi":
+            rows.append(f"<tr><td>{ft} फ़ुट ({round(ft * 0.3048, 1)} मीटर)</td><td>{size} इंच</td><td>{w} × {h} सेमी</td></tr>")
+        else:
+            rows.append(f"<tr><td>{ft} ft ({round(ft * 0.3048, 1)} m)</td><td>{size}-inch</td><td>{w} × {h} cm</td></tr>")
     return "".join(rows)
+
+
+HINDI_BODY = """<article class="tvcalc"><p class="eyebrow">TV खरीदने का टूल · India · <a href="/tvs/tv-size-calculator/" hreflang="en" lang="en">Read in English</a></p>
+<h1>आपके कमरे के लिए कितने इंच का TV सही है?</h1>
+<p class="byline">अपडेट: 30 Nov 2026</p>
+<p>बैठने की दूरी और TV वाली दीवार का नाप डालें। कैलकुलेटर एक आम 16:9 TV साइज़ सुझाता है और कमरे की झलक दिखाता है, ताकि खरीदने से पहले आप साइज़ का अंदाज़ा लगा सकें।</p>
+{STYLE}<div class="tvcalc-grid"><section class="tvcalc-card"><h2>आपका कमरा</h2><div class="tvcalc-fields">
+<label>बैठने की दूरी (फ़ुट)<input id="distance" type="number" min="2" max="40" step="0.5" value="8"></label>
+<label>TV वाली दीवार की चौड़ाई (फ़ुट)<input id="wallW" type="number" min="3" max="30" step="0.5" value="10"></label>
+<label>दीवार की ऊँचाई (फ़ुट)<input id="wallH" type="number" min="3" max="20" step="0.5" value="8"></label>
+<label>कमरे की चौड़ाई (फ़ुट)<input id="roomWidth" type="number" min="5" max="40" step="0.5" value="12"></label>
+<label>कमरे की ऊँचाई (फ़ुट)<input id="roomHeight" type="number" min="7" max="20" step="0.5" value="10"></label>
+</div><button id="calcButton" type="button">TV साइज़ निकालें</button><div class="tvcalc-result"><span>सुझाया साइज़</span><br><strong id="recommended">55 इंच</strong><p id="details">गणना हो रही है…</p></div>
+<div class="tvcalc-result"><strong>गणना</strong><p>बैठने की दूरी: <b id="calcDistance">8 फ़ुट / 96 इंच</b></p><p>दूरी के हिसाब से लक्ष्य: <b id="calcTarget">60 इंच का लक्ष्य</b></p><p>दीवार की सीमा: <b id="calcWallCap">दीवार के हिसाब से अधिकतम 100 इंच</b></p><p>आख़िरी सुझाव: <b id="calcChosen">55 इंच (नज़दीकी आम साइज़)</b></p></div>
+<p class="tvcalc-note">तरीका: आराम से देखने का लक्ष्य ≈ 0.62 × दूरी (इंच में), दीवार की जगह से सीमित, और उससे छोटे आम TV साइज़ पर रखा गया। यह योजना के लिए अंदाज़ा है, कोई डॉक्टरी या इंस्टॉलेशन गारंटी नहीं।</p></section>
+<section class="tvcalc-card"><h2>कमरे की 3D झलक</h2><div class="scene-shell"><div id="room" class="room3d" role="img" aria-label="सामने की दीवार पर TV, स्पीकर, सोफ़ा और चार लोगों वाले कमरे का 3D चित्र"><div class="room3d-inner"><div class="back-wall"></div><div class="side-wall left"></div><div class="side-wall right"></div><div class="floor3d"></div><div class="wall-window"></div><div class="tv-frame"><div class="tv-screen"></div><span id="tvSizeBadge" class="tv-size-badge">55″ TV</span></div><div class="tv-stand"></div><div class="speaker left" aria-label="बायाँ स्पीकर"></div><div class="speaker right" aria-label="दायाँ स्पीकर"></div><div class="sofa"></div><div class="person girl" aria-label="माँ"></div><div class="person boy" aria-label="पिता"></div><div class="person child1" aria-label="पहला बच्चा"></div><div class="person child2" aria-label="दूसरा बच्चा"></div><div class="distance-line"></div><div id="distanceLabel" class="distance-label">8 फ़ुट</div><div id="roomLabel" class="room-label">55″ TV • 8 फ़ुट की दूरी</div></div></div></div><label class="tvcalc-note" for="viewMode">व्यू: <select id="viewMode"><option value="front">सामने से 3D</option><option value="top">ऊपर से</option></select></label><label class="tvcalc-note" for="camera">घुमाएँ 0–360°: <input id="camera" type="range" min="0" max="360" value="0" step="1"></label><p class="tvcalc-note">किसी भी नाप वाले खाने में Enter दबाएँ या “TV साइज़ निकालें” पर क्लिक करें।</p></section></div>
+<section><h2>1 मिनट की वीडियो: सही साइज़ कैसे चुनें</h2><video controls preload="none" playsinline width="960" height="540" poster="/assets/tv-videos/tv-guide-size.webp" style="display:block;width:100%;max-width:860px;height:auto;border-radius:16px;background:#071319"><source src="/assets/tv-videos/tv-guide-size.mp4" type="video/mp4"></video><p class="tvcalc-note">Coupon World की बनाई एनिमेशन; TV के चित्र असली प्रोडक्ट नहीं हैं। इसमें वही दूरी वाला नियम है जो यह कैलकुलेटर इस्तेमाल करता है।</p></section><section><h2>बैठने की दूरी से TV साइज़: झटपट तालिका</h2><p>वही नियम जो कैलकुलेटर इस्तेमाल करता है (लगभग 0.62 × दूरी, उससे छोटे आम 16:9 साइज़ पर), भारत के आम कमरों के लिए। दीवार छोटी हो तो साइज़ कम हो सकता है; ऊपर कैलकुलेटर से जाँचें।</p><table class="tvcalc-table"><thead><tr><th>बैठने की दूरी</th><th>सुझाया साइज़</th><th>स्क्रीन की लगभग चौड़ाई × ऊँचाई</th></tr></thead><tbody>{TABLE}</tbody></table></section>
+<section><h2>नतीजे का इस्तेमाल कैसे करें</h2><ul><li>अपनी आँख की सामान्य जगह से स्क्रीन तक नापें, TV के पीछे की दीवार तक नहीं।</li><li>खरीदने से पहले उसी मॉडल की चौड़ाई, ऊँचाई, स्टैंड की जगह और VESA माउंट देखें।</li><li>गेमिंग या फ़िल्मों के लिए सुझाए साइज़ से थोड़ा बड़ा ले सकते हैं; पूरे परिवार के लिए सुझाया साइज़ सुरक्षित शुरुआत है।</li></ul><p><a href="/hi/tvs/">50 TV की तुलना करें</a></p></section></article>"""
+
+
+def hindi_doc(html: str) -> str:
+    """doc() writes an English shell; turn the Hindi page's shell into Hindi and add language alternates."""
+    alternates = (f'<link rel="alternate" hreflang="en-IN" href="{SITE}{ROUTE}">'
+                  f'<link rel="alternate" hreflang="hi-IN" href="{SITE}/hi{ROUTE}">'
+                  f'<link rel="alternate" hreflang="x-default" href="{SITE}{ROUTE}">')
+    swaps = (
+        ('<html lang="en">', '<html lang="hi-IN">'),
+        ('</head>', alternates + '</head>'),
+        ('>Skip to content<', '>मुख्य सामग्री पर जाएँ<'),
+        ('>Phones<', '>फ़ोन<'), ('>Mobile accessories<', '>मोबाइल एक्सेसरी<'), ('>Televisions<', '>टीवी<'),
+        ('>Buying guides<', '>खरीद गाइड<'), ('>Accessories<', '>एक्सेसरी<'), ('>TVs<', '>टीवी<'),
+        ('>About &amp; affiliate disclosure<', '>हमारे बारे में और एफ़िलिएट जानकारी<'),
+        ('Manufacturer-source research for India. Confirm the exact model, availability, current price and warranty at the retailer. No commissioned testing or product ownership is claimed.',
+         'भारत के लिए कंपनी-स्रोत पर आधारित रिसर्च। सही मॉडल, उपलब्धता, आज की कीमत और वारंटी दुकान पर पक्की करें। हमने प्रोडक्ट ख़ुद टेस्ट करने का दावा नहीं किया है।'),
+        ('href="/tvs/"', 'href="/hi/tvs/"'),
+    )
+    for old, new in swaps:
+        html = html.replace(old, new)
+    return html
 
 
 def publish(destination: Path):
     route_dir = destination / "tvs" / "tv-size-calculator"
     route_dir.mkdir(parents=True, exist_ok=True)
-    body = f'''<article class="tvcalc"><p class="eyebrow">TV buying tool · India</p>
+    body = f'''<article class="tvcalc"><p class="eyebrow">TV buying tool · India · <a href="/hi/tvs/tv-size-calculator/" hreflang="hi" lang="hi">हिंदी में पढ़ें</a></p>
 <h1>What TV size is right for your room?</h1>
 <p class="byline">Updated 29 Nov 2026 · quick-reference table added</p>
 <p>Enter your viewing distance and TV-wall dimensions. The calculator recommends a common 16:9 TV size and shows a responsive room preview so you can judge the scale before buying.</p>
@@ -96,19 +142,22 @@ def publish(destination: Path):
 <section><h2>1-minute video: choosing the size (Hindi)</h2><video controls preload="none" playsinline width="960" height="540" poster="/assets/tv-videos/tv-guide-size.webp" style="display:block;width:100%;max-width:860px;height:auto;border-radius:16px;background:#071319"><source src="/assets/tv-videos/tv-guide-size.mp4" type="video/mp4"></video><p class="tvcalc-note">Animation made by Coupon World; the TV drawings are illustrations, not real products. It uses the same distance rule as this calculator.</p></section><section><h2>Viewing distance to TV size: quick table</h2><p>The same rule the calculator uses (comfortable mixed-use target of about 0.62 × viewing distance, snapped down to a common 16:9 size), worked out for common Indian rooms. Wall space can lower the result; check it with the calculator above.</p><table class="tvcalc-table"><thead><tr><th>Viewing distance</th><th>Suggested size</th><th>Approx. screen width × height</th></tr></thead><tbody>{size_table()}</tbody></table></section>
 <section><h2>How to use this result</h2><ul><li>Measure from your normal eye position to the screen plane, not to the wall behind the TV.</li><li>Check the exact model’s width, height, stand footprint and VESA mount before purchase.</li><li>For gaming or cinema, you may prefer the larger end of the suggested range; for mixed family viewing, the snapped recommendation is a safer starting point.</li></ul></section></article>'''
     html = doc("TV Size Calculator for Your Room", "Calculate a comfortable TV size from viewing distance and room dimensions, with an interactive room preview.", ROUTE, body, schema("TV Size Calculator", ROUTE, "tvs"))
+    html = html.replace("</head>", f'<link rel="alternate" hreflang="en-IN" href="{SITE}{ROUTE}"><link rel="alternate" hreflang="hi-IN" href="{SITE}/hi{ROUTE}"><link rel="alternate" hreflang="x-default" href="{SITE}{ROUTE}"></head>', 1)
     (route_dir / "index.html").write_text(html.replace("</body>", SCRIPT + "</body>"), encoding="utf-8")
-    hub = destination / "tvs" / "index.html"
-    if hub.exists():
-        hub_html = hub.read_text(encoding="utf-8")
-        link = '<section class="cr-guidance"><h2>TV size calculator</h2><p>Measure your viewing distance and TV wall, then use the <a href="' + ROUTE + '">interactive TV size calculator</a> with a responsive room preview.</p></section>'
-        if "TV size calculator</h2>" not in hub_html:
-            hub.write_text(hub_html.replace("</main>", link + "</main>", 1), encoding="utf-8")
+    hindi_route = "/hi" + ROUTE
+    hindi_dir = destination / hindi_route.strip("/")
+    hindi_dir.mkdir(parents=True, exist_ok=True)
+    hindi_body = HINDI_BODY.replace("{STYLE}", STYLE).replace("{TABLE}", size_table("hi"))
+    hindi = hindi_doc(doc("TV साइज़ कैलकुलेटर: कमरे के लिए कितने इंच का TV", "बैठने की दूरी और दीवार के नाप से आरामदायक TV साइज़ निकालें, कमरे की 3D झलक के साथ।",
+                          hindi_route, hindi_body, schema("TV साइज़ कैलकुलेटर", hindi_route, "tvs")))
+    (hindi_dir / "index.html").write_text(hindi.replace("</body>", SCRIPT + "</body>"), encoding="utf-8")
     ns="http://www.sitemaps.org/schemas/sitemap/0.9"
     sitemap=destination/"sitemap.xml"; tree=ET.parse(sitemap); root=tree.getroot()
     url=SITE+ROUTE; existing={str(e.text) for e in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
-    if url not in existing:
-        node=ET.SubElement(root,f"{{{ns}}}url"); ET.SubElement(node,f"{{{ns}}}loc").text=url
-        tree.write(sitemap, encoding="utf-8", xml_declaration=True)
+    for loc in (url, SITE+"/hi"+ROUTE):
+        if loc not in existing:
+            node=ET.SubElement(root,f"{{{ns}}}url"); ET.SubElement(node,f"{{{ns}}}loc").text=loc
+    tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print("Published TV size calculator", url)
     return [url]
 

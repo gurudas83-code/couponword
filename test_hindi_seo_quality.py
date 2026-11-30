@@ -51,6 +51,8 @@ class HindiSEOContracts(unittest.TestCase):
         coverage=json.loads((PUBLIC/"data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
         cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"] if x["indexable"]]
         cls.routes+=cls.answer_routes
+        # Hindi TV section: hub, size guides and calculator (English twins live at the same path without /hi).
+        cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
 
     def test_01_exact_twenty_english_topic_mirrors(self):
@@ -103,8 +105,16 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + COMPARE_HI)}, expected_compare)
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
-            {SITE + route for route in self.routes} | expected_under25 | expected_compare,
+            {SITE + route for route in self.routes + self.tv_routes} | expected_under25 | expected_compare,
         )
+
+    def test_06b_hindi_tv_pages_are_hindi_with_english_twins(self):
+        for route in self.tv_routes:
+            parsed=Parsed(get(route))
+            self.assertEqual(parsed.lang,"hi-IN",route)
+            self.assertEqual(parsed.h1,1,route)
+            self.assertEqual(parsed.canonical,[SITE+route],route)
+            self.assertIn('hreflang="en-IN" href="'+SITE+route.removeprefix("/hi")+'"',get(route))
 
     def test_07_all_nineteen_budget_bands_exist_but_not_indexed(self):
         self.assertEqual(BUDGETS,tuple(range(10000,100001,5000)))

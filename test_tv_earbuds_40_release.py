@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Block regression of the 40-product dated research import and buying gates."""
 from __future__ import annotations
+import re
 import json
 import tempfile
 import unittest
@@ -98,54 +99,47 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
             n="http://www.sitemaps.org/schemas/sitemap/0.9"
             ET.ElementTree(ET.Element("{"+n+"}urlset")).write(base/"sitemap.xml",encoding="utf-8")
             published=publish_workbook_catalogue(base)
-            self.assertEqual(len(published),2)
-            for c in ROUTES:
-                slug=ROUTES[c][0]
-                hub=(base/c/slug/"index.html").read_text(encoding="utf-8")
-                self.assertEqual(hub.count('data-model="'),20)
-                self.assertIn('id="cr-payload"',hub)
-                self.assertIn('id="cr-comparison"',hub)
-                self.assertIn("not current offers",hub.lower())
-                self.assertIn("How to use:",hub)
-                self.assertIn("View saved price &amp; stock checks",hub)
-                if c == "tvs":
-                    self.assertEqual(hub.count('class="cw-tv-visual"'),20)
-                    self.assertEqual(hub.count('class="cw-tv-visual-link"'),20)
-                    self.assertIn('href="#cw-retailers-tv01"',hub)
-                    self.assertIn('id="cw-retailers-tv01"',hub)
-                    self.assertIn("AI-generated image · not an exact product photo",hub)
-                    self.assertEqual(hub.count("<img "),1)
-                    self.assertIn("CC0 public-domain",hub)
-                    self.assertIn("pxhere.com/en/photo/156633",hub)
-                for r in (x for x in load_catalogue()["records"] if x["category"]==c):
-                    page=(base/c/slug/r["id"].lower()/"index.html").read_text(encoding="utf-8")
-                    if c == "tvs":
-                        self.assertIn('name="robots" content="noindex,follow"',page)
-                    else:
-                        from python.tv_earbuds_workbook_pages import earbud_indexable
-                        robots = "index,follow" if earbud_indexable(r) else "noindex,follow"
-                        self.assertIn(f'name="robots" content="{robots}"',page)
-                        self.assertIn('data-spec-review="2026-11-30"',page)
-                        self.assertIn("Illustration — not a photo of this model",page)
-                    self.assertIn("Dated quoted reference",page)
-                    self.assertIn('rel="canonical"',page)
-                    if c == "tvs":
-                        self.assertIn('class="cw-tv-visual"',page)
-                        self.assertIn('href="#cw-retailer-detail"',page)
-                        self.assertIn("not an exact product photo",page)
-                        self.assertNotIn("<img ",page)
-                    self.assertNotIn('"@type": "Offer"',page)
-                    self.assertNotIn('class="shop-button"',page)
-                    self.assertNotIn('class="purchase-cta"',page)
-                src=(base/c/"index.html").read_text(encoding="utf-8")
-                self.assertIn("Expanded India research list",src)
-                self.assertIn(f"/{c}/{slug}/",src)
+            self.assertEqual(len(published),1)
+            # The 20-TV list is merged into /tvs/: every old URL is a noindex redirect to the 50-TV pages.
+            from python.tv_picker import model_route as tv_route
+            from python.tv_50_live_page import load_50_rows
+            routes={tv_route(row) for row in load_50_rows()}
+            old=(base/"tvs"/"india-20"/"index.html").read_text(encoding="utf-8")
+            self.assertIn('url=/tvs/"',old); self.assertIn('content="noindex,follow"',old)
+            for r in (x for x in load_catalogue()["records"] if x["category"]=="tvs"):
+                page=(base/"tvs"/"india-20"/r["id"].lower()/"index.html").read_text(encoding="utf-8")
+                target=re.search(r'url=([^"]+)"',page)[1]
+                self.assertIn(target,routes,r["id"])
+                self.assertIn('content="noindex,follow"',page)
+            c="accessories"; slug=ROUTES[c][0]
+            hub=(base/c/slug/"index.html").read_text(encoding="utf-8")
+            self.assertEqual(hub.count('data-model="'),20)
+            self.assertIn('id="cr-payload"',hub)
+            self.assertIn('id="cr-comparison"',hub)
+            self.assertIn("not current offers",hub.lower())
+            self.assertIn("How to use:",hub)
+            self.assertIn("View saved price &amp; stock checks",hub)
+            from python.tv_earbuds_workbook_pages import earbud_indexable
+            for r in (x for x in load_catalogue()["records"] if x["category"]==c):
+                page=(base/c/slug/r["id"].lower()/"index.html").read_text(encoding="utf-8")
+                robots = "index,follow" if earbud_indexable(r) else "noindex,follow"
+                self.assertIn(f'name="robots" content="{robots}"',page)
+                self.assertIn('data-spec-review="2026-11-30"',page)
+                self.assertIn("Illustration — not a photo of this model",page)
+                self.assertIn("Dated quoted reference",page)
+                self.assertIn('rel="canonical"',page)
+                self.assertNotIn('"@type": "Offer"',page)
+                self.assertNotIn('class="shop-button"',page)
+                self.assertNotIn('class="purchase-cta"',page)
+            src=(base/c/"index.html").read_text(encoding="utf-8")
+            self.assertIn("Expanded India research list",src)
+            self.assertIn(f"/{c}/{slug}/",src)
             for tv in (x for x in load_catalogue()["records"] if x["category"] == "tvs"):
                 self.assertFalse(tv.get("image_publish_eligible", False))
                 self.assertIsNone(tv.get("image_url"))
                 self.assertEqual(tv.get("image_license_status"), "NOT_CLEARED_DO_NOT_PUBLISH")
             sitemap=(base/"sitemap.xml").read_text(encoding="utf-8")
-            self.assertIn("https://coupon-world.in/tvs/india-20/",sitemap)
+            self.assertNotIn("https://coupon-world.in/tvs/india-20/",sitemap)
             self.assertIn("https://coupon-world.in/accessories/earbuds-20/",sitemap)
             self.assertNotIn("https://coupon-world.in/tvs/india-20/tv01/",sitemap)
             self.assertIn("https://coupon-world.in/accessories/earbuds-20/eb06/",sitemap)
