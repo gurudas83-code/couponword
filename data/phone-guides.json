@@ -146,7 +146,7 @@
         },
         {
           "heading": "Use our saved lab context carefully",
-          "text": "Battery cards for Galaxy A36, Galaxy A56, Pixel 9a, Nothing Phone 3a, Nord 4 and Poco X7 Pro contain Notebookcheck Wi-Fi runtime context. Test units and conditions differ. In particular, the saved Poco test uses a global 6000mAh device; it does not establish runtime for the India 6550mAh configuration."
+          "text": "Battery cards for Galaxy A36, Galaxy A56, Pixel 9a, Nothing Phone 3a, Nord 4 and Poco X7 Pro contain Notebookcheck Wi-Fi runtime context. Test units and conditions differ. In particular, the saved Poco test uses a global 6000 mAh device; it does not establish runtime for the India 6550 mAh configuration."
         },
         {
           "heading": "Check the complete charging setup",
@@ -252,7 +252,7 @@
       "sections": [
         {
           "heading": "Read the memory label literally",
-          "text": "An expanded-memory feature should not be added to physical RAM when matching an exact requirement. If your requirement is 8GB physical RAM, confirm that the manufacturer or exact listing states that amount independently. A broad model family can contain several RAM variants, so the family name is insufficient."
+          "text": "An expanded-memory feature should not be added to physical RAM when matching an exact requirement. If your requirement is 8 GB physical RAM, confirm that the manufacturer or exact listing states that amount independently. A broad model family can contain several RAM variants, so the family name is insufficient."
         },
         {
           "heading": "Choose around your workload",
@@ -264,7 +264,7 @@
         }
       ],
       "reader_question": "Does virtual RAM count as physical RAM?",
-      "quick_answer": "Treat the physical RAM specification separately from virtual-memory expansion. An exact 8GB physical-RAM requirement should match documented physical memory, not a combined marketing number."
+      "quick_answer": "Treat the physical RAM specification separately from virtual-memory expansion. An exact 8 GB physical-RAM requirement should match documented physical memory, not a combined marketing number."
     },
     {
       "slug": "128gb-vs-256gb-phone-storage",
