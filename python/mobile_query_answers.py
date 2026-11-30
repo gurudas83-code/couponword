@@ -454,6 +454,14 @@ def constraints(g,hi):
     if g.get('pair'):fields.append(('तुलना के मॉडल' if hi else 'Explicit comparison models',', '.join(readable(x) for x in g['pair'])))
     return '<dl>'+''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k,v in fields)+'</dl>'
 
+_PUBLIC_ROOT=None
+
+def phone_page(card,hi=False):
+    """Internal research page for this model, only if it was published."""
+    if _PUBLIC_ROOT is None:return None
+    path=('/hi' if hi else '')+'/phones/'+slug_for(card)+'/'
+    return path if (_PUBLIC_ROOT/path.lstrip('/')/'index.html').is_file() else None
+
 def model_card(card,hi=False):
     ref=card.get("research_budget_reference") or {}
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
@@ -492,11 +500,14 @@ def model_card(card,hi=False):
         '<div class="answer-live-price-result" data-live-price-result role="status" aria-live="polite"></div>' +
         '</section>'
     )
-    return (f'<article class="answer-model"><h3>{esc(model_title(card))}</h3><p>{esc(memory)}</p>'
+    page=phone_page(card,hi)
+    heading=f'<a href="{page}">{esc(model_title(card))}</a>' if page else esc(model_title(card))
+    more=f'<p><a href="{page}">{"इस फोन की पूरी स्पेसिफिकेशन और स्रोत देखें →" if hi else "See full specifications and sources for this phone →"}</a></p>' if page else ''
+    return (f'<article class="answer-model"><h3>{heading}</h3><p>{esc(memory)}</p>'
             f'<p>{"बजट प्रमाण जाँच" if hi else "Budget evidence checked"}: {esc(ref_checked)}. '
             f'{"स्पेक रिकॉर्ड जाँच" if hi else "Saved specification checks"}: {esc(dates_text)}. {ref_link}</p>'
             '<div class="table-wrap"><table><caption>'+("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation")+'</caption><thead><tr>'+("<th>जानकारी</th><th>मान</th><th>स्रोत</th>" if hi else "<th>Field</th><th>Value</th><th>Evidence</th>")+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
-            + live_panel + '<p class="retail">'+" · ".join(links)+'</p><p>'
+            + more + live_panel + '<p class="retail">'+" · ".join(links)+'</p><p>'
             + ("ये खोज/ब्राउज़ लिंक हैं, सटीक ऑफर नहीं। Croma सामान्य श्रेणी खोल सकता है। कीमत, मेमोरी, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "Search/browse destinations, not verified exact offers. Croma may open a general category. Confirm memory, price, stock and delivery at the retailer.")+'</p></article>')
 
 def route(g,hi=False):
@@ -551,7 +562,9 @@ def document(title,body,path,hi,indexed,canonical=None,description=None):
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
 
 def publish_answers(destination):
+    global _PUBLIC_ROOT
     dest=Path(destination)
+    _PUBLIC_ROOT=dest
     cards=json.loads((dest/'data/mobile_research_catalogue.json').read_text(encoding='utf-8'))["model_cards"]
     frozen={p['canonical_product_id']:p for p in json.loads((dest/'data/mobile_research_preview.json').read_text(encoding='utf-8'))['products']}
     for card in cards:
@@ -607,7 +620,7 @@ def publish_answers(destination):
             # are deliberately not emitted as crawlable page permutations.
             if indexed:
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=meta_description(title,rows,hi)))
-        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing))
+        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in rows[:6]],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
         groups={}
@@ -650,7 +663,45 @@ def publish_answers(destination):
     tree.write(dest/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     report={'reviewed_on':REVIEWED,'historical_groups':334,'historical_wordings':1000,'answer_groups':len(ledger),'indexable_groups':sum(x['indexable'] for x in ledger),'noindex_groups':sum(not x['indexable'] for x in ledger),'ranking_price_weight':0,'live_offers_admitted':0,'answers':ledger}
     (dest/'data/mobile_query_answer_coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    link_answers_from_phone_pages(dest,cards,ledger)
     homepage=dest/'index.html';text=homepage.read_text(encoding='utf-8');text=text.replace('</main>','<section class="container"><h2><a href="/answers/">Phone buying questions, answered with evidence</a></h2><p>Exact requirements, documented alternatives and clearly explained evidence gaps.</p></section></main>');homepage.write_text(text, encoding='utf-8')
     print(f'Question answers: {len(ledger)} EN/HI groups; {report["indexable_groups"]} indexable, {report["noindex_groups"]} held noindex')
     return report
 
+
+
+def _answer_label(x,hi):
+    return (x.get('title_hi') if hi else x.get('title_en')) or x['question']
+
+def link_answers_from_phone_pages(dest,cards,ledger):
+    """Give every indexable answer crawl paths from the pages that matter.
+
+    Phone pages link to the answers that show that phone; the under-₹25,000
+    hubs link to their budget's answers. Only existing pages are edited and
+    only indexable answers are linked.
+    """
+    live=[x for x in ledger if x['indexable']]
+    by_card={c['model_key']:c for c in cards}
+    marker='data-related-answers'
+    for hi in (False,True):
+        pre='/hi' if hi else ''
+        for key in {k for x in live for k in x['shown_model_keys']}:
+            card=by_card.get(key)
+            if not card:continue
+            page=dest/(pre+'/phones/'+slug_for(card)+'/').lstrip('/')/'index.html'
+            if not page.is_file():continue
+            items=[x for x in live if key in x['shown_model_keys']][:8]
+            text=page.read_text(encoding='utf-8')
+            if marker in text or '</main>' not in text:continue
+            heading='यह फोन इन सवालों के जवाब में शामिल है' if hi else 'Buying questions that include this phone'
+            links=''.join(f'<li><a href="{x["hindi_route"] if hi else x["route"]}">{esc(_answer_label(x,hi))}</a></li>' for x in items)
+            block=f'<section {marker}><h2>{heading}</h2><ul>{links}</ul></section>'
+            page.write_text(text.replace('</main>',block+'</main>',1),encoding='utf-8')
+        hub=dest/(pre+'/phones/under-25000/').lstrip('/')/'index.html'
+        items=[x for x in live if x.get('cap')==25000]
+        if hub.is_file() and items:
+            text=hub.read_text(encoding='utf-8')
+            if marker not in text and '</main>' in text:
+                heading='₹25,000 तक के खास सवाल' if hi else 'Specific questions under ₹25,000'
+                links=''.join(f'<li><a href="{x["hindi_route"] if hi else x["route"]}">{esc(_answer_label(x,hi))}</a></li>' for x in items)
+                hub.write_text(text.replace('</main>',f'<section class="container" {marker}><h2>{heading}</h2><ul>{links}</ul></section></main>',1),encoding='utf-8')

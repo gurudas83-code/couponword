@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -346,4 +347,11 @@ def render(destination: Path) -> list[str]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(document(lang, title, desc, path, content, schema(lang, path, title, desc, faqs)), encoding="utf-8")
         written.append(path)
+    # The page was rebuilt: tell crawlers via the sitemap date.
+    sitemap = destination / "sitemap.xml"
+    if sitemap.is_file():
+        text = sitemap.read_text(encoding="utf-8")
+        for path in written:
+            text = re.sub(r"(<loc>" + re.escape(BASE + path) + r"</loc><lastmod>)[^<]*", r"\g<1>" + UPDATED, text)
+        sitemap.write_text(text, encoding="utf-8")
     return written
