@@ -240,7 +240,7 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
                 if not facts:
                     facts.append('<li>' + ("इस रिकॉर्ड में अभी पर्याप्त फ़ील्ड-स्रोत नहीं हैं।"
                                           if hindi else
-                                          "Sufficient source-linked technical fields are still pending.") + '</li>')
+                                          "Source-linked specifications for this phone are not added yet.") + '</li>')
                 # Research-site navigation: retailer search, NEVER a verified Buy Now.
                 # A vendor search may return the wrong RAM/storage, so visitors
                 # must confirm the exact listing themselves.
@@ -256,7 +256,7 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
                     for retailer, url in retailer_urls
                 )
                 retailer_note = (
-                    "ये retailer के search results हैं, verified exact-product links नहीं। RAM, storage, price और stock retailer पर जाँचें।"
+                    "ये रिटेलर के सर्च नतीजे हैं, जाँचे हुए सटीक प्रोडक्ट लिंक नहीं। RAM, स्टोरेज, कीमत और स्टॉक रिटेलर पर जाँचें।"
                     if hindi else
                     "Retailer searches only, not verified exact-product links. Confirm RAM, storage, price and stock on the retailer."
                 )
@@ -389,16 +389,16 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
             'Keyword Planner डेटा का उपयोग हुआ है। दोनों तिमाही रिपोर्टों को एक संयुक्त बिक्री रैंकिंग नहीं बनाया गया।</p>'
             '<p>निर्माता की स्पेसिफिकेशन वास्तविक बैटरी बैकअप, कैमरा गुणवत्ता या गेमिंग FPS नहीं मापती। '
             'भारत के RAM/स्टोरेज वेरिएंट, स्रोत की जाँच-तिथि, परीक्षण पद्धति और कीमत/स्टॉक अलग से जाँचें। '
-            'जिन मॉडलों पर पर्याप्त तकनीकी प्रमाण नहीं है, उनके लिए गलत या पतला SEO पेज बनाने के बजाय रिसर्च टूल दिया गया है।</p>'
+            'जिन मॉडलों पर पर्याप्त तकनीकी प्रमाण नहीं है, उनका अधूरा या भ्रामक पेज बनाने के बजाय रिसर्च टूल का लिंक दिया गया है।</p>'
             if hindi else
-            '<p>These 30 phones are a research worklist, NOT India’s current top 30 by sales '
+            '<p>These 30 phones are a research worklist, not India’s current top 30 by sales '
             'or best-performance winners. We combined a November editorial coverage audit, Q2/Q3 2026 '
             'market references and historical Google Ads planning signals (September 2025–August 2026). '
             'The market reports do not establish a combined top-30 model sales ranking.</p>'
             '<p>Manufacturer specifications describe declared hardware, not measured battery endurance, '
             'camera quality or sustained game frame rate. Exact India RAM/storage, testing protocols, '
             'price and current stock need separate verification. Where a model lacks admitted evidence, '
-            'we provide research access rather than publishing a thin or misleading model SEO page.</p>'
+            'we provide research access rather than publishing a thin or misleading model page.</p>'
         )
         heading = ("30 स्मार्टफोन: खरीदने से पहले तथ्यों की तुलना"
                    if hindi else "30 smartphones to research before buying in India")
@@ -444,7 +444,7 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
              "इस 30-मॉडल सूची को बजट के अनुसार सत्यापित बिक्री-सूची न मानें।" if hindi else
              "Each shortcut applies a ₹5,000 interval to dated research-price references, "
              "not current retailer offers. For example, the ₹20k link covers ₹15,000–₹19,999. "
-             "These 30 research candidates have NOT all been verified within any live budget.") +
+             "These 30 research candidates have not all been verified within any live budget.") +
             '</p><nav class="cw-budget-paths" aria-label="' +
             ("₹5,000 बजट बैंड" if hindi else "Five-thousand rupee budget bands") + '">' +
             budget_paths + '</nav><p><a href="' +
@@ -519,8 +519,8 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
             ("कुछ मॉडल की अलग लिंक क्यों नहीं है?" if hindi else
              "Why do some phones link to research instead of a detail page?") +
             '</dt><dd>' +
-            ("केवल प्रमाण-परीक्षण पास करने वाले मॉडल के पेज हैं; बाकी को बिना आधार SEO पेज नहीं बनाया गया।" if hindi else
-             "Only models passing the existing manufacturer-evidence publication gate get canonical detail pages; others stay in research.") +
+            ("सिर्फ़ उन मॉडलों का अलग पेज है जिनकी निर्माता-स्रोत वाली जानकारी पूरी है; बाकी रिसर्च टूल में खुलते हैं।" if hindi else
+             "Only models with enough manufacturer-sourced detail get their own page; the rest open in the research tool.") +
             '</dd></dl></section>'
         )
 
