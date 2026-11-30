@@ -480,7 +480,9 @@
     if (units[key] && /^[0-9]+(?:\.[0-9]+)?$/.test(String(value))) return value + " " + units[key];
     // Same unit spacing as the phone pages ("5200mAh" -> "5200 mAh", "15W" -> "15 W"); numbers unchanged.
     if (typeof value === "string") {
-      return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\*(\d{3,4})\b/g, "$1 x $2")
+      // OS values are short labels ("Android 14"); drop the stray full stop some sources add.
+      if (key === "operating_system") value = value.replace(/\.$/, "");
+      return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\s*\*\s*(\d{3,4})\b/g, "$1 x $2")
         .replace(/\b(Android \d+)Go\b/g, "$1 Go");
     }
     return value;

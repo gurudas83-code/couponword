@@ -437,7 +437,7 @@ def detail(item):
 <div class="cr-scroll"><table class="cr-compare-table"><thead><tr><th>Retailer</th><th>Dated quoted reference</th><th>Research link</th></tr></thead><tbody>{merchant}</tbody></table></div></section>
 {observation_control(item)}
 <section><h2>Why this product may be considered</h2><p>{esc(item["buyer_use_case"] or "Model-specific suitability remains under review.")}</p></section>
-<section><h2>Important gaps and buyer checks</h2><p>{esc(item["evidence_caveat"])}</p>
+<section><h2>Important gaps and buyer checks</h2><p>{esc(public_caveat(item) if cat == "tvs" else item["evidence_caveat"])}</p>
 <ul><li>{"Confirm the precise model suffix, screen size and features" if cat == "tvs" else "Confirm the precise model suffix, earbud colour and features"}</li>
 <li>Check manufacturer model page and Indian warranty before purchase</li>
 <li>Verify current payable price, availability and delivery at the retailer</li>
@@ -528,6 +528,12 @@ def earbud_answer(item, values):
         return lead + "."
     listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
     return lead + ". Key specs: " + listed + "."
+
+
+def public_caveat(item):
+    """TV workbook caveats are internal audit notes; show the same facts in plain words."""
+    from python.tv_50_live_page import public_notes
+    return public_notes(item["evidence_caveat"])
 
 
 def earbud_checks(item, values):
