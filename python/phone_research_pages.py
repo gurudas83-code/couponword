@@ -564,13 +564,23 @@ def render_model(card: dict, related: list[dict]) -> str:
         )
     variants = card.get("verified_india_variants") or []
     variant_html = ""
+
+    def storage_label(gb: int, sep: str = " ") -> str:
+        return f"1{sep}TB" if gb == 1024 else f"{gb}{sep}GB"
+
+    # The note in "Unknowns" must not contradict the manufacturer-listed
+    # configurations shown above it, so it is built from the same list.
+    variant_note = (
+        " / ".join(f'{item["ram_gb"]}GB+{storage_label(item["storage_gb"], "")}' for item in variants)
+        if variants else str(card.get("physical_variant_note") or "")
+    )
     if variants:
         entries = []
         for item in variants:
             ram, storage = item["ram_gb"], item["storage_gb"]
             variant_query = urlencode({"q": f"{title} {ram}GB RAM {storage}GB storage"})
             entries.append(
-                f'<li id="variant-{ram}-{storage}"><strong>{ram} GB RAM / {storage} GB storage</strong> · '
+                f'<li id="variant-{ram}-{storage}"><strong>{ram} GB RAM / {storage_label(storage)} storage</strong> · '
                 f'{link(item["source_url"], "Manufacturer India source")} · '
                 f'{link("/?" + variant_query + "#mobileResearchSearch", "Open in comparison tool")}</li>'
             )
@@ -599,7 +609,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
-<p>{esc(budget_text)}</p><p>{esc("RAM/storage versions listed: " + str(card["physical_variant_note"]) if card.get("physical_variant_note") else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
+<p>{esc(budget_text)}</p><p>{esc("RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A Croma link may lead only to the general phone category; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
