@@ -1053,13 +1053,13 @@
     if (query) {
       [["Camera", /camera|कैमरा/], ["Battery", /battery|बैटरी/], ["Gaming", /gaming|game|गेमिंग/], ["Display", /display|screen|डिस्प्ले/], ["Software support", /software|support|update|android/], ["Build / reliability", /build|reliability|durability/]].forEach(function (item) { if (item[1].test(c.text)) labels.push("Priority: " + item[0]); });
       if (c.budget != null) labels.push("Reference range: ₹" + Number(c.lower).toLocaleString("en-IN") + " to " + (c.inclusive ? "₹" : "below ₹") + Number(c.budget).toLocaleString("en-IN"));
-      if (c.ram != null) labels.push("Exact physical RAM: " + c.ram + "GB");
-      if (c.storage != null) labels.push("Exact storage: " + c.storage + "GB");
+      if (c.ram != null) labels.push("Exact physical RAM: " + c.ram + " GB");
+      if (c.storage != null) labels.push("Exact storage: " + c.storage + " GB");
       var excluded = excludedBrand(c.text); if (excluded) labels.push("Exclude: " + excluded);
       if (c.need5g) labels.push("5G required");
       if (c.needOis) labels.push("OIS required");
-      if (c.minimumBattery != null) labels.push("Battery capacity ≥ " + c.minimumBattery + "mAh");
-      if (c.minimumRefresh != null) labels.push("Refresh rate ≥ " + c.minimumRefresh + "Hz");
+      if (c.minimumBattery != null) labels.push("Battery capacity ≥ " + c.minimumBattery + " mAh");
+      if (c.minimumRefresh != null) labels.push("Refresh rate ≥ " + c.minimumRefresh + " Hz");
     }
     if (appliedFilters) { appliedFilters.hidden = labels.length === 0; appliedFilters.innerHTML = labels.map(function (label) { return '<span class="research-condition">' + escapeHtml(label) + '</span>'; }).join(''); }
     if (clearSearchButton) clearSearchButton.hidden = !query;
