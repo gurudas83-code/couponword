@@ -494,9 +494,9 @@ def model_card(card,hi=False):
         esc(re.sub(r"[^a-zA-Z0-9-]+", "-", str(card.get("model_key") or "phone"))) + '">' +
         '<h4 id="live-price-heading-' + esc(re.sub(r"[^a-zA-Z0-9-]+", "-", str(card.get("model_key") or "phone"))) + '">' +
         ("वर्तमान कीमत जाँच" if hi else "Current price check") + '</h4>' +
-        '<p>' + ("यह exact RAM/storage variant के लिए server-side retailer check है। पुराना research price current नहीं माना गया है।" if hi else "This checks the exact RAM/storage variant through the server-side retailer connector. The dated research price is not treated as current.") + '</p>' +
+        '<p>' + ("इसी RAM/स्टोरेज वेरिएंट की आज की विक्रेता कीमत जाँचें। पुरानी रिसर्च कीमत को आज की कीमत नहीं माना गया है।" if hi else "Checks today's retailer price for this exact RAM/storage variant. The dated research price is not treated as current.") + '</p>' +
         '<button type="button" class="live-price-button"' + live_attrs + '>' +
-        ("अभी current price जाँचें" if hi else "Check current price now") + '</button>' +
+        ("अभी कीमत जाँचें" if hi else "Check current price now") + '</button>' +
         '<div class="answer-live-price-result" data-live-price-result role="status" aria-live="polite"></div>' +
         '</section>'
     )
@@ -629,7 +629,7 @@ def publish_answers(destination):
                 groups.setdefault(hub_topic(x['question']),[]).append(x)
         sections=''.join(
             f'<h2>{HUB_TOPICS[key][1 if hi else 0]}</h2><ul>'
-            + ''.join(f'<li><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></li>' for x in groups[key])
+            + ''.join(f'<li><a href="{x["hindi_route"] if hi else x["route"]}">{esc(_answer_label(x,hi))}</a></li>' for x in groups[key])
             + '</ul>' for key in HUB_TOPICS if key in groups)
         count=sum(len(v) for v in groups.values())
         title='मोबाइल खरीदने के सवाल और स्रोत-आधारित जवाब' if hi else 'Phone buying questions, answered with evidence'
