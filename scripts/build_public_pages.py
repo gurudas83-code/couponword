@@ -703,6 +703,11 @@ def build(output: Path) -> Path:
     from python.phone_hindi_pages import build as render_hindi_phone_pages
     render_hindi_phone_pages(output)
 
+    # One topic gets a bespoke, data-led page in both languages (lab runtimes
+    # joined with maker battery specs); it replaces the generic template.
+    from python.battery_runtime_guide import render as render_battery_runtime_guide
+    render_battery_runtime_guide(output)
+
     # Extend the same evidence-first static publication path to both adjacent
     # categories. Research pages do not change core recommendation/offer gates.
     from python.category_research_pages import publish_category_research_pages
