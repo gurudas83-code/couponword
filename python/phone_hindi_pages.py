@@ -358,6 +358,19 @@ def build(destination: Path) -> dict:
          PHONE_HUB, "/phones/", phone_main, schema_type="CollectionPage"))
     routes.append(PHONE_HUB)
 
+    def _inr(amount: int) -> str:
+        # Indian digit grouping (₹1,00,000, not ₹100,000); same number.
+        text = str(amount)
+        if len(text) <= 3:
+            return text
+        head, tail = text[:-3], text[-3:]
+        groups = []
+        while len(head) > 2:
+            groups.insert(0, head[-2:]); head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        return ",".join(groups) + "," + tail
+
     # Budget bands have no certified category Top-3. Show the requested three
     # categories with explicit evidence pending, without fabricated ranking.
     budget_cards = []
@@ -374,13 +387,12 @@ def build(destination: Path) -> dict:
                             f'<p>वर्तमान स्थिति: प्रमाणित Top-3 उपलब्ध नहीं। इस श्रेणी के लिए '
                             f'{esc(caveat)}, सटीक भारत वेरिएंट और दिनांकित बजट प्रमाण '
                             'आवश्यक हैं। अनुमान से 1, 2, 3 रैंक नहीं दी जाती।</p></section>')
-        main = (f'<article><h1>₹{budget:,} तक के फोन: कैमरा, बैटरी और गेमिंग</h1>'
+        main = (f'<article><h1>₹{_inr(budget)} तक के फोन: कैमरा, बैटरी और गेमिंग</h1>'
                 '<p class="lead">सही बजट और सटीक RAM/स्टोरेज मॉडल चुनने के लिए '
                 'मौजूदा रिसर्च का उपयोग करें। हर विषय में अधिकतम तीन सत्यापित परिणाम ही दिए जाएँगे।</p>'
-                f'<p>यह शॉर्टकट ₹{start:,} से ₹{budget:,} से कम के पुराने '
-                'कीमत-संदर्भ बैंड से तुलना करता है; यह आज की खुदरा कीमत नहीं है। '
-                'कम बजट भी खोज में शामिल करना हो तो अपनी सीमा स्पष्ट लिखें।</p>'
-                '<aside class="note"><strong>रैंकिंग की गुणवत्ता पहली शर्त है।</strong>'
+                f'<p>यह पेज उन फोन को देखता है जिनकी पुरानी दर्ज कीमत ₹{_inr(start)} से ₹{_inr(budget)} से कम थी; '
+                'यह आज की दुकान की कीमत नहीं है। इससे कम बजट के फोन भी देखने हों तो खोज में अपनी सीमा लिखें।</p>'
+                '<aside class="note"><strong>अभी कोई रैंकिंग नहीं।</strong>'
                 '<p>वर्तमान प्रकाशन में प्रमाणित कैटेगरी Top-3 सूची उपलब्ध नहीं है। '
                 'पुराना मूल्य केवल बजट पात्रता के लिए इस्तेमाल होगा, रैंकिंग स्कोर में इसका भार 0% है। '
                 'यह पेज सूची प्रमाणित होने तक Google अनुक्रमण से बाहर है।</p></aside>'
@@ -389,11 +401,11 @@ def build(destination: Path) -> dict:
                 f'<p><a href="/?{urlencode({"q": f"phone under {budget}"})}#mobileResearchSearch">'
                 'मौजूदा मोबाइल रिसर्च खोलें</a>। पहले सटीक भारत वेरिएंट, फिर निर्माता के तथ्य, '
                 'तुलनीय स्वतंत्र परीक्षण और अंत में विक्रेता की वर्तमान कीमत जाँचें।</p></section></article>')
-        save(destination, route, doc(f"₹{budget:,} तक के मोबाइल — कैमरा, बैटरी, गेमिंग",
-             f"₹{budget:,} तक के फोन: कैमरा, बैटरी और गेमिंग में अभी कोई प्रमाणित Top-3 नहीं। "
+        save(destination, route, doc(f"₹{_inr(budget)} तक के मोबाइल — कैमरा, बैटरी, गेमिंग",
+             f"₹{_inr(budget)} तक के फोन: कैमरा, बैटरी और गेमिंग में अभी कोई प्रमाणित Top-3 नहीं। "
              "निर्माता-स्रोत वाली रिसर्च से सही RAM/स्टोरेज वेरिएंट खोजें।",
              route, "", main, indexed=False))
-        budget_cards.append(f'<a class="guide-card" href="{route}"><h3>₹{budget:,} तक</h3>'
+        budget_cards.append(f'<a class="guide-card" href="{route}"><h3>₹{_inr(budget)} तक</h3>'
                             '<p>कैमरा · बैटरी · गेमिंग · प्रमाण की स्थिति</p>'
                             '<span>बजट देखें →</span></a>')
     budget_main = ('<h1>₹10,000 से ₹1 लाख: हर ₹5,000 का मोबाइल बजट</h1>' + '<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: ' + esc(guides["updated"]) + '</p>' +

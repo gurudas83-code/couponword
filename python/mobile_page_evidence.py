@@ -1,5 +1,6 @@
 """Render only reviewed, exact-variant mobile facts; never inferred offers."""
 import html
+import re
 import json
 from urllib.parse import urlsplit
 from product_evidence_store import (
@@ -39,7 +40,20 @@ def render_mobile_evidence(product, bundle_path=BUNDLED_EVIDENCE_PATH):
         if urlsplit(url).scheme != "https" or not urlsplit(url).hostname or not observed:
             continue
         label = str(fact.get("label") or key.replace("_", " ").title())
-        detail = html.escape(str(fact["value"]))
+        # One plain label per field across phones (source labels vary: "WARRANTY",
+        # "Youtube Playback Time**", "Type"); the value is untouched.
+        tidy = {"processor": "Processor", "operating_system": "Operating system",
+                "primary_camera_rear_camera": "Rear camera", "rear_camera": "Rear camera",
+                "type": "Battery", "charger": "Charger", "warranty": "Warranty",
+                "youtube_playback_time": "YouTube playback time",
+                "video_playback": "Video playback", "internal_memory": "Internal memory",
+                "battery_and_charging": "Battery and charging"}
+        if key == "size":
+            label = "Dimensions" if re.search(r"\d\s*[*x×]\s*\d.*mm", str(fact.get("value"))) else "Display size"
+        elif key in tidy:
+            label = tidy[key]
+        # Formatting only ("Android 15Go" -> "Android 15 Go"); the recorded value is unchanged.
+        detail = html.escape(re.sub(r"\b(Android \d+)Go\b", r"\1 Go", str(fact["value"])))
         conditions = str(fact.get("test_conditions") or "")
         if conditions:
             detail += "<br><small>" + html.escape(conditions) + "</small>"

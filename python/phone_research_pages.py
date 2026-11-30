@@ -150,6 +150,7 @@ def specification_value(key: str, item: dict) -> str:
     # formatting only, the numbers stay as recorded.
     value = re.sub(r"(?<=\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b", r" \1", value)
     value = re.sub(r"\b(\d{3,4})\*(\d{3,4})\b", r"\1 x \2", value)
+    value = re.sub(r"\b(Android \d+)Go\b", r"\1 Go", value)  # "Android 15Go" -> "Android 15 Go"
     units = {"display_inches": "inch", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
              "rear_ultrawide_mp": "MP", "rear_telephoto_mp": "MP", "front_mp": "MP",
              "battery_mah_typical": "mAh", "wired_charging_max_w": "W",

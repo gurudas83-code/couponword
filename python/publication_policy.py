@@ -87,6 +87,10 @@ def evidence_comparison_matrix(root: Path, hi: bool = False) -> str:
             return "<td>" + ("अभी स्रोत उपलब्ध नहीं" if hi else "Source not documented") + "</td>"
         url = str(item["source_url"])
         value = specification_value(key, item)
+        if hi:
+            # Hindi page: translate the unit word only; the number stays as recorded.
+            value = re.sub(r"^(\d+) Android generations$", r"\1 Android पीढ़ियाँ", value)
+            value = re.sub(r"^(\d+) years$", r"\1 वर्ष", value)
         source_label = "मूल स्रोत" if hi else "Original source"
         return (
             "<td><strong>" + esc(value) + "</strong> "
@@ -134,7 +138,9 @@ def comparison_guide(root,hi=False):
     else:
         body+='''<h2>A comparison sequence that avoids misleading results</h2><ol><li>Keep the India SKU, physical RAM and storage explicit. Never reuse another memory variant's price.</li><li>Write mandatory conditions separately from preferences. If OIS is mandatory, withhold a phone whose source does not confirm it.</li><li>For cameras, compare samples in similar conditions. For gaming, compare sustained sessions with the same settings. For battery life, compare the same workload.</li><li>Separate OS generations from security-update years and check the stated support start or end date.</li><li>Finally verify the actual retailer listing, warranty, payable price and delivery for that SKU.</li></ol><h2>What can you conclude?</h2><p>A manufacturer table establishes documented hardware differences. A controlled camera, FPS or endurance winner needs compatible tests. Scores from different lighting, graphics settings or runtime protocols must not be averaged as if they measured the same thing.</p>'''
     body+=('<p><a href="/?q=Galaxy+A36+vs+Galaxy+A56#mobileResearchSearch">इन दोनों मॉडल की तुलना रिसर्च टूल में करें</a></p><p><a href="/hi/seo/compare-phones-exact-variants.html">सटीक वेरिएंट की जाँच-सूची</a> · <a href="/hi/seo/phone-research-evidence-method.html">प्रमाण का तरीका</a></p>' if hi else '<p><a href="/?q=Galaxy+A36+vs+Galaxy+A56#mobileResearchSearch">Compare the two documented models in the existing research tool</a></p><p><a href="/seo/compare-phones-exact-variants.html">Exact-variant checklist</a> · <a href="/seo/phone-research-evidence-method.html">Evidence method</a></p>')
-    return path,doc(path,title,body,hi)
+    description=('दो फोन की सही तुलना: सटीक मॉडल और RAM/स्टोरेज, Galaxy A36 5G बनाम A56 5G के निर्माता-स्रोत वाले 12 तथ्य, और स्पेसिफिकेशन से क्या पता नहीं चलता।' if hi else
+                 'Compare two phones properly: exact model and RAM/storage, 12 maker-sourced facts for Galaxy A36 5G vs A56 5G, and what a spec sheet cannot tell you.')
+    return path,doc(path,title,body,hi,description=description)
 
 def budget_guide(root,hi=False):
     path='/hi/phones/under-25000/' if hi else '/phones/under-25000/'

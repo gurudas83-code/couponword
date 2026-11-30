@@ -114,7 +114,9 @@ class HindiSEOContracts(unittest.TestCase):
             page=get(route)
             self.assertIn('content="noindex,follow"',page)
             self.assertNotIn(SITE+route,self.sitemap)
-            self.assertIn(f"₹{amount:,}",page)
+            # Indian digit grouping: ₹1,00,000 (not ₹100,000).
+            indian=f"{amount:,}" if amount<100000 else f"{amount//100000},{amount%100000//1000:02d},{amount%1000:03d}"
+            self.assertIn(f"₹{indian}",page)
 
     def test_08_no_fabricated_top_three_or_live_offer(self):
         for amount in BUDGETS:
