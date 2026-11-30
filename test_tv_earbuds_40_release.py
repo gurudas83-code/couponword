@@ -119,7 +119,14 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
                     self.assertIn("pxhere.com/en/photo/156633",hub)
                 for r in (x for x in load_catalogue()["records"] if x["category"]==c):
                     page=(base/c/slug/r["id"].lower()/"index.html").read_text(encoding="utf-8")
-                    self.assertIn('name="robots" content="noindex,follow"',page)
+                    if c == "tvs":
+                        self.assertIn('name="robots" content="noindex,follow"',page)
+                    else:
+                        from python.tv_earbuds_workbook_pages import earbud_indexable
+                        robots = "index,follow" if earbud_indexable(r) else "noindex,follow"
+                        self.assertIn(f'name="robots" content="{robots}"',page)
+                        self.assertIn('data-spec-review="2026-11-30"',page)
+                        self.assertIn("Illustration — not a photo of this model",page)
                     self.assertIn("Dated quoted reference",page)
                     self.assertIn('rel="canonical"',page)
                     if c == "tvs":
@@ -141,6 +148,26 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
             self.assertIn("https://coupon-world.in/tvs/india-20/",sitemap)
             self.assertIn("https://coupon-world.in/accessories/earbuds-20/",sitemap)
             self.assertNotIn("https://coupon-world.in/tvs/india-20/tv01/",sitemap)
+            self.assertIn("https://coupon-world.in/accessories/earbuds-20/eb06/",sitemap)
+            self.assertNotIn("https://coupon-world.in/accessories/earbuds-20/eb04/",sitemap)
+            hub=(base/"accessories"/"earbuds-20"/"index.html").read_text(encoding="utf-8")
+            self.assertIn("/assets/earbuds/earbuds-specs-960.mp4",hub)
+            self.assertIn("not a real product",hub)
+
+    def test_earbud_spec_review_fixes(self):
+        rows={r["id"]:r for r in load_catalogue()["records"] if r["category"]=="accessories"}
+        def spec(id,label):
+            return next((s["value"] for s in rows[id]["specifications"] if s["label"]==label),None)
+        self.assertTrue(spec("EB03","ANC type / status").startswith("No active ANC"))
+        self.assertEqual(spec("EB03","IP rating"),"IPX5")
+        self.assertEqual(spec("EB19","IP rating"),"IPX4")
+        self.assertEqual(spec("EB06","Buds+case ANC on (h)"),"29")
+        self.assertIsNone(spec("EB15","Codecs"))
+        for row in rows.values():
+            self.assertEqual(row["spec_checked"],"2026-11-30")
+            for s in row["specifications"]:
+                self.assertTrue(s["source_url"].startswith("https://"))
+                self.assertTrue(s.get("source_type"))
 
 if __name__=="__main__":
     unittest.main()

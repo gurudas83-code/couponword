@@ -210,8 +210,15 @@ def audit(root):
         for item_page in (root / category / slug).glob("*/index.html"):
             html=item_page.read_text(encoding="utf-8")
             route=item_page.relative_to(root).as_posix()
-            require('name="robots" content="noindex,follow"' in html,
+            # Earbud pages may be indexed only after the dated one-by-one spec review,
+            # and only when they are also listed in the sitemap.
+            reviewed = category == "accessories" and re.search(r'data-spec-review="\d{4}-\d{2}-\d{2}"', html)
+            indexed = 'name="robots" content="index,follow"' in html
+            require('name="robots" content="noindex,follow"' in html or (reviewed and indexed),
                     f"Unreviewed workbook detail escaped index gate: {route}")
+            if indexed:
+                require(f"https://coupon-world.in/{route.rsplit('/index.html', 1)[0]}/" in (root / "sitemap.xml").read_text(encoding="utf-8"),
+                        f"Indexed earbud page missing from sitemap: {route}")
             require("Amazon, Flipkart and Croma" in html and "Dated quoted reference" in html,
                     f"Missing three-retailer dated comparison: {route}")
             require('"@type":"Offer"' not in html and '"@type": "Offer"' not in html,
