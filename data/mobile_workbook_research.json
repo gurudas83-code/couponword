@@ -4442,14 +4442,6 @@
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
         },
-        "gpu": {
-          "value": "GPU",
-          "label": "GPU",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
         "display_type": {
           "value": "IPS a-Si",
           "label": "Display technology",
