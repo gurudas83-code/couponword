@@ -2030,7 +2030,6 @@ APPLE_MODEL_SUPPLEMENTS = {
         "chipset": "Qualcomm Snapdragon 7 Gen 4.",
     },
     "oppo|reno16c 5g": {
-        "display_type_description": "Reno16c 5G display and camera details remain limited to the cited official model page; unverified fields stay pending.",
         "operating_system": "ColorOS 16.",
     },
     "poco|f6 5g": {
