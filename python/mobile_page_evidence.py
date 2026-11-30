@@ -49,7 +49,9 @@ def render_mobile_evidence(product, bundle_path=BUNDLED_EVIDENCE_PATH):
                 "video_playback": "Video playback", "internal_memory": "Internal memory",
                 "battery_and_charging": "Battery and charging"}
         if key == "size":
-            label = "Dimensions" if re.search(r"\d\s*[*x×]\s*\d.*mm", str(fact.get("value"))) else "Display size"
+            value = str(fact.get("value"))
+            label = ("Dimensions" if re.search(r"\d\s*[*x×]\s*\d.*mm", value)
+                     else "Display" if re.search(r"Hz|HD|display", value, re.I) else "Display size")
         elif key in tidy:
             label = tidy[key]
         # Formatting only ("Android 15Go" -> "Android 15 Go"); the recorded value is unchanged.
