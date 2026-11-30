@@ -253,7 +253,7 @@ def short_refresh(row, lang):
     value = clean(row.get("refresh"))
     hz = native_refresh(row)
     if hz:
-        return f"{hz}Hz"
+        return f"{hz} Hz"
     return T(lang, "Sources differ — see full specs", "स्रोत अलग-अलग — पूरी जानकारी देखें") if value else ""
 
 
@@ -335,7 +335,7 @@ def page(rows, updated, lang="en"):
 <section id="picker"><h2>{T(lang, "Pick your TV", "अपना TV चुनें")}</h2><form id="tv-picker" hidden>
 <label>{T(lang, "Viewing distance", "बैठने की दूरी")} <select name="distance"><option value="">{T(lang, "Any distance", "सभी दूरियाँ")}</option>{distances}</select></label>
 <label>{T(lang, "Main use", "मुख्य इस्तेमाल")} <select name="use"><option value="">{T(lang, "Any use", "सभी इस्तेमाल")}</option>{options}</select></label>
-<label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50Hz</option><option value="60">60Hz</option><option value="120">120Hz+</option></select></label>
+<label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="120">120 Hz+</option></select></label>
 <button type="reset">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></form>
 <noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
 <details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
@@ -397,6 +397,38 @@ STATUS_TEXT_EN = {
 SOURCE_KIND_HI = {"Manufacturer page": "कंपनी का पेज", "Retailer listing": "दुकान की लिस्टिंग", "Third-party spec listing": "दूसरी वेबसाइट की लिस्टिंग"}
 
 
+# Hindi pages show these plain buyer notes in Hindi. A note is translated only
+# when every sentence is listed here; anything else stays in its English source wording.
+NOTE_SENTENCES_HI = {
+    "Confirm the exact India model code before buying.": "खरीदने से पहले भारत वाला सटीक मॉडल कोड पक्का करें।",
+    "Sources rechecked on 10 Nov 2026; only specs found in a source are shown.": "स्रोत 10 नवंबर 2026 को दोबारा जाँचे गए; सिर्फ़ वही जानकारी दिखाई गई है जो किसी स्रोत में मिली।",
+    "Only specs found in a source are shown.": "सिर्फ़ वही जानकारी दिखाई गई है जो किसी स्रोत में मिली।",
+    "Specs checked on the manufacturer's model or size-specific series page.": "जानकारी कंपनी के मॉडल पेज या उसी साइज़ वाली सीरीज़ के पेज से जाँची गई।",
+    "Retailer links are for research, not live offers.": "दुकानों के लिंक जानकारी के लिए हैं, लाइव ऑफ़र नहीं।",
+    "Xiaomi India's official page confirms the series and screen size but does not show the India model code.": "Xiaomi India का आधिकारिक पेज सीरीज़ और स्क्रीन साइज़ की पुष्टि करता है, पर भारत वाला मॉडल कोड नहीं दिखाता।",
+    "Price and stock are not confirmed; the retailer link may open a search page.": "कीमत और स्टॉक पक्के नहीं हैं; दुकान का लिंक सर्च पेज खोल सकता है।",
+    "Native refresh rate is different from DLG/Game Booster figures.": "नेटिव रिफ़्रेश रेट, DLG/Game Booster वाले आँकड़ों से अलग होता है।",
+    "Native refresh rate comes from a third-party test; check the exact model match.": "नेटिव रिफ़्रेश रेट दूसरी वेबसाइट के टेस्ट से लिया गया है; सटीक मॉडल का मिलान जाँचें।",
+    "Native panel refresh rate is not independently confirmed.": "पैनल का नेटिव रिफ़्रेश रेट अलग से पक्का नहीं हुआ है।",
+    "Check the exact model code with the maker and retailer before buying.": "खरीदने से पहले कंपनी और दुकान से सटीक मॉडल कोड मिलाएँ।",
+    "Check the exact listing and current price before buying.": "खरीदने से पहले सटीक लिस्टिंग और मौजूदा कीमत जाँचें।",
+    "Check the exact India model suffix with the retailer before buying.": "खरीदने से पहले दुकान से भारत वाले मॉडल कोड का आख़िरी हिस्सा (suffix) मिलाएँ।",
+    "Specs are from a retailer listing; check the exact model suffix before buying.": "जानकारी दुकान की लिस्टिंग से है; खरीदने से पहले मॉडल कोड का आख़िरी हिस्सा (suffix) जाँचें।",
+    "A current listing was seen; the exact model's spec page still needs checking.": "एक मौजूदा लिस्टिंग दिखी; इस सटीक मॉडल का स्पेसिफ़िकेशन पेज अभी जाँचना बाकी है।",
+    "Listed for comparison; this is not a sales ranking.": "तुलना के लिए शामिल; यह बिक्री की रैंकिंग नहीं है।",
+    "Confirm the wall-mount/stand option and the exact model code.": "वॉल-माउंट/स्टैंड का विकल्प और सटीक मॉडल कोड पक्का करें।",
+    "Model and the newly added specs were confirmed on the official India product page on 10 Nov 2026; other specs keep their earlier source labels.":
+        "मॉडल और नई जोड़ी गई जानकारी 10 नवंबर 2026 को भारत के आधिकारिक प्रोडक्ट पेज पर पक्की की गई; बाकी जानकारी पर पुराने स्रोत के लेबल ही हैं।",
+}
+
+
+def hindi_note(notes):
+    """Return the Hindi note, or None when any sentence has no reviewed translation."""
+    sentences = [part for part in re.split(r"(?<=\.)\s+", notes.strip()) if part]
+    translated = [NOTE_SENTENCES_HI.get(part) for part in sentences]
+    return " ".join(translated) if sentences and all(translated) else None
+
+
 def source_kind(url):
     host = urlsplit(url).hostname or ""
     if any(host == domain or host.endswith("." + domain) for domain in RETAILER_DOMAINS):
@@ -435,6 +467,7 @@ def detail_page(row, rows, shopping, lang="hi"):
     peers = [other for other in rows if int(other["size"]) == size and other is not row][:4]
     peer_html = "".join(f'<li><a href="{esc(model_route(other, lang))}">{esc(other["brand"] + " " + other["model"])}</a></li>' for other in peers)
     notes = clean(row.get("notes")).strip(" ;")
+    note_hi = hindi_note(notes) if lang == "hi" and notes else None
     if lang == "hi":
         room = (f'16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम अलग)। '
                 f'इसे {f"लगभग {band[0]} फ़ुट या उससे ज़्यादा दूरी" if band else "कमरे की दूरी नापकर"} से देखना आरामदायक रहता है।')
@@ -450,7 +483,7 @@ def detail_page(row, rows, shopping, lang="hi"):
         f'<p><span class="status {status_class}">{status_label}</span></p><p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
         f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
         f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
-        + (f'<p><strong>{T(lang, "Note", "स्रोत का नोट (English)")}:</strong> {esc(notes)}</p>' if notes else "") + '</section>'
+        + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
         f'<section><h2>{T(lang, f"Is {size} inch right for your room?", f"{size} इंच आपके कमरे के लिए")}</h2><p>{room}</p>' + (f"<ul>{checks}</ul>" if checks else "") +
         f'<p>{size_link}<a href="{localized("/tvs/tv-size-calculator/", lang)}">{T(lang, "Size calculator", "साइज़ कैलकुलेटर")}</a></p></section>'
         + (f'<section><h2>{T(lang, "Other TVs in this size", "इसी साइज़ के दूसरे TV")}</h2><ul>{peer_html}</ul></section>' if peer_html else "") +

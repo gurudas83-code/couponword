@@ -17,7 +17,8 @@ def unit(value, suffix):
     if not text or text.casefold() in {"unverified", "not verified", "unknown", "n/a", "none"}:
         return "Not verified"
     # Remove repeated trailing units before adding one canonical suffix.
-    text = re.sub(rf"(?:{re.escape(suffix)})+$", "", text, flags=re.I).strip()
+    # Only a bare figure loses its unit here; "... lists 165Hz" at the end of a note keeps it.
+    text = re.sub(rf"^(\d+(?:\.\d+)?)\s*(?:{re.escape(suffix)}\s*)+$", r"\1", text, flags=re.I).strip()
     text = re.sub(rf"(?<=[A-Za-z]){re.escape(suffix)}$", "", text, flags=re.I).strip()
     if text.casefold() in {"unverified", "not verified", "unknown", "n/a", "none"} or not re.match(r"\d", text):
         return "Not verified"
@@ -125,6 +126,8 @@ def load_50_rows():
         row["speaker_watts"], row["audio_formats"] = split_audio(row.pop("audio", None))
         if row.get("code") == "55C6K":
             row["refresh"] = "Up to 144Hz claimed; Croma lists 120Hz"
+        # Same unit style as the phone pages ("120 Hz"); the figures themselves are unchanged.
+        row["refresh"] = re.sub(r"(\d)\s*Hz\b", r"\1 Hz", row["refresh"])
         row["notes"] = public_notes(row.get("notes"))
         evidence = f"{row.get('status', '')} {raw_notes}".casefold()
         partial_markers = ("not verified", "unverified", "verify", "conflict", "third-party", "exact sku", "model code unresolved", "claim")

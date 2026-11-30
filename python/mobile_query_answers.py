@@ -648,9 +648,14 @@ def publish_answers(destination):
         body=f'<h1>{title}</h1>{intro}{sections}{method}<p><a href="{HI if hi else EN}coverage/">{"सवालों की कवरेज और प्रमाण की कमियाँ" if hi else "Question coverage and evidence gaps"}</a></p>'
         save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True,description=(f'भारत में फोन खरीदने के {count} आम सवालों के सीधे जवाब: ज़रूरी शर्तें, निर्माता स्रोत वाले स्पेक्स और तारीख़ वाले बजट प्रमाण। लाइव कीमत या रैंकिंग का दावा नहीं।' if hi else f'Plain answers to {count} common phone buying questions in India: must-haves, maker-sourced specs and dated budget checks. No live prices or rankings claimed.')))
         table=''.join((f'<tr><td><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></td>' if x["indexable"] else f'<tr><td>{esc(x["question"])}</td>') + f'<td>{len(x["matched_model_keys"])}</td><td>{("समीक्षित रिसर्च जवाब" if hi else "Reviewed research answer") if x["indexable"] else ("प्रमाण की कमी या मौजूदा गाइड" if hi else "Evidence gap or existing guide")}</td></tr>' for x in ledger)
-        body='<h1>Question coverage and evidence gaps</h1><p>The recovered historical file contains 334 groups representing 1,000 wordings. Additional benchmark and remembered questions are reconciled by semantic requirements. The separate synthetic regression corpus and advertising keyword permutations are not evidence of search demand or automatic page-publication targets.</p><div class="table-wrap"><table><thead><tr><th>Question</th><th>Documented matches</th><th>Index status</th></tr></thead><tbody>'+table+'</tbody></table></div>'
+        if hi:
+            body=('<h1>सवालों की कवरेज और प्रमाण की कमियाँ</h1><p>यह सूची उन सभी खरीद-सवालों की है जिन पर हमने काम किया। जिस सवाल के लिए कम से कम दो फोन हर ज़रूरी शर्त निर्माता के दस्तावेज़ों से पूरी करते हैं, उसका जवाब-पेज है। बाकी सवालों के लिए अभी पूरा प्रमाण नहीं है, या कोई मौजूदा गाइड उन्हें पहले से कवर करती है। यह सूची सर्च में कितनी बार पूछा गया, इसका आँकड़ा नहीं है।</p>'
+                  '<div class="table-wrap"><table><thead><tr><th>सवाल</th><th>प्रमाण से मेल खाते फोन</th><th>स्थिति</th></tr></thead><tbody>'+table+'</tbody></table></div>')
+        else:
+            body=('<h1>Question coverage and evidence gaps</h1><p>This list covers every buying question we have worked on. A question gets an answer page when at least two phones meet each of its must-have conditions in manufacturer documents. The rest either lack enough evidence for now or are already covered by an existing guide. The list is not a measure of how often a question is searched.</p>'
+                  '<div class="table-wrap"><table><thead><tr><th>Question</th><th>Documented matches</th><th>Status</th></tr></thead><tbody>'+table+'</tbody></table></div>')
         path=(HI if hi else EN)+'coverage/'
-        save(dest,path,document('Question coverage',body,path,hi,False))
+        save(dest,path,document('सवालों की कवरेज' if hi else 'Question coverage',body,path,hi,False))
     ns='http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('',ns)
     tree=ET.parse(dest/'sitemap.xml');root=tree.getroot()
