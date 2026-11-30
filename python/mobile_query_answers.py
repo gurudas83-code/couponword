@@ -20,7 +20,7 @@ from xml.etree import ElementTree as ET
 from python.intent_engine import parse_query
 from python.affiliate_links import amazon_link
 from python.phone_guides import readable_check_date
-from python.phone_research_pages import accepted_specs, display_specs, eligible, model_title, slug_for, specification_label, specification_value
+from python.phone_research_pages import accepted_specs, display_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://coupon-world.in"
@@ -459,7 +459,7 @@ def model_card(card,hi=False):
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     order={k:i for i,k in enumerate(("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating"))}
     fields.sort(key=lambda kv:order.get(kv[0],100))
-    cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v,hindi=hi))}</th><td>{esc({"Yes":"हाँ","No":"नहीं"}.get(specification_value(k,v),specification_value(k,v)) if hi else specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
+    cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v,hindi=hi))}</th><td>{esc(hindi_specification_value(specification_value(k,v)) if hi else specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
     memory=(f'{ref["ram_gb"]} GB RAM / {ref["storage_gb"]} GB '+('स्टोरेज' if hi else 'storage') if ref.get("ram_gb") and ref.get("storage_gb") else ("वेरिएंट का बजट प्रमाण उपलब्ध नहीं" if hi else "No exact-memory budget reference"))
     links=[]
     for item in card.get("retailer_search_links") or []:

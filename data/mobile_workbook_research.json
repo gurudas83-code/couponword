@@ -8181,7 +8181,7 @@
           "applicability": "MODEL_SHARED"
         },
         "gpu": {
-          "value": "Mali-G610 now up to 1.3 GHz.",
+          "value": "Mali-G610 (up to 1.3 GHz)",
           "label": "GPU",
           "source_url": "https://in.nothing.tech/pages/beta-program",
           "checked_at": "2026-11-03",
