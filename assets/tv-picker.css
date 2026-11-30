@@ -71,3 +71,37 @@ body[data-cw-theme] .hero h1, .hero h1 { color: #fff; }
 .vnote { font-size: .78rem; opacity: .85; margin: 6px 0 0; }
 .lang-switch { font-weight: 700; }
 .tv-tools ul { padding-left: 1.1em; }
+/* Card and picker polish (30 Nov 2026) */
+body[data-cw-theme] .tv-shell a.primary, body[data-cw-theme] #compare-bar a { color: #fff; text-decoration: none; }
+body[data-cw-theme] .tv-shell .actions a { color: #00635a; }
+#picker { background: #fff; border: 1px solid #ccdeda; border-radius: 16px; padding: 16px 18px; box-shadow: 0 10px 24px #0b2a3212; }
+#picker h2 { margin-top: 0; }
+.grid-note { color: #4b6a70; font-size: .92rem; }
+.grid-note span { font-weight: 700; color: #102a34; }
+.tv50-card { display: flex; flex-direction: column; gap: 2px; transition: transform .2s ease, box-shadow .2s ease; }
+.tv50-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px #0b2a3222; }
+.tv50-card h3 { font-size: 1.08rem; line-height: 1.3; margin: 6px 0; }
+.tv50-card h3 a { text-decoration: none; }
+.tv50-card dl { margin: 6px 0 12px; font-size: .93rem; }
+.tv50-card dl div { grid-template-columns: 6.4rem 1fr; }
+.tv50-card dt { color: #4b6a70; font-weight: 600; }
+.tv-thumb { position: relative; height: 92px; border-radius: 12px; border: 5px solid #0b1114; overflow: hidden; margin-bottom: 8px;
+  background: radial-gradient(circle at 78% 32%, #fff6d8 0 7%, transparent 8%), linear-gradient(150deg, #1b6ef3, #22d3c5 52%, #ffb84d); box-shadow: 0 10px 20px #0b2a3226; }
+.tv-thumb:after { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(180deg, transparent, #04202bcc); }
+.tv-thumb b { position: absolute; left: 12px; bottom: 6px; z-index: 1; color: #fff; font-size: 1.7rem; line-height: 1; text-shadow: 0 2px 8px #0009; }
+.tv-thumb i { position: absolute; right: 10px; bottom: 9px; z-index: 1; font-style: normal; font-size: .75rem; font-weight: 700; color: #fff; background: #0008; border-radius: 6px; padding: 2px 7px; }
+.tv-thumb.t-oled { background: radial-gradient(circle at 78% 32%, #fff 0 6%, transparent 7%), linear-gradient(150deg, #050510, #3b1d6e 55%, #e0479e); }
+.tv-thumb.t-mini-led { background: radial-gradient(circle at 78% 32%, #fff6d8 0 7%, transparent 8%), linear-gradient(150deg, #0a3b8f, #10b5c9 50%, #ffd166); }
+.tv-thumb.t-qled, .tv-thumb.t-qned { background: radial-gradient(circle at 78% 32%, #fff6d8 0 7%, transparent 8%), linear-gradient(150deg, #2047c9, #5b8cff 45%, #ff8a5c); }
+.tv-thumb.t-led { background: radial-gradient(circle at 78% 32%, #f3f7ff 0 7%, transparent 8%), linear-gradient(150deg, #23425a, #4f8ca8 55%, #a8c7d6); }
+.buy { margin-top: auto; }
+.buy .primary { min-height: 46px; font-size: 1rem; box-shadow: 0 6px 14px #00635a40; }
+.buy .primary:hover { background: #004c45; }
+.buy .alt { display: flex; gap: 8px; margin-top: 8px; }
+.buy .alt a { flex: 1; text-align: center; padding: 7px 8px; border: 1px solid #ccdeda; border-radius: 8px; font-weight: 600; font-size: .9rem; text-decoration: none; background: #f6fbfa; }
+.buy small { display: block; margin-top: 6px; font-size: .74rem; color: #6a8187; text-align: center; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d7e5e2; font-size: .92rem; }
+.card-foot a { font-weight: 700; text-decoration: none; }
+.card-foot .compare-choice { margin: 0; display: inline-flex; gap: 6px; align-items: center; }
+#size-guide, .tv-tools { background: #fff; border: 1px solid #ccdeda; border-radius: 16px; padding: 18px 20px; }
+@media (prefers-reduced-motion: reduce) { .tv50-card, .tv50-card:hover { transition: none; transform: none; } }
