@@ -163,6 +163,13 @@ def specification_value(key: str, item: dict) -> str:
     return value + " " + units[key] if key in units and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value) else value
 
 
+def hindi_specification_value(value: str) -> str:
+    """Hindi pages: translate the unit words added above; the numbers stay as recorded."""
+    value = {"Yes": "हाँ", "No": "नहीं"}.get(value, value)
+    value = re.sub(r"^(\d+(?:\.\d+)?) years$", r"\1 साल", value)
+    return re.sub(r"^(\d+) Android generations$", r"\1 Android अपग्रेड", value)
+
+
 _CONCEPTS = [
     ("chipset", ("chipset",), None, "Chipset", "चिपसेट"),
     ("gpu", ("gpu",), r"\b(?:GPU|Adreno|Mali|Immortalis|PowerVR)\b", "GPU", "GPU"),

@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 
 from python.phone_guides import budget_examples
 from python.phone_research_pages import (
-    EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, model_decision_lens,
+    EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
     display_specs, missing_labels,
 )
 
@@ -280,7 +280,7 @@ def build(destination: Path) -> dict:
             corrected_label = specification_label(key, item, hindi=True)
             if corrected_label != specification_label(key, item):
                 label = corrected_label
-            value = specification_value(key, item)
+            value = hindi_specification_value(specification_value(key, item))
             if isinstance(item.get("value"), bool):
                 value = "हाँ" if item["value"] else "नहीं"
             if isinstance(value, (list, tuple)):
