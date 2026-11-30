@@ -18,6 +18,7 @@ from python.category_research_pages import esc, doc, schema, SITE
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "india_tv_earbuds_40_catalogue.json"
+SPEC_REVIEW = ROOT / "data" / "earbuds_spec_review.json"
 ROUTES = {
     "tvs": ("india-20", "20 TVs to research in India", "Televisions"),
     "accessories": ("earbuds-20", "20 wireless earbuds to research in India", "Earbuds"),
@@ -74,7 +75,39 @@ def load_catalogue():
                     raise ValueError("Invalid dated retailer reference")
                 if not info.get("checked_at") or not info.get("observation_source_url"):
                     raise ValueError("Unsubstantiated dated price reference")
+    apply_spec_review(items)
     return data
+
+
+def apply_spec_review(items):
+    """Overlay the 30 Nov 2026 one-by-one earbud spec review: each field keeps its source and source type."""
+    review = json.loads(SPEC_REVIEW.read_text(encoding="utf-8"))
+    checked = review["checked"]
+    def tagged(spec, item):
+        url = clean_url(spec.get("source_url")) or clean_url(item.get("source_url"))
+        if urlsplit(url).scheme != "https" or not spec.get("label") or not str(spec.get("value") or "").strip():
+            raise ValueError("Spec review field without a source")
+        return {"label": spec["label"], "value": spec["value"], "source_url": url,
+                "source_type": spec["source_type"], "evidence": "SPEC_REVIEW_" + checked}
+    for item in items:
+        if item.get("category") != "accessories":
+            continue
+        key = item["id"]
+        item["spec_checked"] = checked
+        if key in review["reviews"]:
+            row = review["reviews"][key]
+            item["source_url"] = row["source_url"]
+            item["source_grade"] = row["source_grade"]
+            item["evidence_caveat"] = row.get("caveat", item["evidence_caveat"])
+            item["buyer_use_case"] = row.get("use", item["buyer_use_case"])
+            item["specifications"] = [tagged(spec, item) for spec in row["specs"]]
+            continue
+        specs = [spec for spec in item["specifications"] if spec["label"] not in review.get("remove", {}).get(key, [])]
+        for extra in review.get("additions", {}).get(key, []):
+            specs = [spec for spec in specs if spec["label"] != extra["label"]] + [tagged(extra, item)]
+        for spec in specs:
+            spec.setdefault("source_type", "Manufacturer page" if item["source_grade"].startswith("Manufacturer") else "Retailer or press listing")
+        item["specifications"] = specs
 
 def model_route(item):
     category = item["category"]
@@ -108,6 +141,7 @@ EARBUD_LABELS = {
     "buds+case anc off (h)": ("Battery with case, ANC off", " h"),
     "buds+case anc on (h)": ("Battery with case, ANC on", " h"),
     "buds battery anc off (h)": ("Earbuds alone, ANC off", " h"),
+    "buds battery anc on (h)": ("Earbuds alone, ANC on", " h"),
     "claimed max anc db": ("Claimed max ANC", " dB"),
 }
 
@@ -127,11 +161,22 @@ def display_name(item):
     brand = str(item["brand"])
     return model if model.casefold().startswith(brand.casefold()) else brand + " " + model
 
+SPEC_ORDER = ("anc type / status", "claimed max anc db", "drivers", "buds+case anc off (h)", "ip rating",
+              "bluetooth version", "codecs", "buds battery anc off (h)", "buds battery anc on (h)",
+              "buds+case anc on (h)", "dual connection")
+
+
+def spec_rank(field):
+    label = str(field.get("label", "")).casefold()
+    return SPEC_ORDER.index(label) if label in SPEC_ORDER else len(SPEC_ORDER)
+
+
 def public_specs(item):
     hidden = {"unknown", "unverified", "not verified", "n/a", "none", ""}
-    return [field for field in research_specifications(item)
+    return sorted([field for field in research_specifications(item)
             if str(field.get("value") or "").strip().casefold() not in hidden
-            and not any(token in str(field.get("value") or "").casefold() for token in ("unknown", "unverified"))]
+            and not any(token in str(field.get("value") or "").casefold() for token in ("unknown", "unverified"))],
+            key=spec_rank)
 
 def dated_reference(item):
     for store in ("flipkart", "croma"):
@@ -290,6 +335,15 @@ def item_payload(item):
         "source_grade":item["source_grade"],
     }
 
+EARBUD_VIDEO = ('<figure class="eb-video"><video autoplay muted loop playsinline preload="metadata" width="960" height="540" '
+                'poster="/assets/earbuds/earbuds-video-poster.webp" aria-label="Short animation: wireless earbuds and the specs we check">'
+                '<source src="/assets/earbuds/earbuds-specs-960.mp4" type="video/mp4"></video>'
+                '<figcaption>12-second animation made by Coupon World — an illustration, not a real product.</figcaption></figure>'
+                '<style>.eb-video{max-width:860px;margin:22px auto 8px}.eb-video video{display:block;width:100%;height:auto;'
+                'border-radius:18px;background:#071319;box-shadow:0 14px 34px #0b2a3240}.eb-video figcaption{font-size:.8rem;'
+                'opacity:.8;margin-top:6px;text-align:center}</style>')
+
+
 def hub(category, items):
     folder,title,_=ROUTES[category]
     route = list_route(category)
@@ -298,18 +352,21 @@ def hub(category, items):
     serialized = json.dumps({"category": category, "records":[item_payload(x) for x in items]},
                             ensure_ascii=False).replace("<", "\\u003c").replace("&","\\u0026")
     is_earbuds = category == "accessories"
+    eyebrow = ("India · specs re-checked one by one on 30 Nov 2026 · prices are dated references" if is_earbuds
+               else "India · 5 November 2026 · Dated research snapshot")
     listing = earbud_groups(items) if is_earbuds else '<div class="cr-grid" id="cr-grid">' + ''.join(card(x) for x in items) + '</div>'
     direct_answer = '''<section class="cw-direct-answer" aria-labelledby="cw-answer-title"><p class="cr-eyebrow">QUICK ANSWER · INDIA BUYING GUIDE</p><h2 id="cw-answer-title">Which wireless earbuds should you research first?</h2><p>For a budget starting point, OnePlus Nord Buds 3r and realme Buds T310 have the most complete everyday and ANC specs in this list. For mid-range ANC research, OnePlus Nord Buds 4 Pro, OPPO Enco Air5 Pro and OnePlus Buds 4 expose stronger documented ANC, codec or battery details. Premium candidates include Apple AirPods 4 with ANC, Samsung Galaxy Buds3 Pro and Sony WF-1000XM6; verify fit, phone compatibility, warranty and today’s retailer price before buying.</p><p class="cw-group-note">This is an evidence-led shortlist, not a performance ranking. “Best” depends on fit, device ecosystem, noise environment and independent testing.</p></section>''' if is_earbuds else ""
     comparison_table = earbud_table(items) if is_earbuds else ""
     compliance_note = '''<section class="cr-guidance"><h2>Affiliate, price and evidence note</h2><p>Amazon prices are not displayed because no authorized live Amazon India API quote is connected. Use the <strong>Check Latest Price on Amazon</strong> button to see the current retailer page; availability, payable price and delivery can change.</p><p><strong>Dated price references:</strong> Flipkart and Croma amounts are shown only where recorded. Dated price references are not current offers. Missing fields are omitted rather than guessed.</p></section>''' if is_earbuds else '''<section class="cr-guidance"><h2>Price evidence and safety</h2><p>Amazon: no authorized live-price API connected; any attributed historical Amazon quotes stay out of public price promotion. Flipkart/Croma: amounts shown are dated public references, may vary by colour, seller, region or delivery address. Missing quote means unknown—not zero or unavailable.</p><p>The order is our editorial order, not a Top 20 ranking. Price plays no part in the order, and this page doesn’t tell you which one to buy.</p></section>'''
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(category)}/">{esc(category.title())}</a> / Research shortlist</p>
 <section class="cr-hero">
-<p class="cr-eyebrow">India · 5 November 2026 · Dated research snapshot</p>
+<p class="cr-eyebrow">{eyebrow}</p>
 <h1>{esc(title)}</h1>
 <p>All 20 models in one place. Check the specs, then open a store link for Amazon, Flipkart or Croma. Links marked “Verified product” go to the exact model; the others are store searches.</p>\n<p class="cw-buying-steps"><strong>How to use:</strong> Choose a model → check its specification and exact size/variant → open a verified listing or a labelled retailer search. Confirm today's price and stock at the retailer.</p>
 <p><strong>Important:</strong> The reference prices are not live API quotes. No stock, exact purchase eligibility, independent sound/picture quality ranking, or retailer checkout is certified here.</p>
 <p><a href="/{esc(category)}/">Return to the source-reviewed category hub</a></p>
 {('<figure class="cw-licensed-tv-photo"><img src="https://c.pxhere.com/photos/af/b7/photo-156633.jpg!d" alt="Generic television in a room, CC0 public-domain editorial photograph; not one of the listed TV models" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="640"><figcaption>Illustrative television photograph, not a listed model. <a href="https://pxhere.com/en/photo/156633" rel="noopener noreferrer nofollow" target="_blank">Photo source and CC0 public-domain license: PxHere</a>.</figcaption></figure><style>.cw-licensed-tv-photo{max-width:780px;margin:20px auto 24px}.cw-licensed-tv-photo img{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:18px;box-shadow:0 10px 28px #0002}.cw-licensed-tv-photo figcaption{font-size:12px;color:inherit;opacity:.82;margin-top:8px;text-align:center}</style>' if category == "tvs" else "")}
+{EARBUD_VIDEO if is_earbuds else ""}
 </section>
 {direct_answer}
 <section aria-labelledby="research-list"><h2 id="research-list">Search and compare all 20</h2>
@@ -333,6 +390,8 @@ def hub(category, items):
     return doc(meta_title, meta_description, route,body,earbuds_schema(items, route) if is_earbuds else schema(title,route,category),script)
 
 def detail(item):
+    if item["category"] == "accessories":
+        return earbud_detail(item)
     route = model_route(item)
     cat=item["category"]
     fields = "".join(
@@ -392,9 +451,171 @@ def detail(item):
     return page.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"',1)
 
+EARBUD_ART = ('<figure class="eb-art"><img src="/assets/earbuds/earbuds-3d-600.webp" '
+              'srcset="/assets/earbuds/earbuds-3d-300.webp 300w, /assets/earbuds/earbuds-3d-600.webp 600w" '
+              'sizes="(min-width: 860px) 300px, 70vw" width="600" height="600" '
+              'alt="3D illustration of a pair of wireless earbuds and case">'
+              '<figcaption>Illustration — not a photo of this model.</figcaption></figure>')
+
+EARBUD_STYLE = """<style>
+.eb-page{max-width:980px;margin:0 auto}
+.eb-hero{display:grid;gap:20px;align-items:center;padding:26px;border-radius:22px;color:#fff;
+  background:radial-gradient(ellipse at 78% 40%,#145463 0%,#0b2830 45%,#071419 100%);box-shadow:0 18px 40px #0b2a3233}
+.eb-hero h1{color:#fff!important;margin:.2em 0 .3em;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.06}
+.eb-hero .cr-eyebrow{color:#7cefe3}
+.eb-hero .eb-byline{color:#cfe9e6;font-size:.92rem;margin:0 0 .8em}
+.eb-hero .eb-answer{font-size:1.06rem;line-height:1.55;color:#f2fffd;margin:0}
+.eb-art{margin:0;text-align:center}.eb-art img{width:100%;max-width:300px;height:auto;border-radius:18px}
+.eb-art figcaption{font-size:.74rem;color:#bfdcd8;margin-top:4px}
+@media(min-width:860px){.eb-hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+@media(max-width:600px){.eb-art img{max-width:190px}}
+.eb-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.eb-tile{background:#fff;border:1px solid #d6e4e1;border-radius:14px;padding:14px 16px}
+.eb-tile span{display:block;font-size:.78rem;color:#4b6a70;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.eb-tile strong{display:block;font-size:1.12rem;color:#10283a;margin-top:4px}
+.eb-tile.eb-missing strong{color:#8a9aa0;font-weight:500;font-size:.95rem}
+.eb-table th[scope=row]{width:32%}.eb-src{font-size:.85rem}.eb-src small{display:block;color:#5d7176}
+@media(max-width:640px){.eb-table thead{display:none}.eb-table tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #d6e4e1}
+.eb-table th[scope=row],.eb-table td{width:auto;border:0}.eb-table td.eb-src{grid-column:1/-1;padding-top:0}}
+.eb-video{max-width:860px;margin:22px auto 8px}.eb-video video{display:block;width:100%;height:auto;border-radius:18px;background:#071319;box-shadow:0 14px 34px #0b2a3240}
+.eb-video figcaption{font-size:.8rem;opacity:.8;margin-top:6px;text-align:center}
+.eb-similar{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;padding:0;list-style:none}
+.eb-similar a{display:block;padding:12px 14px;border:1px solid #d6e4e1;border-radius:12px;background:#fff;text-decoration:none;font-weight:600}
+.eb-similar small{display:block;font-weight:400;color:#5d7176}
+</style>"""
+
+TILE_FIELDS = (
+    ("Noise cancelling", ("anc type / status",)),
+    ("Claimed ANC", ("claimed max anc db",)),
+    ("Driver", ("drivers",)),
+    ("Battery with case", ("buds+case anc off (h)",)),
+    ("Bluetooth", ("bluetooth version",)),
+    ("Water resistance", ("ip rating",)),
+)
+
+
+def maker_share(item):
+    specs = public_specs(item)
+    if not specs:
+        return 0.0
+    return sum(str(f.get("source_type", "")).startswith("Manufacturer") for f in specs) / len(specs)
+
+
+def earbud_indexable(item):
+    """Index only pages where most fields come from the maker's own pages."""
+    return maker_share(item) >= 0.5 and len(public_specs(item)) >= 6
+
+
+def earbud_answer(item, values):
+    name = display_name(item)
+    anc = values.get("anc type / status", "")
+    if anc.casefold().startswith("no active anc"):
+        lead = f"{name} are true wireless earbuds without active noise cancelling"
+    else:
+        db = values.get("claimed max anc db")
+        phrase = anc if (not anc or anc.startswith("ANC")) else anc[0].lower() + anc[1:]
+        lead = f"{name} are true wireless earbuds with {phrase or 'ANC'}" + (f" (brand claim up to {db})" if db else "")
+    parts = []
+    if values.get("drivers"):
+        parts.append(values["drivers"] + " drivers")
+    if values.get("buds+case anc off (h)"):
+        parts.append("up to " + values["buds+case anc off (h)"] + " of total playback with ANC off")
+    if values.get("bluetooth version"):
+        parts.append("Bluetooth " + values["bluetooth version"])
+    if values.get("ip rating"):
+        parts.append(values["ip rating"] + " water resistance")
+    if not parts:
+        return lead + "."
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return lead + ". Key specs: " + listed + "."
+
+
+def earbud_checks(item, values):
+    checks = [item["evidence_caveat"].rstrip(".") + "."]
+    codecs = values.get("codecs", "")
+    if any(c in codecs for c in ("LHDC", "LDAC")):
+        checks.append("LHDC and LDAC only work with phones that support them; iPhones use AAC.")
+    if "Samsung" in codecs or "Galaxy" in item["brand"] + item["model"]:
+        checks.append("Samsung's own codec and AI features work fully only with recent Galaxy phones.")
+    if values.get("claimed max anc db"):
+        checks.append("ANC dB figures are the brand's own lab numbers, not an independent test; fit of the ear tip matters as much.")
+    if "case" not in values.get("ip rating", "").casefold() and values.get("ip rating"):
+        checks.append("The IP rating usually covers the earbuds, not the charging case.")
+    checks.append("Check the exact model name, warranty and today's price on the store page before you pay.")
+    return checks
+
+
+def earbud_detail(item):
+    route = model_route(item)
+    name = display_name(item)
+    specs = public_specs(item)
+    raw = {str(f["label"]).casefold(): f for f in specs}
+    values = {k: str(display_spec(f)["value"]) for k, f in raw.items()}
+    checked = item.get("spec_checked", "")
+    checked_text = short_date(checked) if checked else ""
+    tiles = ""
+    for title, keys in TILE_FIELDS:
+        value = next((values[k] for k in keys if k in values), "")
+        if not value and title == "Claimed ANC" and values.get("anc type / status", "").casefold().startswith("no active anc"):
+            value = "No ANC"
+        if not value and title == "Battery with case" and values.get("buds+case anc on (h)"):
+            value = values["buds+case anc on (h)"] + " (ANC on)"
+        tiles += ('<div class="eb-tile' + ("" if value else " eb-missing") + '"><span>' + esc(title) + '</span><strong>' +
+                  esc(value or "Not confirmed") + '</strong></div>')
+    rows = ""
+    for field in specs:
+        shown = display_spec(field)
+        url = clean_url(field.get("source_url"))
+        kind = field.get("source_type") or "Source"
+        link = ('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(kind) + ' ↗</a>'
+                if urlsplit(url).scheme == "https" else esc(kind))
+        label = {"ANC type / status": "Noise cancelling (ANC)", "Claimed max ANC": "Claimed ANC depth"}.get(shown["label"], shown["label"])
+        rows += ('<tr><th scope="row">' + esc(label) + '</th><td>' + esc(shown["value"]) +
+                 '</td><td class="eb-src">' + link + (f'<small>Checked {esc(checked_text)}</small>' if checked_text else "") + '</td></tr>')
+    merchant = ''.join(
+        '<tr><th scope="row">' + esc(s.title()) + '</th><td>' + quote_text(item["retailers"][s], s) +
+        '</td><td>' + retailer_link(item["retailers"][s], s, item["category"]) + '</td></tr>'
+        for s in ("amazon", "flipkart", "croma"))
+    siblings = [x for x in load_catalogue()["records"] if x["category"] == "accessories" and x["id"] != item["id"]]
+    index = int(re.sub(r"\D", "", item["id"]) or 1)
+    similar = sorted(siblings, key=lambda x: abs(int(re.sub(r"\D", "", x["id"])) - index))[:4]
+    similar_html = "".join(
+        '<li><a href="' + esc(model_route(x)) + '">' + esc(display_name(x)) + '<small>' +
+        esc(next((str(display_spec(f)["value"]) for f in public_specs(x) if str(f["label"]).casefold() == "anc type / status"), "")) +
+        '</small></a></li>' for x in similar)
+    checks = "".join("<li>" + esc(c) + "</li>" for c in earbud_checks(item, values))
+    body = f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/accessories/">Accessories</a> / <a href="{esc(list_route("accessories"))}">20 wireless earbuds</a> / {esc(name)}</p>
+{EARBUD_STYLE}
+<article class="eb-page" data-spec-review="{esc(checked)}">
+<section class="eb-hero"><div>
+<p class="cr-eyebrow">{esc(item["brand"])} · Wireless earbuds · India</p>
+<h1>{esc(name)} specifications in India</h1>
+<p class="eb-byline">Specs checked one by one: <time datetime="{esc(checked)}">{esc(checked_text)}</time> · Main source: {esc(item["source_grade"])}</p>
+<p class="eb-answer"><strong>Short answer:</strong> {esc(earbud_answer(item, values))}</p>
+</div>{EARBUD_ART}</section>
+<div class="eb-tiles">{tiles}</div>
+<section><h2>Specifications and original sources</h2>
+<p>{len(specs)} specs, each linked to where we found it. A field no source confirmed is left out rather than guessed. We have not tested these earbuds ourselves.</p>
+<div class="cr-scroll"><table class="cr-compare-table eb-table"><thead><tr><th>Spec</th><th>Value</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section><h2>What to check on this model</h2><ul>{checks}</ul></section>
+<section id="cw-retailer-detail"><h2>Amazon, Flipkart and Croma</h2>
+<p>Links marked <strong>Verified product</strong> open the exact model. Links marked <strong>Search model</strong> open a store search. Prices shown are dated references, not today's price.</p>
+<div class="cr-scroll"><table class="cr-compare-table"><thead><tr><th>Retailer</th><th>Dated quoted reference</th><th>Link</th></tr></thead><tbody>{merchant}</tbody></table></div></section>
+{observation_control(item)}
+<section><h2>Similar earbuds to compare</h2><ul class="eb-similar">{similar_html}</ul></section>
+<p><a href="{esc(list_route("accessories"))}">Compare all 20 wireless earbuds</a></p></article>'''
+    description = (name + " specs in India: ANC, drivers, battery, Bluetooth and IP rating, each linked to its source. "
+                   "Checked " + checked_text + ".")
+    page = doc(name + " specs India", description, route, body, schema(name, route, "accessories"), OBSERVATION_ASSETS)
+    if not earbud_indexable(item):
+        page = page.replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"', 1)
+    return page
+
+
 def publish_workbook_catalogue(destination):
     data=load_catalogue()
     urls=[]
+    detail_urls=[]
     for cat in ("tvs","accessories"):
         subset=[x for x in data["records"] if x["category"]==cat]
         folder=ROUTES[cat][0]
@@ -407,6 +628,8 @@ def publish_workbook_catalogue(destination):
             dst=folderroot/item["id"].lower()
             dst.mkdir(parents=True,exist_ok=True)
             (dst/"index.html").write_text(detail(item),encoding="utf-8")
+            if cat == "accessories" and earbud_indexable(item):
+                detail_urls.append(SITE+model_route(item))
         # Link the list on the existing source-reviewed hub without altering
         # its curated manufacturer-only records or its static model pages.
         oldhub=destination / cat / "index.html"
@@ -426,7 +649,7 @@ def publish_workbook_catalogue(destination):
     existing={str(e.text) for e in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
     # Only substantive list pages are indexable; not the 40 noindex detail
     # pages. They remain linked from each list and are live for visitors.
-    for url in urls:
+    for url in urls + detail_urls:
         # Idempotent regeneration: the collection page may already be in the sitemap
         # after a prior publish. Do not add a duplicate entry on visual-only updates.
         if url in existing:

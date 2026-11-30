@@ -43,7 +43,7 @@ class GSC404MigrationTests(unittest.TestCase):
         # intentional, source-backed entry points added with the TV picker.
         # 2026-11-29: 19 reviewed question answers x EN/HI = 38 more URLs.
         # /phones/upcoming-india/ is noindex while no upcoming model is tracked.
-        self.assertEqual(len(self.public_urls), 243)
+        self.assertEqual(len(self.public_urls), 257)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
