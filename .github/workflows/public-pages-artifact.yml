@@ -44,26 +44,37 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install -r requirements.txt
       - name: Restore the last price observation snapshot
-        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/india-daily-prices.json
-          key: india-price-watch-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: india-price-watch-
+          key: india-price-watch-collected-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            india-price-watch-collected-
+            india-price-watch-
       - name: Restore and refresh the daily India phone watch
         env:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
           COLLECT: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Activate daily India 30-phone price watch')) }}
         run: |
           args=()
-          if [[ "$COLLECT" == "true" ]]; then
+          # A normal deployment after 17:00 IST can recover a missed schedule.
+          # The collector skips a date already attempted in the saved snapshot.
+          if [[ "$COLLECT" == "true" || ("$GITHUB_EVENT_NAME" == "push" && "$(TZ=Asia/Kolkata date +%H)" -ge 17) ]]; then
             if [[ -z "$QUICKCOMMERCE_API_KEY" ]]; then
               echo "::error::QUICKCOMMERCE_API_KEY is missing; today's prices could not be checked."
               exit 1
             fi
             args+=(--collect)
+            echo "CW_VERIFY_DAILY_REFRESH=true" >> "$GITHUB_ENV"
           fi
           python scripts/daily_phone_prices.py --output "$RUNNER_TEMP/india-daily-prices.json" "${args[@]}"
           echo "CW_DAILY_PRICE_SNAPSHOT=$RUNNER_TEMP/india-daily-prices.json" >> "$GITHUB_ENV"
+      - name: Save collected prices before running release checks
+        if: env.CW_VERIFY_DAILY_REFRESH == 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/india-daily-prices.json
+          key: india-price-watch-collected-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build allow-listed public artifact
         env:
           CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
@@ -182,14 +193,13 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify the live Top 30 price snapshot
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Activate daily India 30-phone price watch'))
+        if: env.CW_VERIFY_DAILY_REFRESH == 'true'
         run: |
           python - <<'PY'
           import json
-          import os
           import time
           from pathlib import Path
-          from urllib.request import urlopen
+          from urllib.request import Request, urlopen
 
           snapshot = Path("public/data/india_daily_price_watch_snapshot.json")
           expected = json.loads(snapshot.read_text(encoding="utf-8"))
@@ -197,7 +207,10 @@ jobs:
           url = "https://coupon-world.in/data/india_daily_price_watch_snapshot.json"
           for attempt in range(10):
               try:
-                  with urlopen(f"{url}?run=${{ github.run_id }}-{attempt}", timeout=10) as response:
+                  request = Request(f"{url}?run=${{ github.run_id }}-{attempt}",
+                                        headers={"User-Agent": "CouponWorldReleaseMonitor/1.0",
+                                                 "Cache-Control": "no-cache"})
+                  with urlopen(request, timeout=20) as response:
                       live = json.load(response)
                   if all(live.get(key) == expected.get(key) for key in fields):
                       print({key: live.get(key) for key in fields})
