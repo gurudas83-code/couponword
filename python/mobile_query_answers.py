@@ -431,12 +431,16 @@ def constraints(g,hi):
         }
         if value in names:return names[value][int(hi)]
         m=re.fullmatch(r'(\d+)gb_(ram|storage)',value)
-        if m:return f'{m[1]}GB '+(('भौतिक RAM' if hi else 'physical RAM') if m[2]=='ram' else ('अंदरूनी स्टोरेज' if hi else 'internal storage'))
-        if value.startswith('brand_'):return value[6:].title()
+        if m:return f'{m[1]} GB '+(('भौतिक RAM' if hi else 'physical RAM') if m[2]=='ram' else ('अंदरूनी स्टोरेज' if hi else 'internal storage'))
+        if value.startswith('brand_'):return {'oneplus':'OnePlus','iqoo':'iQOO','poco':'POCO','cmf':'CMF','hmd':'HMD'}.get(value[6:].casefold(),value[6:].title())
         tokens={'5g':('5G','5G'),'120hz_display':('120Hz display','120Hz डिस्प्ले'),'120hz display':('120Hz display','120Hz डिस्प्ले'),
                 'gamer':('Gaming','गेमिंग'),'professional':('Office work','ऑफिस का काम'),'student':('Student','स्टूडेंट'),
-                'value_for_money':('Value for money','पैसा वसूल'),'value for money':('Value for money','पैसा वसूल')}
-        if value.casefold() in tokens:return tokens[value.casefold()][int(hi)]
+                'value_for_money':('Value for money','पैसा वसूल'),'value for money':('Value for money','पैसा वसूल'),
+                'camera':('Camera','कैमरा'),'compact':('Compact size','छोटा आकार'),'daily use':('Daily use','रोज़ का इस्तेमाल'),
+                'parents':('Parents','माता-पिता'),'college':('College','कॉलेज'),'fast charging':('Fast charging','फ़ास्ट चार्जिंग'),
+                'software support':('Software support','सॉफ़्टवेयर सपोर्ट')}
+        if value.casefold().replace('_',' ') in tokens:return tokens[value.casefold().replace('_',' ')][int(hi)]
+        if value.casefold() in ('oneplus','iqoo','poco'):return {'oneplus':'OnePlus','iqoo':'iQOO','poco':'POCO'}[value.casefold()]
         if '|' in value:return ' '.join(w.upper() if any(ch.isdigit() for ch in w) else w.capitalize() for w in value.replace('|',' ').split())
         return value.replace('_',' ').replace('|',' / ')
     fields=[]
@@ -456,7 +460,7 @@ def model_card(card,hi=False):
     order={k:i for i,k in enumerate(("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating"))}
     fields.sort(key=lambda kv:order.get(kv[0],100))
     cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v,hindi=hi))}</th><td>{esc({"Yes":"हाँ","No":"नहीं"}.get(specification_value(k,v),specification_value(k,v)) if hi else specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
-    memory=(f'{ref["ram_gb"]}GB RAM / {ref["storage_gb"]}GB storage' if ref.get("ram_gb") and ref.get("storage_gb") else ("वेरिएंट का बजट प्रमाण उपलब्ध नहीं" if hi else "No exact-memory budget reference"))
+    memory=(f'{ref["ram_gb"]} GB RAM / {ref["storage_gb"]} GB '+('स्टोरेज' if hi else 'storage') if ref.get("ram_gb") and ref.get("storage_gb") else ("वेरिएंट का बजट प्रमाण उपलब्ध नहीं" if hi else "No exact-memory budget reference"))
     links=[]
     for item in card.get("retailer_search_links") or []:
         url=amazon_link(str(item.get("url") or ""))
