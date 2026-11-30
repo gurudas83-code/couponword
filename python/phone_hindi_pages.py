@@ -121,9 +121,9 @@ SPEC_LABELS = {
  "nfc": "NFC समर्थन", "wifi": "वाई-फाई", "ois": "OIS (कैमरा स्टेबिलाइज़ेशन)",
  "battery_and_charging": "बैटरी और चार्जिंग", "battery_capacity_description": "बैटरी क्षमता",
  "charging_description": "चार्जिंग", "wired_charging_max_w": "वायर्ड चार्जिंग",
- "display_type_description": "डिस्प्ले की जानकारी", "display_size_description": "स्क्रीन का आकार",
- "display_resolution_description": "स्क्रीन रेजोल्यूशन", "display_refresh_description": "रिफ्रेश रेट",
- "durability": "मज़बूती / IP रेटिंग", "front_mp": "फ्रंट कैमरा", "front_camera_system": "फ्रंट कैमरा",
+ "display_type_description": "डिस्प्ले की जानकारी", "display_size_description": "स्क्रीन के आकार का विवरण",
+ "display_resolution_description": "स्क्रीन रेजोल्यूशन का विवरण", "display_refresh_description": "रिफ्रेश रेट",
+ "durability": "मज़बूती / IP रेटिंग", "front_mp": "फ्रंट कैमरा", "front_camera_system": "फ्रंट कैमरा सिस्टम",
  "rear_camera_system": "रियर कैमरा", "rear_ultrawide_mp": "अल्ट्रा-वाइड कैमरा", "rear_telephoto_mp": "टेलीफोटो कैमरा",
  "launch_android": "लॉन्च के समय Android", "operating_system": "ऑपरेटिंग सिस्टम",
  "os_upgrade_generations": "OS अपग्रेड", "security_support_years": "सिक्योरिटी अपडेट"

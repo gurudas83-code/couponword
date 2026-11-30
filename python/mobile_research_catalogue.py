@@ -1037,7 +1037,7 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "oneplus|nord 5": {
         "display_type_description": "144Hz AMOLED display.",
-        "rear_camera_system": "50MP rear camera system; the cited page also describes 50MP front and back cameras.",
+        "rear_camera_system": "50MP rear camera system.",
         "front_camera_system": "50MP front camera.",
     },
     "oneplus|nord 6": {
