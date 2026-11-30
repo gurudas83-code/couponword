@@ -136,6 +136,11 @@ def specification_value(key: str, item: dict) -> str:
         value = value.capitalize()
     if key == "display_type":
         value = re.sub(r"^\d+(?:\.\d+)?\s*(?:inch|in|\")\s+", "", value)
+    if key == "ip_rating" and re.fullmatch(r"IP[X\d]\d(?:\s*(?:/|,|&|and)\s*IP[X\d]\d)+", value.strip()):
+        # "IP69 and IP68", "IP68/IP69" -> "IP68 / IP69": one style, same ratings.
+        value = " / ".join(sorted(re.findall(r"IP[X\d]\d", value)))
+    if key == "gpu":
+        value = re.sub(r"\s+GPU$", "", value)  # label already says GPU
     if key in ("battery_capacity_description",) and re.fullmatch(r"[0-9]+", value):
         return value + " mAh"
     if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
@@ -587,7 +592,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
-<p>{esc(budget_text)}</p><p>{esc(str(card.get("physical_variant_note") or "Exact physical RAM/storage variants must be confirmed independently."))}</p></section>
+<p>{esc(budget_text)}</p><p>{esc("RAM/storage versions listed: " + str(card["physical_variant_note"]) if card.get("physical_variant_note") else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A Croma link may lead only to the general phone category; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>

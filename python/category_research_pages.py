@@ -209,7 +209,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 </section>
 <section class="cr-comparison" id="cr-comparison" hidden aria-labelledby="cr-compare-title"><h2 id="cr-compare-title">Compare manufacturer-documented facts</h2><p id="cr-comparison-status" role="status"></p><div class="cr-scroll" id="cr-comparison-table"></div><button type="button" id="cr-clear-compare">Clear comparison</button></section>
 <section class="cr-guidance"><h2>What to verify before buying</h2><ul>{checks}</ul>
-<p>Evidence shown here comes from original maker pages. Missing independent testing, compatibility, price or stock stays <strong>unknown</strong>. We do not promote these research cards into the existing purchase-eligible recommendation engine without its normal verified evidence and identity gates.</p></section>{tv_guide}'''
+<p>Evidence shown here comes from original maker pages. Missing independent testing, compatibility, price or stock stays <strong>unknown</strong>. These cards are for research only; a model is not added to our buying recommendations until its exact listing and evidence have been checked.</p></section>{tv_guide}'''
     script = (f'<script type="application/json" id="cr-payload">{data}</script>'
               '<script defer src="/assets/category-research.js"></script>')
     return doc(title, meta["description"], route, body, schema(title, route), script)
@@ -234,7 +234,10 @@ TYPE_CHECKS = {
 def answer_html(item: dict) -> str:
     def lower_label(label: str) -> str:
         # Keep acronyms such as "USB PD / PPS" or "HDR" as written.
-        return label if label[:2].isupper() else label[:1].lower() + label[1:]
+        # Proper names such as "Bluetooth" keep their capital letter.
+        if label[:2].isupper() or label.split(" ")[0] in {"Bluetooth", "Wi-Fi", "Dolby"}:
+            return label
+        return label[:1].lower() + label[1:]
     facts = [f"{lower_label(spec['label'])} {spec['value']}" for spec in item["specifications"][:4]]
     listed = "; ".join(facts)
     kind = item["product_type"].lower().rstrip("s")
@@ -269,7 +272,7 @@ def product_html(item: dict) -> str:
 <p><strong>Compatibility / exact-variant caution:</strong> {esc(item["compatibility_caution"])}</p></section>
 {checks_html(item)}
 <section><h2>Not yet verified</h2><ul>{unknowns}</ul>
-<p>Current price, retailer inventory, cashback, exact cable/console/device compatibility and third-party performance claims are not inferred from this record.</p></section>
+<p>Current price, retailer inventory, cashback, exact cable/console/device compatibility and third-party performance claims are not assumed here; check them with the retailer or maker.</p></section>
 <section><h2>Continue researching</h2><p><a href="/{esc(item["category"])}/">Compare more {esc(item["category"])}</a>
  · <a href="/phones/">Explore the existing smartphone research</a>
  · <a href="/guides/about-coupon-world/">Read our disclosure</a></p></section>

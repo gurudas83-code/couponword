@@ -75,7 +75,7 @@
       "decision_note": "ANC and battery claims come from maker test conditions; not a measured performance ranking.",
       "compatibility_caution": "Check exact-phone codec and app features; IP55 is stated for earbuds, not the case.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -130,7 +130,7 @@
       "decision_note": "The phone negotiates its charging power; headline adapter wattage does not establish charging time.",
       "compatibility_caution": "Check phone PPS/USB PD compatibility and purchase an appropriate cable separately.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -175,7 +175,7 @@
       "decision_note": "Maker describes fast charging under specific conditions; this is not an independent cross-device score.",
       "compatibility_caution": "Check exact cable type for the phone or iPad, especially Lightning versus USB-C.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -227,10 +227,10 @@
           "source_url": "https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/"
         }
       ],
-      "decision_note": "Power-bank mAh capacity is not the actual delivered capacity to a phone; compare comparable measured tests.",
+      "decision_note": "Power-bank mAh capacity is not the actual delivered capacity to a phone; compare like-for-like measured tests.",
       "compatibility_caution": "Confirm exact device protocol and cable ratings; 33W is a maximum, not a universal phone charging rate.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -290,7 +290,7 @@
       "decision_note": "ALLM does not mean the TV supports 120Hz or VRR gaming; native refresh rate is listed separately.",
       "compatibility_caution": "Verify exact regional suffix, model warranty, stand/wall mount and paid installation.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -350,7 +350,7 @@
       "decision_note": "Sony lists a native 50Hz panel; the Motionflow figure is a marketing number, not the panel's refresh rate.",
       "compatibility_caution": "Check K-43S20 regional package, HDMI mode and installation before buying.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -410,7 +410,7 @@
       "decision_note": "The listed 43-inch model is Full HD, not 4K; the 32-inch model in this series has a different (HD) specification.",
       "compatibility_caution": "Confirm screen size, exact variant, platform apps and regional after-sales service.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]
@@ -460,7 +460,7 @@
       "decision_note": "Family-page features may vary with size. The ONKYO 2.1-channel setup is explicitly limited to 55-inch and above, not this 43-inch entry.",
       "compatibility_caution": "43-inch native panel refresh, audio ports and exact India SKU require further independent verification.",
       "unknowns": [
-        "Independent comparable performance testing",
+        "Independent performance testing",
         "Current India price and verified in-stock offer",
         "Retailer-specific warranty and delivery eligibility"
       ]

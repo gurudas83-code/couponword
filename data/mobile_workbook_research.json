@@ -3300,7 +3300,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "12GB+256GB | 12GB+512GB (India storefront; technical detail from US official specs: regional review)",
+      "physical_variant_note": "12GB+256GB | 12GB+512GB (Google India store; other specs are from Google's US spec page)",
       "research_budget_reference": {
         "ram_gb": 12,
         "storage_gb": 256,
@@ -6462,7 +6462,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "RAM 4/6/8GB; ROM 128GB separate fields (pairing requires proof)",
+      "physical_variant_note": "RAM 4/6/8GB; ROM 128GB separate fields (RAM and storage are listed separately; check which pairings are sold)",
       "research_budget_reference": null
     },
     {
@@ -7386,7 +7386,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "8GB+256GB, 12GB+256GB, 16GB+512GB (selector)",
+      "physical_variant_note": "8GB+256GB, 12GB+256GB, 16GB+512GB (options on Motorola India's product page)",
       "research_budget_reference": null
     },
     {
@@ -15282,7 +15282,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "12GB/16GB RAM; 256GB/512GB storage (pairing not independent)",
+      "physical_variant_note": "12GB/16GB RAM; 256GB/512GB storage (RAM and storage are listed separately; check which pairings are sold)",
       "research_budget_reference": null
     },
     {
@@ -16313,7 +16313,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "8GB/12GB RAM; 128GB/256GB storage (pairing not independent)",
+      "physical_variant_note": "8GB/12GB RAM; 128GB/256GB storage (RAM and storage are listed separately; check which pairings are sold)",
       "research_budget_reference": null
     },
     {
@@ -17697,7 +17697,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "RAM 6/8GB, ROM 128GB (pairing separate)",
+      "physical_variant_note": "RAM 6/8GB, ROM 128GB (RAM and storage are listed separately; check which pairings are sold)",
       "research_budget_reference": null
     },
     {
@@ -18861,7 +18861,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "8GB+128GB (page selected); separate 8GB+256GB official page",
+      "physical_variant_note": "8GB+128GB; 8GB+256GB is on a separate Samsung India page",
       "research_budget_reference": {
         "ram_gb": 8,
         "storage_gb": 256,
@@ -21493,7 +21493,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "S25: 256GB | 512GB (selected spec controls; RAM verify)",
+      "physical_variant_note": "S25: 256GB | 512GB (storage options on Samsung's spec page; check the RAM)",
       "research_budget_reference": null
     },
     {
