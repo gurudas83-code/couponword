@@ -212,7 +212,7 @@
       return row.variant_text || ((row.ram_gb || "") + "GB " + (row.storage_gb || "") + "GB");
     }).join(" ")).toLowerCase();
     return (!query || haystack.indexOf(query) >= 0) &&
-      (!brand || String(card.brand || "") === brand) &&
+      (!brand || displayBrand(card.brand) === brand) &&
       rows.some(function (row) { return (!ram || String(row.ram_gb || "") === ram) && (!storage || String(row.storage_gb || "") === storage); }) &&
       (!status || rows.some(function (row) { return inventoryVariantStatus(row) === status; }));
   }
@@ -349,7 +349,7 @@
 
   function refreshInventoryControls() {
     var rows = inventoryAllVariantRows();
-    fillSelect(inventoryBrand, Array.from(new Set(inventoryCards.map(function (card) { return card.brand; }))).sort(), "All brands");
+    fillSelect(inventoryBrand, Array.from(new Set(inventoryCards.map(function (card) { return displayBrand(card.brand); }))).sort(), "All brands");
     fillSelect(inventoryRam, optionValues(rows, "ram_gb"), "All RAM");
     fillSelect(inventoryStorage, optionValues(rows, "storage_gb"), "All storage");
     fillSelect(inventoryStatus, ["OFFICIAL_VERIFIED", "PARTIALLY_VERIFIED", "RESEARCH_ONLY", "NEEDS_VERIFICATION"], "All evidence statuses",
@@ -480,7 +480,8 @@
     if (units[key] && /^[0-9]+(?:\.[0-9]+)?$/.test(String(value))) return value + " " + units[key];
     // Same unit spacing as the phone pages ("5200mAh" -> "5200 mAh", "15W" -> "15 W"); numbers unchanged.
     if (typeof value === "string") {
-      return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\*(\d{3,4})\b/g, "$1 x $2");
+      return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\*(\d{3,4})\b/g, "$1 x $2")
+        .replace(/\b(Android \d+)Go\b/g, "$1 Go");
     }
     return value;
   }
@@ -734,10 +735,18 @@
 
 
 
+  // One spelling per brand (some records store "lava" / "samsung" / "Xiaomi/Redmi").
+  function displayBrand(value) {
+    var brand = String(value || "");
+    var lower = brand.toLowerCase();
+    if (lower === "samsung") return "Samsung";
+    if (lower === "lava") return "Lava";
+    if (normalizeResearch(brand) === "xiaomi redmi") return "Redmi";
+    return brand;
+  }
+
   function displayPhoneName(card) {
-    var brand = String(card.brand || "");
-    if (brand.toLowerCase() === "samsung") brand = "Samsung";
-    if (normalizeResearch(brand) === "xiaomi redmi") brand = "Redmi";
+    var brand = displayBrand(card.brand);
     var model = String(card.model || "");
     if (normalizeResearch(model).indexOf(normalizeResearch(brand) + " ") === 0) return model;
     return brand + " " + model;
