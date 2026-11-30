@@ -19,6 +19,10 @@ class TVPickerRelease(unittest.TestCase):
             markup = target.read_text(encoding="utf-8")
             self.assertLess(target.stat().st_size, 120_000)
             self.assertEqual(markup.count("<h1>"), 1)
+            for name in ("size", "quality", "budget"):
+                self.assertIn(f'src="/assets/tv-videos/tv-guide-{name}.mp4"', markup)
+                self.assertTrue((Path(__file__).parent / f"assets/tv-videos/tv-guide-{name}.mp4").is_file())
+            self.assertEqual(markup.count('preload="none"'), 3)
             self.assertEqual(markup.count('class="tv50-card"'), 50)
             self.assertEqual(markup.count('rel="sponsored nofollow">Amazon'), 50)
             self.assertIn("<noscript>", markup)

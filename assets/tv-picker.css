@@ -58,3 +58,7 @@ summary { cursor: pointer; padding-block: 8px; }
 .tv-detail .panel { padding: 16px; border: 1px solid #ccdeda; border-radius: 12px; background: #fff; }
 .badges span.pending { background: #fde4e1; color: #8a1f12; }
 body[data-cw-theme] .hero h1, .hero h1 { color: #fff; }
+.tv-vids { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.tv-vids figure { margin: 0; }
+.tv-vids video { display: block; width: 100%; height: auto; border-radius: 14px; background: #071319; box-shadow: 0 12px 30px #0b2a3233; }
+.tv-vids figcaption { font-weight: 700; margin-top: 6px; }

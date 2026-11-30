@@ -146,6 +146,11 @@ TV_ART = ('<figure class="tv-art"><img src="/assets/tv-illustrations/tv-3d-960.w
           'alt="Smart TV का 3D illustration"><figcaption>Illustration — किसी खास brand या model की photo नहीं।</figcaption></figure>')
 
 
+TV_VIDEOS = ('<section id="tv-videos"><h2>1-1 मिनट की 3 वीडियो गाइड</h2><div class="tv-vids">' + "".join(
+    f'<figure><video controls preload="none" playsinline width="960" height="540" poster="/assets/tv-videos/tv-guide-{k}.webp"><source src="/assets/tv-videos/tv-guide-{k}.mp4" type="video/mp4"></video><figcaption>{n}</figcaption></figure>'
+    for k, n in (('size', 'सही साइज़ कैसे चुनें'), ('quality', 'सही क्वालिटी'), ('budget', 'सही बजट'))) + '</div></section>')
+
+
 def head(title, description, canonical, schema=None, *, noindex=False):
     structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c") if schema else ""
     return (
@@ -238,7 +243,7 @@ def page(rows, updated):
 <div id="grid" class="tv-grid">{''.join(card(row, i) for i, row in enumerate(rows))}</div></section>
 <section id="tv-compare" hidden><h2>चुने हुए टीवी की तुलना</h2><div class="table-scroll"></div></section>
 <aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">तुलना देखें</a></aside>
-<section id="size-guide"><h2>दूरी से TV size चुनें</h2><p>ये starting points हैं। दीवार और furniture की जगह भी नापें।</p>
+{TV_VIDEOS}<section id="size-guide"><h2>दूरी से TV size चुनें</h2><p>ये starting points हैं। दीवार और furniture की जगह भी नापें।</p>
 <table><thead><tr><th>Viewing distance</th><th>Suggested size</th></tr></thead><tbody>{sizes}</tbody></table>
 <p><a href="/tvs/tv-size-calculator/">3D size calculator</a></p></section>
 <nav aria-label="स्क्रीन साइज गाइड">{' · '.join(f'<a href="/tvs/{size}-inch/">{size} इंच TV</a>' for size in SIZE_GUIDES)}</nav>
