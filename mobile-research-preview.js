@@ -484,6 +484,8 @@
       if (key === "operating_system") value = value.replace(/\.$/, "");
       // "UNISOC T612 Chipset", "Samsung Exynos 1380." -> chip name only; the label already says Chipset.
       if (key === "chipset") value = value.replace(/\.$/, "").replace(/\s+Chipset$/, "");
+      // "6.78 inch AMOLED" -> "AMOLED": the size has its own row (same as the phone detail pages).
+      if (key === "display_type") value = value.replace(/^\d+(?:\.\d+)?\s*(?:inch|in|")\s+/, "");
       // "IP69 and IP68", "IP68/IP69" -> "IP68 / IP69": one style, same ratings.
       if (key === "ip_rating" && /^IP[X\d]\d(?:\s*(?:\/|,|&|and)\s*IP[X\d]\d)+$/.test(value.trim())) return value.match(/IP[X\d]\d/g).sort().join(" / ");
       if (key === "gpu") value = value.replace(/\s+GPU$/, "").replace(/\s+NPU\s+\d+$/, ""); // NPU is not the GPU
