@@ -54,7 +54,7 @@ class TechnicalNichePublicationTests(unittest.TestCase):
     def test_clean_homepage_retains_technical_entrypoints(self):
         content = (ROOT / "index.html").read_text(encoding="utf-8")
         for route in ("/phones/", "/compare/", "/accessories/earbuds-20/",
-                      "/tvs/india-20/", "/guides/phone-budget-guides/"):
+                      "/tvs/", "/guides/phone-budget-guides/"):
             self.assertIn('href="' + route + '"', content)
         for legacy in ('id="hot-deals"', 'id="categories"', 'id="legacyCategories"',
                        'id="catalogueDiscovery"', 'id="under-budget"',

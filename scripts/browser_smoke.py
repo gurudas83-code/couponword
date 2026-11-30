@@ -580,7 +580,7 @@ def run(root: Path):
                         assert page.locator(".purchase-cta, .shop-button").count() == 0
                         cr_width = page.evaluate("document.documentElement.scrollWidth")
                         assert cr_width <= width + 8, (category, width, cr_width)
-                    for new_path in ("tvs/india-20/", "accessories/earbuds-20/"):
+                    for new_path in ("accessories/earbuds-20/",):
                         page.goto(url + new_path, wait_until="domcontentloaded", timeout=30000)
                         page.locator("#cr-grid .cr-card").first.wait_for(timeout=10000)
                         assert page.locator("#cr-grid .cr-card").count() == 20, (width, new_path)

@@ -172,7 +172,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <h2 id="tv-choose-title">How to choose a TV in India</h2>
 <p>Start with your room, viewing distance and budget. Screen size alone does not decide picture quality, and there is no single best size for every room.</p>
 <h3>Compare size and budget without guessing</h3>
-<p>Check the exact screen-size variant and model code before comparing prices. Our expanded 20-TV list is a dated research snapshot, not a live price list. We do not currently have enough verified, current offers to publish a reliable “best TV under ₹30,000” or “best TV under ₹50,000” ranking. <a href="/tvs/india-20/">Browse the dated 20-TV research list</a> and confirm today's checkout price and stock with the retailer.</p>
+<p>Check the exact screen-size variant and model code before comparing prices. Our 50-TV list is a research catalogue, not a live price list. We do not currently have enough verified, current offers to publish a reliable “best TV under ₹30,000” or “best TV under ₹50,000” ranking. <a href="/tvs/">Browse the 50-TV list</a> and confirm today's checkout price and stock with the retailer.</p>
 <h3>QLED, OLED and Mini-LED are different display approaches</h3>
 <p>Check the exact model's panel or backlight source and look for comparable independent brightness, contrast, reflection and viewing-angle tests. A technology label by itself does not prove which TV will look best in your room. Product-specific test evidence is not available for all models in our catalogue.</p>
 <h3>For PS5, Xbox and gaming PCs</h3>

@@ -253,27 +253,32 @@ def compatibility_block(records):
     return interaction + '<section class="compatibility"><h2>Source-reviewed TV shortlist</h2><p>These four manufacturer-reviewed models remain available for the comparison workflow.</p><label>Search reviewed models <input id="cr-query" type="search" placeholder="Brand or model"></label><div id="cr-grid" class="cr-grid">' + "".join(cards) + f'</div><section id="cr-comparison" class="cr-comparison" hidden><h3>Compare documented specifications</h3><div id="cr-comparison-table"><table><tbody>{rows}</tbody></table></div></section></section>'
 
 def build(output_root=None):
-    from python.tv_picker import SIZE_GUIDES, page as picker_page, publish_details, publish_sizes
+    from python.tv_picker import LANGS, SIZE_GUIDES, page as picker_page, publish_details, publish_sizes
 
     rows = load_50_rows()
     destination = Path(output_root) if output_root else ROOT / "public"
-    updated = "2026-11-29"
-    publish_details(destination, rows)
-    publish_sizes(destination, rows)
-    markup = picker_page(rows, updated).replace("</head>", POPUP_ASSETS + "</head>", 1)
+    updated = "2026-11-30"
+    for lang in LANGS:
+        publish_details(destination, rows, lang)
+        publish_sizes(destination, rows, lang)
+    markup = picker_page(rows, updated, "en").replace("</head>", POPUP_ASSETS + "</head>", 1)
     for folder in (destination / "tvs", destination / "tvs" / "india-50"):
         folder.mkdir(parents=True, exist_ok=True)
         # /tvs/india-50/ is a legacy alias of the hub: keep it reachable but out of the index.
         alias = folder.name == "india-50"
         page_markup = markup.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1) if alias else markup
         (folder / "index.html").write_text(page_markup, encoding="utf-8")
+    hindi = destination / "hi" / "tvs"
+    hindi.mkdir(parents=True, exist_ok=True)
+    (hindi / "index.html").write_text(picker_page(rows, updated, "hi").replace("</head>", POPUP_ASSETS + "</head>", 1), encoding="utf-8")
     sitemap = destination / "sitemap.xml"
     if sitemap.exists():
         ns="http://www.sitemaps.org/schemas/sitemap/0.9"; ET.register_namespace("",ns); tree=ET.parse(sitemap); root=tree.getroot()
         for entry in root.findall(f"{{{ns}}}url"):
             if entry.findtext(f"{{{ns}}}loc") == "https://coupon-world.in/tvs/india-50/":
                 root.remove(entry)
-        for url in ("https://coupon-world.in/tvs/", *(f"https://coupon-world.in/tvs/{size}-inch/" for size in SIZE_GUIDES)):
+        pages = ["/tvs/", *(f"/tvs/{size}-inch/" for size in SIZE_GUIDES if sum(int(r["size"]) == size for r in rows) >= 3)]
+        for url in [f"https://coupon-world.in{prefix}{path}" for prefix in ("", "/hi") for path in pages]:
             if not any(node.text == url for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc")):
                 node=ET.SubElement(root,f"{{{ns}}}url"); ET.SubElement(node,f"{{{ns}}}loc").text=url
         tree.write(sitemap,encoding="utf-8",xml_declaration=True)

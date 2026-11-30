@@ -22,7 +22,17 @@ class TVPickerRelease(unittest.TestCase):
             for name in ("size", "quality", "budget"):
                 self.assertIn(f'src="/assets/tv-videos/tv-guide-{name}.mp4"', markup)
                 self.assertTrue((Path(__file__).parent / f"assets/tv-videos/tv-guide-{name}.mp4").is_file())
-            self.assertEqual(markup.count('preload="none"'), 3)
+            self.assertEqual(markup.count('preload="none"'), 1)
+            self.assertLess(markup.find('id="tv-guide-video"'), markup.find('id="picker"'))
+            self.assertIn('hreflang="hi-IN" href="https://coupon-world.in/hi/tvs/"', markup)
+            self.assertIn('<html lang="en-IN">', markup)
+            hindi = (root / "hi/tvs/index.html").read_text(encoding="utf-8")
+            self.assertIn('<html lang="hi-IN">', hindi)
+            self.assertIn('<link rel="canonical" href="https://coupon-world.in/hi/tvs/">', hindi)
+            self.assertEqual(hindi.count('class="tv50-card"'), 50)
+            self.assertIn("भारत में सही स्मार्ट TV चुनें", hindi)
+            self.assertNotIn("models compare", hindi)
+            self.assertNotIn("मॉडल", markup.split("</head>", 1)[1].split('id="cr-payload"')[0])
             self.assertEqual(markup.count('class="tv50-card"'), 50)
             self.assertEqual(markup.count('rel="sponsored nofollow">Amazon'), 50)
             self.assertIn("<noscript>", markup)
@@ -87,12 +97,16 @@ class TVPickerRelease(unittest.TestCase):
             markup = detail_page(row, rows, "")
             self.assertIn('content="noindex,follow"', markup)
             self.assertIn("tv-3d-960.webp", markup)
-            self.assertIn("Illustration", markup)
+            self.assertIn("चित्र — किसी ब्रांड", markup)
+            self.assertIn("Illustration", detail_page(row, rows, "", "en"))
             if not row.get("official"):
                 self.assertIn("model-specific page दर्ज नहीं", markup)
             if "smartprix" in str(row.get("official")):
-                self.assertIn("Third-party spec listing", markup)
-                self.assertNotIn("Manufacturer page", markup)
+                english = detail_page(row, rows, "", "en")
+                self.assertIn("Third-party spec listing", english)
+                self.assertNotIn("Manufacturer page", english)
+                self.assertIn("दूसरी वेबसाइट की लिस्टिंग", markup)
+                self.assertNotIn("कंपनी का पेज", markup)
 
     def test_size_guides(self):
         from python.tv_picker import SIZE_GUIDES

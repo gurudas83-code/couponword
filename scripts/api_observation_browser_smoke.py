@@ -72,10 +72,10 @@ def run(root):
                     # Saved observations stay read-only after configuration and budget edits.
                     assert not any("/api/price-observation?" in request for request in requests)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-                    page.goto(url + "/tvs/india-20/tv01/", wait_until="domcontentloaded")
-                    page.locator('[data-price-observations="TV01"]').click()
+                    page.goto(url + "/accessories/earbuds-20/eb01/", wait_until="domcontentloaded")
+                    page.locator('[data-price-observations="EB01"]').click()
                     page.locator("[data-api-price-panel] table").wait_for()
-                    assert "L55MC-IN" in page.locator("[data-api-price-panel]").inner_text()
+                    assert "Nord Buds 3r" in page.locator("[data-api-price-panel]").inner_text()
                     page.close()
                     stale = browser.new_page(viewport={"width": width, "height": 900})
                     stale.route("https://www.googletagmanager.com/**", lambda route: route.abort())
@@ -84,8 +84,8 @@ def run(root):
                             for offer in configuration["offers"]:
                                 offer["observed_at"] = "2020-01-01T00:00:00+00:00"
                     stale.route("**/data/retailer_price_observations.json*", lambda route: route.fulfill(json=payload))
-                    stale.goto(url + "/tvs/india-20/tv01/", wait_until="domcontentloaded")
-                    stale.locator('[data-price-observations="TV01"]').click()
+                    stale.goto(url + "/accessories/earbuds-20/eb01/", wait_until="domcontentloaded")
+                    stale.locator('[data-price-observations="EB01"]').click()
                     stale.get_by_text("Previous stock observation; recheck retailer", exact=True).first.wait_for()
                     assert stale.locator(".api-observed-lowest").count() == 0
                     stale.close()

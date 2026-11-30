@@ -62,3 +62,12 @@ body[data-cw-theme] .hero h1, .hero h1 { color: #fff; }
 .tv-vids figure { margin: 0; }
 .tv-vids video { display: block; width: 100%; height: auto; border-radius: 14px; background: #071319; box-shadow: 0 12px 30px #0b2a3233; }
 .tv-vids figcaption { font-weight: 700; margin-top: 6px; }
+.hero.has-video { display: grid; gap: 22px; }
+@media (min-width: 900px) { .hero.has-video { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; } }
+.hero-video video { display: block; width: 100%; height: auto; border-radius: 14px; background: #071319; box-shadow: 0 18px 40px #0007; }
+.vtabs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.vtabs button { flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid #ffffff55; background: #ffffff14; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.vtabs button[aria-pressed="true"] { background: #5ee6d8; color: #04313a; border-color: #5ee6d8; }
+.vnote { font-size: .78rem; opacity: .85; margin: 6px 0 0; }
+.lang-switch { font-weight: 700; }
+.tv-tools ul { padding-left: 1.1em; }

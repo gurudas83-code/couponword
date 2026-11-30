@@ -618,11 +618,38 @@ def earbud_detail(item):
     return page
 
 
+def redirect_page(target, title):
+    url = SITE + target
+    return ('<!doctype html><html lang="en-IN"><head><meta charset="utf-8">'
+            f'<title>{esc(title)} | Coupon World</title><meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="{esc(url)}"><meta http-equiv="refresh" content="0; url={esc(target)}">'
+            f'</head><body><p>This page has moved: <a href="{esc(target)}">{esc(title)}</a>.</p></body></html>')
+
+
+def publish_tv_redirects(destination, records):
+    """The 20-TV list was a subset of the 50-TV catalogue: send its hub and model pages to the merged pages."""
+    from python.tv_50_live_page import load_50_rows
+    from python.tv_picker import model_route as tv_route
+    norm = lambda value: re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+    rows = load_50_rows()
+    folder = destination / "tvs" / "india-20"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "index.html").write_text(redirect_page("/tvs/", "Compare 50 smart TVs in India"), encoding="utf-8")
+    for item in records:
+        code = norm(item.get("model_code"))
+        row = next((r for r in rows if code and norm(r.get("code")) == code), None)
+        target = tv_route(row) if row else "/tvs/"
+        dst = folder / item["id"].lower()
+        dst.mkdir(parents=True, exist_ok=True)
+        (dst / "index.html").write_text(redirect_page(target, display_name(item)), encoding="utf-8")
+
+
 def publish_workbook_catalogue(destination):
     data=load_catalogue()
     urls=[]
     detail_urls=[]
-    for cat in ("tvs","accessories"):
+    publish_tv_redirects(destination,[x for x in data["records"] if x["category"]=="tvs"])
+    for cat in ("accessories",):
         subset=[x for x in data["records"] if x["category"]==cat]
         folder=ROUTES[cat][0]
         folderroot=destination / cat / folder
@@ -662,8 +689,11 @@ def publish_workbook_catalogue(destination):
             continue
         node=ET.SubElement(root,f"{{{ns}}}url")
         ET.SubElement(node,f"{{{ns}}}loc").text=url
+    for entry in root.findall(f"{{{ns}}}url"):
+        if (entry.findtext(f"{{{ns}}}loc") or "").startswith(SITE+"/tvs/india-20/"):
+            root.remove(entry)
     tree.write(sitemap,encoding="utf-8",xml_declaration=True)
-    print("Expanded research: 20 televisions + 20 earbuds, 40 model detail routes; no buyable offers")
+    print("Expanded research: 20 earbuds; /tvs/india-20/ merged into /tvs/ (redirect pages)")
     return urls
 
 if __name__=="__main__":

@@ -1,4 +1,19 @@
 "use strict";
+const HI = document.documentElement.lang.startsWith("hi");
+const L = HI ? {shown: " TV दिख रहे हैं", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
+    : {shown: " TVs shown", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Size: "Size", Panel: "Panel", Refresh: "Refresh", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
+
+// Hero video tabs: swap the clip and poster, then play.
+const heroVideo = document.querySelector("#tv-guide-video");
+for (const tab of document.querySelectorAll(".vtabs button")) {
+    tab.addEventListener("click", () => {
+        for (const other of document.querySelectorAll(".vtabs button")) other.setAttribute("aria-pressed", String(other === tab));
+        heroVideo.poster = tab.dataset.poster;
+        heroVideo.querySelector("source").src = tab.dataset.src;
+        heroVideo.load();
+        heroVideo.play().catch(() => {});
+    });
+}
 const picker = document.querySelector("#tv-picker");
 const cards = [...document.querySelectorAll(".tv50-card")];
 const compare = document.querySelector("#tv-compare");
@@ -22,7 +37,7 @@ function applyFilters(readUrl = false) {
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
     }
-    document.querySelector("#tv-count").textContent = count + " टीवी दिख रहे हैं";
+    document.querySelector("#tv-count").textContent = count + L.shown;
     if (!readUrl) params.delete("size");
     for (const field of [distance, use, hz]) {
         if (field.value) params.set(field.name, field.value);
@@ -39,7 +54,7 @@ function updateCompare() {
     const selected = inputs.flatMap((input, index) => input.checked ? [JSON.parse(cards[index].dataset.compareRecord)] : []);
     for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
     bar.hidden = compare.hidden = selected.length < 2;
-    bar.querySelector("span").textContent = selected.length + " टीवी चुने";
+    bar.querySelector("span").textContent = selected.length + L.picked;
     const table = document.createElement("table");
     function addRow(label, values, header = false) {
         const row = table.insertRow();
@@ -54,15 +69,15 @@ function updateCompare() {
             row.append(cell);
         }
     }
-    addRow("Model", selected.map(item => item.name), true);
+    addRow(L.model, selected.map(item => item.name), true);
     for (const key of ["Size", "Panel", "Refresh", "HDR", "OS", "Sound"]) {
-        addRow(key, selected.map(item => item.specs[key] || "Not documented"));
+        addRow(L.rows[key], selected.map(item => item.specs[key] || L.none));
     }
-    addRow("Price", selected.map(item => {
+    addRow(L.priceRow, selected.map(item => {
         const link = document.createElement("a");
         link.href = item.amazon;
         link.rel = "sponsored nofollow";
-        link.textContent = "Amazon पर कीमत देखें";
+        link.textContent = L.price;
         return link;
     }));
     compare.querySelector(".table-scroll").replaceChildren(table);
