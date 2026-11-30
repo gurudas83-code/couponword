@@ -393,7 +393,7 @@ def _manufacturer_editorial(card, name):
 <p><a href="{rival_url}">See {escape(rival)} specifications and sources</a></p></section>
 <section><h2>FAQ</h2>
 <details><summary>{escape(review["question"])}</summary><p>{escape(review["answer"])}</p></details>
-<details><summary>Which India variant can I buy?</summary><p>{variant_text} Check the seller's listing for the exact configuration.</p></details>
+<details><summary>Which India variant can I buy?</summary><p>{variant_text.rstrip(".")}. Check the seller's listing for the exact configuration.</p></details>
 <details><summary>Where can I check the price and stock?</summary><p>Use the retailer links above and enter your PIN code to check delivery and checkout price.</p></details></section>
 <section><h2>Official source and last checked date</h2><p>Specifications last checked {checked}. <a href="{source}">India manufacturer source</a></p></section>
 """
