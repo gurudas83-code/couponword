@@ -256,7 +256,13 @@
         <aside class="cw-discover-panel" aria-label="Explore tech research">
           <span class="cw-panel-eyebrow">LESS GUESSWORK. BETTER CHOICES.</span>
           <h2>Your next phone.<br>A clearer choice.</h2>
-          <div class="cw-phone-stage"><img src="/assets/phone-illustrations/generic-3d-2.webp" width="360" height="360" alt="Generic smartphone illustration, not a specific model" fetchpriority="high" /><span class="cw-art-label">Illustration · not a model photo</span></div>
+          <div class="cw-hero-video">
+            <video id="cwHeroVideo" controls preload="none" playsinline width="960" height="540" poster="/assets/phone-videos/phone-guide-needs.webp"><source src="/assets/phone-videos/phone-guide-needs.mp4" type="video/mp4"></video>
+            <div class="cw-vtabs" role="group" aria-label="Phone video guides"><button type="button" aria-pressed="true" data-src="/assets/phone-videos/phone-guide-needs.mp4" data-poster="/assets/phone-videos/phone-guide-needs.webp">आपकी ज़रूरत क्या है</button><button type="button" aria-pressed="false" data-src="/assets/phone-videos/phone-guide-site.mp4" data-poster="/assets/phone-videos/phone-guide-site.webp">साइट पर कैसे खोजें</button></div>
+            <span class="cw-art-label">Two 1-minute video guides in Hindi · illustrations and real site screens</span>
+          </div>
+          <style>.cw-hero-video{margin:14px 0 18px}.cw-hero-video video{display:block;width:100%;height:auto;border-radius:16px;background:#071319;box-shadow:0 18px 40px #0008}.cw-vtabs{display:flex;gap:8px;margin-top:10px}.cw-vtabs button{flex:1;min-height:42px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font:inherit;font-weight:700;cursor:pointer}.cw-vtabs button[aria-pressed="true"]{background:#5ee6d8;border-color:#5ee6d8;color:#04313a}.cw-hero-video .cw-art-label{display:block;margin-top:8px}@media(max-width:760px){.cw-discover-panel .cw-hero-video,.cw-discover-panel h2,.cw-discover-panel .cw-panel-eyebrow{grid-column:1/-1}.cw-vtabs button{font-size:.95rem}}</style>
+          <script>document.querySelectorAll('.cw-vtabs button').forEach(function(tab){tab.addEventListener('click',function(){var v=document.getElementById('cwHeroVideo');document.querySelectorAll('.cw-vtabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b===tab));});v.poster=tab.dataset.poster;v.querySelector('source').src=tab.dataset.src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});});});</script>
           <div class="cw-panel-links"><a href="/compare/"><span>01 / SIDE BY SIDE</span><strong>Compare phones ↗</strong></a><a href="/seo/india-30-phone-price-watch.html"><span>02 / PRICE REFERENCES</span><strong>30-phone price watch ↗</strong></a></div>
           <p>Documented specs. Clear sources. Check today's offers at the retailer.</p>
         </aside>
