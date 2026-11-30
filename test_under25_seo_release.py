@@ -37,7 +37,7 @@ class Under25EditorialRelease(unittest.TestCase):
             self.assertNotIn('class="rank"',text)
             self.assertNotIn('best-gaming/',text)
             self.assertIn('not a ranking',text) if base==EN else self.assertIn('रैंकिंग नहीं',text)
-            self.assertIn('3 November 2026',text)
+            self.assertIn('3 November 2026',text) if base==EN else self.assertIn('3 नवंबर 2026',text)
             self.assertIn('Manufacturer sources',text) if base==EN else self.assertIn('निर्माता के स्रोत',text)
 
 if __name__=='__main__': unittest.main()

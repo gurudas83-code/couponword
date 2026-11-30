@@ -9385,7 +9385,7 @@
           "applicability": "MODEL_SHARED"
         },
         "gpu": {
-          "value": "Adreno 840@1200MHZ",
+          "value": "Adreno 840@1200MHz",
           "label": "GPU",
           "source_url": "https://www.oneplus.in/oneplus-15?sku=501111657",
           "checked_at": "2026-11-03",
@@ -11943,7 +11943,7 @@
       "model_key": "oppo|k13 5g",
       "specifications": {
         "gpu": {
-          "value": "Adreno 810@895MHZ",
+          "value": "Adreno 810@895MHz",
           "label": "GPU",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/",
           "checked_at": "2026-11-03",
@@ -16720,7 +16720,7 @@
           "applicability": "MODEL_SHARED"
         },
         "gpu": {
-          "value": "Mali-G615 GPU@1047MHZ",
+          "value": "Mali-G615 GPU@1047MHz",
           "label": "GPU",
           "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
           "checked_at": "2026-11-03",
