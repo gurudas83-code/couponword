@@ -75,7 +75,7 @@ def run(root):
                     page.goto(url + "/accessories/earbuds-20/eb01/", wait_until="domcontentloaded")
                     page.locator('[data-price-observations="EB01"]').click()
                     page.locator("[data-api-price-panel] table").wait_for()
-                    assert "E517A" in page.locator("[data-api-price-panel]").inner_text()
+                    assert "Nord Buds 3r" in page.locator("[data-api-price-panel]").inner_text()
                     page.close()
                     stale = browser.new_page(viewport={"width": width, "height": 900})
                     stale.route("https://www.googletagmanager.com/**", lambda route: route.abort())
