@@ -140,7 +140,7 @@ def budget_guide(root,hi=False):
     path='/hi/phones/under-25000/' if hi else '/phones/under-25000/'
     title='₹25,000 से कम के फोन (2026): सही फोन कैसे चुनें' if hi else 'Phones under ₹25,000 in India (2026): how to choose'
     description=('₹25,000 तक का फोन लेने से पहले क्या देखें: कैमरा, गेमिंग, बैटरी और अपडेट। तीन उदाहरण फोन, कंपनी के स्रोत और खरीद से पहले की जाँच।' if hi else
-                 'Buying a phone under ₹25,000 in India? Decide what matters (camera, gaming, battery, updates), see three example phones with official sources, and what to check before you pay.')
+                 'Buying a phone under ₹25,000 in India? Decide what matters (camera, gaming, battery, updates), see three example phones with official sources and what to check.')
     if hi:
         body='''<p>₹25,000 आपका बजट है, फोन के अच्छे होने का पैमाना नहीं। नीचे दिए फोन सिर्फ़ शुरुआत के लिए उदाहरण हैं, जो किसी तय तारीख़ पर उसी RAM/स्टोरेज वाले मॉडल की कीमत देखकर चुने गए। यह सबसे अच्छे फोन की रैंकिंग नहीं है, और न यह दावा कि ये आज भी ₹25,000 से कम में मिल रहे हैं।</p><h2>पहले तय करें कि फोन किस काम के लिए चाहिए</h2><p>फ़ोटो के लिए OIS और असली सैंपल फ़ोटो देखें। गेमिंग के लिए देर तक खेलने पर FPS और गरम होना देखें। बैटरी के लिए असल रनटाइम देखें। फोन सालों चलाना है तो देखें कि कितने साल के अपडेट बचे हैं। हर ज़रूरत पर अलग फोन बेहतर निकल सकता है।</p>'''
     else:
