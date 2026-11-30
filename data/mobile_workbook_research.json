@@ -1125,7 +1125,7 @@
           "applicability": "MODEL_SHARED"
         },
         "display_resolution_description": {
-          "value": "2622x1206 pixels at 460 ppi",
+          "value": "2622 x 1206 pixels at 460 ppi",
           "label": "Display resolution detail",
           "source_url": "https://support.apple.com/en-in/121031",
           "checked_at": "2026-11-03",
