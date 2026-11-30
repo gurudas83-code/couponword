@@ -6305,7 +6305,7 @@
         "chipset": {
           "value": "MediaTek Dimensity 7200",
           "label": "Chipset",
-          "source_url": "https://www.iqoo.com/in/products/z9_5g?fromSuggestion=Z9",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -6313,7 +6313,7 @@
         "display_type": {
           "value": "AMOLED",
           "label": "Display technology",
-          "source_url": "https://www.iqoo.com/in/products/z9_5g?fromSuggestion=Z9",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -6321,7 +6321,7 @@
         "display_inches": {
           "value": 6.67,
           "label": "Display size",
-          "source_url": "https://www.iqoo.com/in/products/z9_5g?fromSuggestion=Z9",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -6329,7 +6329,7 @@
         "battery_mah_typical": {
           "value": 5000,
           "label": "Battery capacity",
-          "source_url": "https://www.iqoo.com/in/products/z9_5g?fromSuggestion=Z9",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -6337,7 +6337,7 @@
         "ip_rating": {
           "value": "IP54",
           "label": "IP rating",
-          "source_url": "https://www.iqoo.com/in/products/z9_5g?fromSuggestion=Z9",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -6345,7 +6345,7 @@
         "network_support": {
           "value": "5G",
           "label": "Network support",
-          "source_url": "https://www.iqoo.com/in/products/z9_5g?fromSuggestion=Z9",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -6378,7 +6378,7 @@
       "model_key": "iqoo|z9x 5g",
       "specifications": {
         "chipset": {
-          "value": "Snapdragon 6 Gen 1 5G Mobile Platform",
+          "value": "Qualcomm Snapdragon 6 Gen 1",
           "label": "Chipset",
           "source_url": "https://www.iqoo.com/in/products/param/z9x_5g?id=45",
           "checked_at": "2026-11-03",
@@ -6469,7 +6469,7 @@
       "model_key": "lava|agni 4",
       "specifications": {
         "chipset": {
-          "value": "Dimensity 8350",
+          "value": "MediaTek Dimensity 8350",
           "label": "Chipset",
           "source_url": "https://www.lavamobiles.com/smartphones/agni-4",
           "checked_at": "2026-11-03",

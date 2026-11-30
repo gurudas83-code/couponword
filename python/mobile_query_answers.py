@@ -410,8 +410,8 @@ def description(g, rows, hi=False):
     if not rows:
         return ("इस सवाल की सभी अनिवार्य शर्तों के लिए हमारे दस्तावेज़ित रिकॉर्ड में पर्याप्त मेल नहीं मिला। इसका अर्थ भारत में ऐसा फोन नहीं बिकता, यह नहीं है। कोई सस्ता या दूसरे वेरिएंट का फोन चुपचाप विकल्प नहीं बनाया गया है।" if hi else "Our documented records do not establish a sufficient match for all mandatory conditions in this question. This is not proof that no such phone is sold in India. The budget, brand and exact-memory conditions have not been silently relaxed.")
     names=", ".join(model_title(c) for c in rows[:3])
-    prefix=('इस रिकॉर्ड से सर्वश्रेष्ठ प्रदर्शन वाला फोन प्रमाणित नहीं है। ' if hi else 'A best-performing phone is not established by this record. ') if re.search(r'best|achha|acha|mast|important|priority',g['query'],re.I) else ''
-    return prefix+(f"{names} जैसे {len(rows)} दस्तावेज़ित शोध विकल्प नीचे की अनिवार्य शर्तों के दायरे में हैं। यह प्रदर्शन रैंकिंग या आज उपलब्ध ऑफर की सूची नहीं है। प्राथमिकता की मापी श्रेष्ठता अलग से प्रमाणित करनी होगी।" if hi else f"Documented research examples include {names}; {len(rows)} records satisfy the mandatory evidence filters below. These are not performance-ranked winners or verified current offers. Priority preferences still require the stated checks.")
+    prefix=('हमारे रिकॉर्ड से यह तय नहीं होता कि कौन-सा फोन सबसे अच्छा चलता है। ' if hi else 'Our records cannot show which phone performs best. ') if re.search(r'best|achha|acha|mast|important|priority',g['query'],re.I) else ''
+    return prefix+(f"हमारे रिकॉर्ड में {len(rows)} फोन नीचे की हर ज़रूरी शर्त पूरी करते हैं, जैसे {names}। यह प्रदर्शन रैंकिंग या आज के ऑफर की सूची नहीं है; अपनी प्राथमिकता नीचे दी गई जाँच से परखें।" if hi else f"{len(rows)} phones in our records meet every must-have below, including {names}. This is not a performance ranking or a list of current offers; use the checks below for your own priority.")
 
 def constraints(g,hi):
     def readable(value):
@@ -507,7 +507,26 @@ def save(dest,path,text):
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(text,encoding="utf-8")
 
-def document(title,body,path,hi,indexed,canonical=None):
+def meta_description(title, rows, hi=False):
+    """Page-specific search snippet built from the answer itself (kept within 160 characters)."""
+    head=title.split(": ")[0]
+    tail=" स्पेक्स निर्माता स्रोत से, रैंकिंग नहीं।" if hi else " Maker-sourced specs, not a ranking."
+    if len(rows)<=2 and re.search(r" vs | बनाम ",head):
+        options=[f"{head}: दोनों फोन हर ज़रूरी शर्त पूरी करते हैं; निर्माता स्रोत वाले स्पेक्स साथ-साथ, कोई विजेता नहीं चुना गया।" if hi
+                 else f"{head}: both phones meet every must-have; maker-sourced specs side by side, with no winner picked."]
+    else:
+        options=[]
+        for count in (2,1):
+            names=(" और " if hi else " and ").join(model_title(c) for c in rows[:count])
+            if len(rows)<=2:
+                core=f"{head}: {names} दोनों हर ज़रूरी शर्त पूरी करते हैं।" if hi else f"{head}: {names} both meet every must-have."
+                options+=[core+tail,core]
+                break
+            core=f"{head}: {len(rows)} फोन हर ज़रूरी शर्त पूरी करते हैं, जैसे {names}।" if hi else f"{head}: {len(rows)} phones meet every must-have, including {names}."
+            options+=[core+tail,core]
+    return next((o for o in options if len(o)<=160),options[-1])
+
+def document(title,body,path,hi,indexed,canonical=None,description=None):
     other=path.removeprefix('/hi') if hi else '/hi'+path
     canon=SITE+(canonical or path)
     robots="index,follow,max-image-preview:large" if indexed else "noindex,follow"
@@ -529,7 +548,7 @@ def document(title,body,path,hi,indexed,canonical=None):
              f'<li><a href="/phones/">{"स्रोत-आधारित मोबाइल स्पेसिफिकेशन" if hi else "Source-linked phone specifications"}</a></li>'
              f'<li><a href="/compare/">{"मोबाइल तुलना" if hi else "Phone comparisons"}</a></li>'
              f'<li><a href="/guides/">{"खरीद गाइड" if hi else "Buying guides"}</a></li></ul></aside>')
-    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(title)} — {"निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded."}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
 
 def publish_answers(destination):
     dest=Path(destination)
@@ -587,7 +606,7 @@ def publish_answers(destination):
             # The remaining historical groups stay in the coverage ledger and
             # are deliberately not emitted as crawlable page permutations.
             if indexed:
-                save(dest,route(g,hi),document(title,body,route(g,hi),hi,True))
+                save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=meta_description(title,rows,hi)))
         ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
@@ -614,7 +633,7 @@ def publish_answers(destination):
             method=('<h2>How these answers are built</h2><p>A question becomes an answer page only when at least two phones meet every mandatory condition from manufacturer documents. '
                     'A question whose evidence would duplicate another answer does not get its own page. Prices appear only with the retailer and the date they were seen.</p>')
         body=f'<h1>{title}</h1>{intro}{sections}{method}<p><a href="{HI if hi else EN}coverage/">{"सवालों की कवरेज और प्रमाण की कमियाँ" if hi else "Question coverage and evidence gaps"}</a></p>'
-        save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True))
+        save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True,description=(f'भारत में फोन खरीदने के {count} आम सवालों के सीधे जवाब: ज़रूरी शर्तें, निर्माता स्रोत वाले स्पेक्स और तारीख़ वाले बजट प्रमाण। लाइव कीमत या रैंकिंग का दावा नहीं।' if hi else f'Plain answers to {count} common phone buying questions in India: must-haves, maker-sourced specs and dated budget checks. No live prices or rankings claimed.')))
         table=''.join((f'<tr><td><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></td>' if x["indexable"] else f'<tr><td>{esc(x["question"])}</td>') + f'<td>{len(x["matched_model_keys"])}</td><td>{("समीक्षित रिसर्च जवाब" if hi else "Reviewed research answer") if x["indexable"] else ("प्रमाण की कमी या मौजूदा गाइड" if hi else "Evidence gap or existing guide")}</td></tr>' for x in ledger)
         body='<h1>Question coverage and evidence gaps</h1><p>The recovered historical file contains 334 groups representing 1,000 wordings. Additional benchmark and remembered questions are reconciled by semantic requirements. The separate synthetic regression corpus and advertising keyword permutations are not evidence of search demand or automatic page-publication targets.</p><div class="table-wrap"><table><thead><tr><th>Question</th><th>Documented matches</th><th>Index status</th></tr></thead><tbody>'+table+'</tbody></table></div>'
         path=(HI if hi else EN)+'coverage/'
