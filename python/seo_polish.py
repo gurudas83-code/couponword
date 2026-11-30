@@ -8,6 +8,9 @@ same baseline without touching twenty templates:
 * Titles over 65 characters lose the trailing site-name suffix only.
 * Meta descriptions over 160 characters are cut at a word boundary.
 * Pages with no JSON-LD get a WebPage record (name, url, language, publisher).
+* Pages that carry the Amazon Associates statement but no link to the about
+  page get one link after that statement, so the full affiliate disclosure and
+  privacy notice can be reached from every page with affiliate links.
 * /llms.txt: a plain-text map of the site for AI assistants.
 
 Nothing here invents content: every value comes from the page itself or the
@@ -68,9 +71,37 @@ def shorten_description(text: str, limit: int = 158) -> str:
     return cut + "…"
 
 
+ABOUT_PATH = "/guides/about-coupon-world/"
+ASSOCIATE_STATEMENT = "As an Amazon Associate I earn from qualifying purchases."
+
+
+def link_disclosure_page(markup: str) -> str:
+    """Add one about/disclosure/privacy link after the visible Associates statement."""
+    if ABOUT_PATH in markup:
+        return markup
+    body = re.search(r"<body\b", markup, re.I)
+    start = body.end() if body else 0
+    lang = re.search(r'<html\b[^>]*\blang=["\']([^"\']+)', markup, re.I)
+    hindi = bool(lang and lang.group(1).lower().startswith("hi"))
+    label = "हमारे बारे में, एफ़िलिएट जानकारी और प्राइवेसी" if hindi else "About, affiliate disclosure and privacy"
+    for m in re.finditer(re.escape(ASSOCIATE_STATEMENT), markup[start:]):
+        i = start + m.end()
+        before = markup[:i]
+        if before.rfind("<") > before.rfind(">"):
+            continue  # inside a tag attribute
+        if before.lower().count("<script") > before.lower().count("</script"):
+            continue  # inside JSON-LD or another script
+        link = f' <a href="{ABOUT_PATH}#privacy">{label}</a>'
+        if markup[i:].lstrip()[:1].isalnum():
+            link += "."  # more sentences follow in the same paragraph
+        return markup[:i] + link + markup[i:]
+    return markup
+
+
 def polish_page(markup: str, url: str) -> str:
     if "</head>" not in markup:
         return markup
+    markup = link_disclosure_page(markup)
     m = re.search(r"(?is)<title>(.*?)</title>", markup)
     title = html.unescape(m.group(1)).strip() if m else ""
     short = shorten_title(title)
