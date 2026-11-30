@@ -106,6 +106,24 @@ def public_notes(value):
     text = re.sub(r"\s{2,}", " ", text).strip(" .;|")
     return (text + ".") if text else "Confirm the exact India model code before buying."
 
+def uniform_spec_style(row):
+    """One wording per spec across all TV rows; formatting only, no figure is added or changed."""
+    resolution = str(row.get("resolution") or "").strip()
+    if re.fullmatch(r"4K\s*(?:Ultra HD|UHD)", resolution, re.I) or re.fullmatch(r"3840\s*[x×]\s*2160", resolution, re.I):
+        row["resolution"] = "4K UHD (3840×2160)"
+    elif re.fullmatch(r"1920\s*[x×]\s*1080(?:\s*\(Full HD\))?", resolution, re.I):
+        row["resolution"] = "Full HD (1920×1080)"
+    elif re.fullmatch(r"1366\s*[x×]\s*768(?:\s*\(HD Ready\))?", resolution, re.I):
+        row["resolution"] = "HD Ready (1366×768)"
+    if row.get("hdmi"):
+        row["hdmi"] = re.sub(r"\(one eARC\)", "(1 eARC)", str(row["hdmi"]))
+    if row.get("hdr"):
+        hdr = re.sub(r"\s+(?:/|and)\s+", ", ", str(row["hdr"]).strip())
+        row["hdr"] = re.sub(r"^(HDR10\+?) supported$", r"\1", hdr)
+    if str(row.get("os") or "").strip() == "Tizen Smart TV":
+        row["os"] = "Tizen"
+
+
 def load_50_rows():
     raw = json.loads(DATA50.read_text(encoding="utf-8"))
     rows, seen = [], set()
@@ -128,6 +146,7 @@ def load_50_rows():
             row["refresh"] = "Up to 144Hz claimed; Croma lists 120Hz"
         # Same unit style as the phone pages ("120 Hz"); the figures themselves are unchanged.
         row["refresh"] = re.sub(r"(\d)\s*Hz\b", r"\1 Hz", row["refresh"])
+        uniform_spec_style(row)
         row["notes"] = public_notes(row.get("notes"))
         evidence = f"{row.get('status', '')} {raw_notes}".casefold()
         partial_markers = ("not verified", "unverified", "verify", "conflict", "third-party", "exact sku", "model code unresolved", "claim")
