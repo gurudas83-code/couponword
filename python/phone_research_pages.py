@@ -143,9 +143,13 @@ def specification_value(key: str, item: dict) -> str:
     if key == "rear_camera_system":
         # "50.0 MP + 5.0 MP" -> "50 MP + 5 MP"; the numbers stay as recorded.
         value = re.sub(r"\b(\d+)\.0(?=\s?MP\b)", r"\1", value)
-    if key == "display_resolution":
+    if key in ("display_resolution", "display_resolution_description"):
         # One style for every phone; the pixel numbers and their order stay as recorded.
         value = re.sub(r"^(\d{3,4})\s*[x×*]\s*(\d{3,4})$", r"\1 x \2", value.strip())
+    # Same unit style on every phone ("5000mAh" -> "5000 mAh", "10W" -> "10 W");
+    # formatting only, the numbers stay as recorded.
+    value = re.sub(r"(?<=\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b", r" \1", value)
+    value = re.sub(r"\b(\d{3,4})\*(\d{3,4})\b", r"\1 x \2", value)
     units = {"display_inches": "inch", "display_refresh_max_hz": "Hz", "rear_main_mp": "MP",
              "rear_ultrawide_mp": "MP", "rear_telephoto_mp": "MP", "front_mp": "MP",
              "battery_mah_typical": "mAh", "wired_charging_max_w": "W",
