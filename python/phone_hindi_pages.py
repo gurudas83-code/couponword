@@ -311,7 +311,8 @@ def build(destination: Path) -> dict:
             if not u.startswith(("https://www.amazon.in/", "https://amazon.in/", "https://www.flipkart.com/", "https://flipkart.com/", "https://www.croma.com/", "https://croma.com/")):
                 continue
             seen_retailers.add(retailer_key)
-            label = f"{retailer} पर जाएँ" if retailer_key in direct_by_retailer else f"{retailer} पर खोज"
+            shown = {"amazon": "Amazon", "flipkart": "Flipkart", "croma": "Croma"}.get(retailer_key, retailer)
+            label = f"{shown} पर जाएँ" if retailer_key in direct_by_retailer else f"{shown} पर खोज"
             retailer_search.append(f'<a href="{esc(u)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{esc(label)}</a>')
         main = (f'<article><div class="eyebrow">स्रोत-सहित तकनीकी जानकारी / भारत</div>'
                 f'<h1>{esc(model)} के स्पेसिफिकेशन</h1>'
@@ -389,7 +390,8 @@ def build(destination: Path) -> dict:
                 'मौजूदा मोबाइल रिसर्च खोलें</a>। पहले सटीक भारत वेरिएंट, फिर निर्माता के तथ्य, '
                 'तुलनीय स्वतंत्र परीक्षण और अंत में विक्रेता की वर्तमान कीमत जाँचें।</p></section></article>')
         save(destination, route, doc(f"₹{budget:,} तक के मोबाइल — कैमरा, बैटरी, गेमिंग",
-             f"₹{budget:,} बजट के लिए कैमरा, बैटरी और गेमिंग की प्रमाणित Top-3 स्थिति।",
+             f"₹{budget:,} तक के फोन: कैमरा, बैटरी और गेमिंग में अभी कोई प्रमाणित Top-3 नहीं। "
+             "निर्माता-स्रोत वाली रिसर्च से सही RAM/स्टोरेज वेरिएंट खोजें।",
              route, "", main, indexed=False))
         budget_cards.append(f'<a class="guide-card" href="{route}"><h3>₹{budget:,} तक</h3>'
                             '<p>कैमरा · बैटरी · गेमिंग · प्रमाण की स्थिति</p>'
