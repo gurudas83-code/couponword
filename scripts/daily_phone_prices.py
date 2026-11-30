@@ -283,6 +283,11 @@ SPEC_FIELDS = (
 )
 
 
+def _tidy_mp(text):
+    """Write "50.0 MP" as "50 MP" like the phone pages; the number is unchanged."""
+    return re.sub(r"\b(\d+)\.0(?=\s?MP\b)", r"\1", text)
+
+
 def render_spec_dialog(dialog_id, name, card, reviewed):
     fields = {label: (value, reviewed["source"]) for label, value in reviewed.get("fields", {}).items()}
     catalogue_specs = card["specifications"]
@@ -294,7 +299,7 @@ def render_spec_dialog(dialog_id, name, card, reviewed):
             continue
         if label == "Battery" and str(entry["value"]).isdigit():
             unit = " mAh"
-        fields[label] = (str(entry["value"]) + unit, entry["source_url"])
+        fields[label] = (_tidy_mp(str(entry["value"])) + unit, entry["source_url"])
     specs = "".join(
         f'<div><dt>{esc(label)}</dt><dd>{esc(value)} '
         f'<a href="{esc(source)}" aria-label="{esc(label)} source">{esc(urlsplit(source).netloc.removeprefix("www."))}</a></dd></div>'
@@ -326,7 +331,7 @@ def card_spec_summary(card):
                          "display_size_description": "in"}
                 if key in units and re.fullmatch(r"\d+(?:\.\d+)?", text):
                     return text + " " + units[key]
-                return text
+                return _tidy_mp(text)
         return ""
     groups = [
         value("chipset"),

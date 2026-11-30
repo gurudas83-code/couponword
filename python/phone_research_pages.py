@@ -114,6 +114,10 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
         # Some imports label the short display_type row just "Display"; use the
         # same label as every other phone.
         label = "Display technology"
+    if key == "display_size_description" and re.search(r"\bcm\b", value):
+        # Samsung lists the diagonal in cm; the inch row is also called
+        # "Display size", so name the unit to avoid two identical labels.
+        return "स्क्रीन का आकार (सेमी)" if hindi else "Display size (cm)"
     if key == "display_type_description" and label == "Display technology":
         # The short display_type row already uses "Display technology".
         return "डिस्प्ले की जानकारी" if hindi else "Display details"
@@ -136,6 +140,9 @@ def specification_value(key: str, item: dict) -> str:
         return value + " mAh"
     if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
         value = value[:-1].rstrip()
+    if key == "rear_camera_system":
+        # "50.0 MP + 5.0 MP" -> "50 MP + 5 MP"; the numbers stay as recorded.
+        value = re.sub(r"\b(\d+)\.0(?=\s?MP\b)", r"\1", value)
     if key == "display_resolution":
         # One style for every phone; the pixel numbers and their order stay as recorded.
         value = re.sub(r"^(\d{3,4})\s*[x×*]\s*(\d{3,4})$", r"\1 x \2", value.strip())
