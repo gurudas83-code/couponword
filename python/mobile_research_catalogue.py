@@ -965,7 +965,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "durability": "IP64-rated dust and water resistance.",
     },
     "nothing|phone 4a pro": {
-        "rear_camera_system": "50MP OIS periscope camera with up to 140x ultra zoom; the cited page identifies a 3-camera system with a Sony sensor.",
+        "rear_camera_system": "50MP OIS periscope camera with up to 140x ultra zoom, part of a 3-camera system with a Sony sensor.",
         "operating_system": "Nothing OS with Essential AI tools.",
     },
     "nothing|phone 4b": {
