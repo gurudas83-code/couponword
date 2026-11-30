@@ -110,6 +110,10 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
     if "display_type" in key and re.search(r"colou?r depth|16m", value, re.I):
         return "स्क्रीन के रंग" if hindi else "Display colours"
     label = str(item.get("label") or key.replace("_", " ").title())
+    if key == "display_type" and label == "Display":
+        # Some imports label the short display_type row just "Display"; use the
+        # same label as every other phone.
+        label = "Display technology"
     if key == "display_type_description" and label == "Display technology":
         # The short display_type row already uses "Display technology".
         return "डिस्प्ले की जानकारी" if hindi else "Display details"
