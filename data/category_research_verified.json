@@ -287,7 +287,7 @@
           "source_url": "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
         }
       ],
-      "decision_note": "ALLM does not establish 120Hz or VRR gaming. Native refresh is a separate property.",
+      "decision_note": "ALLM does not mean the TV supports 120Hz or VRR gaming; native refresh rate is listed separately.",
       "compatibility_caution": "Verify exact regional suffix, model warranty, stand/wall mount and paid installation.",
       "unknowns": [
         "Independent comparable performance testing",
@@ -347,7 +347,7 @@
           "source_url": "https://www.sony.co.in/electronics/support/televisions-projectors-lcd-tvs-android-/k-43s20/specifications"
         }
       ],
-      "decision_note": "Sony's native 50Hz figure must not be replaced by Motionflow's marketing number.",
+      "decision_note": "Sony lists a native 50Hz panel; the Motionflow figure is a marketing number, not the panel's refresh rate.",
       "compatibility_caution": "Check K-43S20 regional package, HDMI mode and installation before buying.",
       "unknowns": [
         "Independent comparable performance testing",
@@ -407,7 +407,7 @@
           "source_url": "https://www.mi.com/in/product/xiaomi-smart-tv-a-series-2025/specs/"
         }
       ],
-      "decision_note": "The listed 43-inch model is Full HD, not 4K; do not mix the 32-inch HD specification into it.",
+      "decision_note": "The listed 43-inch model is Full HD, not 4K; the 32-inch model in this series has a different (HD) specification.",
       "compatibility_caution": "Confirm screen size, exact variant, platform apps and regional after-sales service.",
       "unknowns": [
         "Independent comparable performance testing",

@@ -37,16 +37,73 @@ def split_audio(value):
     return float(match[1]), text[match.end():].lstrip(" ·,;-")
 
 
+# Workbook caveats were written as internal audit notes. These rewrites turn the
+# same facts into plain buyer-facing sentences; no spec value is added or changed.
+NOTE_REWRITES = (
+    (r"Global regional codes must not be copied\.?", ""),
+    (r"overseas SKU codes must not be substituted\.?", ""),
+    (r"Third-party specs must not be labelled manufacturer-verified\.?", ""),
+    (r";?\s*retailer specifications must not override manufacturer specs\.?", "."),
+    (r"Do not imply native refresh rate or ports without evidence\.?", ""),
+    (r"no image redistribution rights established", ""),
+    (r"Manufacturer preferred; conflict logged\.?", "This page uses the manufacturer's figure."),
+    (r"Official Xiaomi India confirms product series and screen size, but does not display an independently verified India part-number SKU in the consulted source\.?",
+     "Xiaomi India's official page confirms the series and screen size but does not show the India model code."),
+    (r"Exact model and newly admitted fields confirmed on official India product page 2026-11-10; remaining legacy fields retain original evidence labels",
+     "Model and the newly added specs were confirmed on the official India product page on 10 Nov 2026; other specs keep their earlier source labels"),
+    (r"Fields verified from manufacturer official model or size-specific series specification; retailer links remain research searches, not checkout or live offers",
+     "Specs checked on the manufacturer's model or size-specific series page. Retailer links are for research, not live offers"),
+    (r"Evidence rechecked 2026-11-10; only source-backed fields admitted;?", "Sources rechecked on 10 Nov 2026; only specs found in a source are shown."),
+    (r"Only evidenced fields admitted\.", "Only specs found in a source are shown."),
+    (r"Native refresh is distinct from DLG/Game Booster\.?", "Native refresh rate is different from DLG/Game Booster figures."),
+    (r"India L55MC-IN matched to official Xiaomi India specification", "India model L55MC-IN matches the official Xiaomi India specification"),
+    (r"retailer price is dated, not live", "any retailer price is dated, not live"),
+    (r"DLG (?:≠|not) native 120Hz", "DLG 120Hz is not native 120Hz"),
+    (r"(\d+) zones for (\d+)in\b", r"\1 dimming zones on the \2-inch model"),
+    (r"144Hz listed VRR, verify console modes", "144Hz is a listed VRR figure; check it for your console's modes"),
+    (r"Retailer-listed spec; check exact suffix before buying", "Specs are from a retailer listing; check the exact model suffix before buying"),
+    (r"HDMI/gaming compatibility check", "check HDMI and gaming compatibility"),
+    (r"165Hz VRR claim depends on input; check exact model code", "The 165Hz VRR figure depends on the input source; check the exact model code"),
+    (r"Confirm wall-mount / stand and precise SKU", "Confirm the wall-mount/stand option and the exact model code"),
+    (r"Native refresh from secondary test; model matching needed", "Native refresh rate comes from a third-party test; check the exact model match"),
+    (r"Native panel Hz not independently confirmed", "Native panel refresh rate is not independently confirmed"),
+    (r"144Hz from family/editorial; confirm Indian SKU", "The 144Hz figure comes from series-level and editorial sources; confirm the India model code"),
+    (r"Remaining workbook refresh rate", "Its refresh rate"),
+    (r"are not independently reverified; no exact merchant product link or live price is certified", "have not been rechecked; no exact retailer product link or live price is confirmed"),
+    (r"are retained as unverified workbook research until cross-checked against exact model specifications", "are not yet checked against this exact model's specifications"),
+    (r"Recorded Croma model-specific listing is research only; live price, stock and checkout remain unverified", "The Croma listing is for research only; live price and stock are not confirmed"),
+    (r"Dolby Vision is currently retailer-claimed, not maker-certified", "Dolby Vision is listed by retailers but not confirmed by TCL"),
+    (r"speaker wattage is withheld pending manufacturer confirmation", "speaker wattage is not shown until TCL confirms it"),
+    (r"No live price, stock, ranking or checkout eligibility is claimed\.?", "No live price or stock is shown."),
+    (r"Exact model (\S+) manufacturer URL and support page confirmed", r"The manufacturer's product and support pages for \1 are confirmed"),
+    (r"Exact live price/stock is not certified; retailer link may be a search link", "Price and stock are not confirmed; the retailer link may open a search page"),
+    (r"Current listing observed; exact SKU specification page needs verification", "A current listing was seen; the exact model's spec page still needs checking"),
+    (r"Included as a market candidate; not an audited sales rank", "Listed for comparison; this is not a sales ranking"),
+    (r"Croma category showed (.+?); exact page/SKU to verify", r"Croma's category page lists the \1; the exact product page and model code still need checking"),
+    (r"(\d+)-inch QLED candidate; exact India SKU/spec page to verify", r"The exact India model code and spec page for this \1-inch QLED still need checking"),
+    (r"Editorially listed candidate; exact manufacturer(?: and |/)retailer SKU to verify", "Check the exact model code with the maker and retailer before buying"),
+    (r"Search result candidate; exact listing and current price to verify", "Check the exact listing and current price before buying"),
+    (r"Exact regional suffix and retailer SKU to verify", "Check the exact India model suffix with the retailer before buying"),
+)
+
+
 def public_notes(value):
     text = str(value or "").strip()
     text = re.sub(r"\s*\|\s*2026-11-10:.*?(?=\||$)", "", text, flags=re.I)
+    for pattern, replacement in NOTE_REWRITES:
+        text = re.sub(pattern, replacement, text, flags=re.I)
     text = re.sub(r"model[_ ]code intentionally left blank[^|.]*[.|]?", "", text, flags=re.I)
     text = re.sub(r"do not substitute overseas model identifiers[^|.]*[.|]?", "", text, flags=re.I)
     text = re.sub(r"exact sku retailer links? not verified[^|.]*[.|]?", "", text, flags=re.I)
     text = re.sub(r"flipkart listing signal[^|.]*[.|]?", "", text, flags=re.I)
     text = re.sub(r"reviews? observed in search snippet[^|.]*[.|]?", "", text, flags=re.I)
-    text = re.sub(r"\s{2,}", " ", text).strip(" .|")
-    return text or "Source-linked research note; confirm the exact India SKU before purchase."
+    parts = [part.strip(" ;.") for part in re.split(r"\s*\|\s*", text)]
+    text = ". ".join(part for part in parts if part)
+    text = re.sub(r";\s*(?=;|\.|$)", "", text)
+    text = re.sub(r";\s+(?=[A-Z][a-z])", ". ", text)
+    text = re.sub(r"\.\s*\.", ".", text)
+    text = re.sub(r"\s{2,}", " ", text).strip(" .;|")
+    return (text + ".") if text else "Confirm the exact India model code before buying."
 
 def load_50_rows():
     raw = json.loads(DATA50.read_text(encoding="utf-8"))
