@@ -248,6 +248,15 @@ def head(title, description, canonical, schema=None, *, noindex=False, lang="hi"
     )
 
 
+def short_refresh(row, lang):
+    """Cards show a short refresh figure; the full source wording stays on the model page."""
+    value = clean(row.get("refresh"))
+    hz = native_refresh(row)
+    if hz:
+        return f"{hz}Hz"
+    return T(lang, "Sources differ — see full specs", "स्रोत अलग-अलग — पूरी जानकारी देखें") if value else ""
+
+
 def card(row, index, lang="en"):
     data = fields(row)
     urls = shop_urls(row)
@@ -264,19 +273,22 @@ def card(row, index, lang="en"):
     compare = json.dumps({"name": name, "specs": {k: v for k, v in data.items() if v}, "amazon": urls["amazon"]},
                          ensure_ascii=False, separators=(",", ":"))
     compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
-    specs = "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(data[key])}</dd></div>' for key in ("Resolution", "Refresh", "HDR", "OS") if data[key])
+    shown = dict(data, Refresh=short_refresh(row, lang))
+    specs = "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in ("Resolution", "Refresh", "HDR", "OS") if shown[key])
     badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags)
     spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
+    tone = (data["Panel"] or "LED").split()[-1].lower()
     return (
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
-        f'<div class="badges"><span>{esc(size_text(row["size"], lang))}</span><span>{esc(data["Panel"])}</span>{pending}</div>'
-        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges">{badges}</div><dl>{specs}</dl>'
-        f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
-        f'<small>{T(lang, "Affiliate link · we may earn a commission; your price stays the same.", "एफ़िलिएट लिंक · हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है।")}</small>'
-        f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
-        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a></p>'
-        f'<a href="{esc(path)}"{spec_link}>{T(lang, "Full specs", "पूरी जानकारी")}</a>'
-        f'<label class="compare-choice" hidden><input type="checkbox"> {T(lang, "Add to compare", "तुलना में जोड़ें")}</label>{dialog}</article>'
+        f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
+        + (f'<div class="badges">{pending}</div>' if pending else "") +
+        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges uses">{badges}</div><dl>{specs}</dl>'
+        f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
+        f'<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart ↗</a>'
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma ↗</a></div>'
+        f'<small>{T(lang, "Affiliate links · your price stays the same", "एफ़िलिएट लिंक · आपकी कीमत वही रहती है")}</small></div>'
+        f'<div class="card-foot"><a href="{esc(path)}"{spec_link}>{T(lang, "Full specs →", "पूरी जानकारी →")}</a>'
+        f'<label class="compare-choice" hidden><input type="checkbox"> {T(lang, "Compare", "तुलना")}</label></div>{dialog}</article>'
     )
 
 
@@ -327,7 +339,7 @@ def page(rows, updated, lang="en"):
 <button type="reset">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></form>
 <noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
 <details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
-<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">50 TV</h2><p id="tv-count" aria-live="polite"></p>
+<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, "All 50 TVs", "सभी 50 TV")}</h2><p class="grid-note"><span id="tv-count" aria-live="polite"></span> {T(lang, "· Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "· दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
 <div id="grid" class="tv-grid">{''.join(card(row, i, lang) for i, row in enumerate(rows))}</div></section>
 <section id="tv-compare" hidden><h2>{T(lang, "Compare your picks", "चुने हुए TV की तुलना")}</h2><div class="table-scroll"></div></section>
 <aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a></aside>
@@ -515,4 +527,4 @@ def publish_sizes(destination, rows, lang="en"):
                     '<footer><p>Coupon World takes part in affiliate programmes, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p></footer>')
         target.write_text(head(title, description, path, schema, noindex=len(matches) < 3, lang=lang, base_path=base) +
             f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a> · {lang_switch(base, lang)}</nav>'
-            + body + f'<div class="tv-grid">{"".join(size_card(row, lang) for row in matches)}</div>' + foot + '</main></body></html>', encoding="utf-8")
+            + body + f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>' + foot + '</main></body></html>', encoding="utf-8")
