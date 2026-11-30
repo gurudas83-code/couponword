@@ -484,7 +484,7 @@
       if (key === "operating_system") value = value.replace(/\.$/, "");
       // "IP69 and IP68", "IP68/IP69" -> "IP68 / IP69": one style, same ratings.
       if (key === "ip_rating" && /^IP[X\d]\d(?:\s*(?:\/|,|&|and)\s*IP[X\d]\d)+$/.test(value.trim())) return value.match(/IP[X\d]\d/g).sort().join(" / ");
-      if (key === "gpu") value = value.replace(/\s+GPU$/, "");
+      if (key === "gpu") value = value.replace(/\s+GPU$/, "").replace(/\s+NPU\s+\d+$/, ""); // NPU is not the GPU
       return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\s*\*\s*(\d{3,4})\b/g, "$1 x $2")
         .replace(/\b(Android \d+)Go\b/g, "$1 Go");
     }

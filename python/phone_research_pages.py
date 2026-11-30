@@ -141,6 +141,7 @@ def specification_value(key: str, item: dict) -> str:
         value = " / ".join(sorted(re.findall(r"IP[X\d]\d", value)))
     if key == "gpu":
         value = re.sub(r"\s+GPU$", "", value)  # label already says GPU
+        value = re.sub(r"\s+NPU\s+\d+$", "", value)  # NPU is a separate unit, not the GPU
     if key in ("battery_capacity_description",) and re.fullmatch(r"[0-9]+", value):
         return value + " mAh"
     if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
