@@ -109,10 +109,13 @@ def tv_cards() -> tuple[str, int]:
     cards = []
     for r in rows:
         name = f'{r["brand"]} {r["model"]}'
+        # Same unit style as the rest of the site ("120 Hz"); values unchanged.
+        refresh = re.sub(r"(\d)Hz\b", r"\1 Hz", str(r.get("refresh")))
+        hdmi = re.sub(r"(\d)Hz\b", r"\1 Hz", str(r.get("hdmi", "")))
         cards.append(
             f'<article class="cw-pick"><h4><a href="{esc(model_route(r))}">{esc(name)}</a></h4>'
-            f'<ul><li>{esc(r["size"])}-inch</li><li>Native refresh {esc(r.get("refresh"))}</li>'
-            f'<li>{esc(r["hdmi"] if str(r.get("hdmi", "")).upper().startswith("HDMI") else "HDMI: " + str(r.get("hdmi")))}</li></ul>'
+            f'<ul><li>{esc(r["size"])}-inch</li><li>Native refresh {esc(refresh)}</li>'
+            f'<li>{esc(hdmi if hdmi.upper().startswith("HDMI") else "HDMI: " + hdmi)}</li></ul>'
             f'<a class="cw-pick-cta" href="{esc(shop_urls(r)["amazon"])}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
             f'<a class="cw-pick-more" href="{esc(model_route(r))}">Full specifications</a></article>'
         )
