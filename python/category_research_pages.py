@@ -238,12 +238,20 @@ def answer_html(item: dict) -> str:
         if label[:2].isupper() or label.split(" ")[0] in {"Bluetooth", "Wi-Fi", "Dolby"}:
             return label
         return label[:1].lower() + label[1:]
-    facts = [f"{lower_label(spec['label'])} {spec['value']}" for spec in item["specifications"][:4]]
+    def inline_value(value: str) -> str:
+        # Mid-sentence, common words such as "Up to" or "Sold separately"
+        # should not keep a capital letter; numbers and names stay as written.
+        first = value.split(" ", 1)[0]
+        if first in {"Up", "Sold", "Wall", "Included", "Not"}:
+            return value[:1].lower() + value[1:]
+        return value
+    facts = [f"{lower_label(spec['label'])} {inline_value(spec['value'])}" for spec in item["specifications"][:4]]
     listed = "; ".join(facts)
     kind = item["product_type"].lower().rstrip("s")
     article = "an" if kind[:1] in "aeiou" else "a"
-    return (f'<p class="cr-answer"><strong>Short answer:</strong> the {esc(item["model"])} is {article} '
-            f'{esc(kind)} from {esc(item["brand"])}. Its maker lists {esc(listed)}. '
+    what = "a pair of wireless earbuds" if kind == "earbud" else f"{article} {kind}"
+    return (f'<p class="cr-answer"><strong>Short answer:</strong> the {esc(item["model"])} is '
+            f'{esc(what)} from {esc(item["brand"])}. Its maker lists {esc(listed)}. '
             'Today\'s price and stock are not shown here; check them at the retailer.</p>')
 
 
