@@ -114,7 +114,7 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
         # Some imports label the short display_type row just "Display"; use the
         # same label as every other phone.
         label = "Display technology"
-    if key == "display_size_description" and re.search(r"\bcm\b", value):
+    if key == "display_size_description" and re.search(r"(?:\b|\d)cm\b", value):  # "16.74 cm" and "17.13cm"
         # Samsung lists the diagonal in cm; the inch row is also called
         # "Display size", so name the unit to avoid two identical labels.
         return "स्क्रीन का आकार (सेमी)" if hindi else "Display size (cm)"
