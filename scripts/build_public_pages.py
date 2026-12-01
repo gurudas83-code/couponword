@@ -284,7 +284,8 @@ def _render_recent_phone_sources(destination: Path) -> None:
     for answer in data["answers"]:
         # A card whose whole message is "no verified Top 3" helps nobody on the
         # homepage; publish it again once a verified Top 3 exists.
-        if answer["answer"].startswith("A verified Top 3 is unavailable"):
+        if (answer["answer"].startswith("A verified Top 3 is unavailable")
+                or answer["answer"].startswith("No qualifying offer")):
             continue
         links = [source_link(source["url"], source["label"]) for source in answer["sources"]]
         answers.append(
