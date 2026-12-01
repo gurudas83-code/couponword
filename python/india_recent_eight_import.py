@@ -366,6 +366,7 @@ def _manufacturer_editorial(card, name):
                     else "Exact RAM and storage pairings require confirmation with the manufacturer.")
     evidence = ("Earlier India review. Current manufacturer listing has limited readable detail."
                 if review["historical_specs"] else "Reviewed against the linked India manufacturer source.")
+    confirmed_note = " " + evidence if review["historical_specs"] else ""
     highlights = "".join(
         f'<div><dt>{escape(_field_name(key))}</dt>'
         f'<dd>{escape(_unit_style(facts[key]["value"]))}</dd></div>' for key in review["highlights"]
@@ -385,7 +386,7 @@ def _manufacturer_editorial(card, name):
 <section><h2>Key specifications</h2><dl class="cr-detail-facts">{highlights}</dl></section>
 """
     notes = f"""
-<section><h2>What is confirmed</h2><p>The specification table links each listed value to its India manufacturer source. {evidence}</p></section>
+<section><h2>What is confirmed</h2><p>The specification table links each listed value to its India manufacturer source.{confirmed_note}</p></section>
 <section><h2>What is not confirmed</h2><p>Checkout price, local stock, seller warranty and hands-on performance require separate checks.</p></section>
 <section><h2>Pros based on specifications</h2><p>{escape(review["pros"])}</p></section>
 <section><h2>Limitations</h2><p>{escape(review["limitations"])}</p></section>
