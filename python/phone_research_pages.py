@@ -130,6 +130,9 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
 def specification_value(key: str, item: dict) -> str:
     value = value_text(item.get("value"))
     value = re.sub(r"^Colou?r Depth \(Main Display\)\s*", "", value, flags=re.I)
+    # Trademark marks copied from maker pages ("Snapdragon® 7s Gen 2") -> same
+    # plain style as every other phone; the words stay as recorded.
+    value = re.sub(r"\s*[®™]", "", value)
     if key == "display_type_description" and re.fullmatch(r"16M", value):
         value = "16 million colours"
     if key == "ois" and value.upper() in ("YES", "NO"):
