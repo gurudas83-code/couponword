@@ -407,6 +407,82 @@ FOCUS = {
     "अगर बताए गए फ़र्क आपके काम के नहीं, तो सस्ता वाला समझदारी है। अगर उनमें से कोई फ़र्क ज़रूरी है, तो वही आपका जवाब है।")]),
 }
 
+# 2026-12-01 fourth batch (owner request). Only the maker-stated IP rating and
+# battery capacity decide who is listed; drop and scratch protection are
+# answered as general advice because makers do not document them in a
+# comparable, checkable way.
+_IP_FAQ_WATER = (
+    "Is an IP68 phone safe to take into the pool or the sea?",
+    "Not something to rely on. IP tests use fresh water under the maker's stated depth and time. Chlorine, salt, soap, hot water and steam are not part of the test, and most brands do not cover liquid damage under warranty. Rinse and dry the phone if it gets wet.",
+    "क्या IP68 फोन स्विमिंग पूल या समुद्र में ले जा सकते हैं?",
+    "इस पर भरोसा न करें। IP टेस्ट साफ़ पानी में, कंपनी की बताई गहराई और समय तक होता है। क्लोरीन, नमक, साबुन, गरम पानी और भाप उस टेस्ट में शामिल नहीं हैं, और ज़्यादातर ब्रांड पानी से हुए नुकसान को वारंटी में कवर नहीं करते। फोन भीग जाए तो साफ़ पानी से धोकर सुखा लें।")
+_IP_FAQ_MEANING = (
+    "What do IP64, IP68 and IP69 actually mean?",
+    "The first digit is dust (6 means dust-tight). The second is water: 4 is splashes from any direction, 7 and 8 are being under water for a set depth and time, and 9 is hot, high-pressure jets. IP68 is the one to look for if the phone might fall into a bucket or a toilet.",
+    "IP64, IP68 और IP69 का असल मतलब क्या है?",
+    "पहला अंक धूल का है (6 मतलब धूल अंदर नहीं जाती)। दूसरा पानी का: 4 मतलब हर तरफ़ से छींटे, 7 और 8 मतलब तय गहराई और समय तक पानी में डूबा रहना, और 9 मतलब गरम, तेज़ धार वाला पानी। फोन बाल्टी या टॉयलेट में गिर सकता है तो IP68 देखें।")
+FOCUS.update({
+ "bachon wale ghar ke liye mazboot phone under 25000": _f(
+  "With small children around, a phone gets grabbed, dropped, scratched and sometimes dunked. No maker publishes a drop or scratch rating we can check like for like, so this page lists phones on the one protection makers do state, an IP rating of IP64 or higher against dust and water, and puts the biggest battery first. For drops and scratches, a case and a screen guard do more than any spec; the questions below explain what to buy.",
+  "छोटे बच्चे हों तो फोन छीना जाता है, गिरता है, उस पर खरोंच आती है और कभी पानी में भी चला जाता है। कोई कंपनी गिरने या खरोंच की ऐसी रेटिंग नहीं देती जिसे हम सब फोन में बराबरी से जाँच सकें। इसलिए यह पेज वही सुरक्षा देखता है जो कंपनी लिखकर देती है: धूल और पानी के लिए IP64 या उससे ऊपर की IP रेटिंग, और सबसे बड़ी बैटरी वाले फोन पहले रखता है। गिरने और खरोंच से बचाने में कवर और स्क्रीन गार्ड किसी भी स्पेक से ज़्यादा काम आते हैं; नीचे के सवालों में बताया है कि क्या लें।",
+  ["battery"], ["ip", "battery", "screen", "chip"], ["ip", "battery"],
+  [("Which phone survives being dropped by children?",
+    "No spec sheet can promise that. Most screens crack when the phone lands on a corner, so a case with raised edges and thick corners helps most. Some makers mention 'MIL-STD-810H' or an 'armour' body; those are the maker's own test claims, not a guarantee, and we do not list phones on them.",
+    "बच्चों के बार-बार गिराने से कौन-सा फोन बचेगा?",
+    "कोई स्पेक शीट इसका वादा नहीं कर सकती। ज़्यादातर स्क्रीन तब टूटती है जब फोन कोने के बल गिरता है, इसलिए उभरे किनारों और मोटे कोनों वाला कवर सबसे ज़्यादा मदद करता है। कुछ कंपनियाँ 'MIL-STD-810H' या 'आर्मर बॉडी' लिखती हैं; ये कंपनी के अपने टेस्ट के दावे हैं, गारंटी नहीं, और हम इनके आधार पर फोन नहीं चुनते।"),
+   ("How do I stop scratches on the screen?",
+    "Put on a tempered-glass screen guard on day one; it is cheap and is the part that gets scratched instead of the screen. Toughened cover glass such as Gorilla Glass resists scratches better, but sand and keys can still mark it.",
+    "स्क्रीन पर खरोंच कैसे रोकें?",
+    "पहले दिन ही टेम्पर्ड-ग्लास स्क्रीन गार्ड लगा दें; यह सस्ता है और खरोंच स्क्रीन की जगह इसी पर आती है। Gorilla Glass जैसे मज़बूत कवर ग्लास पर खरोंच कम आती है, पर रेत और चाबी से फिर भी निशान पड़ सकते हैं।"),
+   _IP_FAQ_MEANING,
+   ("Is there anything else worth buying?",
+    "A screen-damage or accidental-damage plan from the brand or the store can cost less than one screen replacement. Read what it covers and how many claims it allows. Turning on Google Family Link or the phone's kids mode also stops children from buying apps or changing settings.",
+    "और क्या लेना फ़ायदेमंद है?",
+    "ब्रांड या स्टोर का स्क्रीन-डैमेज या एक्सीडेंटल-डैमेज प्लान एक बार स्क्रीन बदलवाने से सस्ता पड़ सकता है। देखें कि उसमें क्या कवर है और कितनी बार क्लेम कर सकते हैं। Google Family Link या फोन का किड्स मोड चालू करने से बच्चे ऐप ख़रीद या सेटिंग नहीं बदल पाते।")]),
+ "paani se bachne wala phone under 30000": _f(
+  "If the phone keeps getting splashed, rained on or knocked into water, the rating to check is the IP code the maker states. This page lists phones under ₹30,000 whose maker states IP64 or higher, and shows the exact rating so you can see who goes up to IP68.",
+  "अगर फोन पर बार-बार पानी गिरता है, बारिश में भीगता है या पानी में चला जाता है, तो कंपनी की बताई IP रेटिंग देखें। यह पेज ₹30,000 से कम के वे फोन दिखाता है जिनकी कंपनी IP64 या उससे ऊपर लिखती है, और हर फोन की सटीक रेटिंग दिखाता है ताकि दिखे कि कौन IP68 तक जाता है।",
+  ["battery"], ["ip", "battery", "chip", "panel"], ["ip", "battery"],
+  [_IP_FAQ_MEANING, _IP_FAQ_WATER,
+   ("Does the rating last for the life of the phone?",
+    "Not necessarily. Seals can wear with age, and a drop or a repair that opens the phone can weaken them. Treat the rating as protection for accidents, not as a reason to use the phone under water.",
+    "क्या यह रेटिंग फोन की पूरी उम्र रहती है?",
+    "ज़रूरी नहीं। उम्र के साथ सील घिस सकती है, और गिरने या फोन खोलकर हुई मरम्मत से कमज़ोर हो सकती है। रेटिंग को दुर्घटना से बचाव समझें, फोन को पानी में चलाने की वजह नहीं।")]),
+ "ip68 phone under 50000": _f(
+  "IP68 is the rating that covers a phone falling into a bucket, a sink or a toilet, not just a splash. This page lists phones under ₹50,000 whose maker states IP68 (some also state IP69), with the biggest battery first.",
+  "IP68 वह रेटिंग है जो फोन के बाल्टी, सिंक या टॉयलेट में गिरने तक को कवर करती है, सिर्फ़ छींटों को नहीं। यह पेज ₹50,000 से कम के वे फोन दिखाता है जिनकी कंपनी IP68 लिखती है (कुछ IP69 भी), सबसे बड़ी बैटरी वाले पहले।",
+  ["battery"], ["ip", "battery", "chip", "panel"], ["ip", "battery"],
+  [_IP_FAQ_MEANING, _IP_FAQ_WATER,
+   ("Is IP69 better than IP68?",
+    "They test different things. IP68 is about staying under water; IP69 is about hot, high-pressure water jets. A phone that states both has been tested for both. One with only IP69 has not necessarily been tested for being under water.",
+    "क्या IP69, IP68 से बेहतर है?",
+    "दोनों अलग चीज़ें जाँचते हैं। IP68 पानी में डूबे रहने के बारे में है; IP69 गरम, तेज़ धार वाले पानी के बारे में। जिस फोन पर दोनों लिखे हैं, उसकी दोनों जाँच हुई है। सिर्फ़ IP69 वाले फोन की पानी में डुबोने की जाँच ज़रूरी नहीं कि हुई हो।")]),
+ "6000mah battery phone under 20000": _f(
+  "Under ₹20,000, a 6000 mAh or bigger battery is now common, and it usually means a full day of heavy use with something left over. This page lists the phones in our records that state at least 6000 mAh, biggest first, with charging speed next to it so you can see how long a refill takes.",
+  "₹20,000 से कम में अब 6000 mAh या उससे बड़ी बैटरी आम है, और आमतौर पर इससे भारी इस्तेमाल में भी पूरा दिन निकल जाता है। यह पेज हमारे रिकॉर्ड के वे फोन दिखाता है जिनकी कंपनी कम से कम 6000 mAh लिखती है, सबसे बड़ी पहले, और साथ में चार्जिंग स्पीड भी ताकि दिखे कि दोबारा भरने में कितना समय लगेगा।",
+  ["battery", "charging"], ["battery", "charging", "screen", "chip"], ["battery", "charging"],
+  [("Does a bigger battery always last longer?",
+    "Not always. Screen size, refresh rate, the chip and your network signal all change how fast it drains. A 6000 mAh phone with an efficient chip can outlast a bigger one.",
+    "क्या बड़ी बैटरी हमेशा ज़्यादा चलती है?",
+    "हमेशा नहीं। स्क्रीन का आकार, रिफ्रेश रेट, चिप और नेटवर्क सिग्नल, सब बैटरी ख़र्च बदलते हैं। अच्छी चिप वाला 6000 mAh फोन बड़ी बैटरी वाले से ज़्यादा चल सकता है।"),
+   ("Are big-battery phones heavier?",
+    "Usually a little. Check the weight on the maker's page if the phone is for someone who holds it for long calls.",
+    "क्या बड़ी बैटरी वाले फोन भारी होते हैं?",
+    "आमतौर पर थोड़ा। अगर फोन किसी ऐसे के लिए है जो लंबी कॉल पर हाथ में पकड़ते हैं, तो कंपनी के पेज पर वज़न देख लें।")]),
+ "7000mah battery phone under 30000": _f(
+  "7000 mAh and above is the new big-battery class, and several phones under ₹30,000 now state it. This page lists them biggest first, with charging speed next to the battery because a bigger battery takes longer to fill. Note how much the charging watts vary between them.",
+  "7000 mAh और उससे ऊपर बड़ी बैटरी की नई श्रेणी है, और ₹30,000 से कम के कई फोन अब इसे लिखते हैं। यह पेज उन्हें सबसे बड़ी बैटरी से क्रम में दिखाता है, और साथ में चार्जिंग स्पीड भी, क्योंकि बड़ी बैटरी भरने में ज़्यादा समय लेती है। देखें कि इनमें चार्जिंग वॉट कितने अलग हैं।",
+  ["battery", "charging"], ["battery", "charging", "screen", "chip"], ["battery", "charging"],
+  [("Why is a 7000 mAh phone I know missing?",
+    "We only list a phone when its maker's India page states the battery and we have a dated price reference below ₹30,000. Other 7000 mAh phones may exist; they are not in our checked records yet.",
+    "मेरा जाना-पहचाना 7000 mAh फोन यहाँ क्यों नहीं है?",
+    "हम फोन तभी दिखाते हैं जब कंपनी के India पेज पर बैटरी लिखी हो और ₹30,000 से कम की तारीख़ वाली कीमत हमारे पास हो। 7000 mAh वाले और फोन भी हो सकते हैं; वे अभी हमारे जाँचे रिकॉर्ड में नहीं हैं।"),
+   ("Is it safe to charge a big battery overnight?",
+    "Phones stop charging when full. Use the charger that came with the phone or one the maker recommends, and avoid charging under a pillow, where heat builds up.",
+    "क्या बड़ी बैटरी रात भर चार्ज करना ठीक है?",
+    "फोन भर जाने पर चार्जिंग रोक देता है। फोन के साथ आया या कंपनी का सुझाया चार्जर इस्तेमाल करें, और तकिये के नीचे चार्ज न करें, वहाँ गर्मी बढ़ती है।")]),
+})
+
 FAQ_HEADING = ("Questions people ask about this", "इस बारे में लोग ये भी पूछते हैं")
 NUMBERS_HEADING = ("What the numbers say", "आँकड़े क्या कहते हैं")
 GLANCE_CAPTION = ("All matching phones, sorted by {sort}. Maker-sourced values; a dash means the maker's page we checked doesn't state it.",
@@ -589,6 +665,16 @@ def number_notes(rows, notes, spec, model_title, hi=False):
                        else f"{k} of {n} phones have OIS listed for the main camera on the maker's page.")
             continue
         if kind == "text":
+            if name == "ip":
+                top = sum(1 for _, v in known if re.search(r"IP6[89]", str(v)))
+                mid = sum(1 for _, v in known if re.search(r"IP6[4-7]", str(v)) and not re.search(r"IP6[89]", str(v)))
+                parts = [(top, "IP68/IP69 तक", "go up to IP68/IP69"), (mid, "IP64–IP67", "are IP64–IP67"),
+                         (n - len(known), "में रेटिंग नहीं लिखी", "have no rating stated")]
+                parts = [(k, h, e) for k, h, e in parts if k]
+                if parts:
+                    out.append(("IP रेटिंग: " + ", ".join(f"{k} फोन {h}" for k, h, _ in parts) + "।") if hi
+                               else ("IP ratings: " + ", ".join(f"{k} {e}" for k, _, e in parts) + "."))
+                continue
             if name == "panel":
                 oled = sum(1 for _, v in known if "oled" in str(v).casefold())
                 lcd = sum(1 for _, v in known if "lcd" in str(v).casefold())
