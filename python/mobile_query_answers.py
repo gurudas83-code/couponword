@@ -42,6 +42,10 @@ MEMORY_QUERIES = [
     "camera phone under 30000 8GB RAM 256GB storage exclude Samsung",
     "phone under 20000 with 8GB RAM 128GB storage AMOLED good camera",
     "Samsung M36 vs Nothing Phone 3a", "Galaxy A36 vs Galaxy A56", "Galaxy A36 8GB 256GB",
+    # 2026-12-01 owner-requested batch: water protection, homes with small
+    # children, and big-battery thresholds.
+    "bachon wale ghar ke liye mazboot phone under 25000", "paani se bachne wala phone under 30000",
+    "IP68 phone under 50000", "6000mAh battery phone under 20000", "7000mAh battery phone under 30000",
     "phone with durable build under 25000", "phone under 30000 upgrade budget 5000",
     "is the second phone battery better", "Samsung A vs OnePlus",
     "phone under 35000", "phone under 40000", "phone under 60000", "phone under 70000",
@@ -88,6 +92,11 @@ INDEX_REVIEW_QUERIES = {
     "fast charging phone under 25000", "fast charging phone under 30000",
     "clean UI phone under 20000",
     "phone for office use under 25000", "phone for student under 25000",
+    # 2026-12-01: fourth batch (owner request). Water-protection answers use only
+    # the maker-stated IP rating; drop and scratch protection are not admitted as
+    # proven capabilities (see the FAQ on those pages).
+    "bachon wale ghar ke liye mazboot phone under 25000", "paani se bachne wala phone under 30000",
+    "IP68 phone under 50000", "6000mAh battery phone under 20000", "7000mAh battery phone under 30000",
 }
 
 EDITORIAL_TITLES = {
@@ -132,6 +141,11 @@ EDITORIAL_TITLES = {
  'phone for bgmi under 30000':('Phones for BGMI under ₹30,000: hardware to check','₹30,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
  'fast charging phone under 25000':('Fast-charging phones under ₹25,000: watts and charger-in-box','₹25,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
  'fast charging phone under 30000':('Fast-charging phones under ₹30,000: watts and charger-in-box','₹30,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
+ 'bachon wale ghar ke liye mazboot phone under 25000':('Phone for a home with small children under ₹25,000: water, drops and scratches','छोटे बच्चों वाले घर के लिए ₹25,000 तक का फोन: पानी, गिरना और खरोंच'),
+ 'paani se bachne wala phone under 30000':('Water- and dust-protected phones under ₹30,000 (IP64 or higher)','₹30,000 तक पानी और धूल से बचाव वाले फोन (IP64 या ऊपर)'),
+ 'ip68 phone under 50000':('IP68 phones under ₹50,000','₹50,000 तक IP68 वाले फोन'),
+ '6000mah battery phone under 20000':('6000 mAh or bigger battery phones under ₹20,000','₹20,000 तक 6000 mAh या बड़ी बैटरी वाले फोन'),
+ '7000mah battery phone under 30000':('7000 mAh or bigger battery phones under ₹30,000','₹30,000 तक 7000 mAh या बड़ी बैटरी वाले फोन'),
  'clean ui phone under 20000':('Clean-software phones under ₹20,000','₹20,000 से कम साफ़ सॉफ़्टवेयर वाले फोन'),
  'phone for office use under 25000':('Phones for office use under ₹25,000','कार्यालय उपयोग के लिए ₹25,000 से कम के फोन'),
  'phone for student under 25000':('Phones for students under ₹25,000: study-first checks','विद्यार्थियों के लिए ₹25,000 से कम के फोन'),
@@ -210,7 +224,7 @@ def hub_topic(question: str) -> str:
         return "brand"
     if any(w in q for w in ("gaming", "bgmi", "processor")):
         return "gaming"
-    if any(w in q for w in ("student", "office", "parents", "college", "simple", "compact", "daily")):
+    if any(w in q for w in ("student", "office", "parents", "college", "simple", "compact", "daily", "bachon")):
         return "use"
     if any(w in q for w in ("camera", "battery", "charging", "ois")):
         return "camera"
@@ -264,6 +278,11 @@ def parsed_group(q, identifier):
     if re.search(r'\bois\b',q,re.I) and not re.search(r'prefer\w*\s+ois|ois\s+prefer',q,re.I):
         group['must']=sorted(set(group['must']+['ois']))
         group['preferred']=[x for x in group['preferred'] if x!='ois']
+    # Water protection is matched only on the maker-stated IP rating.
+    if re.search(r'\bip68\b',q,re.I):
+        group['must']=sorted(set(group['must']+['ip68']))
+    elif norm(q) in {'paani se bachne wala phone under 30000','bachon wale ghar ke liye mazboot phone under 25000'}:
+        group['must']=sorted(set(group['must']+['ip64_plus']))
     if norm(q)=='galaxy a36 8gb 256gb':group['target']='galaxy a36 5g'
     pair_questions={
         'samsung m36 vs nothing phone 3a':['samsung|galaxy m36 5g','nothing|phone 3a'],
@@ -334,6 +353,11 @@ def supported(card, ref, feature):
         return isinstance(v,(int,float)) and v>=int(m[1])
     if f=="5g":
         return "5g" in str(spec(card,"network_support")).lower()
+    if f=="ip68":
+        return bool(re.search(r"\bIP68\b",str(spec(card,"ip_rating") or ""),re.I))
+    if f=="ip64_plus":
+        # IP64 and above on the dust/water code the maker states (IP64 ... IP69).
+        return bool(re.search(r"\bIP6[4-9]\b",str(spec(card,"ip_rating") or ""),re.I))
     if f.startswith("brand_"):
         return brand_key(card["brand"])==brand_key(f[6:])
     # A subjective preference is never admitted as a hard proven capability.
@@ -342,6 +366,7 @@ def supported(card, ref, feature):
 def topic(g):
     t=norm(g["query"]+" "+" ".join(g["preferred"]+g["must"]))
     if "compar" in g["action"] or " vs " in " "+t+" ": return "comparison"
+    if {"ip68","ip64_plus"} & set(g["must"]): return "build"
     if g["persona"] in {"parent","parents"} or re.search(r"father|mother|parents|simple phone",t): return "parents"
     if re.search(r"student|college",t):return "student"
     if re.search(r"office",t):return "office"
@@ -462,8 +487,12 @@ def constraints(g,hi):
             'good call quality':('Good call quality','अच्छी कॉल क्वालिटी'),
             'good_call_quality':('Good call quality','अच्छी कॉल क्वालिटी'),
             'parent':('Parent','माता-पिता'),
+            'ip68':('IP68 stated by the maker','निर्माता का बताया IP68'),
+            'ip64_plus':('IP64 or higher stated by the maker','निर्माता का बताया IP64 या उससे ऊपर'),
         }
         if value in names:return names[value][int(hi)]
+        m=re.fullmatch(r'(\d+)mah_battery',value)
+        if m:return f'{m[1]} mAh '+('या बड़ी बैटरी' if hi else 'or bigger battery')
         m=re.fullmatch(r'(\d+)gb_(ram|storage)',value)
         if m:return f'{m[1]} GB '+(('भौतिक RAM' if hi else 'physical RAM') if m[2]=='ram' else ('अंदरूनी स्टोरेज' if hi else 'internal storage'))
         if value.startswith('brand_'):return {'oneplus':'OnePlus','iqoo':'iQOO','poco':'POCO','cmf':'CMF','hmd':'HMD'}.get(value[6:].casefold(),value[6:].title())

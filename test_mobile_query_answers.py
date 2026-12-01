@@ -47,15 +47,16 @@ class AnswersTests(unittest.TestCase):
         # current reviewed set therefore contains eleven indexable groups.
         # 2026-11-29 second reviewed batch adds 19 (one more is held as an
         # evidence duplicate), so 30 indexable groups in total.
-        self.assertEqual(coverage['indexable_groups'],43)
-        self.assertEqual(coverage['noindex_groups'],len(self.groups)-43)
+        # 2026-12-01 third batch +13 (43), fourth batch +5 (48).
+        self.assertEqual(coverage['indexable_groups'],48)
+        self.assertEqual(coverage['noindex_groups'],len(self.groups)-48)
         self.assertTrue((PUBLIC/'answers').exists())
         self.assertTrue((PUBLIC/'hi/answers').exists())
         answer_urls={u for u in self.sitemap if '/answers/' in u and not u.endswith('/coverage/')}
-        # 43 reviewed groups x EN/HI + both hubs (2026-12-01 third batch: +13).
-        self.assertEqual(len(answer_urls),88)
-        self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),48)
-        self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),48)
+        # 48 reviewed groups x EN/HI + both hubs (2026-12-01 third batch: +13, fourth batch: +5).
+        self.assertEqual(len(answer_urls),98)
+        self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),53)
+        self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),53)
 
     def test_price_and_memory_stay_on_the_same_reference(self):
         g=parsed_group('8GB RAM 256GB phone under 20000','T')
