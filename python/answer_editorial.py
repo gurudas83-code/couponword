@@ -678,7 +678,17 @@ def fmt(metric, value, hi=False):
     if kind == "flag":
         return ("हाँ" if hi else "Yes") if _flag(value) else ("नहीं लिखा" if hi else "Not stated")
     if kind == "text":
-        return str(value)
+        # Same display style as the per-phone spec tables ("2.4GHz" -> "2.4 GHz",
+        # "6.79 inch LCD" -> "LCD" in a display-type column, "... Chipset" suffix
+        # dropped); the recorded words and numbers stay as they are.
+        from python.phone_research_pages import specification_value
+        key = METRICS[metric][0]
+        text = specification_value(key, {"value": value})
+        if key == "chipset" and re.search(r"ghz", text, re.I) and not re.search(
+                r"snapdragon|exynos|dimensity|helio|bionic|tensor|mediatek|unisoc|\bA\d{2}\b", text, re.I):
+            # Some maker pages give only CPU clock speeds; don't present them as a chip name.
+            return f"CPU क्लॉक {text} (चिप का नाम दर्ज नहीं)" if hi else f"CPU clock {text} (chip name not stated)"
+        return text
     n = _num(value)
     if n is None:
         return str(value)
