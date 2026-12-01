@@ -51,7 +51,7 @@ TECHNICAL_FIELD_LABELS = {
     "os_upgrade_generations": "OS updates",
     "security_support_years": "Security updates",
     "ip_rating": "IP rating",
-    "network_support": "5G/network support",
+    "network_support": "Network support",
     "display_size_description": "Display size",
     "display_resolution_description": "Display resolution",
     "display_type_description": "Display details",
