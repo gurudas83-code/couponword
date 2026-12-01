@@ -427,6 +427,95 @@ def render_home_watch(output, rows, cards, media, stores, now):
     home.write_text(html.replace(marker, section), encoding="utf-8")
 
 
+TO_BE_PROVIDED = "To be provided soon"
+
+
+def _launch_day(model):
+    return datetime.fromisoformat(model["launch_date"]).date() if model.get("launch_date") else None
+
+
+def render_upcoming_card(model, launched):
+    key = model["model_key"]
+    name = model["name"]
+    anchor = re.sub(r"[^a-z0-9]+", "-", key).strip("-")
+    illustration = sum(map(ord, key)) % 8
+    day = _launch_day(model)
+    if launched:
+        badge = f'<span class="phone-watch-status has-price">Launched · {esc(day.strftime("%-d %b %Y"))}</span>'
+    else:
+        badge = f'<span class="phone-watch-status no-price">Upcoming · {esc(model["launch_label"])}</span>'
+    specs = "".join(
+        f'<li><strong>{esc(label)}</strong><small>{esc(value)}</small></li>'
+        for label, value in model["confirmed"]
+    )
+    sources = " · ".join(f'<a href="{esc(url)}" rel="noopener">{esc(label)}</a>' for label, url in model["sources"])
+    return (
+        f'<article class="phone-watch-card" id="upcoming-{anchor}">'
+        f'<figure class="phone-watch-image"><img src="/assets/phone-illustrations/generic-3d-{illustration}.webp" '
+        f'alt="" loading="lazy" decoding="async"><figcaption>AI-generated illustration, not the actual {esc(name)}</figcaption></figure>'
+        f'<div class="phone-watch-details">{badge}<h2>{esc(name)}</h2>'
+        f'<p>Confirmed for India so far:</p><ul aria-label="{esc(name)} confirmed details">{specs}'
+        f'<li><strong>Price</strong><small>{TO_BE_PROVIDED}</small></li>'
+        f'<li><strong>Inventory / stock</strong><small>{TO_BE_PROVIDED}</small></li></ul>'
+        f'<p>{esc(model["pending"])}</p><p>Sources: {sources}</p></div></article>'
+    )
+
+
+def render_upcoming_page(upcoming, reviewed, now):
+    """Upcoming models first; once the launch date passes a model moves to a 'Launched in <month>' section."""
+    today = now.date()
+    models = upcoming["models"]
+    launched = [m for m in models if _launch_day(m) and _launch_day(m) <= today]
+    # Dated launches first, soonest first; undated ones keep the reviewed order in the data file.
+    waiting = sorted((m for m in models if m not in launched),
+                     key=lambda m: (_launch_day(m) is None, _launch_day(m) or today, models.index(m)))
+    page = (
+        '<h1>Upcoming Phones in India · New Arrivals</h1>'
+        '<p>We list a phone as upcoming only when its manufacturer confirms an India launch. '
+        'Each card shows just the details confirmed for India so far. Price and stock are added after the India launch, '
+        'once a matching in-stock listing is verified.</p>'
+        f'<p>Last reviewed {esc(datetime.fromisoformat(upcoming["reviewed_on"]).strftime("%-d %b %Y"))}.</p>'
+    )
+    if waiting:
+        page += ('<section class="phone-watch-priority" id="upcoming" aria-labelledby="upcoming-title">'
+                 f'<h2 id="upcoming-title">Upcoming in India <small>({len(waiting)})</small></h2>'
+                 '<div class="phone-watch-grid">' + "".join(render_upcoming_card(m, False) for m in waiting) + '</div></section>')
+    else:
+        page += '<p>No confirmed upcoming models are listed right now.</p>'
+    by_month = {}
+    for model in sorted(launched, key=_launch_day, reverse=True):
+        by_month.setdefault(_launch_day(model).strftime("%B %Y"), []).append(model)
+    for month, items in by_month.items():
+        section_id = "launched-" + re.sub(r"[^a-z0-9]+", "-", month.lower())
+        page += (f'<section class="phone-watch-priority" id="{section_id}" aria-labelledby="{section_id}-title">'
+                 f'<h2 id="{section_id}-title">Launched in India · {esc(month)} <small>({len(items)})</small></h2>'
+                 '<div class="phone-watch-grid">' + "".join(render_upcoming_card(m, True) for m in items) + '</div></section>')
+    entries = "".join(
+        f'<li><strong>{esc(row["name"])}</strong><br>{esc(row["note"])} '
+        f'<a href="{esc(row["source"])}">Official source</a></li>'
+        for row in reviewed
+    )
+    page += (
+        '<h2>India launch status checked</h2>'
+        '<p>These models already launched in 2026 and have been removed from the price watch selection.</p>'
+        f'<ul>{entries}</ul><p><a href="{ROUTE}">See the India Top 30 phone price watch</a></p>'
+    )
+    return page, bool(models)
+
+
+def render_upcoming_schema(upcoming):
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Upcoming phones in India",
+        "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": model["name"],
+             "url": "https://coupon-world.in" + UPCOMING_ROUTE + "#upcoming-" + re.sub(r"[^a-z0-9]+", "-", model["model_key"]).strip("-")}
+            for index, model in enumerate(upcoming["models"], 1)
+        ],
+    }
+
+
 def publish(output, snapshot_path=None):
     rows, cards = worklist()
     data = json.loads(Path(snapshot_path).read_text(encoding="utf-8")) if snapshot_path else {}
@@ -580,38 +669,30 @@ def publish(output, snapshot_path=None):
     reviewed = json.loads((ROOT / "data/india_phone_launch_review.json").read_text(encoding="utf-8"))
     if {row["model_key"] for row in reviewed} & {row["model_key"] for row in rows}:
         raise ValueError("Launch review exclusions cannot appear in the price watch")
-    entries = "".join(
-        f'<li><strong>{esc(row["name"])}</strong><br>{esc(row["note"])} '
-        f'<a href="{esc(row["source"])}">Official source</a></li>'
-        for row in reviewed
-    )
-    launch_page = (
-        '<h1>Upcoming Phones in India</h1>'
-        '<p>We list a phone as upcoming when its manufacturer confirms a future India release. '
-        'Retailer prices are published after the India launch and a matching in-stock listing is verified.</p>'
-        '<p>No confirmed upcoming models have been added to this watch yet.</p>'
-        '<h2>India launch status checked</h2>'
-        '<p>These models already launched in 2026 and have been removed from the price watch selection.</p>'
-        f'<ul>{entries}</ul><p><a href="{ROUTE}">See the India Top 30 phone price watch</a></p>'
-    )
+    upcoming = json.loads((ROOT / "data/india_upcoming_phones.json").read_text(encoding="utf-8"))
+    if {row["model_key"] for row in upcoming["models"]} & ({row["model_key"] for row in rows} | {row["model_key"] for row in reviewed}):
+        raise ValueError("Upcoming phones cannot also appear in the price watch or launch review")
+    launch_page, has_upcoming = render_upcoming_page(upcoming, reviewed, now)
     target = output / UPCOMING_ROUTE.lstrip("/") / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    # No upcoming model is tracked yet, so the page is a status note for visitors,
-    # not a search landing page: keep it out of the index and the sitemap.
-    target.write_text(doc("Upcoming Phones in India", "Manufacturer-confirmed India launch checks and price publication rules.",
-                          UPCOMING_ROUTE, launch_page, {"@context": "https://schema.org", "@type": "WebPage"})
-                      .replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"', 1), encoding="utf-8")
+    html = doc("Upcoming Phones in India · New Arrivals",
+               "Manufacturer-confirmed upcoming phones for India, with launch dates and the specifications confirmed so far.",
+               UPCOMING_ROUTE, launch_page, render_upcoming_schema(upcoming))
+    if not has_upcoming:
+        # With nothing tracked, the page is only a status note: keep it out of the index.
+        html = html.replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"', 1)
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v1">\n</head>'), encoding="utf-8")
 
     # The price watch is indexable, linked from the homepage and a useful entry
     # point. Keep it in the generated sitemap so the indexability audit does not
-    # report an avoidable orphan. (The upcoming page is noindex; see above.)
+    # report an avoidable orphan. The upcoming page joins it while it lists models.
     sitemap = output / "sitemap.xml"
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns)
     tree = ET.parse(sitemap)
     root = tree.getroot()
     existing = {node.text for node in root.findall(f"{{{ns}}}url/{{{ns}}}loc") if node.text}
-    for route in (ROUTE,):
+    for route in (ROUTE, UPCOMING_ROUTE) if has_upcoming else (ROUTE,):
         url = "https://coupon-world.in" + route
         if url in existing:
             continue

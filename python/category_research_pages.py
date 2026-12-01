@@ -92,6 +92,7 @@ def nav() -> str:
         '<header class="cr-header"><nav aria-label="Primary navigation">'
         '<a class="cr-logo" href="/">CW <strong>Coupon World</strong></a>'
         '<a href="/phones/">Phones</a>'
+        '<a href="/phones/upcoming-india/">Upcoming</a>'
         '<a href="/accessories/">Mobile accessories</a>'
         '<a href="/tvs/">Televisions</a>'
         '<a href="/guides/">Buying guides</a>'
