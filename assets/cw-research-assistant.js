@@ -130,8 +130,84 @@
     });
     return {identity:identity,exact:exact,related:related};
   }
+  // --- Curated-answer routing -------------------------------------------
+  // When a question already has a source-checked answer page on the site, send
+  // the visitor straight to it. The matcher reads the GENERATED coverage file
+  // (/data/mobile_query_answer_coverage.json), so every new answer page added
+  // to the build becomes routable automatically — nothing here to retrain.
+  var ANSWER_TOPICS=[
+    ["camera",/camera|ois|photo|photograph/],
+    ["gaming",/gaming|game|bgmi|pubg|fps/],
+    ["battery",/battery|backup|mah|runtime/],
+    ["charging",/fast charging|charging|charge|watt/],
+    ["display",/amoled|120hz|120 hz|display|refresh/],
+    ["5g",/\b5g\b/],
+    ["software",/clean ui|stock android|software|update/],
+    ["memory",/\bram\b|storage|\d+gb/],
+    ["student",/student|college|study/],
+    ["office",/office|work use/],
+    ["parents",/parents|mummy|papa|elderly|buzurg/]
+  ];
+  function answerTopic(text){
+    var s=fold(text);
+    for(var i=0;i<ANSWER_TOPICS.length;i++){if(ANSWER_TOPICS[i][1].test(s))return ANSWER_TOPICS[i][0];}
+    return "";
+  }
+  function answerBrand(text){
+    var m=fold(text).match(/\b(samsung|redmi|xiaomi|oneplus|vivo|oppo|realme|poco|iqoo|motorola|nothing|iphone|apple)\b/);
+    return m?m[1]:"";
+  }
+  // Returns the best curated answer page for a parsed request, or null. Kept
+  // conservative on purpose: a budget that clearly conflicts disqualifies, and
+  // a hit needs either an exact question match or a topic + compatible budget.
+  function matchAnswer(coverage, request, raw){
+    if(!Array.isArray(coverage)||!request)return null;
+    var isHindi=/[ऀ-ॿ]/.test(String(raw||""));
+    var reqTopic=answerTopic((request.baseQuery||"")+" "+(request.query||""));
+    var reqBrand=answerBrand((request.baseQuery||"")+" "+String(raw||""));
+    var reqBudget=request.budget;
+    var reqExclude=/\bnahi chahiye\b/.test(fold(request.query||request.raw||""));
+    var best=null;
+    coverage.forEach(function(entry){
+      if(!entry||!entry.indexable)return;
+      var route=isHindi?(entry.hindi_route||entry.route):entry.route;
+      if(!route)return;
+      var text=fold([entry.question].concat(entry.aliases||[]).join(" "));
+      var facets=fold((entry.mandatory||[]).concat(entry.preferred||[]).join(" ")+" "+text);
+      var cap=typeof entry.cap==="number"?entry.cap:null;
+      var score=0;
+      // Exact or near-exact wording is the strongest signal.
+      if(text===fold(request.raw||"")||text===fold(request.baseQuery||""))score+=20;
+      // Budget: exact cap is a strong match; same bracket is mild; a clear
+      // conflict rules the entry out so we never send a 20k query to a 50k page.
+      if(reqBudget!=null&&cap!=null){
+        if(reqBudget===cap)score+=4;
+        else if(Math.abs(reqBudget-cap)<=5000)score+=1;
+        else return;
+      } else if(reqBudget!=null&&cap==null){score-=1;}
+      // Topic match is the main disambiguator between same-budget pages.
+      var entryTopic=answerTopic(facets);
+      if(reqTopic&&entryTopic&&reqTopic===entryTopic)score+=4;
+      else if(reqTopic&&entryTopic&&reqTopic!==entryTopic)score-=2;
+      // Brand preference / exclusion alignment.
+      if(reqBrand&&text.indexOf(reqBrand)>=0)score+=2;
+      if(reqExclude&&/exclud|nahi|chhodkar|without|except/.test(text))score+=2;
+      // Shared meaningful tokens (ignore generic filler).
+      var reqTokens=fold(request.baseQuery||"").split(/\s+/).filter(function(t){
+        return t.length>2&&!/^(?:phone|under|the|and|for|with|good|best|chahiye)$/.test(t);
+      });
+      var shared=reqTokens.filter(function(t){return text.indexOf(t)>=0;}).length;
+      score+=shared;
+      if(!best||score>best.score)best={entry:entry,route:route,score:score,isHindi:isHindi};
+    });
+    // Require real evidence of a match: exact wording, or topic + compatible
+    // budget. Below that we stay with the normal research view.
+    if(best&&best.score>=6)return best;
+    return null;
+  }
   var core={fold:fold,sourceUrl:sourceUrl,resultFields:resultFields,selectResearch:selectResearch,retailerOption:retailerOption,retailerLinksFor:retailerLinksFor,
-    requestedPhoneIdentity:requestedPhoneIdentity,classifyPhoneMatches:classifyPhoneMatches};
+    requestedPhoneIdentity:requestedPhoneIdentity,classifyPhoneMatches:classifyPhoneMatches,
+    answerTopic:answerTopic,matchAnswer:matchAnswer};
   root.CouponWorldAssistantCore=core;
   if(typeof document==="undefined")return;
   var host=document.getElementById("cwAssistant");
@@ -145,6 +221,15 @@
   if(!host||!chat||!form||!input||!parser)return;
   var session=null,turn=0,pending=false,recognizer=null;
   var categoryPromise=null;
+  var answerCoveragePromise=null;
+  function answerCoverage(){
+    if(answerCoveragePromise)return answerCoveragePromise;
+    answerCoveragePromise=fetch("/data/mobile_query_answer_coverage.json",{credentials:"same-origin"})
+      .then(function(response){if(!response.ok)throw Error("Answer coverage unavailable");return response.json();})
+      .then(function(payload){return Array.isArray(payload.answers)?payload.answers.filter(function(a){return a&&a.indexable;}):[];})
+      .catch(function(e){answerCoveragePromise=null;throw e;});
+    return answerCoveragePromise;
+  }
   function append(role,paragraphs,links) {
     var item=document.createElement("div");
     item.className="cw-assistant-message "+(role==="user"?"cw-assistant-user":"cw-assistant-bot");
@@ -287,7 +372,22 @@
               retries++;
             }
           }
-          if(local===turn) {var phone=phoneReply(request,matches||[]);respond(phone.paragraphs,phone.links);}
+          if(local===turn) {
+            var phone=phoneReply(request,matches||[]);
+            // If this exact question already has a source-checked answer page,
+            // lead with it. Best-effort: never block or break the normal reply.
+            try {
+              var cov=await answerCoverage();
+              var curated=core.matchAnswer(cov,request,raw);
+              if(curated&&local===turn){
+                phone.paragraphs.unshift(curated.isHindi
+                  ? "इस सवाल का स्रोत-जाँचा जवाब हमारी साइट पर है — नीचे पूरा पेज खोलें।"
+                  : "We have a source-checked answer page for this exact question — open it below.");
+                phone.links.unshift({label:(curated.entry.title_en&&!curated.isHindi?curated.entry.title_en:curated.entry.title_hi)||(curated.isHindi?"पूरा जवाब देखें":"Read the full answer"),url:curated.route});
+              }
+            } catch(_) { /* coverage optional; fall back to research view */ }
+            if(local===turn)respond(phone.paragraphs,phone.links);
+          }
         }
       } else {
         var records=await catalogue();
