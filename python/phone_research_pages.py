@@ -507,6 +507,32 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
             "".join(evidence) + '</ul><p>' + esc(question) + '</p></section>')
 
 
+def documented_topics(specs: list[tuple[str, dict]]) -> str:
+    """Name only the spec areas this page actually documents (for the meta description)."""
+    present = {key for key, _ in specs}
+    text = " ".join(specification_value(key, item) for key, item in specs)
+    topics = []
+    if any(key.startswith("display_") for key in present):
+        topics.append("display")
+    chip = dict(specs).get("chipset")
+    if chip and "chip name not confirmed" not in specification_label("chipset", chip):
+        topics.append("chipset")
+    if any(key.startswith(("rear_", "front_")) for key in present):
+        topics.append("camera")
+    if present.intersection({"battery_mah_typical", "battery_capacity_description", "battery_and_charging"}):
+        topics.append("battery")
+    if present.intersection({"wired_charging_max_w", "charging_description"}) or re.search(r"\d+\s?W\b", text):
+        topics.append("charging")
+    if not topics:
+        return "documented specs"
+    if len(topics) == 1:
+        return topics[0]
+    if topics[-2:] == ["battery", "charging"]:
+        topics[-2:] = ["battery and charging"]
+        return ", ".join(topics)
+    return ", ".join(topics[:-1]) + " and " + topics[-1]
+
+
 def render_model(card: dict, related: list[dict]) -> str:
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
@@ -524,7 +550,7 @@ def render_model(card: dict, related: list[dict]) -> str:
             + esc(review["known_limitations"]) + '</p>'
         )
     headline = f"{title} specifications in India"
-    description = f"{title} specs for India: display, chipset, camera, battery and charging, each linked to the maker’s page, plus what to check before buying."
+    description = f"{title} specs for India: {documented_topics(specs)}, each linked to the maker’s page, plus what to check before buying."
     rows = []
     for key, item in display_specs(specs):
         label = specification_label(key, item)
@@ -535,7 +561,8 @@ def render_model(card: dict, related: list[dict]) -> str:
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                     f'<td>{link(source, "Manufacturer source", "noopener noreferrer")} {source_note}</td></tr>')
     missing = missing_labels(card, specs)
-    incomplete = ", ".join(missing)
+    # Mid-sentence list: lowercase plain words, keep acronyms (GPU, OIS, OS).
+    incomplete = ", ".join(label if label[:2].isupper() else label[:1].lower() + label[1:] for label in missing)
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
                     if missing else "<p>We have the main specs for this phone, but always check the exact version you buy.</p>")
     c = card.get("research_budget_reference")
