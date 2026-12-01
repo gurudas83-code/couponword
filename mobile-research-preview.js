@@ -478,8 +478,16 @@
       rear_telephoto_mp: "MP", front_mp: "MP", battery_mah_typical: "mAh", wired_charging_max_w: "W",
       os_upgrade_generations: "Android generations", security_support_years: "years"};
     if (units[key] && /^[0-9]+(?:\.[0-9]+)?$/.test(String(value))) return value + " " + units[key];
+    // Samsung F70 records give the battery row as a bare "6000"; the phone pages show "6000 mAh".
+    if (key === "battery_capacity_description" && /^[0-9]+$/.test(String(value).trim())) return String(value).trim() + " mAh";
     // Same unit spacing as the phone pages ("5200mAh" -> "5200 mAh", "15W" -> "15 W"); numbers unchanged.
     if (typeof value === "string") {
+      // Same clean-up as the phone pages: "Colour Depth (Main Display) 16M" -> "16 million colours",
+      // "Snapdragon® 7s Gen 2" -> "Snapdragon 7s Gen 2", "50.0 MP" -> "50 MP", short values lose a stray full stop.
+      value = value.replace(/^Colou?r Depth \(Main Display\)\s*/i, "").replace(/\s*[®™]/g, "");
+      if (key === "display_type_description" && /^16M$/.test(value)) value = "16 million colours";
+      if (/\.$/.test(value) && value.indexOf(". ") < 0 && value.length < 90) value = value.slice(0, -1).replace(/\s+$/, "");
+      if (key === "rear_camera_system") value = value.replace(/\b(\d+)\.0(?=\s?MP\b)/g, "$1");
       // OS values are short labels ("Android 14"); drop the stray full stop some sources add.
       if (key === "operating_system") value = value.replace(/\.$/, "");
       // "UNISOC T612 Chipset", "Samsung Exynos 1380." -> chip name only; the label already says Chipset.
@@ -795,7 +803,7 @@
   function specificationLabel(key, item) {
     var value = String(item && item.value || "");
     if (key === "chipset" && /ghz/i.test(value) && !/snapdragon|exynos|dimensity|bionic|tensor|mediatek|unisoc/i.test(value)) return "CPU clock (chipset name unconfirmed)";
-    if (/display_type/.test(key) && /colou?r depth|16m/i.test(value)) return "Display colour depth";
+    if (/display_type/.test(key) && /colou?r depth|16m/i.test(value) && !/\d{3,4}\s*[x×*]\s*\d{3,4}|\binch\b|\d"/i.test(value)) return "Display colours";
     return item.label || TECHNICAL_FIELD_LABELS[key] || key.replace(/_/g, " ");
   }
 
