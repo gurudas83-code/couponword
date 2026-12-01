@@ -19,6 +19,20 @@ from xml.etree import ElementTree as ET
 
 from python.page_feedback import markup as feedback_markup
 
+
+def _tidy_memory_note(note: str) -> str:
+    """Give free-text RAM/storage notes the site's unit style ("8 GB + 256 GB").
+
+    Formatting only: the numbers in the note are never changed.
+    """
+    note = re.sub(r"\b(\d+)\+(\d+)\s*(GB|TB)\b", r"\1 GB + \2 \3", note)
+    note = re.sub(r"\b(\d+)\s*(GB|TB)\s*\+\s*(\d+)\s*(GB|TB)\b", r"\1 \2 + \3 \4", note)
+    note = re.sub(r"\b(\d+)(GB|TB)\b", r"\1 \2", note)
+    note = re.sub(r"\s*\|\s*", " / ", note)
+    note = re.sub(r"(GB|TB)/(?=\d)", r"\1 / ", note)
+    return note
+
+
 SITE = "https://coupon-world.in"
 HUB = "/phones/"
 # Editorial selection from the existing official-evidence registry. Curated
@@ -585,8 +599,8 @@ def render_model(card: dict, related: list[dict]) -> str:
     # The note in "Unknowns" must not contradict the manufacturer-listed
     # configurations shown above it, so it is built from the same list.
     variant_note = (
-        " / ".join(f'{item["ram_gb"]}GB+{storage_label(item["storage_gb"], "")}' for item in variants)
-        if variants else str(card.get("physical_variant_note") or "")
+        " / ".join(f'{item["ram_gb"]} GB + {storage_label(item["storage_gb"])}' for item in variants)
+        if variants else _tidy_memory_note(str(card.get("physical_variant_note") or ""))
     )
     if variants:
         entries = []
@@ -623,7 +637,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
-<p>{esc(budget_text)}</p><p>{esc("RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
+<p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A Croma link may lead only to the general phone category; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
