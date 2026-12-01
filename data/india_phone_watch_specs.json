@@ -219,5 +219,30 @@
       "India RAM / storage options": "See India store listings for exact RAM and storage pairs",
       "Rear camera": "50 MP main + 50 MP telephoto + 8 MP ultrawide"
     }
+  },
+  "vivo|x500": {
+    "source": "https://www.vivo.com/in/products/param/x500",
+    "checked_on": "2026-12-01",
+    "price_source": "https://shop.vivo.com/in/product/10382?from=X500",
+    "price_checked_on": "2026-12-01",
+    "availability_note": "Official vivo newsroom says availability starts 3 December 2026. ₹119,999 is the vivo India e-store listing observed on 1 December 2026, not a confirmed live retailer checkout price.",
+    "fields": {
+      "India RAM / storage options": "12 GB + 256 GB (5G)",
+      "Official vivo e-store listing (checked 1 Dec 2026)": "₹1,19,999; displayed MRP ₹1,69,999. Recheck at checkout; availability stated from 3 Dec 2026.",
+      "Processor": "MediaTek Dimensity 9600M; 8-core, 3 nm; 1×4.21 GHz + 3×3.5 GHz + 4×2.7 GHz",
+      "Memory": "12 GB LPDDR5X Ultra RAM; up to 24 GB extended RAM (software feature)",
+      "Storage": "256 GB UFS 4.1; not expandable",
+      "Display": "6.59-inch flexible AMOLED, 2750 × 1260 (1.5K), up to 144 Hz, 459 ppi, 6000-nit local peak brightness, 2000-nit global peak brightness, P3 wide color gamut",
+      "Rear camera": "50 MP main (1/1.28-inch, f/1.68, 23 mm equivalent, OIS; CIPA 5.5); 50 MP ultra-wide (1/2.76-inch, f/2.0, 15 mm equivalent, autofocus); 64 MP ZEISS APO telephoto (1/2.0-inch, f/2.55, 72 mm equivalent, OIS; CIPA 5.5)",
+      "Front camera": "50 MP autofocus, f/2.0, 20 mm equivalent, 92° field of view",
+      "Video": "Up to 8K recording; 4K 120 fps across supported focal lengths (see official product page for mode limitations)",
+      "Battery and charging": "7500 mAh typical (7270 mAh rated minimum); 90 W wired FlashCharge; 40 W wireless FlashCharge",
+      "Software": "OriginOS 7 based on Android 17",
+      "Build and protection": "IP68 and IP69; glass back; 211 g Ember Red / 213 g Titanium Black; 157.01 × 74.49 × 8.15 mm",
+      "Biometrics": "3D ultrasonic single-point fingerprint sensor",
+      "Connectivity": "5G; dual nano-SIM; Wi‑Fi 2.4/5/6 GHz; Bluetooth 6.0; NFC; USB-C 3.2; NavIC and other GNSS",
+      "Colours": "Ember Red, Titanium Black",
+      "India availability": "vivo newsroom states availability from 3 December 2026; Amazon, Flipkart, vivo e-store and retail partners listed as sellers."
+    }
   }
 }
