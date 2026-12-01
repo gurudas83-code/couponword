@@ -42,8 +42,9 @@ class GSC404MigrationTests(unittest.TestCase):
         # Five TV screen-size guides (/tvs/{32,43,55,65,75}-inch/) are
         # intentional, source-backed entry points added with the TV picker.
         # 2026-11-29: 19 reviewed question answers x EN/HI = 38 more URLs.
+        # 2026-12-01: 13 more reviewed answers x EN/HI = 26 more URLs.
         # /phones/upcoming-india/ is noindex while no upcoming model is tracked.
-        self.assertEqual(len(self.public_urls), 263)
+        self.assertEqual(len(self.public_urls), 289)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
