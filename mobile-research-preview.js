@@ -119,7 +119,7 @@
     os_upgrade_generations: "OS updates",
     security_support_years: "Security updates",
     ip_rating: "IP rating",
-    network_support: "5G/network support",
+    network_support: "Network support",
     rear_camera_system: "Rear camera system",
     front_camera_system: "Front camera system",
     battery_capacity_description: "Battery capacity",
