@@ -41,6 +41,11 @@ LEGACY_ROUTES = {
 }
 
 
+
+def _human_date(value):
+    day = date.fromisoformat(value)
+    return f"{day.day} {day:%B %Y}"
+
 def _redirect_page(new_route: str) -> str:
     url = "https://coupon-world.in" + new_route
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -257,7 +262,7 @@ def _hub(cards: list[dict]) -> str:
         )
         q = quote(display, safe="")
         reviewed = card.get("research_checked_at")
-        reviewed_text = date.fromisoformat(reviewed).strftime("%d %B %Y") if reviewed else ""
+        reviewed_text = _human_date(reviewed) if reviewed else ""
         items.append(
             '<article class="cr-card">' + _review_views(card, display) +
             '<h2><a href="' + detail_route(card["model_key"]) + '">' + escape(display) + '</a></h2>' +
@@ -290,7 +295,7 @@ def _hub(cards: list[dict]) -> str:
 
 
 def _fold6_editorial(card):
-    checked = date.fromisoformat(card["research_checked_at"]).strftime("%d %B %Y")
+    checked = _human_date(card["research_checked_at"])
     status = f"""
 <section aria-labelledby="fold6-status"><h2 id="fold6-status">vivo X Fold6 — India Research Status</h2>
 <dl class="cr-detail-facts">
@@ -323,7 +328,7 @@ def _fold6_editorial(card):
 
 
 def _redmi_a5_editorial(card):
-    checked = date.fromisoformat(card["research_checked_at"]).strftime("%d %B %Y")
+    checked = _human_date(card["research_checked_at"])
     source = escape(card["manufacturer_page"], quote=True)
     status = f"""
 <section aria-labelledby="a5-status"><h2 id="a5-status">Redmi A5 — India Research Status</h2>
@@ -360,7 +365,7 @@ def _manufacturer_editorial(card, name):
     review = card["detail_review"]
     facts = card["specifications"]
     source = escape(card["manufacturer_page"], quote=True)
-    checked = date.fromisoformat(card["research_checked_at"]).strftime("%d %B %Y")
+    checked = _human_date(card["research_checked_at"])
     variant = facts.get(review["variant_field"])
     variant_text = (escape(variant["value"]) if variant
                     else "Exact RAM and storage pairings require confirmation with the manufacturer.")
