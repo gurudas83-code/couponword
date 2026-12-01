@@ -3923,7 +3923,7 @@
     },
     {
       "model_key": "samsung|galaxy m17 5g mobile moonlight",
-      "brand": "samsung",
+      "brand": "Samsung",
       "model": "Galaxy M17 5G Mobile Moonlight",
       "variant_key": "unknown",
       "ram_gb": null,
@@ -3983,7 +3983,7 @@
     },
     {
       "model_key": "samsung|galaxy m17 5g mobile sapphire",
-      "brand": "samsung",
+      "brand": "Samsung",
       "model": "Galaxy M17 5G Mobile Sapphire",
       "variant_key": "unknown",
       "ram_gb": null,
@@ -4144,7 +4144,7 @@
     },
     {
       "model_key": "lava|bold n2",
-      "brand": "lava",
+      "brand": "Lava",
       "model": "Bold N2",
       "variant_key": "4gb/64gb",
       "ram_gb": "4",
@@ -4164,7 +4164,7 @@
     },
     {
       "model_key": "lava|bold n2 lite",
-      "brand": "lava",
+      "brand": "Lava",
       "model": "Bold N2 Lite",
       "variant_key": "3gb/64gb",
       "ram_gb": "3",
