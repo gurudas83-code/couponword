@@ -1,0 +1,646 @@
+"""Question-specific editorial layer for the /answers/ pages.
+
+Each reviewed question gets its own opening, its own sort order (by one
+documented manufacturer spec that matters for that question), its own
+"what the numbers say" notes computed from the matching records, and its own
+short FAQ. Nothing here invents a spec, a test result or a price: computed
+lines only restate maker-sourced values already in the catalogue, and the
+hand-written copy stays general (how to decide), never phone-specific claims.
+"""
+from __future__ import annotations
+
+import html
+import re
+
+# metric id -> (spec key, English label, Hindi label, kind)
+METRICS = {
+    "battery": ("battery_mah_typical", "Battery", "बैटरी", "mAh"),
+    "charging": ("wired_charging_max_w", "Wired charging", "वायर्ड चार्जिंग", "W"),
+    "refresh": ("display_refresh_max_hz", "Refresh rate", "रिफ्रेश रेट", "Hz"),
+    "screen": ("display_inches", "Screen size", "स्क्रीन साइज़", "inch"),
+    "panel": ("display_type", "Display type", "डिस्प्ले टाइप", "text"),
+    "main_cam": ("rear_main_mp", "Main camera", "मुख्य कैमरा", "MP"),
+    "ois": ("ois", "OIS", "OIS", "flag"),
+    "front": ("front_mp", "Front camera", "फ्रंट कैमरा", "MP"),
+    "chip": ("chipset", "Chipset", "चिपसेट", "text"),
+    "security": ("security_support_years", "Security updates", "सिक्योरिटी अपडेट", "years"),
+    "ip": ("ip_rating", "IP rating", "IP रेटिंग", "text"),
+}
+
+# What each sort means in a sentence ("sorted by ...").
+SORT_PHRASE = {
+    "battery": ("documented battery capacity (largest first)", "निर्माता की बताई बैटरी क्षमता (बड़ी पहले)"),
+    "charging": ("documented wired charging watts (highest first)", "निर्माता के बताए चार्जिंग वॉट (ज़्यादा पहले)"),
+    "refresh": ("documented refresh rate (highest first)", "निर्माता का बताया रिफ्रेश रेट (ज़्यादा पहले)"),
+    "screen_asc": ("screen size (smallest first)", "स्क्रीन साइज़ (छोटी पहले)"),
+    "screen": ("screen size (largest first)", "स्क्रीन साइज़ (बड़ी पहले)"),
+    "main_cam": ("main camera megapixels (highest first)", "मुख्य कैमरा मेगापिक्सल (ज़्यादा पहले)"),
+    "ois": ("OIS on the main camera first", "मुख्य कैमरे में OIS वाले पहले"),
+    "security": ("promised years of security updates (longest first)", "वादा किए गए सिक्योरिटी अपडेट के साल (ज़्यादा पहले)"),
+    "brand": ("your preferred brands first", "आपकी पसंद के ब्रांड पहले"),
+}
+
+def _f(lead_en, lead_hi, sort, cols, notes, faq):
+    return dict(lead=(lead_en, lead_hi), sort=sort, cols=cols, notes=notes, faq=faq)
+
+# Keyed by the normalised question (lowercase, alphanumerics and single spaces).
+FOCUS = {
+ "long software updates phone under 18000 parents ke liye": _f(
+  "If you're buying for mum or dad, the phone has to stay safe and keep working for years, because they won't swap it every year. So this page puts the update promise first, then battery, and leaves gaming out of it.",
+  "मम्मी-पापा के लिए फोन ले रहे हैं तो फोन कई साल सुरक्षित और ठीक चलना चाहिए, क्योंकि वे हर साल फोन नहीं बदलते। इसलिए यहाँ पहले अपडेट का वादा देखा गया है, फिर बैटरी; गेमिंग को छोड़ दिया गया है।",
+  ["security", "battery"], ["security", "battery", "screen", "panel"], ["security", "battery", "screen"],
+  [("Do security updates matter for a phone that's only used for calls and WhatsApp?",
+    "Yes. UPI, banking and WhatsApp all run on the same phone, and security patches fix holes that scammers use. A phone that stops getting patches still works, but it gets riskier every year.",
+    "सिर्फ़ कॉल और WhatsApp वाले फोन के लिए सिक्योरिटी अपडेट ज़रूरी हैं?",
+    "हाँ। UPI, बैंकिंग और WhatsApp उसी फोन पर चलते हैं, और सिक्योरिटी पैच उन कमज़ोरियों को बंद करते हैं जिनका फायदा धोखेबाज़ उठाते हैं। पैच बंद होने पर फोन चलता रहता है, पर हर साल जोखिम बढ़ता है।"),
+   ("Why do some phones here show no update promise?",
+    "Because the maker's page we checked doesn't state one. We leave it blank instead of guessing. Ask the shop or check the brand's India support page before buying.",
+    "यहाँ कुछ फोन में अपडेट का वादा क्यों नहीं दिखता?",
+    "क्योंकि जिस निर्माता पेज को हमने देखा, उसमें यह नहीं लिखा है। हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं। खरीदने से पहले दुकान से पूछें या ब्रांड का India support पेज देखें।")]),
+ "25000 tak 8gb ram mobile college use": _f(
+  "For college, 8 GB of real RAM keeps notes, PDFs, the browser and WhatsApp open together without reloading. Every phone below is matched on 8 GB physical RAM, not 'RAM expansion', and then sorted by battery because a college day is long.",
+  "कॉलेज में नोट्स, PDF, ब्राउज़र और WhatsApp एक साथ खुले रहें, इसके लिए 8 GB असली RAM काम आती है। नीचे हर फोन 8 GB फिज़िकल RAM पर मिलाया गया है, 'RAM expansion' पर नहीं, और फिर बैटरी से क्रम में रखा गया है क्योंकि कॉलेज का दिन लंबा होता है।",
+  ["battery", "charging"], ["battery", "charging", "refresh", "chip"], ["battery", "charging", "refresh"],
+  [("Is '8 GB + 8 GB virtual RAM' the same as 16 GB?",
+    "No. Virtual RAM borrows space from storage, which is much slower. Count only the physical RAM printed on the box or the maker's spec page.",
+    "क्या '8 GB + 8 GB वर्चुअल RAM' और 16 GB एक ही बात है?",
+    "नहीं। वर्चुअल RAM स्टोरेज से जगह उधार लेती है, जो बहुत धीमी होती है। सिर्फ़ बॉक्स या निर्माता पेज पर लिखी फिज़िकल RAM गिनें।"),
+   ("Is 128 GB storage enough for college?",
+    "For most students, yes, if you keep lecture videos in the cloud. If you shoot a lot of video or keep offline courses, look at the 256 GB variant of the same phone.",
+    "कॉलेज के लिए 128 GB स्टोरेज काफ़ी है?",
+    "ज़्यादातर स्टूडेंट्स के लिए हाँ, अगर लेक्चर वीडियो क्लाउड पर रखते हैं। बहुत वीडियो बनाते हैं या ऑफ़लाइन कोर्स रखते हैं तो उसी फोन का 256 GB वेरिएंट देखें।")]),
+ "camera sabse acha under 30k": _f(
+  "Nobody can honestly name the single best camera under ₹30,000 from spec sheets alone. What we can do is show which phones have the hardware that usually helps: OIS on the main camera first, then the sensor's megapixels. Then check real photo samples of the two or three you like.",
+  "सिर्फ़ स्पेक शीट देखकर कोई ईमानदारी से ₹30,000 का सबसे अच्छा कैमरा नहीं बता सकता। हम यह दिखा सकते हैं कि किन फोन में वह हार्डवेयर है जो आमतौर पर मदद करता है: पहले मुख्य कैमरे में OIS, फिर सेंसर के मेगापिक्सल। फिर जो दो-तीन पसंद आएँ, उनकी असली फोटो देखें।",
+  ["ois", "main_cam"], ["ois", "main_cam", "front", "chip"], ["ois", "main_cam", "front"],
+  [("Is a 200 MP camera better than a 50 MP one?",
+    "Not by itself. Megapixels mostly decide how big the photo file is. Sensor size, OIS and processing matter more for low light and moving subjects.",
+    "क्या 200 MP कैमरा 50 MP से बेहतर है?",
+    "अपने आप नहीं। मेगापिक्सल से ज़्यादातर फोटो का साइज़ तय होता है। कम रोशनी और चलती चीज़ों की फोटो में सेंसर का आकार, OIS और प्रोसेसिंग ज़्यादा मायने रखते हैं।"),
+   ("What should I check in the shop?",
+    "Take a photo indoors under tube light, one of a moving child or pet, and a short video while walking. Compare them on the phone's own screen and on your current phone.",
+    "दुकान में क्या जाँचें?",
+    "ट्यूबलाइट में अंदर की एक फोटो, किसी चलते बच्चे या पालतू की एक फोटो, और चलते हुए छोटा वीडियो लें। उन्हें उसी फोन और अपने अभी के फोन पर मिलाएँ।")]),
+ "40000 tak compact phone mobile daily use": _f(
+  "Small phones are rare in India, and most phones here are 6.5 inches or more. So instead of guessing which one 'feels compact', this page simply puts the smallest screens first. Width and weight still matter, so hold it before you buy.",
+  "भारत में छोटे फोन कम हैं, और यहाँ ज़्यादातर फोन 6.5 इंच या उससे बड़े हैं। इसलिए कौन-सा फोन 'छोटा लगता है' यह अंदाज़ा लगाने के बजाय यह पेज सबसे छोटी स्क्रीन वाले फोन पहले रखता है। चौड़ाई और वज़न भी मायने रखते हैं, इसलिए खरीदने से पहले हाथ में लेकर देखें।",
+  ["screen_asc", "battery"], ["screen", "panel", "battery", "chip"], ["screen_asc", "battery", "panel"],
+  [("Does a smaller screen mean a smaller battery?",
+    "Often, yes, because there is less room inside. That's why battery is shown right next to screen size here, so you can see the trade-off.",
+    "क्या छोटी स्क्रीन का मतलब छोटी बैटरी है?",
+    "अक्सर हाँ, क्योंकि अंदर जगह कम होती है। इसीलिए यहाँ स्क्रीन साइज़ के ठीक बगल में बैटरी दिखाई गई है, ताकि आप फ़र्क देख सकें।"),
+   ("Is screen size the same as phone size?",
+    "No. Two 6.1-inch phones can differ in width, thickness and weight. The screen number is a quick filter, not the final answer.",
+    "क्या स्क्रीन साइज़ और फोन का साइज़ एक ही है?",
+    "नहीं। दो 6.1 इंच वाले फोन चौड़ाई, मोटाई और वज़न में अलग हो सकते हैं। स्क्रीन का नंबर एक जल्दी वाला फ़िल्टर है, आख़िरी जवाब नहीं।")]),
+ "phone with long updates under 40000": _f(
+  "If you plan to keep the phone four or five years, the update promise matters more than an extra few MP or Hz. This page sorts by the years of security updates the maker has written down, and shows blanks where the maker hasn't.",
+  "अगर फोन चार-पाँच साल चलाना है, तो अपडेट का वादा कुछ ज़्यादा MP या Hz से ज़्यादा मायने रखता है। यह पेज निर्माता के लिखे सिक्योरिटी अपडेट के सालों से क्रम बनाता है, और जहाँ निर्माता ने नहीं लिखा वहाँ खाली दिखाता है।",
+  ["security"], ["security", "chip", "battery", "panel"], ["security", "battery"],
+  [("If a phone promises 6 years, do I get 6 years from today?",
+    "Usually not. The count normally starts from the phone's launch, so a phone launched a year ago has about five years left. Check the launch date before you pay.",
+    "अगर फोन 6 साल का वादा करता है, तो क्या आज से 6 साल मिलेंगे?",
+    "आमतौर पर नहीं। गिनती अक्सर लॉन्च से शुरू होती है, इसलिए एक साल पुराने फोन में लगभग पाँच साल बचे होते हैं। पैसे देने से पहले लॉन्च की तारीख़ देखें।"),
+   ("Are OS upgrades and security updates the same?",
+    "No. OS upgrades bring a new Android version; security updates are smaller monthly or quarterly patches. Makers often promise more years of security updates than OS upgrades.",
+    "क्या OS अपग्रेड और सिक्योरिटी अपडेट एक ही हैं?",
+    "नहीं। OS अपग्रेड नया Android वर्ज़न लाता है; सिक्योरिटी अपडेट छोटे मासिक या तिमाही पैच होते हैं। कंपनियाँ अक्सर OS अपग्रेड से ज़्यादा साल सिक्योरिटी अपडेट का वादा करती हैं।")]),
+ "samsung phone under 25000": _f(
+  "Samsung's appeal at this price is usually the long update promise and service network, not the fastest chip. This page lists the Samsung phones in our records under ₹25,000 and sorts them by that update promise.",
+  "इस दाम पर Samsung की ख़ूबी आमतौर पर लंबे अपडेट का वादा और सर्विस नेटवर्क है, सबसे तेज़ चिप नहीं। यह पेज ₹25,000 से कम के हमारे रिकॉर्ड वाले Samsung फोन दिखाता है और उन्हें इसी अपडेट वादे से क्रम में रखता है।",
+  ["security", "battery"], ["security", "chip", "battery", "ois"], ["security", "battery", "ois"],
+  [("What's the difference between Galaxy A, M and F phones?",
+    "Roughly: A series is sold widely online and in shops, M series mostly on Amazon, F series mostly on Flipkart. Specs can overlap a lot, so compare the actual model, not the letter.",
+    "Galaxy A, M और F फोन में क्या फ़र्क है?",
+    "मोटे तौर पर: A सीरीज़ ऑनलाइन और दुकानों दोनों में बिकती है, M सीरीज़ ज़्यादातर Amazon पर, F सीरीज़ ज़्यादातर Flipkart पर। स्पेक्स काफ़ी मिलते-जुलते हो सकते हैं, इसलिए अक्षर नहीं, असली मॉडल मिलाएँ।"),
+   ("Does the charger come in the box?",
+    "With many recent Samsung phones it doesn't. Check the 'in the box' list on the product page and budget for a charger if needed.",
+    "क्या बॉक्स में चार्जर आता है?",
+    "कई नए Samsung फोन में नहीं आता। प्रोडक्ट पेज पर 'बॉक्स में क्या है' देखें और ज़रूरत हो तो चार्जर का खर्च जोड़ें।")]),
+ "samsung only phone under 30000": _f(
+  "Only Samsung, up to ₹30,000. Here the camera hardware leads: phones with OIS on the main camera come first, then by megapixels. The update promise is shown alongside so you don't lose sight of it.",
+  "सिर्फ़ Samsung, ₹30,000 तक। यहाँ कैमरा हार्डवेयर आगे है: मुख्य कैमरे में OIS वाले फोन पहले, फिर मेगापिक्सल से। अपडेट का वादा साथ में दिखाया गया है ताकि वह भी नज़र में रहे।",
+  ["ois", "main_cam"], ["ois", "main_cam", "security", "battery"], ["ois", "security", "battery"],
+  [("Is the extra ₹5,000 over a ₹25,000 Samsung worth it?",
+    "Sometimes it buys OIS or a better display, sometimes only a newer name. Compare the two specific models side by side on our compare page before deciding.",
+    "₹25,000 वाले Samsung से ₹5,000 ज़्यादा देना फ़ायदेमंद है?",
+    "कभी इससे OIS या बेहतर डिस्प्ले मिलता है, कभी सिर्फ़ नया नाम। फ़ैसले से पहले दोनों मॉडल हमारे तुलना पेज पर साथ-साथ देखें।"),
+   ("Why is my favourite Samsung model missing?",
+    "Either its dated price reference is above ₹30,000, or the maker's page didn't give us enough specs to list it. We don't add phones without sources.",
+    "मेरा पसंदीदा Samsung मॉडल यहाँ क्यों नहीं है?",
+    "या तो उसकी तारीख़ वाली कीमत ₹30,000 से ऊपर है, या निर्माता पेज पर इतनी जानकारी नहीं थी कि उसे जोड़ा जाए। हम बिना स्रोत फोन नहीं जोड़ते।")]),
+ "samsung ya oneplus phone under 30000": _f(
+  "You're weighing Samsung against OnePlus. Samsung and OnePlus phones are listed first here, and other brands that fit the budget follow for reference. Samsung tends to lead on update years, OnePlus on charging speed. The table lets you check that for each model.",
+  "आप Samsung और OnePlus के बीच सोच रहे हैं। यहाँ Samsung और OnePlus फोन पहले हैं, और बजट में आने वाले दूसरे ब्रांड तुलना के लिए बाद में। आमतौर पर Samsung अपडेट के सालों में आगे रहता है, OnePlus चार्जिंग स्पीड में। टेबल में हर मॉडल के लिए यह जाँच सकते हैं।",
+  ["brand", "charging"], ["charging", "security", "battery", "chip"], ["charging", "security", "battery"],
+  [("Which one has better software?",
+    "That is taste. Samsung's One UI has more features; OnePlus's OxygenOS is usually called lighter. Try both in a shop for five minutes before choosing.",
+    "किसका सॉफ़्टवेयर बेहतर है?",
+    "यह पसंद की बात है। Samsung के One UI में फ़ीचर ज़्यादा हैं; OnePlus का OxygenOS आमतौर पर हल्का कहा जाता है। चुनने से पहले दुकान में दोनों पाँच मिनट चलाकर देखें।"),
+   ("Why are other brands listed too?",
+    "Only as a reference for what the same budget buys elsewhere. Samsung and OnePlus models always come first.",
+    "दूसरे ब्रांड भी क्यों दिखाए गए?",
+    "सिर्फ़ यह दिखाने के लिए कि इसी बजट में दूसरी जगह क्या मिलता है। Samsung और OnePlus हमेशा पहले रहते हैं।")]),
+ "samsung nahi chahiye phone under 20000": _f(
+  "No Samsung, under ₹20,000. With Samsung out, this page puts the biggest documented batteries first. The 'what you give up' line below shows how much the exclusion shrinks your choice.",
+  "Samsung नहीं चाहिए, ₹20,000 से कम। Samsung हटाकर यह पेज सबसे बड़ी बताई गई बैटरी वाले फोन पहले रखता है। नीचे 'क्या छूटता है' वाली लाइन बताती है कि Samsung हटाने से विकल्प कितने कम होते हैं।",
+  ["battery", "charging"], ["battery", "charging", "refresh", "chip"], ["battery", "charging", "refresh"],
+  [("What do I usually lose by skipping Samsung here?",
+    "Mostly the longer update promise that Samsung gives some budget phones. Check the 'Security updates' column; blanks mean the maker didn't state it.",
+    "यहाँ Samsung छोड़ने से आमतौर पर क्या छूटता है?",
+    "ज़्यादातर वह लंबा अपडेट वादा जो Samsung कुछ बजट फोन पर देता है। 'सिक्योरिटी अपडेट' कॉलम देखें; खाली का मतलब निर्माता ने नहीं लिखा।"),
+   ("Are these phones sold in shops or only online?",
+    "Our records don't track that. Some models are online-only. Search the exact name on the retailer before planning a shop visit.",
+    "ये फोन दुकान में मिलते हैं या सिर्फ़ ऑनलाइन?",
+    "हमारे रिकॉर्ड यह नहीं बताते। कुछ मॉडल सिर्फ़ ऑनलाइन होते हैं। दुकान जाने से पहले रिटेलर पर सटीक नाम खोजें।")]),
+ "redmi nahi chahiye 20k ke andar": _f(
+  "No Redmi, under ₹20,000. People who skip Redmi often say they want a cleaner, smoother screen experience, so this page leads with refresh rate and display type instead of battery.",
+  "Redmi नहीं चाहिए, ₹20,000 के अंदर। Redmi छोड़ने वाले अक्सर साफ़ और स्मूद स्क्रीन अनुभव चाहते हैं, इसलिए यह पेज बैटरी की जगह रिफ्रेश रेट और डिस्प्ले टाइप से शुरू करता है।",
+  ["refresh", "battery"], ["refresh", "panel", "battery", "chip"], ["refresh", "panel", "battery"],
+  [("Does excluding Redmi also exclude POCO and Xiaomi?",
+    "Not here. This answer removes only the Redmi brand. POCO and Xiaomi are separate brands in our records; skip them yourself if you want.",
+    "क्या Redmi हटाने से POCO और Xiaomi भी हट जाते हैं?",
+    "यहाँ नहीं। यह जवाब सिर्फ़ Redmi ब्रांड हटाता है। हमारे रिकॉर्ड में POCO और Xiaomi अलग ब्रांड हैं; चाहें तो उन्हें खुद छोड़ दें।"),
+   ("Is 120 Hz worth it under ₹20,000?",
+    "It makes scrolling look smoother and many phones at this price have it. It can use a little more battery, so check the battery column too.",
+    "₹20,000 से कम में 120 Hz फ़ायदेमंद है?",
+    "इससे स्क्रॉलिंग ज़्यादा स्मूद लगती है और इस दाम के कई फोन में यह है। यह थोड़ी ज़्यादा बैटरी ले सकता है, इसलिए बैटरी कॉलम भी देखें।")]),
+ "ois camera phone under 25000": _f(
+  "OIS (optical image stabilisation) physically steadies the camera, which helps with night shots and video while walking. Every phone here has OIS listed on the maker's own page; they are sorted by main-camera megapixels.",
+  "OIS (ऑप्टिकल इमेज स्टेबलाइज़ेशन) कैमरे को अंदर से स्थिर रखता है, जिससे रात की फोटो और चलते हुए वीडियो में मदद मिलती है। यहाँ हर फोन के निर्माता पेज पर OIS लिखा है; इन्हें मुख्य कैमरे के मेगापिक्सल से क्रम में रखा गया है।",
+  ["main_cam", "battery"], ["main_cam", "ois", "front", "battery"], ["main_cam", "front", "battery"],
+  [("Is EIS the same as OIS?",
+    "No. EIS is software that crops and steadies the video; OIS moves the lens or sensor. Many phones have EIS only. This list counts OIS only.",
+    "क्या EIS और OIS एक ही हैं?",
+    "नहीं। EIS सॉफ़्टवेयर है जो वीडियो काटकर स्थिर करता है; OIS लेंस या सेंसर को हिलाता है। कई फोन में सिर्फ़ EIS होता है। इस सूची में सिर्फ़ OIS गिना गया है।"),
+   ("Why are so few phones listed?",
+    "Because OIS is still uncommon under ₹25,000, and we only count it when the maker states it. A retailer listing alone is not enough.",
+    "इतने कम फोन क्यों हैं?",
+    "क्योंकि ₹25,000 से कम में OIS अभी कम मिलता है, और हम इसे तभी गिनते हैं जब निर्माता लिखे। सिर्फ़ रिटेलर की लिस्टिंग काफ़ी नहीं।")]),
+ "camera mast hona chahiye 20k tak": _f(
+  "You want a really good camera and you have up to ₹20,000. At this price, OIS is the biggest hardware jump, so phones that list it come first, then by megapixels. Don't buy on the megapixel number alone.",
+  "आपको मस्त कैमरा चाहिए और बजट ₹20,000 तक है। इस दाम पर OIS सबसे बड़ा हार्डवेयर फ़र्क है, इसलिए जिनमें यह लिखा है वे पहले हैं, फिर मेगापिक्सल से। सिर्फ़ मेगापिक्सल देखकर न खरीदें।",
+  ["ois", "main_cam"], ["ois", "main_cam", "front", "panel"], ["ois", "main_cam", "front"],
+  [("Is the front camera important for video calls?",
+    "Yes, if you take a lot of calls or selfies. The front-camera column is shown for that. Megapixels help less than good lighting, though.",
+    "वीडियो कॉल के लिए फ्रंट कैमरा ज़रूरी है?",
+    "हाँ, अगर आप बहुत कॉल या सेल्फ़ी लेते हैं। इसीलिए फ्रंट कैमरा कॉलम दिया है। हालाँकि अच्छी रोशनी मेगापिक्सल से ज़्यादा मदद करती है।"),
+   ("Should I stretch to ₹25,000 for a better camera?",
+    "Look at the 'what ₹5,000 more adds' section below. If it adds phones with OIS that aren't here, the stretch may be worth it for you.",
+    "बेहतर कैमरे के लिए ₹25,000 तक जाऊँ?",
+    "नीचे '₹5,000 ज़्यादा में क्या जुड़ता है' वाला हिस्सा देखें। अगर उसमें ऐसे OIS वाले फोन जुड़ते हैं जो यहाँ नहीं हैं, तो बढ़ाना आपके लिए ठीक हो सकता है।")]),
+ "fast charging phone under 20000": _f(
+  "Fast charging is easy to compare on paper: the maker's maximum wired watts. This page sorts by that number and shows battery size next to it, because a bigger battery takes longer to fill even at the same watts.",
+  "फ़ास्ट चार्जिंग काग़ज़ पर मिलाना आसान है: निर्माता के बताए अधिकतम वायर्ड वॉट। यह पेज इसी नंबर से क्रम बनाता है और बगल में बैटरी साइज़ दिखाता है, क्योंकि बड़ी बैटरी उतने ही वॉट पर भी ज़्यादा समय लेती है।",
+  ["charging", "battery"], ["charging", "battery", "chip", "panel"], ["charging", "battery"],
+  [("Will any fast charger work?",
+    "Not always at full speed. Many brands need their own charger and cable for the top wattage. Check whether the right charger is in the box.",
+    "क्या कोई भी फ़ास्ट चार्जर चलेगा?",
+    "हमेशा पूरी स्पीड पर नहीं। कई ब्रांड को सबसे ज़्यादा वॉट के लिए अपना चार्जर और केबल चाहिए। देखें कि सही चार्जर बॉक्स में है या नहीं।"),
+   ("Does fast charging damage the battery?",
+    "Phones manage heat and slow down near full. Avoid charging while gaming in a hot room and the difference is small for most people.",
+    "क्या फ़ास्ट चार्जिंग से बैटरी ख़राब होती है?",
+    "फोन गर्मी संभालते हैं और भरने के पास स्पीड कम कर देते हैं। गर्म कमरे में गेम खेलते हुए चार्ज करने से बचें; ज़्यादातर लोगों के लिए फ़र्क छोटा है।")]),
+ "gaming phone under 30000": _f(
+  "For gaming up to ₹30,000, the chipset matters most, but chip names don't sort neatly, so this page leads with the display's refresh rate, then charging speed for quick top-ups between matches, with the chipset beside them. Use the chipset names to look up sustained-performance tests before you buy.",
+  "₹30,000 तक गेमिंग के लिए चिपसेट सबसे अहम है, पर चिप के नाम सीधे क्रम में नहीं आते, इसलिए यह पेज डिस्प्ले के रिफ्रेश रेट से, फिर मैचों के बीच जल्दी चार्ज के लिए चार्जिंग स्पीड से शुरू करता है, और बगल में चिपसेट दिखाता है। खरीदने से पहले चिपसेट के नाम से लंबे गेमिंग टेस्ट देखें।",
+  ["refresh", "charging"], ["chip", "refresh", "charging", "panel"], ["refresh", "charging", "panel"],
+  [("Does a 144 Hz screen mean 144 FPS in games?",
+    "No. The game itself decides the frame-rate options a phone gets. The screen only sets the upper limit.",
+    "क्या 144 Hz स्क्रीन का मतलब गेम में 144 FPS है?",
+    "नहीं। फोन को कौन-से फ्रेम-रेट विकल्प मिलेंगे, यह गेम खुद तय करता है। स्क्रीन सिर्फ़ ऊपरी सीमा तय करती है।"),
+   ("What about heating?",
+    "Spec sheets can't tell you. Look for a 30-minute gaming test of the exact chipset from an independent reviewer.",
+    "गर्म होने का क्या?",
+    "स्पेक शीट यह नहीं बता सकती। उसी चिपसेट का किसी स्वतंत्र रिव्यूअर का 30 मिनट का गेमिंग टेस्ट देखें।")]),
+ "gaming phone under 20k": _f(
+  "Gaming under ₹20,000 means compromises, so this page keeps it simple: smoothest screens first, with battery and charging next to them because long sessions drain both.",
+  "₹20,000 से कम में गेमिंग का मतलब है कुछ समझौते, इसलिए यह पेज सीधा रखता है: सबसे स्मूद स्क्रीन पहले, और बगल में बैटरी व चार्जिंग, क्योंकि लंबे सेशन दोनों को खाते हैं।",
+  ["refresh", "battery"], ["refresh", "chip", "battery", "charging"], ["refresh", "battery", "charging"],
+  [("Can a ₹20,000 phone run BGMI or Free Fire?",
+    "Most can run them; the question is at what settings and for how long before it heats up. Check a long-session test for the chipset.",
+    "क्या ₹20,000 का फोन BGMI या Free Fire चला सकता है?",
+    "ज़्यादातर चला लेते हैं; सवाल यह है कि किस सेटिंग पर और गर्म होने से पहले कितनी देर। चिपसेट का लंबा टेस्ट देखें।"),
+   ("Is more RAM better for gaming?",
+    "Up to a point. 6 to 8 GB of physical RAM is enough for most games; the chipset matters more after that.",
+    "क्या गेमिंग के लिए ज़्यादा RAM बेहतर है?",
+    "एक हद तक। ज़्यादातर गेम के लिए 6 से 8 GB फिज़िकल RAM काफ़ी है; उसके बाद चिपसेट ज़्यादा मायने रखता है।")]),
+ "phone for bgmi under 25000": _f(
+  "BGMI decides which graphics and frame-rate options each phone gets, and that list changes with game updates, so no spec sheet can promise 90 or 120 FPS. This page shows the hardware that helps (refresh rate, chipset, battery) and leaves the in-game check to you.",
+  "हर फोन को कौन-से ग्राफ़िक्स और फ्रेम-रेट विकल्प मिलेंगे, यह BGMI खुद तय करता है, और गेम अपडेट के साथ यह बदलता है। इसलिए कोई स्पेक शीट 90 या 120 FPS का वादा नहीं कर सकती। यह पेज मदद करने वाला हार्डवेयर (रिफ्रेश रेट, चिपसेट, बैटरी) दिखाता है और गेम के अंदर की जाँच आप पर छोड़ता है।",
+  ["refresh", "battery"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery", "charging"],
+  [("How do I check the FPS options before buying?",
+    "Ask a friend or the shop to open BGMI on the exact model and look at the frame-rate setting. Online videos of the same model and game version also help.",
+    "ख़रीदने से पहले FPS विकल्प कैसे जाँचें?",
+    "किसी दोस्त या दुकान से उसी मॉडल पर BGMI खोलकर फ्रेम-रेट सेटिंग देखने को कहें। उसी मॉडल और गेम वर्ज़न के ऑनलाइन वीडियो भी मदद करते हैं।"),
+   ("Is a cooling fan or case needed?",
+    "Not usually. If a phone heats a lot in tests, a lighter graphics setting helps more than an accessory.",
+    "क्या कूलिंग फ़ैन या केस चाहिए?",
+    "आमतौर पर नहीं। अगर टेस्ट में फोन बहुत गर्म होता है, तो हल्की ग्राफ़िक्स सेटिंग किसी एक्सेसरी से ज़्यादा मदद करती है।")]),
+ "120hz amoled phone under 25000": _f(
+  "Both boxes ticked: an AMOLED panel and a 120 Hz refresh rate, each written on the maker's page. Since the screen is already settled, this page sorts by battery to help you pick between them.",
+  "दोनों शर्तें पूरी: AMOLED पैनल और 120 Hz रिफ्रेश रेट, दोनों निर्माता पेज पर लिखे हैं। स्क्रीन तय है, इसलिए इनके बीच चुनने में मदद के लिए यह पेज बैटरी से क्रम बनाता है।",
+  ["battery", "charging"], ["panel", "refresh", "battery", "charging"], ["battery", "charging", "screen"],
+  [("Is AMOLED better than LCD?",
+    "For most people, yes: deeper blacks and better contrast. Good LCDs can be fine, and outdoor brightness varies by model either way.",
+    "क्या AMOLED, LCD से बेहतर है?",
+    "ज़्यादातर लोगों के लिए हाँ: गहरा काला और बेहतर कंट्रास्ट। अच्छे LCD भी ठीक हो सकते हैं, और धूप में चमक दोनों में मॉडल के हिसाब से बदलती है।"),
+   ("What's 'Super AMOLED' or 'pOLED'?",
+    "Brand names for the same family of OLED screens. Treat them as AMOLED for this question.",
+    "'Super AMOLED' या 'pOLED' क्या है?",
+    "एक ही तरह की OLED स्क्रीन के ब्रांड नाम। इस सवाल के लिए इन्हें AMOLED ही मानें।")]),
+ "phone for student under 18000": _f(
+  "A student phone has to last the day and survive a few years. Battery comes first here, then the update promise. Gaming and camera can come later if the budget allows.",
+  "स्टूडेंट का फोन पूरा दिन चले और कुछ साल टिके, यह ज़रूरी है। यहाँ पहले बैटरी, फिर अपडेट का वादा। बजट बचे तो गेमिंग और कैमरा बाद में।",
+  ["battery", "security"], ["battery", "security", "charging", "panel"], ["battery", "security", "charging"],
+  [("Is a refurbished phone a good idea for a student?",
+    "It can be, from a seller with a proper warranty. Check the remaining update years, because older models may already be near the end.",
+    "क्या स्टूडेंट के लिए रिफ़र्बिश्ड फोन ठीक है?",
+    "हो सकता है, अगर विक्रेता पक्की वारंटी दे। बचे हुए अपडेट साल देखें, क्योंकि पुराने मॉडल पहले से ही आख़िर के पास हो सकते हैं।"),
+   ("Do I need 5G?",
+    "Nice to have if you'll keep the phone for 3+ years. Check the network column on the full spec page.",
+    "क्या 5G चाहिए?",
+    "अगर फोन 3 साल से ज़्यादा रखना है तो अच्छा है। पूरे स्पेक पेज पर नेटवर्क देखें।")]),
+ "phone for office use under 20000": _f(
+  "For office use, the phone has to be trusted by your company's apps and last a full workday of calls and mail. That's why this page sorts by the security-update promise first and battery second.",
+  "ऑफ़िस के लिए फोन पर कंपनी के ऐप भरोसा करें और कॉल-मेल वाला पूरा दिन चले, यह ज़रूरी है। इसीलिए यह पेज पहले सिक्योरिटी अपडेट के वादे से और फिर बैटरी से क्रम बनाता है।",
+  ["security", "battery"], ["security", "battery", "charging", "chip"], ["security", "battery"],
+  [("Why would my company care about my phone's updates?",
+    "Many work apps and device policies block phones that stop getting security patches. A longer promise keeps you allowed for longer.",
+    "मेरी कंपनी को मेरे फोन के अपडेट से क्या मतलब?",
+    "कई ऑफ़िस ऐप और डिवाइस नीतियाँ उन फोन को रोक देती हैं जिनमें सिक्योरिटी पैच आने बंद हो जाते हैं। लंबा वादा मतलब ज़्यादा समय तक इजाज़त।"),
+   ("Is dual SIM useful for office?",
+    "Yes, if you keep a work number and a personal number. Most phones here support two SIMs; confirm eSIM support separately if you need it.",
+    "ऑफ़िस के लिए डुअल सिम काम का है?",
+    "हाँ, अगर आप ऑफ़िस और पर्सनल नंबर अलग रखते हैं। यहाँ ज़्यादातर फोन दो सिम लेते हैं; eSIM चाहिए तो अलग से जाँचें।")]),
+ "simple phone with good battery for parents": _f(
+  "For parents, simple means big readable text, loud calls and a battery that doesn't need charging twice a day. This page has no budget cap, so it lists the biggest documented batteries first and shows screen size next to them.",
+  "माता-पिता के लिए सरल का मतलब है बड़े पढ़ने लायक अक्षर, तेज़ आवाज़ वाली कॉल और ऐसी बैटरी जिसे दिन में दो बार चार्ज न करना पड़े। इस पेज पर कोई बजट सीमा नहीं है, इसलिए यह सबसे बड़ी बताई गई बैटरी पहले दिखाता है और बगल में स्क्रीन साइज़।",
+  ["battery", "screen"], ["battery", "screen", "panel", "security"], ["battery", "screen", "security"],
+  [("How do I make text bigger on their phone?",
+    "Android has two settings: font size and display size (under Accessibility or Display). Turn both up a step and check WhatsApp and the dialer.",
+    "उनके फोन पर अक्षर बड़े कैसे करें?",
+    "Android में दो सेटिंग हैं: फ़ॉन्ट साइज़ और डिस्प्ले साइज़ (Accessibility या Display में)। दोनों को एक कदम बढ़ाएँ और WhatsApp व डायलर में जाँचें।"),
+   ("Is a bigger phone always easier for them?",
+    "Not always. Big screens are easier to read but heavier to hold. Let them hold it in a shop if you can.",
+    "क्या बड़ा फोन उनके लिए हमेशा आसान है?",
+    "हमेशा नहीं। बड़ी स्क्रीन पढ़ने में आसान है पर पकड़ने में भारी। हो सके तो दुकान में उन्हें हाथ में लेकर देखने दें।")]),
+ "phone with clean ui under 25000": _f(
+  "'Clean UI' means fewer pre-installed apps and ads, and no spec sheet measures that. What the sheet can show is how long the maker promises updates, which usually goes hand in hand with better software care. So that's the sort here.",
+  "'साफ़ UI' का मतलब है कम पहले से डले ऐप और कम विज्ञापन, और कोई स्पेक शीट इसे नहीं मापती। शीट यह दिखा सकती है कि निर्माता कितने साल अपडेट का वादा करता है, जो आमतौर पर बेहतर सॉफ़्टवेयर देखभाल के साथ चलता है। इसलिए यहाँ यही क्रम है।",
+  ["security", "battery"], ["security", "chip", "panel", "battery"], ["security", "panel"],
+  [("Can I remove the extra apps?",
+    "Most can be uninstalled or disabled from Settings. A few system apps can't. Spend two minutes in the app drawer of a demo phone to see how many there are.",
+    "क्या फ़ालतू ऐप हटा सकते हैं?",
+    "ज़्यादातर सेटिंग से हटाए या बंद किए जा सकते हैं। कुछ सिस्टम ऐप नहीं हटते। डेमो फोन के ऐप ड्रॉअर में दो मिनट देखें कि कितने हैं।"),
+   ("Do ads show up in the system?",
+    "On some brands, in some apps, yes, and they can often be turned off in settings. Search '<brand> disable ads' for the exact steps.",
+    "क्या सिस्टम में विज्ञापन आते हैं?",
+    "कुछ ब्रांड के कुछ ऐप में हाँ, और अक्सर इन्हें सेटिंग से बंद किया जा सकता है। सही तरीके के लिए '<ब्रांड> disable ads' खोजें।")]),
+ "phone under 20k camera achha but battery more important": _f(
+  "Battery first, but you'd like a decent camera too. So the order here is by battery capacity, and the OIS and main-camera columns sit right next to it, so you can spot a phone that does both.",
+  "पहले बैटरी, पर कैमरा भी ठीक चाहिए। इसलिए यहाँ क्रम बैटरी क्षमता से है, और ठीक बगल में OIS और मुख्य कैमरा कॉलम हैं, ताकि दोनों काम करने वाला फोन दिख जाए।",
+  ["battery", "ois"], ["battery", "ois", "main_cam", "charging"], ["battery", "ois", "main_cam"],
+  [("Does a 6000 mAh phone last twice as long as a 3000 mAh one?",
+    "No. Screen, chipset and software change a lot. Capacity is a good first filter, not a promise of hours.",
+    "क्या 6000 mAh वाला फोन 3000 mAh से दोगुना चलता है?",
+    "नहीं। स्क्रीन, चिपसेट और सॉफ़्टवेयर बहुत फ़र्क डालते हैं। क्षमता पहला अच्छा फ़िल्टर है, घंटों का वादा नहीं।"),
+   ("Big battery phones are heavy, right?",
+    "Often a bit. If weight matters, check it on the maker's page; we show the battery size so you know what to expect.",
+    "बड़ी बैटरी वाले फोन भारी होते हैं न?",
+    "अक्सर थोड़े। वज़न मायने रखता है तो निर्माता पेज पर देखें; हम बैटरी साइज़ दिखाते हैं ताकि अंदाज़ा रहे।")]),
+ "samsung preferred but battery more important under 25k": _f(
+  "You lean towards Samsung, but battery wins if there's a clash. So Samsung phones are listed first, all sorted by battery size, and other brands with bigger batteries follow, so you can see what you'd trade.",
+  "आपका झुकाव Samsung की तरफ़ है, पर टकराव हो तो बैटरी जीतेगी। इसलिए Samsung फोन पहले हैं, सब बैटरी साइज़ से क्रम में, और उसके बाद बड़ी बैटरी वाले दूसरे ब्रांड, ताकि दिखे कि आप क्या छोड़ रहे हैं।",
+  ["brand", "battery"], ["battery", "charging", "security", "chip"], ["battery", "security"],
+  [("Is Samsung's battery life better than its mAh suggests?",
+    "We can't say from spec sheets. Compare independent battery tests of the exact two models you're choosing between.",
+    "क्या Samsung की बैटरी उसकी mAh से बेहतर चलती है?",
+    "स्पेक शीट से यह नहीं कहा जा सकता। जिन दो मॉडल के बीच चुन रहे हैं, उनके स्वतंत्र बैटरी टेस्ट मिलाएँ।"),
+   ("Why do non-Samsung phones appear?",
+    "Because you said battery matters more. They're shown after Samsung so you can see if the battery gain is worth switching.",
+    "Samsung के अलावा फोन क्यों दिख रहे हैं?",
+    "क्योंकि आपने कहा बैटरी ज़्यादा ज़रूरी है। ये Samsung के बाद दिखाए गए हैं ताकि आप देख सकें कि बैटरी का फ़ायदा ब्रांड बदलने लायक है या नहीं।")]),
+ "5g mobile under 30000": _f(
+  "Nearly every phone at this price says 5G now, so the label alone won't help you choose. What separates them is how long they'll stay supported, so this page sorts by the maker's security-update promise.",
+  "इस दाम पर लगभग हर फोन 5G कहता है, इसलिए सिर्फ़ यह लेबल चुनने में मदद नहीं करता। फ़र्क इस बात से पड़ता है कि वे कितने साल सपोर्ट में रहेंगे, इसलिए यह पेज निर्माता के सिक्योरिटी अपडेट वादे से क्रम बनाता है।",
+  ["security", "battery"], ["security", "chip", "battery", "charging"], ["security", "battery"],
+  [("Will 5G work on Jio and Airtel?",
+    "Most recent phones support the main Indian 5G bands, but check the exact India model's band list on the maker's page if you travel or use a smaller operator.",
+    "क्या 5G Jio और Airtel पर चलेगा?",
+    "ज़्यादातर नए फोन भारत के मुख्य 5G बैंड लेते हैं, पर अगर सफ़र करते हैं या छोटा ऑपरेटर है तो निर्माता पेज पर सटीक India मॉडल के बैंड देखें।"),
+   ("Does 5G drain the battery faster?",
+    "It can, especially in weak-signal areas. You can switch to 4G in settings when you don't need the speed.",
+    "क्या 5G से बैटरी जल्दी ख़त्म होती है?",
+    "हो सकता है, ख़ासकर कमज़ोर सिग्नल में। जब स्पीड न चाहिए तब सेटिंग से 4G कर सकते हैं।")]),
+ "best camera phone under 40000": _f(
+  "Up to ₹40,000 you start seeing better sensors and sometimes telephoto lenses. We still can't crown one 'best camera' without our own photo tests, so this page leads with the highest-resolution main sensors, then OIS, with the front camera alongside.",
+  "₹40,000 तक बेहतर सेंसर और कभी-कभी टेलीफ़ोटो लेंस दिखने लगते हैं। अपने फोटो टेस्ट के बिना हम फिर भी एक 'सबसे अच्छा कैमरा' नहीं चुन सकते, इसलिए यह पेज सबसे ज़्यादा रिज़ॉल्यूशन वाले मुख्य सेंसर से शुरू करता है, फिर OIS, और साथ में फ्रंट कैमरा।",
+  ["main_cam", "ois"], ["main_cam", "ois", "front", "chip"], ["main_cam", "ois", "front"],
+  [("Do I need a telephoto lens?",
+    "Only if you often zoom, for example at events or for portraits from a distance. For daily photos the main camera matters most.",
+    "क्या टेलीफ़ोटो लेंस चाहिए?",
+    "तभी, जब आप अक्सर ज़ूम करते हैं, जैसे फ़ंक्शन में या दूर से पोर्ट्रेट। रोज़ की फोटो में मुख्य कैमरा सबसे ज़्यादा मायने रखता है।"),
+   ("Are camera scores on other sites reliable?",
+    "Each site uses its own method, so scores from different sites can't be added together. Compare sample photos taken in similar light.",
+    "दूसरी साइट के कैमरा स्कोर भरोसेमंद हैं?",
+    "हर साइट का अपना तरीका है, इसलिए अलग-अलग साइट के स्कोर जोड़े नहीं जा सकते। एक जैसी रोशनी में ली गई फोटो मिलाएँ।")]),
+ "samsung phone with good camera and battery": _f(
+  "Samsung, with both camera and battery in mind and no budget limit. Phones with OIS are listed first, then by main-camera megapixels, and the battery column helps you find the ones that do both.",
+  "Samsung, कैमरा और बैटरी दोनों को ध्यान में रखकर, बिना बजट सीमा के। OIS वाले फोन पहले, फिर मुख्य कैमरे के मेगापिक्सल से, और बैटरी कॉलम से दोनों वाले फोन ढूँढने में मदद मिलती है।",
+  ["ois", "battery"], ["ois", "main_cam", "battery", "security"], ["ois", "battery", "main_cam"],
+  [("Is the Galaxy S series worth it over the A series for camera?",
+    "S-series phones usually have bigger sensors and extra lenses, but cost much more. If you mostly shoot in daylight, an A-series phone with OIS may be enough.",
+    "कैमरे के लिए Galaxy S सीरीज़, A सीरीज़ से बेहतर है?",
+    "S सीरीज़ में आमतौर पर बड़े सेंसर और ज़्यादा लेंस होते हैं, पर दाम बहुत ज़्यादा। अगर ज़्यादातर दिन की रोशनी में फोटो लेते हैं, तो OIS वाला A सीरीज़ फोन काफ़ी हो सकता है।"),
+   ("Why is there no price limit here?",
+    "Because the question didn't set one. Use the budget pages if you have a fixed amount.",
+    "यहाँ कीमत की सीमा क्यों नहीं है?",
+    "क्योंकि सवाल में सीमा नहीं थी। तय बजट है तो बजट वाले पेज देखें।")]),
+ "phone under 25000 with amoled ois and 8gb ram": _f(
+  "Three hard conditions together: AMOLED screen, OIS camera and 8 GB physical RAM, all under ₹25,000. Very few phones in our records pass all three, so every match is shown with its full sourced specs.",
+  "तीन पक्की शर्तें एक साथ: AMOLED स्क्रीन, OIS कैमरा और 8 GB फिज़िकल RAM, सब ₹25,000 से कम में। हमारे रिकॉर्ड में बहुत कम फोन तीनों पूरी करते हैं, इसलिए हर मेल पूरी स्रोत वाली स्पेक्स के साथ दिखाया गया है।",
+  ["battery", "main_cam"], ["panel", "ois", "main_cam", "battery"], ["battery", "main_cam", "charging"],
+  [("Why so few results?",
+    "Each extra must-have cuts the list. If one condition is flexible for you, try the OIS-only or AMOLED-only answers linked from our questions page.",
+    "इतने कम नतीजे क्यों?",
+    "हर नई ज़रूरी शर्त सूची छोटी करती है। अगर कोई एक शर्त ढीली हो सकती है, तो हमारे सवालों वाले पेज से सिर्फ़ OIS या सिर्फ़ AMOLED वाले जवाब देखें।"),
+   ("Is the 8 GB variant always the one in the dated price?",
+    "Yes, for this page we only count a phone when the dated price we saw was for an 8 GB RAM variant.",
+    "क्या तारीख़ वाली कीमत हमेशा 8 GB वेरिएंट की है?",
+    "हाँ, इस पेज के लिए फोन तभी गिना गया जब देखी गई तारीख़ वाली कीमत 8 GB RAM वेरिएंट की थी।")]),
+ "best battery phone under 35000": _f(
+  "If battery is the one thing you care about, start here: phones up to ₹35,000, biggest documented battery first, with charging watts next to it so you also know how long a refill takes.",
+  "अगर आपको सिर्फ़ बैटरी की परवाह है, तो यहीं से शुरू करें: ₹35,000 तक के फोन, सबसे बड़ी बताई गई बैटरी पहले, और बगल में चार्जिंग वॉट ताकि यह भी पता रहे कि दोबारा भरने में कितना समय लगेगा।",
+  ["battery", "charging"], ["battery", "charging", "panel", "chip"], ["battery", "charging", "panel"],
+  [("Why do some phones show two battery numbers elsewhere?",
+    "Makers sometimes quote 'rated' and 'typical' capacity. We show the typical figure from the maker's India page where available.",
+    "कहीं-कहीं बैटरी के दो नंबर क्यों दिखते हैं?",
+    "निर्माता कभी 'rated' और 'typical' क्षमता दोनों बताते हैं। जहाँ उपलब्ध है, हम निर्माता के India पेज का typical आँकड़ा दिखाते हैं।"),
+   ("Can the same phone have a different battery outside India?",
+    "Yes, it happens. That's why we prefer the India page; for example Xiaomi notes a different India battery for POCO X7 Pro.",
+    "क्या भारत के बाहर उसी फोन की बैटरी अलग हो सकती है?",
+    "हाँ, ऐसा होता है। इसीलिए हम India पेज को प्राथमिकता देते हैं; जैसे Xiaomi ने POCO X7 Pro के लिए भारत में अलग बैटरी बताई है।")]),
+ "best battery phone under 50000": _f(
+  "Up to ₹50,000, big batteries now come with flagship chips too. This page sorts by documented battery capacity and adds the screen type, because a power-hungry high-resolution screen can eat into a big battery.",
+  "₹50,000 तक अब बड़ी बैटरी के साथ फ़्लैगशिप चिप भी मिलते हैं। यह पेज बताई गई बैटरी क्षमता से क्रम बनाता है और स्क्रीन टाइप जोड़ता है, क्योंकि ज़्यादा बिजली खाने वाली हाई-रिज़ॉल्यूशन स्क्रीन बड़ी बैटरी भी जल्दी ख़त्म कर सकती है।",
+  ["battery", "charging"], ["battery", "panel", "chip", "charging"], ["battery", "charging", "panel"],
+  [("Is it worth paying ₹50,000 just for battery?",
+    "Usually not. Check the ₹35,000 battery answer first; if the same capacities appear there, the extra money is buying other things.",
+    "सिर्फ़ बैटरी के लिए ₹50,000 देना ठीक है?",
+    "आमतौर पर नहीं। पहले ₹35,000 वाला बैटरी जवाब देखें; अगर वहाँ भी वैसी ही क्षमता है, तो ज़्यादा पैसा दूसरी चीज़ों के लिए जा रहा है।"),
+   ("Do silicon-carbon batteries change anything?",
+    "They pack more mAh into the same space. The mAh figure already reflects that, so compare the numbers as shown.",
+    "क्या सिलिकॉन-कार्बन बैटरी से कुछ बदलता है?",
+    "इनमें उसी जगह में ज़्यादा mAh आ जाता है। mAh का आँकड़ा यह पहले ही दिखाता है, इसलिए नंबर वैसे ही मिलाएँ।")]),
+ "galaxy a36 vs galaxy a56": _f(
+  "Two Samsung siblings that look alike. The table below puts their maker-sourced specs side by side, and the lines under it call out only where they actually differ, so you can see whether the A56's extra cost buys something you'll use.",
+  "Samsung के दो मिलते-जुलते भाई। नीचे की टेबल दोनों की निर्माता-स्रोत वाली स्पेक्स साथ रखती है, और उसके नीचे की लाइनें सिर्फ़ वहीं बताती हैं जहाँ सच में फ़र्क है, ताकि आप देख सकें कि A56 का ज़्यादा दाम किसी काम की चीज़ दिलाता है या नहीं।",
+  ["battery"], ["chip", "panel", "main_cam", "ois", "battery", "charging", "security"], ["diff"],
+  [("Do both get the same number of updates?",
+    "Check the 'Security updates' row in the table; both values come straight from Samsung India's pages.",
+    "क्या दोनों को उतने ही अपडेट मिलेंगे?",
+    "टेबल में 'सिक्योरिटी अपडेट' वाली लाइन देखें; दोनों मान सीधे Samsung India के पेज से हैं।"),
+   ("Which should I buy?",
+    "If the differences listed don't matter to you, the cheaper one is the sensible pick. If one of them does, that's your answer.",
+    "कौन-सा ख़रीदूँ?",
+    "अगर बताए गए फ़र्क आपके काम के नहीं, तो सस्ता वाला समझदारी है। अगर उनमें से कोई फ़र्क ज़रूरी है, तो वही आपका जवाब है।")]),
+}
+
+FAQ_HEADING = ("Questions people ask about this", "इस बारे में लोग ये भी पूछते हैं")
+NUMBERS_HEADING = ("What the numbers say", "आँकड़े क्या कहते हैं")
+GLANCE_CAPTION = ("All matching phones, sorted by {sort}. Maker-sourced values; a dash means the maker's page we checked doesn't state it.",
+                  "सभी मेल खाते फोन, {sort} के क्रम में। मान निर्माता स्रोत से हैं; डैश का मतलब जिस निर्माता पेज को देखा उसमें यह नहीं लिखा।")
+
+
+def esc(value):
+    return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def focus_for(query_norm):
+    return FOCUS.get(query_norm)
+
+
+def _num(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*", str(value or ""))
+    return float(m.group(1)) if m else None
+
+
+def _flag(value):
+    return str(value or "").strip().casefold() in {"yes", "true", "supported"}
+
+
+def metric_value(card, metric, spec):
+    key = METRICS[metric][0]
+    return spec(card, key)
+
+
+def fmt(metric, value, hi=False):
+    if value is None:
+        return "–"
+    kind = METRICS[metric][3]
+    if kind == "flag":
+        return ("हाँ" if hi else "Yes") if _flag(value) else ("नहीं लिखा" if hi else "Not stated")
+    if kind == "text":
+        return str(value)
+    n = _num(value)
+    if n is None:
+        return str(value)
+    shown = f"{n:g}"
+    if kind == "years":
+        return f"{shown} साल" if hi else f"{shown} years"
+    return f"{shown} {kind}"
+
+
+def sort_rows(rows, sort, spec, model_title, preferred_brands=()):
+    """Order rows by documented values for this question. Missing values go last."""
+    brands = {b.casefold() for b in preferred_brands}
+
+    def key(card):
+        parts = []
+        for metric in sort:
+            if metric == "brand":
+                parts.append(0 if str(card.get("brand", "")).casefold() in brands else 1)
+                continue
+            asc = metric.endswith("_asc")
+            name = metric.removesuffix("_asc")
+            value = metric_value(card, name, spec)
+            if METRICS[name][3] == "flag":
+                parts.append(0 if _flag(value) else 1)
+                continue
+            n = _num(value)
+            if n is None:
+                parts.append(float("inf"))
+            else:
+                parts.append(n if asc else -n)
+        parts.append(model_title(card).casefold())
+        return tuple(parts)
+
+    return sorted(rows, key=key)
+
+
+def sort_phrase(sort, hi=False):
+    first = sort[0]
+    if first == "brand" and len(sort) > 1:
+        tail = SORT_PHRASE.get(sort[1], SORT_PHRASE["battery"])[int(hi)]
+        return SORT_PHRASE["brand"][int(hi)] + (", फिर " if hi else ", then ") + tail
+    return SORT_PHRASE.get(first, SORT_PHRASE["battery"])[int(hi)]
+
+
+def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15):
+    head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
+    body = []
+    for card in rows[:limit]:
+        name = model_title(card)
+        url = link_for(card)
+        cell = f'<a href="{esc(url)}">{esc(name)}</a>' if url else esc(name)
+        ref = card.get("research_budget_reference") or {}
+        variant = f'{ref["ram_gb"]}/{ref["storage_gb"]} GB' if ref.get("ram_gb") and ref.get("storage_gb") else "–"
+        tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
+        body.append(f"<tr><th scope=\"row\">{cell}</th><td>{esc(variant)}</td>{tds}</tr>")
+    more = ""
+    if len(rows) > limit:
+        more = (f"<p>{len(rows) - limit} और फोन भी शर्तें पूरी करते हैं; पूरी सूची सवालों की कवरेज पेज पर है।</p>" if hi
+                else f"<p>{len(rows) - limit} more phones also match; they are counted on the question coverage page.</p>")
+    caption = GLANCE_CAPTION[int(hi)].format(sort=sort_phrase(sort, hi))
+    if len(rows) == 2 and "diff" in sort:
+        caption = ("दोनों फोन साथ-साथ। मान निर्माता स्रोत से हैं।" if hi else "Both phones side by side. Maker-sourced values.")
+    return ('<div class="table-wrap"><table class="answer-glance"><caption>' + esc(caption) + "</caption><thead><tr>"
+            + ("<th scope=\"col\">फोन</th><th scope=\"col\">वेरिएंट</th>" if hi else "<th scope=\"col\">Phone</th><th scope=\"col\">Variant</th>")
+            + head + "</tr></thead><tbody>" + "".join(body) + "</tbody></table></div>" + more)
+
+
+SUPERLATIVE = {
+    "battery": ("Largest battery", "सबसे बड़ी बैटरी"),
+    "charging": ("Fastest wired charging", "सबसे तेज़ वायर्ड चार्जिंग"),
+    "refresh": ("Highest refresh rate", "सबसे ज़्यादा रिफ्रेश रेट"),
+    "screen": ("Largest screen", "सबसे बड़ी स्क्रीन"),
+    "main_cam": ("Highest-resolution main camera", "सबसे ज़्यादा मेगापिक्सल वाला मुख्य कैमरा"),
+    "front": ("Highest-resolution front camera", "सबसे ज़्यादा मेगापिक्सल वाला फ्रंट कैमरा"),
+    "security": ("Longest security-update promise", "सबसे लंबा सिक्योरिटी अपडेट वादा"),
+}
+
+
+def _norm_name(text):
+    return re.sub(r"[^a-z0-9]+", " ", str(text or "").casefold()).strip()
+
+
+def dedupe_rows(rows, spec, model_title):
+    """Hide listing duplicates of one phone (suffix or colour-name records).
+
+    Two rows count as the same phone only when the brand matches, every
+    documented metric value is identical, and one name is the other plus extra
+    trailing words (e.g. "P4R 5G" / "P4R 5G Smartphone", "T4x" / "T4x 5G") or
+    the two differ only in a final colour word. The data records themselves
+    are untouched; this only avoids listing one phone twice on a page.
+    """
+    kept = []
+    for card in rows:
+        sig = tuple(str(metric_value(card, m, spec)) for m in METRICS if m != "chip")
+        chip = _norm_name(metric_value(card, "chip", spec))
+        name = _norm_name(card.get("model"))
+        dup = None
+        for i, other in enumerate(kept):
+            if str(other.get("brand", "")).casefold() != str(card.get("brand", "")).casefold():
+                continue
+            if tuple(str(metric_value(other, m, spec)) for m in METRICS if m != "chip") != sig:
+                continue
+            ochip = _norm_name(metric_value(other, "chip", spec))
+            if not (ochip.startswith(chip) or chip.startswith(ochip)):
+                continue
+            oname = _norm_name(other.get("model"))
+            a, b = sorted((name, oname), key=len)
+            same_stem = a.rsplit(" ", 1)[0] == b.rsplit(" ", 1)[0] and " " in a and " " in b
+            if b.startswith(a + " ") or same_stem:
+                dup = i
+                break
+        if dup is None:
+            kept.append(card)
+            continue
+        other = kept[dup]
+        better = (card.get("status") == "OFFICIAL_VERIFIED" and other.get("status") != "OFFICIAL_VERIFIED") or (
+            card.get("status") == other.get("status") and len(_norm_name(card.get("model"))) < len(_norm_name(other.get("model"))))
+        if better:
+            kept[dup] = card
+    return kept
+
+
+def number_notes(rows, notes, spec, model_title, hi=False):
+    n = len(rows)
+    out = []
+    if not rows:
+        return out
+    for metric in notes:
+        if metric == "diff":
+            continue
+        asc = metric.endswith("_asc")
+        name = metric.removesuffix("_asc")
+        key_label = METRICS[name][2] if hi else METRICS[name][1]
+        values = [(c, metric_value(c, name, spec)) for c in rows]
+        known = [(c, v) for c, v in values if v is not None]
+        kind = METRICS[name][3]
+        if kind == "flag":
+            k = sum(1 for _, v in known if _flag(v))
+            out.append(f"{n} में से {k} फोन के निर्माता पेज पर मुख्य कैमरे में OIS लिखा है।" if hi
+                       else f"{k} of {n} phones have OIS listed for the main camera on the maker's page.")
+            continue
+        if kind == "text":
+            if name == "panel":
+                oled = sum(1 for _, v in known if "oled" in str(v).casefold())
+                lcd = sum(1 for _, v in known if "lcd" in str(v).casefold())
+                out.append(f"स्क्रीन: {oled} फोन OLED/AMOLED, {lcd} फोन LCD, {n - len(known)} में टाइप नहीं लिखा।" if hi
+                           else f"Screens: {oled} OLED/AMOLED, {lcd} LCD, {n - len(known)} with no type stated.")
+            continue
+        nums = [(c, _num(v)) for c, v in known if _num(v) is not None]
+        if not nums:
+            out.append(f"किसी भी फोन के निर्माता पेज पर {key_label} नहीं लिखा मिला।" if hi
+                       else f"None of these phones has {key_label.lower()} stated on the maker page we checked.")
+            continue
+        pick = min(nums, key=lambda x: x[1]) if asc else max(nums, key=lambda x: x[1])
+        low = min(x[1] for x in nums)
+        high = max(x[1] for x in nums)
+        val = fmt(name, pick[1], hi)
+        if asc:
+            line = (f"सबसे छोटी स्क्रीन: {model_title(pick[0])} ({val})। यहाँ स्क्रीन {low:g} से {high:g} इंच तक है।" if hi
+                    else f"Smallest screen here: {model_title(pick[0])} at {val}. Screens range from {low:g} to {high:g} inches.")
+        else:
+            span = f"{fmt(name, low, hi)} – {fmt(name, high, hi)}"
+            sup = SUPERLATIVE.get(name, (f"Highest {key_label.lower()}", f"सबसे ज़्यादा {key_label}"))[int(hi)]
+            line = (f"{sup}: {model_title(pick[0])} ({val})। इन फोन में दायरा {span}।" if hi
+                    else f"{sup}: {model_title(pick[0])} at {val}. Range across these phones: {span}.")
+        missing = n - len(nums)
+        if missing:
+            line += (f" {missing} फोन में यह जानकारी निर्माता पेज पर नहीं मिली।" if hi
+                     else f" {missing} {'phone has' if missing == 1 else 'phones have'} no maker-stated figure.")
+        out.append(line)
+    return out
+
+
+def diff_notes(rows, cols, spec, model_title, hi=False):
+    if len(rows) != 2:
+        return []
+    a, b = rows
+    out = []
+    for c in cols:
+        va, vb = metric_value(a, c, spec), metric_value(b, c, spec)
+        if va is None or vb is None:
+            continue
+        if str(va).strip().casefold() == str(vb).strip().casefold():
+            out.append(f"{METRICS[c][2]}: दोनों में एक जैसा ({fmt(c, va, hi)})।" if hi
+                       else f"{METRICS[c][1]}: the same on both ({fmt(c, va, hi)}).")
+        else:
+            out.append(f"{METRICS[c][2]}: {model_title(a)} में {fmt(c, va, hi)}, {model_title(b)} में {fmt(c, vb, hi)}।" if hi
+                       else f"{METRICS[c][1]}: {fmt(c, va, hi)} on the {model_title(a)} vs {fmt(c, vb, hi)} on the {model_title(b)}.")
+    # Differences first, sameness after.
+    return sorted(out, key=lambda s: ("एक जैसा" in s) or ("the same" in s))
+
+
+def faq_html(focus, hi=False):
+    items = "".join(
+        f"<details><summary>{esc(q_hi if hi else q_en)}</summary><p>{esc(a_hi if hi else a_en)}</p></details>"
+        for q_en, a_en, q_hi, a_hi in focus["faq"])
+    return f'<section class="answer-faq"><h2>{esc(FAQ_HEADING[int(hi)])}</h2>{items}</section>'
