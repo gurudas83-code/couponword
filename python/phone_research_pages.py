@@ -104,7 +104,11 @@ BRAND_DISPLAY = {"lava": "Lava", "samsung": "Samsung"}
 def model_title(card: dict) -> str:
     brand = str(card.get("brand") or "").strip()
     brand = BRAND_DISPLAY.get(brand, brand)
-    return f'{brand} {card["model"]}'.strip()
+    model = str(card["model"]).strip()
+    # "Xiaomi/Redmi" + "Redmi 17 5G" -> "Redmi 17 5G", not "Xiaomi/Redmi Redmi 17 5G".
+    if any(model.casefold().startswith(part.strip().casefold() + " ") for part in brand.split("/") if part.strip()):
+        return model
+    return f'{brand} {model}'.strip()
 
 
 def value_text(value: object) -> str:
@@ -466,7 +470,8 @@ def render_card(card: dict, *, image_root: Path | None = None) -> str:
             f'<figcaption>{credit}</figcaption></figure>'
         )
     checked = dated(card.get("research_checked_at"))
-    check_note = f'<p class="mobile-fact-small">Specs checked: <time datetime="{checked}">{checked}</time></p>' if checked else ""
+    from python.phone_guides import readable_check_date
+    check_note = f'<p class="mobile-fact-small">Specs checked: <time datetime="{checked}">{esc(readable_check_date(checked))}</time></p>' if checked else ""
     return f'<article class="mobile-fact-card">{image}<h3>{link(path, title)}</h3><p>{facts or "Documented specification sources available"}</p>{check_note}<p><a href="{esc(path)}">View full specifications →</a></p></article>'
 
 
@@ -570,6 +575,14 @@ def documented_topics(specs: list[tuple[str, dict]]) -> str:
     return ", ".join(topics[:-1]) + " and " + topics[-1]
 
 
+def readable_date_html(value) -> str:
+    """'2026-11-04' -> <time datetime="2026-11-04">4 Nov 2026</time>; other text stays as is."""
+    from python.phone_guides import readable_check_date
+    iso = re.search(r"\d{4}-\d{2}-\d{2}", str(value))
+    text = esc(readable_check_date(value))
+    return f'<time datetime="{iso.group(0)}">{text}</time>' if iso else text
+
+
 def render_model(card: dict, related: list[dict]) -> str:
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
@@ -583,7 +596,7 @@ def render_model(card: dict, related: list[dict]) -> str:
     if review:
         checked_sources = (
             '<p class="mobile-fact-small">We re-checked the maker’s page on '
-            + esc(review["review_date"])
+            + readable_date_html(review["review_date"])
             + ' to confirm this is the right model. '
             + esc(review["known_limitations"]) + '</p>'
         )

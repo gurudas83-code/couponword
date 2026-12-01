@@ -33,8 +33,8 @@ def budget_examples(destination, guide, hindi=False):
     if not selected:
         return budget_lane_widgets(destination, guide, hindi)
     heading = "शोध शुरू करने के लिए मॉडल" if hindi else "Models to start researching"
-    note = ("पुरानी कीमत के प्रमाण पर आधारित उदाहरण; नाम के क्रम में, प्रदर्शन रैंकिंग नहीं। आज की कीमत और सटीक RAM/स्टोरेज विक्रेता पर जाँचें।" if hindi else
-            "Examples with dated budget evidence, in alphabetical order, not a performance ranking. Confirm today’s price and exact RAM/storage at the retailer. Prices do not affect performance scores.")
+    note = ("पुरानी कीमत के प्रमाण पर आधारित उदाहरण; नाम के क्रम में, प्रदर्शन रैंकिंग नहीं। आज की कीमत और सटीक RAM/स्टोरेज विक्रेता पर जाँचें। वास्तविक बैटरी रनटाइम और कैमरा गुणवत्ता सिर्फ इन आँकड़ों से तय नहीं होते।" if hindi else
+            "Examples with dated budget evidence, in alphabetical order, not a performance ranking. Confirm today’s price and exact RAM/storage at the retailer. Prices do not affect performance scores, and the specifications below cannot tell you real battery runtime or camera quality.")
     parts = []
     for card in selected[:6]:
         title = model_title(card)
@@ -46,9 +46,7 @@ def budget_examples(destination, guide, hindi=False):
         date = esc(readable_check_date(ref["checked_at"]))
         if iso:
             date = f'<time datetime="{iso.group(0)}">{date}</time>'
-        parts.append(f'<li><h3><a href="{path}">{esc(title)}</a></h3><p>{facts}</p><p>{date_label}: {date}. '
-                     + ("सीमा: वास्तविक बैटरी रनटाइम और कैमरा गुणवत्ता सिर्फ इन आँकड़ों से तय नहीं होते।" if hindi else "Trade-off to check: these specifications do not establish real battery runtime or camera quality.")
-                     + '</p></li>')
+        parts.append(f'<li><h3><a href="{path}">{esc(title)}</a></h3><p>{facts}</p><p>{date_label}: {date}.</p></li>')
     return f'<section class="budget-examples"><h2>{heading}</h2><p>{note}</p><ul>'+"".join(parts)+'</ul></section>' + budget_lane_widgets(destination, guide, hindi)
 
 

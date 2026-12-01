@@ -344,11 +344,20 @@ def card_spec_summary(card):
     return " · ".join(x for x in groups if x)
 
 
+def phone_name(card):
+    """Brand + model without repeating the brand ("Redmi Redmi 15A 5G" -> "Redmi 15A 5G")."""
+    brand, model = str(card["brand"]).strip(), str(card["model"]).strip()
+    parts = [p.strip().casefold() for p in brand.split("/") if p.strip()]
+    if any(model.casefold().startswith(p + " ") for p in parts):
+        return model
+    return f"{brand} {model}".strip()
+
+
 def render_watch_schema(rows, cards):
     elements = []
     for index, row in enumerate(rows, 1):
         card = cards[row["model_key"]]
-        name = f'{card["brand"]} {card["model"]}'.strip()
+        name = phone_name(card)
         anchor = re.sub(r"[^a-z0-9]+", "-", row["model_key"]).strip("-")
         elements.append({"@type": "ListItem", "position": index, "name": name,
                          "url": "https://coupon-world.in" + ROUTE + "#watch-" + anchor})
@@ -538,7 +547,7 @@ def publish(output, snapshot_path=None):
     for row in rows[:10]:
         key = row["model_key"]
         card = cards[key]
-        name = f'{card["brand"]} {card["model"]}'.strip()
+        name = phone_name(card)
         candidates = []
         for store in PLATFORMS:
             _, prices = displayable_prices(store, stores.get(key, {}).get(store, {}), now)
