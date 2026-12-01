@@ -48,7 +48,7 @@
         },
         {
           "label": "Maker-listed example RAM/storage",
-          "value": "4GB / 128GB",
+          "value": "4GB+128GB",
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-A076BZKBINS/"
         }
       ],
@@ -98,7 +98,7 @@
         },
         {
           "label": "Maker-listed example RAM/storage",
-          "value": "8GB / 128GB",
+          "value": "8GB+128GB",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
         }
       ],
@@ -148,7 +148,7 @@
         },
         {
           "label": "Maker-listed example RAM/storage",
-          "value": "8GB / 128GB",
+          "value": "8GB+128GB",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
         }
       ],
@@ -242,8 +242,8 @@
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         },
         {
-          "label": "Rear main camera",
-          "value": "50 MP",
+          "label": "Rear cameras",
+          "value": "50 MP + 0.08 MP",
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         },
         {
