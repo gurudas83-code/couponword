@@ -177,7 +177,7 @@ def _research_page(card: dict) -> str:
     commerce = f'''<section class="cr-commerce" aria-labelledby="commerce-title">
 <h2 id="commerce-title">Customer buying details</h2>
 <dl class="cr-commerce-grid">
-<div><dt>Exact variant</dt><dd>{esc(variant)}</dd></div>
+<div><dt>Maker-listed RAM/storage</dt><dd>{esc(variant)}</dd></div>
 <div><dt>Verified image</dt><dd>{esc(image_text)}</dd></div>
 <div><dt>Current price</dt><dd><strong>Current price unavailable</strong><br><small>Live authorized retailer feed required.</small></dd></div>
 <div><dt>Stock status</dt><dd><strong>Not verified</strong><br><small>Stock changes by retailer and pincode.</small></dd></div>
