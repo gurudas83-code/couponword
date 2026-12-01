@@ -491,9 +491,9 @@ def _detail_page(card: dict) -> str:
         + editorial + '</article>'
     )
     html = doc(name + " — manufacturer-source India specifications",
-               "India manufacturer-source specifications and retailer searches for " +
-               name + ("; dated vivo Store and Flipkart prices." if fold6
-                       else "; prices are unavailable until verified."),
+               name + " specifications for India, each linked to the maker's own India page, "
+               "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
+                       else ". No price is shown until one is verified."),
                route, body, schema(name, route, "phones"))
     return html.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"', 1)
