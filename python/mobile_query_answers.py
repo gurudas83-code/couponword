@@ -46,6 +46,16 @@ MEMORY_QUERIES = [
     "is the second phone battery better", "Samsung A vs OnePlus",
     "phone under 35000", "phone under 40000", "phone under 60000", "phone under 70000",
     "phone under 80000", "phone under 90000", "phone under 100000",
+    # 2026-12-01: third batch of recovered shopper wordings. Only wordings that
+    # produced a distinct, >=2-match, non-duplicate answer in the generator are
+    # kept; merged/duplicate/zero-evidence candidates were dropped.
+    "OIS camera phone under 30000", "5000mAh battery phone under 20000",
+    "5G mobile under 20000", "5G mobile under 25000",
+    "120Hz display phone under 20000", "120Hz AMOLED phone under 30000",
+    "gaming phone under 40000", "phone for BGMI under 30000",
+    "fast charging phone under 25000", "fast charging phone under 30000",
+    "clean UI phone under 20000",
+    "phone for office use under 25000", "phone for student under 25000",
 ]
 
 # Individually reviewed, distinct shopper decisions. Successful filtering alone
@@ -68,6 +78,16 @@ INDEX_REVIEW_QUERIES = {
     "Samsung preferred but battery more important under 25k", "best camera phone under 40000",
     "best battery phone under 50000", "simple phone with good battery for parents", "Samsung only phone under 30000",
     "Samsung phone with good camera and battery",
+    # 2026-12-01: third reviewed batch. Each listed wording produced a distinct
+    # answer with >=2 manufacturer-documented matches and no duplicate/existing
+    # collision in the generator ledger before being added here.
+    "OIS camera phone under 30000", "5000mAh battery phone under 20000",
+    "5G mobile under 20000", "5G mobile under 25000",
+    "120Hz display phone under 20000", "120Hz AMOLED phone under 30000",
+    "gaming phone under 40000", "phone for BGMI under 30000",
+    "fast charging phone under 25000", "fast charging phone under 30000",
+    "clean UI phone under 20000",
+    "phone for office use under 25000", "phone for student under 25000",
 }
 
 EDITORIAL_TITLES = {
@@ -102,6 +122,19 @@ EDITORIAL_TITLES = {
  'simple phone with good battery for parents':('Simple phones with good battery for parents','माता-पिता के लिए सरल और अच्छी बैटरी वाले फोन'),
  'samsung only phone under 30000':('Samsung phones under ₹30,000: documented options','₹30,000 से कम Samsung फोन: दस्तावेज़ित विकल्प'),
  'samsung phone with good camera and battery':('Samsung phones with strong camera and battery specs','अच्छे कैमरा और बैटरी वाले Samsung फोन'),
+ 'ois camera phone under 30000':('Phones with OIS under ₹30,000','₹30,000 से कम OIS कैमरा वाले फोन'),
+ '5000mah battery phone under 20000':('5000 mAh battery phones under ₹20,000','₹20,000 से कम 5000 mAh बैटरी वाले फोन'),
+ '5g mobile under 20000':('5G phones under ₹20,000: regional and variant checks','₹20,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
+ '5g mobile under 25000':('5G phones under ₹25,000: regional and variant checks','₹25,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
+ '120hz display phone under 20000':('120 Hz display phones under ₹20,000','₹20,000 से कम के 120 Hz डिस्प्ले फोन'),
+ '120hz amoled phone under 30000':('120 Hz AMOLED phones under ₹30,000','₹30,000 से कम के 120 Hz AMOLED फोन'),
+ 'gaming phone under 40000':('Gaming phones under ₹40,000: hardware and test evidence','₹40,000 से कम के गेमिंग फोन: हार्डवेयर और परीक्षण'),
+ 'phone for bgmi under 30000':('Phones for BGMI under ₹30,000: hardware to check','₹30,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
+ 'fast charging phone under 25000':('Fast-charging phones under ₹25,000: watts and charger-in-box','₹25,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
+ 'fast charging phone under 30000':('Fast-charging phones under ₹30,000: watts and charger-in-box','₹30,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
+ 'clean ui phone under 20000':('Clean-software phones under ₹20,000','₹20,000 से कम साफ़ सॉफ़्टवेयर वाले फोन'),
+ 'phone for office use under 25000':('Phones for office use under ₹25,000','कार्यालय उपयोग के लिए ₹25,000 से कम के फोन'),
+ 'phone for student under 25000':('Phones for students under ₹25,000: study-first checks','विद्यार्थियों के लिए ₹25,000 से कम के फोन'),
 }
 
 # Editorial advice is deliberately topic-specific. Manufacturer specifications
