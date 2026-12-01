@@ -13757,34 +13757,101 @@
       "status": "OFFICIAL_VERIFIED",
       "status_reason": "Official vivo India product specifications and 12GB+256GB store listing verified; stated availability begins 3 December 2026. Retail stock and checkout eligibility not independently confirmed.",
       "specifications": {
-        "chipset": "MediaTek Dimensity 9600M",
-        "ram_gb": 12,
-        "storage_gb": 256,
-        "display_type": "Flexible AMOLED",
-        "display_inches": 6.59,
-        "display_resolution": "2750 × 1260",
-        "display_refresh_max_hz": 144,
-        "rear_main_mp": 50,
-        "rear_ultrawide_mp": 50,
-        "rear_telephoto_mp": 64,
-        "front_mp": 50,
-        "ois": true,
-        "battery_mah_typical": 7500,
-        "wired_charging_max_w": 90,
-        "wireless_charging_max_w": 40,
-        "launch_android": "Android 17",
-        "operating_system": "OriginOS 7",
-        "ip_rating": "IP68/IP69",
-        "network_support": "5G",
-        "official_store_price_inr": 119999,
-        "official_store_mrp_inr": 169999,
-        "price_checked_on": "2026-12-01",
-        "availability_note": "vivo India says availability starts 3 December 2026; verify live stock at retailer."
+        "chipset": {
+          "label": "Chipset",
+          "value": "MediaTek Dimensity 9600M; 8-core, 3 nm; 1×4.21 GHz + 3×3.5 GHz + 4×2.7 GHz",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Not stated on the official India specification page",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "ram_gb": {
+          "label": "RAM",
+          "value": 12,
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "storage_gb": {
+          "label": "Storage",
+          "value": "256 GB UFS 4.1",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "display_size_description": {
+          "label": "Display size",
+          "value": "16.74 cm (6.59 inches)",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2750 × 1260 pixels",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "display_type": {
+          "label": "Display technology",
+          "value": "Flexible AMOLED",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "display_refresh_description": {
+          "label": "Display refresh rate",
+          "value": "60 / 90 / 120 / 144 Hz",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main (1/1.28-inch, f/1.68, OIS, CIPA 5.5) + 50 MP ultra-wide (f/2.0, autofocus) + 64 MP ZEISS APO telephoto (f/2.55, OIS, CIPA 5.5)",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "front_camera_system": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0, 20 mm equivalent, 92° field of view",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7500 mAh typical; 7270 mAh rated minimum",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "charging_description": {
+          "label": "Charging",
+          "value": "90 W wired FlashCharge and 40 W wireless FlashCharge",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "operating_system": {
+          "label": "Operating system",
+          "value": "OriginOS 7 based on Android 17",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 / IP69",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        },
+        "network_support": {
+          "label": "Network",
+          "value": "5G; dual nano-SIM",
+          "source_url": "https://www.vivo.com/in/products/param/x500",
+          "checked_date": "2026-12-01"
+        }
       },
       "missing_specifications": [
-        "GPU",
-        "expandable storage",
-        "India launch offers"
+        "Independent battery/camera testing",
+        "Retailer stock and checkout price",
+        "Long-term software support policy"
       ],
       "source_urls": [
         "https://www.vivo.com/in/products/param/x500",
@@ -13795,24 +13862,30 @@
       "image_status": "PLACEHOLDER",
       "available_specification_fields": [
         "chipset",
+        "gpu",
         "ram_gb",
         "storage_gb",
-        "display_type",
-        "display_inches",
+        "display_size_description",
         "display_resolution",
-        "display_refresh_max_hz",
-        "rear_main_mp",
-        "rear_ultrawide_mp",
-        "rear_telephoto_mp",
-        "front_mp",
-        "ois",
-        "battery_mah_typical",
-        "wired_charging_max_w",
-        "wireless_charging_max_w",
+        "display_type",
+        "display_refresh_description",
+        "rear_camera_system",
+        "front_camera_system",
+        "battery_capacity_description",
+        "charging_description",
         "operating_system",
         "ip_rating",
         "network_support"
-      ]
+      ],
+      "research_checked_at": "2026-12-01",
+      "official_store_listing": {
+        "amount_inr": 119999,
+        "mrp_inr": 169999,
+        "checked_at": "2026-12-01",
+        "source_url": "https://shop.vivo.com/in/product/10382?from=X500",
+        "availability_starts_on": "2026-12-03",
+        "note": "Store listing observed before stated availability date; recheck seller, stock and checkout amount."
+      }
     }
   ],
   "records": [
