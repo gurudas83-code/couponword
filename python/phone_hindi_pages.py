@@ -6,6 +6,7 @@ Budget pages are intentionally noindex until there are audited Top-3 results.
 from __future__ import annotations
 
 import html
+import re
 import json
 from pathlib import Path
 from urllib.parse import urlencode
@@ -111,7 +112,7 @@ GUIDE_COPY = {
 
 SPEC_LABELS = {
  "chipset": "चिपसेट", "gpu": "ग्राफ़िक्स प्रोसेसर", "display_type": "स्क्रीन का प्रकार",
- "display_inches": "स्क्रीन का आकार", "display_resolution": "स्क्रीन रेजोल्यूशन",
+ "display_inches": "स्क्रीन का आकार", "display_resolution": "स्क्रीन रेज़ोल्यूशन",
  "display_refresh_max_hz": "अधिकतम रिफ्रेश रेट", "battery_mah_typical": "सामान्य बैटरी क्षमता",
  "battery_mah": "बैटरी क्षमता", "charging_wired_w": "वायर्ड चार्जिंग",
  "rear_main_mp": "मुख्य रियर कैमरा", "front_camera_mp": "फ्रंट कैमरा",
@@ -122,7 +123,7 @@ SPEC_LABELS = {
  "battery_and_charging": "बैटरी और चार्जिंग", "battery_capacity_description": "बैटरी क्षमता",
  "charging_description": "चार्जिंग", "wired_charging_max_w": "वायर्ड चार्जिंग",
  "display_type_description": "डिस्प्ले की जानकारी", "display_size_description": "स्क्रीन के आकार का विवरण",
- "display_resolution_description": "स्क्रीन रेजोल्यूशन का विवरण", "display_refresh_description": "रिफ्रेश रेट",
+ "display_resolution_description": "स्क्रीन रेज़ोल्यूशन का विवरण", "display_refresh_description": "रिफ्रेश रेट",
  "durability": "मज़बूती / IP रेटिंग", "front_mp": "फ्रंट कैमरा", "front_camera_system": "फ्रंट कैमरा सिस्टम",
  "rear_camera_system": "रियर कैमरा", "rear_ultrawide_mp": "अल्ट्रा-वाइड कैमरा", "rear_telephoto_mp": "टेलीफोटो कैमरा",
  "launch_android": "लॉन्च के समय Android", "operating_system": "ऑपरेटिंग सिस्टम",
@@ -137,7 +138,10 @@ def hindi_summary(card: dict, model: str) -> str:
         return item.get("value") if isinstance(item, dict) else None
     parts = []
     chip = str(val("chipset") or "").replace("®", "").replace("™", "").strip().rstrip(".").lstrip(": ")
-    if chip and any(ch.isalpha() for ch in chip.replace("GHz", "")):
+    chip = re.sub(r"\s+(?:chip|Chipset)$", "", chip)  # "A18 Pro chip" -> no "chip चिपसेट"
+    # A CPU-clock line ("Octa-core processor up to 1.8GHz") is not a chipset name.
+    clock_only = re.search(r"ghz", chip, re.I) and not re.search(r"snapdragon|exynos|dimensity|helio|bionic|tensor|mediatek|unisoc|\bA\d+", chip, re.I)
+    if chip and not clock_only and any(ch.isalpha() for ch in chip.replace("GHz", "")):
         parts.append(f"{chip} चिपसेट")
     if val("display_inches"):
         hz = val("display_refresh_max_hz")

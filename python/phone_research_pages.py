@@ -107,7 +107,9 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
     value = value_text(item.get("value"))
     if key == "chipset" and re.search(r"ghz", value, re.I) and not re.search(r"snapdragon|exynos|dimensity|bionic|tensor|mediatek|unisoc", value, re.I):
         return "प्रोसेसर (CPU क्लॉक; चिपसेट का नाम पक्का नहीं)" if hindi else "Processor (CPU clock; chip name not confirmed)"
-    if "display_type" in key and re.search(r"colou?r depth|16m", value, re.I):
+    if "display_type" in key and re.search(r"colou?r depth|16m", value, re.I) and not re.search(r"\d{3,4}\s*[x×*]\s*\d{3,4}|\binch\b|\d\"", value):
+        # Only a pure colour-depth row; a full display description that merely
+        # mentions colour depth (Redmi A3x) stays "Display details".
         return "स्क्रीन के रंग" if hindi else "Display colours"
     label = str(item.get("label") or key.replace("_", " ").title())
     if key == "display_type" and label == "Display":
@@ -118,6 +120,9 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
         # Samsung lists the diagonal in cm; the inch row is also called
         # "Display size", so name the unit to avoid two identical labels.
         return "स्क्रीन का आकार (सेमी)" if hindi else "Display size (cm)"
+    # Same label style as every other phone (Apple records say "... detail").
+    label = {("durability", "Durability detail"): "Durability",
+             ("display_type_description", "Display type detail"): "Display technology"}.get((key, label), label)
     if key == "display_type_description" and label == "Display technology":
         # The short display_type row already uses "Display technology".
         return "डिस्प्ले की जानकारी" if hindi else "Display details"
@@ -146,7 +151,10 @@ def specification_value(key: str, item: dict) -> str:
         value = re.sub(r"\s+GPU$", "", value)  # label already says GPU
         value = re.sub(r"\s+NPU\s+\d+$", "", value)  # NPU is a separate unit, not the GPU
     if key == "chipset":
-        value = re.sub(r"\s+Chipset\.?$", "", value)  # label already says Chipset
+        value = re.sub(r"\s+(?:Chipset|chip)\.?$", "", value)  # label already says Chipset ("A18 chip" -> "A18")
+    # Stray space before commas copied from maker pages ("MIUI 14 , Android 13").
+    value = re.sub(r"\s+,(?=\s|[A-Za-z])", ",", value)
+    value = re.sub(r",(?=[A-Za-z])", ", ", value)
     if key in ("battery_capacity_description",) and re.fullmatch(r"[0-9]+", value):
         return value + " mAh"
     if value.endswith(".") and value.count(". ") == 0 and len(value) < 90:
