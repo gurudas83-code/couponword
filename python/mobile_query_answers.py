@@ -473,7 +473,7 @@ def model_card(card,hi=False):
     for item in card.get("retailer_search_links") or []:
         url=amazon_link(str(item.get("url") or ""))
         if urlsplit(url).hostname not in {"www.amazon.in","www.flipkart.com","www.croma.com"}:continue
-        label=(("Croma की श्रेणी देखें" if hi else "Browse Croma category") if item["retailer"]=="Croma" else (item["retailer"]+" पर खोजें" if hi else "Search "+item["retailer"]))
+        label=(("Croma की श्रेणी देखें" if hi else "Browse Croma category") if item["retailer"]=="Croma" and "/search" not in url else (item["retailer"]+" पर खोजें" if hi else "Search "+item["retailer"]))
         links.append(f'<a href="{esc(url)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{esc(label)}</a>')
     dates=sorted({str(v.get("checked_at") or v.get("checked_date") or "") for _,v in fields if v.get("checked_at") or v.get("checked_date")})
     dates_text=", ".join(readable_check_date(d) for d in dates) or (readable_check_date(card["research_checked_at"]) if card.get("research_checked_at") else ("दर्ज नहीं" if hi else "Not recorded"))

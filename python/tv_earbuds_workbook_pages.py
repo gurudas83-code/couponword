@@ -154,6 +154,8 @@ def display_spec(field):
     if label.casefold() == "drivers":
         value = re.sub(r"(\d)\s*\+\s*(\d)", r"\1 + \2", value)
         value = re.sub(r"(\d)mm\b", r"\1 mm", value)
+        # "11 + 6 mm" -> "11 mm + 6 mm", the style the other earbud pages use.
+        value = re.sub(r"(\d+(?:\.\d+)?) \+ (\d+(?:\.\d+)?) mm\b", r"\1 mm + \2 mm", value)
     if label.casefold() == "codecs":
         # Same list style as the other accessory pages: "LHDC 5.0 / AAC / SBC".
         value = re.sub(r"\s*/\s*", " / ", value)
@@ -673,8 +675,8 @@ def publish_workbook_catalogue(destination):
         insertion='<section class="cr-guidance"><h2>Expanded India research list</h2>' \
             '<p>Explore <a href="'+list_route(cat)+'">the 20-model India '+ \
             ('TV' if cat=="tvs" else 'earbuds')+ \
-            ' comparison</a> with dated Amazon, Flipkart and Croma listing references. ' \
-            'Not current stock or verified purchase offers.</p></section>'
+            ' comparison</a> with Amazon, Flipkart and Croma links and dated Flipkart/Croma price ' \
+            'references where recorded. Not current stock or verified purchase offers.</p></section>'
         if 'Expanded India research list' not in html:
             html=html.replace("</main>",insertion+"</main>",1)
             oldhub.write_text(html,encoding="utf-8")
