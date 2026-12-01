@@ -1662,7 +1662,7 @@
     {
       "model_key": "lava|bold n2",
       "market": "IN",
-      "brand": "lava",
+      "brand": "Lava",
       "model": "Bold N2",
       "generation": null,
       "launch_year": null,
@@ -1720,7 +1720,7 @@
     {
       "model_key": "lava|bold n2 lite",
       "market": "IN",
-      "brand": "lava",
+      "brand": "Lava",
       "model": "Bold N2 Lite",
       "generation": null,
       "launch_year": null,
@@ -5521,7 +5521,7 @@
     {
       "model_key": "samsung|galaxy m17 5g mobile moonlight",
       "market": "IN",
-      "brand": "samsung",
+      "brand": "Samsung",
       "model": "Galaxy M17 5G Mobile Moonlight",
       "generation": null,
       "launch_year": null,
@@ -5550,7 +5550,7 @@
     {
       "model_key": "samsung|galaxy m17 5g mobile sapphire",
       "market": "IN",
-      "brand": "samsung",
+      "brand": "Samsung",
       "model": "Galaxy M17 5G Mobile Sapphire",
       "generation": null,
       "launch_year": null,
