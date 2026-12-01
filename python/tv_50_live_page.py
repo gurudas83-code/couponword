@@ -217,7 +217,7 @@ def xiaomi_popup_body(code):
     facts = [
         ("Display size", f"{size} inches"),
         ("Panel / backlight", "QD Mini-LED"),
-        ("Resolution", "3840 × 2160 (4K UHD)"),
+        ("Resolution", "4K UHD (3840×2160)"),
         ("Refresh rate", "60 Hz, with separate DLG 120 Hz mode"),
         ("Dimensions with stand (W × D × H)", dimensions),
         ("Weight without stand", weight),
