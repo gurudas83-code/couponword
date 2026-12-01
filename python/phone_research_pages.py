@@ -130,6 +130,10 @@ def specification_label(key: str, item: dict, hindi: bool = False) -> str:
         # Some imports label the short display_type row just "Display"; use the
         # same label as every other phone.
         label = "Display technology"
+    if key == "display_size_description" and re.search(r"(?:\b|\d)cm\b", value) and re.search(r"\bdisplay\b", value, re.I):
+        # Lava records the whole display line here ("17.13cm (6.75") Notch HD+
+        # Display with 2.5D Glass, 90 Hz ..."), which is more than a size.
+        return "डिस्प्ले की जानकारी" if hindi else "Display details"
     if key == "display_size_description" and re.search(r"(?:\b|\d)cm\b", value):  # "16.74 cm" and "17.13cm"
         # Samsung lists the diagonal in cm; the inch row is also called
         # "Display size", so name the unit to avoid two identical labels.
@@ -321,7 +325,6 @@ def breadcrumb_schema(title: str, canonical: str) -> dict:
             {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
         ],
     }
-
 
 
 def search_title(title: str, specs: dict) -> str:
@@ -566,7 +569,8 @@ def render_model(card: dict, related: list[dict]) -> str:
     canonical = SITE + path
     specs = accepted_specs(card)
     published_check = dated(card.get("research_checked_at"))
-    date_label = f'<p class="mobile-fact-small">Sources reviewed in research on <time datetime="{esc(published_check)}">{esc(published_check)}</time>. A check date is not a new market price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
+    from python.phone_guides import readable_check_date
+    date_label = f'<p class="mobile-fact-small">Specs last checked against the maker’s pages on <time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>. This is a research date, not a price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
     review = REVIEWED_ADDITIONS.get(card["model_key"])
     checked_sources = ""
     if review:
