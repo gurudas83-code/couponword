@@ -523,7 +523,8 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
         item = facts[key]
         evidence.append(
             '<li><strong>' + esc(specification_label(key, item, hindi=hindi)) + ': ' +
-            esc(specification_value(key, item)[:140]) + '</strong> · ' +
+            esc((hindi_specification_value(specification_value(key, item)) if hindi
+                 else specification_value(key, item))[:140]) + '</strong> · ' +
             link(str(item["source_url"]), "मूल स्रोत" if hindi else "Original source",
                  "noopener noreferrer") + '</li>'
         )
@@ -621,7 +622,8 @@ def render_model(card: dict, related: list[dict]) -> str:
         is_direct = retailer_key in direct_by_retailer
         retailer_label = retailer.title()
         label = (f"Go to {retailer_label} product" if is_direct else
-                 "Browse Croma category" if retailer_key == "croma" else f"Search {retailer_label}")
+                 "Browse Croma category" if retailer_key == "croma" and "/search" not in str(chosen.get("url") or "")
+                 else f"Search {retailer_label}")
         retail.append(link(str(chosen["url"]), label, "nofollow sponsored noopener noreferrer"))
     query = urlencode({"q": title})
     search = f"/?{query}#mobileResearchSearch"
@@ -698,7 +700,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
-<section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A Croma link may lead only to the general phone category; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
+<section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
 <section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
