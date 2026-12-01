@@ -452,15 +452,16 @@
     {
       "name": "Samsung Galaxy F70 5G",
       "source": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
-      "evidence": "Samsung India product page identifies Galaxy F70 5G, 4GB/128GB example SKU; other variants require independent listing verification.",
-      "reviewed_on": "2026-11-29",
+      "store": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/",
+      "evidence": "Samsung India product pages list Galaxy F70 5G as 4GB/128GB (SM-E176EZKAINS) and 6GB/128GB (SM-E176EZKBINS); both checked 1 December 2026.",
+      "reviewed_on": "2026-12-01",
       "reviewed_specs": {
         "chipset": "Exynos 1330 (Samsung lists an octa-core CPU at 2.4 GHz / 2.0 GHz)",
         "display_type_description": "16.91 cm Super AMOLED, FHD+ 1080 × 2340",
         "display_refresh_description": "90Hz",
         "battery_capacity_description": "5000mAh typical",
         "charging_description": "25 W fast charging; Samsung notes the charger is sold separately",
-        "india_variant_description": "Samsung example: 4 GB RAM / 128 GB storage",
+        "india_variant_description": "4 GB RAM / 128 GB or 6 GB RAM / 128 GB (Samsung India lists both)",
         "rear_camera_system": "50 MP + 5 MP + 2 MP; rear optical stabilisation listed",
         "front_camera_system": "13 MP, f/2.0",
         "video_recording": "Full HD at 30 fps",
@@ -472,6 +473,9 @@
         "operating_system": "Android 16 (Samsung's user manual for this model is labelled Android 16)",
         "5g_bands": "Sub-6 FDD n1/n3/n5/n7/n8/n26/n28/n66; TDD n40/n41/n77/n78"
       },
+      "spec_sources": {
+        "india_variant_description": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/"
+      },
       "detail_review": {
         "variant_field": "india_variant_description",
         "highlights": [
@@ -481,7 +485,7 @@
           "india_variant_description"
         ],
         "pros": "The 90 Hz Super AMOLED screen and a rear camera with OIS are useful points of comparison. The reviewed SKU lists NFC.",
-        "limitations": "With the hybrid tray, a microSD card occupies the second SIM slot. The checked source documents the specific 4 GB / 128 GB SKU.",
+        "limitations": "With the hybrid tray, a microSD card occupies the second SIM slot. Both India versions have 128 GB of storage.",
         "comparison_model": "REDMI 17C 5G",
         "comparison": "The F70 has a sharper 1080 × 2340 display and rear OIS. The 17C has a 120 Hz HD+ display and a larger listed 6,000 mAh battery.",
         "question": "Can I use two SIMs and a microSD card together?",

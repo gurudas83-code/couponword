@@ -27,9 +27,12 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             allowed_sources = {card["manufacturer_page"]}
             if card["model_key"] == "vivo|v80":
                 allowed_sources.add("https://shop.vivo.com/in/product/10373")
+            if card["model_key"] == "samsung|galaxy f70 5g":
+                allowed_sources.add("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/")
             self.assertTrue(all(field["source_url"] in allowed_sources
                                 for field in card["specifications"].values()))
-            reviewed = "2026-11-22" if card["model_key"] == "motorola|signature 27" else "2026-11-29"
+            reviewed = {"motorola|signature 27": "2026-11-22",
+                        "samsung|galaxy f70 5g": "2026-12-01"}.get(card["model_key"], "2026-11-29")
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
             self.assertEqual(card["research_checked_at"], reviewed)
