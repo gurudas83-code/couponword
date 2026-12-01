@@ -96,7 +96,7 @@ def phone_card(card: dict, band: str = "") -> str:
     return (
         f'<article class="cw-pick">{badge}<h4><a href="/phones/{esc(slug)}/">{esc(name)}</a></h4>'
         f'<ul>{"".join(f"<li>{esc(f)}</li>" for f in facts)}</ul>'
-        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · checked {esc(day)} · not today\'s price</p>'
+        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · price checked {esc(day)}</p>'
         f'<a class="cw-pick-cta" href="{esc(amazon_link(card))}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
         f'<a class="cw-pick-more" href="/phones/{esc(slug)}/">Full specifications</a></article>'
     )
@@ -150,7 +150,7 @@ def block(output: Path) -> str:
         '<h2 id="startHereTitle">Start here: source-checked phones and TVs</h2>'
         '<p class="cw-picks-rule">How these are picked: phones with a manufacturer-verified spec sheet and a dated price check, '
         'up to two per budget, most documented specs first; TVs that meet our documented gaming rule (native 120 Hz+ and HDMI 2.1 '
-        'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices change; Amazon shows today\'s price.</p>'
+        'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices; Amazon shows today\'s price.</p>'
         f'{phones}'
         '<h3>TVs: choose by screen size</h3>'
         f'<div class="cw-size-row">{size_row}</div>'

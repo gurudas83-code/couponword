@@ -15,9 +15,25 @@ from zoneinfo import ZoneInfo
 URGENCY = re.compile(r"(?i)\b(hurry|short time|limited (?:time|stock|period|offer)|only \d+ left|few (?:left|units)|ends? soon|don'?t miss|grab (?:it|now|fast)|last chance|selling fast|act now)\b")
 
 
+# A full stop after these words is an abbreviation, not a sentence end. Without
+# this, "pay just Rs. 7,999 for a limited time" split into "pay just Rs." plus an
+# urgency sentence, and the card showed the dangling "pay just Rs.".
+ABBREVIATION_END = re.compile(r"(?i)(?:\b(?:rs|inr|no|approx|incl|excl|min|max|mr|mrs|dr|st|vs|etc)|₹)\.?$")
+DANGLING_PRICE = re.compile(r"(?i)\s*(?:\b(?:rs|inr)\.?|₹)\s*$")
+
+
 def strip_urgency(text: str) -> str:
-    sentences = re.split(r"(?<=[.!?])\s+", " ".join(str(text or "").split()))
-    return " ".join(s for s in sentences if s and not URGENCY.search(s)).strip()
+    sentences = []
+    for part in re.split(r"(?<=[.!?])\s+", " ".join(str(text or "").split())):
+        if sentences and ABBREVIATION_END.search(sentences[-1]):
+            sentences[-1] += " " + part
+        else:
+            sentences.append(part)
+    kept = " ".join(s for s in sentences if s and not URGENCY.search(s)).strip()
+    if DANGLING_PRICE.search(kept):
+        # Never publish a price clause whose amount was lost; drop that sentence.
+        kept = " ".join(re.split(r"(?<=[.!?])\s+", kept)[:-1]).strip()
+    return kept
 
 
 def render_phone_deals():
