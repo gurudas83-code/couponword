@@ -282,6 +282,10 @@ def _render_recent_phone_sources(destination: Path) -> None:
 
     answers = []
     for answer in data["answers"]:
+        # A card whose whole message is "no verified Top 3" helps nobody on the
+        # homepage; publish it again once a verified Top 3 exists.
+        if answer["answer"].startswith("A verified Top 3 is unavailable"):
+            continue
         links = [source_link(source["url"], source["label"]) for source in answer["sources"]]
         answers.append(
             f'<article class="mobile-research-result-card"><h3>{escape(answer["title"])}</h3>'
@@ -299,8 +303,10 @@ def _render_recent_phone_sources(destination: Path) -> None:
         'Open the manufacturer or store to see product photos and check current price and delivery.</p>'
         '<p><a href="/seo/india-30-phone-price-watch.html">India phone price watch · 30 models</a></p>'
         '</div></div><div class="mobile-research-results">'
-        + "".join(cards) + '</div><h3>Source-checked phone answers</h3>'
-        '<div class="mobile-research-results">' + "".join(answers) + "</div></div></section>"
+        + "".join(cards) + '</div>'
+        + ('<h3>Source-checked phone answers</h3><div class="mobile-research-results">'
+           + "".join(answers) + "</div>" if answers else "")
+        + "</div></section>"
     )
     home = destination / "index.html"
     html = home.read_text(encoding="utf-8")

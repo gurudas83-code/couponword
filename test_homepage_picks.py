@@ -24,6 +24,7 @@ class HomepagePicksTests(unittest.TestCase):
         self.assertGreaterEqual(self.block.count('class="cw-pick"'), 6)
         self.assertIn("As an Amazon Associate I earn from qualifying purchases.", self.block)
         self.assertIn("not a ranking", self.block)
+        self.assertIn("dated checks, not live prices", self.block)
 
     def test_every_amazon_link_is_tagged_and_sponsored(self):
         links = re.findall(r'<a[^>]+href="(https://www\.amazon\.in[^"]*)"[^>]*>', self.block)
@@ -37,7 +38,7 @@ class HomepagePicksTests(unittest.TestCase):
         self.assertTrue(prices)
         for line in prices:
             self.assertIn(" GB + ", line, "price must name the RAM + storage variant it was checked for")
-            self.assertRegex(line, r"₹[\d,]+(?: for \d+ GB \+ \d+ GB)? on [A-Za-z ]+ · checked \d{1,2} [A-Z][a-z]{2} \d{4} · not today")
+            self.assertRegex(line, r"₹[\d,]+(?: for \d+ GB \+ \d+ GB)? on [A-Za-z ]+ · price checked \d{1,2} [A-Z][a-z]{2} \d{4}$")
 
     def test_internal_links_exist_and_no_fake_claims(self):
         for href in set(re.findall(r'href="(/(?:phones|tvs)/[^"]+/)"', self.block)):
