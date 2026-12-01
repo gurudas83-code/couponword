@@ -1,0 +1,53 @@
+{
+  "reviewed_on": "2026-12-01",
+  "rules": "List a phone only when its manufacturer has confirmed an India launch. Show only details the manufacturer has confirmed for India. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified.",
+  "models": [
+    {
+      "model_key": "motorola|signature 27",
+      "name": "Motorola Signature 27",
+      "launch_date": "2026-12-09",
+      "launch_label": "India launch 9 Dec 2026",
+      "confirmed": [
+        ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
+        ["Display", "6.8-inch Extreme AMOLED Duo (tandem OLED)"],
+        ["India RAM / storage options", "12 GB + 256 GB, 16 GB + 512 GB"],
+        ["Where to buy", "Motorola.in and retail stores"]
+      ],
+      "pending": "Camera, battery and charging details for the India model are expected at launch.",
+      "sources": [
+        ["Motorola India launch date and chipset teaser (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/motorola-signature-27-india-launch-set-for-december-9-snapdragon-8-elite-extreme-gen-6-chipset-and-two-colour-options-confirmed/"],
+        ["Motorola.in display and variant listing (report)", "https://www.pcquest.com/smartphones/motorola-signature-27-india-launch-date-price-specifications-12839779"]
+      ]
+    },
+    {
+      "model_key": "iqoo|16",
+      "name": "iQOO 16",
+      "launch_date": null,
+      "launch_label": "India launch confirmed · date not announced",
+      "confirmed": [
+        ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
+        ["Display", "2K resolution, 165 Hz"],
+        ["Software", "OriginOS 7"],
+        ["Where to buy", "Amazon India"]
+      ],
+      "pending": "India launch date, memory options, cameras and battery are not confirmed yet.",
+      "sources": [
+        ["iQOO 16 Amazon India microsite (report)", "https://www.91mobiles.com/hub/iqoo-16-amazon-microsite-live-india/"],
+        ["iQOO display confirmation (report)", "https://www.thehansindia.com/tech/iqoo-16-india-launch-expected-price-specifications-and-features-1147548"]
+      ]
+    },
+    {
+      "model_key": "xiaomi|18 pro",
+      "name": "Xiaomi 18 Pro",
+      "launch_date": null,
+      "launch_label": "India launch confirmed for 2027",
+      "confirmed": [
+        ["India launch", "Xiaomi India says the 18 Pro is coming in 2027"]
+      ],
+      "pending": "India date, price and India-model specifications are not confirmed yet. The 18 Pro Max is not confirmed for India.",
+      "sources": [
+        ["Xiaomi India 2027 teaser (report)", "https://www.91mobiles.com/hub/xiaomi-18-pro-india-launch-confirmed-2027/"]
+      ]
+    }
+  ]
+}
