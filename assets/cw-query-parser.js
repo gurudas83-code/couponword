@@ -6,9 +6,40 @@
     "पच्चीस":25,"तीस":30,"पैंतीस":35,"चालीस":40,"पचास":50,"साठ":60,
     "सत्तर":70,"अस्सी":80,"नब्बे":90,"सौ":100,
     "five":5,"ten":10,"fifteen":15,"twenty":20,"twenty five":25,
-    "thirty":30,"forty":40,"fifty":50
+    "thirty":30,"forty":40,"fifty":50,
+    // Latin-script Hindi/Hinglish number words, as people actually type them
+    // ("bees hazaar", "pachees k"). Only multiples unlikely to collide with
+    // English or model names; do NOT add "char"/"do"/"saath" (overlap other words).
+    "panch":5,"das":10,"pandrah":15,"pandra":15,"bees":20,"pachees":25,
+    "pacchis":25,"pachchis":25,"pacchees":25,"tees":30,"paintis":35,
+    "chalis":40,"chaalis":40,"pachas":50,"pachaas":50,"pachhas":50,
+    "sattar":70,"assi":80,"nabbe":90
   };
   var terms = [
+    // Latin-script Hinglish and common spellings fold into the same English
+    // token the matcher and answer pages use. Devanagari synonyms follow below.
+    [/\b(?:photo|photography|photos|selfie|photu|photoo)\b/g,"camera"],
+    [/\b(?:backup|back up)\b/g,"battery"],
+    [/\b(?:pubg|bgmi|free ?fire|freefire|codm|call of duty|gameplay)\b/g,"gaming"],
+    [/\b(?:fast charg(?:e|ing)|jaldi charge|turbo charg(?:e|ing)|quick charg(?:e|ing))\b/g,"fast charging"],
+    [/\b(?:clean ui|clean android|stock android|near stock|bloatware free|no bloatware|saaf software)\b/g,"clean ui"],
+    [/\b(?:padhai|college|student|study)\b/g,"student"],
+    [/\b(?:office|work use)\b/g,"office"],
+    [/\b(?:parents|mummy|papa|mom|dad|elderly|buzurg)\b/g,"parents"],
+    [/\b(?:nahi chahiye|nahin chahiye|mat dena|ke alawa|chhodkar|bina)\b/g,"nahi chahiye"],
+    [/\b(?:accha|acha|achha|badhiya|badiya|mast|sahi|jhakaas|jabardast|damdaar|damdar)\b/g,"good"],
+    [/फोटो|फ़ोटो|सेल्फी|सेल्फ़ी/g,"camera"],
+    [/बैकअप/g,"battery"],
+    [/गेम्स|गेमप्ले/g,"gaming"],
+    [/फास्ट चार्जिंग|फ़ास्ट चार्जिंग|जल्दी चार्ज|तेज़ चार्जिंग/g,"fast charging"],
+    [/अमोलेड/g,"amoled"],
+    [/साफ सॉफ्टवेयर|साफ़ सॉफ्टवेयर|क्लीन यूआई/g,"clean ui"],
+    [/मोटोरोला|मोटो/g,"motorola"],[/पोको/g,"poco"],[/रियलमी|रीयलमी/g,"realme"],
+    [/आईकू|आईक्यू/g,"iqoo"],[/नथिंग/g,"nothing"],[/शाओमी|शियोमी/g,"xiaomi"],
+    [/पढ़ाई|पढाई|कॉलेज|छात्र|विद्यार्थी/g,"student"],
+    [/ऑफिस|ऑफ़िस|दफ्तर/g,"office"],
+    [/मम्मी|पापा|बुज़ुर्ग|बुजुर्ग/g,"parents"],
+    [/अच्छा|बढ़िया|बढिया|जबरदस्त|शानदार|दमदार/g,"good"],
     [/कैमरा/g,"camera"],[/बैटरी/g,"battery"],[/गेमिंग|खेलने/g,"gaming"],
     [/डिस्प्ले|स्क्रीन/g,"display"],[/रैम/g,"ram"],[/स्टोरेज/g,"storage"],
     [/सैमसंग/g,"samsung"],[/रेडमी/g,"redmi"],[/आईफोन/g,"iphone"],
@@ -49,6 +80,14 @@
       var money=text.match(/\b(\d{4,7})\s*(?:rupees|tak|andar|ke\s+andar)\b/i);
       if(money) budget=Number(money[1]);
     }
+    // People often type the budget as a bare number after the phone ("accha
+    // phone 20000", "20000 wala phone"). Accept a standalone 4-7 digit number
+    // only when it isn't a spec figure (mAh, GB, Hz, inch, MP, Ng) and lands in
+    // a realistic price range, so model codes and 6000mAh are never a budget.
+    if(budget===null){
+      var bare=text.match(/(?:^|\s)(\d{4,7})(?!\s*(?:mah|gb|mb|hz|inch|mp|g\b|k\b|px|w\b))(?=\s|$)/i);
+      if(bare){var n=Number(bare[1]);if(n>=3000&&n<=200000)budget=n;}
+    }
     if(budget!==null && (budget<1000 || budget>1000000)) budget=null;
     var clearBudget=/\b(?:no budget|remove budget|any budget|forget budget)\b|बजट हटाओ/i.test(raw);
     if (clearBudget) budget=null;
@@ -60,7 +99,7 @@
       .replace(/(^|\s)\d{4,7}(?=\s|$)/g,function(match,prefix) {
         return budget!==null && Number(match.trim())===budget ? prefix : match;
       })
-      .replace(/\b(?:please|tell|me|show|find|give|suggest|recommend|want|need|a|an|the|some|which|for|i|to|aur|batao|dikhao|chahiye|achha|accha|good)\b/gi," ")
+      .replace(/\b(?:please|tell|me|show|find|give|suggest|recommend|want|need|a|an|the|some|which|for|i|to|aur|batao|dikhao|chahiye|achha|accha|good|wala|wale|wali|hona|honi|hone|liye|mein|me|ka|ki|ke|ko|se|pe|par|tak|andar|bhai|yaar|plz|pls|kya|hai|chahiye)\b/gi," ")
       .replace(/\s+/g," ").trim();
     // A short follow-up can refine earlier intent without repeating the whole query.
     if(!explicitPhone && !explicitTv && !explicitAudio && !explicitAccessory &&

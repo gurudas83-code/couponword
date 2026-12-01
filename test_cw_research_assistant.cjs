@@ -114,4 +114,40 @@ assert.equal(core.requestedPhoneIdentity(parser("Nothing Phone 3a")),"nothing ph
 assert.equal(core.requestedPhoneIdentity(parser("compare iPhone 17 vs iPhone 17 Pro")),"",
   "Comparison intent is not a single exact-model request");
 
+// --- Broken Hindi / Hinglish understanding ------------------------------
+const hinglishNum=parser("bees hazaar me camera phone");
+assert.equal(hinglishNum.budget,20000,"Latin Hinglish number word 'bees hazaar' = 20000");
+assert.match(hinglishNum.query,/camera phone under 20000/);
+const pacchis=parser("pachees k ka gaming phone");
+assert.equal(pacchis.budget,25000,"'pachees k' = 25000");
+assert.match(pacchis.query,/gaming/);
+const colloquial=parser("mast camera wala phone 15 hazaar tak");
+assert.equal(colloquial.budget,15000);
+assert.match(colloquial.query,/camera/);
+assert(!/mast|wala/.test(colloquial.query),"colloquial filler is stripped");
+const pubg=parser("pubg ke liye phone under 30000");
+assert.match(pubg.query,/gaming/,"'pubg' maps to gaming");
+const fastCharge=parser("jaldi charge hone wala phone 20000");
+assert.match(fastCharge.query,/fast charging/,"'jaldi charge' maps to fast charging");
+const selfie=parser("selfie ke liye accha phone 25000 tak");
+assert.match(selfie.query,/camera/,"'selfie' maps to camera");
+const devNum=parser("पच्चीस हजार में गेमिंग फोन");
+assert.equal(devNum.budget,25000);
+assert.match(devNum.query,/gaming/);
+
+// --- Curated-answer routing (self-updating from the coverage file) ------
+const coverageFixture=[
+  {indexable:true,question:"5G mobile under 20000",aliases:[],route:"/answers/5g-mobile-under-20000/",hindi_route:"/hi/answers/5g-mobile-under-20000/",cap:20000,mandatory:[],preferred:[],title_en:"5G phones under 20000",title_hi:"5G फोन 20000 से कम"},
+  {indexable:true,question:"gaming phone under 40000",aliases:[],route:"/answers/gaming-phone-under-40000/",hindi_route:"/hi/answers/gaming-phone-under-40000/",cap:40000,mandatory:[],preferred:["strong_gaming_performance"],title_en:"Gaming phones under 40000",title_hi:"गेमिंग फोन 40000"},
+  {indexable:false,question:"held page",aliases:[],route:"/answers/held/",cap:20000}
+];
+const route5g=core.matchAnswer(coverageFixture,parser("5g phone under 20000"),"5g phone under 20000");
+assert(route5g&&route5g.route==="/answers/5g-mobile-under-20000/","exact topic+budget routes to the 5G answer page");
+const routeHi=core.matchAnswer(coverageFixture,parser("बीस हजार में 5g फोन"),"बीस हजार में 5g फोन");
+assert(routeHi&&routeHi.route==="/hi/answers/5g-mobile-under-20000/","Hindi input routes to the Hindi answer page");
+const noRoute=core.matchAnswer(coverageFixture,parser("5g phone under 50000"),"5g phone under 50000");
+assert(noRoute===null,"a clearly different budget does not route to the 20000 page");
+const neverHeld=core.matchAnswer(coverageFixture,parser("held page"),"held page")||{route:""};
+assert(neverHeld.route!=="/answers/held/","non-indexable pages are never routed to");
+
 console.log("PASS Coupon World assistant: Hindi budget, TV size, ANC, unknown identity, follow-up memory, safety, UI, unchanged budget buttons"+(fs.existsSync(published)?", public payload":""));
