@@ -287,7 +287,7 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
                         esc(("फोटो पर क्लिक करके " if hindi else "Click photo for ") + name +
                             (" के रिटेलर विकल्प खोलें" if hindi else " retailer choices")) +
                         '"><img src="' + esc(photo_path) +
-                        '" alt="' + esc(name) + ' model photograph" loading="lazy" decoding="async" width="' +
+                        '" alt="' + esc(name + (' की फोटो' if hindi else ' model photograph')) + '" loading="lazy" decoding="async" width="' +
                         str(photo["width"]) + '" height="' + str(photo["height"]) +
                         '"><span>' + ('रिटेलर विकल्प देखें' if hindi else 'Show retailer options') +
                         '</span></summary>' + retailer_nav +

@@ -147,6 +147,7 @@ class Top30ResearchPublicationTests(unittest.TestCase):
         for path in (TOP30_EN, TOP30_HI):
             body = self.html[path]
             parsed = AuditHTML(body)
+            alt_suffix = " की फोटो" if path == TOP30_HI else " model photograph"
             self.assertEqual(len(parsed.photos), len(expected))
             self.assertNotIn('"@type": "Offer"', body)
             for key, photo in expected.items():
@@ -155,7 +156,7 @@ class Top30ResearchPublicationTests(unittest.TestCase):
                 photo_title = model_title(card)
                 if photo_title.casefold().startswith("redmi redmi "):
                     photo_title = photo_title[len("Redmi "):]
-                self.assertIn('alt="' + photo_title + ' model photograph"', body)
+                self.assertIn('alt="' + photo_title + alt_suffix + '"', body)
                 self.assertIn('href="' + photo["source"] + '"', body.replace("&amp;", "&"))
                 self.assertIn('href="' + photo["license_url"] + '"', body)
                 self.assertIn(photo["author"], body)
@@ -163,7 +164,7 @@ class Top30ResearchPublicationTests(unittest.TestCase):
                 self.assertEqual(img.get("loading"), "lazy")
                 self.assertEqual(img.get("decoding"), "async")
                 self.assertTrue((ROOT / img["src"].lstrip("/")).is_file())
-                self.assertTrue(img.get("alt", "").endswith("model photograph"))
+                self.assertTrue(img.get("alt", "").endswith(alt_suffix))
 
     def test_photo_click_reveals_three_retailer_searches_without_buy_claims(self):
         from urllib.parse import quote_plus
