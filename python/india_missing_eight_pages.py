@@ -74,7 +74,8 @@ def _route(key: str) -> str:
 
 
 def _retailer_links(brand: str, model: str) -> list[dict]:
-    search = quote(brand + " " + model, safe="")
+    name = model if model.casefold().startswith(brand.casefold() + " ") else brand + " " + model
+    search = quote(name, safe="")
     # Research searches only: neither a verified India SKU nor a current offer.
     return [
         {"retailer": "amazon", "url": "https://www.amazon.in/s?k=" + search + "&tag=guru07cc-21"},
