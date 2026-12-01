@@ -300,7 +300,19 @@
     discoveryRows.forEach(function (row) { (row.source_urls || []).forEach(function (url) { if (sourceUrls.indexOf(url) < 0) sourceUrls.push(url); }); });
     (card.source_urls || []).forEach(function (url) { if (sourceUrls.indexOf(url) < 0) sourceUrls.push(url); });
     frozenRows.forEach(function (row) { if (row.official_source && sourceUrls.indexOf(row.official_source) < 0) sourceUrls.push(row.official_source); });
-    var sources = sourceUrls.slice(0, 3).map(function (url, index) { return link(url, index ? "Source" : "Official/source evidence"); }).join("");
+    // Spec aggregators and stores are not the maker: list maker pages first and
+    // never label a third-party or retailer page as official evidence.
+    var thirdPartySource = function (url) {
+      var host = "";
+      try { host = new URL(url).hostname.toLowerCase(); } catch (error) { return true; }
+      return /(^|\.)(91mobiles\.com|smartprix\.com|gsmarena\.com|reliancedigital\.in|flipkart\.com|amazon\.in|croma\.com|vijaysales\.com)$/.test(host);
+    };
+    sourceUrls = sourceUrls.filter(function (url) { return !thirdPartySource(url); })
+      .concat(sourceUrls.filter(thirdPartySource));
+    var sources = sourceUrls.slice(0, 3).map(function (url, index) {
+      if (thirdPartySource(url)) return link(url, "Third-party listing");
+      return link(url, index ? "Source" : "Official/source evidence");
+    }).join("");
     var counts = (discoveryRows.length ? discoveryRows.length + " research record" + (discoveryRows.length === 1 ? "" : "s") : "No discovery record") +
       (frozenRows.length ? " · " + frozenRows.length + " frozen exact variant" + (frozenRows.length === 1 ? "" : "s") : "");
     var launch = card.india_launch_date ? '<p class="mobile-research-launch"><strong>Verified India launch:</strong> ' + escapeHtml(card.india_launch_date) + '</p>' : '';
@@ -802,9 +814,16 @@
 
   function specificationLabel(key, item) {
     var value = String(item && item.value || "");
-    if (key === "chipset" && /ghz/i.test(value) && !/snapdragon|exynos|dimensity|bionic|tensor|mediatek|unisoc/i.test(value)) return "CPU clock (chipset name unconfirmed)";
+    // Same labels as the phone detail pages (python/phone_research_pages.py specification_label),
+    // so one phone never shows two rows with the same label.
+    if (key === "chipset" && /ghz/i.test(value) && !/snapdragon|exynos|dimensity|bionic|tensor|mediatek|unisoc/i.test(value)) return "Processor (CPU clock; chip name not confirmed)";
     if (/display_type/.test(key) && /colou?r depth|16m/i.test(value) && !/\d{3,4}\s*[x×*]\s*\d{3,4}|\binch\b|\d"/i.test(value)) return "Display colours";
-    return item.label || TECHNICAL_FIELD_LABELS[key] || key.replace(/_/g, " ");
+    var label = item.label || TECHNICAL_FIELD_LABELS[key] || key.replace(/_/g, " ");
+    if (key === "display_type" && label === "Display") return "Display technology";
+    if (key === "display_size_description" && /(?:\b|\d)cm\b/.test(value)) return /\bdisplay\b/i.test(value) ? "Display details" : "Display size (cm)";
+    if (key === "durability" && label === "Durability detail") return "Durability";
+    if (key === "display_type_description" && (label === "Display technology" || label === "Display type detail")) return "Display details";
+    return label;
   }
 
   function compactSpecRows(card, query) {
