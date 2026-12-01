@@ -183,6 +183,8 @@ def specification_value(key: str, item: dict) -> str:
     if key in ("display_resolution", "display_resolution_description"):
         # One style for every phone; the pixel numbers and their order stay as recorded.
         value = re.sub(r"^(\d{3,4})\s*[x×*]\s*(\d{3,4})$", r"\1 x \2", value.strip())
+        # "HD+ 1570×720 pixels" (OnePlus N6 Lite) -> "HD+ 1570 x 720"; label and numbers stay.
+        value = re.sub(r"^((?:[QF]?HD\+|1\.5K)\s+)(\d{3,4})\s*[x×*]\s*(\d{3,4})(?:\s+pixels)?$", r"\1\2 x \3", value)
     # Same unit style on every phone ("5000mAh" -> "5000 mAh", "10W" -> "10 W");
     # formatting only, the numbers stay as recorded.
     value = re.sub(r"(?<=\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b", r" \1", value)
