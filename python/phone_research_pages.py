@@ -236,6 +236,10 @@ def display_specs(specs: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
     for extra, base in pairs:
         if extra in values and base in values and num(values[extra])[:2] == num(values[base])[:2]:
             drop.add(extra)
+    # Samsung records give the short display row twice ("Dynamic AMOLED 2X" as
+    # both "Display technology" and "Display details"); show it once.
+    if "display_type" in values and values.get("display_type_description", "").casefold() == values["display_type"].casefold():
+        drop.add("display_type_description")
     seen = set()
     result = []
     for key, item in specs:

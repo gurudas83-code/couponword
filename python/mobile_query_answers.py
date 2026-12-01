@@ -508,7 +508,7 @@ def model_card(card,hi=False):
             f'{"स्पेक रिकॉर्ड जाँच" if hi else "Saved specification checks"}: {esc(dates_text)}. {ref_link}</p>'
             '<div class="table-wrap"><table><caption>'+("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation")+'</caption><thead><tr>'+("<th>जानकारी</th><th>मान</th><th>स्रोत</th>" if hi else "<th>Field</th><th>Value</th><th>Evidence</th>")+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
             + more + live_panel + '<p class="retail">'+" · ".join(links)+'</p><p>'
-            + ("ये खोज/ब्राउज़ लिंक हैं, सटीक ऑफर नहीं। Croma सामान्य श्रेणी खोल सकता है। कीमत, मेमोरी, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "Search/browse destinations, not verified exact offers. Croma may open a general category. Confirm memory, price, stock and delivery at the retailer.")+'</p></article>')
+            + ("ये खोज/ब्राउज़ लिंक हैं, सटीक ऑफर नहीं। स्टोर की खोज में दूसरे मॉडल भी दिख सकते हैं। कीमत, मेमोरी, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "Search/browse destinations, not verified exact offers. A store search can also list other models. Confirm memory, price, stock and delivery at the retailer.")+'</p></article>')
 
 def route(g,hi=False):
     return (HI if hi else EN)+g["slug"]+"/"
