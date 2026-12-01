@@ -73,11 +73,11 @@ if _REVIEW_PAYLOAD.get("schema_version") != 1:
     raise RuntimeError("Unrecognized curated phone SEO source-review schema")
 _REVIEW_ITEMS = _REVIEW_PAYLOAD.get("additions") or []
 REVIEWED_ADDITIONS = {item["model_key"]: item for item in _REVIEW_ITEMS}
-if len(REVIEWED_ADDITIONS) != 30 or len(_REVIEW_ITEMS) != 30:
+if len(REVIEWED_ADDITIONS) != 31 or len(_REVIEW_ITEMS) != 31:
     raise RuntimeError("Exactly 30 distinct additional manufacturer-source review records are required")
 EDITORIAL_MODEL_KEYS = CORE_EDITORIAL_KEYS + tuple(REVIEWED_ADDITIONS)
-if len(set(EDITORIAL_MODEL_KEYS)) != 50:
-    raise RuntimeError("Phone SEO publication list must have 50 distinct model keys")
+if len(set(EDITORIAL_MODEL_KEYS)) != 51:
+    raise RuntimeError("Phone SEO publication list must have 51 distinct model keys")
 
 # Not all official-source research is an independently tested India-market
 # device. Display only source-linked factual fields, never price/rank claims.
@@ -592,6 +592,21 @@ def render_model(card: dict, related: list[dict]) -> str:
     from python.phone_guides import readable_check_date
     date_label = f'<p class="mobile-fact-small">Specs last checked against the maker’s pages on <time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>. This is a research date, not a price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
     review = REVIEWED_ADDITIONS.get(card["model_key"])
+    price_observation = card.get("official_store_listing") or {}
+    price_html = ""
+    if price_observation.get("amount_inr") and price_observation.get("source_url"):
+        checked_price = str(price_observation.get("checked_at") or "")
+        start_date = str(price_observation.get("availability_starts_on") or "")
+        price_html = (
+            '<aside class="mobile-fact-small" aria-label="Official store price observation"><strong>Official vivo store listing:</strong> '
+            + esc(f'₹{int(price_observation["amount_inr"]):,}')
+            + (f' (MRP ₹{int(price_observation["mrp_inr"]):,})' if price_observation.get("mrp_inr") else '')
+            + f' · checked {esc(checked_price)} · '
+            + link(str(price_observation["source_url"]), "view vivo store listing", "noopener noreferrer")
+            + (f' · availability stated from {esc(start_date)}' if start_date else '')
+            + (f'. {esc(price_observation.get("note") or "")}' if price_observation.get("note") else '')
+            + '</aside>'
+        )
     checked_sources = ""
     if review:
         checked_sources = (
@@ -705,6 +720,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
 {date_label}
 {checked_sources}
+{price_html}
 {photo_html}
 {variant_html}
 {model_decision_lens(card)}
@@ -786,7 +802,7 @@ def render_phone_research_pages(destination: Path) -> list[str]:
             selected.append(card)
     if len(selected) != 50:
         missing = sorted(set(EDITORIAL_MODEL_KEYS) - {card["model_key"] for card in selected})
-        raise RuntimeError(f"50 curated phone pages required; rejected {len(missing)} sources: {missing}")
+        raise RuntimeError(f"51 curated phone pages required; rejected {len(missing)} sources: {missing}")
     if len({slug_for(c) for c in selected}) != len(selected):
         raise RuntimeError("Canonical phone research slugs conflict; publication blocked")
 
