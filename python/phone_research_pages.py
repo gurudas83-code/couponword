@@ -323,6 +323,33 @@ def breadcrumb_schema(title: str, canonical: str) -> dict:
     }
 
 
+
+def search_title(title: str, specs: dict) -> str:
+    """Search-result title: model + the specs people search for, kept under ~65 chars."""
+    picks = []
+    for key in ("chipset", "battery_mah_typical", "rear_main_mp", "display_refresh_max_hz"):
+        item = specs.get(key)
+        if not isinstance(item, dict) or not value_text(item.get("value")):
+            continue
+        value = specification_value(key, item)
+        value = re.sub(r"\s*(Mobile Platform|Processor|5G|Octa[- ]core.*)$", "", value, flags=re.I).strip()
+        if key == "battery_mah_typical" and "mah" not in value.lower():
+            value += " mAh"
+        if key == "rear_main_mp" and "mp" not in value.lower():
+            value += " MP camera"
+        if key == "display_refresh_max_hz" and "hz" not in value.lower():
+            value += " Hz"
+        if re.search(r"[0-9A-Za-z]", value):
+            picks.append(value)
+    base = f"{title} specs in India"
+    chosen = []
+    for value in picks:
+        candidate = f"{base}: " + ", ".join([*chosen, value])
+        if len(candidate) + len(" | Coupon World") <= 65:
+            chosen.append(value)
+    return f"{base}: " + ", ".join(chosen) if chosen else base
+
+
 def html_doc(title: str, description: str, path: str, body: str, structured: dict) -> str:
     canonical = SITE + path
     js = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c")
@@ -550,6 +577,7 @@ def render_model(card: dict, related: list[dict]) -> str:
             + esc(review["known_limitations"]) + '</p>'
         )
     headline = f"{title} specifications in India"
+    seo_title = search_title(title, dict(specs))
     description = f"{title} specs for India: {documented_topics(specs)}, each linked to the maker’s page, plus what to check before buying."
     rows = []
     for key, item in display_specs(specs):
@@ -649,8 +677,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <article><div class="eyebrow">INDIA SMARTPHONE RESEARCH / MANUFACTURER SOURCES</div>
 <h1>{esc(headline)}</h1>
 <p class="lead">{esc(description)}</p>
-<div class="mobile-fact-note"><strong>Research, not a purchase recommendation.</strong>
-<p>Below are this phone’s specs, each linked to the maker’s own page. Specs don’t tell you how the phone feels in use, which RAM/storage versions are in stock, or today’s price, so check those at the store. We never rank phones by price.</p></div>
+<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
 {date_label}
 {checked_sources}
 {photo_html}
@@ -677,7 +704,7 @@ def render_model(card: dict, related: list[dict]) -> str:
          **({"dateModified": published_check} if published_check else {})},
         breadcrumb_schema(title, canonical),
     ]}
-    return html_doc(headline, description, path, body, schema)
+    return html_doc(seo_title, description, path, body, schema)
 
 
 def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:

@@ -282,6 +282,9 @@ def _render_recent_phone_sources(destination: Path) -> None:
 
     answers = []
     for answer in data["answers"]:
+        # A card that only says "nothing verified" is a dead end on the homepage.
+        if re.search(r"\bis unavailable\b|^No qualifying offer", answer["answer"]):
+            continue
         links = [source_link(source["url"], source["label"]) for source in answer["sources"]]
         answers.append(
             f'<article class="mobile-research-result-card"><h3>{escape(answer["title"])}</h3>'
