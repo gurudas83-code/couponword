@@ -331,6 +331,17 @@
       "editorial_group": "source_research_addition",
       "model_label": "vivo X200 Pro",
       "known_limitations": "We haven't tested this phone, and this page doesn't show a live price."
+    },
+    {
+      "model_key": "vivo|x500",
+      "manufacturer_source_url": "https://www.vivo.com/in/products/param/x500",
+      "review_date": "2026-12-01",
+      "manufacturer_page_verified": true,
+      "source_review_scope": "Official vivo India model/specification page and official e-store listing reviewed; availability is stated to begin 3 December 2026; individual device not independently tested.",
+      "minimum_source_fields": 10,
+      "editorial_group": "official_evidence_addition",
+      "model_label": "vivo X500",
+      "known_limitations": "We haven't tested this phone. vivo’s store listed ₹1,19,999 for 12GB+256GB when checked on 1 December 2026; stated availability starts 3 December, so recheck stock and checkout price."
     }
   ],
   "excluded_identity_overlaps": [
