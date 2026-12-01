@@ -628,6 +628,19 @@
         "checked_at": "2026-11-25",
         "stock_indication": "ADD_TO_BASKET_SHOWN_PINCODE_UNVERIFIED"
       }
+    },
+    {
+      "name": "vivo X500",
+      "source": "https://www.vivo.com/in/products/param/x500",
+      "evidence": "vivo India official specifications reviewed on 1 December 2026; official e-store displayed ₹119,999 for 12GB+256GB. vivo newsroom says availability starts 3 December 2026, so checkout/retailer stock remains unverified.",
+      "context": "https://vivonewsroom.in/press-release/vivo-x500-series-debuts-in-india-with-breakthrough-in-advanced-motion-imaging-capabilities/",
+      "price_source": "https://shop.vivo.com/in/product/10382?from=X500",
+      "price_checked_on": "2026-12-01",
+      "retailer_stock_status": "NOT_YET_CONFIRMED",
+      "photo_reuse": {
+        "status": "OFFICIAL_PAGE_IMAGE_NOT_REHOSTED",
+        "review_source": "https://www.vivo.com/in/legal/terms-of-use"
+      }
     }
   ],
   "answers": [
