@@ -54,10 +54,10 @@ class ResearchSeoTests(unittest.TestCase):
                        if node.tag.endswith("}loc")}
 
     def test_editorial_curation_and_source_quality(self):
-        self.assertEqual(len(self.cards), 232)
-        self.assertEqual(len(EDITORIAL_MODEL_KEYS), 50)
-        self.assertEqual(len(REVIEWED_ADDITIONS), 30)
-        self.assertEqual(len(self.selected), 50)
+        self.assertEqual(len(self.cards), 233)
+        self.assertEqual(len(EDITORIAL_MODEL_KEYS), 51)
+        self.assertEqual(len(REVIEWED_ADDITIONS), 31)
+        self.assertEqual(len(self.selected), 51)
         self.assertEqual(len({slug_for(c) for c in self.selected}), len(self.selected))
         for card in self.selected:
             self.assertIn(card["status"], {"OFFICIAL_VERIFIED", "PARTIALLY_VERIFIED"})
@@ -101,9 +101,9 @@ class ResearchSeoTests(unittest.TestCase):
             for key, spec in accepted_specs(card):
                 self.assertTrue(spec["source_url"].startswith("https://"), key)
             by_source[card["model_key"]] = card["status"]
-        self.assertEqual(len(by_source),50)
+        self.assertEqual(len(by_source),51)
         self.assertEqual(len(CORE_EDITORIAL_KEYS),20)
-        self.assertEqual(len(REVIEWED_ADDITIONS),30)
+        self.assertEqual(len(REVIEWED_ADDITIONS),31)
         self.assertTrue(any(card["brand"]=="Apple" for card in self.selected))
         self.assertTrue(any(card["brand"]=="Google" for card in self.selected))
         self.assertTrue(any(card["brand"]=="Samsung" for card in self.selected))
