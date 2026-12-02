@@ -120,7 +120,7 @@ SPEC_LABELS = {
  "os_update_policy": "OS अपडेट नीति", "ram_gb": "भौतिक RAM", "storage_gb": "स्टोरेज",
  "ip_rating": "IP सुरक्षा रेटिंग", "bluetooth": "ब्लूटूथ", "weight_g": "वज़न",
  "nfc": "NFC समर्थन", "wifi": "वाई-फाई", "ois": "OIS (कैमरा स्टेबिलाइज़ेशन)",
- "battery_and_charging": "बैटरी और चार्जिंग", "battery_capacity_description": "बैटरी क्षमता",
+ "battery_and_charging": "बैटरी और चार्जिंग", "battery_capacity_description": "बैटरी का विवरण",
  "charging_description": "चार्जिंग", "wired_charging_max_w": "वायर्ड चार्जिंग",
  "display_type_description": "डिस्प्ले की जानकारी", "display_size_description": "स्क्रीन के आकार का विवरण",
  "display_resolution_description": "स्क्रीन रेज़ोल्यूशन", "display_refresh_description": "रिफ्रेश रेट",
