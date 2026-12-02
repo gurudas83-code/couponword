@@ -168,7 +168,7 @@ def decision_support(guide):
         ]
         links = '<a href="/phones/under-25000/">under-₹25,000 guide</a> · <a href="/phones/">source-linked phone specifications</a>'
     items = "".join(f"<li>{esc(item)}</li>" for item in questions)
-    return f'<section class="decision-support" aria-labelledby="decision-support-title"><h2 id="decision-support-title">Questions to answer before choosing</h2><p>Use these checks to turn the guide into a shortlist. A missing test remains an unknown; it is not silently converted into a poor or winning result.</p><ul>{items}</ul><p>Continue with {links}.</p></section>'
+    return f'<section class="decision-support" aria-labelledby="decision-support-title"><h2 id="decision-support-title">Questions to answer before choosing</h2><p>Use these checks to turn the guide into a shortlist. If a test is missing, we treat it as unknown, not as a good or a bad result.</p><ul>{items}</ul><p>Continue with {links}.</p></section>'
 
 
 def render_phone_guides(destination):
