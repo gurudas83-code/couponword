@@ -1,20 +1,42 @@
 {
-  "reviewed_on": "2026-12-01",
-  "rules": "List a phone only when its manufacturer has confirmed an India launch. Show only details the manufacturer has confirmed for India. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified.",
+  "reviewed_on": "2026-12-02",
+  "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
   "models": [
     {
       "model_key": "motorola|signature 27",
       "name": "Motorola Signature 27",
+      "brand": "Motorola",
       "launch_date": "2026-12-09",
       "launch_label": "India launch 9 Dec 2026",
+      "launch_window": "9 Dec 2026",
+      "segment": "Flagship",
+      "summary": "Motorola's top phone for 2026, with a 200 MP periscope zoom camera, a very bright tandem OLED screen and a 7000 mAh battery. Motorola India has set the launch for 9 December.",
       "confirmed": [
+        ["Launch date", "9 Dec 2026"],
         ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
         ["Display", "6.8-inch Extreme AMOLED Duo (tandem OLED)"],
         ["India RAM / storage options", "12 GB + 256 GB, 16 GB + 512 GB"],
         ["Where to buy", "Motorola.in and retail stores"]
       ],
-      "pending": "Camera, battery and charging details for the India model are expected at launch.",
+      "global_specs": {
+        "label": "Global model, as published by Motorola",
+        "source": ["Motorola Signature 27 product page", "https://www.motorola.com/us/en/motorola-signature/motorola-signature-2027"],
+        "rows": [
+          ["Display", "6.8-inch Extreme AMOLED Duo, up to 12000 nits peak (Motorola lab), Dolby Vision"],
+          ["Rear cameras", "Sony LYTIA L910 main + 200 MP periscope telephoto + 50 MP ultrawide, EVS action sensor"],
+          ["Zoom", "Up to 100x Super Zoom Pro (AI-assisted)"],
+          ["Battery", "7000 mAh typical (6790 mAh rated)"],
+          ["Charging", "90 W wired, 50 W wireless (chargers sold separately)"],
+          ["Durability", "IP68 + IP69, MIL-STD-810H tested, Gorilla Glass Ceramic 3"],
+          ["Audio", "Tuned by Bang & Olufsen"],
+          ["Updates", "7 OS updates, up to 7 years of security updates from global launch"]
+        ]
+      },
+      "pending": "India price, sale date, launch offers and whether every global spec carries over to the India model are expected at the 9 December launch.",
+      "unknown": ["India price", "Sale date and launch offers", "India colour options"],
       "sources": [
+        ["Motorola global product page (official)", "https://www.motorola.com/us/en/motorola-signature/motorola-signature-2027"],
+        ["Motorola.in listing (official)", "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780"],
         ["Motorola India launch date and chipset teaser (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/motorola-signature-27-india-launch-set-for-december-9-snapdragon-8-elite-extreme-gen-6-chipset-and-two-colour-options-confirmed/"],
         ["Motorola.in display and variant listing (report)", "https://www.pcquest.com/smartphones/motorola-signature-27-india-launch-date-price-specifications-12839779"]
       ]
@@ -22,30 +44,93 @@
     {
       "model_key": "iqoo|16",
       "name": "iQOO 16",
+      "brand": "iQOO",
       "launch_date": null,
       "launch_label": "India launch confirmed · date not announced",
+      "launch_window": "Date not announced",
+      "segment": "Flagship",
+      "summary": "iQOO's gaming-focused flagship. iQOO India has confirmed the chipset, the 2K 165 Hz screen and an Amazon India launch, but not the date yet.",
       "confirmed": [
         ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
         ["Display", "2K resolution, 165 Hz"],
         ["Software", "OriginOS 7"],
         ["Where to buy", "Amazon India"]
       ],
+      "global_specs": {
+        "label": "China model, as published by vivo/iQOO",
+        "source": ["iQOO 16 China product page", "https://www.vivo.com.cn/vivo/iqoo16/"],
+        "rows": [
+          ["Display", "6.85-inch Samsung panel, 2K, 165 Hz"],
+          ["Rear cameras", "50 MP main (1/1.3-inch) + 50 MP 3x periscope telephoto + 50 MP ultrawide"],
+          ["Battery", "8400 mAh typical (8170 mAh rated)"],
+          ["Charging", "100 W wired, 40 W wireless"],
+          ["Durability", "IP68 + IP69"],
+          ["Gaming chip", "iQOO Q4"],
+          ["Memory", "LPDDR5X RAM, UFS 4.1 storage, up to 16 GB + 1 TB"],
+          ["Thickness / weight", "8.3–8.55 mm, 222.5–229.8 g (varies by colour)"]
+        ]
+      },
       "pending": "India launch date, memory options, cameras and battery are not confirmed yet.",
+      "unknown": ["Launch date", "India RAM / storage options", "India cameras and battery", "India price"],
       "sources": [
+        ["iQOO 16 China product page (official)", "https://www.vivo.com.cn/vivo/iqoo16/"],
         ["iQOO 16 Amazon India microsite (report)", "https://www.91mobiles.com/hub/iqoo-16-amazon-microsite-live-india/"],
-        ["iQOO display confirmation (report)", "https://www.thehansindia.com/tech/iqoo-16-india-launch-expected-price-specifications-and-features-1147548"]
+        ["iQOO display confirmation (report)", "https://www.pcquest.com/smartphones/iqoo-16-india-launch-snapdragon-5ghz-display-price-12856798"]
+      ]
+    },
+    {
+      "model_key": "iqoo|16s",
+      "name": "iQOO 16s",
+      "brand": "iQOO",
+      "launch_date": null,
+      "launch_label": "India launch confirmed · date not announced",
+      "launch_window": "With iQOO 16 · date not announced",
+      "segment": "Upper mid-range",
+      "summary": "A lower-priced iQOO 16 sibling. iQOO India's CEO has said it will launch in India alongside the iQOO 16.",
+      "confirmed": [
+        ["India launch", "Alongside the iQOO 16"],
+        ["Processor", "Snapdragon 8-series (exact chip not named)"],
+        ["Battery", "Larger than 7000 mAh"],
+        ["Software updates", "5 years of OS updates (iQOO 16 series)"]
+      ],
+      "pending": "Exact chipset, display, cameras, memory options and the India launch date are not confirmed yet.",
+      "unknown": ["Launch date", "Exact chipset", "Display and cameras", "India RAM / storage options", "India price"],
+      "sources": [
+        ["iQOO India CEO confirms iQOO 16s (report)", "https://gadgets.beebom.com/news/iqoo-16s-india-launch-confirmed"]
       ]
     },
     {
       "model_key": "xiaomi|18 pro",
       "name": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
       "launch_date": null,
       "launch_label": "India launch confirmed for 2027",
+      "launch_window": "2027",
+      "segment": "Flagship",
+      "summary": "Xiaomi's Leica camera flagship with a second display on the back. Xiaomi India has teased it for 2027 in Velvet Red.",
       "confirmed": [
-        ["India launch", "Xiaomi India says the 18 Pro is coming in 2027"]
+        ["India launch", "Xiaomi India says the 18 Pro is coming in 2027"],
+        ["Colour shown in India teaser", "Velvet Red"]
       ],
+      "global_specs": {
+        "label": "Global model, as published by Xiaomi",
+        "source": ["Xiaomi 18 Pro global product page", "https://www.mi.com/global/product/xiaomi-18-pro/"],
+        "rows": [
+          ["Processor", "Snapdragon 8 Elite Gen 6"],
+          ["Display", "6.4-inch, 2436 × 1120, 1–120 Hz LTPO, 4000 nits peak"],
+          ["Back display", "Second LTPO screen on the back, 1–120 Hz"],
+          ["Rear cameras", "200 MP Leica main (OIS) + 200 MP Leica 3.2x telephoto (OIS) + 50 MP Leica ultrawide"],
+          ["Battery", "6000 mAh typical"],
+          ["Charging", "90 W wired, 50 W wireless"],
+          ["Durability", "IP68"],
+          ["Colours", "White, Black, Velvet Red, Cosmic Blue"]
+        ]
+      },
       "pending": "India date, price and India-model specifications are not confirmed yet. The 18 Pro Max is not confirmed for India.",
+      "unknown": ["Launch date", "India RAM / storage options", "India price", "Whether the 18 Pro Max comes to India"],
       "sources": [
+        ["Xiaomi 18 Pro global product page (official)", "https://www.mi.com/global/product/xiaomi-18-pro/"],
+        ["Xiaomi India 2027 teaser in Velvet Red (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/xiaomi-18-pro-officially-teased-to-launch-in-india-in-2027-velvet-red-colour-option-showcased/"],
         ["Xiaomi India 2027 teaser (report)", "https://www.91mobiles.com/hub/xiaomi-18-pro-india-launch-confirmed-2027/"]
       ]
     }
