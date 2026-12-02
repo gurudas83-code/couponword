@@ -716,7 +716,7 @@
       "hai", "hain", "nahi", "nahin", "chahiye", "chahie", "mujhe",
       "good", "better", "worth", "cheap", "sasta", "sasti",
       "student", "study", "college", "school", "स्टूडेंट", "पढ़ाई",
-      "compromise", "without", "some", "any", "only", "just"
+      "compromise", "without", "some", "any", "only", "just", "कोई", "बढ़िया", "बढिया", "सुझाओ"
     ]);
     tokens = tokens.filter(function (token) { return !queryNoise.has(token); });
     var matches = [];
@@ -1698,6 +1698,13 @@
       return researchConstraints(value).budget != null || /(?:phone|mobile|smartphone|galaxy|samsung|iphone|pixel|redmi|oneplus|nothing|realme|vivo|oppo|xiaomi|motorola|poco|iqoo|lava|tecno|infinix|camera|battery|gaming|display|software|build|reliability|durability|android|ram|storage|फोन|मोबाइल|कैमरा|बैटरी|गेमिंग|सैमसंग|अच्छा)/i.test(String(value || ""));
     },
     search: searchResearch,
+    nearbyBudgetMatches: function (query) {
+      var constraints = researchConstraints(query);
+      if (constraints.budget == null || /^compare\b|\s(?:vs\.?|versus)\s/i.test(query)) return [];
+      return groupResearchMatches(findResearchMatches(query + " full budget")).filter(function (item) {
+        return item.card.research_budget_reference.reference_price_inr >= Math.max(0, constraints.budget - 10000);
+      });
+    },
     submit: submitResearch,
     clear: function () { if (researchQuery) researchQuery.value = ""; searchResearch(""); },
     revealPreview: revealPreview,

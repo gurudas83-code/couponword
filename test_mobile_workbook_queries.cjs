@@ -172,6 +172,16 @@ setImmediate(()=> {
    assert(h.includes('no saved dated price reference') || h.includes('No saved dated price reference'));
    assert(!h.includes('purchase-cta'));
  });
+ check('plain Hindi query returns sourced phones within the requested budget',()=>{
+   const query='30000 के अंदर कोई बढ़िया मोबाइल बताओ';
+   const matches=window.CouponWorldMobileResearch.nearbyBudgetMatches(query);
+   assert(matches.length>=3);
+   for (const item of matches) {
+     const price=item.card.research_budget_reference.reference_price_inr;
+     assert(price>=20000 && price<30000);
+   }
+   assert.equal(window.CouponWorldMobileResearch.nearbyBudgetMatches('Apple iPhone 11 under 7000').length,0);
+ });
  console.log(checks+' checks passed');
 });
 

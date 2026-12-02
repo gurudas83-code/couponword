@@ -230,12 +230,19 @@
       .catch(function(e){answerCoveragePromise=null;throw e;});
     return answerCoveragePromise;
   }
-  function append(role,paragraphs,links) {
+  function append(role,paragraphs,links,cards) {
     var item=document.createElement("div");
     item.className="cw-assistant-message "+(role==="user"?"cw-assistant-user":"cw-assistant-bot");
     var label=document.createElement("strong");label.textContent=role==="user"?"You":"Coupon World research";item.appendChild(label);
     (paragraphs||[]).forEach(function(p){
       var text=document.createElement("p");text.textContent=p;item.appendChild(text);
+    });
+    (cards||[]).forEach(function(card){
+      var entry=document.createElement("article");entry.className="cw-chat-phone";
+      var name=document.createElement("strong");name.textContent=card.name;entry.appendChild(name);
+      var feature=document.createElement("div");feature.textContent=card.feature;entry.appendChild(feature);
+      var price=document.createElement("small");price.textContent=card.price;entry.appendChild(price);
+      item.appendChild(entry);
     });
     (links||[]).filter(function(l){return l&&l.url;}).forEach(function(l){
       var a=document.createElement("a");a.textContent=l.label+" ↗";a.href=l.url;
@@ -247,11 +254,11 @@
     chat.scrollTop=chat.scrollHeight;
     return item;
   }
-  function respond(paragraphs, links) {
-    append("bot",paragraphs,links);
+  function respond(paragraphs, links, cards) {
+    append("bot",paragraphs,links,cards);
     if(voiceToggle&&voiceToggle.checked&&root.speechSynthesis&&root.SpeechSynthesisUtterance) {
       root.speechSynthesis.cancel();
-      var utterance=new root.SpeechSynthesisUtterance(paragraphs.join(". ").slice(0,450));
+      var utterance=new root.SpeechSynthesisUtterance(paragraphs.concat((cards||[]).map(function(card){return card.name;})).join(". ").slice(0,450));
       utterance.lang=voiceLanguage.value||"hi-IN";
       root.speechSynthesis.speak(utterance);
     }
@@ -287,26 +294,28 @@
     return {paragraphs:paragraphs,links:links};
   }
   function phoneReply(request,matches) {
-    var condition=request.budget!==null?"₹"+request.budget.toLocaleString("en-IN")+" तक के dated-reference price band":"आपकी खोज";
+    var condition=request.budget!==null?"₹"+request.budget.toLocaleString("en-IN")+" तक":"आपकी खोज में";
     var groups=classifyPhoneMatches(request,matches);
-    if(!matches.length) {
-      var guidance=document.querySelector("#mobileResearchResults .research-budget-answer > p");
-      var nextStep=guidance&&String(guidance.textContent||"").trim();
-      // The strict ranking remains empty, but the research view can show
-      // identity-only cards without claiming budget/variant eligibility.
-      var identityNames=Array.from(document.querySelectorAll(
-        "#mobileResearchResults .research-identity-only .research-budget-related-item strong"
-      )).map(function(node){return String(node.textContent||"").trim();}).filter(Boolean);
-      var researchNames=Array.from(document.querySelectorAll(
-        "#mobileResearchResults .research-budget-unpriced .research-budget-related-item strong"
-      )).map(function(node){return String(node.textContent||"").trim();}).filter(Boolean);
-      var names=Array.from(new Set(researchNames.concat(identityNames))).slice(0,3);
-      if(names.length) return {paragraphs:[
-        condition+" में पूरी तरह प्रमाणित budget match नहीं मिला, लेकिन हमारे मोबाइल data bank में संबंधित research records हैं: "+names.join(", ")+".",
-        nextStep||"इन मॉडलों की कीमत और उपलब्धता रिटेलर पर जाँचें।"
-      ],links:[{label:"मॉडल के स्रोत और बाकी जाँच देखें",url:"#mobileResearchSearch"}]};
-      return {paragraphs:[condition+" के लिए मौजूदा मोबाइल रिसर्च में पुष्ट मिलान नहीं मिला।",nextStep||"फ़िल्टर बदलें या मौजूदा मोबाइल खोज के विस्तृत परिणाम देखें।"],links:[{label:"खोज का जवाब और अगले कदम देखें",url:"#mobileResearchResults"}]};
+    if(request.budget!==null&&!groups.identity) {
+      var priced=matches.filter(function(item){
+        return item.rows&&item.rows.some(function(row){return row.research_reference;});
+      }).slice(0,3);
+      if(priced.length) return {
+        paragraphs:[condition+" के बजट में ये विकल्प देखें। खरीदने से पहले आज की कीमत जाँच लें।"],
+        cards:priced.map(function(item){
+          var card=item.card, ref=card.research_budget_reference;
+          var fields=resultFields(card,request.query,2);
+          return {name:[card.brand,card.model].join(" "),
+            feature:fields.map(function(field){return field.value;}).join(" · "),
+            price:"₹"+ref.reference_price_inr.toLocaleString("en-IN")+" · "+ref.retailer+" पर "+String(ref.checked_at).slice(0,10)+" को देखा गया"};
+        }),
+        links:[{label:"पूरी तुलना देखें",url:"#mobileResearchResults"}]
+      };
     }
+    if(!matches.length) return {
+      paragraphs:[condition+" कीमत वाला फ़ोन अभी पक्का नहीं मिला। बजट थोड़ा बदलकर या किसी खास फ़ीचर के साथ फिर पूछें।"],
+      links:[{label:"फ़ोन विकल्प देखें",url:"#mobileResearchResults"}]
+    };
     var status=document.getElementById("mobileResearchSearchStatus");
     var fallback=!!(status&&/no exact catalogue match/i.test(status.textContent));
     var paragraphs=[],links=[{label:"इन मोबाइलों के प्रमाण और फ़िल्टर देखें",url:"#mobileResearchSearch"}];
@@ -373,6 +382,12 @@
             }
           }
           if(local===turn) {
+            if(request.budget!==null&&!requestedPhoneIdentity(request)&&typeof research.nearbyBudgetMatches==="function"&&matches.length<3) {
+              var seen=new Set(matches.map(function(item){return item.card.model_key;}));
+              matches=matches.concat(research.nearbyBudgetMatches(searchQuery).filter(function(item){
+                return !seen.has(item.card.model_key);
+              })).slice(0,3);
+            }
             var phone=phoneReply(request,matches||[]);
             // If this exact question already has a source-checked answer page,
             // lead with it. Best-effort: never block or break the normal reply.
@@ -386,7 +401,7 @@
                 phone.links.unshift({label:(curated.entry.title_en&&!curated.isHindi?curated.entry.title_en:curated.entry.title_hi)||(curated.isHindi?"पूरा जवाब देखें":"Read the full answer"),url:curated.route});
               }
             } catch(_) { /* coverage optional; fall back to research view */ }
-            if(local===turn)respond(phone.paragraphs,phone.links);
+            if(local===turn)respond(phone.paragraphs,phone.links,phone.cards);
           }
         }
       } else {

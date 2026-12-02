@@ -36,3 +36,6 @@
   .cw-assistant-form button{flex:1}
   .cw-assistant-messages{max-height:260px}
 }
+
+.cw-chat-phone { display: grid; gap: 3px; border: 1px solid #a7c7c4; border-radius: 8px; padding: 8px 10px; margin-block: 6px; }
+.cw-chat-phone small { font-size: .84em; }
