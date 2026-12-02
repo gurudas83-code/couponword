@@ -734,16 +734,17 @@ def sort_phrase(sort, hi=False):
 
 
 def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15):
+    # Keep the overview narrow enough to read on a phone: at most three metric
+    # columns, and no separate Variant column (the variant is in each spec card).
+    cols = list(cols)[:3]
     head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
     body = []
     for card in rows[:limit]:
         name = model_title(card)
         url = link_for(card)
         cell = f'<a href="{esc(url)}">{esc(name)}</a>' if url else esc(name)
-        ref = card.get("research_budget_reference") or {}
-        variant = f'{ref["ram_gb"]}/{ref["storage_gb"]} GB' if ref.get("ram_gb") and ref.get("storage_gb") else "–"
         tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
-        body.append(f"<tr><th scope=\"row\">{cell}</th><td>{esc(variant)}</td>{tds}</tr>")
+        body.append(f"<tr><th scope=\"row\">{cell}</th>{tds}</tr>")
     more = ""
     if len(rows) > limit:
         more = (f"<p>{len(rows) - limit} और फोन भी शर्तें पूरी करते हैं; पूरी सूची सवालों की कवरेज पेज पर है।</p>" if hi
@@ -752,7 +753,7 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
     if len(rows) == 2 and "diff" in sort:
         caption = ("दोनों फोन साथ-साथ। मान निर्माता स्रोत से हैं।" if hi else "Both phones side by side. Maker-sourced values.")
     return ('<div class="table-wrap"><table class="answer-glance"><caption>' + esc(caption) + "</caption><thead><tr>"
-            + ("<th scope=\"col\">फोन</th><th scope=\"col\">वेरिएंट</th>" if hi else "<th scope=\"col\">Phone</th><th scope=\"col\">Variant</th>")
+            + ("<th scope=\"col\">फोन</th>" if hi else "<th scope=\"col\">Phone</th>")
             + head + "</tr></thead><tbody>" + "".join(body) + "</tbody></table></div>" + more)
 
 
