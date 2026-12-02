@@ -14,3 +14,60 @@ body[data-cw-theme] .button:hover{background:#085951;color:#fff}
 body[data-cw-theme] footer{background:#10253e;color:#d3e1ef;border-color:#203d59}
 body[data-cw-theme] footer p,body[data-cw-theme] footer a{color:#d3e1ef}
 body[data-cw-theme] :is(a,button,input,select,summary):focus-visible{outline:3px solid #158d82;outline-offset:4px}
+
+/* ============================================================
+   Visual refresh — 2026-12 (appended). Generated pages
+   (answers, phones, guides, categories) under [data-cw-theme].
+   Mirrors the homepage treatment: framed artwork, pill badges,
+   lifted cards, accent kickers.
+   ============================================================ */
+body[data-cw-theme]{--cw-mint:#0b736c;--cw-amber:#b76b20;--cw-line:#dbe7e1}
+
+body[data-cw-theme] .section-kicker,body[data-cw-theme] .cw-panel-eyebrow,body[data-cw-theme] .eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem}
+body[data-cw-theme] .section-kicker::before,body[data-cw-theme] .cw-panel-eyebrow::before,body[data-cw-theme] .eyebrow::before{
+  content:"";width:1.6rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cw-mint),var(--cw-amber))}
+
+/* Cards: deliberate elevation, mint top-accent + lift on hover */
+body[data-cw-theme] .cr-card,
+body[data-cw-theme] .phone-watch-card,
+body[data-cw-theme] .mobile-research-result-card,
+body[data-cw-theme] .mobile-research-inventory-card{
+  position:relative;background:linear-gradient(180deg,#fff,#fbfdfc);border:1px solid var(--cw-line);
+  border-radius:18px;box-shadow:0 1px 2px rgba(20,45,73,.04),0 10px 28px rgba(20,45,73,.05);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;overflow:hidden}
+body[data-cw-theme] .cr-card::before,
+body[data-cw-theme] .mobile-research-result-card::before,
+body[data-cw-theme] .mobile-research-inventory-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;opacity:0;transition:opacity .18s ease;
+  background:linear-gradient(90deg,var(--cw-mint),#3fb8a6 55%,var(--cw-amber))}
+body[data-cw-theme] .cr-card:hover,
+body[data-cw-theme] .phone-watch-card:hover,
+body[data-cw-theme] .mobile-research-result-card:hover,
+body[data-cw-theme] .mobile-research-inventory-card:hover{
+  transform:translateY(-3px);border-color:#bfe0d6;
+  box-shadow:0 2px 4px rgba(20,45,73,.05),0 18px 40px rgba(20,45,73,.10)}
+body[data-cw-theme] .cr-card:hover::before,
+body[data-cw-theme] .mobile-research-result-card:hover::before{opacity:1}
+
+/* Status + badge pills */
+body[data-cw-theme] .research-status,body[data-cw-theme] .research-badge,body[data-cw-theme] .catalogue-status{
+  display:inline-flex;align-items:center;font-size:.64rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;padding:.28rem .62rem;border-radius:999px;background:#eef4f0;color:#2b5347;
+  border:1px solid #d6e6dd;white-space:nowrap}
+body[data-cw-theme] .mobile-research-card-top{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+body[data-cw-theme] .mobile-research-card-top .research-status:first-child{
+  background:linear-gradient(180deg,#e7f6ef,#dff1e8);color:#0a5f58;border-color:#bfe3d4}
+body[data-cw-theme] .mobile-research-card-top .research-status:last-child{
+  background:#fbf4ea;color:#8a5516;border-color:#ecdcc3}
+
+/* Artwork tile */
+body[data-cw-theme] .research-phone-visual,body[data-cw-theme] .research-photo-open{
+  display:block;width:100%;border:0;cursor:pointer;border-radius:14px;padding:14px;margin-bottom:.8rem;
+  background:radial-gradient(120% 90% at 50% 0,#eef6f2 0,#e7f1ee 55%,#e2eeea 100%);transition:filter .18s ease}
+body[data-cw-theme] .research-phone-visual img,body[data-cw-theme] .research-photo-open img{
+  display:block;width:100%;height:auto;max-height:168px;object-fit:contain;
+  filter:drop-shadow(0 10px 18px rgba(20,45,73,.14))}
+
+/* Retailer search buttons: lighter, tappable pills */
+body[data-cw-theme] .retail a{border-radius:999px}

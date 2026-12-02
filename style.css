@@ -1571,3 +1571,74 @@ body.clean-ui .hero-watch-shortcut:hover{text-decoration:underline;text-underlin
   body.clean-ui .hero-proof-card{padding:21px 19px 19px;border-radius:17px}
   body.clean-ui .hero-proof-card h2{font-size:1.75rem}
 }
+
+/* ============================================================
+   Visual refresh — 2026-12 (appended; overrides earlier rules)
+   Scope: homepage light theme (body.clean-ui). On-palette:
+   navy #142d49, mint #0b736c/#155d4b, warm amber #b76b20.
+   ============================================================ */
+body.clean-ui{--cw-ink:#13233a;--cw-mint:#0b736c;--cw-mint-deep:#0a5f58;--cw-amber:#b76b20;--cw-line:#e4ece6;--cw-tint:#f3f8f5}
+
+/* Section kickers get a short accent bar so each section opens with intent */
+body.clean-ui .section-kicker{display:inline-flex;align-items:center;gap:.5rem}
+body.clean-ui .section-kicker::before{content:"";width:1.6rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cw-mint),var(--cw-amber))}
+body.clean-ui .section-heading h2,body.clean-ui h2{letter-spacing:-.022em}
+
+/* Cards: subtle depth, a mint top-accent that reveals on hover, a gentle lift */
+body.clean-ui .mobile-research-result-card,
+body.clean-ui .mobile-research-inventory-card{
+  position:relative;background:linear-gradient(180deg,#fff,#fbfdfc);
+  border:1px solid var(--cw-line);border-radius:18px;
+  box-shadow:0 1px 2px rgba(20,45,73,.04),0 10px 28px rgba(20,45,73,.05);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;overflow:hidden}
+body.clean-ui .mobile-research-result-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--cw-mint),#3fb8a6 55%,var(--cw-amber));
+  opacity:0;transition:opacity .18s ease}
+body.clean-ui .mobile-research-result-card:hover,
+body.clean-ui .mobile-research-inventory-card:hover{
+  transform:translateY(-3px);border-color:#bfe0d6;
+  box-shadow:0 2px 4px rgba(20,45,73,.05),0 18px 40px rgba(20,45,73,.10)}
+body.clean-ui .mobile-research-result-card:hover::before{opacity:1}
+
+/* Status chips above each card become clean pills */
+body.clean-ui .mobile-research-card-top{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+body.clean-ui .research-status{
+  display:inline-flex;align-items:center;font-size:.64rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:.28rem .6rem;border-radius:999px;
+  background:#eef4f0;color:#2b5347;border:1px solid #d6e6dd;white-space:nowrap}
+body.clean-ui .mobile-research-card-top .research-status:first-child{
+  background:linear-gradient(180deg,#e7f6ef,#dff1e8);color:#0a5f58;border-color:#bfe3d4}
+body.clean-ui .research-status:last-child{background:#fbf4ea;color:#8a5516;border-color:#ecdcc3}
+
+/* Badge pill (standalone) */
+body.clean-ui .research-badge{display:inline-flex;align-items:center;font-size:.64rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:.28rem .62rem;border-radius:999px;
+  background:#eef4f0;color:#2b5347;border:1px solid #d6e6dd}
+
+/* Product artwork sits in a clean, deliberate tile instead of floating */
+body.clean-ui .research-phone-visual,body.clean-ui .research-photo-open{
+  display:block;width:100%;border:0;cursor:pointer;background:
+  radial-gradient(120% 90% at 50% 0,#eef6f2 0,#e7f1ee 55%,#e2eeea 100%);
+  border-radius:14px;padding:14px;margin-bottom:.8rem;transition:filter .18s ease}
+body.clean-ui .research-phone-visual img,body.clean-ui .research-photo-open img{
+  display:block;width:100%;height:auto;max-height:168px;object-fit:contain;
+  filter:drop-shadow(0 10px 18px rgba(20,45,73,.14))}
+body.clean-ui .research-photo-open:hover{filter:saturate(1.05)}
+
+/* Goal + budget pills: tactile, with a mint hover */
+body.clean-ui .chips a,body.clean-ui .chips button,
+body.clean-ui .mobile-budget-chips a,body.clean-ui .mobile-budget-chips button{
+  border-radius:999px;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
+body.clean-ui .chips a:hover,body.clean-ui .chips button:hover{
+  background:var(--cw-mint);color:#fff;border-color:var(--cw-mint);transform:translateY(-1px)}
+
+/* Primary button: a little depth, a confident hover */
+body.clean-ui .btn-primary,body.clean-ui button.live-price-button,body.clean-ui .budget-lane-cta{
+  background:linear-gradient(180deg,#0e817a,#0a635c);box-shadow:0 8px 20px rgba(11,115,108,.28);
+  border:0;transition:transform .12s ease,box-shadow .18s ease,filter .18s ease}
+body.clean-ui .btn-primary:hover,body.clean-ui button.live-price-button:hover{
+  transform:translateY(-1px);box-shadow:0 12px 26px rgba(11,115,108,.34);filter:brightness(1.03)}
+
+/* Links a touch more refined */
+body.clean-ui main a{text-underline-offset:3px}
