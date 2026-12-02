@@ -356,11 +356,16 @@ def build(destination: Path) -> dict:
         phone_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(model)}</h3>'
                            f'<p>{len(rows)} तकनीकी फ़ील्ड · {STATUS_HI.get(card.get("status"), "जाँच जारी")}</p>'
                            '<span>विवरण देखें →</span></a>')
-    phone_main = ('<h1>50 स्मार्टफोन के स्रोत-सहित स्पेसिफिकेशन</h1>' + '<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: ' + esc(guides["updated"]) + '</p>' +
-                  '<p class="lead">अंग्रेज़ी पेज वाले वही 50 फोन, अब आसान हिंदी में। हर फोन के साथ कंपनी के अपने स्पेसिफिकेशन पेज का लिंक है, '
+    phone_count = len(phone_cards)
+    latest_phone_check = max((str(c.get("research_checked_at") or "")[:10] for c in selected
+                              if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(c.get("research_checked_at") or "")[:10])), default="")
+    phone_byline = (f'नवीनतम स्पेसिफिकेशन जाँच: {esc(latest_phone_check)}' if latest_phone_check
+                    else 'मूल अंग्रेज़ी रिकॉर्ड: ' + esc(guides["updated"]))
+    phone_main = (f'<h1>{phone_count} स्मार्टफोन के स्रोत-सहित स्पेसिफिकेशन</h1>' + '<p class="byline">Coupon World संपादकीय शोध · ' + phone_byline + '</p>' +
+                  f'<p class="lead">अंग्रेज़ी पेज वाले वही {phone_count} फोन, अब आसान हिंदी में। हर फोन के साथ कंपनी के अपने स्पेसिफिकेशन पेज का लिंक है, '
                   'और जो बात अभी पक्की नहीं हुई वह साफ़ लिखी है। यह रैंकिंग नहीं है: सिर्फ़ स्पेसिफिकेशन देखकर कोई फोन “सबसे अच्छा” साबित नहीं होता।</p>'
-                  '<h2>सभी 50 फोन</h2><div class="guide-grid">' + "".join(phone_cards) + '</div>' + '<h2>यह पेज कैसे बना</h2><p>हर फोन और गाइड का आधार कंपनी का अपना स्पेसिफिकेशन पेज है। जो जानकारी किसी स्रोत से पक्की नहीं हुई, उसे अनुमान से नहीं भरा जाता; कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखाई जाती हैं।</p>')
-    save(destination, PHONE_HUB, doc("हिंदी स्मार्टफोन स्पेसिफिकेशन", "भारत के 50 फोन के स्पेसिफिकेशन हिंदी में: डिस्प्ले, चिपसेट, बैटरी और कैमरा, हर जानकारी कंपनी के अपने पेज के लिंक के साथ।",
+                  f'<h2>सभी {phone_count} फोन</h2><div class="guide-grid">' + "".join(phone_cards) + '</div>' + '<h2>यह पेज कैसे बना</h2><p>हर फोन और गाइड का आधार कंपनी का अपना स्पेसिफिकेशन पेज है। जो जानकारी किसी स्रोत से पक्की नहीं हुई, उसे अनुमान से नहीं भरा जाता; कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखाई जाती हैं।</p>')
+    save(destination, PHONE_HUB, doc("हिंदी स्मार्टफोन स्पेसिफिकेशन", f"भारत के {phone_count} फोन के स्पेसिफिकेशन हिंदी में: डिस्प्ले, चिपसेट, बैटरी और कैमरा, हर जानकारी कंपनी के अपने पेज के लिंक के साथ।",
          PHONE_HUB, "/phones/", phone_main, schema_type="CollectionPage"))
     routes.append(PHONE_HUB)
 
