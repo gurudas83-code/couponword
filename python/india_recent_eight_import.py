@@ -32,7 +32,8 @@ _FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "di
                 "charging_description": "Charging", "memory_storage_description": "Memory and storage",
                 "display_size_description": "Display size", "display_resolution_description": "Resolution",
                 "battery_and_charging": "Battery and charging", "network_support": "Network",
-                "sim": "SIM", "5g_bands": "5G bands", "nfc": "NFC", "usb": "USB"}
+                "sim": "SIM", "5g_bands": "5G bands", "nfc": "NFC", "usb": "USB",
+                "display_refresh_rate": "Refresh rate", "ingress_protection": "Durability"}
 
 
 
