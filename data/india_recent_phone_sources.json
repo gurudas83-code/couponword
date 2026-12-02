@@ -465,10 +465,10 @@
         "rear_camera_system": "50 MP + 5 MP + 2 MP; rear optical stabilisation listed",
         "front_camera_system": "13 MP, f/2.0",
         "video_recording": "Full HD at 30 fps",
-        "memory_storage_description": "4 GB RAM / 128 GB on reviewed SKU; microSD up to 2 TB",
+        "memory_storage_description": "4 GB RAM / 128 GB on the Samsung India model page; microSD up to 2 TB",
         "sim": "Dual nano-SIM with a hybrid SIM or microSD tray",
         "wireless_connectivity": "Dual-band Wi-Fi 5 and Bluetooth 5.3",
-        "nfc": "Supported on the reviewed SKU",
+        "nfc": "Supported (listed on the 4 GB / 128 GB Samsung India model page)",
         "usb": "USB Type-C, USB 2.0",
         "operating_system": "Android 16 (Samsung's user manual for this model is labelled Android 16)",
         "5g_bands": "Sub-6 FDD n1/n3/n5/n7/n8/n26/n28/n66; TDD n40/n41/n77/n78"
@@ -484,7 +484,7 @@
           "battery_capacity_description",
           "india_variant_description"
         ],
-        "pros": "The 90 Hz Super AMOLED screen and a rear camera with OIS are useful points of comparison. The reviewed SKU lists NFC.",
+        "pros": "The 90 Hz Super AMOLED screen and a rear camera with OIS are useful points of comparison. Samsung India lists NFC on the 4 GB / 128 GB model page.",
         "limitations": "With the hybrid tray, a microSD card occupies the second SIM slot. Both India versions have 128 GB of storage.",
         "comparison_model": "REDMI 17C 5G",
         "comparison": "The F70 has a sharper 1080 × 2340 display and rear OIS. The 17C has a 120 Hz HD+ display and a larger listed 6,000 mAh battery.",
