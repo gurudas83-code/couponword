@@ -764,13 +764,13 @@ APPLE_MODEL_SUPPLEMENTS = {
         "durability": "IP64-rated dust and splash resistance.",
     },
     "infinix|smart 8 128gb": {
-        "display_type_description": "6.76-inch IPS a-Si LCD display with 60/90Hz refresh rate.",
+        "display_type_description": "6.6-inch (16.76 cm) IPS a-Si LCD display with 60/90Hz refresh rate.",
         "rear_camera_system": "50MP dual AI camera.",
         "battery_and_charging": "5000mAh battery with 10W charging.",
         "operating_system": "Android 13 Go.",
     },
     "infinix|smart 8 hd": {
-        "display_type_description": "6.76-inch IPS a-Si LCD display with 60/90Hz refresh rate.",
+        "display_type_description": "6.6-inch (16.76 cm) IPS a-Si LCD display with 60/90Hz refresh rate.",
         "rear_camera_system": "13MP rear camera with AI lens.",
         "front_camera_system": "8MP front camera.",
         "battery_and_charging": "5000mAh battery with 10W charging.",
