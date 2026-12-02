@@ -47,12 +47,12 @@
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-A076BZKBINS/"
         },
         {
-          "label": "Maker-listed example RAM/storage",
+          "label": "Example RAM/storage variant",
           "value": "4GB+128GB",
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-A076BZKBINS/"
         }
       ],
-      "notes": "Omdia cites the A07 family, not the specific A07 5G retail configuration; this India 5G model is manufacturer-backed.",
+      "notes": "Omdia names the Galaxy A07 series, not this exact 5G version; the specs here are from Samsung’s India page for the A07 5G.",
       "price_inr": null,
       "stock": null,
       "merchant_offer_eligible": false,
@@ -97,7 +97,7 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
         },
         {
-          "label": "Maker-listed example RAM/storage",
+          "label": "Example RAM/storage variant",
           "value": "8GB+128GB",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
         }
@@ -147,7 +147,7 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
         },
         {
-          "label": "Maker-listed example RAM/storage",
+          "label": "Example RAM/storage variant",
           "value": "8GB+128GB",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
         }
@@ -207,7 +207,7 @@
           "source_url": "https://www.vivo.com/in/product/productSpecification?id=825"
         }
       ],
-      "notes": "vivo’s India page describes the extra rear camera inconsistently; the camera figure here is the main camera listed in vivo’s spec table.",
+      "notes": "vivo’s India page lists the main rear camera as 13 MP in its spec table but 50 MP elsewhere; this page shows the spec-table figure.",
       "price_inr": null,
       "stock": null,
       "merchant_offer_eligible": false,
@@ -262,7 +262,7 @@
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         }
       ],
-      "notes": "Official India variants, but listings and delivery availability remain unverified.",
+      "notes": "These RAM/storage versions are from vivo’s India page; seller listings and delivery were not checked.",
       "price_inr": null,
       "stock": null,
       "merchant_offer_eligible": false,

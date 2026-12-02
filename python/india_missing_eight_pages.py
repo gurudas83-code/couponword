@@ -44,6 +44,7 @@ FIELD_KEYS = {
     "india manufacturer-listed configurations": "india_variant_description",
     "maker ram/storage examples": "india_variant_description",
     "maker-listed example ram/storage": "india_variant_description",
+    "example ram/storage variant": "india_variant_description",
     "ram/storage variants": "india_variant_description",
     "ram/storage variant": "india_variant_description",
 }
