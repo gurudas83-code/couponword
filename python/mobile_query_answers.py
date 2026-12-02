@@ -533,7 +533,21 @@ def model_card(card,hi=False,focus_cols=()):
     order={k:i for i,k in enumerate(first+tuple(k for k in base if k not in first))}
     fields.sort(key=lambda kv:order.get(kv[0],100))
     if focus_cols:fields=fields[:8]
-    cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v,hindi=hi))}</th><td>{esc(hindi_specification_value(specification_value(k,v)) if hi else specification_value(k,v))}</td><td><a href="{esc(v["source_url"])}" rel="noopener noreferrer" target="_blank">{"निर्माता स्रोत" if hi else "Manufacturer source"}</a></td></tr>' for k,v in fields[:10])
+    shown_fields=fields[:10]
+    # Two columns only. The old third column repeated "Manufacturer source" on
+    # every row, which read as noise; the sources are collected once below.
+    cells=''.join(f'<tr><th scope="row">{esc(specification_label(k,v,hindi=hi))}</th><td>{esc(hindi_specification_value(specification_value(k,v)) if hi else specification_value(k,v))}</td></tr>' for k,v in shown_fields)
+    source_urls=[]
+    for _,v in shown_fields:
+        u=v.get("source_url")
+        if u and u not in source_urls:source_urls.append(u)
+    def _host(u):
+        h=urlsplit(u).hostname or u
+        return h[4:] if h.startswith("www.") else h
+    source_line=''
+    if source_urls:
+        links_html=" · ".join(f'<a href="{esc(u)}" rel="noopener noreferrer" target="_blank">{esc(_host(u))}</a>' for u in source_urls[:3])
+        source_line=('<p class="answer-sources">'+("हर मान निर्माता के पेज से: " if hi else "Every value from the maker's page: ")+links_html+'</p>')
     memory=(f'{ref["ram_gb"]} GB RAM / {ref["storage_gb"]} GB '+('स्टोरेज' if hi else 'storage') if ref.get("ram_gb") and ref.get("storage_gb") else ("वेरिएंट का बजट प्रमाण उपलब्ध नहीं" if hi else "No exact-memory budget reference"))
     links=[]
     for item in card.get("retailer_search_links") or []:
@@ -572,7 +586,8 @@ def model_card(card,hi=False,focus_cols=()):
     return (f'<article class="answer-model"><h3>{heading}</h3><p>{esc(memory)}</p>'
             f'<p>{"बजट प्रमाण जाँच" if hi else "Budget evidence checked"}: {esc(ref_checked)}. '
             f'{"स्पेक रिकॉर्ड जाँच" if hi else "Saved specification checks"}: {esc(dates_text)}. {ref_link}</p>'
-            '<div class="table-wrap"><table><caption>'+("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation")+'</caption><thead><tr>'+("<th>जानकारी</th><th>मान</th><th>स्रोत</th>" if hi else "<th>Field</th><th>Value</th><th>Evidence</th>")+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
+            '<div class="table-wrap"><table><caption>'+("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation")+'</caption><thead><tr>'+("<th>जानकारी</th><th>मान</th>" if hi else "<th>Field</th><th>Value</th>")+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
+            + source_line
             + more + live_panel + '<p class="retail">'+" · ".join(links)+'</p>'
             + ('' if focus_cols else '<p>'+("ये खोज/ब्राउज़ लिंक हैं, सटीक ऑफर नहीं। स्टोर की खोज में दूसरे मॉडल भी दिख सकते हैं। कीमत, मेमोरी, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "Search/browse destinations, not verified exact offers. A store search can also list other models. Confirm memory, price, stock and delivery at the retailer.")+'</p>')+'</article>')
 
