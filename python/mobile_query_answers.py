@@ -646,13 +646,17 @@ def _page_link(card,hi):
     return phone_page(card,hi)
 
 def _relevant_sources(g,rows,focus):
-    """Only the background sources that bear on this particular question."""
-    t=topic(g); brands={brand_key(c['brand']) for c in rows}; keys={c['model_key'] for c in rows}
-    cols=set(focus['cols'])|{m.removesuffix('_asc') for m in focus['sort']}
+    """Only the background sources that bear on this particular question.
+
+    The first four notes are about one specific phone, so a note is listed only
+    when that phone is on this page. Before, a Galaxy A36 vs A56 comparison also
+    listed vivo T4x and Nothing Phone (3a) sources, which had nothing to do with
+    either phone."""
+    t=topic(g); keys={c['model_key'] for c in rows}
     picked=[]
-    if t in {'software','comparison','office'} or 'security' in cols or 'samsung' in brands:picked.append(SOURCE_NOTES[0])
-    if t in {'battery','memory','student'} or 'battery' in cols:picked.append(SOURCE_NOTES[1])
-    if t=='camera' or 'ois' in cols or 'main_cam' in cols:picked.append(SOURCE_NOTES[2])
+    if keys & {'samsung|galaxy a36 5g'}:picked.append(SOURCE_NOTES[0])
+    if keys & {'vivo|t4x','vivo|t4x 5g'}:picked.append(SOURCE_NOTES[1])
+    if keys & {'nothing|phone 3a'}:picked.append(SOURCE_NOTES[2])
     if keys & {'poco|x7 pro','poco|x7 pro 5g'}:picked.append(SOURCE_NOTES[3])
     if t=='parents':picked.append(SOURCE_NOTES[4])
     return list(dict.fromkeys(picked))
@@ -724,7 +728,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     body+=faq_html(focus,hi)
     if rows:
         shown=min(len(rows),6)
-        body+=(f'<section><h2>{"पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown)}</h2>'
+        all_shown=shown==len(rows)
+        heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
+        body+=(f'<section><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols']) for c in rows[:6])+'</section>')
     body+='<section><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'

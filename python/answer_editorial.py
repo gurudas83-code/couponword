@@ -394,8 +394,8 @@ FOCUS = {
     "क्या सिलिकॉन-कार्बन बैटरी से कुछ बदलता है?",
     "इनमें उसी जगह में ज़्यादा mAh आ जाता है। mAh का आँकड़ा यह पहले ही दिखाता है, इसलिए नंबर वैसे ही मिलाएँ।")]),
  "galaxy a36 vs galaxy a56": _f(
-  "Two Samsung siblings that look alike. The table below puts their maker-sourced specs side by side, and the lines under it call out only where they actually differ, so you can see whether the A56's extra cost buys something you'll use.",
-  "Samsung के दो मिलते-जुलते भाई। नीचे की टेबल दोनों की निर्माता-स्रोत वाली स्पेक्स साथ रखती है, और उसके नीचे की लाइनें सिर्फ़ वहीं बताती हैं जहाँ सच में फ़र्क है, ताकि आप देख सकें कि A56 का ज़्यादा दाम किसी काम की चीज़ दिलाता है या नहीं।",
+  "Two Samsung siblings that look alike. The lines below go spec by spec and say where they differ and where they match, and the table puts their maker-sourced values side by side, so you can see whether the A56's extra cost buys something you'll use.",
+  "Samsung के दो मिलते-जुलते फोन। नीचे की लाइनें हर स्पेक पर बताती हैं कि कहाँ फ़र्क है और कहाँ दोनों एक जैसे हैं, और टेबल दोनों की निर्माता-स्रोत वाली स्पेक्स साथ रखती है, ताकि आप देख सकें कि A56 का ज़्यादा दाम किसी काम की चीज़ दिलाता है या नहीं।",
   ["battery"], ["chip", "panel", "main_cam", "ois", "battery", "charging", "security"], ["diff"],
   [("Do both get the same number of updates?",
     "Check the 'Security updates' row in the table; both values come straight from Samsung India's pages.",
