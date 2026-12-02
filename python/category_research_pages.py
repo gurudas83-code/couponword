@@ -124,10 +124,15 @@ def doc(title: str, description: str, route: str, body: str, schema: dict, data:
 {data}
 </body></html>'''
 
+def section_name(slug: str) -> str:
+    """Display name for a site section slug ("tvs" -> "TVs", not "Tvs")."""
+    return {"tvs": "TVs"}.get(slug, slug.title())
+
+
 def schema(title: str, route: str, parent: str | None = None) -> dict:
     crumbs = [{"@type":"ListItem","position":1,"name":"Home","item":SITE + "/"}]
     if parent:
-        crumbs.append({"@type":"ListItem","position":2,"name":parent.title(),"item":SITE + "/" + parent + "/"})
+        crumbs.append({"@type":"ListItem","position":2,"name":section_name(parent),"item":SITE + "/" + parent + "/"})
     crumbs.append({"@type":"ListItem","position":len(crumbs)+1,"name":title,"item":SITE+route})
     return {"@context":"https://schema.org","@graph":[
         {"@type":"WebPage","name":title,"url":SITE+route},
@@ -266,7 +271,7 @@ def product_html(item: dict) -> str:
     route = "/" + item["category"] + "/" + item["slug"] + "/"
     title = item["model"]
     unknowns = "".join("<li>" + esc(x) + "</li>" for x in item["unknowns"])
-    body = f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(item["category"])}/">{esc(item["category"].title())}</a> / {esc(title)}</p>
+    body = f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(item["category"])}/">{esc(section_name(item["category"]))}</a> / {esc(title)}</p>
 <article class="cr-detail"><p class="cr-eyebrow">{esc(item["product_type"])} · India manufacturer research</p>
 <h1>{esc(title)}</h1>
 {answer_html(item)}
