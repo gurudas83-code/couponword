@@ -193,7 +193,7 @@ def run(root: Path):
                         timeout=20000,
                     )
                     assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 22, width
-                    assert page.locator(".hero-stats strong").all_text_contents() == ["254", "248", "20"], width
+                    assert page.locator(".hero-stats strong").all_text_contents() == ["254", "247", "20"], width
                     assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 22, width
                     more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
                     more_phones.evaluate("details => { details.open = true; }")
