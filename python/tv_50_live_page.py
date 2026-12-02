@@ -142,8 +142,6 @@ def load_50_rows():
         row["catalogue"] = "50-model catalogue"
         row["refresh"] = unit(row.get("refresh"), "Hz")
         row["speaker_watts"], row["audio_formats"] = split_audio(row.pop("audio", None))
-        if row.get("code") == "55C6K":
-            row["refresh"] = "Up to 144Hz claimed; Croma lists 120Hz"
         # Same unit style as the phone pages ("120 Hz"); the figures themselves are unchanged.
         row["refresh"] = re.sub(r"(\d)\s*Hz\b", r"\1 Hz", row["refresh"])
         uniform_spec_style(row)

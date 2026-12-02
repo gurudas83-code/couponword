@@ -105,3 +105,5 @@ body[data-cw-theme] .tv-shell .actions a { color: #00635a; }
 .card-foot .compare-choice { margin: 0; display: inline-flex; gap: 6px; align-items: center; }
 #size-guide, .tv-tools { background: #fff; border: 1px solid #ccdeda; border-radius: 16px; padding: 18px 20px; }
 @media (prefers-reduced-motion: reduce) { .tv50-card, .tv50-card:hover { transition: none; transform: none; } }
+
+#tv-count { flex-basis: 100%; grid-column: 1 / -1; font-weight: 700; margin: 4px 0; }

@@ -1,7 +1,7 @@
 "use strict";
 const HI = document.documentElement.lang.startsWith("hi");
-const L = HI ? {shown: " TV दिख रहे हैं", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
-    : {shown: " TVs shown", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Size: "Size", Panel: "Panel", Refresh: "Refresh", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
+const L = HI ? {shown: (count, total) => `${total} में से ${count} TV दिख रहे हैं`, empty: "कोई TV नहीं मिला। फ़िल्टर हटाएँ या बदलें।", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", "Gaming input": "गेमिंग इनपुट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
+    : {shown: (count, total) => `${count} of ${total} TVs shown`, empty: "No TVs match. Change or clear the filters.", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Size: "Size", Panel: "Panel", Refresh: "Refresh", "Gaming input": "Gaming input", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
 
 // Hero video tabs: swap the clip and poster, then play.
 const heroVideo = document.querySelector("#tv-guide-video");
@@ -37,7 +37,7 @@ function applyFilters(readUrl = false) {
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
     }
-    document.querySelector("#tv-count").textContent = count + L.shown;
+    document.querySelector("#tv-count").textContent = count ? L.shown(count, cards.length) : L.empty;
     if (!readUrl) params.delete("size");
     for (const field of [distance, use, hz]) {
         if (field.value) params.set(field.name, field.value);
@@ -70,7 +70,7 @@ function updateCompare() {
         }
     }
     addRow(L.model, selected.map(item => item.name), true);
-    for (const key of ["Size", "Panel", "Refresh", "HDR", "OS", "Sound"]) {
+    for (const key of ["Size", "Panel", "Refresh", "Gaming input", "HDR", "OS", "Sound"]) {
         addRow(L.rows[key], selected.map(item => item.specs[key] || L.none));
     }
     addRow(L.priceRow, selected.map(item => {

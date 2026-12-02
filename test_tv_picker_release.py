@@ -82,6 +82,9 @@ class TVPickerRelease(unittest.TestCase):
     def test_manufacturer_overrides(self):
         rows = {row.get("code"): row for row in load_50_rows()}
         self.assertIn("120 Hz per retailer", rows["QA55QN90FAULXL"]["refresh"])
+        self.assertEqual(native_refresh(rows["55C6K"]), 144)
+        self.assertIn("gaming", use_tags(rows["55C6K"]))
+        self.assertIn("port numbers not specified", rows["55C6K"]["hdmi"])
         self.assertIsNone(native_refresh(rows["QA55QN90FAULXL"]))
         self.assertNotIn("gaming", use_tags(rows["QA55QN90FAULXL"]))
         for code in ("OLED55C6PLA", "OLED55G6PLA", "K-55XR80M2", "QA55QN80HAULXL", "65Q6C"):

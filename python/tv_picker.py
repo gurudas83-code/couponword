@@ -184,13 +184,13 @@ def fields(row):
     return {
         "Size": f'{row["size"]} inch', "Panel": panel(row),
         "Resolution": resolution, "Refresh": clean(row.get("refresh")),
-        "HDR": clean(row.get("hdr")), "OS": clean(row.get("os")), "HDMI": clean(row.get("hdmi")),
+        "Gaming input": clean(row.get("gaming_mode")), "HDR": clean(row.get("hdr")), "OS": clean(row.get("os")), "HDMI": clean(row.get("hdmi")),
         "Sound": " · ".join(filter(None, [f"{watts:g} W" if watts is not None else "", clean(row.get("audio_formats"))])),
     }
 
 
 LABELS_HI = {"Size": "साइज़", "Panel": "पैनल", "Resolution": "रेज़ोल्यूशन", "Refresh": "रिफ़्रेश रेट", "HDR": "HDR",
-             "OS": "स्मार्ट OS", "HDMI": "HDMI", "Sound": "आवाज़", "Model code": "मॉडल कोड"}
+             "Gaming input": "गेमिंग इनपुट", "OS": "स्मार्ट OS", "HDMI": "HDMI", "Sound": "आवाज़", "Model code": "मॉडल कोड"}
 
 
 def label(key, lang):
@@ -254,7 +254,16 @@ def short_refresh(row, lang):
     hz = native_refresh(row)
     if hz:
         return f"{hz} Hz"
-    return T(lang, "Sources differ — see full specs", "स्रोत अलग-अलग — पूरी जानकारी देखें") if value else ""
+    if not value:
+        return ""
+    if row.get("code") == "QA55QN90FAULXL":
+        return T(lang, "Native rate unconfirmed; retailer lists 120 Hz",
+                 "नेटिव रेट की पुष्टि बाकी; रिटेलर पर 120 Hz")
+    rate = re.match(r"^(\d+ Hz)", value)
+    if rate:
+        return T(lang, f"{rate[1]} from retailer listings; native rate unconfirmed",
+                 f"रिटेलर पर {rate[1]}; नेटिव रेट की पुष्टि बाकी")
+    return T(lang, "Native rate unconfirmed; see source", "नेटिव रेट की पुष्टि बाकी; स्रोत देखें")
 
 
 def card(row, index, lang="en"):
@@ -270,11 +279,11 @@ def card(row, index, lang="en"):
     existing = REVIEWED_CODES.get((row["brand"], row.get("code")))
     dialog = spec_popup(dialog_id, name, existing, row.get("code")) if lang == "en" and (existing or row.get("code") in XIAOMI_REVIEW) else ""
     # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
-    compare = json.dumps({"name": name, "specs": {k: v for k, v in data.items() if v}, "amazon": urls["amazon"]},
+    shown = dict(data, Refresh=short_refresh(row, lang))
+    compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}, "amazon": urls["amazon"]},
                          ensure_ascii=False, separators=(",", ":"))
     compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
-    shown = dict(data, Refresh=short_refresh(row, lang))
-    specs = "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in ("Resolution", "Refresh", "HDR", "OS") if shown[key])
+    specs = "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in ("Resolution", "Refresh", "Gaming input", "HDR", "OS") if shown[key])
     badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags)
     spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
     tone = (data["Panel"] or "LED").split()[-1].lower()
@@ -336,10 +345,11 @@ def page(rows, updated, lang="en"):
 <label>{T(lang, "Viewing distance", "बैठने की दूरी")} <select name="distance"><option value="">{T(lang, "Any distance", "सभी दूरियाँ")}</option>{distances}</select></label>
 <label>{T(lang, "Main use", "मुख्य इस्तेमाल")} <select name="use"><option value="">{T(lang, "Any use", "सभी इस्तेमाल")}</option>{options}</select></label>
 <label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="120">120 Hz+</option></select></label>
-<button type="reset">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></form>
+<button type="reset">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button>
+<p id="tv-count" role="status"></p></form>
 <noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
 <details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
-<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, "All 50 TVs", "सभी 50 TV")}</h2><p class="grid-note"><span id="tv-count" aria-live="polite"></span> {T(lang, "· Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "· दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
+<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, "All 50 TVs", "सभी 50 TV")}</h2><p class="grid-note">{T(lang, "Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
 <div id="grid" class="tv-grid">{''.join(card(row, i, lang) for i, row in enumerate(rows))}</div></section>
 <section id="tv-compare" hidden><h2>{T(lang, "Compare your picks", "चुने हुए TV की तुलना")}</h2><div class="table-scroll"></div></section>
 <aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a></aside>
