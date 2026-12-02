@@ -97,7 +97,8 @@ class MobileResearchInventoryVisibilityTests(unittest.TestCase):
         self.assertIn("chipset", samsung[0]["specifications"])
         self.assertIn("gpu", samsung[0]["missing_specifications"])
         pending = [card for card in cards if not card["specifications"]]
-        self.assertEqual(len(pending), 6)
+        # 7: Infinix Hot 11 had HOT60i (X6730) specs attached by mistake; removed 2026-12-02.
+        self.assertEqual(len(pending), 7)
         self.assertGreaterEqual(sum(bool(card["specifications"]) for card in cards), 225)
 
 

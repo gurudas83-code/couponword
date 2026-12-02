@@ -4433,64 +4433,7 @@
     },
     {
       "model_key": "infinix|hot 11",
-      "specifications": {
-        "chipset": {
-          "value": "MediaTek Dimensity 6400",
-          "label": "Chipset",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
-        "display_type": {
-          "value": "IPS a-Si",
-          "label": "Display technology",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
-        "display_inches": {
-          "value": 6.75,
-          "label": "Display size",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
-        "display_resolution": {
-          "value": "720*1600",
-          "label": "Display resolution",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
-        "display_refresh_max_hz": {
-          "value": 120,
-          "label": "Refresh rate",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
-        "battery_mah_typical": {
-          "value": 6000,
-          "label": "Battery capacity",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        },
-        "wired_charging_max_w": {
-          "value": 10,
-          "label": "Wired charging",
-          "source_url": "https://infinixmobiles.in/pages/hot60i-specs",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
-        }
-      },
+      "specifications": {},
       "retailer_search_links": [
         {
           "retailer": "Amazon",
