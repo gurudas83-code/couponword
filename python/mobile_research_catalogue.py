@@ -1417,7 +1417,7 @@ APPLE_MODEL_SUPPLEMENTS = {
     "redmi|note 14 5g": {
         "display_type_description": "6.67-inch FHD+ display with up to 120Hz refresh rate.",
         "chipset": "MediaTek Dimensity 7025-Ultra.",
-        "rear_camera_system": "108MP main, 8MP ultra-wide and 2MP macro cameras.",
+        "rear_camera_system": "50MP main, 8MP ultra-wide and 2MP macro cameras.",
         "front_camera_system": "20MP front camera.",
         "battery_and_charging": "5110mAh typical battery with 45W charging.",
         "durability": "IP64 dust and water resistance.",
