@@ -548,7 +548,7 @@ def earbud_checks(item, values):
         checks.append("LHDC and LDAC only work with phones that support them; iPhones use AAC.")
     if "Samsung" in codecs or "Galaxy" in item["brand"] + item["model"]:
         checks.append("Samsung's own codec and AI features work fully only with recent Galaxy phones.")
-    if values.get("claimed max anc db"):
+    if values.get("claimed max anc db") and "lab" not in item["evidence_caveat"].casefold():
         checks.append("ANC dB figures are the brand's own lab numbers, not an independent test; fit of the ear tip matters as much.")
     if "case" not in values.get("ip rating", "").casefold() and values.get("ip rating"):
         checks.append("The IP rating usually covers the earbuds, not the charging case.")

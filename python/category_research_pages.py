@@ -246,7 +246,7 @@ def answer_html(item: dict) -> str:
         if first in {"Up", "Sold", "Wall", "Included", "Not"}:
             return value[:1].lower() + value[1:]
         return value
-    facts = [f"{lower_label(spec['label'])} {inline_value(spec['value'])}" for spec in item["specifications"][:4]]
+    facts = [f"{lower_label(spec['label'])}: {inline_value(spec['value'])}" for spec in item["specifications"][:4]]
     listed = "; ".join(facts)
     kind = item["product_type"].lower().rstrip("s")
     article = "an" if kind[:1] in "aeiou" else "a"
