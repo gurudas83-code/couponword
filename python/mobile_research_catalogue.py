@@ -680,7 +680,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "display_type_description": "6.3-inch Actua OLED display with Smooth Display from 60Hz to 120Hz.",
         "rear_camera_system": "50MP wide and 48MP ultrawide cameras with Macro Focus; Super Res Zoom up to 8x.",
         "front_camera_system": "10.5MP selfie camera with autofocus.",
-        "battery_and_charging": "Typical 4700mAh battery; up to 55% in about 30 minutes with 45W USB-C charging; Qi-certified wireless charging.",
+        "battery_and_charging": "Typical 4700mAh battery; up to 55% in about 30 minutes using Google's 45W USB-C charger (sold separately); Qi-certified wireless charging.",
         "operating_system": "Android.",
         "durability": "IP68 dust and water resistance.",
     },

@@ -3300,7 +3300,7 @@
           "identity_scope": "MODEL_NAME_ONLY_RAM_STORAGE_MUST_BE_CHECKED_AT_RETAILER"
         }
       ],
-      "physical_variant_note": "12GB+256GB | 12GB+512GB (Google India store; other specs are from Google's US spec page)",
+      "physical_variant_note": "12GB+256GB | 12GB+512GB (Google India store)",
       "research_budget_reference": {
         "ram_gb": 12,
         "storage_gb": 256,
