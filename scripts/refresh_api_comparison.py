@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 import time
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -111,13 +112,68 @@ def refresh_missing_prices(max_calls, refresh_historical=False):
     return 0
 
 
+def refresh_outside_top30(output):
+    from paid_api_live_bridge import catalogue
+    from scripts.daily_phone_prices import worklist
+
+    top30, _ = worklist()
+    excluded = {row["model_key"] for row in top30}
+    cards = [card for key, card in catalogue().items()
+             if key not in excluded and not card.get("category")]
+    connector = QuickCommerceFlipkartConnector(pincode="110001")
+    records, errors = [], []
+    attempts = 0
+    stopped = False
+    for card in cards:
+        brand, model = card["brand"], card["model"]
+        query = model if model.casefold().startswith(brand.casefold() + " ") else f"{brand} {model}"
+        for platform in ("Flipkart", "Amazon"):
+            attempts += 1
+            try:
+                payload, observed = connector.fetch_observation("search", platform, q=query)
+                data = payload.get("data") or {}
+                if (payload.get("status") != "success" or data.get("platform") != platform
+                        or not isinstance(data.get("products"), list)):
+                    raise ValueError("Unexpected provider schema")
+                records.append({
+                    "model_key": card["model_key"], "endpoint": "search", "platform": platform,
+                    "params": {"q": query}, "status": "success", "observed_at": observed,
+                    "items": [{k: v for k, v in item.items() if k in FIELDS}
+                              for item in data["products"] if isinstance(item, dict)],
+                })
+            except Exception as error:
+                status = error.code if isinstance(error, HTTPError) else None
+                errors.append({"model_key": card["model_key"], "retailer": platform,
+                               "type": type(error).__name__, "http_status": status})
+                # Quota, account and provider-wide errors should not consume more calls.
+                if status in (401, 402, 403, 429) or isinstance(error, ValueError):
+                    stopped = True
+                    break
+            time.sleep(1)
+        if stopped:
+            break
+    snapshot = build_observation_snapshot({}, cards, records)
+    priced = sum(bool(positive_historical_observations(configs, key))
+                 for key, configs in snapshot["models"].items())
+    summary = {"targeted_models": len(cards), "calls_attempted": attempts,
+               "models_with_price": priced, "errors": errors, "stopped": stopped}
+    output.write_text(json.dumps({"summary": summary, "snapshot": snapshot}, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(summary), flush=True)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-calls", type=int, default=0)
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--missing-prices", action="store_true")
     scope.add_argument("--refresh-historical-dated-prices", action="store_true")
+    scope.add_argument("--outside-top30", type=Path, metavar="OUTPUT")
     args = parser.parse_args()
+    if args.outside_top30:
+        if not os.environ.get("QUICKCOMMERCE_API_KEY"):
+            parser.error("QUICKCOMMERCE_API_KEY is required")
+        return refresh_outside_top30(args.outside_top30)
     if args.missing_prices or args.refresh_historical_dated_prices:
         if not 0 <= args.max_calls <= 464:
             parser.error("Missing-price research allows at most two calls per core model")
