@@ -305,9 +305,10 @@
         cards:priced.map(function(item){
           var card=item.card, ref=card.research_budget_reference;
           var fields=resultFields(card,request.query,2);
+          var day=String(ref.checked_at).match(/\d{4}-\d{2}-\d{2}/);
           return {name:[card.brand,card.model].join(" "),
             feature:fields.map(function(field){return field.value;}).join(" · "),
-            price:"₹"+ref.reference_price_inr.toLocaleString("en-IN")+" · "+ref.retailer+" पर "+String(ref.checked_at).slice(0,10)+" को देखा गया"};
+            price:"₹"+ref.reference_price_inr.toLocaleString("en-IN")+" · "+ref.retailer+" पर "+(day?day[0]:ref.checked_at)+" को देखा गया"};
         }),
         links:[{label:"पूरी तुलना देखें",url:"#mobileResearchResults"}]
       };
