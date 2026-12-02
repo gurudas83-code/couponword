@@ -4525,10 +4525,10 @@
       "model_key": "infinix|hot 50 5g",
       "specifications": {
         "chipset": {
-          "value": "Dimensity 6300 Pro",
+          "value": "MediaTek Dimensity 6300",
           "label": "Chipset",
           "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs",
-          "checked_at": "2026-11-03",
+          "checked_at": "2026-12-02",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
         },

@@ -726,17 +726,17 @@ APPLE_MODEL_SUPPLEMENTS = {
     "infinix|hot 50 5g": {
         "display_type_description": "120Hz punch-hole display with Dynamic Bar.",
         "rear_camera_system": "48MP rear camera.",
-        "front_camera_system": "Front camera specification is not confirmed in the cited page.",
+        "front_camera_system": "8MP front camera.",
         "battery_and_charging": "5000mAh battery with 18W fast charging.",
-        "operating_system": "Android-based XOS; version not confirmed in the cited page.",
+        "operating_system": "XOS 14.5 powered by Android 14.",
         "durability": "IP54-rated dust and splash resistance.",
     },
     "infinix|hot 70 pro 5g": {
         "display_type_description": "6.76-inch LCD display with a 144Hz refresh rate.",
-        "rear_camera_system": "Rear camera system is not fully confirmed in the cited product page.",
+        "rear_camera_system": "50MP main rear camera (Sony IMX882) with autofocus.",
         "front_camera_system": "Front camera specification is not confirmed in the cited product page.",
         "battery_and_charging": "6000mAh battery with 45W wired charging.",
-        "operating_system": "Android-based XOS; version not confirmed in the cited page.",
+        "operating_system": "XOS 16 powered by Android 16.",
         "durability": "IP68-rated dust and water resistance.",
     },
     "infinix|note 50x": {
@@ -749,10 +749,10 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "infinix|note 60 pro 5g": {
         "display_type_description": "6.78-inch AMOLED display.",
-        "rear_camera_system": "Rear camera system is not fully confirmed in the cited product page.",
-        "front_camera_system": "Front camera specification is not confirmed in the cited product page.",
+        "rear_camera_system": "50MP main camera with OIS and 8MP ultra-wide camera.",
+        "front_camera_system": "13MP front camera.",
         "battery_and_charging": "6500mAh battery with 90W wired charging.",
-        "operating_system": "Android-based XOS; version not confirmed in the cited page.",
+        "operating_system": "Android 16.",
         "durability": "IP64-rated dust and splash resistance.",
     },
     "infinix|smart 20 4g": {
