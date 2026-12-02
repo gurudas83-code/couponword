@@ -89,6 +89,45 @@ def _assert_retired_product_routes_absent(destination: Path) -> None:
             raise RuntimeError("Retired GSC 404 URL reappeared in Pages artifact: " + old_slug)
 
 
+
+def _fill_missing_sitemap_lastmod(destination: Path) -> int:
+    """Give sitemap URLs without <lastmod> the date the page itself states.
+
+    Uses JSON-LD dateModified, else the newest <time datetime> not after
+    today. A page with no stated date is left without lastmod; build time is
+    never used, so lastmod stays an honest change signal for crawlers.
+    """
+    import xml.etree.ElementTree as ET
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", ns)
+    sitemap = destination / "sitemap.xml"
+    tree = ET.parse(sitemap)
+    today = date.today().isoformat()
+    filled = 0
+    for node in tree.getroot().findall(f"{{{ns}}}url"):
+        if node.find(f"{{{ns}}}lastmod") is not None:
+            continue
+        loc = node.find(f"{{{ns}}}loc")
+        path = (loc.text or "").replace("https://coupon-world.in", "", 1)
+        page = destination / path.lstrip("/")
+        if path.endswith("/") or not path:
+            page = page / "index.html"
+        if not page.is_file():
+            continue
+        html = page.read_text(encoding="utf-8", errors="ignore")
+        found = re.findall(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})', html)
+        if not found:
+            found = re.findall(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})', html)
+        found = [d for d in found if d <= today]
+        if not found:
+            continue
+        lastmod = ET.Element(f"{{{ns}}}lastmod")
+        lastmod.text = max(found)
+        node.insert(list(node).index(loc) + 1, lastmod)
+        filled += 1
+    tree.write(sitemap, encoding="utf-8", xml_declaration=True)
+    return filled
+
 def _prune_unverified_product_sitemap_entries(destination: Path) -> None:
     """Only offer-verified, indexable legacy pages belong in the live sitemap.
 
@@ -775,6 +814,7 @@ def build(output: Path) -> Path:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(sitemap_report, indent=2) + "\n", encoding="utf-8")
     print("Generated sitemap cleanup:", sitemap_report["retained"], "retained,", sitemap_report["removed"], "stale removed")
+    print("Sitemap lastmod filled from page dates:", _fill_missing_sitemap_lastmod(output))
     _write_discovery_release_manifest(output)
 
     # Homepage entry block: source-checked phones by budget and TVs by size.
