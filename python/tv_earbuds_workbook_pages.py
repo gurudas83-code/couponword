@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
-from python.category_research_pages import esc, doc, schema, SITE
+from python.category_research_pages import esc, doc, schema, section_name, SITE
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "india_tv_earbuds_40_catalogue.json"
@@ -363,7 +363,7 @@ def hub(category, items):
     direct_answer = '''<section class="cw-direct-answer" aria-labelledby="cw-answer-title"><p class="cr-eyebrow">QUICK ANSWER · INDIA BUYING GUIDE</p><h2 id="cw-answer-title">Which wireless earbuds should you research first?</h2><p>For a budget starting point, OnePlus Nord Buds 3r and realme Buds T310 have the most complete everyday and ANC specs in this list. For mid-range ANC research, OnePlus Nord Buds 4 Pro, OPPO Enco Air5 Pro and OnePlus Buds 4 expose stronger documented ANC, codec or battery details. Premium candidates include Apple AirPods 4 with ANC, Samsung Galaxy Buds3 Pro and Sony WF-1000XM6; verify fit, phone compatibility, warranty and today’s retailer price before buying.</p><p class="cw-group-note">This is an evidence-led shortlist, not a performance ranking. “Best” depends on fit, device ecosystem, noise environment and independent testing.</p></section>''' if is_earbuds else ""
     comparison_table = earbud_table(items) if is_earbuds else ""
     compliance_note = '''<section class="cr-guidance"><h2>Affiliate, price and evidence note</h2><p>Amazon prices are not displayed because no authorized live Amazon India API quote is connected. Use the <strong>Check Latest Price on Amazon</strong> button to see the current retailer page; availability, payable price and delivery can change.</p><p><strong>Dated price references:</strong> Flipkart and Croma amounts are shown only where recorded. Dated price references are not current offers. Missing fields are omitted rather than guessed.</p></section>''' if is_earbuds else '''<section class="cr-guidance"><h2>Price evidence and safety</h2><p>Amazon: no authorized live-price API connected; any attributed historical Amazon quotes stay out of public price promotion. Flipkart/Croma: amounts shown are dated public references, may vary by colour, seller, region or delivery address. Missing quote means unknown—not zero or unavailable.</p><p>The order is our editorial order, not a Top 20 ranking. Price plays no part in the order, and this page doesn’t tell you which one to buy.</p></section>'''
-    body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(category)}/">{esc(category.title())}</a> / Research shortlist</p>
+    body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(category)}/">{esc(section_name(category))}</a> / Research shortlist</p>
 <section class="cr-hero">
 <p class="cr-eyebrow">{eyebrow}</p>
 <h1>{esc(title)}</h1>
