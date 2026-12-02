@@ -3,3 +3,6 @@ main{max-width:1060px;margin:auto;padding:2rem 1.25rem}nav{display:flex;flex-wra
 .answer-lead{font-size:1.12rem;line-height:1.7;max-width:62ch}.answer-numbers ul,.answer-step ul{padding-left:1.2rem}.answer-numbers li,.answer-step li{margin:.35rem 0;line-height:1.6}.answer-glance th,.answer-glance td{width:auto;white-space:nowrap}.answer-glance tbody th{white-space:normal;min-width:9rem}.answer-glance caption{caption-side:bottom;text-align:left;font-size:.9rem;padding:.5rem 0;color:#4a5547}.answer-faq details{border-bottom:1px solid #dfe5dd;padding:.7rem 0}.answer-faq summary{cursor:pointer;font-weight:600}.answer-faq details p{margin:.5rem 0 0}
 
 .answer-sources{font-size:.85rem;color:#4a5547;margin:.4rem 0 0}.answer-sources a{overflow-wrap:anywhere}
+
+/* 2-column spec tables should fit a phone screen; only the wide glance table scrolls. */
+.answer-model .table-wrap table{min-width:0}
