@@ -1426,7 +1426,7 @@
         "chipset": {
           "value": "A18 chip",
           "label": "Chipset",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1434,7 +1434,7 @@
         "gpu": {
           "value": "4-core GPU",
           "label": "GPU",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1442,7 +1442,7 @@
         "display_type": {
           "value": "OLED",
           "label": "Display technology",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1450,7 +1450,7 @@
         "display_inches": {
           "value": 6.1,
           "label": "Display size",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1458,7 +1458,7 @@
         "display_resolution": {
           "value": "2532 x 1170",
           "label": "Display resolution",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1466,7 +1466,7 @@
         "rear_main_mp": {
           "value": 48,
           "label": "Main camera",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1474,7 +1474,7 @@
         "front_mp": {
           "value": 12,
           "label": "Front camera",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1482,7 +1482,7 @@
         "ois": {
           "value": "YES",
           "label": "OIS",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1490,7 +1490,7 @@
         "ip_rating": {
           "value": "IP68",
           "label": "IP rating",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1498,7 +1498,7 @@
         "network_support": {
           "value": "5G",
           "label": "Network support",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1533,7 +1533,7 @@
         "chipset": {
           "value": "A18 chip",
           "label": "Chipset",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1541,7 +1541,7 @@
         "gpu": {
           "value": "4-core GPU",
           "label": "GPU",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1549,7 +1549,7 @@
         "display_type": {
           "value": "OLED",
           "label": "Display technology",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1557,7 +1557,7 @@
         "display_inches": {
           "value": 6.1,
           "label": "Display size",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1565,7 +1565,7 @@
         "display_resolution": {
           "value": "2532 x 1170",
           "label": "Display resolution",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1573,7 +1573,7 @@
         "rear_main_mp": {
           "value": 48,
           "label": "Main camera",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1581,7 +1581,7 @@
         "front_mp": {
           "value": 12,
           "label": "Front camera",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1589,7 +1589,7 @@
         "ois": {
           "value": "YES",
           "label": "OIS",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1597,7 +1597,7 @@
         "ip_rating": {
           "value": "IP68",
           "label": "IP rating",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"
@@ -1605,7 +1605,7 @@
         "network_support": {
           "value": "5G",
           "label": "Network support",
-          "source_url": "https://support.apple.com/en-us/122208",
+          "source_url": "https://support.apple.com/en-in/122208",
           "checked_at": "2026-11-03",
           "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
           "applicability": "MODEL_SHARED"

@@ -535,7 +535,7 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "apple|iphone 16 pro max": {
         "display_type_description": "Super Retina XDR display with ProMotion; 6.9-inch all-screen OLED display.",
-        "rear_camera_system": "48MP Fusion Main, 48MP Fusion Ultra Wide and 48MP Fusion Telephoto cameras; second-generation sensor-shift optical image stabilization.",
+        "rear_camera_system": "48MP Fusion Main, 48MP Ultra Wide and 12MP 5x Telephoto cameras; second-generation sensor-shift optical image stabilization.",
         "front_camera_system": "12MP TrueDepth front camera with autofocus.",
         "battery_and_charging": "Built-in rechargeable lithium-ion battery; USB-C charging; MagSafe and Qi2 wireless charging supported.",
         "operating_system": "iOS",
@@ -559,7 +559,7 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "apple|iphone 17": {
         "display_type_description": "Super Retina XDR display with ProMotion; 6.3-inch all-screen OLED display.",
-        "rear_camera_system": "48MP Dual Fusion camera system with a 48MP Fusion Main and 12MP optical-quality 2x Telephoto view; sensor-shift optical image stabilization.",
+        "rear_camera_system": "48MP Dual Fusion camera system: 48MP Fusion Main (with a 12MP optical-quality 2x Telephoto view) and 48MP Fusion Ultra Wide; sensor-shift optical image stabilization.",
         "front_camera_system": "18MP Center Stage front camera with autofocus.",
         "battery_and_charging": "Built-in rechargeable lithium-ion battery; USB-C charging with fast-charge support.",
         "operating_system": "iOS",

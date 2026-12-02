@@ -510,8 +510,8 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
          "A sensor resolution and an OIS claim do not establish better photographs. Compare similar original low-light and video samples before deciding.",
          "मेगापिक्सल और OIS की जानकारी से बेहतर फोटो प्रमाणित नहीं होती। समान प्रकाश में फोटो और वीडियो के स्वतंत्र नमूने जाँचें।"),
         (("chipset", "display_refresh_max_hz"), "Gaming and display", "गेमिंग और स्क्रीन",
-         "Chipset identification and display refresh rate are starting points; sustained FPS and heat require comparable independent tests.",
-         "चिपसेट और स्क्रीन रिफ्रेश रेट केवल शुरुआत हैं; लगातार FPS और तापमान के लिए तुलनीय स्वतंत्र परीक्षण चाहिए।"),
+         "The chipset and refresh rate are only a starting point; how steady games run and how warm the phone gets need side-by-side independent tests.",
+         "चिपसेट और रिफ्रेश रेट बस शुरुआत हैं; गेम कितनी स्थिरता से चलते हैं और फ़ोन कितना गर्म होता है, यह आमने-सामने के स्वतंत्र टेस्ट से ही पता चलता है।"),
         (("battery_mah_typical", "wired_charging_max_w"), "Endurance versus charging", "बैटरी और चार्जिंग",
          "Battery capacity is not measured screen-on time; the listed peak charging power is not a full-charge timing result.",
          "बैटरी क्षमता वास्तविक स्क्रीन-ऑन समय नहीं है और घोषित अधिकतम चार्जिंग पावर पूरा चार्ज होने का समय नहीं बताती।"),
@@ -519,7 +519,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
          "Check the exact Indian network variant and the remaining support commitment before deciding how long to keep the handset.",
          "भारतीय नेटवर्क वेरिएंट और बाकी बचे सॉफ्टवेयर सपोर्ट की पुष्टि करके ही लंबे उपयोग का निर्णय लें।"),
         (("ip_rating", "os_upgrade_generations"), "Durability and software", "मजबूती और अपडेट",
-         "An ingress-protection claim and an upgrade commitment address different risks; neither proves general reliability.",
+         "An IP rating and an update promise cover different risks; neither proves the phone will be reliable overall.",
          "IP सुरक्षा और OS अपडेट अलग जोखिमों से जुड़े हैं; दोनों से कुल भरोसेमंद प्रदर्शन प्रमाणित नहीं होता।"),
     )
     matched = [topic for topic in topics if all(k in facts for k in topic[0])]
@@ -618,9 +618,9 @@ def render_model(card: dict, related: list[dict]) -> str:
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
                     if missing else "<p>We have the main specs for this phone, but always check the exact version you buy.</p>")
     c = card.get("research_budget_reference")
-    budget_text = ('A dated retailer observation exists in the research dataset; it is used only as a budget-screening reference, '
-                   'not a current price, stock signal or performance-ranking input.' if c else
-                   'No dated price reference is available in this record; it is not eligible for reference-price budget filtering.')
+    budget_text = ('We have an older, dated store price for this phone. We use it only to place the phone in a budget range; '
+                   'it is not today\'s price, a stock signal or a ranking input.' if c else
+                   'We don\'t have a dated store price for this phone, so it is not placed in a budget range.')
     retail = []
     direct_by_retailer = {
         str(item.get("retailer") or "").casefold(): item
