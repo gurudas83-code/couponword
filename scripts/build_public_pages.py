@@ -421,6 +421,34 @@ def _generate_research_catalogue(destination: Path) -> None:
     )
 
 
+def _merge_one_time_phone_observations(destination: Path) -> None:
+    path = os.environ.get("CW_OUTSIDE_TOP30_SNAPSHOT")
+    if not path or not Path(path).is_file():
+        return
+    staged = json.loads(Path(path).read_text(encoding="utf-8"))["snapshot"]
+    target = destination / "data" / "retailer_price_observations.json"
+    current = json.loads(target.read_text(encoding="utf-8-sig"))
+    for key, incoming in staged["models"].items():
+        saved = current["models"].setdefault(key, [])
+        for configuration in incoming:
+            match = next((c for c in saved if c.get("variant") == configuration["variant"]
+                          and c.get("pincode") == configuration["pincode"]), None)
+            if match is None:
+                saved.append(configuration)
+                continue
+            offers = {offer["retailer"]: offer for offer in match["offers"]}
+            for offer in configuration["offers"]:
+                previous = offers.get(offer["retailer"])
+                if previous is None or offer["observed_at"] > previous.get("observed_at", ""):
+                    offers[offer["retailer"]] = offer
+            match["offers"] = list(offers.values())
+            match["lowest_observed_retailer"] = None
+    current["counts"].update(models=len(current["models"]),
+                             configurations=sum(map(len, current["models"].values())),
+                             retailer_rows=sum(len(c["offers"]) for rows in current["models"].values() for c in rows))
+    target.write_text(json.dumps(current, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def _merge_authorized_offer_snapshot(destination: Path) -> None:
     """Expose a sanitized Top-30 price snapshot to the existing public panel.
 
@@ -670,6 +698,7 @@ def build(output: Path) -> Path:
 
     _generate_research_catalogue(output)
     _merge_authorized_offer_snapshot(output)
+    _merge_one_time_phone_observations(output)
     _generate_assistant_category_research(output)
     # Add the eight missing market-source models as a separate research lane;
     # never mutate the frozen 232-model catalogue or quality ranking.
