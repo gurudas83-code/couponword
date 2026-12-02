@@ -15,10 +15,10 @@ class RecentIndiaPhonesTests(unittest.TestCase):
         self.assertEqual(len(payload["model_cards"]), 14)
         self.assertEqual(len(payload["records"]), 14)
         self.assertEqual({c["brand"] + " " + c["model"] for c in payload["model_cards"]},
-                         {"motorola signature 27", "karbonn rebel", "karbonn rebel pro", "oppo find x10", "oppo find x10 pro max",
-                          "oppo f35 5g", "oppo f35 pro 5g", "vivo v80",
-                          "vivo x fold6", "vivo s2 fe", "samsung galaxy f70 5g",
-                          "redmi 17c 5g", "realme p4s lite", "redmi a5"})
+                         {"Motorola Signature 27", "Karbonn Rebel", "Karbonn Rebel Pro", "OPPO Find X10", "OPPO Find X10 Pro Max",
+                          "OPPO F35 5G", "OPPO F35 Pro 5G", "vivo V80",
+                          "vivo X Fold6", "vivo S2 FE", "Samsung Galaxy F70 5G",
+                          "Redmi 17C 5G", "realme P4s Lite", "Redmi A5"})
         self.assertEqual(len(APPROVED), 14)
         for card in payload["model_cards"]:
             self.assertEqual(card["status"], "RESEARCH_ONLY")
