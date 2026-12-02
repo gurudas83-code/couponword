@@ -412,7 +412,7 @@
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/"
         },
         {
-          "label": "Rear camera",
+          "label": "Rear cameras",
           "value": "50 MP main + 50 MP ultrawide + 50 MP telephoto",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/"
         },
@@ -452,7 +452,7 @@
       "model_scope": "INDIA_MARKET_MODEL_FAMILY_NOT_CERTIFIED_RETAILER_VARIANT",
       "specs": [
         {
-          "label": "Chip",
+          "label": "Processor",
           "value": "Apple A19",
           "source_url": "https://www.apple.com/in/iphone-17/specs/"
         },
@@ -467,7 +467,7 @@
           "source_url": "https://www.apple.com/in/iphone-17/specs/"
         },
         {
-          "label": "Storage options",
+          "label": "Storage variants",
           "value": "256GB; 512GB",
           "source_url": "https://www.apple.com/in/iphone-17/specs/"
         },
@@ -532,7 +532,7 @@
           "source_url": "https://www.mi.com/global/product/poco-x8/specs/"
         },
         {
-          "label": "RAM/storage options",
+          "label": "RAM/storage variants",
           "value": "6GB+128GB; 8GB+256GB; 12GB+256GB (global)",
           "source_url": "https://www.mi.com/global/product/poco-x8/specs/"
         }

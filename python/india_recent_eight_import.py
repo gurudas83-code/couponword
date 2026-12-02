@@ -100,6 +100,10 @@ APPROVED = {
     "realme P4s Lite": ("realme", "p4s lite", "realme.com"),
 }
 
+# Brand spelling used by the primary research catalogue.
+BRAND_DISPLAY = {"motorola": "Motorola", "karbonn": "Karbonn", "oppo": "OPPO", "vivo": "vivo",
+                 "samsung": "Samsung", "redmi": "Redmi", "realme": "realme"}
+
 
 def _official(url: str, host: str) -> bool:
     parsed = urlsplit(url)
@@ -188,8 +192,15 @@ def build_recent() -> dict:
         ]
         # Source descriptions are not independently benchmarked technical
         # specifications, so no unsupported spec values are promoted.
+        # Card brand/model are shown to readers (homepage "new mobiles" cards,
+        # search results), so use the catalogue's brand spelling and the
+        # approved display name's model casing; model_key stays lowercase.
+        shown_brand = BRAND_DISPLAY[brand]
+        shown_model = name[len(brand) + 1:]
+        if name[:len(brand)].casefold() != brand or shown_model.casefold() != model:
+            raise ValueError("Display name does not match model identity: " + name)
         cards.append({
-            "model_key": key, "brand": brand, "model": model,
+            "model_key": key, "brand": shown_brand, "model": shown_model,
             "status": "RESEARCH_ONLY", "market_intake": True,
             "status_reason": "India manufacturer-linked model only; exact retail variants, current prices, stock, photo rights and independent performance not verified.",
             "discovery_record_keys": [refkey], "frozen_variant_ids": [],
