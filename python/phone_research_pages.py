@@ -246,6 +246,16 @@ def display_specs(specs: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
     # both "Display technology" and "Display details"); show it once.
     if "display_type" in values and values.get("display_type_description", "").casefold() == values["display_type"].casefold():
         drop.add("display_type_description")
+    # "Battery and charging" often just restates the two rows above it
+    # ("6500 mAh battery with 44 W fast charging"). Drop it only when every
+    # number is already shown and no other words (wireless, brand charging
+    # names, USB-C ...) would be lost.
+    combo = values.get("battery_and_charging")
+    if combo and "battery_mah_typical" in values and "wired_charging_max_w" in values:
+        shown = set(num(values["battery_mah_typical"])) | set(num(values["wired_charging_max_w"]))
+        left = re.sub(r"\b(typical|rated|battery|with|wired|fast|charging|charge|support|supported|mah|w|and|up to|upto)\b", "", re.sub(r"[0-9.,]+", "", combo.casefold()))
+        if set(num(combo)) <= shown and not re.sub(r"[\s;,.()+\-]+", "", left):
+            drop.add("battery_and_charging")
     seen = set()
     result = []
     for key, item in specs:
