@@ -366,6 +366,8 @@
     },
     {
       "name": "vivo X500 Pro Max",
+      "api_probe_eligible": false,
+      "api_probe_note": "Keep out of the approved API probe until exact retailer listings are matched to the India variants.",
       "source": "https://www.vivo.com/in/products/param/x500-pro-max",
       "store": "https://shop.vivo.com/in/product/10384?from=X500+Pro+Max",
       "context": "https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/",
