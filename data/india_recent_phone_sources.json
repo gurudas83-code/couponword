@@ -368,6 +368,13 @@
       "name": "vivo X500 Pro Max",
       "source": "https://www.vivo.com/in/products/param/x500-pro-max",
       "store": "https://shop.vivo.com/in/product/10384?from=X500+Pro+Max",
+      "context": "https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/",
+      "evidence": "vivo began India sales on 3 December 2026. Both India storage variants and the hardware specifications were checked against vivo India.",
+      "facts": [
+        "6.85-inch AMOLED",
+        "200 MP telephoto",
+        "7800 mAh typical battery"
+      ],
       "reviewed_on": "2026-12-03",
       "reviewed_specs": {
         "chipset": "MediaTek Dimensity 9600 Pro (2 nm)",
