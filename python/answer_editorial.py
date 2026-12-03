@@ -238,9 +238,9 @@ FOCUS = {
     "क्या कूलिंग फ़ैन या केस चाहिए?",
     "आमतौर पर नहीं। अगर टेस्ट में फोन बहुत गर्म होता है, तो हल्की ग्राफ़िक्स सेटिंग किसी एक्सेसरी से ज़्यादा मदद करती है।")]),
  "120hz amoled phone under 25000": _f(
-  "Both boxes ticked: an AMOLED panel and a 120 Hz refresh rate, each written on the maker's page. Since the screen is already settled, this page sorts by battery to help you pick between them.",
-  "दोनों शर्तें पूरी: AMOLED पैनल और 120 Hz रिफ्रेश रेट, दोनों निर्माता पेज पर लिखे हैं। स्क्रीन तय है, इसलिए इनके बीच चुनने में मदद के लिए यह पेज बैटरी से क्रम बनाता है।",
-  ["battery", "charging"], ["panel", "refresh", "battery", "charging"], ["battery", "charging", "screen"],
+  "Start with an AMOLED panel rated for at least 120 Hz and an exact India variant with a dated price below ₹25,000. Then compare outdoor readability, charging and battery capacity.",
+  "पहले कम से कम 120 Hz वाला AMOLED और ₹25,000 से कम का तारीख़ सहित दर्ज India वेरिएंट देखें। फिर धूप में स्क्रीन, चार्जिंग और बैटरी की तुलना करें।",
+  ["battery", "charging"], ["panel", "screen", "refresh", "chip", "battery", "charging"], ["battery", "charging", "screen"],
   [("Is AMOLED better than LCD?",
     "For most people, yes: deeper blacks and better contrast. Good LCDs can be fine, and outdoor brightness varies by model either way.",
     "क्या AMOLED, LCD से बेहतर है?",

@@ -712,14 +712,49 @@ def _budget_step(g,rows,cards,hi):
     note=('ये गिनतियाँ तारीख़ वाली पुरानी कीमतों पर आधारित हैं, आज के ऑफ़र पर नहीं।' if hi else 'These counts use dated price references, not today\'s offers.')
     return f'<section class="answer-step"><h2>{head}</h2><ul>'+''.join(f'<li>{esc(x)}</li>' for x in out)+f'</ul><p>{note}</p></section>'
 
+def amoled_decision_guide(rows, hi):
+    """Help readers choose between phones that already meet the screen requirements."""
+    cases = (
+        ("धूप में पढ़ने के लिए", "Typical या high-brightness mode की चमक देखें। छोटे हिस्से की HDR peak brightness पूरी स्क्रीन की चमक नहीं बताती।"),
+        ("गेमिंग के लिए", "120 Hz स्क्रीन का रिफ्रेश रेट है। असली गेम FPS मॉडल, गेम सेटिंग और तापमान पर निर्भर है।"),
+        ("बैटरी और चार्जिंग", "mAh क्षमता बताता है। असली रनटाइम के लिए एक जैसे टेस्ट देखें और पूरी चार्जिंग स्पीड के लिए सही चार्जर जाँचें।"),
+    ) if hi else (
+        ("Reading outdoors", "Compare typical or high-brightness mode figures. A small-area HDR peak does not tell you how bright the whole display gets outdoors."),
+        ("Gaming", "120 Hz is the screen refresh rate. Actual game FPS depends on the phone, game settings and temperature."),
+        ("Battery and charging", "mAh measures capacity. Compare like-for-like runtime tests and check which charger you need for the advertised charging speed."),
+    )
+    cards = "".join(f'<article><h3>{esc(label)}</h3><p>{esc(copy)}</p></article>' for label, copy in cases)
+    leads = []
+    for metric, en, hindi in (("battery", "Largest listed battery", "सबसे बड़ी दर्ज बैटरी"),
+                             ("charging", "Highest listed charging power", "सबसे ज़्यादा दर्ज चार्जिंग पावर")):
+        values = [(number(metric_value(row, metric, spec)), row) for row in rows]
+        known = [(value, row) for value, row in values if value is not None]
+        if known:
+            maximum = max(value for value, _ in known)
+            names = ", ".join(model_title(row) for value, row in known if value == maximum)
+            leads.append(f'<li><strong>{hindi if hi else en}</strong> {esc(names)} · {esc(fmt(metric, maximum, hi))}</li>')
+    title = "अपने इस्तेमाल से चुनें" if hi else "Choose for the way you use your phone"
+    compare = "मॉडल की तुलना" if hi else "Compare models"
+    details = "वेरिएंट और कीमत जाँचें" if hi else "Check variants and prices"
+    battery = "बैटरी रनटाइम समझें" if hi else "Understand battery runtime"
+    runtime = ('/hi' if hi else '') + '/seo/battery-mah-vs-real-runtime.html'
+    return (f'<section class="amoled-guide"><h2>{title}</h2><div class="amoled-decisions">{cards}</div>'
+            f'<ul>{"".join(leads)}</ul><div class="amoled-jumps"><a href="#amoled-compare">{compare}</a>'
+            f'<a href="#amoled-models">{details}</a><a href="{runtime}">{battery}</a></div></section>')
+
+
 def focused_body(g,rows,cards,hi,focus,title,existing):
+    amoled=norm(g['query'])=='120hz amoled phone under 25000'
     lead=focus['lead'][int(hi)]
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>'
           f'<section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
+    if amoled and rows:
+        body+=amoled_decision_guide(rows,hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
-        body+=(f'<section class="answer-numbers"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
+        section_id=' id="amoled-compare"' if amoled else ''
+        body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi)+'</section>')
     body+=_budget_step(g,rows,cards,hi)
@@ -727,12 +762,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     body+=f'<section><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     body+=faq_html(focus,hi)
     if rows:
-        shown=min(len(rows),6)
+        shown=len(rows) if amoled else min(len(rows),6)
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
-        body+=(f'<section><h2>{esc(heading)}</h2>'
+        section_id=' id="amoled-models"' if amoled else ''
+        body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
-               +''.join(model_card(c,hi,focus['cols']) for c in rows[:6])+'</section>')
+               +''.join(model_card(c,hi,focus['cols']) for c in rows[:shown])+'</section>')
     body+='<section><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
     sources=_relevant_sources(g,rows,focus)
     if sources:
@@ -808,7 +844,7 @@ def publish_answers(destination):
             # are deliberately not emitted as crawlable page permutations.
             if indexed:
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=meta_description(title,rows,hi)))
-        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in rows[:6]],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
+        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if norm(g['query'])=='120hz amoled phone under 25000' else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
         groups={}
