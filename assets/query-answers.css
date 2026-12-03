@@ -6,3 +6,10 @@ main{max-width:1060px;margin:auto;padding:2rem 1.25rem}nav{display:flex;flex-wra
 
 /* 2-column spec tables should fit a phone screen; only the wide glance table scrolls. */
 .answer-model .table-wrap table{min-width:0}
+
+.amoled-guide{margin-block:1.5rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid #c7ddd2;border-radius:16px;background:#f1f8f4;color:#16372b}
+.amoled-decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.amoled-decisions article{padding:1rem;background:#fff;border-radius:10px}
+.amoled-decisions h3,.amoled-decisions p{margin:.25rem 0}
+.amoled-jumps{display:flex;flex-wrap:wrap;gap:.55rem}
+.amoled-jumps a{padding:.55rem .8rem;border-radius:8px;background:#205541;color:white;font-weight:600}
