@@ -185,16 +185,16 @@ def run(root: Path):
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy A07 5G').some("
                         "item => item.card.model_key === 'samsung|galaxy a07 5g' && item.card.market_intake === true)"
                     ), width
-                    # Verify all 22 research additions actually appear after fetch.
+                    # Verify all 23 research additions actually appear after fetch.
                     page.wait_for_function(
                         "() => !!document.querySelector('#mobileResearchNew') && "
                         "!document.querySelector('#mobileResearchNew').hidden && "
-                        "document.querySelector('#mobileResearchNewCount').textContent.includes('22 recently added phones')",
+                        "document.querySelector('#mobileResearchNewCount').textContent.includes('23 recently added phones')",
                         timeout=20000,
                     )
-                    assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 22, width
+                    assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 23, width
                     assert page.locator(".hero-stats strong").all_text_contents() == ["255", "248", "20"], width
-                    assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 22, width
+                    assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 23, width
                     more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
                     more_phones.evaluate("details => { details.open = true; }")
                     new_cards = page.locator("#mobileResearchNewGrid [data-mobile-model-card]")
