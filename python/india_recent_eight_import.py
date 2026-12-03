@@ -93,6 +93,7 @@ APPROVED = {
     "OPPO F35 5G": ("oppo", "f35 5g", "oppo.com"),
     "OPPO F35 Pro 5G": ("oppo", "f35 pro 5g", "oppo.com"),
     "vivo V80": ("vivo", "v80", "vivo.com"),
+    "vivo X500 Pro Max": ("vivo", "x500 pro max", "vivo.com"),
     "vivo X Fold6": ("vivo", "x fold6", "vivo.com"),
     "vivo S2 FE": ("vivo", "s2 fe", "vivo.com"),
     "Samsung Galaxy F70 5G": ("samsung", "galaxy f70 5g", "samsung.com"),
@@ -486,6 +487,13 @@ def _detail_page(card: dict) -> str:
             '<p>Flipkart availability was not confirmed on '
             '<time datetime="2026-11-29">29 November 2026</time>. '
             'Check the variant and delivery PIN on Flipkart.</p>'
+        )
+    if card["model_key"] == "vivo|x500 pro max":
+        price_note += (
+            '<p>India launch prices announced by vivo on 3 December 2026: '
+            '₹1,64,999 for 12 GB + 256 GB and ₹1,79,999 for 12 GB + 512 GB. '
+            '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
+            '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
     body = (
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB +

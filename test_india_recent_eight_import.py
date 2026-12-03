@@ -12,14 +12,14 @@ class RecentIndiaPhonesTests(unittest.TestCase):
         payload = build_recent()
         self.assertEqual(payload["mode"], MODE)
         self.assertEqual(payload["core_model_count_unchanged"], 232)
-        self.assertEqual(len(payload["model_cards"]), 14)
-        self.assertEqual(len(payload["records"]), 14)
+        self.assertEqual(len(payload["model_cards"]), 15)
+        self.assertEqual(len(payload["records"]), 15)
         self.assertEqual({c["brand"] + " " + c["model"] for c in payload["model_cards"]},
                          {"Motorola Signature 27", "Karbonn Rebel", "Karbonn Rebel Pro", "OPPO Find X10", "OPPO Find X10 Pro Max",
                           "OPPO F35 5G", "OPPO F35 Pro 5G", "vivo V80",
-                          "vivo X Fold6", "vivo S2 FE", "Samsung Galaxy F70 5G",
+                          "vivo X500 Pro Max", "vivo X Fold6", "vivo S2 FE", "Samsung Galaxy F70 5G",
                           "Redmi 17C 5G", "realme P4s Lite", "Redmi A5"})
-        self.assertEqual(len(APPROVED), 14)
+        self.assertEqual(len(APPROVED), 15)
         for card in payload["model_cards"]:
             self.assertEqual(card["status"], "RESEARCH_ONLY")
             self.assertEqual(set(card["specifications"]), set(card["available_specification_fields"]))
@@ -32,7 +32,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertTrue(all(field["source_url"] in allowed_sources
                                 for field in card["specifications"].values()))
             reviewed = {"motorola|signature 27": "2026-11-22",
-                        "samsung|galaxy f70 5g": "2026-12-01"}.get(card["model_key"], "2026-11-29")
+                        "samsung|galaxy f70 5g": "2026-12-01", "vivo|x500 pro max": "2026-12-03"}.get(card["model_key"], "2026-11-29")
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
             self.assertEqual(card["research_checked_at"], reviewed)
@@ -66,7 +66,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertIn('rel="canonical"', html)
             self.assertEqual(html.count("AI-generated · two views of the same model"), 13)
             for card in payload["model_cards"]:
-                if card["model_key"] == "redmi|a5":
+                if card["model_key"] in {"redmi|a5", "vivo|x500 pro max"}:
                     self.assertIn("Generic illustration — not a product photo", html)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
@@ -76,6 +76,11 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             for card in payload["model_cards"]:
                 detail = Path(folder) / card["detail_url"].lstrip("/") / "index.html"
                 content = detail.read_text(encoding="utf-8")
+                if card["model_key"] == "vivo|x500 pro max":
+                    self.assertIn("200 MP telephoto", content)
+                    self.assertIn("1,64,999", content)
+                    self.assertIn("1,79,999", content)
+                    continue
                 if card["model_key"] == "redmi|a5":
                     self.assertIn("Generic illustration — not a product photo", html)
                     self.assertIn("Check Latest Price on Amazon", content)

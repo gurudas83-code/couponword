@@ -193,7 +193,7 @@ def run(root: Path):
                         timeout=20000,
                     )
                     assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 22, width
-                    assert page.locator(".hero-stats strong").all_text_contents() == ["254", "247", "20"], width
+                    assert page.locator(".hero-stats strong").all_text_contents() == ["255", "248", "20"], width
                     assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 22, width
                     more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
                     more_phones.evaluate("details => { details.open = true; }")
@@ -638,8 +638,8 @@ def run(root: Path):
                         assert response.status == 404, removed
                     page.goto(url, wait_until="domcontentloaded")
                     recent_links = page.locator("#indiaPhoneSources article h3 a[href^='/phones/new-india-mobiles/']")
-                    assert recent_links.count() == 14, width
-                    assert len(set(recent_links.evaluate_all("links => links.map(link => link.href)"))) == 14
+                    assert recent_links.count() == 15, width
+                    assert len(set(recent_links.evaluate_all("links => links.map(link => link.href)"))) == 15
                     watch_link = page.locator("#indiaPhoneSources a[href='/seo/india-30-phone-price-watch.html']")
                     assert watch_link.is_visible(), width
                     hero_phone = page.locator(".hero-copy h1 img[src$='phone-in-magnifier.webp']")
