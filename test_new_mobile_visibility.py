@@ -20,11 +20,11 @@ class NewMobileVisibleTests(unittest.TestCase):
         market = import_eight()
         recent = build_recent()
         self.assertEqual((len(core["model_cards"]), len(market["model_cards"]),
-                          len(recent["model_cards"])), (232, 8, 14))
+                          len(recent["model_cards"])), (232, 8, 15))
         keys = [c["model_key"] for group in (core, market, recent) for c in group["model_cards"]]
         self.assertEqual(len(keys), len(set(keys)))
-        self.assertEqual(len(keys), 254)
-        self.assertEqual(len(APPROVED), 14)
+        self.assertEqual(len(keys), 255)
+        self.assertEqual(len(APPROVED), 15)
         self.assertTrue(THREE.issubset({c["model_key"] for c in recent["model_cards"]}))
         for card in recent["model_cards"]:
             self.assertTrue(card["recent_source_intake"])
@@ -55,7 +55,7 @@ class NewMobileVisibleTests(unittest.TestCase):
             self.skipTest("Run after approved public build")
         payload = json.loads((public / "data" / PUBLIC_DATA_NAME).read_text(encoding="utf-8"))
         self.assertEqual(payload["mode"], MODE)
-        self.assertEqual(len(payload["model_cards"]), 14)
+        self.assertEqual(len(payload["model_cards"]), 15)
         html = (public / HUB.lstrip("/") / "index.html").read_text(encoding="utf-8")
         self.assertIn('rel="canonical" href="https://coupon-world.in' + HUB + '"', html)
         for name in ("Galaxy F70 5G", "17C 5G", "P4s Lite"):

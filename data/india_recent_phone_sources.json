@@ -365,6 +365,48 @@
       }
     },
     {
+      "name": "vivo X500 Pro Max",
+      "source": "https://www.vivo.com/in/products/param/x500-pro-max",
+      "store": "https://shop.vivo.com/in/product/10384?from=X500+Pro+Max",
+      "reviewed_on": "2026-12-03",
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 9600 Pro (2 nm)",
+        "display_type_description": "6.85-inch AMOLED, 3168 × 1440",
+        "display_refresh_rate": "1–144 Hz",
+        "battery_capacity_description": "7800 mAh typical; 7605 mAh rated",
+        "charging_description": "Up to 90 W FlashCharge with original charger and cable",
+        "india_variant_description": "12 GB RAM with 256 GB or 512 GB storage; LPDDR5X Ultra and UFS 4.1",
+        "rear_camera_system": "50 MP main with OIS, 50 MP wide-angle, and 200 MP telephoto with OIS",
+        "front_camera_system": "50 MP with autofocus",
+        "operating_system": "Android 17 / OriginOS 7",
+        "ingress_protection": "IP68 / IP69",
+        "colour_options": "Eternal Black and Apex Orange",
+        "dimensions": "163.32 × 76.82 × 7.95 mm (Black); 163.32 × 76.82 × 8.12 mm (Orange)",
+        "weight": "225 g (Black); 229 g (Orange), excluding display film",
+        "sim": "Two nano-SIM slots; 5G dual active depends on carrier and bands",
+        "nfc": "Supported",
+        "usb": "USB Type-C, USB 3.2",
+        "wireless_connectivity": "Wi-Fi on 2.4, 5 and 6 GHz; Bluetooth 6.0",
+        "in_box": "USB power adapter, Type-C cable, case, screen film, SIM tool, guide and warranty card"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "historical_specs": false,
+        "highlights": [
+          "display_type_description",
+          "chipset",
+          "rear_camera_system",
+          "battery_capacity_description"
+        ],
+        "comparison_model": "vivo X Fold6",
+        "pros": "A dedicated 200 MP telephoto camera and the included FlashCharge adapter are useful if you prioritise zoom and quick top-ups.",
+        "limitations": "It weighs 225–229 g depending on colour. Storage expansion is unavailable. Top charging speed requires the original adapter and cable.",
+        "comparison": "The X500 Pro Max has one 6.85-inch AMOLED and a 7,800 mAh typical battery. The X Fold6 has an 8.02-inch inner display, a separate cover display and a 6,900 mAh typical battery.",
+        "question": "Does the India box include a charger?",
+        "answer": "Yes. vivo lists a USB power adapter and Type-C cable."
+      }
+    },
+    {
       "name": "vivo X Fold6",
       "source": "https://www.vivo.com/in/products/param/x-fold6",
       "context": "https://vivonewsroom.in/press-release/vivo-x-fold6-with-flagship-productivity-zeiss-imaging5-and-originos-7-now-on-sale-with-easy-emi-and-exchange-offers/",
