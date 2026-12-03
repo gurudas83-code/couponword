@@ -140,7 +140,7 @@ EDITORIAL_TITLES = {
  'gaming phone under 40000':('Gaming phones under ₹40,000: hardware and test evidence','₹40,000 से कम के गेमिंग फोन: हार्डवेयर और परीक्षण'),
  'phone for bgmi under 30000':('Phones for BGMI under ₹30,000: hardware to check','₹30,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
  'fast charging phone under 25000':('Fast-charging phones under ₹25,000: watts and charger-in-box','₹25,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
- 'fast charging phone under 30000':('Fast-charging phones under ₹30,000: watts and charger-in-box','₹30,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
+ 'fast charging phone under 30000':('Fast-charging phones under ₹30,000','₹30,000 से कम के फ़ास्ट चार्जिंग फ़ोन'),
  'bachon wale ghar ke liye mazboot phone under 25000':('Phone for a home with small children under ₹25,000: water, drops and scratches','छोटे बच्चों वाले घर के लिए ₹25,000 तक का फोन: पानी, गिरना और खरोंच'),
  'paani se bachne wala phone under 30000':('Water- and dust-protected phones under ₹30,000 (IP64 or higher)','₹30,000 तक पानी और धूल से बचाव वाले फोन (IP64 या ऊपर)'),
  'ip68 phone under 50000':('IP68 phones under ₹50,000','₹50,000 तक IP68 वाले फोन'),
@@ -769,6 +769,34 @@ def battery_decision_guide(rows, hi):
             f'<a href="#battery-models">{details}</a><a href="{runtime}">{runtime_label}</a></div></section>')
 
 
+def charging_decision_guide(rows, hi):
+    cases = (
+        ("छोटे ब्रेक में चार्जिंग", "एक जैसे टेस्ट में 20% से 80% तक का समय देखें। अधिकतम वॉट पूरे चार्ज के दौरान एक जैसे नहीं रहते।"),
+        ("पुराना चार्जर रखना है?", "फ़ोन, अडैप्टर और केबल की compatibility मिलाएँ। USB-C पोर्ट होने पर भी हर चार्जर एक जैसी स्पीड नहीं देता।"),
+        ("चार्जर की कीमत बजट में जोड़ें", "India वेरिएंट की बॉक्स सूची देखें। अडैप्टर अलग खरीदना पड़े तो फ़ोन और सही चार्जर की कुल कीमत की तुलना करें।"),
+    ) if hi else (
+        ("Short top-ups", "Compare measured 20% to 80% times under the same conditions. Peak watts describe the maximum power, and the phone can draw less as it charges."),
+        ("Keeping your existing charger", "Check the charging protocol and the cable. Two USB-C adapters with the same wattage rating can charge the same phone at different speeds."),
+        ("Total cost with a charger", "Check the box contents for the India variant. If you need to buy an adapter or cable separately, include it in your ₹30,000 budget."),
+    )
+    cards = "".join(f'<article><h3>{esc(label)}</h3><p>{esc(copy)}</p></article>' for label, copy in cases)
+    rates = [number(metric_value(row, "charging", spec)) for row in rows]
+    fast = sum(rate is not None and rate >= 65 for rate in rates)
+    count = (f"{len(rows)} मेल खाते फ़ोन में से {fast} में 65 W या ज़्यादा वायर्ड चार्जिंग दर्ज है।" if hi
+             else f"{fast} of the {len(rows)} matching phones list wired charging at 65 W or higher.")
+    example = ("OPPO K13 Turbo का उदाहरण। OPPO India इस मॉडल के लिए 80 W SUPERVOOC, 33 W PPS और 13.5 W USB PD दर्ज करता है। India बॉक्स सूची में चार्जर और केबल हैं।"
+               if hi else "OPPO K13 Turbo shows why protocol matters. OPPO India lists up to 80 W with SUPERVOOC, 33 W with PPS and 13.5 W with USB PD. The India box list includes a charger and cable.")
+    title = "स्पेक शीट से सही चार्जर कैसे चुनें" if hi else "How to choose a phone and charger together"
+    compare = "सभी फ़ोन की तुलना" if hi else "Compare every matching phone"
+    details = "चुने हुए मॉडल की जानकारी" if hi else "See detailed model checks"
+    return (f'<section class="amoled-guide"><h2>{title}</h2><p>{count}</p>'
+            f'<div class="amoled-decisions">{cards}</div><p>{example} '
+            '<a href="https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/">OPPO India</a> · '
+            '<a href="https://www.usb.org/usb-charger-pd">USB-IF</a></p>'
+            f'<div class="amoled-jumps"><a href="#charging-compare">{compare}</a>'
+            f'<a href="#charging-models">{details}</a></div></section>')
+
+
 FULL_COMPARISONS = {
     "120hz amoled phone under 25000": ("amoled", amoled_decision_guide),
     "5000mah battery phone under 20000": ("battery", battery_decision_guide),
@@ -776,20 +804,22 @@ FULL_COMPARISONS = {
 
 
 def focused_body(g,rows,cards,hi,focus,title,existing):
+    charging=norm(g['query'])=='fast charging phone under 30000'
     expanded=FULL_COMPARISONS.get(norm(g['query']))
+    guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>'
           f'<section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
-    if expanded and rows:
-        section_prefix, decision_guide = expanded
+    if guide and rows:
+        section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
-        section_id=f' id="{section_prefix}-compare"' if expanded else ''
+        section_id=f' id="{section_prefix}-compare"' if guide else ''
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
-               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi)+'</section>')
+               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if charging else 15)+'</section>')
     body+=_budget_step(g,rows,cards,hi)
     body+=f'<section><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
     body+=f'<section><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
@@ -798,7 +828,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         shown=len(rows) if expanded else min(len(rows),6)
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
-        section_id=f' id="{section_prefix}-models"' if expanded else ''
+        section_id=f' id="{section_prefix}-models"' if guide else ''
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols']) for c in rows[:shown])+'</section>')
