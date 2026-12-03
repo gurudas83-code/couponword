@@ -132,7 +132,7 @@ EDITORIAL_TITLES = {
  'samsung only phone under 30000':('Samsung phones under ₹30,000: documented options','₹30,000 से कम Samsung फोन: दस्तावेज़ित विकल्प'),
  'samsung phone with good camera and battery':('Samsung phones with strong camera and battery specs','अच्छे कैमरा और बैटरी वाले Samsung फोन'),
  'ois camera phone under 30000':('Phones with OIS under ₹30,000','₹30,000 से कम OIS कैमरा वाले फोन'),
- '5000mah battery phone under 20000':('5000 mAh battery phones under ₹20,000','₹20,000 से कम 5000 mAh बैटरी वाले फोन'),
+ '5000mah battery phone under 20000':('5000 mAh+ battery phones under ₹20,000','₹20,000 से कम के 5000 mAh या ज़्यादा बैटरी वाले फ़ोन'),
  '5g mobile under 20000':('5G phones under ₹20,000: regional and variant checks','₹20,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
  '5g mobile under 25000':('5G phones under ₹25,000: regional and variant checks','₹25,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
  '120hz display phone under 20000':('120 Hz display phones under ₹20,000','₹20,000 से कम के 120 Hz डिस्प्ले फोन'),
@@ -743,17 +743,50 @@ def amoled_decision_guide(rows, hi):
             f'<a href="#amoled-models">{details}</a><a href="{runtime}">{battery}</a></div></section>')
 
 
+def battery_decision_guide(rows, hi):
+    cases = (
+        ("कॉल, चैट और संगीत", "अगर दिन में चार्जर पास रहता है, तो 5,000 mAh से शुरुआत करें। अपने जैसा इस्तेमाल दिखाने वाले टेस्ट में स्टैंडबाय और कॉल दोनों देखें।"),
+        ("यात्रा, GPS और हॉटस्पॉट", "लंबे दिन के लिए 6,000 mAh या उससे अधिक वाले मॉडल देखें। धूप में ज़्यादा चमक, लगातार GPS और कमज़ोर मोबाइल सिग्नल बैटरी पर असर डालते हैं।"),
+        ("छोटे ब्रेक में चार्जिंग", "अधिकतम वॉट के साथ 20% से 80% तक का मापा समय देखें। पूरी स्पीड के लिए कौन-सा चार्जर और केबल चाहिए, यह भी जाँचें।"),
+    ) if hi else (
+        ("Calls, chat and music", "Start with 5,000 mAh if you can top up during the day. Look for a runtime test that measures standby and calls as well as screen time."),
+        ("Travel, navigation and hotspot", "Shortlist 6,000 mAh or more for long days away from a charger. Outdoor brightness, continuous GPS and weak mobile signal can all change runtime."),
+        ("Charging in short breaks", "Look for a measured 20% to 80% charging time. Check which adapter and cable the phone needs to reach its advertised wattage."),
+    )
+    title = "अपनी दिनचर्या के हिसाब से चुनें" if hi else "Choose for the way you use your phone"
+    example = ("6,000 mAh की क्षमता 5,000 mAh से 20% ज़्यादा है। इससे इस्तेमाल के घंटे तय नहीं होते। दो फ़ोन की तुलना एक जैसी चमक, नेटवर्क और काम वाले टेस्ट में करें।"
+               if hi else "6,000 mAh is 20% more charge capacity than 5,000 mAh. To compare runtime, look for tests that use the same brightness, network conditions and tasks.")
+    capacities = [number(metric_value(row, "battery", spec)) for row in rows]
+    larger = sum(value is not None and value >= 6000 for value in capacities)
+    count = (f"नीचे दिए {len(rows)} फ़ोन में से {larger} में निर्माता ने कम से कम 6,000 mAh दर्ज किया है।"
+             if hi else f"Of the {len(rows)} phones below, {larger} have a manufacturer-listed battery capacity of at least 6,000 mAh.")
+    compare, details, runtime_label = (("तुलना देखें", "वेरिएंट और कीमत देखें", "बैटरी रनटाइम समझें") if hi
+                                       else ("Compare phones", "Check variants and prices", "Understand battery runtime"))
+    runtime = ('/hi' if hi else '') + '/seo/battery-mah-vs-real-runtime.html'
+    cards = "".join(f'<article><h3>{esc(label)}</h3><p>{esc(copy)}</p></article>' for label, copy in cases)
+    return (f'<section class="amoled-guide"><h2>{title}</h2><p>{count}</p><div class="amoled-decisions">{cards}</div>'
+            f'<p>{example}</p><div class="amoled-jumps"><a href="#battery-compare">{compare}</a>'
+            f'<a href="#battery-models">{details}</a><a href="{runtime}">{runtime_label}</a></div></section>')
+
+
+FULL_COMPARISONS = {
+    "120hz amoled phone under 25000": ("amoled", amoled_decision_guide),
+    "5000mah battery phone under 20000": ("battery", battery_decision_guide),
+}
+
+
 def focused_body(g,rows,cards,hi,focus,title,existing):
-    amoled=norm(g['query'])=='120hz amoled phone under 25000'
+    expanded=FULL_COMPARISONS.get(norm(g['query']))
     lead=focus['lead'][int(hi)]
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>'
           f'<section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
-    if amoled and rows:
-        body+=amoled_decision_guide(rows,hi)
+    if expanded and rows:
+        section_prefix, decision_guide = expanded
+        body+=decision_guide(rows,hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
-        section_id=' id="amoled-compare"' if amoled else ''
+        section_id=f' id="{section_prefix}-compare"' if expanded else ''
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi)+'</section>')
@@ -762,10 +795,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     body+=f'<section><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     body+=faq_html(focus,hi)
     if rows:
-        shown=len(rows) if amoled else min(len(rows),6)
+        shown=len(rows) if expanded else min(len(rows),6)
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
-        section_id=' id="amoled-models"' if amoled else ''
+        section_id=f' id="{section_prefix}-models"' if expanded else ''
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols']) for c in rows[:shown])+'</section>')
@@ -844,7 +877,7 @@ def publish_answers(destination):
             # are deliberately not emitted as crawlable page permutations.
             if indexed:
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=meta_description(title,rows,hi)))
-        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if norm(g['query'])=='120hz amoled phone under 25000' else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
+        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
         groups={}
