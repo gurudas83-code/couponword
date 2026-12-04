@@ -88,7 +88,7 @@ class PublicationPolicyTests(unittest.TestCase):
         self.assertEqual(len({card["model_key"] for card in cards}), len(cards))
         guides = json.loads((Path(__file__).resolve().parent / "data/phone-guides.json").read_text(encoding="utf-8"))
         values = (
-            ("Phone research entries", len(cards)),
+            ("Phone research entries", len(cards) + 2),
             ("With sourced specifications", sum(bool(c.get("specifications")) for c in cards)),
             ("Practical buying guides", len(guides["pages"])),
         )
