@@ -52,9 +52,11 @@ class OfferContractTests(unittest.TestCase):
         self.assertFalse(valid_offer(offer(end_date="2026-12-03"), TODAY))
         self.assertFalse(valid_offer(offer(tracking_url="https://clnk.in.attacker.example"), TODAY))
         self.assertFalse(valid_offer(offer(status="paused"), TODAY))
-        campaign = {"id": 30, "media": {"allowed": ["Deals"], "disallowed": ["Coupons"]}}
+        campaign = {"id": 30, "access_status": "open", "countries": [{"id": 252}], "media": {"allowed": ["Deals"], "disallowed": ["Coupons"]}}
         self.assertTrue(allowed_offer(offer(), campaign))
         self.assertFalse(allowed_offer(offer(coupon_code="TEST"), campaign))
+        self.assertFalse(allowed_offer(offer(), dict(campaign, access_status="pending")))
+        self.assertFalse(allowed_offer(offer(), dict(campaign, countries=[{"iso": "US"}])))
 
     def test_bank_details_and_no_guessing(self):
         terms = "10% instant discount on HDFC Bank credit card EMI, up to ₹1,250 with minimum spend ₹12,000."
@@ -68,6 +70,10 @@ class OfferContractTests(unittest.TestCase):
         self.assertIn("EXAMPLE", public)
         self.assertIn('rel="sponsored nofollow noopener"', public)
         self.assertEqual(verified_bank_terms(offer(terms="Up to 10% bank discount.")), "")
+        for terms in ("10% store discount. HDFC Bank debit card no-cost EMI.",
+                      "10% store discount, HDFC Bank debit card no-cost EMI.",
+                      "10% off on the phone, HDFC Bank debit card no-cost EMI."):
+            self.assertEqual(verified_bank_terms(offer(terms=terms)), "")
 
 
 class StaticPublicationTests(unittest.TestCase):
@@ -106,9 +112,11 @@ class StaticPublicationTests(unittest.TestCase):
                         offer(terms="10% off on HDFC Bank credit card, up to ₹1000."),
                         offer(2, title="vivo X500 Pro Max smartphone"),
                         offer(3, end_date="2026-12-03"),
-                        offer(4, title="Save on New Phone 5G", campaign_id=31)
+                        offer(4, title="Save on New Phone 5G", campaign_id=31),
+                        offer(5, title="Save on all smartphones")
                     ], "meta": {"next_page": None}}
                 return {"data": {"id": int(path.rsplit("/", 1)[-1]),
+                                 "access_status": "approved", "countries": [{"iso": "IN"}],
                                  "media": {"allowed": ["Deals"] if path.endswith("30") else []}}}
 
             with patch.dict(os.environ, {"CUELINKS_API_KEY": "fixture"}):
@@ -121,6 +129,7 @@ class StaticPublicationTests(unittest.TestCase):
             self.assertEqual(report["campaign_not_verified_or_disallowed"], 1)
             self.assertEqual(report["invalid_or_inactive"], 1)
             self.assertEqual(report["updated_noindex_pages"], 1)
+            self.assertEqual(report["unmatched_or_ambiguous_including_nonphone"], 1)
             for route, _ in paths.items():
                 rendered = (out / route.strip("/") / "index.html").read_text(encoding="utf-8")
                 self.assertEqual('id="model-cuelinks-offers"' in rendered, "realme-p4s-lite" in route)
