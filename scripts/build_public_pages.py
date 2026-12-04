@@ -791,6 +791,11 @@ def build(output: Path) -> Path:
     from python.long_tail_mobile_pages import publish as publish_long_tail_mobile_pages
     publish_long_tail_mobile_pages(output)
 
+    # Dated, OEM-linked under-₹15,000 India shortlist and detail pages.
+    # This is a research lane; it does not promote unverified stock to a live offer.
+    from python.under_15000_current_pages import publish as publish_under_15000
+    publish_under_15000(output)
+
     from scripts.daily_phone_prices import publish as publish_daily_phone_prices
     publish_daily_phone_prices(output, os.environ.get("CW_DAILY_PRICE_SNAPSHOT"))
 
