@@ -43,6 +43,13 @@ NAMED_BANK = re.compile(
 )
 BANK_VALUE = re.compile(r"(?:\b\d+(?:\.\d+)?\s*%|(?:₹|\b(?:Rs\.?|INR))\s*[\d,]+)", re.I)
 BANK_ACTION = re.compile(r"\b(?:cashback|discount|cash back|off|savings?)\b", re.I)
+# Require an explicit relation, e.g. "10% off on HDFC Bank cards", not a
+# retailer markdown that happens to share a paragraph with unrelated EMI.
+BANK_CONNECTOR = re.compile(
+    r"\b(?:on|with|using|via|when (?:you )?(?:pay|using)|for|by)"
+    r"(?:\s+(?:an?|the|eligible|selected?|participating))?\s*$", re.I
+)
+BANK_VERB = re.compile(r"\b(?:get|receive|save|avail|qualify for|earn)\b", re.I)
 
 
 def normalize(value: object) -> str:
@@ -197,7 +204,16 @@ def valid_offer(row: dict, today: date) -> bool:
 
 
 def allowed_offer(row: dict, campaign: dict) -> bool:
-    if campaign.get("id") != row.get("campaign_id"):
+    if (campaign.get("id") != row.get("campaign_id") or
+            campaign.get("access_status") not in {"open", "approved"}):
+        return False
+    # The campaign detail endpoint returns 404 for a paused or deleted
+    # campaign. Its linked country must include India for this storefront.
+    countries = campaign.get("countries")
+    if not isinstance(countries, list) or not any(
+        isinstance(country, dict) and (country.get("id") == 252 or country.get("iso") == "IN")
+        for country in countries
+    ):
         return False
     media = campaign.get("media")
     if not isinstance(media, dict):
@@ -210,10 +226,21 @@ def allowed_offer(row: dict, campaign: dict) -> bool:
 
 def verified_bank_terms(row: dict) -> str:
     """Keep source eligibility text intact; do not calculate unconditional prices."""
-    parts = [str(row.get(key) or "").strip() for key in ("terms", "description", "title")]
-    return next((value for value in parts
-                 if NAMED_BANK.search(value) and BANK.search(value)
-                 and BANK_ACTION.search(value) and BANK_VALUE.search(value)), "")
+    qualified = []
+    for part in (row.get("terms"), row.get("description"), row.get("title")):
+        for clause in re.split(r"(?<=[.!?;])\s+|[\r\n]+", str(part or "").strip()):
+            bank, amount = NAMED_BANK.search(clause), BANK_VALUE.search(clause)
+            if not bank or not amount or not BANK.search(clause):
+                continue
+            if amount.start() < bank.start():
+                bridge = clause[amount.end():bank.start()]
+                related = BANK_ACTION.search(bridge) and BANK_CONNECTOR.search(bridge)
+            else:
+                bridge = clause[bank.end():amount.start()]
+                related = BANK_VERB.search(bridge) and BANK_ACTION.search(clause[amount.end():])
+            if related and clause not in qualified:
+                qualified.append(clause)
+    return " ".join(qualified)
 
 
 def render_offer_card(row: dict, hindi: bool) -> str:
@@ -289,6 +316,8 @@ def publish_model_offers(output: Path, *, today: date | None = None, get=api_get
                 continue
             label = exact_model(row, aliases, pattern)
             if not label or label not in pages:
+                if not label:
+                    stats["unmatched_or_ambiguous_including_nonphone"] += 1
                 if label:
                     stats["model_without_canonical_page"] += 1
                     unmatched.append({"offer_id": row["id"], "reason": "no_canonical_model_page"})
