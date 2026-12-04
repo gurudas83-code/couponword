@@ -150,7 +150,31 @@ def load_50_rows():
         partial_markers = ("not verified", "unverified", "verify", "conflict", "third-party", "exact sku", "model code unresolved", "claim")
         row["status"] = "Partially verified" if any(marker in evidence for marker in partial_markers) else ("Verified source" if "source-backed" in evidence or "pass" in evidence else "Review required")
         rows.append(row)
-    if len(rows) != 50: raise ValueError(f"Expected 50 unique rows, found {len(rows)}")
+    # Include the two newly researched Acerpure Luxone sizes in the unified
+    # searchable list. They remain research-only because exact SKUs and live
+    # retailer offers are not yet verified.
+    workbook = json.loads(DATA20.read_text(encoding="utf-8-sig"))
+    for item in workbook.get("records", []):
+        if item.get("id") not in {"TV21", "TV22"} or item.get("category") != "tvs":
+            continue
+        specs = {str(spec.get("label")): str(spec.get("value"))
+                 for spec in item.get("specifications", [])}
+        rows.append({
+            "brand": item.get("brand", "Acerpure"), "model": item.get("model"),
+            # The workbook IDs are internal research IDs, not consumer-facing
+            # model codes; keep them out of retailer search queries.
+            "code": None, "size": specs.get("Size (in)"),
+            "technology": specs.get("Panel / backlight"), "resolution": specs.get("Resolution"),
+            "refresh": specs.get("Refresh / gaming"), "hdr": specs.get("HDR"),
+            "os": specs.get("Smart OS"), "audio": specs.get("Audio"),
+            "official": item.get("source_url"), "notes": item.get("evidence_caveat"),
+            "status": "Review required", "catalogue": "Expanded TV research",
+            "observedPrice": None, "route": f"/tvs/india-20/{str(item['id']).lower()}/",
+            "amazon": item.get("retailers", {}).get("amazon", {}).get("retailer_research_url"),
+            "flipkart": item.get("retailers", {}).get("flipkart", {}).get("retailer_research_url"),
+            "croma": item.get("retailers", {}).get("croma", {}).get("retailer_research_url"),
+        })
+    if len(rows) != 52: raise ValueError(f"Expected 52 unique rows, found {len(rows)}")
     return rows
 
 def load_20_rows():

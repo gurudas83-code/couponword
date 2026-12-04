@@ -171,6 +171,8 @@ def shop_urls(row):
 
 
 def model_route(row, lang="en"):
+    if row.get("route"):
+        return row["route"]
     existing = REVIEWED_CODES.get((row["brand"], row.get("code")))
     slug = existing or re.sub(r"[^a-z0-9]+", "-", f'{row["brand"]} {row.get("code") or row["model"]}'.casefold()).strip("-")
     return localized(f"/tvs/{slug}/", lang)
@@ -313,9 +315,10 @@ def page(rows, updated, lang="en"):
     hub = localized("/tvs/", lang)
     uses = USES if lang == "hi" else USES_EN
     faq = FAQ if lang == "hi" else FAQ_EN
-    title = T(lang, "Smart TV India 2026: 50 Models Compared", "स्मार्ट TV India 2026: 50 मॉडल की तुलना")
-    description = T(lang, "Compare 50 India-market TVs by size, panel, refresh rate and use. Source notes, room-size guidance, video guides and retailer links.",
-                    "भारत में मिलने वाले 50 TV की साइज़, पैनल, रिफ़्रेश रेट और इस्तेमाल से तुलना करें। स्रोत, कमरे के हिसाब से साइज़, वीडियो गाइड और दुकानों के लिंक।")
+    count = len(rows)
+    title = T(lang, f"Smart TV India 2026: {count} Models Compared", f"स्मार्ट TV India 2026: {count} मॉडल की तुलना")
+    description = T(lang, f"Compare {count} India-market TVs by size, panel, refresh rate and use. Source notes, room-size guidance, video guides and retailer links.",
+                    f"भारत में मिलने वाले {count} TV की साइज़, पैनल, रिफ़्रेश रेट और इस्तेमाल से तुलना करें। स्रोत, कमरे के हिसाब से साइज़, वीडियो गाइड और दुकानों के लिंक।")
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "ItemList", "numberOfItems": len(rows), "itemListElement": [
             {"@type": "ListItem", "position": index, "url": SITE + model_route(row, lang), "name": row["model"]}
@@ -338,7 +341,7 @@ def page(rows, updated, lang="en"):
     extra = research_payload() if lang == "en" else ""
     return head(title, description, hub, schema, lang=lang, base_path="/tvs/") + f'''<body><main class="tv-shell">
 <nav><a href="/">Coupon World</a> · <a href="{calc}">{T(lang, "TV size calculator", "TV साइज़ कैलकुलेटर")}</a> · <a href="{guide}">{T(lang, "TV buying guide", "TV खरीद गाइड (English)")}</a> · {lang_switch("/tvs/", lang)}</nav>
-<section class="hero has-video"><div><h1>{T(lang, "Choose the right smart TV in India: compare 50 models from 32 to 75 inch", "भारत में सही स्मार्ट TV चुनें: 32 से 75 इंच के 50 मॉडल की तुलना")}</h1>
+<section class="hero has-video"><div><h1>{T(lang, f"Choose the right smart TV in India: compare {count} models from 32 to 100 inch", f"भारत में सही स्मार्ट TV चुनें: 32 से 100 इंच के {count} मॉडल की तुलना")}</h1>
 <p class="hero-answer">{T(lang, "Short answer: pick the size from your viewing distance first — about 43 inch at 6 ft, 50–55 inch at 8 ft, 65 inch at 10 ft. Then pick the panel for your room light (Mini-LED or QLED for bright rooms, OLED for dark-room films), and for PS5/Xbox look for native 120 Hz with HDMI 2.1.", "सीधा जवाब: पहले बैठने की दूरी से साइज़ चुनें — करीब 6 फ़ुट पर 43 इंच, 8 फ़ुट पर 50–55 इंच, 10 फ़ुट पर 65 इंच। फिर कमरे की रोशनी के हिसाब से पैनल (तेज़ रोशनी में Mini-LED या QLED, अँधेरे कमरे में फ़िल्मों के लिए OLED), और PS5/Xbox के लिए नेटिव 120 Hz व HDMI 2.1 देखें।")}</p>
 <nav class="actions"><a href="#size-guide">{T(lang, "Choose by distance", "दूरी से चुनें")}</a><a href="#picker">{T(lang, "Choose by use", "इस्तेमाल से चुनें")}</a></nav></div>{hero_video(lang)}</section>
 <section id="picker"><h2>{T(lang, "Pick your TV", "अपना TV चुनें")}</h2><form id="tv-picker" hidden>
@@ -349,7 +352,7 @@ def page(rows, updated, lang="en"):
 <p id="tv-count" role="status"></p></form>
 <noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
 <details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
-<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, "All 50 TVs", "सभी 50 TV")}</h2><p class="grid-note">{T(lang, "Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
+<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, f"All {count} TVs", f"सभी {count} TV")}</h2><p class="grid-note">{T(lang, "Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
 <div id="grid" class="tv-grid">{''.join(card(row, i, lang) for i, row in enumerate(rows))}</div></section>
 <section id="tv-compare" hidden><h2>{T(lang, "Compare your picks", "चुने हुए TV की तुलना")}</h2><div class="table-scroll"></div></section>
 <aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a></aside>

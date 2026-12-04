@@ -749,16 +749,16 @@ def build(output: Path) -> Path:
     from python.category_research_pages import publish_category_research_pages
     publish_category_research_pages(output)
 
-    # Import the 20-TV / 20-earbuds editorial workbook into dedicated research
-    # routes. No newly admitted live offers or price-weighted rankings.
-    from python.tv_earbuds_workbook_pages import publish_workbook_catalogue
-    publish_workbook_catalogue(output)
-
     # Publish the expanded 50-model TV research catalogue with AI illustrations
     # and retailer research links. This remains a research catalogue: no live
     # stock or lowest-price claim is admitted by this route.
     from python.tv_50_live_page import build as publish_tv_50_catalogue
     publish_tv_50_catalogue(output)
+
+    # Add the dated TV/earbud research routes after the 50-TV hub is rendered,
+    # so indexable Luxone pages remain linked from the final TV hub.
+    from python.tv_earbuds_workbook_pages import publish_workbook_catalogue
+    publish_workbook_catalogue(output)
 
     from python.tv_size_calculator import publish as publish_tv_size_calculator
     publish_tv_size_calculator(output)
@@ -780,6 +780,12 @@ def build(output: Path) -> Path:
     from python.search_demand_pages import publish_top30_research_hubs
     publish_top30_research_hubs(output)
 
+    # Publish the reviewed long-tail smartphone intent pages. These pages use
+    # OEM-linked model evidence and keep dated/reference prices separate from
+    # live stock claims, so keyword coverage does not create thin duplicates.
+    from python.long_tail_mobile_pages import publish as publish_long_tail_mobile_pages
+    publish_long_tail_mobile_pages(output)
+
     from scripts.daily_phone_prices import publish as publish_daily_phone_prices
     publish_daily_phone_prices(output, os.environ.get("CW_DAILY_PRICE_SNAPSHOT"))
 
@@ -792,6 +798,13 @@ def build(output: Path) -> Path:
     # adds only the approved answer routes to the sitemap.
     from python.mobile_query_answers import publish_answers
     publish_answers(output)
+
+    # Publish the exact, source-linked flagship pages requested for the current
+    # vivo X500 Pro vs iPhone 18 Pro comparison. Keep this before sitemap and
+    # internal-link reconciliation so the routes are audited like every other
+    # public page.
+    from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
+    publish_x500_iphone_comparison(output)
 
     # The source sitemap still lists historical catalogue URLs. Keep those
     # pages online, but do not encourage indexing without current offer proof.

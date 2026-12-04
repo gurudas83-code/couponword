@@ -1,0 +1,182 @@
+"""Publish source-linked vivo X500 Pro and iPhone 18 Pro research pages."""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://coupon-world.in"
+CHECKED = "2026-12-04"
+
+VIVO_URL = "https://www.vivo.com/in/products/x500-pro"
+VIVO_PARAM = "https://www.vivo.com/in/products/param/x500-pro"
+VIVO_STORE = "https://shop.vivo.com/in/product/10383?skuId=19635"
+VIVO_NEWS = "https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/"
+APPLE_URL = "https://www.apple.com/in/iphone-18-pro/"
+APPLE_SPECS = "https://www.apple.com/in/iphone-18-pro/specs/"
+APPLE_STORE = "https://www.apple.com/in/shop/buy-iphone/iphone-18-pro"
+
+
+def e(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+STYLE = """<style>
+body{margin:0;background:#f5f8fc;color:#172033;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:22px}.top{background:#102a43;color:#fff}.top a{color:#fff;text-decoration:none;font-weight:800}
+.crumb{color:#667085;margin:12px 0 20px}.hero,section,.verdict{background:#fff;border:1px solid #dce4ee;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 8px 28px #1d355710}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:12px 0}h2{color:#102a43;margin-top:0}
+.badge{display:inline-block;background:#e9f2ff;color:#174a7e;border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px}
+.price{font-size:30px;font-weight:900;color:#0f4c81}.notice{padding:12px 14px;background:#fff7e8;border:1px solid #f5d490;border-radius:12px}
+.cta{display:inline-block;padding:11px 16px;background:#f26722;color:#fff;text-decoration:none;border-radius:10px;font-weight:800;margin:4px 6px 4px 0}
+.facts{width:100%;border-collapse:collapse}.facts th,.facts td{padding:11px;text-align:left;vertical-align:top;border-top:1px solid #e5e9f0}.facts th{width:26%;color:#475467}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.good{border-left:5px solid #16803c;background:#effaf2;padding:14px}.caution{border-left:5px solid #d97706;background:#fff8e8;padding:14px}
+.compare{overflow-x:auto}.compare table{min-width:780px}.compare th:nth-child(2){background:#f1f8ff}.compare th:nth-child(3){background:#f7f4ff}
+small,.fine{color:#667085;font-size:13px}@media(max-width:700px){.wrap{padding:14px}.hero,section,.verdict{padding:18px}.grid{grid-template-columns:1fr}.facts th{width:34%}}
+</style>"""
+
+
+def page(title: str, description: str, canonical: str, body: str, schema: dict) -> str:
+    return f"""<!doctype html><html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(description)}">
+<meta name="robots" content="index,follow"><link rel="canonical" href="{e(canonical)}">
+<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":"))}</script>{STYLE}</head>
+<body><header class="top"><div class="wrap"><a href="{SITE}/">Coupon World</a> · <a href="{SITE}/phones/">Phones</a> · <a href="{SITE}/compare/">Compare</a></div></header>
+<main class="wrap">{body}</main><footer class="wrap"><p><a href="{SITE}/">Coupon World</a> · Source-linked research; prices and availability can change.</p></footer></body></html>"""
+
+
+def vivo_page(destination: Path) -> str:
+    route = "/phones/vivo-x500-pro/"
+    facts = [
+        ("India variant and price", "12GB RAM + 256GB storage; ₹1,49,999 on vivo India e-store"),
+        ("Display", "6.36-inch LTPO ZEISS Master Color display; 1216×2660; up to 144Hz adaptive refresh; 459 ppi"),
+        ("Peak brightness", "6,000 nits local peak; 2,000 nits global peak (vivo lab claims)"),
+        ("Processor", "MediaTek Dimensity 9600 Pro; 2nm process"),
+        ("Memory / storage", "12GB LPDDR5X Ultra + 256GB UFS 4.1"),
+        ("Rear cameras", "50MP ZEISS TrueDynamic main, 64MP ZEISS APO telephoto with AF/OIS, 50MP ZEISS ultra-wide with AF"),
+        ("Video", "Native 4K 240fps cinematic slow motion; 4K 120fps telephoto tracking video"),
+        ("Front camera", "Not separately confirmed in the reviewed official India parameter extract"),
+        ("Battery / charging", "6,510mAh typical; 90W wired FlashCharge + 40W wireless FlashCharge"),
+        ("Software", "OriginOS 7 based on Android 17; vivo announces 5 OS upgrades and 7 years of security updates"),
+        ("Durability", "IP68 and IP69 under controlled laboratory conditions; liquid damage is not covered by warranty"),
+        ("Dimensions / weight", "Official page should be checked for the selected colour and batch; exact values are not reproduced here"),
+        ("Colours", "Eternal Black and Apex Orange"),
+        ("Telephoto extender", "200mm-equivalent vivo ZEISS Telephoto Extender Gen 2 supported; accessory sold separately"),
+        ("Availability", "India sale from 3 December 2026 through vivo e-store, Flipkart, Amazon and retail partners"),
+    ]
+    rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts)
+    body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › vivo X500 Pro</p>
+<article class="hero"><span class="badge">Official India model · Research checked {CHECKED}</span>
+<h1>vivo X500 Pro Price in India and Full Specifications</h1>
+<p><strong>12GB + 256GB · Eternal Black / Apex Orange</strong></p><div class="price">₹1,49,999</div>
+<p class="notice">Official vivo India e-store price for the listed India variant. This is not a live retailer deal or a guaranteed final payable price.</p>
+<a class="cta" href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">View on vivo India e-Store ↗</a>
+<a class="cta" href="{VIVO_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
+<section><h2>vivo X500 Pro technical specifications</h2><div style="overflow-x:auto"><table class="facts">{rows}</table></div></section>
+<section><h2>Who should choose the vivo X500 Pro?</h2><div class="grid"><div class="good"><h3>Choose vivo if you want</h3><ul><li>ZEISS telephoto photography and long-range portraits</li><li>Much larger battery and faster wired charging</li><li>Compact flagship size with a high-refresh LTPO screen</li><li>Android flexibility and long stated update support</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Some brightness, battery and performance figures are laboratory claims.</li><li>Telephoto extender is an additional accessory, not included with the standard phone.</li><li>Confirm the exact colour, stock, warranty and final price at checkout.</li></ul></div></div></section>
+<section><h2>Official vivo sources</h2><ul><li><a href="{VIVO_PARAM}" target="_blank" rel="nofollow noopener">vivo India parameter/specification page ↗</a></li><li><a href="{VIVO_URL}" target="_blank" rel="nofollow noopener">vivo India X500 Pro product page ↗</a></li><li><a href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">vivo India e-Store listing ↗</a></li><li><a href="{VIVO_NEWS}" target="_blank" rel="nofollow noopener">vivo India sale announcement ↗</a></li></ul></section>
+<p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
+    schema = {"@context": "https://schema.org", "@type": "Product", "name": "vivo X500 Pro", "brand": {"@type": "Brand", "name": "vivo"}, "url": SITE + route, "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "149999", "url": VIVO_STORE, "availability": "https://schema.org/InStock"}}
+    return page("vivo X500 Pro Price in India & Full Specifications | Coupon World", "vivo X500 Pro India price ₹1,49,999, camera, ZEISS telephoto, display, battery, charging, OriginOS 7 and official manufacturer sources.", SITE + route, body, schema)
+
+
+def iphone_page(destination: Path) -> str:
+    route = "/phones/iphone-18-pro/"
+    facts = [
+        ("India price", "Starts at ₹1,79,900 for 256GB; 512GB, 1TB and 2TB capacities also listed by Apple India"),
+        ("Display", "6.3-inch Super Retina XDR OLED; 2622×1206 at 460 ppi; ProMotion up to 120Hz"),
+        ("Brightness", "1,000 nits typical; 1,600 nits HDR peak; 3,000 nits outdoor peak; 1 nit minimum"),
+        ("Processor", "Apple A20 Pro; 6-core CPU, 7-core GPU with Neural Accelerators, dual 16-core Neural Engine"),
+        ("Rear cameras", "48MP Fusion main with variable aperture, 48MP Fusion ultra-wide, 48MP Fusion telephoto with 4x/8x optical-quality views"),
+        ("Video", "4K Dolby Vision up to 60fps; ProRes up to 4K/60 with external recording; Apple Log 2; 1080p slow motion up to 120fps"),
+        ("Front camera", "18MP Center Stage camera with autofocus; 4K Dolby Vision video"),
+        ("Battery", "Up to 34 hours video playback; exact mAh is not published by Apple"),
+        ("Charging", "Up to 50% in around 15 minutes with compatible 60W adapter or higher; MagSafe option also supported"),
+        ("Software", "iOS 27 with Apple Intelligence and Siri AI features"),
+        ("Durability", "IP68; up to 6m for 30 minutes under IEC 60529 controlled testing"),
+        ("Dimensions / weight", "150.0 × 71.9 × 8.75mm; 211g"),
+        ("Connectivity", "5G, Wi‑Fi 7, Bluetooth 6, USB-C, eSIM; exact regional network support should be checked"),
+        ("Colours", "Burgundy, Glacier, Silver and Black"),
+        ("Availability", "Apple India says available from 18 September 2026"),
+    ]
+    rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts)
+    body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › iPhone 18 Pro</p>
+<article class="hero"><span class="badge">Official Apple India model · Research checked {CHECKED}</span>
+<h1>iPhone 18 Pro Price in India and Full Specifications</h1>
+<p><strong>256GB / 512GB / 1TB / 2TB · Burgundy, Glacier, Silver, Black</strong></p><div class="price">From ₹1,79,900</div>
+<p class="notice">Apple India listed price for the 256GB configuration. Colour, capacity, offers, delivery and final checkout price can vary.</p>
+<a class="cta" href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">View on Apple India Store ↗</a>
+<a class="cta" href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
+<section><h2>iPhone 18 Pro technical specifications</h2><div style="overflow-x:auto"><table class="facts">{rows}</table></div></section>
+<section><h2>Who should choose the iPhone 18 Pro?</h2><div class="grid"><div class="good"><h3>Choose iPhone if you want</h3><ul><li>Consistent pro video, ProRes and Apple ecosystem integration</li><li>Long-term iOS support and Apple Intelligence features</li><li>Compact 6.3-inch flagship with strong camera versatility</li><li>Apple Store service, resale ecosystem and accessories</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Apple does not publish battery capacity in mAh.</li><li>Charging adapter is sold separately.</li><li>Confirm storage and colour before comparing prices.</li></ul></div></div></section>
+<section><h2>Official Apple sources</h2><ul><li><a href="{APPLE_SPECS}" target="_blank" rel="nofollow noopener">Apple India technical specifications ↗</a></li><li><a href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Apple India iPhone 18 Pro page ↗</a></li><li><a href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Apple India Store pricing ↗</a></li></ul></section>
+<p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
+    schema = {"@context": "https://schema.org", "@type": "Product", "name": "iPhone 18 Pro", "brand": {"@type": "Brand", "name": "Apple"}, "url": SITE + route, "offers": {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": "179900", "offerCount": "4", "url": APPLE_STORE, "availability": "https://schema.org/InStock"}}
+    return page("iPhone 18 Pro Price in India & Full Specifications | Coupon World", "iPhone 18 Pro India price from ₹1,79,900, camera, A20 Pro, display, battery, video, iOS 27 and official Apple technical sources.", SITE + route, body, schema)
+
+
+def comparison_page() -> str:
+    route = "/compare/vivo-x500-pro-vs-iphone-18-pro/"
+    comparison_rows = [
+        ("India price", "₹1,49,999 for 12GB/256GB", "From ₹1,79,900 for 256GB"),
+        ("Display", "6.36-inch LTPO; 1.5K; up to 144Hz", "6.3-inch OLED; 2622×1206; up to 120Hz"),
+        ("Main camera", "50MP ZEISS TrueDynamic", "48MP Fusion with variable aperture"),
+        ("Telephoto", "64MP ZEISS APO; 85mm; 200mm extender support", "48MP telephoto; 4x/8x optical-quality views"),
+        ("Video focus", "4K 240fps slow motion and telephoto AF tracking", "4K Dolby Vision, ProRes, Apple Log 2"),
+        ("Battery / charging", "6,510mAh; 90W wired + 40W wireless", "Up to 34h video playback; up to 50% in ~15 min with compatible adapter"),
+        ("Software", "OriginOS 7 / Android 17; 5 OS + 7 security updates announced", "iOS 27; Apple Intelligence and Siri AI"),
+        ("Weight", "Official page should be checked for exact colour/batch", "211g"),
+        ("Protection", "IP68 + IP69 controlled testing", "IP68 controlled testing"),
+    ]
+    rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td><td>{e(a)}</td></tr>" for k, v, a in comparison_rows)
+    body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › <a href="{SITE}/compare/">Phone comparisons</a> › vivo X500 Pro vs iPhone 18 Pro</p>
+<article class="hero"><span class="badge">Official India-source comparison · Checked {CHECKED}</span>
+<h1>Would you choose the vivo X500 Pro over the iPhone 18 Pro?</h1>
+<p>This comparison uses the official India product, specification and store pages for both phones. It is a buyer-fit decision, not a laboratory performance ranking.</p></article>
+<section class="verdict"><h2>Short answer</h2><p><strong>Yes—choose the vivo X500 Pro over the iPhone 18 Pro if your priorities are photography reach, a larger battery, much faster charging and lower entry price.</strong> Choose the iPhone 18 Pro if your priorities are dependable pro video, iOS/Apple ecosystem integration, Apple Intelligence and long-term resale/service familiarity.</p></section>
+<section><h2>vivo X500 Pro vs iPhone 18 Pro: specification comparison</h2><div class="compare"><table class="facts"><thead><tr><th>Field</th><th>vivo X500 Pro</th><th>iPhone 18 Pro</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section><h2>Camera and video: which is better?</h2><div class="grid"><div><h3>vivo X500 Pro</h3><p>It is the more photography-oriented choice on paper: a ZEISS APO telephoto camera, 20x long-range motion snapshot, 200mm-equivalent extender support and 4K 240fps cinematic slow motion. The extender is optional.</p></div><div><h3>iPhone 18 Pro</h3><p>It is the safer creator choice for Apple workflows: 4K Dolby Vision, ProRes, Apple Log 2, variable-aperture main camera and strong camera-app ecosystem integration.</p></div></div></section>
+<section><h2>Battery and charging: clear vivo advantage</h2><p>The vivo lists a 6,510mAh typical battery, 90W wired charging and 40W wireless charging. Apple does not publish iPhone battery mAh, but rates the iPhone 18 Pro for up to 34 hours of video playback and supports fast charging with a compatible adapter. Capacity and charging speed are not directly comparable laboratory measurements.</p></section>
+<section><h2>Price and availability in India</h2><p>The vivo X500 Pro is listed at ₹1,49,999 for 12GB/256GB. Apple India lists the iPhone 18 Pro from ₹1,79,900 for 256GB. vivo announced sale from 3 December 2026; Apple says the iPhone 18 Pro became available from 18 September 2026. Check the official stores for today's stock and offers.</p><p><a class="cta" href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">Check vivo official price ↗</a><a class="cta" href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Check Apple official price ↗</a></p></section>
+<section><h2>Final buying decision</h2><ul><li><strong>Best for camera reach and battery:</strong> vivo X500 Pro.</li><li><strong>Best for pro video and Apple ecosystem:</strong> iPhone 18 Pro.</li><li><strong>Best value at the listed India price:</strong> vivo X500 Pro, if Android and OriginOS suit you.</li><li><strong>Best long-term Apple experience:</strong> iPhone 18 Pro.</li></ul><p>Neither phone should be chosen from megapixels or peak brightness alone. Confirm the exact storage, colour, warranty, delivery and final price before paying.</p></section>
+<section><h2>Manufacturer sources</h2><ul><li><a href="{VIVO_PARAM}" target="_blank" rel="nofollow noopener">vivo X500 Pro official parameters ↗</a></li><li><a href="{VIVO_NEWS}" target="_blank" rel="nofollow noopener">vivo India sale announcement ↗</a></li><li><a href="{APPLE_SPECS}" target="_blank" rel="nofollow noopener">Apple iPhone 18 Pro technical specifications ↗</a></li><li><a href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Apple India Store ↗</a></li></ul></section>
+<p><a href="{SITE}/phones/vivo-x500-pro/">Read vivo X500 Pro full page ↗</a> · <a href="{SITE}/phones/iphone-18-pro/">Read iPhone 18 Pro full page ↗</a></p>"""
+    schema = {"@context": "https://schema.org", "@type": "Article", "headline": "Would you choose the vivo X500 Pro over the iPhone 18 Pro?", "description": "Official India-source comparison of vivo X500 Pro and iPhone 18 Pro price, cameras, video, battery, charging and software.", "url": SITE + route}
+    return page("vivo X500 Pro vs iPhone 18 Pro: Which Should You Choose? | Coupon World", "vivo X500 Pro vs iPhone 18 Pro comparison for India: price, camera, video, battery, charging, display, software and buyer verdict.", SITE + route, body, schema)
+
+
+def publish(destination: Path) -> None:
+    routes = {
+        "/phones/vivo-x500-pro/": vivo_page(destination),
+        "/phones/iphone-18-pro/": iphone_page(destination),
+        "/compare/vivo-x500-pro-vs-iphone-18-pro/": comparison_page(),
+    }
+    for route, markup in routes.items():
+        target = destination / route.lstrip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(markup, encoding="utf-8")
+    compare_hub = destination / "compare/index.html"
+    for target in (compare_hub, destination / "phones/index.html"):
+        if not target.is_file():
+            continue
+        markup = target.read_text(encoding="utf-8")
+        link = ('<section><h2>New flagship comparison</h2><p><a href="/compare/vivo-x500-pro-vs-iphone-18-pro/">'
+                'vivo X500 Pro vs iPhone 18 Pro: price, camera and battery comparison ↗</a></p></section>')
+        if "vivo-x500-pro-vs-iphone-18-pro" not in markup:
+            target.write_text(markup.replace("</main>", link + "</main>", 1), encoding="utf-8")
+    sitemap = destination / "sitemap.xml"
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    tree = ET.parse(sitemap)
+    root = tree.getroot()
+    existing = {x.text for x in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
+    for route in routes:
+        url = SITE + route
+        if url in existing:
+            continue
+        node = ET.SubElement(root, f"{{{ns}}}url")
+        ET.SubElement(node, f"{{{ns}}}loc").text = url
+    tree.write(sitemap, encoding="utf-8", xml_declaration=True)
+    print("Flagship comparison release: 2 model pages + 1 comparison page")

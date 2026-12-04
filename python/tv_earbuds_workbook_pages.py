@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "india_tv_earbuds_40_catalogue.json"
 SPEC_REVIEW = ROOT / "data" / "earbuds_spec_review.json"
 ROUTES = {
-    "tvs": ("india-20", "20 TVs to research in India", "Televisions"),
+    "tvs": ("india-20", "22 TVs to research in India", "Televisions"),
     "accessories": ("earbuds-20", "20 wireless earbuds to research in India", "Earbuds"),
 }
 HOSTS = {"amazon": ("amazon.in", "amzn.in"),
@@ -42,11 +42,11 @@ def load_catalogue():
     if data.get("mode") != "DATED_RESEARCH_ONLY_NO_LIVE_OFFERS":
         raise ValueError("Untrusted workbook catalogue mode")
     items = data.get("records", [])
-    if len(items) != 40 or len({x.get("id") for x in items}) != 40:
-        raise ValueError("Exactly 40 unique records required")
-    if sum(x.get("category") == "tvs" for x in items) != 20 or \
+    if len(items) != 42 or len({x.get("id") for x in items}) != 42:
+        raise ValueError("Exactly 42 unique records required")
+    if sum(x.get("category") == "tvs" for x in items) != 22 or \
        sum(x.get("category") == "accessories" for x in items) != 20:
-        raise ValueError("Exactly twenty per category required")
+        raise ValueError("Expected 22 TVs and 20 accessories")
     for x in items:
         if x.get("product_status") != "RESEARCH_ONLY" or x.get("purchase_cta_eligible") is not False or \
            x.get("performance_ranking_eligible") is not False or x.get("price_ranking_weight") != 0:
@@ -404,8 +404,10 @@ def detail(item):
         '</dt><dd>'+esc(spec["value"])+'</dd></div>'
         for spec in (display_spec(field) if cat == "accessories" else field for field in item["specifications"]))
     original_source=clean_url(item.get("source_url"))
-    sources='<a target="_blank" rel="noopener noreferrer nofollow" href="'+esc(original_source)+'">Review recorded source</a>' \
+    sources='<a target="_blank" rel="noopener noreferrer nofollow" href="'+esc(original_source)+'">Acerpure official television page ↗</a>' \
        if urlsplit(original_source).scheme == "https" else "No product-specific source certified"
+    if cat == "tvs":
+        sources += ' · <a target="_blank" rel="noopener noreferrer nofollow" href="https://acerpure.com/in/warranty/in-warranty">Acerpure India warranty page ↗</a>'
     # Editorial coverage must never be represented as an exact retailer SKU listing.
     editorial = ""
     for reference in item.get("editorial_references") or []:
@@ -428,11 +430,30 @@ def detail(item):
     visual = research_visual(item)
     if visual:
         visual = '<a class="cw-tv-visual-link" href="#cw-retailer-detail" aria-label="View retailer options for ' + esc(item["model"]) + '">' + visual + '</a>'
+    luxone = item.get("id") in {"TV21", "TV22"}
+    size = "85-inch" if item.get("id") == "TV21" else "100-inch"
+    seo_intro = (f'<section class="cw-seo-answer"><h2>Acerpure Luxone {size} TV: price and specifications in India</h2>'
+                 f'<p>If you are searching for the <strong>Acerpure Luxone QD Mini LED {size} TV price in India</strong>, '
+                 f'<strong>Acerpure Luxone {size} QD Mini LED specifications</strong>, or whether this large-screen TV is available, '
+                 f'the current evidence is summarised here. The reported launch price is shown separately from live retailer pricing. '
+                 f'Acerpure has announced the Luxone series size and QD Mini LED technology, but has not yet published a complete exact-SKU technical sheet.</p></section>') if luxone else ""
+    faq = (f'<section class="cw-faq"><h2>Frequently asked questions about Acerpure Luxone {size}</h2>'
+           f'<h3>What is the Acerpure Luxone {size} price in India?</h3>'
+           f'<p>The reported launch price is shown in the specifications above. It is not a live retailer offer, and current stock or final payable price is not verified.</p>'
+           f'<h3>Is Acerpure Luxone {size} a 4K TV?</h3>'
+           f'<p>Acerpure has not published the exact Luxone resolution in the launch specification reviewed here. Do not assume 4K until the manufacturer publishes the model sheet.</p>'
+           f'<h3>Does Acerpure Luxone support 120Hz gaming?</h3>'
+           f'<p>Acerpure announced 120Hz High Speed Refresh for its gaming-ready TV range. The native panel refresh rate of the exact Luxone SKU is not separately confirmed.</p>'
+           f'<h3>Where is the official Acerpure manufacturer link?</h3>'
+           f'<p>Use the <a href="https://www.acerpure.com/in/products/television" rel="nofollow">official Acerpure television page</a> and the <a href="https://acerpure.com/in/warranty/in-warranty" rel="nofollow">official Acerpure India warranty page</a>.</p>'
+           f'<h3>Are HDMI ports, dimensions and weight confirmed?</h3>'
+           f'<p>No. Acerpure has not published these Luxone-specific fields in the launch material currently available; this page marks them as not disclosed rather than copying details from another Acerpure TV.</p></section>') if luxone else ""
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(cat)}/">{esc(cat.title())}</a> / <a href="{esc(list_route(cat))}">20-model shortlist</a> / {esc(item["model"])}</p>
 <article class="cr-detail">
 <p class="cr-eyebrow">{esc(item["brand"])} · Research-only model</p>
 <h1>{esc(display_name(item))}</h1>\n{TV_VISUAL_CSS if cat == "tvs" else ""}\n{visual}
 <p class="cr-lead">Specs and dated store prices we collected. We haven’t tested this product, and prices here aren’t live.</p>
+{seo_intro}
 <p><b>Evidence grade:</b> {esc(item["source_grade"])} · <b>Model code:</b> {esc(item.get("model_code") or "Not established")}</p>
 <h2>Documented / researched specifications</h2>
 <dl class="cr-detail-facts">{fields}</dl>
@@ -447,14 +468,17 @@ def detail(item):
 <li>Check manufacturer model page and Indian warranty before purchase</li>
 <li>Verify current payable price, availability and delivery at the retailer</li>
 <li>Do not infer performance winners from manufacturer specs or dated price differences</li></ul></section>
+{faq}
 <p><a href="{esc(list_route(cat))}">Back to 20-model comparison</a></p></article>'''
-    # All 40 workbook model pages stay accessible but noindex pending exact-
-    # model/field review. Prevent scaling thin, unverified SEO pages.
-    page=doc(display_name(item)+" research India",display_name(item)+
-             " manufacturer, editorial and dated retailer references for India.",
-             route,body,schema(display_name(item),route,cat),OBSERVATION_ASSETS)
-    return page.replace('name="robots" content="index,follow"',
-                        'name="robots" content="noindex,follow"',1)
+    page_title = (f"Acerpure Luxone {size} QD Mini LED TV Price in India & Specs" if luxone
+                  else display_name(item)+" research India")
+    page_description = (f"Acerpure Luxone {size} QD Mini LED TV price in India, local dimming, Google TV 5.0, gaming, availability, official manufacturer links and confirmed limitations."
+                        if luxone else display_name(item)+" manufacturer, editorial and dated retailer references for India.")
+    page=doc(page_title,page_description,route,body,schema(display_name(item),route,cat),OBSERVATION_ASSETS)
+    if not luxone:
+        page = page.replace('name="robots" content="index,follow"',
+                            'name="robots" content="noindex,follow"',1)
+    return page
 
 EARBUD_ART = ('<figure class="eb-art"><img src="/assets/earbuds/earbuds-3d-600.webp" '
               'srcset="/assets/earbuds/earbuds-3d-300.webp 300w, /assets/earbuds/earbuds-3d-600.webp 600w" '
@@ -632,21 +656,33 @@ def redirect_page(target, title):
 
 
 def publish_tv_redirects(destination, records):
-    """The 20-TV list was a subset of the 50-TV catalogue: send its hub and model pages to the merged pages."""
+    """Keep the legacy research URLs as noindex redirects into the merged TV hub."""
     from python.tv_50_live_page import load_50_rows
     from python.tv_picker import model_route as tv_route
     norm = lambda value: re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
     rows = load_50_rows()
     folder = destination / "tvs" / "india-20"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "index.html").write_text(redirect_page("/tvs/", "Compare 50 smart TVs in India"), encoding="utf-8")
+    (folder / "index.html").write_text(redirect_page("/tvs/", "Compare 52 smart TVs in India"), encoding="utf-8")
     for item in records:
         code = norm(item.get("model_code"))
         row = next((r for r in rows if code and norm(r.get("code")) == code), None)
         target = tv_route(row) if row else "/tvs/"
         dst = folder / item["id"].lower()
         dst.mkdir(parents=True, exist_ok=True)
-        (dst / "index.html").write_text(redirect_page(target, display_name(item)), encoding="utf-8")
+        # New series entries without a published India SKU get a full research
+        # page, while exact legacy models retain their merged-hub redirect.
+        page = detail(item) if item.get("id") in {"TV21", "TV22"} else redirect_page(target, display_name(item))
+        (dst / "index.html").write_text(page, encoding="utf-8")
+    hub = destination / "tvs" / "index.html"
+    if hub.exists():
+        html = hub.read_text(encoding="utf-8")
+        links = ('<section class="cr-guidance"><h2>New Acerpure Luxone research</h2>'
+                 '<p>See the <a href="/tvs/india-20/tv21/">Acerpure Luxone 85-inch QD Mini LED TV price and specifications</a> '
+                 'and <a href="/tvs/india-20/tv22/">Acerpure Luxone 100-inch QD Mini LED TV price and specifications</a>. '
+                 'These are source-backed research pages; exact model codes, live stock and some technical fields remain to be confirmed.</p></section>')
+        if "New Acerpure Luxone research" not in html:
+            hub.write_text(html.replace("</main>", links + "</main>", 1), encoding="utf-8")
 
 
 def publish_workbook_catalogue(destination):
@@ -654,6 +690,8 @@ def publish_workbook_catalogue(destination):
     urls=[]
     detail_urls=[]
     publish_tv_redirects(destination,[x for x in data["records"] if x["category"]=="tvs"])
+    detail_urls.extend(SITE+model_route(x) for x in data["records"]
+                       if x.get("id") in {"TV21", "TV22"})
     for cat in ("accessories",):
         subset=[x for x in data["records"] if x["category"]==cat]
         folder=ROUTES[cat][0]
@@ -685,8 +723,8 @@ def publish_workbook_catalogue(destination):
     sitemap=destination/"sitemap.xml"
     tree=ET.parse(sitemap);root=tree.getroot()
     existing={str(e.text) for e in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
-    # Only substantive list pages are indexable; not the 40 noindex detail
-    # pages. They remain linked from each list and are live for visitors.
+    # Only the two fully researched Luxone pages and substantive list pages are
+    # indexable; legacy workbook detail pages remain noindex.
     for url in urls + detail_urls:
         # Idempotent regeneration: the collection page may already be in the sitemap
         # after a prior publish. Do not add a duplicate entry on visual-only updates.
@@ -695,10 +733,11 @@ def publish_workbook_catalogue(destination):
         node=ET.SubElement(root,f"{{{ns}}}url")
         ET.SubElement(node,f"{{{ns}}}loc").text=url
     for entry in root.findall(f"{{{ns}}}url"):
-        if (entry.findtext(f"{{{ns}}}loc") or "").startswith(SITE+"/tvs/india-20/"):
+        loc = entry.findtext(f"{{{ns}}}loc") or ""
+        if loc.startswith(SITE+"/tvs/india-20/") and not loc.endswith(("/tv21/", "/tv22/")):
             root.remove(entry)
     tree.write(sitemap,encoding="utf-8",xml_declaration=True)
-    print("Expanded research: 20 earbuds; /tvs/india-20/ merged into /tvs/ (redirect pages)")
+    print("Expanded research: 22 TVs + 20 earbuds; /tvs/india-20/ merged into /tvs/ (redirect pages)")
     return urls
 
 if __name__=="__main__":

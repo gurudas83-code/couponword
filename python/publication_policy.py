@@ -213,7 +213,17 @@ def apply_policy(destination):
     guides=json.loads((ROOT/'data/phone-guides.json').read_text(encoding='utf-8'))['pages']
     # Two reviewed Top30 research hubs are substantive bilingual editorial resources,
     # not per-model keyword permutations; retain the English hub through cleanup.
-    approved={g['slug']+'.html' for g in guides} | {'india-smartphone-search-demand.html', 'top-30-phone-research-india.html', 'india-30-phone-price-watch.html'}
+    long_tail_mobile_pages = {
+        'phones-under-15000.html',
+        'mobiles-under-15000-5g.html',
+        'best-phone-under-15000-5g.html',
+        'mobile-under-10000-to-15000-5g.html',
+        'best-5g-phone-under-15000-8gb-ram-256gb-rom.html',
+        'phones-under-20000.html',
+        'mobiles-under-15000-reliance-digital.html',
+        'best-phone-under-15000-in-india.html',
+    }
+    approved={g['slug']+'.html' for g in guides} | long_tail_mobile_pages | {'india-smartphone-search-demand.html', 'top-30-phone-research-india.html', 'india-30-phone-price-watch.html'}
     for file in (root/'seo').glob('*.html'):
         if file.name not in approved:file.unlink()
     # The legacy guide directory must list real reviewed pages, not 50

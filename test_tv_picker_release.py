@@ -14,7 +14,7 @@ class TVPickerRelease(unittest.TestCase):
     def test_catalogue_artifact(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            self.assertEqual(build(root), 50)
+            self.assertEqual(build(root), 52)
             target = root / "tvs/index.html"
             markup = target.read_text(encoding="utf-8")
             self.assertLess(target.stat().st_size, 120_000)
@@ -29,12 +29,12 @@ class TVPickerRelease(unittest.TestCase):
             hindi = (root / "hi/tvs/index.html").read_text(encoding="utf-8")
             self.assertIn('<html lang="hi-IN">', hindi)
             self.assertIn('<link rel="canonical" href="https://coupon-world.in/hi/tvs/">', hindi)
-            self.assertEqual(hindi.count('class="tv50-card"'), 50)
+            self.assertEqual(hindi.count('class="tv50-card"'), 52)
             self.assertIn("भारत में सही स्मार्ट TV चुनें", hindi)
             self.assertNotIn("models compare", hindi)
             self.assertNotIn("मॉडल", markup.split("</head>", 1)[1].split('id="cr-payload"')[0])
-            self.assertEqual(markup.count('class="tv50-card"'), 50)
-            self.assertEqual(markup.count('rel="sponsored nofollow">Amazon'), 50)
+            self.assertEqual(markup.count('class="tv50-card"'), 52)
+            self.assertEqual(markup.count('rel="sponsored nofollow">Amazon'), 52)
             self.assertIn("<noscript>", markup)
             self.assertIn("Viewing distance", markup)
             self.assertNotRegex(markup, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
@@ -44,7 +44,7 @@ class TVPickerRelease(unittest.TestCase):
                 if "amazon.in" in detail_markup:
                     self.assertIn("As an Amazon Associate I earn from qualifying purchases", detail_markup, detail)
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
-            self.assertEqual(schema["@graph"][0]["numberOfItems"], 50)
+            self.assertEqual(schema["@graph"][0]["numberOfItems"], 52)
             self.assertEqual(schema["@graph"][1]["@type"], "FAQPage")
             payload = json.loads(re.search(r'<script type="application/json" id="cr-payload">(.*?)</script>', markup, re.S)[1])
             self.assertGreaterEqual(len(payload["records"]), 4)
@@ -63,7 +63,7 @@ class TVPickerRelease(unittest.TestCase):
                     url = urlsplit(urls[retailer])
                     self.assertIn(url.hostname, {host, "www." + host})
                     self.assertEqual(parse_qs(url.query).get("tag"), ["guru07cc-21"] if retailer == "amazon" else None)
-            self.assertEqual(len(routes), 50)
+            self.assertEqual(len(routes), 52)
             for key in ("gaming", "bright", "movies", "bedroom", "sound", "cricket"):
                 self.assertEqual(f'<option value="{key}">' in markup, any(key in use_tags(row) for row in load_50_rows()))
 

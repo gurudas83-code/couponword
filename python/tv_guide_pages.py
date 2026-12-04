@@ -70,6 +70,7 @@ def publish(destination: Path):
     body = body.replace('<div class="tech-card tech-note">', lab_markup + '<div class="tech-card tech-note">', 1)
     route_dir = destination / "tvs" / "how-to-choose"
     route_dir.mkdir(parents=True, exist_ok=True)
+    body = body.replace("Compare 50 India-market TVs", "Compare 52 India-market TVs")
     html = doc("How to Choose a TV for Bedroom, Living Room or Hall", "A practical India TV buying guide covering room size, viewing distance, LED, QLED, Mini LED, OLED, QNED and eye-comfort habits.", ROUTE, body, schema("How to Choose a TV", ROUTE, "tvs"))
     (route_dir / "index.html").write_text(html.replace("</body>", SCRIPT + "</body>"), encoding="utf-8")
     # The /tvs/ hubs (English and Hindi) now carry their own tools section; nothing is injected here.

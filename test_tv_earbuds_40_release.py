@@ -67,8 +67,8 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
     def test_exact_40_research_rows_and_no_buyability(self):
         data=load_catalogue()
         rows=data["records"]
-        self.assertEqual(len(rows),40)
-        self.assertEqual(len([r for r in rows if r["category"]=="tvs"]),20)
+        self.assertEqual(len(rows),42)
+        self.assertEqual(len([r for r in rows if r["category"]=="tvs"]),22)
         self.assertEqual(len([r for r in rows if r["category"]=="accessories"]),20)
         for row in rows:
             self.assertEqual(row["product_status"],"RESEARCH_ONLY")
@@ -108,9 +108,16 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
             self.assertIn('url=/tvs/"',old); self.assertIn('content="noindex,follow"',old)
             for r in (x for x in load_catalogue()["records"] if x["category"]=="tvs"):
                 page=(base/"tvs"/"india-20"/r["id"].lower()/"index.html").read_text(encoding="utf-8")
-                target=re.search(r'url=([^"]+)"',page)[1]
-                self.assertIn(target,routes,r["id"])
-                self.assertIn('content="noindex,follow"',page)
+                target = None if r["id"] in {"TV21", "TV22"} else re.search(r'url=([^"]+)"',page)[1]
+                if r["id"] in {"TV21", "TV22"}:
+                    self.assertIn("Acerpure",page)
+                    self.assertIn("Manufacturer series page",page)
+                    self.assertIn("warranty",page.lower())
+                    self.assertIn("Google TV 5.0",page)
+                    self.assertIn('name="robots" content="index,follow"',page)
+                else:
+                    self.assertIn(target,routes,r["id"])
+                    self.assertIn('content="noindex,follow"',page)
             c="accessories"; slug=ROUTES[c][0]
             hub=(base/c/slug/"index.html").read_text(encoding="utf-8")
             self.assertEqual(hub.count('data-model="'),20)
@@ -139,7 +146,9 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
                 self.assertIsNone(tv.get("image_url"))
                 self.assertEqual(tv.get("image_license_status"), "NOT_CLEARED_DO_NOT_PUBLISH")
             sitemap=(base/"sitemap.xml").read_text(encoding="utf-8")
-            self.assertNotIn("https://coupon-world.in/tvs/india-20/",sitemap)
+            self.assertNotIn("https://coupon-world.in/tvs/india-20/tv01/",sitemap)
+            self.assertIn("https://coupon-world.in/tvs/india-20/tv21/",sitemap)
+            self.assertIn("https://coupon-world.in/tvs/india-20/tv22/",sitemap)
             self.assertIn("https://coupon-world.in/accessories/earbuds-20/",sitemap)
             self.assertNotIn("https://coupon-world.in/tvs/india-20/tv01/",sitemap)
             self.assertIn("https://coupon-world.in/accessories/earbuds-20/eb06/",sitemap)
