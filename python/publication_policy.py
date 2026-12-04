@@ -21,6 +21,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SITE='https://coupon-world.in'
 RETIRED=ROOT/'data/retired_public_routes_20261106.json'
 RETAINED_HUBS=('/compare/','/hi/compare/','/phones/under-25000/','/hi/phones/under-25000/')
+RETAINED_STATIC_ROUTES=RETAINED_HUBS+('/seo/apple-iphone-17e-512gb-india.html',)
 POLICY_SOURCES={
  'Helpful content':'https://developers.google.com/search/docs/fundamentals/creating-helpful-content',
  'Spam policies':'https://developers.google.com/search/docs/essentials/spam-policies',
@@ -223,7 +224,7 @@ def apply_policy(destination):
         'mobiles-under-15000-reliance-digital.html',
         'best-phone-under-15000-in-india.html',
     }
-    approved={g['slug']+'.html' for g in guides} | long_tail_mobile_pages | {'india-smartphone-search-demand.html', 'top-30-phone-research-india.html', 'india-30-phone-price-watch.html'}
+    approved={g['slug']+'.html' for g in guides} | long_tail_mobile_pages | {'india-smartphone-search-demand.html', 'top-30-phone-research-india.html', 'india-30-phone-price-watch.html', 'apple-iphone-17e-512gb-india.html'}
     for file in (root/'seo').glob('*.html'):
         if file.name not in approved:file.unlink()
     # The legacy guide directory must list real reviewed pages, not 50
@@ -242,7 +243,7 @@ def apply_policy(destination):
         path=route_file(root,url.path)
         if not path.is_file() or re.search(r'name="robots"\s+content="[^"]*noindex',path.read_text(encoding='utf-8'),re.I):sitemap.remove(node)
     locations={n.text for n in sitemap.iter(ns+'loc')}
-    for path in RETAINED_HUBS:
+    for path in RETAINED_STATIC_ROUTES:
         if SITE+path not in locations:
             item=ET.SubElement(sitemap,ns+'url');ET.SubElement(item,ns+'loc').text=SITE+path
     tree.write(root/'sitemap.xml',encoding='utf-8',xml_declaration=True)
@@ -258,3 +259,4 @@ def apply_policy(destination):
             if url.netloc or not url.path.startswith('/'):continue
             if not route_file(root,unquote(url.path)).is_file():raise ValueError(f'Broken internal link {page.relative_to(root)} -> {href}')
     print(f'Publication cleanup: {len(retired)} retired routes absent; retained navigation and sitemap verified')
+
