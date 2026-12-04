@@ -827,6 +827,11 @@ def build(output: Path) -> Path:
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(sitemap_report, indent=2) + "\n", encoding="utf-8")
     print("Generated sitemap cleanup:", sitemap_report["retained"], "retained,", sitemap_report["removed"], "stale removed")
+    # Attach only current, exact-model Cuelinks offers to existing pages;
+    # canonical URLs and deliberately held noindex pages remain unchanged.
+    from scripts.cuelinks_model_offers import publish_model_offers
+    publish_model_offers(output)
+
     _write_discovery_release_manifest(output)
 
     # Homepage entry block: source-checked phones by budget and TVs by size.
