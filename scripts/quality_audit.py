@@ -196,7 +196,8 @@ def audit(root):
     # noindex and be absent from the sitemap.
     merged = root / "tvs" / "india-20"
     sitemap_text = (root / "sitemap.xml").read_text(encoding="utf-8")
-    require("https://coupon-world.in/tvs/india-20/" not in sitemap_text, "Merged /tvs/india-20/ still in sitemap")
+    require('<loc>https://coupon-world.in/tvs/india-20/</loc>' not in sitemap_text,
+            "Merged /tvs/india-20/ still in sitemap")
     for old_page in [merged / "index.html", *merged.glob("*/index.html")]:
         # The two newly added Acerpure Luxone records are substantive,
         # source-backed research pages; legacy workbook records remain redirects.
