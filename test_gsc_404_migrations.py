@@ -46,7 +46,7 @@ class GSC404MigrationTests(unittest.TestCase):
         # 2026-12-01: /phones/upcoming-india/ lists confirmed upcoming models and is indexable.
         # 2026-12-01: 5 more reviewed answers (water protection, homes with
         # small children, big batteries) x EN/HI = 10 more URLs.
-        self.assertEqual(len(self.public_urls), 311)
+        self.assertEqual(len(self.public_urls), 322)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
