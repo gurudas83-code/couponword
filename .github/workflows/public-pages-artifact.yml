@@ -63,7 +63,10 @@ jobs:
           args=()
           # A normal deployment after 17:00 IST can recover a missed schedule.
           # The collector skips a date already attempted in the saved snapshot.
-          if [[ "$COLLECT" == "true" || ("$GITHUB_EVENT_NAME" == "push" && "$(TZ=Asia/Kolkata date +%H)" -ge 17) ]]; then
+          # A source-only push must still be deployable when the optional paid
+          # price-refresh credential is unavailable. Scheduled/manual refreshes
+          # remain strict; push recovery is attempted only when the key exists.
+          if [[ "$COLLECT" == "true" || ("$GITHUB_EVENT_NAME" == "push" && "$(TZ=Asia/Kolkata date +%H)" -ge 17 && -n "$QUICKCOMMERCE_API_KEY") ]]; then
             if [[ -z "$QUICKCOMMERCE_API_KEY" ]]; then
               echo "::error::QUICKCOMMERCE_API_KEY is missing; today's prices could not be checked."
               exit 1
