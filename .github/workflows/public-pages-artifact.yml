@@ -286,7 +286,7 @@ jobs:
               "/tvs/": (b"sony-k-43s20-bravia-2/", b"LG UT80"),
               "/accessories/samsung-ep-t2510-25w/": (b"PD 3.0 PPS", b"Maker source"),
               "/tvs/sony-k-43s20-bravia-2/": (b"50 Hz", b"Maker source"),
-              "/seo/phones-under-15000.html": (b"Phones Under",),
+              "/seo/phones-under-15000.html": (b"Best phones under",),
               "/sitemap.xml": (b"https://coupon-world.in/phones/samsung-galaxy-a56-5g/", b"https://coupon-world.in/hi/tvs/", b"https://coupon-world.in/accessories/earbuds-20/", b"https://coupon-world.in/accessories/earbuds-20/eb06/", b"https://coupon-world.in/phones/india-market-demand-q3-2026/", b"https://coupon-world.in/compare/", b"https://coupon-world.in/hi/compare/"),
           }
           for path, markers in targets.items():
