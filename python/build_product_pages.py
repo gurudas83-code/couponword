@@ -736,6 +736,20 @@ def render(product, products):
             '</section>'
         )
 
+        if "iphone 17e" in title.casefold():
+            guide_html += (
+                '<section>'
+                '<h2>Explore the complete iPhone 17e guide</h2>'
+                '<p>See the full India specifications, official price reference, '
+                'variant comparison and buying checklist for the iPhone 17e 512GB.</p>'
+                '<p><a href="../../seo/apple-iphone-17e-512gb-india.html">'
+                'Open the complete iPhone 17e 512GB guide →'
+                '</a> · <a href="/phones/apple-iphone-17/">'
+                'Compare with iPhone 17 specifications →'
+                '</a></p>'
+                '</section>'
+            )
+
     elif family == "smartwatches":
         guide_html = (
             '<section>'
@@ -897,5 +911,6 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
