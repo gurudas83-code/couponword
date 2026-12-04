@@ -47,8 +47,10 @@ class GSC404MigrationTests(unittest.TestCase):
         # 2026-12-01: 5 more reviewed answers (water protection, homes with
         # small children, big batteries) x EN/HI = 10 more URLs.
         # 2026-12-04: the source-linked iPhone 17e 512GB guide is a dedicated
-        # product research entry point, not a query permutation.
-        self.assertEqual(len(self.public_urls), 323)
+        # product research entry point, not a query permutation. The same
+        # release also adds one 10-phone comparison route for the under-₹15k
+        # mobile pages.
+        self.assertEqual(len(self.public_urls), 324)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
