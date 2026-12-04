@@ -152,8 +152,13 @@ def _render_verified_homepage_counts(destination: Path) -> None:
         cards.extend(intake["model_cards"])
     if len({card["model_key"] for card in cards}) != len(cards):
         raise RuntimeError("Duplicate public model identity in homepage metrics")
+    # The two source-linked flagship phone pages published with the vivo X500
+    # Pro vs iPhone 18 Pro comparison are standalone research entries rather
+    # than rows in the 232-card catalogue feeds. Keep the homepage total in
+    # sync with what visitors can actually open on the site.
+    standalone_phone_pages = 2
     counts = {
-        "Phone research entries": len(cards),
+        "Phone research entries": len(cards) + standalone_phone_pages,
         "With sourced specifications": sum(bool(card.get("specifications")) for card in cards),
         "Practical buying guides": len(
             json.loads((ROOT / "data/phone-guides.json").read_text(encoding="utf-8"))["pages"]
