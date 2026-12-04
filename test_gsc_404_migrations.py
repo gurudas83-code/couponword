@@ -46,7 +46,9 @@ class GSC404MigrationTests(unittest.TestCase):
         # 2026-12-01: /phones/upcoming-india/ lists confirmed upcoming models and is indexable.
         # 2026-12-01: 5 more reviewed answers (water protection, homes with
         # small children, big batteries) x EN/HI = 10 more URLs.
-        self.assertEqual(len(self.public_urls), 322)
+        # 2026-12-04: the source-linked iPhone 17e 512GB guide is a dedicated
+        # product research entry point, not a query permutation.
+        self.assertEqual(len(self.public_urls), 323)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
@@ -55,3 +57,4 @@ class GSC404MigrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
