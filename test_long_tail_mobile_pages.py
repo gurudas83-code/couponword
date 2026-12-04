@@ -23,6 +23,9 @@ class LongTailMobilePagesTest(unittest.TestCase):
                 self.assertIn('name="robots" content="index,follow"', markup)
                 self.assertGreaterEqual(markup.count('class="card'), len(keys))
                 self.assertGreaterEqual(markup.count("Manufacturer specifications"), len(keys))
+                self.assertEqual(markup.count('class="phone-spec-dialog"'), len(keys))
+                self.assertEqual(markup.count('data-phone-dialog='), len(keys))
+                self.assertIn("showModal", markup)
             xml = ET.parse(root / "sitemap.xml")
             locs = {node.text for node in xml.getroot().iter() if node.tag.endswith("loc")}
             self.assertEqual(len(locs), 8)
