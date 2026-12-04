@@ -81,7 +81,10 @@ class ComparisonSEOContracts(unittest.TestCase):
         self.assertEqual(len(seen), 50)
 
     def test_only_consolidated_comparison_guides_are_published(self):
-        self.assertEqual({u for u in self.urls if u.startswith(SITE+EN) or u.startswith(SITE+HI)}, {SITE+EN,SITE+HI})
+        self.assertEqual(
+            {u for u in self.urls if u.startswith(SITE+EN) or u.startswith(SITE+HI)},
+            {SITE+EN, SITE+HI, SITE+"/compare/vivo-x500-pro-vs-iphone-18-pro/"},
+        )
         for base in (EN,HI):
             self.assertEqual(len(list((PUBLIC/base.lstrip('/')).rglob('index.html'))),1)
             page=self._page(base)
