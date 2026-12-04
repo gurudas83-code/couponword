@@ -86,7 +86,8 @@ class ComparisonSEOContracts(unittest.TestCase):
             {SITE+EN, SITE+HI, SITE+"/compare/vivo-x500-pro-vs-iphone-18-pro/"},
         )
         for base in (EN,HI):
-            self.assertEqual(len(list((PUBLIC/base.lstrip('/')).rglob('index.html'))),1)
+            expected_pages = 2 if base == EN else 1
+            self.assertEqual(len(list((PUBLIC/base.lstrip('/')).rglob('index.html'))), expected_pages)
             page=self._page(base)
             self.assertIn('Galaxy A36',page)
             self.assertIn('Galaxy A56',page)
