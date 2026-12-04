@@ -1,4 +1,5 @@
 """Offline tests for paid QuickCommerce fallback; no network or credits."""
+import json
 import os
 import subprocess
 import sys
@@ -115,7 +116,32 @@ class PaidApiBridgeTests(unittest.TestCase):
         known = bridge.catalogue()
         self.assertGreaterEqual(len(additions), 8)
         self.assertTrue(all(card["model_key"] in known for card in additions))
-        self.assertEqual(len(known), 232 + 40 + len(additions))
+        # Derive the registry expectation from the actual reviewed data. The
+        # editorial phone count can grow without changing the lookup policy.
+        data = Path(__file__).resolve().parent / "data"
+        phones = json.loads(
+            (data / "mobile_research_catalogue.json").read_text(encoding="utf-8-sig")
+        )["model_cards"]
+        accessories = json.loads(
+            (data / "india_tv_earbuds_40_catalogue.json").read_text(encoding="utf-8-sig")
+        )["records"]
+        expected_ids = (
+            [card["model_key"] for card in phones + additions] +
+            [row["id"] for row in accessories]
+        )
+        self.assertEqual(len(set(expected_ids)), len(expected_ids))
+        self.assertEqual(set(known), set(expected_ids))
+        for source in additions:
+            with self.subTest(model=source["model_key"]):
+                card = known[source["model_key"]]
+                self.assertEqual(card["status"], "RESEARCH_ONLY")
+                self.assertFalse(card.get("purchase_eligible", False))
+                self.assertFalse(card.get("publication_authorized", False))
+                self.assertFalse(card.get("approved_offers"))
+                evidence = card.get("india_identity_evidence") or {}
+                self.assertFalse(evidence.get("purchase_eligible", False))
+                self.assertFalse(evidence.get("current_stock_verified", False))
+                self.assertFalse(evidence.get("current_price_verified", False))
 
     def test_saved_price_panel_does_not_offer_or_call_paid_lookup(self):
         script = (Path(__file__).resolve().parent / "assets" / "retailer-observations.js").read_text(encoding="utf-8")
