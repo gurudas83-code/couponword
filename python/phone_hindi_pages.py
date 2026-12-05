@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 from python.phone_guides import budget_examples
 from python.phone_research_pages import (
     EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
-    display_specs, missing_labels,
+    display_specs, missing_labels, render_catalogue_card,
 )
 
 SITE = "https://coupon-world.in"
@@ -183,7 +183,7 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <link rel="canonical" href="{esc(canonical)}">{alts}
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<link rel="stylesheet" href="/assets/phone-guides.css?v=20261104">
+<link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <script type="application/ld+json">{jsonld}</script></head>
 <body><a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header><nav aria-label="मुख्य नेविगेशन"><a class="brand" href="/">Coupon World</a>
@@ -353,9 +353,7 @@ def build(destination: Path) -> dict:
              f"{model} — निर्माता स्रोतों वाले {len(rows)} तकनीकी विवरण और अपूर्ण जानकारी हिंदी में।",
              route, eng, main))
         routes.append(route)
-        phone_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(model)}</h3>'
-                           f'<p>{len(rows)} तकनीकी फ़ील्ड · {STATUS_HI.get(card.get("status"), "जाँच जारी")}</p>'
-                           '<span>विवरण देखें →</span></a>')
+        phone_cards.append(render_catalogue_card(card, image_root=destination, hindi=True))
     phone_count = len(phone_cards)
     latest_phone_check = max((str(c.get("research_checked_at") or "")[:10] for c in selected
                               if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(c.get("research_checked_at") or "")[:10])), default="")
@@ -364,7 +362,7 @@ def build(destination: Path) -> dict:
     phone_main = (f'<h1>{phone_count} स्मार्टफोन के स्रोत-सहित स्पेसिफिकेशन</h1>' + '<p class="byline">Coupon World संपादकीय शोध · ' + phone_byline + '</p>' +
                   f'<p class="lead">अंग्रेज़ी पेज वाले वही {phone_count} फोन, अब आसान हिंदी में। हर फोन के साथ कंपनी के अपने स्पेसिफिकेशन पेज का लिंक है, '
                   'और जो बात अभी पक्की नहीं हुई वह साफ़ लिखी है। यह रैंकिंग नहीं है: सिर्फ़ स्पेसिफिकेशन देखकर कोई फोन “सबसे अच्छा” साबित नहीं होता।</p>'
-                  f'<h2>सभी {phone_count} फोन</h2><div class="guide-grid">' + "".join(phone_cards) + '</div>' + '<h2>यह पेज कैसे बना</h2><p>हर फोन और गाइड का आधार कंपनी का अपना स्पेसिफिकेशन पेज है। जो जानकारी किसी स्रोत से पक्की नहीं हुई, उसे अनुमान से नहीं भरा जाता; कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखाई जाती हैं।</p>')
+                  f'<h2>सभी {phone_count} फोन</h2><div class="phone-catalogue-grid">' + "".join(phone_cards) + '</div>' + '<h2>यह पेज कैसे बना</h2><p>हर फोन और गाइड का आधार कंपनी का अपना स्पेसिफिकेशन पेज है। जो जानकारी किसी स्रोत से पक्की नहीं हुई, उसे अनुमान से नहीं भरा जाता; कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखाई जाती हैं।</p>')
     save(destination, PHONE_HUB, doc("हिंदी स्मार्टफोन स्पेसिफिकेशन", f"भारत के {phone_count} फोन के स्पेसिफिकेशन हिंदी में: डिस्प्ले, चिपसेट, बैटरी और कैमरा, हर जानकारी कंपनी के अपने पेज के लिंक के साथ।",
          PHONE_HUB, "/phones/", phone_main, schema_type="CollectionPage"))
     routes.append(PHONE_HUB)

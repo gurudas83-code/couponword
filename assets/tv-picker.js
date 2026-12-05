@@ -22,24 +22,23 @@ const bar = document.querySelector("#compare-bar");
 function applyFilters(readUrl = false) {
     const params = new URLSearchParams(location.search);
     if (readUrl) {
-        for (const key of ["distance", "use", "hz"]) picker.elements[key].value = params.get(key) || "";
+        for (const key of ["distance", "use", "hz", "size"]) picker.elements[key].value = params.get(key) || "";
     }
-    const { distance, use, hz } = picker.elements;
+    const { distance, use, hz, size } = picker.elements;
+    if (distance.value) size.value = "";
     const band = distance.selectedOptions[0];
-    const size = params.get("size");
     let count = 0;
     for (const card of cards) {
         const inches = Number(card.dataset.size);
         const outsideBand = distance.value && (inches < Number(band.dataset.min) ||
             (band.dataset.max && inches > Number(band.dataset.max)));
-        card.hidden = Boolean((distance.value ? outsideBand : readUrl && size && card.dataset.size !== size) ||
+        card.hidden = Boolean((distance.value ? outsideBand : size.value && card.dataset.size !== size.value) ||
             (use.value && !card.dataset.use.split(" ").includes(use.value)) ||
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
     }
     document.querySelector("#tv-count").textContent = count ? L.shown(count, cards.length) : L.empty;
-    if (!readUrl) params.delete("size");
-    for (const field of [distance, use, hz]) {
+    for (const field of [distance, use, hz, size]) {
         if (field.value) params.set(field.name, field.value);
         else params.delete(field.name);
     }
@@ -84,7 +83,10 @@ function updateCompare() {
 }
 
 picker.hidden = false;
-picker.addEventListener("change", () => applyFilters());
+picker.addEventListener("change", event => {
+    if (event.target.name === "size" && event.target.value) picker.elements.distance.value = "";
+    applyFilters();
+});
 picker.addEventListener("reset", () => setTimeout(() => applyFilters(), 0));
 for (const card of cards) {
     const choice = card.querySelector(".compare-choice");
