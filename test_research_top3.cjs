@@ -136,31 +136,32 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
 
   const eligibleAudited = audited.model_cards.filter(c => c.research_budget_reference);
   assert.equal(eligibleAudited.length, 4);
+  assert(eligibleAudited.some(c => midRanked.includes(c.model_key)), "A reviewed audit model can earn an ordinary Top 3 slot");
   assert(eligibleAudited.every(c => !c.purchase_eligible && !c.current_stock_verified && !c.current_price_verified));
-  const auditMatches = research.submit("top 3 phones under 15000");
+  const auditMatches = research.search("top 3 phones under 15000");
   for (const card of eligibleAudited) {
     assert(auditMatches.some(item => item.card.model_key === card.model_key),
       card.model_key + " must compete in the normal ranked query, not an isolated list");
   }
-  let result = research.submit("top 3 poco m7 pro 5g under 15000 6gb 128gb ois");
+  let result = research.search("top 3 poco m7 pro 5g under 15000 6gb 128gb ois");
   assert(result.some(item => item.card.model_key === "poco|m7 pro"));
   const proHtml = element("mobileResearchResults").innerHTML;
   assert.match(proHtml, /class="research-top3-result"[\s\S]*?data-mobile-model-card="poco\|m7 pro"/);
   assert.match(proHtml, /Audited listing source/);
   assert.match(proHtml, /Current price and stock not verified/);
   assert.doesNotMatch(proHtml, /Current verified listing:/);
-  result = research.submit("top 3 poco m7 pro 5g under 15000 8gb 256gb ois");
+  result = research.search("top 3 poco m7 pro 5g under 15000 8gb 256gb ois");
   assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "must not cross-match RAM/storage");
-  result = research.submit("top 3 poco m7 pro 5g under 14999 6gb 128gb");
+  result = research.search("top 3 poco m7 pro 5g under 14999 6gb 128gb");
   assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "under excludes price equal to cap");
   for (const unavailable of ["poco x6 neo 5g", "infinix note 40x 5g", "samsung galaxy a16 5g", "poco c85 5g", "lava shark 2 5g"]) {
-    result = research.submit("top 3 " + unavailable + " under 15000");
+    result = research.search("top 3 " + unavailable + " under 15000");
     assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 0,
       unavailable + " must not earn a dated-budget recommendation on unsupported proof");
   }
   try {
     testNow = Date.parse("2027-01-04T00:00:00Z");
-    assert(!research.submit("top 3 poco m7 pro 5g under 15000 6gb 128gb").some(item => item.card.model_key === "poco|m7 pro"),
+    assert(!research.search("top 3 poco m7 pro 5g under 15000 6gb 128gb").some(item => item.card.model_key === "poco|m7 pro"),
       "expired audit reference must not pass a new query on an open tab");
   } finally { testNow = Date.parse("2026-12-05T12:00:00Z"); }
 
