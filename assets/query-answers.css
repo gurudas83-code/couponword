@@ -13,3 +13,16 @@ main{max-width:1060px;margin:auto;padding:2rem 1.25rem}nav{display:flex;flex-wra
 .amoled-decisions h3,.amoled-decisions p{margin:.25rem 0}
 .amoled-jumps{display:flex;flex-wrap:wrap;gap:.55rem}
 .amoled-jumps a{padding:.55rem .8rem;border-radius:8px;background:#205541;color:white;font-weight:600}
+
+/* Evidence-first answer experience: visual hierarchy and fast scanning on every EN/HI answer. */
+.answer-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.25rem 0}
+.answer-rail a{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem;border:1px solid #c9ddd0;border-radius:13px;background:linear-gradient(135deg,#f0f8f2,#fffaf0);color:#16372b;text-decoration:none}
+.answer-rail a:hover{border-color:#346044;box-shadow:0 6px 18px #204f3820;transform:translateY(-1px)}
+.answer-rail strong{font-size:.95rem}.answer-rail span{font-size:.78rem;color:#4a6254}
+.answer-toc{position:sticky;top:0;z-index:3;display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.4rem;padding:.65rem .75rem;border:1px solid #d5e0d7;border-radius:11px;background:#ffffffee;backdrop-filter:blur(8px)}
+.answer-toc strong{font-size:.78rem;color:#4a6254;margin-right:.2rem}
+.answer-toc a{padding:.34rem .6rem;border-radius:7px;background:#eef5ef;text-decoration:none;font-size:.8rem}
+.answer-toc a:hover{background:#dcefe0}
+.answer-faq-wrap{scroll-margin-top:4rem}
+.answer-numbers,.answer-step,#answer-requirements,#answer-method,#answer-checks{scroll-margin-top:4rem}
+@media(max-width:700px){.answer-rail{grid-template-columns:1fr}.answer-toc{top:0;gap:.35rem}.answer-toc strong{flex-basis:100%}}
