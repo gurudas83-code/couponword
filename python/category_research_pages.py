@@ -112,7 +112,7 @@ def doc(title: str, description: str, route: str, body: str, schema: dict, data:
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:url" content="{esc(canonical)}">
-<link rel="stylesheet" href="/assets/category-research.css?v=model-art-20261118">
+<link rel="stylesheet" href="/assets/category-research.css?v=accessory-desk-20261205">
 <script type="application/ld+json">{schema_txt}</script>
 </head><body class="category-research">
 <a class="cr-skip" href="#content">Skip to content</a>
@@ -194,26 +194,79 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <p>These pages currently provide manufacturer-sourced specifications and buying cautions, not hands-on or lab-tested reviews. We do not assign star ratings or “best” labels without comparable test evidence. Check each fact at its linked manufacturer source.</p>
 </section>""" if category == "tvs" else ""
     accessory_guide = """
-<section class="cr-accessory-guide" aria-labelledby="accessory-guide-title">
-<div><p class="cr-eyebrow">START HERE · INDIA BUYING RESEARCH</p><h2 id="accessory-guide-title">Choose by the job, then verify the exact model.</h2><p>There is no universal “best accessory”. Your phone, laptop, listening habits and travel rules decide what matters. This page makes the important checks visible before you click to a retailer.</p><p class="cr-muted"><strong>Every fact card links to the original manufacturer page.</strong> We keep unknown price, stock and independent testing clearly labelled.</p></div>
-<div class="cr-accessory-guide-grid">
-<a href="#cr-type"><strong>Chargers</strong><span>USB-C, PD/PPS, wattage, cable-in-box and device protocol.</span><b>Check charging fit</b></a>
-<a href="#cr-type"><strong>Earbuds</strong><span>Fit, codecs, ANC claims, mic use and earbud-versus-case battery.</span><b>Check daily use</b></a>
-<a href="#cr-type"><strong>Power banks</strong><span>Output protocol, usable energy, ports, recharge input and airline limits.</span><b>Check travel fit</b></a>
+<section class="ax-study" id="accessory-study" aria-labelledby="accessory-guide-title">
+<p class="cr-eyebrow">THE ACCESSORY DESK · INDIA</p>
+<h2 id="accessory-guide-title">Three purchases. Three different decisions.</h2>
+<p>Start with the device you own, not the number printed largest on the box. Each card opens a buying brief with examples, trade-offs and original sources.</p>
+<div class="ax-tiles">
+<a href="#charger-guide"><span class="ax-glyph" aria-hidden="true">01 / POWER</span><strong>Chargers</strong><span>Match the phone, adapter and cable before chasing watts.</span><b>Check charging fit <span aria-hidden="true">↗</span></b></a>
+<a href="#earbud-guide"><span class="ax-glyph" aria-hidden="true">02 / AUDIO</span><strong>Earbuds</strong><span>Compare battery with ANC on, and check what works on your phone.</span><b>Check daily use <span aria-hidden="true">↗</span></b></a>
+<a href="#power-bank-guide"><span class="ax-glyph" aria-hidden="true">03 / TRAVEL</span><strong>Power banks</strong><span>Compare watt-hours, port limits and baggage rules.</span><b>Check travel fit <span aria-hidden="true">↗</span></b></a>
 </div>
 </section>
+<div class="ax-briefs">
+<section class="ax-brief" id="charger-guide" aria-labelledby="charger-title">
+<p class="cr-eyebrow">01 / CHARGERS &amp; CABLES</p>
+<h2 id="charger-title">When a 45 W charger is no upgrade</h2>
+<p>A USB-C plug can fit without delivering the fastest charge. For that, the <strong>device, adapter and cable</strong> must support the same charging mode. If you keep the same phone, check its supported input before replacing a working adapter.</p>
+<div class="ax-matrix">
+<div><h3>iPhone</h3><p>Look up the exact generation and connector before buying. Apple’s 20 W adapter is one documented option, but not a promise of peak speed for every iPhone. The adapter does not include a cable.</p><a href="/accessories/apple-20w-usb-c-adapter/">Apple 20 W evidence card</a> · <a href="https://support.apple.com/en-in/102574">Apple charging by model</a></div>
+<div><h3>Galaxy</h3><p>Samsung’s EP-T2510 is a 25 W PD 3.0 PPS unit without a cable. Buy a 45 W setup only if your Galaxy supports it; Samsung specifies a suitable 5 A cable for its documented 45 W setup.</p><a href="/accessories/samsung-ep-t2510-25w/">Samsung 25 W evidence card</a> · <a href="https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/">Samsung setup guide</a></div>
+<div><h3>Pixel or shared desk</h3><p>Google lists PPS adapters rated 30 W or more and other USB PD adapters rated 15 W or more as charging options. That is not the peak rate of every Pixel. For a laptop and phone together, check the output available to each port when both are used.</p><a href="https://support.google.com/pixelphone/answer/7106961?hl=en-in">Google Pixel charging help</a></div>
+</div>
+<p class="ax-insight"><strong>Easy mistake:</strong> A cable’s charging rating does not tell you its data speed or video support. If you also need a monitor or fast file transfers, check those capabilities separately. For an India-market adapter, check the exact model and its BIS registration. <a href="https://www.usb.org/cable_connector">USB-IF cable guidance</a> · <a href="https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en">BIS product scope</a></p>
+</section>
+<section class="ax-brief" id="earbud-guide" aria-labelledby="earbud-title">
+<p class="cr-eyebrow">02 / EARBUDS</p>
+<h2 id="earbud-title">Compare the commute, not the box</h2>
+<div class="ax-matrix">
+<div><h3>Commutes</h3><p>Compare continuous earbud playback <strong>with ANC on</strong>, not total runtime with the case. Compare battery claims only under similar codec, volume and ANC settings.</p></div>
+<div><h3>Calls</h3><p>ANC mainly describes what you hear. If noisy calls matter, look for comparable mic recordings in traffic or wind. More mics or a higher ANC number do not establish clearer calls.</p></div>
+<div><h3>Workout &amp; everyday</h3><p>Check tip sizes, exact device/app and codec support, and the separate water-resistance wording for the buds and case. Confirm the retailer’s return policy before buying for fit.</p></div>
+</div>
+<p class="ax-insight"><strong>Read the claim correctly:</strong> OnePlus documents up to 49 dB ANC for Buds 3. That is a manufacturer maximum, not an independent score or a promise of uniform noise reduction. <a href="/accessories/oneplus-buds-3/">Buds 3 evidence card</a> · <a href="https://www.oneplus.in/oneplus-buds-3/specs">OnePlus India specifications</a></p>
+<div class="ax-links"><a href="/accessories/earbuds-20/">Compare 20 India-market earbuds →</a></div>
+</section>
+<section class="ax-brief" id="power-bank-guide" aria-labelledby="power-bank-title">
+<p class="cr-eyebrow">03 / POWER BANKS &amp; TRAVEL</p>
+<h2 id="power-bank-title">Shop in watt-hours, not phone charges</h2>
+<div class="ax-matrix">
+<div><h3>Carry every day</h3><p>Compare weight and dimensions before adding capacity. Look for the recharge input rating too: a high output rating does not tell you how quickly the bank itself refills.</p></div>
+<div><h3>Charge two devices</h3><p>Check the maker’s simultaneous-use output. The maximum on one port is not automatically available on both, and a compatible charging protocol still matters.</p></div>
+<div><h3>Fly with it</h3><p>Read the printed Wh rating, protect the terminals, and check your airline’s current carriage and in-flight rules. Keep power banks in carry-on, not checked luggage. <a href="https://www.iata.org/batteries">IATA passenger guidance</a></p></div>
+</div>
+<div class="ax-calculator">
+<div><h3>Convert a cell label to Wh</h3><p>Wh = mAh × nominal cell voltage ÷ 1,000. The estimate is stored energy, not energy delivered to your phone. Use the printed Wh label for travel.</p><p><a href="/accessories/xiaomi-power-bank-4i-20000-33w/">Xiaomi 4i evidence card</a>: Xiaomi lists <strong>74 Wh</strong> for the 20,000 mAh model. <a href="https://www.mi.com/in/product/xiaomi-power-bank-4i-20000mah-33w-sonic-charge/specs/">Xiaomi specifications</a></p></div>
+<form id="ax-wh-form" hidden aria-label="Power bank watt-hour calculator">
+<label for="ax-mah">Cell capacity (mAh)</label><input id="ax-mah" type="number" min="1" max="1000000" step="1" value="20000" required>
+<label for="ax-volts">Nominal cell voltage (V)</label><input id="ax-volts" type="number" min="0.1" max="100" step="0.01" value="3.7" required>
+<button type="submit">Calculate Wh</button><output id="ax-wh-result" for="ax-mah ax-volts" aria-live="polite">74 Wh</output>
+</form>
+</div>
+</section>
+</div>
 <section class="cr-start-panel" aria-labelledby="cr-start-title">
-<div><p class="cr-eyebrow">A SIMPLE DECISION FLOW</p><h2 id="cr-start-title">Four checks before checkout</h2></div>
+<div><p class="cr-eyebrow">BEFORE YOU PAY</p><h2 id="cr-start-title">Four checks before checkout</h2></div>
 <ol class="cr-step-list">
-<li><strong>Identify the device</strong><span>Phone, tablet, laptop, earbuds or console—and the exact model.</span></li>
-<li><strong>Match the standard</strong><span>USB PD/PPS, codec, connector, IP rating or output protocol.</span></li>
-<li><strong>Check what is included</strong><span>Cable, case, charger, region, warranty and compatibility are not interchangeable.</span></li>
-<li><strong>Verify today’s offer</strong><span>Open the maker source, then confirm retailer price, seller, stock and delivery.</span></li>
+<li><strong>Identify your device</strong><span>Use its full model name and exact connector.</span></li>
+<li><strong>Match the standard</strong><span>Look at the protocol, supported profiles or feature conditions.</span></li>
+<li><strong>Check the box</strong><span>Confirm the cable, tip sizes, warranty and India SKU.</span></li>
+<li><strong>Open the exact listing</strong><span>Confirm seller, available variant, returns and delivered price for your PIN.</span></li>
 </ol>
-</section>""" if category == "accessories" else ""
+</section>
+""" if category == "accessories" else ""
+    hero_class = "cr-hero ax-hero" if category == "accessories" else "cr-hero"
+    hero_heading = "Mobile accessories, without the guesswork." if category == "accessories" else esc(title) + ", with the sources visible."
+    hero_art = """<div class="ax-art" aria-hidden="true"><svg viewBox="0 0 320 236" fill="none" focusable="false">
+<rect x="22" y="21" width="276" height="194" rx="25" stroke="#456762"/><path d="M94 21v194M160 21v194M226 21v194M22 85h276M22 150h276" stroke="#3a5b56"/>
+<rect x="47" y="89" width="64" height="68" rx="16" fill="#a1f4cb"/><path d="M68 89V72m23 17V72m-21 54h17" stroke="#a1f4cb" stroke-width="6" stroke-linecap="round"/><path d="M70 132h18" stroke="#193e38" stroke-width="5" stroke-linecap="round"/>
+<path d="M139 124c-12-1-17-8-17-17 0-10 8-18 18-18 9 0 15 7 15 15v41a7 7 0 0 1-14 0v-21m38 0c12-1 17-8 17-17 0-10-8-18-18-18-9 0-15 7-15 15v41a7 7 0 0 0 14 0v-21" fill="#dae9ff"/>
+<rect x="209" y="81" width="65" height="84" rx="15" fill="#ffdaa8"/><path d="M234 81v-5a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v5m-6 22-12 21h14l-8 18" stroke="#ffdaa8" stroke-width="5" stroke-linecap="round"/><path d="m245 103-12 21h14l-8 18" stroke="#563e2d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>""" if category == "accessories" else ""
+    hub_link = '<a href="#accessory-study">Start with the buying guide</a>' if category == "accessories" else f'<a href="/{other}/">Explore mobile accessories</a>'
     body = f'''<p class="cr-crumb"><a href="/">Home</a> / {esc(title)}</p>
-<section class="cr-hero"><p class="cr-eyebrow">India · evidence-first research</p>
-<h1>{esc(title)}, with the sources visible.</h1>
+<section class="{hero_class}"><div class="ax-hero-copy"><p class="cr-eyebrow">India · evidence-first research</p>
+<h1>{hero_heading}</h1>
 <p>{esc(meta["description"])}</p>
 <div class="cr-stat-row" aria-label="Research coverage">
 <span><strong>{len(items)}</strong><small>models reviewed</small></span>
@@ -221,8 +274,8 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <span><strong>{len(brands)}</strong><small>manufacturers</small></span>
 </div>
 <div class="cr-actions"><a class="cr-primary" href="#cr-explore-title">{'Browse accessories' if category == 'accessories' else 'Browse televisions'}</a>
-<a href="/{other}/">Explore {'televisions' if other == 'tvs' else 'mobile accessories'}</a>
-<a href="/guides/about-coupon-world/">How our evidence works</a></div></section>
+{hub_link}
+<a href="/guides/about-coupon-world/">How our evidence works</a></div></div>{hero_art}</section>
 {accessory_guide}
 <section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Explore the source-reviewed catalogue</h2>
 <p class="cr-section-intro">Use search and filters to narrow the list. Each card shows a small preview; open the full page for every documented fact, its maker link, compatibility caution and what remains unknown.</p>
@@ -241,7 +294,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 <p>Evidence shown here comes from original maker pages. Missing independent testing, compatibility, price or stock stays <strong>unknown</strong>. These cards are for research only; a model is not added to our buying recommendations until its exact listing and evidence have been checked.</p></section>
 {('<section class="cr-faq" aria-labelledby="cr-faq-title"><h2 id="cr-faq-title">Accessory buying questions</h2><details open><summary>Is a higher-watt charger always faster?</summary><p>No. The device negotiates power and may accept less than the charger’s maximum. Match the phone’s supported USB PD/PPS or maker protocol.</p></details><details><summary>Does a power bank’s mAh equal the charge my phone receives?</summary><p>No. mAh is measured at the internal cell voltage; conversion losses and output voltage mean delivered energy is lower.</p></details><details><summary>Does an IP rating on earbuds cover the case?</summary><p>Not automatically. Check the maker’s wording for the earbuds and charging case separately.</p></details><details><summary>Why are price and stock not shown here?</summary><p>This is a manufacturer-source research catalogue. Retail price, seller, stock and delivery change by variant and pincode, so verify them at checkout.</p></details></section>' if category == "accessories" else '')}{tv_guide}'''
     script = (f'<script type="application/json" id="cr-payload">{data}</script>'
-              '<script defer src="/assets/category-research.js"></script>')
+              '<script defer src="/assets/category-research.js?v=accessory-desk-20261205"></script>')
     faq = [
         ("Is a higher-watt charger always faster?", "No. The device negotiates power and may accept less than the charger's maximum. Match the phone's supported USB PD/PPS or maker protocol."),
         ("Does a power bank's mAh equal the charge a phone receives?", "No. mAh is measured at the internal cell voltage; conversion losses and output voltage mean delivered energy is lower."),

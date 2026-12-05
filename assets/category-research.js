@@ -118,6 +118,25 @@
     comparison();
   });
 
+
+  // The printed label and airline policy (not this estimate) govern travel.
+  const whForm = document.getElementById("ax-wh-form");
+  if (whForm) {
+    const capacity = document.getElementById("ax-mah");
+    const voltage = document.getElementById("ax-volts");
+    const result = document.getElementById("ax-wh-result");
+    const formatter = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
+    whForm.hidden = false;
+    whForm.addEventListener("input", () => {
+      result.value = "";
+    });
+    whForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!whForm.reportValidity()) return;
+      result.value = formatter.format(capacity.valueAsNumber * voltage.valueAsNumber / 1000) + " Wh";
+    });
+  }
+
   const phrase = new URLSearchParams(window.location.search).get("q");
   if (phrase) {
     query.value = phrase.slice(0, 120);
