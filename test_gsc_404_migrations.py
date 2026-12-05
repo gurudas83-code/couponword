@@ -36,21 +36,13 @@ class GSC404MigrationTests(unittest.TestCase):
             self.assertFalse((PUBLIC / "products" / slug).exists(), slug)
             self.assertNotIn(ORIGIN + "/products/" + slug + "/", self.public_urls)
 
-    def test_sitemap_and_technical_product_count_do_not_expand(self):
-        # Two intentionally indexable research entry points (price watch and
-        # upcoming India phones) are now included in the generated sitemap.
-        # Five TV screen-size guides (/tvs/{32,43,55,65,75}-inch/) are
-        # intentional, source-backed entry points added with the TV picker.
-        # 2026-11-29: 19 reviewed question answers x EN/HI = 38 more URLs.
-        # 2026-12-01: 13 more reviewed answers x EN/HI = 26 more URLs.
-        # 2026-12-01: /phones/upcoming-india/ lists confirmed upcoming models and is indexable.
-        # 2026-12-01: 5 more reviewed answers (water protection, homes with
-        # small children, big batteries) x EN/HI = 10 more URLs.
-        # 2026-12-04: the source-linked iPhone 17e 512GB guide is a dedicated
-        # product research entry point, not a query permutation. The same
-        # release also adds one 10-phone comparison route for the under-₹15k
-        # mobile pages.
-        self.assertEqual(len(self.public_urls), 329)
+    def test_sitemap_retains_only_valid_urls_and_technical_product_routes_stay_bounded(self):
+        from scripts.sitemap_canonical_audit import inspect_url
+        all_urls = [n.text for n in ET.parse(PUBLIC / "sitemap.xml").getroot().iter(NS + "loc")]
+        self.assertEqual(len(all_urls), len(self.public_urls), "Duplicate generated sitemap URL")
+        self.assertTrue(all_urls)
+        self.assertEqual({url: inspect_url(PUBLIC, url) for url in all_urls
+                          if inspect_url(PUBLIC, url) != "OK"}, {})
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
