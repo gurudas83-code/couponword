@@ -105,3 +105,78 @@ class HomepageSharedWatchTests(unittest.TestCase):
                 render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
                 self.assertNotIn('₹12,499', home.read_text())
                 self.assertIn('No saved in-stock price check', home.read_text())
+
+class SameVariantPriceGapTests(unittest.TestCase):
+    def setUp(self):
+        self.key = "samsung|galaxy a07 5g"
+        self.cards = {self.key: {"brand": "Samsung", "model": "Galaxy A07 5G"}}
+        self.rows = [{"model_key": self.key}]
+        self.now = datetime(2026, 12, 5, 11, tzinfo=IST)
+        self.variant = "4GB RAM / 128GB · Black"
+        self.data = {self.key: {
+            "Amazon": self.saved("Amazon", 18649, self.now - timedelta(hours=12)),
+            "Croma": self.saved("Croma", 22999, self.now - timedelta(hours=2)),
+        }}
+
+    def saved(self, store, price, date):
+        pid, url = ({
+            "Amazon": ("B012345678", "https://www.amazon.in/dp/B012345678"),
+            "Croma": ("326646", "https://www.croma.com/phone/p/326646"),
+        })[store]
+        return {"checked_at": date.isoformat(), "last_attempt": "checked", "pincode": "110001", "offers": [{
+            "retailer": store.lower(), "retailer_product_id": pid, "product_url": url,
+            "price": price, "variant": self.variant, "currency": "INR",
+            "availability": "in_stock", "observed_at": date.isoformat(),
+        }]}
+
+    def test_case_space_normalization_dated_direct_links_and_no_checkout_claim(self):
+        from scripts.daily_phone_prices import render_price_gaps
+        self.data[self.key]["Croma"]["offers"][0]["variant"] = "4GB RAM / 128GB ·  black "
+        html = render_price_gaps(self.rows, self.cards, self.data, self.now)
+        for value in ("₹4,350", "₹18,649", "₹22,999", "#watch-samsung-galaxy-a07-5g",
+                      "https://www.amazon.in/dp/B012345678", "https://www.croma.com/phone/p/326646",
+                      "Delhi PIN 110001", "not current stock or checkout quotes", "sponsored noopener noreferrer",
+                      "04 Dec 2026, 23:00 IST", "05 Dec 2026, 09:00 IST"):
+            self.assertIn(value, html)
+
+    def test_gaps_never_use_mismatched_conditional_stale_future_or_bad_retailer_rows(self):
+        import copy
+        from scripts.daily_phone_prices import render_price_gaps
+        for fields in ({"variant": "6GB RAM / 128GB · Black"},
+                       {"variant": "4GB RAM / 256GB · Black"},
+                       {"variant": "4GB RAM / 128GB · Light Green"},
+                       {"variant": "RAM not stated / 128GB · Black"},
+                       {"variant": "4GB RAM / 128GB · Black · SKU something"},
+                       {"conditional_price": True}, {"price_type": "Bank offer"}, {"price": float("inf")},
+                       {"availability": "out_of_stock"}, {"pincode": "560001"}, {"currency": "USD"},
+                       {"observed_at": "bad-date"}, {"product_url": "https://market.example/phone/p/326646"},
+                       {"price": 18649}, {"retailer": "amazon"}):
+            with self.subTest(fields=fields):
+                data = copy.deepcopy(self.data)
+                data[self.key]["Croma"]["offers"][0].update(fields)
+                self.assertEqual(render_price_gaps(self.rows, self.cards, data, self.now), "")
+        for hours in (37, 36, -1):
+            with self.subTest(hours=hours):
+                data = copy.deepcopy(self.data)
+                data[self.key]["Croma"] = self.saved("Croma", 22999, self.now - timedelta(hours=hours))
+                if hours == 36:
+                    # Both observations are individually fresh, but 35h apart.
+                    data[self.key]["Amazon"] = self.saved("Amazon", 18649, self.now - timedelta(hours=1))
+                self.assertEqual(render_price_gaps(self.rows, self.cards, data, self.now), "")
+        self.data[self.key]["Croma"]["last_attempt"] = "provider_error"
+        self.assertEqual(render_price_gaps(self.rows, self.cards, self.data, self.now), "")
+
+    def test_only_five_distinct_models_and_legacy_fixed_pin(self):
+        from scripts.daily_phone_prices import price_gap_rows
+        stores, cards, rows = {}, {}, []
+        for value in range(7):
+            key = f"sample|phone {value}"
+            cards[key] = {"brand": "Example", "model": f"Phone {value}"}
+            rows.append({"model_key": key})
+            stores[key] = {"Amazon": self.saved("Amazon", 20000, self.now),
+                           "Croma": self.saved("Croma", 20100 + 100 * value, self.now)}
+            for record in stores[key].values():
+                record.pop("pincode")
+        result = price_gap_rows(rows, cards, stores, self.now)
+        self.assertEqual([row[0] for row in result], [700, 600, 500, 400, 300])
+        self.assertEqual(len({row[1] for row in result}), 5)
