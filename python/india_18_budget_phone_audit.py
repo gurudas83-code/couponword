@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.under_15000_standouts import AUDIT_USE, STYLE as STANDOUT_STYLE, standout
 from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, SITE, esc, page
 from scripts.sitemap_canonical_audit import PageMetadata
 
@@ -214,6 +215,12 @@ def _listing_note(value: str) -> str:
     return re.sub(r"(?i)\blimited stock\b", "a seller inventory signal", value)
 
 
+def _takeaway(model: dict) -> str:
+    short, fit, caveat, key = AUDIT_USE[model["slug"]]
+    url, _ = _spec_sources(model, key)[0]
+    return standout(short, fit, caveat, _link(url, "Feature evidence"))
+
+
 def _detail(model: dict, checked: str) -> str:
     has_amazon_listing = any(
         urlsplit(model[key]).hostname in {"amazon.in", "www.amazon.in"}
@@ -234,8 +241,8 @@ def _detail(model: dict, checked: str) -> str:
     return (
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
-        + _link(model["manufacturer"], "Model source") + "</p>"
-        f'<p><strong>Checked observation:</strong> {esc(_reference(model))} · {esc(checked)} IST</p>'
+        + _link(model["manufacturer"], "Model source") + "</p>" + _takeaway(model)
+        + f'<p><strong>Checked observation:</strong> {esc(_reference(model))} · {esc(checked)} IST</p>'
         f'<p><strong>Listing variant:</strong> {esc(model["exact_variant"])} · '
         f'<strong>Availability evidence:</strong> {esc(_availability_text(model["availability"]))}</p>'
         f'<p>{esc(_listing_note(model["listing_notes"]))} No checkout PIN was verified in this audit.</p>'
@@ -313,7 +320,8 @@ def _illustrated_name(heading: str, *, detail: bool = False) -> str:
 def _with_visual_styles(markup: str) -> str:
     if markup.count("</head>") != 1 or VISUAL_STYLE in markup:
         raise RuntimeError("Unexpected audited model visual style target")
-    return markup.replace("</head>", VISUAL_STYLE + "</head>", 1)
+    styles = VISUAL_STYLE + (STANDOUT_STYLE if STANDOUT_STYLE not in markup else "")
+    return markup.replace("</head>", styles + "</head>", 1)
 
 
 def _add_detail_visual(markup: str) -> str:
@@ -382,7 +390,7 @@ def publish(output: Path) -> dict:
             f'<article data-audit-state="{key}">'
             + _illustrated_name(f'<h4><a href="{route}">{esc(model["name"])}</a></h4>') +
             
-            f'<p><strong>Standout feature:</strong> {esc(model["highlight"])}</p>'
+            _takeaway(model) +
             f'<p>{esc(_reference(model))} · {esc(model["exact_variant"])} · {esc(_availability_text(model["availability"]))}</p></article>'
         )
         card = _feed_card(model, route, checked)
