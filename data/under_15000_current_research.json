@@ -1,0 +1,249 @@
+{
+  "checked_on": "2026-12-05",
+  "market": "India",
+  "title": "Current phones under ₹15,000 in India",
+  "market_sources": [
+    "https://www.gadgets360.com/mobiles/features/best-5g-mobile-phones-under-15000-in-india",
+    "https://www.91mobiles.com/mobile-price-list/best-mobiles-under-15000"
+  ],
+  "models": [
+    {"name":"Boltt ACE 5G","route":"boltt-ace-5g","price_inr":14999,"source":"https://boltt.com/phones/ace-5g/","manufacturer":"https://boltt.com/","evidence":"Official India product page lists 5G, Unisoc T8200, 6.79-inch 120 Hz display, 6,000 mAh battery and 4/64, 6/128 and 8/128 options.","specs":{"Network":"5G","Chipset":"Unisoc T8200","Display":"6.79-inch HD+, 120 Hz","Rear camera":"64 MP AI main","Front camera":"8 MP","Battery":"6,000 mAh","Charging":"Charger in box; verify exact wattage by variant","RAM/storage":"4 GB + 64 GB / 6 GB + 128 GB / 8 GB + 128 GB","OS":"Android 16","Support":"3 Android upgrades + 4 years security"}},
+    {"name":"OPPO A6x 5G","route":"oppo-a6x-5g","price_inr":12999,"source":"https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/","manufacturer":"https://www.oppo.com/in/","evidence":"OPPO India specifications page lists the India CPH2823 configurations and current technical details.","specs":{"Network":"5G","Chipset":"MediaTek Dimensity 6300","Display":"17.15 cm HD+, up to 120 Hz, LCD","Rear camera":"13 MP","Front camera":"5 MP","Battery":"6,500 mAh typical","Charging":"45 W SUPERVOOC","RAM/storage":"4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB","OS":"Confirm software version on the exact retailer listing"}},
+    {"name":"realme 14x 5G","route":"realme-14x-5g","price_inr":14999,"source":"https://www.realme.com/in/realme-14x-5g/specs","manufacturer":"https://www.realme.com/in/","evidence":"realme India lists the 6/128 and 8/128 India memory options, Dimensity 6300, 120 Hz display, 6,000 mAh battery and 45 W charging.","specs":{"Network":"5G","Chipset":"Dimensity 6300 5G","Display":"6.67-inch HD+, up to 120 Hz","Rear camera":"50 MP AF","Front camera":"Check exact variant listing","Battery":"6,000 mAh typical","Charging":"45 W SuperVOOC","RAM/storage":"6 GB + 128 GB / 8 GB + 128 GB","OS":"realme UI 5.0 based on Android 14","Durability":"IP69 listed by realme India"}},
+    {"name":"Infinix Note 50X 5G","route":"infinix-note-50x-5g","price_inr":11499,"source":"https://infinixmobiles.in/pages/note-50x-5g-specs","manufacturer":"https://infinixmobiles.in/pages/note-50x-5g-specs","evidence":"Infinix India identifies X6857B with a 5,500 mAh battery and 6/128 or 8/128. The previous 5,200 mAh and 256 GB figures were from a different region. The market price reference is not a current checkout quote.","specs":{"Network":"5G/4G/3G/2G","Chipset":"MediaTek Dimensity 7300 Ultimate","Display":"6.67-inch HD+, up to 120 Hz","Rear camera":"50 MP, f/1.6, PDAF","Front camera":"8 MP","Battery":"5,500 mAh rated","Charging":"45 W wired per Infinix India","RAM/storage":"6 GB / 128 GB or 8 GB / 128 GB; extended RAM is virtual","OS":"XOS 15 on Android 15 at launch","Durability":"MIL-STD-810H; IP64"}},
+    {"name":"iQOO Z10 Lite 5G","route":"iqoo-z10-lite-5g","price_inr":10813,"source":"https://www.iqoo.com/in/products/param/z10-lite","manufacturer":"https://www.iqoo.com/in/","evidence":"iQOO India product page lists 4/6/8 GB RAM, 128/256 GB storage, Dimensity 6300, 6,000 mAh battery and India 5G bands.","specs":{"Network":"5G SA/NSA","Chipset":"MediaTek Dimensity 6300","Display":"6.74-inch LCD, 1600 x 720","Rear camera":"50 MP AF + 2 MP bokeh","Front camera":"5 MP","Battery":"6,000 mAh typical","Charging":"15 W","RAM/storage":"4/6/8 GB RAM; 128/256 GB storage","OS":"Funtouch OS 15 based on Android 15","Connectivity":"Wi-Fi 5, Bluetooth 5.4, USB Type-C"}},
+    {"name":"Mivi One 5G","route":"mivi-one-5g","price_inr":14999,"source":"https://www.mivi.in/mivi-one","manufacturer":"https://www.mivi.in/","evidence":"Mivi India product page lists the Snapdragon 4 Gen 2 platform, 5G, 6,000 mAh battery, 120 Hz display and India memory options.","specs":{"Network":"5G SA/NSA","Chipset":"Qualcomm Snapdragon 4 Gen 2","Display":"6.75-inch HD+ LCD, 120 Hz, 450 nits","Rear camera":"50 MP Samsung ISOCELL main + auxiliary lens","Front camera":"8 MP","Battery":"6,000 mAh","Charging":"18 W USB PD; charger in box","RAM/storage":"4/6/8 GB LPDDR4X; 128 GB UFS 2.2; microSD","OS":"Stock Android 16; two OS upgrades","Durability":"IP64"}},
+    {"name":"moto g37 power","route":"moto-g37-power","price_inr":14499,"source":"https://www.motorola.in/smartphones-moto-g37-power/p","manufacturer":"https://www.motorola.in/","evidence":"Motorola India product page lists the phone, its 7000 mAh battery, Dimensity 6400, 120 Hz display and 128 GB storage.","specs":{"Network":"5G","Chipset":"MediaTek Dimensity 6400","Display":"6.7-inch HD+, up to 120 Hz, up to 1050 nits HBM","Rear camera":"50 MP with PDAF","Front camera":"8 MP","Battery":"7,000 mAh rated 6,790 mAh","Charging":"30 W TurboPower","RAM/storage":"4 GB or 8 GB LPDDR4X; 128 GB UFS 2.2; microSD up to 1 TB","OS":"Android 16; assured Android 17 upgrade","Audio":"Stereo speakers with Dolby Atmos","Durability":"IP64, MIL-STD-810H, Gorilla Glass 7i"}},
+    {"name":"Ai+ Nova 2 5G","route":"ai-plus-nova-2-5g","price_inr":13199,"source":"https://community.aiplusstore.com/products/nova-2-5g","manufacturer":"https://aiplusstore.com/","evidence":"Ai+ product support page lists the India 5G model, UNISOC T8200, 6,000 mAh battery, IP64 and the India memory configurations.","specs":{"Network":"5G, 4G LTE and VoLTE","Chipset":"UNISOC T8200, up to 2.3 GHz","Display":"6.745-inch HD+, 720 x 1600","Rear camera":"50 MP","Front camera":"8 MP","Battery":"6,000 mAh","Charging":"Confirm exact charger on the selected listing","RAM/storage":"4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB; microSD up to 1 TB","OS":"Android 16","Durability":"IP64"}},
+    {"name":"Redmi A7 Pro 5G","route":"redmi-a7-pro-5g","price_inr":14670,"source":"https://www.mi.com/in/product/redmi-a7-pro-5g/specs/","manufacturer":"https://www.mi.com/in/","evidence":"Xiaomi India specification page lists the T8300 5G SoC, 6.9-inch display, 6300 mAh battery, India memory configurations and HyperOS 3.","specs":{"Network":"5G SA/NSA","Chipset":"Octa-core T8300 5G SoC","Display":"6.9-inch HD+, 60/90/120 Hz","Rear camera":"32 MP","Front camera":"8 MP","Battery":"6,300 mAh typical","Charging":"15 W; adapter in box","RAM/storage":"4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB; microSD up to 2 TB","OS":"Android 16 with HyperOS 3.0","Durability":"IP52"}},
+    {"name":"Lava Virat V1 Pro 5G","route":"lava-virat-v1-pro-5g","price_inr":14999,"source":"https://www.91mobiles.com/lava-virat-v1-pro-5g-price-in-india","manufacturer":"https://shop.lavamobiles.com/","launch_date":"24 August 2026","market_status":"Market-listed; verify current stock","evidence":"Current market reference identifies the August 2026 India launch and 6 GB model under ₹15,000. Exact OEM product page and checkout stock should be re-confirmed before publication as availability can change.","specs":{"Network":"5G","Chipset":"Unisoc T8200","Display":"Confirm exact India panel from the OEM listing","Rear camera":"Confirm exact India camera configuration","Front camera":"Confirm exact India camera configuration","Battery":"Confirm exact India capacity from OEM listing","Charging":"Confirm exact India charging specification","RAM/storage":"6 GB RAM; exact storage variant to be confirmed","OS":"Android 16","Availability":"Market-listed; exact OEM SKU verification pending"}},
+    {
+      "name": "Infinix Smart 20 4G",
+      "route": "infinix-smart-20-4g",
+      "price_inr": 12999,
+      "source": "https://infinixmobiles.in/collections/smartphones/products/smart-20",
+      "manufacturer": "https://infinixmobiles.in/collections/smartphones/products/smart-20",
+      "launch_date": "8 June 2026",
+      "sale_date": "12 June 2026",
+      "market_status": "Under-budget listing · out of stock on Infinix India",
+      "evidence": "India model X6840. The manufacturer lists LTE, not 5G. Infinix uses “extended RAM” marketing separately from the 4 GB physical RAM.",
+      "specs": {
+        "Network": "4G LTE / 3G / 2G",
+        "Chipset": "MediaTek Helio G81 Ultimate",
+        "Display": "6.78-inch HD+ LCD, 120 Hz, 720 x 1576",
+        "Rear camera": "8 MP f/2.0 autofocus with dual flash",
+        "Front camera": "8 MP",
+        "Battery": "5,200 mAh",
+        "Charging": "15 W wired; 10 W charger included; up to 5 W wired reverse charging",
+        "RAM/storage": "4 GB physical RAM; 64 GB or 128 GB storage; dedicated microSD up to 2 TB",
+        "OS": "Android 16 with XOS 16",
+        "Durability": "IP64",
+        "Dimensions/weight": "167.7 x 78.8 x 7.7 mm; 189 g",
+        "Colours": "Cloudline Blue, Polaris Titanium, Shadow Black, Sunlike Orange",
+        "Connectivity": "4G LTE; Wi-Fi, Bluetooth, GPS, USB-C, fingerprint sensor; see OEM for listed bands",
+        "Support": "Long-term Android/security update commitment not confirmed."
+      },
+      "launch_source": "https://www.gadgets360.com/mobiles/news/infinix-smart-20-price-india-launch-availability-sale-date-features-specifications-11606405",
+      "highlight": "6.78-inch 120 Hz screen on a 7.7 mm body.",
+      "tradeoff": "This is 4G only, the screen is HD+, and the included 10 W adapter is slower than the phone’s 15 W limit.",
+      "launch_price": "Reported starting price ₹12,499 for 4 GB / 64 GB; not a current offer.",
+      "price_state": "out_of_stock",
+      "offers": [
+        [
+          "Infinix India · Shadow Black",
+          "4 GB / 64 GB",
+          12999,
+          "Out of stock",
+          "https://infinixmobiles.in/products/smart-20?variant=52573777297684"
+        ],
+        [
+          "Infinix India · Sunlike Orange",
+          "4 GB / 128 GB",
+          14499,
+          "Out of stock",
+          "https://infinixmobiles.in/products/smart-20?variant=52573777264916"
+        ]
+      ],
+      "stock_note": "The OEM variant feed marked all eight colour/storage combinations unavailable. The earlier ₹11,549 reference is not a current exact-SKU quote.",
+      "stock_evidence": "https://infinixmobiles.in/products/smart-20.js",
+      "make_note": "Infinix India product X6840; the precise factory/packer is not independently confirmed."
+    },
+    {
+      "name": "Lava Bold N2 5G",
+      "route": "lava-bold-n2-5g",
+      "price_inr": null,
+      "source": "https://www.gadgets360.com/mobiles/news/lava-bold-n2-5g-price-in-india-launch-specifications-features-11584750",
+      "manufacturer": "https://www.lavamobiles.com/smartphones/bold-n2-5g",
+      "launch_date": "3 June 2026",
+      "sale_date": "9 June 2026",
+      "market_status": "Exact Amazon product found · current price and stock unverified",
+      "evidence": "India Bold N2 5G, not the 4G Bold N2 or the Bold N2 Lite. The variant below was identified by its Amazon product ID; a direct price or stock signal was not accessible.",
+      "specs": {
+        "Network": "5G / 4G LTE; VoLTE",
+        "Chipset": "Unisoc T8200, 6 nm",
+        "Display": "6.75-inch HD+ LCD, 720 x 1600, 120 Hz",
+        "Rear camera": "13 MP, autofocus, LED flash",
+        "Front camera": "5 MP",
+        "Battery": "6,000 mAh",
+        "Charging": "Up to 18 W per launch coverage; 10 W adapter reported in the box",
+        "RAM/storage": "4 GB physical RAM; 64 GB at launch; 128 GB Amazon SKU identified separately; microSD up to 1 TB per launch coverage",
+        "OS": "Android 16 at launch; long-term update commitment not confirmed",
+        "Durability": "IP64",
+        "Security/connectivity": "Side fingerprint; dual Nano-SIM; Wi-Fi 5; Bluetooth; USB Type-C; 3.5 mm jack",
+        "Colours": "Billionaire Blue, Regal Gold"
+      },
+      "launch_source": "https://www.gadgets360.com/mobiles/news/lava-bold-n2-5g-sale-in-india-begins-price-launch-offers-specifications-11611946",
+      "highlight": "6,000 mAh battery and 120 Hz screen with 5G.",
+      "tradeoff": "Check the charger: India launch reporting cites 18 W supported and a 10 W adapter in the box.",
+      "launch_price": "₹12,999 for 4 GB / 64 GB at launch, as reported. Launch promotions are not current prices.",
+      "price_state": "unverified",
+      "offers": [
+        [
+          "Amazon India · Billionaire Blue",
+          "4 GB / 128 GB",
+          null,
+          "Direct price and availability not verified",
+          "https://www.amazon.in/dp/B0HDD8H49F"
+        ]
+      ],
+      "stock_note": "₹13,999 appeared on trackers for the 128 GB SKU, but the seller listing could not independently substantiate a current price or stock.",
+      "make_note": "Lava, India market. Factory/packer and exact-box warranty terms were not confirmed for the observed Amazon SKU."
+    },
+    {
+      "name": "Lava Shark 2 5G",
+      "route": "lava-shark-2-5g",
+      "price_inr": 14799,
+      "source": "https://gadgets.beebom.com/news/lava-shark-2-5g-launched-in-india-key-specifications-pricing-availability",
+      "manufacturer": null,
+      "launch_date": "26 May 2026",
+      "sale_date": "10 June 2026",
+      "market_status": "Under-budget listing · out of stock at Poorvika",
+      "evidence": "India Shark 2 5G is a different device from the earlier Shark 2 4G. Model-specific OEM specification page could not be verified.",
+      "specs": {
+        "Network": "5G / 4G LTE; VoLTE",
+        "Chipset": "Unisoc T8200, 6 nm",
+        "Display": "6.75-inch HD+ LCD, 720 x 1600, 120 Hz",
+        "Rear camera": "13 MP, autofocus, LED flash",
+        "Front camera": "5 MP",
+        "Battery": "6,000 mAh, non-removable",
+        "Charging": "18 W fast charging",
+        "RAM/storage": "4 GB / 64 GB at launch. Poorvika also has a 4 GB / 128 GB retail listing; this is not a claim about the launch lineup. microSD up to 1 TB reported.",
+        "OS": "Android 16 at launch; long-term update commitment not confirmed",
+        "Durability": "IP64",
+        "Security/connectivity": "Side fingerprint; dual Nano-SIM; Wi-Fi 5; Bluetooth 5.0; GPS; USB Type-C; 3.5 mm jack",
+        "Colours": "Arya Blue, Sonar Gold"
+      },
+      "launch_source": "https://www.indiatoday.in/technology/news/story/lava-shark-2-5g-launched-in-india-budget-phone-with-6000-mah-battery-2917330-2026-05-26",
+      "highlight": "6,000 mAh battery, 120 Hz display and IP64, as reported at launch.",
+      "tradeoff": "Only 64 GB was reported at launch; match the seller’s storage and check availability before comparing prices.",
+      "launch_price": "₹11,999 for 4 GB / 64 GB, reported for the June 2026 offline launch.",
+      "price_state": "out_of_stock",
+      "offers": [
+        [
+          "Poorvika · Arya Blue",
+          "4 GB / 64 GB",
+          14799,
+          "Out of stock; effective-price label",
+          "https://www.poorvika.com/lava-shark-2-5g-arya-blue-4gb-64gb/p"
+        ],
+        [
+          "Poorvika · Arya Blue",
+          "4 GB / 128 GB",
+          15799,
+          "Out of stock; effective-price label",
+          "https://www.poorvika.com/lava-shark-2-5g-arya-blue-4gb-128gb/p"
+        ],
+        [
+          "Amazon India",
+          "4 GB / 128 GB (listing reference)",
+          null,
+          "Direct price and availability not verified",
+          "https://www.amazon.in/dp/B0HS7CL63L"
+        ]
+      ],
+      "stock_note": "Poorvika labels both numbers effective online prices and both pages show out of stock. Treat neither as a standard purchase price.",
+      "make_note": "Lava, India market. Manufacturing site, packer and checkout warranty are not independently verified."
+    },
+    {
+      "name": "Karbonn Rebel 4G",
+      "route": "karbonn-rebel-4g",
+      "price_inr": null,
+      "source": "https://karbonnr-bel.com/",
+      "manufacturer": "https://karbonnr-bel.com/",
+      "launch_date": "2 November 2026",
+      "market_status": "Exact retailer SKU and current price not independently verified",
+      "evidence": "Karbonn Rebel, not Rebel Pro. The brand campaign confirms the key features below but does not name the exact SoC, physical RAM/storage matrix or detailed radio bands.",
+      "specs": {
+        "Network": "4G reported for the India Rebel; exact band list not published on the reviewed Karbonn page",
+        "Chipset": "Octa-core; model number not named in the brand campaign",
+        "Display": "6.75-inch HD+; brand lists 650 nits. Refresh rate not confirmed by Karbonn",
+        "Rear camera": "50 MP main camera; aperture/AF specifics not confirmed in brand campaign",
+        "Front camera": "Not confirmed by the brand campaign",
+        "Battery": "7,000 mAh rated",
+        "Charging": "18 W; brand lists charger in box",
+        "RAM/storage": "Brand lists up to 6 GB / 128 GB and storage expansion up to 1 TB. Exact SKU pairings unverified.",
+        "OS": "Android 16; brand advertises two years of software and security updates",
+        "Durability": "IP64 claimed by Karbonn",
+        "Connectivity/security": "Bluetooth 5.0, 3.5 mm jack, fingerprint and face unlock per Karbonn"
+      },
+      "launch_source": "https://www.91mobiles.com/karbonn-rebel-4g-price-in-india",
+      "sale_date": "4 November 2026 reported as planned; first completed sale not independently verified.",
+      "highlight": "Karbonn lists a 7,000 mAh battery, 18 W charging and a 3.5 mm jack.",
+      "tradeoff": "Exact chipset, several camera/display details and purchasable configurations are not manufacturer-confirmed.",
+      "launch_price": "₹11,999 reported around launch; exact SKU and current price not verified.",
+      "price_state": "unverified",
+      "offers": [],
+      "stock_note": "No direct product listing with independently confirmed SKU, price and stock was established. No store CTA is shown.",
+      "make_note": "Karbonn Rebel brand campaign. Exact manufacturing site and India packer of a retail SKU not independently confirmed."
+    },
+    {
+      "name": "POCO C85 5G",
+      "route": "poco-c85-5g",
+      "price_inr": 15880,
+      "source": "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad",
+      "manufacturer": null,
+      "launch_date": "9 December 2025",
+      "sale_date": "16 December 2025",
+      "market_status": "Exact Flipkart listing checked · above ₹15,000",
+      "evidence": "The India POCO C85 5G is a distinct Dimensity 6300 model. The global C85 4G with Helio G81-Ultra is not a specification source for this phone.",
+      "specs": {
+        "Network": "India 5G SA: n1/n3/n5/n8/n28/n40/n78; NSA: n1/n3/n40/n78; 4G LTE also supported",
+        "Chipset": "MediaTek Dimensity 6300; Mali-G57 MC2",
+        "Display": "6.9-inch HD+ LCD, 1600 × 720, up to 120 Hz; 810 nits HBM per Flipkart",
+        "Rear camera": "50 MP main with auxiliary sensor",
+        "Front camera": "8 MP",
+        "Battery": "6,000 mAh typical",
+        "Charging": "33 W wired, 10 W wired reverse",
+        "RAM/storage": "4 GB / 6 GB / 8 GB physical RAM with 128 GB UFS 2.2; microSD up to 1 TB reported at launch",
+        "OS": "Xiaomi HyperOS 2 on Android 15 at launch; check latest build on the phone",
+        "Durability": "IP64 per listing",
+        "Dimensions/weight": "173.16 mm tall; approximately 7.9 mm thick and 211 g per retailer",
+        "Warranty": "Selected SKU lists 1 year for phone and 6 months for in-box accessories. Verify seller terms.",
+        "Colours": "Power Black, Spring Green, Mystic Purple at launch"
+      },
+      "launch_source": "https://www.gadgets360.com/mobiles/news/poco-c85-5g-price-in-india-launch-specifications-features-9776502",
+      "highlight": "6,000 mAh battery with 33 W wired and 10 W wired reverse charging.",
+      "tradeoff": "The display is HD+ and the exact baseline listing was above the budget cap at the time checked.",
+      "launch_price": "Reported ₹12,499 (4/128), ₹13,499 (6/128), ₹14,499 (8/128) before introductory offers; not current prices.",
+      "price_state": "over_budget",
+      "offers": [
+        [
+          "Flipkart · Power Black",
+          "4 GB / 128 GB",
+          15880,
+          "Seller and delivery shown, PIN not checked",
+          "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad"
+        ],
+        [
+          "Flipkart · Power Black",
+          "8 GB / 128 GB",
+          null,
+          "Out of stock in variant selector",
+          "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm6d362ee1eec68"
+        ]
+      ],
+      "stock_note": "The selected 4 GB listing named TURST and showed a delivery estimate with location unset. No payment, exchange or bank discount was used.",
+      "make_note": "POCO (Xiaomi). Exact source for India bands, box contents and warranty is the SKU-specific Flipkart specification and manufacturer-info section, not the global 4G manufacturer page."
+    }
+  ]
+}

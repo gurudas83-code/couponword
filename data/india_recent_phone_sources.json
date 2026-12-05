@@ -1,0 +1,767 @@
+{
+  "checked_on": "2026-11-18",
+  "market": "India",
+  "models": [
+    {
+      "name": "Motorola Signature 27",
+      "source": "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780",
+      "evidence": "Specifications reviewed against Motorola India's product listing. Current retailer price, stock and exact India RAM/storage combinations have not been independently confirmed.",
+      "context": "https://www.motorola.com/in/blogs/press-news/motorola-signature-27",
+      "photo_reuse": {
+        "status": "WRITTEN_PERMISSION_REQUIRED",
+        "review_source": "https://www.motorola.in/legal/terms-of-use"
+      },
+      "reviewed_specs": {
+        "chipset": "Qualcomm Snapdragon 8 Elite Extreme Gen 6",
+        "display_type_description": "6.8-inch Extreme AMOLED Duo, 2772 × 1272, LTPO",
+        "battery_capacity_description": "7000 mAh silicon-carbon battery",
+        "rear_camera_system": "50 MP Sony LYTIA L910 main (OIS), 50 MP ultrawide and 200 MP periscope (OIS), 3.5× optical zoom",
+        "charging_description": "90 W wired and 50 W wireless TurboPower",
+        "front_camera_system": "50 MP with autofocus",
+        "memory_storage_description": "12 GB or 16 GB LPDDR5X RAM; 256 GB or 512 GB UFS 4.1 storage listed. Exact RAM/storage pairings depend on the SKU.",
+        "operating_system": "Android 17; Motorola lists up to seven years of OS and security support.",
+        "durability": "IP68 and IP69; Gorilla Glass Ceramic 3 front; aluminium frame",
+        "audio": "Audio by Bang & Olufsen",
+        "colour_options": "PANTONE Capulet Olive or PANTONE Coal Smoke"
+      },
+      "reviewed_on": "2026-11-22",
+      "detail_review": {
+        "variant_field": "memory_storage_description",
+        "highlights": [
+          "chipset",
+          "display_type_description",
+          "rear_camera_system",
+          "charging_description"
+        ],
+        "pros": "The earlier India review records a high-resolution display, a periscope camera and both wired and wireless charging.",
+        "limitations": "The current Motorola page did not expose a readable specification table. Exact RAM and storage pairings, box contents and current offers still need confirmation.",
+        "comparison_model": "vivo X Fold6",
+        "comparison": "The Signature 27 has a conventional screen in the earlier review. The Fold6 has separate inner and cover displays and a documented 12 GB / 512 GB India configuration.",
+        "question": "Does the Signature 27 have a telephoto camera?",
+        "answer": "The earlier review records a 200 MP periscope with 3.5× optical zoom. Confirm this on the official listing before ordering.",
+        "historical_specs": true
+      }
+    },
+    {
+      "name": "Karbonn Rebel",
+      "source": "https://karbonnr-bel.com/",
+      "facts": [
+        "7000 mAh battery",
+        "18 W charging",
+        "50 MP main camera"
+      ],
+      "evidence": "Manufacturer product and photo page verified. Exact Amazon listing remains unconfirmed.",
+      "photo_reuse": {
+        "status": "REUSE_GRANT_NOT_FOUND",
+        "review_source": "https://karbonnr-bel.com/"
+      },
+      "reviewed_on": "2026-11-29",
+      "reviewed_specs": {
+        "battery_capacity_description": "7000 mAh",
+        "charging_description": "18 W charging",
+        "rear_camera_system": "50 MP main camera",
+        "chipset": "Octa-core processor",
+        "display_type_description": "6.75-inch HD+ display; Karbonn lists 650 nits",
+        "memory_storage_description": "Up to 6 GB / 128 GB; expandable up to 1 TB",
+        "durability": "IP64",
+        "audio": "3.5 mm audio jack",
+        "operating_system": "Android 16; Karbonn advertises two years of software and security updates",
+        "wireless_connectivity": "Bluetooth 5.0",
+        "security": "Fingerprint and face unlock",
+        "in_box": "Karbonn lists an included charger"
+      },
+      "api_probe_eligible": false,
+      "api_probe_note": "Not included in the existing one-time 19-identity API authorization; current exact-SKU price remains unavailable.",
+      "detail_review": {
+        "variant_field": null,
+        "highlights": [
+          "display_type_description",
+          "rear_camera_system",
+          "battery_capacity_description",
+          "charging_description"
+        ],
+        "pros": "The 7,000 mAh listed battery, expandable storage and headphone jack are practical if you carry media or use wired accessories.",
+        "limitations": "The campaign does not identify the exact chipset, supported network bands, refresh rate or the full retail variant list.",
+        "comparison_model": "Karbonn Rebel Pro",
+        "comparison": "The Rebel has a 7,000 mAh battery and 18 W charging. The Pro lists 6,000 mAh, 20 W charging and a 120 Hz display.",
+        "question": "Does the Rebel include a charger?",
+        "answer": "Karbonn's campaign lists a charger in the box.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "Karbonn Rebel Pro",
+      "source": "https://karbonnr-bel.com/rebel-pro",
+      "facts": [
+        "6000 mAh battery",
+        "20 W charging",
+        "120 Hz display"
+      ],
+      "evidence": "Manufacturer product and photo page verified. Exact Amazon listing remains unconfirmed.",
+      "photo_reuse": {
+        "status": "REUSE_GRANT_NOT_FOUND",
+        "review_source": "https://karbonnr-bel.com/"
+      },
+      "reviewed_on": "2026-11-29",
+      "reviewed_specs": {
+        "battery_capacity_description": "6000 mAh",
+        "charging_description": "20 W charging",
+        "display_refresh_description": "120 Hz display",
+        "chipset": "Octa-core processor",
+        "rear_camera_system": "64 MP main camera",
+        "memory_storage_description": "Expandable storage up to 1 TB",
+        "durability": "IP64",
+        "audio": "3.5 mm audio jack",
+        "operating_system": "Android 16; Karbonn advertises two years of software and security updates",
+        "wireless_connectivity": "Bluetooth 5.0",
+        "security": "Fingerprint and face unlock",
+        "in_box": "Karbonn lists an included charger"
+      },
+      "api_probe_eligible": false,
+      "api_probe_note": "Not included in the existing one-time 19-identity API authorization; current exact-SKU price remains unavailable.",
+      "detail_review": {
+        "variant_field": null,
+        "highlights": [
+          "display_refresh_description",
+          "rear_camera_system",
+          "battery_capacity_description",
+          "charging_description"
+        ],
+        "pros": "Karbonn lists a 120 Hz display, wired audio and a 64 MP main camera for buyers who value those features.",
+        "limitations": "The campaign leaves display resolution, chipset name, exact RAM/storage pairings and network bands open.",
+        "comparison_model": "Karbonn Rebel",
+        "comparison": "The Pro lists a 64 MP main camera and 20 W charging. The Rebel lists a 50 MP main camera, 18 W charging and a larger listed battery capacity.",
+        "question": "How much storage can I add?",
+        "answer": "Karbonn advertises expansion up to 1 TB. Confirm card compatibility before buying.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "OPPO Find X10",
+      "source": "https://www.oppo.com/in/articles/find-x10-series/find-x10-details/",
+      "store": "https://www.oppo.com/in/product/find-x10.P.P1110185",
+      "evidence": "Exact model listed on OPPO India’s official store. Specifications checked against the official India manufacturer page on 18 November 2026; retailer stock and price not checked.",
+      "photo_reuse": {
+        "status": "WRITTEN_PERMISSION_REQUIRED",
+        "review_source": "https://www.oppo.com/in/store/contents/legal/terms-of-use/"
+      },
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 9600M",
+        "display_type_description": "16.74 cm display, 2768 × 1272 pixels",
+        "display_refresh_description": "1–120 Hz adaptive; up to 144 Hz in supported games",
+        "battery_capacity_description": "8000 mAh typical; supports 80 W SUPERVOOC wired and 50 W AIRVOOC wireless",
+        "rear_camera_system": "200 MP main, 200 MP telephoto with up to 2.8× optical zoom, and 50 MP ultra-wide",
+        "india_variant_description": "CPH2911: 12 GB/256 GB or 12 GB/512 GB",
+        "front_camera_system": "50 MP",
+        "operating_system": "ColorOS 17.0",
+        "colour_options": "Glacier Blue, Mist Grey and Glow Coral",
+        "charging_description": "80 W SUPERVOOC wired; 50 W AIRVOOC wireless",
+        "india_manufacturer": "OPPO states the India model is made in India"
+      },
+      "reviewed_on": "2026-11-29",
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "chipset",
+          "display_type_description",
+          "rear_camera_system",
+          "battery_capacity_description"
+        ],
+        "pros": "The three rear focal lengths offer flexibility when framing. OPPO lists two storage options and wireless charging.",
+        "limitations": "The 144 Hz maximum applies in selected games. Verify the refresh rate for the specific game you play.",
+        "comparison_model": "OPPO Find X10 Pro Max",
+        "comparison": "The Find X10 offers a 256 GB option and a 50 MP ultra-wide camera. The Pro Max lists 512 GB and a 200 MP ultra-wide camera. Both list 8,000 mAh typical.",
+        "question": "Which storage versions are listed in India?",
+        "answer": "OPPO lists 12 GB RAM with either 256 GB or 512 GB storage.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "OPPO Find X10 Pro Max",
+      "source": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
+      "store": "https://www.oppo.com/in/product/find-x10-pro-max.P.P1110186",
+      "evidence": "Exact model listed on OPPO India’s official store. Specifications checked against the official India manufacturer page on 18 November 2026; retailer stock and price not checked.",
+      "photo_reuse": {
+        "status": "WRITTEN_PERMISSION_REQUIRED",
+        "review_source": "https://www.oppo.com/in/store/contents/legal/terms-of-use/"
+      },
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 9600 Pro",
+        "display_type_description": "17.23 cm flexible AMOLED, 2772 × 1272 pixels",
+        "display_refresh_description": "1–120 Hz adaptive; up to 144 Hz in supported games",
+        "battery_capacity_description": "8000 mAh typical; supports 80 W SUPERVOOC wired and 50 W AIRVOOC wireless",
+        "rear_camera_system": "200 MP wide with OIS; 200 MP telephoto with OIS; 200 MP ultra-wide",
+        "india_variant_description": "CPH2913: 12 GB/512 GB",
+        "front_camera_system": "50 MP with autofocus",
+        "operating_system": "ColorOS 17.0",
+        "dimensions": "Approx. 161.3 × 76.6 × 8.4 mm",
+        "weight": "About 233 g (Luna White) or 235 g (Titanium Grey)",
+        "usb": "USB Type-C, USB 3.2 Gen 1",
+        "video_recording": "Front video up to 4K at 60 fps",
+        "charging_description": "80 W SUPERVOOC wired; up to 50 W AIRVOOC wireless"
+      },
+      "reviewed_on": "2026-11-29",
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "chipset",
+          "display_type_description",
+          "rear_camera_system",
+          "battery_capacity_description"
+        ],
+        "pros": "The 200 MP ultra-wide adds a third high-resolution rear focal length. The front camera supports 4K at 60 fps.",
+        "limitations": "The India sheet lists a single 512 GB configuration and a weight above 230 g in both colours.",
+        "comparison_model": "OPPO Find X10",
+        "comparison": "The Pro Max lists a larger screen and 200 MP ultra-wide camera. The Find X10 has a 50 MP ultra-wide and a choice of 256 GB or 512 GB.",
+        "question": "Does USB-C support faster data transfers?",
+        "answer": "OPPO specifies USB 3.2 Gen 1. The cable and the connected device also affect transfer speeds.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "OPPO F35 5G",
+      "source": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+      "store": "https://www.oppo.com/in/product/f35-5g.P.P1110179",
+      "facts": [
+        "MediaTek Dimensity 6360 MAX",
+        "8000 mAh typical battery"
+      ],
+      "evidence": "Exact model listed on OPPO India’s official store. Specifications checked against the official India manufacturer page on 18 November 2026; retailer stock and price not checked.",
+      "photo_reuse": {
+        "status": "WRITTEN_PERMISSION_REQUIRED",
+        "review_source": "https://www.oppo.com/in/store/contents/legal/terms-of-use/"
+      },
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 6360 MAX",
+        "display_type_description": "16.69 cm AMOLED; FHD+ 2372 × 1080",
+        "display_refresh_description": "60/90/120 Hz adaptive",
+        "battery_capacity_description": "8000 mAh typical; up to 80 W SUPERVOOC",
+        "rear_camera_system": "50 MP wide and 2 MP monochrome",
+        "india_variant_description": "CPH2931: 6 GB/128 GB or 8 GB/128 GB",
+        "front_camera_system": "50 MP with autofocus",
+        "weight": "About 205 g",
+        "dimensions": "About 159.1 × 75.8 × 8.8 mm",
+        "operating_system": "ColorOS 16.0",
+        "usb": "USB Type-C",
+        "charging_description": "Up to 80 W SUPERVOOC or 80 W UFCS",
+        "video_recording": "Up to 1080p at 60 fps rear and 30 fps front; OPPO lists 2.5K at 30 fps via OTA"
+      },
+      "reviewed_on": "2026-11-29",
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "display_type_description",
+          "chipset",
+          "front_camera_system",
+          "battery_capacity_description"
+        ],
+        "pros": "The AMOLED display and the autofocus selfie camera are worth comparing if video calls and selfies matter to you.",
+        "limitations": "OPPO lists only 128 GB internal storage here. Its 2.5K video modes depend on a software update.",
+        "comparison_model": "OPPO F35 Pro 5G",
+        "comparison": "Both list an 8,000 mAh typical battery. The Pro adds rear optical stabilisation, an ultra-wide camera and a 256 GB option.",
+        "question": "Does the F35 record 2.5K video?",
+        "answer": "OPPO lists 2.5K at 30 fps via an OTA update. Check the software version.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "OPPO F35 Pro 5G",
+      "source": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+      "store": "https://www.oppo.com/in/product/f35-pro-5g.P.P1110180",
+      "facts": [
+        "8000 mAh typical battery"
+      ],
+      "evidence": "Exact Pro model listed on OPPO India’s official store. Specifications checked against the official India manufacturer page on 18 November 2026; retailer stock and price not checked.",
+      "photo_reuse": {
+        "status": "WRITTEN_PERMISSION_REQUIRED",
+        "review_source": "https://www.oppo.com/in/store/contents/legal/terms-of-use/"
+      },
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 7360 MAX",
+        "display_type_description": "17.22 cm flexible AMOLED, 2772 × 1272 pixels",
+        "display_refresh_description": "60/90/120 Hz adaptive; up to 144 Hz in supported modes",
+        "battery_capacity_description": "8000 mAh typical; up to 80 W SUPERVOOC",
+        "rear_camera_system": "50 MP wide with optical stabilisation and 8 MP ultra-wide",
+        "india_variant_description": "CPH2829: 6 GB/128 GB, 8 GB/128 GB or 8 GB/256 GB",
+        "front_camera_system": "50 MP with autofocus",
+        "weight": "About 210 g",
+        "dimensions": "About 162.6 × 77.6 × 8.4 mm",
+        "operating_system": "ColorOS 16.5",
+        "usb": "USB Type-C",
+        "charging_description": "Up to 80 W SUPERVOOC or 44 W UFCS",
+        "video_recording": "Front and rear video up to 4K at 30 fps"
+      },
+      "reviewed_on": "2026-11-29",
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "display_type_description",
+          "chipset",
+          "rear_camera_system",
+          "battery_capacity_description"
+        ],
+        "pros": "The stabilised main camera and ultra-wide provide more ways to frame a shot. OPPO lists 4K video from both sides.",
+        "limitations": "The 144 Hz maximum applies in supported modes. Check the exact RAM/storage configuration before buying.",
+        "comparison_model": "OPPO F35 5G",
+        "comparison": "The Pro adds a higher-resolution display, rear OIS, ultra-wide and up to 256 GB. Both list 80 W SUPERVOOC and 8,000 mAh typical.",
+        "question": "Which camera has optical stabilisation?",
+        "answer": "OPPO lists optical stabilisation on the 50 MP rear wide camera.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "vivo V80",
+      "source": "https://www.vivo.com/in/products/param/v80",
+      "facts": [
+        "7200 mAh typical battery"
+      ],
+      "evidence": "India specifications verified. The e-store page could not be opened for a fresh availability check. Specifications checked against the official India manufacturer page on 18 November 2026; retailer stock and price not checked.",
+      "photo_reuse": {
+        "status": "COMMERCIAL_PERMISSION_NOT_ESTABLISHED",
+        "review_source": "https://vivonewsroom.in/press-release/vivo-next-2026-marks-a-new-chapter-in-vivos-premium-journey-with-v80-x-fold6-s2-fe-originos-7-and-vivo-vision-discovery-edition12-mixed-reality-mr-headset/"
+      },
+      "reviewed_specs": {
+        "chipset": "Snapdragon 7 Gen 4",
+        "display_type_description": "6.59-inch AMOLED; 2750 × 1260",
+        "display_refresh_description": "Up to 144 Hz",
+        "battery_capacity_description": "7200 mAh typical; supports 90 W FlashCharge",
+        "front_camera_system": "50 MP with autofocus",
+        "rear_camera_system": "50 MP main with OIS, 50 MP telephoto with OIS, and 8 MP ultra-wide",
+        "operating_system": "OriginOS 7 based on Android 17",
+        "memory_storage_description": "LPDDR4X RAM and UFS 3.1 storage; storage expansion unsupported",
+        "durability": "IP68 and IP69",
+        "weight": "203 g, excluding display protective films",
+        "dimensions": "157.52 × 74.33 × 7.69 mm",
+        "wireless_connectivity": "Dual-band Wi-Fi and Bluetooth 5.4",
+        "usb": "USB Type-C, USB 2.0; OTG supported",
+        "nfc": "Supported",
+        "sim": "Two nano-SIMs; vivo's spec sheet says Dual Active while its India Store says Dual Standby",
+        "colour_options": "Stellar Black, Sunrise Anthem and Horizon Blue",
+        "charging_description": "Up to 90 W FlashCharge with original equipment",
+        "india_variant_description": "vivo India Store lists 8 GB RAM with 128 GB, 256 GB or 512 GB",
+        "in_box": "Phone, USB-C cable, adapter, SIM tool, case, protective film, guide and warranty card"
+      },
+      "reviewed_on": "2026-11-29",
+      "store": "https://shop.vivo.com/in/product/10373",
+      "spec_sources": {
+        "india_variant_description": "https://shop.vivo.com/in/product/10373",
+        "in_box": "https://shop.vivo.com/in/product/10373"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "display_type_description",
+          "chipset",
+          "rear_camera_system",
+          "battery_capacity_description"
+        ],
+        "pros": "The stabilised main and telephoto cameras give you multiple focal lengths. NFC is listed on vivo's India specification sheet.",
+        "limitations": "Storage is fixed. vivo's specification page and India Store disagree on Dual Active versus Dual Standby; confirm SIM behaviour with vivo before buying.",
+        "comparison_model": "vivo S2 FE",
+        "comparison": "The V80 lists 90 W charging and a stabilised telephoto. The S2 FE lists a larger 10,000 mAh typical battery and 44 W charging.",
+        "question": "Can I add a memory card?",
+        "answer": "vivo lists expandable storage as unsupported on the V80.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "vivo X500 Pro Max",
+      "api_probe_eligible": false,
+      "api_probe_note": "Keep out of the approved API probe until exact retailer listings are matched to the India variants.",
+      "source": "https://www.vivo.com/in/products/param/x500-pro-max",
+      "store": "https://shop.vivo.com/in/product/10384?from=X500+Pro+Max",
+      "context": "https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/",
+      "evidence": "vivo began India sales on 3 December 2026. Both India storage variants and the hardware specifications were checked against vivo India.",
+      "facts": [
+        "6.85-inch AMOLED",
+        "200 MP telephoto",
+        "7800 mAh typical battery"
+      ],
+      "reviewed_on": "2026-12-03",
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 9600 Pro (2 nm)",
+        "display_type_description": "6.85-inch AMOLED, 3168 × 1440",
+        "display_refresh_rate": "1–144 Hz",
+        "battery_capacity_description": "7800 mAh typical; 7605 mAh rated",
+        "charging_description": "Up to 90 W FlashCharge with original charger and cable",
+        "india_variant_description": "12 GB RAM with 256 GB or 512 GB storage; LPDDR5X Ultra and UFS 4.1",
+        "rear_camera_system": "50 MP main with OIS, 50 MP wide-angle, and 200 MP telephoto with OIS",
+        "front_camera_system": "50 MP with autofocus",
+        "operating_system": "Android 17 / OriginOS 7",
+        "ingress_protection": "IP68 / IP69",
+        "colour_options": "Eternal Black and Apex Orange",
+        "dimensions": "163.32 × 76.82 × 7.95 mm (Black); 163.32 × 76.82 × 8.12 mm (Orange)",
+        "weight": "225 g (Black); 229 g (Orange), excluding display film",
+        "sim": "Two nano-SIM slots; 5G dual active depends on carrier and bands",
+        "nfc": "Supported",
+        "usb": "USB Type-C, USB 3.2",
+        "wireless_connectivity": "Wi-Fi on 2.4, 5 and 6 GHz; Bluetooth 6.0",
+        "in_box": "USB power adapter, Type-C cable, case, screen film, SIM tool, guide and warranty card"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "historical_specs": false,
+        "highlights": [
+          "display_type_description",
+          "chipset",
+          "rear_camera_system",
+          "battery_capacity_description"
+        ],
+        "comparison_model": "vivo X Fold6",
+        "pros": "A dedicated 200 MP telephoto camera and the included FlashCharge adapter are useful if you prioritise zoom and quick top-ups.",
+        "limitations": "It weighs 225–229 g depending on colour. Storage expansion is unavailable. Top charging speed requires the original adapter and cable.",
+        "comparison": "The X500 Pro Max has one 6.85-inch AMOLED and a 7,800 mAh typical battery. The X Fold6 has an 8.02-inch inner display, a separate cover display and a 6,900 mAh typical battery.",
+        "question": "Does the India box include a charger?",
+        "answer": "Yes. vivo lists a USB power adapter and Type-C cable."
+      }
+    },
+    {
+      "name": "vivo X Fold6",
+      "source": "https://www.vivo.com/in/products/param/x-fold6",
+      "context": "https://vivonewsroom.in/press-release/vivo-x-fold6-with-flagship-productivity-zeiss-imaging5-and-originos-7-now-on-sale-with-easy-emi-and-exchange-offers/",
+      "facts": [
+        "6900 mAh typical battery"
+      ],
+      "evidence": "vivo announced India sales on 13 October 2026. Specifications were rechecked on the official India parameter page on 29 November 2026. Current retailer price and stock were not checked.",
+      "photo_reuse": {
+        "status": "COMMERCIAL_PERMISSION_NOT_ESTABLISHED",
+        "review_source": "https://vivonewsroom.in/press-release/vivo-next-2026-marks-a-new-chapter-in-vivos-premium-journey-with-v80-x-fold6-s2-fe-originos-7-and-vivo-vision-discovery-edition12-mixed-reality-mr-headset/"
+      },
+      "reviewed_specs": {
+        "chipset": "Dimensity 9500 Super Edition",
+        "display_type_description": "8.02-inch main AMOLED and 6.51-inch cover AMOLED",
+        "battery_capacity_description": "6900 mAh typical; supports 80 W FlashCharge",
+        "india_variant_description": "12 GB LPDDR5X Ultra RAM / 512 GB UFS 4.1 storage",
+        "main_display_resolution": "2504 × 2312",
+        "cover_display_resolution": "2528 × 1120",
+        "display_refresh_rate": "120 Hz",
+        "rear_camera_system": "200 MP main with OIS + 50 MP telephoto with OIS + 50 MP wide-angle",
+        "front_cameras": "20 MP fixed focus on each display",
+        "folded_dimensions": "157.16 × 74.26 × 9.40 mm",
+        "unfolded_dimensions": "157.16 × 145.66 × 4.40 mm",
+        "weight": "228 g excluding main-display protective films",
+        "ingress_protection": "IP58 / IP59 / IPX8 / IPX9",
+        "operating_system": "Android 17 / OriginOS 7",
+        "5g_bands": "n1/n2/n3/n5/n7/n8/n12/n18/n20/n25/n26/n28/n34/n38/n39/n40/n41/n48/n66/n75/n77/n78/n79",
+        "sim": "Two nano-SIM slots; 5G + 5G Dual SIM Dual Active",
+        "nfc": "Supported",
+        "usb": "USB Type-C, USB 3.2",
+        "in_box": "USB power adapter, Type-C cable, phone case, applied protective film, eject tool, guide and warranty card",
+        "india_manufacturer": "vivo Mobile India Private Limited, Plot No. 8, Sector 24, Yamuna Expressway Area, Gautam Buddha Nagar, Uttar Pradesh 201310, India"
+      },
+      "reviewed_on": "2026-11-29"
+    },
+    {
+      "name": "vivo S2 FE",
+      "source": "https://www.vivo.com/in/products/param/s2-fe",
+      "store": "https://shop.vivo.com/in/product/10374",
+      "facts": [
+        "10000 mAh typical battery"
+      ],
+      "evidence": "Exact model listed on vivo India’s official store. Specifications checked against the official India manufacturer page on 18 November 2026; retailer stock and price not checked.",
+      "photo_reuse": {
+        "status": "COMMERCIAL_PERMISSION_NOT_ESTABLISHED",
+        "review_source": "https://vivonewsroom.in/press-release/vivo-next-2026-marks-a-new-chapter-in-vivos-premium-journey-with-v80-x-fold6-s2-fe-originos-7-and-vivo-vision-discovery-edition12-mixed-reality-mr-headset/"
+      },
+      "reviewed_specs": {
+        "chipset": "Dimensity 7300e",
+        "display_type_description": "6.83-inch AMOLED; 2800 × 1260",
+        "display_refresh_description": "Up to 120 Hz",
+        "battery_capacity_description": "10000 mAh typical; supports 44 W fast charging",
+        "india_variant_description": "6 GB/128 GB or 8 GB/128 GB",
+        "front_camera_system": "32 MP, f/2.0",
+        "rear_camera_system": "50 MP f/1.8 and 2 MP f/2.4",
+        "operating_system": "OriginOS 6 based on Android 16",
+        "memory_storage_description": "LPDDR4X RAM and UFS 3.1 storage; storage expansion unsupported",
+        "durability": "IP68 and IP69",
+        "weight": "224 g in Titan Black or Stellar Green; 225 g in Zen White",
+        "dimensions": "163.9 × 76.5 × 8.59 mm (Black/Green) or 8.69 mm (White)",
+        "wireless_connectivity": "Bluetooth 5.4",
+        "usb": "USB Type-C, USB 2.0",
+        "sim": "5G + 5G Dual SIM Dual Standby",
+        "colour_options": "Stellar Green, Zen White and Titan Black",
+        "charging_description": "Up to 44 W"
+      },
+      "reviewed_on": "2026-11-29",
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "display_type_description",
+          "chipset",
+          "battery_capacity_description",
+          "weight"
+        ],
+        "pros": "The 10,000 mAh typical capacity stands out if battery capacity is a priority. The AMOLED screen supports up to 120 Hz.",
+        "limitations": "The phone weighs 224–225 g, and vivo lists 128 GB with no expandable storage. Capacity alone cannot establish runtime.",
+        "comparison_model": "vivo V80",
+        "comparison": "The S2 FE lists a 10,000 mAh typical battery compared with 7,200 mAh on the V80. The V80 lists 90 W charging compared with 44 W on the S2 FE.",
+        "question": "How much does the S2 FE weigh?",
+        "answer": "vivo lists 224 g in black or green and 225 g in white.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "Samsung Galaxy F70 5G",
+      "source": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+      "store": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/",
+      "evidence": "Samsung India product pages list Galaxy F70 5G as 4GB/128GB (SM-E176EZKAINS) and 6GB/128GB (SM-E176EZKBINS); both checked 1 December 2026.",
+      "reviewed_on": "2026-12-01",
+      "reviewed_specs": {
+        "chipset": "Exynos 1330 (Samsung lists an octa-core CPU at 2.4 GHz / 2.0 GHz)",
+        "display_type_description": "16.91 cm Super AMOLED, FHD+ 1080 × 2340",
+        "display_refresh_description": "90Hz",
+        "battery_capacity_description": "5000mAh typical",
+        "charging_description": "25 W fast charging; Samsung notes the charger is sold separately",
+        "india_variant_description": "4 GB RAM / 128 GB or 6 GB RAM / 128 GB (Samsung India lists both)",
+        "rear_camera_system": "50 MP + 5 MP + 2 MP; rear optical stabilisation listed",
+        "front_camera_system": "13 MP, f/2.0",
+        "video_recording": "Full HD at 30 fps",
+        "memory_storage_description": "4 GB RAM / 128 GB on the Samsung India model page; microSD up to 2 TB",
+        "sim": "Dual nano-SIM with a hybrid SIM or microSD tray",
+        "wireless_connectivity": "Dual-band Wi-Fi 5 and Bluetooth 5.3",
+        "nfc": "Supported (listed on the 4 GB / 128 GB Samsung India model page)",
+        "usb": "USB Type-C, USB 2.0",
+        "operating_system": "Android 16 (Samsung's user manual for this model is labelled Android 16)",
+        "5g_bands": "Sub-6 FDD n1/n3/n5/n7/n8/n26/n28/n66; TDD n40/n41/n77/n78"
+      },
+      "spec_sources": {
+        "india_variant_description": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "display_type_description",
+          "rear_camera_system",
+          "battery_capacity_description",
+          "india_variant_description"
+        ],
+        "pros": "The 90 Hz Super AMOLED screen and a rear camera with OIS are useful points of comparison. Samsung India lists NFC on the 4 GB / 128 GB model page.",
+        "limitations": "With the hybrid tray, a microSD card occupies the second SIM slot. Both India versions have 128 GB of storage.",
+        "comparison_model": "REDMI 17C 5G",
+        "comparison": "The F70 has a sharper 1080 × 2340 display and rear OIS. The 17C has a 120 Hz HD+ display and a larger listed 6,000 mAh battery.",
+        "question": "Can I use two SIMs and a microSD card together?",
+        "answer": "The second slot is hybrid, so you must choose between the second SIM and microSD.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "REDMI 17C 5G",
+      "source": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+      "evidence": "Xiaomi India official model specification page; 5G model, not the different 4G 17C.",
+      "reviewed_on": "2026-11-29",
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 6300 5G",
+        "display_type_description": "6.9-inch Dot Drop display, 1600 × 720",
+        "display_refresh_description": "Up to 120 Hz in supported apps; up to 240 Hz touch sampling",
+        "battery_capacity_description": "6000 mAh typical; 33 W wired charging support",
+        "rear_camera_system": "50 MP main camera, f/1.8",
+        "india_variant_description": "Maker-listed: 4 GB/128 GB and 6 GB/128 GB",
+        "front_camera_system": "8 MP",
+        "weight": "211 g",
+        "dimensions": "171.56 × 79.47 × 7.99 mm",
+        "charging_description": "33 W charging and in-box adapter; up to 10 W reverse charging",
+        "sim": "Dual SIM and microSD",
+        "memory_storage_description": "LPDDR4X, UFS 2.2, and microSD expansion up to 1 TB",
+        "durability": "IP64",
+        "wireless_connectivity": "Dual-band Wi-Fi and Bluetooth 5.4",
+        "operating_system": "HyperOS 3",
+        "colour_options": "Dark Night, Coffee Brew and Purple Dawn",
+        "5g_bands": "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n8/n40/n78"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "chipset",
+          "display_refresh_description",
+          "battery_capacity_description",
+          "charging_description"
+        ],
+        "pros": "The combination of 5G, microSD support and a listed 33 W in-box adapter is practical for everyday use.",
+        "limitations": "The large screen has HD+ resolution and reaches 120 Hz only in supported apps. Xiaomi quotes physical and extended RAM separately.",
+        "comparison_model": "Samsung Galaxy F70 5G",
+        "comparison": "The 17C lists a 6,000 mAh battery and up to 120 Hz. The F70 offers an FHD+ Super AMOLED panel and rear OIS.",
+        "question": "Is a 33 W charger included?",
+        "answer": "Xiaomi India lists a 33 W charger in the box.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "realme P4s Lite",
+      "source": "https://www.realme.com/in/realme-p4s-lite/specs",
+      "store": "https://buy.realme.com/in/goods/824",
+      "evidence": "realme India specifications and official storefront; 4G model, not realme P4s 5G.",
+      "reviewed_on": "2026-11-29",
+      "reviewed_specs": {
+        "chipset": "T7250",
+        "display_type_description": "17.15 cm LCD, HD+ 1570 × 720",
+        "display_refresh_description": "Up to 120 Hz; touch sampling up to 240 Hz",
+        "battery_capacity_description": "7000 mAh typical; 15 W maximum charging",
+        "rear_camera_system": "13 MP wide, f/2.2, autofocus",
+        "india_variant_description": "Maker-listed: 4 GB/64 GB and 4 GB/128 GB",
+        "front_camera_system": "5 MP, f/2.2",
+        "video_recording": "Rear up to 1080p at 30 fps; front up to 720p at 30 fps",
+        "dimensions": "About 166.5 × 78.2 × 9.0 mm",
+        "weight": "About 215 g",
+        "charging_description": "Up to 15 W; 15 W USB PD compatible",
+        "network_bands": "2G GSM, 3G WCDMA, and 4G LTE; 5G NR unsupported",
+        "sim": "Dual nano-SIM; eSIM unsupported",
+        "wireless_connectivity": "Wi-Fi 5 and Bluetooth 5.2",
+        "nfc": "Unsupported on the India specifications",
+        "usb": "USB Type-C",
+        "audio": "3.5 mm headphone jack",
+        "in_box": "Phone, charger, USB cable, SIM tool, case and guide; contents may vary"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "display_type_description",
+          "display_refresh_description",
+          "battery_capacity_description",
+          "charging_description"
+        ],
+        "pros": "The listed 7,000 mAh capacity and included case address everyday charging and setup needs. Wired headphones can use the built-in jack.",
+        "limitations": "The India sheet lists LTE and 15 W charging. Front video tops out at 720p.",
+        "comparison_model": "Redmi A5",
+        "comparison": "Both list up to 120 Hz and 15 W charging. The P4s Lite has 7,000 mAh typical capacity. The A5 lists 5,200 mAh and a 32 MP main camera.",
+        "question": "Is the P4s Lite a 5G phone?",
+        "answer": "The official India sheet lists 4G LTE and says 5G NR is unsupported.",
+        "historical_specs": false
+      }
+    },
+    {
+      "name": "Redmi A5",
+      "source": "https://www.mi.com/in/product/redmi-a5/specs/",
+      "reviewed_on": "2026-11-29",
+      "evidence": "Official India physical RAM/storage and specifications; dated retailer reference is not current stock or a live offer.",
+      "api_probe_eligible": false,
+      "api_probe_note": "Uses reviewed public evidence only; no additional paid API target.",
+      "reviewed_specs": {
+        "chipset": "Octa-core processor, up to 1.8 GHz (manufacturer description)",
+        "display_type_description": "6.88-inch Dot Drop display, 1650 × 720",
+        "display_refresh_description": "Up to 120 Hz adaptive refresh in supported apps; up to 240 Hz touch sampling; TUV Low Blue Light, Flicker Free and Circadian Friendly certifications",
+        "battery_capacity_description": "5200 mAh typical",
+        "charging_description": "15 W charging, USB Type-C",
+        "rear_camera_system": "32 MP AI dual camera; f/2.0, 0.61 micrometre pixels; FilmCamera, HDR, portrait and time-lapse",
+        "front_camera_system": "8 MP, f/2.2; FilmCamera, HDR, soft-light ring, portrait and time-lapse",
+        "memory_storage_description": "3 GB / 64 GB or 4 GB / 128 GB; LPDDR4X. The 4 GB model supports up to 4 GB of virtual memory extension",
+        "operating_system": "Android 15; two major Android updates and four years of security patches",
+        "durability": "IP52",
+        "weight": "193 g",
+        "dimensions": "171.7 × 77.80 × 8.2 mm",
+        "network_bands": "GSM 3/5/8; WCDMA 1/5/8; LTE FDD 1/3/5/8/28; LTE TDD B40/B41 (Xiaomi lists 2535-2655 MHz)",
+        "sim": "Dual SIM with dual 4G and microSD; expandable storage up to 2 TB",
+        "wireless_connectivity": "Bluetooth 5.2; Wi-Fi 802.11 a/b/g/n/ac",
+        "navigation": "GPS/AGPS, GLONASS and BeiDou",
+        "security": "Side fingerprint sensor and face unlock",
+        "usb": "USB Type-C",
+        "audio": "3.5 mm headphone jack",
+        "in_box": "Phone, 15 W adapter, USB Type-C cable, SIM eject tool, quick-start guide, warranty card and safety information; contents can vary by region",
+        "colour_options": "Just Black, Jaisalmer Gold and Pondicherry Blue",
+        "video_recording": "Up to 1080p at 30 fps on both cameras",
+        "sensors": "Virtual proximity and ambient light sensors, accelerometer, electronic compass and side fingerprint sensor",
+        "launch_year": "2025"
+      },
+      "reviewed_india_variants": [
+        {
+          "ram_gb": 3,
+          "storage_gb": 64,
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
+        },
+        {
+          "ram_gb": 4,
+          "storage_gb": 128,
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
+        }
+      ],
+      "dated_price_reference": {
+        "ram_gb": 3,
+        "storage_gb": 64,
+        "color": "Just Black",
+        "reference_price_inr": 6999,
+        "retailer": "BigBasket",
+        "source_url": "https://www.bigbasket.com/pd/40348973/redmi-a5-364gb-black-1-unit/",
+        "checked_at": "2026-11-25",
+        "stock_indication": "ADD_TO_BASKET_SHOWN_PINCODE_UNVERIFIED"
+      }
+    }
+  ],
+  "answers": [
+    {
+      "title": "Gaming POCO phone up to ₹15,000",
+      "query_id": "MQ0125",
+      "answer": "Flipkart listed the POCO M7 Pro 5G in Lunar Dust, 6 GB RAM and 128 GB storage, at ₹14,999 on 7 November 2026. The listing is a dated budget reference. Confirm delivery, stock and the final amount for your PIN code. The display refresh rate alone does not establish sustained game FPS.",
+      "sources": [
+        {
+          "url": "https://www.flipkart.com/x/p/itm59a079d57519a",
+          "label": "Exact Flipkart variant"
+        },
+        {
+          "url": "https://www.po.co/global/product/poco-m7-pro-5g/specs/",
+          "label": "POCO global hardware specs"
+        }
+      ]
+    },
+    {
+      "title": "OnePlus AMOLED phone below ₹7,000",
+      "query_id": "P9c7a74e77",
+      "answer": "No qualifying offer was verified in this review. OnePlus documents an AMOLED display for the Nord CE4 5G, but the manufacturer specifications do not establish a current price below ₹7,000.",
+      "sources": [
+        {
+          "url": "https://www.oneplus.in/nord-ce4-5g",
+          "label": "OnePlus India specifications"
+        }
+      ]
+    },
+    {
+      "title": "Top 3 overall",
+      "answer": "A verified Top 3 is unavailable in this review. Overall picks need exact India variants, a budget match and enough verified performance evidence. Current stock and payable price must be confirmed for a shopping recommendation.",
+      "sources": []
+    },
+    {
+      "title": "Top 3 for battery",
+      "answer": "A verified Top 3 is unavailable. The linked battery runtimes apply to the specific review units. Check their browser, test conditions and regional configuration before comparing.",
+      "sources": [
+        {
+          "url": "https://www.notebookcheck.net/Great-battery-life-and-a-handy-size-Google-Pixel-9a-review.1039364.0.html",
+          "label": "Pixel 9a test"
+        },
+        {
+          "url": "https://www.notebookcheck.net/The-elegant-all-rounder-presses-all-the-right-buttons-Nothing-Phone-3a-review.994680.0.html",
+          "label": "Nothing Phone (3a) test"
+        },
+        {
+          "url": "https://www.notebookcheck.net/Loads-of-innovations-in-the-premium-mid-range-Samsung-Galaxy-A56-5G-review.1020512.0.html",
+          "label": "Galaxy A56 5G test"
+        }
+      ]
+    },
+    {
+      "title": "Top 3 for camera",
+      "answer": "A verified Top 3 is unavailable. PhoneArena scores are model-level context. The exact India variants and common test version were not established for this comparison.",
+      "sources": [
+        {
+          "url": "https://www.phonearena.com/phones/benchmarks/camera",
+          "label": "PhoneArena camera benchmark"
+        }
+      ]
+    },
+    {
+      "title": "Top 3 for gaming",
+      "answer": "A verified Top 3 is unavailable. Compare the same game, graphics preset, session length and device software. The linked reviews show why results from different settings cannot be combined into one ranking.",
+      "sources": [
+        {
+          "url": "https://www.notebookcheck.net/Xiaomi-Poco-X7-Pro-Smartphone-Review-Dimensity-8400-Ultra-debut-with-software-updates-until-2029-for-under-EUR400.960243.0.html",
+          "label": "POCO X7 Pro test"
+        },
+        {
+          "url": "https://www.notebookcheck.net/Great-battery-life-and-a-handy-size-Google-Pixel-9a-review.1039364.0.html",
+          "label": "Pixel 9a test"
+        },
+        {
+          "url": "https://www.notebookcheck.net/Loads-of-innovations-in-the-premium-mid-range-Samsung-Galaxy-A56-5G-review.1020512.0.html",
+          "label": "Galaxy A56 5G test"
+        }
+      ]
+    }
+  ]
+}

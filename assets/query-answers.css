@@ -1,0 +1,28 @@
+main{max-width:1060px;margin:auto;padding:2rem 1.25rem}nav{display:flex;flex-wrap:wrap;gap:1.2rem;padding:1rem}.quick-answer{border-left:4px solid #346044;background:#edf3e7;padding:1.3rem}.answer-model{border:1px solid #d7e0d4;border-radius:12px;padding:1.2rem;margin:1.5rem 0;background:#fff}.table-wrap{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;min-width:420px}th,td{padding:.65rem;border-bottom:1px solid #dfe5dd;text-align:left;vertical-align:top}th{width:26%}a{overflow-wrap:anywhere}dt{font-weight:700;margin-top:.75rem}dd{margin:.2rem 0 0}.retail{display:flex;flex-wrap:wrap;gap:.6rem}footer{max-width:1060px;margin:2rem auto;padding:1rem}h1{font-size:clamp(1.8rem,4vw,3.2rem);overflow-wrap:anywhere}p{line-height:1.7}.note{border-left:3px solid #a67a23;padding:1rem;background:#fff7e8}@media(max-width:600px){main{padding:1rem}.answer-model{padding:.8rem}h2{font-size:1.3rem}}
+
+.answer-lead{font-size:1.12rem;line-height:1.7;max-width:62ch}.answer-numbers ul,.answer-step ul{padding-left:1.2rem}.answer-numbers li,.answer-step li{margin:.35rem 0;line-height:1.6}.answer-glance th,.answer-glance td{width:auto;white-space:nowrap}.answer-glance tbody th{white-space:normal;min-width:9rem}.answer-glance caption{caption-side:bottom;text-align:left;font-size:.9rem;padding:.5rem 0;color:#4a5547}.answer-faq details{border-bottom:1px solid #dfe5dd;padding:.7rem 0}.answer-faq summary{cursor:pointer;font-weight:600}.answer-faq details p{margin:.5rem 0 0}
+
+.answer-sources{font-size:.85rem;color:#4a5547;margin:.4rem 0 0}.answer-sources a{overflow-wrap:anywhere}
+
+/* 2-column spec tables should fit a phone screen; only the wide glance table scrolls. */
+.answer-model .table-wrap table{min-width:0}
+
+.amoled-guide{margin-block:1.5rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid #c7ddd2;border-radius:16px;background:#f1f8f4;color:#16372b}
+.amoled-decisions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+.amoled-decisions article{padding:1rem;background:#fff;border-radius:10px}
+.amoled-decisions h3,.amoled-decisions p{margin:.25rem 0}
+.amoled-jumps{display:flex;flex-wrap:wrap;gap:.55rem}
+.amoled-jumps a{padding:.55rem .8rem;border-radius:8px;background:#205541;color:white;font-weight:600}
+
+/* Evidence-first answer experience: visual hierarchy and fast scanning on every EN/HI answer. */
+.answer-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1.25rem 0}
+.answer-rail a{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem;border:1px solid #c9ddd0;border-radius:13px;background:linear-gradient(135deg,#f0f8f2,#fffaf0);color:#16372b;text-decoration:none}
+.answer-rail a:hover{border-color:#346044;box-shadow:0 6px 18px #204f3820;transform:translateY(-1px)}
+.answer-rail strong{font-size:.95rem}.answer-rail span{font-size:.78rem;color:#4a6254}
+.answer-toc{position:sticky;top:0;z-index:3;display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.4rem;padding:.65rem .75rem;border:1px solid #d5e0d7;border-radius:11px;background:#ffffffee;backdrop-filter:blur(8px)}
+.answer-toc strong{font-size:.78rem;color:#4a6254;margin-right:.2rem}
+.answer-toc a{padding:.34rem .6rem;border-radius:7px;background:#eef5ef;text-decoration:none;font-size:.8rem}
+.answer-toc a:hover{background:#dcefe0}
+.answer-faq-wrap{scroll-margin-top:4rem}
+.answer-numbers,.answer-step,#answer-requirements,#answer-method,#answer-checks{scroll-margin-top:4rem}
+@media(max-width:700px){.answer-rail{grid-template-columns:1fr}.answer-toc{top:0;gap:.35rem}.answer-toc strong{flex-basis:100%}}

@@ -1,0 +1,122 @@
+"""Regression checks for thirteen new India manufacturer-linked research models."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from python.india_recent_eight_import import APPROVED, MODE, build_recent, publish_recent
+
+
+class RecentIndiaPhonesTests(unittest.TestCase):
+    def test_exactly_eight_research_only_and_nonoverlapping(self):
+        payload = build_recent()
+        self.assertEqual(payload["mode"], MODE)
+        self.assertEqual(payload["core_model_count_unchanged"], 232)
+        self.assertEqual(len(payload["model_cards"]), 15)
+        self.assertEqual(len(payload["records"]), 15)
+        self.assertEqual({c["brand"] + " " + c["model"] for c in payload["model_cards"]},
+                         {"Motorola Signature 27", "Karbonn Rebel", "Karbonn Rebel Pro", "OPPO Find X10", "OPPO Find X10 Pro Max",
+                          "OPPO F35 5G", "OPPO F35 Pro 5G", "vivo V80",
+                          "vivo X500 Pro Max", "vivo X Fold6", "vivo S2 FE", "Samsung Galaxy F70 5G",
+                          "Redmi 17C 5G", "realme P4s Lite", "Redmi A5"})
+        self.assertEqual(len(APPROVED), 15)
+        for card in payload["model_cards"]:
+            self.assertEqual(card["status"], "RESEARCH_ONLY")
+            self.assertEqual(set(card["specifications"]), set(card["available_specification_fields"]))
+            self.assertGreaterEqual(len(card["specifications"]), 2)
+            allowed_sources = {card["manufacturer_page"]}
+            if card["model_key"] == "vivo|v80":
+                allowed_sources.add("https://shop.vivo.com/in/product/10373")
+            if card["model_key"] == "samsung|galaxy f70 5g":
+                allowed_sources.add("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/")
+            self.assertTrue(all(field["source_url"] in allowed_sources
+                                for field in card["specifications"].values()))
+            reviewed = {"motorola|signature 27": "2026-11-22",
+                        "samsung|galaxy f70 5g": "2026-12-01", "vivo|x500 pro max": "2026-12-03"}.get(card["model_key"], "2026-11-29")
+            self.assertTrue(all(field["checked_at"] == reviewed
+                                for field in card["specifications"].values()))
+            self.assertEqual(card["research_checked_at"], reviewed)
+            if card["model_key"] in {"samsung|galaxy f70 5g", "redmi|17c 5g", "realme|p4s lite"}:
+                self.assertGreaterEqual(len(card["specifications"]), 5)
+            self.assertEqual(card["verified_retailer_links"], [])
+            self.assertEqual(card["frozen_variant_ids"], [])
+            self.assertIsNone(card["photo"])
+            self.assertTrue(card["source_urls"][0].startswith("https://"))
+            self.assertEqual({x["retailer"] for x in card["retailer_search_links"]},
+                             {"amazon", "flipkart", "croma"})
+            self.assertIn("tag=guru07cc-21", card["retailer_search_links"][0]["url"])
+            self.assertNotIn("price", card)
+            self.assertNotIn("stock", card)
+
+    def test_publish_additive_not_core(self):
+        with tempfile.TemporaryDirectory() as folder:
+            from xml.etree import ElementTree as ET
+            ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+            ET.ElementTree(ET.Element("{" + ns + "}urlset")).write(
+                Path(folder) / "sitemap.xml", encoding="utf-8"
+            )
+            payload = publish_recent(Path(folder))
+            output = Path(folder) / "data/india_recent_manufacturer_research.json"
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), payload)
+            page = Path(folder) / "phones/new-india-mobiles/index.html"
+            self.assertTrue(page.is_file())
+            html = page.read_text(encoding="utf-8")
+            for model in ("Samsung Galaxy F70 5G", "REDMI 17C 5G", "realme P4s Lite"):
+                self.assertIn(model, html)
+            self.assertIn('rel="canonical"', html)
+            self.assertEqual(html.count("AI-generated · two views of the same model"), 13)
+            for card in payload["model_cards"]:
+                if card["model_key"] in {"redmi|a5", "vivo|x500 pro max"}:
+                    self.assertIn("Generic illustration — not a product photo", html)
+                    continue
+                slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
+                image = f"assets/phone-illustrations/recent-india-pairs/{slug}.webp"
+                self.assertIn(f'src="/{image}"', html)
+                self.assertTrue((Path(folder) / image).is_file())
+            for card in payload["model_cards"]:
+                detail = Path(folder) / card["detail_url"].lstrip("/") / "index.html"
+                content = detail.read_text(encoding="utf-8")
+                if card["model_key"] == "vivo|x500 pro max":
+                    self.assertIn("200 MP telephoto", content)
+                    self.assertIn("1,64,999", content)
+                    self.assertIn("1,79,999", content)
+                    continue
+                if card["model_key"] == "redmi|a5":
+                    self.assertIn("Generic illustration — not a product photo", html)
+                    self.assertIn("Check Latest Price on Amazon", content)
+                    self.assertIn("Flipkart availability was not confirmed", content)
+                    self.assertNotIn("Dated budget reference", content)
+                    for marker in ("India Research Status", "Key specifications",
+                                   "What is confirmed", "What is not confirmed",
+                                   "Pros based on specifications", "Limitations",
+                                   "Redmi A5 vs Redmi A4 5G", "FAQ",
+                                   "Official source and last checked date",
+                                   "240 Hz touch sampling", "Bluetooth 5.2",
+                                   "Virtual proximity", "29 November 2026"):
+                        self.assertIn(marker, content)
+                    continue
+                slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
+                self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
+                if card["model_key"] == "vivo|x fold6":
+                    for marker in ("India Research Status", "Not an actual product photo",
+                                   "2504 × 2312", "2528 × 1120", "Galaxy Z Fold7",
+                                   "vivo X Fold6 foldable smartphone research illustration"):
+                        self.assertIn(marker, content)
+                    self.assertNotIn("₹", content)
+                else:
+                    self.assertIn("AI-generated · two views of the same model", content)
+                    self.assertIn("Current price unavailable", content)
+                if card.get("detail_review"):
+                    for marker in ("India Research Status", "Key specifications", "What is confirmed",
+                                   "What is not confirmed", "Pros based on specifications", "Limitations",
+                                   "Price and availability", "FAQ", "Official source and last checked date"):
+                        self.assertIn(marker, content)
+                    self.assertEqual(len(card["detail_review"]["highlights"]), 4)
+                self.assertGreaterEqual(content.count('class="cr-fact"'), 2)
+                self.assertIn('name="robots" content="noindex,follow"', content)
+                self.assertIn('Maker source', content)
+
+
+
+if __name__ == "__main__":
+    unittest.main()

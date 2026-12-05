@@ -1,0 +1,910 @@
+#!/usr/bin/env python3
+"""Build the approved public GitHub Pages artifact."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+from datetime import date
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
+
+
+ROOT = Path(__file__).resolve().parents[1]
+for import_path in (ROOT, ROOT / "python"):
+    if str(import_path) not in sys.path:
+        sys.path.insert(0, str(import_path))
+PUBLIC_FILES = (
+    "index.html", "style.css", "app.js", "mobile-research-preview.js", "coupons.json", "CNAME",
+    "robots.txt", "sitemap.xml", "google54faf165096b5622.html", "buying-guides.html", "buying-guides.js",
+    # IndexNow ownership key (scripts/indexnow_submit.py).
+    "c4de64799d6b2f35f3dc7fb21247aa55.txt",
+)
+PUBLIC_DATA_FILES = ("data/seo-pages.json", "data/mobile_research_preview.json", "data/retailer_price_observations.json")
+PUBLIC_DIRECTORIES = ("assets", "seo", "guides")
+PUBLIC_SOURCE_DIRECTORIES = ("assets", "products", "seo", "guides")
+FORBIDDEN_NAMES = {
+    "admin.html", "validator.html", "python", "reports", "outputs",
+    "backups", ".git", "phase_e_current.zip",
+}
+SECRET_PATTERNS = (
+    re.compile(r"(?:OPENAI|GEMINI|TAVILY|ANTHROPIC)_API_KEY\s*[:=]", re.I),
+    re.compile(r"-----BEGIN (?:RSA|OPENSSH|EC|PRIVATE) KEY-----", re.I),
+    re.compile(r"(?:private_product_id|/outputs/|/reports/|C:\\Users\\)", re.I),
+)
+
+
+def _copy_file(relative: str, destination: Path) -> None:
+    source = ROOT / relative
+    if not source.is_file():
+        raise FileNotFoundError(f"required public file is missing: {relative}")
+    target = destination / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+
+
+def _generate_product_pages(destination: Path) -> None:
+    """Render product pages from current catalogue data into the artifact."""
+    from python import build_product_pages as product_pages
+
+    from python.technical_niche_publication import select_tech_products
+    products = select_tech_products(product_pages.load_products())
+    pages_root = destination / "products"
+    for product in products:
+        relative = product_pages.page_dir(product).relative_to(product_pages.OUT)
+        target = pages_root / relative
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "index.html").write_text(
+            product_pages.render(product, products),
+            encoding="utf-8",
+        )
+
+
+
+# Search Console: 20 Nov 2026 / Not found (404).
+# These legacy product routes are deliberately retired from the public
+# catalogue. Do not recreate them as redirects, product content, offers, or
+# sitemap entries: the requested deletion should let GitHub Pages return its
+# custom 404 page and allow Search Console to drop them over time.
+GSC_RETIRED_PRODUCT_404_ROUTES = {
+    "jiada-space-astronaut-stationery-set-for-boys-with-badge-notebook-and-1",
+    "bausch-lomb-fresh-multi-purpose-500ml-contact-lens-solution-pack-of-1-4",
+    "aasons-electric-drill-variable-angle-grinder-connecting-rod-with-1pc-w-5",
+    "hebezon-expandable-appliance-roller-stand-with-wheels-heavy-duty-mobil-6",
+    "keyboard-case-for-samsung-galaxy-tab-a11-tab-a9-plus-11-folio-cover-sm-2",
+    "boat-airdopes-311-pro-tws-earbuds-32",
+}
+
+
+def _assert_retired_product_routes_absent(destination: Path) -> None:
+    """Fail closed if any owner-requested retired route is regenerated."""
+    for old_slug in GSC_RETIRED_PRODUCT_404_ROUTES:
+        if (destination / "products" / old_slug).exists():
+            raise RuntimeError("Retired GSC 404 URL reappeared in Pages artifact: " + old_slug)
+
+
+def _prune_unverified_product_sitemap_entries(destination: Path) -> None:
+    """Only offer-verified, indexable legacy pages belong in the live sitemap.
+
+    This is a publication gate on the existing artifact, not a new catalogue,
+    identity or recommendation engine. Preserve all old URLs for bookmarks.
+    """
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", ns)
+    sitemap = destination / "sitemap.xml"
+    tree = ET.parse(sitemap)
+    root = tree.getroot()
+    removed = 0
+    retained = 0
+    from python import build_product_pages as product_pages
+    from python.technical_niche_publication import select_tech_products
+    source_products = product_pages.load_products()
+    kept_ids = {str(row["id"]) for row in select_tech_products(source_products)}
+    retired_urls = {
+        product_pages.page_url(row)
+        for row in source_products if str(row["id"]) not in kept_ids
+    }
+    for entry in list(root.findall(f"{{{ns}}}url")):
+        location = entry.find(f"{{{ns}}}loc")
+        url = urlsplit(str(location.text or "") if location is not None else "")
+        if url.hostname != "coupon-world.in" or not url.path.startswith("/products/"):
+            continue
+        if not url.path.endswith("/") or url.query or url.fragment:
+            raise RuntimeError(f"Invalid canonical product URL in sitemap: {url.geturl()}")
+        page_path = destination / url.path.lstrip("/") / "index.html"
+        if not page_path.is_file():
+            if url.geturl() in retired_urls:
+                root.remove(entry)
+                removed += 1
+                continue
+            raise RuntimeError(f"Sitemap refers to missing technical product page: {url.geturl()}")
+        page = page_path.read_text(encoding="utf-8")
+        meta = re.search(r'<meta[ ]+name="robots"[ ]+content="([^"]+)"', page, flags=re.I)
+        if not meta:
+            raise RuntimeError(f"Product page missing robots instruction: {page_path}")
+        if "noindex" in meta.group(1).casefold():
+            root.remove(entry)
+            removed += 1
+        else:
+            retained += 1
+    tree.write(sitemap, encoding="utf-8", xml_declaration=True)
+    print(f"Legacy product sitemap gate: {retained} verified indexable; {removed} unverified omitted")
+
+
+def _render_verified_homepage_counts(destination: Path) -> None:
+    """Never publish stale marketing counts when the generated research data changes.
+
+    These are model research coverage counts, not performance-ranked models,
+    validated retail SKUs, offers, or current-buyability totals.
+    """
+    catalogue = json.loads(
+        (destination / "data/mobile_research_catalogue.json").read_text(encoding="utf-8")
+    )
+    cards = list(catalogue["model_cards"])
+    for filename in ("india_sales_eight_research", "india_recent_manufacturer_research"):
+        intake = json.loads((destination / "data" / f"{filename}.json").read_text(encoding="utf-8"))
+        cards.extend(intake["model_cards"])
+    if len({card["model_key"] for card in cards}) != len(cards):
+        raise RuntimeError("Duplicate public model identity in homepage metrics")
+    audit_file = destination / "data/india_18_budget_phone_research.json"
+    if audit_file.is_file():
+        audit = json.loads(audit_file.read_text(encoding="utf-8"))
+        audited = audit["model_cards"] + audit.get("current_review_cards", [])
+        by_identity = {card["model_key"]: card for card in cards}
+        for row in audited:
+            card = by_identity.get(row["model_key"])
+            if card:
+                card["specifications"] = (row["specifications"] if row.get("current_budget_review")
+                                           else {**row["specifications"], **(card.get("specifications") or {})})
+            else:
+                by_identity[row["model_key"]] = row
+        cards = list(by_identity.values())
+    # The two source-linked flagship phone pages published with the vivo X500
+    # Pro vs iPhone 18 Pro comparison are standalone research entries rather
+    # than rows in the 232-card catalogue feeds. Keep the homepage total in
+    # sync with what visitors can actually open on the site.
+    standalone_phone_pages = 2
+    counts = {
+        "Phone research entries": len(cards) + standalone_phone_pages,
+        "With sourced specifications": sum(bool(card.get("specifications")) for card in cards),
+        "Practical buying guides": len(
+            json.loads((ROOT / "data/phone-guides.json").read_text(encoding="utf-8"))["pages"]
+        ),
+    }
+    home = destination / "index.html"
+    content = home.read_text(encoding="utf-8")
+    for label, correct in counts.items():
+        # Fail closed on structural drift; do not replace unrelated numeric text.
+        pattern = r'(<strong>)\d+(</strong><span>' + re.escape(label) + r'</span>)'
+        content, matches = re.subn(pattern, lambda m: m.group(1) + str(correct) + m.group(2), content)
+        if matches != 1:
+            raise RuntimeError("Cannot safely set homepage research count: " + label)
+    home.write_text(content, encoding="utf-8")
+    print("Homepage research counts verified against generated catalogue:", counts)
+
+
+def _write_discovery_release_manifest(destination: Path) -> None:
+    """Record exactly what this release *offers* for crawling, not GSC indexing.
+
+    The checked-in root sitemap includes historical source entries. Only the
+    generated public sitemap after editorial and noindex gates is authoritative.
+    """
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    sitemap = destination / "sitemap.xml"
+    urls = [
+        node.text or ""
+        for node in ET.parse(sitemap).getroot().iter(ns + "loc")
+    ]
+    if not urls or len(urls) != len(set(urls)):
+        raise RuntimeError("Generated sitemap missing or contains duplicate locations")
+    count_by_type = {
+        "phone_research": 0,
+        "phone_guides_and_budget": 0,
+        "comparison_guides": 0,
+        "tv_and_accessories": 0,
+        "other": 0,
+    }
+    for url in urls:
+        path = urlsplit(url).path
+        if not url.startswith("https://coupon-world.in/"):
+            raise RuntimeError("Generated sitemap contains an external/non-HTTPS URL")
+        if path.startswith(("/phones/", "/hi/phones/")) and not path.startswith(
+            ("/phones/under-25000/", "/hi/phones/under-25000/")
+        ):
+            key = "phone_research"
+        elif path.startswith(("/seo/", "/guides/", "/hi/seo/", "/hi/guides/",
+                              "/phones/under-25000/", "/hi/phones/under-25000/")):
+            key = "phone_guides_and_budget"
+        elif path.startswith(("/compare/", "/hi/compare/")):
+            key = "comparison_guides"
+        elif path.startswith(("/tvs/", "/accessories/", "/hi/tvs/", "/hi/accessories/")):
+            key = "tv_and_accessories"
+        else:
+            key = "other"
+        count_by_type[key] += 1
+    for path in ("/", "/phones/", "/compare/", "/hi/compare/"):
+        if "https://coupon-world.in" + path not in urls:
+            raise RuntimeError("Priority discovery URL missing from generated sitemap: " + path)
+    robots = (destination / "robots.txt").read_text(encoding="utf-8")
+    if ("Allow: /" not in robots or
+            "Sitemap: https://coupon-world.in/sitemap.xml" not in robots):
+        raise RuntimeError("Public crawler and sitemap declarations are not valid")
+    manifest = {
+        "schema_version": 1,
+        "site": "https://coupon-world.in",
+        "generated_utc_date": date.today().isoformat(),
+        "sitemap_url": "https://coupon-world.in/sitemap.xml",
+        "generated_sitemap_url_count": len(urls),
+        "generated_sitemap_categories": count_by_type,
+        "priority_urls_verified_in_generated_sitemap": [
+            "https://coupon-world.in" + path
+            for path in ("/", "/phones/", "/compare/", "/hi/compare/")
+        ],
+        "google_search_console_status": "NOT_MEASURED",
+        "google_indexed_url_count": None,
+        "meaning": (
+            "Technical sitemap and crawl-readiness report only. This file does "
+            "not prove Google indexed, crawled, ranked, or accepted any URL."
+        ),
+    }
+    target = destination / "data/discovery_release_status.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("PUBLIC SITEMAP RELEASE:", len(urls), count_by_type, "GSC indexing: NOT_MEASURED")
+
+
+def _render_recent_phone_sources(destination: Path) -> None:
+    """Expose reviewed India model links without generating retail offers."""
+    from python.india_recent_eight_import import APPROVED, detail_route
+
+    data = json.loads((ROOT / "data/india_recent_phone_sources.json").read_text(encoding="utf-8"))
+    checked = date.fromisoformat(data["checked_on"])
+    if data["market"] != "India":
+        raise ValueError("recent phone sources must be scoped to India")
+
+    def source_link(url: str, label: str) -> str:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None:
+            raise ValueError(f"invalid phone source: {url}")
+        return f'<a class="mobile-research-link" href="{escape(url)}">{escape(label)} ↗</a>'
+
+    cards = []
+    names = set()
+    for model in data["models"]:
+        name = model["name"]
+        if not name.strip() or name.casefold() in names:
+            raise ValueError(f"missing or repeated phone name: {name}")
+        names.add(name.casefold())
+        brand, model_id, _ = APPROVED[name]
+        route = detail_route(f"{brand}|{model_id}")
+        if not (destination / route.lstrip("/") / "index.html").is_file():
+            raise ValueError(f"Missing exact detail page for {name}: {route}")
+        links = [source_link(model["source"], "Manufacturer page")]
+        if model.get("store"):
+            links.append(source_link(model["store"], "Official store listing"))
+        if model.get("context"):
+            links.append(source_link(model["context"], "Brand announcement"))
+        facts = " · ".join(model.get("facts", []))
+        cards.append(
+            '<article class="mobile-research-result-card">'
+            f'<h3><a href="{escape(route)}">{escape(name)}</a></h3><p>{escape(model["evidence"])}</p>'
+            + (f'<p>{escape(facts)}</p>' if facts else "")
+            + f'<p>{" · ".join(links)}</p></article>'
+        )
+
+    answers = []
+    for answer in data["answers"]:
+        # A card whose whole message is "no verified Top 3" helps nobody on the
+        # homepage; publish it again once a verified Top 3 exists.
+        if (answer["answer"].startswith("A verified Top 3 is unavailable")
+                or answer["answer"].startswith("No qualifying offer")):
+            continue
+        links = [source_link(source["url"], source["label"]) for source in answer["sources"]]
+        answers.append(
+            f'<article class="mobile-research-result-card"><h3>{escape(answer["title"])}</h3>'
+            f'<p>{escape(answer["answer"])}</p>'
+            + (f'<p>{" · ".join(links)}</p>' if links else "")
+            + "</article>"
+        )
+
+    section = (
+        '<section id="indiaPhoneSources" class="container mobile-research-new-section" '
+        'aria-labelledby="indiaPhoneSourcesTitle"><div class="section-panel premium-panel">'
+        '<div class="section-heading"><div><span class="section-kicker">INDIA PRODUCT SOURCES</span>'
+        '<h2 id="indiaPhoneSourcesTitle">Recent phones in India</h2>'
+        f'<p>Source check: <time datetime="{checked.isoformat()}">{checked:%d %B %Y}</time>. '
+        'Open the manufacturer or store to see product photos and check current price and delivery.</p>'
+        '<p><a href="/seo/india-30-phone-price-watch.html">India phone price watch · 30 models</a></p>'
+        '</div></div><div class="mobile-research-results">'
+        + "".join(cards) + '</div>'
+        + ('<h3>Source-checked phone answers</h3><div class="mobile-research-results">'
+           + "".join(answers) + "</div>" if answers else "")
+        + "</div></section>"
+    )
+    home = destination / "index.html"
+    html = home.read_text(encoding="utf-8")
+    placeholder = "<!-- REVIEWED_INDIA_PHONE_SOURCES -->"
+    if html.count(placeholder) != 1:
+        raise RuntimeError("missing or repeated recent phone source section")
+    from scripts.cuelinks_phone_deals import render_phone_deals
+    home.write_text(html.replace(placeholder, section).replace(
+        "<!-- CUELINKS_PHONE_DEALS -->", render_phone_deals()), encoding="utf-8")
+
+
+
+def _generate_assistant_category_research(destination: Path) -> None:
+    """Publish a small factual subset for the on-site assistant, never internal offers."""
+    records = []
+    seen = set()
+    for source in ("data/india_tv_earbuds_40_catalogue.json", "data/category_research_verified.json"):
+        payload = json.loads((ROOT / source).read_text(encoding="utf-8"))
+        if payload.get("mode") not in ("DATED_RESEARCH_ONLY_NO_LIVE_OFFERS", "CATEGORY_RESEARCH_ONLY"):
+            raise RuntimeError("Assistant category catalogue source is no longer publication-approved")
+        for row in payload.get("records", []):
+            category = str(row.get("category", ""))
+            if category == "accessories" and re.search(r"earbuds?|earphones?|true wireless|\\btws\\b", str(row.get("product_type", "")), re.I):
+                category = "earbuds"
+            if category not in {"tvs", "earbuds", "accessories"}:
+                continue
+            brand, model = str(row.get("brand", "")).strip(), str(row.get("model", "")).strip()
+            key = (brand.casefold(), model.casefold())
+            if not brand or not model or key in seen:
+                continue
+            source_url = str(row.get("source_url", ""))
+            if not source_url.startswith("https://"):
+                continue
+            # Include only attributed factual specifications. Retain source
+            # reliability labels and do not expose any dated merchant quote.
+            fields = []
+            for spec in row.get("specifications", []):
+                if not isinstance(spec, dict):
+                    continue
+                label, value = str(spec.get("label", "")), str(spec.get("value", ""))
+                field_url = str(spec.get("source_url", ""))
+                if not (label.strip() and value.strip() and field_url.startswith("https://")):
+                    continue
+                fields.append({
+                    "label": label[:90], "value": value[:250],
+                    "source_url": field_url,
+                    "evidence": str(spec.get("evidence", "SOURCE_ATTRIBUTED"))[:110],
+                })
+            if not fields:
+                continue
+            # Reuse ONLY existing reviewed retailer research URLs. Never
+            # convert an exact-model research link into live-stock/buy eligibility.
+            links = []
+            approved_hosts = {
+                "amazon": {"amazon.in", "www.amazon.in"},
+                "flipkart": {"flipkart.com", "www.flipkart.com"},
+                "croma": {"croma.com", "www.croma.com"},
+            }
+            for store in ("amazon", "flipkart", "croma"):
+                info = (row.get("retailers") or {}).get(store)
+                if not isinstance(info, dict):
+                    continue
+                url = str(info.get("retailer_research_url") or "").strip()
+                parsed = urlsplit(url)
+                if (parsed.scheme != "https" or parsed.netloc.lower() not in approved_hosts[store]
+                        or parsed.username or parsed.password):
+                    continue
+                scope = str(info.get("link_scope") or "")
+                if scope not in {
+                    "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
+                    "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+                }:
+                    continue
+                exact = (scope == "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER"
+                         and info.get("exact_model_link_verified") is True)
+                links.append({
+                    "retailer": store, "url": url,
+                    "exact_model_link": exact, "affiliate": store == "amazon",
+                })
+            records.append({
+                "category": category, "brand": brand, "model": model,
+                "model_code": str(row.get("model_code") or row.get("manufacturer_model_code") or "")[:90],
+                "product_type": str(row.get("product_type", ""))[:90],
+                "source_url": source_url,
+                "source_status": str(row.get("source_status") or row.get("review_status") or "SOURCE_ATTRIBUTED")[:140],
+                "reviewed_at": str(row.get("reviewed_at", ""))[:20],
+                "specifications": fields[:20],
+                "retailer_links": links,
+            })
+            seen.add(key)
+    if not records:
+        raise RuntimeError("No attributable category research for assistant")
+    target = destination / "data" / "assistant_category_research.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({
+        "mode": "PUBLIC_RESEARCH_ASSISTANT_NO_OFFERS", "records": records,
+        "notice": "Dated source-attributed research, not independently tested rankings, live offers or availability.",
+    }, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def _generate_research_catalogue(destination: Path) -> None:
+    """Write a sanitized discovery index derived from existing research files."""
+    from python.mobile_research_catalogue import build_public_catalogue
+    from python.mobile_p0_identity import enrich_public_catalogue
+
+    target = destination / "data" / "mobile_research_catalogue.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        json.dumps(enrich_public_catalogue(build_public_catalogue(ROOT), ROOT), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _merge_one_time_phone_observations(destination: Path) -> None:
+    path = os.environ.get("CW_OUTSIDE_TOP30_SNAPSHOT")
+    if not path or not Path(path).is_file():
+        return
+    staged = json.loads(Path(path).read_text(encoding="utf-8"))["snapshot"]
+    target = destination / "data" / "retailer_price_observations.json"
+    current = json.loads(target.read_text(encoding="utf-8-sig"))
+    for key, incoming in staged["models"].items():
+        saved = current["models"].setdefault(key, [])
+        for configuration in incoming:
+            match = next((c for c in saved if c.get("variant") == configuration["variant"]
+                          and c.get("pincode") == configuration["pincode"]), None)
+            if match is None:
+                saved.append(configuration)
+                continue
+            offers = {offer["retailer"]: offer for offer in match["offers"]}
+            for offer in configuration["offers"]:
+                previous = offers.get(offer["retailer"])
+                if previous is None or offer["observed_at"] > previous.get("observed_at", ""):
+                    offers[offer["retailer"]] = offer
+            match["offers"] = list(offers.values())
+            match["lowest_observed_retailer"] = None
+    current["counts"].update(models=len(current["models"]),
+                             configurations=sum(map(len, current["models"].values())),
+                             retailer_rows=sum(len(c["offers"]) for rows in current["models"].values() for c in rows))
+    target.write_text(json.dumps(current, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _merge_authorized_offer_snapshot(destination: Path) -> None:
+    """Expose a sanitized Top-30 price snapshot to the existing public panel.
+
+    The offer store itself is private build input. Only exact retailer URL,
+    variant, price, stock and timestamp fields are copied into the already
+    allow-listed observation shape. Research-only QuickCommerce rows never
+    enter this merge.
+    """
+    store_path = ROOT / "data" / "retailer_offers.json"
+    target_path = destination / "data" / "retailer_price_observations.json"
+    if not store_path.is_file() or not target_path.is_file():
+        return
+    store = json.loads(store_path.read_text(encoding="utf-8-sig"))
+    payload = json.loads(target_path.read_text(encoding="utf-8-sig"))
+    models = payload.setdefault("models", {})
+    added = 0
+    for offer in store.get("offers", []) if isinstance(store, dict) else []:
+        if not isinstance(offer, dict) or offer.get("source_type") != "quickcommerce_authorized_api":
+            continue
+        model_key = str(offer.get("model_key") or offer.get("product_id") or "").strip()
+        if not model_key:
+            continue
+        metadata = offer.get("metadata") if isinstance(offer.get("metadata"), dict) else {}
+        variant = str(offer.get("variant") or "").strip()
+        if not variant:
+            continue
+        configuration = next(
+            (
+                item for item in models.setdefault(model_key, [])
+                if isinstance(item, dict) and str(item.get("variant") or "").strip() == variant
+            ),
+            None,
+        )
+        if configuration is None:
+            configuration = {
+                "ram_gb": metadata.get("ram_gb"),
+                "storage_gb": metadata.get("storage_gb"),
+                "color": metadata.get("color") or "Colour not stated",
+                "variant": variant,
+                "pincode": metadata.get("pincode") or "110001",
+                "offers": [],
+                "lowest_observed_retailer": None,
+                "comparison_scope": "same exact provider-listed configuration; current authorized observation",
+                "purchase_eligible": False,
+            }
+            models[model_key].append(configuration)
+        observed = {
+            "retailer": str(offer.get("retailer") or "flipkart"),
+            "retailer_product_id": str(offer.get("retailer_product_id") or ""),
+            "title": str(offer.get("title") or ""),
+            "price": offer.get("price"),
+            "currency": str(offer.get("currency") or "INR"),
+            "availability": str(offer.get("availability") or "unknown"),
+            "observed_at": str(offer.get("checked_at") or offer.get("last_checked") or ""),
+            "product_url": str(offer.get("product_url") or ""),
+            "source": "quickcommerce_authorized_api",
+            "history": [{
+                "observed_at": str(offer.get("checked_at") or offer.get("last_checked") or ""),
+                "price": offer.get("price"),
+                "availability": str(offer.get("availability") or "unknown"),
+            }],
+        }
+        offers = configuration.setdefault("offers", [])
+        replaced = False
+        for index, current in enumerate(offers):
+            if isinstance(current, dict) and (
+                current.get("retailer") == observed["retailer"]
+                and current.get("retailer_product_id") == observed["retailer_product_id"]
+            ):
+                offers[index] = observed
+                replaced = True
+                break
+        if not replaced:
+            offers.append(observed)
+            added += 1
+        configuration["purchase_eligible"] = any(
+            isinstance(item, dict)
+            and item.get("availability") == "in_stock"
+            and isinstance(item.get("price"), (int, float))
+            and item.get("price") > 0
+            for item in offers
+        )
+    payload["authorized_offer_watch"] = {
+        "provider": "quickcommerce_authorized_api",
+        "refreshed_at_utc": store.get("refreshed_at_utc") if isinstance(store, dict) else None,
+        "model_count": store.get("model_count") if isinstance(store, dict) else 0,
+        "offer_count": store.get("offer_count") if isinstance(store, dict) else 0,
+    }
+    payload["counts"] = {
+        **(payload.get("counts") if isinstance(payload.get("counts"), dict) else {}),
+        "authorized_offer_rows_added": added,
+        "authorized_offer_models": sum(
+            1 for rows in models.values()
+            if any(isinstance(row, dict) and any(
+                isinstance(item, dict) and item.get("source") == "quickcommerce_authorized_api"
+                for item in row.get("offers", [])
+            ) for row in rows if isinstance(row, dict))
+        ),
+    }
+    target_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def _validate_public_content(output: Path) -> None:
+    preview_path = output / "data" / "mobile_research_preview.json"
+    preview = json.loads(preview_path.read_text(encoding="utf-8"))
+    rows = preview.get("products")
+    if preview.get("mode") != "PUBLIC_TECHNICAL_RESEARCH_PREVIEW" or not preview.get("default_enabled"):
+        raise RuntimeError("public mobile research preview must remain explicitly enabled and research-only")
+    if not isinstance(rows, list) or len(rows) != 10:
+        raise RuntimeError("public mobile research preview must contain exactly 10 variants")
+    ids = [row.get("canonical_product_id") for row in rows]
+    if len(ids) != len(set(ids)) or any(not item for item in ids):
+        raise RuntimeError("public mobile research preview contains duplicate or missing canonical IDs")
+    for row in rows:
+        commerce = row.get("commerce") or {}
+        if any(commerce.get(key) not in (None, False, "") for key in ("price", "stock")):
+            raise RuntimeError("research preview exposes commerce data")
+        if commerce.get("purchase_cta_eligible") or commerce.get("publication_eligible"):
+            raise RuntimeError("research preview exposes a commerce CTA")
+
+    catalogue_path = output / "data" / "mobile_research_catalogue.json"
+    catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    discovery_rows = catalogue.get("records")
+    if catalogue.get("mode") != "PUBLIC_MOBILE_RESEARCH_CATALOGUE" or not isinstance(discovery_rows, list):
+        raise RuntimeError("public mobile research catalogue has an invalid mode or record list")
+    model_cards = catalogue.get("model_cards")
+    if not isinstance(model_cards, list) or len(model_cards) != 232:
+        raise RuntimeError("public mobile research catalogue must expose 232 primary model cards")
+    if catalogue.get("source_counts", {}).get("visible_model_cards") != len(model_cards):
+        raise RuntimeError("public model card count does not match source reconciliation")
+    model_keys = [card.get("model_key") for card in model_cards]
+    if any(not key for key in model_keys) or len(model_keys) != len(set(model_keys)):
+        raise RuntimeError("public mobile research catalogue contains duplicate or missing model card keys")
+    required_card_fields = {"brand", "model", "status", "specifications", "missing_specifications", "source_urls", "image_status"}
+    for card in model_cards:
+        if not required_card_fields <= set(card):
+            raise RuntimeError("public model card is missing technical coverage metadata")
+        photo = card.get("photo")
+        if card["image_status"] == "VERIFIED_MATCH":
+            if not photo or not (output / photo["url"].lstrip("/")).is_file():
+                raise RuntimeError("approved model photo missing from the public artifact")
+        elif card["image_status"] != "PLACEHOLDER" or photo:
+            raise RuntimeError("public model card image rights are not explicitly cleared")
+        for key, item in (card.get("specifications") or {}).items():
+            if not isinstance(item, dict) or not str(item.get("source_url") or "").startswith("https://"):
+                raise RuntimeError("public model card contains an unsupported specification source")
+        if not isinstance(card.get("missing_specifications"), list):
+            raise RuntimeError("public model card missing-specification list is invalid")
+    keys = [row.get("record_key") for row in discovery_rows]
+    if any(not key for key in keys) or len(keys) != len(set(keys)):
+        raise RuntimeError("public mobile research catalogue contains duplicate or missing record keys")
+    allowed_statuses = {"OFFICIAL_VERIFIED", "PARTIALLY_VERIFIED", "RESEARCH_ONLY", "NEEDS_VERIFICATION"}
+    for row in discovery_rows:
+        if row.get("status") not in allowed_statuses:
+            raise RuntimeError("public mobile research catalogue contains an unknown evidence status")
+        commerce = row.get("commerce") or {}
+        if any(commerce.get(key) not in (None, False, "") for key in ("price", "stock")):
+            raise RuntimeError("public mobile research catalogue exposes commerce data")
+        if commerce.get("purchase_cta_eligible") or commerce.get("publication_eligible"):
+            raise RuntimeError("public mobile research catalogue exposes a commerce CTA")
+        if row.get("status") == "OFFICIAL_VERIFIED" and not set(("brand", "model", "ram_gb", "storage_gb")) <= set(row.get("verified_fields") or []):
+            raise RuntimeError("officially verified discovery row is missing exact variant fields")
+    # India identity remains independent from research specifications and stock.
+    # No unconfirmed India model or RAM/storage variant becomes a purchase CTA.
+    for card in model_cards:
+        identity = card.get("india_identity_evidence") or {}
+        variants = identity.get("verified_variants") or []
+        if identity.get("status") not in {"INDIA_EXACT_VARIANT_DOCUMENTED", "INDIA_IDENTITY_OR_VARIANT_UNCONFIRMED"}:
+            raise RuntimeError("Missing strict Indian market identity gate: " + str(card.get("model_key")))
+        if bool(variants) != (identity["status"] == "INDIA_EXACT_VARIANT_DOCUMENTED"):
+            raise RuntimeError("India status/variant contradiction: " + card["model_key"])
+        if identity.get("purchase_eligible") is not False or identity.get("current_stock_verified") is not False or identity.get("current_price_verified") is not False:
+            raise RuntimeError("India manufacturer proof was incorrectly promoted to a live retailer offer")
+        if len(variants) != len({(v["ram_gb"], v["storage_gb"]) for v in variants}):
+            raise RuntimeError("Duplicated India variant for " + card["model_key"])
+
+    card_record_keys = [key for card in model_cards for key in (card.get("discovery_record_keys") or [])]
+    if sorted(card_record_keys) != sorted(keys):
+        raise RuntimeError("public model cards do not retain each discovery record exactly once")
+    preview_ids = [row.get("canonical_product_id") for row in rows]
+    card_preview_ids = [key for card in model_cards for key in (card.get("frozen_variant_ids") or [])]
+    if sorted(card_preview_ids) != sorted(preview_ids):
+        raise RuntimeError("public model cards do not retain each frozen variant exactly once")
+
+    coupons_path = output / "coupons.json"
+    coupons = json.loads(coupons_path.read_text(encoding="utf-8"))
+    if not isinstance(coupons, list):
+        raise RuntimeError("public coupons.json must contain a list")
+    approved_hosts = {"amazon.in", "www.amazon.in", "amzn.in", "www.amzn.in", "flipkart.com", "www.flipkart.com", "croma.com", "www.croma.com"}
+    for row in coupons:
+        if not isinstance(row, dict) or row.get("cta_eligible") is not True:
+            continue
+        try:
+            from urllib.parse import urlparse
+
+            parsed = urlparse(str(row.get("link") or ""))
+            price = float(str(row.get("price") or "").replace(",", "").replace("₹", ""))
+        except (TypeError, ValueError):
+            raise RuntimeError("public CTA row has an invalid price or URL")
+        if row.get("active") is not True or price <= 0 or str(row.get("availability") or "").casefold() not in {"in_stock", "in stock", "available", "available_now"}:
+            raise RuntimeError("public CTA row is missing active, positive-price and in-stock evidence")
+        if parsed.scheme != "https" or parsed.hostname not in approved_hosts:
+            raise RuntimeError("public CTA row points to an unapproved retailer host")
+        if row.get("identity_verified") is not True and str(row.get("catalog_status") or "").casefold() != "verified":
+            raise RuntimeError("public CTA row is missing verified identity evidence")
+
+    for path in output.rglob("*"):
+        if not path.is_file() or path.suffix.lower() not in {".html", ".js", ".json", ".css", ".txt", ".xml", ".svg"}:
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for pattern in SECRET_PATTERNS:
+            if pattern.search(text):
+                raise RuntimeError(f"sensitive content pattern found in public artifact: {path.relative_to(output)}")
+        if "products" in path.relative_to(output).parts:
+            # Product pages must not carry an active CTA beside an
+            # unavailable price. Verified offer pages are allowed only
+            # through the renderer's explicit offer decision.
+            if re.search(r"price-unavailable.*?<a class=\"cta\" href=", text, re.S):
+                raise RuntimeError(f"stale active CTA beside unavailable price: {path.relative_to(output)}")
+
+
+def build(output: Path) -> Path:
+    output = output.resolve()
+    if output == ROOT or output in ROOT.parents:
+        raise ValueError("public artifact output cannot replace the repository")
+    source_paths = [ROOT / item for item in PUBLIC_FILES + PUBLIC_SOURCE_DIRECTORIES]
+    if any(output == source or source in output.parents for source in source_paths):
+        raise ValueError("public artifact output cannot overlap a source path")
+    if output.exists():
+        shutil.rmtree(output)
+    output.mkdir(parents=True)
+
+    for relative in PUBLIC_FILES + PUBLIC_DATA_FILES:
+        _copy_file(relative, output)
+    for relative in PUBLIC_DIRECTORIES:
+        source = ROOT / relative
+        if not source.is_dir():
+            raise FileNotFoundError(f"required public directory is missing: {relative}")
+        shutil.copytree(source, output / relative)
+
+    # Fail closed: source history stays intact, but visitors and the public
+    # catalogue see only reviewed technical products.
+    from python import build_product_pages as legacy_product_pages
+    from python.technical_niche_publication import publish_tech_subset
+    technical_report = publish_tech_subset(output, legacy_product_pages.load_products())
+    print("TECHNICAL-NICHE PUBLICATION:", technical_report)
+
+    _generate_research_catalogue(output)
+    _merge_authorized_offer_snapshot(output)
+    _merge_one_time_phone_observations(output)
+    _generate_assistant_category_research(output)
+    # Add the eight missing market-source models as a separate research lane;
+    # never mutate the frozen 232-model catalogue or quality ranking.
+    from python.india_missing_eight_pages import publish_eight
+    publish_eight(output)
+    # Source-only additions: public research search, never commercial catalogue.
+    from python.india_recent_eight_import import publish_recent
+    publish_recent(output)
+    # Apply existing reviewed media permissions independently of SKU/price eligibility.
+    from python.mobile_research_catalogue import _load_model_photos
+    for filename in ("india_sales_eight_research", "india_recent_manufacturer_research"):
+        target = output / "data" / (filename + ".json")
+        feed = json.loads(target.read_text(encoding="utf-8"))
+        photos = _load_model_photos(ROOT, feed["model_cards"], intake=True)
+        for card in feed["model_cards"]:
+            if card["model_key"] in photos:
+                card["reviewed_model_photo"] = photos[card["model_key"]]
+                card["photo_rights_status"] = "CLEARED_LICENSED_MODEL_PHOTOGRAPH"
+        target.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _render_recent_phone_sources(output)
+
+    # Product pages are generated from the same fail-closed renderer used
+    # for local review. Never copy stale HTML from the source checkout.
+    _generate_product_pages(output)
+    _assert_retired_product_routes_absent(output)
+
+    from python.phone_guides import render_phone_guides
+    render_phone_guides(output)
+
+    # Publish only an editorially selected subset of the same source-linked
+    # mobile research catalogue. No ranking, new engines or offers are added.
+    from python.phone_research_pages import render_phone_research_pages
+    render_phone_research_pages(output)
+
+    # Hindi pages reuse exactly the same curated English guide/model sources;
+    # category budget pages stay noindex until strict ranked evidence exists.
+    from python.phone_hindi_pages import build as render_hindi_phone_pages
+    render_hindi_phone_pages(output)
+
+    # One topic gets a bespoke, data-led page in both languages (lab runtimes
+    # joined with maker battery specs); it replaces the generic template.
+    from python.battery_runtime_guide import render as render_battery_runtime_guide
+    render_battery_runtime_guide(output)
+
+    # Extend the same evidence-first static publication path to both adjacent
+    # categories. Research pages do not change core recommendation/offer gates.
+    from python.category_research_pages import publish_category_research_pages
+    publish_category_research_pages(output)
+
+    # Publish the expanded 50-model TV research catalogue with AI illustrations
+    # and retailer research links. This remains a research catalogue: no live
+    # stock or lowest-price claim is admitted by this route.
+    from python.tv_50_live_page import build as publish_tv_50_catalogue
+    publish_tv_50_catalogue(output)
+
+    # Add the dated TV/earbud research routes after the 50-TV hub is rendered,
+    # so indexable Luxone pages remain linked from the final TV hub.
+    from python.tv_earbuds_workbook_pages import publish_workbook_catalogue
+    publish_workbook_catalogue(output)
+
+    from python.tv_size_calculator import publish as publish_tv_size_calculator
+    publish_tv_size_calculator(output)
+
+    from python.tv_guide_pages import publish as publish_tv_guide
+    publish_tv_guide(output)
+
+    # Add source-supported Q3 India market-demand research from the same
+    # reviewed public Pages path. The 232-phone core remains unchanged.
+    from python.india_sales_priority_pages import publish_sales_priority
+    publish_sales_priority(output)
+
+    # Use historical demand only to prioritize source-backed editorial coverage.
+    from python.search_demand_pages import publish_search_demand
+    publish_search_demand(output)
+
+    # Reuse the approved model publication gate: two bilingual Top30 research hubs,
+    # no thin unverified model SEO pages, new scores, offers or ranking engine.
+    from python.search_demand_pages import publish_top30_research_hubs
+    publish_top30_research_hubs(output)
+
+    # Publish the reviewed long-tail smartphone intent pages. These pages use
+    # OEM-linked model evidence and keep dated/reference prices separate from
+    # live stock claims, so keyword coverage does not create thin duplicates.
+    from python.long_tail_mobile_pages import publish as publish_long_tail_mobile_pages
+    publish_long_tail_mobile_pages(output)
+
+    # Dated, OEM-linked under-₹15,000 India shortlist and detail pages.
+    # This is a research lane; it does not promote unverified stock to a live offer.
+    from python.under_15000_current_pages import publish as publish_under_15000
+    publish_under_15000(output)
+
+    # Add a source-only listing audit; the frozen model and retailer registries
+    # stay untouched, and the existing public search overlays duplicate IDs.
+    from python.india_18_budget_phone_audit import publish as publish_eighteen_audit
+    publish_eighteen_audit(output)
+    _render_verified_homepage_counts(output)
+
+    from scripts.daily_phone_prices import publish as publish_daily_phone_prices
+    publish_daily_phone_prices(output, os.environ.get("CW_DAILY_PRICE_SNAPSHOT"))
+
+    # Consolidate repeated/unsupported landing-page batches into reviewed guides.
+    from python.publication_policy import apply_policy
+    apply_policy(output)
+
+    # Publish only reviewed, source-backed question answers after cleanup. The
+    # publisher groups 1,000 historical wordings into semantic questions and
+    # adds only the approved answer routes to the sitemap.
+    from python.mobile_query_answers import publish_answers
+    publish_answers(output)
+
+    # Publish the exact, source-linked flagship pages requested for the current
+    # vivo X500 Pro vs iPhone 18 Pro comparison. Keep this before sitemap and
+    # internal-link reconciliation so the routes are audited like every other
+    # public page.
+    from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
+    publish_x500_iphone_comparison(output)
+
+    # The source sitemap still lists historical catalogue URLs. Keep those
+    # pages online, but do not encourage indexing without current offer proof.
+    _prune_unverified_product_sitemap_entries(output)
+    # The checked-in source sitemap is historical. Remove only nonindexable,
+    # redirecting, alternate-canonical or missing URLs in the built artifact.
+    from scripts.sitemap_canonical_audit import reconcile
+    sitemap_report = reconcile(output)
+    report_path = output / "data/sitemap_integrity_report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(sitemap_report, indent=2) + "\n", encoding="utf-8")
+    print("Generated sitemap cleanup:", sitemap_report["retained"], "retained,", sitemap_report["removed"], "stale removed")
+    # Attach only current, exact-model Cuelinks offers to existing pages;
+    # canonical URLs and deliberately held noindex pages remain unchanged.
+    from scripts.cuelinks_model_offers import publish_model_offers
+    publish_model_offers(output)
+
+    _write_discovery_release_manifest(output)
+
+    # Homepage entry block: source-checked phones by budget and TVs by size.
+    from python.homepage_picks import inject as inject_homepage_picks
+    inject_homepage_picks(output)
+
+    from python.affiliate_links import tag_public_artifact
+    tag_public_artifact(output)
+
+    # Measure whether a Googlebot-like HTML-link crawl can discover pages.
+    # Sitemap visibility is not indexing; never claim GSC success here.
+    from scripts.internal_link_audit import audit as audit_internal_links, verify_priority
+    link_report = audit_internal_links(output)
+    verify_priority(link_report)
+    target = output / "data/internal_link_discovery_report.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(link_report, indent=2) + "\n", encoding="utf-8")
+    print("STATIC HTML LINK DISCOVERY:", link_report["sitemap_urls_reachable_from_home"],
+          "/", link_report["sitemap_indexable_url_count"], "sitemap URLs reachable;",
+          link_report["sitemap_urls_without_homepage_link_path"], "unlinked")
+
+    leaked = []
+    for path in output.rglob("*"):
+        parts = path.relative_to(output).parts
+        if path.name in FORBIDDEN_NAMES or any(part in FORBIDDEN_NAMES for part in parts):
+            leaked.append(str(path.relative_to(output)))
+    if leaked:
+        raise RuntimeError("forbidden files entered public artifact: " + ", ".join(leaked))
+    # One lightweight shared stylesheet keeps the generated guides, model pages,
+    # TV/audio research and price watch aligned with the homepage branding.
+    for page in output.rglob("*.html"):
+        if page == output / "index.html":
+            continue
+        markup = page.read_text(encoding="utf-8")
+        if "</head>" in markup and re.search(r"<body\b", markup):
+            markup = markup.replace("</head>", '<link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"></head>', 1)
+            markup = re.sub(r"<body\b", '<body data-cw-theme="navy-mint"', markup, count=1)
+            page.write_text(markup, encoding="utf-8")
+    # Site-wide search / AI-search baseline (OG image, titles, descriptions, JSON-LD, llms.txt).
+    from python.seo_polish import polish as seo_polish
+    seo_polish(output)
+    # Apply the existing analytics property only on reviewed entry points.
+    from python.pilot_analytics import inject as inject_pilot_analytics
+    inject_pilot_analytics(output)
+    _validate_public_content(output)
+    return output
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(f"public artifact ready: {build(args.output)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
