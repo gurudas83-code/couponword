@@ -47,7 +47,7 @@ jobs:
       - name: Build the official public artifact
         run: python scripts/build_public_pages.py --output public
       - name: Verify audited phone details and exact availability boundaries
-        run: python -m unittest -q test_india_18_budget_phone_audit
+        run: python -m unittest -q test_india_18_budget_phone_audit test_under_15000_model_reviews
       - name: Run production-equivalent page SEO audit
         run: python -m unittest -q test_page_seo_ai_audit
       - name: Verify published 11-model hub and 251-model discovery
