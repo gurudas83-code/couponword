@@ -86,10 +86,15 @@ class PublicationPolicyTests(unittest.TestCase):
             intake = json.loads((PUBLIC / "data" / f"{filename}.json").read_text(encoding="utf-8"))
             cards.extend(intake["model_cards"])
         self.assertEqual(len({card["model_key"] for card in cards}), len(cards))
+        audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
+        by_key = {card["model_key"]: bool(card.get("specifications")) for card in cards}
+        for model in audited["model_cards"]:
+            key = model["model_key"]
+            by_key[key] = by_key.get(key, False) or bool(model["specifications"])
         guides = json.loads((Path(__file__).resolve().parent / "data/phone-guides.json").read_text(encoding="utf-8"))
         values = (
-            ("Phone research entries", len(cards) + 2),
-            ("With sourced specifications", sum(bool(c.get("specifications")) for c in cards)),
+            ("Phone research entries", len(by_key) + 2),
+            ("With sourced specifications", sum(by_key.values())),
             ("Practical buying guides", len(guides["pages"])),
         )
         for label, value in values:
