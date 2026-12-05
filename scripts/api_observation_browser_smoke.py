@@ -49,7 +49,12 @@ def run(root):
                     assert not any("retailer_price_observations" in request for request in requests)
                     page.locator("#heroSearch").fill("Samsung Galaxy A56 5G")
                     page.locator("#heroSearchButton").click()
-                    button = page.locator('#mobileResearchResults [data-price-observations="samsung|galaxy a56 5g"]').first
+                    card = page.locator('#mobileResearchResults [data-mobile-model-card="samsung|galaxy a56 5g"]').first
+                    store = card.locator(".cw-compact-store")
+                    assert store.get_attribute("open") is None
+                    store.locator("summary").click()
+                    assert not any("retailer_price_observations" in request for request in requests)
+                    button = store.locator('[data-price-observations="samsung|galaxy a56 5g"]').first
                     button.click()
                     panel = button.locator("..").locator("[data-api-price-panel]")
                     panel.get_by_text("Price & availability observations", exact=True).wait_for()
