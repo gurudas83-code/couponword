@@ -139,6 +139,9 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
     const translated = Array.from(element("mobileResearchResults").innerHTML.matchAll(/class="research-top3-result"[\s\S]*?data-mobile-model-card="([^"]+)"/g), m => m[1]);
     assert.deepEqual(translated, midRanked, query + " must reach the normal Top 3 sorter");
   }
+  routeContext.window.CouponWorldMobileResearch.isResearchQuery = research.isResearchQuery;
+  assert.equal(vm.runInContext('submitMobileResearchIfApplicable("Karbonn Rebel 4G")', routeContext), true);
+  assert.equal(routedSearch, "Karbonn Rebel 4G");
   const five = [
     ["Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"],
     ["Lava Bold N2 5G", "lava|bold n2 5g", "lava-bold-n2-5g"],
