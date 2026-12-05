@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const catalogue = JSON.parse(fs.readFileSync("public/data/mobile_research_catalogue.json", "utf8"));
 const recent = JSON.parse(fs.readFileSync("public/data/india_recent_manufacturer_research.json", "utf8"));
 const audited = JSON.parse(fs.readFileSync("public/data/india_18_budget_phone_research.json", "utf8"));
-const allCards = audited.model_cards.filter(c => c.research_budget_reference).concat(catalogue.model_cards, recent.model_cards);
+const allCards = audited.model_cards.concat(audited.current_review_cards).filter(c => c.research_budget_reference).concat(catalogue.model_cards, recent.model_cards);
 const preview = JSON.parse(fs.readFileSync("data/mobile_research_preview.json", "utf8"));
 assert.equal(catalogue.model_cards.length, 232);
 
@@ -139,6 +139,34 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
     const translated = Array.from(element("mobileResearchResults").innerHTML.matchAll(/class="research-top3-result"[\s\S]*?data-mobile-model-card="([^"]+)"/g), m => m[1]);
     assert.deepEqual(translated, midRanked, query + " must reach the normal Top 3 sorter");
   }
+  routeContext.window.CouponWorldMobileResearch.isResearchQuery = research.isResearchQuery;
+  assert.equal(vm.runInContext('submitMobileResearchIfApplicable("Karbonn Rebel 4G")', routeContext), true);
+  assert.equal(routedSearch, "Karbonn Rebel 4G");
+  const five = [
+    ["Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"],
+    ["Lava Bold N2 5G", "lava|bold n2 5g", "lava-bold-n2-5g"],
+    ["Lava Shark 2 5G", "lava|shark 2 5g", "lava-shark-2-5g"],
+    ["Karbonn Rebel 4G", "karbonn|rebel", "karbonn-rebel-4g"],
+    ["POCO C85 5G", "poco|c85 5g", "poco-c85-5g"],
+  ];
+  assert.equal(audited.current_review_cards.length, five.length);
+  for (const [name, key, slug] of five) {
+    const results = research.search(name);
+    assert.equal(results.filter(i => i.card.model_key === key && i.card.current_budget_review).length, 1, name);
+    assert.match(element("mobileResearchResults").innerHTML, new RegExp('href="/phones/under-15000/' + slug + '/"'));
+    const ranked = research.search("top 3 " + name + " under 15000");
+    const supplied = audited.current_review_cards.find(c => c.model_key === key);
+    if (!supplied.research_budget_reference) {
+      assert(!ranked.some(i => i.card.model_key === key), name + " should not rank without current review evidence");
+      assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 0, name);
+    }
+    assert(!ranked.some(i => i.card.model_key === "lava|bold n2"), name + " must not accidentally rank the 4G sibling");
+  }
+  const c85 = research.search("POCO C85 5G").find(i => i.card.model_key === "poco|c85 5g");
+  assert.match(c85.card.specifications.chipset.value, /Dimensity 6300/);
+  assert.doesNotMatch(c85.card.specifications.chipset.value, /G81/);
+  assert.equal(research.search("Lava Bold N2 5G").filter(i => i.card.model_key === "lava|bold n2").length, 0);
+
   const eligibleAudited = audited.model_cards.filter(c => c.research_budget_reference);
   assert.equal(eligibleAudited.length, 4);
   assert(eligibleAudited.some(c => midRanked.includes(c.model_key)), "A reviewed audit model can earn an ordinary Top 3 slot");
@@ -159,7 +187,7 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
   assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "must not cross-match RAM/storage");
   result = research.search("top 3 poco m7 pro 5g under 14999 6gb 128gb");
   assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "under excludes price equal to cap");
-  for (const unavailable of ["poco x6 neo 5g", "infinix note 40x 5g", "samsung galaxy a16 5g", "poco c85 5g", "lava shark 2 5g"]) {
+  for (const unavailable of ["poco x6 neo 5g", "infinix note 40x 5g", "samsung galaxy a16 5g"]) {
     result = research.search("top 3 " + unavailable + " under 15000");
     assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 0,
       unavailable + " must not earn a dated-budget recommendation on unsupported proof");

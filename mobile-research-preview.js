@@ -390,7 +390,7 @@
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=budget-eligibility-v1", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=budget-eligibility-v2", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -474,18 +474,33 @@
         if (audit && audit.mode === "AUDITED_INDIA_PHONE_MODELS_RESEARCH_ONLY" &&
             Array.isArray(audit.model_cards) && Array.isArray(audit.records) && audit.model_cards.length === 18 &&
             new Set(audit.model_cards.map(function (card) { return card.model_key; })).size === audit.model_cards.length) {
-          var auditRecords = new Map(audit.records.map(function (row) { return [row.record_key, row]; }));
+          var reviewCards = audit.current_review_cards, reviewRecords = audit.current_review_records;
+          var extraReview = Array.isArray(reviewCards) && reviewCards.length === 5 && Array.isArray(reviewRecords) &&
+            new Set(audit.model_cards.concat(reviewCards).map(function (card) { return card.model_key; })).size === 23;
+          var records = extraReview ? audit.records.concat(reviewRecords) : audit.records;
+          var auditRecords = new Map(records.map(function (row) { return [row.record_key, row]; }));
           var byModel = new Map(inventoryCards.map(function (card, i) { return [card.model_key, i]; }));
-          audit.model_cards.forEach(function (card) {
+          (extraReview ? audit.model_cards.concat(reviewCards) : audit.model_cards).forEach(function (card) {
             if (!card || card.status !== "RESEARCH_ONLY" || card.source_audit_overlay !== true ||
                 card.purchase_eligible !== false || card.current_stock_verified !== false || card.current_price_verified !== false ||
                 card.photo || !Array.isArray(card.verified_retailer_links) || card.verified_retailer_links.length ||
                 !card.specifications || !/^\/phones\/(?:[a-z0-9-]+\/){1,2}$/.test(String(card.detail_url || ""))) return;
-            var key = card.discovery_record_keys && card.discovery_record_keys[0];
-            var record = auditRecords.get(key);
-            if (!record || record.status !== "RESEARCH_ONLY" || !record.commerce ||
-                record.commerce.price != null || record.commerce.stock != null ||
-                record.commerce.purchase_cta_eligible !== false || record.commerce.publication_eligible !== false) return;
+            var keys = card.discovery_record_keys;
+            if (!Array.isArray(keys) || !keys.length || keys.length > 32 || new Set(keys).size !== keys.length ||
+                !keys.every(function (key) {
+                  var record = auditRecords.get(key);
+                  return record && record.status === "RESEARCH_ONLY" && record.commerce &&
+                    record.commerce.price == null && record.commerce.stock == null &&
+                    record.commerce.purchase_cta_eligible === false && record.commerce.publication_eligible === false;
+                })) return;
+            if (card.current_budget_review || !byModel.has(card.model_key)) {
+              keys.forEach(function (key) {
+                if (inventoryByKey.has(key)) return;
+                var record = auditRecords.get(key);
+                inventoryByKey.set(key, record);
+                inventoryRows.push(record);
+              });
+            }
             var index = byModel.get(card.model_key);
             if (index != null) {
               var old = inventoryCards[index];
@@ -496,6 +511,18 @@
                 audit_display_name: card.audit_display_name, detail_url: card.detail_url,
                 source_urls: Array.from(new Set((old.source_urls || []).concat(card.source_urls || []))),
                 specifications: Object.assign({}, card.specifications, old.specifications || {})});
+              if (card.current_budget_review) {
+                updated.current_budget_review = true;
+                updated.research_checked_at = card.research_checked_at;
+                updated.status_reason = card.status_reason;
+                updated.specifications = card.specifications;
+                updated.discovery_record_keys = Array.from(new Set((old.discovery_record_keys || []).concat(keys)));
+                // A newer edition-specific review with no supported listing
+                // must not inherit an older URL, sibling price or stale figure.
+                var priorDate = Date.parse(String((old.research_budget_reference || {}).checked_at || ""));
+                var reviewDate = Date.parse(String(card.research_checked_at || ""));
+                if (!Number.isFinite(priorDate) || reviewDate >= priorDate) updated.research_budget_reference = null;
+              }
               if (card.research_budget_reference && hasResearchVerifiedEvidence(card)) {
                 var oldDate = Date.parse(String((old.research_budget_reference || {}).checked_at || ""));
                 var newDate = Date.parse(String(card.research_budget_reference.checked_at || ""));
@@ -513,9 +540,7 @@
                 }
               }
               inventoryCards[index] = updated;
-            } else if (!inventoryByKey.has(key)) {
-              inventoryByKey.set(key, record);
-              inventoryRows.push(record);
+            } else {
               byModel.set(card.model_key, inventoryCards.length);
               inventoryCards.push(card);
             }
@@ -704,6 +729,22 @@
     return rows.filter(function (row) { return (c.ram == null || Number(row.ram_gb) === c.ram) && (c.storage == null || Number(row.storage_gb) === c.storage); });
   }
 
+  function reviewedBudgetObservation(ref) {
+    return ref && ["REVIEWED_INDIA_AUDIT_LISTING", "REVIEWED_CURRENT_BUDGET_LISTING"].includes(ref.evidence_basis);
+  }
+
+  function reviewedDirectListing(ref) {
+    var u;
+    try { u = new URL(ref.source_url); } catch (_) { return false; }
+    if (u.protocol !== "https:" || u.username || u.password || u.port) return false;
+    if (ref.retailer === "Flipkart") return u.hostname === "www.flipkart.com" && /^\/(?:[^/]+\/)*p\/itm[a-z0-9]+$/i.test(u.pathname);
+    if (ref.evidence_basis !== "REVIEWED_CURRENT_BUDGET_LISTING") return false;
+    if (ref.retailer === "Amazon India") return u.hostname === "www.amazon.in" && /^\/dp\/[A-Z0-9]{10}$/.test(u.pathname);
+    if (ref.retailer === "Infinix India") return u.hostname === "infinixmobiles.in" && u.pathname === "/products/smart-20" && /^\?variant=\d+$/.test(u.search);
+    if (ref.retailer === "Poorvika") return u.hostname === "www.poorvika.com" && /^\/lava-shark-2-5g-[a-z0-9-]+\/p$/.test(u.pathname);
+    return false;
+  }
+
   function validResearchBudgetReference(ref) {
     if (!ref || ref.live_offer !== false || ref.ranking_weight !== 0) return false;
     if (typeof ref.reference_price_inr !== "number" || !Number.isFinite(ref.reference_price_inr) || ref.reference_price_inr <= 0) return false;
@@ -711,11 +752,10 @@
     // Reviewed audit observations retain a finite eligibility window and can
     // never be promoted to a live offer. Validate on every query, even in a
     // tab kept open past the refresh date.
-    if (ref.evidence_basis === "REVIEWED_INDIA_AUDIT_LISTING") {
+    if (reviewedBudgetObservation(ref)) {
       if (!Number.isInteger(ref.ram_gb) || ref.ram_gb < 1 || !Number.isInteger(ref.storage_gb) || ref.storage_gb < 32) return false;
       if (!["DELIVERY_SHOWN_PINCODE_UNVERIFIED", "SELLER_LISTED_PINCODE_UNVERIFIED"].includes(ref.stock_indication)) return false;
-      if (!/^https:\/\/www\.flipkart\.com\/[^\s?#]+\/p\/itm[a-z0-9]+(?:[?#]|$)/i.test(ref.source_url) &&
-          !/^https:\/\/www\.flipkart\.com\/p\/itm[a-z0-9]+(?:[?#]|$)/i.test(ref.source_url)) return false;
+      if (!reviewedDirectListing(ref)) return false;
       var day = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ref.checked_at || "")) || ref.checked_at > day || !/^\d{4}-\d{2}-\d{2}$/.test(String(ref.expires_before_ist || "")) ||
           day >= ref.expires_before_ist) return false;
@@ -793,14 +833,19 @@
     // discovery ("iPhone 16", "Lava Bold N2") unchanged without hard filters.
     var strictModelIdentity = c.budget != null || priceUnknownBudgetResearch ||
       c.ram != null || c.storage != null;
-    var exactCard = strictModelIdentity && text.split(" ").length >= 2 && inventoryCards.find(function (card) {
+    // An explicit 5G edition request must never match the otherwise identical
+    // older 4G name. Keep legitimate broad "5G phones" queries source-gated.
+    var namedNetworkCard = c.need5g && text.split(" ").length >= 2 && inventoryCards.find(function (card) {
+      var name = displayPhoneName(card);
+      return /\b5g\b/i.test(name) && normalizeResearch(name.replace(/\b5g\b/ig, "")) === text;
+    });
+    var exactCard = namedNetworkCard || (strictModelIdentity && text.split(" ").length >= 2 && inventoryCards.find(function (card) {
       return normalizeResearch(displayPhoneName(card).replace(/\b5g\b/ig, "")) === text ||
         normalizeResearch(displayPhoneName(card)) === text;
-    });
+    }));
     (exactCard ? [exactCard] : inventoryCards).forEach(function (card) {
       if (excluded && normalizeResearch(card.brand).indexOf(excluded) >= 0) return;
-      if (card.source_audit_overlay && card.research_budget_reference &&
-          card.research_budget_reference.evidence_basis === "REVIEWED_INDIA_AUDIT_LISTING" &&
+      if (card.source_audit_overlay && reviewedBudgetObservation(card.research_budget_reference) &&
           c.budget != null && !hasResearchVerifiedEvidence(card)) return;
       var rows = researchRowsFor(card, c);
       if (!rows.length) return;
@@ -817,13 +862,13 @@
         var networkEvidence = specs.network_support;
         var networkValue = String(networkEvidence && networkEvidence.value || "");
         var networkSource = String(networkEvidence && networkEvidence.source_url || "");
-        var manufacturerDomains = /^(?:[a-z0-9-]+\.)*(?:samsung\.com|apple\.com|mi\.com|xiaomi\.com|oneplus\.com|oneplus\.in|oppo\.com|vivo\.com|realme\.com|motorola\.com|motorola\.in|nothing\.tech|google\.com|poco\.in|iqoo\.com|honor\.com|infinixmobility\.com|tecno-mobile\.com|hmd\.com|nokia\.com)$/i;
+        var manufacturerDomains = /^(?:[a-z0-9-]+\.)*(?:samsung\.com|apple\.com|mi\.com|xiaomi\.com|oneplus\.com|oneplus\.in|oppo\.com|vivo\.com|realme\.com|motorola\.com|motorola\.in|nothing\.tech|google\.com|poco\.in|iqoo\.com|honor\.com|infinixmobility\.com|tecno-mobile\.com|hmd\.com|nokia\.com|lavamobiles\.com|infinixmobiles\.in)$/i;
         var sourceHost = /^https:\/\/([^\/:?#]+)/i.exec(networkSource);
         var sourcedByManufacturer = !!(sourceHost && manufacturerDomains.test(sourceHost[1]));
         if (!sourcedByManufacturer || !/(?:\b5g\b|\bnr\b|n(?:1|3|5|8|28|40|41|77|78|79)\b)/i.test(networkValue)) return;
       }
       if (tokens.length) {
-        var hayTokens = normalizeResearch(card.brand + " " + card.model).split(" ");
+        var hayTokens = normalizeResearch(card.source_audit_overlay ? displayPhoneName(card) : card.brand + " " + card.model).split(" ");
         if (!tokens.every(function (token) { return hayTokens.indexOf(token) >= 0; })) return;
       }
       if (featureKeys.length) {
@@ -1036,7 +1081,7 @@
     var sourceItem = Object.values(card.specifications || {}).find(function (item) { return /^https:\/\//.test(item.source_url || ""); }) ||
       (card.market_intake && (card.manufacturer_page || (card.source_urls || [])[0]) ?
        {source_url: card.manufacturer_page || card.source_urls[0], checked_at: card.research_checked_at} : null);
-    var status = card.market_intake ? "Manufacturer-linked model" :
+    var status = card.current_budget_review ? "Reviewed India model" : card.market_intake ? "Manufacturer-linked model" :
       card.status === "OFFICIAL_VERIFIED" ? "Manufacturer evidence" :
       card.status === "PARTIALLY_VERIFIED" ? "Partial specifications" : "Needs verification";
     var selected = comparisonSelection.some(function (item) { return researchGroupKey(item.card) === researchGroupKey(card); });
@@ -1047,13 +1092,14 @@
        ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
         '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(displayPhoneName(card)) + '</a>' :
         escapeHtml(displayPhoneName(card))) + '</h3>' + launch +
-      (card.market_intake ? '<p class="mobile-research-gate">' +
+      (card.current_budget_review ? '<p class="mobile-research-gate">' + escapeHtml(card.status_reason) + '</p>' :
+       card.market_intake ? '<p class="mobile-research-gate">' +
         'Check the exact variant, current price and availability with the retailer.</p>' : '') +
       '<p class="mobile-research-variant">' + (variants.length ? 'Matching documented variant' + (variants.length > 1 ? "s" : "") + ': ' + escapeHtml(variants.join("; ")) : 'No exact variant recorded for this fallback record') + '</p>' +
       (groupSize > 1 ? '<p class="research-group-note">' + groupSize + ' matching catalogue entries grouped. Specifications below belong to the displayed record.</p>' : '') +
       (specs ? '<ul class="mobile-research-model-specs">' + specs + '</ul>' : '<p>Technical specifications are pending verification.</p>') + documentedContext(card, lastSearchQuery) + independentTestContext(card) +
       '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') + ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') + ' (not a live check)</p>' + (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
-      (card.research_budget_reference.evidence_basis === "REVIEWED_INDIA_AUDIT_LISTING" ?
+      (reviewedBudgetObservation(card.research_budget_reference) ?
         ' Listed ₹' + Number(card.research_budget_reference.reference_price_inr).toLocaleString("en-IN") +
         ' for ' + escapeHtml(card.research_budget_reference.color) + '; ' + link(card.research_budget_reference.source_url, "Audited listing source") : '') + '</p>' : '') +
       '<div class="research-card-actions"><button type="button" class="btn btn-ghost mobile-research-detail-button" data-research-detail="' + escapeHtml(card.model_key) + '">All specifications</button>' +
@@ -1773,7 +1819,7 @@
       return researchConstraints(request.raw).budget != null ? request.raw : request.query;
     },
     isResearchQuery: function (value) {
-      return researchConstraints(value).budget != null || /(?:phone|mobile|smartphone|galaxy|samsung|iphone|pixel|redmi|oneplus|nothing|realme|vivo|oppo|xiaomi|motorola|poco|iqoo|lava|tecno|infinix|camera|battery|gaming|display|software|build|reliability|durability|android|ram|storage|फोन|मोबाइल|कैमरा|बैटरी|गेमिंग|सैमसंग|अच्छा)/i.test(String(value || ""));
+      return researchConstraints(value).budget != null || /(?:phone|mobile|smartphone|galaxy|samsung|iphone|pixel|redmi|oneplus|nothing|realme|vivo|oppo|xiaomi|motorola|poco|iqoo|lava|tecno|infinix|karbonn|camera|battery|gaming|display|software|build|reliability|durability|android|ram|storage|फोन|मोबाइल|कैमरा|बैटरी|गेमिंग|सैमसंग|अच्छा)/i.test(String(value || ""));
     },
     search: searchResearch,
     nearbyBudgetMatches: function (query) {
