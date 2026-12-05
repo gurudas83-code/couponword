@@ -32,6 +32,9 @@
       card.hidden = !matches;
       visible += Number(matches);
     }
+    for (const section of grid.querySelectorAll(".cw-earbud-group")) {
+      section.hidden = !section.querySelector(".cr-card:not([hidden])");
+    }
     status.textContent = visible + " of " + records.length + " source-reviewed models shown.";
     noResults.hidden = visible > 0;
   }
@@ -134,6 +137,15 @@
       event.preventDefault();
       if (!whForm.reportValidity()) return;
       result.value = formatter.format(capacity.valueAsNumber * voltage.valueAsNumber / 1000) + " Wh";
+    });
+  }
+
+  if (grid.classList.contains("cw-earbud-groups")) {
+    document.addEventListener("click", event => {
+      const jump = event.target.closest('.cw-earbud-index a[href^="#"], .cw-earbud-table a[href^="#"]');
+      if (!jump) return;
+      query.value = brand.value = type.value = "";
+      filterRecords();
     });
   }
 

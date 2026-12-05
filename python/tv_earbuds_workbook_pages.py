@@ -19,6 +19,7 @@ from python.category_research_pages import esc, doc, schema, section_name, SITE
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "india_tv_earbuds_40_catalogue.json"
 SPEC_REVIEW = ROOT / "data" / "earbuds_spec_review.json"
+OEM_AUDIT = ROOT / "data" / "earbuds_oem_audit_20261205.json"
 ROUTES = {
     "tvs": ("india-20", "22 TVs to research in India", "Televisions"),
     "accessories": ("earbuds-20", "20 wireless earbuds to research in India", "Earbuds"),
@@ -76,6 +77,7 @@ def load_catalogue():
                 if not info.get("checked_at") or not info.get("observation_source_url"):
                     raise ValueError("Unsubstantiated dated price reference")
     apply_spec_review(items)
+    apply_latest_oem_audit(items)
     return data
 
 
@@ -108,6 +110,52 @@ def apply_spec_review(items):
         for spec in specs:
             spec.setdefault("source_type", "Manufacturer page" if item["source_grade"].startswith("Manufacturer") else "Retailer or press listing")
         item["specifications"] = specs
+
+def apply_latest_oem_audit(items):
+    """Publish only source-linked fresh facts as the basis for each full dossier."""
+    audit = json.loads(OEM_AUDIT.read_text(encoding="utf-8"))
+    checked = audit["checked"]
+    if date.fromisoformat(checked) > date.today():
+        raise ValueError("Future earbuds audit")
+    rows = audit["records"]
+    by_id = {row["id"]: row for row in rows}
+    want = {item["id"] for item in items if item["category"] == "accessories"}
+    if set(by_id) != want or len(rows) != len(want):
+        raise ValueError("Every catalogue earbud needs one exact audit row")
+    def source_type(url):
+        host = (urlsplit(url).hostname or "").lower()
+        if host.endswith(("aliexpress-media.com", "tatacroma.com")):
+            return "Manufacturer manual (retailer-hosted)"
+        if host.endswith("youtube.com"):
+            return "Official brand announcement (video)"
+        if "/ru/" in url or "/id/" in url or "checkout-us.nothing.tech" in host:
+            return "Manufacturer (regional source)"
+        if host == "nothing.community":
+            return "Brand community launch post"
+        return "Manufacturer source"
+
+    for item in items:
+        if item["category"] != "accessories":
+            continue
+        row = by_id[item["id"]]
+        if not row.get("standout") or not row.get("caution") or urlsplit(row["source"]).scheme != "https":
+            raise ValueError(f"Missing exact source or buyer notes for {item['id']}")
+        specs = []
+        seen = set()
+        for fact in row["facts"]:
+            label, value, source = fact["label"], fact["value"], fact["source"]
+            key = label.casefold()
+            if not label.strip() or not value.strip() or key in seen or urlsplit(source).scheme != "https":
+                raise ValueError(f"Missing or repeated audit evidence for {item['id']}: {label}")
+            seen.add(key)
+            specs.append({"label":label,"value":value,"source_url":source,"source_type":source_type(source),
+                          "evidence":"OEM_AUDIT_"+checked})
+        # Introduce stronger facts without changing the indexing tier of pre-existing stubs.
+        item["prior_indexable"] = earbud_indexable(item)
+        item.update(spec_checked=checked, latest_audit=row, specifications=specs, source_url=row["source"],
+                    source_grade="Manufacturer / model evidence", evidence_caveat=row["caution"],
+                    buyer_use_case=row["standout"])
+
 
 def model_route(item):
     category = item["category"]
@@ -198,18 +246,18 @@ def short_date(value):
 
 def amazon_cta(info, model):
     url = clean_url(info.get("retailer_research_url"))
-    return '<a class="cw-amazon-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Check latest price on Amazon for ' + esc(model) + '">Check Latest Price on Amazon ↗</a>'
+    label = "Verified product on Amazon" if info.get("exact_model_link_verified") else "Search model on Amazon"
+    return '<a class="cw-amazon-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="' + esc(label + " for " + model) + '">' + esc(label) + ' ↗</a>'
 
 def accessory_retailer_choices(item):
     choices = ["<li>" + amazon_cta(item["retailers"]["amazon"], item["model"]) + "</li>"]
     for store in ("flipkart", "croma"):
         info = item["retailers"].get(store, {})
         url = clean_url(info.get("retailer_research_url"))
-        if info.get("price_inr") is not None and info.get("checked_at"):
-            label = "₹" + format(round(info["price_inr"]), ",") + " on " + store.title() + " · " + short_date(info["checked_at"])
-        else:
-            label = "Search on " + store.title()
-        choices.append('<li><a class="cw-retailer-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">' + esc(label) + ' ↗</a></li>')
+        label = ("Verified product on " if info.get("exact_model_link_verified") else "Search model on ") + store.title()
+        quote = quote_text(info, store) if info.get("price_inr") is not None else ""
+        choices.append('<li><a class="cw-retailer-cta" href="' + esc(url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">' + esc(label) + ' ↗</a>' +
+                       ('<small class="cr-muted">' + quote + '</small>' if quote else '') + '</li>')
     return "".join(choices)
 
 def who_its_for(item):
@@ -232,16 +280,25 @@ def earbud_table(items):
             for label in labels:
                 if label.casefold() in fields:
                     return esc(fields[label.casefold()])
-            return ""
-        rows.append('<tr><th scope="row">' + esc(item["model"]) + '</th><td>' + esc(item["brand"]) + '</td><td>' + cell("ANC type / status", "Claimed max ANC dB") + '</td><td>' + cell("Drivers") + '</td><td>' + cell("IP rating") + '</td><td>' + esc(dated_reference(item)) + '</td></tr>')
-    return '<div class="cw-table-wrap"><table class="cw-earbud-table"><caption>20-earbud specification summary; blank cells mean we don’t have that spec yet.</caption><thead><tr><th>Model</th><th>Brand</th><th>ANC / claim</th><th>Driver</th><th>IP rating</th><th>Non-Amazon dated reference</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>'
+            return "Not confirmed"
+        title = (cell("ANC type / status") if not fields.get("claimed max anc db") else
+                 cell("ANC type / status") + " · up to " + cell("Claimed max ANC dB"))
+        rows.append('<tr><th scope="row"><a href="#' + esc(item["id"].lower()) + '">' + esc(display_name(item)) +
+                    '</a></th><td>' + title + '</td><td>' + cell("Buds battery ANC on (h)") +
+                    '</td><td>' + cell("Buds+case ANC on (h)") + '</td><td>' + cell("Buds+case ANC off (h)") +
+                    '</td><td>' + cell("IP rating") + '</td></tr>')
+    return ('<div class="cw-table-wrap" role="region" tabindex="0" aria-label="Scrollable comparison table"><table class="cw-earbud-table">'
+            '<caption>Maker maximums, not lab results. Compare mode and fit; see the individual cards for the test conditions.</caption>'
+            '<thead><tr><th scope="col">Model</th><th scope="col">Listening ANC</th><th scope="col">Buds only · ANC on</th>'
+            '<th scope="col">With case · ANC on</th><th scope="col">With case · ANC off</th><th scope="col">IP rating</th></tr></thead>'
+            '<tbody>' + "".join(rows) + '</tbody></table></div>')
 
 def earbud_groups(items):
     groups = [
-        ("Budget wireless earbuds to research in India", items[:5], "Everyday models and lower-price candidates; no performance ranking is implied."),
-        ("More ANC earbuds to research", items[5:10], "Use dated Flipkart/Croma references only where shown; Amazon prices are not shown here."),
-        ("Mid-range ANC earbuds to compare", items[10:15], "Compare ANC type, codec, fit and battery claims before considering price."),
-        ("Premium and flagship earbuds to research", items[15:], "Premium positioning is editorial grouping, not a verified best-buy or value ranking."),
+        ("Models 01–05", items[:5], "Everyday options and a starting point for ANC research."),
+        ("Models 06–10", items[5:10], "Compare brand claims, codec support and the available evidence."),
+        ("Models 11–15", items[10:15], "Compare charging options, fit and device-specific features."),
+        ("Models 16–20", items[15:], "More options spanning flagships and everyday models. Order is not a ranking."),
     ]
     return '<div class="cw-earbud-groups" id="cr-grid">' + "".join('<section class="cw-earbud-group"><h2>' + esc(title) + '</h2><p class="cw-group-note">' + esc(note) + '</p><div class="cr-grid">' + "".join(card(item) for item in group) + '</div></section>' for title, group, note in groups) + '</div>'
 
@@ -252,14 +309,7 @@ def earbuds_schema(items, route):
         "itemListElement": [{"@type": "ListItem", "position": position, "name": item["model"],
                               "url": SITE + model_route(item)} for position, item in enumerate(items, 1)]
     }
-    questions = [
-        ("What does ANC mean in wireless earbuds?", "ANC means active noise cancellation: microphones and signal processing reduce surrounding sound. Claimed decibel figures are not the same as independent test results."),
-        ("Which earbuds should I choose for an Android phone in India?", "Start with fit, codec support, multipoint needs and warranty for your phone. Check the exact model page because Bluetooth and codec support can vary by device and region."),
-        ("Are higher ANC decibel claims always better?", "No. ANC comfort and effectiveness depend on the ear tip seal, noise type, tuning and testing method. Treat brand dB claims as documented specifications, not a universal performance ranking."),
-        ("How should I check wireless-earbud warranty in India?", "Confirm the exact model, seller, invoice, warranty period and service route on the manufacturer and retailer pages before paying. Dated references on this page do not guarantee current stock or warranty terms."),
-    ]
-    faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}} for question, answer in questions]}
-    return {"@context": "https://schema.org", "@graph": [item_list, faq]}
+    return {"@context": "https://schema.org", "@graph": [item_list]}
 
 def research_visual(item):
     """Original CSS/SVG-style television illustration, never a model photograph."""
@@ -299,13 +349,33 @@ def card(item):
     route = model_route(item)
     if item["category"] == "accessories":
         fields = [display_spec(field) for field in public_specs(item)]
-        first = "".join("<dt>" + esc(field["label"]) + "</dt><dd>" + esc(field["value"]) + "</dd>" for field in fields[:5])
-        return f'''<article class="cr-card cw-earbud-card" data-model="{esc(item["id"].lower())}" data-brand="{esc(item["brand"])}" data-type="{esc(item["product_type"])}" data-search="{esc((item["brand"] + " " + item["model"] + " " + " ".join(str(field["value"]) for field in fields)).casefold())}">
-<div class="cr-card-head"><span class="cr-tag">{esc(item["brand"])}</span><span class="cr-check">Source-reviewed</span></div>
-<h3><a href="{esc(route)}">{esc(item["model"])}</a></h3><dl class="cr-facts">{first}</dl>
-<p class="cw-who"><strong>Who it’s for:</strong> {esc(who_its_for(item))}</p>
+        ident = item["id"].lower()
+        facts = "".join(
+            '<div><dt>' + esc(field["label"]) + '</dt><dd>' + esc(field["value"]) +
+            (' <a class="cw-spec-src" href="' + esc(field["source_url"]) + '" aria-label="Source for ' +
+             esc(field["label"] + " · " + field.get("source_type", "Source")) + '" title="' + esc(field.get("source_type", "Source")) + '">Source ↗</a>'
+             if urlsplit(clean_url(field.get("source_url"))).scheme == "https" else '') +
+            '</dd></div>' for field in fields
+        )
+        audit = item.get("latest_audit", {})
+        confidence = "Maker specs linked" if maker_share(item) >= .5 else "Evidence limited"
+        official = clean_url(audit.get("source")) or (clean_url(item.get("source_url")) if
+                   item["source_grade"].startswith("Manufacturer") else "")
+        source_button = ('<a href="' + esc(official) + '">Manufacturer source ↗</a>') if official else ""
+        caution = audit.get("caution") or item["evidence_caveat"]
+        feature = audit.get("standout") or who_its_for(item)
+        search = " ".join([display_name(item), feature] + [f["label"]+" "+f["value"] for f in fields])
+        return f'''<article class="cr-card cw-earbud-card cw-full-earbud" id="{esc(ident)}" data-model="{esc(ident)}"
+data-brand="{esc(item["brand"])}" data-type="{esc(item["product_type"])}" data-search="{esc(search.casefold())}">
+<div class="cr-card-head"><span class="cr-tag">{esc(item["brand"])} · {esc(ident.upper())}</span><span class="cr-check">{confidence}</span></div>
+<h3><a href="{esc(route)}">{esc(display_name(item))}</a></h3>
+<p class="cw-earbud-feature">{esc(feature)}</p>
+<p class="cw-earbud-caution"><strong>Check before buying:</strong> {esc(caution)}</p>
+<h4>Documented specifications <span>· {len(fields)} facts</span></h4>
+<dl class="cw-full-earbud-facts">{facts or '<div><dt>Specifications</dt><dd>No exact-model specifications established from the sources reviewed.</dd></div>'}</dl>
+<div class="cw-store-title"><strong>Retailer links</strong> · Exact listing or store search as labelled</div>
 <ul class="cw-retailer-prices">{accessory_retailer_choices(item)}</ul>{observation_control(item)}
-<div class="cr-card-foot"><a href="{esc(route)}">Detailed research</a><label class="cr-compare-label"><input type="checkbox" data-compare="{esc(item["id"].lower())}"> Compare</label></div></article>'''
+<div class="cr-card-foot"><a href="{esc(route)}">Open individual model page</a>{source_button}<label class="cr-compare-label"><input type="checkbox" data-compare="{esc(ident)}"> Compare</label></div></article>'''
     fields = research_specifications(item)
     summary = "; ".join(str(f["label"]) + ": " + str(f["value"]) for f in fields)
     search = " ".join((item["brand"], item["model"], summary)).casefold()
@@ -349,6 +419,50 @@ EARBUD_VIDEO = ('<figure class="eb-video"><video autoplay muted loop playsinline
                 'opacity:.8;margin-top:6px;text-align:center}</style>')
 
 
+EARBUD_CATALOGUE_STYLE = """<style>
+body.category-research .cr-hero.cw-earbud-hero{color:#effdfb;background:radial-gradient(ellipse at right,#245d60,transparent 67%),#102c33;border:1px solid #275357;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:1rem}
+.cw-earbud-hero h1{font-size:clamp(2.15rem,4.4vw,3.65rem);line-height:1.05;color:#fff;letter-spacing:-.045em;max-width:16ch}
+.cw-earbud-hero .cr-eyebrow,.cw-earbud-hero a:not(.cr-primary){color:#b6f4df}
+.cw-earbud-hero .cr-primary{background:#a4f2d1;color:#12342d!important}
+.cw-earbud-hero p{max-width:58ch;color:#d5eae7}
+.cw-earbud-hero .eb-art img{max-width:245px}
+.cw-earbud-metrics{display:flex;gap:.45rem;flex-wrap:wrap}
+.cw-earbud-metrics span{background:#1e484b;border:1px solid #507573;border-radius:8px;color:#e5f7f1;padding:.3rem .5rem;font-size:.78rem}
+.cw-earbud-metrics strong{color:#fff}
+.cw-earbud-hero .cw-research-disclosure{font-size:.85rem}
+.cw-earbud-index{background:#fff;border:1px solid #d1e0dd;border-radius:17px;margin:1.4rem 0;padding:1.2rem}
+.cw-earbud-index h2{margin:.2rem 0 .7rem}
+.cw-earbud-index ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.45rem}
+.cw-earbud-index a{display:flex;align-items:center;gap:.5rem;padding:.45rem .55rem;min-height:44px;background:#f4f9f8;border:1px solid #d4e6e0;border-radius:8px;font-size:.88rem;font-weight:700;text-decoration:none}
+.cw-earbud-index a:hover{text-decoration:underline}
+.cw-earbud-index small{color:#3b625b}
+.cw-earbud-groups .cw-earbud-group{padding:0;background:transparent;border:0}
+.cw-earbud-groups .cr-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.cw-full-earbud{border-radius:18px;border-color:#bfd8d2;border-top:4px solid #247a69;scroll-margin-top:1rem;min-width:0}
+.cw-full-earbud:target{outline:3px solid #247a69;outline-offset:2px}
+.cw-full-earbud h3{font-size:clamp(1.35rem,2.3vw,1.8rem);margin:.2rem 0}
+.cw-full-earbud h4{margin:.65rem 0 .1rem}
+.cw-full-earbud h4 span{font-weight:500;font-size:.82rem;color:#4b635e}
+.cw-earbud-feature{margin:.1rem 0;padding:.62rem .8rem;background:#e8f7ef;border-radius:9px;color:#244b40;font-weight:650}
+.cw-earbud-caution{margin:.1rem 0;padding:.55rem .75rem;background:#fff6e8;border-left:3px solid #ad722d;border-radius:7px;color:#523b22;font-size:.9rem}
+.cw-full-earbud-facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.cw-full-earbud-facts div{margin:0;padding:.5rem .55rem;border:1px solid #e0ebe7;border-radius:8px;overflow-wrap:anywhere;background:#f7faf9}
+.cw-full-earbud-facts dt{font-size:.76rem;font-weight:800;color:#45615b}
+.cw-full-earbud-facts dd{margin:0;font-size:.91rem;line-height:1.4}
+.cw-full-earbud-facts a{font-size:.71rem;white-space:nowrap}
+.cw-full-earbud .cw-retailer-prices{display:flex;flex-wrap:wrap;gap:.3rem .5rem;background:transparent;padding:0}
+.cw-full-earbud .cw-retailer-prices li{margin:0}
+.cw-full-earbud .cw-retailer-cta,.cw-full-earbud .cw-amazon-cta{font-size:.84rem}
+.cw-blind-compare{border:1px solid #c2d9d3;border-radius:13px;padding:.7rem .9rem;background:#f6fbfa}
+.cw-blind-compare summary{font-weight:750;cursor:pointer}
+.cw-full-earbud .cw-retailer-prices small{display:block;padding:0 .55rem}
+.cw-earbud-groups .cw-earbud-group[hidden]{display:none!important}
+@media(max-width:760px){
+ body.category-research .cr-hero.cw-earbud-hero,.cw-earbud-groups .cr-grid{grid-template-columns:minmax(0,1fr)}
+ .cw-earbud-hero .eb-art img{max-width:150px}
+}
+</style>"""
+
 def hub(category, items):
     folder,title,_=ROUTES[category]
     route = list_route(category)
@@ -357,23 +471,33 @@ def hub(category, items):
     serialized = json.dumps({"category": category, "records":[item_payload(x) for x in items]},
                             ensure_ascii=False).replace("<", "\\u003c").replace("&","\\u0026")
     is_earbuds = category == "accessories"
-    eyebrow = ("India · specs re-checked one by one on 30 Nov 2026 · prices are dated references" if is_earbuds
+    eyebrow = ("India buying desk · source audit 5 Dec 2026" if is_earbuds
                else "India · 5 November 2026 · Dated research snapshot")
     listing = earbud_groups(items) if is_earbuds else '<div class="cr-grid" id="cr-grid">' + ''.join(card(x) for x in items) + '</div>'
-    direct_answer = '''<section class="cw-direct-answer" aria-labelledby="cw-answer-title"><p class="cr-eyebrow">QUICK ANSWER · INDIA BUYING GUIDE</p><h2 id="cw-answer-title">Which wireless earbuds should you research first?</h2><p>For a budget starting point, OnePlus Nord Buds 3r and realme Buds T310 have the most complete everyday and ANC specs in this list. For mid-range ANC research, OnePlus Nord Buds 4 Pro, OPPO Enco Air5 Pro and OnePlus Buds 4 expose stronger documented ANC, codec or battery details. Premium candidates include Apple AirPods 4 with ANC, Samsung Galaxy Buds3 Pro and Sony WF-1000XM6; verify fit, phone compatibility, warranty and today’s retailer price before buying.</p><p class="cw-group-note">This is an evidence-led shortlist, not a performance ranking. “Best” depends on fit, device ecosystem, noise environment and independent testing.</p></section>''' if is_earbuds else ""
-    comparison_table = earbud_table(items) if is_earbuds else ""
-    compliance_note = '''<section class="cr-guidance"><h2>Affiliate, price and evidence note</h2><p>Amazon prices are not displayed because no authorized live Amazon India API quote is connected. Use the <strong>Check Latest Price on Amazon</strong> button to see the current retailer page; availability, payable price and delivery can change.</p><p><strong>Dated price references:</strong> Flipkart and Croma amounts are shown only where recorded. Dated price references are not current offers. Missing fields are omitted rather than guessed.</p></section>''' if is_earbuds else '''<section class="cr-guidance"><h2>Price evidence and safety</h2><p>Amazon: no authorized live-price API connected; any attributed historical Amazon quotes stay out of public price promotion. Flipkart/Croma: amounts shown are dated public references, may vary by colour, seller, region or delivery address. Missing quote means unknown—not zero or unavailable.</p><p>The order is our editorial order, not a Top 20 ranking. Price plays no part in the order, and this page doesn’t tell you which one to buy.</p></section>'''
+    direct_answer = """<section class="cw-direct-answer"><h2>Compare like with like</h2>
+<p><strong>Noise:</strong> ANC ratings are brand claims, not a test leaderboard. Noise reduction for calls is not listening ANC. <strong>Battery:</strong> compare earbuds alone before adding case top-ups, and keep ANC-on and ANC-off figures separate. <strong>Fit:</strong> check tips, device compatibility and whether the case shares the buds’ IP rating.</p>
+<p>Independent labs use repeatable battery, noise and microphone protocols. We show source-checked specifications and buying cautions, not lab scores. See the <a href="https://www.rtings.com/headphones/learn/how-we-test">RTINGS test methodology</a> or <a href="https://www.soundguys.com/how-we-test/">SoundGuys test methodology</a> for what independent tests measure.</p></section>""" if is_earbuds else ""
+    index = ('<nav class="cw-earbud-index" aria-label="Jump to any earbud"><h2>Jump to a model</h2><ol>'
+             + "".join(f'<li><a href="#{esc(x["id"].lower())}"><small>{n:02}</small>{esc(display_name(x))}</a></li>'
+                       for n, x in enumerate(items, 1)) + '</ol></nav>') if is_earbuds else ""
+    comparison_table = ('<details class="cw-blind-compare"><summary>All-model comparison table</summary>' + earbud_table(items) + '</details>') if is_earbuds else ""
+    hero_class = "cr-hero cw-earbud-hero" if is_earbuds else "cr-hero"
+    compliance_note = '''<section class="cr-guidance"><h2>Affiliate, price and evidence note</h2><p>Amazon prices are not displayed because no authorized live Amazon India API quote is connected. Use the labelled <strong>Amazon link</strong> to check the current listing or search result; availability, payable price and delivery can change.</p><p><strong>Dated price references:</strong> Flipkart and Croma amounts are shown only where recorded. Dated price references are not current offers. Missing fields are omitted rather than guessed.</p></section>''' if is_earbuds else '''<section class="cr-guidance"><h2>Price evidence and safety</h2><p>Amazon: no authorized live-price API connected; any attributed historical Amazon quotes stay out of public price promotion. Flipkart/Croma: amounts shown are dated public references, may vary by colour, seller, region or delivery address. Missing quote means unknown—not zero or unavailable.</p><p>The order is our editorial order, not a Top 20 ranking. Price plays no part in the order, and this page doesn’t tell you which one to buy.</p></section>'''
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/{esc(category)}/">{esc(section_name(category))}</a> / Research shortlist</p>
-<section class="cr-hero">
+{EARBUD_CATALOGUE_STYLE if is_earbuds else ""}
+<section class="{hero_class}"><div>
 <p class="cr-eyebrow">{eyebrow}</p>
 <h1>{esc(title)}</h1>
-<p>All 20 models in one place. Check the specs, then open a store link for Amazon, Flipkart or Croma. Links marked “Verified product” go to the exact model; the others are store searches.</p>\n<p class="cw-buying-steps"><strong>How to use:</strong> Choose a model → check its specification and exact size/variant → open a verified listing or a labelled retailer search. Confirm today's price and stock at the retailer.</p>
-<p><strong>Important:</strong> The reference prices are not live API quotes. No stock, exact purchase eligibility, independent {'sound' if is_earbuds else 'picture'}-quality ranking, or retailer checkout is certified here.</p>
-<p><a href="/{esc(category)}/">Return to the source-reviewed category hub</a></p>
+<p>Compare fit, listening ANC, battery and codecs for 20 India-market earbuds. See every source and buy only after checking the exact listing.</p>
+{('<div class="cw-earbud-metrics"><span><strong>20</strong> model dossiers</span><span><strong>' + str(sum(len(public_specs(x)) for x in items)) + '</strong> linked specification fields</span><span><strong>3</strong> retailer paths per model</span></div>') if is_earbuds else ""}\n<p class="cw-buying-steps"><strong>How to use:</strong> Choose a model → check its specification and exact size/variant → open a verified listing or a labelled retailer search. Confirm today's price and stock at the retailer.</p>
+<p class="cw-research-disclosure">Manufacturer claims, not hands-on tests. Prices and stock are not live.</p>
+<div class="cr-actions"><a class="cr-primary" href="#research-list">Browse all 20</a><a href="/{esc(category)}/">Accessories buying guide</a></div></div>
 {('<figure class="cw-licensed-tv-photo"><img src="https://c.pxhere.com/photos/af/b7/photo-156633.jpg!d" alt="Generic television in a room, CC0 public-domain editorial photograph; not one of the listed TV models" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="640"><figcaption>Illustrative television photograph, not a listed model. <a href="https://pxhere.com/en/photo/156633" rel="noopener noreferrer nofollow" target="_blank">Photo source and CC0 public-domain license: PxHere</a>.</figcaption></figure><style>.cw-licensed-tv-photo{max-width:780px;margin:20px auto 24px}.cw-licensed-tv-photo img{width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:18px;box-shadow:0 10px 28px #0002}.cw-licensed-tv-photo figcaption{font-size:12px;color:inherit;opacity:.82;margin-top:8px;text-align:center}</style>' if category == "tvs" else "")}
-{EARBUD_VIDEO if is_earbuds else ""}
+{EARBUD_ART if is_earbuds else ""}
 </section>
+{index}
 {direct_answer}
+{comparison_table}
 <section aria-labelledby="research-list"><h2 id="research-list">Search and compare all 20</h2>
 <form class="cr-filters" id="cr-filters" role="search">
 <label>Search model or specifications <input type="search" id="cr-query" placeholder="Brand, model or technical feature"></label>
@@ -381,15 +505,17 @@ def hub(category, items):
 <label>Type <select id="cr-type"><option value="">All types</option><option value="{esc(items[0]["product_type"])}">{esc(items[0]["product_type"])}</option></select></label>
 <button type="reset">Clear</button></form>
 <p id="cr-status" role="status">20 researched models shown.</p>
-{TV_VISUAL_CSS if category == "tvs" else ""}\n{listing}
-<p id="cr-no-results" hidden>No model in this list of 20 matches your search.</p></section>
-{comparison_table}
+<p class="cr-section-intro">Tick <strong>Compare</strong> on up to three cards; the comparison appears just below these filters. Use a model link above to start over.</p>
 <section class="cr-comparison" id="cr-comparison" hidden>
 <h2>Compare documented product specifications</h2><p id="cr-comparison-status" role="status"></p><div class="cr-scroll" id="cr-comparison-table"></div>
 <button type="button" id="cr-clear-compare">Clear comparison</button></section>
+{TV_VISUAL_CSS if category == "tvs" else ""}
+{listing}
+<p id="cr-no-results" hidden>No model in this list of 20 matches your search.</p></section>
+{('<details class="cw-blind-compare"><summary>See how to read earbuds specs (illustration)</summary>' + EARBUD_VIDEO.replace("autoplay muted loop", "controls muted").replace('preload="metadata"', 'preload="none"') + '</details>') if is_earbuds else ""}
 {compliance_note}'''
     script=f'<script type="application/json" id="cr-payload">{serialized}</script>' \
-           '<script defer src="/assets/category-research.js"></script>' + OBSERVATION_ASSETS
+           '<script defer src="/assets/category-research.js?v=earbud-catalogue-20261205"></script>' + OBSERVATION_ASSETS
     meta_title = "20 Wireless Earbuds in India: ANC & Specs" if is_earbuds else title
     meta_description = "Compare 20 wireless earbuds in India by ANC, drivers, Bluetooth, IP rating and dated retailer references. Amazon prices are not shown." if is_earbuds else "Comparison of 20 India-market televisions with dated retailer research links and source-grade disclosure."
     return doc(meta_title, meta_description, route,body,earbuds_schema(items, route) if is_earbuds else schema(title,route,category),script)
@@ -532,7 +658,7 @@ def maker_share(item):
 
 def earbud_indexable(item):
     """Index only pages where most fields come from the maker's own pages."""
-    return maker_share(item) >= 0.5 and len(public_specs(item)) >= 6
+    return item.get("prior_indexable", True) and maker_share(item) >= 0.5 and len(public_specs(item)) >= 6
 
 
 def earbud_answer(item, values):
@@ -540,6 +666,8 @@ def earbud_answer(item, values):
     anc = values.get("anc type / status", "")
     if anc.casefold().startswith("no active anc"):
         lead = f"{name} are true wireless earbuds without active noise cancelling"
+    elif not anc:
+        lead = f"{name} are listed as wireless earbuds; active noise cancellation is not confirmed"
     else:
         db = values.get("claimed max anc db")
         phrase = anc if (not anc or anc.startswith("ANC")) else anc[0].lower() + anc[1:]
@@ -566,6 +694,8 @@ def public_caveat(item):
 
 
 def earbud_checks(item, values):
+    if item.get("latest_audit"):
+        return [item["latest_audit"]["caution"], "Check the exact model, India warranty and current checkout price before paying."]
     checks = [item["evidence_caveat"].rstrip(".") + "."]
     codecs = values.get("codecs", "")
     if any(c in codecs for c in ("LHDC", "LDAC")):
@@ -626,7 +756,7 @@ def earbud_detail(item):
 <p class="cr-eyebrow">{esc(item["brand"])} · Wireless earbuds · India</p>
 <h1>{esc(name)} specifications in India</h1>
 <p class="eb-byline">Specs checked one by one: <time datetime="{esc(checked)}">{esc(checked_text)}</time> · Main source: {esc(item["source_grade"])}</p>
-<p class="eb-answer"><strong>Short answer:</strong> {esc(earbud_answer(item, values))}</p>
+<p class="eb-answer"><strong>Short answer:</strong> {esc(item.get("latest_audit", {}).get("standout") or earbud_answer(item, values))}</p>
 </div>{EARBUD_ART}</section>
 <div class="eb-tiles">{tiles}</div>
 <section><h2>Specifications and original sources</h2>

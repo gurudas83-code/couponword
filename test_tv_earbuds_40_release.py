@@ -125,13 +125,17 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
             self.assertIn('id="cr-comparison"',hub)
             self.assertIn("not current offers",hub.lower())
             self.assertIn("How to use:",hub)
+            self.assertEqual(hub.count('class="cw-full-earbud-facts"'),20)
+            self.assertIn('href="#eb20"',hub)
+            self.assertIn("Buds only · ANC on",hub)
+            self.assertNotIn('"@type": "FAQPage"',hub)
             self.assertIn("View saved price &amp; stock checks",hub)
             from python.tv_earbuds_workbook_pages import earbud_indexable
             for r in (x for x in load_catalogue()["records"] if x["category"]==c):
                 page=(base/c/slug/r["id"].lower()/"index.html").read_text(encoding="utf-8")
                 robots = "index,follow" if earbud_indexable(r) else "noindex,follow"
                 self.assertIn(f'name="robots" content="{robots}"',page)
-                self.assertIn('data-spec-review="2026-11-30"',page)
+                self.assertIn('data-spec-review="2026-12-05"',page)
                 self.assertIn("Illustration — not a photo of this model",page)
                 self.assertIn("Dated quoted reference",page)
                 self.assertIn('rel="canonical"',page)
@@ -166,8 +170,15 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
         self.assertEqual(spec("EB19","IP rating"),"IPX4")
         self.assertEqual(spec("EB06","Buds+case ANC on (h)"),"29")
         self.assertIsNone(spec("EB15","Codecs"))
+        self.assertEqual(spec("EB05","Bluetooth version"),"6.1")
+        self.assertEqual(spec("EB12","Buds+case ANC on (h)"),"25.5")
+        self.assertEqual(spec("EB13","IP rating"),"IP54 earbuds / IPX2 case")
+        self.assertEqual(spec("EB20","Bluetooth version"),"5.4")
+        self.assertEqual(rows["EB15"]["source_url"],"https://support.apple.com/en-in/121204")
+        self.assertIsNone(spec("EB08","Buds+case ANC on (h)"))
+        self.assertTrue(all(row.get("latest_audit") for row in rows.values()))
         for row in rows.values():
-            self.assertEqual(row["spec_checked"],"2026-11-30")
+            self.assertEqual(row["spec_checked"],"2026-12-05")
             for s in row["specifications"]:
                 self.assertTrue(s["source_url"].startswith("https://"))
                 self.assertTrue(s.get("source_type"))
