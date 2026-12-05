@@ -13,6 +13,7 @@
       ['claude', ['claude.ai']],
       ['google', ['google.com', 'google.co.in']],
       ['bing', ['bing.com']],
+      ['x', ['x.com', 'twitter.com', 't.co']],
       ['meta_social', ['facebook.com', 'instagram.com', 'threads.net']]
     ];
     for (var i = 0; i < groups.length; i++) {
@@ -23,7 +24,7 @@
   function arrival() {
     var ref = platform(document.referrer);
     var source = new URLSearchParams(window.location.search).get('utm_source');
-    var known = {chatgpt:'chatgpt', 'chatgpt.com':'chatgpt', gemini:'gemini', 'gemini.google.com':'gemini', meta:'meta_ai', 'meta.ai':'meta_ai', perplexity:'perplexity', 'perplexity.ai':'perplexity', copilot:'copilot', claude:'claude', google:'google', bing:'bing'};
+    var known = {chatgpt:'chatgpt', 'chatgpt.com':'chatgpt', gemini:'gemini', 'gemini.google.com':'gemini', meta:'meta_ai', 'meta.ai':'meta_ai', perplexity:'perplexity', 'perplexity.ai':'perplexity', copilot:'copilot', claude:'claude', google:'google', bing:'bing', x:'x', twitter:'x', whatsapp:'whatsapp', reddit:'reddit', facebook:'meta_social'};
     var result = source && known[source.toLowerCase()] || ref;
     try {
       var internal = document.referrer && new URL(document.referrer).origin === window.location.origin;
@@ -102,7 +103,7 @@
       else if (target.pathname.indexOf('/accessories/') === 0 || target.pathname.indexOf('/tvs/') === 0) kind = 'open_category';
       else if (target.pathname === '/' && target.hash === '#mobileResearchSearch') kind = 'start_research';
     } else if (target && ['amazon.in','www.amazon.in','flipkart.com','www.flipkart.com','croma.com','www.croma.com'].includes(target.hostname)) kind = 'retailer_research';
-    if (kind && target) send('discovery_action', {discovery_source:source, action_kind:kind, landing_path:path, destination_host:target.hostname, destination_path:target.pathname});
+    if (kind && target) send('discovery_action', {discovery_source:source, action_kind:kind, landing_path:path, destination_host:target.hostname, destination_path:kind === 'retailer_research' ? '' : target.pathname});
     // A retailer visit is a measurable outbound lead, NOT an order, purchase or commission.
     if (kind === 'retailer_research') send('cw_retailer_outbound', {
       retailer: target.hostname.replace(/^www\./, ''),
