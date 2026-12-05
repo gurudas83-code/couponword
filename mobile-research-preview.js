@@ -250,12 +250,16 @@
       '</button><figcaption>AI-generated 3D image · Not an actual product photo · Tap to see retailer options</figcaption></figure>';
   }
 
-  function compactPhoneHeading(card) {
-    var approved = (card.image_status === "VERIFIED_MATCH" && card.photo) || card.reviewed_model_photo;
+  function researchTitleLink(card) {
     var name = escapeHtml(displayPhoneName(card));
     var href = String(card.detail_url || "");
-    var heading = ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(href))
+    return ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(href))
       ? '<a class="research-model-name-link" href="' + escapeHtml(href) + '">' + name + '</a>' : name;
+  }
+
+  function compactPhoneHeading(card) {
+    var approved = (card.image_status === "VERIFIED_MATCH" && card.photo) || card.reviewed_model_photo;
+    var heading = researchTitleLink(card);
     return '<div class="cw-compact-heading' + (approved ? ' has-model-photo' : '') + '"><div>' +
       '<span class="cw-compact-brand">' + escapeHtml(displayBrand(card.brand) || "Phone") + '</span><h3>' + heading + '</h3></div>' +
       (approved ? researchPhoneImage(card) : '') + '</div>';
@@ -278,6 +282,7 @@
 
   function compactStoreOptions(card) {
     return '<details class="cw-compact-store"><summary>Retailer options</summary>' + retailerResearchLinks(card) +
+      '<small>Model-targeted retailer searches only where an exact listing is unconfirmed.</small>' +
       (card.price_watch_url ? '<a class="research-current-price-link" href="' + escapeHtml(card.price_watch_url) + '">Recent retailer prices &amp; variants →</a>' : '') + '</details>';
   }
 
@@ -1143,14 +1148,14 @@
       '<button type="button" class="btn btn-ghost" data-research-compare="' + escapeHtml(card.model_key) + '" aria-pressed="' + selected + '">' +
       (selected ? 'Remove comparison' : 'Compare') + '</button></div>' + compactStoreOptions(card) +
       '<details class="cw-compact-evidence"><summary>Research notes &amp; sources</summary>' +
-      '<p class="cw-compact-variant">' + escapeHtml(status) + ' · Research only' + (groupSize > 1 ? ' · ' + groupSize + ' matching entries grouped' : '') + '</p>' +
+      '<p class="cw-compact-variant">' + escapeHtml(status) + ' · Research only' + (groupSize > 1 ? ' · ' + groupSize + ' matching catalogue entries grouped' : '') + '</p>' +
       (!approved ? researchPhoneImage(card) : '') + launch +
       (card.current_budget_review && card.status_reason ? '<p>' + escapeHtml(card.status_reason) + '</p>' : '') +
       '<p>' + (variants.length ? escapeHtml(variants.join("; ")) : 'No exact variant recorded') + '</p>' +
       (specs ? '<ul class="mobile-research-model-specs">' + specs + '</ul>' : '') +
       documentedContext(card, lastSearchQuery) + independentTestContext(card) +
       '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') +
-      ' · Checked ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') +
+      ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') +
       '</p></details></div></article>';
   }
 
@@ -1168,10 +1173,7 @@
     var launch = card.india_launch_date ? '<p class="mobile-research-launch">India launch: ' + escapeHtml(card.india_launch_date) + '</p>' : '';
     return '<article class="mobile-research-inventory-card mobile-research-result-card" data-mobile-model-card="' + escapeHtml(card.model_key) + '"><div class="mobile-research-inventory-body">' +
       '<div class="mobile-research-card-top"><span class="research-status">' + escapeHtml(status) + '</span><span class="research-status">Research only</span></div>' +
-      researchPhoneImage(card) + '<h3>' +
-       ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
-        '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(displayPhoneName(card)) + '</a>' :
-        escapeHtml(displayPhoneName(card))) + '</h3>' + launch +
+      researchPhoneImage(card) + '<h3>' + researchTitleLink(card) + '</h3>' + launch +
       (card.current_budget_review ? '<p class="mobile-research-gate">' + escapeHtml(card.status_reason) + '</p>' :
        card.market_intake ? '<p class="mobile-research-gate">' +
         'Check the exact variant, current price and availability with the retailer.</p>' : '') +
