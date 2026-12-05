@@ -430,8 +430,13 @@ def publish(output: Path) -> dict:
     ET.register_namespace("", NS)
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)
 
+    from python.under_15000_review_search import build_overlay
+    review_cards, review_records = build_overlay(json.loads(CURRENT_SHORTLIST.read_text(encoding="utf-8")))
+    if {card["model_key"] for card in review_cards} & set(route_by_model):
+        raise RuntimeError("Duplicate phone identity across budget review batches")
     export = {"mode": "AUDITED_INDIA_PHONE_MODELS_RESEARCH_ONLY", "checked_on": checked,
-              "model_cards": feed, "records": records}
+              "model_cards": feed, "records": records,
+              "current_review_cards": review_cards, "current_review_records": review_records}
     (data / (AUDIT_FEED + ".json")).write_text(json.dumps(export, ensure_ascii=False, indent=2) + "\n",
                                                encoding="utf-8")
     result = {"audited_models": len(feed), "new_catalogue_ids": sum(c["model_key"] not in known for c in feed),

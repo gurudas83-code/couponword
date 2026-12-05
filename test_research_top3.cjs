@@ -139,6 +139,31 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
     const translated = Array.from(element("mobileResearchResults").innerHTML.matchAll(/class="research-top3-result"[\s\S]*?data-mobile-model-card="([^"]+)"/g), m => m[1]);
     assert.deepEqual(translated, midRanked, query + " must reach the normal Top 3 sorter");
   }
+  const five = [
+    ["Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"],
+    ["Lava Bold N2 5G", "lava|bold n2 5g", "lava-bold-n2-5g"],
+    ["Lava Shark 2 5G", "lava|shark 2 5g", "lava-shark-2-5g"],
+    ["Karbonn Rebel 4G", "karbonn|rebel", "karbonn-rebel-4g"],
+    ["POCO C85 5G", "poco|c85 5g", "poco-c85-5g"],
+  ];
+  assert.equal(audited.current_review_cards.length, five.length);
+  for (const [name, key, slug] of five) {
+    const results = research.search(name);
+    assert.equal(results.filter(i => i.card.model_key === key && i.card.current_budget_review).length, 1, name);
+    assert.match(element("mobileResearchResults").innerHTML, new RegExp('href="/phones/under-15000/' + slug + '/"'));
+    const ranked = research.search("top 3 " + name + " under 15000");
+    const supplied = audited.current_review_cards.find(c => c.model_key === key);
+    if (!supplied.research_budget_reference) {
+      assert(!ranked.some(i => i.card.model_key === key), name + " should not rank without current review evidence");
+      assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 0, name);
+    }
+    assert(!ranked.some(i => i.card.model_key === "lava|bold n2"), name + " must not accidentally rank the 4G sibling");
+  }
+  const c85 = research.search("POCO C85 5G").find(i => i.card.model_key === "poco|c85 5g");
+  assert.match(c85.card.specifications.chipset.value, /Dimensity 6300/);
+  assert.doesNotMatch(c85.card.specifications.chipset.value, /G81/);
+  assert.equal(research.search("Lava Bold N2 5G").filter(i => i.card.model_key === "lava|bold n2").length, 0);
+
   const eligibleAudited = audited.model_cards.filter(c => c.research_budget_reference);
   assert.equal(eligibleAudited.length, 4);
   assert(eligibleAudited.some(c => midRanked.includes(c.model_key)), "A reviewed audit model can earn an ordinary Top 3 slot");

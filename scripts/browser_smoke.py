@@ -28,10 +28,12 @@ def run(root: Path):
         raise FileNotFoundError(root / "index.html")
 
     inventory_coverage = {}
+    newly_reviewed_refs = set()
     for filename in ("mobile_research_catalogue", "india_sales_eight_research",
                      "india_recent_manufacturer_research", "india_18_budget_phone_research"):
         data = json.loads((root / "data" / (filename + ".json")).read_text(encoding="utf-8"))
-        for card in data["model_cards"]:
+        newly_reviewed_refs.update(c["model_key"] for c in data.get("current_review_cards", []) if c.get("research_budget_reference"))
+        for card in data["model_cards"] + data.get("current_review_cards", []):
             key = card["model_key"]
             inventory_coverage[key] = inventory_coverage.get(key, False) or bool(card["specifications"])
     expected_stats = [str(len(inventory_coverage) + 2), str(sum(inventory_coverage.values())), "20"]
@@ -213,6 +215,21 @@ def run(root: Path):
                         "x => x.card.model_key === 'samsung|galaxy m36 5g').length === 1"
                     ), width
                     assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 23, width
+                    if width == 390:
+                        for name, key, slug in (
+                            ("Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"),
+                            ("Lava Bold N2 5G", "lava|bold n2 5g", "lava-bold-n2-5g"),
+                            ("Lava Shark 2 5G", "lava|shark 2 5g", "lava-shark-2-5g"),
+                            ("Karbonn Rebel 4G", "karbonn|rebel", "karbonn-rebel-4g"),
+                            ("POCO C85 5G", "poco|c85 5g", "poco-c85-5g"),
+                        ):
+                            page.evaluate("(name) => { window.CouponWorldMobileResearch.submit(name); }", name)
+                            card = page.locator('#mobileResearchResults [data-mobile-model-card="' + key + '"]')
+                            assert card.count() == 1, name
+                            assert card.locator('h3 a').get_attribute('href') == "/phones/under-15000/" + slug + "/", name
+                            page.evaluate("(name) => { window.CouponWorldMobileResearch.submit('top 3 ' + name + ' under 15000'); }", name)
+                            if key not in newly_reviewed_refs:
+                                assert page.locator("#mobileResearchResults .research-top3-result").count() == 0, name
                     more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
                     more_phones.evaluate("details => { details.open = true; }")
                     new_cards = page.locator("#mobileResearchNewGrid [data-mobile-model-card]")
