@@ -110,3 +110,28 @@ body.category-research{margin:0;background:#f6f8f6;color:#172b29;font:16px/1.65 
 .cr-card > a:has(>img[src^="/assets/new-mobile-art/"]):focus-visible{outline:3px solid #16745b;outline-offset:3px}
 .cr-card h2,.cr-detail h1{overflow-wrap:anywhere}
 
+
+/* Premium accessories hub: clearer hierarchy, trust signals and buying flow. */
+.cr-stat-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.35rem 0 0}
+.cr-stat-row span{display:flex;flex-direction:column;min-width:125px;padding:.65rem .85rem;border:1px solid #cfe1d5;border-radius:12px;background:#ffffffb8}
+.cr-stat-row strong{font-size:1.35rem;line-height:1.1;color:#176355}
+.cr-stat-row small{font-size:.76rem;color:#53675c}
+.cr-section-intro{max-width:780px;color:#53675c}
+.cr-accessory-guide-grid a b{font-size:.76rem;color:#176355}
+.cr-start-panel{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.7fr);gap:1.4rem;margin:0 0 2rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid #d9e6dc;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(30,66,51,.045)}
+.cr-start-panel h2{margin:.1rem 0;color:#193f35}
+.cr-step-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;list-style:none;margin:0;padding:0;counter-reset:steps}
+.cr-step-list li{counter-increment:steps;display:flex;flex-direction:column;gap:.35rem;padding:.85rem;border-radius:13px;background:#f3f8f3;border:1px solid #dce9df}
+.cr-step-list li:before{content:counter(steps);display:grid;place-items:center;width:1.65rem;height:1.65rem;border-radius:50%;background:#176355;color:#fff;font-weight:800;font-size:.8rem}
+.cr-step-list strong{font-size:.93rem;color:#193f35}
+.cr-step-list span{font-size:.78rem;line-height:1.45;color:#53675c}
+.cr-source-button{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;padding:.62rem .8rem;border:1px solid #cfe1d5;border-radius:9px;background:#f7fbf7;color:#176355!important;text-decoration:none;font-weight:750;font-size:.86rem}
+.cr-source-button:hover{background:#eaf5eb;border-color:#176355}
+.cr-faq{background:#fff;border:1px solid #dce6de;border-radius:17px;padding:clamp(1.3rem,3vw,2.5rem);margin-top:2rem}
+.cr-faq h2{margin-top:0}
+.cr-faq details{border-top:1px solid #e1eae3;padding:.95rem 0}
+.cr-faq details:last-child{border-bottom:1px solid #e1eae3}
+.cr-faq summary{cursor:pointer;font-weight:750;color:#193f35}
+.cr-faq details p{max-width:820px;margin:.55rem 0 0;color:#53675c}
+@media(max-width:820px){.cr-start-panel{grid-template-columns:1fr}.cr-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cr-stat-row{display:grid;grid-template-columns:repeat(3,1fr)}.cr-stat-row span{min-width:0;padding:.6rem}.cr-stat-row strong{font-size:1.15rem}.cr-stat-row small{font-size:.68rem}.cr-step-list{grid-template-columns:1fr}}
