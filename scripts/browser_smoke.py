@@ -629,6 +629,13 @@ def run(root: Path):
                         page.locator("#cr-grid .cr-card").first.wait_for(timeout=10000)
                         assert page.locator("#cr-grid .cr-card").count() == 20, (width, new_path)
                         assert page.locator(".cw-full-earbud-facts").count() == 20
+                        assert page.locator(".cw-earbud-hero h1").evaluate(
+                            "el => getComputedStyle(el).color"
+                        ) == "rgb(255, 255, 255)"
+                        assert page.locator(".cw-earbud-hero img").evaluate(
+                            "el => Math.abs(el.clientHeight - el.clientWidth) <= 2"
+                        )
+
                         assert page.locator(".cw-earbud-index a").count() == 20
                         assert page.locator(".cw-full-earbud .cw-retailer-prices a").count() == 60
                         page.locator("#cr-query").fill("Noise ALT Buds")

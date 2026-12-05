@@ -421,11 +421,14 @@ EARBUD_VIDEO = ('<figure class="eb-video"><video autoplay muted loop playsinline
 
 EARBUD_CATALOGUE_STYLE = """<style>
 body.category-research .cr-hero.cw-earbud-hero{color:#effdfb;background:radial-gradient(ellipse at right,#245d60,transparent 67%),#102c33;border:1px solid #275357;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:1rem}
-.cw-earbud-hero h1{font-size:clamp(2.15rem,4.4vw,3.65rem);line-height:1.05;color:#fff;letter-spacing:-.045em;max-width:16ch}
+body.category-research .cr-hero.cw-earbud-hero h1{font-size:clamp(2.15rem,4.4vw,3.65rem);line-height:1.05;color:#fff;letter-spacing:-.045em;max-width:16ch}
 .cw-earbud-hero .cr-eyebrow,.cw-earbud-hero a:not(.cr-primary){color:#b6f4df}
 .cw-earbud-hero .cr-primary{background:#a4f2d1;color:#12342d!important}
 .cw-earbud-hero p{max-width:58ch;color:#d5eae7}
-.cw-earbud-hero .eb-art img{max-width:245px}
+.cw-earbud-hero .eb-art{margin:0;text-align:center}
+.cw-earbud-hero .eb-art img{display:block;width:100%;height:auto;max-width:270px;border-radius:17px;margin:auto}
+.cw-earbud-hero .eb-art figcaption{font-size:.78rem;margin-top:.4rem}
+body.category-research .cw-earbud-hero .cw-buying-steps{background:#1b4346;border-color:#507573;color:#effdfb}
 .cw-earbud-metrics{display:flex;gap:.45rem;flex-wrap:wrap}
 .cw-earbud-metrics span{background:#1e484b;border:1px solid #507573;border-radius:8px;color:#e5f7f1;padding:.3rem .5rem;font-size:.78rem}
 .cw-earbud-metrics strong{color:#fff}
@@ -452,7 +455,8 @@ body.category-research .cr-hero.cw-earbud-hero{color:#effdfb;background:radial-g
 .cw-full-earbud-facts a{font-size:.71rem;white-space:nowrap}
 .cw-full-earbud .cw-retailer-prices{display:flex;flex-wrap:wrap;gap:.3rem .5rem;background:transparent;padding:0}
 .cw-full-earbud .cw-retailer-prices li{margin:0}
-.cw-full-earbud .cw-retailer-cta,.cw-full-earbud .cw-amazon-cta{font-size:.84rem}
+body.category-research .cw-full-earbud .cw-retailer-cta,body.category-research .cw-full-earbud .cw-amazon-cta{font-size:.84rem;padding:.45rem .6rem;border-radius:8px}
+.cw-earbud-groups .cr-grid>.cw-full-earbud:last-child:nth-child(odd){grid-column:1/-1}
 .cw-blind-compare{border:1px solid #c2d9d3;border-radius:13px;padding:.7rem .9rem;background:#f6fbfa}
 .cw-blind-compare summary{font-weight:750;cursor:pointer}
 .cw-full-earbud .cw-retailer-prices small{display:block;padding:0 .55rem}
