@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const {performance} = require("node:perf_hooks");
 
 const core = JSON.parse(fs.readFileSync("public/data/mobile_research_catalogue.json", "utf8"));
+const audited = JSON.parse(fs.readFileSync("public/data/india_18_budget_phone_research.json", "utf8"));
 const preview = JSON.parse(fs.readFileSync("data/mobile_research_preview.json", "utf8"));
 const script = fs.readFileSync("mobile-research-preview.js", "utf8");
 const elements = new Map();
@@ -66,6 +67,9 @@ function fetch(url) {
   if (url.includes("india_sales_eight_research") || url.includes("india_recent_manufacturer_research")) {
     return new Promise(resolve => deferred.push(() => resolve({ok: true, json: async () => null})));
   }
+  if (url.includes("india_18_budget_phone_research")) {
+    return new Promise(resolve => deferred.push(() => resolve({ok: true, json: async () => audited})));
+  }
   throw new Error("Unexpected data fetch: " + url);
 }
 const context = vm.createContext({
@@ -76,7 +80,7 @@ const context = vm.createContext({
   startedAt = performance.now();
   vm.runInContext(script, context);
   await new Promise(resolve => setImmediate(resolve));
-  assert.equal(deferred.length, 2, "The two optional sources must remain pending");
+  assert.equal(deferred.length, 3, "All three optional sources must remain pending");
   assert.equal(called.filter(s => s.includes("mobile_research_catalogue")).length, 1);
   const matches = window.CouponWorldMobileResearch.search("phone under 20000");
   assert(matches.length >= 1);
@@ -90,7 +94,7 @@ const context = vm.createContext({
   assert(firstResultPaintMs !== null, "Core results never appeared before optional requests");
   // Node VM startup and runner CPU contention are not a browser first-paint
   // SLA. Chromium release QA independently enforces <300ms after core ready.
-  // Keep this test deterministic: first result must appear with both optional
+  // Keep this test deterministic: first result must appear with all optional
   // fetches unresolved, while reporting the observed synthetic timing only.
   assert(Number.isFinite(firstResultPaintMs) && firstResultPaintMs >= 0);
   // Start initial URL query directly from the core, without a second paid API
@@ -103,6 +107,11 @@ const context = vm.createContext({
   assert.equal(called.filter(s => s.includes("india_sales_eight_research")).length, 1);
   assert.equal(called.filter(s => s.includes("india_recent_manufacturer_research")).length, 1);
   assert.match(element("mobileResearchResults").innerHTML, /not a verified Top-3 recommendation/);
+  assert.equal(called.filter(s => s.includes("india_18_budget_phone_research")).length, 1);
+  const poco = window.CouponWorldMobileResearch.search("POCO X6 Neo 5G");
+  assert.equal(poco.filter(item => item.card.model_key === "poco|x6 neo 5g").length, 1,
+    "An exact 5G audit lookup must match the canonical display name");
+  assert.equal(poco.find(item => item.card.model_key === "poco|x6 neo 5g").card.current_price_verified, false);
   console.log("PASS: first three locally sourced research results before optional fetch, " +
     "no invented live offers, no duplicate API call, synthetic first meaningful paint " + firstResultPaintMs.toFixed(1) + "ms");
 })().catch(error => { console.error(error); process.exitCode = 1; });

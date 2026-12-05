@@ -320,7 +320,7 @@
       '<div class="mobile-research-inventory-body">' +
       '<div class="mobile-research-card-top"><span class="research-status inventory-status-' + escapeHtml(statusLabel.toLowerCase()) + '">' + escapeHtml(statusLabel) + '</span></div>' +
       researchPhoneImage(card) + '<h3>' +
-       (card.market_intake && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
+       ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
         '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(displayPhoneName(card)) + '</a>' :
         escapeHtml(displayPhoneName(card))) + '</h3>' + launch +
       (card.market_intake ? '<p class="mobile-research-gate"><strong>Additional India research model:</strong> ' + (card.reviewed_model_photo ? 'Licensed model photograph; ' : 'Original illustration, not exact model photograph; ') + 'fresh exact-SKU price unavailable. ' + link(card.manufacturer_page || (card.source_urls || [])[0], "Manufacturer source") + '</p>' : '') +
@@ -390,6 +390,11 @@
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=20261205", { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("audited India research unavailable");
+        return response.json();
+      }).catch(function () { return null; });
     var initialQueryStarted = false;
     function runInitialQueryOnce() {
       var urlQuery = new URLSearchParams(window.location.search || "").get("q");
@@ -414,9 +419,9 @@
       handleResearchHash();
       runInitialQueryOnce();
     }).catch(function () { /* Promise.all below renders the canonical fallback. */ });
-    Promise.all([coreFetch, marketFetch, recentFetch])
+    Promise.all([coreFetch, marketFetch, recentFetch, auditFetch])
       .then(function (results) {
-        var payload = results[0], intake = results[1], recent = results[2];
+        var payload = results[0], intake = results[1], recent = results[2], audit = results[3];
         inventoryLoadFailed = false;
         inventoryRows = Array.isArray(payload.records) ? payload.records : [];
         inventoryByKey = new Map(inventoryRows.map(function (row) { return [row.record_key, row]; }));
@@ -465,6 +470,38 @@
             recent.records.forEach(function (row) { inventoryByKey.set(row.record_key, row); inventoryRows.push(row); });
             inventoryCards = inventoryCards.concat(recent.model_cards);
           }
+        }
+        if (audit && audit.mode === "AUDITED_INDIA_PHONE_MODELS_RESEARCH_ONLY" &&
+            Array.isArray(audit.model_cards) && Array.isArray(audit.records) && audit.model_cards.length === 18 &&
+            new Set(audit.model_cards.map(function (card) { return card.model_key; })).size === audit.model_cards.length) {
+          var auditRecords = new Map(audit.records.map(function (row) { return [row.record_key, row]; }));
+          var byModel = new Map(inventoryCards.map(function (card, i) { return [card.model_key, i]; }));
+          audit.model_cards.forEach(function (card) {
+            if (!card || card.status !== "RESEARCH_ONLY" || card.source_audit_overlay !== true ||
+                card.purchase_eligible !== false || card.current_stock_verified !== false || card.current_price_verified !== false ||
+                card.photo || !Array.isArray(card.verified_retailer_links) || card.verified_retailer_links.length ||
+                !card.specifications || !/^\/phones\/(?:[a-z0-9-]+\/){1,2}$/.test(String(card.detail_url || ""))) return;
+            var key = card.discovery_record_keys && card.discovery_record_keys[0];
+            var record = auditRecords.get(key);
+            if (!record || record.status !== "RESEARCH_ONLY" || !record.commerce ||
+                record.commerce.price != null || record.commerce.stock != null ||
+                record.commerce.purchase_cta_eligible !== false || record.commerce.publication_eligible !== false) return;
+            var index = byModel.get(card.model_key);
+            if (index != null) {
+              var old = inventoryCards[index];
+              // Keep frozen source and all ranking/commerce flags; add missing
+              // evidence and the exact existing model's editorial page link.
+              inventoryCards[index] = Object.assign({}, old, {source_audit_overlay: true,
+                audit_display_name: card.audit_display_name, detail_url: card.detail_url,
+                source_urls: Array.from(new Set((old.source_urls || []).concat(card.source_urls || []))),
+                specifications: Object.assign({}, card.specifications, old.specifications || {})});
+            } else if (!inventoryByKey.has(key)) {
+              inventoryByKey.set(key, record);
+              inventoryRows.push(record);
+              byModel.set(card.model_key, inventoryCards.length);
+              inventoryCards.push(card);
+            }
+          });
         }
         refreshInventoryControls();
         restoreShortlist();
@@ -739,7 +776,9 @@
       if (c.minimumBattery != null && !(Number(spec("battery_mah_typical")) >= c.minimumBattery)) return;
       if (c.minimumRefresh != null && !(Number(spec("display_refresh_max_hz")) >= c.minimumRefresh)) return;
       if (c.needOis && !/^(yes|true|supported)$/i.test(String(spec("ois") || ""))) return;
-      if (c.need5g && normalizeResearch((card.brand + " " + card.model).replace(/\b5g\b/ig, "")) !== text) {
+      var nameForExactLookup = card.source_audit_overlay && /\b5g\b/i.test(displayPhoneName(card))
+        ? displayPhoneName(card) : card.brand + " " + card.model;
+      if (c.need5g && normalizeResearch(nameForExactLookup.replace(/\b5g\b/ig, "")) !== text) {
         // An exact model-name lookup is an identity search, not proof of 5G support.
         // Explicit category searches still require manufacturer-sourced network evidence.
         var networkEvidence = specs.network_support;
@@ -776,6 +815,7 @@
   }
 
   function displayPhoneName(card) {
+    if (card.audit_display_name) return String(card.audit_display_name);
     var brand = displayBrand(card.brand);
     var model = String(card.model || "");
     if (normalizeResearch(model).indexOf(normalizeResearch(brand) + " ") === 0) return model;
@@ -971,7 +1011,7 @@
     return '<article class="mobile-research-inventory-card mobile-research-result-card" data-mobile-model-card="' + escapeHtml(card.model_key) + '"><div class="mobile-research-inventory-body">' +
       '<div class="mobile-research-card-top"><span class="research-status">' + escapeHtml(status) + '</span><span class="research-status">Research only</span></div>' +
       researchPhoneImage(card) + '<h3>' +
-       (card.market_intake && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
+       ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
         '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(displayPhoneName(card)) + '</a>' :
         escapeHtml(displayPhoneName(card))) + '</h3>' + launch +
       (card.market_intake ? '<p class="mobile-research-gate">' +

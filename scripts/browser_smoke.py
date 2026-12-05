@@ -27,6 +27,15 @@ def run(root: Path):
     if not (root / "index.html").is_file():
         raise FileNotFoundError(root / "index.html")
 
+    inventory_coverage = {}
+    for filename in ("mobile_research_catalogue", "india_sales_eight_research",
+                     "india_recent_manufacturer_research", "india_18_budget_phone_research"):
+        data = json.loads((root / "data" / (filename + ".json")).read_text(encoding="utf-8"))
+        for card in data["model_cards"]:
+            key = card["model_key"]
+            inventory_coverage[key] = inventory_coverage.get(key, False) or bool(card["specifications"])
+    expected_stats = [str(len(inventory_coverage) + 2), str(sum(inventory_coverage.values())), "20"]
+
     class SilentHandler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -193,7 +202,16 @@ def run(root: Path):
                         timeout=20000,
                     )
                     assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 23, width
-                    assert page.locator(".hero-stats strong").all_text_contents() == ["257", "248", "20"], width
+                    assert page.locator(".hero-stats strong").all_text_contents() == expected_stats, width
+                    page.wait_for_function(
+                        "() => window.CouponWorldMobileResearch.search('POCO X6 Neo 5G').some("
+                        "x => x.card.model_key === 'poco|x6 neo 5g' && x.card.source_audit_overlay === true)",
+                        timeout=20000,
+                    )
+                    assert page.evaluate(
+                        "() => window.CouponWorldMobileResearch.search('Samsung Galaxy M36 5G').filter("
+                        "x => x.card.model_key === 'samsung|galaxy m36 5g').length === 1"
+                    ), width
                     assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 23, width
                     more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
                     more_phones.evaluate("details => { details.open = true; }")

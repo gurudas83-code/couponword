@@ -193,9 +193,17 @@ class ResearchSeoTests(unittest.TestCase):
         expected_under25 = {SITE + UNDER25_EN}
         actual_under25 = {url for url in self.sitemap if url.startswith(SITE + UNDER25_EN)}
         self.assertEqual(actual_under25, expected_under25)
+        shortlist = json.loads((ROOT / "data/under_15000_current_research.json").read_text(encoding="utf-8"))
+        audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
+        under15 = SITE + "/phones/under-15000/"
+        expected_under15 = {under15, under15 + "compare/"}
+        expected_under15.update(f"{under15}{model['route']}/" for model in shortlist["models"])
+        expected_under15.update(SITE + model["detail_url"] for model in audited["model_cards"]
+                                if model["detail_url"].startswith("/phones/under-15000/"))
+        self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
-            len([url for url in self.sitemap if url.startswith(SITE + HUB)]),
-            len(self.selected) + 24 + len(expected_under25),  # includes compare plus two reviewed flagship pages and /phones/upcoming-india/
+            len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
+            len(self.selected) + 7 + len(expected_under25),
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
