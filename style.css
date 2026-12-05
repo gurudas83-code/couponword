@@ -1642,3 +1642,25 @@ body.clean-ui .btn-primary:hover,body.clean-ui button.live-price-button:hover{
 
 /* Links a touch more refined */
 body.clean-ui main a{text-underline-offset:3px}
+
+/* Shared compact view for homepage browse and search cards only. */
+body.clean-ui .cw-compact-phone{min-width:0;border-color:#c9ddd8;border-radius:16px;background:#fff}
+.cw-compact-phone .mobile-research-inventory-body{width:100%;min-width:0;gap:.6rem}
+.cw-compact-heading{display:grid;align-items:start;gap:.62rem;grid-template-columns:minmax(0,1fr)}
+.cw-compact-heading.has-model-photo{grid-template-columns:minmax(0,1fr) clamp(54px,25%,94px)}
+.cw-compact-heading h3{margin:.35rem 0 0;overflow-wrap:anywhere}
+.cw-compact-brand{display:inline-block;padding:.22rem .55rem;background:#e5f5ef;color:#174f42;font-size:.76rem;font-weight:800;border-radius:6px}
+.cw-compact-phone .cw-compact-heading .research-phone-photo{margin:0;min-width:0}
+.cw-compact-phone .cw-compact-heading .research-phone-photo img{display:block;max-height:96px;object-fit:contain;border-radius:7px;width:100%;height:auto;margin:0 auto}
+.cw-compact-phone .cw-compact-heading .research-phone-photo figcaption{font-size:.64rem;line-height:1.25;overflow-wrap:anywhere}
+.cw-compact-phone .cw-compact-heading:has(.research-photo-retailer-panel) .research-phone-photo{grid-column:1/-1}
+.cw-compact-phone .cw-compact-heading:has(.research-photo-retailer-panel) .research-photo-open{max-width:94px;margin:0 auto}
+.cw-compact-variant{font-size:.83rem;color:#3a5366;margin:0;overflow-wrap:anywhere}
+.cw-compact-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;margin:0}
+.cw-compact-facts div{border:1px solid #e2ebe7;border-radius:8px;background:#f5faf8;padding:.42rem .55rem;min-width:0}
+.cw-compact-facts dt{font-size:.72rem;font-weight:750;color:#3c635c}
+.cw-compact-facts dd{margin:0;font-size:.87rem;font-weight:650;overflow-wrap:anywhere}
+.cw-compact-store>summary,.cw-compact-evidence>summary{min-height:44px;padding:.62rem .7rem;cursor:pointer;font-weight:750;overflow-wrap:anywhere}
+.cw-compact-store>summary{background:#165b4a;color:#fff;border-radius:8px}
+.cw-compact-evidence>summary{font-size:.85rem;color:#274c62;border-top:1px solid #dce9e4}
+.cw-compact-phone details>summary:focus-visible{outline:2px solid #1b5d9f;outline-offset:2px}

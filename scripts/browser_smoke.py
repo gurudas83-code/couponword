@@ -480,6 +480,9 @@ def run(root: Path):
                             'best ' + priority + ' phone under 30000'
                         ).length""", priority)
                         assert count > 0, (width, priority, 'no research results')
+                        # Priority context and sources remain available in native details.
+                        for evidence in page.locator("#mobileResearchResults .cw-compact-evidence").all():
+                            evidence.evaluate("el => { el.open = true; }")
                         priority_text = page.locator("#mobileResearchResults").inner_text().lower()
                         assert caution in priority_text, (width, priority, priority_text[:500])
                         assert "research coverage" in priority_text, (width, priority)
@@ -494,6 +497,12 @@ def run(root: Path):
                     assert names.count() == 1, f"{width}: exact-variant result count {names.count()}"
                     assert "8GB RAM" in names.first.inner_text(), width
                     assert "256GB storage" in names.first.inner_text(), width
+                    assert names.first.locator(".cw-compact-facts > div").count() <= 4
+                    shop = names.first.locator(".cw-compact-store")
+                    assert shop.is_visible() and shop.get_attribute("open") is None
+                    shop.locator("summary").click()
+                    assert "Flipkart" in shop.inner_text()
+                    shop.locator("summary").click()
                     photo = names.first.locator("figure.research-phone-photo")
                     assert photo.locator("img").get_attribute("src") == "/assets/phone-photos/samsung-galaxy-a36-5g.jpg", width
                     assert photo.locator("figcaption a").count() == 2, width
@@ -768,17 +777,42 @@ def run(root: Path):
                     page.goto(url + "phones/under-15000/#india-eighteen-audit", wait_until="domcontentloaded")
                     audit_cards = page.locator("#india-eighteen-audit article[data-audit-state]")
                     assert audit_cards.count() == 18, width
+                    more = audit_cards.first.locator("details")
+                    assert more.get_attribute("open") is None
+                    more.locator("summary").click()
                     thumbnail = audit_cards.first.locator(".audit-phone-name-row img")
                     thumbnail.scroll_into_view_if_needed()
                     assert thumbnail.evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
                     label = "AI-generated illustration · not an actual product photo"
                     assert " ".join(audit_cards.first.locator(".audit-phone-illustration figcaption").inner_text().split()) == label, width
-                    audit_cards.first.locator(".audit-phone-name-row h4 a").click()
+                    audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width
                     assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
                     assert detail_visual.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
                     assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
+                    for phone_hub in ("phones/", "hi/phones/"):
+                        page.goto(url + phone_hub, wait_until="domcontentloaded")
+                        assert page.locator(".phone-catalogue-card").count() == 50
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    page.goto(url + "tvs/", wait_until="domcontentloaded")
+                    assert page.locator("#grid > .tv50-card").count() == 52
+                    sizes = page.locator('#tv-picker select[name="size"] option').evaluate_all(
+                        "items => items.map(item => item.value).filter(Boolean)"
+                    )
+                    assert sizes[0] == "32" and sizes[-1] == "100", sizes
+                    for size in sizes:
+                        page.locator('#tv-picker select[name="size"]').select_option(size)
+                        assert page.locator("#grid > .tv50-card:visible").count() > 0
+                        assert page.locator("#grid > .tv50-card:visible").evaluate_all(
+                            "els => els.map(el => el.dataset.size)"
+                        ) == [size] * page.locator("#grid > .tv50-card:visible").count()
+                    page.locator('#tv-picker select[name="size"]').select_option("")
+                    more_tv = page.locator(".tv-card-more").first
+                    assert more_tv.get_attribute("open") is None
+                    more_tv.locator("summary").click()
+                    assert "Flipkart" in more_tv.inner_text()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     assert not page_errors, f"{width}px uncaught JS errors: {page_errors}"
                     results.append({"width": width, "search": "PASS", "full_budget_opt_in": "PASS", "exact_variant": "PASS",
                                     "comparison": "PASS", "engine_handoff": "PASS",

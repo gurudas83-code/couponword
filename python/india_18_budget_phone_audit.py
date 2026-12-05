@@ -387,11 +387,13 @@ def publish(output: Path) -> dict:
         route_by_model[model["model_key"]] = route
         key = bucket(model)
         groups[key].append(
-            f'<article data-audit-state="{key}">'
-            + _illustrated_name(f'<h4><a href="{route}">{esc(model["name"])}</a></h4>') +
-            
-            _takeaway(model) +
-            f'<p>{esc(_reference(model))} · {esc(model["exact_variant"])} · {esc(_availability_text(model["availability"]))}</p></article>'
+            f'<article class="u15-list-card" data-audit-state="{key}">'
+            f'<h4><a href="{route}">{esc(model["name"])}</a></h4>'
+            f'<p class="u15-highlight">{esc(AUDIT_USE[model["slug"]][0])}</p>'
+            f'<p class="u15-price-state">{esc(_reference(model))} · {esc(_availability_text(model["availability"]))}</p>'
+            f'<div class="u15-actions"><a href="{route}">Full specifications →</a></div>'
+            '<details><summary>Variant, trade-offs &amp; sources</summary>'
+            + _illustrated_name(f'<p>{esc(model["exact_variant"])}</p>') + _takeaway(model) + '</details></article>'
         )
         card = _feed_card(model, route, checked)
         feed.append(card)
@@ -412,10 +414,10 @@ def publish(output: Path) -> dict:
     block = (
         '<section id="india-eighteen-audit"><h2>18 additional India phone listing checks</h2>'
         f'<p>Checked {checked} IST. This audit is separate from the editorial shortlist above. '
-        'No under-₹15,000 checkout PIN was verified. The figures are observed listing references, '
+        'The figures are dated listing references, '
         'not current-buy promises; delivery may change with variant, seller and PIN.</p>'
         '<p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Compare the Research-Verified Top 3 under ₹15,000</a>. '
-        'Only supported exact India variants enter the comparison; this is not a live stock claim.</p>'
+        'Only documented exact India variants enter that comparison.</p>'
         + "".join(
             f'<h3>{heading} ({len(groups[group_id])})</h3><div class="grid">' +
             ("".join(groups[group_id]) or "<p>None confirmed in this audit.</p>") + "</div>"

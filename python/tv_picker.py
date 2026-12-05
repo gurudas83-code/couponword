@@ -245,7 +245,7 @@ def head(title, description, canonical, schema=None, *, noindex=False, lang="hi"
         f'<meta property="og:description" content="{esc(description)}">'
         f'<meta property="og:image" content="{SITE}/assets/tv-picker-og.png">'
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-        '<link rel="stylesheet" href="/assets/tv-picker.css">'
+        '<link rel="stylesheet" href="/assets/tv-picker.css?v=compact-catalogue-20261205">'
         + (f'<script type="application/ld+json">{structured}</script>' if structured else "") + "</head>"
     )
 
@@ -285,8 +285,13 @@ def card(row, index, lang="en"):
     compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}, "amazon": urls["amazon"]},
                          ensure_ascii=False, separators=(",", ":"))
     compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
-    specs = "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in ("Resolution", "Refresh", "Gaming input", "HDR", "OS") if shown[key])
-    badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags)
+    shown["Refresh"] = shown["Refresh"] or T(lang, "Not confirmed", "पुष्टि बाकी")
+    def spec_rows(keys):
+        return "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in keys if shown[key])
+    specs = spec_rows(("Refresh",))
+    extra_specs = spec_rows(("Resolution", "Gaming input", "HDR", "OS"))
+    extra_specs = f'<dl>{extra_specs}</dl>' if extra_specs else ""
+    badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags[:2])
     spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
     tone = (data["Panel"] or "LED").split()[-1].lower()
     return (
@@ -295,9 +300,9 @@ def card(row, index, lang="en"):
         + (f'<div class="badges">{pending}</div>' if pending else "") +
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges uses">{badges}</div><dl>{specs}</dl>'
         f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
-        f'<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart ↗</a>'
-        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma ↗</a></div>'
-        f'<small>{T(lang, "Affiliate links · your price stays the same", "एफ़िलिएट लिंक · आपकी कीमत वही रहती है")}</small></div>'
+        f'</div><details class="tv-card-more"><summary>{T(lang, "More specs &amp; stores", "और जानकारी व दुकानें")}</summary>'
+        f'{extra_specs}<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart ↗</a>'
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma ↗</a></div></details>'
         f'<div class="card-foot"><a href="{esc(path)}"{spec_link}>{T(lang, "Full specs →", "पूरी जानकारी →")}</a>'
         f'<label class="compare-choice" hidden><input type="checkbox"> {T(lang, "Compare", "तुलना")}</label></div>{dialog}</article>'
     )
@@ -336,6 +341,7 @@ def page(rows, updated, lang="en"):
     sizes = "".join(f'<tr><th scope="row">{band[0]} {ft}</th><td>{distance_bounds(band).replace("32-32", "32").replace("65-65", "65")} {T(lang, "inch", "इंच")}</td></tr>' for band in DISTANCES)
     questions = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     distances = "".join(f'<option value="{band[0]}" data-min="{band[1]}" data-max="{band[2] or ""}">{band[0]} {ft}</option>' for band in DISTANCES)
+    exact_sizes = "".join(f'<option value="{n}">{size_text(n, lang)}</option>' for n in sorted({int(row["size"]) for row in rows}))
     size_links = " · ".join(f'<a href="{localized(f"/tvs/{size}-inch/", lang)}">{size_text(size, lang)} TV</a>' for size in SIZE_GUIDES)
     calc, guide = localized("/tvs/tv-size-calculator/", lang), "/tvs/how-to-choose/"
     extra = research_payload() if lang == "en" else ""
@@ -345,6 +351,7 @@ def page(rows, updated, lang="en"):
 <p class="hero-answer">{T(lang, "Short answer: pick the size from your viewing distance first — about 43 inch at 6 ft, 50–55 inch at 8 ft, 65 inch at 10 ft. Then pick the panel for your room light (Mini-LED or QLED for bright rooms, OLED for dark-room films), and for PS5/Xbox look for native 120 Hz with HDMI 2.1.", "सीधा जवाब: पहले बैठने की दूरी से साइज़ चुनें — करीब 6 फ़ुट पर 43 इंच, 8 फ़ुट पर 50–55 इंच, 10 फ़ुट पर 65 इंच। फिर कमरे की रोशनी के हिसाब से पैनल (तेज़ रोशनी में Mini-LED या QLED, अँधेरे कमरे में फ़िल्मों के लिए OLED), और PS5/Xbox के लिए नेटिव 120 Hz व HDMI 2.1 देखें।")}</p>
 <nav class="actions"><a href="#size-guide">{T(lang, "Choose by distance", "दूरी से चुनें")}</a><a href="#picker">{T(lang, "Choose by use", "इस्तेमाल से चुनें")}</a></nav></div>{hero_video(lang)}</section>
 <section id="picker"><h2>{T(lang, "Pick your TV", "अपना TV चुनें")}</h2><form id="tv-picker" hidden>
+<label>{T(lang, "Screen size", "स्क्रीन का साइज़")} <select name="size"><option value="">{T(lang, "Any size", "सभी साइज़")}</option>{exact_sizes}</select></label>
 <label>{T(lang, "Viewing distance", "बैठने की दूरी")} <select name="distance"><option value="">{T(lang, "Any distance", "सभी दूरियाँ")}</option>{distances}</select></label>
 <label>{T(lang, "Main use", "मुख्य इस्तेमाल")} <select name="use"><option value="">{T(lang, "Any use", "सभी इस्तेमाल")}</option>{options}</select></label>
 <label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="120">120 Hz+</option></select></label>
@@ -352,7 +359,7 @@ def page(rows, updated, lang="en"):
 <p id="tv-count" role="status"></p></form>
 <noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
 <details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
-<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, f"All {count} TVs", f"सभी {count} TV")}</h2><p class="grid-note">{T(lang, "Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
+<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, f"All {count} TVs", f"सभी {count} TV")}</h2><p class="grid-note">{T(lang, "Compare 2–3 models or open more specs and stores. Store links may earn us a commission at no extra cost to you.", "2–3 TV की तुलना करें या और जानकारी व दुकानें खोलें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
 <div id="grid" class="tv-grid">{''.join(card(row, i, lang) for i, row in enumerate(rows))}</div></section>
 <section id="tv-compare" hidden><h2>{T(lang, "Compare your picks", "चुने हुए TV की तुलना")}</h2><div class="table-scroll"></div></section>
 <aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a></aside>
@@ -365,7 +372,7 @@ def page(rows, updated, lang="en"):
 {extra}
 <dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
 <footer><p>{T(lang, "Coupon World takes part in affiliate programmes, including Amazon Associates.", "Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है।")} As an Amazon Associate I earn from qualifying purchases.</p><p>{T(lang, "Last updated", "आख़िरी अपडेट")} <time datetime="{updated}">{updated}</time></p></footer>
-</main><script defer src="/assets/tv-picker.js"></script></body></html>'''
+</main><script defer src="/assets/tv-picker.js?v=compact-catalogue-20261205"></script></body></html>'''
 
 
 def shopping_block(row, lang):

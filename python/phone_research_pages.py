@@ -402,7 +402,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-921WL91ZGW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-921WL91ZGW");</script>
 <script defer src="/assets/discovery-analytics.js?v=20261104"></script>
-<link rel="stylesheet" href="/assets/phone-guides.css?v=20261104">
+<link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/page-feedback.css?v=20261112">
 <style>
 .page-shell{{max-width:1050px;margin:0 auto;padding:1rem}}
@@ -490,6 +490,54 @@ def render_card(card: dict, *, image_root: Path | None = None) -> str:
     from python.phone_guides import readable_check_date
     check_note = f'<p class="mobile-fact-small">Specs checked: <time datetime="{checked}">{esc(readable_check_date(checked))}</time></p>' if checked else ""
     return f'<article class="mobile-fact-card">{image}<h3>{link(path, title)}</h3><p>{facts or "Documented specification sources available"}</p>{check_note}<p><a href="{esc(path)}">View full specifications →</a></p></article>'
+
+
+def render_catalogue_card(card: dict, *, image_root: Path | None = None, hindi: bool = False) -> str:
+    title = model_title(card)
+    raw_brand = str(card.get("brand") or "")
+    brand = {"iqoo":"iQOO","oneplus":"OnePlus","realme":"realme","poco":"POCO","oppo":"OPPO","vivo":"vivo"}.get(raw_brand.casefold(), raw_brand)
+    path = ("/hi" if hindi else "") + HUB + slug_for(card) + "/"
+    specs = dict(accepted_specs(card))
+    groups = ((("chipset",),),
+              (("display_type","display_inches","display_refresh_max_hz"), ("display_type_description",), ("display_size_description",), ("display_resolution_description",)),
+              (("battery_mah_typical",), ("battery_capacity_description",), ("battery_and_charging",)),
+              (("rear_main_mp",), ("rear_camera_system",), ("security_update_policy",), ("operating_system",)))
+    facts = []
+    for group in groups:
+        available = next(([(k, specs[k]) for k in keys if k in specs] for keys in group if any(k in specs for k in keys)), [])
+        if not available:
+            continue
+        key, item = available[0]
+        label = ("डिस्प्ले" if hindi else "Display") if key.startswith("display_") else specification_label(key, item, hindi=hindi)
+        value = " · ".join(specification_value(k, v) for k, v in available)
+        if hindi:
+            value = hindi_specification_value(value)
+        facts.append(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>')
+    facts_html = '<dl class="phone-catalogue-facts">' + "".join(facts) + '</dl>' if facts else ""
+    pairs = sorted({(item["ram_gb"], item["storage_gb"]) for item in card.get("verified_india_variants") or []
+                    if isinstance(item, dict) and type(item.get("ram_gb")) is int and type(item.get("storage_gb")) is int
+                    and item["ram_gb"] > 0 and item["storage_gb"] > 0})
+    variant = ""
+    if pairs:
+        ram_storage = " / ".join(f"{ram} GB + " + ("1 TB" if storage == 1024 else f"{storage} GB") for ram, storage in pairs[:2])
+        if len(pairs) > 2:
+            ram_storage += f" · +{len(pairs)-2} " + ("और" if hindi else "more")
+        variant_label = "भारत में RAM + स्टोरेज" if hindi else "India RAM + storage"
+        variant = f'<p class="phone-catalogue-variants"><strong>{esc(variant_label)}</strong> {esc(ram_storage)}</p>'
+    photo = card.get("photo") or {}
+    photo_url, source_url, license_url = (str(photo.get(key) or "") for key in ("url","source","license_url"))
+    media = credit = ""
+    if (image_root is not None and photo_url.startswith("/assets/phone-photos/") and ".." not in Path(photo_url).parts
+        and photo.get("author") and photo.get("license") and source_url.startswith("https://") and license_url.startswith("https://")
+        and (image_root / photo_url.lstrip("/")).is_file()):
+        media = f'<img class="phone-catalogue-image" src="{esc(photo_url)}" alt="" width="60" height="68" loading="lazy" decoding="async">'
+        credit_text, resized = ("फ़ोटो का श्रेय","आकार बदला गया") if hindi else ("Photo credit","resized")
+        credit = (f'<details class="phone-catalogue-credit"><summary>{credit_text}</summary>' +
+                  link(source_url, photo["author"]) + " · " + link(license_url, photo["license"]) + f' · {resized}</details>')
+    cta = "पूरे स्पेसिफिकेशन देखें" if hindi else "View full specifications"
+    return (f'<article class="phone-catalogue-card"><div class="phone-catalogue-card-head"><div class="phone-catalogue-identity">'
+            f'<p>{esc(brand)}</p><h3>{link(path,title)}</h3></div>{media}</div>{facts_html}{variant}'
+            f'<a class="phone-catalogue-cta" href="{esc(path)}" aria-label="{esc(cta + ": " + title)}">{cta} <span aria-hidden="true">→</span></a>{credit}</article>')
 
 
 def quick_compare_table(cards: list[dict]) -> str:
@@ -762,17 +810,17 @@ def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
         by_brand.setdefault(brand, []).append(card)
     groups = sorted(by_brand.items(), key=lambda group: group[0].casefold())
     brand_links = "".join(link(f"#brand-{index}", brand) for index, (brand, _) in enumerate(groups, 1))
-    sections = "".join(f'<section id="brand-{index}"><h2>{esc(brand)} phones</h2><div class="mobile-fact-grid">'
-                       + "".join(render_card(c, image_root=image_root) for c in sorted(rows, key=lambda r: model_title(r).casefold()))
+    sections = "".join(f'<section id="brand-{index}"><h2>{esc(brand)} phones</h2><div class="phone-catalogue-grid">'
+                       + "".join(render_catalogue_card(c, image_root=image_root) for c in sorted(rows, key=lambda r: model_title(r).casefold()))
                        + "</div></section>" for index, (brand, rows) in enumerate(groups, 1))
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / Phone specifications</nav>
 <div class="eyebrow">SMARTPHONE RESEARCH / INDIA</div><h1>Smartphone specifications in India (2026)</h1>
 <p class="lead">{esc(description)}</p>{update_note}
 <aside class="mobile-fact-note"><strong>Hand-picked phones, every spec linked to its source.</strong>
-<p>This isn’t every phone on sale in India, only the ones we have checked against the maker’s own spec page so far. Prices change daily, so you won’t find a certified live offer here, and we don’t crown a single "best" phone. New models are added once their key specs are confirmed.</p></aside>
+<p>Key specifications only, not a certified live offer. Open a model for the full record and source links.</p></aside>
 <p>{link("/guides/phone-budget-guides/", "Browse budget and priority guides")} · {link("/#mobileResearchSearch", "Search the full catalogue on Home")}</p>
 <nav class="mobile-fact-brand-nav" aria-label="Browse phones by brand">{brand_links}</nav>
-{quick_compare_table(cards)}
+<details class="phone-catalogue-table"><summary>Quick comparison table</summary>{quick_compare_table(cards)}</details>
 {sections}
 <section><h2>What to compare before buying</h2><p>Start with the maker’s spec sheet: processor, display, connectivity and RAM/storage. For camera, battery and gaming, look for independent tests. If we haven’t found a test yet, that means we don’t know, not that the phone is weak. Before you pay, make sure the exact RAM/storage version sold in India is the one you want.</p></section>'''
     schema = {"@context": "https://schema.org", "@graph": [

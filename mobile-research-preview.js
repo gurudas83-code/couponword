@@ -250,7 +250,38 @@
       '</button><figcaption>AI-generated 3D image · Not an actual product photo · Tap to see retailer options</figcaption></figure>';
   }
 
-  function renderInventoryCard(card) {
+  function compactPhoneHeading(card) {
+    var approved = (card.image_status === "VERIFIED_MATCH" && card.photo) || card.reviewed_model_photo;
+    var name = escapeHtml(displayPhoneName(card));
+    var href = String(card.detail_url || "");
+    var heading = ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(href))
+      ? '<a class="research-model-name-link" href="' + escapeHtml(href) + '">' + name + '</a>' : name;
+    return '<div class="cw-compact-heading' + (approved ? ' has-model-photo' : '') + '"><div>' +
+      '<span class="cw-compact-brand">' + escapeHtml(displayBrand(card.brand) || "Phone") + '</span><h3>' + heading + '</h3></div>' +
+      (approved ? researchPhoneImage(card) : '') + '</div>';
+  }
+
+  function compactPhoneFacts(facts) {
+    if (!facts.length) return '<p class="cw-compact-variant">Specifications not yet confirmed</p>';
+    return '<dl class="cw-compact-facts">' + facts.slice(0, 4).map(function (fact) {
+      var value = String(fact.value);
+      return '<div><dt>' + escapeHtml(fact.label) + '</dt><dd title="' + escapeHtml(value) + '">' +
+        escapeHtml(value.length > 75 ? value.slice(0, 72) + '…' : value) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  function compactVariants(rows) {
+    return Array.from(new Set(rows.filter(function (row) { return row.ram_gb != null && row.storage_gb != null; }).map(function (row) {
+      return row.ram_gb + "GB RAM / " + row.storage_gb + "GB storage";
+    })));
+  }
+
+  function compactStoreOptions(card) {
+    return '<details class="cw-compact-store"><summary>Retailer options</summary>' + retailerResearchLinks(card) +
+      (card.price_watch_url ? '<a class="research-current-price-link" href="' + escapeHtml(card.price_watch_url) + '">Recent retailer prices &amp; variants →</a>' : '') + '</details>';
+  }
+
+  function renderInventoryCard(card, compact) {
     var rows = inventoryRowsForCard(card);
     var discoveryRows = rows.filter(function (row) { return !row.canonical_product_id; });
     var frozenRows = rows.filter(function (row) { return !!row.canonical_product_id; });
@@ -316,6 +347,16 @@
     var counts = (discoveryRows.length ? discoveryRows.length + " research record" + (discoveryRows.length === 1 ? "" : "s") : "No discovery record") +
       (frozenRows.length ? " · " + frozenRows.length + " frozen exact variant" + (frozenRows.length === 1 ? "" : "s") : "");
     var launch = card.india_launch_date ? '<p class="mobile-research-launch"><strong>Verified India launch:</strong> ' + escapeHtml(card.india_launch_date) + '</p>' : '';
+    if (compact) {
+      var listed = compactVariants(rows);
+      return '<article class="mobile-research-inventory-card mobile-research-model-card cw-compact-phone" data-mobile-model-card="' +
+        escapeHtml(card.model_key) + '"><div class="mobile-research-inventory-body">' + compactPhoneHeading(card) +
+        (listed.length ? '<p class="cw-compact-variant">' + escapeHtml(listed.slice(0, 2).join(" · ")) +
+          (listed.length > 2 ? ' · +' + (listed.length - 2) + ' more' : '') + '</p>' : '') +
+        compactPhoneFacts(compactSpecRows(card, "")) +
+        '<button type="button" class="btn btn-ghost mobile-research-detail-button" data-research-detail="' + escapeHtml(card.model_key) + '">Full specifications</button>' +
+        compactStoreOptions(card) + '</div></article>';
+    }
     return '<article class="mobile-research-inventory-card mobile-research-model-card" data-mobile-model-card="' + escapeHtml(card.model_key) + '">' +
       '<div class="mobile-research-inventory-body">' +
       '<div class="mobile-research-card-top"><span class="research-status inventory-status-' + escapeHtml(statusLabel.toLowerCase()) + '">' + escapeHtml(statusLabel) + '</span></div>' +
@@ -352,7 +393,7 @@
         filtered.length + " matching phone entries · " + matchingVariants + " documented variants";
     }
     var visible = inventoryExpanded ? filtered : filtered.slice(0, INVENTORY_PAGE_SIZE);
-    inventoryGrid.innerHTML = visible.length ? visible.map(renderInventoryCard).join("") : "<p>No smartphone models match these filters.</p>";
+    inventoryGrid.innerHTML = visible.length ? visible.map(function (card) { return renderInventoryCard(card, true); }).join("") : "<p>No smartphone models match these filters.</p>";
     if (inventoryMore) {
       inventoryMore.hidden = filtered.length <= INVENTORY_PAGE_SIZE;
       inventoryMore.textContent = inventoryExpanded ? "Show fewer research models" : "Load more research models";
@@ -1086,6 +1127,45 @@
       card.status === "PARTIALLY_VERIFIED" ? "Partial specifications" : "Needs verification";
     var selected = comparisonSelection.some(function (item) { return researchGroupKey(item.card) === researchGroupKey(card); });
     var launch = card.india_launch_date ? '<p class="mobile-research-launch">India launch: ' + escapeHtml(card.india_launch_date) + '</p>' : '';
+    var datedReference = (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
+      (reviewedBudgetObservation(card.research_budget_reference) ?
+        ' Listed ₹' + Number(card.research_budget_reference.reference_price_inr).toLocaleString("en-IN") +
+        ' for ' + escapeHtml(card.research_budget_reference.color) + '; ' + link(card.research_budget_reference.source_url, "Audited listing source") : '') + '</p>' : '');
+    var approved = (card.image_status === "VERIFIED_MATCH" && card.photo) || card.reviewed_model_photo;
+    var visibleVariants = compactVariants(rows);
+    return '<article class="mobile-research-inventory-card mobile-research-result-card cw-compact-phone" data-mobile-model-card="' +
+      escapeHtml(card.model_key) + '"><div class="mobile-research-inventory-body">' + compactPhoneHeading(card) +
+      '<p class="cw-compact-variant">' + (visibleVariants.length ? escapeHtml(visibleVariants.slice(0, 2).join(" · ")) +
+      (visibleVariants.length > 2 ? ' · +' + (visibleVariants.length - 2) + ' more' : '') : 'Exact variant not confirmed') + '</p>' +
+      compactPhoneFacts(facts) + datedReference +
+      (card.market_intake && !datedReference ? '<p class="cw-compact-variant">Current price not verified</p>' : '') +
+      '<div class="research-card-actions"><button type="button" class="btn btn-ghost mobile-research-detail-button" data-research-detail="' + escapeHtml(card.model_key) + '">Full specifications</button>' +
+      '<button type="button" class="btn btn-ghost" data-research-compare="' + escapeHtml(card.model_key) + '" aria-pressed="' + selected + '">' +
+      (selected ? 'Remove comparison' : 'Compare') + '</button></div>' + compactStoreOptions(card) +
+      '<details class="cw-compact-evidence"><summary>Research notes &amp; sources</summary>' +
+      '<p class="cw-compact-variant">' + escapeHtml(status) + ' · Research only' + (groupSize > 1 ? ' · ' + groupSize + ' matching entries grouped' : '') + '</p>' +
+      (!approved ? researchPhoneImage(card) : '') + launch +
+      (card.current_budget_review && card.status_reason ? '<p>' + escapeHtml(card.status_reason) + '</p>' : '') +
+      '<p>' + (variants.length ? escapeHtml(variants.join("; ")) : 'No exact variant recorded') + '</p>' +
+      (specs ? '<ul class="mobile-research-model-specs">' + specs + '</ul>' : '') +
+      documentedContext(card, lastSearchQuery) + independentTestContext(card) +
+      '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') +
+      ' · Checked ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') +
+      '</p></details></div></article>';
+  }
+
+  function renderRecentPhoneCard(card, rows, groupSize, isTopThreeResult) {
+    var variants = Array.from(new Set(rows.map(function (row) { return (row.ram_gb != null ? row.ram_gb + "GB RAM" : "RAM not specified") + " · " + (row.storage_gb != null ? row.storage_gb + "GB storage" : "storage not specified"); })));
+    var facts = compactSpecRows(card, lastSearchQuery);
+    var specs = facts.map(function (item) { var value = String(item.value); return '<li><span>' + escapeHtml(item.label) + '</span><strong title="' + escapeHtml(value) + '">' + escapeHtml(value.length > 160 ? value.slice(0, 157) + "…" : value) + '</strong></li>'; }).join("");
+    var sourceItem = Object.values(card.specifications || {}).find(function (item) { return /^https:\/\//.test(item.source_url || ""); }) ||
+      (card.market_intake && (card.manufacturer_page || (card.source_urls || [])[0]) ?
+       {source_url: card.manufacturer_page || card.source_urls[0], checked_at: card.research_checked_at} : null);
+    var status = card.current_budget_review ? "Reviewed India model" : card.market_intake ? "Manufacturer-linked model" :
+      card.status === "OFFICIAL_VERIFIED" ? "Manufacturer evidence" :
+      card.status === "PARTIALLY_VERIFIED" ? "Partial specifications" : "Needs verification";
+    var selected = comparisonSelection.some(function (item) { return researchGroupKey(item.card) === researchGroupKey(card); });
+    var launch = card.india_launch_date ? '<p class="mobile-research-launch">India launch: ' + escapeHtml(card.india_launch_date) + '</p>' : '';
     return '<article class="mobile-research-inventory-card mobile-research-result-card" data-mobile-model-card="' + escapeHtml(card.model_key) + '"><div class="mobile-research-inventory-body">' +
       '<div class="mobile-research-card-top"><span class="research-status">' + escapeHtml(status) + '</span><span class="research-status">Research only</span></div>' +
       researchPhoneImage(card) + '<h3>' +
@@ -1607,10 +1687,10 @@
       return;
     }
     var first = recent.slice(0, 6).map(function (card) {
-      return renderResearchResultCard(card, inventoryRowsForCard(card));
+      return renderRecentPhoneCard(card, inventoryRowsForCard(card));
     }).join("");
     var rest = recent.slice(6).map(function (card) {
-      return renderResearchResultCard(card, inventoryRowsForCard(card));
+      return renderRecentPhoneCard(card, inventoryRowsForCard(card));
     }).join("");
     researchNewGrid.innerHTML = first + (rest ?
       '<details class="recent-mobile-more"><summary>Show all ' + recent.length +

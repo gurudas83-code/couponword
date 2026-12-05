@@ -10,3 +10,26 @@
 .budget-lane-empty{background:#fbfcfa}
 .budget-lane-cta{display:inline-block;padding:.45rem .65rem;border-radius:7px;background:#17664e;color:#fff!important;font-weight:700;text-decoration:none}
 
+
+/* Snapshot cards for the English and Hindi specifications catalogues. */
+.phone-catalogue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.phone-catalogue-card{display:flex;flex-direction:column;gap:.62rem;min-width:0;max-width:none;margin:0;padding:.9rem;border:1px solid #d9e3d8;border-radius:14px;background:#fff;color:#193e32}
+.phone-catalogue-card-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.phone-catalogue-identity{min-width:0;overflow-wrap:anywhere}
+.phone-catalogue-identity p{margin:0;color:#426452;font-size:.72rem;font-weight:700}
+.phone-catalogue-identity h3{margin:.1rem 0 0;font-size:1.04rem}
+.phone-catalogue-identity h3 a{color:#193e32}
+.phone-catalogue-image{display:block;flex:none;width:54px;height:62px;object-fit:contain;border-radius:6px}
+.phone-catalogue-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+.phone-catalogue-facts div{min-width:0;padding:5px 7px;background:#f1f6f2;border-radius:7px;overflow-wrap:anywhere;line-height:1.32}
+.phone-catalogue-facts dt,.phone-catalogue-variants strong{color:#426452;font-size:.72rem}
+.phone-catalogue-facts dd{margin:2px 0 0;font-size:.79rem;font-weight:650}
+.phone-catalogue-variants{margin:0;font-size:.77rem;line-height:1.4;overflow-wrap:anywhere}
+.phone-catalogue-variants strong{display:block}
+.phone-catalogue-cta{display:inline-flex;align-items:center;gap:.33em;min-height:44px;margin-top:auto;font-size:.84rem;font-weight:700;align-self:flex-start}
+.phone-catalogue-credit{font-size:.72rem;line-height:1.4;overflow-wrap:anywhere}
+.phone-catalogue-credit summary{cursor:pointer;width:max-content;max-width:100%}
+@media(max-width:540px){.phone-catalogue-grid{grid-template-columns:1fr}.phone-catalogue-card{padding:.78rem}}
+.phone-catalogue-table{margin:1rem 0;padding:.65rem .8rem;border:1px solid #d9e3d8;border-radius:10px;background:#fff}
+.phone-catalogue-table>summary{min-height:34px;cursor:pointer;font-weight:750}
+[id^="brand-"]:has(.phone-catalogue-grid){scroll-margin-top:7rem}
