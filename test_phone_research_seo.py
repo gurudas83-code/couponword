@@ -195,7 +195,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual(actual_under25, expected_under25)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB)]),
-            len(self.selected) + 19 + len(expected_under25),  # includes compare plus two reviewed flagship pages and /phones/upcoming-india/
+            len(self.selected) + 24 + len(expected_under25),  # includes compare plus two reviewed flagship pages and /phones/upcoming-india/
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
