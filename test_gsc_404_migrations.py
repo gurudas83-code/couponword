@@ -50,7 +50,7 @@ class GSC404MigrationTests(unittest.TestCase):
         # product research entry point, not a query permutation. The same
         # release also adds one 10-phone comparison route for the under-₹15k
         # mobile pages.
-        self.assertEqual(len(self.public_urls), 324)
+        self.assertEqual(len(self.public_urls), 329)
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
             65,
