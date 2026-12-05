@@ -188,7 +188,9 @@ def run(root: Path):
                     )
                     a6 = page.locator("#mobileResearchResults [data-mobile-model-card='oppo|a6x 5g']")
                     assert a6.count() == 1, width
-                    assert "current price and availability with the retailer" in a6.inner_text(), width
+                    assert "Current price not verified" in a6.inner_text(), width
+                    assert a6.locator(".cw-compact-store").get_attribute("open") is None
+                    a6.locator(".cw-compact-store summary").click()
                     assert a6.locator('a[aria-label="Search Amazon"]').count() == 1, width
                     assert a6.locator('a[aria-label="Search Flipkart"]').count() == 1, width
                     assert "Search Croma" in a6.inner_text(), width
