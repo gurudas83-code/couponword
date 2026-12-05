@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from xml.etree import ElementTree as ET
 
-from python.india_18_budget_phone_audit import bucket, validate_audit, load_audit, HUB, SITE
+from python.india_18_budget_phone_audit import bucket, validate_audit, load_audit, _spec_sources, HUB, SITE
 from scripts.sitemap_canonical_audit import inspect_url
 
 
@@ -20,6 +20,17 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertEqual(bucket(by_slug["redmi-15-5g"]), "over_budget")
         self.assertEqual(bucket(by_slug["samsung-galaxy-a16-5g"]), "unavailable")
         self.assertFalse(any(bucket(m) == "verified_in_budget" for m in audit["models"]))
+
+    def test_listing_sources_are_not_misattributed_to_maker_marketing_page(self):
+        by_slug = {m["slug"]: m for m in load_audit()["models"]}
+        for slug, field in (("lava-virat-v1-5g", "build_and_sensors"),
+                            ("poco-m7-5g", "memory"),
+                            ("infinix-note-40x-5g", "rear_camera_description"),
+                            ("infinix-note-40x-5g", "build_and_sensors")):
+            with self.subTest(slug=slug, field=field):
+                model = by_slug[slug]
+                self.assertEqual(_spec_sources(model, field)[0][0], model["listing"])
+        self.assertGreater(len(_spec_sources(by_slug["tecno-pova-curve-5g"], "display")), 1)
 
     def test_all_audited_models_have_one_canonical_detail_and_visible_strength(self):
         root = Path(__file__).resolve().parent / "public"
