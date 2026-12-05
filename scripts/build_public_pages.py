@@ -152,6 +152,17 @@ def _render_verified_homepage_counts(destination: Path) -> None:
         cards.extend(intake["model_cards"])
     if len({card["model_key"] for card in cards}) != len(cards):
         raise RuntimeError("Duplicate public model identity in homepage metrics")
+    audit_file = destination / "data/india_18_budget_phone_research.json"
+    if audit_file.is_file():
+        audited = json.loads(audit_file.read_text(encoding="utf-8"))["model_cards"]
+        by_identity = {card["model_key"]: card for card in cards}
+        for row in audited:
+            card = by_identity.get(row["model_key"])
+            if card:
+                card["specifications"] = {**row["specifications"], **(card.get("specifications") or {})}
+            else:
+                by_identity[row["model_key"]] = row
+        cards = list(by_identity.values())
     # The two source-linked flagship phone pages published with the vivo X500
     # Pro vs iPhone 18 Pro comparison are standalone research entries rather
     # than rows in the 232-card catalogue feeds. Keep the homepage total in
@@ -723,7 +734,6 @@ def build(output: Path) -> Path:
                 card["reviewed_model_photo"] = photos[card["model_key"]]
                 card["photo_rights_status"] = "CLEARED_LICENSED_MODEL_PHOTOGRAPH"
         target.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    _render_verified_homepage_counts(output)
     _render_recent_phone_sources(output)
 
     # Product pages are generated from the same fail-closed renderer used
@@ -795,6 +805,12 @@ def build(output: Path) -> Path:
     # This is a research lane; it does not promote unverified stock to a live offer.
     from python.under_15000_current_pages import publish as publish_under_15000
     publish_under_15000(output)
+
+    # Add a source-only listing audit; the frozen model and retailer registries
+    # stay untouched, and the existing public search overlays duplicate IDs.
+    from python.india_18_budget_phone_audit import publish as publish_eighteen_audit
+    publish_eighteen_audit(output)
+    _render_verified_homepage_counts(output)
 
     from scripts.daily_phone_prices import publish as publish_daily_phone_prices
     publish_daily_phone_prices(output, os.environ.get("CW_DAILY_PRICE_SNAPSHOT"))
