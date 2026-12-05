@@ -5,6 +5,7 @@ No live offer is assumed, and approved ranking/identity logic is untouched.
 """
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -44,10 +45,18 @@ class SearchTrustHygiene(unittest.TestCase):
         # Verify exact under-25k pages, excluding any unapproved model alias.
         expected_under25 = {ORIGIN + UNDER25_EN}
         self.assertEqual({u for u in self.urls if u.startswith(ORIGIN + UNDER25_EN)}, expected_under25)
+        under15 = ORIGIN + "/phones/under-15000/"
+        shortlist = json.loads((ROOT / "data/under_15000_current_research.json").read_text(encoding="utf-8"))
+        audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
+        expected_under15 = {under15, under15 + "compare/"}
+        expected_under15.update(under15 + model["route"] + "/" for model in shortlist["models"])
+        expected_under15.update(ORIGIN + card["detail_url"] for card in audited["model_cards"]
+                                if card["detail_url"].startswith("/phones/under-15000/"))
+        self.assertEqual({url for url in self.urls if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.urls if url.startswith(ORIGIN + "/phones/")
-                 and not url.startswith(ORIGIN + UNDER25_EN)]),
-            74,  # curated phone routes + market hubs + under-₹15k hub/details/compare + price watch + upcoming India phones
+                 and not url.startswith((ORIGIN + UNDER25_EN, under15))]),
+            57,  # unaffected curated model routes, market hubs and upcoming India phones
         )
         self.assertIn(ORIGIN + "/phones/under-15000/", self.urls)
         self.assertIn(ORIGIN + "/phones/india-market-demand-q3-2026/", self.urls)
