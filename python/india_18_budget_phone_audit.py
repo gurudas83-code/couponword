@@ -264,6 +264,8 @@ def _feed_card(model: dict, route: str, checked: str) -> dict:
                   "evidence": "SOURCE_ATTRIBUTED"}
             for key, value in model["specifications"].items()}
     spec["standout_feature"] = {"value": model["highlight"], "source_url": maker_url, "evidence": "SOURCE_ATTRIBUTED"}
+    from python.india_audit_budget_eligibility import reviewed_research_fields
+    ranked = reviewed_research_fields(model, checked, spec)
     model_key = model["model_key"]
     return {
         "model_key": model_key, "model": model["name"], "brand": model["brand"],
@@ -274,8 +276,9 @@ def _feed_card(model: dict, route: str, checked: str) -> dict:
         "missing_specifications": [], "image_status": "PLACEHOLDER", "photo": None,
         "discovery_record_keys": ["budget-audit|" + model_key],
         "verified_retailer_links": [], "frozen_variant_ids": [], "verified_india_variants": [],
-        "detail_url": route, "audit_checked_on": checked,
+        "detail_url": route, "audit_checked_on": checked, "research_checked_at": checked,
         "purchase_eligible": False, "current_stock_verified": False, "current_price_verified": False,
+        **ranked,
     }
 
 
@@ -384,8 +387,11 @@ def publish(output: Path) -> dict:
         )
         card = _feed_card(model, route, checked)
         feed.append(card)
+        ref = card.get("research_budget_reference") or {}
+        ram, storage = ref.get("ram_gb"), ref.get("storage_gb")
         records.append({"record_key": card["discovery_record_keys"][0], "status": "RESEARCH_ONLY",
-                        "ram_gb": None, "storage_gb": None, "variant_text": "Exact checkout not verified",
+                        "ram_gb": ram, "storage_gb": storage,
+                        "variant_text": f"{ram}GB RAM / {storage}GB storage" if ram else "Exact checkout not verified",
                         "source_urls": card["source_urls"], "commerce": {"price": None, "stock": None,
                         "purchase_cta_eligible": False, "publication_eligible": False}})
 
@@ -400,6 +406,8 @@ def publish(output: Path) -> dict:
         f'<p>Checked {checked} IST. This audit is separate from the editorial shortlist above. '
         'No under-₹15,000 checkout PIN was verified. The figures are observed listing references, '
         'not current-buy promises; delivery may change with variant, seller and PIN.</p>'
+        '<p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Compare the Research-Verified Top 3 under ₹15,000</a>. '
+        'Only supported exact India variants enter the comparison; this is not a live stock claim.</p>'
         + "".join(
             f'<h3>{heading} ({len(groups[group_id])})</h3><div class="grid">' +
             ("".join(groups[group_id]) or "<p>None confirmed in this audit.</p>") + "</div>"

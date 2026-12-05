@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const catalogue = JSON.parse(fs.readFileSync("public/data/mobile_research_catalogue.json", "utf8"));
 const recent = JSON.parse(fs.readFileSync("public/data/india_recent_manufacturer_research.json", "utf8"));
 const audited = JSON.parse(fs.readFileSync("public/data/india_18_budget_phone_research.json", "utf8"));
-const allCards = catalogue.model_cards.concat(recent.model_cards);
+const allCards = audited.model_cards.filter(c => c.research_budget_reference).concat(catalogue.model_cards, recent.model_cards);
 const preview = JSON.parse(fs.readFileSync("data/mobile_research_preview.json", "utf8"));
 assert.equal(catalogue.model_cards.length, 232);
 
@@ -44,7 +44,10 @@ function fetch(url) {
   if (url.includes("india_18_budget_phone_research")) return Promise.resolve({ok: true, json: async () => audited});
   throw new Error("Unexpected data request: " + url);
 }
-const context = vm.createContext({window, document, fetch, console, URL, URLSearchParams, Map, Set});
+// Freeze this fixture's date, not production freshness handling.
+let testNow = Date.parse("2026-12-05T12:00:00Z");
+class FixtureDate extends Date { static now() { return testNow; } }
+const context = vm.createContext({window, document, fetch, console, URL, URLSearchParams, Map, Set, Date: FixtureDate});
 vm.runInContext(fs.readFileSync("mobile-research-preview.js", "utf8"), context);
 
 const appSource = fs.readFileSync("app.js", "utf8");
@@ -130,6 +133,36 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
   const midRanked = Array.from(midBudget.matchAll(/class="research-top3-result"[\s\S]*?data-mobile-model-card="([^"]+)"/g), m => m[1]);
   assert(!midRanked.includes("oppo|a5x"),
     "Wrong A5x 4G/5G reference must never become a Top 3 research recommendation");
+
+  const eligibleAudited = audited.model_cards.filter(c => c.research_budget_reference);
+  assert.equal(eligibleAudited.length, 4);
+  assert(eligibleAudited.every(c => !c.purchase_eligible && !c.current_stock_verified && !c.current_price_verified));
+  const auditMatches = research.submit("top 3 phones under 15000");
+  for (const card of eligibleAudited) {
+    assert(auditMatches.some(item => item.card.model_key === card.model_key),
+      card.model_key + " must compete in the normal ranked query, not an isolated list");
+  }
+  let result = research.submit("top 3 poco m7 pro 5g under 15000 6gb 128gb ois");
+  assert(result.some(item => item.card.model_key === "poco|m7 pro"));
+  const proHtml = element("mobileResearchResults").innerHTML;
+  assert.match(proHtml, /class="research-top3-result"[\s\S]*?data-mobile-model-card="poco\|m7 pro"/);
+  assert.match(proHtml, /Audited listing source/);
+  assert.match(proHtml, /Current price and stock not verified/);
+  assert.doesNotMatch(proHtml, /Current verified listing:/);
+  result = research.submit("top 3 poco m7 pro 5g under 15000 8gb 256gb ois");
+  assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "must not cross-match RAM/storage");
+  result = research.submit("top 3 poco m7 pro 5g under 14999 6gb 128gb");
+  assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "under excludes price equal to cap");
+  for (const unavailable of ["poco x6 neo 5g", "infinix note 40x 5g", "samsung galaxy a16 5g", "poco c85 5g", "lava shark 2 5g"]) {
+    result = research.submit("top 3 " + unavailable + " under 15000");
+    assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 0,
+      unavailable + " must not earn a dated-budget recommendation on unsupported proof");
+  }
+  try {
+    testNow = Date.parse("2027-01-04T00:00:00Z");
+    assert(!research.submit("top 3 poco m7 pro 5g under 15000 6gb 128gb").some(item => item.card.model_key === "poco|m7 pro"),
+      "expired audit reference must not pass a new query on an open tab");
+  } finally { testNow = Date.parse("2026-12-05T12:00:00Z"); }
 
     research.submit("top three battery phones");
   const second = element("mobileResearchResults").innerHTML;
