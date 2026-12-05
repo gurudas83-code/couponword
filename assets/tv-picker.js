@@ -1,0 +1,94 @@
+"use strict";
+const HI = document.documentElement.lang.startsWith("hi");
+const L = HI ? {shown: (count, total) => `${total} में से ${count} TV दिख रहे हैं`, empty: "कोई TV नहीं मिला। फ़िल्टर हटाएँ या बदलें।", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", "Gaming input": "गेमिंग इनपुट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
+    : {shown: (count, total) => `${count} of ${total} TVs shown`, empty: "No TVs match. Change or clear the filters.", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Size: "Size", Panel: "Panel", Refresh: "Refresh", "Gaming input": "Gaming input", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
+
+// Hero video tabs: swap the clip and poster, then play.
+const heroVideo = document.querySelector("#tv-guide-video");
+for (const tab of document.querySelectorAll(".vtabs button")) {
+    tab.addEventListener("click", () => {
+        for (const other of document.querySelectorAll(".vtabs button")) other.setAttribute("aria-pressed", String(other === tab));
+        heroVideo.poster = tab.dataset.poster;
+        heroVideo.querySelector("source").src = tab.dataset.src;
+        heroVideo.load();
+        heroVideo.play().catch(() => {});
+    });
+}
+const picker = document.querySelector("#tv-picker");
+const cards = [...document.querySelectorAll(".tv50-card")];
+const compare = document.querySelector("#tv-compare");
+const bar = document.querySelector("#compare-bar");
+
+function applyFilters(readUrl = false) {
+    const params = new URLSearchParams(location.search);
+    if (readUrl) {
+        for (const key of ["distance", "use", "hz"]) picker.elements[key].value = params.get(key) || "";
+    }
+    const { distance, use, hz } = picker.elements;
+    const band = distance.selectedOptions[0];
+    const size = params.get("size");
+    let count = 0;
+    for (const card of cards) {
+        const inches = Number(card.dataset.size);
+        const outsideBand = distance.value && (inches < Number(band.dataset.min) ||
+            (band.dataset.max && inches > Number(band.dataset.max)));
+        card.hidden = Boolean((distance.value ? outsideBand : readUrl && size && card.dataset.size !== size) ||
+            (use.value && !card.dataset.use.split(" ").includes(use.value)) ||
+            (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
+        if (!card.hidden) count++;
+    }
+    document.querySelector("#tv-count").textContent = count ? L.shown(count, cards.length) : L.empty;
+    if (!readUrl) params.delete("size");
+    for (const field of [distance, use, hz]) {
+        if (field.value) params.set(field.name, field.value);
+        else params.delete(field.name);
+    }
+    if (!readUrl && location.protocol !== "file:") {
+        const query = params.toString();
+        history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+    }
+}
+
+function updateCompare() {
+    const inputs = cards.map(card => card.querySelector('input[type="checkbox"]'));
+    const selected = inputs.flatMap((input, index) => input.checked ? [JSON.parse(cards[index].dataset.compareRecord)] : []);
+    for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
+    bar.hidden = compare.hidden = selected.length < 2;
+    bar.querySelector("span").textContent = selected.length + L.picked;
+    const table = document.createElement("table");
+    function addRow(label, values, header = false) {
+        const row = table.insertRow();
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = label;
+        row.append(heading);
+        for (const value of values) {
+            const cell = document.createElement(header ? "th" : "td");
+            if (header) cell.scope = "col";
+            cell.append(value);
+            row.append(cell);
+        }
+    }
+    addRow(L.model, selected.map(item => item.name), true);
+    for (const key of ["Size", "Panel", "Refresh", "Gaming input", "HDR", "OS", "Sound"]) {
+        addRow(L.rows[key], selected.map(item => item.specs[key] || L.none));
+    }
+    addRow(L.priceRow, selected.map(item => {
+        const link = document.createElement("a");
+        link.href = item.amazon;
+        link.rel = "sponsored nofollow";
+        link.textContent = L.price;
+        return link;
+    }));
+    compare.querySelector(".table-scroll").replaceChildren(table);
+}
+
+picker.hidden = false;
+picker.addEventListener("change", () => applyFilters());
+picker.addEventListener("reset", () => setTimeout(() => applyFilters(), 0));
+for (const card of cards) {
+    const choice = card.querySelector(".compare-choice");
+    choice.hidden = false;
+    choice.addEventListener("change", updateCompare);
+}
+applyFilters(true);

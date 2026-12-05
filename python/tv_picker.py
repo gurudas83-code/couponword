@@ -1,0 +1,576 @@
+"""Render the source-backed TV picker and its model detail pages."""
+import json
+import re
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
+from python.tv_50_live_page import (
+    REVIEWED_CODES, XIAOMI_REVIEW, compatibility_block, category_records,
+    esc, spec_popup,
+)
+
+SITE = "https://coupon-world.in"
+SIZE_GUIDES = {
+    32: ("करीब 5 फ़ुट की दूरी से शुरू करें।", "क्या 32 इंच TV छोटे बेडरूम में ठीक है?", "छोटे कमरे में स्क्रीन और स्टैंड की चौड़ाई नापें। पास से बैठते हैं तो रेज़ोल्यूशन भी देखें।"),
+    43: ("करीब 6 फ़ुट की दूरी पर 40–43 इंच से शुरुआत करें।", "43 इंच में Full HD और 4K कैसे चुनें?", "पास से देखते हैं या 4K स्ट्रीमिंग करते हैं तो 4K लें। सामान्य HD चैनलों के लिए अपस्केलिंग की क्वालिटी भी देखें।"),
+    55: ("करीब 8 फ़ुट पर 50–55 इंच से शुरुआत करें।", "55 इंच में गेमिंग के लिए क्या देखें?", "कंसोल के लिए नेटिव रिफ़्रेश रेट और HDMI पर 4K 120 Hz इनपुट की पुष्टि करें।"),
+    65: ("करीब 10 फ़ुट पर 65 इंच से शुरुआत करें।", "65 इंच TV लगाते समय क्या नापें?", "दीवार या स्टैंड की चौड़ाई, माउंट के लिए जगह और डिलीवरी का रास्ता नापें।"),
+    75: ("करीब 12 फ़ुट या उससे ज़्यादा दूरी पर 75 इंच से शुरुआत करें।", "75 इंच TV खरीदने से पहले क्या जाँचें?", "दरवाज़े और लिफ़्ट से डिब्बा निकलेगा या नहीं, वॉल-माउंट की क्षमता और इंस्टॉलेशन की शर्तें दुकान से पक्की करें।"),
+}
+SIZE_GUIDES_EN = {
+    32: ("Start at about 5 ft viewing distance.", "Is a 32-inch TV right for a small bedroom?", "Measure the screen and stand width for a small room. If you sit close, check the resolution too."),
+    43: ("Start with 40–43 inch at about 6 ft.", "Full HD or 4K in a 43-inch TV?", "Pick 4K if you sit close or stream 4K. For ordinary HD channels, check the upscaling quality as well."),
+    55: ("Start with 50–55 inch at about 8 ft.", "What should I check in a 55-inch TV for gaming?", "For a console, confirm native refresh rate and 4K 120 Hz input over HDMI."),
+    65: ("Start with 65 inch at about 10 ft.", "What should I measure before fitting a 65-inch TV?", "Measure wall or stand width, mounting clearance and the delivery path."),
+    75: ("Start with 75 inch at about 12 ft or more.", "What should I check before buying a 75-inch TV?", "Check that the box fits through doors and the lift, the wall-mount rating and the retailer's installation terms."),
+}
+SIZE_CHECKS = {
+    32: ("ज़्यादातर 32 इंच TV HD (1366×768) होते हैं; 5 फ़ुट की दूरी पर यह काफ़ी है, 4K की ज़रूरत नहीं।",
+         "स्मार्ट OS में आपके OTT ऐप (Hotstar, Prime Video, YouTube) हैं या नहीं, यह जाँचें।",
+         "दीवार पर लगाना हो तो ब्रैकेट डिब्बे में है या अलग से खरीदना है, यह दुकान से पूछें।"),
+    43: ("43 इंच में 4K और Full HD दोनों मिलते हैं; 6 फ़ुट से पास बैठते हैं तो 4K का फ़र्क़ दिखता है।",
+         "कम से कम 2 HDMI पोर्ट देखें — सेट-टॉप बॉक्स और साउंडबार/कंसोल दोनों के लिए।",
+         "स्पीकर के वॉट से ज़्यादा ज़रूरी है कि आवाज़ साफ़ हो; छोटे कमरे में 20–24 W आम तौर पर काफ़ी है।"),
+    55: ("55 इंच में 4K आम है; HDR10 के साथ Dolby Vision या HDR10+ स्ट्रीमिंग में मदद करते हैं।",
+         "PS5/Xbox के लिए नेटिव 120 Hz और HDMI 2.1 (4K 120 Hz इनपुट) दोनों पक्के करें; MEMC या DLG वाला “120 Hz” नेटिव नहीं होता।",
+         "साउंडबार लगाना है तो HDMI eARC पोर्ट देखें।"),
+    65: ("65 इंच पर बैकलाइट का फ़र्क़ ज़्यादा दिखता है; तेज़ रोशनी वाले कमरे में Mini-LED या QLED, अँधेरे कमरे में OLED बेहतर रहता है।",
+         "स्टैंड की चौड़ाई और टेबल का साइज़ नापें; कई 65 इंच TV के पैर किनारों पर होते हैं।",
+         "डिलीवरी के लिए दरवाज़े और लिफ़्ट से डिब्बा निकलेगा या नहीं, पहले देख लें।"),
+    75: ("75 इंच पर कमज़ोर अपस्केलिंग और बैकलाइट की कमियाँ साफ़ दिखती हैं; पैनल टाइप और लोकल डिमिंग पर ध्यान दें।",
+         "दीवार की मज़बूती और वॉल-माउंट ब्रैकेट की क्षमता TV के वज़न से ज़्यादा होनी चाहिए।",
+         "इंस्टॉलेशन की शर्तें और वारंटी (पैनल पर अलग वारंटी है या नहीं) दुकान से पक्की करें।"),
+}
+SIZE_CHECKS_EN = {
+    32: ("Most 32-inch TVs are HD (1366×768); at 5 ft that is enough and 4K is not needed.",
+         "Check that the smart OS has your OTT apps (Hotstar, Prime Video, YouTube).",
+         "If you will wall-mount it, ask the retailer whether the bracket is in the box."),
+    43: ("43-inch TVs come in both 4K and Full HD; closer than 6 ft, 4K is visibly sharper.",
+         "Look for at least 2 HDMI ports — one for the set-top box, one for a soundbar or console.",
+         "Clear sound matters more than speaker watts; 20–24 W is usually enough for a small room."),
+    55: ("4K is standard at 55 inch; Dolby Vision or HDR10+ on top of HDR10 help with streaming.",
+         "For PS5/Xbox confirm both native 120 Hz and HDMI 2.1 (4K 120 Hz input); a MEMC or DLG “120 Hz” is not native.",
+         "If you will add a soundbar, look for an HDMI eARC port."),
+    65: ("Backlight differences show more at 65 inch: Mini-LED or QLED for bright rooms, OLED for dark rooms.",
+         "Measure the stand and your table; many 65-inch TVs have feet at the edges.",
+         "Check that the box will fit through your doors and lift before delivery."),
+    75: ("Weak upscaling and backlight flaws are obvious at 75 inch; look closely at panel type and local dimming.",
+         "The wall and the mount bracket must be rated above the TV's weight.",
+         "Confirm installation terms and warranty (including any separate panel warranty) with the retailer."),
+}
+
+
+def screen_cm(size):
+    return round(size * 0.8716 * 2.54), round(size * 0.4903 * 2.54)
+
+
+DISTANCES = ((5, 32, 32), (6, 40, 43), (8, 50, 55), (10, 65, 65), (12, 75, None))
+USES = {
+    "gaming": ("गेमिंग / PS5", "दर्ज नेटिव रिफ़्रेश कम से कम 120 Hz, और HDMI 2.1 या HDMI पर 4K 120 Hz+ इनपुट की पुष्टि।"),
+    "bright": ("रोशनी वाला कमरा", "QD Mini-LED, Mini-LED या QLED। स्क्रीन पर पड़ने वाली चमक भी जाँचें।"),
+    "movies": ("फ़िल्में", "Dolby Vision या OLED पैनल।"),
+    "bedroom": ("बेडरूम", "32 से 43 इंच की स्क्रीन।"),
+    "sound": ("आवाज़", "कम से कम 40 W स्पीकर या Dolby Atmos।"),
+    "cricket": ("क्रिकेट", "दर्ज नेटिव रिफ़्रेश कम से कम 120 Hz।"),
+}
+USES_EN = {
+    "gaming": ("Gaming / PS5", "Documented native refresh of at least 120 Hz, plus HDMI 2.1 or confirmed 4K 120 Hz+ input."),
+    "bright": ("Bright room", "QD Mini-LED, Mini-LED or QLED. Check screen reflections too."),
+    "movies": ("Movies", "Dolby Vision or an OLED panel."),
+    "bedroom": ("Bedroom", "A 32 to 43-inch screen."),
+    "sound": ("Sound", "At least 40 W of speakers or Dolby Atmos."),
+    "cricket": ("Cricket", "Documented native refresh of at least 120 Hz."),
+}
+FAQ = (
+    ("QLED और Mini-LED में क्या फ़र्क़ है?", "QLED रंग की परत (quantum dot) बताता है, Mini-LED बैकलाइट बताता है। कुछ TV में दोनों होते हैं।"),
+    ("60 Hz और 120 Hz में क्या फ़र्क़ है?", "नेटिव 120 Hz पैनल एक सेकंड में ज़्यादा फ़्रेम दिखाता है। DLG या मोशन वाले लेबल को नेटिव 120 Hz मानने से पहले स्पेक शीट देखें।"),
+    ("मेरे कमरे के लिए कितना बड़ा TV ठीक रहेगा?", "अपनी सीट से स्क्रीन तक की दूरी नापें। 8 फ़ुट पर 55 इंच से शुरू करें, फिर कमरे और दीवार की चौड़ाई देखें।"),
+    ("Google TV और Tizen में कैसे चुनें?", "आपके स्ट्रीमिंग ऐप, कास्टिंग और फ़ोन के साथ काम करना — यह उसी मॉडल पर जाँचें।"),
+    ("वारंटी और इंस्टॉलेशन कैसे जाँचें?", "India मॉडल कोड, विक्रेता, पिन कोड और वॉल-माउंट की शर्तें खरीदने से पहले दुकान और कंपनी से मिलाएँ।"),
+)
+FAQ_EN = (
+    ("What is the difference between QLED and Mini-LED?", "QLED describes the colour layer (quantum dots); Mini-LED describes the backlight. Some TVs use both."),
+    ("What is the difference between 60 Hz and 120 Hz?", "A native 120 Hz panel can show more frames per second. Check the spec sheet before treating a DLG or motion label as native 120 Hz."),
+    ("How big a TV is right for my room?", "Measure from your seat to the screen. Start at 55 inch for 8 ft, then check room and wall width."),
+    ("How do I choose between Google TV and Tizen?", "Check your streaming apps, casting and phone compatibility on the exact model."),
+    ("How do I check warranty and installation?", "Match the India model code, seller, PIN code and wall-mount terms with the retailer and maker before you buy."),
+)
+LANGS = ("en", "hi")
+VIDEOS = (("size", "Size", "साइज़"), ("quality", "Quality", "क्वालिटी"), ("budget", "Budget", "बजट"))
+
+
+def T(lang, en, hi):
+    return hi if lang == "hi" else en
+
+
+def localized(path, lang):
+    return "/hi" + path if lang == "hi" else path
+
+
+def clean(value):
+    value = str(value or "").strip()
+    return "" if value.casefold() in {"unknown", "not verified", "unverified", "n/a", "none"} else value
+
+
+def distance_bounds(label):
+    return f"{label[1]}+" if label[2] is None else f"{label[1]}-{label[2]}"
+
+
+def native_refresh(row):
+    value = clean(row.get("refresh"))
+    if re.search(r"claim|verify|third.party|retailer|conflict", value, re.I):
+        return None
+    match = re.match(r"^(\d+)\s*Hz\b", value, re.I)
+    return int(match[1]) if match else None
+
+
+def panel(row):
+    value = clean(row.get("technology"))
+    for name, pattern in (
+        ("QD Mini-LED", r"(?:qd|quantum dot).*mini"),
+        ("Mini-LED", r"mini[ -]?led"), ("QNED", r"qned"),
+        ("OLED", r"oled"), ("QLED", r"qled"), ("LED", r"led|lcd"),
+    ):
+        if re.search(pattern, value, re.I):
+            return name
+    return ""
+
+
+def use_tags(row):
+    hz = native_refresh(row)
+    tech = panel(row)
+    fast = hz is not None and hz >= 120
+    return [key for key, passed in {
+        "gaming": fast and bool(re.search(r"\bHDMI\s*2\.1\b|\b4K\s*1(?:[2-9]\d)\s*Hz\b|\b4K1[2-9]\d\b", clean(row.get("hdmi")), re.I)),
+        "bright": tech in {"QD Mini-LED", "Mini-LED", "QLED"},
+        "movies": tech == "OLED" or "dolby vision" in clean(row.get("hdr")).casefold(),
+        "bedroom": 32 <= int(row.get("size") or 0) <= 43,
+        "sound": (row.get("speaker_watts") or 0) >= 40 or "dolby atmos" in clean(row.get("audio_formats")).casefold(),
+        "cricket": fast,
+    }.items() if passed]
+
+
+def shop_urls(row):
+    query = clean(row.get("code")) or f'{row["brand"]} {row["model"]}'
+    defaults = {
+        "amazon": "https://www.amazon.in/s?" + urlencode({"k": query, "tag": "guru07cc-21"}),
+        "flipkart": "https://www.flipkart.com/search?" + urlencode({"q": query}),
+        "croma": "https://www.croma.com/search/?" + urlencode({"text": query}),
+    }
+    for key, host in (("flipkart", "flipkart.com"), ("croma", "croma.com")):
+        value = urlsplit(clean(row.get(key)))
+        if value.scheme == "https" and value.hostname in {host, "www." + host} and re.search(r"/p/[^/]+", value.path):
+            query_string = urlencode([(k, v) for k, v in parse_qsl(value.query) if k.casefold() != "tag"])
+            defaults[key] = value._replace(query=query_string, fragment="").geturl()
+    # This exact catalogue SKU is embedded in the saved India Amazon listing.
+    amazon = urlsplit(clean(row.get("amazon")))
+    match = re.search(r"/dp/([A-Z0-9]{10})(?:/|$)", amazon.path)
+    if (match and amazon.scheme == "https" and amazon.hostname in {"amazon.in", "www.amazon.in"}
+            and row.get("code") and re.search(r"(?<![a-z0-9])" + re.escape(row["code"]) + r"(?![a-z0-9])", amazon.path.split("/dp/")[0], re.I)):
+        defaults["amazon"] = f"https://www.amazon.in/dp/{match[1]}?tag=guru07cc-21"
+    return defaults
+
+
+def model_route(row, lang="en"):
+    if row.get("route"):
+        return row["route"]
+    existing = REVIEWED_CODES.get((row["brand"], row.get("code")))
+    slug = existing or re.sub(r"[^a-z0-9]+", "-", f'{row["brand"]} {row.get("code") or row["model"]}'.casefold()).strip("-")
+    return localized(f"/tvs/{slug}/", lang)
+
+
+def fields(row):
+    resolution = clean(row.get("resolution"))
+    if re.search(r"3840\s*[x×]\s*2160", resolution, re.I) or resolution.casefold() == "4k uhd":
+        resolution = "4K UHD (3840×2160)"
+    watts = row.get("speaker_watts")
+    return {
+        "Size": f'{row["size"]} inch', "Panel": panel(row),
+        "Resolution": resolution, "Refresh": clean(row.get("refresh")),
+        "Gaming input": clean(row.get("gaming_mode")), "HDR": clean(row.get("hdr")), "OS": clean(row.get("os")), "HDMI": clean(row.get("hdmi")),
+        "Sound": " · ".join(filter(None, [f"{watts:g} W" if watts is not None else "", clean(row.get("audio_formats"))])),
+    }
+
+
+LABELS_HI = {"Size": "साइज़", "Panel": "पैनल", "Resolution": "रेज़ोल्यूशन", "Refresh": "रिफ़्रेश रेट", "HDR": "HDR",
+             "Gaming input": "गेमिंग इनपुट", "OS": "स्मार्ट OS", "HDMI": "HDMI", "Sound": "आवाज़", "Model code": "मॉडल कोड"}
+
+
+def label(key, lang):
+    return LABELS_HI.get(key, key) if lang == "hi" else key
+
+
+def size_text(size, lang):
+    return T(lang, f"{size} inch", f"{size} इंच")
+
+
+TV_ART = ('<figure class="tv-art"><img src="/assets/tv-illustrations/tv-3d-960.webp" '
+          'srcset="/assets/tv-illustrations/tv-3d-480.webp 480w, /assets/tv-illustrations/tv-3d-960.webp 960w" '
+          'sizes="(min-width: 900px) 460px, 92vw" width="960" height="640" '
+          'alt="3D illustration of a smart TV"><figcaption>Illustration — not a photo of any brand or model.</figcaption></figure>')
+TV_ART_HI = TV_ART.replace('alt="3D illustration of a smart TV"', 'alt="स्मार्ट TV का 3D चित्र"').replace(
+    "Illustration — not a photo of any brand or model.", "चित्र — किसी ब्रांड या मॉडल की फ़ोटो नहीं।")
+
+
+def hero_video(lang):
+    """One player at the top of the hub with three tabs; the clips load only when played."""
+    tabs = "".join(
+        f'<button type="button" data-src="/assets/tv-videos/tv-guide-{key}.mp4" data-poster="/assets/tv-videos/tv-guide-{key}.webp"'
+        f' aria-pressed="{"true" if key == "size" else "false"}">{T(lang, en, hi)}</button>' for key, en, hi in VIDEOS)
+    return ('<div class="hero-video"><video id="tv-guide-video" controls preload="none" playsinline width="960" height="540" '
+            'poster="/assets/tv-videos/tv-guide-size.webp"><source src="/assets/tv-videos/tv-guide-size.mp4" type="video/mp4"></video>'
+            f'<div class="vtabs" role="group" aria-label="{T(lang, "Video guides", "वीडियो गाइड")}">{tabs}</div>'
+            f'<p class="vnote">{T(lang, "Three 1-minute video guides (in Hindi) · illustrations, not real products", "1-1 मिनट की 3 वीडियो गाइड · चित्र, असली प्रोडक्ट नहीं")}</p></div>')
+
+
+def lang_switch(path, lang):
+    other = "hi" if lang == "en" else "en"
+    target = localized(path, other)
+    return f'<a class="lang-switch" href="{target}" hreflang="{other}" lang="{other}">{T(lang, "हिंदी में पढ़ें", "Read in English")}</a>'
+
+
+def head(title, description, canonical, schema=None, *, noindex=False, lang="hi", base_path=None):
+    structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c") if schema else ""
+    alternates = ""
+    if base_path:
+        alternates = (f'<link rel="alternate" hreflang="en-IN" href="{SITE}{base_path}">'
+                      f'<link rel="alternate" hreflang="hi-IN" href="{SITE}/hi{base_path}">'
+                      f'<link rel="alternate" hreflang="x-default" href="{SITE}{base_path}">')
+    return (
+        f'<!doctype html><html lang="{T(lang, "en-IN", "hi-IN")}"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}">'
+        f'<meta name="robots" content="{"noindex" if noindex else "index"},follow">'
+        f'<link rel="canonical" href="{SITE}{canonical}">{alternates}'
+        f'<meta property="og:title" content="{esc(title)}"><meta property="og:url" content="{SITE}{canonical}">'
+        f'<meta property="og:description" content="{esc(description)}">'
+        f'<meta property="og:image" content="{SITE}/assets/tv-picker-og.png">'
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        '<link rel="stylesheet" href="/assets/tv-picker.css">'
+        + (f'<script type="application/ld+json">{structured}</script>' if structured else "") + "</head>"
+    )
+
+
+def short_refresh(row, lang):
+    """Cards show a short refresh figure; the full source wording stays on the model page."""
+    value = clean(row.get("refresh"))
+    hz = native_refresh(row)
+    if hz:
+        return f"{hz} Hz"
+    if not value:
+        return ""
+    if row.get("code") == "QA55QN90FAULXL":
+        return T(lang, "Native rate unconfirmed; retailer lists 120 Hz",
+                 "नेटिव रेट की पुष्टि बाकी; रिटेलर पर 120 Hz")
+    rate = re.match(r"^(\d+ Hz)", value)
+    if rate:
+        return T(lang, f"{rate[1]} from retailer listings; native rate unconfirmed",
+                 f"रिटेलर पर {rate[1]}; नेटिव रेट की पुष्टि बाकी")
+    return T(lang, "Native rate unconfirmed; see source", "नेटिव रेट की पुष्टि बाकी; स्रोत देखें")
+
+
+def card(row, index, lang="en"):
+    data = fields(row)
+    urls = shop_urls(row)
+    name = f'{row["brand"]} {row["model"]}'
+    path = model_route(row, lang)
+    tags = use_tags(row)
+    uses = USES if lang == "hi" else USES_EN
+    dialog_id = f"tv-spec-{index}"
+    pending = (f'<span class="pending">{T(lang, "Not yet verified", "जाँच बाकी")}</span>'
+               if row.get("status") == "Review required" or not clean(row.get("official")) else "")
+    existing = REVIEWED_CODES.get((row["brand"], row.get("code")))
+    dialog = spec_popup(dialog_id, name, existing, row.get("code")) if lang == "en" and (existing or row.get("code") in XIAOMI_REVIEW) else ""
+    # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
+    shown = dict(data, Refresh=short_refresh(row, lang))
+    compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}, "amazon": urls["amazon"]},
+                         ensure_ascii=False, separators=(",", ":"))
+    compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
+    specs = "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in ("Resolution", "Refresh", "Gaming input", "HDR", "OS") if shown[key])
+    badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags)
+    spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
+    tone = (data["Panel"] or "LED").split()[-1].lower()
+    return (
+        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
+        f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
+        + (f'<div class="badges">{pending}</div>' if pending else "") +
+        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3><div class="badges uses">{badges}</div><dl>{specs}</dl>'
+        f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
+        f'<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart ↗</a>'
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma ↗</a></div>'
+        f'<small>{T(lang, "Affiliate links · your price stays the same", "एफ़िलिएट लिंक · आपकी कीमत वही रहती है")}</small></div>'
+        f'<div class="card-foot"><a href="{esc(path)}"{spec_link}>{T(lang, "Full specs →", "पूरी जानकारी →")}</a>'
+        f'<label class="compare-choice" hidden><input type="checkbox"> {T(lang, "Compare", "तुलना")}</label></div>{dialog}</article>'
+    )
+
+
+def research_payload():
+    """Machine-readable reviewed records that scripts/quality_audit.py verifies on the hub."""
+    records = category_records()
+    payload = json.dumps({"category": "tvs", "records": records}, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026")
+    anchors = "".join(f'<span data-model="{esc(record["slug"])}" hidden></span>' for record in records)
+    return anchors + f'<script type="application/json" id="cr-payload">{payload}</script>' + compatibility_block(records)
+
+
+def page(rows, updated, lang="en"):
+    hub = localized("/tvs/", lang)
+    uses = USES if lang == "hi" else USES_EN
+    faq = FAQ if lang == "hi" else FAQ_EN
+    count = len(rows)
+    title = T(lang, f"Smart TV India 2026: {count} Models Compared", f"स्मार्ट TV India 2026: {count} मॉडल की तुलना")
+    description = T(lang, f"Compare {count} India-market TVs by size, panel, refresh rate and use. Source notes, room-size guidance, video guides and retailer links.",
+                    f"भारत में मिलने वाले {count} TV की साइज़, पैनल, रिफ़्रेश रेट और इस्तेमाल से तुलना करें। स्रोत, कमरे के हिसाब से साइज़, वीडियो गाइड और दुकानों के लिंक।")
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ItemList", "numberOfItems": len(rows), "itemListElement": [
+            {"@type": "ListItem", "position": index, "url": SITE + model_route(row, lang), "name": row["model"]}
+            for index, row in enumerate(rows, 1)
+        ]},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq
+        ]},
+        {"@type": "CollectionPage", "url": SITE + hub, "dateModified": updated, "name": title, "inLanguage": T(lang, "en-IN", "hi-IN")},
+    ]}
+    available = {tag for row in rows for tag in use_tags(row)}
+    options = "".join(f'<option value="{key}">{esc(text)}</option>' for key, (text, _) in uses.items() if key in available)
+    rules = "".join(f"<li><strong>{esc(text)}</strong> — {esc(rule)}</li>" for key, (text, rule) in uses.items() if key in available)
+    ft = T(lang, "ft", "फ़ुट")
+    sizes = "".join(f'<tr><th scope="row">{band[0]} {ft}</th><td>{distance_bounds(band).replace("32-32", "32").replace("65-65", "65")} {T(lang, "inch", "इंच")}</td></tr>' for band in DISTANCES)
+    questions = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
+    distances = "".join(f'<option value="{band[0]}" data-min="{band[1]}" data-max="{band[2] or ""}">{band[0]} {ft}</option>' for band in DISTANCES)
+    size_links = " · ".join(f'<a href="{localized(f"/tvs/{size}-inch/", lang)}">{size_text(size, lang)} TV</a>' for size in SIZE_GUIDES)
+    calc, guide = localized("/tvs/tv-size-calculator/", lang), "/tvs/how-to-choose/"
+    extra = research_payload() if lang == "en" else ""
+    return head(title, description, hub, schema, lang=lang, base_path="/tvs/") + f'''<body><main class="tv-shell">
+<nav><a href="/">Coupon World</a> · <a href="{calc}">{T(lang, "TV size calculator", "TV साइज़ कैलकुलेटर")}</a> · <a href="{guide}">{T(lang, "TV buying guide", "TV खरीद गाइड (English)")}</a> · {lang_switch("/tvs/", lang)}</nav>
+<section class="hero has-video"><div><h1>{T(lang, f"Choose the right smart TV in India: compare {count} models from 32 to 100 inch", f"भारत में सही स्मार्ट TV चुनें: 32 से 100 इंच के {count} मॉडल की तुलना")}</h1>
+<p class="hero-answer">{T(lang, "Short answer: pick the size from your viewing distance first — about 43 inch at 6 ft, 50–55 inch at 8 ft, 65 inch at 10 ft. Then pick the panel for your room light (Mini-LED or QLED for bright rooms, OLED for dark-room films), and for PS5/Xbox look for native 120 Hz with HDMI 2.1.", "सीधा जवाब: पहले बैठने की दूरी से साइज़ चुनें — करीब 6 फ़ुट पर 43 इंच, 8 फ़ुट पर 50–55 इंच, 10 फ़ुट पर 65 इंच। फिर कमरे की रोशनी के हिसाब से पैनल (तेज़ रोशनी में Mini-LED या QLED, अँधेरे कमरे में फ़िल्मों के लिए OLED), और PS5/Xbox के लिए नेटिव 120 Hz व HDMI 2.1 देखें।")}</p>
+<nav class="actions"><a href="#size-guide">{T(lang, "Choose by distance", "दूरी से चुनें")}</a><a href="#picker">{T(lang, "Choose by use", "इस्तेमाल से चुनें")}</a></nav></div>{hero_video(lang)}</section>
+<section id="picker"><h2>{T(lang, "Pick your TV", "अपना TV चुनें")}</h2><form id="tv-picker" hidden>
+<label>{T(lang, "Viewing distance", "बैठने की दूरी")} <select name="distance"><option value="">{T(lang, "Any distance", "सभी दूरियाँ")}</option>{distances}</select></label>
+<label>{T(lang, "Main use", "मुख्य इस्तेमाल")} <select name="use"><option value="">{T(lang, "Any use", "सभी इस्तेमाल")}</option>{options}</select></label>
+<label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="120">120 Hz+</option></select></label>
+<button type="reset">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button>
+<p id="tv-count" role="status"></p></form>
+<noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
+<details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
+<section aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, f"All {count} TVs", f"सभी {count} TV")}</h2><p class="grid-note">{T(lang, "Store buttons are affiliate links: we may earn a commission, your price stays the same. Tick “Compare” on 2–3 TVs to see them side by side.", "दुकान के बटन एफ़िलिएट लिंक हैं: हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। 2–3 TV पर “तुलना” चुनें, तो वे साथ-साथ दिखेंगे।")}</p>
+<div id="grid" class="tv-grid">{''.join(card(row, i, lang) for i, row in enumerate(rows))}</div></section>
+<section id="tv-compare" hidden><h2>{T(lang, "Compare your picks", "चुने हुए TV की तुलना")}</h2><div class="table-scroll"></div></section>
+<aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a></aside>
+<section id="size-guide"><h2>{T(lang, "TV size by viewing distance", "दूरी से TV का साइज़ चुनें")}</h2><p>{T(lang, "These are starting points. Measure the wall and furniture space too.", "ये शुरुआती अंदाज़े हैं। दीवार और फ़र्नीचर की जगह भी नापें।")}</p>
+<table><thead><tr><th>{T(lang, "Viewing distance", "बैठने की दूरी")}</th><th>{T(lang, "Suggested size", "सुझाया साइज़")}</th></tr></thead><tbody>{sizes}</tbody></table>
+<p><a href="{calc}">{T(lang, "Open the TV size calculator", "TV साइज़ कैलकुलेटर खोलें")}</a></p></section>
+<nav aria-label="{T(lang, "Screen size guides", "स्क्रीन साइज़ गाइड")}">{size_links}</nav>
+<section class="tv-tools"><h2>{T(lang, "TV tools and guides", "TV टूल और गाइड")}</h2><ul><li><a href="{calc}">{T(lang, "TV size calculator with room preview", "कमरे की झलक के साथ TV साइज़ कैलकुलेटर")}</a></li><li><a href="{guide}">{T(lang, "How to choose a TV: panel types, HDR, ports and sound", "TV कैसे चुनें: पैनल, HDR, पोर्ट और आवाज़ (English)")}</a></li></ul></section>
+<section><h2>{T(lang, "Frequently asked questions", "अक्सर पूछे जाने वाले सवाल")}</h2>{questions}</section>
+{extra}
+<dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
+<footer><p>{T(lang, "Coupon World takes part in affiliate programmes, including Amazon Associates.", "Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है।")} As an Amazon Associate I earn from qualifying purchases.</p><p>{T(lang, "Last updated", "आख़िरी अपडेट")} <time datetime="{updated}">{updated}</time></p></footer>
+</main><script defer src="/assets/tv-picker.js"></script></body></html>'''
+
+
+def shopping_block(row, lang):
+    urls = shop_urls(row)
+    return (
+        '<section id="tv-detail-retailers" style="margin-block:20px">'
+        f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a></p>'
+        f'<p>{T(lang, "Affiliate link — we may earn a commission; your price stays the same.", "एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है।")} As an Amazon Associate I earn from qualifying purchases.</p>'
+        f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a></p>'
+        f'<p><a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a></p></section>'
+    )
+
+
+def publish_details(destination, rows, lang="en"):
+    for row in rows:
+        path = model_route(row, lang)
+        target = destination / path.strip("/") / "index.html"
+        shopping = shopping_block(row, lang)
+        if target.exists():
+            markup = target.read_text(encoding="utf-8")
+            if 'id="tv-detail-retailers"' not in markup:
+                target.write_text(markup.replace("</main>", shopping + "</main>", 1), encoding="utf-8")
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(detail_page(row, rows, shopping, lang), encoding="utf-8")
+
+
+MAKER_DOMAINS = ("lg.com", "samsung.com", "sony.co.in", "sony.com", "mi.com", "tcl.com", "hisense-india.com", "hisense.com",
+                 "realme.com", "motorola.com", "haier.com", "acer.com", "lumio.in", "thomsontv.in", "vutvs.com")
+RETAILER_DOMAINS = ("amazon.in", "flipkart.com", "croma.com", "reliancedigital.in", "vijaysales.com")
+STATUS_TEXT = {
+    "Verified source": ("ok", "निर्माता स्रोत से मिलाया गया", "नीचे की जानकारी कंपनी (निर्माता) के India पेज से मिलाई गई है।"),
+    "Partially verified": ("", "आंशिक रूप से जाँचा गया", "कुछ बातें पक्की हैं, कुछ पर अलग-अलग स्रोत अलग बात कहते हैं — नोट पढ़ें और खरीदने से पहले दुकान के पेज पर मॉडल कोड मिलाएँ।"),
+    "Review required": ("review", "जाँच बाकी", "यह मॉडल अभी जाँच सूची में है; सही India मॉडल कोड और स्पेसिफ़िकेशन की पुष्टि बाकी है। खरीदने से पहले कंपनी का पेज ज़रूर देखें।"),
+}
+STATUS_TEXT_EN = {
+    "Verified source": ("ok", "Checked against the maker", "The specs below were matched to the manufacturer's India page."),
+    "Partially verified": ("", "Partly verified", "Some fields are confirmed; on others, sources disagree. Read the note and match the model code on the retailer page before you buy."),
+    "Review required": ("review", "Not yet verified", "This model is still on our research list; the exact India model code and specs are not confirmed. Check the maker's page before you buy."),
+}
+SOURCE_KIND_HI = {"Manufacturer page": "कंपनी का पेज", "Retailer listing": "दुकान की लिस्टिंग", "Third-party spec listing": "दूसरी वेबसाइट की लिस्टिंग"}
+
+
+# Hindi pages show these plain buyer notes in Hindi. A note is translated only
+# when every sentence is listed here; anything else stays in its English source wording.
+NOTE_SENTENCES_HI = {
+    "Confirm the exact India model code before buying.": "खरीदने से पहले भारत वाला सटीक मॉडल कोड पक्का करें।",
+    "Sources rechecked on 10 Nov 2026; only specs found in a source are shown.": "स्रोत 10 नवंबर 2026 को दोबारा जाँचे गए; सिर्फ़ वही जानकारी दिखाई गई है जो किसी स्रोत में मिली।",
+    "Only specs found in a source are shown.": "सिर्फ़ वही जानकारी दिखाई गई है जो किसी स्रोत में मिली।",
+    "Specs checked on the manufacturer's model or size-specific series page.": "जानकारी कंपनी के मॉडल पेज या उसी साइज़ वाली सीरीज़ के पेज से जाँची गई।",
+    "Retailer links are for research, not live offers.": "दुकानों के लिंक जानकारी के लिए हैं, लाइव ऑफ़र नहीं।",
+    "Xiaomi India's official page confirms the series and screen size but does not show the India model code.": "Xiaomi India का आधिकारिक पेज सीरीज़ और स्क्रीन साइज़ की पुष्टि करता है, पर भारत वाला मॉडल कोड नहीं दिखाता।",
+    "Price and stock are not confirmed; the retailer link may open a search page.": "कीमत और स्टॉक पक्के नहीं हैं; दुकान का लिंक सर्च पेज खोल सकता है।",
+    "Native refresh rate is different from DLG/Game Booster figures.": "नेटिव रिफ़्रेश रेट, DLG/Game Booster वाले आँकड़ों से अलग होता है।",
+    "Native refresh rate comes from a third-party test; check the exact model match.": "नेटिव रिफ़्रेश रेट दूसरी वेबसाइट के टेस्ट से लिया गया है; सटीक मॉडल का मिलान जाँचें।",
+    "Native panel refresh rate is not independently confirmed.": "पैनल का नेटिव रिफ़्रेश रेट अलग से पक्का नहीं हुआ है।",
+    "Check the exact model code with the maker and retailer before buying.": "खरीदने से पहले कंपनी और दुकान से सटीक मॉडल कोड मिलाएँ।",
+    "Check the exact listing and current price before buying.": "खरीदने से पहले सटीक लिस्टिंग और मौजूदा कीमत जाँचें।",
+    "Check the exact India model suffix with the retailer before buying.": "खरीदने से पहले दुकान से भारत वाले मॉडल कोड का आख़िरी हिस्सा (suffix) मिलाएँ।",
+    "Specs are from a retailer listing; check the exact model suffix before buying.": "जानकारी दुकान की लिस्टिंग से है; खरीदने से पहले मॉडल कोड का आख़िरी हिस्सा (suffix) जाँचें।",
+    "A current listing was seen; the exact model's spec page still needs checking.": "एक मौजूदा लिस्टिंग दिखी; इस सटीक मॉडल का स्पेसिफ़िकेशन पेज अभी जाँचना बाकी है।",
+    "Listed for comparison; this is not a sales ranking.": "तुलना के लिए शामिल; यह बिक्री की रैंकिंग नहीं है।",
+    "Confirm the wall-mount/stand option and the exact model code.": "वॉल-माउंट/स्टैंड का विकल्प और सटीक मॉडल कोड पक्का करें।",
+    "Model and the newly added specs were confirmed on the official India product page on 10 Nov 2026; other specs keep their earlier source labels.":
+        "मॉडल और नई जोड़ी गई जानकारी 10 नवंबर 2026 को भारत के आधिकारिक प्रोडक्ट पेज पर पक्की की गई; बाकी जानकारी पर पुराने स्रोत के लेबल ही हैं।",
+}
+
+
+def hindi_note(notes):
+    """Return the Hindi note, or None when any sentence has no reviewed translation."""
+    sentences = [part for part in re.split(r"(?<=\.)\s+", notes.strip()) if part]
+    translated = [NOTE_SENTENCES_HI.get(part) for part in sentences]
+    return " ".join(translated) if sentences and all(translated) else None
+
+
+def source_kind(url):
+    host = urlsplit(url).hostname or ""
+    if any(host == domain or host.endswith("." + domain) for domain in RETAILER_DOMAINS):
+        return "Retailer listing"
+    if any(host == domain or host.endswith("." + domain) for domain in MAKER_DOMAINS):
+        return "Manufacturer page"
+    return "Third-party spec listing" if host else ""
+
+
+def detail_page(row, rows, shopping, lang="hi"):
+    from python.tv_50_live_page import SPEC_OVERRIDES
+    name = f'{row["brand"]} {row["model"]}'
+    path = model_route(row, lang)
+    base = model_route(row)
+    size = int(row["size"])
+    shown = fields(row)
+    shown["Size"] = size_text(row["size"], lang)
+    specs = "".join(f'<tr><th scope="row">{label(key, lang)}</th><td>{esc(value)}</td></tr>' for key, value in shown.items() if value)
+    if row.get("code"):
+        specs = f'<tr><th scope="row">{label("Model code", lang)}</th><td>{esc(row["code"])}</td></tr>' + specs
+    status_map = STATUS_TEXT if lang == "hi" else STATUS_TEXT_EN
+    status_class, status_label, status_note = status_map.get(row.get("status"), status_map["Review required"])
+    source = clean(row.get("official"))
+    kind = source_kind(source) if urlsplit(source).scheme == "https" else ""
+    kind_text = SOURCE_KIND_HI.get(kind, kind) if lang == "hi" else kind
+    src_word = T(lang, "Source", "स्रोत")
+    source_html = (f'<p><strong>{src_word}:</strong> {esc(kind_text)} — <a href="{esc(source)}" rel="nofollow noopener">{esc(urlsplit(source).hostname)} ↗</a></p>'
+                   if kind else f'<p><strong>{src_word}:</strong> {T(lang, "no model-specific page recorded yet.", "अभी कोई model-specific page दर्ज नहीं है।")}</p>')
+    checked = next((o["checked"] for o in SPEC_OVERRIDES if o["code"] == row.get("code")), "")
+    byline = (f'{T(lang, "Re-checked on the maker page", "कंपनी के पेज से दोबारा जाँचा")}: <time datetime="{checked}">{checked}</time>' if checked
+              else f'{T(lang, "TV catalogue updated", "TV सूची अपडेट")}: {esc(latest_check())}')
+    width, height = screen_cm(size)
+    band = next(((d, lo, hi) for d, lo, hi in DISTANCES if lo <= size <= (hi or 999)), None)
+    checks = "".join(f"<li>{esc(item)}</li>" for item in (SIZE_CHECKS if lang == "hi" else SIZE_CHECKS_EN).get(size, ()))
+    size_link = f'<a href="{localized(f"/tvs/{size}-inch/", lang)}">{T(lang, f"All {size}-inch TVs", f"सभी {size} इंच TV")}</a> · ' if size in SIZE_GUIDES else ""
+    peers = [other for other in rows if int(other["size"]) == size and other is not row][:4]
+    peer_html = "".join(f'<li><a href="{esc(model_route(other, lang))}">{esc(other["brand"] + " " + other["model"])}</a></li>' for other in peers)
+    notes = clean(row.get("notes")).strip(" ;")
+    note_hi = hindi_note(notes) if lang == "hi" and notes else None
+    if lang == "hi":
+        room = (f'16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम अलग)। '
+                f'इसे {f"लगभग {band[0]} फ़ुट या उससे ज़्यादा दूरी" if band else "कमरे की दूरी नापकर"} से देखना आरामदायक रहता है।')
+    else:
+        room = (f'A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame extra). '
+                f'It is comfortable to watch from {f"about {band[0]} ft or more" if band else "a measured distance"}.')
+    return (head(f"{name} specs India" if lang == "en" else f"{name} स्पेसिफ़िकेशन",
+                 T(lang, f"{name}: specs of this {size}-inch TV, source status and a pre-purchase checklist.",
+                   f"{name}: {size} इंच TV की जानकारी, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।"),
+                 path, noindex=True, lang=lang, base_path=base) +
+        f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "All TVs", "सभी TV")}</a> · {lang_switch(base, lang)}</nav>'
+        f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
+        f'<p><span class="status {status_class}">{status_label}</span></p><p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
+        f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
+        f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
+        + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
+        f'<section><h2>{T(lang, f"Is {size} inch right for your room?", f"{size} इंच आपके कमरे के लिए")}</h2><p>{room}</p>' + (f"<ul>{checks}</ul>" if checks else "") +
+        f'<p>{size_link}<a href="{localized("/tvs/tv-size-calculator/", lang)}">{T(lang, "Size calculator", "साइज़ कैलकुलेटर")}</a></p></section>'
+        + (f'<section><h2>{T(lang, "Other TVs in this size", "इसी साइज़ के दूसरे TV")}</h2><ul>{peer_html}</ul></section>' if peer_html else "") +
+        shopping + '</main></body></html>')
+
+
+def size_card(row, lang="en"):
+    data = fields(row)
+    urls = shop_urls(row)
+    uses = USES if lang == "hi" else USES_EN
+    name = f'{row["brand"]} {row["model"]}'
+    specs = "".join(f"<div><dt>{label(key, lang)}</dt><dd>{esc(data[key])}</dd></div>" for key in ("Panel", "Resolution", "Refresh", "HDR", "OS", "Sound") if data[key])
+    badges = "".join(f"<span>{esc(uses[key][0])}</span>" for key in use_tags(row))
+    return (
+        f'<article class="tv50-card"><h3><a href="{esc(model_route(row, lang))}">{esc(name)}</a></h3>'
+        f'<div class="badges">{badges}</div><dl>{specs}</dl>'
+        f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
+        f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a> · '
+        f'<a href="{esc(model_route(row, lang))}">{T(lang, "Full specs", "पूरी जानकारी")}</a></p></article>'
+    )
+
+
+def latest_check():
+    from python.tv_50_live_page import SPEC_OVERRIDES
+    day = max(o["checked"] for o in SPEC_OVERRIDES)
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    return f"{int(day[8:])} {months[int(day[5:7]) - 1]} {day[:4]}"
+
+
+def publish_sizes(destination, rows, lang="en"):
+    guides = SIZE_GUIDES if lang == "hi" else SIZE_GUIDES_EN
+    for size, (intro, question, answer) in guides.items():
+        base = f"/tvs/{size}-inch/"
+        path = localized(base, lang)
+        title = T(lang, f"{size}-inch Smart TV India: models and buying guide", f"{size} इंच स्मार्ट TV India: मॉडल और खरीद गाइड")
+        matches = [row for row in rows if int(row["size"]) == size]
+        description = T(lang, f"{len(matches)} source-linked {size}-inch TVs: compare panel, refresh rate, HDR, OS and sound. {intro}",
+                        f"{len(matches)} स्रोत-जुड़े {size} इंच TV: पैनल, रिफ़्रेश रेट, HDR, OS और आवाज़ की तुलना करें। {intro}")
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "ItemList", "numberOfItems": len(matches), "itemListElement": [
+                {"@type": "ListItem", "position": index, "url": SITE + model_route(row, lang), "name": f'{row["brand"]} {row["model"]}'}
+                for index, row in enumerate(matches, 1)
+            ]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+            ]},
+        ]}
+        others = " · ".join(f'<a href="{localized(f"/tvs/{other}-inch/", lang)}">{size_text(other, lang)}</a>' for other in guides if other != size)
+        target = destination / path.strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        width, height = screen_cm(size)
+        checks = "".join(f"<li>{esc(item)}</li>" for item in (SIZE_CHECKS if lang == "hi" else SIZE_CHECKS_EN)[size])
+        distance = next(d for d, lo, hi in DISTANCES if lo <= size <= (hi or 999))
+        if lang == "hi":
+            body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
+                    f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
+                    f'<p><a href="/hi/tvs/tv-size-calculator/">कमरे का साइज़ जाँचें</a> · <a href="/hi/tvs/?distance={distance}">यह साइज़ TV चुनने वाले टूल में खोलें</a></p>'
+                    f'<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। दीवार पर दोनों तरफ़ कम से कम 15 सेमी और ऊपर 20 सेमी जगह छोड़ें।</p>'
+                    f'<h2>{size} इंच TV खरीदने से पहले क्या देखें</h2><ul>{checks}</ul>'
+                    f'<h2>{size} इंच के मॉडल</h2>')
+            foot = ('<p><small>एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। कीमत तभी दिखाई जाती है जब तारीख़ और दुकान का स्रोत दर्ज हो।</small></p>'
+                    f'<h2>अक्सर पूछा जाने वाला सवाल</h2><h3>{esc(question)}</h3><p>{esc(answer)}</p><nav aria-label="दूसरे साइज़">दूसरे साइज़: {others}</nav>'
+                    '<footer><p>Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है। As an Amazon Associate I earn from qualifying purchases.</p></footer>')
+        else:
+            body = (f'<h1>{esc(title)}</h1><p class="byline">Latest maker-source check in the TV catalogue: {esc(latest_check())}</p>'
+                    f'<p>{esc(intro)} Below are {len(matches)} models; every spec comes from a maker or retailer source, and unconfirmed fields are left out.</p>'
+                    f'<p><a href="/tvs/tv-size-calculator/">Check your room size</a> · <a href="/tvs/?distance={distance}">Open this size in the TV picker</a></p>'
+                    f'<h2>How big is a {size}-inch screen?</h2><p>A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame and stand extra). Leave at least 15 cm on each side and 20 cm above it on the wall.</p>'
+                    f'<h2>What to check before buying a {size}-inch TV</h2><ul>{checks}</ul>'
+                    f'<h2>{size}-inch models</h2>')
+            foot = ('<p><small>Affiliate links — we may earn a commission; your price stays the same. Prices are shown only with a date and a retailer source.</small></p>'
+                    f'<h2>Frequently asked question</h2><h3>{esc(question)}</h3><p>{esc(answer)}</p><nav aria-label="Other sizes">Other sizes: {others}</nav>'
+                    '<footer><p>Coupon World takes part in affiliate programmes, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p></footer>')
+        target.write_text(head(title, description, path, schema, noindex=len(matches) < 3, lang=lang, base_path=base) +
+            f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a> · {lang_switch(base, lang)}</nav>'
+            + body + f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>' + foot + '</main></body></html>', encoding="utf-8")

@@ -1,0 +1,16 @@
+{
+  "source": "https://www.vivo.com/in/products/param/x500",
+  "fields": {
+    "India RAM / storage options": "12GB + 256GB",
+    "Processor": "MediaTek Dimensity 9600M (3nm, 8-core)",
+    "Display": "6.59-inch flexible AMOLED, 2750 × 1260, 144Hz",
+    "Battery and charging": "7,500mAh typical / 7,270mAh rated; 90W FlashCharge",
+    "Rear camera": "50MP main + 50MP ultra-wide + 64MP OIS telephoto",
+    "Front camera": "50MP autofocus",
+    "Other features": "Android 17 / OriginOS 7; IP68/IP69; 5G; Wi-Fi 6; Bluetooth 6.0; NFC"
+  },
+  "price_inr": 119999,
+  "price_status": "Official India listed price; sale starts 2026-12-03; retailer stock not verified",
+  "price_source": "https://shop.vivo.com/in/product/10382?skuId=19633",
+  "reviewed_on": "2026-12-01"
+}

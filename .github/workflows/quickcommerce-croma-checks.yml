@@ -1,0 +1,11 @@
+name: QuickCommerce Croma checks (paused by Top-30-only policy)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paused:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Honor approved API scope
+        run: echo "No paid API calls; TV and earbud Croma checks are paused. Only the approved Top-30 phones may be queried."

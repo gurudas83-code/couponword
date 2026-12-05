@@ -1,0 +1,37 @@
+from pathlib import Path
+import unittest
+
+from python.india_18_budget_phone_audit import load_audit
+from python.under_15000_standouts import AUDIT_USE, GUIDE_USE
+from python.under_15000_current_pages import DATA
+import json
+
+
+class BudgetStandouts(unittest.TestCase):
+    def test_each_model_has_one_distinct_takeaway_and_supporting_field(self):
+        audit = load_audit()["models"]
+        guide = json.loads(DATA.read_text())["models"]
+        self.assertEqual({m["slug"] for m in audit}, set(AUDIT_USE))
+        self.assertEqual({m["route"] for m in guide}, set(GUIDE_USE))
+        for model in audit:
+            short, fit, caveat, field = AUDIT_USE[model["slug"]]
+            self.assertTrue(short and fit and caveat)
+            self.assertIn(field, model["specifications"])
+        for model in guide:
+            short, fit, caveat = GUIDE_USE[model["route"]]
+            self.assertTrue(short and fit)
+            self.assertTrue(caveat or model.get("tradeoff"))
+
+    def test_all_hub_cards_and_details_render_the_editorial_highlight(self):
+        root = Path(__file__).parent / "public/phones/under-15000"
+        markup = (root / "index.html").read_text()
+        self.assertEqual(markup.count('class="budget-standout"'), 33)
+        for slug in (*AUDIT_USE, *GUIDE_USE):
+            with self.subTest(slug=slug):
+                html = (root / slug / "index.html").read_text()
+                self.assertIn("<strong>Useful for:</strong>", html)
+        c85 = (root / "poco-c85-5g/index.html").read_text()
+        self.assertIn("body[data-cw-theme] .review-hero h1{color:#fff}", c85)
+        note50x = (root / "infinix-note-50x-5g/index.html").read_text()
+        self.assertIn("5,500 mAh rated", note50x)
+        self.assertIn("https://infinixmobiles.in/pages/note-50x-5g-specs", note50x)

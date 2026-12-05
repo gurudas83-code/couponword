@@ -1,0 +1,171 @@
+"""Publish the dated, source-linked India under-₹15,000 phone shortlist."""
+from __future__ import annotations
+import html, json
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from python.under_15000_standouts import GUIDE_FEATURE_SOURCES, GUIDE_USE, STYLE as STANDOUT_STYLE, standout
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://coupon-world.in"
+DATA = ROOT / "data/under_15000_current_research.json"
+
+def esc(x): return html.escape(str(x), quote=True)
+
+def page(title, description, canonical, body, *, index=True, reviewed=False, guide_highlights=False):
+    robots = "index,follow" if index else "noindex,follow"
+    return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{SITE}{canonical}"><link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"><style>.u15{{max-width:1100px;margin:2rem auto;padding:1rem}}.u15 table{{border-collapse:collapse;width:100%}}.u15 td,.u15 th{{padding:.65rem;border-bottom:1px solid #d8dfd6;text-align:left;vertical-align:top}}.u15 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}}.u15 article{{padding:1rem;border:1px solid #d8dfd6;border-radius:14px;background:#fff}}.u15 small,.muted{{color:#59665f}}.u15 a{{overflow-wrap:anywhere}}.compare-button{{display:inline-block;padding:.55rem .8rem;border-radius:8px;background:#123b63;color:#fff;text-decoration:none;font-weight:700}}.compare-table{{overflow-x:auto;border:1px solid #d8dfd6;border-radius:12px;background:#fff}}.compare-table table{{min-width:1500px}}.compare-table th:first-child{{position:sticky;left:0;background:#f7fafc;z-index:1}}</style>{REVIEW_STYLE if reviewed else ""}{STANDOUT_STYLE if reviewed or guide_highlights else ""}</head><body data-cw-theme="navy-mint"><main class="u15">{body}</main></body></html>'''
+
+
+def evidence_link(url, label):
+    if not url:
+        return ""
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener nofollow">{esc(label)} ↗</a>'
+
+
+REVIEW_STYLE = '''<style>
+.u15{max-width:1120px;margin-inline:auto;padding:clamp(.85rem,2.6vw,1.55rem)}
+.u15 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.review-hero,.review-box{border:1px solid #cbded8;border-radius:1rem;padding:clamp(1rem,3vw,1.85rem);margin-block:1rem;background:#fff;color:#102b39}
+.review-hero{background:linear-gradient(120deg,#0d2b3d,#174c57);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11rem);align-items:center;gap:1.1rem}
+.review-hero :is(h1,p,figcaption){color:inherit}
+.review-hero figure{margin:0;text-align:center}
+.review-hero img{width:100%;height:auto;border-radius:.7rem}
+.review-hero figcaption{font-size:.72rem;margin:.25rem 0 0}
+.review-kicker{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.77rem}
+.review-nav{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+.review-nav a{border-radius:.6rem;border:1px solid #cbded8;padding:.5rem .7rem;text-decoration:none;background:#fff;color:#113c53}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.85rem}
+.review-grid article{border:1px solid #cbded8;background:#f4fbf8}
+.review-offers{padding:0;list-style:none}
+.review-offers li{border-top:1px solid #cbded8;padding:.8rem 0}
+.review-facts{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}
+.review-facts div{border:1px solid #d2e2dc;padding:.7rem;border-radius:.55rem;overflow-wrap:anywhere}
+.review-facts dt{font-weight:700;margin-bottom:.25rem}
+.review-facts dd{margin:0}
+.review-facts small{display:block;margin-top:.4rem}
+@media(max-width:490px){.review-hero{grid-template-columns:minmax(0,1fr) 5.25rem;gap:.6rem}.review-hero h1{font-size:clamp(1.2rem,5.7vw,1.85rem);overflow-wrap:anywhere}}
+</style>'''
+
+
+def price_text(model):
+    if model.get("price_inr") is None:
+        return "No verified current price"
+    prefix = f'₹{model["price_inr"]:,}'
+    if model.get("price_state") == "out_of_stock":
+        return prefix + " listing · out of stock"
+    if model.get("price_state") == "over_budget":
+        return prefix + " listing · above budget"
+    return prefix + " market reference"
+
+
+def reviewed_detail(model, checked, hub, compare_route):
+    name = esc(model["name"])
+    compare = compare_route + "#compare-" + model["route"]
+    first_sale = model.get("sale_date", "Not confirmed")
+    profile = GUIDE_USE[model["route"]][1]
+    primary_source = "Infinix India specifications" if model["route"].startswith("infinix") else (
+        "Karbonn campaign" if model["route"].startswith("karbonn") else (
+        "Exact Flipkart SKU" if model["route"].startswith("poco") else "India launch reporting"
+    ))
+    rows = "".join(f'<div><dt>{esc(key)}</dt><dd>{esc(value)} <small>{evidence_link(model["source"], primary_source)}</small></dd></div>'
+                   for key, value in model["specs"].items())
+    offers = "".join(f'<li><strong>{esc(store)} · {esc(variant)}</strong><br>'
+                     + (f'₹{price:,} observed listing' if price else 'Current price unverified')
+                     + f' · {esc(state)}<br>{evidence_link(url, "Open exact listing")}</li>'
+                     for store, variant, price, state, url in model["offers"])
+    refs = "".join(f'<li>{link}</li>' for link in dict.fromkeys([
+        evidence_link(model.get("manufacturer"), "Manufacturer product page"),
+        evidence_link(model["source"], primary_source) if model["source"] != model.get("manufacturer") else "",
+        evidence_link(model.get("launch_source"), "India launch or first-sale evidence"),
+        evidence_link(model.get("stock_evidence"), "OEM availability record"),
+    ]) if link)
+    disclosure = "<p>As an Amazon Associate I earn from qualifying purchases.</p>" if any(
+        line[4].startswith("https://www.amazon.in/") for line in model["offers"]) else ""
+    return f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
+<section class="review-hero"><div><p class="review-kicker">India model guide · {esc(checked)} IST</p>
+<h1>{name}</h1><p>{esc(model["highlight"])}</p></div>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"><figcaption>AI-generated illustration · not a product photo</figcaption></figure></section>
+<nav class="review-nav" aria-label="On this page"><a href="#prices">Price &amp; stock</a><a href="#specs">Specifications</a><a href="#sources">Sources</a><a href="{compare}">Compare models</a><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check Top 3</a></nav>
+<section class="review-box"><h2>What stands out, and what to check</h2><div class="review-grid">
+<article><h3>Standout feature</h3><p>{esc(model["highlight"])}</p><p><strong>Useful for:</strong> {esc(profile)}</p></article><article><h3>Trade-off</h3><p>{esc(model["tradeoff"])}</p></article></div><p>{esc(model["evidence"])}</p></section>
+<section class="review-box" id="prices"><h2>India price and availability</h2>
+<p><strong>{esc(price_text(model))}</strong> · checked {esc(checked)} IST. A listing is not a checkout result; no delivery PIN was verified.</p>
+<p>{esc(model["stock_note"])}</p>{f'<ul class="review-offers">{offers}</ul>' if offers else ''}
+<p><strong>Launch:</strong> {esc(model["launch_date"])} · <strong>First sale:</strong> {esc(first_sale)}</p>
+<p><strong>Historical:</strong> {esc(model["launch_price"])}</p>{disclosure}</section>
+<section class="review-box" id="specs"><h2>Documented India specifications</h2>
+<p>Unknown fields are marked. Manufacturer claims and launch reporting are not independent performance tests.</p>
+<dl class="review-facts">{rows}</dl></section>
+<section class="review-box" id="sources"><h2>Manufacturer and evidence</h2><p>{esc(model["make_note"])}</p>
+<ul>{refs}</ul><p>Retail references and any conditional offer are separate from launch pricing.</p></section>'''
+
+
+def publish(destination: Path):
+    payload=json.loads(DATA.read_text(encoding="utf-8"))
+    models=payload["models"]
+    model_count = len(models)
+    hub="/phones/under-15000/"
+    # Exact identity check against the frozen catalogue and its reviewed market
+    # intakes. These flags are deliberately explicit so the hub can explain
+    # what was already present versus what this release newly covers.
+    existing = {
+        "OPPO A6x 5G", "Infinix Note 50X 5G", "Lava Virat V1 Pro 5G",
+    }
+    cards=[]
+    compare_route = "/phones/under-15000/compare/"
+    for m in models:
+        route=f"/phones/under-15000/{m['route']}/"
+        status = "Source-checked model page" if m.get("price_state") else ("Already in the system" if m["name"] in existing else "Additional research coverage")
+        guide_takeaway = GUIDE_USE[m["route"]]
+        takeaway = standout(*guide_takeaway, evidence_link(GUIDE_FEATURE_SOURCES.get(m["route"], m["source"]), "Feature evidence"))
+        compare_link = f'<a class="compare-button" href="{compare_route}#compare-{m["route"]}">Compare this phone ↔</a>'
+        cards.append(f'''<article><h2><a href="{route}">{esc(m['name'])}</a></h2>{takeaway}<p><strong>{esc(price_text(m))}</strong> · {esc(status)}</p><p><strong>Launch:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p>{esc(m['evidence'])}</p><p><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a> · {evidence_link(m.get("manufacturer"), "Manufacturer/OEM") or "Model-specific OEM page not verified"}</p>{compare_link}</article>''')
+        target=destination / 'phones/under-15000' / m['route']
+        target.mkdir(parents=True,exist_ok=True)
+        if m.get("price_state"):
+            detail = reviewed_detail(m, payload["checked_on"], hub, compare_route)
+            (target / "index.html").write_text(page(
+                m["name"] + " India specs, variants and price check",
+                "Documented India specifications, exact variant price and stock evidence, strengths and trade-offs for " + m["name"],
+                route, detail, reviewed=True), encoding="utf-8")
+            continue
+        specs=''.join(f'<tr><th>{esc(k)}</th><td>{esc(v)} <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a></td></tr>' for k,v in m['specs'].items())
+        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(m['evidence'])}</p><h2>Complete manufacturer-backed specifications</h2><p class="muted">Every row is linked to the manufacturer/OEM page. If a field says “confirm”, the OEM source did not provide a safe exact value in the reviewed record; it is deliberately not guessed.</p><div style="overflow:auto"><table><tbody>{specs}</tbody></table></div><h2>OEM and source links</h2><ul><li><a href="{esc(m['manufacturer'])}" target="_blank" rel="noopener nofollow">Manufacturer/OEM product page ↗</a></li><li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
+        (target/'index.html').write_text(page(m['name']+' under ₹15,000', 'Source-linked specifications, OEM link and dated India price reference for '+m['name'], route, detail, guide_highlights=True),encoding='utf-8')
+    compare_rows=[]
+    fields=[]
+    for m in models:
+        for key in m['specs']:
+            if key not in fields: fields.append(key)
+    for key in fields:
+        cells=[]
+        for m in models:
+            value=m['specs'].get(key,'Not documented in reviewed OEM record')
+            cells.append(f'<td>{esc(value)} {evidence_link(m["source"], "Evidence")}</td>')
+        compare_rows.append(f'<tr><th>{esc(key)}</th>{"".join(cells)}</tr>')
+    compare_headers=''.join(f'<th id="compare-{m["route"]}"><a href="/phones/under-15000/{m["route"]}/">{esc(m["name"])}</a></th>' for m in models)
+    comparebody=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / Compare</p><h1>Compare all {model_count} phones under ₹15,000</h1><p>Side-by-side comparison of {model_count} India research models. Some listed variants cost more than ₹15,000 or are unavailable; the model page explains its exact evidence. Measured performance is not implied by specifications.</p><p><a class="compare-button" href="{hub}">Back to all phone pages ↑</a></p><div class="compare-table"><table><thead><tr><th>Specification</th>{compare_headers}</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div><h2>How to use this comparison</h2><p>First choose the exact RAM/storage variant, then verify current price, seller, stock, warranty and delivery at checkout. A larger battery, higher refresh rate or more megapixels alone does not prove better real-world performance.</p>'''
+    compare_file=destination/'phones/under-15000/compare/index.html'
+    compare_file.parent.mkdir(parents=True,exist_ok=True)
+    compare_file.write_text(page(f'Compare {model_count} India phones in the ₹15,000 buying guide',f'Compare {model_count} source-linked India phones, with retail price and stock limits.',compare_route,comparebody),encoding='utf-8')
+    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Phones under ₹15,000 in India: {model_count}-model research guide</h1><p>{model_count} models found in current India market coverage on {esc(payload["checked_on"])}. This is the research list, not the Top 3 ranking. Where a phone goes above budget, is unavailable or lacks a reliable price, we label it. Confirm exact price and stock with the seller.</p><p><a class="compare-button" href="{compare_route}">Compare all {model_count} phones side by side ↔</a></p><p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check the current Research-Verified Top 3 ↗</a></p><div class="grid">{''.join(cards)}</div><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
+    hub_file=destination/'phones/under-15000/index.html'
+    hub_file.parent.mkdir(parents=True,exist_ok=True)
+    hub_file.write_text(page('Best phones under ₹15,000 in India','Current under ₹15,000 phone shortlist with OEM specifications, manufacturer links and dated market references.',hub,hubbody,guide_highlights=True),encoding='utf-8')
+    home=destination/'index.html'; htmltext=home.read_text(encoding='utf-8')
+    block=f'<section class="container premium-panel"><h2>Current phones under ₹15,000</h2><p>Compare {model_count} source-linked India models with OEM specifications and retailer checks.</p><p><a href="{hub}">Open the under-₹15,000 phone shortlist →</a></p></section>'
+    if 'mobiles-under-15000-current.html' not in htmltext:
+        htmltext=htmltext.replace('</body>',block+'</body>',1)
+        home.write_text(htmltext,encoding='utf-8')
+    sitemap=destination/'sitemap.xml'
+    if sitemap.exists():
+        ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ET.register_namespace('',ns); tree=ET.parse(sitemap); root=tree.getroot(); existing={x.text for x in root.findall(f'{{{ns}}}url/{{{ns}}}loc')}
+        routes=[hub, compare_route]+[f"/phones/under-15000/{m['route']}/" for m in models]
+        for route in routes:
+            url=SITE+route
+            if url not in existing:
+                u=ET.SubElement(root,f'{{{ns}}}url'); ET.SubElement(u,f'{{{ns}}}loc').text=url; ET.SubElement(u,f'{{{ns}}}changefreq').text='weekly'; ET.SubElement(u,f'{{{ns}}}priority').text='0.7'
+        tree.write(sitemap,encoding='utf-8',xml_declaration=True)
+    print('UNDER-15000 PAGES:', len(models), 'hub + detail pages')
+

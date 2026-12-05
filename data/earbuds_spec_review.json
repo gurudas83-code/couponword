@@ -1,0 +1,885 @@
+{
+ "checked": "2026-11-30",
+ "note": "Earbud specs re-checked one by one on 30 Nov 2026. Each field names its source and source type. Fields no source confirmed are left out.",
+ "reviews": {
+  "EB01": {
+   "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r",
+   "source_grade": "Manufacturer / product",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "No active ANC (AI noise reduction is for calls only)",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r/specs",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "12.4mm titanium-coated dynamic",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r/specs",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.4",
+     "source_url": "https://www.fonearena.com/blog/462612",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Codecs",
+     "value": "AAC/SBC",
+     "source_url": "https://www.fonearena.com/blog/462612",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r/specs",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "12",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "54",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-3r/specs",
+     "source_type": "Manufacturer page"
+    }
+   ]
+  },
+  "EB02": {
+   "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+   "source_grade": "Retailer / product listing",
+   "caveat": "46 dB is realme's ANC claim; the 40-hour total is the brand's best-case figure",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Hybrid ANC",
+     "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "46",
+     "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Drivers",
+     "value": "12.4mm dynamic",
+     "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.4",
+     "source_url": "https://www.digit.in/audio/realme-buds-t310-true-wireless-earbuds.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55",
+     "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "40",
+     "source_url": "https://flipkart.com/realme-buds-t310-12-4mm-driver-46db-anc-spatial-audio-upto-40-hours-playback-bluetooth-headset/p/itmfac7ac8f4e369",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.fonearena.com/blog/430743/realme-buds-t310-price-india-features.html",
+     "source_type": "Press launch report"
+    }
+   ]
+  },
+  "EB03": {
+   "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+   "source_grade": "Manufacturer / product",
+   "caveat": "No ANC: the quad-mic ENC only cleans up your voice on calls",
+   "use": "Budget / no-ANC battery",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "No active ANC (quad-mic ENC for calls)",
+     "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "11mm dynamic",
+     "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "6.0",
+     "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "IP rating",
+     "value": "IPX5",
+     "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "45",
+     "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://gonoise.com/products/noise-alt-buds-s-truly-wireless-bluetooth-earbuds-chosen-blue",
+     "source_type": "Manufacturer page"
+    }
+   ]
+  },
+  "EB04": {
+   "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+   "source_grade": "Press launch report",
+   "caveat": "52 h is with ANC off; with ANC on CMF quotes 30 h total. Case is only IPX2",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Adaptive ANC",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "35",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Drivers",
+     "value": "12.4mm dynamic",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "6.0",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Codecs",
+     "value": "AAC/SBC",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP54 (case IPX2)",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "11",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "8",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "52",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "30",
+     "source_url": "https://www.fonearena.com/blog/489948/cmf-buds-neo-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.mysmartprice.com/personal-tech/audio/audio-news/cmf-buds-neo-launched-in-india-with-35db-anc-and-up-to-52-hours-of-battery-life/",
+     "source_type": "Press launch report"
+    }
+   ]
+  },
+  "EB05": {
+   "source_url": "https://www.oneplus.in/launch/oneplus-nord-buds-4",
+   "source_grade": "Manufacturer + press launch reports",
+   "caveat": "Not the Pro: no LHDC codec; 54 h is AAC with ANC off",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Real-time adaptive ANC",
+     "source_url": "https://gadgets.beebom.com/news/oneplus-nord-buds-4-launched-in-india-key-specifications-price-sale-date",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "52",
+     "source_url": "https://gadgets.beebom.com/news/oneplus-nord-buds-4-launched-in-india-key-specifications-price-sale-date",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Drivers",
+     "value": "12mm titanium-coated dynamic",
+     "source_url": "https://gadgets.beebom.com/news/oneplus-nord-buds-4-launched-in-india-key-specifications-price-sale-date",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "6.1",
+     "source_url": "https://www.gizmochina.com/?p=742934",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Codecs",
+     "value": "AAC/SBC",
+     "source_url": "https://www.gizmochina.com/?p=742934",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55",
+     "source_url": "https://gadgets.beebom.com/news/oneplus-nord-buds-4-launched-in-india-key-specifications-price-sale-date",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "54",
+     "source_url": "https://www.oneplus.in/launch/oneplus-nord-buds-4",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://gadgets.beebom.com/news/oneplus-nord-buds-4-launched-in-india-key-specifications-price-sale-date",
+     "source_type": "Press launch report"
+    }
+   ]
+  },
+  "EB06": {
+   "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+   "source_grade": "Manufacturer / product",
+   "caveat": "54 h is AAC with ANC off; case is not IP rated",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Real-time adaptive ANC",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "55",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "12mm titanium-coated",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "6.0",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Codecs",
+     "value": "LHDC 5.0/AAC",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55 (earbuds only)",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "13",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "7",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "54",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "29",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.oneplus.in/oneplus-nord-buds-4-pro",
+     "source_type": "Manufacturer page"
+    }
+   ]
+  },
+  "EB08": {
+   "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-with-dual-drivers-lhdc-5-0-and-55db-anc-launched-in-india-price-availability.html",
+   "source_grade": "Press launch report",
+   "caveat": "58 h is with ANC off; LHDC needs a compatible Android phone",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Active ANC",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-with-dual-drivers-lhdc-5-0-and-55db-anc-launched-in-india-price-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "55",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-with-dual-drivers-lhdc-5-0-and-55db-anc-launched-in-india-price-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Drivers",
+     "value": "11mm + 6mm dual",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-with-dual-drivers-lhdc-5-0-and-55db-anc-launched-in-india-price-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.4",
+     "source_url": "https://www.croma.com/realme-buds-air8-rma2503-tws-earbuds-with-active-noise-cancellation-ip55-dust-water-resistant-premier-dual-drivers-master-grey-/p/322438",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Codecs",
+     "value": "LHDC 5.0/AAC/SBC",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-with-dual-drivers-lhdc-5-0-and-55db-anc-launched-in-india-price-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55",
+     "source_url": "https://www.reliancedigital.in/product/realme-buds-air-8-11-mm-6-mm-dual-dynamic-bass-drivers-58-hrs-playtime-55-db-anc6-mic-enc-45-ms-low-latency-360-spatial-audio-hi-res-lhdc-ip55-dust-water-resistant-bt-v54-master-grey-mnn82m-10008249",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "58",
+     "source_url": "https://www.croma.com/realme-buds-air8-rma2503-tws-earbuds-with-active-noise-cancellation-ip55-dust-water-resistant-premier-dual-drivers-master-grey-/p/322438",
+     "source_type": "Retailer listing"
+    }
+   ]
+  },
+  "EB09": {
+   "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-pro-launches-in-india-with-55db-anc-and-up-to-50-hours-battery-life-price-and-availability.html",
+   "source_grade": "Press launch report",
+   "caveat": "50 h is AAC with ANC off; ANC on gives 27 h total. IP rating not confirmed",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Adaptive ANC",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-pro-launches-in-india-with-55db-anc-and-up-to-50-hours-battery-life-price-and-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "55",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-pro-launches-in-india-with-55db-anc-and-up-to-50-hours-battery-life-price-and-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Drivers",
+     "value": "11mm + 6mm coaxial dual",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-pro-launches-in-india-with-55db-anc-and-up-to-50-hours-battery-life-price-and-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "6.1",
+     "source_url": "https://www.reliancedigital.in/product/realme-buds-air-8-pro-tws-earbuds-master-white-mr1qcy-10210806",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Codecs",
+     "value": "LHDC 5.0/AAC/SBC",
+     "source_url": "https://www.digit.in/news/audio-video/realme-buds-air-8-pro-launches-in-india-with-55db-anc-and-up-to-50-hours-battery-life-price-and-availability.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "12",
+     "source_url": "https://www.fonearena.com/blog/?p=483395",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "6",
+     "source_url": "https://www.fonearena.com/blog/?p=483395",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "50",
+     "source_url": "https://www.fonearena.com/blog/?p=483395",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "27",
+     "source_url": "https://www.fonearena.com/blog/?p=483395",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.reliancedigital.in/product/realme-buds-air-8-pro-tws-earbuds-master-white-mr1qcy-10210806",
+     "source_type": "Retailer listing"
+    }
+   ]
+  },
+  "EB10": {
+   "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+   "source_grade": "Press launch report",
+   "caveat": "48 h is the best-case total; IP55 covers the earbuds only",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Active ANC",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "53",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Drivers",
+     "value": "11mm + 6mm dual",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.4",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Codecs",
+     "value": "LHDC 5.0/AAC/SBC",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55 (earbuds only)",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "48",
+     "source_url": "https://www.fonearena.com/blog/454667/realme-buds-air-7-pro-price-india-features.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.digit.in/audio/realme-buds-air-7-pro.html",
+     "source_type": "Press launch report"
+    }
+   ]
+  },
+  "EB13": {
+   "source_url": "https://intl.nothing.tech/products/ear",
+   "source_grade": "Manufacturer / product",
+   "caveat": "45 dB is Nothing's claim; case is only IPX2",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Smart adaptive ANC",
+     "source_url": "https://intl.nothing.tech/products/ear",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Claimed max ANC dB",
+     "value": "45",
+     "source_url": "https://intl.nothing.tech/products/ear",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "11mm dynamic",
+     "source_url": "https://m.gsmarena.com/nothing_ear_and_ear_a_in_for_review-news-62499.php",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.3",
+     "source_url": "https://m.gsmarena.com/nothing_ear_and_ear_a_in_for_review-news-62499.php",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Codecs",
+     "value": "LDAC/AAC/SBC",
+     "source_url": "https://m.gsmarena.com/nothing_ear_and_ear_a_in_for_review-news-62499.php",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP54 (case IPX2)",
+     "source_url": "https://m.gsmarena.com/nothing_ear_and_ear_a_in_for_review-news-62499.php",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "9.5",
+     "source_url": "https://support.nothing.tech/hc/en-us/articles/23726182764305-What-is-the-battery-life-of-Ear-a",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "5.5",
+     "source_url": "https://support.nothing.tech/hc/en-us/articles/23726182764305-What-is-the-battery-life-of-Ear-a",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "42.5",
+     "source_url": "https://support.nothing.tech/hc/en-us/articles/23726182764305-What-is-the-battery-life-of-Ear-a",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "24.5",
+     "source_url": "https://support.nothing.tech/hc/en-us/articles/23726182764305-What-is-the-battery-life-of-Ear-a",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://m.gsmarena.com/nothing_ear_and_ear_a_in_for_review-news-62499.php",
+     "source_type": "Press launch report"
+    }
+   ]
+  },
+  "EB17": {
+   "source_url": "https://support.jbl.com/gb/en/headphones/headphones-in-ear-grp/headphones-earbuds/LIVEBEAM3.html",
+   "source_grade": "Manufacturer / product",
+   "caveat": "48 h total is with ANC off; LDAC needs a compatible Android phone",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "True Adaptive ANC",
+     "source_url": "https://vn.jbl.com/en/in-ear-headphones/LIVEBEAM3.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "10mm dynamic",
+     "source_url": "https://support.jbl.com/gb/en/headphones/headphones-in-ear-grp/headphones-earbuds/LIVEBEAM3.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.3",
+     "source_url": "https://www.notebookcheck.net/JBL-launches-three-earbuds-in-the-Live-3-Earbuds-series-with-innovative-1-45-touchscreen-Smart-Charging-Cases.791261.0.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Codecs",
+     "value": "LDAC/AAC/SBC",
+     "source_url": "https://www.notebookcheck.net/JBL-launches-three-earbuds-in-the-Live-3-Earbuds-series-with-innovative-1-45-touchscreen-Smart-Charging-Cases.791261.0.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP55",
+     "source_url": "https://support.jbl.com/gb/en/headphones/headphones-in-ear-grp/headphones-earbuds/LIVEBEAM3.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "48",
+     "source_url": "https://vn.jbl.com/en/in-ear-headphones/LIVEBEAM3.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.notebookcheck.net/JBL-launches-three-earbuds-in-the-Live-3-Earbuds-series-with-innovative-1-45-touchscreen-Smart-Charging-Cases.791261.0.html",
+     "source_type": "Press launch report"
+    }
+   ]
+  },
+  "EB18": {
+   "source_url": "https://support.jbl.com/in/en/all-headphones/TUNE-BEAM-2.html",
+   "source_grade": "Manufacturer / product",
+   "caveat": "IP54 covers the earbuds only; 48 h total is with ANC off",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Adaptive ANC",
+     "source_url": "https://www.harman.com/india/pages/JBL-Launches-Tune-Series-2-in-India--Redefining-Personal-Audio.aspx",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "10mm dynamic",
+     "source_url": "https://support.jbl.com/in/en/all-headphones/TUNE-BEAM-2.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.3",
+     "source_url": "https://support.jbl.com/in/en/all-headphones/TUNE-BEAM-2.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP54 (earbuds only)",
+     "source_url": "https://support.jbl.com/in/en/all-headphones/TUNE-BEAM-2.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "12",
+     "source_url": "https://support.jbl.com/in/en/all-headphones/TUNE-BEAM-2.html",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "10",
+     "source_url": "https://www.gizmochina.com/?p=680581",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "48",
+     "source_url": "https://www.harman.com/india/pages/JBL-Launches-Tune-Series-2-in-India--Redefining-Personal-Audio.aspx",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.harman.com/india/pages/JBL-Launches-Tune-Series-2-in-India--Redefining-Personal-Audio.aspx",
+     "source_type": "Manufacturer page"
+    }
+   ]
+  },
+  "EB19": {
+   "source_url": "https://skullcandy.eu/products/method-360-anc",
+   "source_grade": "Manufacturer / product",
+   "caveat": "Sound tuned by Bose; IPX4 only (sweat and splash, not dust)",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "Adjustable hybrid ANC (4 mics)",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Drivers",
+     "value": "12mm",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.3",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "IP rating",
+     "value": "IPX4",
+     "source_url": "https://www.jbhifi.com.au/products/skullcandy-method-360-anc-sound-by-bose-wireless-earbuds-bone",
+     "source_type": "Retailer listing"
+    },
+    {
+     "label": "Buds battery ANC off (h)",
+     "value": "11",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds battery ANC on (h)",
+     "value": "9",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "40",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "32",
+     "source_url": "https://skullcandy.eu/products/method-360-anc",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Dual connection",
+     "value": "Yes",
+     "source_url": "https://www.galaxus.nl/en/s1/product/skullcandy-method-360-anc-in-ear-true-wireless-plasma-anc-40-h-wireless-headphones-57984443",
+     "source_type": "Retailer listing"
+    }
+   ]
+  },
+  "EB20": {
+   "source_url": "https://www.samsung.com/africa_en/audio-sound/galaxy-buds/galaxy-buds-core-white-sm-r410nzwamea/",
+   "source_grade": "Manufacturer / product",
+   "caveat": "Galaxy AI features need a compatible Galaxy phone; 35 h is with ANC off",
+   "specs": [
+    {
+     "label": "ANC type / status",
+     "value": "ANC",
+     "source_url": "https://www.samsung.com/africa_en/audio-sound/galaxy-buds/galaxy-buds-core-white-sm-r410nzwamea/",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Bluetooth version",
+     "value": "5.4",
+     "source_url": "https://www.samsung.com/africa_en/audio-sound/galaxy-buds/galaxy-buds-core-white-sm-r410nzwamea/",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Codecs",
+     "value": "AAC/SBC/Samsung Scalable",
+     "source_url": "https://www.fonearena.com/blog/457365/samsung-galaxy-buds-core-price-india-specifications.html",
+     "source_type": "Press launch report"
+    },
+    {
+     "label": "IP rating",
+     "value": "IP54",
+     "source_url": "https://www.samsung.com/latin_en/audio-sound/galaxy-buds/galaxy-buds-core-black-sm-r410nzkalta",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC off (h)",
+     "value": "35",
+     "source_url": "https://www.samsung.com/africa_en/audio-sound/galaxy-buds/galaxy-buds-core-white-sm-r410nzwamea/",
+     "source_type": "Manufacturer page"
+    },
+    {
+     "label": "Buds+case ANC on (h)",
+     "value": "20",
+     "source_url": "https://www.samsung.com/africa_en/audio-sound/galaxy-buds/galaxy-buds-core-white-sm-r410nzwamea/",
+     "source_type": "Manufacturer page"
+    }
+   ]
+  }
+ },
+ "additions": {
+  "EB07": [
+   {
+    "label": "ANC type / status",
+    "value": "Active ANC",
+    "source_url": null,
+    "source_type": "Manufacturer page"
+   },
+   {
+    "label": "Bluetooth version",
+    "value": "6.0",
+    "source_url": null,
+    "source_type": "Manufacturer page"
+   }
+  ],
+  "EB14": [
+   {
+    "label": "Drivers",
+    "value": "10.5mm dynamic + 6.1mm planar",
+    "source_url": "https://www.samsung.com/us/support/answer/ANS10003393",
+    "source_type": "Manufacturer page"
+   },
+   {
+    "label": "Bluetooth version",
+    "value": "5.4",
+    "source_url": "https://www.samsung.com/us/support/answer/ANS10003393",
+    "source_type": "Manufacturer page"
+   },
+   {
+    "label": "Buds battery ANC on (h)",
+    "value": "6",
+    "source_url": "https://www.samsung.com/us/support/answer/ANS10003393",
+    "source_type": "Manufacturer page"
+   },
+   {
+    "label": "IP rating",
+    "value": "IP57 (earbuds only)",
+    "source_url": "https://www.samsung.com/us/support/answer/ANS10003393",
+    "source_type": "Manufacturer page"
+   }
+  ],
+  "EB16": [
+   {
+    "label": "Buds battery ANC on (h)",
+    "value": "8",
+    "source_url": "https://gadgets.beebom.com/news/sony-wf-1000xm6-arrives-as-its-most-advanced-anc-earbuds-yet",
+    "source_type": "Press launch report"
+   },
+   {
+    "label": "Buds+case ANC on (h)",
+    "value": "24",
+    "source_url": "https://gadgets.beebom.com/news/sony-wf-1000xm6-arrives-as-its-most-advanced-anc-earbuds-yet",
+    "source_type": "Press launch report"
+   },
+   {
+    "label": "Drivers",
+    "value": "8.4mm",
+    "source_url": "https://www.sony.ca/en/headphones/products/wf-1000xm6/spec",
+    "source_type": "Manufacturer page"
+   },
+   {
+    "label": "Bluetooth version",
+    "value": "5.3",
+    "source_url": "https://www.sony.ca/en/headphones/products/wf-1000xm6/spec",
+    "source_type": "Manufacturer page"
+   },
+   {
+    "label": "IP rating",
+    "value": "IPX4",
+    "source_url": "https://www.sony.ca/en/headphones/products/wf-1000xm6/spec",
+    "source_type": "Manufacturer page"
+   }
+  ]
+ },
+ "remove": {
+  "EB15": [
+   "Codecs"
+  ]
+ }
+}
