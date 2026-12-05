@@ -134,6 +134,11 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
   assert(!midRanked.includes("oppo|a5x"),
     "Wrong A5x 4G/5G reference must never become a Top 3 research recommendation");
 
+  for (const query of ["top three phones under 15000", "टॉप ३ मोबाइल १५००० के अंदर"]) {
+    research.search(query);
+    const translated = Array.from(element("mobileResearchResults").innerHTML.matchAll(/class="research-top3-result"[\s\S]*?data-mobile-model-card="([^"]+)"/g), m => m[1]);
+    assert.deepEqual(translated, midRanked, query + " must reach the normal Top 3 sorter");
+  }
   const eligibleAudited = audited.model_cards.filter(c => c.research_budget_reference);
   assert.equal(eligibleAudited.length, 4);
   assert(eligibleAudited.some(c => midRanked.includes(c.model_key)), "A reviewed audit model can earn an ordinary Top 3 slot");
