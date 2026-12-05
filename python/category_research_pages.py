@@ -129,15 +129,21 @@ def section_name(slug: str) -> str:
     return {"tvs": "TVs"}.get(slug, slug.title())
 
 
-def schema(title: str, route: str, parent: str | None = None) -> dict:
+def schema(title: str, route: str, parent: str | None = None, faq: list[tuple[str, str]] | None = None) -> dict:
     crumbs = [{"@type":"ListItem","position":1,"name":"Home","item":SITE + "/"}]
     if parent:
         crumbs.append({"@type":"ListItem","position":2,"name":section_name(parent),"item":SITE + "/" + parent + "/"})
     crumbs.append({"@type":"ListItem","position":len(crumbs)+1,"name":title,"item":SITE+route})
-    return {"@context":"https://schema.org","@graph":[
+    graph = [
         {"@type":"WebPage","name":title,"url":SITE+route},
         {"@type":"BreadcrumbList","itemListElement":crumbs}
-    ]}
+    ]
+    if faq:
+        graph.append({"@type":"FAQPage","mainEntity":[
+            {"@type":"Question","name":question,"acceptedAnswer":{"@type":"Answer","text":answer}}
+            for question, answer in faq
+        ]})
+    return {"@context":"https://schema.org","@graph":graph}
 
 def facts_html(item: dict, limit: int | None = None) -> str:
     fields = item["specifications"][:limit] if limit else item["specifications"]
@@ -158,10 +164,11 @@ data-search="{esc(searchable.lower())}">
 <div class="cr-card-head"><span class="cr-tag">{esc(item["product_type"])}</span>
 <span class="cr-check">Manufacturer source</span></div>
 <h3><a href="{esc(route)}">{esc(item["model"])}</a></h3>
-<p class="cr-muted">{esc(item["brand"])} · Checked {esc(item["reviewed_at"])}</p>
+<p class="cr-muted">{esc(item["brand"])} · Checked {esc(item["reviewed_at"])}{(" · Model " + esc(item["manufacturer_model_code"])) if item.get("manufacturer_model_code") else ""}</p>
 <dl class="cr-facts">{facts_html(item, 3)}</dl>
-<div class="cr-card-foot"><a href="{esc(route)}">View specifications and limitations</a>
+<div class="cr-card-foot"><a href="{esc(route)}">View full details</a>
 <label class="cr-compare-label"><input type="checkbox" data-compare="{esc(item["slug"])}"> Compare</label></div>
+<a class="cr-source-button" href="{esc(item["source_url"])}" target="_blank" rel="noopener noreferrer">Open official source ↗</a>
 </article>'''
 
 def hub_html(category: str, meta: dict, items: list[dict]) -> str:
@@ -188,21 +195,37 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 </section>""" if category == "tvs" else ""
     accessory_guide = """
 <section class="cr-accessory-guide" aria-labelledby="accessory-guide-title">
-<div><p class="cr-eyebrow">START HERE BEFORE YOU BUY</p><h2 id="accessory-guide-title">Choose the accessory by the job it must do.</h2><p>Start with the decision you need to make: the right connector, charging standard, fit, sound use-case or power capacity. Then open the category and compare the documented details that matter for your device.</p><p class="cr-muted">Use the model cards to move from a broad category to an exact product identity, source and compatibility check.</p></div>
+<div><p class="cr-eyebrow">START HERE · INDIA BUYING RESEARCH</p><h2 id="accessory-guide-title">Choose by the job, then verify the exact model.</h2><p>There is no universal “best accessory”. Your phone, laptop, listening habits and travel rules decide what matters. This page makes the important checks visible before you click to a retailer.</p><p class="cr-muted"><strong>Every fact card links to the original manufacturer page.</strong> We keep unknown price, stock and independent testing clearly labelled.</p></div>
 <div class="cr-accessory-guide-grid">
-<a href="#cr-type"><strong>Chargers</strong><span>Check USB-C PD/PPS, wattage and cable rating for your phone or laptop.</span></a>
-<a href="#cr-type"><strong>Earbuds</strong><span>Compare fit, ANC claims, codecs, microphones and battery conditions.</span></a>
-<a href="#cr-type"><strong>Power banks</strong><span>Check usable capacity, output ports, recharge input, Wh and airline limits.</span></a>
-</div></section>""" if category == "accessories" else ""
+<a href="#cr-type"><strong>Chargers</strong><span>USB-C, PD/PPS, wattage, cable-in-box and device protocol.</span><b>Check charging fit</b></a>
+<a href="#cr-type"><strong>Earbuds</strong><span>Fit, codecs, ANC claims, mic use and earbud-versus-case battery.</span><b>Check daily use</b></a>
+<a href="#cr-type"><strong>Power banks</strong><span>Output protocol, usable energy, ports, recharge input and airline limits.</span><b>Check travel fit</b></a>
+</div>
+</section>
+<section class="cr-start-panel" aria-labelledby="cr-start-title">
+<div><p class="cr-eyebrow">A SIMPLE DECISION FLOW</p><h2 id="cr-start-title">Four checks before checkout</h2></div>
+<ol class="cr-step-list">
+<li><strong>Identify the device</strong><span>Phone, tablet, laptop, earbuds or console—and the exact model.</span></li>
+<li><strong>Match the standard</strong><span>USB PD/PPS, codec, connector, IP rating or output protocol.</span></li>
+<li><strong>Check what is included</strong><span>Cable, case, charger, region, warranty and compatibility are not interchangeable.</span></li>
+<li><strong>Verify today’s offer</strong><span>Open the maker source, then confirm retailer price, seller, stock and delivery.</span></li>
+</ol>
+</section>""" if category == "accessories" else ""
     body = f'''<p class="cr-crumb"><a href="/">Home</a> / {esc(title)}</p>
 <section class="cr-hero"><p class="cr-eyebrow">India · evidence-first research</p>
 <h1>{esc(title)}, with the sources visible.</h1>
 <p>{esc(meta["description"])}</p>
-<p class="cr-muted">{len(items)} source-reviewed models · {sum(len(r["specifications"]) for r in items)} documented facts · Start with the decision, then verify the exact model.</p>
+<div class="cr-stat-row" aria-label="Research coverage">
+<span><strong>{len(items)}</strong><small>models reviewed</small></span>
+<span><strong>{sum(len(r["specifications"]) for r in items)}</strong><small>maker facts</small></span>
+<span><strong>{len(brands)}</strong><small>manufacturers</small></span>
+</div>
 <div class="cr-actions"><a class="cr-primary" href="#cr-explore-title">{'Browse accessories' if category == 'accessories' else 'Browse televisions'}</a>
-<a href="/{other}/">Explore {'televisions' if other == 'tvs' else 'mobile accessories'}</a></div></section>
+<a href="/{other}/">Explore {'televisions' if other == 'tvs' else 'mobile accessories'}</a>
+<a href="/guides/about-coupon-world/">How our evidence works</a></div></section>
 {accessory_guide}
-<section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Find the right accessory for your setup</h2>
+<section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Explore the source-reviewed catalogue</h2>
+<p class="cr-section-intro">Use search and filters to narrow the list. Each card shows a small preview; open the full page for every documented fact, its maker link, compatibility caution and what remains unknown.</p>
 <p>Filter by manufacturer or product type, then compare up to three <strong>same-type</strong> models side by side. Start with the facts relevant to your phone, laptop, console or listening habits and follow the linked source before buying.</p>
 <form class="cr-filters" id="cr-filters" role="search">
 <label>Search features or models <input type="search" id="cr-query" placeholder="Brand, model or documented feature" autocomplete="off"></label>
@@ -215,10 +238,17 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 </section>
 <section class="cr-comparison" id="cr-comparison" hidden aria-labelledby="cr-compare-title"><h2 id="cr-compare-title">Compare manufacturer-documented facts</h2><p id="cr-comparison-status" role="status"></p><div class="cr-scroll" id="cr-comparison-table"></div><button type="button" id="cr-clear-compare">Clear comparison</button></section>
 <section class="cr-guidance"><h2>What to verify before buying</h2><ul>{checks}</ul>
-<p>Evidence shown here comes from original maker pages. Missing independent testing, compatibility, price or stock stays <strong>unknown</strong>. These cards are for research only; a model is not added to our buying recommendations until its exact listing and evidence have been checked.</p></section>{tv_guide}'''
+<p>Evidence shown here comes from original maker pages. Missing independent testing, compatibility, price or stock stays <strong>unknown</strong>. These cards are for research only; a model is not added to our buying recommendations until its exact listing and evidence have been checked.</p></section>
+{('<section class="cr-faq" aria-labelledby="cr-faq-title"><h2 id="cr-faq-title">Accessory buying questions</h2><details open><summary>Is a higher-watt charger always faster?</summary><p>No. The device negotiates power and may accept less than the charger’s maximum. Match the phone’s supported USB PD/PPS or maker protocol.</p></details><details><summary>Does a power bank’s mAh equal the charge my phone receives?</summary><p>No. mAh is measured at the internal cell voltage; conversion losses and output voltage mean delivered energy is lower.</p></details><details><summary>Does an IP rating on earbuds cover the case?</summary><p>Not automatically. Check the maker’s wording for the earbuds and charging case separately.</p></details><details><summary>Why are price and stock not shown here?</summary><p>This is a manufacturer-source research catalogue. Retail price, seller, stock and delivery change by variant and pincode, so verify them at checkout.</p></details></section>' if category == "accessories" else '')}{tv_guide}'''
     script = (f'<script type="application/json" id="cr-payload">{data}</script>'
               '<script defer src="/assets/category-research.js"></script>')
-    return doc(title, meta["description"], route, body, schema(title, route), script)
+    faq = [
+        ("Is a higher-watt charger always faster?", "No. The device negotiates power and may accept less than the charger's maximum. Match the phone's supported USB PD/PPS or maker protocol."),
+        ("Does a power bank's mAh equal the charge a phone receives?", "No. mAh is measured at the internal cell voltage; conversion losses and output voltage mean delivered energy is lower."),
+        ("Does an IP rating on earbuds cover the case?", "Not automatically. Check the maker's wording for the earbuds and charging case separately."),
+        ("Why are price and stock not shown here?", "This is a manufacturer-source research catalogue. Retail price, seller, stock and delivery change by variant and pincode, so verify them at checkout.")
+    ] if category == "accessories" else None
+    return doc(title, meta["description"], route, body, schema(title, route, faq=faq), script)
 
 
 TYPE_CHECKS = {
