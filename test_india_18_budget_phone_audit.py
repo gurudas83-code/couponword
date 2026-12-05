@@ -1,0 +1,51 @@
+"""Generated artifact contract for the 18-model research audit (no network)."""
+import json
+from pathlib import Path
+import unittest
+from xml.etree import ElementTree as ET
+
+from python.india_18_budget_phone_audit import bucket, validate_audit, load_audit, HUB, SITE
+from scripts.sitemap_canonical_audit import inspect_url
+
+
+class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_exact_availability_and_budget_buckets(self):
+        audit = load_audit()
+        validate_audit(audit)
+        by_slug = {m["slug"]: m for m in audit["models"]}
+        self.assertEqual({m["slug"] for m in audit["models"] if bucket(m) == "delivery_signal"},
+                         {"poco-m7-5g", "poco-m7-pro-5g", "moto-g45-5g", "realme-p1-5g"})
+        self.assertEqual(bucket(by_slug["lava-virat-v1-5g"]), "pin_pending")
+        self.assertIn("not independently confirmed for 4/64", by_slug["lava-virat-v1-5g"]["listing_notes"])
+        self.assertEqual(bucket(by_slug["redmi-15-5g"]), "over_budget")
+        self.assertEqual(bucket(by_slug["samsung-galaxy-a16-5g"]), "unavailable")
+        self.assertFalse(any(bucket(m) == "verified_in_budget" for m in audit["models"]))
+
+    def test_all_audited_models_have_one_canonical_detail_and_visible_strength(self):
+        root = Path(__file__).resolve().parent / "public"
+        audit = load_audit()
+        cards = json.loads((root / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
+        models = {m["model_key"]: m for m in audit["models"]}
+        hub = (root / HUB.strip("/") / "index.html").read_text(encoding="utf-8")
+        sitemap = {n.text for n in ET.parse(root / "sitemap.xml").getroot().iter() if n.tag.endswith("}loc")}
+        self.assertEqual(len({m["detail_url"] for m in cards["model_cards"]}), 18)
+        self.assertEqual({m["model_key"] for m in cards["model_cards"]}, set(models))
+        self.assertIn("Verified in-budget checkout (0)", hub)
+        self.assertIn("with a delivery or stock signal (4)", hub)
+        for card in cards["model_cards"]:
+            route = card["detail_url"]
+            with self.subTest(model=card["model_key"]):
+                self.assertIn('href="' + route + '"', hub)
+                self.assertTrue(card["specifications"]["standout_feature"]["value"])
+                self.assertFalse(card["current_price_verified"])
+                self.assertFalse(card["current_stock_verified"])
+                self.assertFalse(card["purchase_eligible"])
+                page = (root / route.strip("/") / "index.html").read_text(encoding="utf-8")
+                self.assertIn("Standout feature", page)
+                self.assertIn('href="' + models[card["model_key"]]["manufacturer"].replace("&", "&amp;") + '"', page)
+                self.assertIn("No checkout PIN was verified", page)
+                self.assertIn("Historical launch price", page)
+                self.assertNotIn('"@type": "Offer"', page)
+                if "noindex,follow" not in page:
+                    self.assertIn(SITE + route, sitemap)
+                    self.assertEqual(inspect_url(root, SITE + route), "OK")
