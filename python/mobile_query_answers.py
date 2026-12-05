@@ -632,7 +632,8 @@ def document(title,body,path,hi,indexed,canonical=None,description=None):
         {"@type":"ListItem","position":2,"name":crumb_answers,"item":SITE+(HI if hi else EN)},
         {"@type":"ListItem","position":3,"name":crumb_current,"item":canon},
     ]}
-    graph={"@context":"https://schema.org","@graph":[schema,breadcrumb]}
+    article={"@type":"Article","headline":title,"url":canon,"dateModified":REVIEWED,"author":{"@type":"Organization","name":"Coupon World"},"publisher":{"@type":"Organization","name":"Coupon World"},"mainEntityOfPage":canon}
+    graph={"@context":"https://schema.org","@graph":[schema,article,breadcrumb]}
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
     related_label="इस जवाब से जुड़े पेज" if hi else "Related Coupon World pages"
     related=(f'<aside class="answer-related" aria-labelledby="related-heading"><h2 id="related-heading">{related_label}</h2><ul>'
@@ -808,22 +809,30 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
+    intent_label = "इस पेज पर" if hi else "On this page"
+    rail = (
+        f'<section class="answer-rail" aria-label="{intent_label}">'
+        f'<a href="#answer-quick"><strong>{"सीधा जवाब" if hi else "Quick answer"}</strong><span>{"पहले निष्कर्ष समझें" if hi else "Start with the conclusion"}</span></a>'
+        f'<a href="#answer-compare"><strong>{"मॉडल तुलना" if hi else "Model comparison"}</strong><span>{"दस्तावेज़ित तथ्य साथ देखें" if hi else "See documented facts together"}</span></a>'
+        f'<a href="#answer-checks"><strong>{"खरीदने से पहले" if hi else "Before buying"}</strong><span>{"जो अभी जाँचना है" if hi else "What still needs checking"}</span></a>'
+        f'</section>')
+    toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a><a href="#answer-compare">{"तुलना" if hi else "Compare"}</a><a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a><a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
-          f'<p class="answer-lead">{esc(lead)}</p>'
-          f'<section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
+          f'<p class="answer-lead">{esc(lead)}</p>{rail}{toc}'
+          f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
     if guide and rows:
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
-        section_id=f' id="{section_prefix}-compare"' if guide else ''
+        section_id=f' id="{section_prefix}-compare"' if guide else ' id="answer-compare"'
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if charging else 15)+'</section>')
     body+=_budget_step(g,rows,cards,hi)
-    body+=f'<section><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
-    body+=f'<section><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
-    body+=faq_html(focus,hi)
+    body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
+    body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
+    body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq_html(focus,hi)}</div>'
     if rows:
         shown=len(rows) if expanded else min(len(rows),6)
         all_shown=shown==len(rows)
@@ -832,7 +841,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols']) for c in rows[:shown])+'</section>')
-    body+='<section><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
+    body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
     sources=_relevant_sources(g,rows,focus)
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
