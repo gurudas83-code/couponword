@@ -226,13 +226,14 @@ def render_store(row, store, observed, now, name="", *, lowest=False, listed_pri
     return f'<li>{actions}<small>{details}</small></li>'
 
 
-def render_image(media, output, name, dialog_id, model_key):
+def render_image(media, output, name, dialog_id, model_key, *, first=False):
     photo = media.get("photo") or media.get("reviewed_model_photo")
     path = photo["url"] if photo else media.get("representative_illustration")
     if not path or not (output / path.lstrip("/")).is_file():
         illustration = sum(map(ord, model_key)) % 8
         path = f"/assets/phone-illustrations/generic-3d-{illustration}.webp"
         photo = None
+    loading = "eager" if first else "lazy"
     caption = "AI-generated illustration"
     alt = ""
     if photo:
@@ -242,7 +243,7 @@ def render_image(media, output, name, dialog_id, model_key):
     return (
         f'<figure class="phone-watch-image"><button type="button" class="phone-watch-image-button" '
         f'data-phone-dialog="{dialog_id}" aria-haspopup="dialog" aria-label="View {esc(name)} specifications">'
-        f'<img src="{esc(path)}" alt="{esc(alt)}" loading="lazy" decoding="async"></button>'
+        f'<img src="{esc(path)}" alt="{esc(alt)}" loading="{loading}" decoding="async"></button>'
         f'<figcaption>{caption}</figcaption></figure>'
     )
 
@@ -788,7 +789,7 @@ def publish(output, snapshot_path=None):
             for store in PLATFORMS
         )
         groups[group].append(
-            f'<article class="phone-watch-card" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + render_image(media.get(key, {}), output, name, dialog_id, key) +
+            f'<article class="phone-watch-card" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + render_image(media.get(key, {}), output, name, dialog_id, key, first=index == 1) +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
             f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul></div>' +
             render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {})) + '</article>'

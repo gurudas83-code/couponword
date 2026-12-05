@@ -694,6 +694,13 @@ def run(root: Path):
                     if count:
                         loaded_image = cards.first.locator("img")
                         loaded_image.scroll_into_view_if_needed()
+                        assert loaded_image.get_attribute("loading") == "eager", width
+                        # Wait for a real, successful image load, not just DOM attachment.
+                        # Calling decode immediately can fail while a lazy request has not started.
+                        page.wait_for_function(
+                            """() => {const img = document.querySelector('.phone-watch-card img');
+                                       return img && img.complete && img.naturalWidth > 0;}"""
+                        )
                         loaded_image.evaluate("img => img.decode()")
                         assert cards.first.locator(".phone-watch-details h2").bounding_box()["x"] > loaded_image.bounding_box()["x"], width
                     for card in cards.all() if width == 1440 else [cards.first]:
