@@ -390,7 +390,7 @@
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=20261205", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=budget-eligibility-v1", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -489,12 +489,30 @@
             var index = byModel.get(card.model_key);
             if (index != null) {
               var old = inventoryCards[index];
-              // Keep frozen source and all ranking/commerce flags; add missing
-              // evidence and the exact existing model's editorial page link.
-              inventoryCards[index] = Object.assign({}, old, {source_audit_overlay: true,
+              // The audit is research-only: exact links/offer/stock flags stay
+              // with the frozen source. Only a reviewed dated price and its
+              // matching India identity can replace that model's older pair.
+              var updated = Object.assign({}, old, {source_audit_overlay: true,
                 audit_display_name: card.audit_display_name, detail_url: card.detail_url,
                 source_urls: Array.from(new Set((old.source_urls || []).concat(card.source_urls || []))),
                 specifications: Object.assign({}, card.specifications, old.specifications || {})});
+              if (card.research_budget_reference && hasResearchVerifiedEvidence(card)) {
+                var oldDate = Date.parse(String((old.research_budget_reference || {}).checked_at || ""));
+                var newDate = Date.parse(String(card.research_budget_reference.checked_at || ""));
+                if (!Number.isFinite(oldDate) || newDate >= oldDate) {
+                  updated.research_budget_reference = card.research_budget_reference;
+                  var oldIdentity = old.india_identity_evidence || {};
+                  var reviewed = card.india_identity_evidence.verified_variants;
+                  var reviewedPairs = new Set(reviewed.map(function (v) { return v.ram_gb + "/" + v.storage_gb; }));
+                  updated.india_identity_evidence = Object.assign({}, oldIdentity, {
+                    status: card.india_identity_evidence.status,
+                    verified_variants: reviewed.concat((oldIdentity.verified_variants || []).filter(function (v) {
+                      return !reviewedPairs.has(v.ram_gb + "/" + v.storage_gb);
+                    }))
+                  });
+                }
+              }
+              inventoryCards[index] = updated;
             } else if (!inventoryByKey.has(key)) {
               inventoryByKey.set(key, record);
               inventoryRows.push(record);
@@ -639,7 +657,7 @@
     var fullBudget = /\bfull\s+budget\b|पूरे\s*बजट/i.test(text);
     text = text.replace(/\bfull\s+budget\b|पूरे\s*बजट/gi, " ");
     // "Top 3" controls presentation only; the numeral is not a phone-model token.
-    text = text.replace(/\btop\s*3\b/gi, " ");
+    text = text.replace(/(?:\b(?:top|best)\s*(?:(?:3|three)\b|३)|\bfirst\s*(?:3\b|३)|(?:टॉप|शीर्ष)\s*[३3](?![0-9०-९]))/gi, " ");
     var budget = null, lower = null, inclusive = false;
     var between = text.match(new RegExp("(?:between|from)\\s*(?:rs\\.?|inr|₹)?\\s*" + amount + "\\s*(?:and|to|-)\\s*(?:rs\\.?|inr|₹)?\\s*" + amount));
     if (between) { lower = value(between[1], between[2] || between[4]); budget = value(between[3], between[4]); inclusive = true; text = text.replace(between[0], " "); }
@@ -690,6 +708,18 @@
     if (!ref || ref.live_offer !== false || ref.ranking_weight !== 0) return false;
     if (typeof ref.reference_price_inr !== "number" || !Number.isFinite(ref.reference_price_inr) || ref.reference_price_inr <= 0) return false;
     if (!ref.checked_at || !Number.isFinite(Date.parse(String(ref.checked_at)))) return false;
+    // Reviewed audit observations retain a finite eligibility window and can
+    // never be promoted to a live offer. Validate on every query, even in a
+    // tab kept open past the refresh date.
+    if (ref.evidence_basis === "REVIEWED_INDIA_AUDIT_LISTING") {
+      if (!Number.isInteger(ref.ram_gb) || ref.ram_gb < 1 || !Number.isInteger(ref.storage_gb) || ref.storage_gb < 32) return false;
+      if (!["DELIVERY_SHOWN_PINCODE_UNVERIFIED", "SELLER_LISTED_PINCODE_UNVERIFIED"].includes(ref.stock_indication)) return false;
+      if (!/^https:\/\/www\.flipkart\.com\/[^\s?#]+\/p\/itm[a-z0-9]+(?:[?#]|$)/i.test(ref.source_url) &&
+          !/^https:\/\/www\.flipkart\.com\/p\/itm[a-z0-9]+(?:[?#]|$)/i.test(ref.source_url)) return false;
+      var day = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(ref.checked_at || "")) || ref.checked_at > day || !/^\d{4}-\d{2}-\d{2}$/.test(String(ref.expires_before_ist || "")) ||
+          day >= ref.expires_before_ist) return false;
+    }
     if (/(OUT[\s._-]*OF[\s._-]*STOCK|UNAVAILABLE|DISCONTINUED)/i.test(String(ref.stock_indication || ""))) return false;
     return true;
   }
@@ -769,6 +799,9 @@
     });
     (exactCard ? [exactCard] : inventoryCards).forEach(function (card) {
       if (excluded && normalizeResearch(card.brand).indexOf(excluded) >= 0) return;
+      if (card.source_audit_overlay && card.research_budget_reference &&
+          card.research_budget_reference.evidence_basis === "REVIEWED_INDIA_AUDIT_LISTING" &&
+          c.budget != null && !hasResearchVerifiedEvidence(card)) return;
       var rows = researchRowsFor(card, c);
       if (!rows.length) return;
       var specs = card.specifications || {};
@@ -1019,7 +1052,10 @@
       '<p class="mobile-research-variant">' + (variants.length ? 'Matching documented variant' + (variants.length > 1 ? "s" : "") + ': ' + escapeHtml(variants.join("; ")) : 'No exact variant recorded for this fallback record') + '</p>' +
       (groupSize > 1 ? '<p class="research-group-note">' + groupSize + ' matching catalogue entries grouped. Specifications below belong to the displayed record.</p>' : '') +
       (specs ? '<ul class="mobile-research-model-specs">' + specs + '</ul>' : '<p>Technical specifications are pending verification.</p>') + documentedContext(card, lastSearchQuery) + independentTestContext(card) +
-      '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') + ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') + ' (not a live check)</p>' + (card.research_budget_reference ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.</p>' : '') +
+      '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') + ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') + ' (not a live check)</p>' + (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
+      (card.research_budget_reference.evidence_basis === "REVIEWED_INDIA_AUDIT_LISTING" ?
+        ' Listed ₹' + Number(card.research_budget_reference.reference_price_inr).toLocaleString("en-IN") +
+        ' for ' + escapeHtml(card.research_budget_reference.color) + '; ' + link(card.research_budget_reference.source_url, "Audited listing source") : '') + '</p>' : '') +
       '<div class="research-card-actions"><button type="button" class="btn btn-ghost mobile-research-detail-button" data-research-detail="' + escapeHtml(card.model_key) + '">All specifications</button>' +
       '<button type="button" class="btn btn-ghost" data-research-compare="' + escapeHtml(card.model_key) + '" aria-pressed="' + selected + '">' + (selected ? 'Remove comparison' : 'Compare') + '</button></div>' + retailerResearchLinks(card) +
       (card.price_watch_url ? '<a class="research-current-price-link" href="' + escapeHtml(card.price_watch_url) + '">Recent retailer prices &amp; variants →</a>' : '') +
@@ -1181,7 +1217,7 @@
       var ref = item.card.research_budget_reference;
       // A model with a dated numeric reference belongs in budget checking,
       // not in the explicitly price-unknown lane (even when above the cap).
-      if (ref && Number(ref.reference_price_inr) > 0) return false;
+      if (validResearchBudgetReference(ref)) return false;
       var sourced = Object.values(item.card.specifications || {}).filter(function (field) {
         return field && field.value != null && String(field.value).trim() &&
           /^https:\/\//.test(String(field.source_url || ""));
@@ -1293,7 +1329,7 @@
   }
 
   function isResearchTopThreeQuery(query) {
-    return /\btop\s*(?:3|three)\b/i.test(String(query || ""));
+    return /(?:\b(?:top|best)\s*(?:(?:3|three)\b|३)|\bfirst\s*(?:3\b|३)|(?:टॉप|शीर्ष)\s*[३3](?![0-9०-९]))/i.test(String(query || ""));
   }
 
   function hasResearchVerifiedEvidence(card) {
@@ -1302,6 +1338,7 @@
       (card.status === "PARTIALLY_VERIFIED" || card.status === "RESEARCH_ONLY") : !!card;
     if (!acceptedStatus) return false;
     if (card.research_budget_reference) {
+      if (!validResearchBudgetReference(card.research_budget_reference)) return false;
       var identity = card.india_identity_evidence || {};
       var variants = Array.isArray(identity.verified_variants) ? identity.verified_variants : [];
       if (identity.status !== "INDIA_EXACT_VARIANT_DOCUMENTED" || !variants.some(function (variant) {
