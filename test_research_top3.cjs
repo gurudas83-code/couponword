@@ -6,6 +6,7 @@ const vm = require("node:vm");
 
 const catalogue = JSON.parse(fs.readFileSync("public/data/mobile_research_catalogue.json", "utf8"));
 const recent = JSON.parse(fs.readFileSync("public/data/india_recent_manufacturer_research.json", "utf8"));
+const audited = JSON.parse(fs.readFileSync("public/data/india_18_budget_phone_research.json", "utf8"));
 const allCards = catalogue.model_cards.concat(recent.model_cards);
 const preview = JSON.parse(fs.readFileSync("data/mobile_research_preview.json", "utf8"));
 assert.equal(catalogue.model_cards.length, 232);
@@ -40,6 +41,7 @@ function fetch(url) {
   if (url.includes("india_sales_eight_research") || url.includes("india_recent_manufacturer_research")) {
     return Promise.resolve({ok: true, json: async () => null});
   }
+  if (url.includes("india_18_budget_phone_research")) return Promise.resolve({ok: true, json: async () => audited});
   throw new Error("Unexpected data request: " + url);
 }
 const context = vm.createContext({window, document, fetch, console, URL, URLSearchParams, Map, Set});
