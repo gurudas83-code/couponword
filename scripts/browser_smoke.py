@@ -597,6 +597,15 @@ def run(root: Path):
                         assert page.locator("#cr-grid .cr-card:visible").count() == 1, (width, category)
                         page.locator("#cr-query").fill("")
                         if category == "accessories":
+                            for anchor in ("charger-guide", "earbud-guide", "power-bank-guide"):
+                                page.locator(f'.ax-tiles a[href="#{anchor}"]').click()
+                                assert page.evaluate("location.hash") == "#" + anchor
+                            assert page.locator(".ax-hero").evaluate(
+                                "el => getComputedStyle(el).backgroundColor"
+                            ) == "rgb(16, 47, 44)"
+                            page.locator("#ax-mah").fill("10000")
+                            page.locator("#ax-wh-form button").click()
+                            assert page.locator("#ax-wh-result").inner_text() == "37 Wh"
                             candidates = page.locator('#cr-grid .cr-card[data-type="Chargers"] input[data-compare]')
                         else:
                             candidates = page.locator('#cr-grid input[data-compare]')

@@ -137,9 +137,10 @@ body.category-research{margin:0;background:#f6f8f6;color:#172b29;font:16px/1.65 
 @media(max-width:560px){.cr-stat-row{display:grid;grid-template-columns:repeat(3,1fr)}.cr-stat-row span{min-width:0;padding:.6rem}.cr-stat-row strong{font-size:1.15rem}.cr-stat-row small{font-size:.68rem}.cr-step-list{grid-template-columns:1fr}}
 
 /* Accessories desk: scoped to the new hub, no shared TV layout changes. */
-.category-research .ax-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:1.2rem;background:radial-gradient(ellipse at 90% 20%,#254f46 0,transparent 66%),#102f2c;border:1px solid #294a43;border-radius:26px;color:#fff}
-.category-research .ax-hero h1{max-width:15ch;color:#fff;font-size:clamp(2.3rem,5.5vw,4.3rem);letter-spacing:-.058em}
+.category-research .cr-hero.ax-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:1.2rem;background:radial-gradient(ellipse at 90% 20%,#254f46 0,transparent 66%),#102f2c;border:1px solid #294a43;border-radius:26px;color:#fff}
+.category-research .ax-hero h1{max-width:18ch;color:#fff;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.05;letter-spacing:-.052em}
 .category-research .ax-hero p,.category-research .ax-hero .cr-stat-row small{color:#d4e8df}
+.category-research .ax-hero .cr-stat-row strong{color:#fff}
 .category-research .ax-hero .cr-eyebrow{color:#a6f0ce}
 .category-research .ax-hero .cr-stat-row span{background:#214b42;border-color:#58796f;color:#fff}
 .category-research .ax-hero .cr-actions>a{color:#eafff4}
@@ -172,7 +173,7 @@ body.category-research{margin:0;background:#f6f8f6;color:#172b29;font:16px/1.65 
 .ax-calculator button{margin-top:.25rem;background:#195d4d;color:#fff;font-weight:750;cursor:pointer}
 .ax-calculator output{font-size:1.25rem;font-weight:850;color:#144b3d}
 @media(max-width:760px){
-  .category-research .ax-hero{grid-template-columns:1fr}
-  .ax-art{max-width:320px;margin-inline:auto;width:100%}
+  .category-research .cr-hero.ax-hero{grid-template-columns:1fr}
+  .ax-art{max-width:220px;margin-inline:auto;width:100%}
   .ax-tiles,.ax-matrix,.ax-calculator{grid-template-columns:1fr}
 }
