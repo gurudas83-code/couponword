@@ -154,12 +154,14 @@ def _render_verified_homepage_counts(destination: Path) -> None:
         raise RuntimeError("Duplicate public model identity in homepage metrics")
     audit_file = destination / "data/india_18_budget_phone_research.json"
     if audit_file.is_file():
-        audited = json.loads(audit_file.read_text(encoding="utf-8"))["model_cards"]
+        audit = json.loads(audit_file.read_text(encoding="utf-8"))
+        audited = audit["model_cards"] + audit.get("current_review_cards", [])
         by_identity = {card["model_key"]: card for card in cards}
         for row in audited:
             card = by_identity.get(row["model_key"])
             if card:
-                card["specifications"] = {**row["specifications"], **(card.get("specifications") or {})}
+                card["specifications"] = (row["specifications"] if row.get("current_budget_review")
+                                           else {**row["specifications"], **(card.get("specifications") or {})})
             else:
                 by_identity[row["model_key"]] = row
         cards = list(by_identity.values())
