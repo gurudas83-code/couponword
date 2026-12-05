@@ -14,6 +14,17 @@ from scripts.sitemap_canonical_audit import PageMetadata
 
 SOURCE = Path(__file__).resolve().parents[1] / "data" / "india_18_budget_phone_audit.json"
 AUDIT_FEED = "india_18_budget_phone_research"
+AUDIT_IMAGE = "/assets/phone-illustrations/india-budget-audit-3d.webp"
+AUDIT_IMAGE_ALT = "Generic smartphone rendered as a 3D illustration"
+AUDIT_IMAGE_LABEL = "AI-generated illustration · not an actual product photo"
+VISUAL_STYLE = """<style id="india-budget-audit-visual">
+.audit-phone-name-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(.55rem,2vw,1.2rem)}
+.audit-phone-name-row h1,.audit-phone-name-row h4{min-width:0;margin:.35rem 0;overflow-wrap:anywhere}
+.audit-phone-illustration{flex:0 0 104px;max-width:40%;margin:0;text-align:center}
+.audit-phone-name-detail .audit-phone-illustration{flex-basis:128px}
+.audit-phone-illustration img{display:block;width:100%;height:auto;border-radius:.62rem}
+.audit-phone-illustration figcaption{font-size:.69rem;line-height:1.25;color:#4b5b55;margin-top:.28rem}
+</style>"""
 HUB = "/phones/under-15000/"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 LABELS = {
@@ -190,7 +201,24 @@ def _reference(model: dict) -> str:
     return f"₹{price:,} observed listing (not a checkout quote)" if price else "No reliable exact-variant listing price"
 
 
+def _availability_text(value: str) -> str:
+    if value in DELIVERY and value != "Delivery shown":
+        return "Retailer inventory signal displayed"
+    return value
+
+
+def _listing_note(value: str) -> str:
+    # Preserve dated seller evidence without copying scarcity/urgency language
+    # as a claim that a quantity remains available now.
+    value = re.sub(r"(?i)\b(?:only\s+)?(?:\d+|one|two)\s+left\b", "an inventory signal", value)
+    return re.sub(r"(?i)\blimited stock\b", "a seller inventory signal", value)
+
+
 def _detail(model: dict, checked: str) -> str:
+    has_amazon_listing = any(
+        urlsplit(model[key]).hostname in {"amazon.in", "www.amazon.in"}
+        for key in ("listing", "secondary_listing") if model[key]
+    )
     sources = [
         _link(model["manufacturer"], "Primary model/specification evidence"),
         _link(model["launch_source"], "India launch or first-sale source"),
@@ -209,8 +237,8 @@ def _detail(model: dict, checked: str) -> str:
         + _link(model["manufacturer"], "Model source") + "</p>"
         f'<p><strong>Checked observation:</strong> {esc(_reference(model))} · {esc(checked)} IST</p>'
         f'<p><strong>Listing variant:</strong> {esc(model["exact_variant"])} · '
-        f'<strong>Availability evidence:</strong> {esc(model["availability"])}</p>'
-        f'<p>{esc(model["listing_notes"])} No checkout PIN was verified in this audit.</p>'
+        f'<strong>Availability evidence:</strong> {esc(_availability_text(model["availability"]))}</p>'
+        f'<p>{esc(_listing_note(model["listing_notes"]))} No checkout PIN was verified in this audit.</p>'
         f'<p><strong>India launch:</strong> {esc(model["launch_date"])} · '
         f'<strong>First sale:</strong> {esc(model["sale_date"])} · '
         f'<strong>Historical launch price:</strong> {esc(model["historical_launch_price"])}</p>'
@@ -223,7 +251,8 @@ def _detail(model: dict, checked: str) -> str:
         '<p>Manufacturer claims are not independent tests. Retailer observations, launch offers, '
         'bank benefits and checkout prices are separate.</p><ul>'
         + "".join("<li>" + link + "</li>" for link in sources if link) + "</ul>"
-        f'<p><a href="{HUB}#india-eighteen-audit">See the other audited India models ↗</a></p></section>'
+        + ("<p>As an Amazon Associate I earn from qualifying purchases.</p>" if has_amazon_listing else "")
+        + f'<p><a href="{HUB}#india-eighteen-audit">See the other audited India models ↗</a></p></section>'
     )
 
 
@@ -265,7 +294,45 @@ def _source_routes(output: Path, existing_models: list[dict]) -> dict[str, list[
     return located
 
 
+def _illustrated_name(heading: str, *, detail: bool = False) -> str:
+    width, height = (128, 96) if detail else (104, 78)
+    loading = "eager" if detail else "lazy"
+    modifier = " audit-phone-name-detail" if detail else ""
+    # The figure is a sibling, not part of the model label or Product schema.
+    return (
+        f'<div class="audit-phone-name-row{modifier}">{heading}'
+        f'<figure class="audit-phone-illustration"><img src="{AUDIT_IMAGE}" '
+        f'alt="{esc(AUDIT_IMAGE_ALT)}" width="{width}" height="{height}" '
+        f'loading="{loading}" decoding="async"><figcaption>{esc(AUDIT_IMAGE_LABEL)}</figcaption></figure></div>'
+    )
+
+
+def _with_visual_styles(markup: str) -> str:
+    if markup.count("</head>") != 1 or VISUAL_STYLE in markup:
+        raise RuntimeError("Unexpected audited model visual style target")
+    return markup.replace("</head>", VISUAL_STYLE + "</head>", 1)
+
+
+def _add_detail_visual(markup: str) -> str:
+    heading = H1.search(markup)
+    if not heading or 'class="audit-phone-illustration"' in markup:
+        raise RuntimeError("Unexpected audited model heading for the illustration")
+    visual = _illustrated_name(heading.group(0), detail=True)
+    return _with_visual_styles(markup[:heading.start()] + visual + markup[heading.end():])
+
+
+def _ensure_visual_asset(output: Path) -> None:
+    path = output / AUDIT_IMAGE.lstrip("/")
+    if not path.is_file() or not 12 < path.stat().st_size <= 120 * 1024:
+        raise RuntimeError("Missing or oversized audited phone illustration")
+    with path.open("rb") as image:
+        prefix = image.read(12)
+    if prefix[:4] != b"RIFF" or prefix[8:] != b"WEBP":
+        raise RuntimeError("Audited phone illustration is not WebP")
+
+
 def publish(output: Path) -> dict:
+    _ensure_visual_asset(output)
     audit = load_audit()
     validate_audit(audit)
     checked = audit["date_ist"]
@@ -288,7 +355,7 @@ def publish(output: Path) -> dict:
             prior = path.read_text(encoding="utf-8")
             if 'id="india-phone-evidence-audit"' in prior:
                 raise RuntimeError("Duplicate phone audit section")
-            path.write_text(prior.replace("</main>", detail + "</main>", 1), encoding="utf-8")
+            path.write_text(_add_detail_visual(prior.replace("</main>", detail + "</main>", 1)), encoding="utf-8")
         else:
             if slug in previous_slugs:
                 raise RuntimeError("Unable to safely reuse existing shortlist route: " + slug)
@@ -301,16 +368,19 @@ def publish(output: Path) -> dict:
                 f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
                 f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
             )
-            path.write_text(page(model["name"] + " India specifications and listing check",
-                                 "Manufacturer sources, exact variant listing observations and India specifications for " + model["name"],
-                                 route, body), encoding="utf-8")
+            path.write_text(_add_detail_visual(page(
+                model["name"] + " India specifications and listing check",
+                "Manufacturer sources, exact variant listing observations and India specifications for " + model["name"],
+                route, body)), encoding="utf-8")
             published.append(route)
         route_by_model[model["model_key"]] = route
         key = bucket(model)
         groups[key].append(
-            f'<article data-audit-state="{key}"><h4><a href="{route}">{esc(model["name"])}</a></h4>'
+            f'<article data-audit-state="{key}">'
+            + _illustrated_name(f'<h4><a href="{route}">{esc(model["name"])}</a></h4>') +
+            
             f'<p><strong>Standout feature:</strong> {esc(model["highlight"])}</p>'
-            f'<p>{esc(_reference(model))} · {esc(model["exact_variant"])} · {esc(model["availability"])}</p></article>'
+            f'<p>{esc(_reference(model))} · {esc(model["exact_variant"])} · {esc(_availability_text(model["availability"]))}</p></article>'
         )
         card = _feed_card(model, route, checked)
         feed.append(card)
@@ -339,7 +409,7 @@ def publish(output: Path) -> dict:
     shortlist_count = len(previous_slugs)
     markup = markup.replace(f"Compare all {shortlist_count} phones side by side",
                             f"Compare the {shortlist_count} original shortlist phones side by side")
-    hub.write_text(markup.replace("</main>", block + "</main>", 1), encoding="utf-8")
+    hub.write_text(_with_visual_styles(markup.replace("</main>", block + "</main>", 1)), encoding="utf-8")
 
     sitemap = output / "sitemap.xml"
     tree = ET.parse(sitemap)

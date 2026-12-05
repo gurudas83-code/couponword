@@ -711,6 +711,21 @@ def run(root: Path):
                         }""")
                         assert dimensions["body"] >= dimensions["available"] - 2, (width, dimensions)
                         assert dimensions["body"] > 180, (width, dimensions)
+                    # Each audit card uses the same disclosed generic thumbnail.
+                    page.goto(url + "phones/under-15000/#india-eighteen-audit", wait_until="domcontentloaded")
+                    audit_cards = page.locator("#india-eighteen-audit article[data-audit-state]")
+                    assert audit_cards.count() == 18, width
+                    thumbnail = audit_cards.first.locator(".audit-phone-name-row img")
+                    thumbnail.scroll_into_view_if_needed()
+                    assert thumbnail.evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
+                    label = "AI-generated illustration · not an actual product photo"
+                    assert " ".join(audit_cards.first.locator(".audit-phone-illustration figcaption").inner_text().split()) == label, width
+                    audit_cards.first.locator(".audit-phone-name-row h4 a").click()
+                    detail_visual = page.locator(".audit-phone-name-detail")
+                    assert detail_visual.locator("h1").is_visible(), width
+                    assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
+                    assert detail_visual.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
+                    assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
                     assert not page_errors, f"{width}px uncaught JS errors: {page_errors}"
                     results.append({"width": width, "search": "PASS", "full_budget_opt_in": "PASS", "exact_variant": "PASS",
                                     "comparison": "PASS", "engine_handoff": "PASS",

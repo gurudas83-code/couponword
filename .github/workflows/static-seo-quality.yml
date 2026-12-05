@@ -48,6 +48,8 @@ jobs:
         run: python scripts/build_public_pages.py --output public
       - name: Verify audited phone details and exact availability boundaries
         run: python -m unittest -q test_india_18_budget_phone_audit
+      - name: Run production-equivalent page SEO audit
+        run: python -m unittest -q test_page_seo_ai_audit
       - name: Verify published 11-model hub and 251-model discovery
         run: python -m unittest -q test_india_recent_eight_import test_new_mobile_visibility test_budget_intake_evidence
       - name: Validate built technical product routes (not just source fixtures)
