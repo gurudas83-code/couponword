@@ -588,7 +588,7 @@ def run(root: Path):
                         f"Phone research page overflows {width}px viewport: {document_width}"
                     )
                     page.goto(url + "phones/", wait_until="domcontentloaded", timeout=30000)
-                    assert page.locator(".mobile-fact-card").count() == 50, width
+                    assert page.locator(".phone-catalogue-card").count() == 50, width
                     assert page.locator('a[href="/phones/samsung-galaxy-a56-5g/"]').count() >= 1, width
                     assert page.locator('a[href="/phones/apple-iphone-17/"]').count() >= 1, width
                     assert page.locator('a[href="/phones/google-pixel-10/"]').count() >= 1, width
