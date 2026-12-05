@@ -33,3 +33,9 @@
 .phone-catalogue-table{margin:1rem 0;padding:.65rem .8rem;border:1px solid #d9e3d8;border-radius:10px;background:#fff}
 .phone-catalogue-table>summary{min-height:34px;cursor:pointer;font-weight:750}
 [id^="brand-"]:has(.phone-catalogue-grid){scroll-margin-top:7rem}
+.phone-catalogue-facts dd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media(max-width:700px){
+  body .mobile-fact-brand-nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain}
+  body .mobile-fact-brand-nav a{flex:none;white-space:nowrap}
+  [id^="brand-"]:has(.phone-catalogue-grid){scroll-margin-top:4.3rem}
+}
