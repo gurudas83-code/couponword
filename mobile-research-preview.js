@@ -776,7 +776,9 @@
       if (c.minimumBattery != null && !(Number(spec("battery_mah_typical")) >= c.minimumBattery)) return;
       if (c.minimumRefresh != null && !(Number(spec("display_refresh_max_hz")) >= c.minimumRefresh)) return;
       if (c.needOis && !/^(yes|true|supported)$/i.test(String(spec("ois") || ""))) return;
-      if (c.need5g && normalizeResearch((card.brand + " " + card.model).replace(/\b5g\b/ig, "")) !== text) {
+      var nameForExactLookup = card.source_audit_overlay && /\b5g\b/i.test(displayPhoneName(card))
+        ? displayPhoneName(card) : card.brand + " " + card.model;
+      if (c.need5g && normalizeResearch(nameForExactLookup.replace(/\b5g\b/ig, "")) !== text) {
         // An exact model-name lookup is an identity search, not proof of 5G support.
         // Explicit category searches still require manufacturer-sourced network evidence.
         var networkEvidence = specs.network_support;
