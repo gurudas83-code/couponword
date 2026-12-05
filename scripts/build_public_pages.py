@@ -891,6 +891,9 @@ def build(output: Path) -> Path:
     # Site-wide search / AI-search baseline (OG image, titles, descriptions, JSON-LD, llms.txt).
     from python.seo_polish import polish as seo_polish
     seo_polish(output)
+    # Apply the existing analytics property only on reviewed entry points.
+    from python.pilot_analytics import inject as inject_pilot_analytics
+    inject_pilot_analytics(output)
     _validate_public_content(output)
     return output
 

@@ -106,6 +106,8 @@ jobs:
           node test_search_discovery.cjs
           node test_research_top3.cjs
           node test_discovery_analytics_events.cjs
+          node test_pilot_analytics.cjs
+          python -m unittest -q test_pilot_analytics
       - name: Validate guarded paid API integration without billed calls
         run: |
           python -m unittest -v test_paid_api_live_bridge test_api_price_observations test_quickcommerce_flipkart_adapter
