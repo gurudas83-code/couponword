@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const catalogue = JSON.parse(fs.readFileSync("public/data/mobile_research_catalogue.json", "utf8"));
 const recent = JSON.parse(fs.readFileSync("public/data/india_recent_manufacturer_research.json", "utf8"));
 const audited = JSON.parse(fs.readFileSync("public/data/india_18_budget_phone_research.json", "utf8"));
-const allCards = audited.model_cards.filter(c => c.research_budget_reference).concat(catalogue.model_cards, recent.model_cards);
+const allCards = audited.model_cards.concat(audited.current_review_cards).filter(c => c.research_budget_reference).concat(catalogue.model_cards, recent.model_cards);
 const preview = JSON.parse(fs.readFileSync("data/mobile_research_preview.json", "utf8"));
 assert.equal(catalogue.model_cards.length, 232);
 
@@ -184,7 +184,7 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
   assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "must not cross-match RAM/storage");
   result = research.search("top 3 poco m7 pro 5g under 14999 6gb 128gb");
   assert(!result.some(item => item.card.model_key === "poco|m7 pro"), "under excludes price equal to cap");
-  for (const unavailable of ["poco x6 neo 5g", "infinix note 40x 5g", "samsung galaxy a16 5g", "poco c85 5g", "lava shark 2 5g"]) {
+  for (const unavailable of ["poco x6 neo 5g", "infinix note 40x 5g", "samsung galaxy a16 5g"]) {
     result = research.search("top 3 " + unavailable + " under 15000");
     assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 0,
       unavailable + " must not earn a dated-budget recommendation on unsupported proof");
