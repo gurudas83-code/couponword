@@ -33,6 +33,58 @@ UNAVAILABLE = re.compile(r"out of stock|notify me|unresolved", re.I)
 DELIVERY = {"Delivery shown", "Limited stock displayed"}
 H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.I | re.S)
 
+# Composite rows can include both shared hardware and an India-only or
+# seller-reported detail. Do not attribute those details to the global/site
+# marketing family page. The first link is emitted in the search feed; all
+# applicable links appear on each detailed technical row.
+SOURCE_LABELS = {
+    "manufacturer": "Primary model / launch evidence",
+    "listing": "Exact retailer or OEM store listing",
+    "secondary_listing": "Alternate listing or SKU",
+    "launch_source": "India launch coverage",
+    "reporting": "Corroborating specification source",
+}
+SKU_AUDITED = {
+    "poco-m7-5g": {
+        **dict.fromkeys(LABELS, ("listing", "manufacturer", "reporting")),
+        "os_and_updates": ("reporting", "manufacturer"),
+    },
+    "lava-virat-v1-5g": {
+        **dict.fromkeys(LABELS, ("listing", "launch_source")),
+        "display": ("launch_source", "manufacturer", "listing"),
+        "chipset": ("launch_source", "manufacturer"),
+        "battery_and_charging": ("listing", "launch_source", "reporting"),
+        "build_and_sensors": ("listing", "reporting"),
+    },
+    "poco-m7-pro-5g": {
+        "memory": ("listing", "manufacturer"),
+        "battery_and_charging": ("manufacturer", "listing"),
+        "os_and_updates": ("reporting", "manufacturer"),
+        "connectivity": ("manufacturer", "reporting"),
+    },
+    "poco-x6-neo-5g": {
+        "display": ("manufacturer", "listing"),
+        "memory": ("manufacturer", "listing"),
+        "build_and_sensors": ("listing", "manufacturer"),
+    },
+    "infinix-note-40x-5g": {
+        "memory": ("listing", "launch_source"),
+        "rear_camera_description": ("listing", "launch_source"),
+        "battery_and_charging": ("listing", "launch_source"),
+        "build_and_sensors": ("listing", "secondary_listing"),
+    },
+    "tecno-pova-curve-5g": {
+        "display": ("manufacturer", "reporting", "launch_source"),
+        "rear_camera_description": ("launch_source", "manufacturer"),
+    },
+    "samsung-galaxy-a16-5g": {
+        "chipset": ("launch_source", "manufacturer"),
+        "memory": ("manufacturer", "secondary_listing", "listing"),
+    },
+    "moto-g34-5g": {"os_and_updates": ("reporting", "listing", "manufacturer")},
+}
+
+
 
 def load_audit() -> dict:
     return json.loads(SOURCE.read_text(encoding="utf-8"))
@@ -115,6 +167,24 @@ def _link(url: str, label: str) -> str:
     )
 
 
+def _spec_sources(model: dict, key: str) -> list[tuple[str, str]]:
+    labels = SKU_AUDITED.get(model["slug"], {}).get(key, ("manufacturer",))
+    # Explicit audit qualifiers take precedence over a broad model page.
+    value = model["specifications"].get(key, "")
+    if re.search(r"per retailer|retailer lists|adapter listed|charger listed|in box", value, re.I):
+        labels = tuple(dict.fromkeys(("listing", *labels)))
+    if re.search(r"launch coverage|reported at launch", value, re.I):
+        labels = tuple(dict.fromkeys(("launch_source", "reporting", *labels)))
+    seen = set()
+    links = []
+    for label in labels:
+        url = model.get(label)
+        if url and url not in seen:
+            links.append((url, SOURCE_LABELS[label]))
+            seen.add(url)
+    return links or [(model["manufacturer"], SOURCE_LABELS["manufacturer"])]
+
+
 def _reference(model: dict) -> str:
     price = model["observed_inr"]
     return f"₹{price:,} observed listing (not a checkout quote)" if price else "No reliable exact-variant listing price"
@@ -129,7 +199,8 @@ def _detail(model: dict, checked: str) -> str:
         _link(model["reporting"], "Supporting cross-check"),
     ]
     specs = "".join(
-        f"<tr><th scope=\"row\">{esc(LABELS[key])}</th><td>{esc(model['specifications'][key])}</td></tr>"
+        f'<tr><th scope="row">{esc(LABELS[key])}</th><td>{esc(model["specifications"][key])}</td>'
+        f'<td>{" · ".join(_link(url, label) for url, label in _spec_sources(model, key))}</td></tr>'
         for key in LABELS
     )
     return (
@@ -143,7 +214,10 @@ def _detail(model: dict, checked: str) -> str:
         f'<p><strong>India launch:</strong> {esc(model["launch_date"])} · '
         f'<strong>First sale:</strong> {esc(model["sale_date"])} · '
         f'<strong>Historical launch price:</strong> {esc(model["historical_launch_price"])}</p>'
+        '<p>Technical rows link to the relevant model, launch or exact-SKU evidence. '
+        'Some rows combine sources; retail-listed and regional details are not necessarily manufacturer-confirmed.</p>'
         f'<div style="overflow:auto"><table><caption>Documented hardware and software</caption>'
+        '<thead><tr><th>Specification</th><th>India audit finding</th><th>Supporting evidence</th></tr></thead>'
         f'<tbody>{specs}</tbody></table></div>'
         f'<p><strong>Maker and India distribution:</strong> {esc(model["maker_and_distribution"])}</p>'
         '<p>Manufacturer claims are not independent tests. Retailer observations, launch offers, '
@@ -157,7 +231,8 @@ def _feed_card(model: dict, route: str, checked: str) -> dict:
     maker_url = model["manufacturer"]
     source_urls = list(dict.fromkeys(url for url in (maker_url, model["launch_source"],
                             model["listing"], model["secondary_listing"], model["reporting"]) if url))
-    spec = {key: {"value": value, "source_url": maker_url, "evidence": "SOURCE_ATTRIBUTED"}
+    spec = {key: {"value": value, "source_url": _spec_sources(model, key)[0][0],
+                  "evidence": "SOURCE_ATTRIBUTED"}
             for key, value in model["specifications"].items()}
     spec["standout_feature"] = {"value": model["highlight"], "source_url": maker_url, "evidence": "SOURCE_ATTRIBUTED"}
     model_key = model["model_key"]
