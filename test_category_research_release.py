@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from python.category_research_pages import load_checked_records, publish_category_research_pages
+from python.category_research_pages import hub_html, load_checked_records, publish_category_research_pages
 
 ROOT = Path(__file__).resolve().parent
 
@@ -78,6 +78,24 @@ class CategoryResearchReleaseTests(unittest.TestCase):
                     self.assertNotIn('"@type": "Offer"', page)
                     self.assertNotIn('class="shop-button"', page)
                     self.assertNotIn('class="purchase-cta"', page)
+
+    def test_accessory_briefs_and_calculator_have_static_fallback(self):
+        data = load_checked_records()
+        category = "accessories"
+        hub = hub_html(category, data["categories"][category],
+                       [r for r in data["records"] if r["category"] == category])
+        for anchor in ("charger-guide", "earbud-guide", "power-bank-guide"):
+            self.assertIn(f'href="#{anchor}"', hub)
+            self.assertEqual(hub.count(f'id="{anchor}"'), 1)
+        for domain in ("www.usb.org", "support.apple.com", "support.google.com",
+                       "www.bis.gov.in", "www.iata.org", "www.mi.com", "www.oneplus.in"):
+            self.assertIn(f'https://{domain}/', hub)
+        self.assertIn('id="ax-wh-form" hidden', hub)
+        self.assertIn("Wh = mAh × nominal cell voltage ÷ 1,000.", hub)
+        self.assertIn("<strong>74 Wh</strong>", hub)
+        self.assertIn('href="/accessories/earbuds-20/"', hub)
+        self.assertNotIn('"@type": "Product"', hub)
+        self.assertNotIn('"@type": "Offer"', hub)
 
     def test_homepage_category_navigation_without_phone_contract_change(self):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
