@@ -892,7 +892,7 @@ def publish(output, snapshot_path=None):
     target = output / ROUTE.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, render_watch_schema(rows, cards))
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v2"><script defer src="/assets/phone-watch-dialog.js"></script>\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v2"><script defer src="/assets/phone-watch-dialog.js?v=optional-photo"></script>\n</head>'), encoding="utf-8")
     target = output / SNAPSHOT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
