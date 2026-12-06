@@ -115,6 +115,10 @@ class UsabilityTests(unittest.TestCase):
         self.assertIn('/guides/phone-budget-guides/#top-30-35', home)
         seo = (ROOT / "public/seo/phones-under-15000.html").read_text()
         self.assertLess(seo.index('id="top-10-15"'), seo.index('Shortlist comparison'))
+        panel = seo.split('id="top-10-15"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('8 GB RAM · 128 GB storage · at least 6,000 mAh', panel)
+        self.assertNotIn('4 GB RAM /', panel)
+        self.assertNotIn('64 GB</strong>', panel)
 
 
 if __name__ == '__main__': unittest.main()

@@ -15,12 +15,22 @@ HUB = "/guides/phone-budget-guides/"
 BANDS = ((10000, 15000), (15000, 20000), (20000, 25000),
          (25000, 30000), (30000, 35000), (10000, 20000))
 PRIMARY_ROUTES = {
-    (10000, 15000): ("seo/phones-under-15000.html", "phones/under-15000/index.html"),
-    (15000, 20000): ("seo/phones-under-20000.html",),
+    (10000, 15000): ("phones/under-15000/index.html", "hi/seo/phones-under-15000.html"),
+    (15000, 20000): ("hi/seo/phones-under-20000.html",),
     (20000, 25000): ("phones/under-25000/index.html",),
     (25000, 30000): ("seo/phones-under-30000.html",),
 }
+# Do not replace a specialist search answer with generic, differently
+# configured phones just because they have the same cap.
+SPECIALTY_ROUTES = {
+    "seo/phones-under-15000.html": ((10000, 15000),
+        "top 3 phones from 10000 to below 15000 8gb ram 128gb storage 6000 mah",
+        "8 GB RAM · 128 GB storage · at least 6,000 mAh"),
+    "seo/phones-under-20000.html": ((15000, 20000),
+        "top 3 5g phones from 15000 to below 20000", "5G required"),
+}
 BUDGET_ENTRY = """<style>
+body[data-cw-theme] .cw-rank-original-hero h1{color:#fff}
 .cw-rank-answer{border:1px solid #cfdfe8;background:#f1f8f7;border-radius:14px;padding:clamp(12px,2vw,22px);margin:1rem 0;scroll-margin-top:5.5rem;color:#17324a}
 .cw-rank-answer h2,.cw-rank-answer h3{line-height:1.24;margin:.15rem 0 .45rem}
 .cw-rank-answer p{margin:.32rem 0;line-height:1.4}
@@ -68,7 +78,7 @@ def valid_link(url):
         return False
 
 
-def summary(lo, hi, picks, asof, hindi=False, nested=False):
+def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=""):
     label = band_label(lo, hi, hindi)
     name = ("दस्तावेज़ों के आधार पर पहले विकल्प" if hindi else "Research shortlist") + " · " + label
     heading, card_heading = ("h3", "h4") if nested else ("h2", "h3")
@@ -102,18 +112,18 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False):
                      f'<p><strong>{pick["ram"]} GB RAM / {pick["storage"]} GB</strong> · {observed}</p>'
                      f'<p><strong>{"यह क्रम क्यों" if hindi else "Why here"}:</strong> {h(reason)}</p>'
                      + (f'<p>{specs}</p>' if specs else '') + '</li>')
-    pre = ("यह तारीख़ वाले रिकॉर्ड की सूची है, आज का स्टॉक या प्रदर्शन रैंकिंग नहीं।"
+    pre = ((intent + ". ") if intent else "") + ("यह तारीख़ वाले रिकॉर्ड की सूची है, आज का स्टॉक या प्रदर्शन रैंकिंग नहीं।"
            if hindi else "Ordered by documented evidence, not tested performance. Current price and stock are unverified.")
     pre += f' {"स्नैपशॉट" if hindi else "Snapshot"}: {asof} IST · {len(picks)}/3.'
     content = ('<ol class="cw-rank-grid">' + ''.join(cards) + '</ol>') if cards else (
         '<p>' + ("इस दायरे में सटीक भारत वेरिएंट का पर्याप्त तारीख़ वाला मूल्य प्रमाण नहीं मिला।"
-                if hindi else "No exact India variant passed the saved-price gate in this band. This does not mean no phone is sold in this range.") + '</p>')
+                if hindi else "No exact India variant passed every requirement and the saved-price gate. This does not mean no phone is sold in this range.") + '</p>')
     formula = ("पहले सटीक भारत वेरिएंट और बजट का तारीख़ वाला मूल्य। फिर खोजे गए मॉडल का सटीक मिलान, प्राथमिकता वाले स्पेक्स के स्रोत, कुल स्रोत वाले स्पेक्स और बराबरी पर नाम। कीमत फ़िल्टर है, अंक नहीं।"
                if hindi else "Gate: exact India variant and an in-range dated price. Order: exact requested model match → more sourced specs for the requested feature → more sourced specs overall → model name if tied. Price filters membership; it earns no points.")
     return (f'<section class="cw-rank-answer" id="{fragment(lo,hi)}" aria-labelledby="{fragment(lo,hi)}-title">'
             f'<{heading} id="{fragment(lo,hi)}-title">{h(name)}</{heading}><p>{h(pre)}</p>{content}'
             f'<details class="cw-rank-formula"><summary>{"क्रम कैसे तय हुआ" if hindi else "How this order was decided"}</summary><p>{h(formula)}</p></details>'
-            f'<p><a href="{h(search_link(q(lo,hi)))}">{"नए दस्तावेज़ित विकल्प और तुलना" if hindi else "Compare these picks and check retailer options"} →</a></p></section>')
+            f'<p><a href="{h(search_link(query or q(lo,hi)))}">{"नए दस्तावेज़ित विकल्प और तुलना" if hindi else "Compare these picks and check retailer options"} →</a></p></section>')
 
 
 def insert_first_answer(markup, answer):
@@ -125,7 +135,7 @@ def insert_first_answer(markup, answer):
 
 
 def publish(destination: Path):
-    queries = [q(*band) for band in BANDS]
+    queries = [q(*band) for band in BANDS] + [row[1] for row in SPECIALTY_ROUTES.values()]
     node = shutil.which("node") or shutil.which("nodejs")
     if not node:
         raise RuntimeError("Node is needed to render the existing budget shortlist engine")
@@ -154,8 +164,18 @@ def publish(destination: Path):
             decorate(hub, lambda src: src.replace('<section aria-labelledby="priority-title">', block + '<section aria-labelledby="priority-title">', 1))
     for band, routes in PRIMARY_ROUTES.items():
         for route in routes:
-            for prefix in ("", "hi/"):
-                path = destination / prefix / route
+            for localized in (route,) if route.startswith("hi/") else (route, "hi/" + route):
+                path = destination / localized
                 if path.is_file():
-                    decorate(path, lambda src: insert_first_answer(src, summary(*band, snapshots[q(*band)], asof, bool(prefix))))
+                    decorate(path, lambda src: insert_first_answer(src, summary(*band, snapshots[q(*band)], asof, localized.startswith("hi/"))))
+    def specialize(src, answer):
+        src = src.replace('<article class="hero">', '<article class="hero cw-rank-original-hero">', 1)
+        src = re.sub(r'(<p class="crumb"><a href="/">Home</a>).*?</p>',
+                     r'\1 › <a href="/guides/phone-budget-guides/">Phone guides</a></p>', src, count=1)
+        if '</article>' not in src or 'cw-rank-original-hero' not in src:
+            raise RuntimeError("Specialty guide layout changed")
+        return src.replace('</article>', '</article>' + answer, 1)
+    for route, (band, query, intent) in SPECIALTY_ROUTES.items():
+        answer = summary(*band, snapshots[query], asof, intent=intent, query=query)
+        decorate(destination / route, lambda src: specialize(src, answer))
     return {f"{lo}-{hi}": len(snapshots[q(lo,hi)]) for lo,hi in BANDS}
