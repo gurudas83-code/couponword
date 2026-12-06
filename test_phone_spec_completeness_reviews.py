@@ -42,7 +42,8 @@ class PhoneCompletenessTests(unittest.TestCase):
         manifest = source_manifest()["models"]
         audited = {c["model_key"]:c for c in cards if c.get("audit_extra_specifications")}
         india_cards = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())["model_cards"]
-        audited.update({c["model_key"]: c for c in india_cards if c.get("audit_extra_specifications")})
+        recent_cards = json.loads((dest / "data/india_recent_manufacturer_research.json").read_text())["model_cards"]
+        audited.update({c["model_key"]: c for c in india_cards + recent_cards if c.get("audit_extra_specifications")})
         self.assertTrue(set(manifest).issubset(audited))
         for key in manifest:
             self.assertFalse(set(audited[key]["specifications"]) & set(audited[key]["audit_extra_specifications"]))
@@ -91,3 +92,13 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(card["audit_extra_specifications"]["ip_rating"]["value"], "IP64")
         self.assertFalse(card["purchase_eligible"])
         self.assertNotIn("gpu", card["specifications"])
+
+
+    def test_campaign_and_chipmaker_sources_are_exact(self):
+        dest = Path(__file__).with_name("public")
+        data = json.loads((dest / "data/india_recent_manufacturer_research.json").read_text())
+        card = next(c for c in data["model_cards"] if c["model_key"] == "karbonn|rebel pro")
+        self.assertEqual(card["audit_extra_specifications"]["ip_rating"]["value"], "IP64")
+        self.assertIn("More specifications verified", render_extra_specs(card))
+        from python.phone_spec_completeness_reviews import _field_source
+        self.assertFalse(_field_source("karbonn|rebel", "ip_rating", {"source_url":"https://karbonnr-bel.com/rebel-pro"}, ""))
