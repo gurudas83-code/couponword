@@ -276,6 +276,7 @@ def render_research(research, review_date, has_api_price):
 SPEC_FIELDS = (
     ("india_variant_description", "India RAM / storage options", ""),
     ("chipset", "Processor", ""),
+    ("gpu", "GPU", ""),
     ("display_type_description", "Display", ""),
     ("display_type", "Display", ""),
     ("display_size_description", "Display size", ""),
@@ -307,8 +308,12 @@ def _tidy_mp(text):
     return re.sub(r"\b(\d+)\.0(?=\s?MP\b)", r"\1", text)
 
 
-def render_spec_dialog(dialog_id, name, card, reviewed):
+def render_spec_dialog(dialog_id, name, card, reviewed, graphics_card=None):
     fields = {label: (_tidy_mp(str(value)), reviewed["source"]) for label, value in reviewed.get("fields", {}).items()}
+    from python.phone_graphics_evidence import graphics_for, short_gpu
+    gpu = graphics_for(graphics_card or card)
+    if gpu and "GPU" not in fields:
+        fields["GPU"] = (short_gpu(gpu), gpu["source_url"])
     catalogue_specs = card["specifications"]
     for key, label, unit in SPEC_FIELDS:
         entry = catalogue_specs.get(key, {})
@@ -845,7 +850,7 @@ def publish(output, snapshot_path=None):
             f'<article class="phone-watch-card{photo_class}" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
             f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul>{brand_note}</div>' +
-            render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {})) + '</article>'
+            render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {}), graphics_card=media.get(key)) + '</article>'
         )
     render_home_watch(output, rows, cards, media, stores, now)
     total = sum(map(len, groups.values()))

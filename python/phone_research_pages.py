@@ -170,6 +170,8 @@ def specification_value(key: str, item: dict) -> str:
         # "IP69 and IP68", "IP68/IP69" -> "IP68 / IP69": one style, same ratings.
         value = " / ".join(sorted(re.findall(r"IP[X\d]\d", value)))
     if key == "gpu":
+        if item.get("precision") == "family_only":
+            value += " (model number not listed)"
         value = re.sub(r"\s+GPU$", "", value)  # label already says GPU
         value = re.sub(r"\s+NPU\s+\d+$", "", value)  # NPU is a separate unit, not the GPU
     if key == "chipset":
@@ -693,7 +695,7 @@ def render_model(card: dict, related: list[dict]) -> str:
         )
     headline = f"{title} specifications in India"
     seo_title = search_title(title, dict(specs))
-    description = f"{title} specs for India: {documented_topics(specs)}, each linked to the maker’s page, plus what to check before buying."
+    description = f"{title} specs for India: {documented_topics(specs)}, each linked to its source, plus what to check before buying."
     rows = []
     for key, item in display_specs(specs):
         label = specification_label(key, item)
@@ -701,8 +703,12 @@ def render_model(card: dict, related: list[dict]) -> str:
         source = str(item["source_url"])
         checked = dated(item.get("checked_at") or item.get("checked_date"))
         source_note = f'<span class="mobile-fact-small">Checked {esc(checked)}</span>' if checked else ""
+        from python.phone_graphics_evidence import display_label
+        source_label = display_label(item) if key == "gpu" else "Manufacturer source"
+        device_source = item.get("chipset_source_url") if key == "gpu" else None
+        source_chain = " · " + link(device_source, "Phone chipset source", "noopener noreferrer") if device_source else ""
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
-                    f'<td>{link(source, "Manufacturer source", "noopener noreferrer")} {source_note}</td></tr>')
+                    f'<td>{link(source, source_label, "noopener noreferrer")}{source_chain} {source_note}</td></tr>')
     missing = missing_labels(card, specs)
     # Mid-sentence list: lowercase plain words, keep acronyms (GPU, OIS, OS).
     incomplete = ", ".join(label if label[:2].isupper() else label[:1].lower() + label[1:] for label in missing)

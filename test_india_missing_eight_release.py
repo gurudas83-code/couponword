@@ -66,7 +66,13 @@ class EightMarketAdditionsTests(unittest.TestCase):
                 self.assertIn("Generic smartphone illustration", page)
                 for site in ("Amazon", "Flipkart", "Croma"):
                     self.assertIn("Search " + site + " for this model", page)
-                self.assertEqual(page.count("Maker source"), len(card["specifications"]))
+                count = sum(page.count(">" + label + "</a>") for label in
+                            ("Maker source", "Manufacturer source", "Chipset manufacturer",
+                             "Independent hardware check"))
+                self.assertEqual(count, len(card["specifications"]))
+                if gpu := card["specifications"].get("gpu"):
+                    self.assertIn('<dt>GPU</dt>', page)
+                    self.assertIn(gpu["source_url"], page)
                 self.assertNotIn('"@type": "Offer"', page)
                 self.assertNotIn("Verified listing", page)
                 self.assertNotIn('class="shop-button"', page)

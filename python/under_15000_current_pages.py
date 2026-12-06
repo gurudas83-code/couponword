@@ -70,6 +70,14 @@ def reviewed_detail(model, checked, hub, compare_route):
     ))
     rows = "".join(f'<div><dt>{esc(key)}</dt><dd>{esc(value)} <small>{evidence_link(model["source"], primary_source)}</small></dd></div>'
                    for key, value in model["specs"].items())
+    from python.under_15000_review_search import MODEL_IDS
+    from python.phone_graphics_evidence import display_label, graphics_for, short_gpu
+    model_id = MODEL_IDS.get(model["route"])
+    chipset = {"value":model["specs"].get("Chipset"), "source_url":model.get("manufacturer") or model["source"]}
+    gpu = graphics_for({"model_key":model_id[1] if model_id else "", "specifications":{"chipset":chipset}})
+    if gpu:
+        rows += (f'<div><dt>GPU</dt><dd>{esc(short_gpu(gpu))} '
+                 f'<small>{evidence_link(gpu["source_url"], display_label(gpu))}</small></dd></div>')
     offers = "".join(f'<li><strong>{esc(store)} · {esc(variant)}</strong><br>'
                      + (f'₹{price:,} observed listing' if price else 'Current price unverified')
                      + f' · {esc(state)}<br>{evidence_link(url, "Open exact listing")}</li>'

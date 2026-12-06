@@ -646,7 +646,10 @@
       if (key === "display_type") value = value.replace(/^\d+(?:\.\d+)?\s*(?:inch|in|")\s+/, "");
       // "IP69 and IP68", "IP68/IP69" -> "IP68 / IP69": one style, same ratings.
       if (key === "ip_rating" && /^IP[X\d]\d(?:\s*(?:\/|,|&|and)\s*IP[X\d]\d)+$/.test(value.trim())) return value.match(/IP[X\d]\d/g).sort().join(" / ");
-      if (key === "gpu") value = value.replace(/\s+GPU$/, "").replace(/\s+NPU\s+\d+$/, ""); // NPU is not the GPU
+      if (key === "gpu") {
+        value = value.replace(/\s+GPU$/, "").replace(/\s+NPU\s+\d+$/, "");
+        if (item.precision === "family_only") value += " (model number not listed)";
+      } // NPU is not the GPU
       return value.replace(/(\d)(mAh|GHz|Hz|MP|GB|TB|W|mm)\b/g, "$1 $2").replace(/\b(\d{3,4})\s*\*\s*(\d{3,4})\b/g, "$1 x $2")
         .replace(/\b(Android \d+)Go\b/g, "$1 Go");
     }
@@ -1131,6 +1134,18 @@
     }).join('') + '<p>Source-specific measurements; excluded from Best 3 scoring. Missing tests on other phones do not mean worse performance.</p></details>';
   }
 
+  function graphicsEvidence(card) {
+    var gpu = (card.specifications || {}).gpu;
+    if (!gpu || !gpu.value) return "";
+    var label = gpu.source_kind === "chipmaker" ? "Chipset manufacturer" :
+      gpu.source_kind === "independent_lab" ? "Independent hardware check" : "GPU source";
+    var source = /^https:\/\/[^\s<>"']+$/i.test(String(gpu.source_url || "")) ? link(gpu.source_url, label) : "";
+    var pairing = /^https:\/\/[^\s<>"']+$/i.test(String(gpu.chipset_source_url || "")) ?
+      " · " + link(gpu.chipset_source_url, gpu.chipset_source_kind === "exact_retailer_listing" ? "Exact retailer variant" : "Phone chipset source") : "";
+    return '<details class="research-source-note"><summary>Graphics (GPU)</summary><p>' +
+      escapeHtml(specValue("gpu", gpu)) + (source ? " · " + source : "") + pairing + '</p></details>';
+  }
+
   function renderResearchResultCard(card, rows, groupSize, isTopThreeResult) {
     var variants = Array.from(new Set(rows.map(function (row) { return (row.ram_gb != null ? row.ram_gb + "GB RAM" : "RAM not specified") + " · " + (row.storage_gb != null ? row.storage_gb + "GB storage" : "storage not specified"); })));
     var facts = isTopThreeResult ? conciseBudgetFacts(card, lastSearchQuery) : compactSpecRows(card, lastSearchQuery);
@@ -1166,7 +1181,7 @@
       '<p>' + (variants.length ? escapeHtml(variants.join("; ")) : 'No exact variant recorded') + '</p>' +
       (specs ? '<ul class="mobile-research-model-specs">' + specs + '</ul>' : '') +
       documentedContext(card, lastSearchQuery) + independentTestContext(card) +
-      '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') +
+      graphicsEvidence(card) + '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') +
       ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') +
       '</p></details></div></article>';
   }
@@ -1192,7 +1207,7 @@
       '<p class="mobile-research-variant">' + (variants.length ? 'Matching documented variant' + (variants.length > 1 ? "s" : "") + ': ' + escapeHtml(variants.join("; ")) : 'No exact variant recorded for this fallback record') + '</p>' +
       (groupSize > 1 ? '<p class="research-group-note">' + groupSize + ' matching catalogue entries grouped. Specifications below belong to the displayed record.</p>' : '') +
       (specs ? '<ul class="mobile-research-model-specs">' + specs + '</ul>' : '<p>Technical specifications are pending verification.</p>') + documentedContext(card, lastSearchQuery) + independentTestContext(card) +
-      '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') + ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') + ' (not a live check)</p>' + (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
+      graphicsEvidence(card) + '<p class="research-source-note">' + (sourceItem ? link(sourceItem.source_url, "Specification source") : 'Specification source pending') + ' · Specification research snapshot: ' + escapeHtml(card.research_checked_at || sourceItem && (sourceItem.checked_at || sourceItem.checked_date) || 'date unavailable') + ' (not a live check)</p>' + (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
       (reviewedBudgetObservation(card.research_budget_reference) ?
         ' Listed ₹' + Number(card.research_budget_reference.reference_price_inr).toLocaleString("en-IN") +
         ' for ' + escapeHtml(card.research_budget_reference.color) + '; ' + link(card.research_budget_reference.source_url, "Audited listing source") : '') + '</p>' : '') +
@@ -1269,7 +1284,7 @@
 
   function sourcedResearchSpec(card, key) {
     var item = (card.specifications || {})[key];
-    return !!(item && item.value != null && String(item.value).trim() !== "" &&
+    return !!(item && item.evidence_status !== "PHONE_GRAPHICS_REVIEW" && item.value != null && String(item.value).trim() !== "" &&
       /^https:\/\/[^\s<>"']+$/i.test(String(item.source_url || "")));
   }
 
@@ -1538,7 +1553,8 @@
     var specs = card.specifications || {};
     var sourced = Object.keys(specs).filter(function (key) {
       var item = specs[key] || {};
-      return item.value != null && String(item.value).trim() !== "" &&
+      return item.evidence_status !== "PHONE_GRAPHICS_REVIEW" &&
+        item.value != null && String(item.value).trim() !== "" &&
         /^https:\/\/[^\s<>"']+$/i.test(String(item.source_url || ""));
     });
     return sourced.length >= 2;
