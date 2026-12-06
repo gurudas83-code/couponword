@@ -137,9 +137,15 @@ class SameVariantPriceGapTests(unittest.TestCase):
             path = Path(temp)
             home = path / "index.html"
             home.write_text("<!-- HOMEPAGE_PRICE_WATCH -->")
+            checks = self.data[self.key]
+            checks["Flipkart"] = self.saved("Amazon", 18999, self.now - timedelta(hours=3))
+            checks["Flipkart"]["offers"][0].update(
+                retailer="flipkart", retailer_product_id="MOB1234567890123",
+                product_url="https://www.flipkart.com/phone/p/itma1b2c3d4e5f601?pid=MOB1234567890123")
             render_home_watch(path, self.rows, self.cards, {}, self.data, self.now)
             html = home.read_text()
-        self.assertIn("₹4,350 observed price gap", html)
+        self.assertIn("₹4,000 observed price gap", html)
+        self.assertNotIn("₹18,649", html)
         self.assertIn("Compared with ₹22,999 at Croma", html)
         self.assertIn("price_watch_matched_gap", html)
         self.assertNotIn("generic-3d", html)

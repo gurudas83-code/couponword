@@ -402,7 +402,9 @@ def render_home_watch(output, rows, cards, media, stores, now):
             amount, retailer, url, variant, checked = min(offers, key=lambda offer: (offer[0], offer[1]))
             chosen.append((amount, key, retailer, url, variant, checked))
     chosen.sort(key=lambda item: (item[0], item[1]))
-    gaps = price_gap_rows(rows, cards, stores, now)[:3]
+    # Do not promote Amazon-derived comparison amounts on a new surface;
+    # the affiliate programme requires an authorized pricing source.
+    gaps = price_gap_rows(rows, cards, stores, now, platforms=("Flipkart", "Croma"))[:3]
     gap_keys = {pair[1] for pair in gaps}
     cheap = [item for item in chosen if item[1] not in gap_keys][:6 - len(gaps)]
 
@@ -679,13 +681,13 @@ def _gap_observations(store, record, now):
         yield (int(ram), int(storage), color.casefold()), (int(price), store, stamp, url, color)
 
 
-def price_gap_rows(rows, cards, stores, now):
+def price_gap_rows(rows, cards, stores, now, *, platforms=PLATFORMS):
     """Return up to five different phones, comparing only matching recent listings."""
     qualified = []
     for row in rows:
         key = row["model_key"]
         seen = {}
-        for store in PLATFORMS:
+        for store in platforms:
             record = stores.get(key, {}).get(store, {})
             for identity, offer in _gap_observations(store, record, now):
                 by_store = seen.setdefault(identity, {})
@@ -764,6 +766,7 @@ def publish(output, snapshot_path=None):
     reference_count = 0
     priority = {key: rank for rank, key in enumerate(LATEST_SALES_RANKS, 1)}
     display_rows = sorted(rows, key=lambda row: priority.get(row["model_key"], 6))
+    first_photo_rendered = False
     for index, row in enumerate(display_rows, 1):
         key = row["model_key"]
         card = cards[key]
@@ -820,7 +823,8 @@ def publish(output, snapshot_path=None):
             )
             for store in PLATFORMS
         )
-        model_image = render_image(media.get(key, {}), output, name, dialog_id, first=index == 1)
+        model_image = render_image(media.get(key, {}), output, name, dialog_id, first=not first_photo_rendered)
+        first_photo_rendered = first_photo_rendered or bool(model_image)
         photo_class = "" if model_image else " phone-watch-card-text"
         groups[group].append(
             f'<article class="phone-watch-card{photo_class}" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
