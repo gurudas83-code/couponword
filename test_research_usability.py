@@ -96,5 +96,26 @@ class UsabilityTests(unittest.TestCase):
         self.assertNotIn("idsku=665", moto)
         self.assertIn('data-feedback-kind="under15k_5g"', html)
 
+    def test_existing_hubs_render_all_six_rank_answers_without_new_canonicals(self):
+        from python.budget_answers_front import BANDS, fragment
+        for prefix in ("", "hi/"):
+            html = (ROOT / "public" / prefix / "guides/phone-budget-guides/index.html").read_text()
+            for low, high in BANDS:
+                with self.subTest(prefix=prefix, band=(low, high)):
+                    pattern = r'<section[^>]+id="' + fragment(low, high) + r'"[^>]*>.*?</section>'
+                    group = re.search(pattern, html, re.S)
+                    self.assertIsNotNone(group)
+                    prices = re.findall(r'data-reference-price="([^"]+)"', group.group())
+                    self.assertLessEqual(len(prices), 3)
+                    self.assertTrue(all(low <= float(value) < high for value in prices))
+                    self.assertIn(f'href="#{fragment(low, high)}"', html)
+                    self.assertNotIn("Verified in stock", group.group())
+        home = (ROOT / "public/index.html").read_text()
+        self.assertIn('/guides/phone-budget-guides/#top-10-20', home)
+        self.assertIn('/guides/phone-budget-guides/#top-30-35', home)
+        seo = (ROOT / "public/seo/phones-under-15000.html").read_text()
+        self.assertLess(seo.index('id="top-10-15"'), seo.index('Shortlist comparison'))
+
+
 if __name__ == '__main__': unittest.main()
 

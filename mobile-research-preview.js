@@ -476,7 +476,7 @@
       handleResearchHash();
       runInitialQueryOnce();
     }).catch(function () { /* Promise.all below renders the canonical fallback. */ });
-    Promise.all([coreFetch, marketFetch, recentFetch, auditFetch])
+    return Promise.all([coreFetch, marketFetch, recentFetch, auditFetch])
       .then(function (results) {
         var payload = results[0], intake = results[1], recent = results[2], audit = results[3];
         inventoryLoadFailed = false;
@@ -741,8 +741,8 @@
     // "Top 3" controls presentation only; the numeral is not a phone-model token.
     text = text.replace(/(?:\b(?:top|best)\s*(?:(?:3|three)\b|३)|\bfirst\s*(?:3\b|३)|(?:टॉप|शीर्ष)\s*[३3](?![0-9०-९]))/gi, " ");
     var budget = null, lower = null, inclusive = false;
-    var between = text.match(new RegExp("(?:between|from)\\s*(?:rs\\.?|inr|₹)?\\s*" + amount + "\\s*(?:and|to|-)\\s*(?:rs\\.?|inr|₹)?\\s*" + amount));
-    if (between) { lower = value(between[1], between[2] || between[4]); budget = value(between[3], between[4]); inclusive = true; text = text.replace(between[0], " "); }
+    var between = text.match(new RegExp("(?:between|from)\\s*(?:rs\\.?|inr|₹)?\\s*" + amount + "\\s*(?:and|to|-)\\s*(?:below\\s+|under\\s+)?(?:rs\\.?|inr|₹)?\\s*" + amount));
+    if (between) { lower = value(between[1], between[2] || between[4]); budget = value(between[3], between[4]); inclusive = !/\b(?:below|under)\b/.test(between[0]); text = text.replace(between[0], " "); }
     else {
       var prefix = text.match(new RegExp("(?:under|below|within|upto|up to|budget(?: of)?)\\s*(?:rs\\.?|inr|₹)?\\s*" + amount));
       var suffix = text.match(new RegExp("(?:rs\\.?|inr|₹)?\\s*" + amount + "\\s*(?:rupees|रुपये|रुपए)?\\s*(?:ke\\s*)?(?:andar|se kam|के\\s*अंदर|के\\s*नीचे|से\\s*कम|तक)"));
@@ -1133,7 +1133,7 @@
 
   function renderResearchResultCard(card, rows, groupSize, isTopThreeResult) {
     var variants = Array.from(new Set(rows.map(function (row) { return (row.ram_gb != null ? row.ram_gb + "GB RAM" : "RAM not specified") + " · " + (row.storage_gb != null ? row.storage_gb + "GB storage" : "storage not specified"); })));
-    var facts = compactSpecRows(card, lastSearchQuery);
+    var facts = isTopThreeResult ? conciseBudgetFacts(card, lastSearchQuery) : compactSpecRows(card, lastSearchQuery);
     var specs = facts.map(function (item) { var value = String(item.value); return '<li><span>' + escapeHtml(item.label) + '</span><strong title="' + escapeHtml(value) + '">' + escapeHtml(value.length > 160 ? value.slice(0, 157) + "…" : value) + '</strong></li>'; }).join("");
     var sourceItem = Object.values(card.specifications || {}).find(function (item) { return /^https:\/\//.test(item.source_url || ""); }) ||
       (card.market_intake && (card.manufacturer_page || (card.source_urls || [])[0]) ?
@@ -1143,7 +1143,8 @@
       card.status === "PARTIALLY_VERIFIED" ? "Partial specifications" : "Needs verification";
     var selected = comparisonSelection.some(function (item) { return researchGroupKey(item.card) === researchGroupKey(card); });
     var launch = card.india_launch_date ? '<p class="mobile-research-launch">India launch: ' + escapeHtml(card.india_launch_date) + '</p>' : '';
-    var datedReference = (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\\d{4}-\\d{2}-\\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
+    var datedReference = (validResearchBudgetReference(card.research_budget_reference) ? '<p class="research-source-note">' + (isTopThreeResult ? 'Dated reference in selected band; current price unverified. Observation date: ' : 'Budget filter uses a dated retailer observation: ') + escapeHtml(String(card.research_budget_reference.checked_at || 'date unavailable').match(/\d{4}-\d{2}-\d{2}/)?.[0] || String(card.research_budget_reference.checked_at || 'date unavailable')) + '. Current price and stock not verified.' +
+      (isTopThreeResult && !reviewedBudgetObservation(card.research_budget_reference) ? ' Saved reference: ₹' + Number(card.research_budget_reference.reference_price_inr).toLocaleString('en-IN') + '.' : '') +
       (reviewedBudgetObservation(card.research_budget_reference) ?
         ' Listed ₹' + Number(card.research_budget_reference.reference_price_inr).toLocaleString("en-IN") +
         ' for ' + escapeHtml(card.research_budget_reference.color) + '; ' + link(card.research_budget_reference.source_url, "Audited listing source") : '') + '</p>' : '');
@@ -1266,34 +1267,83 @@
       '<p>Verify exact RAM/storage, regional variant, and current retailer listing before buying. Manufacturer claims are not hands-on test results.</p>';
   }
 
+  function sourcedResearchSpec(card, key) {
+    var item = (card.specifications || {})[key];
+    return !!(item && item.value != null && String(item.value).trim() !== "" &&
+      /^https:\/\/[^\s<>"']+$/i.test(String(item.source_url || "")));
+  }
+
+  function researchOrderInputs(card, query) {
+    return {
+      exact: Number(normalizeResearch(card.brand + " " + card.model) === normalizeResearch(query)),
+      relevant: researchFeatureKeys(query).filter(function (key) { return sourcedResearchSpec(card, key); }).length,
+      total: Object.keys(card.specifications || {}).filter(function (key) { return sourcedResearchSpec(card, key); }).length
+    };
+  }
+
   function sortResearchMatches(matches, query) {
-    var text = normalizeResearch(query);
-    var priorityKeys = researchFeatureKeys(query);
-    function verifiedSpecCount(card, keys) {
-      var specs = card.specifications || {};
-      return keys.filter(function (key) {
-        var item = specs[key];
-        return !!(item && item.value != null && String(item.value).trim() !== "" &&
-          /^https:\/\/[^\\s<>"']+$/i.test(String(item.source_url || "")));
-      }).length;
-    }
-    function relevantEvidenceCount(card) {
-      return verifiedSpecCount(card, priorityKeys);
-    }
-    return matches.slice().sort(function (a, b) {
-      var aExact = normalizeResearch(a.card.brand + " " + a.card.model) === text ? 1 : 0;
-      var bExact = normalizeResearch(b.card.brand + " " + b.card.model) === text ? 1 : 0;
-      if (aExact !== bExact) return bExact - aExact;
-      // Prioritize documented evidence for the requested topic; never infer a performance winner.
-      var aRelevant = relevantEvidenceCount(a.card), bRelevant = relevantEvidenceCount(b.card);
-      if (aRelevant !== bRelevant) return bRelevant - aRelevant;
-      var aEvidence = verifiedSpecCount(a.card, Object.keys(a.card.specifications || {}));
-      var bEvidence = verifiedSpecCount(b.card, Object.keys(b.card.specifications || {}));
-      return bEvidence - aEvidence || String(a.card.model).localeCompare(String(b.card.model));
+    return matches.map(function (entry) { return {entry:entry, inputs:researchOrderInputs(entry.card, query)}; })
+      .sort(function (a, b) {
+        return b.inputs.exact - a.inputs.exact || b.inputs.relevant - a.inputs.relevant ||
+          b.inputs.total - a.inputs.total || String(a.entry.card.model).localeCompare(String(b.entry.card.model));
+      }).map(function (row) { return row.entry; });
+  }
+
+  function topResearchMatches(query, matches) {
+    var constraints = researchConstraints(query);
+    return sortResearchMatches(matches.filter(function (item) {
+      return hasResearchVerifiedEvidence(item.card) &&
+        (constraints.budget == null || (item.card.research_budget_reference &&
+          Number.isInteger(item.card.research_budget_reference.ram_gb) &&
+          Number.isInteger(item.card.research_budget_reference.storage_gb)));
+    }), query).slice(0, 3);
+  }
+
+  function conciseBudgetFacts(card, query) {
+    var spec = card.specifications || {}, priority = researchFeatureKeys(query);
+    var groups = [
+      ["battery_mah_typical", "battery_capacity_description", "battery_and_charging"],
+      ["display_type", "display_type_description", "display_refresh_max_hz"],
+      ["chipset", "gpu"]
+    ];
+    var keys = priority.concat(groups.map(function (group) {
+      return group.find(function (key) { return sourcedResearchSpec(card, key); });
+    }));
+    return Array.from(new Set(keys)).filter(function (key) { return key && sourcedResearchSpec(card, key); }).slice(0, 3)
+      .map(function (key) { return {key:key, label:specificationLabel(key, spec[key]), value:specValue(key, spec[key])}; });
+  }
+
+  function budgetPickSummary(item, query, index) {
+    var card = item.card, ref = card.research_budget_reference || {};
+    return {
+      rank: index + 1, name: displayPhoneName(card), model_key: card.model_key,
+      order: researchOrderInputs(card, query), ram: ref.ram_gb, storage: ref.storage_gb,
+      price: ref.reference_price_inr, checked: String(ref.checked_at || "").match(/\d{4}-\d{2}-\d{2}/)?.[0],
+      referenceUrl: ref.source_url, expires: ref.expires_before_ist,
+      facts: conciseBudgetFacts(card, query).map(function (fact) {
+        return {label:fact.label, value:String(fact.value).slice(0, 100), source:card.specifications[fact.key].source_url};
+      })
+    };
+  }
+
+  function budgetPicks(query) {
+    var c = researchConstraints(query);
+    if (c.budget == null || c.lower > c.budget) return [];
+    return topResearchMatches(query, groupResearchMatches(findResearchMatches(query))).map(function (item, index) {
+      return budgetPickSummary(item, query, index);
     });
   }
 
-
+  function budgetWantsAnswer(query) {
+    var c = researchConstraints(query);
+    if (c.budget == null || /\b(?:compare|vs\.?|versus|exact model)\b|और/i.test(String(query))) return false;
+    // Auto-open the answer for general shopping language. Named model and
+    // brand-exclusion lookups remain ordinary catalogue searches.
+    var rest = c.text.replace(/(?:और|के|लिए|में|मुझे|फोन|मोबाइल|चाहिए|बताओ|दिखाओ|अच्छा|अच्छे|कैमरा|बैटरी|गेमिंग|डिस्प्ले|सॉफ्टवेयर|कौन|सा|खरीदूं)/g, " ").trim();
+    return rest.split(/\s+/).every(function (word) {
+      return !word || /^(?:best|good|top|better|which|phone|phones|mobile|mobiles|smartphone|smartphones|camera|gaming|battery|display|screen|software|support|update|for|the|me|my|need|show|recommend|suggest|please|value|budget|with|in|india|buy|to|what|available|all|rounder|under|price|new|mujhe|batao|kaunsa|kaun|sa|chahiye|achha|accha|wala|tak|mein|me)$/.test(word);
+    });
+  }
 
   function showAppliedConditions(query) {
     var c = researchConstraints(query), labels = [];
@@ -1508,17 +1558,21 @@
   }
 
   function verifiedRecommendationBridge(query, isComparison, matches) {
-    var c = researchConstraints(query);
+    var c = researchConstraints(query), showTop = isResearchTopThreeQuery(query);
     if (isComparison || (c.budget == null && !isResearchTopThreeQuery(query))) return "";
-    var topThree = isResearchTopThreeQuery(query) ? (matches || []).filter(function (item) {
-      return hasResearchVerifiedEvidence(item.card) &&
-        (researchConstraints(query).budget == null || !!item.card.research_budget_reference);
-    }).slice(0, 3) : [];
-    var topThreeHtml = isResearchTopThreeQuery(query) ? '<section class="research-verified-top3" aria-label="Research-Verified Top 3"><h3>Research-Verified Top 3 for this budget band</h3><p class="research-pick-count">' + topThree.length + '/3 picks meet the documented conditions</p><p>Ordered by source coverage and constraint fit, not measured camera, gaming or battery superiority. Dated reference in selected band; current price is not a live offer; current stock is not verified.</p>' +
-      (topThree.length ? '<div class="research-top3-grid">' + topThree.map(function (item) { return '<div class="research-top3-result">' + renderResearchResultCard(item.card, item.rows, item.group_size, true) + '</div>'; }).join("") + '</div>' + (topThree.length > 1 ? '<button type="button" class="btn btn-primary" data-research-compare-picks>Compare these picks side by side</button>' : '') : '<p>Research-Verified picks (0/3 available): no exact India variant and dated reference passed every gate for this request.</p>') + '</section>' : "";
-    return topThreeHtml + (isResearchTopThreeQuery(query) ? "" : '<div class="research-context research-verified-recommendations">' +
-      '<p><strong>Need a performance-based recommendation?</strong> This list is ordered by research coverage, not proven camera, gaming or battery performance. This is not a verified Top-3 recommendation. Check the existing recommendation engine separately; it will show results only when its evidence and eligibility rules pass.</p>' +
-      '<button type="button" class="btn btn-ghost" data-research-verified-recommend>Check eligible recommendations</button></div>');
+    var topThree = showTop ? topResearchMatches(query, matches || []) : [];
+    var explanation = '<details class="research-rank-formula"><summary>How this order is decided</summary><p>Exact India variant and a dated budget reference qualify a phone. Then: exact model match → number of sourced specs for your priority → total sourced specs → model name if tied. Price is a filter, not score points. This does not measure camera quality, gaming performance or battery life.</p></details>';
+    var live = c.budget == null ? "" : '<p><strong>Today’s stock is not confirmed for these picks.</strong> <button type="button" class="btn btn-ghost" data-research-verified-recommend>Check current eligible offers</button></p>';
+    if (!showTop) return '<div class="research-context research-verified-recommendations"><p>Results below are ordered by research coverage, not measured performance. This is not a verified Top-3 recommendation.</p>' + live + '</div>';
+    return '<section class="research-verified-top3" aria-label="Research-Verified Top 3"><h3>Research-Verified Top 3 for this budget band</h3><p class="research-pick-count">' + topThree.length + '/3 picks meet the documented conditions</p><p>Ordered by source coverage and constraint fit, not measured camera, gaming or battery superiority. Dated reference in selected band; current price is not a live offer.</p>' +
+      (topThree.length ? '<div class="research-top3-grid">' + topThree.map(function (item, index) {
+        var r = budgetPickSummary(item, query, index);
+        var reason = (r.order.exact ? 'Exact model match · ' : '') +
+          (researchFeatureKeys(query).length ? r.order.relevant + ' sourced specs for your priority · ' : '') + r.order.total + ' sourced specs in total';
+        return '<div class="research-top3-result"><p class="research-position"><strong>#' + r.rank + '</strong> · ' + escapeHtml(reason) + '</p>' +
+          renderResearchResultCard(item.card, item.rows, item.group_size, true) + '</div>';
+      }).join("") + '</div>' + (topThree.length > 1 ? '<button type="button" class="btn btn-primary" data-research-compare-picks>Compare these picks side by side</button>' : '') :
+      '<p>Research-Verified picks (0/3 available): no exact India variant and dated reference passed every gate for this request.</p>') + explanation + live + '</section>';
   }
 
   function searchResearch(query) {
@@ -1559,8 +1613,6 @@
       matches = findResearchMatches(lastSearchQuery);
     }
     var c = researchConstraints(lastSearchQuery);
-    var wantsTopThree = isResearchTopThreeQuery(lastSearchQuery);
-    var coreResearchReady = shouldUseCoreResearch(lastSearchQuery);
     var validBudget = !comparison && c.budget != null && (c.lower == null || c.lower <= c.budget);
     matches = groupResearchMatches(matches);
     lastStrictMatchCount = matches.length;
@@ -1591,7 +1643,10 @@
             }).join("") + '</div>' :
             '<p>No saved dated price reference passes every condition. This does not prove that no suitable phone exists.</p>') +
           '</section>';
-        researchResults.innerHTML = bridge + primary +
+        var hasRankedAnswer = bridge.indexOf('research-top3-result') >= 0;
+        var moreBudgetResults = hasRankedAnswer ? '<details class="research-more-budget"><summary>See all ' +
+          matches.length + ' documented matches</summary>' + primary + '</details>' : primary;
+        researchResults.innerHTML = bridge + moreBudgetResults +
           (!matches.length ? budgetResearchAnswer(lastSearchQuery, c, additional.count) : '') + additional.html +
           (!matches.length && !additional.count ? relatedRepositoryResearch(lastSearchQuery, visible) : '');
       } else {
@@ -1633,7 +1688,7 @@
     // Reuse the just-computed strict match count. Do not repeat the full
     // catalogue scan (and never block local answers on retailer/API latency).
     searchResearch(query);
-    if (/(?:\btop\s*(?:3|three)\b|\bbest\s*(?:3|three)\b|\bfirst\s*3\b|टॉप\s*[३3]|शीर्ष\s*[३3])/i.test(submitted)) return;
+    if (isResearchTopThreeQuery(submitted)) return;
     if (inventoryCards.length && lastStrictMatchCount > 0 &&
         researchConstraints(query).budget != null &&
         !/\b(?:compare|vs\.?|versus)\b|और/i.test(String(query || "")) &&
@@ -1777,8 +1832,12 @@
     var hero = document.getElementById("heroSearch"); if (hero) hero.value = "";
     searchResearch("");
   });
-  if (researchSearchButton) researchSearchButton.addEventListener("click", function () { submitResearch(researchQuery && researchQuery.value); });
-  if (researchQuery) researchQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") submitResearch(researchQuery.value); });
+  function searchFromBudgetInput() {
+    var query = String(researchQuery && researchQuery.value || "").trim();
+    submitResearch(!isResearchTopThreeQuery(query) && budgetWantsAnswer(query) ? "top 3 " + query : query);
+  }
+  if (researchSearchButton) researchSearchButton.addEventListener("click", searchFromBudgetInput);
+  if (researchQuery) researchQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") searchFromBudgetInput(); });
   document.querySelectorAll("[data-mobile-research-query]").forEach(function (button) {
     button.addEventListener("click", function () { var requested = button.getAttribute("data-mobile-research-query") || "";
       var current = researchQuery && researchQuery.value || "";
@@ -1797,7 +1856,11 @@
   document.addEventListener("click", function (event) {
     if (event.target.closest("[data-research-verified-recommend]")) {
       if (typeof window.CouponWorldShoppingRecommend === "function" && lastSearchQuery) {
-        window.CouponWorldShoppingRecommend(lastSearchQuery);
+        // This backend accepts whole-rupee inclusive bounds. Preserve
+        // the explicit lower bound and exclude the ceiling for our new links.
+        var liveQuery = lastSearchQuery.replace(/\bfrom\s+(\d+)\s+to\s+below\s+(\d+)\b/i,
+          function (_, low, cap) { return "between " + low + " and " + (Number(cap) - 1); });
+        window.CouponWorldShoppingRecommend(liveQuery);
       } else if (researchSearchStatus) {
         researchSearchStatus.textContent = "Recommendation service is unavailable. Research results remain accessible.";
       }
@@ -1811,9 +1874,7 @@
       return;
     }
     if (event.target.closest("[data-research-compare-picks]")) {
-      comparisonSelection = lastSearchMatches.filter(function (item) {
-        return hasResearchVerifiedEvidence(item.card);
-      }).slice(0, 3);
+      comparisonSelection = topResearchMatches(lastSearchQuery, lastSearchMatches);
       persistShortlist();
       renderSelectedComparison();
       searchResearch(lastSearchQuery);
@@ -1919,6 +1980,8 @@
       return researchConstraints(value).budget != null || /(?:phone|mobile|smartphone|galaxy|samsung|iphone|pixel|redmi|oneplus|nothing|realme|vivo|oppo|xiaomi|motorola|poco|iqoo|lava|tecno|infinix|karbonn|camera|battery|gaming|display|software|build|reliability|durability|android|ram|storage|फोन|मोबाइल|कैमरा|बैटरी|गेमिंग|सैमसंग|अच्छा)/i.test(String(value || ""));
     },
     search: searchResearch,
+    prefersBudgetAnswer: budgetWantsAnswer,
+    budgetPicks: budgetPicks,
     nearbyBudgetMatches: function (query) {
       var constraints = researchConstraints(query);
       if (constraints.budget == null || /^compare\b|\s(?:vs\.?|versus)\s/i.test(query)) return [];
@@ -1931,6 +1994,6 @@
     revealPreview: revealPreview,
     revealCatalogue: revealCatalogue
   };
-  loadInventoryCatalogue();
+  window.CouponWorldMobileResearch.ready = loadInventoryCatalogue();
 }());
 

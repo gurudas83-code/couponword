@@ -850,6 +850,8 @@ def build(output: Path) -> Path:
     from scripts.cuelinks_model_offers import publish_model_offers
     publish_model_offers(output)
 
+    from python.budget_answers_front import publish as publish_budget_answers
+    print("Research shortlist coverage:", publish_budget_answers(output))
     _write_discovery_release_manifest(output)
 
     # Homepage entry block: source-checked phones by budget and TVs by size.

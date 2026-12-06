@@ -209,6 +209,16 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
   const named = element("mobileResearchResults").innerHTML;
   assert.doesNotMatch(named, /Research-Verified Top 3/);
 
+  assert(research.prefersBudgetAnswer("best camera phone under 20000"));
+  assert(!research.prefersBudgetAnswer("iPhone 16 under 40000"));
+  assert(!research.prefersBudgetAnswer("compare POCO M7 and Galaxy F06 under 15000"));
+  const combined = research.budgetPicks("top 3 phones from 10000 to below 20000");
+  assert(combined.length <= 3 && combined.length > 0);
+  assert(combined.every(p=>10000<=p.price && p.price<20000 && p.ram && p.storage));
+  assert(combined.every((p,index)=>p.rank===index+1 && p.order.total>=2));
+  research.submit("top 3 phones from 10000 to below 20000");
+  assert.match(element("mobileResearchResults").innerHTML, /How this order is decided/);
+  assert.match(element("mobileResearchResults").innerHTML, /<strong>#1<\/strong>/);
   research.submit("phone under 20000");
   const normal = element("mobileResearchResults").innerHTML;
   assert.doesNotMatch(normal, /Research-Verified Top 3/);
