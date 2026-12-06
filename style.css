@@ -1671,3 +1671,6 @@ body.clean-ui .cw-compact-phone{min-width:0;border-color:#c9ddd8;border-radius:1
 .research-position strong{color:#0a625a;font-size:1.05rem}
 .research-rank-formula{margin:.75rem 0}
 .research-rank-formula summary{font-weight:750;cursor:pointer}
+.research-top3-result{display:flex;flex-direction:column}
+.research-top3-grid .research-top3-result .mobile-research-result-card{height:auto;flex:1}
+.research-verified-top3>[data-research-compare-picks]{scroll-margin-top:5rem}
