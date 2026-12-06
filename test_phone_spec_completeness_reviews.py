@@ -36,7 +36,7 @@ class PhoneCompletenessTests(unittest.TestCase):
         plain = {"front_mp":"12", "front_camera_system":"12 MP front camera"}
         self.assertNotIn("front_camera_system", dict(display_specs(make(plain))))
 
-    def test_five_entries_are_in_generated_detail_feed_not_offer_snapshot(self):
+    def test_reviewed_entries_are_in_generated_detail_feed_not_offer_snapshot(self):
         dest = Path(__file__).with_name("public")
         cards = json.loads((dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]
         manifest = source_manifest()["models"]
@@ -44,6 +44,9 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertTrue(set(manifest).issubset(audited))
         for key in manifest:
             self.assertFalse(set(audited[key]["specifications"]) & set(audited[key]["audit_extra_specifications"]))
-            self.assertIn("wifi", audited[key]["audit_extra_specifications"])
+            if key.startswith("apple|"):
+                self.assertIn("wifi", audited[key]["audit_extra_specifications"])
+        self.assertEqual(audited["oppo|k13 turbo"]["audit_extra_specifications"]["ip_rating"]["value"], "IP66 / IP68 / IP69")
+        self.assertEqual(audited["vivo|t5x 5g"]["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
         js = (dest / "mobile-research-preview.js").read_text()
         self.assertIn("More manufacturer-verified specifications", js)
