@@ -3508,6 +3508,464 @@
           "value": "OIS on the main and periscope cameras"
         }
       }
+    },
+    "nothing|phone 4b": {
+      "source_url": "https://in.nothing.tech/products/phone-4b?Capacity=8%2B128GB&Colour=Black",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "Snapdragon 6 Gen 4",
+          "source_url": "https://nothing.community/d/59495/2"
+        },
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Qualcomm Adreno 810",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2344 × 1080 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Dedicated ultrawide with a 119° field of view"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 33 W wired",
+          "source_url": "https://nothing.community/d/59495/2"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP, f/2.4",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572"
+        }
+      }
+    },
+    "oneplus|12": {
+      "source_url": "https://www.oneplus.in/12",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1600 nits HBM; up to 4500 nits peak",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.3 × 75.8 × 9.2 mm (H × W × D)",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "220 g",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W AIRVOOC",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "12 GB + 256 GB or 16 GB + 512 GB (UFS 4.0)",
+          "source_url": "https://www.oneplus.in/12/specs"
+        }
+      }
+    },
+    "oneplus|12r": {
+      "source_url": "https://www.oneplus.in/12r/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_url": "https://www.oneplus.in/12r"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS and EIS on the 50 MP Sony IMX890 main camera"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.3 × 75.3 × 8.8 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "207 g"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "8 GB + 128 GB or 16 GB + 256 GB (UFS 3.1) in the reviewed India specifications"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "4K at 30/60 fps; 1080p at 30/60 fps"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two physical nano-SIM slots; eSIM not supported"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 with 2×2 MIMO, as listed in the India specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (USB 2.0)"
+        }
+      }
+    },
+    "oneplus|13": {
+      "source_url": "https://www.oneplus.in/13",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69"
+        }
+      }
+    },
+    "oneplus|13r": {
+      "source_url": "https://www.oneplus.in/13r",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1600 nits HBM; up to 4500 nits peak",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.7 × 75.8 × 8.0 mm (H × W × D)",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "206 g",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "12 GB + 256 GB or 16 GB + 512 GB (UFS 4.0)",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        }
+      }
+    },
+    "oneplus|13s": {
+      "source_url": "https://www.oneplus.in/oneplus-13s?sku=5011122874",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2640 × 1216 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "1–120 Hz dynamic LTPO refresh"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; the rear cameras are a wide and a 2× telephoto"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; four Android upgrades and six years of security updates reported from OnePlus",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/oneplus-13s-review-8580559"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/oneplus-13s-review-8580559"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "12 GB + 256 GB or 12 GB + 512 GB (UFS 4.0)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits normal; 1600 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 with 2×2 MIMO"
+        }
+      }
+    },
+    "oneplus|15": {
+      "source_url": "https://www.oneplus.in/oneplus-15?sku=5011116579",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.78-inch LTPO display",
+          "source_url": "https://www.oneplus.in/15"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2772 × 1272 pixels"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main, 50 MP 3.5× telephoto and 50 MP ultrawide"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide, 116° field of view"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on main and telephoto cameras"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at launch; four years of major Android updates and six years of security updates reported from OnePlus",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.techradar.com/phones/oneplus-phones/oneplus-15-review"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69",
+          "source_url": "https://www.oneplus.in/support/answer/list"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W AIRVOOC"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits HBM"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "12 GB + 256 GB or 16 GB + 512 GB (UFS 4.1)"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "8K at 30 fps; 4K up to 120 fps"
+        }
+      }
+    },
+    "oneplus|15r": {
+      "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2800 × 1272 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated ultrawide, 112° field of view"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP main camera"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 with 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0 with LE"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM slots"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (USB 2.0)"
+        }
+      }
+    },
+    "oneplus|15r 16gb 512gb": {
+      "source_url": "https://www.oneplus.in/15r",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2800 × 1272 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated ultrawide, 112° field of view"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP main camera"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69",
+          "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355"
+        },
+        "storage_gb": {
+          "label": "Storage",
+          "value": "512 GB in this India configuration",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596"
+        }
+      }
+    },
+    "oneplus|n6 5g": {
+      "source_url": "https://www.oneplus.in/oneplus-n6?sku=5011122818",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1570 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed; OnePlus lists a single 50 MP rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OnePlus India does not specify optical stabilization for the main camera",
+          "status": "not_disclosed"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "975 nits typical; 1200 nits HBM"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.47 × 78.23 × 8.88 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "224 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p/60 fps on the 6 GB version; 30 fps with Retouch"
+        }
+      }
+    },
+    "oneplus|n6 lite": {
+      "source_url": "https://www.oneplus.in/n6-lite/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "Native 13 MP main sensor; 50 MP High-Resolution mode uses software upscaling",
+          "source_url": "https://www.oneplus.in/n6-lite"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide in the published camera hardware"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OnePlus India does not specify optical stabilization for the main camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OxygenOS 16 at launch; update duration not confirmed by the reviewed manufacturer sources",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://gadgets.beebom.com/news/oneplus-n6-lite-launched-india-key-specs-price-sale-date"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical; 900 nits HBM"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.48 × 78.23 × 8.95 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "215 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "4 GB RAM + 64 GB UFS 2.2; dedicated microSD slot supports up to 2 TB"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 (1×1)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs plus dedicated microSD; no eSIM"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (USB 2.0) and 3.5 mm headphone jack"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Single speaker with OReality Audio"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, GLONASS, Galileo, QZSS and BeiDou"
+        }
+      }
     }
   }
 }
