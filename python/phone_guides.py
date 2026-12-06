@@ -147,12 +147,14 @@ def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False)
     # Latest exact variant of a model within this band first. Ordering is not a score.
     candidates.sort(key=lambda item: (-item[0].timestamp(), item[1], model_title(item[4]).casefold()))
     cards, seen = [], set()
+    amazon_shown = False
     for checked, price, offer, row, card, link in candidates:
         key = card["model_key"]
         if key in seen:
             continue
         seen.add(key)
         store = esc(str(offer["retailer"]).title())
+        amazon_shown |= urlsplit(link).hostname in {"amazon.in", "www.amazon.in"}
         slug = slug_for(card)
         path = f"{prefix}/phones/{slug}/"
         # Only link a published model page; English generation can precede it.
@@ -182,13 +184,16 @@ def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False)
         ) + '</p>')
     note = ('ये तारीख़ वाली कीमतें हैं, वर्तमान ऑफ़र या रैंकिंग नहीं। आज की कीमत और स्टॉक विक्रेता पर जाँचें।'
             if hindi else 'Saved prices, not live offers or rankings. Check today’s price and stock with the retailer.')
+    disclosure = ""
     if feature_guide:
         note += ' This price-band list does not apply the feature checklist below.'
+        if amazon_shown:
+            disclosure = '<p class="affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>'
     return (
         f'<section class="budget-lanes" id="budget-band" tabindex="-1" style="scroll-margin-top:6rem" '
         f'data-budget-floor="{floor}" data-budget-cap="{cap}" aria-labelledby="budget-band-title">'
         f'<h2 id="budget-band-title">{esc(label)}</h2><p>{note}</p>'
-        f'<div class="budget-lane-grid">{"".join(cards)}</div></section>'
+        f'<div class="budget-lane-grid">{"".join(cards)}</div>{disclosure}</section>'
     )
 
 
