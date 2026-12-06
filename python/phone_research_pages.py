@@ -422,6 +422,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 .mobile-fact-media img{{display:block;width:100%;height:clamp(140px,36vw,180px);object-fit:contain;border-radius:10px;background:#eff4ef}}
 .mobile-fact-media figcaption{{margin-top:.35rem;font-size:.75rem;line-height:1.4;overflow-wrap:anywhere}}
 .mobile-fact-brand-nav{{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;padding:.6rem 0;background:#fff}}
+.phone-hub .mobile-fact-brand-nav{{display:block;position:static;background:transparent;margin:0;padding:0}}
 .mobile-fact-brand-nav a{{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:1px solid #c8d4df;border-radius:8px}}
 .mobile-fact-table-wrap{{overflow-x:auto}}
 .mobile-fact-table{{border-collapse:collapse;width:100%;font-size:.95rem}}
@@ -860,7 +861,7 @@ def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
 <button id="phone-hub-clear" type="button">Clear</button></div>
 <p id="phone-hub-status" role="status" aria-live="polite"></p>
 </div>
-<nav class="phone-hub-brand-nav" aria-label="Browse by brand">{brand_links}</nav>
+<nav class="mobile-fact-brand-nav" aria-label="Browse by brand"><div class="phone-hub-brand-nav">{brand_links}</div></nav>
 <details class="phone-catalogue-table"><summary>Quick comparison: selected phones</summary>{quick_compare_table(cards)}</details>
 <p class="phone-hub-empty" hidden>No matches in this catalogue. Try a shorter search or {link("/#mobileResearchSearch", "search all phones")}.</p>
 {sections}
