@@ -129,6 +129,48 @@ class SameVariantPriceGapTests(unittest.TestCase):
             "availability": "in_stock", "observed_at": date.isoformat(),
         }]}
 
+    def test_homepage_showcases_gap_once_and_omits_generic_photo(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.daily_phone_prices import render_home_watch
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            home = path / "index.html"
+            home.write_text("<!-- HOMEPAGE_PRICE_WATCH -->")
+            checks = self.data[self.key]
+            checks["Flipkart"] = self.saved("Amazon", 18999, self.now - timedelta(hours=3))
+            checks["Flipkart"]["offers"][0].update(
+                retailer="flipkart", retailer_product_id="MOB1234567890123",
+                product_url="https://www.flipkart.com/phone/p/itma1b2c3d4e5f601?pid=MOB1234567890123")
+            render_home_watch(path, self.rows, self.cards, {}, self.data, self.now)
+            html = home.read_text()
+        self.assertIn("₹4,000 observed price gap", html)
+        self.assertNotIn("₹18,649", html)
+        self.assertIn("Compared with ₹22,999 at Croma", html)
+        self.assertIn("price_watch_matched_gap", html)
+        self.assertNotIn("generic-3d", html)
+        self.assertEqual(html.count("<article "), 1)
+
+    def test_homepage_reserves_space_for_midrange_when_gaps_absent(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.daily_phone_prices import render_home_watch
+        keys = [f"example|model {index}" for index in range(8)]
+        rows = [{"model_key": key} for key in keys]
+        cards = {key: {"brand": "Example", "model": f"Model {index}"} for index, key in enumerate(keys)}
+        stores = {key: {"Amazon": self.saved("Amazon", amount, self.now)}
+                  for key, amount in zip(keys, (9000, 12000, 15000, 16000, 17000, 23000, 28000, 31000))}
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            home = path / "index.html"
+            home.write_text("<!-- HOMEPAGE_PRICE_WATCH -->")
+            render_home_watch(path, rows, cards, {}, stores, self.now)
+            html = home.read_text()
+        self.assertEqual(html.count("<article "), 6)
+        self.assertIn("₹31,000", html)
+        self.assertIn("₹9,000", html)
+        self.assertNotIn("₹17,000", html)
+
     def test_case_space_normalization_dated_direct_links_and_no_checkout_claim(self):
         from scripts.daily_phone_prices import render_price_gaps
         self.data[self.key]["Croma"]["offers"][0]["variant"] = "4GB RAM / 128GB ·  black "

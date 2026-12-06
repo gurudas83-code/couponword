@@ -5,10 +5,15 @@
   function refreshWatchAge() {
     document.querySelectorAll("[data-watch-price-checked]").forEach(function (card) {
       var checked = Date.parse(card.getAttribute("data-watch-price-checked"));
-      var age = Date.now() - checked;
-      if (!Number.isFinite(checked) || age < 0 || age > 36 * 60 * 60 * 1000) {
+      var gap = card.querySelector("[data-watch-gap]");
+      var other = gap ? Date.parse(gap.getAttribute("data-watch-gap")) : checked;
+      var now = Date.now();
+      var maxAge = 36 * 60 * 60 * 1000;
+      if (!Number.isFinite(checked) || !Number.isFinite(other) ||
+          Math.max(checked, other) > now || now - Math.min(checked, other) > maxAge) {
         card.querySelector("[data-watch-amount]").textContent = "Check current price";
         card.querySelector("[data-watch-status]").textContent = "Saved check · recheck stock";
+        if (gap) gap.hidden = true;
         card.classList.add("cw-watch-stale");
       }
     });

@@ -1,0 +1,312 @@
+{
+  "apple|iphone 16": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 89900,
+    "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-16/6.1%22-display-128gb-black",
+    "status": "delivery_unverified",
+    "variant": "128 GB · Black"
+  },
+  "apple|iphone 17": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 99900,
+    "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-17/6.3%22-display-256gb-mist-blue",
+    "status": "delivery_unverified",
+    "variant": "256 GB · Mist Blue"
+  },
+  "apple|iphone air": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 149900,
+    "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-air/6.5%22-display-256gb-space-black",
+    "status": "delivery_unverified",
+    "variant": "256 GB · Space Black"
+  },
+  "google|pixel 9a": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://store.google.com/in/config/pixel_9a?hl=en-IN",
+    "status": "price_unverified"
+  },
+  "infinix|gt 30 pro": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g?variant=50776520786196",
+    "status": "unavailable",
+    "variant": "12 GB RAM / 256 GB · Blade White"
+  },
+  "infinix|hot 30i": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 6999,
+    "source_url": "https://infinixmobiles.in/products/hot-30i",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Diamond White"
+  },
+  "infinix|hot 50 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 9999,
+    "source_url": "https://infinixmobiles.in/products/hot-50-5g?variant=50191380054292",
+    "status": "unavailable",
+    "variant": "4 GB RAM / 128 GB · Green"
+  },
+  "infinix|note 40 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 17999,
+    "source_url": "https://infinixmobiles.in/products/note-40-5g",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 256 GB · Obsidian Black"
+  },
+  "infinix|note 50x": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 14999,
+    "source_url": "https://infinixmobiles.in/products/note-50x-5g?variant=50311326531860",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Titanium Grey"
+  },
+  "infinix|note 60 pro 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 35999,
+    "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52768411844884",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Mist Titanium"
+  },
+  "infinix|smart 20 4g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 12999,
+    "source_url": "https://infinixmobiles.in/products/smart-20?variant=52573777428756",
+    "status": "unavailable",
+    "variant": "4 GB RAM / 64 GB · Cloudline Blue"
+  },
+  "infinix|smart 8 128gb": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://infinixmobiles.in/products/smart-8?variant=50245231902996",
+    "status": "price_unverified"
+  },
+  "infinix|smart 8 hd": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 5999,
+    "source_url": "https://infinixmobiles.in/products/smart-8-hd?variant=50245448827156",
+    "status": "unavailable",
+    "variant": "3 GB RAM / 64 GB · Timber Black"
+  },
+  "iqoo|neo 10": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 34999,
+    "source_url": "https://shop.vivo.com/in/product/10325",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Inferno Red"
+  },
+  "iqoo|neo 9 pro": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://shop.iqoo.com/in/product/2042?skuId=8260",
+    "status": "unavailable",
+    "variant": "12 GB RAM / 256 GB · Conqueror Black"
+  },
+  "iqoo|z10r": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 22999,
+    "source_url": "https://shop.iqoo.com/in/product/2065?skuId=8390",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Aquamarine"
+  },
+  "iqoo|z11x": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 27999,
+    "source_url": "https://shop.iqoo.com/in/product/2084",
+    "status": "delivery_unverified",
+    "variant": "6 GB RAM / 128 GB · Matrix Green"
+  },
+  "iqoo|z9 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://shop.iqoo.com/in/product/2044",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Brushed Green"
+  },
+  "iqoo|z9x 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://shop.iqoo.com/in/product/2045",
+    "status": "unavailable",
+    "variant": "6 GB RAM / 128 GB · Tornado Green"
+  },
+  "motorola|edge 60 fusion": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 30999,
+    "source_url": "https://www.motorola.in/motorola-edge-family",
+    "status": "delivery_unverified",
+    "variant": "12 GB RAM / 256 GB · Pantone Amazonite"
+  },
+  "motorola|moto g86 power": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?idsku=562",
+    "status": "price_unverified"
+  },
+  "nothing|phone 3a": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://in.nothing.tech/products/phone-3a",
+    "status": "price_unverified"
+  },
+  "nothing|phone 3a pro": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://in.nothing.tech/products/phone-3a-pro",
+    "status": "price_unverified"
+  },
+  "oneplus|15": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.oneplus.in/oneplus-15?sku=501111657",
+    "status": "price_unverified"
+  },
+  "oneplus|15r": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118357",
+    "status": "price_unverified"
+  },
+  "oneplus|nord 5": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113180",
+    "status": "price_unverified"
+  },
+  "oneplus|nord ce 6 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.oneplus.in/oneplus-nord-ce6?sku=5011119175",
+    "status": "price_unverified"
+  },
+  "oneplus|nord ce 6 lite 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834",
+    "status": "price_unverified"
+  },
+  "oppo|a5 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/",
+    "status": "price_unverified"
+  },
+  "oppo|f31": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/",
+    "status": "price_unverified"
+  },
+  "oppo|f31 pro plus": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/",
+    "status": "price_unverified"
+  },
+  "oppo|k13 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/",
+    "status": "price_unverified"
+  },
+  "oppo|reno14": {
+    "checked_on": "2026-12-06",
+    "link_kind": "manufacturer_product",
+    "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/",
+    "status": "price_unverified"
+  },
+  "realme|p4 power": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://buy.realme.com/in/goods/810",
+    "status": "price_unverified"
+  },
+  "realme|p4 pro": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://buy.realme.com/in/goods/766",
+    "status": "price_unverified"
+  },
+  "realme|p4x": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://buy.realme.com/in/goods/807",
+    "status": "price_unverified"
+  },
+  "redmi|note 13 pro 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/buy/",
+    "status": "price_unverified"
+  },
+  "samsung|galaxy a35 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.samsung.com/in/smartphones/galaxy-a35/buy/",
+    "status": "price_unverified"
+  },
+  "samsung|galaxy a55 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.samsung.com/in/smartphones/galaxy-a55/buy/",
+    "status": "price_unverified"
+  },
+  "samsung|galaxy s25 ultra": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.samsung.com/in/smartphones/galaxy-s25-ultra/buy/",
+    "status": "price_unverified"
+  },
+  "samsung|galaxy s26 ultra": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/buy/",
+    "status": "price_unverified"
+  },
+  "vivo|t4x 5g": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 16999,
+    "source_url": "https://shop.vivo.com/in/product/10303?skuId=19292",
+    "status": "unavailable",
+    "variant": "6 GB RAM / 128 GB · Glacial Teal"
+  },
+  "vivo|t5 pro": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 46999,
+    "source_url": "https://shop.vivo.com/in/product/10344",
+    "status": "delivery_unverified",
+    "variant": "8 GB RAM / 256 GB · Glacier Blue"
+  },
+  "vivo|v60": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 36999,
+    "source_url": "https://shop.vivo.com/in/product/10320?skuId=19249",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 128 GB · Moonlit Blue"
+  },
+  "vivo|v70 elite": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 66999,
+    "source_url": "https://shop.vivo.com/in/product/10337",
+    "status": "unavailable",
+    "variant": "8 GB RAM / 256 GB · Authentic Black"
+  }
+}

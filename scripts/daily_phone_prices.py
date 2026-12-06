@@ -34,7 +34,12 @@ SNAPSHOT_PATH = "data/india_daily_price_watch_snapshot.json"
 PLATFORMS = ("Amazon", "Flipkart", "Croma")
 IST = ZoneInfo("Asia/Kolkata")
 DAILY_LIMIT = 60
+LATEST_SALES = "Q3 India sell-through Top 5"
+LATEST_SALES_RANKS = (
+    "oppo|a6x 5g", "vivo|y11 5g", "vivo|y31 5g", "apple|iphone 17", "vivo|y21 5g",
+)
 SOURCES = {
+    LATEST_SALES: "https://counterpointresearch.com/en/insights/top-5-smartphone-model-share-8-countries",
     "Q2 India sell-through Top 5": "https://counterpointresearch.com/en/insights/top-5-smartphone-model-share-8-countries",
     "Q3 model or portfolio mention": "https://omdia.tech.informa.com/pr/2026/oct/indias-smartphone-shipments-fell-26percent-to-a-decade-low-third-quarter-level-despite-festive-season",
     "Q3 Galaxy S26 series": "https://omdia.tech.informa.com/pr/2026/oct/indias-smartphone-shipments-fell-26percent-to-a-decade-low-third-quarter-level-despite-festive-season",
@@ -57,6 +62,8 @@ def worklist():
             if not match or not observation_url("croma", {"id": match[1], "deeplink": url}):
                 raise ValueError("Croma needs an exact product URL")
             row["croma_id"] = match[1]
+    if {row["model_key"] for row in rows if row["evidence"] == LATEST_SALES} != set(LATEST_SALES_RANKS):
+        raise ValueError("Latest India sales group must match the published five models")
     return rows, cards
 
 
@@ -226,20 +233,15 @@ def render_store(row, store, observed, now, name="", *, lowest=False, listed_pri
     return f'<li>{actions}<small>{details}</small></li>'
 
 
-def render_image(media, output, name, dialog_id, model_key, *, first=False):
+def render_image(media, output, name, dialog_id, *, first=False):
     photo = media.get("photo") or media.get("reviewed_model_photo")
-    path = photo["url"] if photo else media.get("representative_illustration")
+    path = photo["url"] if photo else None
     if not path or not (output / path.lstrip("/")).is_file():
-        illustration = sum(map(ord, model_key)) % 8
-        path = f"/assets/phone-illustrations/generic-3d-{illustration}.webp"
-        photo = None
+        return ""
     loading = "eager" if first else "lazy"
-    caption = "AI-generated illustration"
-    alt = ""
-    if photo:
-        alt = name + " model photograph"
-        caption = (f'<a href="{esc(photo["source"])}">{esc(photo["author"])}</a> · '
-                   f'<a href="{esc(photo["license_url"])}">{esc(photo["license"])}</a> · resized')
+    alt = name + " model photograph"
+    caption = (f'<a href="{esc(photo["source"])}">{esc(photo["author"])}</a> · '
+               f'<a href="{esc(photo["license_url"])}">{esc(photo["license"])}</a> · resized')
     return (
         f'<figure class="phone-watch-image"><button type="button" class="phone-watch-image-button" '
         f'data-phone-dialog="{dialog_id}" aria-haspopup="dialog" aria-label="View {esc(name)} specifications">'
@@ -400,38 +402,75 @@ def render_home_watch(output, rows, cards, media, stores, now):
             amount, retailer, url, variant, checked = min(offers, key=lambda offer: (offer[0], offer[1]))
             chosen.append((amount, key, retailer, url, variant, checked))
     chosen.sort(key=lambda item: (item[0], item[1]))
-    tiles = []
-    for amount, key, retailer, url, variant, checked in chosen[:6]:
-        card = cards[key]
-        name = card["model"] if card["model"].lower().startswith(card["brand"].lower() + " ") else card["brand"] + " " + card["model"]
+    # Do not promote Amazon-derived comparison amounts on a new surface;
+    # the affiliate programme requires an authorized pricing source.
+    gaps = price_gap_rows(rows, cards, stores, now, platforms=("Flipkart", "Croma"))[:3]
+    gap_keys = {pair[1] for pair in gaps}
+    remaining = [item for item in chosen if item[1] not in gap_keys]
+    slots = 6 - len(gaps)
+    # Price-watch highlights are not a performance or demand ranking. Reserve
+    # space for both budget and mid-range shoppers before filling empty slots.
+    budget = [item for item in remaining if item[0] < 20_000][:(slots + 1) // 2]
+    midrange = [item for item in remaining if 20_000 <= item[0] < 35_000][:slots // 2]
+    selected_keys = {item[1] for item in budget + midrange}
+    other = [item for item in remaining if item[1] not in selected_keys][:slots - len(selected_keys)]
+    highlights = sorted(budget + midrange + other, key=lambda item: (item[0], item[1]))
+
+    def tile(key, amount, retailer, url, variant, checked, *, gap=None):
+        name = phone_name(cards[key])
         model_media = media.get(key, {})
         photo = model_media.get("photo") or model_media.get("reviewed_model_photo")
-        if photo:
+        figure = ""
+        if photo and (output / photo["url"].lstrip("/")).is_file():
             image = f'<img src="{esc(photo["url"])}" alt="{esc(name)} model photograph" width="220" height="220" loading="lazy" decoding="async">'
             caption = f'<a href="{esc(photo["source"])}">{esc(photo["author"])}</a> · <a href="{esc(photo["license_url"])}">{esc(photo["license"])}</a>'
-        else:
-            image = '<img src="/assets/phone-illustrations/generic-3d-2.webp" alt="Generic smartphone illustration, not the named model" width="220" height="220" loading="lazy" decoding="async">'
-            caption = 'Illustration · not a model photo'
+            figure = f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
         target = ROUTE + "#watch-" + re.sub(r"[^a-z0-9]+", "-", key).strip("-")
-        tiles.append(
-            f'<article class="cw-watch-tile" data-watch-price-checked="{esc(checked.isoformat())}">'
-            f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
-            f'<div class="cw-watch-tile-copy"><span class="cw-watch-freshness" data-watch-status>Retailer stock observed</span>'
-            f'<h3><a href="{esc(target)}">{esc(name)}</a></h3><p>{esc(variant)}</p>'
+        price_label = "Retailer stock observed"
+        timing = f'{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time>'
+        more = ""
+        intent = "price_watch_lowest"
+        if gap:
+            difference, high = gap
+            price_label = f'₹{difference:,} observed price gap'
+            more = (f'<p class="cw-watch-time" data-watch-gap="{esc(high[2].isoformat())}">Compared with ₹{high[0]:,} at {esc(high[1])} · '
+                    f'<time datetime="{esc(high[2].isoformat())}">{high[2].strftime("%d %b %Y, %H:%M IST")}</time></p>')
+            intent = "price_watch_matched_gap"
+        photo_class = "" if figure else " cw-watch-tile-text"
+        return (
+            f'<article class="cw-watch-tile{photo_class}" data-watch-price-checked="{esc(checked.isoformat())}">'
+            f'{figure}<div class="cw-watch-tile-copy"><span class="cw-watch-freshness" data-watch-status>{price_label}</span>'
+            f'<h4><a href="{esc(target)}">{esc(name)}</a></h4><p>{esc(variant)}</p>'
             f'<p class="cw-watch-amount" data-watch-amount>₹{amount:,.0f}</p>'
-            f'<p class="cw-watch-time">{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time> · PIN 110001</p>'
-            f'<a class="btn btn-primary" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer">Check price at {esc(retailer)} ↗</a>'
+            f'<p class="cw-watch-time">{timing} · PIN {PINCODE}</p>{more}'
+            f'<a class="btn btn-primary" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer" '
+            f'data-analytics-intent="{intent}">Check price at {esc(retailer)} ↗</a>'
             f'<a class="cw-watch-specs" href="{esc(target)}">Specifications &amp; other stores →</a></div></article>'
         )
-    body = '<div class="cw-home-watch-grid">' + "".join(tiles) + '</div>' if tiles else (
-        '<p>No saved in-stock price check is within 36 hours for this build. '
-        'Open the price watch for dated store references and retailer links.</p>')
+
+    def block(title, intro, tiles):
+        if not tiles:
+            return ""
+        return (f'<div class="cw-home-watch-set"><h3>{title}</h3><p>{intro}</p>'
+                '<div class="cw-home-watch-grid">' + "".join(tiles) + '</div></div>')
+
+    body = block("Same phone, different store prices",
+                 "Matched RAM, storage and colour. Both stores showed stock when checked, no more than 24 hours apart.",
+                 [tile(key, low[0], low[1], low[3], variant, low[2], gap=(difference, high))
+                  for difference, key, _, variant, low, high in gaps])
+    body += block("More phones across budgets" if gaps else "Recent prices across budgets",
+                  "Selected budget and mid-range listings, in price order, not a quality ranking.",
+                  [tile(key, amount, retailer, url, variant, checked)
+                   for amount, key, retailer, url, variant, checked in highlights])
+    if not body:
+        body = ('<p>No saved in-stock price check is within 36 hours for this build. '
+                'Open the price watch for dated store references and retailer links.</p>')
     section = (
         '<section class="container cw-home-watch" aria-labelledby="cwHomeWatchTitle">'
         '<div class="section-heading"><div><span class="section-kicker">PRICE WATCH · 30 INDIA PHONES</span>'
-        '<h2 id="cwHomeWatchTitle">Recently checked prices. Clearly dated.</h2>'
-        '<p>Selected retailer observations from the same 30-phone price watch. Price order only, not a quality ranking. '
-        'Memory, colour and seller vary; confirm today’s checkout amount and delivery.</p></div>'
+        '<h2 id="cwHomeWatchTitle">Compare recent prices before you buy</h2>'
+        '<p>Delhi PIN 110001. Prices and stock are dated observations, not checkout quotes. '
+        'Confirm your variant, delivery PIN and total at the store.</p></div>'
         f'<a href="{ROUTE}" class="btn btn-ghost">See all 30 phones →</a></div>' + body + '</section>'
     )
     home = output / "index.html"
@@ -650,13 +689,13 @@ def _gap_observations(store, record, now):
         yield (int(ram), int(storage), color.casefold()), (int(price), store, stamp, url, color)
 
 
-def price_gap_rows(rows, cards, stores, now):
+def price_gap_rows(rows, cards, stores, now, *, platforms=PLATFORMS):
     """Return up to five different phones, comparing only matching recent listings."""
     qualified = []
     for row in rows:
         key = row["model_key"]
         seen = {}
-        for store in PLATFORMS:
+        for store in platforms:
             record = stores.get(key, {}).get(store, {})
             for identity, offer in _gap_observations(store, record, now):
                 by_store = seen.setdefault(identity, {})
@@ -714,6 +753,8 @@ def publish(output, snapshot_path=None):
     stores = {row["model_key"]: data.get("stores", {}).get(row["model_key"], {}) for row in rows}
     data = {**data, "stores": stores}
     now = datetime.now(IST)
+    from scripts.brand_store_price_reviews import load_reviews, render_brand_review
+    brand_reviews = load_reviews()
     research = json.loads((ROOT / "data/india_phone_watch_research.json").read_text(encoding="utf-8"))
     spec_reviews = json.loads((ROOT / "data/india_phone_watch_specs.json").read_text(encoding="utf-8"))
     media = {}
@@ -733,17 +774,21 @@ def publish(output, snapshot_path=None):
     groups = {"reported-top-five": [], "market-tracked": [], "india-product": []}
     in_stock_count = 0
     reference_count = 0
-    for index, row in enumerate(rows, 1):
+    priority = {key: rank for rank, key in enumerate(LATEST_SALES_RANKS, 1)}
+    display_rows = sorted(rows, key=lambda row: priority.get(row["model_key"], 6))
+    first_photo_rendered = False
+    for index, row in enumerate(display_rows, 1):
         key = row["model_key"]
         card = cards[key]
         dialog_id = f"phone-specs-{index}"
         name = card["model"] if card["model"].lower().startswith(card["brand"].lower() + " ") else f'{card["brand"]} {card["model"]}'
         evidence = row["evidence"]
         group = (
-            "reported-top-five" if evidence == "Q2 India sell-through Top 5" else
+            "reported-top-five" if evidence == LATEST_SALES else
             "india-product" if evidence == "India product page" else "market-tracked"
         )
         source_label = {
+            LATEST_SALES: f"No. {priority.get(key, 0)} · Counterpoint India sales, Q3 2026",
             "Q2 India sell-through Top 5": "Counterpoint · India top 5, Q2 2026",
             "Q3 model or portfolio mention": "Omdia · India shipments, Q3 2026",
             "Q3 Galaxy S26 series": "Omdia · India shipments, Q3 2026",
@@ -760,15 +805,18 @@ def publish(output, snapshot_path=None):
         cheapest_store = min(price_candidates)[1] if price_candidates else None
         in_stock_count += bool(price_candidates)
         model_research = research["models"].get(key, {})
+        brand_row = brand_reviews.get(key)
+        has_brand_price = bool(brand_row and brand_row.get("price_inr") and
+                               0 <= (now.date() - datetime.fromisoformat(brand_row["checked_on"]).date()).days < 2)
         croma_reference = research["croma_listed_prices"].get(key)
         if price_candidates:
             badge = '<span class="phone-watch-status has-price">Price and stock checked</span>'
         else:
-            has_reference = bool(model_research.get("reference") or croma_reference)
+            has_reference = bool(model_research.get("reference") or croma_reference or has_brand_price)
             reference_count += has_reference
             label = "Store price reference" if has_reference else "Check price and stock"
             badge = f'<span class="phone-watch-status no-price">{label}</span>'
-        model_details = render_research(model_research, research["reviewed_on"], bool(price_candidates))
+        model_details = render_research(model_research, research["reviewed_on"], bool(price_candidates or brand_row))
         if not model_details:
             summary = card_spec_summary(card)
             model_details = f'<p class="phone-watch-specs">{esc(summary) if summary else "Manufacturer specifications are available in the dialog."}</p>'
@@ -788,28 +836,33 @@ def publish(output, snapshot_path=None):
             )
             for store in PLATFORMS
         )
+        brand_note = (render_brand_review(brand_row, now.date())
+                      if not price_candidates else "")
+        model_image = render_image(media.get(key, {}), output, name, dialog_id, first=not first_photo_rendered)
+        first_photo_rendered = first_photo_rendered or bool(model_image)
+        photo_class = "" if model_image else " phone-watch-card-text"
         groups[group].append(
-            f'<article class="phone-watch-card" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + render_image(media.get(key, {}), output, name, dialog_id, key, first=index == 1) +
+            f'<article class="phone-watch-card{photo_class}" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
-            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul></div>' +
+            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul>{brand_note}</div>' +
             render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {})) + '</article>'
         )
     render_home_watch(output, rows, cards, media, stores, now)
     total = sum(map(len, groups.values()))
     check_count = total - in_stock_count - reference_count
     group_titles = {
-        "reported-top-five": ("Start here · India sales Top 5", "These models appeared in Counterpoint’s India sell-through Top 5 for Q2 2026."),
-        "market-tracked": ("Also tracked in India market reports", "These models or their portfolios appear in Counterpoint tracking or Omdia shipment coverage."),
+        "reported-top-five": ("Start here · India sales Top 5", "Ranked by Counterpoint’s Q3 2026 India retail sales share, not by our recommendations or commission."),
+        "market-tracked": ("Also tracked in India market reports", "These models were in a previous India sales Top 5 or appear in Counterpoint tracking or Omdia shipment coverage."),
         "india-product": ("More phones with official India listings", "These phones have a manufacturer India product page to support checking the model and its specifications."),
     }
     updated_at = esc(now.strftime("%d %b %Y, %H:%M IST"))
     page = (
         '<h1>India Top 30 Phones · Price Watch</h1>'
         '<p>Compare prices for 30 phones in India and check offers on Amazon, Flipkart and Croma. '
-        'Coupon World selects these models using India market reports and manufacturer product pages.</p>'
+        'This is a curated watchlist, not a nationwide Top 30 sales ranking.</p>'
         f'<p><strong>All {total} phones are listed below.</strong> As of the {updated_at} page update, '
         f'{in_stock_count} had a retailer price with stock confirmed within the previous 36 hours for Delhi PIN 110001. '
-        f'{reference_count} had a store price reference with stock to be confirmed, and {check_count} had '
+        f'{reference_count} had a store price reference without a confirmed in-stock retailer check, and {check_count} had '
         'retailer links to check the price.</p>'
         '<p>Prices vary by storage, colour, seller and delivery PIN. Confirm your variant, '
         'availability and total price at checkout.</p>'
@@ -820,13 +873,13 @@ def publish(output, snapshot_path=None):
         '<aside class="phone-watch-selection" aria-label="Why these 30 phones">'
         '<h2>Why these 30?</h2>'
         '<p>Start with phones named in an India sales Top 5. The rest have market-report coverage or an official India product listing. '
-        'The groups reflect the evidence for inclusion. Each card links to its source.</p>'
+        'The groups reflect the evidence for inclusion. Each card links to its source. No paid placement determines their order.</p>'
         '<nav aria-label="Jump to phone groups">' +
         " ".join(f'<a href="#{key}">{esc(title.split(" · ")[-1])} ({len(groups[key])})</a>'
                  for key, (title, _) in group_titles.items()) + '</nav></aside>'
     )
     price_rows = []
-    for row in rows[:10]:
+    for row in display_rows[:10]:
         key = row["model_key"]
         card = cards[key]
         name = phone_name(card)
@@ -854,7 +907,7 @@ def publish(output, snapshot_path=None):
     target = output / ROUTE.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, render_watch_schema(rows, cards))
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v1"><script defer src="/assets/phone-watch-dialog.js"></script>\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v3"><script defer src="/assets/phone-watch-dialog.js?v=brand-fallback"></script>\n</head>'), encoding="utf-8")
     target = output / SNAPSHOT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")

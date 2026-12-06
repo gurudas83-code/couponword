@@ -29,7 +29,7 @@ jobs:
       - name: Test exact-model Cuelinks offers and bank-eligibility rendering
         run: python -m unittest -q test_cuelinks_model_offers
       - name: Validate daily price-watch exact variant gaps and freshness
-        run: python -m unittest -q test_daily_phone_prices
+        run: python -m unittest -q test_daily_phone_prices test_brand_store_price_reviews
       - name: Test sitemap canonical and indexability gates
         run: python -m unittest -q test_sitemap_canonical_audit
       - name: Test read-only live-indexing evidence with offline fixtures

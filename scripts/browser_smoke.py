@@ -774,13 +774,22 @@ def run(root: Path):
                     cards = page.locator(".phone-watch-card")
                     count = cards.count()
                     assert count == 30, width
-                    assert cards.locator("img").count() == count, width
+                    photos = cards.locator("figure img")
+                    text_cards = page.locator(".phone-watch-card-text")
+                    assert 0 < photos.count() < count
+                    assert text_cards.count() + photos.count() == count, width
+                    assert not text_cards.locator("img").count(), width
+                    assert not cards.locator("img[src*='phone-illustrations']").count(), width
+                    assert page.locator("#reported-top-five .phone-watch-details h2").all_text_contents() == [
+                        "OPPO A6x 5G", "vivo Y11 5G", "vivo Y31 5G", "Apple iPhone 17", "vivo Y21 5G",
+                    ], width
                     assert cards.locator(".phone-watch-store-link").count() == count * 3, width
                     assert cards.locator(".phone-watch-status").count() == count, width
                     for store in ("Amazon", "Flipkart", "Croma"):
                         assert cards.get_by_role("link", name=f"Check price on {store} ↗", exact=True).count() > 0, width
                     if count:
-                        loaded_image = cards.first.locator("img")
+                        photo_card = page.locator(".phone-watch-card:not(.phone-watch-card-text)").first
+                        loaded_image = photo_card.locator("img")
                         loaded_image.scroll_into_view_if_needed()
                         assert loaded_image.get_attribute("loading") == "eager", width
                         # Wait for a real, successful image load, not just DOM attachment.
@@ -790,7 +799,7 @@ def run(root: Path):
                                        return img && img.complete && img.naturalWidth > 0;}"""
                         )
                         loaded_image.evaluate("img => img.decode()")
-                        assert cards.first.locator(".phone-watch-details h2").bounding_box()["x"] > loaded_image.bounding_box()["x"], width
+                        assert photo_card.locator(".phone-watch-details h2").bounding_box()["x"] > loaded_image.bounding_box()["x"], width
                     for card in cards.all() if width == 1440 else [cards.first]:
                         title = card.locator("h2 button")
                         title.click()
@@ -801,9 +810,9 @@ def run(root: Path):
                         assert dialog.locator(".phone-watch-store-link").count() == 3, width
                         page.keyboard.press("Escape")
                         assert not dialog.is_visible(), width
-                    cards.first.locator(".phone-watch-image-button").click()
-                    assert cards.first.locator("dialog").is_visible(), width
-                    cards.first.locator("dialog").get_by_role("button", name="Close").click()
+                    photo_card.locator(".phone-watch-image-button").click()
+                    assert photo_card.locator("dialog").is_visible(), width
+                    photo_card.locator("dialog").get_by_role("button", name="Close").click()
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     page.locator('main a[href="/phones/upcoming-india/"]').click()
                     page.wait_for_url("**/phones/upcoming-india/")
