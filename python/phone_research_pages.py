@@ -240,10 +240,23 @@ def display_specs(specs: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
         found = re.findall(r"[0-9]+(?:\.[0-9]+)?", text.replace(",", ""))
         return [float(x) for x in found]
     drop = set()
-    pairs = [("battery_capacity_description", "battery_mah_typical"), ("display_refresh_description", "display_refresh_max_hz"),
-             ("front_camera_system", "front_mp"), ("display_resolution", "display_resolution_description")]
-    for extra, base in pairs:
-        if extra in values and base in values and num(values[extra])[:2] == num(values[base])[:2]:
+    # Equal numbers do not imply equal specs: "12 MP autofocus" and
+    # "12 MP" or "ProMotion 120 Hz adaptive" and "120 Hz" are not duplicates.
+    pairs = [
+        ("battery_capacity_description", "battery_mah_typical", r"m\s?ah|typ(?:ical)?|battery|capacity"),
+        ("display_refresh_description", "display_refresh_max_hz", r"hz|refresh|rate|up|to|max(?:imum)?"),
+        ("front_camera_system", "front_mp", r"mp|mega\s?pixels?|front|selfie|camera"),
+        ("display_resolution", "display_resolution_description", r"pixels?|x|resolution"),
+    ]
+    for extra, base, permitted in pairs:
+        if extra not in values or base not in values:
+            continue
+        extra_nums, base_nums = num(values[extra]), num(values[base])
+        if not extra_nums or extra_nums != base_nums:
+            continue
+        words = re.sub(r"[0-9.,]+", "", values[extra].casefold())
+        words = re.sub(r"\b(?:" + permitted + r")\b", "", words)
+        if not re.sub(r"[\s();:,.×*+×-]", "", words):
             drop.add(extra)
     # Samsung records give the short display row twice ("Dynamic AMOLED 2X" as
     # both "Display technology" and "Display details"); show it once.

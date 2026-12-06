@@ -26,6 +26,16 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(enrich({"model_key":"apple|iphone 15 pro 256gb"}), {"model_key":"apple|iphone 15 pro 256gb"})
         self.assertNotIn("storage_gb", enrich({"model_key":"apple|iphone 15","specifications":{}})["audit_extra_specifications"])
 
+    def test_numeric_duplicate_filter_does_not_erase_camera_or_display_details(self):
+        from python.phone_research_pages import display_specs
+        make = lambda values: {key: {"value": value} for key,value in values.items()}.items()
+        specs = {"front_mp":"12", "front_camera_system":"12 MP TrueDepth front camera with autofocus",
+                 "display_refresh_max_hz":"120", "display_refresh_description":"ProMotion adaptive refresh up to 120 Hz"}
+        rendered = dict(display_specs(make(specs)))
+        self.assertTrue(set(specs).issubset(rendered))
+        plain = {"front_mp":"12", "front_camera_system":"12 MP front camera"}
+        self.assertNotIn("front_camera_system", dict(display_specs(make(plain))))
+
     def test_five_entries_are_in_generated_detail_feed_not_offer_snapshot(self):
         dest = Path(__file__).with_name("public")
         cards = json.loads((dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]
