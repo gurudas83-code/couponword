@@ -431,7 +431,7 @@
     // Import only the eight source-reviewed missing market identities.
     // They remain separate from the original 232-card registry, ratings and offers.
     var cataloguePreload = document.getElementById("cw-catalogue-preload");
-    var catalogueUrl = cataloguePreload ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=identity-review-20261125";
+    var catalogueUrl = cataloguePreload && typeof cataloguePreload.getAttribute === "function" ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=identity-review-20261125";
     var coreFetch = fetch(catalogueUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("research catalogue unavailable");
