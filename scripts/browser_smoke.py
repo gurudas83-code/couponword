@@ -589,6 +589,16 @@ def run(root: Path):
                     )
                     page.goto(url + "phones/", wait_until="domcontentloaded", timeout=30000)
                     assert page.locator(".phone-catalogue-card").count() == 50, width
+                    finder = page.locator("#phone-hub-query")
+                    finder.fill("Galaxy A36")
+                    assert page.locator(".phone-catalogue-card:visible").count() == 1
+                    assert "Galaxy A36" in page.locator(".phone-catalogue-card:visible").inner_text()
+                    finder.fill("no-such-model-zzz")
+                    assert page.locator(".phone-hub-empty").is_visible()
+                    page.locator("#phone-hub-clear").click()
+                    assert page.locator(".phone-catalogue-card:visible").count() == 50
+                    assert page.evaluate("document.activeElement.id") == "phone-hub-query"
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
                     assert page.locator('a[href="/phones/samsung-galaxy-a56-5g/"]').count() >= 1, width
                     assert page.locator('a[href="/phones/apple-iphone-17/"]').count() >= 1, width
                     assert page.locator('a[href="/phones/google-pixel-10/"]').count() >= 1, width

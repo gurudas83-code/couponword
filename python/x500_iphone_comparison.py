@@ -159,7 +159,7 @@ def publish(destination: Path) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(markup, encoding="utf-8")
     compare_hub = destination / "compare/index.html"
-    for target in (compare_hub, destination / "phones/index.html"):
+    for target in (compare_hub,):
         if not target.is_file():
             continue
         markup = target.read_text(encoding="utf-8")
