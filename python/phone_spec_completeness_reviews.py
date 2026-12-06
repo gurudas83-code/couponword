@@ -14,6 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
+ois comparison_software rear_ultrawide_note ip_rating security_cadence
 """.split())
 
 
@@ -31,6 +32,8 @@ def source_manifest():
             raise ValueError("Apple audit requires the reviewed India model technical specification")
         for field, fact in row["fields"].items():
             if (field not in ALLOWED or not isinstance(fact.get("label"), str) or
+                    not _device_source(fact.get("source_url", url)) or
+                    (fact.get("status") not in (None, "not_disclosed")) or
                     not isinstance(fact.get("value"), str) or not 0 < len(fact["label"]) < 75 or
                     not 0 < len(fact["value"]) < 320):
                 raise ValueError("Invalid specification review field: " + field)
@@ -50,7 +53,7 @@ def enrich(card):
         value = existing.get("value") if isinstance(existing, dict) else existing
         if value not in (None, "", [], {}):
             continue
-        accepted[key] = dict(fact, source_url=review["source_url"], checked_on=data["checked_on"])
+        accepted[key] = dict(fact, source_url=fact.get("source_url", review["source_url"]), checked_on=data["checked_on"])
     if accepted:
         card["audit_extra_specifications"] = accepted
     return card

@@ -282,6 +282,116 @@
           "value": "512 GB; model option in Apple specification, not a verified retailer listing"
         }
       }
+    },
+    "redmi|redmi note 15 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical image stabilization",
+          "value": "Yes — 108 MP main rear camera"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Xiaomi HyperOS · Xiaomi promises 4 years of OS updates and 6 years of security patches"
+        }
+      }
+    },
+    "vivo|t5x": {
+      "source_url": "https://www.vivo.com/in/products/param/t5x",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — vivo lists a 50 MP main and a 2 MP bokeh camera"
+        },
+        "ois": {
+          "label": "Optical image stabilization",
+          "value": "Not stated in vivo's India camera specifications",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "OriginOS 6 (Android 16) · Support duration not stated"
+        },
+        "security_cadence": {
+          "label": "Security patch schedule",
+          "value": "Currently listed for monthly patches; duration not stated",
+          "source_url": "https://www.vivo.com/en/security"
+        }
+      }
+    },
+    "vivo|t5x 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/t5x",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — vivo lists a 50 MP main and a 2 MP bokeh camera"
+        },
+        "ois": {
+          "label": "Optical image stabilization",
+          "value": "Not stated in vivo's India camera specifications",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "OriginOS 6 (Android 16) · Support duration not stated"
+        },
+        "security_cadence": {
+          "label": "Security patch schedule",
+          "value": "Currently listed for monthly patches; duration not stated",
+          "source_url": "https://www.vivo.com/en/security"
+        }
+      }
+    },
+    "oppo|k13 turbo": {
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — OPPO lists a 50 MP main and a 2 MP monochrome camera",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ois": {
+          "label": "Optical image stabilization",
+          "value": "Yes — 50 MP main rear camera"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "ColorOS 15.0 · Support duration not stated in the India specifications",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ip_rating": {
+          "label": "Water / dust resistance",
+          "value": "IP66 / IP68 / IP69"
+        }
+      }
+    },
+    "oppo|k13 turbo 5g": {
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — OPPO lists a 50 MP main and a 2 MP monochrome camera",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ois": {
+          "label": "Optical image stabilization",
+          "value": "Yes — 50 MP main rear camera"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "ColorOS 15.0 · Support duration not stated in the India specifications",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ip_rating": {
+          "label": "Water / dust resistance",
+          "value": "IP66 / IP68 / IP69"
+        }
+      }
     }
   }
 }
