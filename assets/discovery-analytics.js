@@ -1,6 +1,8 @@
 /* Use the site's existing GA4 property. Send platform categories, not raw queries. */
 (function () {
   'use strict';
+  if (window.cwDiscoveryAnalyticsInitialized) return;
+  window.cwDiscoveryAnalyticsInitialized = true;
   function platform(value) {
     var host;
     try { host = new URL(value).hostname.toLowerCase(); } catch (_) { return 'direct_or_unattributed'; }
@@ -87,7 +89,7 @@
   var source = arrival();
   observeVitals(source);
   var path = window.location.pathname;
-  send('discovery_landing', {discovery_source:source, landing_path:path, page_kind:path.indexOf('/phones/') === 0 ? 'phone_specification' : path.indexOf('/seo/') === 0 ? 'phone_guide' : path.indexOf('/guides/') === 0 ? 'guide_collection' : 'research'});
+  send('discovery_landing', {discovery_source:source, landing_path:path, page_kind:/^\/(?:hi\/)?phones\//.test(path) ? 'phone_specification' : path.indexOf('/seo/') === 0 ? 'phone_guide' : path.indexOf('/guides/') === 0 ? 'guide_collection' : 'research'});
   document.addEventListener('click', function (event) {
     var anchor = event.target.closest && event.target.closest('a[href]');
     var target = null;
