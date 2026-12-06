@@ -18,6 +18,22 @@ document.addEventListener("click", (event) => {
     const reference = card.querySelector(".phone-watch-reference");
     if (reference) prices.append(reference.cloneNode(true));
     prices.append(card.querySelector(".phone-watch-details ul").cloneNode(true));
+    const brand = card.querySelector(".phone-watch-brand-reference");
+    if (brand) prices.append(brand.cloneNode(true));
   }
   dialog.showModal();
 });
+
+function refreshBrandPrices() {
+  for (const note of document.querySelectorAll("[data-brand-checked]")) {
+    const checked = Date.parse(note.dataset.brandChecked + "T00:00:00+05:30");
+    const age = Date.now() - checked;
+    if (!Number.isFinite(age) || age < 0 || age >= 2 * 86400000) {
+      note.replaceChildren(note.querySelector("a"), " · Recheck price and stock");
+      delete note.dataset.brandChecked;
+    }
+  }
+}
+refreshBrandPrices();
+document.addEventListener("visibilitychange", refreshBrandPrices);
+window.setInterval(refreshBrandPrices, 60000);

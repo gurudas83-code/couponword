@@ -704,6 +704,8 @@ def build(output: Path) -> Path:
     _generate_research_catalogue(output)
     _merge_authorized_offer_snapshot(output)
     _merge_one_time_phone_observations(output)
+    from scripts.brand_store_price_reviews import publish as publish_brand_store_reviews
+    publish_brand_store_reviews(output)
     _generate_assistant_category_research(output)
     # Add the eight missing market-source models as a separate research lane;
     # never mutate the frozen 232-model catalogue or quality ranking.

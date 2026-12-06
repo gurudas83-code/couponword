@@ -745,6 +745,8 @@ def publish(output, snapshot_path=None):
     stores = {row["model_key"]: data.get("stores", {}).get(row["model_key"], {}) for row in rows}
     data = {**data, "stores": stores}
     now = datetime.now(IST)
+    from scripts.brand_store_price_reviews import load_reviews, render_brand_review
+    brand_reviews = load_reviews()
     research = json.loads((ROOT / "data/india_phone_watch_research.json").read_text(encoding="utf-8"))
     spec_reviews = json.loads((ROOT / "data/india_phone_watch_specs.json").read_text(encoding="utf-8"))
     media = {}
@@ -823,13 +825,15 @@ def publish(output, snapshot_path=None):
             )
             for store in PLATFORMS
         )
+        brand_note = (render_brand_review(brand_reviews.get(key), now.date())
+                      if not price_candidates else "")
         model_image = render_image(media.get(key, {}), output, name, dialog_id, first=not first_photo_rendered)
         first_photo_rendered = first_photo_rendered or bool(model_image)
         photo_class = "" if model_image else " phone-watch-card-text"
         groups[group].append(
             f'<article class="phone-watch-card{photo_class}" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
-            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul></div>' +
+            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul>{brand_note}</div>' +
             render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {})) + '</article>'
         )
     render_home_watch(output, rows, cards, media, stores, now)
@@ -892,7 +896,7 @@ def publish(output, snapshot_path=None):
     target = output / ROUTE.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, render_watch_schema(rows, cards))
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v2"><script defer src="/assets/phone-watch-dialog.js?v=optional-photo"></script>\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v3"><script defer src="/assets/phone-watch-dialog.js?v=brand-fallback"></script>\n</head>'), encoding="utf-8")
     target = output / SNAPSHOT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")

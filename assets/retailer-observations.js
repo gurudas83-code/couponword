@@ -72,6 +72,28 @@
       rows + "</tbody></table></div>" +
       (stores.size < 2 ? "<p>No same-configuration comparison across two fresh in-stock stores is available.</p>" : "");
   }
+  function brandListing(row) {
+    if (!row) return "";
+    var url;
+    try {
+      url = new URL(row.source_url);
+      if (url.protocol !== "https:" || url.username || url.password || url.port ||
+          !["www.apple.com", "store.google.com", "shop.iqoo.com", "shop.vivo.com",
+            "infinixmobiles.in", "www.motorola.in", "in.nothing.tech", "buy.realme.com",
+            "www.oneplus.in", "www.samsung.com", "www.mi.com", "www.oppo.com"].includes(url.hostname)) return "";
+    } catch (_) { return ""; }
+    var label = row.link_kind === "brand_store" ? "Check brand store" : "Official product page";
+    var link = '<a href="' + escape(url.href) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
+    var age = Date.now() - Date.parse(row.checked_on + "T00:00:00+05:30");
+    if (!Number.isFinite(age) || age < 0 || age >= 2 * 86400000)
+      return '<p class="api-observation-note">' + link + ' · Recheck price and stock</p>';
+    var price = Number.isInteger(row.price_inr) && row.price_inr > 0 && row.variant && row.link_kind === "brand_store";
+    var status = {delivery_unverified: "Check stock and delivery for your PIN",
+                  unavailable: "This variant was unavailable at the brand store",
+                  price_unverified: "No verified brand-store price"}[row.status] || "Check the brand directly";
+    return '<p class="api-observation-note"><strong>' + (price ? "Brand store price: ₹" + row.price_inr.toLocaleString("en-IN") : "Brand listing") +
+      '</strong> · ' + (row.variant ? escape(row.variant) + ' · ' : '') + escape(status) + ' · ' + escape(row.checked_on) + ' · ' + link + '</p>';
+  }
   function show(panel, payload, modelKey) {
     // Prefer the latest positive price for an exact saved configuration,
     // without altering product rank or mixing prices across variants.
@@ -85,8 +107,14 @@
       return latestPositive(b) - latestPositive(a);
     });
     panel._priceConfigurations = configurations;
+    var today = new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"});
+    var hasToday = configurations.some(function (entry) {
+      var stamp = latestPositive(entry);
+      return stamp && new Date(stamp).toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"}) === today;
+    });
+    var brand = hasToday ? "" : brandListing((payload.reviewed_brand_store_prices || {})[modelKey]);
     if (!configurations.length) {
-      panel.innerHTML = '<p role="status">No matching API price observation for this catalogue entry. This does not mean unavailable. Use the retailer links to check.</p>';
+      panel.innerHTML = '<p role="status">No matching API price observation for this catalogue entry. This does not mean unavailable. Use the retailer links to check.</p>' + brand;
       return;
     }
     var id = "api-price-config-" + (++sequence);
@@ -95,7 +123,7 @@
       configurations.map(function (configuration, index) {
         return '<option value="' + index + '">' + escape(configuration.variant) + "</option>";
       }).join("") + '</select><label>Check this configuration against your budget (₹)<input type="number" min="1" step="1" inputmode="numeric" data-price-budget placeholder="Optional price cap"></label><div data-price-table></div>' +
-      '<p class="api-observation-note">Prices can change. Bank/exchange offers and delivery charges are excluded. Confirm India variant, seller condition, warranty and delivery with the retailer. Manufacturer specifications remain separately sourced. Price has 0% weight in product quality ranking.</p>';
+      '<p class="api-observation-note">Prices can change. Bank/exchange offers and delivery charges are excluded. Confirm India variant, seller condition, warranty and delivery with the retailer. Manufacturer specifications remain separately sourced. Price has 0% weight in product quality ranking.</p>' + brand;
     renderConfiguration(panel, configurations[0]);
     panel.querySelector("[data-price-config]").addEventListener("change", function (event) {
       renderConfiguration(panel, configurations[Number(event.target.value)]);
@@ -120,7 +148,7 @@
     }
     panel.innerHTML = '<p role="status">Loading saved price checks…</p>';
     if (!snapshotPromise) {
-      snapshotPromise = fetch("/data/retailer_price_observations.json?v=20261206-catalogue", {credentials: "omit"}).then(function (response) {
+      snapshotPromise = fetch("/data/retailer_price_observations.json?v=20261206-brand-fallback", {credentials: "omit"}).then(function (response) {
         if (!response.ok) throw new Error("Observation file unavailable");
         return response.json();
       }).then(function (payload) {
