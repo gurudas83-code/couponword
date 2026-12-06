@@ -174,7 +174,7 @@ def publish(destination: Path):
                      r'\1 › <a href="/guides/phone-budget-guides/">Phone guides</a></p>', src, count=1)
         if '</article>' not in src or 'cw-rank-original-hero' not in src:
             raise RuntimeError("Specialty guide layout changed")
-        return src.replace('</article>', '</article>' + answer, 1)
+        return insert_first_answer(src, answer)
     for route, (band, query, intent) in SPECIALTY_ROUTES.items():
         answer = summary(*band, snapshots[query], asof, intent=intent, query=query)
         decorate(destination / route, lambda src: specialize(src, answer))
