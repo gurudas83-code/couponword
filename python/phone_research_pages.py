@@ -383,8 +383,8 @@ def search_title(title: str, specs: dict) -> str:
 def html_doc(title: str, description: str, path: str, body: str, structured: dict) -> str:
     canonical = SITE + path
     js = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c")
-    hub_assets = ('<link rel="stylesheet" href="/assets/phone-catalogue-hub.css?v=20261206">'
-                  '<script defer src="/assets/phone-catalogue-filter.js?v=20261206"></script>') if path == HUB else ""
+    hub_assets = ('<link rel="stylesheet" href="/assets/phone-catalogue-hub.css?v=20261206-r2">'
+                  '<script defer src="/assets/phone-catalogue-filter.js?v=20261206-r2"></script>') if path == HUB else ""
     footer_note = (
         "This catalogue shows specifications, not live prices or stock. As an Amazon Associate I earn from qualifying purchases."
         if path == HUB else
