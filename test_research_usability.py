@@ -85,5 +85,16 @@ class UsabilityTests(unittest.TestCase):
                     self.assertEqual(content.count('id="budget-band"'), 1)
 
 
+    def test_5g_buyer_route_leads_with_exact_variants(self):
+        html = (ROOT / "public/seo/mobiles-under-15000-5g.html").read_text(encoding="utf-8")
+        self.assertIn('rel="canonical" href="https://coupon-world.in/seo/mobiles-under-15000-5g.html"', html)
+        self.assertLess(html.index('id="pick-g37"'), html.index('Related buying guides'))
+        self.assertEqual(html.count('class="cw5-card"'), 5)
+        moto = html.split('id="pick-g37"', 1)[1].split('</article>', 1)[0]
+        self.assertIn("4GB/64GB", moto)
+        self.assertIn("idsku=703", moto)
+        self.assertNotIn("idsku=665", moto)
+        self.assertIn('data-feedback-kind="under15k_5g"', html)
+
 if __name__ == '__main__': unittest.main()
 
