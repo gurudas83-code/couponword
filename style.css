@@ -1674,10 +1674,9 @@ body.clean-ui .cw-compact-phone{min-width:0;border-color:#c9ddd8;border-radius:1
 .research-top3-result{display:flex;flex-direction:column}
 .research-top3-grid .research-top3-result .mobile-research-result-card{height:auto;flex:1}
 .research-verified-top3>[data-research-compare-picks]{scroll-margin-top:5rem}
-/* Price Watch: keep verified photos, omit visual stand-ins. */
+/* Price Watch: show licensed model photos or clearly labeled artwork. */
 .cw-home-watch-set+ .cw-home-watch-set{margin-top:26px}
 .cw-home-watch-set>h3{margin:0 0 4px;font-size:1.15rem;color:#17314d}
 .cw-home-watch-set>p{margin:0 0 12px;color:#465d72}
 .cw-watch-tile-copy h4{font-size:1.15rem;line-height:1.3;margin:0;color:#17314d}
 .cw-watch-tile-copy h4 a{color:inherit;text-decoration:none}
-.cw-watch-tile.cw-watch-tile-text{display:flex}

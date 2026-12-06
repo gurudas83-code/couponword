@@ -129,7 +129,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
             "availability": "in_stock", "observed_at": date.isoformat(),
         }]}
 
-    def test_homepage_showcases_gap_once_and_omits_generic_photo(self):
+    def test_homepage_showcases_gap_once_with_labeled_generic_artwork(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from scripts.daily_phone_prices import render_home_watch
@@ -148,8 +148,34 @@ class SameVariantPriceGapTests(unittest.TestCase):
         self.assertNotIn("₹18,649", html)
         self.assertIn("Compared with ₹22,999 at Croma", html)
         self.assertIn("price_watch_matched_gap", html)
+        self.assertIn("original-generic-phone.svg", html)
+        self.assertIn("Original generic artwork · NOT an actual model photo", html)
         self.assertNotIn("generic-3d", html)
         self.assertEqual(html.count("<article "), 1)
+
+    def test_watch_artwork_is_fallback_and_exact_photo_keeps_credit(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.daily_phone_prices import ROOT, GENERIC_PHONE_ART, render_image
+        from xml.etree import ElementTree
+        svg = ROOT / GENERIC_PHONE_ART.lstrip("/")
+        self.assertLess(svg.stat().st_size, 4096)
+        self.assertTrue(ElementTree.parse(svg).getroot().tag.endswith("svg"))
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            photo = {"url": "/phone.webp", "source": "https://example.com/source",
+                     "author": "Example credit", "license_url": "https://example.com/license", "license": "Example license"}
+            artwork = render_image({"photo": photo}, path, "Model 5G", "watch-spec-5g")
+            self.assertIn('alt=""', artwork)
+            self.assertIn('data-phone-dialog="watch-spec-5g"', artwork)
+            self.assertIn("Original generic artwork · NOT an actual model photo", artwork)
+            (path / "phone.webp").touch()
+            real = render_image({"photo": photo}, path, "Model 5G", "watch-spec-5g", first=True)
+            self.assertIn('alt="Model 5G model photograph"', real)
+            self.assertIn('loading="eager"', real)
+            self.assertIn("Example credit", real)
+            self.assertIn("Example license", real)
+            self.assertNotIn(GENERIC_PHONE_ART, real)
 
     def test_homepage_reserves_space_for_midrange_when_gaps_absent(self):
         from pathlib import Path
