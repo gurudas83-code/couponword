@@ -284,7 +284,7 @@ def _feed_card(model: dict, route: str, checked: str) -> dict:
     if gpu:
         spec["gpu"] = gpu
     model_key = model["model_key"]
-    return {
+    card = {
         "model_key": model_key, "model": model["name"], "brand": model["brand"],
         "audit_display_name": model["name"], "source_audit_overlay": True,
         "status": "RESEARCH_ONLY", "status_reason": "Reviewed model evidence; not a live retailer quote or verified checkout.",
@@ -297,6 +297,8 @@ def _feed_card(model: dict, route: str, checked: str) -> dict:
         "purchase_eligible": False, "current_stock_verified": False, "current_price_verified": False,
         **ranked,
     }
+    from python.phone_spec_completeness_reviews import enrich
+    return enrich(card)
 
 
 def _source_routes(output: Path, existing_models: list[dict]) -> dict[str, list[str]]:
@@ -372,7 +374,8 @@ def publish(output: Path) -> dict:
         route = _reusable_route(output, model, existing)
         card = _feed_card(model, route or "", checked)
         gpu = card["specifications"].get("gpu")
-        detail = _detail(model, checked, gpu=gpu)
+        from python.phone_spec_completeness_reviews import render_extra_specs
+        detail = _detail(model, checked, gpu=gpu) + render_extra_specs(card)
         if route:
             path = output / route.strip("/") / "index.html"
             prior = path.read_text(encoding="utf-8")

@@ -41,6 +41,8 @@ class PhoneCompletenessTests(unittest.TestCase):
         cards = json.loads((dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]
         manifest = source_manifest()["models"]
         audited = {c["model_key"]:c for c in cards if c.get("audit_extra_specifications")}
+        india_cards = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())["model_cards"]
+        audited.update({c["model_key"]: c for c in india_cards if c.get("audit_extra_specifications")})
         self.assertTrue(set(manifest).issubset(audited))
         for key in manifest:
             self.assertFalse(set(audited[key]["specifications"]) & set(audited[key]["audit_extra_specifications"]))
@@ -61,3 +63,20 @@ class PhoneCompletenessTests(unittest.TestCase):
         js = (dest / "mobile-research-preview.js").read_text()
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
+
+    def test_infinix_exact_india_fallback_and_conflicting_source_handling(self):
+        from python.phone_spec_completeness_reviews import _field_source
+        card = enrich({"model_key": "infinix|hot 11", "specifications": {}})
+        gpu = card["audit_extra_specifications"]["gpu"]
+        self.assertEqual(gpu["value"], "Arm Mali-G52 MC2")
+        self.assertIn("Exact India retailer listing", render_extra_specs(card))
+        self.assertIn("Chip manufacturer", render_extra_specs(card))
+        self.assertFalse(_field_source("infinix|hot 30i", "gpu", gpu, ""))
+        card = enrich({"model_key": "infinix|note 40x 5g", "specifications": {}})
+        extra = card["audit_extra_specifications"]
+        self.assertNotIn("ois", extra)
+        self.assertEqual(extra["display_resolution"]["value"], "2460 × 1080 pixels")
+        self.assertIn("18 W", extra["wired_charge_reference"]["value"])
+        self.assertEqual(extra["display_resolution"]["source_kind"], "exact_india_listing")
+        card = enrich({"model_key": "infinix|hot 50 5g", "specifications": {}})
+        self.assertEqual(card["audit_extra_specifications"]["ois"]["status"], "not_disclosed")

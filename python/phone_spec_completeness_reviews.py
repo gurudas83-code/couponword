@@ -15,6 +15,7 @@ storage_options storage_gb cpu_layout neural_engine display_brightness dimension
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
+chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
 
 # Exact handset display reporting, not flicker/PWM, game frame rate or a sibling panel.
@@ -55,11 +56,41 @@ APPLE_INDIA_PRODUCT_SPECS = {
     "apple|iphone air": "https://www.apple.com/in/iphone-air/specs/",
 }
 
+# Fixed exact India listing paths, never offer/price evidence.
+INDIA_LISTING = {
+    "infinix|hot 11": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
+    "infinix|hot 30i": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895",
+    "infinix|note 40x 5g": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804",
+}
+CHIP_SOURCE = {
+    ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
+}
+EXACT_REVIEW = {
+    ("infinix|gt 30 pro", "ois"): "https://www.fonearena.com/blog/457383/infinix-gt-30-pro-review.html",
+}
+LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "comparison_refresh_note",
+                           "battery_capacity_description", "weight", "rear_camera_system",
+                           "front_camera_detail", "rear_ultrawide_note", "comparison_software",
+                           "wired_charge_reference", "ip_rating"))
+SOURCE_LABELS = {
+    "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
+    "independent_model_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
+    "exact_india_listing": ("Exact India retailer listing", "सटीक भारतीय रिटेलर लिस्टिंग"),
+    "matched_chipmaker": ("Chip manufacturer", "चिप निर्माता"),
+}
+
 def _field_source(key, field, fact, default):
     url = fact.get("source_url", default)
     if fact.get("source_kind") == "independent_refresh_review":
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
-    return fact.get("source_kind") is None and _device_source(url)
+    kind = fact.get("source_kind")
+    if kind == "independent_model_review":
+        return url == EXACT_REVIEW.get((key, field))
+    if kind == "exact_india_listing":
+        return field in LISTING_FIELDS and url == INDIA_LISTING.get(key)
+    if kind == "matched_chipmaker":
+        return url == CHIP_SOURCE.get((key, field))
+    return kind is None and _device_source(url)
 
 
 @lru_cache(maxsize=1)
@@ -68,8 +99,10 @@ def source_manifest():
     date.fromisoformat(data["checked_on"])
     for key, row in data["models"].items():
         url = row["source_url"]
+        valid_row_source = (row.get("source_kind") == "phone_manufacturer" and _device_source(url)) or (
+            row.get("source_kind") == "exact_india_listing" and url == INDIA_LISTING.get(key))
         if (not re.fullmatch(r"[a-z0-9 /+.-]+\|[a-z0-9 +./-]+", key) or
-                row.get("source_kind") != "phone_manufacturer" or not _device_source(url)):
+                not valid_row_source):
             raise ValueError("Invalid specification review data: " + key)
         if key.startswith("apple|") and url != APPLE_INDIA_PRODUCT_SPECS.get(key) and (
                 urlsplit(url).hostname != "support.apple.com" or not re.fullmatch(r"/en-in/\d{6}", urlsplit(url).path)):
@@ -108,13 +141,11 @@ def render_extra_specs(card, *, hindi=False):
     if not fields:
         return ""
     title = "निर्माता से सत्यापित अतिरिक्त स्पेसिफिकेशन" if hindi else "More specifications verified from the manufacturer"
-    independent = any(fact.get("source_kind") == "independent_refresh_review" for fact in fields.values())
-    if independent:
+    mixed = any(fact.get("source_kind") in SOURCE_LABELS for fact in fields.values())
+    if mixed:
         title = "स्रोतों से सत्यापित अतिरिक्त स्पेसिफिकेशन" if hindi else "More source-verified specifications"
     def source_label(fact):
-        if fact.get("source_kind") == "independent_refresh_review":
-            return "स्वतंत्र समीक्षा" if hindi else "Independent hands-on review"
-        return "कंपनी का स्रोत" if hindi else "Manufacturer source"
+        return SOURCE_LABELS.get(fact.get("source_kind"), ("Manufacturer source", "कंपनी का स्रोत"))[int(hindi)]
     rows = "".join(
         f'<div><dt>{escape(fact["label"])}</dt><dd>{escape(fact["value"])} · '
         f'<a href="{escape(fact["source_url"], quote=True)}">{source_label(fact)}</a></dd></div>'

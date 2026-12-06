@@ -332,10 +332,10 @@
       return fact && fact.label && fact.value && /^https:\/\/[^\s<>"']+$/i.test(String(fact.source_url || ""));
     }).map(function (fact) {
       return '<li><span>' + escapeHtml(fact.label) + '</span><strong>' +
-        escapeHtml(fact.value) + '</strong> ' + link(fact.source_url, fact.source_kind === "independent_refresh_review" ? "Independent hands-on review" : "Manufacturer source") + '</li>';
+        escapeHtml(fact.value) + '</strong> ' + link(fact.source_url, auditSourceLabel(fact, "Manufacturer source")) + '</li>';
     }).join("");
     if (auditedDetails) {
-      var mixedAudit = Object.values(card.audit_extra_specifications || {}).some(function (fact) { return fact.source_kind === "independent_refresh_review"; });
+      var mixedAudit = Object.values(card.audit_extra_specifications || {}).some(function (fact) { return auditSourceLabel(fact, "") !== ""; });
       details += '<p class="mobile-research-known"><strong>' +
         (mixedAudit ? 'More source-verified specifications:' : 'More manufacturer-verified specifications:') + '</strong></p>' +
         '<ul class="mobile-research-model-specs">' + auditedDetails + '</ul>';
@@ -455,7 +455,7 @@
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=budget-eligibility-v2", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-035-045", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -1226,6 +1226,13 @@
        '<p class="mobile-research-gate">Model-targeted retailer searches only, not exact-SKU purchase links. Exact listing links appear only where a retailer ID, model and physical variant were separately verified. Other retailer links are model searches. Confirm RAM/storage, current price, stock and delivery on retailer sites.</p></div></article>';
   }
 
+  function auditSourceLabel(fact, fallback) {
+    if (fact.source_kind === "independent_refresh_review" || fact.source_kind === "independent_model_review") return "Independent hands-on review";
+    if (fact.source_kind === "exact_india_listing") return "Exact India retailer listing";
+    if (fact.source_kind === "matched_chipmaker") return "Chip manufacturer";
+    return fallback;
+  }
+
   function renderSelectedComparison() {
     if (savedShortlistButton) {
       savedShortlistButton.hidden = comparisonSelection.length === 0;
@@ -1269,7 +1276,7 @@
         var validSource = /^https:\/\/[^\s<>"']+$/i.test(source);
         return { value: value, confirmed: validSource && item.status !== "not_disclosed",
           html: (item.status === "not_disclosed" ? '<span class="research-missing-evidence">' + escapeHtml(value) + '</span>' : escapeHtml(value)) +
-            (validSource ? ' <a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer" aria-label="Source for ' + escapeHtml(key) + '">' + (item.source_kind === "independent_refresh_review" ? "Independent review" : "Source") + '</a>' :
+            (validSource ? ' <a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer" aria-label="Source for ' + escapeHtml(key) + '">' + auditSourceLabel(item, "Source") + '</a>' :
             ' <small>(source link unavailable)</small>') };
       }).filter(function (part) {
         if (seen.has(part.value)) return false;

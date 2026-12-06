@@ -1837,6 +1837,396 @@
           "value": "OIS and EIS on the main wide and telephoto cameras"
         }
       }
+    },
+    "infinix|gt 30 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No OIS on the main rear camera in the India hands-on review",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.fonearena.com/blog/457383/infinix-gt-30-pro-review.html"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 30 W"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "4 Cortex-A715 cores up to 3.35 GHz + 4 Cortex-A510 cores up to 2.2 GHz"
+        }
+      }
+    },
+    "infinix|hot 11": {
+      "source_kind": "exact_india_listing",
+      "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "MediaTek Helio G70",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Arm Mali-G52 MC2",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g70"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.6-inch IPS LCD",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2408 × 1080 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "13 MP main camera (f/1.8) plus depth sensor",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed for the India X662",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.0",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "201 g",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5200 mAh",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "XOS 7.6 based on Android 11; update end date not confirmed",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        }
+      }
+    },
+    "infinix|hot 30i": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/products/hot-30i",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "MediaTek Helio G37"
+        },
+        "comparison_refresh_note": {
+          "label": "Maximum display refresh rate",
+          "value": "Up to 90 Hz",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W over USB-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed; second sensor is the AI lens"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify OIS for the X669C",
+          "status": "not_disclosed"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP"
+        }
+      }
+    },
+    "infinix|hot 50 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs",
+      "fields": {
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W supported; a 10 W adapter is listed in the box"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify OIS",
+          "status": "not_disclosed"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 2K at 30 fps, or 1080p at 60 fps"
+        }
+      }
+    },
+    "infinix|hot 70 pro 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "The India listing describes a main camera and AI lens, not a dedicated ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify OIS",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "India listing advertises five years of updates including three major OS upgrades"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 2K at 30 fps, or 1080p at 60 fps"
+        }
+      }
+    },
+    "infinix|note 40 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/products/note-40-5g",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.78-inch AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2436 × 1080 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz; 60, 90 and 120 Hz modes listed"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1300 nits peak"
+        },
+        "rear_camera_system": {
+          "label": "Main rear camera",
+          "value": "108 MP with autofocus"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India lists OIS on the 108 MP main camera"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 33 W"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 15 W"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "185 g"
+        },
+        "ip_rating": {
+          "label": "Dust and splash resistance",
+          "value": "IP53"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "Infinix advertises two years of Android updates and 36 months of security patches",
+          "source_url": "https://battery.infinixmobility.com/note-40-5g"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Infinix India does not identify a dedicated ultrawide in its camera specification",
+          "status": "not_disclosed"
+        }
+      }
+    },
+    "infinix|note 40x 5g": {
+      "source_kind": "exact_india_listing",
+      "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.78-inch IPS LCD",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2460 × 1080 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "108 MP main + 2 MP + AI lens, per the India X6838 listing",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed for India X6838",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, per the India X6838 listing",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "18 W over USB-C, per the India X6838 listing",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "ip_rating": {
+          "label": "Dust and splash resistance",
+          "value": "IP52, per the India X6838 listing",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "Android 14; the listing does not confirm an update end date",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        }
+      }
+    },
+    "infinix|note 50x": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide documented in the India specification"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify OIS",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired, with up to 10 W reverse wired"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "XOS 15 based on Android 15"
+        }
+      }
+    },
+    "infinix|note 60 pro 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/products/launch-note-60-pro",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2644 × 1208 pixels"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical / 1600 nits HBM / 4500 nits peak"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz; 60, 90, 120 and 144 Hz modes listed"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP main camera"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP with autofocus and a 111.4° field of view"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 30 W"
+        }
+      }
+    },
+    "infinix|smart 8 128gb": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/pages/smart-8-specs",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed in the dual AI camera system"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify OIS",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "189 g"
+        }
+      }
+    },
+    "infinix|smart 8 hd": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed; rear cameras are 13 MP + AI lens"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify OIS",
+          "status": "not_disclosed"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "184 g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W (5 V / 2 A)"
+        }
+      }
     }
   }
 }
