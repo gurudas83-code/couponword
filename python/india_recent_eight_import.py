@@ -430,6 +430,7 @@ def _detail_page(card: dict) -> str:
     fold6 = card["model_key"] == "vivo|x fold6"
     route = detail_route(card["model_key"])
     from python.phone_graphics_evidence import display_label, short_gpu
+    from python.phone_spec_completeness_reviews import render_extra_specs
     specs = "".join(
         '<div class="cr-fact"><dt>' + escape(_field_name(key)) +
         '</dt><dd>' + escape(_unit_style(short_gpu(field) if key == 'gpu' else field["value"])) + ' · <a href="' +
@@ -512,7 +513,7 @@ def _detail_page(card: dict) -> str:
         ('<dl class="cr-detail-facts">' + specs + '</dl>' if specs else
          '<p>Manufacturer model source is recorded; technical fields are pending '
          'source-by-source verification. Do not assume missing specifications.</p>') +
-        '<h2>Price and availability</h2>'
+        render_extra_specs(card) + '<h2>Price and availability</h2>'
         + price_note + ("" if fold6 else dated_note) + '<h2>Check retailer listings</h2><ul>' + links + '</ul>'
         '<p><a href="' + escape(card["manufacturer_page"], quote=True) +
         '" rel="noopener noreferrer" target="_blank">Official manufacturer page '
@@ -534,8 +535,10 @@ def publish_recent(destination: Path) -> dict:
     payload = build_recent()
     from python.mobile_research_catalogue import apply_representative_illustrations
     from python.phone_graphics_evidence import enrich
+    from python.phone_spec_completeness_reviews import enrich as audit_specs
     for card in payload["model_cards"]:
         enrich(card)
+        audit_specs(card)
     apply_representative_illustrations(ROOT, payload["model_cards"], intake=True)
     count = publish_art(destination, payload["model_cards"])
     if count != len(APPROVED):

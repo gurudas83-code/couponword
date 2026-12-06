@@ -450,12 +450,12 @@
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=20261118d", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-057-067", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-046-056", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-057-067", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -1231,6 +1231,7 @@
   function auditSourceLabel(fact, fallback) {
     if (fact.source_kind === "independent_refresh_review" || fact.source_kind === "independent_model_review") return "Independent hands-on review";
     if (fact.source_kind === "exact_india_listing") return "Exact India retailer listing";
+    if (fact.source_kind === "exact_launch_report") return "India launch coverage";
     if (fact.source_kind === "matched_chipmaker") return "Chip manufacturer";
     return fallback;
   }
