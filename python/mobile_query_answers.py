@@ -810,13 +810,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     intent_label = "इस पेज पर" if hi else "On this page"
+    compare_id = f"{guide[0]}-compare" if guide else "answer-compare"
+    compare_rail = (f'<a href="#{compare_id}"><strong>{"मॉडल तुलना" if hi else "Model comparison"}</strong>'
+                    f'<span>{"दस्तावेज़ित तथ्य साथ देखें" if hi else "See documented facts together"}</span></a>') if rows else ""
+    compare_toc = f'<a href="#{compare_id}">{"तुलना" if hi else "Compare"}</a>' if rows else ""
     rail = (
         f'<section class="answer-rail" aria-label="{intent_label}">'
         f'<a href="#answer-quick"><strong>{"सीधा जवाब" if hi else "Quick answer"}</strong><span>{"पहले निष्कर्ष समझें" if hi else "Start with the conclusion"}</span></a>'
-        f'<a href="#answer-compare"><strong>{"मॉडल तुलना" if hi else "Model comparison"}</strong><span>{"दस्तावेज़ित तथ्य साथ देखें" if hi else "See documented facts together"}</span></a>'
+        + compare_rail +
         f'<a href="#answer-checks"><strong>{"खरीदने से पहले" if hi else "Before buying"}</strong><span>{"जो अभी जाँचना है" if hi else "What still needs checking"}</span></a>'
         f'</section>')
-    toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a><a href="#answer-compare">{"तुलना" if hi else "Compare"}</a><a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a><a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
+    toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a>{compare_toc}<a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a><a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>{rail}{toc}'
           f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
@@ -825,7 +829,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=decision_guide(rows,hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
-        section_id=f' id="{section_prefix}-compare"' if guide else ' id="answer-compare"'
+        section_id=f' id="{compare_id}"'
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if charging else 15)+'</section>')

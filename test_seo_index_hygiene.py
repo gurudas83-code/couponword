@@ -28,6 +28,36 @@ def robots_instruction(page: str) -> str:
 
 
 class SearchTrustHygiene(unittest.TestCase):
+    def test_public_search_links_keep_the_query_out_of_crawlable_paths(self):
+        from python.search_link_hygiene import rewrite_research_links
+        source = ('<a class="tools" href="/?q=POCO+M7+5G#mobileResearchSearch">search</a>'
+                  '<a href="/?q=phone&amp;utm_source=x">keep tracking</a>'
+                  '<a href="https://www.flipkart.com/search?q=phone">keep retailer</a>')
+        rewritten, count = rewrite_research_links(source)
+        self.assertEqual(count, 1)
+        self.assertIn('href="/#mobileResearchSearch?q=POCO+M7+5G"', rewritten)
+        self.assertIn('href="/?q=phone&amp;utm_source=x"', rewritten)
+        self.assertIn('href="https://www.flipkart.com/search?q=phone"', rewritten)
+        home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn('"@type":"SearchAction"', home)
+        self.assertIn('name="robots" content="index, follow"', home)
+        self.assertIn("cw-catalogue-preload", home)
+        self.assertIn("cw-page-robots", home)
+        self.assertIn('href="/#mobileResearchSearch?q=', (PUBLIC / "phones/under-15000/index.html").read_text())
+        for url in self.urls:
+            self.assertNotIn("?q=", url)
+
+    def test_comparison_shortcuts_point_to_existing_sections(self):
+        pairs = (("120hz-amoled-phone-under-25000", "amoled-compare"),
+                 ("5000mah-battery-phone-under-20000", "battery-compare"),
+                 ("fast-charging-phone-under-30000", "charging-compare"))
+        for lang in ("", "hi/"):
+            for slug, target in pairs:
+                markup = (PUBLIC / f"{lang}answers/{slug}/index.html").read_text()
+                self.assertNotIn('href="#answer-compare"', markup)
+                self.assertGreaterEqual(markup.count(f'href="#{target}"'), 2)
+                self.assertEqual(markup.count(f'id="{target}"'), 1)
+
     @classmethod
     def setUpClass(cls):
         cls.urls = [

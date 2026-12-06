@@ -894,6 +894,14 @@ def build(output: Path) -> Path:
     # Apply the existing analytics property only on reviewed entry points.
     from python.pilot_analytics import inject as inject_pilot_analytics
     inject_pilot_analytics(output)
+    from python.search_link_hygiene import rewrite_research_links
+    rewritten_search_links = 0
+    for page in output.rglob("*.html"):
+        updated, count = rewrite_research_links(page.read_text(encoding="utf-8"))
+        if count:
+            page.write_text(updated, encoding="utf-8")
+            rewritten_search_links += count
+    print("Shareable phone search links:", rewritten_search_links, "use in-page fragments")
     _validate_public_content(output)
     return output
 

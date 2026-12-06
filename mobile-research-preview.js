@@ -415,13 +415,24 @@
     renderInventory();
   }
 
+  function sharedResearchQuery(fragmentOnly) {
+    var prefix = "#mobileResearchSearch?";
+    var hash = String(window.location.hash || "");
+    var query = hash.indexOf(prefix) === 0 ? new URLSearchParams(hash.slice(prefix.length)).get("q") : "";
+    if (!query && !fragmentOnly) query = new URLSearchParams(window.location.search || "").get("q");
+    query = String(query || "").trim();
+    return query === "{search_term_string}" ? "" : query;
+  }
+
   function loadInventoryCatalogue() {
     if (!inventoryGrid) return;
     // Version the generated data URL so a reviewed catalogue refresh cannot
     // be hidden by a stale GitHub Pages/browser cache.
     // Import only the eight source-reviewed missing market identities.
     // They remain separate from the original 232-card registry, ratings and offers.
-    var coreFetch = fetch("/data/mobile_research_catalogue.json?v=identity-review-20261125", { credentials: "same-origin" })
+    var cataloguePreload = document.getElementById("cw-catalogue-preload");
+    var catalogueUrl = cataloguePreload ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=identity-review-20261125";
+    var coreFetch = fetch(catalogueUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
@@ -443,7 +454,7 @@
       }).catch(function () { return null; });
     var initialQueryStarted = false;
     function runInitialQueryOnce() {
-      var urlQuery = new URLSearchParams(window.location.search || "").get("q");
+      var urlQuery = sharedResearchQuery(false);
       var initialQuery = urlQuery || queryWaitingForInventory;
       if (initialQuery && !initialQueryStarted) {
         initialQueryStarted = true;
@@ -1893,7 +1904,11 @@
       comparePanel.focus({preventScroll: true});
     }
   });
-  window.addEventListener("hashchange", handleResearchHash);
+  window.addEventListener("hashchange", function () {
+    handleResearchHash();
+    var query = sharedResearchQuery(true);
+    if (query) submitResearch(query);
+  });
   window.CouponWorldMobileResearch = {
     assistantQuery: function (request) {
       // Preserve explicit budgets, exclusions and model words when the
