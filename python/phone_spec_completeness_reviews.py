@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
-ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note
+ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 """.split())
 
 # Exact handset display reporting, not flicker/PWM, game frame rate or a sibling panel.
@@ -41,6 +41,18 @@ INDEPENDENT_REFRESH = {
         'https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html',
     'apple|iphone 16e iphone se 4':
         'https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html',
+    'apple|iphone 17e':
+        'https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html',
+    'apple|iphone 17e 512gb':
+        'https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html',
+    'apple|iphone se 2022 iphone se 3':
+        'https://www.dxomark.com/apple-iphone-se-2022-display-test/',
+}
+
+APPLE_INDIA_PRODUCT_SPECS = {
+    "apple|iphone 18 pro": "https://www.apple.com/in/iphone-18-pro/specs/",
+    "apple|iphone 18 pro max": "https://www.apple.com/in/iphone-18-pro/specs/",
+    "apple|iphone air": "https://www.apple.com/in/iphone-air/specs/",
 }
 
 def _field_source(key, field, fact, default):
@@ -59,8 +71,8 @@ def source_manifest():
         if (not re.fullmatch(r"[a-z0-9 /+.-]+\|[a-z0-9 +./-]+", key) or
                 row.get("source_kind") != "phone_manufacturer" or not _device_source(url)):
             raise ValueError("Invalid specification review data: " + key)
-        if key.startswith("apple|") and (urlsplit(url).hostname != "support.apple.com" or
-                not re.fullmatch(r"/en-in/\d{6}", urlsplit(url).path)):
+        if key.startswith("apple|") and url != APPLE_INDIA_PRODUCT_SPECS.get(key) and (
+                urlsplit(url).hostname != "support.apple.com" or not re.fullmatch(r"/en-in/\d{6}", urlsplit(url).path)):
             raise ValueError("Apple audit requires the reviewed India model technical specification")
         for field, fact in row["fields"].items():
             if (field not in ALLOWED or not isinstance(fact.get("label"), str) or

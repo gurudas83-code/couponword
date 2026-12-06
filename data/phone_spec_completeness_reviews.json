@@ -922,6 +922,390 @@
           "value": "256 GB / 512 GB / 1 TB"
         }
       }
+    },
+    "apple|iphone 17 pro max": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/125091",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "163.4 × 78 × 8.75 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "231 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 3000 outdoor peak; 1 nit minimum"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB / 1 TB / 2 TB"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in 20 min with a 40 W or higher adapter via USB-C (Apple test; not the phone’s maximum input)"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 3 up to 10 Gb/s with a suitable cable"
+        }
+      }
+    },
+    "apple|iphone 17e": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/126470",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "146.7 × 71.5 × 7.8 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "170 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical / 1200 HDR peak"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated video playback",
+          "value": "Up to 26 hours local video / 21 hours streamed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe or Qi2 up to 15 W"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Apple lists one physical rear camera; the 2× view uses its main sensor"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_url": "https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html",
+          "source_kind": "independent_refresh_review"
+        }
+      }
+    },
+    "apple|iphone 17e 512gb": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/126470",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "146.7 × 71.5 × 7.8 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "170 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical / 1200 HDR peak"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated video playback",
+          "value": "Up to 26 hours local video / 21 hours streamed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe or Qi2 up to 15 W"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Apple lists one physical rear camera; the 2× view uses its main sensor"
+        },
+        "storage_gb": {
+          "label": "Storage for this recorded configuration",
+          "value": "512 GB (one of Apple’s listed storage options)"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_url": "https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html",
+          "source_kind": "independent_refresh_review"
+        }
+      }
+    },
+    "apple|iphone 18 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.apple.com/in/iphone-18-pro/specs/",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 super cores + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "Dual 16-core Neural Engines"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "150 × 71.9 × 8.75 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "211 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 3000 outdoor peak; 1 nit minimum"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated video playback",
+          "value": "Up to 34 hours local video / 31 hours streamed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 15 min via USB-C with a 60 W or higher adapter that supports Adjustable Voltage Supply (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Apple rates up to 50% in 30 min with MagSafe and a 35 W or higher adapter; not peak wireless wattage"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Fusion Main: up to 4K Dolby Vision at 120 fps; external ProRes up to 4K/120; slow motion up to 1080p/240"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB / 1 TB / 2 TB"
+        }
+      }
+    },
+    "apple|iphone 18 pro max": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.apple.com/in/iphone-18-pro/specs/",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 super cores + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "Dual 16-core Neural Engines"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "163.4 × 78 × 8.75 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "249 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 3000 outdoor peak; 1 nit minimum"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated video playback",
+          "value": "Up to 43 hours local video / 38 hours streamed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 15 min via USB-C with a 60 W or higher adapter that supports Adjustable Voltage Supply (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Apple rates up to 50% in 30 min with MagSafe and a 35 W or higher adapter; not peak wireless wattage"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Fusion Main: up to 4K Dolby Vision at 120 fps; external ProRes up to 4K/120; slow motion up to 1080p/240"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB / 1 TB / 2 TB"
+        }
+      }
+    },
+    "apple|iphone air": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.apple.com/in/iphone-air/specs/",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "156.2 × 74.7 × 5.64 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "165 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 3000 outdoor peak; 1 nit minimum"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated video playback",
+          "value": "Up to 27 hours local video / 22 hours streamed without MagSafe Battery"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Apple lists one physical rear camera; the 2× view uses its main sensor"
+        },
+        "sim_type": {
+          "label": "SIM options",
+          "value": "Dual eSIM; no physical SIM tray"
+        }
+      }
+    },
+    "apple|iphone se 2022 iphone se 3": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/111866",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "138.4 × 67.3 × 7.3 mm"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "144 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "625 nits typical"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "64 GB / 128 GB / 256 GB"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated video playback",
+          "value": "Up to 15 hours local video / 10 hours streamed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi wireless charging"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Apple lists one physical 12 MP Wide rear camera"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_url": "https://www.dxomark.com/apple-iphone-se-2022-display-test/",
+          "source_kind": "independent_refresh_review"
+        }
+      }
+    },
+    "cmf|phone 1": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://in.nothing.tech/products/cmf-phone-1",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "ip_rating": {
+          "label": "Water / dust resistance",
+          "value": "IP52",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical / 2000 nits peak",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (2.4 GHz / 5 GHz)",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "164 × 77 × 8 mm (standard); 9 mm thick with vegan leather",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g (standard) / 202 g (vegan leather)",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Nothing lists a 50 MP main and a dedicated portrait sensor",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "ois": {
+          "label": "Optical image stabilization",
+          "value": "Electronic stabilization (EIS) is documented; Nothing does not state optical stabilization",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Nothing OS (Android 14 at launch) · 2 years of major Android updates and 3 years of security updates (manufacturer policy)",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        }
+      }
     }
   }
 }
