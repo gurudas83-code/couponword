@@ -351,14 +351,6 @@ function trackAnalyticsEvent(eventName, params = {}) {
   }
 }
 
-function analyticsSearchTerm(value) {
-  return String(value || "")
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
-    .replace(/(?:\+?91[\s-]?)?[6-9]\d{9}/g, "[phone]")
-    .trim()
-    .slice(0, 100);
-}
-
 function retailerFromLink(link) {
   try {
     return new URL(link.href, window.location.href).hostname
@@ -721,7 +713,6 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
   }
 
   const cleanQuery = String(query || "").trim();
-  const analyticsQuery = analyticsSearchTerm(cleanQuery);
 
   if (!cleanQuery) {
     cancelShoppingRecommendation();
@@ -729,9 +720,7 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
   }
 
   if (section) section.hidden = background;
-  trackAnalyticsEvent("ai_search_submit", {
-    search_term: analyticsQuery
-  });
+  trackAnalyticsEvent("ai_search_submit");
 
   if (recommendationController) recommendationController.abort();
   const requestId = ++recommendationRequestId;
@@ -819,7 +808,6 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
         : null;
 
     const resultAnalytics = {
-      search_term: analyticsQuery,
       result_status: String(data.result_status || ""),
       response_status: String(data.status || ""),
       recommendation_count: recommendations.length,
@@ -861,7 +849,6 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
           : null;
 
       const viewAnalytics = {
-        search_term: analyticsQuery,
         recommendation_count: recommendations.length,
         top_product_id: String(
           topOffer.product_id ||
@@ -880,7 +867,6 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
 
     if (recommendations.length === 0) {
       trackAnalyticsEvent("zero_result", {
-        search_term: analyticsQuery,
         result_status: String(data.result_status || ""),
         exact_model_query: exactModelQuery ? 1 : 0
       });
@@ -1427,7 +1413,6 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
       .forEach(link => {
         link.addEventListener("click", () => {
           trackAnalyticsEvent("retailer_click", {
-            search_term: analyticsQuery,
             product_id: link.dataset.aiProductId || "",
             retailer: link.dataset.aiRetailer || "",
             recommendation_rank: Number(link.dataset.aiRank || 0)
@@ -1441,7 +1426,6 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
     console.error("Unable to load Shopping Brain response:", error);
 
     trackAnalyticsEvent("ai_search_error", {
-      search_term: analyticsQuery,
       error_type: String(error && error.name || "Error").slice(0, 40)
     });
 

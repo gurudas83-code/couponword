@@ -891,9 +891,9 @@ def build(output: Path) -> Path:
     # Site-wide search / AI-search baseline (OG image, titles, descriptions, JSON-LD, llms.txt).
     from python.seo_polish import polish as seo_polish
     seo_polish(output)
-    # Apply the existing analytics property only on reviewed entry points.
+    # One privacy-controlled GA4 tag for all public content pages.
     from python.pilot_analytics import inject as inject_pilot_analytics
-    inject_pilot_analytics(output)
+    print("GA4-ready public content pages:", inject_pilot_analytics(output))
     from python.search_link_hygiene import rewrite_research_links
     rewritten_search_links = 0
     for page in output.rglob("*.html"):
