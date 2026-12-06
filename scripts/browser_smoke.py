@@ -808,7 +808,15 @@ def run(root: Path):
                         assert page.locator(".phone-catalogue-card").count() == 50
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     page.goto(url + "tvs/", wait_until="domcontentloaded")
-                    assert page.locator("#grid > .tv50-card").count() == 52
+                    assert page.locator("#grid > .tv50-card").count() == 64
+                    for inches, count in (("32", 11), ("42", 4)):
+                        page.locator(f'[data-tv-size="{inches}"]').click()
+                        assert page.locator("#grid > .tv50-card:visible").count() == count
+                        assert page.locator('#tv-picker select[name="size"]').input_value() == inches
+                    search_tv = page.locator('#tv-picker input[name="model"]')
+                    search_tv.fill("LG C6")
+                    assert page.locator("#grid > .tv50-card:visible").count() == 1
+                    search_tv.fill("")
                     sizes = page.locator('#tv-picker select[name="size"] option').evaluate_all(
                         "items => items.map(item => item.value).filter(Boolean)"
                     )

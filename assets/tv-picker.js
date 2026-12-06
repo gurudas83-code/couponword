@@ -1,7 +1,7 @@
 "use strict";
 const HI = document.documentElement.lang.startsWith("hi");
-const L = HI ? {shown: (count, total) => `${total} में से ${count} TV दिख रहे हैं`, empty: "कोई TV नहीं मिला। फ़िल्टर हटाएँ या बदलें।", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", "Gaming input": "गेमिंग इनपुट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
-    : {shown: (count, total) => `${count} of ${total} TVs shown`, empty: "No TVs match. Change or clear the filters.", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Size: "Size", Panel: "Panel", Refresh: "Refresh", "Gaming input": "Gaming input", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
+const L = HI ? {shown: (count, total) => `${total} में से ${count} TV दिख रहे हैं`, empty: "कोई TV नहीं मिला। फ़िल्टर हटाएँ या बदलें।", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Resolution: "रेज़ोल्यूशन", HDMI: "HDMI", "With stand (W × H × D)": "स्टैंड सहित (चौ × ऊँ × ग)", Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", "Gaming input": "गेमिंग इनपुट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
+    : {shown: (count, total) => `${count} of ${total} TVs shown`, empty: "No TVs match. Change or clear the filters.", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Resolution: "Resolution", HDMI: "HDMI", "With stand (W × H × D)": "With stand (W × H × D)", Size: "Size", Panel: "Panel", Refresh: "Refresh", "Gaming input": "Gaming input", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
 
 // Hero video tabs: swap the clip and poster, then play.
 const heroVideo = document.querySelector("#tv-guide-video");
@@ -16,6 +16,9 @@ for (const tab of document.querySelectorAll(".vtabs button")) {
 }
 const picker = document.querySelector("#tv-picker");
 const cards = [...document.querySelectorAll(".tv50-card")];
+const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
+const searchKeys = cards.map(card => normalize(card.querySelector("h3").textContent + " " +
+    (card.querySelector(".tv-model-code")?.textContent || "") + " " + card.querySelector("h3 a").pathname));
 const compare = document.querySelector("#tv-compare");
 const bar = document.querySelector("#compare-bar");
 
@@ -24,16 +27,18 @@ function applyFilters(readUrl = false) {
     if (readUrl) {
         for (const key of ["distance", "use", "hz", "size"]) picker.elements[key].value = params.get(key) || "";
     }
-    const { distance, use, hz, size } = picker.elements;
+    const { distance, use, hz, size, model } = picker.elements;
+    const words = model.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     if (distance.value) size.value = "";
     const band = distance.selectedOptions[0];
     let count = 0;
-    for (const card of cards) {
+    for (const [index, card] of cards.entries()) {
         const inches = Number(card.dataset.size);
         const outsideBand = distance.value && (inches < Number(band.dataset.min) ||
             (band.dataset.max && inches > Number(band.dataset.max)));
         card.hidden = Boolean((distance.value ? outsideBand : size.value && card.dataset.size !== size.value) ||
             (use.value && !card.dataset.use.split(" ").includes(use.value)) ||
+            !words.every(word => searchKeys[index].includes(word)) ||
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
     }
@@ -69,7 +74,7 @@ function updateCompare() {
         }
     }
     addRow(L.model, selected.map(item => item.name), true);
-    for (const key of ["Size", "Panel", "Refresh", "Gaming input", "HDR", "OS", "Sound"]) {
+    for (const key of ["Size", "Panel", "Resolution", "Refresh", "Gaming input", "HDR", "OS", "Sound", "HDMI", "With stand (W × H × D)"]) {
         addRow(L.rows[key], selected.map(item => item.specs[key] || L.none));
     }
     addRow(L.priceRow, selected.map(item => {
@@ -87,6 +92,21 @@ picker.addEventListener("change", event => {
     if (event.target.name === "size" && event.target.value) picker.elements.distance.value = "";
     applyFilters();
 });
+picker.addEventListener("input", event => {
+    if (event.target.name === "model") applyFilters();
+});
+picker.addEventListener("submit", event => { event.preventDefault(); applyFilters(); });
+for (const link of document.querySelectorAll("[data-tv-size]")) {
+    link.addEventListener("click", event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        picker.reset();
+        picker.elements.size.value = link.dataset.tvSize;
+        applyFilters();
+        document.querySelector("#picker h2").focus({preventScroll: true});
+        document.querySelector("#picker").scrollIntoView({block: "start"});
+    });
+}
 picker.addEventListener("reset", () => setTimeout(() => applyFilters(), 0));
 for (const card of cards) {
     const choice = card.querySelector(".compare-choice");
