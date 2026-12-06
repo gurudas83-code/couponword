@@ -80,3 +80,14 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(extra["display_resolution"]["source_kind"], "exact_india_listing")
         card = enrich({"model_key": "infinix|hot 50 5g", "specifications": {}})
         self.assertEqual(card["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
+
+
+    def test_current_budget_overlay_preserves_exact_smart_20_fields(self):
+        dest = Path(__file__).with_name("public")
+        overlay = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())
+        card = next(c for c in overlay["current_review_cards"] if c["model_key"] == "infinix|smart 20 4g")
+        self.assertEqual(card["audit_extra_specifications"]["gpu"]["value"], "Arm Mali-G52 (core count not stated)")
+        self.assertEqual(card["audit_extra_specifications"]["display_resolution"]["value"], "1576 × 720 pixels")
+        self.assertEqual(card["audit_extra_specifications"]["ip_rating"]["value"], "IP64")
+        self.assertFalse(card["purchase_eligible"])
+        self.assertNotIn("gpu", card["specifications"])
