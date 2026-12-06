@@ -287,7 +287,7 @@ def run(root: Path):
                     assert page.locator("#mobileResearchResults .research-position").first.is_visible(), width
                     more_budget = page.locator("#mobileResearchResults .research-more-budget")
                     assert more_budget.count() == 1 and more_budget.get_attribute("open") is None, width
-                    more_budget.locator("summary").click()
+                    more_budget.locator(":scope > summary").click()
                     assert page.locator("#mobileResearchResults .research-budget-evidenced").is_visible(), width
                     assert page.locator("#mobileResearchResults .research-budget-unpriced").is_visible(), width
                     assert page.locator("#mobileResearchResults .research-budget-primary-grid [data-mobile-model-card]").count() > 0, width
