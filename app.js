@@ -424,7 +424,8 @@ function submitMobileResearchIfApplicable(query) {
   // false live-price/stock assertion.
   if (!isExplicitTopThreeQuery(query) && !research.isResearchQuery(query)) return false;
   const addressBudget = !isExplicitTopThreeQuery(query) && typeof research.prefersBudgetAnswer === "function" && research.prefersBudgetAnswer(query);
-  research.submit(addressBudget ? "top 3 " + query : query);
+  if (addressBudget) research.submit(query, {answerFirst:true});
+  else research.submit(query);
   const section = document.getElementById("mobileResearchSearch");
   if (section) section.scrollIntoView({ behavior: "instant", block: "start" });
   return true;

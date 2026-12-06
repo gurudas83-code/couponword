@@ -1679,7 +1679,7 @@
     return displayMatches;
   }
 
-  function submitResearch(query) {
+  function submitResearch(query, options) {
     var submitted = String(query || "").trim();
     if (submitted) trackResearchEvent("research_search_submit", {
       search_intent: researchIntent(submitted),
@@ -1687,7 +1687,9 @@
     });
     // Reuse the just-computed strict match count. Do not repeat the full
     // catalogue scan (and never block local answers on retailer/API latency).
-    searchResearch(query);
+    var answerFirst = options && options.answerFirst === true &&
+      !isResearchTopThreeQuery(submitted) && budgetWantsAnswer(submitted);
+    searchResearch(answerFirst ? "top 3 " + submitted : query);
     if (isResearchTopThreeQuery(submitted)) return;
     if (inventoryCards.length && lastStrictMatchCount > 0 &&
         researchConstraints(query).budget != null &&
@@ -1834,7 +1836,7 @@
   });
   function searchFromBudgetInput() {
     var query = String(researchQuery && researchQuery.value || "").trim();
-    submitResearch(!isResearchTopThreeQuery(query) && budgetWantsAnswer(query) ? "top 3 " + query : query);
+    submitResearch(query, {answerFirst:true});
   }
   if (researchSearchButton) researchSearchButton.addEventListener("click", searchFromBudgetInput);
   if (researchQuery) researchQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") searchFromBudgetInput(); });

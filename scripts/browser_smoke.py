@@ -281,8 +281,13 @@ def run(root: Path):
                         })""")
                     print(f"Search click to next painted frame at {width}px: {research_visible_ms:.1f} ms", flush=True)
                     assert research_visible_ms < 300, (width, research_visible_ms)
-                    # Both budget lanes are painted from already-loaded local
-                    # research while the API request is deliberately held.
+                    # The immediate research answer stays ahead of the full
+                    # saved catalogue while the separate stock check is held.
+                    assert page.locator("#mobileResearchResults .research-verified-top3").is_visible(), width
+                    assert page.locator("#mobileResearchResults .research-position").first.is_visible(), width
+                    more_budget = page.locator("#mobileResearchResults .research-more-budget")
+                    assert more_budget.count() == 1 and more_budget.get_attribute("open") is None, width
+                    more_budget.locator("summary").click()
                     assert page.locator("#mobileResearchResults .research-budget-evidenced").is_visible(), width
                     assert page.locator("#mobileResearchResults .research-budget-unpriced").is_visible(), width
                     assert page.locator("#mobileResearchResults .research-budget-primary-grid [data-mobile-model-card]").count() > 0, width
