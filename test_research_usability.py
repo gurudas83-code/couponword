@@ -1,9 +1,11 @@
 """Regressions for public budget semantics and source-preserving presentation."""
 import json
+import re
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from python.phone_research_pages import specification_label, specification_value
-from python.phone_guides import budget_examples, readable_check_date
+from python.phone_guides import BUDGET_BANDS, budget_band_preview, budget_examples, readable_check_date
 
 ROOT = Path(__file__).resolve().parent
 
@@ -41,6 +43,47 @@ class UsabilityTests(unittest.TestCase):
                 self.assertIn('not a performance ranking', research_examples)
                 self.assertNotIn('₹', research_examples)  # dated amounts stay hidden
         self.assertIn('budget-lanes', budget_examples(ROOT/'public', {'slug': 'phone-camera-guide'}))
+
+    def test_exact_band_bounds_and_unverified_offers_fail_closed(self):
+        def row(price, *, date="2026-11-19T11:00:00+00:00", ram=4, currency="INR"):
+            sku = str(price)
+            return (float(price), {"retailer": "amazon", "observed_at": date, "currency": currency},
+                    {"ram_gb": ram, "storage_gb": 128},
+                    {"model_key": sku, "model": f"Test Model {sku}", "brand": "Test"},
+                    f"https://www.amazon.in/dp/{sku}")
+        rows = [row(9999), row(10000), row(14999), row(15000), row(34999),
+                row(11000, date=""), row(12000, ram=None), row(13000, currency="USD")]
+        with patch("python.phone_guides._observed_phone_rows", return_value=rows):
+            result = budget_band_preview(ROOT, {"slug": "phones-under-15000"})
+        self.assertEqual(re.findall(r'data-budget-price="(\d+)"', result), ["10000", "14999"])
+        self.assertIn("Saved prices, not live offers", result)
+        self.assertIn('id="budget-band"', result)
+        with patch("python.phone_guides._observed_phone_rows", return_value=[row(15000), row(9999)]):
+            empty = budget_band_preview(ROOT, {"slug": "phones-under-15000"})
+        self.assertNotIn('data-budget-price', empty)
+        self.assertIn("No saved price for an exact variant in this range", empty)
+
+    def test_hub_cards_land_on_the_matching_static_band_in_both_languages(self):
+        for prefix in ("", "/hi"):
+            hub = ROOT / "public" / prefix.lstrip("/") / "guides/phone-budget-guides/index.html"
+            html = hub.read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="guide-card budget-guide-card"'), len(BUDGET_BANDS))
+            for low, high, _, _ in BUDGET_BANDS:
+                with self.subTest(prefix=prefix, high=high):
+                    path = f"{prefix}/seo/phones-under-{high}.html"
+                    self.assertIn(f'href="{path}#budget-band"', html)
+                    content = (ROOT / "public" / path.lstrip("/")).read_text(encoding="utf-8")
+                    match = re.search(r'<section[^>]+id="budget-band"[^>]*>.*?</section>', content, re.S)
+                    self.assertIsNotNone(match)
+                    section = match.group()
+                    self.assertIn(f'data-budget-floor="{low}" data-budget-cap="{high}"', section)
+                    other_section = 'id="budget-lanes-title"' if 'id="budget-lanes-title"' in content else '<h2>Shortlist comparison</h2>'
+                    self.assertLess(content.index('id="budget-band"'), content.index(other_section))
+                    prices = [float(v) for v in re.findall(r'data-budget-price="([^"]+)"', section)]
+                    self.assertTrue(all(low <= price < high for price in prices))
+                    self.assertIn(f'rel="canonical" href="https://coupon-world.in{path}"', content)
+                    self.assertEqual(content.count('id="budget-band"'), 1)
+
 
 if __name__ == '__main__': unittest.main()
 

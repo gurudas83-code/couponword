@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
-from python.phone_guides import budget_examples
+from python.phone_guides import budget_band_cards, budget_band_preview, budget_examples
 from python.phone_research_pages import (
     EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
     display_specs, missing_labels, render_catalogue_card,
@@ -247,7 +247,7 @@ def build(destination: Path) -> dict:
                 f'<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: {esc(guides["updated"])}</p>'
                 f'<aside class="note"><strong>महत्वपूर्ण सीमा:</strong><p>यह उपयोगी खरीद मार्गदर्शिका है,'
                 ' लाइव कीमत का दावा, स्वतंत्र प्रयोगशाला परीक्षण या प्रमाणित Top-3 रैंकिंग नहीं।</p></aside>'
-                + sections_html + budget_examples(destination, p, hindi=True) +
+                + budget_band_preview(destination, p, hindi=True) + sections_html + budget_examples(destination, p, hindi=True) +
                 '<section><h2>खरीद से पहले तीन चरण</h2><p>पहले मॉडल और भौतिक RAM/स्टोरेज पहचानें; '
                 'फिर निर्माता का मूल दस्तावेज़ और उपलब्ध स्वतंत्र परीक्षण देखें; अंत में खुद विक्रेता पर '
                 'वास्तविक कीमत, स्टॉक, शर्तें और वारंटी जाँचें।</p>' + check +
@@ -265,6 +265,9 @@ def build(destination: Path) -> dict:
                 'किसी पेज पर बिना प्रमाण के कीमत, टेस्ट स्कोर या सर्वश्रेष्ठ फोन घोषित नहीं किया जाता।</p>'
                 '<p><a href="/hi/budgets/">₹10,000 से ₹1 लाख तक बजट चुनें</a> · '
                 '<a href="/hi/phones/">50 निर्माता-स्रोत आधारित फोन पेज</a></p>'
+                '<section aria-labelledby="budget-ladder-title"><h2 id="budget-ladder-title">अपना बजट चुनें</h2>'
+                '<p>निचली सीमा शामिल है, ऊपरी सीमा नहीं। कार्ड खोलने पर उसी रेंज के दर्ज मूल्य पहले दिखेंगे।</p>'
+                '<div class="guide-grid budget-guide-grid">' + budget_band_cards(hindi=True) + '</div></section>'
                 '<h2>सभी 20 गाइड</h2><div class="guide-grid">' + "".join(guide_cards) + '</div>' + '<h2>यह पेज कैसे बना</h2><p>हर फोन और गाइड का आधार कंपनी का अपना स्पेसिफिकेशन पेज है। जो जानकारी किसी स्रोत से पक्की नहीं हुई, उसे अनुमान से नहीं भरा जाता; कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखाई जाती हैं।</p>')
     save(destination, HUB, doc("हिंदी मोबाइल खरीद गाइड",
         "भारत में फोन चुनने के लिए 20 प्रमाण-आधारित हिंदी मार्गदर्शिकाएँ।",
