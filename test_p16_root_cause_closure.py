@@ -71,6 +71,20 @@ class P16RootCauseClosureTests(unittest.TestCase):
         )
         self.assertEqual(len(body["recommendations"]), 1)
 
+    def test_exact_variant_with_verified_identity_but_no_offer(self):
+        query = "Samsung Galaxy A36 8GB 128GB"
+        payload = {
+            "query": query, "intent": parse_query(query), "recommendations": [],
+            "result_status": "PARTIAL", "stage_counts": {"identity_verified": 1},
+            "failures": [{"stage": "canonical_identity",
+                          "reason": "Exact physical variant has no unique verified catalogue owner"}],
+        }
+        with patch.object(shopping_api, "run_pipeline", return_value=payload):
+            body = shopping_api.app.test_client().get("/api/recommend", query_string={"q": query}).get_json()
+        self.assertEqual(body["response_reason"], "NO_CURRENT_VERIFIED_OFFER")
+        self.assertNotIn("EXACT_VARIANT_UNAVAILABLE", [item.get("code") for item in body["hard_gate_rejections"]])
+        self.assertEqual(body["recommendations"], [])
+
     def test_unsupported_exact_variant_stays_empty(self):
         query = "Samsung Galaxy A36 16GB 1TB"
         payload = {

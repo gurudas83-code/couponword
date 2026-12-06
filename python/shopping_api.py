@@ -435,7 +435,13 @@ def recommend():
     # A rejected sibling must not override a matching recommendation. The
     # exact-variant-unavailable reason is reserved for an empty result where
     # no accepted candidate survived the existing identity gate.
-    if requested_variant and not output.get("recommendations"):
+    identity_rejected = any(
+        item.get("stage") == "canonical_identity"
+        and "exact physical variant" in str(item.get("reason") or "").casefold()
+        for item in gate_rejections if isinstance(item, dict)
+    )
+    identity_verified = ((output.get("stage_counts") or {}).get("identity_verified") or 0) > 0
+    if requested_variant and not output.get("recommendations") and identity_rejected and not identity_verified:
         gate_rejections = [{
             "code": "EXACT_VARIANT_UNAVAILABLE",
             "stage": "variant_identity",
