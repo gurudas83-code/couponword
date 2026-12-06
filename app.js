@@ -423,7 +423,9 @@ function submitMobileResearchIfApplicable(query) {
   // The research view applies its own manufacturer-evidence gate, not a
   // false live-price/stock assertion.
   if (!isExplicitTopThreeQuery(query) && !research.isResearchQuery(query)) return false;
-  research.submit(query);
+  const addressBudget = !isExplicitTopThreeQuery(query) && typeof research.prefersBudgetAnswer === "function" && research.prefersBudgetAnswer(query);
+  if (addressBudget) research.submit(query, {answerFirst:true});
+  else research.submit(query);
   const section = document.getElementById("mobileResearchSearch");
   if (section) section.scrollIntoView({ behavior: "instant", block: "start" });
   return true;
@@ -951,6 +953,13 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
       const traceCriteria = Array.isArray(scoreTrace.criteria)
         ? scoreTrace.criteria
         : [];
+      const rankDriver = traceCriteria.filter((criterion) => {
+        const label = String(criterion.criterion || "");
+        return label && !/budget|price/.test(label.toLowerCase()) &&
+          criterion.match_score != null && Number(criterion.weighted_points) > 0;
+      }).sort((a, b) => Number(b.weighted_points) - Number(a.weighted_points))[0];
+      const conciseRankReason = rankDriver ?
+        `<p class="ai-rank-reason"><strong>Why this position:</strong> ${escapeHTML(String(rankDriver.criterion).replace(/_/g, " "))} contributes ${escapeHTML(rankDriver.weighted_points)} weighted points. ${rankDriver.reason ? escapeHTML(String(rankDriver.reason).slice(0, 175)) : ""}</p>` : "";
       const scoreTraceRows = traceCriteria.map((criterion) => {
         const match = criterion.match_score == null
           ? "UNKNOWN"
@@ -971,7 +980,8 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
       }).join("");
       const scoreTraceHTML = traceCriteria.length
         ? `<details class="ai-score-trace">
-            <summary>Why this Fit Score?</summary>
+            <summary>How we rank · exact score breakdown</summary>
+            <p>Capability = 100 × weighted points ÷ known non-budget weights. The budget is an eligibility filter, not capability points.</p>
             <p><strong>Raw Fit:</strong> ${escapeHTML(String(p.raw_fit_percent ?? "Not available"))}% · <strong>Evidence Coverage:</strong> ${escapeHTML(String(p.evidence_coverage_percent ?? "Not available"))}% · <strong>Policy:</strong> ${escapeHTML(scoreTrace.policy_version || "Not available")}</p>
             <p><strong>Eligibility:</strong> ${scoreTrace.eligibility && scoreTrace.eligibility.eligible ? "eligible" : "not eligible"}</p>
             <table><thead><tr><th>Criterion</th><th>Weight</th><th>Match</th><th>Points / max</th><th>Evidence</th><th>Source</th><th>Observed</th><th>Reason</th></tr></thead><tbody>${scoreTraceRows}</tbody></table>
@@ -1189,6 +1199,7 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
           }
 
           <h3>${title}</h3>
+          ${conciseRankReason}
 
           <div class="ai-meta-grid">
             <div class="ai-meta-chip">

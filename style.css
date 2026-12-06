@@ -1664,3 +1664,13 @@ body.clean-ui .cw-compact-phone{min-width:0;border-color:#c9ddd8;border-radius:1
 .cw-compact-store>summary{background:#165b4a;color:#fff;border-radius:8px}
 .cw-compact-evidence>summary{font-size:.85rem;color:#274c62;border-top:1px solid #dce9e4}
 .cw-compact-phone details>summary:focus-visible{outline:2px solid #1b5d9f;outline-offset:2px}
+
+.cw-budget-extra{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.25rem 0 .85rem;font-size:.89rem}
+.cw-budget-extra a{text-underline-offset:.2em;font-weight:700}
+.research-position{margin:0 0 .45rem;font-size:.88rem}
+.research-position strong{color:#0a625a;font-size:1.05rem}
+.research-rank-formula{margin:.75rem 0}
+.research-rank-formula summary{font-weight:750;cursor:pointer}
+.research-top3-result{display:flex;flex-direction:column}
+.research-top3-grid .research-top3-result .mobile-research-result-card{height:auto;flex:1}
+.research-verified-top3>[data-research-compare-picks]{scroll-margin-top:5rem}
