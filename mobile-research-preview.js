@@ -455,7 +455,7 @@
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-035-045", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-046-056", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -575,7 +575,9 @@
               var updated = Object.assign({}, old, {source_audit_overlay: true,
                 audit_display_name: card.audit_display_name, detail_url: card.detail_url,
                 source_urls: Array.from(new Set((old.source_urls || []).concat(card.source_urls || []))),
-                specifications: Object.assign({}, card.specifications, old.specifications || {})});
+                specifications: Object.assign({}, card.specifications, old.specifications || {}),
+                audit_extra_specifications: Object.assign({}, old.audit_extra_specifications || {},
+                  card.audit_extra_specifications || {})});
               if (card.current_budget_review) {
                 updated.current_budget_review = true;
                 updated.research_checked_at = card.research_checked_at;

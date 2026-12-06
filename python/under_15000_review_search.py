@@ -182,5 +182,6 @@ def build_overlay(input_data: dict) -> tuple[list[dict], list[dict]]:
             "purchase_eligible": False, "current_stock_verified": False, "current_price_verified": False,
             **ranked,
         })
-    from python.phone_graphics_evidence import enrich
-    return [enrich(card) for card in cards], records
+    from python.phone_graphics_evidence import enrich as graphics
+    from python.phone_spec_completeness_reviews import enrich as exact_specs
+    return [exact_specs(graphics(card)) for card in cards], records

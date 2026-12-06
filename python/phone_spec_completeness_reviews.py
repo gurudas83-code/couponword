@@ -66,6 +66,8 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ("iqoo|13", "ois"): "https://www.gadgets360.com/mobiles/reviews/iqoo-13-review-7161627",
+    ("iqoo|neo 9 pro", "ip_rating"): "https://www.gadgets360.com/mobiles/reviews/iqoo-neo-9-pro-review-5104455",
     ("infinix|gt 30 pro", "ois"): "https://www.fonearena.com/blog/457383/infinix-gt-30-pro-review.html",
 }
 LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "comparison_refresh_note",

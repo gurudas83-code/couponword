@@ -2227,6 +2227,305 @@
           "value": "10 W (5 V / 2 A)"
         }
       }
+    },
+    "infinix|smart 20 4g": {
+      "source_url": "https://infinixmobiles.in/products/smart-20?variant=52573777297684",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Arm Mali-G52 (core count not stated)"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1576 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide in the listed rear camera configuration"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W supported; 10 W charger listed in the box"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP64"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac)"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India does not specify optical stabilization for X6840",
+          "status": "not_disclosed"
+        }
+      }
+    },
+    "iqoo|13": {
+      "source_url": "https://www.iqoo.com/in/products/param/iqoo13",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "1–144 Hz dynamic refresh; up to 144 Hz",
+          "source_url": "https://www.iqoo.com/in/products/iqoo13"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68 and IP69",
+          "source_url": "https://www.iqoo.com/in/products/iqoo13"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP Sony IMX921 main camera",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/iqoo-13-review-7161627",
+          "source_kind": "independent_model_review"
+        }
+      }
+    },
+    "iqoo|15": {
+      "source_url": "https://www.iqoo.com/in/products/param/iqoo15",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68 and IP69",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the main Sony IMX921 camera",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15"
+        }
+      }
+    },
+    "iqoo|15r": {
+      "source_url": "https://www.iqoo.com/in/products/param/iqoo15r",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68 and IP69",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony LYT-700V main camera",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r"
+        }
+      }
+    },
+    "iqoo|neo 9 pro": {
+      "source_url": "https://www.iqoo.com/in/products/param/neo9pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz in supported games; not equivalent to 144 fps",
+          "source_url": "https://www.iqoo.com/in/products/neo9pro"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the main 50 MP Sony IMX920 camera",
+          "source_url": "https://www.iqoo.com/in/products/neo9pro"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP ultrawide, f/2.2"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP54 reported by the India hands-on review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/iqoo-neo-9-pro-review-5104455",
+          "source_kind": "independent_model_review"
+        }
+      }
+    },
+    "iqoo|neo 10": {
+      "source_url": "https://www.iqoo.com/in/products/param/neo10",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz in supported game scenarios",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony main rear camera",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP65",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three Android upgrades and four years of security updates advertised",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
+        }
+      }
+    },
+    "iqoo|z9 5g": {
+      "source_url": "https://www.iqoo.com/in/products/param/z9_5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz / 120 Hz / Smart Switch",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS and EIS confirmed by iQOO, combined video mode limited to 30 fps per OEM footnote",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; 2 MP auxiliary bokeh camera"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W FlashCharge adapter; actual power varies"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.17 × 75.81 × 7.83 mm (H × W × D)"
+        }
+      }
+    },
+    "iqoo|z9x 5g": {
+      "source_url": "https://www.iqoo.com/in/products/param/z9x_5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz across seven adaptive levels",
+          "source_url": "https://www.iqoo.com/in/products/z9x_5g"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed; the rear secondary lens is 2 MP bokeh"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "iQOO India does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP64",
+          "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
+        }
+      }
+    },
+    "iqoo|z10r": {
+      "source_url": "https://www.iqoo.com/in/product/productSpecification?id=66",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz on compatible apps and games",
+          "source_url": "https://www.iqoo.com/in/product/productDetails?id=66"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68 and IP69",
+          "source_url": "https://www.iqoo.com/in/product/productDetails?id=66"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX882 main camera",
+          "source_url": "https://www.iqoo.com/in/product/productDetails?id=66"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; second rear camera is a 2 MP bokeh sensor"
+        }
+      }
+    },
+    "iqoo|z10x 5g": {
+      "source_url": "https://www.iqoo.com/in/products/param/z10x",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz on compatible apps and games",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP64",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "LCD"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2408 × 1080 pixels"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main camera with autofocus plus a 2 MP bokeh sensor"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; second rear camera is a 2 MP bokeh sensor"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Funtouch OS 15 based on Android 15 at launch"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "iQOO India does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 44 W FlashCharge; actual power varies",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
+        }
+      }
+    },
+    "iqoo|z11 5g": {
+      "source_url": "https://www.iqoo.com/in/products/param/z11",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz on compatible apps and games",
+          "source_url": "https://www.iqoo.com/in/products/z11"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX882 main camera",
+          "source_url": "https://www.iqoo.com/in/products/z11"
+        }
+      }
     }
   }
 }
