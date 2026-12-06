@@ -1,0 +1,287 @@
+{
+  "checked_on": "2026-12-06",
+  "models": {
+    "apple|iphone 11": {
+      "source_url": "https://support.apple.com/en-in/111865",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "64 GB / 128 GB / 256 GB"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "8 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "625 nits typical"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "150.9 × 75.7 × 8.3 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "194 g"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 4K at 60 fps"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 17 hours local video; 10 hours streamed (Apple test)"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax); 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS/GNSS"
+        },
+        "sim_type": {
+          "label": "SIM / eSIM",
+          "value": "Nano-SIM + eSIM; carrier support required"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC with reader mode"
+        },
+        "charging_port": {
+          "label": "Connector / data",
+          "value": "Lightning"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speakers"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity and ambient light"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Apple rates up to 50% in 30 min with a 20 W or higher adapter (separate); this is not a maximum draw rating"
+        }
+      }
+    },
+    "apple|iphone 13": {
+      "source_url": "https://support.apple.com/en-in/111872",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical; 1200 nits HDR peak"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "146.7 × 71.5 × 7.65 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "173 g"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 4K at 60 fps, including Dolby Vision HDR"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 19 hours local video; 15 hours streamed (Apple test)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 15 W; Qi up to 7.5 W"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax); 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0"
+        },
+        "sim_type": {
+          "label": "SIM / eSIM",
+          "value": "Nano-SIM + eSIM; carrier support required"
+        },
+        "charging_port": {
+          "label": "Connector / data",
+          "value": "Lightning"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity and ambient light"
+        }
+      }
+    },
+    "apple|iphone 15": {
+      "source_url": "https://support.apple.com/en-in/111831",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "147.6 × 71.6 × 7.8 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "171 g"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 20 hours local video (Apple test)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 15 W"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax); 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "Connector / data",
+          "value": "USB-C; USB 2 data, up to 480 Mb/s"
+        }
+      }
+    },
+    "apple|iphone 15 256gb": {
+      "source_url": "https://support.apple.com/en-in/111831",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "147.6 × 71.6 × 7.8 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "171 g"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 20 hours local video (Apple test)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 15 W"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax); 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "Connector / data",
+          "value": "USB-C; USB 2 data, up to 480 Mb/s"
+        },
+        "storage_gb": {
+          "label": "Storage for this entry",
+          "value": "256 GB; model option in Apple specification, not a verified retailer listing"
+        }
+      }
+    },
+    "apple|iphone 15 512gb": {
+      "source_url": "https://support.apple.com/en-in/111831",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical; 1600 nits HDR peak; 2000 nits outdoor peak"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "147.6 × 71.6 × 7.8 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "171 g"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 20 hours local video (Apple test)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 15 W"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax); 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "Connector / data",
+          "value": "USB-C; USB 2 data, up to 480 Mb/s"
+        },
+        "storage_gb": {
+          "label": "Storage for this entry",
+          "value": "512 GB; model option in Apple specification, not a verified retailer listing"
+        }
+      }
+    }
+  }
+}

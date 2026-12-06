@@ -240,10 +240,23 @@ def display_specs(specs: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
         found = re.findall(r"[0-9]+(?:\.[0-9]+)?", text.replace(",", ""))
         return [float(x) for x in found]
     drop = set()
-    pairs = [("battery_capacity_description", "battery_mah_typical"), ("display_refresh_description", "display_refresh_max_hz"),
-             ("front_camera_system", "front_mp"), ("display_resolution", "display_resolution_description")]
-    for extra, base in pairs:
-        if extra in values and base in values and num(values[extra])[:2] == num(values[base])[:2]:
+    # Equal numbers do not imply equal specs: "12 MP autofocus" and
+    # "12 MP" or "ProMotion 120 Hz adaptive" and "120 Hz" are not duplicates.
+    pairs = [
+        ("battery_capacity_description", "battery_mah_typical", r"m\s?ah|typ(?:ical)?|battery|capacity"),
+        ("display_refresh_description", "display_refresh_max_hz", r"hz|refresh|rate|up|to|max(?:imum)?"),
+        ("front_camera_system", "front_mp", r"mp|mega\s?pixels?|front|selfie|camera"),
+        ("display_resolution", "display_resolution_description", r"pixels?|x|resolution"),
+    ]
+    for extra, base, permitted in pairs:
+        if extra not in values or base not in values:
+            continue
+        extra_nums, base_nums = num(values[extra]), num(values[base])
+        if not extra_nums or extra_nums != base_nums:
+            continue
+        words = re.sub(r"[0-9.,]+", "", values[extra].casefold())
+        words = re.sub(r"\b(?:" + permitted + r")\b", "", words)
+        if not re.sub(r"[\s();:,.×*+×-]", "", words):
             drop.add(extra)
     # Samsung records give the short display row twice ("Dynamic AMOLED 2X" as
     # both "Display technology" and "Display details"); show it once.
@@ -681,6 +694,9 @@ def readable_date_html(value) -> str:
     return f'<time datetime="{iso.group(0)}">{text}</time>' if iso else text
 
 
+from python.phone_spec_completeness_reviews import render_extra_specs
+
+
 def render_model(card: dict, related: list[dict]) -> str:
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
@@ -817,6 +833,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Specs from the maker, not a hands-on review</caption>
 <thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>
+{render_extra_specs(card)}
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>

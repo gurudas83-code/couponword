@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
 from python.phone_guides import budget_band_cards, budget_band_preview, budget_examples
+from python.phone_spec_completeness_reviews import render_extra_specs
 from python.phone_research_pages import (
     EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
     display_specs, missing_labels, render_catalogue_card,
@@ -343,6 +344,7 @@ def build(destination: Path) -> dict:
                 '<tbody>' + "".join(rows) + '</tbody></table></div>'
                 '<p>स्पेसिफिकेशन कंपनी के पेज से जैसे के तैसे लिए गए हैं; मॉडल और फीचर के नाम अंग्रेज़ी में रखे हैं'
                 ' ताकि पहचानने में गलती न हो।</p></section>'
+                + render_extra_specs(card, hindi=True) +
                 '<section><h2>अपूर्ण जानकारी और सावधानियाँ</h2>'
                 f'<p>{("ये बातें अभी कंपनी के पेज से पक्की नहीं हुईं: " + esc(missing_text) + "।") if missing_text else "मुख्य स्पेसिफिकेशन हमारे पास हैं, फिर भी खरीदने से पहले अपना वेरिएंट ज़रूर जाँचें।"}</p>'
                 + ('<p>पुरानी कीमत से बस अंदाज़ा मिलता है कि फोन आपके बजट के आसपास है या नहीं। '
