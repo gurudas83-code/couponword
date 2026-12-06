@@ -2526,6 +2526,348 @@
           "source_url": "https://www.iqoo.com/in/products/z11"
         }
       }
+    },
+    "iqoo|z11 lite 5g": {
+      "source_url": "https://www.iqoo.com/in/products/z11-Lite-44w",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1200 nits HBM"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed; a 0.08 MP auxiliary sensor is paired with the main camera",
+          "source_url": "https://shop.iqoo.com/in/compare?spuId=2077"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "iQOO India does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 44 W FlashCharge"
+        }
+      }
+    },
+    "iqoo|z11x": {
+      "source_url": "https://www.iqoo.com/in/products/param/z11x",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz in supported apps and games",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; secondary rear camera is 2 MP bokeh"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "iQOO India does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69 (IEC 60529); iQOO also advertises an extended IP69+ lab test",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP"
+        }
+      }
+    },
+    "karbonn|rebel": {
+      "source_url": "https://karbonnr-bel.com/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 650 nits, per campaign"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W; charger shown in box"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16; campaign advertises two years of software updates and two years of security patches"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "The exact Karbonn campaign does not specify optical stabilization",
+          "status": "not_disclosed"
+        }
+      }
+    },
+    "karbonn|rebel pro": {
+      "source_url": "https://karbonnr-bel.com/rebel-pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 20 W; charger shown in box"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16; campaign advertises two years of software updates and two years of security patches"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "The exact Karbonn campaign does not specify optical stabilization",
+          "status": "not_disclosed"
+        }
+      }
+    },
+    "lava|agni 4": {
+      "source_url": "https://www.lavamobiles.com/smartphones/agni-4",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP main rear camera (front stabilization is electronic)"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated ultrawide with 112° field of view"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64, reported in the India hands-on review",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.91mobiles.com/reviews/lava-agni-4-review/"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2712 × 1220 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Main camera supports 4K at 60 fps"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160.68 × 75.34 × 8.6 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (USB 3.2)"
+        }
+      }
+    },
+    "lava|blaze duo 3": {
+      "source_url": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true",
+      "source_kind": "exact_india_listing",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "MediaTek Dimensity 7060, per the exact India model listing",
+          "source_kind": "exact_india_listing"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.67-inch curved AMOLED front display; separate rear AMOLED",
+          "source_kind": "exact_india_listing"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels (front display)",
+          "source_kind": "exact_india_listing"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz (front display)",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main rear camera with Sony IMX752 sensor, as identified in the detailed camera row",
+          "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery",
+          "value": "5000 mAh",
+          "source_kind": "exact_india_listing"
+        }
+      }
+    },
+    "lava|bold n2": {
+      "source_url": "https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.75-inch HD+ LCD",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "lava|bold n2 5g": {
+      "source_url": "https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Arm Mali-G57 MC2 (UNISOC T8200)",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.unisoc.com/en/product/SmartPhoneUS/T8200"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_kind": "exact_launch_report"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W",
+          "source_kind": "exact_launch_report"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at launch",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "lava|bold n2 lite": {
+      "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Imagination PowerVR GE8322 (UNISOC SC9863A)",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.unisoc.com/en/product/SmartPhoneUS/9863A"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.75-inch HD+ LCD",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_kind": "exact_launch_report"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W over USB-C",
+          "source_kind": "exact_launch_report"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "lava|shark 2 5g": {
+      "source_url": "https://www.fonearena.com/blog/483657/lava-shark-2-5g-price-specifications.html",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Arm Mali-G57 MC2 (UNISOC T8200)",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.unisoc.com/en/product/SmartPhoneUS/T8200"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64; Lava India launch statement",
+          "source_kind": "exact_launch_report"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "lava|virat v1": {
+      "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz on the 4G model",
+          "source_kind": "exact_launch_report"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.75-inch HD+ display",
+          "source_kind": "exact_launch_report"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W charger listed for the 4G model",
+          "source_kind": "exact_launch_report"
+        },
+        "battery_capacity_description": {
+          "label": "Battery",
+          "value": "5000 mAh (4G model)",
+          "source_kind": "exact_launch_report"
+        }
+      }
     }
   }
 }

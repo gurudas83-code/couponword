@@ -57,15 +57,31 @@ APPLE_INDIA_PRODUCT_SPECS = {
 }
 
 # Fixed exact India listing paths, never offer/price evidence.
+EXACT_BRAND_CAMPAIGN = {
+    "karbonn|rebel": "https://karbonnr-bel.com/",
+    "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
+}
+EXACT_LAUNCH = {
+    "lava|bold n2": "https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html",
+    "lava|bold n2 5g": "https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/",
+    "lava|bold n2 lite": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+    "lava|shark 2 5g": "https://www.fonearena.com/blog/483657/lava-shark-2-5g-price-specifications.html",
+    "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
+}
 INDIA_LISTING = {
+    "lava|blaze duo 3": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true",
     "infinix|hot 11": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
     "infinix|hot 30i": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895",
     "infinix|note 40x 5g": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804",
 }
 CHIP_SOURCE = {
+    ("lava|bold n2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
+    ("lava|shark 2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
+    ("lava|bold n2 lite", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/9863A",
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ("lava|agni 4", "ip_rating"): "https://www.91mobiles.com/reviews/lava-agni-4-review/",
     ("iqoo|13", "ois"): "https://www.gadgets360.com/mobiles/reviews/iqoo-13-review-7161627",
     ("iqoo|neo 9 pro", "ip_rating"): "https://www.gadgets360.com/mobiles/reviews/iqoo-neo-9-pro-review-5104455",
     ("infinix|gt 30 pro", "ois"): "https://www.fonearena.com/blog/457383/infinix-gt-30-pro-review.html",
@@ -75,6 +91,7 @@ LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "co
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
                            "wired_charge_reference", "ip_rating"))
 SOURCE_LABELS = {
+    "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
     "independent_model_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
     "exact_india_listing": ("Exact India retailer listing", "सटीक भारतीय रिटेलर लिस्टिंग"),
@@ -90,9 +107,11 @@ def _field_source(key, field, fact, default):
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
         return field in LISTING_FIELDS and url == INDIA_LISTING.get(key)
+    if kind == "exact_launch_report":
+        return field in LISTING_FIELDS and url == EXACT_LAUNCH.get(key)
     if kind == "matched_chipmaker":
         return url == CHIP_SOURCE.get((key, field))
-    return kind is None and _device_source(url)
+    return kind is None and (_device_source(url) or url == EXACT_BRAND_CAMPAIGN.get(key))
 
 
 @lru_cache(maxsize=1)
@@ -101,8 +120,9 @@ def source_manifest():
     date.fromisoformat(data["checked_on"])
     for key, row in data["models"].items():
         url = row["source_url"]
-        valid_row_source = (row.get("source_kind") == "phone_manufacturer" and _device_source(url)) or (
-            row.get("source_kind") == "exact_india_listing" and url == INDIA_LISTING.get(key))
+        valid_row_source = (row.get("source_kind") == "phone_manufacturer" and (_device_source(url) or url == EXACT_BRAND_CAMPAIGN.get(key))) or (
+            row.get("source_kind") == "exact_india_listing" and url == INDIA_LISTING.get(key)) or (
+            row.get("source_kind") == "exact_launch_report" and url == EXACT_LAUNCH.get(key))
         if (not re.fullmatch(r"[a-z0-9 /+.-]+\|[a-z0-9 +./-]+", key) or
                 not valid_row_source):
             raise ValueError("Invalid specification review data: " + key)
