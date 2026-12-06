@@ -1,0 +1,39 @@
+from copy import deepcopy
+from pathlib import Path
+import json
+import unittest
+
+from python.phone_spec_completeness_reviews import enrich, render_extra_specs, source_manifest
+
+
+class PhoneCompletenessTests(unittest.TestCase):
+    def test_fills_only_missing_fields_and_never_touches_ranking_inputs(self):
+        base = {"model_key":"apple|iphone 11","status":"PARTIALLY_VERIFIED","research_budget_reference":{"price":9999},
+                "specifications":{"wifi":{"value":"Keep existing value"},"bluetooth":{"value":""},
+                                  "gpu":{"value":"4-core GPU"}}}
+        expected = deepcopy(base)
+        enrich(base)
+        more = base.pop("audit_extra_specifications")
+        self.assertEqual(base, expected)
+        self.assertNotIn("wifi", more)
+        self.assertEqual(more["bluetooth"]["value"], "Bluetooth 5.0")
+        self.assertTrue(more["bluetooth"]["source_url"].endswith("/111865"))
+        self.assertIn("Bluetooth 5.0", render_extra_specs({"audit_extra_specifications":more}, hindi=True))
+
+    def test_exact_storage_variants_not_wrong_sibling(self):
+        specific = enrich({"model_key":"apple|iphone 15 256gb","specifications":{}})
+        self.assertIn("256 GB", specific["audit_extra_specifications"]["storage_gb"]["value"])
+        self.assertEqual(enrich({"model_key":"apple|iphone 15 pro 256gb"}), {"model_key":"apple|iphone 15 pro 256gb"})
+        self.assertNotIn("storage_gb", enrich({"model_key":"apple|iphone 15","specifications":{}})["audit_extra_specifications"])
+
+    def test_five_entries_are_in_generated_detail_feed_not_offer_snapshot(self):
+        dest = Path(__file__).with_name("public")
+        cards = json.loads((dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]
+        manifest = source_manifest()["models"]
+        audited = {c["model_key"]:c for c in cards if c.get("audit_extra_specifications")}
+        self.assertTrue(set(manifest).issubset(audited))
+        for key in manifest:
+            self.assertFalse(set(audited[key]["specifications"]) & set(audited[key]["audit_extra_specifications"]))
+            self.assertIn("wifi", audited[key]["audit_extra_specifications"])
+        js = (dest / "mobile-research-preview.js").read_text()
+        self.assertIn("More manufacturer-verified specifications", js)

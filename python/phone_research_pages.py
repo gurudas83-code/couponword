@@ -681,6 +681,9 @@ def readable_date_html(value) -> str:
     return f'<time datetime="{iso.group(0)}">{text}</time>' if iso else text
 
 
+from python.phone_spec_completeness_reviews import render_extra_specs
+
+
 def render_model(card: dict, related: list[dict]) -> str:
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
@@ -817,6 +820,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Specs from the maker, not a hands-on review</caption>
 <thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>
+{render_extra_specs(card)}
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>

@@ -703,10 +703,12 @@ def build(output: Path) -> Path:
 
     _generate_research_catalogue(output)
     from python.phone_graphics_evidence import enrich as enrich_phone_graphics
+    from python.phone_spec_completeness_reviews import enrich as enrich_phone_spec_completeness
     graphics_catalogue = output / "data/mobile_research_catalogue.json"
     gpu_feed = json.loads(graphics_catalogue.read_text(encoding="utf-8"))
     for card in gpu_feed["model_cards"]:
         enrich_phone_graphics(card)
+        enrich_phone_spec_completeness(card)
     graphics_catalogue.write_text(json.dumps(gpu_feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _merge_authorized_offer_snapshot(output)
     _merge_one_time_phone_observations(output)

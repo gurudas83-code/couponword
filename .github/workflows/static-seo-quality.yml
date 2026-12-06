@@ -48,6 +48,8 @@ jobs:
         run: python -m unittest -q test_frontend_page_audit
       - name: Build the official public artifact
         run: python scripts/build_public_pages.py --output public
+      - name: Verify exact-model audit facts remain detail-only
+        run: python -m unittest -q test_phone_spec_completeness_reviews
       - name: Verify product illustration disclosure across catalogues
         run: python -m unittest -q test_site_product_artwork
       - name: Verify audited phone details and exact availability boundaries

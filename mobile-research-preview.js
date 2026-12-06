@@ -328,6 +328,16 @@
     });
     var pending = missingSpecs.length ? '<p class="mobile-research-pending"><strong>Verification pending:</strong> ' + escapeHtml(missingSpecs.join(", ")) + '</p>' : '';
     var details = frozenSpecs ? '<p class="mobile-research-known"><strong>Source-backed specifications:</strong></p><ul class="mobile-research-model-specs">' + frozenSpecs + '</ul>' + pending : '<p>Source-backed technical specifications are not yet available for this model.</p>' + pending;
+    var auditedDetails = Object.values(card.audit_extra_specifications || {}).filter(function (fact) {
+      return fact && fact.label && fact.value && /^https:\/\/[^\s<>"']+$/i.test(String(fact.source_url || ""));
+    }).map(function (fact) {
+      return '<li><span>' + escapeHtml(fact.label) + '</span><strong>' +
+        escapeHtml(fact.value) + '</strong> ' + link(fact.source_url, "Manufacturer source") + '</li>';
+    }).join("");
+    if (auditedDetails) {
+      details += '<p class="mobile-research-known"><strong>More manufacturer-verified specifications:</strong></p>' +
+        '<ul class="mobile-research-model-specs">' + auditedDetails + '</ul>';
+    }
     var sourceUrls = [];
     discoveryRows.forEach(function (row) { (row.source_urls || []).forEach(function (url) { if (sourceUrls.indexOf(url) < 0) sourceUrls.push(url); }); });
     (card.source_urls || []).forEach(function (url) { if (sourceUrls.indexOf(url) < 0) sourceUrls.push(url); });
