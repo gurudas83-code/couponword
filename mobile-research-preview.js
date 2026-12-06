@@ -1863,7 +1863,7 @@
         // the explicit lower bound and exclude the ceiling for our new links.
         var liveQuery = lastSearchQuery.replace(/\bfrom\s+(\d+)\s+to\s+below\s+(\d+)\b/i,
           function (_, low, cap) { return "between " + low + " and " + (Number(cap) - 1); });
-        window.CouponWorldShoppingRecommend(liveQuery);
+        window.CouponWorldShoppingRecommend(liveQuery, {researchQuery: lastSearchQuery});
       } else if (researchSearchStatus) {
         researchSearchStatus.textContent = "Recommendation service is unavailable. Research results remain accessible.";
       }
@@ -1985,6 +1985,11 @@
     search: searchResearch,
     prefersBudgetAnswer: budgetWantsAnswer,
     budgetPicks: budgetPicks,
+    includesBudgetPrice: function (query, price) {
+      var c = researchConstraints(query);
+      return typeof price === "number" && Number.isFinite(price) && price > 0 &&
+        c.budget != null && price >= c.lower && (c.inclusive ? price <= c.budget : price < c.budget);
+    },
     nearbyBudgetMatches: function (query) {
       var constraints = researchConstraints(query);
       if (constraints.budget == null || /^compare\b|\s(?:vs\.?|versus)\s/i.test(query)) return [];

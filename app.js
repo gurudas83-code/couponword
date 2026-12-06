@@ -681,8 +681,10 @@ function renderOfferAvailabilitySummary(data, recommendations) {
       ).length
     : 0;
 
-  if (status !== "PARTIAL" && marketStatus !== "CURRENT_OFFERS_UNAVAILABLE" && verifiedCount > 0) {
-    return "";
+  if (verifiedCount > 0) {
+    if (status !== "PARTIAL" && marketStatus !== "CURRENT_OFFERS_UNAVAILABLE") return "";
+    return `<aside class="ai-offer-status" aria-label="Current offer status"><strong>${verifiedCount} verified live match${verifiedCount === 1 ? "" : "es"}</strong>
+    <p>Only verified matches are counted here. We did not fill missing places with saved prices.</p></aside>`;
   }
 
   const candidateCount = Array.isArray(recommendations) ? recommendations.length : 0;
@@ -705,7 +707,71 @@ function verifiedBackgroundRecommendation(product) {
   return best || offers.length ? {...product, retailer_offers: offers, best_offer: best} : null;
 }
 
-async function loadShoppingRecommendation(query, { background = false } = {}) {
+function renderSavedBudgetPicks(query) {
+  const research = window.CouponWorldMobileResearch;
+  if (!research || typeof research.budgetPicks !== "function") return "";
+  const picks = research.budgetPicks(query);
+  if (!picks.length) return "";
+  const price = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
+  return `<section class="ai-detail-block" aria-label="Saved research shortlist">
+    <h3>Saved research for your search</h3>
+    <p>${picks.length}/3 documented picks. This order reflects sources and fit to your filters, not current stock or tested performance.</p>
+    <ol>${picks.map(p => `<li data-saved-pick="${escapeHTML(p.model_key)}"><strong>${escapeHTML(p.name)}</strong> · ${escapeHTML(p.ram)} GB RAM / ${escapeHTML(p.storage)} GB storage ·
+      ${price.format(p.price)} reference${p.checked ? " (" + escapeHTML(p.checked) + ")" : ""}
+      ${p.facts.length ? "<br>" + p.facts.map(f => escapeHTML(f.label) + ": " + escapeHTML(f.value)).join(" · ") : ""}
+      · ${escapeHTML(p.order.total)} sourced specs</li>`).join("")}</ol>
+    <p><a href="#mobileResearchSearch">Compare and see sources</a> · <a href="/seo/india-30-phone-price-watch.html">See dated store checks</a></p>
+  </section>`;
+}
+
+// The separate Price Watch feed is third-party research, not an authorized
+// recommendation input. Reuse only dated, exact-variant observations and
+// never create a live price, CTA, or score from them.
+async function annotateSavedPriceWatch(card, query, signal, requestId) {
+  const research = window.CouponWorldMobileResearch;
+  if (typeof research?.includesBudgetPrice !== "function") return;
+  const picks = new Map(research.budgetPicks(query).map(p => [p.model_key, p]));
+  try {
+    const response = await fetch("/data/india_daily_price_watch_snapshot.json", { credentials: "omit", signal });
+    if (!response.ok) return;
+    const snapshot = await response.json();
+    if (signal.aborted || requestId !== recommendationRequestId) return;
+    const labels = { Amazon: "Amazon", Flipkart: "Flipkart", Croma: "Croma" };
+    const now = Date.now();
+    for (const el of card.querySelectorAll("[data-saved-pick]")) {
+      const pick = picks.get(el.dataset.savedPick);
+      const stores = pick && snapshot?.stores?.[pick.model_key];
+      if (!stores) continue;
+      const observations = [];
+      for (const [platform, label] of Object.entries(labels)) {
+        const entry = stores[platform];
+        if (entry?.last_attempt !== "checked" || entry.pincode !== "110001" || !Array.isArray(entry.offers)) continue;
+        for (const row of entry.offers) {
+          const variant = String(row?.variant || "").match(/^(\d+)GB RAM \/ (\d+)GB · .+$/);
+          const stamp = Date.parse(row?.observed_at);
+          if (!variant || +variant[1] !== pick.ram || +variant[2] !== pick.storage ||
+              row.retailer !== platform.toLowerCase() || row.pincode !== "110001" ||
+              row.currency !== "INR" || row.conditional_price !== false ||
+              row.availability !== "in_stock" || !research.includesBudgetPrice(query, row.price) ||
+              row.observed_at !== entry.checked_at || !(0 <= now - stamp && now - stamp <= 36 * 3600000)) continue;
+          observations.push({ label, price: row.price, stamp });
+        }
+      }
+      observations.sort((a, b) => b.stamp - a.stamp || a.price - b.price);
+      if (!observations.length) continue;
+      const item = observations[0];
+      const date = new Intl.DateTimeFormat("en-IN", {dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata"}).format(item.stamp);
+      const amount = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 2}).format(item.price);
+      const note = document.createElement("small");
+      note.append(document.createElement("br"), `Price Watch: ${item.label} observed ${amount}, ${date} IST, Delhi PIN 110001. Check today’s price and stock.`);
+      el.append(note);
+    }
+  } catch (_) {
+    // Snapshot unavailable: keep the saved shortlist; do not retry or call retailers.
+  }
+}
+
+async function loadShoppingRecommendation(query, { background = false, researchQuery = "" } = {}) {
   const card = document.getElementById("shoppingBrainCard");
   const section = document.getElementById("aiRecommendation");
 
@@ -721,6 +787,11 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
     return;
   }
 
+  // The store check is additional evidence, not a replacement for the
+  // exact same saved shortlist. Keep the original budget bounds for research.
+  const savedQuery = researchQuery || (isExplicitTopThreeQuery(cleanQuery) ? cleanQuery : "");
+  const liveOfferOnly = Boolean(savedQuery);
+  const savedPicks = !background && savedQuery ? renderSavedBudgetPicks(savedQuery) : "";
   if (section) section.hidden = background;
   trackAnalyticsEvent("ai_search_submit");
 
@@ -736,7 +807,7 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
   if (!background) card.innerHTML = `
     <h3>Finding verified matches...</h3>
     <p data-recommendation-progress role="status" aria-live="polite">Checking for verified matches. You can browse saved research while this request completes.</p>
-    ${standardBuyingGuideFallback()}
+    ${savedPicks || standardBuyingGuideFallback()}
   `;
 
   // Give useful progress during a cold server start without issuing another API call.
@@ -772,7 +843,7 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
     console.log("Shopping Brain live response:", data);
 
     const eligibleResults = items => Array.isArray(items)
-      ? (background ? items.map(verifiedBackgroundRecommendation).filter(Boolean) : items)
+      ? (background || liveOfferOnly ? items.map(verifiedBackgroundRecommendation).filter(Boolean) : items)
       : [];
     const recommendations = eligibleResults(data.recommendations);
 
@@ -883,30 +954,17 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
           return;
         }
         card.innerHTML = `<h3>Verified smartphone research is temporarily unavailable</h3><p>Please try the comparison again.</p>${standardBuyingGuideFallback()}`;
-      } else if (isExplicitTopThreeQuery(cleanQuery)) {
-        // A zero-result Top-3 answer is not a successful ranking. Surface the
-        // backend's machine-readable status without guessing missing evidence.
+      } else if (liveOfferOnly) {
         const backendReason = String(data.response_reason || "").toUpperCase();
-        const knownReasons = {
-          NO_CURRENT_VERIFIED_OFFER: "No current verified retailer offer passed the existing price, identity and freshness checks.",
-          EXACT_VARIANT_UNAVAILABLE: "The requested RAM/storage variant could not be verified as an exact model.",
-          NO_FRESH_STORED_OFFER: "No fresh verified retailer offer is stored yet."
+        const reasons = {
+          EXACT_VARIANT_UNAVAILABLE: "The requested RAM/storage variant could not be verified.",
+          NO_FRESH_STORED_OFFER: "We do not have a fresh verified retailer offer for this check."
         };
-        const firstGate = Array.isArray(data.hard_gate_rejections) ? data.hard_gate_rejections[0] : null;
-        const gateCode = String(firstGate && firstGate.code || "").toUpperCase();
-        const reasonText = knownReasons[backendReason] || knownReasons[gateCode] ||
-          "No model met all existing ranking and evidence requirements for this search.";
-        const resultStatus = String(data.result_status || "UNKNOWN").toUpperCase();
-        const marketStatus = String(data.market_data_status || "UNKNOWN").toUpperCase();
-        const safeStatuses = ["PASS", "PARTIAL", "FAIL", "UNKNOWN"];
-        const safeMarkets = ["CURRENT_OFFERS_UNAVAILABLE", "UNKNOWN", "AVAILABLE", "PARTIAL"];
-        const statusText = safeStatuses.includes(resultStatus) ? resultStatus : "OTHER";
-        const marketText = safeMarkets.includes(marketStatus) ? marketStatus : "OTHER";
-        card.innerHTML = `<h3>Verified Top 3 is not available for this search</h3>
-          <p>The recommendation service returned no eligible ranked models. It would be misleading to label the first three research matches as Top 3.</p>
-          <p role="status">${escapeHTML(reasonText)}</p>\n          <p>Result status: ${statusText}. Market evidence: ${marketText}.</p>
-          <p>Try a wider budget or fewer restrictions. Current prices and availability must be verified before purchase.</p>
-          ${standardBuyingGuideFallback()}`;
+        card.innerHTML = `<h3>No verified live offer for this search</h3>
+          <p role="status">${escapeHTML(reasons[backendReason] ||
+            "No current offer passed the price, exact variant and stock checks. That does not mean the phones are out of stock.")}</p>
+          ${savedPicks || standardBuyingGuideFallback()}`;
+        if (savedPicks) await annotateSavedPriceWatch(card, savedQuery, controller.signal, requestId);
       } else if (String(data.market_data_status || "").toUpperCase() === "CURRENT_OFFERS_UNAVAILABLE") {
         await renderOfferUnavailableWithResearch(cleanQuery, controller.signal);
       } else {
@@ -1431,6 +1489,9 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
         });
       });
 
+    if (liveOfferOnly && savedPicks) {
+      card.insertAdjacentHTML("beforeend", savedPicks);
+    }
     if (background && section) section.hidden = false;
   } catch (error) {
     if (requestId !== recommendationRequestId) return;
@@ -1458,11 +1519,11 @@ async function loadShoppingRecommendation(query, { background = false } = {}) {
     card.innerHTML = `
       <h3>Recommendation temporarily unavailable</h3>
       <p>${escapeHTML(message)}</p>
-      ${standardBuyingGuideFallback()}
+      ${savedPicks || standardBuyingGuideFallback()}
       <button type="button" class="btn btn-ghost" data-retry-recommendation>Try again</button>
     `;
     card.querySelector("[data-retry-recommendation]")?.addEventListener("click", () => {
-      loadShoppingRecommendation(cleanQuery);
+      loadShoppingRecommendation(cleanQuery, { researchQuery });
     });
   } finally {
     window.clearTimeout(timeoutHandle);

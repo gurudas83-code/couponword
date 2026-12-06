@@ -7,6 +7,7 @@ Runs against a loopback static server with controlled offer and API responses.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import contextlib
 import functools
 import http.server
@@ -299,6 +300,38 @@ def run(root: Path):
                     pending_offers.pop().fulfill(status=503, headers={"Access-Control-Allow-Origin": "*"})
                     assert page.locator("#mobileResearchResults [data-mobile-model-card]").first.is_visible(), width
                     assert page.locator("#aiRecommendation").is_hidden(), width
+                    page.unroute("**/api/recommend?*")
+                    # Reproduce the screenshot: a failed live check must keep the
+                    # same research picks visible, with no unverified purchase CTA.
+                    page.route("**/api/recommend?*", lambda route: route.fulfill(
+                        json={"recommendations": [{"title":"Research-only API fixture"}],
+                              "result_status": "PARTIAL", "response_reason":"NO_CURRENT_VERIFIED_OFFER",
+                              "market_data_status":"CURRENT_OFFERS_UNAVAILABLE"},
+                        headers={"Access-Control-Allow-Origin": "*"},
+                    ))
+                    pick = page.evaluate("window.CouponWorldMobileResearch.budgetPicks('phone under 25000')[0]")
+                    stamp = datetime.now(timezone.utc).isoformat()
+                    matched = {"variant": f"{pick['ram']}GB RAM / {pick['storage']}GB · Black",
+                               "retailer":"flipkart", "pincode":"110001", "conditional_price": False,
+                               "currency":"INR", "availability":"in_stock", "price":pick["price"],
+                               "observed_at":stamp}
+                    page.route("**/data/india_daily_price_watch_snapshot.json", lambda route: route.fulfill(
+                        json={"stores": {pick["model_key"]: {"Flipkart": {
+                            "checked_at":stamp, "last_attempt":"checked", "pincode":"110001",
+                            "offers":[dict(matched, price=1), dict(matched, conditional_price=True),
+                                      dict(matched, variant="99GB RAM / 999GB · Black"), matched]
+                        }}}},
+                    ))
+                    page.locator("[data-research-verified-recommend]").click()
+                    live_check = page.locator("#aiRecommendation")
+                    live_check.get_by_text("No verified live offer for this search").wait_for()
+                    assert live_check.get_by_text(pick["name"], exact=True).is_visible(), width
+                    live_check.get_by_text("Price Watch: Flipkart observed", exact=False).wait_for()
+                    assert live_check.locator("[data-saved-pick] small").count() == 1, width
+                    assert not live_check.locator(".shop-button").count(), width
+                    assert "Research-only API fixture" not in live_check.inner_text(), width
+                    assert "CURRENT_OFFERS_UNAVAILABLE" not in live_check.inner_text(), width
+                    page.unroute("**/data/india_daily_price_watch_snapshot.json")
                     page.unroute("**/api/recommend?*")
                     page.route("**/api/recommend?*", lambda route: route.fulfill(
                         json={"recommendations": [
