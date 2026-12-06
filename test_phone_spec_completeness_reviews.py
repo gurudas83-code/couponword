@@ -103,3 +103,15 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("More specifications verified", render_extra_specs(card))
         from python.phone_spec_completeness_reviews import _field_source
         self.assertFalse(_field_source("karbonn|rebel", "ip_rating", {"source_url":"https://karbonnr-bel.com/rebel-pro"}, ""))
+
+    def test_lava_virat_editions_and_motorola_camera_evidence_are_not_mixed(self):
+        standard = enrich({"model_key": "lava|virat v1 5g", "specifications": {}})
+        pro = enrich({"model_key": "lava|virat v1 pro 5g", "specifications": {}})
+        self.assertIn("10 W charger", standard["audit_extra_specifications"]["wired_charge_reference"]["value"])
+        self.assertNotIn("wired_charge_reference", pro["audit_extra_specifications"])
+        self.assertEqual(pro["audit_extra_specifications"]["gpu"]["value"], "Arm Mali-G57 MC2 (T8200)")
+        fusion = enrich({"model_key": "motorola|edge 50 fusion", "specifications": {}})
+        ultra = enrich({"model_key": "motorola|edge 50 ultra", "specifications": {}})
+        self.assertIn("13 MP", fusion["audit_extra_specifications"]["rear_ultrawide_note"]["value"])
+        self.assertIn("50 MP", ultra["audit_extra_specifications"]["rear_ultrawide_note"]["value"])
+        self.assertEqual(ultra["audit_extra_specifications"]["ois"]["source_kind"], "independent_model_review")

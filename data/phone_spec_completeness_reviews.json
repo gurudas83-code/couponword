@@ -2868,6 +2868,347 @@
           "source_kind": "exact_launch_report"
         }
       }
+    },
+    "lava|virat v1 5g": {
+      "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, on the 5G model",
+          "source_kind": "exact_launch_report"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 reported for the India 5G model",
+          "source_kind": "exact_launch_report"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W charger listed in the box; this is not a confirmed maximum input",
+          "source_kind": "exact_launch_report"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "lava|virat v1 pro 5g": {
+      "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+      "source_kind": "exact_india_listing",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "UNISOC T8200",
+          "source_kind": "exact_india_listing"
+        },
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Arm Mali-G57 MC2 (T8200)",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.unisoc.com/en/product/SmartPhoneUS/T8200"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.75-inch HD+ LCD",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_kind": "exact_india_listing"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main rear camera",
+          "source_kind": "exact_india_listing"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance, reported at launch",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514"
+        },
+        "battery_capacity_description": {
+          "label": "Battery",
+          "value": "6000 mAh",
+          "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at launch",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_gb": {
+          "label": "Storage",
+          "value": "128 GB in the reviewed India configuration",
+          "source_kind": "exact_india_listing"
+        }
+      }
+    },
+    "lava|yuva 5g 128gb": {
+      "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+      "source_kind": "exact_launch_report",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "UNISOC T750",
+          "source_kind": "exact_launch_report"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.52-inch HD+ display",
+          "source_kind": "exact_launch_report"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz",
+          "source_kind": "exact_launch_report"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main camera and 2 MP depth sensor",
+          "source_kind": "exact_launch_report"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide in the listed main and depth camera pair",
+          "source_kind": "exact_launch_report"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP",
+          "source_kind": "exact_launch_report"
+        },
+        "battery_capacity_description": {
+          "label": "Battery",
+          "value": "5000 mAh",
+          "source_kind": "exact_launch_report"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W over USB-C",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 13 at launch; Android 14 and two years of quarterly security updates promised at launch",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_gb": {
+          "label": "Storage",
+          "value": "128 GB UFS 2.2 in this India configuration",
+          "source_kind": "exact_launch_report"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "208 g",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "motorola|edge 50 fusion": {
+      "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP Sony LYTIA 700C main camera",
+          "source_kind": "independent_model_review",
+          "source_url": "https://timesofindia.indiatimes.com/technology/reviews/motorola-edge-50-fusion-review-feature-rich-smartphone-at-competitive-price/articleshow/111747595.cms"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP dedicated ultrawide",
+          "source_kind": "independent_model_review",
+          "source_url": "https://timesofindia.indiatimes.com/technology/reviews/motorola-edge-50-fusion-review-feature-rich-smartphone-at-competitive-price/articleshow/111747595.cms"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the main rear camera",
+          "source_kind": "independent_model_review",
+          "source_url": "https://timesofindia.indiatimes.com/technology/reviews/motorola-edge-50-fusion-review-feature-rich-smartphone-at-competitive-price/articleshow/111747595.cms"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1600 nits peak / 1200 nits HBM"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "68 W TurboPower"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two physical SIMs listed for India"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 on 2.4 and 5 GHz"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        }
+      }
+    },
+    "motorola|edge 50 pro": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-edge-50-pro/p?skuId=441",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the rear camera system"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch; three years of OS upgrades and four years of security maintenance listed"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP ultrawide/macro, 120° field of view"
+        }
+      }
+    },
+    "motorola|edge 50 ultra": {
+      "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/~/specifications---motorola-edge-50-ultra",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main camera with f/1.6 aperture",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.91mobiles.com/hub/motorola-edge-50-ultra-review/"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide, 122° field of view with macro",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.91mobiles.com/hub/motorola-edge-50-ultra-review/"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the main and 64 MP telephoto cameras",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.91mobiles.com/hub/motorola-edge-50-ultra-review/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2800 nits peak"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W wireless; 10 W reverse wireless sharing"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "125 W TurboPower"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g"
+        }
+      }
+    },
+    "motorola|edge 60 fusion": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=502",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the main rear camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; three OS upgrades and four years of security maintenance listed",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=623"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Rear 4K at 30 fps or full HD at 60/30 fps",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?idsku=503"
+        }
+      }
+    },
+    "motorola|edge 60 pro": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=538",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical image stabilization listed for the rear cameras",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=525"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=547"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three OS upgrades and four years of security maintenance listed",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=525"
+        }
+      }
+    },
+    "motorola|edge 70 fusion": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-fusion/p?skuId=625",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three Android OS upgrades and five years of security patches",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-fusion/p?skuId=680"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.76 × 75.60 × 7.99 mm (H × W × D), for the reviewed India edition",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-fusion/p?skuId=629"
+        }
+      }
+    },
+    "motorola|edge 70 max": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p?skuId=700",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical image stabilization listed for the rear camera system"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Motorola lists up to three years of OS upgrades and up to five years of security patches"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 77 × 8.29 mm (H × W × D)",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p?skuId=623"
+        }
+      }
     }
   }
 }
