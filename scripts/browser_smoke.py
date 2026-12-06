@@ -803,6 +803,17 @@ def run(root: Path):
                     assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
                     assert detail_visual.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
                     assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
+                    if width == 390:
+                        research_query = "top+3+phones+under+15000"
+                        for suffix, robots in (("?q=" + research_query, "noindex,follow"),
+                                               ("#mobileResearchSearch?q=" + research_query, "index, follow")):
+                            page.goto(url + suffix, wait_until="domcontentloaded")
+                            assert page.locator('meta[name="robots"]').get_attribute("content") == robots
+                            page.wait_for_function("""
+                                () => Array.from(document.querySelectorAll('h2,h3,h4')).some(
+                                    el => el.textContent.includes('Research-Verified Top 3') && el.getClientRects().length)
+                            """)
+                            assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/"
                     for phone_hub in ("phones/", "hi/phones/"):
                         page.goto(url + phone_hub, wait_until="domcontentloaded")
                         assert page.locator(".phone-catalogue-card").count() == 50

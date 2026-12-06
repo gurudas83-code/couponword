@@ -150,7 +150,7 @@ class ResearchSeoTests(unittest.TestCase):
             description = html[start:html.index(">", start)]
             self.assertNotIn(description, descriptions)
             descriptions.add(description)
-            self.assertTrue(any(a.get("href", "").startswith("/?q=") for a in page.links), url)
+            self.assertTrue(any(a.get("href", "").startswith("/#mobileResearchSearch?q=") for a in page.links), url)
             self.assertTrue(any(a.get("href", "") == HUB for a in page.links), url)
             self.assertTrue(any(a.get("href", "") == "/compare/" for a in page.links), url)
             for attr in page.links:

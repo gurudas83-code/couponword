@@ -15,7 +15,13 @@
 
   <title>Coupon World India — Smartphone, TV &amp; Audio Research</title>
   <meta name="description" content="Independent India tech research. Find phones by budget, compare documented specs, explore TVs and earbuds, then check the exact variant at the retailer." />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow" id="cw-page-robots" />
+  <script>
+    // Legacy shared search URLs still work, but are not separate searchable pages.
+    if (new URLSearchParams(location.search).has('q')) {
+      document.getElementById('cw-page-robots').setAttribute('content', 'noindex,follow');
+    }
+  </script>
   <link rel="canonical" href="https://coupon-world.in/" />
 
   <meta name="theme-color" content="#f6f8fb" />
@@ -30,9 +36,9 @@
   <link rel="icon" href="/assets/coupon-world-og.svg?v=1" type="image/svg+xml" />
 
   <link rel="stylesheet" href="/style.css?v=cw-compact-catalogue-20261205">
-  <link rel="preload" href="/data/mobile_research_catalogue.json?v=phone-illustrations-coverage-v2" as="fetch" fetchpriority="high" crossorigin="anonymous">
+  <link id="cw-catalogue-preload" rel="preload" href="/data/mobile_research_catalogue.json?v=identity-review-20261125" as="fetch" fetchpriority="high" crossorigin="anonymous">
   <script defer src="/app.js?v=research-top3-20261121"></script>
-  <script defer src="/mobile-research-preview.js?v=cw-compact-catalogue-20261205"></script>
+  <script defer src="/mobile-research-preview.js?v=search-share-20261206"></script>
   <script defer src="/assets/cw-shopping-experience.js?v=20261125"></script>
   <link rel="stylesheet" href="/assets/cw-research-assistant.css?v=chat-budget-20261202">
   <script defer src="/assets/cw-query-parser.js?v=20261121"></script>
@@ -45,12 +51,7 @@
     "@context":"https://schema.org",
     "@type":"WebSite",
     "name":"Coupon World",
-    "url":"https://coupon-world.in/",
-    "potentialAction":{
-      "@type":"SearchAction",
-      "target":"https://coupon-world.in/?q={search_term_string}",
-      "query-input":"required name=search_term_string"
-    }
+    "url":"https://coupon-world.in/"
   }
   </script>
   <style>
