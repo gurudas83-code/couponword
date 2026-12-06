@@ -52,7 +52,7 @@ class HindiSEOContracts(unittest.TestCase):
         cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"] if x["indexable"]]
         cls.routes+=cls.answer_routes
         # Hindi TV section: hub, size guides and calculator (English twins live at the same path without /hi).
-        cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,43,55,65,75)]
+        cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
 
     def test_01_exact_twenty_english_topic_mirrors(self):
