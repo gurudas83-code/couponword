@@ -332,10 +332,12 @@
       return fact && fact.label && fact.value && /^https:\/\/[^\s<>"']+$/i.test(String(fact.source_url || ""));
     }).map(function (fact) {
       return '<li><span>' + escapeHtml(fact.label) + '</span><strong>' +
-        escapeHtml(fact.value) + '</strong> ' + link(fact.source_url, "Manufacturer source") + '</li>';
+        escapeHtml(fact.value) + '</strong> ' + link(fact.source_url, fact.source_kind === "independent_refresh_review" ? "Independent hands-on review" : "Manufacturer source") + '</li>';
     }).join("");
     if (auditedDetails) {
-      details += '<p class="mobile-research-known"><strong>More manufacturer-verified specifications:</strong></p>' +
+      var mixedAudit = Object.values(card.audit_extra_specifications || {}).some(function (fact) { return fact.source_kind === "independent_refresh_review"; });
+      details += '<p class="mobile-research-known"><strong>' +
+        (mixedAudit ? 'More source-verified specifications:' : 'More manufacturer-verified specifications:') + '</strong></p>' +
         '<ul class="mobile-research-model-specs">' + auditedDetails + '</ul>';
     }
     var sourceUrls = [];
@@ -437,7 +439,7 @@
     // Import only the eight source-reviewed missing market identities.
     // They remain separate from the original 232-card registry, ratings and offers.
     var cataloguePreload = document.getElementById("cw-catalogue-preload");
-    var catalogueUrl = cataloguePreload && typeof cataloguePreload.getAttribute === "function" ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=comparison-audit-006-010";
+    var catalogueUrl = cataloguePreload && typeof cataloguePreload.getAttribute === "function" ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=comparison-audit-011-015";
     var coreFetch = fetch(catalogueUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("research catalogue unavailable");
@@ -1267,7 +1269,7 @@
         var validSource = /^https:\/\/[^\s<>"']+$/i.test(source);
         return { value: value, confirmed: validSource && item.status !== "not_disclosed",
           html: (item.status === "not_disclosed" ? '<span class="research-missing-evidence">' + escapeHtml(value) + '</span>' : escapeHtml(value)) +
-            (validSource ? ' <a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer" aria-label="Source for ' + escapeHtml(key) + '">Source</a>' :
+            (validSource ? ' <a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer" aria-label="Source for ' + escapeHtml(key) + '">' + (item.source_kind === "independent_refresh_review" ? "Independent review" : "Source") + '</a>' :
             ' <small>(source link unavailable)</small>') };
       }).filter(function (part) {
         if (seen.has(part.value)) return false;

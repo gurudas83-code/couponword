@@ -17,6 +17,38 @@ speaker_system phone_sensors wired_charge_reference
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note
 """.split())
 
+# Exact handset display reporting, not flicker/PWM, game frame rate or a sibling panel.
+INDEPENDENT_REFRESH = {
+    'apple|iphone 11':
+        'https://www.phonearena.com/reviews/iphone-16e-vs-iphone-11_id7016',
+    'apple|iphone 13':
+        'https://www.notebookcheck.net/Apple-iPhone-13-Smartphone-Review-High-quality-Apple-phone-with-an-even-brighter-display.572153.0.html',
+    'apple|iphone 15':
+        'https://www.notebookcheck.net/Apple-iPhone-15-smartphone-in-review-The-Apple-phone-finally-zooms-in-closer.762555.0.html',
+    'apple|iphone 15 256gb':
+        'https://www.notebookcheck.net/Apple-iPhone-15-smartphone-in-review-The-Apple-phone-finally-zooms-in-closer.762555.0.html',
+    'apple|iphone 15 512gb':
+        'https://www.notebookcheck.net/Apple-iPhone-15-smartphone-in-review-The-Apple-phone-finally-zooms-in-closer.762555.0.html',
+    'apple|iphone 15 plus':
+        'https://www.indiatoday.in/technology/reviews/story/iphone-15-plus-review-vs-iphone-15-a-pro-in-all-but-name-2441914-2023-09-28',
+    'apple|iphone 15 plus 256gb':
+        'https://www.indiatoday.in/technology/reviews/story/iphone-15-plus-review-vs-iphone-15-a-pro-in-all-but-name-2441914-2023-09-28',
+    'apple|iphone 16':
+        'https://www.notebookcheck.net/Apple-iPhone-16-smartphone-review-More-innovations-than-one-would-think.908118.0.html',
+    'apple|iphone 16 plus':
+        'https://www.notebookcheck.net/Apple-iPhone-16-Plus-smartphone-review-The-big-one-with-a-new-design-and-lots-of-buttons.895629.0.html',
+    'apple|iphone 16e 256gb':
+        'https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html',
+    'apple|iphone 16e iphone se 4':
+        'https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html',
+}
+
+def _field_source(key, field, fact, default):
+    url = fact.get("source_url", default)
+    if fact.get("source_kind") == "independent_refresh_review":
+        return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
+    return fact.get("source_kind") is None and _device_source(url)
+
 
 @lru_cache(maxsize=1)
 def source_manifest():
@@ -32,7 +64,7 @@ def source_manifest():
             raise ValueError("Apple audit requires the reviewed India model technical specification")
         for field, fact in row["fields"].items():
             if (field not in ALLOWED or not isinstance(fact.get("label"), str) or
-                    not _device_source(fact.get("source_url", url)) or
+                    not _field_source(key, field, fact, url) or
                     (fact.get("status") not in (None, "not_disclosed")) or
                     not isinstance(fact.get("value"), str) or not 0 < len(fact["label"]) < 75 or
                     not 0 < len(fact["value"]) < 320):
@@ -64,10 +96,16 @@ def render_extra_specs(card, *, hindi=False):
     if not fields:
         return ""
     title = "निर्माता से सत्यापित अतिरिक्त स्पेसिफिकेशन" if hindi else "More specifications verified from the manufacturer"
-    source = "कंपनी का स्रोत" if hindi else "Manufacturer source"
+    independent = any(fact.get("source_kind") == "independent_refresh_review" for fact in fields.values())
+    if independent:
+        title = "स्रोतों से सत्यापित अतिरिक्त स्पेसिफिकेशन" if hindi else "More source-verified specifications"
+    def source_label(fact):
+        if fact.get("source_kind") == "independent_refresh_review":
+            return "स्वतंत्र समीक्षा" if hindi else "Independent hands-on review"
+        return "कंपनी का स्रोत" if hindi else "Manufacturer source"
     rows = "".join(
         f'<div><dt>{escape(fact["label"])}</dt><dd>{escape(fact["value"])} · '
-        f'<a href="{escape(fact["source_url"], quote=True)}">{source}</a></dd></div>'
+        f'<a href="{escape(fact["source_url"], quote=True)}">{source_label(fact)}</a></dd></div>'
         for fact in fields.values()
     )
     return f'<section class="phone-audit-extra"><h2>{title}</h2><dl>{rows}</dl></section>'
