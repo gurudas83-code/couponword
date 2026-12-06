@@ -37,10 +37,6 @@
           "label": "Rated video playback",
           "value": "Up to 17 hours local video; 10 hours streamed (Apple test)"
         },
-        "wireless_charging": {
-          "label": "Wireless charging",
-          "value": "Qi charging supported; Apple does not list a maximum on this spec page"
-        },
         "wifi": {
           "label": "Wi-Fi",
           "value": "Wi-Fi 6 (802.11ax); 2×2 MIMO"
@@ -72,6 +68,10 @@
         "phone_sensors": {
           "label": "Biometrics and sensors",
           "value": "Face ID, barometer, gyroscope, accelerometer, proximity and ambient light"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Apple rates up to 50% in 30 min with a 20 W or higher adapter (separate); this is not a maximum draw rating"
         }
       }
     },

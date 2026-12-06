@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_r
 ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
-speaker_system phone_sensors
+speaker_system phone_sensors wired_charge_reference
 """.split())
 
 
