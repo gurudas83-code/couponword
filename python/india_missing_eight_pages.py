@@ -50,6 +50,7 @@ FIELD_KEYS = {
 }
 
 SPEC_LABELS = {
+    "gpu": "GPU",
     "display_type_description": "Display",
     "display_refresh_description": "Refresh rate",
     "battery_capacity_description": "Battery",

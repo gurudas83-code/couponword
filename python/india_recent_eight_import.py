@@ -64,6 +64,8 @@ def _unit_style(text: str) -> str:
 
 
 def _field_name(key: str) -> str:
+    if key == "gpu":
+        return "GPU"
     return _FIELD_NAMES.get(key, key.replace("_", " ").capitalize())
 
 

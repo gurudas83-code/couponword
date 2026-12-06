@@ -43,11 +43,23 @@
       "source_url": "https://www.mi.com/global/support/faq/details/KA-170975/",
       "value": "Imagination PowerVR GE8322"
     },
+    "redmi|a5": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/uk/support/faq/details/KA-552664/",
+      "value": "Arm Mali-G57"
+    },
     "redmi|redmi 13 5g": {
       "precision": "family_only",
       "source_kind": "phone_manufacturer",
       "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
       "value": "Qualcomm Adreno"
+    },
+    "tecno|pova curve 5g": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.gsmarena.com/tecno_pova_curve_hands_on-review-2845.php",
+      "value": "Arm Mali-G615 MC2"
     },
     "xiaomi redmi|redmi 13 5g": {
       "precision": "family_only",
@@ -78,6 +90,11 @@
       "platform": "snapdragon 4 gen 2",
       "source_kind": "exact_retailer_listing",
       "source_url": "https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f"
+    },
+    "poco|x8 power 5g": {
+      "platform": "snapdragon 6 gen 5",
+      "source_kind": "exact_retailer_listing",
+      "source_url": "https://www.flipkart.com/poco-x8-power-5g-black-128-gb/p/itmfa3bb120ffe34"
     },
     "samsung|galaxy a06 5g light": {
       "platform": "dimensity 6300",
@@ -156,6 +173,12 @@
       "source_kind": "chipmaker",
       "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7200",
       "value": "Arm Mali-G610 MC4"
+    },
+    "dimensity 7200 pro": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.notebookcheck.net/Nothing-Phone-2a-Review-The-first-affordable-Nothing-smartphone.830990.0.html",
+      "value": "Arm Mali-G610 MP4"
     },
     "dimensity 7300": {
       "precision": "model",
@@ -365,6 +388,12 @@
       "precision": "family_only",
       "source_kind": "chipmaker",
       "source_url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-6-gen-4-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 6 gen 5": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-6-gen-5-mobile-platform",
       "value": "Qualcomm Adreno"
     },
     "snapdragon 695": {

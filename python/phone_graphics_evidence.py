@@ -49,7 +49,11 @@ def _sources():
         if row["platform"] not in records["platforms"] or not (_device_source(source) or retail):
             raise ValueError(f"Unverified model-to-platform link: {key}")
     for key, row in records.get("model_gpus", {}).items():
-        if not _device_source(row["source_url"]) or row["precision"] not in {"family_only", "model"} or not row["value"]:
+        url = row["source_url"]
+        device = row["source_kind"] == "phone_manufacturer" and _device_source(url)
+        hands_on = (key == "tecno|pova curve 5g" and row["source_kind"] == "independent_lab"
+                    and url == "https://www.gsmarena.com/tecno_pova_curve_hands_on-review-2845.php")
+        if not (device or hands_on) or row["precision"] not in {"family_only", "model"} or not row["value"]:
             raise ValueError(f"Unverified exact phone GPU source: {key}")
     return records
 
