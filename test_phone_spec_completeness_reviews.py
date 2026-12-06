@@ -41,7 +41,8 @@ class PhoneCompletenessTests(unittest.TestCase):
         cards = json.loads((dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]
         manifest = source_manifest()["models"]
         audited = {c["model_key"]:c for c in cards if c.get("audit_extra_specifications")}
-        india_cards = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())["model_cards"]
+        india_feed = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())
+        india_cards = india_feed["model_cards"] + india_feed["current_review_cards"]
         recent_cards = json.loads((dest / "data/india_recent_manufacturer_research.json").read_text())["model_cards"]
         audited.update({c["model_key"]: c for c in india_cards + recent_cards if c.get("audit_extra_specifications")})
         self.assertTrue(set(manifest).issubset(audited))
