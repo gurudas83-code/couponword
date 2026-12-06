@@ -222,7 +222,7 @@ def render_phone_guides(destination):
         '<a class="guide-card priority-guide-card" href="/seo/battery-phone-buying-guide.html"><span class="guide-card-kicker">Battery</span><h3>Choose for long days</h3><p>Separate mAh capacity from tested runtime, charging speed and your own network use.</p><span>See battery guide →</span></a>',
         '<a class="guide-card priority-guide-card" href="/seo/gaming-phone-buying-guide.html"><span class="guide-card-kicker">Gaming</span><h3>Choose for games</h3><p>Start with the game, graphics setting, session length and heat—not only the chipset name.</p><span>See gaming guide →</span></a>',
         '<a class="guide-card priority-guide-card" href="/seo/phone-display-buying-guide.html"><span class="guide-card-kicker">Display</span><h3>Choose for reading and streaming</h3><p>Compare brightness, panel, size, refresh rate and viewing conditions together.</p><span>See display guide →</span></a>',
-    ].join(''))
+    ])
     content = f'''<section class="guide-hub-hero">
       <div class="eyebrow">COUPON WORLD / INDIA PHONE BUYING LAB</div>
       <h1>Phone buying guides for every budget in India</h1>
