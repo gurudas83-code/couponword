@@ -3,8 +3,9 @@ import html
 import json
 import re
 from datetime import datetime
+from math import isfinite
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from python.page_feedback import markup as feedback_markup
 from xml.etree import ElementTree as ET
@@ -12,6 +13,30 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://coupon-world.in'
 HUB = '/guides/phone-budget-guides/'
+BUDGET_BANDS = (
+    (0, 10000, "Basic calls, messaging and light apps", "कॉल, मैसेज और हल्के ऐप"),
+    (10000, 15000, "Daily use, battery and fewer compromises", "दैनिक उपयोग और बैटरी"),
+    (15000, 20000, "Balanced display, camera and performance", "डिस्प्ले, कैमरा और प्रदर्शन"),
+    (20000, 30000, "Stronger all-rounders and gaming options", "ऑलराउंडर और गेमिंग"),
+    (30000, 50000, "Premium cameras, displays and sustained performance", "प्रीमियम कैमरा, डिस्प्ले और प्रदर्शन"),
+)
+
+
+def budget_band_label(floor, cap, hindi=False):
+    if not floor:
+        return f"₹{cap:,} से कम" if hindi else f"Under ₹{cap:,}"
+    return f"₹{floor:,} से ₹{cap:,} से कम" if hindi else f"₹{floor:,} to under ₹{cap:,}"
+
+
+def budget_band_cards(hindi=False):
+    prefix = "/hi" if hindi else ""
+    return "".join(
+        f'<a class="guide-card budget-guide-card" href="{prefix}/seo/phones-under-{cap}.html#budget-band">'
+        f'<span class="guide-card-kicker">{esc(budget_band_label(floor, cap, hindi))}</span>'
+        f'<h3>{esc(hi if hindi else en)}</h3>'
+        f'<span>{"इस बजट के फ़ोन देखें →" if hindi else "See phones in this range →"}</span></a>'
+        for floor, cap, en, hi in BUDGET_BANDS
+    )
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -61,26 +86,16 @@ def readable_check_date(value) -> str:
         return str(value)
 
 
-def budget_lane_widgets(destination, guide, hindi=False):
-    """Show budget slots from the saved retailer observations, with gates visible."""
-    from python.phone_research_pages import model_title, slug_for
-    caps = (10000, 15000, 20000, 25000, 30000, 35000, 40000, 50000, 70000)
-    budget_match = re.fullmatch(r"phones-under-(\d+)", str(guide.get("slug", "")))
-    if budget_match:
-        caps = (int(budget_match[1]),)
+def _observed_phone_rows(destination):
+    """Read the existing saved observations; no API calls or fresh-price claims."""
     catalogue = json.loads((Path(destination) / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
     cards = catalogue.get("model_cards") or []
-    by_name = {(str(c.get("brand", "")).casefold(), str(c.get("model", "")).casefold()): c for c in cards}
+    by_key = {c.get("model_key"): c for c in cards}
     path = Path(destination) / "data/retailer_price_observations.json"
     payload = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     observed = []
-    guide_slug = str(guide.get("slug", "")).casefold()
-    focus_terms = ("gaming", ("chipset", "processor", "snapdragon", "dimensity", "gpu")) if "gaming" in guide_slug else ("camera", ("camera", "ois", "telephoto", "periscope")) if "camera" in guide_slug else ("battery", ("battery", "charging", "mah")) if "battery" in guide_slug or "charging" in guide_slug else ("5g", ("5g", "network")) if "5g" in guide_slug else ("phone", ())
-    def relevance(card):
-        text = json.dumps(card.get("specifications", {}), ensure_ascii=False).casefold()
-        return sum(text.count(term) for term in focus_terms[1])
     for model_key, rows in (payload.get("models", {}) if isinstance(payload, dict) else {}).items():
-        card = next((c for c in cards if c.get("model_key") == model_key), None)
+        card = by_key.get(model_key)
         if not card:
             continue
         for row in rows if isinstance(rows, list) else []:
@@ -91,7 +106,7 @@ def budget_lane_widgets(destination, guide, hindi=False):
                     price = float(offer.get("price"))
                 except (TypeError, ValueError):
                     continue
-                if price <= 0:
+                if not isfinite(price) or price <= 0:
                     continue
                 retailer = str(offer.get("retailer", "")).lower()
                 product_id = str(offer.get("retailer_product_id", "")).strip()
@@ -101,6 +116,100 @@ def budget_lane_widgets(destination, guide, hindi=False):
                     link = str(offer.get("product_url", ""))
                 if link:
                     observed.append((price, offer, row, card, link))
+    return observed
+
+
+def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False):
+    """Render only the matching price band at the guide's stable fragment."""
+    from python.phone_research_pages import model_title, slug_for
+    band = next((b for b in BUDGET_BANDS if guide.get("slug") == f"phones-under-{b[1]}"), None)
+    if not band:
+        return ""
+    floor, cap, _, _ = band
+    label = budget_band_label(floor, cap, hindi)
+    prefix = "/hi" if hindi else ""
+    candidates = []
+    for price, offer, row, card, link in _observed_phone_rows(destination):
+        if not floor <= price < cap or offer.get("currency") != "INR":
+            continue
+        if not all(type(row.get(k)) is int and row[k] > 0 for k in ("ram_gb", "storage_gb")):
+            continue
+        try:
+            checked = datetime.fromisoformat(str(offer.get("observed_at", "")).replace("Z", "+00:00"))
+            if checked.tzinfo is None:
+                continue
+            url = urlsplit(link)
+        except (ValueError, TypeError):
+            continue
+        if url.scheme != "https" or url.hostname not in {"www.amazon.in", "amazon.in", "www.flipkart.com", "flipkart.com", "www.croma.com", "croma.com"}:
+            continue
+        candidates.append((checked, price, offer, row, card, link))
+    # Latest exact variant of a model within this band first. Ordering is not a score.
+    candidates.sort(key=lambda item: (-item[0].timestamp(), item[1], model_title(item[4]).casefold()))
+    cards, seen = [], set()
+    amazon_shown = False
+    for checked, price, offer, row, card, link in candidates:
+        key = card["model_key"]
+        if key in seen:
+            continue
+        seen.add(key)
+        store = esc(str(offer["retailer"]).title())
+        amazon_shown |= urlsplit(link).hostname in {"amazon.in", "www.amazon.in"}
+        slug = slug_for(card)
+        path = f"{prefix}/phones/{slug}/"
+        # Only link a published model page; English generation can precede it.
+        if not (Path(destination) / path.lstrip("/") / "index.html").is_file():
+            from python.phone_research_pages import EDITORIAL_MODEL_KEYS, eligible
+            if key not in EDITORIAL_MODEL_KEYS or not eligible(card):
+                path = f"{prefix}/phones/"
+        variant = f'{row["ram_gb"]} GB RAM / {row["storage_gb"]} GB'
+        if row.get("color"):
+            variant += " · " + str(row["color"])
+        display_price = f"{price:,.0f}" if price.is_integer() else f"{price:,.2f}"
+        card_cta = f"{store} पर देखें" if hindi else f"Check on {store}"
+        cards.append(
+            f'<article class="budget-lane-card" data-budget-price="{price:g}">'
+            f'<h3><a href="{path}">{esc(model_title(card))}</a></h3>'
+            f'<p><strong>₹{display_price}</strong> · {store}</p>'
+            f'<p class="budget-lane-meta">{esc(variant)} · {"जाँच" if hindi else "checked"} '
+            f'<time datetime="{checked.date().isoformat()}">{esc(readable_check_date(checked.date()))}</time></p>'
+            f'<a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{card_cta}</a></article>'
+        )
+        if len(cards) == 6:
+            break
+    if not cards:
+        cards.append('<p class="note">' + (
+            'इस रेंज में सटीक वेरिएंट की कोई दर्ज कीमत अभी नहीं मिली। इसका मतलब यह नहीं कि बाज़ार में फ़ोन नहीं हैं।'
+            if hindi else 'No saved price for an exact variant in this range. This does not mean no phones are available in India.'
+        ) + '</p>')
+    note = ('ये तारीख़ वाली कीमतें हैं, वर्तमान ऑफ़र या रैंकिंग नहीं। आज की कीमत और स्टॉक विक्रेता पर जाँचें।'
+            if hindi else 'Saved prices, not live offers or rankings. Check today’s price and stock with the retailer.')
+    disclosure = ""
+    if feature_guide:
+        note += ' This price-band list does not apply the feature checklist below.'
+        if amazon_shown:
+            disclosure = '<p class="affiliate-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>'
+    return (
+        f'<section class="budget-lanes" id="budget-band" tabindex="-1" style="scroll-margin-top:6rem" '
+        f'data-budget-floor="{floor}" data-budget-cap="{cap}" aria-labelledby="budget-band-title">'
+        f'<h2 id="budget-band-title">{esc(label)}</h2><p>{note}</p>'
+        f'<div class="budget-lane-grid">{"".join(cards)}</div>{disclosure}</section>'
+    )
+
+
+def budget_lane_widgets(destination, guide, hindi=False):
+    """Show budget slots from the saved retailer observations, with gates visible."""
+    from python.phone_research_pages import model_title, slug_for
+    caps = (10000, 15000, 20000, 25000, 30000, 35000, 40000, 50000, 70000)
+    budget_match = re.fullmatch(r"phones-under-(\d+)", str(guide.get("slug", "")))
+    if budget_match:
+        caps = (int(budget_match[1]),)
+    observed = _observed_phone_rows(destination)
+    guide_slug = str(guide.get("slug", "")).casefold()
+    focus_terms = ("gaming", ("chipset", "processor", "snapdragon", "dimensity", "gpu")) if "gaming" in guide_slug else ("camera", ("camera", "ois", "telephoto", "periscope")) if "camera" in guide_slug else ("battery", ("battery", "charging", "mah")) if "battery" in guide_slug or "charging" in guide_slug else ("5g", ("5g", "network")) if "5g" in guide_slug else ("phone", ())
+    def relevance(card):
+        text = json.dumps(card.get("specifications", {}), ensure_ascii=False).casefold()
+        return sum(text.count(term) for term in focus_terms[1])
     items = []
     prefix = "/hi" if hindi else ""
     previous_pick = None
@@ -194,7 +303,7 @@ def render_phone_guides(destination):
             ledger = json.loads((ROOT / 'data/mobile_independent_test_evidence.json').read_text(encoding="utf-8"))
             review = ledger['models'][1]['metrics'][0]['source_url']
             evidence_links = '<li><a href="'+esc(review)+'" rel="noopener noreferrer" target="_blank">Notebookcheck Galaxy A56 review — original lab test context</a></li>'
-        content=f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{HUB}">Phone guides</a> / Guide</nav><article><div class="eyebrow">THE PHONE EDIT / BUYING GUIDE</div><h1>{esc(p['title'])}</h1><p class="lead">{esc(p['intro'])}</p><p class="byline">By {esc(data['editor'])} · Updated <time datetime="{data['updated']}">{esc(readable_check_date(data['updated']))}</time></p><aside class="note"><strong>Research, with the limits visible.</strong><p>This is an editorial buying guide based on saved research, not a hands-on review or a live-offer list. Budget references are dated. No current price, stock or performance winner is certified here.</p></aside><section class="quick-answer" aria-label="Quick answer"><h2>{esc(p["reader_question"])}</h2><p>{esc(p["quick_answer"])}</p></section>{decision_support(p)}{toc}{sections}{budget_examples(destination, p)}<section class="action"><h2>Turn the guide into a shortlist</h2><p>Open the existing research tool with “{esc(p['query'])}”. Add your budget, physical RAM, storage or excluded brand. Inspect each source and any missing information, then compare up to three matching phones. No condition is silently relaxed.</p><a class="button" href="{esc(query)}">Explore matching research ↗</a> <a class="button" href="/compare/">Compare exact variants ↗</a><p><a href="{esc(amazon)}" rel="sponsored nofollow noopener noreferrer" target="_blank">Search Amazon (affiliate link)</a> · Confirm the selected variant and current offer at the retailer.</p></section><section><h2>Sources and how to verify</h2><p>Follow the specification sources on each research card for the exact model. Independent measurements retain their original source, tested unit and conditions. A research checking date does not imply that a lab test or retailer price was measured that day.</p><ul><li><a href="/guides/smartphone-buying-guide/">Standard smartphone buying checklist</a></li><li><a href="/seo/phone-research-evidence-method.html">Coupon World evidence method and limitations</a></li><li><a href="/phones/">Curated phone specifications with original sources</a></li>{evidence_links}</ul></section></article><section class="related"><h2>Continue your research</h2>{cards(related)}</section>'''
+        content=f'''<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{HUB}">Phone guides</a> / Guide</nav><article><div class="eyebrow">THE PHONE EDIT / BUYING GUIDE</div><h1>{esc(p['title'])}</h1><p class="lead">{esc(p['intro'])}</p><p class="byline">By {esc(data['editor'])} · Updated <time datetime="{data['updated']}">{esc(readable_check_date(data['updated']))}</time></p><aside class="note"><strong>Research, with the limits visible.</strong><p>This is an editorial buying guide based on saved research, not a hands-on review or a live-offer list. Budget references are dated. No current price, stock or performance winner is certified here.</p></aside><section class="quick-answer" aria-label="Quick answer"><h2>{esc(p["reader_question"])}</h2><p>{esc(p["quick_answer"])}</p></section>{budget_band_preview(destination, p)}{decision_support(p)}{toc}{sections}{budget_examples(destination, p)}<section class="action"><h2>Turn the guide into a shortlist</h2><p>Open the existing research tool with “{esc(p['query'])}”. Add your budget, physical RAM, storage or excluded brand. Inspect each source and any missing information, then compare up to three matching phones. No condition is silently relaxed.</p><a class="button" href="{esc(query)}">Explore matching research ↗</a> <a class="button" href="/compare/">Compare exact variants ↗</a><p><a href="{esc(amazon)}" rel="sponsored nofollow noopener noreferrer" target="_blank">Search Amazon (affiliate link)</a> · Confirm the selected variant and current offer at the retailer.</p></section><section><h2>Sources and how to verify</h2><p>Follow the specification sources on each research card for the exact model. Independent measurements retain their original source, tested unit and conditions. A research checking date does not imply that a lab test or retailer price was measured that day.</p><ul><li><a href="/guides/smartphone-buying-guide/">Standard smartphone buying checklist</a></li><li><a href="/seo/phone-research-evidence-method.html">Coupon World evidence method and limitations</a></li><li><a href="/phones/">Curated phone specifications with original sources</a></li>{evidence_links}</ul></section></article><section class="related"><h2>Continue your research</h2>{cards(related)}</section>'''
         article={'@context':'https://schema.org','@graph':[{'@type':'Article','headline':p['title'],'description':p['intro'],'dateModified':data['updated'],'datePublished':data['updated'],'author':{'@type':'Organization','name':data['editor']},'publisher':{'@type':'Organization','name':'Coupon World'},'mainEntityOfPage':BASE+path},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':BASE+'/'},{'@type':'ListItem','position':2,'name':'Phone guides','item':BASE+HUB},{'@type':'ListItem','position':3,'name':p['title'],'item':BASE+path}]}]}
         target=destination/path.lstrip('/');target.parent.mkdir(parents=True,exist_ok=True)
         sentences=[s.strip().rstrip('.')+'.' for s in p['intro'].split('. ') if s.strip()]
@@ -206,17 +315,7 @@ def render_phone_guides(destination):
     hub=destination/HUB.lstrip('/')
     hub.mkdir(parents=True,exist_ok=True)
     hub_updated = datetime.now().date().isoformat()
-    budget_lanes = [
-        ("Under ₹10,000", "Basic calls, messaging and light apps", "/seo/phones-under-10000.html"),
-        ("₹10,000–₹15,000", "Daily use, battery and fewer compromises", "/seo/phones-under-15000.html"),
-        ("₹15,000–₹20,000", "Balanced display, camera and performance", "/seo/phones-under-20000.html"),
-        ("₹20,000–₹30,000", "Stronger all-rounders and gaming options", "/seo/phones-under-30000.html"),
-        ("₹30,000–₹50,000", "Premium cameras, displays and sustained performance", "/seo/phones-under-50000.html"),
-    ]
-    budget_cards = ''.join(
-        f'<a class="guide-card budget-guide-card" href="{path}"><span class="guide-card-kicker">{esc(label)}</span><h3>{esc(title)}</h3><span>Open the budget guide →</span></a>'
-        for label,title,path in budget_lanes
-    )
+    budget_cards = budget_band_cards()
     priority_cards = ''.join([
         '<a class="guide-card priority-guide-card" href="/seo/camera-phone-buying-guide.html"><span class="guide-card-kicker">Camera</span><h3>Choose for photos and video</h3><p>Check camera hardware, stabilisation, low-light evidence and the exact India variant.</p><span>See camera guide →</span></a>',
         '<a class="guide-card priority-guide-card" href="/seo/battery-phone-buying-guide.html"><span class="guide-card-kicker">Battery</span><h3>Choose for long days</h3><p>Separate mAh capacity from tested runtime, charging speed and your own network use.</p><span>See battery guide →</span></a>',
@@ -239,7 +338,7 @@ def render_phone_guides(destination):
         <li><strong>Verify before payment.</strong><span>Recheck today’s price, seller, warranty, delivery PIN and exact configuration.</span></li>
       </ol>
     </section>
-    <section aria-labelledby="budget-ladder-title"><h2 id="budget-ladder-title">Start with your budget</h2><p class="section-intro">Pick the closest ceiling first. “Under” is a hard upper limit; use the guide to research nearby models, then verify the current listing separately.</p><div class="guide-grid budget-guide-grid">{budget_cards}</div></section>
+    <section aria-labelledby="budget-ladder-title"><h2 id="budget-ladder-title">Start with your budget</h2><p class="section-intro">Pick your range to open matching phone variants first. The lower limit is included; the upper limit is excluded. Verify today’s listing separately.</p><div class="guide-grid budget-guide-grid">{budget_cards}</div></section>
     <section aria-labelledby="priority-title"><h2 id="priority-title">Then choose what matters most</h2><p class="section-intro">The right shortlist depends on how you use the phone, not on a universal “best” badge.</p><div class="guide-grid priority-guide-grid">{priority_cards}</div></section>
     <section class="hub-checklist" aria-labelledby="checklist-title"><h2 id="checklist-title">A 60-second check before you compare</h2><div class="checklist-grid"><div><h3>Identity</h3><p>Model name, India region, physical RAM, storage and 4G/5G variant must match.</p></div><div><h3>Experience</h3><p>Look at screen readability, camera tests, gaming heat and battery workload—not just headline numbers.</p></div><div><h3>Ownership</h3><p>Check update commitment, warranty, service availability, charger in the box and repair support.</p></div><div><h3>Offer</h3><p>Match seller, colour, storage, exchange or bank conditions and delivery PIN before checkout.</p></div></div></section>
     <section class="hub-howto" aria-labelledby="howto-title"><h2 id="howto-title">How to use Coupon World</h2><div class="howto-row"><div><span>01</span><h3>Read the guide</h3><p>Use the plain-language answer to decide which evidence you need.</p></div><div><span>02</span><h3>Open matching models</h3><p>Follow the source links and keep exact variants visible.</p></div><div><span>03</span><h3>Compare, then verify</h3><p>Use retailer pages only for the final price, stock and delivery check.</p></div></div></section>
