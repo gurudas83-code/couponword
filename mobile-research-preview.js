@@ -1613,6 +1613,7 @@
       matches = findResearchMatches(lastSearchQuery);
     }
     var c = researchConstraints(lastSearchQuery);
+    var wantsTopThree = isResearchTopThreeQuery(lastSearchQuery);
     var validBudget = !comparison && c.budget != null && (c.lower == null || c.lower <= c.budget);
     matches = groupResearchMatches(matches);
     lastStrictMatchCount = matches.length;
@@ -1643,7 +1644,7 @@
             }).join("") + '</div>' :
             '<p>No saved dated price reference passes every condition. This does not prove that no suitable phone exists.</p>') +
           '</section>';
-        var hasRankedAnswer = bridge.indexOf('research-top3-result') >= 0;
+        var hasRankedAnswer = wantsTopThree && bridge.indexOf('research-top3-result') >= 0;
         var moreBudgetResults = hasRankedAnswer ? '<details class="research-more-budget"><summary>See all ' +
           matches.length + ' documented matches</summary>' + primary + '</details>' : primary;
         researchResults.innerHTML = bridge + moreBudgetResults +
