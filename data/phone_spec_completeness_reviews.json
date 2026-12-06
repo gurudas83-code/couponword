@@ -75,8 +75,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.phonearena.com/reviews/iphone-16e-vs-iphone-11_id7016"
         }
       }
     },
@@ -142,8 +143,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-iPhone-13-Smartphone-Review-High-quality-Apple-phone-with-an-even-brighter-display.572153.0.html"
         },
         "wired_charge_reference": {
           "label": "Wired fast-charge reference",
@@ -197,8 +199,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-iPhone-15-smartphone-in-review-The-Apple-phone-finally-zooms-in-closer.762555.0.html"
         },
         "wired_charge_reference": {
           "label": "Wired fast-charge reference",
@@ -256,8 +259,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-iPhone-15-smartphone-in-review-The-Apple-phone-finally-zooms-in-closer.762555.0.html"
         },
         "wired_charge_reference": {
           "label": "Wired fast-charge reference",
@@ -315,8 +319,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-iPhone-15-smartphone-in-review-The-Apple-phone-finally-zooms-in-closer.762555.0.html"
         },
         "wired_charge_reference": {
           "label": "Wired fast-charge reference",
@@ -476,8 +481,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.indiatoday.in/technology/reviews/story/iphone-15-plus-review-vs-iphone-15-a-pro-in-all-but-name-2441914-2023-09-28"
         }
       }
     },
@@ -523,8 +529,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.indiatoday.in/technology/reviews/story/iphone-15-plus-review-vs-iphone-15-a-pro-in-all-but-name-2441914-2023-09-28"
         },
         "storage_gb": {
           "label": "Storage for this recorded configuration",
@@ -558,8 +565,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-iPhone-16-smartphone-review-More-innovations-than-one-would-think.908118.0.html"
         },
         "weight": {
           "label": "Weight",
@@ -609,8 +617,9 @@
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
-          "value": "Apple’s India tech specs do not state a refresh rate",
-          "status": "not_disclosed"
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-iPhone-16-Plus-smartphone-review-The-big-one-with-a-new-design-and-lots-of-buttons.895629.0.html"
         },
         "weight": {
           "label": "Weight",
@@ -677,6 +686,240 @@
         "sim_type": {
           "label": "SIM options",
           "value": "Nano-SIM + eSIM; dual eSIM also supported, subject to carrier"
+        }
+      }
+    },
+    "apple|iphone 16 pro max": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/121032",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "227 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "163 × 77.6 × 8.25 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 2000 outdoor peak; 1 nit minimum"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 3 up to 10 Gb/s with a suitable cable"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 25 W with a 30 W or higher adapter; Qi2 up to 15 W"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB / 1 TB"
+        }
+      }
+    },
+    "apple|iphone 16e iphone se 4": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/122208",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "167 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "146.7 × 71.5 × 7.8 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical / 1200 HDR peak"
+        },
+        "battery_endurance": {
+          "label": "Apple-rated video playback",
+          "value": "Up to 26 hours local video / 21 hours streamed"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi wireless charging; Apple does not list MagSafe charging"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Apple lists one physical rear camera; the 2× view uses its main sensor"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html"
+        }
+      }
+    },
+    "apple|iphone 16e 256gb": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/122208",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "167 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "146.7 × 71.5 × 7.8 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical / 1200 HDR peak"
+        },
+        "battery_endurance": {
+          "label": "Apple-rated video playback",
+          "value": "Up to 26 hours local video / 21 hours streamed"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi wireless charging; Apple does not list MagSafe charging"
+        },
+        "rear_ultrawide_note": {
+          "label": "Ultrawide camera",
+          "value": "Not equipped — Apple lists one physical rear camera; the 2× view uses its main sensor"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "storage_gb": {
+          "label": "Storage for this recorded configuration",
+          "value": "256 GB (one of Apple’s listed storage options)"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz (independent hands-on review; not stated by Apple India)",
+          "source_kind": "independent_refresh_review",
+          "source_url": "https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html"
+        }
+      }
+    },
+    "apple|iphone 17": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/125089",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "177 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "149.6 × 71.5 × 7.95 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 3000 outdoor peak; 1 nit minimum"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in 20 min with a 40 W or higher adapter via USB-C (Apple test; not the phone’s maximum input)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB"
+        }
+      }
+    },
+    "apple|iphone 17 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://support.apple.com/en-in/125090",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "150 × 71.9 × 8.75 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 3000 outdoor peak; 1 nit minimum"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 3 up to 10 Gb/s with a suitable cable"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in 20 min with a 40 W or higher adapter via USB-C (Apple test; not the phone’s maximum input)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "256 GB / 512 GB / 1 TB"
         }
       }
     }
