@@ -1,0 +1,42 @@
+/* The English /phones/ catalogue only. Cards and links exist before JS. */
+.phone-hub [hidden]{display:none!important}
+.phone-hub-hero{
+  padding:clamp(1rem,3.8vw,2.8rem);
+  border-radius:23px;border:1px solid #c5e0d8;
+  background:radial-gradient(ellipse at top right,#c5eadf,transparent 65%),#edf8f5;
+  color:#15382f;
+}
+.phone-hub-hero .phone-hub-kicker{margin:0;color:#255c50;font-size:.76rem;font-weight:850;letter-spacing:.1em}
+.phone-hub .phone-hub-hero h1{font-size:clamp(2rem,5vw,3.65rem);margin:.3rem 0;max-width:19ch;line-height:1.05;letter-spacing:-.05em;color:#123831}
+.phone-hub-lead{max-width:58ch;margin:.8rem 0}
+.phone-hub-check{font-size:.83rem;margin:.55rem 0;color:#355953}
+.phone-hub-metrics{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0;padding:0}
+.phone-hub-metrics li{border:1px solid #b9d7cd;border-radius:8px;background:#f7fdfa;padding:.28rem .65rem;color:#295449;font-size:.87rem}
+.phone-hub-actions{display:flex;flex-wrap:wrap;gap:.54rem;margin-top:.9rem}
+.phone-hub .phone-hub-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.55rem .88rem;border-radius:8px;border:1px solid #2e6b5d;color:#184137;text-decoration:none;font-weight:750}
+.phone-hub .phone-hub-actions a:first-child{background:#124f40;color:#fff}
+.phone-hub-filter{margin:.7rem 0;padding:1rem;border:1px solid #cfe2db;border-radius:14px;background:#fff}
+.phone-hub-filter label{font-size:.86rem;font-weight:800}
+.phone-hub-filter>div{display:flex;gap:.5rem;margin:.35rem 0}
+.phone-hub-filter input,.phone-hub-filter button{min-height:44px;padding:.45rem .65rem;font:inherit;border:1px solid #8aada0;border-radius:8px}
+.phone-hub-filter input{flex:1;min-width:0;color:#16342e;background:#fff}
+.phone-hub-filter button{background:#edf7f3;color:#15493e;cursor:pointer}
+.phone-hub-filter [role=status]{margin:.4rem 0 0;color:#3b5a53;font-size:.86rem}
+.phone-hub :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #106a5c;outline-offset:2px}
+.phone-hub-brand-nav{display:flex;gap:.4rem;overflow-x:auto;padding:.32rem .2rem .55rem;overscroll-behavior-inline:contain}
+.phone-hub-brand-nav a{white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.35rem .65rem;border:1px solid #b7d3c9;border-radius:9px;background:#fff;text-decoration:none;font-weight:720}
+.phone-hub-brand-nav span{font-size:.73rem;background:#edf7f2;color:#38645a;padding:.04rem .35rem;border-radius:6px}
+.phone-hub .phone-hub-brand{margin:1.35rem 0;scroll-margin-top:1.25rem}
+.phone-hub-brand>h3{margin:.5rem 0 .7rem;font-size:1.35rem}
+.phone-hub .phone-catalogue-identity h4{margin:.15rem 0 0;font-size:1.05rem;line-height:1.25}
+.phone-hub .phone-catalogue-identity h4 a{color:#163f34}
+.phone-hub .phone-catalogue-card{box-shadow:0 3px 14px #12382f0b}
+.phone-hub .phone-catalogue-cta{min-height:44px;color:#0c6252}
+.phone-hub .phone-catalogue-credit summary{padding:.25rem 0;min-height:26px}
+.phone-hub .phone-quick-compare p{margin:.4rem 0}
+.phone-hub .phone-quick-compare caption{font-weight:750;text-align:left}
+.phone-hub .phone-quick-compare th,.phone-hub .phone-quick-compare td{overflow-wrap:anywhere}
+.phone-hub-checklist{background:#eef7f4;padding:1rem;border-radius:14px;margin:1.3rem 0}
+.phone-hub-checklist h2{margin-top:0}
+.phone-hub-checklist li+li{margin-top:.45rem}
+@media(max-width:360px){.phone-hub-filter{padding:.7rem}.phone-hub-brand-nav a{padding-inline:.54rem}}

@@ -117,7 +117,11 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual(hub_page.canonicals, [SITE + HUB])
         self.assertEqual(hub_page.h1s, 1)
         self.assertIn(SITE + HUB, self.sitemap)
-        self.assertIn("certified live offer", hub_html.lower())
+        self.assertIn("not live prices or stock", hub_html.lower())
+        self.assertEqual(hub_html.count('data-phone-search='), 50)
+        self.assertIn('id="phone-hub-query"', hub_html)
+        self.assertIn('/assets/phone-catalogue-filter.js', hub_html)
+        self.assertNotIn("New flagship comparison", hub_html)
         descriptions = set()
         for card in self.selected:
             name = model_title(card)

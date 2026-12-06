@@ -383,6 +383,13 @@ def search_title(title: str, specs: dict) -> str:
 def html_doc(title: str, description: str, path: str, body: str, structured: dict) -> str:
     canonical = SITE + path
     js = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c")
+    hub_assets = ('<link rel="stylesheet" href="/assets/phone-catalogue-hub.css?v=20261206">'
+                  '<script defer src="/assets/phone-catalogue-filter.js?v=20261206"></script>') if path == HUB else ""
+    footer_note = (
+        "This catalogue shows specifications, not live prices or stock. As an Amazon Associate I earn from qualifying purchases."
+        if path == HUB else
+        "Editorial research only. No physical hands-on testing, current retailer price, stock or purchase eligibility is asserted. As an Amazon Associate I earn from qualifying purchases. Retailer searches may contain affiliate links; verify exact variants and prices on the retailer."
+    )
     return f'''<!doctype html><html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Coupon World</title>
@@ -404,6 +411,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <script defer src="/assets/discovery-analytics.js?v=20261104"></script>
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/page-feedback.css?v=20261112">
+{hub_assets}
 <style>
 .page-shell{{max-width:1050px;margin:0 auto;padding:1rem}}
 .mobile-fact-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}}
@@ -427,11 +435,11 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 </head><body><a class="skip" href="#content">Skip to content</a>
 <header><nav aria-label="Main navigation"><a class="brand" href="/">CW <span>Coupon World</span></a>
 <a href="/phones/">Phone specifications</a><a href="/hi{path}" lang="hi">हिंदी</a><a href="/guides/phone-budget-guides/">Buying guides</a><a href="/seo/top-30-phone-research-india.html">Top 30 research</a>
-<a href="/#mobileResearchSearch">Search the full catalogue on Home</a></nav></header>
+<a href="/#mobileResearchSearch">{"Search all phones" if path == HUB else "Search the full catalogue on Home"}</a></nav></header>
 <main id="content" class="page-shell">{body}{feedback_markup("phone_specification")}</main>
 <script defer src="/assets/page-feedback.js?v=20261112"></script>
 <footer class="page-shell"><p>{link("/", "Home")} · {link(HUB, "Phone specification hub")} · {link("/seo/phone-research-evidence-method.html", "Evidence methodology")}</p>
-<p class="mobile-fact-small">Editorial research only. No physical hands-on testing, current retailer price, stock or purchase eligibility is asserted. As an Amazon Associate I earn from qualifying purchases. Retailer searches may contain affiliate links; verify exact variants and prices on the retailer.</p></footer></body></html>'''
+<p class="mobile-fact-small">{footer_note}</p></footer></body></html>'''
 
 
 def summary_fields(card: dict, maximum: int = 3, hindi: bool = False) -> list[tuple[str, str]]:
@@ -512,6 +520,17 @@ def render_catalogue_card(card: dict, *, image_root: Path | None = None, hindi: 
         value = " · ".join(specification_value(k, v) for k, v in available)
         if hindi:
             value = hindi_specification_value(value)
+        else:
+            if key == "chipset":
+                label = "CPU speeds (chipset not confirmed)" if "not confirmed" in label.lower() else "Processor"
+            if key.startswith("display_"):
+                value = " · ".join(
+                    ("Up to " + specification_value(k, v)) if k == "display_refresh_max_hz"
+                    else re.sub(r"\b(\d+(?:\.\d+)?) inch(?:es)?\b", r"\1 in", specification_value(k, v))
+                    for k, v in available
+                )
+            if key == "rear_camera_system" and (len(value) > 92 or "photography features" in value.lower()):
+                continue
         facts.append(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>')
     facts_html = '<dl class="phone-catalogue-facts">' + "".join(facts) + '</dl>' if facts else ""
     pairs = sorted({(item["ram_gb"], item["storage_gb"]) for item in card.get("verified_india_variants") or []
@@ -522,7 +541,7 @@ def render_catalogue_card(card: dict, *, image_root: Path | None = None, hindi: 
         ram_storage = " / ".join(f"{ram} GB + " + ("1 TB" if storage == 1024 else f"{storage} GB") for ram, storage in pairs[:2])
         if len(pairs) > 2:
             ram_storage += f" · +{len(pairs)-2} " + ("और" if hindi else "more")
-        variant_label = "भारत में RAM + स्टोरेज" if hindi else "India RAM + storage"
+        variant_label = "भारत में RAM + स्टोरेज" if hindi else "India variants (RAM + storage)"
         variant = f'<p class="phone-catalogue-variants"><strong>{esc(variant_label)}</strong> {esc(ram_storage)}</p>'
     photo = card.get("photo") or {}
     photo_url, source_url, license_url = (str(photo.get(key) or "") for key in ("url","source","license_url"))
@@ -534,9 +553,12 @@ def render_catalogue_card(card: dict, *, image_root: Path | None = None, hindi: 
         credit_text, resized = ("फ़ोटो का श्रेय","आकार बदला गया") if hindi else ("Photo credit","resized")
         credit = (f'<details class="phone-catalogue-credit"><summary>{credit_text}</summary>' +
                   link(source_url, photo["author"]) + " · " + link(license_url, photo["license"]) + f' · {resized}</details>')
-    cta = "पूरे स्पेसिफिकेशन देखें" if hindi else "View full specifications"
-    return (f'<article class="phone-catalogue-card"><div class="phone-catalogue-card-head"><div class="phone-catalogue-identity">'
-            f'<p>{esc(brand)}</p><h3>{link(path,title)}</h3></div>{media}</div>{facts_html}{variant}'
+    cta = "पूरे स्पेसिफिकेशन देखें" if hindi else "View specs"
+    heading = "h3" if hindi else "h4"
+    alias = " Moto" if brand.casefold() == "motorola" else ""
+    search_attr = "" if hindi else f' data-phone-search="{esc(brand + " " + title + alias)}"'
+    return (f'<article class="phone-catalogue-card"{search_attr}><div class="phone-catalogue-card-head"><div class="phone-catalogue-identity">'
+            f'<p>{esc(brand)}</p><{heading}>{link(path,title)}</{heading}></div>{media}</div>{facts_html}{variant}'
             f'<a class="phone-catalogue-cta" href="{esc(path)}" aria-label="{esc(cta + ": " + title)}">{cta} <span aria-hidden="true">→</span></a>{credit}</article>')
 
 
@@ -557,8 +579,11 @@ def quick_compare_table(cards: list[dict]) -> str:
         facts = summary_fields(card, maximum=3)
         cells = "<br>".join(f"<strong>{esc(label)}:</strong> {esc(value)}" for label, value in facts)
         path = HUB + slug_for(card) + "/"
-        rows.append(f"<tr><th scope=\"row\"><a href=\"{esc(path)}\">{esc(model_title(card))}</a></th><td>{cells or 'Documented specifications available'}</td><td><a href=\"{esc(path)}\">View full specs →</a></td></tr>")
-    return '<section class="phone-quick-compare"><h2>Quick comparison: selected phones</h2><p>A quick side-by-side to get you started. This is not a ranking. Open any phone for its full specs, the official source and anything we couldn’t confirm yet.</p><div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Selected phone specifications</caption><thead><tr><th scope="col">Model</th><th scope="col">Documented highlights</th><th scope="col">Research page</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></section>'
+        rows.append(f'<tr><th scope="row"><a href="{esc(path)}">{esc(model_title(card))}</a></th><td>{cells or "See model for documented specifications"}</td></tr>')
+    return ('<div class="phone-quick-compare"><p>A sample, not a ranking. Choose a phone to see its full specifications.</p>'
+            '<div class="mobile-fact-table-wrap" role="region" tabindex="0" aria-label="Selected phone specifications">'
+            '<table class="mobile-fact-table"><caption>Specifications for selected phones</caption><thead><tr>'
+            '<th scope="col">Model</th><th scope="col">Key specs</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></div>')
 
 
 def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) -> str:
@@ -798,31 +823,53 @@ def render_model(card: dict, related: list[dict]) -> str:
 
 
 def render_hub(cards: list[dict], *, image_root: Path | None = None) -> str:
-    title = f"{len(cards)} Smartphones in India (2026): Specs"
-    description = (f"Compare specs for {len(cards)} smartphones in India. Check display, chipset, battery and exact variants using original manufacturer sources.")
+    title = f"{len(cards)} Smartphones in India: Specs & Comparison"
+    description = (f"Browse {len(cards)} phones by brand. Compare processors, displays, batteries and cameras, and open each model for sources and confirmed India variants.")
     checked_dates = [checked for card in cards if (checked := dated(card.get("research_checked_at")))]
     latest = max(checked_dates, default=None)
-    update_note = f'<p class="mobile-fact-small">Latest specification check: <time datetime="{latest}">{latest}</time></p>' if latest else ""
+    update_note = ""
+    if latest:
+        readable = date.fromisoformat(latest).strftime("%d %B %Y").lstrip("0")
+        update_note = f'<p class="phone-hub-check">Most recent specification check: <time datetime="{latest}">{readable}</time></p>'
     by_brand: dict[str, list[dict]] = {}
     for card in cards:
         brand = str(card["brand"])
         brand = {"iqoo": "iQOO", "oneplus": "OnePlus", "realme": "realme", "poco": "POCO"}.get(brand.casefold(), brand)
         by_brand.setdefault(brand, []).append(card)
     groups = sorted(by_brand.items(), key=lambda group: group[0].casefold())
-    brand_links = "".join(link(f"#brand-{index}", brand) for index, (brand, _) in enumerate(groups, 1))
-    sections = "".join(f'<section id="brand-{index}"><h2>{esc(brand)} phones</h2><div class="phone-catalogue-grid">'
+    brand_links = "".join(f'<a href="#brand-{index}">{esc(brand)} <span aria-hidden="true">{len(rows)}</span></a>'
+                          for index, (brand, rows) in enumerate(groups, 1))
+    sections = "".join(f'<section class="phone-hub-brand" data-phone-brand id="brand-{index}"><h3>{esc(brand)}</h3><div class="phone-catalogue-grid">'
                        + "".join(render_catalogue_card(c, image_root=image_root) for c in sorted(rows, key=lambda r: model_title(r).casefold()))
                        + "</div></section>" for index, (brand, rows) in enumerate(groups, 1))
-    body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / Phone specifications</nav>
-<div class="eyebrow">SMARTPHONE RESEARCH / INDIA</div><h1>Smartphone specifications in India (2026)</h1>
-<p class="lead">{esc(description)}</p>{update_note}
-<aside class="mobile-fact-note"><strong>Hand-picked phones, every spec linked to its source.</strong>
-<p>Key specifications only, not a certified live offer. Open a model for the full record and source links.</p></aside>
-<p>{link("/guides/phone-budget-guides/", "Browse budget and priority guides")} · {link("/#mobileResearchSearch", "Search the full catalogue on Home")}</p>
-<nav class="mobile-fact-brand-nav" aria-label="Browse phones by brand">{brand_links}</nav>
-<details class="phone-catalogue-table"><summary>Quick comparison table</summary>{quick_compare_table(cards)}</details>
+    body = f'''<div class="phone-hub">
+<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / Phones</nav>
+<section class="phone-hub-hero" aria-labelledby="phone-hub-title">
+<p class="phone-hub-kicker">PHONE SPECIFICATIONS · INDIA</p>
+<h1 id="phone-hub-title">Smartphone specs at a glance</h1>
+<p class="phone-hub-lead">Compare the key specs. Open a model for its manufacturer sources and confirmed India variants, where available.</p>
+<ul class="phone-hub-metrics"><li><strong>{len(cards)}</strong> phones</li><li><strong>{len(groups)}</strong> brands</li></ul>
+{update_note}
+<div class="phone-hub-actions">{link("#browse-phones", "Browse by brand")} {link("/guides/phone-budget-guides/", "Buying guides")}</div>
+</section>
+<section id="browse-phones" aria-labelledby="phone-browse-title">
+<h2 id="phone-browse-title">Find a phone by model or brand</h2>
+<div class="phone-hub-filter" role="search" aria-label="Search this catalogue" hidden>
+<label for="phone-hub-query">Model or brand</label>
+<div><input id="phone-hub-query" type="search" autocomplete="off" maxlength="80" placeholder="e.g. Galaxy A36 or Motorola">
+<button id="phone-hub-clear" type="button">Clear</button></div>
+<p id="phone-hub-status" role="status" aria-live="polite"></p>
+</div>
+<nav class="phone-hub-brand-nav" aria-label="Browse by brand">{brand_links}</nav>
+<details class="phone-catalogue-table"><summary>Quick comparison: selected phones</summary>{quick_compare_table(cards)}</details>
+<p class="phone-hub-empty" hidden>No matches in this catalogue. Try a shorter search or {link("/#mobileResearchSearch", "search all phones")}.</p>
 {sections}
-<section><h2>What to compare before buying</h2><p>Start with the maker’s spec sheet: processor, display, connectivity and RAM/storage. For camera, battery and gaming, look for independent tests. If we haven’t found a test yet, that means we don’t know, not that the phone is weak. Before you pay, make sure the exact RAM/storage version sold in India is the one you want.</p></section>'''
+</section>
+<section class="phone-hub-checklist"><h2>What matters when you compare</h2><ul>
+<li><strong>Display:</strong> Compare panel type, size and refresh rate. A higher refresh rate is not a brightness measurement.</li>
+<li><strong>Battery and camera:</strong> Capacity and megapixels are useful starting points. For real battery life and photo quality, look for independent tests.</li>
+<li><strong>Memory:</strong> Match the physical RAM and storage of the India variant before checking a retailer.</li>
+</ul></section></div>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": title, "url": SITE + HUB,
          "description": description, "mainEntity": {"@type": "ItemList",
