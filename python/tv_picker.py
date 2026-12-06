@@ -221,6 +221,12 @@ TV_ART = ('<figure class="tv-art"><img src="/assets/tv-illustrations/tv-3d-960.w
 TV_ART_HI = TV_ART.replace('alt="Illustration of a smart TV"', 'alt="चित्र — किसी ब्रांड या मॉडल की असली फ़ोटो नहीं"')
 
 
+def tv_graphic_note(lang):
+    note = T(lang, "TV card graphics show screen size and panel type, not model photos.",
+             "कार्ड के चित्र सिर्फ़ स्क्रीन साइज़ और पैनल टाइप दिखाते हैं।")
+    return f'<p class="grid-note">{GENERIC_CAPTION}. {note}</p>'
+
+
 def hero_video(lang):
     """One player at the top of the hub with three tabs; the clips load only when played."""
     tabs = "".join(
@@ -437,7 +443,7 @@ def page(rows, updated, lang="en"):
 <p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
 <h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
 <p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
-<p class="grid-note">{GENERIC_CAPTION}. {T(lang, "TV card graphics show screen size and panel type, not model photos.", "कार्ड के चित्र सिर्फ़ स्क्रीन साइज़ और पैनल टाइप दिखाते हैं।")}</p>
+{tv_graphic_note(lang)}
 <div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
 <div id="grid" class="tv-size-groups">{size_collections(rows, lang)}</div>
 </section>
@@ -681,4 +687,4 @@ def publish_sizes(destination, rows, lang="en"):
                     '<footer><p>Coupon World takes part in affiliate programmes, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p></footer>')
         target.write_text(head(title, description, path, schema, noindex=len(matches) < 3, lang=lang, base_path=base) +
             f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a> · {lang_switch(base, lang)}</nav>'
-            + body + f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>' + foot + '</main></body></html>', encoding="utf-8")
+            + body + tv_graphic_note(lang) + f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>' + foot + '</main></body></html>', encoding="utf-8")

@@ -28,7 +28,7 @@ class PublicProductArtwork(unittest.TestCase):
             "phones/index.html", "hi/phones/index.html",
             "phones/samsung-galaxy-f05/index.html", "phones/upcoming-india/index.html",
             "phones/under-15000/index.html", "seo/india-30-phone-price-watch.html",
-            "tvs/index.html", "hi/tvs/index.html", "tvs/55-inch/index.html",
+            "tvs/index.html", "hi/tvs/index.html", "tvs/55-inch/index.html", "hi/tvs/55-inch/index.html",
             "accessories/index.html", "accessories/earbuds-20/index.html",
             "accessories/earbuds-20/eb01/index.html",
         ):
