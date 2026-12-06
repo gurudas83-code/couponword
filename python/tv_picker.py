@@ -217,8 +217,8 @@ def size_text(size, lang):
 TV_ART = ('<figure class="tv-art"><img src="/assets/tv-illustrations/tv-3d-960.webp" '
           'srcset="/assets/tv-illustrations/tv-3d-480.webp 480w, /assets/tv-illustrations/tv-3d-960.webp 960w" '
           'sizes="(min-width: 900px) 460px, 92vw" width="960" height="640" '
-          'alt="3D illustration of a smart TV"><figcaption>' + GENERIC_CAPTION + '</figcaption></figure>')
-TV_ART_HI = TV_ART.replace('alt="3D illustration of a smart TV"', 'alt="स्मार्ट TV का 3D चित्र"')
+          'alt="Illustration of a smart TV"><figcaption>' + GENERIC_CAPTION + '</figcaption></figure>')
+TV_ART_HI = TV_ART.replace('alt="Illustration of a smart TV"', 'alt="चित्र — किसी ब्रांड या मॉडल की असली फ़ोटो नहीं"')
 
 
 def hero_video(lang):
@@ -310,8 +310,7 @@ def card(row, index, lang="en"):
     tone = (data["Panel"] or "LED").split()[-1].lower()
     return (
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
-        f'<figure style="margin:0"><div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
-        f'<figcaption style="font-size:.7rem;margin:0 0 .45rem">{GENERIC_CAPTION}</figcaption></figure>'
+        f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
         + (f'<div class="badges">{pending}</div>' if pending else "") +
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
         f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
@@ -438,6 +437,7 @@ def page(rows, updated, lang="en"):
 <p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
 <h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
 <p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
+<p class="grid-note">{GENERIC_CAPTION}. {T(lang, "TV card graphics show screen size and panel type, not model photos.", "कार्ड के चित्र सिर्फ़ स्क्रीन साइज़ और पैनल टाइप दिखाते हैं।")}</p>
 <div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
 <div id="grid" class="tv-size-groups">{size_collections(rows, lang)}</div>
 </section>
