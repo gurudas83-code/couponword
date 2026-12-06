@@ -3209,6 +3209,305 @@
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p?skuId=623"
         }
       }
+    },
+    "motorola|moto g34 5g": {
+      "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3",
+      "source_kind": "exact_india_listing",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.5-inch HD+ LCD",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz with adaptive refresh",
+          "source_url": "https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main and 2 MP macro",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide in the listed main and macro pair",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W on the phone; 20 W adapter included in India",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch",
+          "source_url": "https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP52",
+          "source_url": "https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        }
+      }
+    },
+    "motorola|moto g45 5g": {
+      "source_url": "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.5-inch IPS LCD"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; the second rear camera is a 2 MP macro"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W wired input; 20 W adapter in the India box"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch; Android 15 and three years of security maintenance promised at launch",
+          "source_url": "https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf#page=6"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP52"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Motorola India does not specify optical stabilization for this model",
+          "status": "not_disclosed"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Main camera: 1080p at 30 fps; macro: 720p at 30 fps"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "No NFC on the reviewed India edition"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Hybrid dual nano-SIM, or one nano-SIM and one microSD card"
+        }
+      }
+    },
+    "motorola|moto g86 power": {
+      "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; Motorola lists one year of OS upgrades and three years of security maintenance"
+        }
+      }
+    },
+    "motorola|signature": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=610",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 165 Hz"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Motorola lists 3.5° optical stabilization for the camera system"
+        }
+      }
+    },
+    "motorola|signature 27": {
+      "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1.5K Super HD",
+          "source_url": "https://www.motorola.com/in/blogs/articles/motorola-signature-27"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as specified in Motorola’s technical sheet",
+          "source_url": "https://www.xavierstuder.com/wp-content/uploads/2026/11/motorola-signature-27-tech-specs.pdf#page=1"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide",
+          "source_url": "https://www.motorola.com/in/blogs/articles/motorola-signature-27"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "3.5° OIS on the 50 MP Sony LYTIA L910 main camera",
+          "source_url": "https://www.motorola.com/in/blogs/articles/motorola-signature-27"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Seven OS updates and up to seven years of security updates from global launch",
+          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-27"
+        }
+      }
+    },
+    "nothing|phone 2a": {
+      "source_url": "https://checkout.nothing.tech/pages/phone-2a",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical and electronic stabilization on the 50 MP main camera"
+        }
+      }
+    },
+    "nothing|phone 2a plus": {
+      "source_url": "https://in.nothing.tech/pages/beta-program",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2412 × 1084 pixels"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical and electronic stabilization on the main camera"
+        }
+      }
+    },
+    "nothing|phone 3": {
+      "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2800 × 1260 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide, 114° field of view"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP main and 50 MP periscope cameras"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 65 W wired",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 15 W wireless; up to 5 W reverse wireless"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Five years of Android updates and seven years of security patches",
+          "source_url": "https://nothing.community/d/41150-phone-3-sustainability-report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68"
+        }
+      }
+    },
+    "nothing|phone 3a": {
+      "source_url": "https://in.nothing.tech/products/phone-3a",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2392 × 1080 pixels",
+          "source_url": "https://checkout-eu.nothing.tech/pages/phone-3a"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP main camera"
+        }
+      }
+    },
+    "nothing|phone 3a pro": {
+      "source_url": "https://in.nothing.tech/products/phone-3a-pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2392 × 1080 pixels",
+          "source_url": "https://checkout-eu.nothing.tech/pages/phone-3a-pro"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the main camera",
+          "source_url": "https://in.nothing.tech/products/phone-3a-pro?variant=44240385376429"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_url": "https://in.nothing.tech/products/phone-3a-pro?variant=44240385376429"
+        }
+      }
+    },
+    "nothing|phone 4a pro": {
+      "source_url": "https://in.nothing.tech/products/phone-4a-pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2800 × 1260 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated ultrawide, 120° field of view",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the main and periscope cameras"
+        }
+      }
     }
   }
 }

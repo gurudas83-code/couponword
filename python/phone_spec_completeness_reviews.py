@@ -72,11 +72,24 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'motorola|moto g34 5g': 'https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3',
+    'nothing|phone 3': 'https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736',
+    'nothing|phone 4a pro': 'https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005',
+
     "lava|virat v1 pro 5g": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
     "lava|blaze duo 3": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true",
     "infinix|hot 11": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
     "infinix|hot 30i": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895",
     "infinix|note 40x 5g": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804",
+}
+# Model-specific manufacturer documents hosted outside their product domains.
+EXACT_MANUFACTURER_DOCUMENT = {
+    ('motorola|moto g34 5g', 'comparison_refresh_note'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
+    ('motorola|moto g45 5g', 'comparison_software'): 'https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf#page=6',
+    ('motorola|signature 27', 'comparison_refresh_note'): 'https://www.xavierstuder.com/wp-content/uploads/2026/11/motorola-signature-27-tech-specs.pdf#page=1',
+    ('nothing|phone 3', 'comparison_software'): 'https://nothing.community/d/41150-phone-3-sustainability-report',
+    ('motorola|moto g34 5g', 'comparison_software'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
+    ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
     ("lava|virat v1 pro 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
@@ -118,7 +131,8 @@ def _field_source(key, field, fact, default):
         return field in LISTING_FIELDS and url == EXACT_LAUNCH.get(key)
     if kind == "matched_chipmaker":
         return url == CHIP_SOURCE.get((key, field))
-    return kind is None and (_device_source(url) or url == EXACT_BRAND_CAMPAIGN.get(key))
+    return kind is None and (_device_source(url) or url == EXACT_BRAND_CAMPAIGN.get(key)
+                             or url == EXACT_MANUFACTURER_DOCUMENT.get((key, field)))
 
 
 @lru_cache(maxsize=1)
