@@ -203,10 +203,64 @@ def render_phone_guides(destination):
             if len(description)>=110 or len(description)+1+len(sentence)>160: break
             description+=' '+sentence
         target.write_text(document(p['title'],description,path,content,article),encoding='utf-8')
-    hub=destination/HUB.lstrip('/');hub.mkdir(parents=True,exist_ok=True)
-    content='<div class="eyebrow">COUPON WORLD / SMARTPHONE RESEARCH</div><h1>Make a more informed phone choice.</h1><p class="lead">20 practical guides. Start with your budget, explore a priority, or resolve a specific buying question. Every guide links back to the existing research and comparison tool.</p><p><a href="/phones/">Explore source-linked phone specifications</a> for curated documented models, or search all 232 records in the research tool.</p><aside class="note">Updated 4 November 2026. These guides explain documented features and evidence gaps; they do not claim live prices or tested winners. Prepared with AI assistance against saved research; no hands-on testing is claimed.</aside><p><a href="/seo/india-smartphone-search-demand.html">See how historical search-demand signals shape our editorial coverage →</a></p>'
-    for title,items in [('Start with your budget',pages[:5]),('Choose what matters most',pages[5:11]),('Get the details right',pages[11:])]:content+=f'<section><h2>{title}</h2>{cards(items)}</section>'
-    (hub/'index.html').write_text(document('Smartphone Budget and Buying Guides','Explore 20 practical India phone guides for budgets, camera, battery, gaming, memory and exact-variant comparisons.',HUB,content,{'@context':'https://schema.org','@type':'CollectionPage','name':'Coupon World phone guides','url':BASE+HUB,'mainEntity':{'@type':'ItemList','numberOfItems':len(pages),'itemListElement':[{'@type':'ListItem','position':i+1,'name':p['title'],'url':BASE+'/seo/'+p['slug']+'.html'} for i,p in enumerate(pages)]}}),encoding='utf-8')
+    hub=destination/HUB.lstrip('/')
+    hub.mkdir(parents=True,exist_ok=True)
+    hub_updated = datetime.now().date().isoformat()
+    budget_lanes = [
+        ("Under ₹10,000", "Basic calls, messaging and light apps", "/seo/phones-under-10000.html"),
+        ("₹10,000–₹15,000", "Daily use, battery and fewer compromises", "/seo/phones-under-15000.html"),
+        ("₹15,000–₹20,000", "Balanced display, camera and performance", "/seo/phones-under-20000.html"),
+        ("₹20,000–₹30,000", "Stronger all-rounders and gaming options", "/seo/phones-under-30000.html"),
+        ("₹30,000–₹50,000", "Premium cameras, displays and sustained performance", "/seo/phones-under-50000.html"),
+    ]
+    budget_cards = ''.join(
+        f'<a class="guide-card budget-guide-card" href="{path}"><span class="guide-card-kicker">{esc(label)}</span><h3>{esc(title)}</h3><span>Open the budget guide →</span></a>'
+        for label,title,path in budget_lanes
+    )
+    priority_cards = ''.join([
+        '<a class="guide-card priority-guide-card" href="/seo/best-camera-phones.html"><span class="guide-card-kicker">Camera</span><h3>Choose for photos and video</h3><p>Check camera hardware, stabilisation, low-light evidence and the exact India variant.</p><span>See camera guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/best-battery-phones.html"><span class="guide-card-kicker">Battery</span><h3>Choose for long days</h3><p>Separate mAh capacity from tested runtime, charging speed and your own network use.</p><span>See battery guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/best-gaming-phones.html"><span class="guide-card-kicker">Gaming</span><h3>Choose for games</h3><p>Start with the game, graphics setting, session length and heat—not only the chipset name.</p><span>See gaming guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/phone-displays.html"><span class="guide-card-kicker">Display</span><h3>Choose for reading and streaming</h3><p>Compare brightness, panel, size, refresh rate and viewing conditions together.</p><span>See display guide →</span></a>',
+    ].join(''))
+    content = f'''<section class="guide-hub-hero">
+      <div class="eyebrow">COUPON WORLD / INDIA PHONE BUYING LAB</div>
+      <h1>Phone buying guides for every budget in India</h1>
+      <p class="lead">Tell us your budget and the one thing you care about most—camera, battery, gaming, display or software support. These guides turn that starting point into a clear shortlist without pretending that one specification proves the whole phone.</p>
+      <div class="hub-hero-actions"><a class="button" href="/phones/">Browse source-linked phone specifications ↗</a><a class="button button-secondary" href="/#mobileResearchSearch">Search the research catalogue ↗</a></div>
+      <p class="byline">20 practical guides · source-linked research · last editorial update <time datetime="{hub_updated}">{esc(readable_check_date(hub_updated))}</time></p>
+    </section>
+    <section class="quick-answer hub-answer" aria-labelledby="hub-answer-title">
+      <h2 id="hub-answer-title">The short answer: choose in this order</h2>
+      <ol class="decision-steps">
+        <li><strong>Set a strict budget.</strong><span>Include the exact RAM/storage variant and any charger or case you still need.</span></li>
+        <li><strong>Pick one main priority.</strong><span>A camera-first shortlist is different from a gaming-first or battery-first shortlist.</span></li>
+        <li><strong>Check the evidence.</strong><span>Manufacturer specs, independent tests and retailer observations answer different questions.</span></li>
+        <li><strong>Verify before payment.</strong><span>Recheck today’s price, seller, warranty, delivery PIN and exact configuration.</span></li>
+      </ol>
+    </section>
+    <section aria-labelledby="budget-ladder-title"><h2 id="budget-ladder-title">Start with your budget</h2><p class="section-intro">Pick the closest ceiling first. “Under” is a hard upper limit; use the guide to research nearby models, then verify the current listing separately.</p><div class="guide-grid budget-guide-grid">{budget_cards}</div></section>
+    <section aria-labelledby="priority-title"><h2 id="priority-title">Then choose what matters most</h2><p class="section-intro">The right shortlist depends on how you use the phone, not on a universal “best” badge.</p><div class="guide-grid priority-guide-grid">{priority_cards}</div></section>
+    <section class="hub-checklist" aria-labelledby="checklist-title"><h2 id="checklist-title">A 60-second check before you compare</h2><div class="checklist-grid"><div><h3>Identity</h3><p>Model name, India region, physical RAM, storage and 4G/5G variant must match.</p></div><div><h3>Experience</h3><p>Look at screen readability, camera tests, gaming heat and battery workload—not just headline numbers.</p></div><div><h3>Ownership</h3><p>Check update commitment, warranty, service availability, charger in the box and repair support.</p></div><div><h3>Offer</h3><p>Match seller, colour, storage, exchange or bank conditions and delivery PIN before checkout.</p></div></div></section>
+    <section class="hub-howto" aria-labelledby="howto-title"><h2 id="howto-title">How to use Coupon World</h2><div class="howto-row"><div><span>01</span><h3>Read the guide</h3><p>Use the plain-language answer to decide which evidence you need.</p></div><div><span>02</span><h3>Open matching models</h3><p>Follow the source links and keep exact variants visible.</p></div><div><span>03</span><h3>Compare, then verify</h3><p>Use retailer pages only for the final price, stock and delivery check.</p></div></div></section>
+    <section class="hub-faq" aria-labelledby="hub-faq-title"><h2 id="hub-faq-title">Common phone-buying questions</h2>
+      <details><summary>Is a bigger battery always better?</summary><p>No. Capacity is one specification. Runtime also depends on display brightness, refresh rate, network, software and workload.</p></details>
+      <details><summary>Is more RAM always faster?</summary><p>Not by itself. Compare physical RAM, chipset, storage speed, software behaviour and the exact variant.</p></details>
+      <details><summary>Does 5G guarantee faster internet?</summary><p>No. It confirms a capability category. Coverage, operator bands, plan, signal and congestion still matter.</p></details>
+      <details><summary>How long will a phone receive updates?</summary><p>Check the manufacturer’s India commitment for the exact model. Android notes that update timing varies by device, manufacturer and carrier.</p></details>
+    </section>
+    <section class="hub-method" aria-labelledby="method-title"><h2 id="method-title">What our evidence labels mean</h2><p><strong>Manufacturer specification</strong> describes what the brand says the device has. <strong>Independent test</strong> describes a measured unit under stated conditions. <strong>Retailer observation</strong> records a dated listing and is not a guarantee of today’s price or stock.</p><p>We keep unknowns visible, avoid unsupported winners and link to the source behind a claim. For update guidance, see <a href="https://support.google.com/android/answer/7680439?hl=en" rel="noopener noreferrer" target="_blank">Google Android Help</a>; for a practical lifestyle-led buying flow, see <a href="https://www.samsung.com/in/smartphones/buying-guide/" rel="noopener noreferrer" target="_blank">Samsung India’s buying guide</a>.</p></section>
+    <p class="hub-note">Prepared with AI assistance against saved research. No hands-on testing is claimed. Dates and retailer observations should be rechecked before purchase.</p>
+    <section><h2>Explore all 20 guides</h2>'''
+    for title,items in [('Budget guides',pages[:5]),('Priority guides',pages[5:11]),('Specification and decision guides',pages[11:])]:
+        content+=f'<h3 class="guide-group-title">{title}</h3>{cards(items)}'
+    content+='</section>'
+    hub_schema={'@context':'https://schema.org','@graph':[
+        {'@type':'CollectionPage','name':'Smartphone Budget and Buying Guides in India','url':BASE+HUB,'description':'Source-linked phone buying guides for Indian budgets, camera, battery, gaming, display, software and exact-variant comparisons.','dateModified':hub_updated,'mainEntity':{'@type':'ItemList','numberOfItems':len(pages),'itemListElement':[{'@type':'ListItem','position':i+1,'name':p['title'],'url':BASE+'/seo/'+p['slug']+'.html'} for i,p in enumerate(pages)]}},
+        {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':'Is a bigger battery always better?','acceptedAnswer':{'@type':'Answer','text':'No. Capacity is one specification; runtime also depends on display, network, software and workload.'}},{'@type':'Question','name':'Is more RAM always faster?','acceptedAnswer':{'@type':'Answer','text':'Not by itself. Compare physical RAM, chipset, storage speed, software and exact variant.'}},{'@type':'Question','name':'Does 5G guarantee faster internet?','acceptedAnswer':{'@type':'Answer','text':'No. Coverage, operator bands, plan, signal and congestion still matter.'}},{'@type':'Question','name':'How long will a phone receive updates?','acceptedAnswer':{'@type':'Answer','text':'Check the manufacturer commitment for the exact model; update timing varies by device, manufacturer and carrier.'}}]}
+    ]}
+    (hub/'index.html').write_text(document('Phone Buying Guides India: Budget, Camera & Battery','Choose an India phone by budget and priority with source-linked guides for camera, battery, gaming, display, software and exact variants.',HUB,content,hub_schema),encoding='utf-8')
+
     sitemap=destination/'sitemap.xml'
     ns='http://www.sitemaps.org/schemas/sitemap/0.9';ET.register_namespace('',ns)
     tree=ET.parse(sitemap);root=tree.getroot();existing={x.text for x in root.findall(f'{{{ns}}}url/{{{ns}}}loc')}
