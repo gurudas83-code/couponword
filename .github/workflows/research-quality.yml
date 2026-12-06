@@ -110,7 +110,7 @@ jobs:
           python -m unittest -q test_pilot_analytics
       - name: Validate guarded paid API integration without billed calls
         run: |
-          python -m unittest -v test_paid_api_live_bridge test_api_price_observations test_quickcommerce_flipkart_adapter test_p16_root_cause_closure
+          python -m unittest -v test_paid_api_live_bridge test_api_price_observations test_quickcommerce_flipkart_adapter test_p16_root_cause_closure test_refresh_catalogue_today
           python -m py_compile python/paid_api_live_bridge.py python/shopping_api.py
           node --check assets/retailer-observations.js
       - name: Smoke-test live GitHub Pages content (scheduled and manual only)

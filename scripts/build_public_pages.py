@@ -446,21 +446,8 @@ def _merge_one_time_phone_observations(destination: Path) -> None:
     staged = json.loads(Path(path).read_text(encoding="utf-8"))["snapshot"]
     target = destination / "data" / "retailer_price_observations.json"
     current = json.loads(target.read_text(encoding="utf-8-sig"))
-    for key, incoming in staged["models"].items():
-        saved = current["models"].setdefault(key, [])
-        for configuration in incoming:
-            match = next((c for c in saved if c.get("variant") == configuration["variant"]
-                          and c.get("pincode") == configuration["pincode"]), None)
-            if match is None:
-                saved.append(configuration)
-                continue
-            offers = {offer["retailer"]: offer for offer in match["offers"]}
-            for offer in configuration["offers"]:
-                previous = offers.get(offer["retailer"])
-                if previous is None or offer["observed_at"] > previous.get("observed_at", ""):
-                    offers[offer["retailer"]] = offer
-            match["offers"] = list(offers.values())
-            match["lowest_observed_retailer"] = None
+    from scripts.refresh_catalogue_today import merge_models
+    merge_models(current["models"], staged["models"])
     current["counts"].update(models=len(current["models"]),
                              configurations=sum(map(len, current["models"].values())),
                              retailer_rows=sum(len(c["offers"]) for rows in current["models"].values() for c in rows))

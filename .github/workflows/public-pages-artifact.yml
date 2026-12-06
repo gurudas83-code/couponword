@@ -35,7 +35,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     # Playwright 1.56 Chromium supports Ubuntu 24.04, not GitHub's 26.04 latest image.
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.refresh_other_phones && 150 || 30 }}
+    timeout-minutes: ${{ (inputs.refresh_other_phones || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Refresh registered phone prices once for 2026-12-06 IST'))) && 150 || 30 }}
     steps:
       - name: Checkout reviewed source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -93,8 +93,15 @@ jobs:
         env:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
         run: python scripts/refresh_api_comparison.py --outside-top30 "$RUNNER_TEMP/outside-top30-prices.json"
+      - name: Collect today's approved registered-phone prices exactly once
+        if: github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Refresh registered phone prices once for 2026-12-06 IST') && github.run_attempt == 1
+        env:
+          QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
+        run: |
+          python -m unittest -q test_refresh_catalogue_today
+          python scripts/refresh_catalogue_today.py --day 2026-12-06 --daily-watch "$RUNNER_TEMP/india-daily-prices.json" --output "$RUNNER_TEMP/outside-top30-prices.json"
       - name: Persist outside-Top-30 observations
-        if: github.event_name == 'workflow_dispatch' && inputs.refresh_other_phones && github.run_attempt == 1
+        if: github.run_attempt == 1 && ((github.event_name == 'workflow_dispatch' && inputs.refresh_other_phones) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Refresh registered phone prices once for 2026-12-06 IST')))
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: ${{ runner.temp }}/outside-top30-prices.json

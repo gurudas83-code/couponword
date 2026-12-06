@@ -18,11 +18,15 @@ class CatalogueAuditTests(unittest.TestCase):
 
     def test_catalogue_mobile_first_complete_and_unique(self):
         rows = audit.load_targets()
-        self.assertEqual(len(rows), 272)
-        self.assertEqual(len({r["audit_id"] for r in rows}), 272)
+        extras = json.loads((ROOT / "data/india_tv_earbuds_40_catalogue.json").read_text(encoding="utf-8-sig"))["records"]
+        self.assertEqual(len(rows), 232 + len(extras))
+        self.assertEqual(len({r["audit_id"] for r in rows}), len(rows))
+        self.assertEqual(len(audit.load_targets("mobiles")), 232)
         self.assertTrue(all(r["category"] == "mobiles" for r in rows[:232]))
-        self.assertEqual(len(audit.load_targets("tvs")), 20)
-        self.assertEqual(len(audit.load_targets("earbuds")), 20)
+        self.assertEqual({row["audit_id"] for row in audit.load_targets("tvs")},
+                         {row["id"] for row in extras if row["category"] == "tvs"})
+        self.assertEqual({row["audit_id"] for row in audit.load_targets("earbuds")},
+                         {row["id"] for row in extras if row["category"] != "tvs"})
 
     def test_variants_remain_separate_and_never_publishable(self):
         result = audit.audit_response(self.payload, self.row, "2026-11-17T16:27:14+00:00", "110001")
