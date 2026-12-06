@@ -406,7 +406,15 @@ def render_home_watch(output, rows, cards, media, stores, now):
     # the affiliate programme requires an authorized pricing source.
     gaps = price_gap_rows(rows, cards, stores, now, platforms=("Flipkart", "Croma"))[:3]
     gap_keys = {pair[1] for pair in gaps}
-    cheap = [item for item in chosen if item[1] not in gap_keys][:6 - len(gaps)]
+    remaining = [item for item in chosen if item[1] not in gap_keys]
+    slots = 6 - len(gaps)
+    # Price-watch highlights are not a performance or demand ranking. Reserve
+    # space for both budget and mid-range shoppers before filling empty slots.
+    budget = [item for item in remaining if item[0] < 20_000][:(slots + 1) // 2]
+    midrange = [item for item in remaining if 20_000 <= item[0] < 35_000][:slots // 2]
+    selected_keys = {item[1] for item in budget + midrange}
+    other = [item for item in remaining if item[1] not in selected_keys][:slots - len(selected_keys)]
+    highlights = sorted(budget + midrange + other, key=lambda item: (item[0], item[1]))
 
     def tile(key, amount, retailer, url, variant, checked, *, gap=None):
         name = phone_name(cards[key])
@@ -450,10 +458,10 @@ def render_home_watch(output, rows, cards, media, stores, now):
                  "Matched RAM, storage and colour. Both stores showed stock when checked, no more than 24 hours apart.",
                  [tile(key, low[0], low[1], low[3], variant, low[2], gap=(difference, high))
                   for difference, key, _, variant, low, high in gaps])
-    body += block("Lowest prices observed on other phones" if gaps else "Lowest prices observed",
-                  "Price order only, not a quality ranking.",
+    body += block("More phones across budgets" if gaps else "Recent prices across budgets",
+                  "Selected budget and mid-range listings, in price order, not a quality ranking.",
                   [tile(key, amount, retailer, url, variant, checked)
-                   for amount, key, retailer, url, variant, checked in cheap])
+                   for amount, key, retailer, url, variant, checked in highlights])
     if not body:
         body = ('<p>No saved in-stock price check is within 36 hours for this build. '
                 'Open the price watch for dated store references and retailer links.</p>')
