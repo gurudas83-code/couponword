@@ -1306,6 +1306,537 @@
           "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
         }
       }
+    },
+    "google|pixel 7a": {
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152 × 72.9 × 9.0 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "193.5 g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 18 W with the Google 30 W USB-C adapter in Google testing"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi; up to 7.5 W with Google Pixel Stand",
+          "source_url": "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "Rear OIS and EIS confirmed; Google does not assign both to every rear lens"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP · 120°"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP67"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at 30 or 60 fps"
+        },
+        "wifi": {
+          "label": "Wi-Fi (India)",
+          "value": "Wi-Fi 6 on 2.4 / 5 GHz"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "5.3"
+        },
+        "positioning": {
+          "label": "Positioning (India)",
+          "value": "GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "One nano-SIM plus eSIM"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C 3.2 Gen 2"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        }
+      }
+    },
+    "google|pixel 8a": {
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.1 × 72.7 × 8.9 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "189 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1400 nits HDR / 2000 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 18 W with the Google 30 W USB-C adapter in Google testing"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi; up to 7.5 W with Google Pixel Stand",
+          "source_url": "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide camera"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP · 120°"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP67"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at 30 or 60 fps"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "wifi": {
+          "label": "Wi-Fi (India)",
+          "value": "Wi-Fi 6 on 2.4 / 5 GHz"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "5.3"
+        },
+        "positioning": {
+          "label": "Positioning (India)",
+          "value": "GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "One nano-SIM plus eSIM"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C 3.2"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        }
+      }
+    },
+    "google|pixel 9": {
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2424 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.8 × 72.0 × 8.5 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "198 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1800 nits HDR / 2700 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 55% in about 30 minutes with the Google 45 W USB-C adapter"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi; up to 15 W on Pixel Stand 2",
+          "source_url": "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide camera"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "48 MP · autofocus and Macro Focus"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at up to 60 fps"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        }
+      }
+    },
+    "google|pixel 9 pro": {
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2856 × 1280 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.8 × 72.0 × 8.5 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits HDR / 3000 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 55% in about 30 minutes with the Google 45 W USB-C adapter"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi; up to 21 W on Pixel Stand 2",
+          "source_url": "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide and telephoto cameras"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "48 MP · autofocus and Macro Focus"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K up to 60 fps; 8K at 30 fps with Video Boost"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        }
+      }
+    },
+    "google|pixel 9 pro xl": {
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2992 × 1344 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.8 × 76.6 × 8.5 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "221 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits HDR / 3000 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 70% in about 30 minutes with the Google 45 W USB-C adapter"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi; up to 23 W on Pixel Stand 2",
+          "source_url": "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide and telephoto cameras"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "48 MP · autofocus and Macro Focus"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K up to 60 fps; 8K at 30 fps with Video Boost"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        }
+      }
+    },
+    "google|pixel 9a": {
+      "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2424 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "154.7 × 73.3 × 8.9 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "186 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1800 nits HDR / 2700 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 23 W with the Google 45 W USB-C adapter in Google testing",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi; up to 7.5 W with Google Pixel Stand",
+          "source_url": "https://support.google.com/pixelphone/answer/9137565?hl=en"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main rear camera",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at 30 or 60 fps",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        }
+      }
+    },
+    "google|pixel 10": {
+      "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2424 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.8 × 72 × 8.6 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits HDR / 3000 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Google India specifies a USB-C PPS adapter rated 30 W or higher for fast charging"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Pixelsnap Qi2; up to 15 W"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide and telephoto cameras"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at up to 60 fps"
+        }
+      }
+    },
+    "google|pixel 10a": {
+      "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2424 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "153.9 × 73 × 9 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "183 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits HDR / 3000 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 50% in about 30 minutes with a USB-C PPS adapter rated 45 W or higher"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Qi-certified wireless charging"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide camera"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at 30 or 60 fps"
+        }
+      }
+    },
+    "google|pixel 11": {
+      "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2424 × 1080 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.8 × 72 × 8.6 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits HDR / 3000 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 55% in about 30 minutes with a USB-C PPS adapter rated 30 W or higher"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Pixelsnap Qi2.2; up to 25 W"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide and telephoto cameras"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "13 MP"
+        },
+        "ip_rating": {
+          "label": "Dust and water resistance",
+          "value": "IP68"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K at up to 60 fps"
+        }
+      }
+    },
+    "google|pixel 11 pro": {
+      "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2856 × 1280 pixels"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.7 × 71.9 × 8.4 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2400 nits HDR / 3600 nits peak"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging (Google test/reference)",
+          "value": "Up to 55% in about 30 minutes with a USB-C PPS adapter rated 30 W or higher"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Pixelsnap Qi2.2; up to 25 W"
+        },
+        "ois": {
+          "label": "Rear camera stabilization",
+          "value": "OIS and EIS on the main wide and telephoto cameras"
+        }
+      }
     }
   }
 }
