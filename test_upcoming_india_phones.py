@@ -30,7 +30,7 @@ class UpcomingIndiaPhonesTest(unittest.TestCase):
         page = self.render("2026-12-01")
         self.assertNotIn("₹", page)
         self.assertEqual(page.count("To be provided soon"), 2 * len(self.data["models"]))
-        self.assertIn("AI-generated illustration, not the actual", page)
+        self.assertIn("Original generic artwork · NOT an actual model photo", page)
 
     def test_model_moves_to_launched_after_its_date(self):
         before = self.render("2026-12-08")

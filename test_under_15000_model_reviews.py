@@ -89,7 +89,7 @@ class ReviewedBudgetPages(unittest.TestCase):
             for slug, page in pages.items():
                 with self.subTest(slug=slug):
                     self.assertIn(f'<link rel="canonical" href="https://coupon-world.in/phones/under-15000/{slug}/">', page)
-                    self.assertIn("AI-generated illustration · not a product photo", page)
+                    self.assertIn("Original generic artwork · NOT an actual model photo", page)
                     self.assertIn("no delivery PIN was verified", page)
                     self.assertIn("Trade-off", page)
                     self.assertIn("Documented India specifications", page)

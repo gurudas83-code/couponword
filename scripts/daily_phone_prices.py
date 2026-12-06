@@ -26,11 +26,10 @@ from build_multi_retailer_public import build_observation_snapshot, observation_
 from quickcommerce_flipkart_adapter import _tokens
 from python.category_research_pages import doc, esc
 from python.phone_research_pages import slug_for
+from python.product_artwork import GENERIC_CAPTION as GENERIC_PHONE_CAPTION, PHONE_ART as GENERIC_PHONE_ART
 
 ROUTE = "/seo/india-30-phone-price-watch.html"
 UPCOMING_ROUTE = "/phones/upcoming-india/"
-GENERIC_PHONE_ART = "/assets/phone-illustrations/original-generic-phone.svg"
-GENERIC_PHONE_CAPTION = "Original generic artwork · NOT an actual model photo"
 PRICE_MAX_AGE = timedelta(hours=36)
 SNAPSHOT_PATH = "data/india_daily_price_watch_snapshot.json"
 PLATFORMS = ("Amazon", "Flipkart", "Croma")
@@ -517,7 +516,6 @@ def render_upcoming_card(model, launched):
     key = model["model_key"]
     name = model["name"]
     anchor = _anchor(key)
-    illustration = sum(map(ord, key)) % 8
     day = _launch_day(model)
     if launched:
         badge = f'<span class="uc-badge is-launched">Launched · {esc(day.strftime("%-d %b %Y"))}</span>'
@@ -545,8 +543,8 @@ def render_upcoming_card(model, launched):
     return (
         f'<article class="uc-card" id="upcoming-{anchor}">'
         '<div class="uc-card-head">'
-        f'<figure class="uc-figure"><img src="/assets/phone-illustrations/generic-3d-{illustration}.webp" '
-        f'alt="" width="220" height="220" loading="lazy" decoding="async"><figcaption>AI-generated illustration, not the actual {esc(name)}</figcaption></figure>'
+        f'<figure class="uc-figure"><img src="{GENERIC_PHONE_ART}" '
+        f'alt="" width="220" height="220" loading="lazy" decoding="async"><figcaption>{GENERIC_PHONE_CAPTION}</figcaption></figure>'
         f'<div class="uc-title">{badge}<h3>{esc(name)}</h3>{segment}{summary}</div></div>'
         f'<h4 class="uc-label">Confirmed for India so far:</h4>'
         f'<dl class="uc-specs uc-confirmed" aria-label="{esc(name)} confirmed details">{confirmed}</dl>'

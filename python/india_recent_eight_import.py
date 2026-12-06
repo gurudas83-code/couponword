@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from python.product_artwork import AI_CAPTION, GENERIC_CAPTION
 from python.category_research_pages import SITE, doc, schema
 from python.new_mobile_media import url as research_art_url, publish_art, RIGHTS_NOTE
 from urllib.parse import quote, urlsplit
@@ -241,6 +242,8 @@ def build_recent() -> dict:
     }
 
 
+
+
 def _review_views(card: dict, name: str, *, linked: bool = True) -> str:
     route = detail_route(card["model_key"])
     slug = route.rstrip("/").rsplit("/", 1)[-1]
@@ -248,7 +251,7 @@ def _review_views(card: dict, name: str, *, linked: bool = True) -> str:
     if not pair.is_file():
         return ('<figure><img src="' + card["research_art_url"] +
                 '" alt="Generic smartphone research illustration" loading="lazy">'
-                '<figcaption>Generic illustration — not a product photo</figcaption></figure>')
+                '<figcaption>' + GENERIC_CAPTION + '</figcaption></figure>')
     src = f"/assets/phone-illustrations/recent-india-pairs/{slug}.webp"
     image = (
         f'<img src="{src}" loading="lazy" decoding="async" style="width:100%;height:auto;display:block" '
@@ -258,7 +261,7 @@ def _review_views(card: dict, name: str, *, linked: bool = True) -> str:
         image = f'<a href="{route}" aria-label="View {escape(name, quote=True)} specifications">{image}</a>'
     return (
         '<figure style="margin:0 0 1rem">' + image +
-        '<figcaption>AI-generated · two views of the same model</figcaption></figure>'
+        '<figcaption>' + AI_CAPTION + '</figcaption></figure>'
     )
 
 
@@ -452,8 +455,8 @@ def _detail_page(card: dict) -> str:
         status, editorial = _fold6_editorial(card)
         visual = visual.replace('alt="Two illustrated views of vivo X Fold6"',
                                 'alt="vivo X Fold6 foldable smartphone research illustration"').replace(
-            '<figcaption>AI-generated · two views of the same model</figcaption>',
-            '<figcaption><strong>AI-generated illustration · Not an actual product photo</strong></figcaption>')
+            '<figcaption>' + AI_CAPTION + '</figcaption>',
+            '<figcaption><strong>' + AI_CAPTION + '</strong></figcaption>')
         intro = '<p>Specifications verified for the India variant.</p>' + status
         amazon_search = next(x["url"] for x in card["retailer_search_links"] if x["retailer"] == "amazon")
         links = links.replace(

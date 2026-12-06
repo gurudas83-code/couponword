@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.product_artwork import GENERIC_CAPTION
 from python.under_15000_standouts import AUDIT_USE, STYLE as STANDOUT_STYLE, standout
 from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, SITE, esc, page
 from scripts.sitemap_canonical_audit import PageMetadata
@@ -17,7 +18,8 @@ SOURCE = Path(__file__).resolve().parents[1] / "data" / "india_18_budget_phone_a
 AUDIT_FEED = "india_18_budget_phone_research"
 AUDIT_IMAGE = "/assets/phone-illustrations/india-budget-audit-3d.webp"
 AUDIT_IMAGE_ALT = "Generic smartphone rendered as a 3D illustration"
-AUDIT_IMAGE_LABEL = "AI-generated illustration · not an actual product photo"
+
+AUDIT_IMAGE_LABEL = GENERIC_CAPTION
 VISUAL_STYLE = """<style id="india-budget-audit-visual">
 .audit-phone-name-row{display:flex;align-items:center;justify-content:space-between;gap:clamp(.55rem,2vw,1.2rem)}
 .audit-phone-name-row h1,.audit-phone-name-row h4{min-width:0;margin:.35rem 0;overflow-wrap:anywhere}

@@ -48,6 +48,8 @@ jobs:
         run: python -m unittest -q test_frontend_page_audit
       - name: Build the official public artifact
         run: python scripts/build_public_pages.py --output public
+      - name: Verify product illustration disclosure across catalogues
+        run: python -m unittest -q test_site_product_artwork
       - name: Verify audited phone details and exact availability boundaries
         run: python -m unittest -q test_india_18_budget_phone_audit test_under_15000_model_reviews test_under_15000_standouts
       - name: Run production-equivalent page SEO audit

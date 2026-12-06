@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.product_artwork import EARBUD_ART as EARBUD_THUMB_ART, GENERIC_CAPTION, artwork_figure
 from python.category_research_pages import esc, doc, schema, section_name, SITE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -331,7 +332,7 @@ def research_visual(item):
         'style="--cw-tv-bg-a:' + bg_a + ';--cw-tv-bg-b:' + bg_b + '">'
         '<div class="cw-tv-bezel"><div class="cw-tv-screen"><span class="cw-tv-glow"></span>'
         '<span class="cw-tv-landscape"></span></div></div>'
-        '<div class="cw-tv-foot"></div><span class="cw-tv-visual-caption">AI-generated image · not an exact product photo</span></div>'
+        '<div class="cw-tv-foot"></div><span class="cw-tv-visual-caption">' + GENERIC_CAPTION + '</span></div>'
     )
 
 TV_VISUAL_CSS = """<style>
@@ -369,6 +370,7 @@ def card(item):
 data-brand="{esc(item["brand"])}" data-type="{esc(item["product_type"])}" data-search="{esc(search.casefold())}">
 <div class="cr-card-head"><span class="cr-tag">{esc(item["brand"])} · {esc(ident.upper())}</span><span class="cr-check">{confidence}</span></div>
 <h3><a href="{esc(route)}">{esc(display_name(item))}</a></h3>
+{artwork_figure(EARBUD_THUMB_ART, "cw-earbud-card-art")}
 <p class="cw-earbud-feature">{esc(feature)}</p>
 <p class="cw-earbud-caution"><strong>Check before buying:</strong> {esc(caution)}</p>
 <h4>Documented specifications <span>· {len(fields)} facts</span></h4>
@@ -614,7 +616,7 @@ EARBUD_ART = ('<figure class="eb-art"><img src="/assets/earbuds/earbuds-3d-600.w
               'srcset="/assets/earbuds/earbuds-3d-300.webp 300w, /assets/earbuds/earbuds-3d-600.webp 600w" '
               'sizes="(min-width: 860px) 300px, 70vw" width="600" height="600" '
               'alt="3D illustration of a pair of wireless earbuds and case">'
-              '<figcaption>Illustration — not a photo of this model.</figcaption></figure>')
+              '<figcaption>' + GENERIC_CAPTION + '</figcaption></figure>')
 
 EARBUD_STYLE = """<style>
 .eb-page{max-width:980px;margin:0 auto}
