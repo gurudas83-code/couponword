@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
-ois comparison_software rear_ultrawide_note ip_rating security_cadence
+ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note
 """.split())
 
 

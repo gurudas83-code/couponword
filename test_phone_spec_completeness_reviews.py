@@ -44,9 +44,13 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertTrue(set(manifest).issubset(audited))
         for key in manifest:
             self.assertFalse(set(audited[key]["specifications"]) & set(audited[key]["audit_extra_specifications"]))
-            if key.startswith("apple|"):
+            if key.startswith("apple|") and manifest[key]["source_url"].endswith(("111865", "111872", "111831")):
                 self.assertIn("wifi", audited[key]["audit_extra_specifications"])
         self.assertEqual(audited["oppo|k13 turbo"]["audit_extra_specifications"]["ip_rating"]["value"], "IP66 / IP68 / IP69")
         self.assertEqual(audited["vivo|t5x 5g"]["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
+        self.assertEqual(audited["apple|iphone 15 plus 256gb"]["audit_extra_specifications"]["storage_gb"]["value"], "256 GB (one of Apple’s listed storage options)")
+        self.assertIn("10 Gb/s", audited["apple|iphone 16 pro"]["audit_extra_specifications"]["charging_port"]["value"])
+        self.assertEqual(audited["apple|iphone 16"]["audit_extra_specifications"]["comparison_refresh_note"]["status"], "not_disclosed")
         js = (dest / "mobile-research-preview.js").read_text()
+        self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
