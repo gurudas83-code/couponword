@@ -73,7 +73,17 @@
       (stores.size < 2 ? "<p>No same-configuration comparison across two fresh in-stock stores is available.</p>" : "");
   }
   function show(panel, payload, modelKey) {
-    var configurations = (payload.models || {})[modelKey] || [];
+    // Prefer the latest positive price for an exact saved configuration,
+    // without altering product rank or mixing prices across variants.
+    function latestPositive(configuration) {
+      return Math.max(0, ...(configuration.offers || []).filter(function (offer) {
+        return offer.availability === "in_stock" && typeof offer.price === "number" &&
+          Number.isFinite(offer.price) && offer.price > 0 && safeUrl(offer);
+      }).map(function (offer) { return Date.parse(offer.observed_at) || 0; }));
+    }
+    var configurations = ((payload.models || {})[modelKey] || []).slice().sort(function (a, b) {
+      return latestPositive(b) - latestPositive(a);
+    });
     panel._priceConfigurations = configurations;
     if (!configurations.length) {
       panel.innerHTML = '<p role="status">No matching API price observation for this catalogue entry. This does not mean unavailable. Use the retailer links to check.</p>';
@@ -110,7 +120,7 @@
     }
     panel.innerHTML = '<p role="status">Loading saved price checks…</p>';
     if (!snapshotPromise) {
-      snapshotPromise = fetch("/data/retailer_price_observations.json?v=20261117", {credentials: "omit"}).then(function (response) {
+      snapshotPromise = fetch("/data/retailer_price_observations.json?v=20261206-catalogue", {credentials: "omit"}).then(function (response) {
         if (!response.ok) throw new Error("Observation file unavailable");
         return response.json();
       }).then(function (payload) {
