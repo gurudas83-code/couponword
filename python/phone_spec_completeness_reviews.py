@@ -62,6 +62,8 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'oneplus|n6 lite': 'https://gadgets.beebom.com/news/oneplus-n6-lite-launched-india-key-specs-price-sale-date',
+
     "lava|virat v1 5g": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
     "lava|virat v1 pro 5g": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514",
     "lava|yuva 5g 128gb": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
@@ -72,6 +74,9 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'nothing|phone 4b': 'https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572',
+    'oneplus|15r 16gb 512gb': 'https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596',
+
     'motorola|moto g34 5g': 'https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3',
     'nothing|phone 3': 'https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736',
     'nothing|phone 4a pro': 'https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005',
@@ -84,6 +89,9 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('nothing|phone 4b', 'chipset'): 'https://nothing.community/d/59495/2',
+    ('nothing|phone 4b', 'wired_charge_reference'): 'https://nothing.community/d/59495/2',
+
     ('motorola|moto g34 5g', 'comparison_refresh_note'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
     ('motorola|moto g45 5g', 'comparison_software'): 'https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf#page=6',
     ('motorola|signature 27', 'comparison_refresh_note'): 'https://www.xavierstuder.com/wp-content/uploads/2026/11/motorola-signature-27-tech-specs.pdf#page=1',
@@ -99,6 +107,10 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('oneplus|13s', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-13s-review-8580559',
+    ('oneplus|13s', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-13s-review-8580559',
+    ('oneplus|15', 'comparison_software'): 'https://www.techradar.com/phones/oneplus-phones/oneplus-15-review',
+
     **{("motorola|edge 50 fusion", field): "https://timesofindia.indiatimes.com/technology/reviews/motorola-edge-50-fusion-review-feature-rich-smartphone-at-competitive-price/articleshow/111747595.cms" for field in ("ois", "rear_camera_system", "rear_ultrawide_note")},
     **{("motorola|edge 50 ultra", field): "https://www.91mobiles.com/hub/motorola-edge-50-ultra-review/" for field in ("ois", "rear_camera_system", "rear_ultrawide_note")},
     ("lava|agni 4", "ip_rating"): "https://www.91mobiles.com/reviews/lava-agni-4-review/",
@@ -126,7 +138,7 @@ def _field_source(key, field, fact, default):
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
-        return field in LISTING_FIELDS and url == INDIA_LISTING.get(key)
+        return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")) and url == INDIA_LISTING.get(key)
     if kind == "exact_launch_report":
         return field in LISTING_FIELDS and url == EXACT_LAUNCH.get(key)
     if kind == "matched_chipmaker":

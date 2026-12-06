@@ -115,3 +115,24 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("13 MP", fusion["audit_extra_specifications"]["rear_ultrawide_note"]["value"])
         self.assertIn("50 MP", ultra["audit_extra_specifications"]["rear_ultrawide_note"]["value"])
         self.assertEqual(ultra["audit_extra_specifications"]["ois"]["source_kind"], "independent_model_review")
+
+    def test_phone_4b_and_oneplus_variant_sources_keep_exact_scope(self):
+        from python.phone_spec_completeness_reviews import _field_source
+        details = enrich({"model_key": "nothing|phone 4b"})["audit_extra_specifications"]
+        self.assertEqual(details["gpu"]["value"], "Qualcomm Adreno 810")
+        self.assertEqual(details["gpu"]["source_kind"], "exact_india_listing")
+        self.assertFalse(_field_source("nothing|phone 4a pro", "gpu", details["gpu"], ""))
+        self.assertFalse(_field_source("nothing|phone 4b", "cpu_layout", details["gpu"], ""))
+        self.assertFalse(_field_source("nothing|phone 4b", "battery_capacity_description", details["wired_charge_reference"], ""))
+        variant = enrich({"model_key": "oneplus|15r 16gb 512gb"})["audit_extra_specifications"]
+        standard = enrich({"model_key": "oneplus|15r"})["audit_extra_specifications"]
+        self.assertIn("512 GB", variant["storage_gb"]["value"])
+        self.assertNotIn("storage_gb", standard)
+        self.assertFalse(_field_source("oneplus|15r", "storage_gb", variant["storage_gb"], ""))
+        lite = enrich({"model_key": "oneplus|n6 lite", "specifications": {"rear_main_mp": {"value": 13}}})
+        self.assertIn("software upscaling", lite["audit_extra_specifications"]["rear_camera_system"]["value"])
+        self.assertEqual(lite["specifications"]["rear_main_mp"]["value"], 13)
+        self.assertEqual(lite["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
+        n6 = enrich({"model_key": "oneplus|n6 5g"})["audit_extra_specifications"]
+        self.assertNotIn("gpu", n6)
+        self.assertEqual(n6["display_resolution"]["value"], "1570 × 720 pixels")
