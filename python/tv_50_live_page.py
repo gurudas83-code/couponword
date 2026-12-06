@@ -3,6 +3,8 @@ from __future__ import annotations
 import html, json
 import re
 from pathlib import Path
+
+from python.tv_compact_research import CHECKED as COMPACT_CHECKED, compact_rows
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,7 +177,11 @@ def load_50_rows():
             "croma": item.get("retailers", {}).get("croma", {}).get("retailer_research_url"),
         })
     if len(rows) != 52: raise ValueError(f"Expected 52 unique rows, found {len(rows)}")
-    return rows
+    compact = compact_rows()
+    codes = [row["code"] for row in (*rows, *compact) if row.get("code")]
+    if any(row.get("code") and codes.count(row["code"]) != 1 for row in compact):
+        raise ValueError("Duplicate compact TV model code")
+    return rows + compact
 
 def load_20_rows():
     data = json.loads(DATA20.read_text(encoding="utf-8")); rows = []
@@ -301,7 +307,7 @@ def build(output_root=None):
 
     rows = load_50_rows()
     destination = Path(output_root) if output_root else ROOT / "public"
-    updated = "2026-11-30"
+    updated = COMPACT_CHECKED
     for lang in LANGS:
         publish_details(destination, rows, lang)
         publish_sizes(destination, rows, lang)
