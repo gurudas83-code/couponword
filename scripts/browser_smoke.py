@@ -826,7 +826,7 @@ def run(root: Path):
                     assert not tv_visible.count()
                     page.locator('#tv-more-filters > summary').click()
                     search_tv = page.locator('#tv-picker input[name="model"]')
-                    search_tv.fill("LG C6")
+                    search_tv.fill("OLED42C6PLA")
                     assert tv_visible.count() == 1
                     search_tv.fill("")
                     sizes = page.locator('#tv-picker select[name="size"] option').evaluate_all(
