@@ -62,6 +62,9 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    "lava|virat v1 5g": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
+    "lava|virat v1 pro 5g": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514",
+    "lava|yuva 5g 128gb": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
     "lava|bold n2": "https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html",
     "lava|bold n2 5g": "https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/",
     "lava|bold n2 lite": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
@@ -69,18 +72,22 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    "lava|virat v1 pro 5g": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
     "lava|blaze duo 3": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true",
     "infinix|hot 11": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
     "infinix|hot 30i": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895",
     "infinix|note 40x 5g": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804",
 }
 CHIP_SOURCE = {
+    ("lava|virat v1 pro 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|bold n2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|shark 2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|bold n2 lite", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/9863A",
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    **{("motorola|edge 50 fusion", field): "https://timesofindia.indiatimes.com/technology/reviews/motorola-edge-50-fusion-review-feature-rich-smartphone-at-competitive-price/articleshow/111747595.cms" for field in ("ois", "rear_camera_system", "rear_ultrawide_note")},
+    **{("motorola|edge 50 ultra", field): "https://www.91mobiles.com/hub/motorola-edge-50-ultra-review/" for field in ("ois", "rear_camera_system", "rear_ultrawide_note")},
     ("lava|agni 4", "ip_rating"): "https://www.91mobiles.com/reviews/lava-agni-4-review/",
     ("iqoo|13", "ois"): "https://www.gadgets360.com/mobiles/reviews/iqoo-13-review-7161627",
     ("iqoo|neo 9 pro", "ip_rating"): "https://www.gadgets360.com/mobiles/reviews/iqoo-neo-9-pro-review-5104455",
@@ -89,7 +96,7 @@ EXACT_REVIEW = {
 LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "comparison_refresh_note",
                            "battery_capacity_description", "weight", "rear_camera_system",
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
-                           "wired_charge_reference", "ip_rating"))
+                           "wired_charge_reference", "ip_rating", "storage_gb"))
 SOURCE_LABELS = {
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
