@@ -7,6 +7,14 @@
     "status": "delivery_unverified",
     "variant": "128 GB · Black"
   },
+  "apple|iphone 17": {
+    "checked_on": "2026-12-06",
+    "link_kind": "brand_store",
+    "price_inr": 99900,
+    "source_url": "https://www.apple.com/in/shop/buy-iphone/iphone-17/6.3%22-display-256gb-mist-blue",
+    "status": "delivery_unverified",
+    "variant": "256 GB · Mist Blue"
+  },
   "apple|iphone air": {
     "checked_on": "2026-12-06",
     "link_kind": "brand_store",
@@ -93,7 +101,8 @@
   "iqoo|neo 10": {
     "checked_on": "2026-12-06",
     "link_kind": "brand_store",
-    "source_url": "https://shop.iqoo.com/in/product/2063?skuId=8374",
+    "price_inr": 34999,
+    "source_url": "https://shop.vivo.com/in/product/10325",
     "status": "unavailable",
     "variant": "8 GB RAM / 128 GB · Inferno Red"
   },

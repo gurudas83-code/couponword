@@ -805,15 +805,18 @@ def publish(output, snapshot_path=None):
         cheapest_store = min(price_candidates)[1] if price_candidates else None
         in_stock_count += bool(price_candidates)
         model_research = research["models"].get(key, {})
+        brand_row = brand_reviews.get(key)
+        has_brand_price = bool(brand_row and brand_row.get("price_inr") and
+                               0 <= (now.date() - datetime.fromisoformat(brand_row["checked_on"]).date()).days < 2)
         croma_reference = research["croma_listed_prices"].get(key)
         if price_candidates:
             badge = '<span class="phone-watch-status has-price">Price and stock checked</span>'
         else:
-            has_reference = bool(model_research.get("reference") or croma_reference)
+            has_reference = bool(model_research.get("reference") or croma_reference or has_brand_price)
             reference_count += has_reference
             label = "Store price reference" if has_reference else "Check price and stock"
             badge = f'<span class="phone-watch-status no-price">{label}</span>'
-        model_details = render_research(model_research, research["reviewed_on"], bool(price_candidates))
+        model_details = render_research(model_research, research["reviewed_on"], bool(price_candidates or brand_row))
         if not model_details:
             summary = card_spec_summary(card)
             model_details = f'<p class="phone-watch-specs">{esc(summary) if summary else "Manufacturer specifications are available in the dialog."}</p>'
@@ -833,7 +836,7 @@ def publish(output, snapshot_path=None):
             )
             for store in PLATFORMS
         )
-        brand_note = (render_brand_review(brand_reviews.get(key), now.date())
+        brand_note = (render_brand_review(brand_row, now.date())
                       if not price_candidates else "")
         model_image = render_image(media.get(key, {}), output, name, dialog_id, first=not first_photo_rendered)
         first_photo_rendered = first_photo_rendered or bool(model_image)
@@ -859,7 +862,7 @@ def publish(output, snapshot_path=None):
         'This is a curated watchlist, not a nationwide Top 30 sales ranking.</p>'
         f'<p><strong>All {total} phones are listed below.</strong> As of the {updated_at} page update, '
         f'{in_stock_count} had a retailer price with stock confirmed within the previous 36 hours for Delhi PIN 110001. '
-        f'{reference_count} had a store price reference with stock to be confirmed, and {check_count} had '
+        f'{reference_count} had a store price reference without a confirmed in-stock retailer check, and {check_count} had '
         'retailer links to check the price.</p>'
         '<p>Prices vary by storage, colour, seller and delivery PIN. Confirm your variant, '
         'availability and total price at checkout.</p>'
