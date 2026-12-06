@@ -437,7 +437,7 @@
     // Import only the eight source-reviewed missing market identities.
     // They remain separate from the original 232-card registry, ratings and offers.
     var cataloguePreload = document.getElementById("cw-catalogue-preload");
-    var catalogueUrl = cataloguePreload && typeof cataloguePreload.getAttribute === "function" ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=compare-evidence-20261206";
+    var catalogueUrl = cataloguePreload && typeof cataloguePreload.getAttribute === "function" ? cataloguePreload.getAttribute("href") : "/data/mobile_research_catalogue.json?v=comparison-audit-006-010";
     var coreFetch = fetch(catalogueUrl, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("research catalogue unavailable");
@@ -1056,7 +1056,7 @@
     if (/camera|कैमरा/.test(text)) {
       checks = [["OIS source", ["ois"]], ["Camera hardware", ["rear_main_mp", "rear_camera_system"]]];
     } else if (/battery|बैटरी/.test(text)) {
-      checks = [["Battery capacity", ["battery_mah_typical", "battery_capacity_description"]], ["Charging", ["wired_charging_max_w", "charging_description"]]];
+      checks = [["Battery capacity", ["battery_mah_typical", "battery_capacity_description"]], ["Charging", ["wired_charging_max_w", "charging_description", "wired_charge_reference", "wireless_charging"]]];
     } else if (/gaming|game|गेमिंग/.test(text)) {
       checks = [["Chipset", ["chipset"]], ["GPU", ["gpu"]]];
     } else if (/software|support|update|android/.test(text)) {
@@ -1236,11 +1236,11 @@
       ["Processor", ["chipset"]], ["GPU", ["gpu"]],
       ["Display", ["display_type", "display_type_description"]],
       ["Resolution", ["display_resolution", "display_resolution_description"]],
-      ["Refresh rate", ["display_refresh_max_hz", "display_refresh_description"]],
+      ["Refresh rate", ["display_refresh_max_hz", "display_refresh_description", "comparison_refresh_note"]],
       ["Main camera", ["rear_main_mp", "rear_camera_system"]],
       ["Ultrawide", ["rear_ultrawide_mp", "rear_ultrawide_note"]], ["Optical stabilization", ["ois"]],
       ["Battery", ["battery_mah_typical", "battery_capacity_description", "battery_and_charging"]],
-      ["Charging", ["wired_charging_max_w", "charging_description"]],
+      ["Charging", ["wired_charging_max_w", "charging_description", "wired_charge_reference", "wireless_charging"]],
       ["Software / updates", ["comparison_software", "security_update_policy", "security_support_years", "operating_system"]],
       ["Water / dust resistance", ["ip_rating"]]
     ];
@@ -1261,6 +1261,8 @@
         var key = pair[0], item = pair[1];
         var value = (key === "chipset" && /ghz/i.test(String(item.value)) ? specificationLabel(key, item) + ": " : "") + specValue(key, item);
         if (key === "security_support_years") value = value + " of security updates";
+        if (key === "wired_charge_reference") value = "Wired: " + value;
+        if (key === "wireless_charging") value = "Wireless: " + value;
         var source = String(item.source_url || "");
         var validSource = /^https:\/\/[^\s<>"']+$/i.test(source);
         return { value: value, confirmed: validSource && item.status !== "not_disclosed",

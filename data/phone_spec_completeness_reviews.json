@@ -72,6 +72,11 @@
         "wired_charge_reference": {
           "label": "Wired fast-charge reference",
           "value": "Apple rates up to 50% in 30 min with a 20 W or higher adapter (separate); this is not a maximum draw rating"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
         }
       }
     },
@@ -134,6 +139,15 @@
         "phone_sensors": {
           "label": "Biometrics and sensors",
           "value": "Face ID, barometer, gyroscope, accelerometer, proximity and ambient light"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
         }
       }
     },
@@ -180,6 +194,15 @@
         "charging_port": {
           "label": "Connector / data",
           "value": "USB-C; USB 2 data, up to 480 Mb/s"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
         }
       }
     },
@@ -230,6 +253,15 @@
         "storage_gb": {
           "label": "Storage for this entry",
           "value": "256 GB; model option in Apple specification, not a verified retailer listing"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
         }
       }
     },
@@ -280,6 +312,15 @@
         "storage_gb": {
           "label": "Storage for this entry",
           "value": "512 GB; model option in Apple specification, not a verified retailer listing"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
         }
       }
     },
@@ -390,6 +431,252 @@
         "ip_rating": {
           "label": "Water / dust resistance",
           "value": "IP66 / IP68 / IP69"
+        }
+      }
+    },
+    "apple|iphone 15 plus": {
+      "source_url": "https://support.apple.com/en-in/111830",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 2000 outdoor peak"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "201 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "160.9 × 77.8 × 7.8 mm"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 15 W; Qi2 up to 15 W; Qi up to 7.5 W"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        }
+      }
+    },
+    "apple|iphone 15 plus 256gb": {
+      "source_url": "https://support.apple.com/en-in/111830",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "128 GB / 256 GB / 512 GB"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 2000 outdoor peak"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "201 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "160.9 × 77.8 × 7.8 mm"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 15 W; Qi2 up to 15 W; Qi up to 7.5 W"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "storage_gb": {
+          "label": "Storage for this recorded configuration",
+          "value": "256 GB (one of Apple’s listed storage options)"
+        }
+      }
+    },
+    "apple|iphone 16": {
+      "source_url": "https://support.apple.com/en-in/121029",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 2000 outdoor peak; 1 nit minimum"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 25 W with a 30 W or higher adapter; Qi2 up to 15 W"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "170 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "147.6 × 71.6 × 7.8 mm"
+        },
+        "battery_endurance": {
+          "label": "Apple-rated video playback",
+          "value": "Up to 22 hours local video / 18 hours streamed"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "sim_type": {
+          "label": "SIM options",
+          "value": "Nano-SIM + eSIM; dual eSIM also supported, subject to carrier"
+        }
+      }
+    },
+    "apple|iphone 16 plus": {
+      "source_url": "https://support.apple.com/en-in/121030",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 2000 outdoor peak; 1 nit minimum"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 25 W with a 30 W or higher adapter; Qi2 up to 15 W"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Apple’s India tech specs do not state a refresh rate",
+          "status": "not_disclosed"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "160.9 × 77.8 × 7.8 mm"
+        },
+        "battery_endurance": {
+          "label": "Apple-rated video playback",
+          "value": "Up to 27 hours local video / 24 hours streamed"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 2 up to 480 Mb/s"
+        },
+        "sim_type": {
+          "label": "SIM options",
+          "value": "Nano-SIM + eSIM; dual eSIM also supported, subject to carrier"
+        }
+      }
+    },
+    "apple|iphone 16 pro": {
+      "source_url": "https://support.apple.com/en-in/121031",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "6 cores (2 performance + 4 efficiency)"
+        },
+        "neural_engine": {
+          "label": "Neural Engine",
+          "value": "16 cores"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical / 1600 HDR peak / 2000 outdoor peak; 1 nit minimum"
+        },
+        "wired_charge_reference": {
+          "label": "Wired fast-charge reference",
+          "value": "Up to 50% in about 30 min with a 20 W or higher adapter (Apple test; not the phone’s maximum input)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "MagSafe up to 25 W with a 30 W or higher adapter; Qi2 up to 15 W"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "149.6 × 71.5 × 8.25 mm"
+        },
+        "battery_endurance": {
+          "label": "Apple-rated video playback",
+          "value": "Up to 27 hours local video / 22 hours streamed"
+        },
+        "charging_port": {
+          "label": "Connector and data",
+          "value": "USB-C; USB 3 up to 10 Gb/s with a suitable cable"
+        },
+        "sim_type": {
+          "label": "SIM options",
+          "value": "Nano-SIM + eSIM; dual eSIM also supported, subject to carrier"
         }
       }
     }
