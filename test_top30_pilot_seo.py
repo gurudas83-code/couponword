@@ -113,7 +113,7 @@ class Top30ResearchPublicationTests(unittest.TestCase):
                 else:
                     self.assertNotIn('href="' + detail + '"', body, key)
                     self.assertNotIn(SITE + detail, self.index, key)
-                self.assertIn('href="/?q=', body)
+                self.assertIn('href="/#mobileResearchSearch?q=', body)
         self.assertEqual(len(self.approved), 50)
 
     def test_comparison_matrix_never_expands_unapproved_model_details(self):
@@ -193,8 +193,8 @@ class Top30ResearchPublicationTests(unittest.TestCase):
             body = self.html[path]
             for cap in (10000, 15000, 20000, 25000, 30000):
                 self.assertIn(
-                    'href="/?q=mobile+under+' + str(cap) +
-                    '+nearby+band#mobileResearchSearch"', body
+                    'href="/#mobileResearchSearch?q=mobile+under+' + str(cap) +
+                    '+nearby+band"', body
                 )
             for anchor in ("budget-paths", "buyer-questions", "documented-specs",
                            "top30-faq", "group-editorial", "group-market",
