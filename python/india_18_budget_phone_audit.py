@@ -221,7 +221,7 @@ def _takeaway(model: dict) -> str:
     return standout(short, fit, caveat, _link(url, "Feature evidence"))
 
 
-def _detail(model: dict, checked: str) -> str:
+def _detail(model: dict, checked: str, *, gpu=None) -> str:
     has_amazon_listing = any(
         urlsplit(model[key]).hostname in {"amazon.in", "www.amazon.in"}
         for key in ("listing", "secondary_listing") if model[key]
@@ -238,6 +238,10 @@ def _detail(model: dict, checked: str) -> str:
         f'<td>{" · ".join(_link(url, label) for url, label in _spec_sources(model, key))}</td></tr>'
         for key in LABELS
     )
+    if gpu:
+        from python.phone_graphics_evidence import display_label, short_gpu
+        specs += (f'<tr><th scope="row">GPU</th><td>{esc(short_gpu(gpu))}</td>'
+                  f'<td>{_link(gpu["source_url"], display_label(gpu))}</td></tr>')
     return (
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
@@ -273,6 +277,10 @@ def _feed_card(model: dict, route: str, checked: str) -> dict:
     spec["standout_feature"] = {"value": model["highlight"], "source_url": maker_url, "evidence": "SOURCE_ATTRIBUTED"}
     from python.india_audit_budget_eligibility import reviewed_research_fields
     ranked = reviewed_research_fields(model, checked, spec)
+    from python.phone_graphics_evidence import graphics_for
+    gpu = graphics_for({"model_key":model["model_key"], "specifications":spec})
+    if gpu:
+        spec["gpu"] = gpu
     model_key = model["model_key"]
     return {
         "model_key": model_key, "model": model["name"], "brand": model["brand"],
@@ -360,7 +368,9 @@ def publish(output: Path) -> dict:
     for model in models:
         slug = model["slug"]
         route = _reusable_route(output, model, existing)
-        detail = _detail(model, checked)
+        card = _feed_card(model, route or "", checked)
+        gpu = card["specifications"].get("gpu")
+        detail = _detail(model, checked, gpu=gpu)
         if route:
             path = output / route.strip("/") / "index.html"
             prior = path.read_text(encoding="utf-8")

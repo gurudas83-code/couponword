@@ -187,10 +187,11 @@ def _research_page(card: dict) -> str:
 </dl>
 <p class="cr-note"><strong>Before buying:</strong> confirm RAM/storage, seller, warranty, payable price and delivery at the retailer.</p>
 </section>'''
+    from python.phone_graphics_evidence import display_label, short_gpu
     facts = "".join(
         '<div class="cr-fact"><dt>' + esc(SPEC_LABELS.get(key, key.replace("_", " ").title())) +
-        '</dt><dd>' + esc(field["value"]) +
-        ' · <a href="' + esc(field["source_url"]) + '" rel="noopener noreferrer" target="_blank">Maker source</a></dd></div>'
+        '</dt><dd>' + esc(short_gpu(field) if key == 'gpu' else field["value"]) +
+        ' · <a href="' + esc(field["source_url"]) + '" rel="noopener noreferrer" target="_blank">' + esc(display_label(field) if key == 'gpu' else 'Maker source') + '</a></dd></div>'
         for key, field in card["specifications"].items()
     )
     searches = "".join('<li><a rel="noopener noreferrer nofollow' +
@@ -252,6 +253,9 @@ Each model page links every specification to the manufacturer page it came from,
 
 def publish_eight(destination: Path) -> dict:
     payload = import_eight()
+    from python.phone_graphics_evidence import enrich
+    for card in payload["model_cards"]:
+        enrich(card)
     if publish_art(destination, payload["model_cards"]) != 8:
         raise ValueError("Missing sales-research illustrations")
     target = destination / "data" / "india_sales_eight_research.json"

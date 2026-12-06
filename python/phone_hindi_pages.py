@@ -296,8 +296,15 @@ def build(destination: Path) -> dict:
                 value = "हाँ" if value else "नहीं"
             checked = item.get("checked_at") or item.get("checked_date") or ""
             source = str(item["source_url"])
+            source_label = "मूल निर्माता स्रोत"
+            if key == "gpu":
+                source_label = {
+                    "chipmaker": "चिप निर्माता का स्रोत",
+                    "independent_lab": "स्वतंत्र हार्डवेयर जाँच",
+                }.get(item.get("source_kind"), source_label)
+                value = value.replace("(model number not listed)", "(मॉडल नंबर प्रकाशित नहीं)")
             rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
-                        f'<td><a href="{esc(source)}" rel="noopener noreferrer" target="_blank">मूल निर्माता स्रोत</a>'
+                        f'<td><a href="{esc(source)}" rel="noopener noreferrer" target="_blank">{esc(source_label)}</a>'
                         + (f' · जाँच: {esc(checked)}' if checked else '') + '</td></tr>')
         missing = card.get("missing_specifications") or []
         missing_text = ", ".join(missing_labels(card, specs, hindi=True))

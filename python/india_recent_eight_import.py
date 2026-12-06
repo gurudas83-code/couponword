@@ -424,11 +424,12 @@ def _detail_page(card: dict) -> str:
     name = _name(card)
     fold6 = card["model_key"] == "vivo|x fold6"
     route = detail_route(card["model_key"])
+    from python.phone_graphics_evidence import display_label, short_gpu
     specs = "".join(
         '<div class="cr-fact"><dt>' + escape(_field_name(key)) +
-        '</dt><dd>' + escape(_unit_style(field["value"])) + ' · <a href="' +
+        '</dt><dd>' + escape(_unit_style(short_gpu(field) if key == 'gpu' else field["value"])) + ' · <a href="' +
         escape(field["source_url"], quote=True) +
-        '" rel="noopener noreferrer" target="_blank">Maker source</a></dd></div>'
+        '" rel="noopener noreferrer" target="_blank">' + escape(display_label(field) if key == 'gpu' else 'Maker source') + '</a></dd></div>'
         for key, field in card["specifications"].items()
     )
     links = "".join(
@@ -527,6 +528,9 @@ def _detail_page(card: dict) -> str:
 def publish_recent(destination: Path) -> dict:
     payload = build_recent()
     from python.mobile_research_catalogue import apply_representative_illustrations
+    from python.phone_graphics_evidence import enrich
+    for card in payload["model_cards"]:
+        enrich(card)
     apply_representative_illustrations(ROOT, payload["model_cards"], intake=True)
     count = publish_art(destination, payload["model_cards"])
     if count != len(APPROVED):

@@ -1,0 +1,539 @@
+{
+  "checked_on": "2026-12-06",
+  "model_gpus": {
+    "oppo|f35 5g": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+      "value": "Arm Mali-G57 MC2"
+    },
+    "oppo|f35 pro 5g": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+      "value": "Arm Mali-G615"
+    },
+    "oppo|find x10 pro max": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
+      "value": "Arm Mali G2-Ultra"
+    },
+    "poco|m7 pro": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/global/product/poco-m7-pro-5g/specs/",
+      "value": "IMG BXM-8-256"
+    },
+    "realme|p4s lite": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.realme.com/in/realme-p4s-lite/specs",
+      "value": "Arm Mali-G57"
+    },
+    "redmi|13 5g": {
+      "precision": "family_only",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+      "value": "Qualcomm Adreno"
+    },
+    "redmi|a3x": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/global/support/faq/details/KA-170975/",
+      "value": "Imagination PowerVR GE8322"
+    },
+    "redmi|redmi 13 5g": {
+      "precision": "family_only",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+      "value": "Qualcomm Adreno"
+    },
+    "xiaomi redmi|redmi 13 5g": {
+      "precision": "family_only",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+      "value": "Qualcomm Adreno"
+    }
+  },
+  "model_platforms": {
+    "infinix|hot 30i": {
+      "platform": "helio g37",
+      "source_url": "https://infinixmobiles.in/products/hot-30i"
+    },
+    "nothing|phone 3a": {
+      "platform": "snapdragon 7s gen 3",
+      "source_url": "https://in.nothing.tech/products/phone-3a"
+    },
+    "oneplus|nord 5": {
+      "platform": "snapdragon 8s gen 3",
+      "source_url": "https://www.oneplus.in/nord-5"
+    },
+    "poco|c85 5g": {
+      "platform": "dimensity 6300",
+      "source_kind": "exact_retailer_listing",
+      "source_url": "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad"
+    },
+    "poco|m7 5g": {
+      "platform": "snapdragon 4 gen 2",
+      "source_kind": "exact_retailer_listing",
+      "source_url": "https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f"
+    },
+    "samsung|galaxy a06 5g light": {
+      "platform": "dimensity 6300",
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+    },
+    "samsung|galaxy a17 5g": {
+      "platform": "exynos 1330",
+      "source_url": "https://news.samsung.com/in/samsung-launches-stylish-galaxy-a17-5g-with-ai-innovations-enhanced-durability-and-ois-enabled-no-shake-camera"
+    },
+    "samsung|galaxy a35 5g": {
+      "platform": "exynos 1380",
+      "source_url": "https://semiconductor.samsung.com/processor/showcase/smartphone/"
+    },
+    "samsung|galaxy a37 5g": {
+      "platform": "exynos 1480",
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a37/buy/?modelCode=SM-A376ELVDINS"
+    },
+    "samsung|galaxy f06 5g": {
+      "platform": "dimensity 6300",
+      "source_url": "https://www.samsung.com/in/multistore/in_family/feature.SM-E066BZVDINS-R/"
+    },
+    "samsung|galaxy s25 plus": {
+      "platform": "snapdragon 8 elite for galaxy",
+      "source_url": "https://news.samsung.com/in/samsung-india-launches-galaxy-s25-series-your-true-ai-companion-pre-order-now-for-exciting-offers"
+    },
+    "samsung|galaxy s26 ultra": {
+      "platform": "snapdragon 8 elite gen 5 for galaxy",
+      "source_url": "https://news.samsung.com/in/samsung-announces-early-deliveries-of-galaxy-s26-series-in-india"
+    }
+  },
+  "platforms": {
+    "dimensity 6080": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6080",
+      "value": "Arm Mali-G57 MC2"
+    },
+    "dimensity 6300": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300",
+      "value": "Arm Mali-G57 MC2"
+    },
+    "dimensity 6360": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6360",
+      "value": "Arm Mali-G57 MC2"
+    },
+    "dimensity 6400": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400",
+      "value": "Arm Mali-G57 MC2"
+    },
+    "dimensity 7020": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7020",
+      "value": "IMG BXM-8-256"
+    },
+    "dimensity 7025": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7025",
+      "value": "IMG BXM-8-256"
+    },
+    "dimensity 7050": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7050",
+      "value": "Arm Mali-G68"
+    },
+    "dimensity 7200": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7200",
+      "value": "Arm Mali-G610 MC4"
+    },
+    "dimensity 7300": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7300",
+      "value": "Arm Mali-G615 MC2"
+    },
+    "dimensity 7300e": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7300e",
+      "value": "Arm Mali-G610 MC2"
+    },
+    "dimensity 7360": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7360",
+      "value": "Arm Mali-G615 MC2"
+    },
+    "dimensity 7400": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400",
+      "value": "Arm Mali-G615 MC2"
+    },
+    "dimensity 7400 ultimate": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.tecno.com/phones/tech-specs/techspecs/pova-8-pro-5g/",
+      "value": "Arm Mali-G615 MC2"
+    },
+    "dimensity 7400-turbo": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.vivo.com/th/products/param/v80-fe",
+      "value": "Arm Mali-G615"
+    },
+    "dimensity 7400x": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400x",
+      "value": "Arm Mali-G615 MC2"
+    },
+    "dimensity 8200": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200",
+      "value": "Arm Mali-G610"
+    },
+    "dimensity 8350": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8350",
+      "value": "Arm Mali-G615 MC6"
+    },
+    "dimensity 8450": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8450",
+      "value": "Arm Mali-G720 MC7"
+    },
+    "dimensity 9200+": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/dimensity-9200-plus",
+      "value": "Arm Immortalis-G715"
+    },
+    "dimensity 9300+": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9300-plus",
+      "value": "Arm Immortalis-G720 MC12"
+    },
+    "dimensity 9400": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9400",
+      "value": "Arm Immortalis-G925 (12 cores)"
+    },
+    "dimensity 9600 pro": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9600-pro",
+      "value": "Arm Mali-G2 Ultra NX"
+    },
+    "dimensity 9600m": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/dimensity-9600m",
+      "value": "Arm Mali-G1 Ultra"
+    },
+    "exynos 1330": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/",
+      "value": "Arm Mali-G68 MP2"
+    },
+    "exynos 1380": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/",
+      "value": "Arm Mali-G68 MP5"
+    },
+    "exynos 1480": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/",
+      "value": "Samsung Xclipse 530"
+    },
+    "exynos 1580": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-1580/",
+      "value": "Samsung Xclipse 540"
+    },
+    "exynos 1680": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-1680/",
+      "value": "Samsung Xclipse 550"
+    },
+    "exynos 2400": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/",
+      "value": "Samsung Xclipse 940"
+    },
+    "exynos 2500": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2500/",
+      "value": "Samsung Xclipse 950"
+    },
+    "exynos 2600": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2600/",
+      "value": "Samsung Xclipse 960"
+    },
+    "helio g36": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g36",
+      "value": "IMG PowerVR GE8320"
+    },
+    "helio g37": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/tek-talk-blogs/motorola-g22-powered-by-mediatek-helio-g37",
+      "value": "IMG PowerVR GE8320"
+    },
+    "helio g80": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g80",
+      "value": "Arm Mali-G52 MC2"
+    },
+    "helio g85": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g85",
+      "value": "Arm Mali-G52"
+    },
+    "helio g99": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g99",
+      "value": "Arm Mali-G57"
+    },
+    "helio p35": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-p35",
+      "value": "IMG PowerVR GE8320"
+    },
+    "snapdragon 4 gen 2": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-2-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 4 gen 4": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 4 gen 5": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-5-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 6 gen 1": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-6-gen-1-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 6 gen 3": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://docs.qualcomm.com/doc/87-82624-1/87-82624-1_REV_A_Snapdragon_6_Gen_3_Mobile_Platform_Product_Brief.pdf#page=2",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 6 gen 4": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-6-gen-4-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 695": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-695-5g-mobile-platform",
+      "value": "Qualcomm Adreno 619"
+    },
+    "snapdragon 6s gen 3": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-6s-gen-3-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 6s gen 4": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-6s-Gen-4-Mobile-Platform-Product-Brief.pdf#page=3",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 7 gen 3": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7-gen-3-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 7 gen 4": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-7-Gen-4-Mobile-Platform-Product-Brief.pdf#page=3",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 7s gen 2": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7s-gen-2-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 7s gen 3": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7s-gen-3-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 7s gen 4": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7s-gen-4-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 elite": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 elite extreme gen 6": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-extreme-gen-6-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 elite for galaxy": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/news/releases/2025/01/qualcomm-and-samsung-redefine-premium-performance-by-bringing-th",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 elite gen 5": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-gen-5",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 elite gen 5 for galaxy": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/news/releases/2026/07/qualcomm-and-samsung-expand-collaboration-with-snapdragon-poweri",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 gen 2": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-gen-2-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 gen 3": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-gen-3-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 gen 3 for galaxy": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/news/releases/2024/01/qualcomm-and-samsung-bring-the-most-advanced-snapdragon-ever-to-",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8 gen 5": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-gen-5-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8s gen 3": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://docs.qualcomm.com/doc/87-73942-1/87-73942-1_REV_B_Snapdragon_8s_Gen_3_Mobile_Platform_Product_Brief.pdf#page=2",
+      "value": "Qualcomm Adreno"
+    },
+    "snapdragon 8s gen 4": {
+      "precision": "family_only",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8s-gen-4-mobile-platform",
+      "value": "Qualcomm Adreno"
+    },
+    "tensor g2": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.notebookcheck.net/Google-Tensor-G2-Processor-Benchmarks-and-Specs.664934.0.html",
+      "value": "Arm Mali-G710 MP7"
+    },
+    "tensor g3": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.notebookcheck.net/Google-Pixel-8-smartphone-review-Compact-and-with-7-years-of-updates.768436.0.html",
+      "value": "Arm Mali-G715 MP7"
+    },
+    "tensor g4": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.notebookcheck.net/Google-Tensor-G4-Processor-Benchmarks-and-Specs.898962.0.html",
+      "value": "Arm Mali-G715 MP7"
+    },
+    "tensor g5": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.notebookcheck.net/Google-Pixel-10-Smartphone-Review-Still-an-excellent-compact-Android-offering-six-months-later-with-some-let-downs.1120171.0.html",
+      "value": "Imagination PowerVR DXT-48-1536"
+    },
+    "tensor g6": {
+      "precision": "model",
+      "source_kind": "independent_lab",
+      "source_url": "https://www.notebookcheck.net/Google-Tensor-G6-Processor-Benchmarks-and-Specs.1406934.0.html",
+      "value": "Imagination PowerVR CXTP-48-1536"
+    },
+    "unisoc 9863a": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.unisoc.com/en/product/SmartPhone/9863A",
+      "value": "Imagination PowerVR GE8322"
+    },
+    "unisoc t7250": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.unisoc.com/en/product/LaptopsTablets/T7250",
+      "value": "Arm Mali-G57"
+    },
+    "unisoc t8200": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.unisoc.com/en/solution/SolutionFiveGenUS/T8200",
+      "value": "Arm Mali-G57 MC2"
+    },
+    "unisoc t8300": {
+      "precision": "model",
+      "source_kind": "chipmaker",
+      "source_url": "https://www.unisoc.com/en/product/SmartPhone/T8300",
+      "value": "Arm Mali-G57 (dual-core)"
+    }
+  }
+}
