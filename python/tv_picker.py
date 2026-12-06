@@ -3,6 +3,7 @@ import json
 import re
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
+from python.product_artwork import GENERIC_CAPTION, TV_ART as TV_THUMB_ART, artwork_figure
 from python.tv_compact_research import CHECKED as COMPACT_CHECKED
 from python.tv_50_live_page import (
     REVIEWED_CODES, XIAOMI_REVIEW, compatibility_block, category_records,
@@ -216,9 +217,8 @@ def size_text(size, lang):
 TV_ART = ('<figure class="tv-art"><img src="/assets/tv-illustrations/tv-3d-960.webp" '
           'srcset="/assets/tv-illustrations/tv-3d-480.webp 480w, /assets/tv-illustrations/tv-3d-960.webp 960w" '
           'sizes="(min-width: 900px) 460px, 92vw" width="960" height="640" '
-          'alt="3D illustration of a smart TV"><figcaption>Illustration — not a photo of any brand or model.</figcaption></figure>')
-TV_ART_HI = TV_ART.replace('alt="3D illustration of a smart TV"', 'alt="स्मार्ट TV का 3D चित्र"').replace(
-    "Illustration — not a photo of any brand or model.", "चित्र — किसी ब्रांड या मॉडल की फ़ोटो नहीं।")
+          'alt="3D illustration of a smart TV"><figcaption>' + GENERIC_CAPTION + '</figcaption></figure>')
+TV_ART_HI = TV_ART.replace('alt="3D illustration of a smart TV"', 'alt="स्मार्ट TV का 3D चित्र"')
 
 
 def hero_video(lang):
@@ -310,7 +310,8 @@ def card(row, index, lang="en"):
     tone = (data["Panel"] or "LED").split()[-1].lower()
     return (
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
-        f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
+        f'<figure style="margin:0"><div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
+        f'<figcaption style="font-size:.7rem;margin:0 0 .45rem">{GENERIC_CAPTION}</figcaption></figure>'
         + (f'<div class="badges">{pending}</div>' if pending else "") +
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
         f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
@@ -619,6 +620,7 @@ def size_card(row, lang="en"):
     badges = "".join(f"<span>{esc(uses[key][0])}</span>" for key in use_tags(row))
     return (
         f'<article class="tv50-card"><h3><a href="{esc(model_route(row, lang))}">{esc(name)}</a></h3>'
+        f'{artwork_figure(TV_THUMB_ART, "tv-size-model-art")}'
         f'<div class="badges">{badges}</div><dl>{specs}</dl>'
         f'<a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
         f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '

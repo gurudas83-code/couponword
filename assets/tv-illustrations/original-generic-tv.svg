@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<title>Original generic television artwork</title>
+<rect width="240" height="240" rx="24" fill="#e3f1f5"/>
+<circle cx="120" cy="121" r="82" fill="none" stroke="#aecbd5" stroke-dasharray="2 5"/>
+<rect x="40" y="64" width="160" height="105" rx="9" fill="#142843"/>
+<rect x="47" y="71" width="146" height="91" rx="4" fill="#4578ab"/>
+<circle cx="156" cy="98" r="14" fill="#c6f2d6"/>
+<path d="M47 146l42-40 36 31 20-16 48 32v9H47z" fill="#4ab4a5"/>
+<path d="M47 151q54 13 90-12 25-2 56 10v13H47z" fill="#277787"/>
+<path d="M104 170l-8 16m40-16 8 16" stroke="#142843" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.product_artwork import EARBUD_ART, TV_ART, artwork_figure
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "category_research_verified.json"
 SITE = "https://coupon-world.in"
@@ -154,6 +155,20 @@ def facts_html(item: dict, limit: int | None = None) -> str:
         for f in fields
     )
 
+
+def catalogue_art(item: dict) -> str:
+    if item["category"] == "tvs":
+        return artwork_figure(TV_ART, "cr-product-art")
+    path = {
+        "earbuds": EARBUD_ART,
+        "chargers": "/assets/accessory-artwork/original-generic-charger.svg",
+        "power banks": "/assets/accessory-artwork/original-generic-power-bank.svg",
+    }.get(item["product_type"].casefold())
+    if path:
+        return artwork_figure(path, "cr-product-art")
+    return ""
+
+
 def card_html(item: dict) -> str:
     route = "/" + item["category"] + "/" + item["slug"] + "/"
     searchable = " ".join([item["brand"], item["model"], item["product_type"]] +
@@ -164,6 +179,7 @@ data-search="{esc(searchable.lower())}">
 <div class="cr-card-head"><span class="cr-tag">{esc(item["product_type"])}</span>
 <span class="cr-check">Manufacturer source</span></div>
 <h3><a href="{esc(route)}">{esc(item["model"])}</a></h3>
+{catalogue_art(item)}
 <p class="cr-muted">{esc(item["brand"])} · Checked {esc(item["reviewed_at"])}{(" · Model " + esc(item["manufacturer_model_code"])) if item.get("manufacturer_model_code") else ""}</p>
 <dl class="cr-facts">{facts_html(item, 3)}</dl>
 <div class="cr-card-foot"><a href="{esc(route)}">View full details</a>
@@ -358,6 +374,7 @@ def product_html(item: dict) -> str:
 <article class="cr-detail"><p class="cr-eyebrow">{esc(item["product_type"])} · India manufacturer research</p>
 <h1>{esc(title)}</h1>
 {answer_html(item)}
+{catalogue_art(item)}
 <p class="cr-lead">Documented specifications, source links, buying considerations and unknowns. This is not a lab-tested review or verified current retailer offer.</p>
 <div class="cr-meta"><span>Manufacturer: {esc(item["brand"])}</span>
 <span>Source checked: {esc(item["reviewed_at"])}</span>

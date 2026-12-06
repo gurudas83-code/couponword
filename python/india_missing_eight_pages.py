@@ -15,6 +15,7 @@ from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
 from python.category_research_pages import SITE, doc, esc, schema
+from python.product_artwork import GENERIC_CAPTION
 from python.new_mobile_media import url as research_art_url, publish_art
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,7 +169,7 @@ def _research_page(card: dict) -> str:
     variant = next((field["value"] for key, field in card["specifications"].items()
                     if key in variant_fields), "Manufacturer-listed variant; exact retailer SKU unverified")
     image_verified = card.get("image_status") == "VERIFIED_MATCH" and bool(card.get("photo"))
-    image_text = "Verified model image" if image_verified else "Not verified — current illustration is not a model photo"
+    image_text = "Verified model image" if image_verified else "No cleared model photo"
     image_html = ('<img src="' + esc(card["photo"]) + '" width="540" height="430" loading="lazy" alt="' +
                   esc(name) + ' verified product image">') if image_verified else (
                   '<img src="' + esc(card["research_art_url"]) + '" width="540" height="430" loading="lazy" alt="Generic smartphone illustration; not a photo of this model">')
@@ -205,8 +206,7 @@ def _research_page(card: dict) -> str:
 <article class="cr-detail"><h1>{esc(name)}</h1>
 <p class="cr-lead">Source-reviewed research model. {esc(card["market_reference"])}.
 This is not a certified exact retailer SKU, a live stock check or an independently tested recommendation.</p>
-{image_html}
-<p><small>{esc(image_text)}. Exact model imagery requires reuse clearance unless an approved source is recorded.</small></p>
+{image_html if image_verified else f'<figure>{image_html}<figcaption>{GENERIC_CAPTION}</figcaption></figure>'}
 <h2>Manufacturer-linked specifications</h2><dl class="cr-detail-facts">{facts}</dl>
 {commerce}
 <h2>Check this model at retailers</h2><p>These three links open model-specific store searches.

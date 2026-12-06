@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
+from python.product_artwork import AI_CAPTION, GENERIC_CAPTION, PHONE_ART
 from python.page_feedback import markup as feedback_markup
 
 
@@ -461,6 +462,8 @@ def summary_fields(card: dict, maximum: int = 3, hindi: bool = False) -> list[tu
     return result
 
 
+
+
 APPLE_ILLUSTRATIONS = {
     "apple-iphone-16": "/assets/phone-illustrations/apple-iphone-16-ai.png",
     "apple-iphone-16-pro": "/assets/phone-illustrations/apple-iphone-16-pro-ai.png",
@@ -479,22 +482,21 @@ def render_card(card: dict, *, image_root: Path | None = None) -> str:
     if image_root is not None:
         photo = card.get("photo") or {}
         photo_url = photo.get("url", "")
-        if apple_url := APPLE_ILLUSTRATIONS.get(slug_for(card)):
-            url = apple_url
-            alt = f"AI illustration of {title}"
-            credit = "AI-generated illustration"
-        elif photo_url.startswith("/assets/") and (image_root / photo_url.lstrip("/")).is_file():
+        if photo_url.startswith("/assets/") and (image_root / photo_url.lstrip("/")).is_file():
             url = photo_url
             alt = title
             credit = f'{link(photo["source"], photo["author"])} · {link(photo["license_url"], photo["license"])} · resized'
-        else:
-            url = "/assets/phone-illustrations/generic-3d-0.webp"
+        elif apple_url := APPLE_ILLUSTRATIONS.get(slug_for(card)):
+            url = apple_url
             alt = ""
-            credit = "AI-generated illustration"
-        image_style = 'style="filter:hue-rotate(-10deg)" ' if url.endswith("/generic-3d-0.webp") else ""
+            credit = AI_CAPTION
+        else:
+            url = PHONE_ART
+            alt = ""
+            credit = GENERIC_CAPTION
         image = (
             f'<figure class="mobile-fact-media"><a href="{esc(path)}" aria-label="View {esc(title)} specifications">'
-            f'<img src="{esc(url)}" {image_style}alt="{esc(alt)}" loading="lazy" decoding="async"></a>'
+            f'<img src="{esc(url)}" alt="{esc(alt)}" loading="lazy" decoding="async"></a>'
             f'<figcaption>{credit}</figcaption></figure>'
         )
     checked = dated(card.get("research_checked_at"))
@@ -556,6 +558,9 @@ def render_catalogue_card(card: dict, *, image_root: Path | None = None, hindi: 
         credit_text, resized = ("फ़ोटो का श्रेय","आकार बदला गया") if hindi else ("Photo credit","resized")
         credit = (f'<details class="phone-catalogue-credit"><summary>{credit_text}</summary>' +
                   link(source_url, photo["author"]) + " · " + link(license_url, photo["license"]) + f' · {resized}</details>')
+    elif image_root is not None:
+        media = f'<img class="phone-catalogue-image" src="{PHONE_ART}" alt="" width="60" height="60" loading="lazy" decoding="async">'
+        credit = f'<small class="phone-catalogue-credit">{GENERIC_CAPTION}</small>'
     cta = "पूरे स्पेसिफिकेशन देखें" if hindi else "View specs"
     heading = "h3" if hindi else "h4"
     alias = " Moto" if brand.casefold() == "motorola" else ""
@@ -746,13 +751,7 @@ def render_model(card: dict, related: list[dict]) -> str:
     facts = "".join(f"<li>{esc(k)}: <strong>{esc(v)}</strong></li>" for k,v in summary_fields(card, maximum=3))
     photo = card.get("photo")
     photo_html = ""
-    if apple_url := APPLE_ILLUSTRATIONS.get(slug_for(card)):
-        photo_html = (
-            f'<figure class="mobile-fact-media"><img src="{esc(apple_url)}" width="1254" height="1254" '
-            f'alt="AI illustration of {esc(title)}" decoding="async">'
-            '<figcaption>AI-generated image</figcaption></figure>'
-        )
-    elif photo:
+    if photo:
         credit = f'{photo["title"]} by {photo["author"]}' if photo.get("title") else photo["author"]
         photo_html = (
             f'<figure><img src="{esc(photo["url"])}" width="{photo["width"]}" height="{photo["height"]}" '
@@ -760,12 +759,18 @@ def render_model(card: dict, related: list[dict]) -> str:
             f'<figcaption>Model photo: {link(photo["source"], credit)} · '
             f'{link(photo["license_url"], photo["license"])} · resized</figcaption></figure>'
         )
+    elif apple_url := APPLE_ILLUSTRATIONS.get(slug_for(card)):
+        photo_html = (
+            f'<figure class="mobile-fact-media"><img src="{esc(apple_url)}" width="1254" height="1254" '
+            f'alt="AI illustration of {esc(title)}" decoding="async">'
+            f'<figcaption>{AI_CAPTION}</figcaption></figure>'
+        )
     else:
         photo_html = (
             '<figure class="mobile-fact-media">'
-            '<img src="/assets/phone-illustrations/generic-3d-0.webp" style="filter:hue-rotate(-10deg)" width="440" height="440" '
+            f'<img src="{PHONE_ART}" width="240" height="240" '
             'alt="" loading="lazy" decoding="async">'
-            '<figcaption>AI-generated 3D image · Not an actual product photo</figcaption></figure>'
+            f'<figcaption>{GENERIC_CAPTION}</figcaption></figure>'
         )
     variants = card.get("verified_india_variants") or []
     variant_html = ""

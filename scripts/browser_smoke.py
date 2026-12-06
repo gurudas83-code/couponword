@@ -846,7 +846,7 @@ def run(root: Path):
                     thumbnail = audit_cards.first.locator(".audit-phone-name-row img")
                     thumbnail.scroll_into_view_if_needed()
                     assert thumbnail.evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
-                    label = "AI-generated illustration · not an actual product photo"
+                    label = "Original generic artwork · NOT an actual model photo"
                     assert " ".join(audit_cards.first.locator(".audit-phone-illustration figcaption").inner_text().split()) == label, width
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")

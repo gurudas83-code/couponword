@@ -136,7 +136,7 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
                 robots = "index,follow" if earbud_indexable(r) else "noindex,follow"
                 self.assertIn(f'name="robots" content="{robots}"',page)
                 self.assertIn('data-spec-review="2026-12-05"',page)
-                self.assertIn("Illustration — not a photo of this model",page)
+                self.assertIn("Original generic artwork · NOT an actual model photo",page)
                 self.assertIn("Dated quoted reference",page)
                 self.assertIn('rel="canonical"',page)
                 self.assertNotIn('"@type": "Offer"',page)

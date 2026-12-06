@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<title>Original generic wireless earbuds artwork</title>
+<rect width="240" height="240" rx="24" fill="#e3f1f5"/>
+<circle cx="120" cy="121" r="83" fill="none" stroke="#aecbd5" stroke-dasharray="2 5"/>
+<g fill="#244b62" stroke="#142843" stroke-width="3">
+  <path d="M89 100c-21 0-34-11-34-26 0-13 11-23 25-23 22 0 33 15 33 28 0 7-3 14-9 18v22a9 9 0 0 1-18 0z"/>
+  <path d="M151 100c21 0 34-11 34-26 0-13-11-23-25-23-22 0-33 15-33 28 0 7 3 14 9 18v22a9 9 0 0 0 18 0z"/>
+</g>
+<path d="M64 146q56-14 112 0v26c0 12-10 22-22 22H86c-12 0-22-10-22-22z" fill="#277787" stroke="#142843" stroke-width="4"/>
+<path d="M66 153q54 9 108 0" fill="none" stroke="#c6f2d6" stroke-width="2"/>
+<circle cx="120" cy="177" r="3" fill="#c6f2d6"/>
+</svg>

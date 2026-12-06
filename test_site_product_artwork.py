@@ -1,0 +1,48 @@
+"""Generated pages never present a generic drawing as a model photograph."""
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import unittest
+
+from python.product_artwork import GENERIC_CAPTION, PHONE_ART
+
+
+class ArtworkMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.images = []
+        self.jsonld = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "img" and attrs.get("src", "").startswith("/assets/"):
+            self.images.append(attrs["src"])
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.jsonld.append("")
+
+
+class PublicProductArtwork(unittest.TestCase):
+    def test_hubs_and_details_keep_credits_and_label_fallback(self):
+        root = Path(__file__).with_name("public")
+        for route in (
+            "phones/index.html", "hi/phones/index.html",
+            "phones/samsung-galaxy-f05/index.html", "phones/upcoming-india/index.html",
+            "phones/under-15000/index.html", "seo/india-30-phone-price-watch.html",
+            "tvs/index.html", "hi/tvs/index.html", "tvs/55-inch/index.html",
+            "accessories/index.html", "accessories/earbuds-20/index.html",
+            "accessories/earbuds-20/eb01/index.html",
+        ):
+            with self.subTest(route=route):
+                content = (root / route).read_text()
+                self.assertIn(GENERIC_CAPTION, content)
+                parser = ArtworkMarkup()
+                parser.feed(content)
+                for path in set(parser.images):
+                    if "original-generic-" in path:
+                        self.assertTrue((root / path.lstrip("/")).is_file(), path)
+                        self.assertNotRegex(content, r'"image"\s*:\s*"(?:https://coupon-world\.in)?' + re.escape(path))
+        watch = (root / "seo/india-30-phone-price-watch.html").read_text()
+        self.assertEqual(watch.count(GENERIC_CAPTION), 21)
+        self.assertEqual(watch.count(" model photograph\""), 9)
+        site_data = (root / "data/mobile_research_catalogue.json").read_text()
+        self.assertNotIn(PHONE_ART, site_data)

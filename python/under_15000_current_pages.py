@@ -4,6 +4,7 @@ import html, json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from python.product_artwork import GENERIC_CAPTION
 from python.under_15000_standouts import GUIDE_FEATURE_SOURCES, GUIDE_USE, STYLE as STANDOUT_STYLE, standout
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,7 +94,7 @@ def reviewed_detail(model, checked, hub, compare_route):
     return f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
 <section class="review-hero"><div><p class="review-kicker">India model guide · {esc(checked)} IST</p>
 <h1>{name}</h1><p>{esc(model["highlight"])}</p></div>
-<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"><figcaption>AI-generated illustration · not a product photo</figcaption></figure></section>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"><figcaption>{GENERIC_CAPTION}</figcaption></figure></section>
 <nav class="review-nav" aria-label="On this page"><a href="#prices">Price &amp; stock</a><a href="#specs">Specifications</a><a href="#sources">Sources</a><a href="{compare}">Compare models</a><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check Top 3</a></nav>
 <section class="review-box"><h2>What stands out, and what to check</h2><div class="review-grid">
 <article><h3>Standout feature</h3><p>{esc(model["highlight"])}</p><p><strong>Useful for:</strong> {esc(profile)}</p></article><article><h3>Trade-off</h3><p>{esc(model["tradeoff"])}</p></article></div><p>{esc(model["evidence"])}</p></section>
