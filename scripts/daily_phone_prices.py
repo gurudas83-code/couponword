@@ -29,6 +29,8 @@ from python.phone_research_pages import slug_for
 
 ROUTE = "/seo/india-30-phone-price-watch.html"
 UPCOMING_ROUTE = "/phones/upcoming-india/"
+GENERIC_PHONE_ART = "/assets/phone-illustrations/original-generic-phone.svg"
+GENERIC_PHONE_CAPTION = "Original generic artwork · NOT an actual model photo"
 PRICE_MAX_AGE = timedelta(hours=36)
 SNAPSHOT_PATH = "data/india_daily_price_watch_snapshot.json"
 PLATFORMS = ("Amazon", "Flipkart", "Croma")
@@ -233,20 +235,30 @@ def render_store(row, store, observed, now, name="", *, lowest=False, listed_pri
     return f'<li>{actions}<small>{details}</small></li>'
 
 
-def render_image(media, output, name, dialog_id, *, first=False):
+def watch_visual(media, output, name, loading="lazy"):
+    """Return a licensed photograph when available, otherwise neutral site artwork."""
     photo = media.get("photo") or media.get("reviewed_model_photo")
-    path = photo["url"] if photo else None
-    if not path or not (output / path.lstrip("/")).is_file():
-        return ""
-    loading = "eager" if first else "lazy"
-    alt = name + " model photograph"
-    caption = (f'<a href="{esc(photo["source"])}">{esc(photo["author"])}</a> · '
-               f'<a href="{esc(photo["license_url"])}">{esc(photo["license"])}</a> · resized')
+    if photo and (output / photo["url"].lstrip("/")).is_file():
+        path = photo["url"]
+        alt = name + " model photograph"
+        caption = (f'<a href="{esc(photo["source"])}">{esc(photo["author"])}</a> · '
+                   f'<a href="{esc(photo["license_url"])}">{esc(photo["license"])}</a> · resized')
+    else:
+        path = GENERIC_PHONE_ART
+        # Artwork is decorative: the visible caption communicates its status.
+        alt = ""
+        caption = GENERIC_PHONE_CAPTION
+    image = (f'<img src="{esc(path)}" alt="{esc(alt)}" width="240" height="240" '
+             f'loading="{loading}" decoding="async">')
+    return image, caption
+
+
+def render_image(media, output, name, dialog_id, *, first=False):
+    image, caption = watch_visual(media, output, name, loading="eager" if first else "lazy")
     return (
         f'<figure class="phone-watch-image"><button type="button" class="phone-watch-image-button" '
         f'data-phone-dialog="{dialog_id}" aria-haspopup="dialog" aria-label="View {esc(name)} specifications">'
-        f'<img src="{esc(path)}" alt="{esc(alt)}" loading="{loading}" decoding="async"></button>'
-        f'<figcaption>{caption}</figcaption></figure>'
+        f'{image}</button><figcaption>{caption}</figcaption></figure>'
     )
 
 
@@ -423,13 +435,8 @@ def render_home_watch(output, rows, cards, media, stores, now):
 
     def tile(key, amount, retailer, url, variant, checked, *, gap=None):
         name = phone_name(cards[key])
-        model_media = media.get(key, {})
-        photo = model_media.get("photo") or model_media.get("reviewed_model_photo")
-        figure = ""
-        if photo and (output / photo["url"].lstrip("/")).is_file():
-            image = f'<img src="{esc(photo["url"])}" alt="{esc(name)} model photograph" width="220" height="220" loading="lazy" decoding="async">'
-            caption = f'<a href="{esc(photo["source"])}">{esc(photo["author"])}</a> · <a href="{esc(photo["license_url"])}">{esc(photo["license"])}</a>'
-            figure = f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
+        image, caption = watch_visual(media.get(key, {}), output, name)
+        figure = f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
         target = ROUTE + "#watch-" + re.sub(r"[^a-z0-9]+", "-", key).strip("-")
         price_label = "Retailer stock observed"
         timing = f'{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time>'
@@ -441,9 +448,8 @@ def render_home_watch(output, rows, cards, media, stores, now):
             more = (f'<p class="cw-watch-time" data-watch-gap="{esc(high[2].isoformat())}">Compared with ₹{high[0]:,} at {esc(high[1])} · '
                     f'<time datetime="{esc(high[2].isoformat())}">{high[2].strftime("%d %b %Y, %H:%M IST")}</time></p>')
             intent = "price_watch_matched_gap"
-        photo_class = "" if figure else " cw-watch-tile-text"
         return (
-            f'<article class="cw-watch-tile{photo_class}" data-watch-price-checked="{esc(checked.isoformat())}">'
+            f'<article class="cw-watch-tile" data-watch-price-checked="{esc(checked.isoformat())}">'
             f'{figure}<div class="cw-watch-tile-copy"><span class="cw-watch-freshness" data-watch-status>{price_label}</span>'
             f'<h4><a href="{esc(target)}">{esc(name)}</a></h4><p>{esc(variant)}</p>'
             f'<p class="cw-watch-amount" data-watch-amount>₹{amount:,.0f}</p>'
@@ -781,7 +787,7 @@ def publish(output, snapshot_path=None):
     reference_count = 0
     priority = {key: rank for rank, key in enumerate(LATEST_SALES_RANKS, 1)}
     display_rows = sorted(rows, key=lambda row: priority.get(row["model_key"], 6))
-    first_photo_rendered = False
+    first_visual_rendered = False
     for index, row in enumerate(display_rows, 1):
         key = row["model_key"]
         card = cards[key]
@@ -843,11 +849,10 @@ def publish(output, snapshot_path=None):
         )
         brand_note = (render_brand_review(brand_row, now.date())
                       if not price_candidates else "")
-        model_image = render_image(media.get(key, {}), output, name, dialog_id, first=not first_photo_rendered)
-        first_photo_rendered = first_photo_rendered or bool(model_image)
-        photo_class = "" if model_image else " phone-watch-card-text"
+        model_image = render_image(media.get(key, {}), output, name, dialog_id, first=not first_visual_rendered)
+        first_visual_rendered = first_visual_rendered or bool(model_image)
         groups[group].append(
-            f'<article class="phone-watch-card{photo_class}" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
+            f'<article class="phone-watch-card" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
             f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul>{brand_note}</div>' +
             render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {}), graphics_card=media.get(key)) + '</article>'

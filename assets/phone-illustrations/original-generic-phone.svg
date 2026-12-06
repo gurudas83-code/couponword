@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <title>Original generic smartphone artwork</title>
+  <desc>Abstract front-facing phone outline, not an actual model photo.</desc>
+  <defs>
+    <linearGradient id="tile" x2="100%" y2="100%">
+      <stop stop-color="#eff9f6"/><stop offset="1" stop-color="#d9e7f3"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="100%" y2="100%">
+      <stop stop-color="#4578ab"/><stop offset="1" stop-color="#152b49"/>
+    </linearGradient>
+    <clipPath id="inside"><rect x="79" y="47" width="82" height="144" rx="12"/></clipPath>
+  </defs>
+  <rect width="240" height="240" rx="24" fill="url(#tile)"/>
+  <circle cx="120" cy="116" r="85" fill="none" stroke="#9ebfce" stroke-opacity=".8"/>
+  <circle cx="120" cy="116" r="72" fill="none" stroke="#adcbd7" stroke-dasharray="2 6"/>
+  <path d="M202 60v18m-9-9h18M48 148v12m-6-6h12" stroke="#6b9cae" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="120" cy="210" rx="45" ry="5" fill="#345b7a" opacity=".17"/>
+  <rect x="72" y="40" width="96" height="158" rx="17" fill="#142843"/>
+  <g clip-path="url(#inside)">
+    <rect x="79" y="47" width="82" height="144" fill="url(#screen)"/>
+    <circle cx="137" cy="87" r="27" fill="#c6f2d6"/>
+    <path d="M79 144q37-40 82-12v59H79z" fill="#4ab4a5"/>
+    <path d="M79 170q38-32 82-19v40H79z" fill="#277787"/>
+  </g>
+</svg>

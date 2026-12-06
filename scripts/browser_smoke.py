@@ -774,12 +774,16 @@ def run(root: Path):
                     cards = page.locator(".phone-watch-card")
                     count = cards.count()
                     assert count == 30, width
-                    photos = cards.locator("figure img")
-                    text_cards = page.locator(".phone-watch-card-text")
-                    assert 0 < photos.count() < count
-                    assert text_cards.count() + photos.count() == count, width
-                    assert not text_cards.locator("img").count(), width
-                    assert not cards.locator("img[src*='phone-illustrations']").count(), width
+                    images = cards.locator("figure img")
+                    art_images = cards.locator('img[src$="/original-generic-phone.svg"]')
+                    photo_images = cards.locator('figure img:not([src$="/original-generic-phone.svg"])')
+                    assert images.count() == count, width
+                    assert 0 < photo_images.count() < count, width
+                    assert photo_images.count() + art_images.count() == count, width
+                    art_cards = cards.filter(has=page.locator('img[src$="/original-generic-phone.svg"]'))
+                    assert art_cards.locator("figcaption").all_text_contents() == [
+                        "Original generic artwork · NOT an actual model photo"
+                    ] * art_images.count(), width
                     assert page.locator("#reported-top-five .phone-watch-details h2").all_text_contents() == [
                         "OPPO A6x 5G", "vivo Y11 5G", "vivo Y31 5G", "Apple iPhone 17", "vivo Y21 5G",
                     ], width
@@ -788,7 +792,7 @@ def run(root: Path):
                     for store in ("Amazon", "Flipkart", "Croma"):
                         assert cards.get_by_role("link", name=f"Check price on {store} ↗", exact=True).count() > 0, width
                     if count:
-                        photo_card = page.locator(".phone-watch-card:not(.phone-watch-card-text)").first
+                        photo_card = cards.first
                         loaded_image = photo_card.locator("img")
                         loaded_image.scroll_into_view_if_needed()
                         assert loaded_image.get_attribute("loading") == "eager", width
