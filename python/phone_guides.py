@@ -218,10 +218,10 @@ def render_phone_guides(destination):
         for label,title,path in budget_lanes
     )
     priority_cards = ''.join([
-        '<a class="guide-card priority-guide-card" href="/seo/best-camera-phones.html"><span class="guide-card-kicker">Camera</span><h3>Choose for photos and video</h3><p>Check camera hardware, stabilisation, low-light evidence and the exact India variant.</p><span>See camera guide →</span></a>',
-        '<a class="guide-card priority-guide-card" href="/seo/best-battery-phones.html"><span class="guide-card-kicker">Battery</span><h3>Choose for long days</h3><p>Separate mAh capacity from tested runtime, charging speed and your own network use.</p><span>See battery guide →</span></a>',
-        '<a class="guide-card priority-guide-card" href="/seo/best-gaming-phones.html"><span class="guide-card-kicker">Gaming</span><h3>Choose for games</h3><p>Start with the game, graphics setting, session length and heat—not only the chipset name.</p><span>See gaming guide →</span></a>',
-        '<a class="guide-card priority-guide-card" href="/seo/phone-displays.html"><span class="guide-card-kicker">Display</span><h3>Choose for reading and streaming</h3><p>Compare brightness, panel, size, refresh rate and viewing conditions together.</p><span>See display guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/camera-phone-buying-guide.html"><span class="guide-card-kicker">Camera</span><h3>Choose for photos and video</h3><p>Check camera hardware, stabilisation, low-light evidence and the exact India variant.</p><span>See camera guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/battery-phone-buying-guide.html"><span class="guide-card-kicker">Battery</span><h3>Choose for long days</h3><p>Separate mAh capacity from tested runtime, charging speed and your own network use.</p><span>See battery guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/gaming-phone-buying-guide.html"><span class="guide-card-kicker">Gaming</span><h3>Choose for games</h3><p>Start with the game, graphics setting, session length and heat—not only the chipset name.</p><span>See gaming guide →</span></a>',
+        '<a class="guide-card priority-guide-card" href="/seo/phone-display-buying-guide.html"><span class="guide-card-kicker">Display</span><h3>Choose for reading and streaming</h3><p>Compare brightness, panel, size, refresh rate and viewing conditions together.</p><span>See display guide →</span></a>',
     ].join(''))
     content = f'''<section class="guide-hub-hero">
       <div class="eyebrow">COUPON WORLD / INDIA PHONE BUYING LAB</div>
