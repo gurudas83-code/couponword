@@ -1,13 +1,13 @@
 [
   {
     "model_key": "oppo|a6x 5g",
-    "evidence": "Q2 India sell-through Top 5",
+    "evidence": "Q3 India sell-through Top 5",
     "croma_url": "https://www.croma.com/a/p/319725",
     "croma_title": "oppo A6x 5G (4GB RAM, 128GB, Ice Blue)"
   },
   {
     "model_key": "apple|iphone 17",
-    "evidence": "Q2 India sell-through Top 5",
+    "evidence": "Q3 India sell-through Top 5",
     "croma_url": "https://www.croma.com/product/p/317400",
     "croma_title": "Apple iPhone 17 (256GB, Mist Blue)"
   },
@@ -23,7 +23,7 @@
   },
   {
     "model_key": "vivo|y31 5g",
-    "evidence": "Q2 India sell-through Top 5",
+    "evidence": "Q3 India sell-through Top 5",
     "croma_url": "https://www.croma.com/vivo-y31-5g-6gb-ram-128gb-diamond-green-/p/322939",
     "croma_title": "vivo Y31 5G (6GB RAM, 128GB, Diamond Green)"
   },
@@ -47,13 +47,13 @@
   },
   {
     "model_key": "vivo|y11 5g",
-    "evidence": "Q3 model or portfolio mention",
+    "evidence": "Q3 India sell-through Top 5",
     "croma_url": "https://www.croma.com/vivo-y11-5g-4gb-ram-64gb-cosmic-gold-/p/322040",
     "croma_title": "vivo Y11 5G (4GB RAM, 64GB, Cosmic Gold)"
   },
   {
     "model_key": "vivo|y21 5g",
-    "evidence": "Q3 model or portfolio mention",
+    "evidence": "Q3 India sell-through Top 5",
     "croma_url": "https://www.croma.com/vivo-y21-5g-4gb-ram-128gb-midnight-blue-/p/322045",
     "croma_title": "vivo Y21 5G (4GB RAM, 128GB, Midnight Blue)"
   },

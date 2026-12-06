@@ -51,3 +51,11 @@ Source pages were checked for candidate identity and reuse rights. An image or p
 | iPhone 18 Pro Max | [Commons file](<https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_rear.jpg>) | CC BY-SA 4.0, 茅野ふたば, resized |
 | iPhone SE 2022 | [Commons file](<https://commons.wikimedia.org/wiki/File:Back_of_the_iPhone_SE_(3rd_generation).jpg>) | CC BY-SA 4.0, Hajoon0102, resized |
 | Google Pixel 10 | [Research lead](<https://store.google.com/in/product/pixel_10?hl=en-in>) | AI illustration. Exact-photo reuse rights pending |
+
+## Price Watch presentation reviewed 6 December 2026
+
+The homepage and dedicated watch page display model photographs only when the exact model has a reviewed asset that exists in the published build. Cards without clearance are text-only on these two surfaces. AI research illustrations remain labelled on separate specification pages. Never use a photo **taken with** a phone as a photo **of** that model, retail packshots without reuse rights, or photos of a related 4G/Pro model.
+
+- Market evidence: [Counterpoint's Q3 2026 India sell-through table](https://counterpointresearch.com/en/insights/top-5-smartphone-model-share-8-countries). It supports the five named models in the published order. This is not a live December sales ranking or a list of the 30 best sellers. The homepage is price-led, not commission-led.
+- Prices: the existing QuickCommerce connector checks retailer listings. A product URL or a click recorded by consented site analytics is not Cuelinks attribution, a purchase, or commission. Use [Cuelinks' Flipkart campaign](https://www.cuelinks.com/campaigns/flipkart-affiliate-program) and [campaign details](https://developers.cuelinks.com/docs/reference/campaigns/show) to confirm account eligibility and category/SKU terms. [Flipkart's direct rates](https://affiliate.flipkart.com/commissions) are not a substitute for Cuelinks dashboard rates.
+- Do not overwrite an existing affiliate tag or wrap a price link unless the exact product destination, campaign and tracking eligibility have been confirmed. Compare real, consented GA4 store clicks (homepage actions distinguish matched price gaps from low-price cards) with approved conversions in the publisher dashboard. No test orders and no claimed revenue or conversion uplift without evidence.

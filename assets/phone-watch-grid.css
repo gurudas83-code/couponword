@@ -122,3 +122,5 @@
 .phone-watch-dialog-prices li {margin-block:.6rem}
 .phone-watch-dialog-prices small {display:block}
 .phone-watch-dialog .phone-watch-image {max-width:12rem;margin:1rem 0}
+/* A model with no cleared photo gets a full-width text card. */
+.phone-watch-card.phone-watch-card-text {grid-template-columns:minmax(0,1fr)}

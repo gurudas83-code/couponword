@@ -129,6 +129,22 @@ class SameVariantPriceGapTests(unittest.TestCase):
             "availability": "in_stock", "observed_at": date.isoformat(),
         }]}
 
+    def test_homepage_showcases_gap_once_and_omits_generic_photo(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.daily_phone_prices import render_home_watch
+        with TemporaryDirectory() as temp:
+            path = Path(temp)
+            home = path / "index.html"
+            home.write_text("<!-- HOMEPAGE_PRICE_WATCH -->")
+            render_home_watch(path, self.rows, self.cards, {}, self.data, self.now)
+            html = home.read_text()
+        self.assertIn("₹4,350 observed price gap", html)
+        self.assertIn("Compared with ₹22,999 at Croma", html)
+        self.assertIn("price_watch_matched_gap", html)
+        self.assertNotIn("generic-3d", html)
+        self.assertEqual(html.count("<article "), 1)
+
     def test_case_space_normalization_dated_direct_links_and_no_checkout_claim(self):
         from scripts.daily_phone_prices import render_price_gaps
         self.data[self.key]["Croma"]["offers"][0]["variant"] = "4GB RAM / 128GB ·  black "
