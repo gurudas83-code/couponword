@@ -808,27 +808,37 @@ def run(root: Path):
                         assert page.locator(".phone-catalogue-card").count() == 50
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     page.goto(url + "tvs/", wait_until="domcontentloaded")
-                    assert page.locator("#grid > .tv50-card").count() == 64
-                    for inches, count in (("32", 11), ("42", 4)):
-                        page.locator(f'[data-tv-size="{inches}"]').click()
-                        assert page.locator("#grid > .tv50-card:visible").count() == count
-                        assert page.locator('#tv-picker select[name="size"]').input_value() == inches
+                    tv_cards = page.locator("#grid .tv50-card")
+                    tv_visible = page.locator("#grid .tv50-card:visible")
+                    assert tv_cards.count() == 64 and not tv_visible.count()
+                    for inches, count in (("32", 11), ("42", 4), ("55", 22), ("65", 5)):
+                        control = page.locator(f'details[data-tv-size="{inches}"] > summary')
+                        control.click()
+                        assert tv_visible.count() == count
+                        assert tv_visible.evaluate_all("els => els.every(el => el.closest('details.tv-size-group').dataset.tvSize === el.dataset.size)")
+                        control.click()
+                    for panel, count in (("oled", 7), ("qled", 14), ("qd-mini-led", 9)):
+                        page.locator(f'[data-tv-panel="{panel}"]').click()
+                        assert tv_visible.count() == count
+                        assert set(tv_visible.evaluate_all("els => els.map(el => el.dataset.panel)")) == {panel}
+                    page.locator('#tv-filter-status button').click()
+                    page.wait_for_function("document.querySelector('#tv-filter-status').hidden")
+                    assert not tv_visible.count()
+                    page.locator('#tv-more-filters > summary').click()
                     search_tv = page.locator('#tv-picker input[name="model"]')
-                    search_tv.fill("LG C6")
-                    assert page.locator("#grid > .tv50-card:visible").count() == 1
+                    search_tv.fill("OLED42C6PLA")
+                    assert tv_visible.count() == 1
                     search_tv.fill("")
                     sizes = page.locator('#tv-picker select[name="size"] option').evaluate_all(
                         "items => items.map(item => item.value).filter(Boolean)"
                     )
-                    assert sizes[0] == "32" and sizes[-1] == "100", sizes
+                    assert sizes == ["32", "42", "43", "50", "55", "65", "75", "85", "100"], sizes
                     for size in sizes:
                         page.locator('#tv-picker select[name="size"]').select_option(size)
-                        assert page.locator("#grid > .tv50-card:visible").count() > 0
-                        assert page.locator("#grid > .tv50-card:visible").evaluate_all(
-                            "els => els.map(el => el.dataset.size)"
-                        ) == [size] * page.locator("#grid > .tv50-card:visible").count()
-                    page.locator('#tv-picker select[name="size"]').select_option("")
-                    more_tv = page.locator(".tv-card-more").first
+                        assert tv_visible.count() > 0
+                        assert set(tv_visible.evaluate_all("els => els.map(el => el.dataset.size)")) == {size}
+                    page.locator('#tv-picker select[name="size"]').select_option("42")
+                    more_tv = tv_visible.first.locator(".tv-card-more")
                     assert more_tv.get_attribute("open") is None
                     more_tv.locator("summary").click()
                     assert "Flipkart" in more_tv.inner_text()

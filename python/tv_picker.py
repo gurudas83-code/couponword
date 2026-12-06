@@ -140,6 +140,10 @@ def panel(row):
     return ""
 
 
+def panel_key(row):
+    return panel(row).casefold().replace(" ", "-") or "not-documented"
+
+
 def use_tags(row):
     hz = native_refresh(row)
     tech = panel(row)
@@ -251,7 +255,7 @@ def head(title, description, canonical, schema=None, *, noindex=False, lang="hi"
         f'<meta property="og:description" content="{esc(description)}">'
         f'<meta property="og:image" content="{SITE}/assets/tv-picker-og.png">'
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-        '<link rel="stylesheet" href="/assets/tv-picker.css?v=tv-studio-20261206">'
+        '<link rel="stylesheet" href="/assets/tv-picker.css?v=tv-facets-20261206">'
         + (f'<script type="application/ld+json">{structured}</script>' if structured else "") + "</head>"
     )
 
@@ -305,7 +309,7 @@ def card(row, index, lang="en"):
     spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
     tone = (data["Panel"] or "LED").split()[-1].lower()
     return (
-        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
+        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
         f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
         + (f'<div class="badges">{pending}</div>' if pending else "") +
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
@@ -326,26 +330,68 @@ def research_payload():
     return anchors + f'<script type="application/json" id="cr-payload">{payload}</script>' + compatibility_block(records)
 
 
-def compact_showcase(rows, lang):
-    cards = []
-    for size, family, family_hi, copy, copy_hi in (
-        (32, "Small-room TV", "छोटे कमरे का TV", "Compare HD and Full HD, then choose the apps and inputs you need.",
-         "HD और Full HD की तुलना करें। फिर अपने ऐप और पोर्ट देखें।"),
-        (42, "Compact 4K OLED", "कॉम्पैक्ट 4K OLED", "Compare four OLED generations. Native refresh and VRR are listed separately.",
-         "OLED की चार पीढ़ियों की तुलना करें। नेटिव रिफ़्रेश और VRR अलग-अलग दिए हैं।"),
-    ):
-        count = sum(int(row["size"]) == size for row in rows)
+PANEL_INFO = (
+    ("oled", "OLED", "Pixels light themselves", "हर पिक्सेल अपनी रोशनी देता है"),
+    ("qled", "QLED", "Quantum-dot LCD", "क्वांटम-डॉट LCD"),
+    ("qd-mini-led", "QD Mini-LED", "Quantum dots and Mini-LED backlighting", "क्वांटम डॉट और Mini-LED बैकलाइट"),
+    ("mini-led", "Mini-LED", "LCD with Mini-LED backlighting", "Mini-LED बैकलाइट वाला LCD"),
+    ("qned", "QNED", "LG’s QNED range", "LG की QNED रेंज"),
+    ("led", "LED", "LED-backlit LCD", "LED बैकलाइट वाला LCD"),
+    ("not-documented", "", "Panel type not documented", "पैनल की पुष्टि बाकी"),
+)
+SIZE_LABELS = {
+    32: ("Small-room TVs", "छोटे कमरे के TV"),
+    42: ("Compact 4K OLED", "कॉम्पैक्ट 4K OLED"),
+    43: ("Compact living-room TVs", "छोटे लिविंग रूम के TV"),
+    50: ("Mid-size screens", "मध्यम आकार की स्क्रीन"),
+    55: ("Living-room TVs", "लिविंग रूम के TV"),
+    65: ("Large-screen TVs", "बड़ी स्क्रीन वाले TV"),
+    75: ("Home cinema screens", "होम सिनेमा स्क्रीन"),
+    85: ("Extra-large screens", "एक्स्ट्रा बड़ी स्क्रीन"),
+    100: ("100-inch home cinema", "100 इंच होम सिनेमा"),
+}
+
+
+def size_collections(rows, lang):
+    buckets = {}
+    for i, row in enumerate(rows):
+        buckets.setdefault(int(row["size"]), []).append((i, row))
+    groups = []
+    for size, items in sorted(buckets.items()):
+        en, hi = SIZE_LABELS.get(size, ("TVs in this size", "इस साइज़ के TV"))
+        labels = list(dict.fromkeys(panel(row) for _, row in items if panel(row)))
+        types = " · ".join(labels[:3]) + (" +" + str(len(labels) - 3) if len(labels) > 3 else "")
+        if not types:
+            types = T(lang, "Panel type not documented", "पैनल की पुष्टि बाकी")
         width, _ = screen_cm(size)
-        href = localized(f"/tvs/{size}-inch/", lang)
-        cards.append(f'''<article class="tv-collection size-{size}">
-<div class="tv-size-art" aria-hidden="true"><span>{size}″</span></div>
-<div class="tv-collection-copy"><p class="tv-kicker">{T(lang, f"{count} models · ≈{width} cm screen width", f"{count} मॉडल · स्क्रीन करीब {width} सेमी चौड़ी")}</p>
-<h3>{T(lang, family, family_hi)}</h3><p>{T(lang, copy, copy_hi)}</p>
-<div class="tv-collection-links"><a class="tv-size-action" data-tv-size="{size}" href="{href}">{T(lang, f"See {size}″ models", f"{size}″ के मॉडल देखें")}</a>
-<a href="{href}">{T(lang, "Buying guide", "खरीद गाइड")}</a></div></div></article>''')
-    return (f'<section class="tv-compact" aria-labelledby="tv-compact-heading"><p class="tv-kicker">{T(lang, "THE COMPACT COLLECTION", "कॉम्पैक्ट TV कलेक्शन")}</p>'
-            f'<h2 id="tv-compact-heading">{T(lang, "A smaller screen, two different choices", "छोटी स्क्रीन, दो अलग विकल्प")}</h2>'
-            f'<div class="tv-collections">{"".join(cards)}</div></section>')
+        guide_url = localized(f"/tvs/{size}-inch/", lang)
+        info = (f'<p><a href="{guide_url}">{T(lang, f"{size}-inch buying guide", f"{size} इंच खरीद गाइड")} →</a></p>'
+                if size in SIZE_GUIDES else "")
+        group_cards = "".join(card(row, i, lang) for i, row in items)
+        groups.append(f'''<details class="tv-size-group size-{size}" id="tv-size-{size}" data-tv-size="{size}">
+<summary><span class="tv-size-art"><b>{size}″</b></span>
+<span class="tv-size-copy"><strong>{T(lang, en, hi)}</strong><small>{esc(types)}</small>
+<span class="tv-size-meta"><span data-group-count>{len(items)} {T(lang, "models", "मॉडल")}</span> · {T(lang, f"≈{width} cm wide", f"लगभग {width} सेमी चौड़ी")}</span></span>
+<span class="tv-size-caret" aria-hidden="true"></span></summary>
+<div class="tv-size-content">{info}<div class="tv-grid">{group_cards}</div></div></details>''')
+    return "".join(groups)
+
+
+def panel_choices(rows, lang):
+    counts = {}
+    for row in rows:
+        key = panel_key(row)
+        counts[key] = counts.get(key, 0) + 1
+    buttons, options = [], []
+    for key, name, english, hindi in PANEL_INFO:
+        if not counts.get(key):
+            continue
+        label = name or T(lang, english, hindi)
+        subtitle = T(lang, english, hindi) if name else ""
+        buttons.append(f'<button type="button" data-tv-panel="{key}" aria-pressed="false"><strong>{esc(label)} <span>{counts[key]}</span></strong>'
+                       f'<small>{esc(subtitle)}</small></button>')
+        options.append(f'<option value="{key}">{esc(label)}</option>')
+    return "".join(buttons), "".join(options)
 
 
 def page(rows, updated, lang="en"):
@@ -377,31 +423,44 @@ def page(rows, updated, lang="en"):
     size_links = " · ".join(f'<a href="{localized(f"/tvs/{size}-inch/", lang)}">{size_text(size, lang)} TV</a>' for size in sorted(SIZE_GUIDES))
     calc, guide = localized("/tvs/tv-size-calculator/", lang), "/tvs/how-to-choose/"
     extra = research_payload() if lang == "en" else ""
+    panel_buttons, panel_options = panel_choices(rows, lang)
     return head(title, description, hub, schema, lang=lang, base_path="/tvs/") + f'''<body><main class="tv-shell tv-studio">
 <nav class="tv-top-nav"><a href="/">Coupon World</a> · <a href="{calc}">{T(lang, "TV size calculator", "TV साइज़ कैलकुलेटर")}</a> · <a href="{guide}">{T(lang, "TV buying guide", "TV खरीद गाइड (English)")}</a> · {lang_switch("/tvs/", lang)}</nav>
 <section class="hero tv-studio-hero"><div class="tv-studio-copy">
 <p class="tv-kicker">{T(lang, "COUPON WORLD / TV CATALOGUE", "COUPON WORLD / TV कैटलॉग")}</p>
 <h1>{T(lang, "Find the right TV for your room", "भारत में सही स्मार्ट TV चुनें")}</h1>
 <p class="hero-answer">{T(lang, f"Compare {count} TVs, from a 32-inch bedroom screen to a 100-inch home cinema. Start with size, then check picture, ports and fit.", f"32 इंच के बेडरूम TV से 100 इंच के होम सिनेमा तक {count} TV की तुलना करें। पहले साइज़ चुनें, फिर तस्वीर, पोर्ट और कमरे में फिट देखें।")}</p>
-<nav class="actions"><a href="#tv-compact-heading">{T(lang, "Explore 32″ &amp; 42″", "32″ और 42″ देखें")}</a><a href="#picker">{T(lang, "Browse all TVs", "सभी TV देखें")}</a></nav>
+<nav class="actions"><a href="#picker">{T(lang, "Browse by screen size", "स्क्रीन साइज़ से देखें")}</a><a href="#panel-picker">{T(lang, "Browse by panel", "पैनल से देखें")}</a></nav>
 <div class="tv-hero-meta"><span>{count} {T(lang, "models", "मॉडल")}</span><span>32″–100″</span><a href="{calc}">{T(lang, "Size calculator ↗", "साइज़ कैलकुलेटर ↗")}</a></div>
 </div>{TV_ART_HI if lang == "hi" else TV_ART}</section>
-{compact_showcase(rows, lang)}
-<details class="tv-film"><summary>{T(lang, "Watch the TV buying guides", "TV खरीदने की वीडियो गाइड")}</summary>{hero_video(lang)}</details>
-<section id="picker"><p class="tv-kicker">{T(lang, "FULL CATALOGUE", "पूरा कैटलॉग")}</p><h2 tabindex="-1">{T(lang, "Pick your TV", "अपना TV चुनें")}</h2><form id="tv-picker" hidden>
+<section id="picker" aria-labelledby="catalogue-heading">
+<p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
+<h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
+<p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
+<div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
+<div id="grid" class="tv-size-groups">{size_collections(rows, lang)}</div>
+</section>
+<section id="panel-picker" aria-labelledby="panel-heading">
+<p class="tv-kicker">{T(lang, "DISPLAY TECHNOLOGY", "स्क्रीन टेक्नोलॉजी")}</p>
+<h2 id="panel-heading">{T(lang, "Browse by panel type", "पैनल के हिसाब से TV देखें")}</h2>
+<p>{T(lang, "Choose a panel to show its TVs in their size groups above. QD Mini-LED is listed separately from standard QLED.", "पैनल चुनें, उसके TV ऊपर अपने साइज़ में दिखेंगे। QD Mini-LED को सामान्य QLED से अलग रखा है।")}</p>
+<div id="tv-panel-actions" class="tv-panel-actions" hidden>{panel_buttons}</div>
+<noscript><p><a href="#picker">{T(lang, "Open a size to see the panel on each model", "हर मॉडल का पैनल देखने के लिए उसका साइज़ खोलें")}</a></p></noscript>
+</section>
+<details class="tv-advanced" id="tv-more-filters" hidden><summary>{T(lang, "Search by model or use more filters", "मॉडल खोजें या और फ़िल्टर लगाएँ")}</summary><form id="tv-picker">
 <label class="tv-search">{T(lang, "Find a brand or model", "ब्रांड या मॉडल खोजें")} <input name="model" type="search" placeholder="{T(lang, "Try LG C6 or KD-32W835", "जैसे LG C6 या KD-32W835")}" maxlength="80"></label>
 <label>{T(lang, "Screen size", "स्क्रीन का साइज़")} <select name="size"><option value="">{T(lang, "Any size", "सभी साइज़")}</option>{exact_sizes}</select></label>
 <label>{T(lang, "Viewing distance", "बैठने की दूरी")} <select name="distance"><option value="">{T(lang, "Any distance", "सभी दूरियाँ")}</option>{distances}</select></label>
+<label>{T(lang, "Panel type", "पैनल")} <select name="panel"><option value="">{T(lang, "Any panel", "सभी पैनल")}</option>{panel_options}</select></label>
 <label>{T(lang, "Main use", "मुख्य इस्तेमाल")} <select name="use"><option value="">{T(lang, "Any use", "सभी इस्तेमाल")}</option>{options}</select></label>
 <label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="120">120 Hz+</option></select></label>
+<button type="submit">{T(lang, "See matching TVs ↑", "मिलते हुए TV देखें ↑")}</button>
 <button type="reset">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button>
-<p id="tv-count" role="status"></p></form>
-<noscript><p><a href="#size-guide">{T(lang, "Distance guide", "दूरी गाइड")}</a> · <a href="#use-guide">{T(lang, "Use rules", "इस्तेमाल के नियम")}</a> · <a href="#grid">{T(lang, "See all TVs", "सभी TV देखें")}</a></p></noscript></section>
+</form></details>
+<details class="tv-film"><summary>{T(lang, "Watch the TV buying guides", "TV खरीदने की वीडियो गाइड")}</summary>{hero_video(lang)}</details>
 <details id="use-guide"><summary>{T(lang, "How were TVs matched to each use?", "इस्तेमाल के हिसाब से TV कैसे चुने गए?")}</summary><ul>{rules}</ul></details>
-<section class="tv-results" aria-labelledby="catalogue-heading"><h2 id="catalogue-heading">{T(lang, f"All {count} TVs", f"सभी {count} TV")}</h2><p class="grid-note">{T(lang, "Compare 2–3 models or open more specs and stores. Store links may earn us a commission at no extra cost to you.", "2–3 TV की तुलना करें या और जानकारी व दुकानें खोलें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
-<div id="grid" class="tv-grid">{''.join(card(row, i, lang) for i, row in enumerate(rows))}</div></section>
 <section id="tv-compare" hidden><h2>{T(lang, "Compare your picks", "चुने हुए TV की तुलना")}</h2><div class="table-scroll"></div></section>
-<aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a></aside>
+<aside id="compare-bar" hidden><span aria-live="polite"></span> <a href="#tv-compare">{T(lang, "View comparison", "तुलना देखें")}</a> <button type="button" id="tv-compare-clear">{T(lang, "Clear picks", "चुनाव हटाएँ")}</button></aside>
 <section id="size-guide"><h2>{T(lang, "TV size by viewing distance", "दूरी से TV का साइज़ चुनें")}</h2><p>{T(lang, "These are starting points. Measure the wall and furniture space too.", "ये शुरुआती अंदाज़े हैं। दीवार और फ़र्नीचर की जगह भी नापें।")}</p>
 <table><thead><tr><th>{T(lang, "Viewing distance", "बैठने की दूरी")}</th><th>{T(lang, "Suggested size", "सुझाया साइज़")}</th></tr></thead><tbody>{sizes}</tbody></table>
 <p><a href="{calc}">{T(lang, "Open the TV size calculator", "TV साइज़ कैलकुलेटर खोलें")}</a></p></section>
@@ -411,7 +470,7 @@ def page(rows, updated, lang="en"):
 {extra}
 <dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
 <footer><p>{T(lang, "Coupon World takes part in affiliate programmes, including Amazon Associates.", "Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है।")} As an Amazon Associate I earn from qualifying purchases.</p><p>{T(lang, "Last updated", "आख़िरी अपडेट")} <time datetime="{updated}">{updated}</time></p></footer>
-</main><script defer src="/assets/tv-picker.js?v=tv-studio-20261206"></script></body></html>'''
+</main><script defer src="/assets/tv-picker.js?v=tv-facets-20261206"></script></body></html>'''
 
 
 def shopping_block(row, lang):

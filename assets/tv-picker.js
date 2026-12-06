@@ -15,7 +15,14 @@ for (const tab of document.querySelectorAll(".vtabs button")) {
     });
 }
 const picker = document.querySelector("#tv-picker");
-const cards = [...document.querySelectorAll(".tv50-card")];
+const cards = [...document.querySelectorAll("#grid .tv50-card")];
+const groups = [...document.querySelectorAll(".tv-size-group")].map(el => ({
+    el, cards: [...el.querySelectorAll(".tv50-card")], count: el.querySelector("[data-group-count]")
+}));
+const panelButtons = [...document.querySelectorAll("[data-tv-panel]")];
+const filterStatus = document.querySelector("#tv-filter-status");
+const modelLabel = HI ? " मॉडल" : " models";
+const keys = ["distance", "use", "hz", "size", "panel"];
 const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
 const searchKeys = cards.map(card => normalize(card.querySelector("h3").textContent + " " +
     (card.querySelector(".tv-model-code")?.textContent || "") + " " + card.querySelector("h3 a").pathname));
@@ -25,12 +32,13 @@ const bar = document.querySelector("#compare-bar");
 function applyFilters(readUrl = false) {
     const params = new URLSearchParams(location.search);
     if (readUrl) {
-        for (const key of ["distance", "use", "hz", "size"]) picker.elements[key].value = params.get(key) || "";
+        for (const key of keys) picker.elements[key].value = params.get(key) || "";
     }
-    const { distance, use, hz, size, model } = picker.elements;
+    const { distance, use, hz, size, model, panel } = picker.elements;
     const words = model.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     if (distance.value) size.value = "";
     const band = distance.selectedOptions[0];
+    const filtering = words.length > 0 || keys.some(key => Boolean(picker.elements[key].value));
     let count = 0;
     for (const [index, card] of cards.entries()) {
         const inches = Number(card.dataset.size);
@@ -38,12 +46,21 @@ function applyFilters(readUrl = false) {
             (band.dataset.max && inches > Number(band.dataset.max)));
         card.hidden = Boolean((distance.value ? outsideBand : size.value && card.dataset.size !== size.value) ||
             (use.value && !card.dataset.use.split(" ").includes(use.value)) ||
+            (panel.value && card.dataset.panel !== panel.value) ||
             !words.every(word => searchKeys[index].includes(word)) ||
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
     }
+    for (const group of groups) {
+        const matches = group.cards.filter(card => !card.hidden).length;
+        group.count.textContent = matches + modelLabel;
+        group.el.hidden = !matches;
+        group.el.open = filtering && matches > 0;
+    }
+    for (const button of panelButtons) button.setAttribute("aria-pressed", String(button.dataset.tvPanel === panel.value));
+    filterStatus.hidden = !filtering;
     document.querySelector("#tv-count").textContent = count ? L.shown(count, cards.length) : L.empty;
-    for (const field of [distance, use, hz, size]) {
+    for (const field of [distance, use, hz, size, panel]) {
         if (field.value) params.set(field.name, field.value);
         else params.delete(field.name);
     }
@@ -87,7 +104,14 @@ function updateCompare() {
     compare.querySelector(".table-scroll").replaceChildren(table);
 }
 
-picker.hidden = false;
+function jumpToSizes() {
+    const heading = document.querySelector("#catalogue-heading");
+    heading.focus({preventScroll: true});
+    document.querySelector("#picker").scrollIntoView({block: "start"});
+}
+
+document.querySelector("#tv-more-filters").hidden = false;
+document.querySelector("#tv-panel-actions").hidden = false;
 picker.addEventListener("change", event => {
     if (event.target.name === "size" && event.target.value) picker.elements.distance.value = "";
     applyFilters();
@@ -95,19 +119,22 @@ picker.addEventListener("change", event => {
 picker.addEventListener("input", event => {
     if (event.target.name === "model") applyFilters();
 });
-picker.addEventListener("submit", event => { event.preventDefault(); applyFilters(); });
-for (const link of document.querySelectorAll("[data-tv-size]")) {
-    link.addEventListener("click", event => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        picker.reset();
-        picker.elements.size.value = link.dataset.tvSize;
+picker.addEventListener("submit", event => { event.preventDefault(); applyFilters(); jumpToSizes(); });
+for (const button of panelButtons) {
+    button.addEventListener("click", () => {
+        const next = picker.elements.panel.value === button.dataset.tvPanel ? "" : button.dataset.tvPanel;
+        for (const key of [...keys, "model"]) picker.elements[key].value = "";
+        picker.elements.panel.value = next;
         applyFilters();
-        document.querySelector("#picker h2").focus({preventScroll: true});
-        document.querySelector("#picker").scrollIntoView({block: "start"});
+        jumpToSizes();
     });
 }
-picker.addEventListener("reset", () => setTimeout(() => applyFilters(), 0));
+picker.addEventListener("reset", () => setTimeout(() => { applyFilters(); jumpToSizes(); }, 0));
+document.querySelector("#tv-compare-clear").addEventListener("click", () => {
+    for (const card of cards) card.querySelector('input[type="checkbox"]').checked = false;
+    updateCompare();
+    jumpToSizes();
+});
 for (const card of cards) {
     const choice = card.querySelector(".compare-choice");
     choice.hidden = false;

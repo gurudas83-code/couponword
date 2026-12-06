@@ -23,7 +23,7 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertIn(f'src="/assets/tv-videos/tv-guide-{name}.mp4"', markup)
                 self.assertTrue((Path(__file__).parent / f"assets/tv-videos/tv-guide-{name}.mp4").is_file())
             self.assertEqual(markup.count('preload="none"'), 1)
-            self.assertLess(markup.find('id="tv-guide-video"'), markup.find('id="picker"'))
+            self.assertLess(markup.find('id="panel-picker"'), markup.find('id="tv-guide-video"'))
             self.assertIn('hreflang="hi-IN" href="https://coupon-world.in/hi/tvs/"', markup)
             self.assertIn('<html lang="en-IN">', markup)
             hindi = (root / "hi/tvs/index.html").read_text(encoding="utf-8")
@@ -102,6 +102,29 @@ class TVPickerRelease(unittest.TestCase):
                     detail = (root / model_route(row, "hi" if prefix else "en").strip("/") / "index.html").read_text()
                     self.assertIn(row["standout_hi" if prefix else "standout"], detail)
                     self.assertIn(row["official"], detail)
+
+    def test_grouped_browse_keeps_exact_static_links_and_distinct_panels(self):
+        expected = {32: 11, 42: 4, 43: 14, 50: 2, 55: 22, 65: 5, 75: 4, 85: 1, 100: 1}
+        rows = load_50_rows()
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            for lang in ("en", "hi"):
+                prefix = "/hi" if lang == "hi" else ""
+                markup = (root / f"{prefix.lstrip('/') + '/' if prefix else ''}tvs/index.html").read_text()
+                self.assertNotIn(f'data-tv-size="52"', markup)
+                self.assertLess(markup.index('id="grid"'), markup.index('id="panel-picker"'))
+                self.assertSetEqual(set(re.findall(r'data-tv-size="(\d+)"', markup)), {str(v) for v in expected})
+                for size, n in expected.items():
+                    self.assertEqual(markup.count(f'class="tv50-card" data-size="{size}"'), n)
+                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 15, "not-documented": 10}.items():
+                    self.assertIn(f'data-tv-panel="{key}"', markup)
+                    self.assertEqual(markup.count(f'data-panel="{key}"'), n)
+                self.assertEqual(re.findall(r'<details class="tv-size-group[^>]+\sopen(?:[\s=>])', markup), [])
+                links = re.findall(r'<h3><a href="([^"]+)"', markup)
+                self.assertCountEqual(links, [model_route(row, lang) for row in rows])
+                self.assertIn(f'rel="canonical" href="https://coupon-world.in{prefix}/tvs/"', markup)
+                self.assertIn('name="robots" content="index,follow"', markup)
 
     def test_tags(self):
         row = {"size": 43, "technology": "QD Mini-LED", "refresh": "120Hz",
