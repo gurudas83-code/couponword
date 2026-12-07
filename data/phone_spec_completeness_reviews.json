@@ -8758,6 +8758,478 @@
           "value": "206 g"
         }
       }
+    },
+    "samsung|galaxy s24": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Qualcomm Adreno",
+          "source_url": "https://www.qualcomm.com/news/releases/2024/01/qualcomm-and-samsung-bring-the-most-advanced-snapdragon-ever-to-",
+          "source_kind": "matched_chipmaker"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Galaxy S24 series policy: seven OS generations and seven years of security updates; this Snapdragon India SKU is a later listing",
+          "source_url": "https://news.samsung.com/in/samsung-ushers-in-mobile-ai-era-launches-galaxy-s24-series-in-india-pre-book-now-for-exciting-offers"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 for this SM-S921E SKU"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "167 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Samsung India lists up to 8K at 30 fps on this SM-S921E SKU"
+        }
+      }
+    },
+    "samsung|galaxy s24 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Galaxy S24 series policy: seven OS generations and seven years of security updates; no exact S921E support-end date verified",
+          "source_url": "https://news.samsung.com/in/samsung-ushers-in-mobile-ai-era-launches-galaxy-s24-series-in-india-pre-book-now-for-exciting-offers"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 for this SM-S921E SKU"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "167 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Samsung India lists up to 8K at 30 fps on this SM-S921E SKU"
+        }
+      }
+    },
+    "samsung|galaxy s24 plus": {
+      "source_url": "https://www.samsung.com/ae/smartphones/galaxy-s/galaxy-s24-plus-onyx-black-256gb-sm-s926bzkbmea/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Samsung Exynos 2400, tied to India SM-S926B SKU",
+          "source_url": "https://www.croma.com/samsung-galaxy-s24-plus-5g-12gb-ram-256gb-cobalt-violet-/p/303862",
+          "source_kind": "exact_india_listing"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Samsung Xclipse 940",
+          "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2400/",
+          "source_kind": "matched_chipmaker"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "3120 × 1440 pixels"
+        },
+        "rear_camera_system": {
+          "label": "Rear camera system",
+          "value": "50 MP wide, 12 MP ultrawide and 10 MP 3× optical telephoto",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical image stabilization, per Samsung’s exact SM-S926B specification"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "4900 mAh typical"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Seven generations of OS upgrades and seven years of security updates for the Galaxy S24 series",
+          "source_url": "https://news.samsung.com/in/samsung-ushers-in-mobile-ai-era-launches-galaxy-s24-series-in-india-pre-book-now-for-exciting-offers"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "196 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy s24 ultra": {
+      "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bzvcins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "1–120 Hz adaptive display refresh",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical image stabilization, per Samsung India"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Seven generations of OS upgrades and seven years of security updates for the Galaxy S24 series",
+          "source_url": "https://news.samsung.com/in/samsung-ushers-in-mobile-ai-era-launches-galaxy-s24-series-in-india-pre-book-now-for-exciting-offers"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "232 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy s25": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 / One UI 7 at launch; seven OS generations and seven years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "162 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy s25 edge": {
+      "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 200 MP main camera",
+          "source_url": "https://news.samsung.com/in/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "3900 mAh typical"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 / One UI 7 at launch; seven OS generations and seven years of security updates",
+          "source_url": "https://news.samsung.com/in/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "163 g"
+        }
+      }
+    },
+    "samsung|galaxy s25 fe": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/meet-samsung-galaxy-s25-fe-the-gateway-to-the-galaxy-ai-and-flagship-essentials"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy s25 plus": {
+      "source_url": "https://www.samsung.com/in/multistore/in_family/feature.SM-S936BDBBINS/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Qualcomm Snapdragon 8 Elite for Galaxy",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "3120 × 1440 pixels"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "4900 mAh typical"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 / One UI 7 at launch; seven OS generations and seven years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy s25 ultra": {
+      "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "3120 × 1440 pixels"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 / One UI 7 at launch; seven OS generations and seven years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "218 g"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy s26": {
+      "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Samsung Exynos 2600 for exact India SM-S942BZKCINS",
+          "source_url": "https://www.croma.com/samsung-galaxy-s26-5g-12gb-ram-256gb-black-/p/321482",
+          "source_kind": "exact_india_listing"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Samsung Xclipse 960",
+          "source_url": "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2600/",
+          "source_kind": "matched_chipmaker"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "1–120 Hz adaptive display refresh",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical image stabilization, per Samsung India"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired; power adapter sold separately",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 / One UI 8.5 at launch; seven OS generations and seven years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 dust and water resistance under Samsung’s lab conditions",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "167 g"
+        }
+      }
+    },
+    "samsung|galaxy s26 fe": {
+      "source_url": "https://www.samsung.com/in/multistore/in_service/feature.SM-S741BLGCINS/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide, f/2.2, 123° field of view",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-s26-fe-in-india-bringing-flagship-camera-galaxy-ai-and-powerful-performance"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP main camera and 8 MP 3× telephoto",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-s26-fe-in-india-bringing-flagship-camera-galaxy-ai-and-powerful-performance"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1900 nits as listed by Samsung India",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-s26-fe-in-india-bringing-flagship-camera-galaxy-ai-and-powerful-performance"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "193 g"
+        }
+      }
     }
   }
 }

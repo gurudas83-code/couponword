@@ -101,6 +101,8 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'samsung|galaxy s24 plus': 'https://www.croma.com/samsung-galaxy-s24-plus-5g-12gb-ram-256gb-cobalt-violet-/p/303862',
+    'samsung|galaxy s26': 'https://www.croma.com/samsung-galaxy-s26-5g-12gb-ram-256gb-black-/p/321482',
     'samsung|galaxy m14 4g': 'https://www.flipkart.com/samsung-galaxy-m14-sapphire-blue-64-gb/p/itmf0b3183d78466',
     'samsung|galaxy m17e 5g': 'https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae',
     'samsung|galaxy f22': 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
@@ -145,6 +147,9 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('samsung|galaxy s24', 'gpu'): 'https://www.qualcomm.com/news/releases/2024/01/qualcomm-and-samsung-bring-the-most-advanced-snapdragon-ever-to-',
+    ('samsung|galaxy s24 plus', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2400/',
+    ('samsung|galaxy s26', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2600/',
     ('samsung|galaxy m14 4g', 'gpu'): 'https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/product_brief_-_snapdragon_680_4g_mobile_platform.pdf#page=2',
     ('samsung|galaxy a07 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
     ('samsung|galaxy a16 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
