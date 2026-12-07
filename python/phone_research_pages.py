@@ -226,8 +226,8 @@ _CONCEPTS = [
     ("battery", ("battery_mah_typical", "battery_capacity_description"), r"\d[\d,]*\s?mAh", "Battery capacity", "बैटरी क्षमता"),
     ("charging", ("wired_charging_max_w", "charging_description"), r"\d+\s?W\b", "Charging speed", "चार्जिंग स्पीड"),
     ("os", ("operating_system", "launch_android"), r"Android|iOS|One UI|HyperOS|ColorOS|OxygenOS|Funtouch|realme UI|Hello UI|Nothing OS", "Operating system", "ऑपरेटिंग सिस्टम"),
-    ("os_updates", ("os_upgrade_generations",), None, "OS upgrade promise", "OS अपग्रेड का वादा"),
-    ("security", ("security_support_years", "security_update_policy"), None, "Security update period", "सिक्योरिटी अपडेट अवधि"),
+    ("os_updates", ("os_upgrade_generations",), r"\b(?:OS|Android) (?:upgrade|update)s?\b", "OS upgrade promise", "OS अपग्रेड का वादा"),
+    ("security", ("security_support_years", "security_update_policy"), r"\bsecurity (?:update|patch|maintenance)", "Security update period", "सिक्योरिटी अपडेट अवधि"),
     ("ip", ("ip_rating", "durability"), r"\bIP[X\d]\d", "Water/dust rating (IP)", "पानी/धूल रेटिंग (IP)"),
     ("network", ("network_support",), r"\b5G\b", "Network support", "नेटवर्क सपोर्ट"),
 ]
@@ -290,10 +290,22 @@ def display_specs(specs: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
     return result
 
 
+_UNSTATED_EXTRA = re.compile(r"\bnot (?:stated|specified|confirmed|equipped|supported|listed)|\bdoes not\b|\bnot the phone", re.I)
+
+
 def missing_labels(card: dict, specs: list[tuple[str, dict]], hindi: bool = False) -> list[str]:
     """Human labels for facts not yet documented, skipping facts already stated elsewhere on the page."""
     present = {key for key, _ in specs}
     text = " ".join(specification_value(key, item) for key, item in specs) + " " + model_title(card)
+    # Facts shown in the "More specifications verified" block are not unknowns either.
+    # Skip facts that themselves say the detail is not stated, and wireless
+    # charging (the "Charging speed" gap is about the wired maximum).
+    for key, fact in (card.get("audit_extra_specifications") or {}).items():
+        value = str(fact.get("value", "")) if isinstance(fact, dict) else ""
+        if key == "wireless_charging" or _UNSTATED_EXTRA.search(value):
+            continue
+        present.add(key)
+        text += " " + value
     apple = str(card.get("brand", "")).casefold() == "apple"
     out = []
     for name, keys, pattern, en, hi in _CONCEPTS:
