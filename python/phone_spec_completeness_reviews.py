@@ -245,6 +245,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ("infinix|smart 20 4g", "weight"): "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
     ('karbonn|rebel', 'rear_ultrawide_note'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
     ('infinix|smart 8 hd', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427',
     ('samsung|galaxy m04 128gb', 'wired_charge_reference'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',

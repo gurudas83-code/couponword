@@ -720,7 +720,7 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "207 g",
+          "value": "Approx. 207 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         },
         "dimensions": {
@@ -796,7 +796,7 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "207 g",
+          "value": "Approx. 207 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         },
         "dimensions": {
@@ -3395,6 +3395,11 @@
           "label": "Rear video recording",
           "value": "Up to 2K at 30 fps, or 1080p at 60 fps"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "4 GB + 128 GB / 8 GB + 128 GB",
@@ -3425,7 +3430,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "204 g"
+          "value": "204 g",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -3611,14 +3617,14 @@
           "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs",
           "status": "conflicting"
         },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "5000 mAh (typical)",
-          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
-        },
         "weight": {
           "label": "Weight",
           "value": "201 g",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh (typical)",
           "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
         },
         "dimensions": {
@@ -3671,7 +3677,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "195.4 g (Titanium Grey, Enchanted Purple) / 198.9 g (Sea Breeze Green, Sunset Spice Pink)"
+          "value": "195.4 g (Titanium Grey, Enchanted Purple); 198.9 g (Sea Breeze Green, Sunset Spice Pink)",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -3733,7 +3740,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "200 g"
+          "value": "200 g",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -3906,6 +3914,12 @@
           "value": "Infinix India does not specify optical stabilization for X6840",
           "status": "not_disclosed"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "189 g (India review unit)",
+          "source_url": "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
+          "source_kind": "independent_model_review"
+        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "560 nits (typical), 700 nits (HBM)",
@@ -3950,7 +3964,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "213 g"
+          "value": "213 g",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4003,8 +4018,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "216.2 g (Alpha) / 220 g (Legend) / 221 g (Apex)",
-          "source_url": "https://shop.iqoo.com/in/product/2067"
+          "value": "216.2 g (Alpha); 220 g (Legend); 221 g (Apex)",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -4059,8 +4074,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "202 g (Dark Knight) / 206 g (Triumph Silver)",
-          "source_url": "https://shop.iqoo.com/in/product/2068"
+          "value": "202 g (Dark Knight); 206 g (Triumph Silver)",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15r"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4120,8 +4135,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 196 g (Conqueror Black, glass) / about 190 g (Fiery Red, vegan leather)",
-          "source_url": "https://www.iqoo.com/in/products/neo9pro"
+          "value": "196 g (Conqueror Black); 190 g (Fiery Red)",
+          "source_url": "https://shop.iqoo.com/in/product/2054?skuId=8336"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -4180,7 +4195,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "206 g"
+          "value": "206 g",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4248,13 +4264,14 @@
           "label": "Dimensions",
           "value": "163.17 × 75.81 × 7.83 mm (H × W × D)"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "16 MP"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "188 g"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -4306,6 +4323,11 @@
           "value": "IP64",
           "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g (Tornado Green and Storm Grey)",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
         "display_type": {
           "label": "Display type",
           "value": "LCD",
@@ -4340,11 +4362,6 @@
           "label": "Software / updates",
           "value": "Funtouch OS 14 based on Android 14",
           "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "199 g",
-          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4385,6 +4402,11 @@
         "rear_ultrawide_note": {
           "label": "Rear ultrawide",
           "value": "No dedicated ultrawide; second rear camera is a 2 MP bokeh sensor"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "183.5 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -4446,6 +4468,11 @@
           "value": "Up to 44 W FlashCharge; actual power varies",
           "source_url": "https://www.iqoo.com/in/products/z10x"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6500 mAh (typical); 6360 mAh (rated)",
@@ -4459,10 +4486,6 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "8 MP"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "204 g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4501,7 +4524,7 @@
         "weight": {
           "label": "Weight",
           "value": "199 g",
-          "source_url": "https://shop.iqoo.com/in/product/2078"
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4568,7 +4591,7 @@
         "weight": {
           "label": "Weight",
           "value": "209 g",
-          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+          "source_url": "https://shop.iqoo.com/in/product/2077"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4637,7 +4660,7 @@
         "weight": {
           "label": "Weight",
           "value": "219 g",
-          "source_url": "https://shop.iqoo.com/in/product/2069"
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -6240,7 +6263,7 @@
         "weight": {
           "label": "Weight",
           "value": "190 g",
-          "source_url": "https://ie.nothing.tech/pages/beta-program"
+          "source_url": "https://in.nothing.tech/pages/beta-program"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -6679,9 +6702,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "213 g",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-13-5g-12gb-ram-256gb-black-eclipse-/p/312541"
+          "value": "213 g (Arctic Dawn, Black Eclipse); 210 g (Midnight Ocean)",
+          "source_url": "https://www.oneplus.in/13/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -6834,8 +6856,7 @@
         "weight": {
           "label": "Weight",
           "value": "185 g",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-13s-5g-12gb-ram-256gb-black-velvet-/p/315927"
+          "source_url": "https://www.oneplus.in/13s"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7222,9 +7243,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "199 g",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
+          "value": "199.5 g",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7416,9 +7436,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "186 g",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
+          "value": "Approx. 186 g",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7642,7 +7661,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "186 g"
+          "value": "Approx. 186 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7706,7 +7726,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "194 g"
+          "value": "Approx. 194 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7766,7 +7787,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "193 g"
+          "value": "Approx. 193 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7830,7 +7852,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "216 g"
+          "value": "Approx. 216 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7904,7 +7927,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "215 g"
+          "value": "Approx. 215 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -7974,13 +7998,14 @@
           "label": "NFC",
           "value": "Not supported"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 212 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "5 MP (f/2.2)"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "212 g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8113,7 +8138,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "185 g"
+          "value": "Approx. 185 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8161,7 +8187,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "195 g (Gemstone Blue) / 204 g (Himalayan White, Festival Pink)"
+          "value": "Approx. 195 g (Gemstone Blue); 204 g (Himalayan White, Festival Pink)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8225,7 +8252,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "194 g"
+          "value": "Approx. 194 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8371,7 +8399,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "203 g"
+          "value": "Approx. 203 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8555,7 +8584,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 186 g"
+          "value": "Approx. 186 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8618,7 +8648,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 208 g"
+          "value": "Approx. 208 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8671,7 +8702,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 212 g"
+          "value": "Approx. 212 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8728,7 +8760,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 177 g"
+          "value": "Approx. 177 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8783,7 +8816,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 187 g"
+          "value": "Approx. 187 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8843,7 +8877,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 182 g (Twilight Violet, Stellar Purple) / about 193 g (Starry White)"
+          "value": "Approx. 193 g (Starry White); 182 g (Twilight Violet, Stellar Purple)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8907,7 +8942,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 195 g (Twilight Violet, Stellar Purple) / about 197 g (Starry White)"
+          "value": "Approx. 197 g (Starry White); 195 g (Twilight Violet, Stellar Purple)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16-c/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -8963,7 +8999,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 181 g"
+          "value": "Approx. 181 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno11-pro/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -9016,7 +9053,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 180 g (Space Brown & Sunset Gold)"
+          "value": "Approx. 180 g (Space Brown, Sunset Gold)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12-pro/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10064,7 +10102,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "≈187 g"
+          "value": "Approx. 187 g",
+          "source_url": "https://www.realme.com/in/realme-c61-in/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10522,7 +10561,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 212 g"
+          "value": "Approx. 212 g (Frost Silver)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10591,7 +10631,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 212 g"
+          "value": "Approx. 212 g (Thunder Black)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10661,7 +10702,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 224 g"
+          "value": "Approx. 224 g (Midnight Black)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10855,7 +10897,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 186 g (Glowing Lunar White about 183 g)"
+          "value": "Approx. 186 g (Neptune Blue, Orion Red); 183 g (Glowing Lunar White)",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10930,7 +10973,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 212 g"
+          "value": "Approx. 212 g",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10981,7 +11025,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 219 g"
+          "value": "Approx. 219 g",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11108,7 +11153,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 224 g"
+          "value": "Approx. 224 g",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11168,7 +11214,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 224 g"
+          "value": "Approx. 224 g",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11216,7 +11263,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "About 208 g"
+          "value": "Approx. 208 g",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11402,7 +11450,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "205 g"
+          "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11630,7 +11679,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "199 g (Midnight Black, Lake Blue) / 193 g (Olive Green)"
+          "value": "199 g (Midnight Black, Lake Blue); 193 g (Olive Green)",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11901,7 +11951,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "204.5 g (PU leather variant 199 g)"
+          "value": "204.5 g (standard finish); 199 g (PU leather finish)",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -12004,7 +12055,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "205 g"
+          "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -15690,8 +15742,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "197 g (Sapphire Blue, Regal Bronze) / 199 g (Silk White)",
-          "source_url": "https://www.vivo.com/in/products/param/s2"
+          "value": "197 g (Sapphire Blue, Regal Bronze); 199 g (Silk White)",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -15786,7 +15838,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "208 g (Marine Blue) / 204 g (Pronto Purple)"
+          "value": "208 g (Marine Blue); 204 g (Pronto Purple)",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -15842,7 +15895,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "208 g (Marine Blue) / 204 g (Pronto Purple)"
+          "value": "208 g (Marine Blue); 204 g (Pronto Purple)",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16204,7 +16258,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "192 g (Mist Gray) / 200 g (Auspicious Gold) / 201 g (Moonlit Blue)"
+          "value": "192 g (Mist Gray); 200 g (Auspicious Gold); 201 g (Moonlit Blue)",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16400,7 +16455,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "228 g (Titanium Gray) / 223 g (Cosmos Black)"
+          "value": "228 g (Titanium Gray); 223 g (Cosmos Black)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16456,7 +16512,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "232 g (Eclipse Black) / 237 g (Victory Green)"
+          "value": "232 g (Eclipse Black); 237 g (Victory Green); excludes main display protective films",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16604,14 +16661,14 @@
           "label": "Ingress protection",
           "value": "IP65"
         },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "5 MP",
-          "source_url": "https://www.vivo.com/in/products/param/y11-5g"
-        },
         "weight": {
           "label": "Weight",
           "value": "209 g",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP",
           "source_url": "https://www.vivo.com/in/products/param/y11-5g"
         },
         "dimensions": {
@@ -16676,13 +16733,14 @@
           "label": "Ingress protection",
           "value": "IP65"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "209 g",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "5 MP"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "209 g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16750,14 +16808,14 @@
           "label": "Ingress protection",
           "value": "IP68 and IP69"
         },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "8 MP (f/2.0)",
-          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
-        },
         "weight": {
           "label": "Weight",
           "value": "209 g",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP (f/2.0)",
           "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         },
         "dimensions": {
@@ -16818,7 +16876,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "205 g"
+          "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16880,7 +16939,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "232 g"
+          "value": "232 g",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16931,7 +16991,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "178 g"
+          "value": "178 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16988,13 +17049,14 @@
           "value": "IP65",
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/faq/"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "225 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "8 MP (f/2.0)"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "225 g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -17047,13 +17109,14 @@
           "value": "Four Android upgrades and six years of security updates for India",
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/faq/"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "20 MP (f/2.2)"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "204 g"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -17101,7 +17164,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "193 g"
+          "value": "193 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -17157,13 +17221,14 @@
           "value": "India reviews disagree (IP53 / IP54); manufacturer did not publish a classification in the linked sheet",
           "status": "conflicting"
         },
+        "weight": {
+          "label": "Weight",
+          "value": "179.3 g (Shadow Black, Cruise Blue); 177.6 g (Matcha Green)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP primary (f/2.0) + 32 MP ultra-wide (f/2.4)"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "179.3 g (Shadow Black, Cruise Blue); 177.6 g (Matcha Green)"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -17213,7 +17278,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "219.8 g"
+          "value": "219.8 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -17261,7 +17327,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "218.4 g"
+          "value": "218.4 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
