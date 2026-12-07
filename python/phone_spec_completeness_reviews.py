@@ -72,6 +72,8 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'samsung|galaxy f70 5g': 'https://www.gadgets360.com/mobiles/news/samsung-galaxy-f70-5g-price-in-india-goes-on-sale-offers-discounts-specifications-features-12209686',
+    'samsung|galaxy f70 pro 5g': 'https://www.fonearena.com/blog/488661/samsung-galaxy-f70-pro-5g-price-india-specifications.html',
     'realme|gt 7 pro': 'https://www.gadgets360.com/mobiles/news/realme-gt-7-pro-price-india-launch-sale-date-specifications-7107990',
     'realme|narzo 100x 5g midnight': 'https://www.gadgets360.com/mobiles/news/realme-narzo-100x-5g-price-in-india-launch-specifications-features-11773821',
     'realme|p3': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
@@ -93,6 +95,9 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'samsung|galaxy f22': 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
+    'samsung|galaxy m04': 'https://www.flipkart.com/samsung-galaxy-m04-light-green-64-gb/p/itm9f66183eb520d',
+    'samsung|galaxy m04 128gb': 'https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077',
     'samsung|galaxy a07 5g': 'https://www.croma.com/samsung-galaxy-a07-5g-4gb-ram-128gb-black-/p/326646',
     'samsung|galaxy f05': 'https://www.flipkart.com/x/p/itm84a914081ab93',
     "redmi|redmi 13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
