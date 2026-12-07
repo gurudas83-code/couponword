@@ -5218,6 +5218,51 @@
           "label": "Weight",
           "value": "206 g",
           "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS; NavIC also listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Optical fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB, 12 GB or 16 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
         }
       }
     },
@@ -5255,6 +5300,46 @@
           "label": "Weight",
           "value": "188 g",
           "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual standby: one nano-SIM plus a hybrid second position.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. In-display fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB or 256 GB, each with 8 GB RAM.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
         }
       }
     },
@@ -5284,6 +5369,46 @@
         "weight": {
           "label": "Weight",
           "value": "199 g (Tornado Green and Storm Grey)",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual standby: one nano-SIM plus a hybrid second position.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Side-mounted fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB, 6 GB or 8 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB, 6 GB or 8 GB RAM.",
           "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
         }
       }
@@ -5315,6 +5440,46 @@
           "label": "Weight",
           "value": "183.5 g",
           "source_url": "https://www.iqoo.com/in/products/param/z10r-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. In-display optical fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
         }
       }
     },
@@ -5370,6 +5535,36 @@
           "label": "Weight",
           "value": "204 g",
           "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM; dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Side-mounted capacitive fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB in the current India technical sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
         }
       }
     },
@@ -5396,6 +5591,41 @@
         "weight": {
           "label": "Weight",
           "value": "199 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; 5G + 5G dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS; NavIC also listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB, 8 GB or 12 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/z11"
         }
       }
@@ -5434,6 +5664,46 @@
           "label": "Weight",
           "value": "209 g",
           "source_url": "https://shop.iqoo.com/in/product/2077"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz bands are listed; Wi-Fi generation is not given in this table.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C (USB 2.0) with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "One nano-SIM and a second hybrid nano-SIM/microSD slot.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is software-based.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported, per the India model specification.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD uses the hybrid second SIM position; maximum expansion is not given in this table.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
         }
       }
     },
@@ -5467,6 +5737,46 @@
         "weight": {
           "label": "Weight",
           "value": "219 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz bands are listed; Wi-Fi generation is not given in this table.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; 5G + 5G dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Side-mounted capacitive fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/z11x"
         }
       }
@@ -5530,6 +5840,16 @@
           "value": "215 g (independently reviewed India handset)",
           "source_url": "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Up to 1 TB expansion advertised; the sheet does not establish SIM-slot sharing.",
+          "source_url": "https://karbonnr-bel.com/"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Face unlock and fingerprint unlock are advertised.",
+          "source_url": "https://karbonnr-bel.com/"
         }
       }
     },
@@ -5593,6 +5913,16 @@
           "source_url": "https://karbonnr-bel.com/rebel-pro",
           "source_kind": "unresolved_evidence",
           "status": "not_disclosed"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Up to 1 TB expansion advertised; the sheet does not establish SIM-slot sharing.",
+          "source_url": "https://karbonnr-bel.com/rebel-pro"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Face unlock and fingerprint unlock are advertised.",
+          "source_url": "https://karbonnr-bel.com/rebel-pro"
         }
       }
     },
