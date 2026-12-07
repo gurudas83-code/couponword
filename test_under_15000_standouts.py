@@ -34,4 +34,5 @@ class BudgetStandouts(unittest.TestCase):
         self.assertIn("body[data-cw-theme] .review-hero h1{color:#fff}", c85)
         note50x = (root / "infinix-note-50x-5g/index.html").read_text()
         self.assertIn("5,500 mAh rated", note50x)
+        self.assertIn("<th>Weight</th><td>195.4 g (Titanium Grey, Enchanted Purple); 198.9 g (Sea Breeze Green, Sunset Spice Pink)", note50x)
         self.assertIn("https://infinixmobiles.in/pages/note-50x-5g-specs", note50x)

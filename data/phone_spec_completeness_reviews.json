@@ -4365,6 +4365,11 @@
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 5.2"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 175 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion"
         }
       }
     },
@@ -4383,6 +4388,11 @@
         "rear_ultrawide_note": {
           "label": "Rear ultrawide",
           "value": "13 MP ultrawide/macro, 120° field of view"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "186 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
         }
       }
     },
@@ -4443,6 +4453,11 @@
           "label": "Rear video",
           "value": "Rear 4K at 30 fps or full HD at 60/30 fps",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?idsku=503"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "180.1 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
         }
       }
     },
@@ -4464,6 +4479,11 @@
           "label": "Software / security support",
           "value": "Three OS upgrades and four years of security maintenance listed",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=525"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "186 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
         }
       }
     },
@@ -4480,6 +4500,11 @@
           "label": "Dimensions",
           "value": "162.76 × 75.60 × 7.99 mm (H × W × D), for the reviewed India edition",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-fusion/p?skuId=629"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "193 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
         }
       }
     },
@@ -4499,6 +4524,11 @@
           "label": "Dimensions",
           "value": "164 × 77 × 8.29 mm (H × W × D)",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p?skuId=623"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "221 g",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p"
         }
       }
     },
@@ -4563,6 +4593,12 @@
           "source_url": "https://www.gadgets360.com/mobiles/reviews/moto-g34-review-4924169",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "179 g (standard); 181 g (vegan leather)",
+          "source_url": "https://www.gadgets360.com/mobiles/news/moto-g34-5g-india-price-launch-specifications-sale-january-17-flipkart-features-4828196",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -4619,6 +4655,11 @@
         "sim_type": {
           "label": "SIM",
           "value": "Hybrid dual nano-SIM, or one nano-SIM and one microSD card"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 183 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187379"
         }
       }
     },
@@ -4692,6 +4733,11 @@
         "ois": {
           "label": "Optical stabilization",
           "value": "Optical and electronic stabilization on the 50 MP main camera"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/22960522674321-What-are-the-dimensions-weight-of-Phone-2a"
         }
       }
     },
@@ -4752,6 +4798,11 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP68"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "218 g",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/36457446865169-What-are-the-dimensions-and-weight-of-Nothing-Phone-3"
         }
       }
     },
@@ -4767,6 +4818,11 @@
         "ois": {
           "label": "Optical stabilization",
           "value": "OIS on the 50 MP main camera"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "201 g",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/32978945259281-What-are-the-dimensions-and-weight-of-the-Phone-3a"
         }
       }
     },
@@ -4788,6 +4844,12 @@
           "label": "Ingress protection",
           "value": "IP64",
           "source_url": "https://in.nothing.tech/products/phone-3a-pro?variant=44240385376429"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "211 g (reviewed India unit)",
+          "source_url": "https://timesofindia.indiatimes.com/technology/reviews/nothing-phone-3a-pro-review-this-is-the-way-to-do-midrange-right/articleshow/120519155.cms",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -4810,6 +4872,11 @@
         "ois": {
           "label": "Optical stabilization",
           "value": "OIS on the main and periscope cameras"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "210 g",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/43270507668113-What-are-the-dimensions-weight-of-Phone-4a-Pro"
         }
       }
     },
@@ -4856,6 +4923,11 @@
           "value": "16 MP, f/2.4",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "210 g",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/47859704583569-What-are-the-dimensions-weight-of-Phone-4b"
         }
       }
     },
@@ -5092,6 +5164,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "8K at 30 fps; 4K up to 120 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 211 g (Sand Storm); 215 g (Ultra Violet, Infinite Black)",
+          "source_url": "https://www.oneplus.in/support/answer/list"
         }
       }
     },
@@ -5138,6 +5215,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C (USB 2.0)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 218 g (Charcoal Black); 219 g (Mint Breeze); 213 g (Electric Violet)",
+          "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355"
         }
       }
     },
@@ -5169,6 +5251,11 @@
           "value": "512 GB in this India configuration",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 218 g (Charcoal Black); 219 g (Mint Breeze), 16 GB / 512 GB India variant",
+          "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355"
         }
       }
     },
@@ -5362,6 +5449,11 @@
           "value": "IP65",
           "source_kind": "independent_model_review",
           "source_url": "https://www.indiatoday.in/technology/reviews/story/oneplus-nord-5-review-true-value-for-money-phone-with-slick-performance-and-long-lasting-battery-2752614-2025-07-08"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 211 g; screen protector may add 3 g",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113184"
         }
       }
     },
@@ -5459,6 +5551,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C (USB 2.0)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 215 g; screen protector may add 3 g",
+          "source_url": "https://www.oneplus.in/oneplus-nord-ce6?sku=5011119175"
         }
       }
     },
@@ -5483,6 +5580,11 @@
           "value": "No optical stabilization on the main camera, as documented in the exact India hands-on review",
           "source_kind": "independent_model_review",
           "source_url": "https://gadgets.beebom.com/reviews/oneplus-nord-ce-6-lite-review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 208 g",
+          "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834"
         }
       }
     },
@@ -9907,6 +10009,11 @@
           "label": "Software / security support",
           "value": "Six OS generations and six years of security updates announced by Samsung India",
           "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g (Black, 6 GB/128 GB India listing)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
         }
       }
     },
@@ -11727,6 +11834,17 @@
           "label": "Weight",
           "value": "218.4 g",
           "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        }
+      }
+    },
+    "motorola|edge 70": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-pro/p?skuId=642",
+      "fields": {
+        "weight": {
+          "label": "Weight",
+          "value": "159 g",
+          "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-pro/p?skuId=642"
         }
       }
     }
