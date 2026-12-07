@@ -391,6 +391,12 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
                 source_host = (urlparse(source_url).hostname or "").casefold()
                 if not source_url.startswith("https://") or source_host.endswith("amazon.in"):
                     continue
+                if (identity == ("samsung", "galaxy s24 5g")
+                        and key == "security_update_policy"
+                        and value == "31 st October, 2031"
+                        and official_url == "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+                        and source_url == "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-fe-blue-256gb-sm-s721blbcins/"):
+                    continue
                 observed = str(raw_item.get("observed_at") or record.get("observed_at") or "")
                 # The manufacturer's retail JSON-LD for this exact India model embeds
                 # the wrong brand skin. Its model campaign and India release identify realme UI.

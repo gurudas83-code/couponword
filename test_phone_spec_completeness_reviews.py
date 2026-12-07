@@ -299,3 +299,17 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(m14["battery_mah_typical"]["value"], 5000)
         m47 = enrich({"model_key": "samsung|galaxy m47 5g"})["audit_extra_specifications"]
         self.assertIn("IP64", m47["ip_rating"]["value"])
+
+    def test_exact_flagship_sku_keeps_chipset_and_security_source_separate(self):
+        cards = json.loads((Path(__file__).with_name("public") / "data/mobile_research_catalogue.json").read_text())["model_cards"]
+        by_key = {c["model_key"]: c for c in cards}
+        for key in ("samsung|galaxy s24", "samsung|galaxy s24 5g"):
+            self.assertIn("Snapdragon 8 Gen 3", by_key[key]["specifications"]["chipset"]["value"])
+        self.assertNotIn("security_update_policy", by_key["samsung|galaxy s24 5g"]["specifications"])
+        extra = lambda model: by_key[f"samsung|galaxy {model}"]["audit_extra_specifications"]
+        self.assertIn("Exynos 2400", extra("s24 plus")["chipset"]["value"])
+        self.assertEqual(extra("s24 plus")["gpu"]["value"], "Samsung Xclipse 940")
+        self.assertIn("Exynos 2600", extra("s26")["chipset"]["value"])
+        self.assertEqual(extra("s26")["gpu"]["value"], "Samsung Xclipse 960")
+        self.assertIn("25 W", extra("s26")["wired_charge_reference"]["value"])
+        self.assertIn("3× telephoto", extra("s26 fe")["ois"]["value"])
