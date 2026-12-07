@@ -66,10 +66,19 @@ class EightMarketAdditionsTests(unittest.TestCase):
                 self.assertIn("Generic smartphone illustration", page)
                 for site in ("Amazon", "Flipkart", "Croma"):
                     self.assertIn("Search " + site + " for this model", page)
-                count = sum(page.count(">" + label + "</a>") for label in
+                core = page.split('<dl class="cr-detail-facts">', 1)[1].split("</dl>", 1)[0]
+                count = sum(core.count(">" + label + "</a>") for label in
                             ("Maker source", "Manufacturer source", "Chipset manufacturer",
                              "Independent hardware check"))
                 self.assertEqual(count, len(card["specifications"]))
+                added = card.get("audit_extra_specifications", {})
+                if added:
+                    audit = page.split('<section class="phone-audit-extra">', 1)[1].split("</section>", 1)[0]
+                    self.assertEqual(audit.count("<dt>"), len(added))
+                    self.assertTrue(all(fact["source_url"] in audit for fact in added.values()))
+                    self.assertFalse(added.keys() & card["specifications"].keys())
+                else:
+                    self.assertNotIn('<section class="phone-audit-extra">', page)
                 if gpu := card["specifications"].get("gpu"):
                     self.assertIn('<dt>GPU</dt>', page)
                     self.assertIn(gpu["source_url"], page)
