@@ -445,17 +445,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-gap-pass-01", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-gap-pass-02", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-gap-pass-01", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-gap-pass-02", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-gap-pass-01", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-gap-pass-02", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -1229,6 +1229,7 @@
   }
 
   function auditSourceLabel(fact, fallback) {
+    if (fact.source_kind === "unresolved_evidence") return "Evidence checked";
     if (fact.source_kind === "independent_refresh_review" || fact.source_kind === "independent_model_review") return "Independent hands-on review";
     if (fact.source_kind === "exact_india_listing") return "Exact India retailer listing";
     if (fact.source_kind === "exact_launch_report") return "India launch coverage";

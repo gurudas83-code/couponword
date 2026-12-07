@@ -189,6 +189,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('karbonn|rebel', 'rear_ultrawide_note'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
     ('infinix|smart 8 hd', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427',
     ('samsung|galaxy m04 128gb', 'wired_charge_reference'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
     ('samsung|galaxy m04 128gb', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
@@ -250,6 +251,7 @@ LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "co
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
                            "wired_charge_reference", "ip_rating", "storage_gb"))
 SOURCE_LABELS = {
+    "unresolved_evidence": ("Evidence checked", "जाँचा गया स्रोत"),
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
     "independent_model_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
@@ -257,11 +259,40 @@ SOURCE_LABELS = {
     "matched_chipmaker": ("Chip manufacturer", "चिप निर्माता"),
 }
 
+EXACT_UNRESOLVED_SOURCE = {
+    ('infinix|hot 11', 'ois'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'ip_rating'): 'https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783',
+    ('infinix|smart 8 128gb', 'ip_rating'): 'https://infinixmobiles.in/pages/smart-8-specs',
+    ('karbonn|rebel', 'display_resolution'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
+    ('karbonn|rebel pro', 'display_resolution'): 'https://karbonnr-bel.com/rebel-pro',
+    ('lava|blaze duo 3', 'ois'): 'https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html',
+    ('lava|bold n2', 'rear_ultrawide_note'): 'https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html',
+    ('lava|bold n2', 'ois'): 'https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html',
+    ('lava|bold n2 5g', 'display_resolution'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 5g', 'rear_ultrawide_note'): 'https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e',
+    ('lava|bold n2 5g', 'ois'): 'https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/',
+    ('lava|bold n2 lite', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'ois'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|shark 2 5g', 'display_resolution'): 'https://www.fonearena.com/blog/483657/lava-shark-2-5g-price-specifications.html',
+    ('lava|shark 2 5g', 'ois'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
+    ('lava|virat v1', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1', 'ois'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1 5g', 'ois'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1 pro 5g', 'ois'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|yuva 5g 128gb', 'ois'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'ip_rating'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('motorola|moto g34 5g', 'ois'): 'https://www.gadgets360.com/mobiles/reviews/moto-g34-review-4924169',
+}
+
+
 def _field_source(key, field, fact, default):
     url = fact.get("source_url", default)
     if fact.get("source_kind") == "independent_refresh_review":
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
+    if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
+        return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":

@@ -351,3 +351,24 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(extra("xiaomi|14 civi")["ip_rating"]["status"], "conflicting")
         self.assertIn("13 MP", extra("vivo|y11 5g")["rear_ultrawide_note"]["value"])
         self.assertIn("50 MP", extra("vivo|y21 5g")["rear_ultrawide_note"]["value"])
+
+    def test_remaining_exact_phone_notes_do_not_invent_missing_hardware(self):
+        def extra(model):
+            return enrich({"model_key": model})["audit_extra_specifications"]
+
+        for model in ("lava|bold n2 5g", "lava|shark 2 5g"):
+            f = extra(model)["display_resolution"]
+            self.assertEqual(f["status"], "conflicting")
+            self.assertIn("1612", f["value"])
+            self.assertIn("1600", f["value"])
+            self.assertIn(">Evidence checked</a>", render_extra_specs({"audit_extra_specifications": {"display_resolution": f}}))
+        self.assertEqual(extra("infinix|smart 8 128gb")["ip_rating"]["status"], "not_disclosed")
+        self.assertEqual(extra("motorola|moto g34 5g")["ois"]["status"], "not_disclosed")
+        self.assertIn("0.8 MP", extra("karbonn|rebel")["rear_ultrawide_note"]["value"])
+        pro = extra("lava|virat v1 pro 5g")
+        self.assertNotIn("status", pro["rear_ultrawide_note"])
+        self.assertIn("207 g", pro["weight"]["value"])
+        from python.phone_spec_completeness_reviews import _field_source
+        fact = dict(extra("lava|bold n2 5g")["display_resolution"])
+        fact.pop("status")
+        self.assertFalse(_field_source("lava|bold n2 5g", "display_resolution", fact, ""))
