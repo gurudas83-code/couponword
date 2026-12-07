@@ -83,12 +83,6 @@
           "label": "Wireless charging",
           "value": "Works with Qi wireless chargers; no MagSafe claim.",
           "source_url": "https://support.apple.com/en-in/111865"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "3110 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/apple-iphone-11-white-128-gb/p/itme32df47ea6742"
         }
       }
     },
@@ -181,12 +175,6 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111872"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "3240 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/apple-iphone-13-midnight-128-gb/p/itmca361aab1c5b0"
         }
       }
     },
@@ -283,12 +271,6 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "3349 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4"
         }
       }
     },
@@ -389,12 +371,6 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "3349 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4"
         }
       }
     },
@@ -495,12 +471,6 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "3349 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/apple-iphone-15-blue-512-gb/p/itmbd86e796dea27"
         }
       }
     },
@@ -1900,12 +1870,6 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125091"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "4823 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/apple-iphone-17-pro-max-256gb-deep-blue-/p/317435"
         }
       }
     },
@@ -2308,12 +2272,6 @@
         "nfc": {
           "label": "NFC",
           "value": "NFC supported (with reader mode)"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "3149 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/apple-iphone-air-space-black-256-gb/p/itm98092611013dd"
         }
       }
     },

@@ -113,12 +113,6 @@ EXACT_LAUNCH = {
 }
 INDIA_LISTING = {
     # Exact-model Flipkart/Croma listings used only where the maker's India page did not state the field (7 Dec 2026).
-    'apple|iphone 15 512gb': 'https://www.flipkart.com/apple-iphone-15-blue-512-gb/p/itmbd86e796dea27',
-    'apple|iphone 16 pro max': 'https://www.flipkart.com/apple-iphone-16-pro-max-desert-titanium-256-gb/p/itmb102b8a51100e',
-    'apple|iphone 16e 256gb': 'https://www.flipkart.com/apple-iphone-16e-black-256-gb/p/itm24bcdb43505bd',
-    'apple|iphone 16e iphone se 4': 'https://www.flipkart.com/apple-iphone-16e-black-256-gb/p/itm24bcdb43505bd',
-    'apple|iphone 17 pro max': 'https://www.croma.com/apple-iphone-17-pro-max-256gb-deep-blue-/p/317435',
-    'apple|iphone air': 'https://www.flipkart.com/apple-iphone-air-space-black-256-gb/p/itm98092611013dd',
     'lava|agni 4': 'https://www.flipkart.com/lava-agni-4-5g-lunar-mist-256-gb/p/itm7260ce75eee29',
     'lava|bold n2': 'https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c',
     'lava|bold n2 5g': 'https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e',
@@ -163,10 +157,6 @@ INDIA_LISTING = {
     'vivo|y21 5g': 'https://www.croma.com/vivo-y21-5g-8gb-ram-128gb-midnight-blue-/p/322049',
     'xiaomi redmi|redmi note 15': 'https://www.croma.com/redmi-note-15-5g-8gb-ram-128gb-black-/p/320131',
     'xiaomi|14 civi': 'https://www.croma.com/xiaomi-14-civi-5g-8gb-ram-256gb-matcha-green-/p/307339',
-    'apple|iphone 11': 'https://www.flipkart.com/apple-iphone-11-white-128-gb/p/itme32df47ea6742',
-    'apple|iphone 13': 'https://www.flipkart.com/apple-iphone-13-midnight-128-gb/p/itmca361aab1c5b0',
-    'apple|iphone 15': 'https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4',
-    'apple|iphone 15 256gb': 'https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4',
     'poco|x7 pro': 'https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb',
     'poco|x8 5g': 'https://www.flipkart.com/poco-x8-fiery-orange-256-gb/p/itmfbdbeb1f0cbe1',
     'redmi|15 5g': 'https://www.flipkart.com/redmi-15-5g-sandy-purple-128-gb/p/itmd7bced8727891',
