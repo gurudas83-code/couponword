@@ -4323,6 +4323,486 @@
           "value": "Not supported on the reviewed India edition"
         }
       }
+    },
+    "oppo|a6c 4g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; single 13 MP main camera. The 50 MP high-resolution mode uses software upscaling.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization for the 13 MP camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OPPO India does not publish the launch OS version or a model-specific update duration on the reviewed India spec sheet",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical; 900 nits HBM"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        }
+      }
+    },
+    "oppo|a6x 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1570 × 720 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; sole rear camera is 13 MP"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization for the 13 MP camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 15.0; the fluency test is not a software update commitment"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical; 1125 nits HBM"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps on 4 GB versions; certain modes reach 60 fps on other versions"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        }
+      }
+    },
+    "oppo|a17": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/en/smartphones/series-a/a17/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; OPPO lists a main camera and a secondary rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No optical stabilization on the main or secondary rear cameras"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "OPPO does not publish a maximum device input on the reviewed CPH2477 sheet; the adapter rating is not a device limit",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IPX4 splash resistance; no dust rating stated",
+          "source_url": "https://www.oppo.com/en/smartphones/series-a/a17/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 480 nits standard"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "Micro-USB"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        }
+      }
+    },
+    "oppo|a38": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/en/smartphones/series-a/a38/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main plus 2 MP monochrome camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO does not specify optical stabilization for the CPH2579 main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP5X dust and IPX4 splash resistance",
+          "source_url": "https://www.oppo.com/en/smartphones/series-a/a38/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 720 nits in direct sunlight"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 LE"
+        }
+      }
+    },
+    "oppo|f31": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; OPPO India lists 50 MP main and one 2 MP monochrome camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization for the base F31 5G main camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 15 (Android 15) at launch; OPPO India states 2 years of OS updates and 3 years of security updates",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-oppo-f31-series-5g-in-india/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1400 nits HBM"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        }
+      }
+    },
+    "oppo|f31 pro plus": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main plus 2 MP monochrome"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 15 (Android 15) at launch; OPPO India states 2 years of OS updates and 3 years of security updates",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-oppo-f31-series-5g-in-india/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1600 nits HBM"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "oppo|f33 pro 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; the 100° lens is on the 50 MP selfie camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India documents electronic stabilization, but does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69K",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0, 100° field of view"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1400 nits HBM"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        }
+      }
+    },
+    "oppo|f35 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2372 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; the 100° lens is on the 50 MP selfie camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India documents electronic stabilization, but does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68, IP69 and IP69K",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical; 1400 nits HBM"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.1, 100° field of view"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        }
+      }
+    },
+    "oppo|f35 pro 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2772 × 1272 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide, 116° field of view, autofocus"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Two-axis optical stabilization on the 50 MP rear main camera"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68, IP69 and IP69K",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical; 1800 nits HBM"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0, 100° field of view"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        }
+      }
+    },
+    "oppo|find x9 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical; 1800 nits HBM"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0 with BLE Audio"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W AIRVOOC"
+        }
+      }
+    },
+    "oppo|find x10": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "Flexible AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2768 × 1272 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated rear ultrawide, f/2.0, 120° field of view, autofocus"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Two-axis optical stabilization on the 200 MP main and 200 MP rear telephoto cameras"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical; 2000 nits HBM"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0, 100° field of view"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.2 with BLE Audio"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (USB 3.2 Gen 1)"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W AIRVOOC"
+        }
+      }
     }
   }
 }

@@ -44,10 +44,11 @@ class MobileIntegrityAuditTests(unittest.TestCase):
         self.assertIn("2026-11-03", dates)
         self.assertIn("2026-11-04", dates)
         # 2026-11-29: Redmi A3 re-checked on mi.com/in (rear 8 MP, 4G only, 90 Hz).
-        # 2026-12-07: only the two India OPPO LTE corrections were re-checked.
+        # 2026-12-07: only the exact OPPO source corrections were re-checked.
         revised_specs = {
-            "oppo|a3x 128gb": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/",
-            "oppo|a5x": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
+            "oppo|a3x 128gb": ("network_support", "4G LTE", "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"),
+            "oppo|a5x": ("network_support", "4G LTE", "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"),
+            "oppo|a38": ("display_refresh_max_hz", 90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
         }
         rereviewed = set()
         for card in self.catalogue["model_cards"]:
@@ -55,11 +56,12 @@ class MobileIntegrityAuditTests(unittest.TestCase):
             if date == "2026-12-07":
                 key = card["model_key"]
                 self.assertIn(key, revised_specs)
-                spec = card["specifications"]["network_support"]
+                field, expected_value, expected_url = revised_specs[key]
+                spec = card["specifications"][field]
                 self.assertEqual(spec["checked_at"], date)
-                self.assertEqual(spec["source_url"], revised_specs[key])
+                self.assertEqual(spec["source_url"], expected_url)
                 self.assertEqual(spec["evidence_status"], "MANUFACTURER_CORRECTED")
-                self.assertEqual(spec["value"], "4G LTE")
+                self.assertEqual(spec["value"], expected_value)
                 rereviewed.add(key)
             else:
                 self.assertIn(date, ("2026-11-03", "2026-11-04", "2026-11-21", "2026-11-29"))
