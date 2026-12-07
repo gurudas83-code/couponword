@@ -4150,10 +4150,9 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "India 4G handset weight unconfirmed; retailer does not publish a figure",
-          "source_url": "https://www.flipkart.com/lava-virat-v1-nilgiri-blue-64-gb/p/itmed225fe6c3db4",
-          "source_kind": "unresolved_evidence",
-          "status": "not_disclosed"
+          "value": "200 g (listed for India 4G, 4 GB / 64 GB)",
+          "source_url": "https://www.telephoneshoppees.com/products/lava-virat-v1-4g-4-64gb",
+          "source_kind": "exact_india_listing"
         }
       }
     },
