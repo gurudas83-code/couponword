@@ -135,6 +135,8 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('vivo|t4x', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
+    ('vivo|t4x 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
     ('realme|c61 6gb ram', 'storage_options'): 'https://c.realme.com/in/post-details/1806593358823456768',
     ('nothing|phone 4b', 'chipset'): 'https://nothing.community/d/59495/2',
     ('nothing|phone 4b', 'wired_charge_reference'): 'https://nothing.community/d/59495/2',
@@ -147,6 +149,7 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('tecno|spark 50 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400',
     ('samsung|galaxy s24', 'gpu'): 'https://www.qualcomm.com/news/releases/2024/01/qualcomm-and-samsung-bring-the-most-advanced-snapdragon-ever-to-',
     ('samsung|galaxy s24 plus', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2400/',
     ('samsung|galaxy s26', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2600/',
@@ -162,6 +165,14 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('tecno|camon 50 ultra', 'comparison_software'): 'https://www.91mobiles.com/reviews/tecno-camon-50-ultra-review/',
+    ('tecno|pova curve 5g', 'display_resolution'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'rear_camera_system'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'ois'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'comparison_software'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'rear_video'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('vivo|s2 5g', 'gpu'): 'https://benchmarks.ul.com/en/hardware/phone/Vivo%2BS2%2Breview',
     ('samsung|galaxy m36 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html',
     ('samsung|galaxy m36 5g mobile velvet', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html',
     ('poco|x8 power 5g', 'ois'): 'https://www.91mobiles.com/reviews/poco-x8-power-review/',

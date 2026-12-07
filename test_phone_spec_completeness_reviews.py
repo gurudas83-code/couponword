@@ -313,3 +313,19 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(extra("s26")["gpu"]["value"], "Samsung Xclipse 960")
         self.assertIn("25 W", extra("s26")["wired_charge_reference"]["value"])
         self.assertIn("3× telephoto", extra("s26 fe")["ois"]["value"])
+
+    def test_exact_fold_tecno_vivo_variants_never_promote_unconfirmed_ois(self):
+        def more(key):
+            return enrich({"model_key": key})["audit_extra_specifications"]
+
+        fold = more("samsung|galaxy z fold 8")
+        self.assertIn("2448 × 1848", fold["display_resolution"]["value"])
+        self.assertIn("45 W", fold["wired_charge_reference"]["value"])
+        self.assertIn("50 MP", fold["rear_ultrawide_note"]["value"])
+        curve = more("tecno|pova curve 5g")
+        self.assertEqual(curve["display_resolution"]["value"], "2436 × 1080 pixels")
+        self.assertIn("no optical", curve["ois"]["value"])
+        self.assertEqual(more("tecno|pova 8 5g")["ois"]["status"], "not_disclosed")
+        self.assertEqual(more("vivo|s2 5g")["ois"]["status"], "conflicting")
+        self.assertIn("Mali-G615", more("vivo|s2 5g")["gpu"]["value"])
+        self.assertEqual(more("vivo|s2 fe")["display_resolution"]["value"], "2800 × 1260 pixels")
