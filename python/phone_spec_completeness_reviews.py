@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
-storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah
+storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah storage_chip
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -152,6 +152,7 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('apple|iphone 11', 'build_material'): 'https://support.apple.com/en-in/108044',
     ('apple|iphone 15', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
     ('apple|iphone 15 256gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
     ('apple|iphone 15 512gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
@@ -202,6 +203,13 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('apple|iphone 15', 'ram_capacity'): 'https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15',
+    ('apple|iphone 15 plus', 'ram_capacity'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus', 'ram_type'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus 256gb', 'ram_capacity'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus 256gb', 'ram_type'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus 256gb', 'storage_chip'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 16', 'ram_capacity'): 'https://www.techinsights.com/ja/node/58611',
     ("karbonn|rebel", "weight"): "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/",
     ("poco|x8 pro max", "weight"): "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
     ("redmi|note 13 5g", "weight"): "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
