@@ -301,8 +301,10 @@ def missing_labels(card: dict, specs: list[tuple[str, dict]], hindi: bool = Fals
     # Skip facts that themselves say the detail is not stated, and wireless
     # charging (the "Charging speed" gap is about the wired maximum).
     for key, fact in (card.get("audit_extra_specifications") or {}).items():
-        value = str(fact.get("value", "")) if isinstance(fact, dict) else ""
-        if key == "wireless_charging" or _UNSTATED_EXTRA.search(value):
+        if not isinstance(fact, dict) or fact.get("status") in ("not_disclosed", "conflicting"):
+            continue
+        value = str(fact.get("value", ""))
+        if key == "wireless_charging" or not value.strip() or _UNSTATED_EXTRA.search(value):
             continue
         present.add(key)
         text += " " + value

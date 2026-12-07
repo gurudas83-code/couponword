@@ -372,3 +372,30 @@ class PhoneCompletenessTests(unittest.TestCase):
         fact = dict(extra("lava|bold n2 5g")["display_resolution"])
         fact.pop("status")
         self.assertFalse(_field_source("lava|bold n2 5g", "display_resolution", fact, ""))
+
+    def test_source_backed_apple_a_z_keeps_model_and_memory_sku_boundaries(self):
+        def extra(k):
+            return enrich({"model_key": "apple|" + k})["audit_extra_specifications"]
+        self.assertIn("Qi", extra("iphone 11")["wireless_charging"]["value"])
+        self.assertIn("Ceramic Shield", extra("iphone 13")["build_material"]["value"])
+        self.assertIn("6 (", extra("iphone 15 plus")["wifi"]["value"])
+        self.assertIn("26 hours", extra("iphone 15 plus")["battery_endurance"]["value"])
+        self.assertNotIn("26 hours", extra("iphone 15")["battery_endurance"]["value"])
+        self.assertIn("256", extra("iphone 15 256gb")["storage_gb"]["value"])
+        self.assertIn("512", extra("iphone 15 512gb")["storage_gb"]["value"])
+        self.assertIn("7 (", extra("iphone 16")["wifi"]["value"])
+        self.assertNotIn("battery_capacity_description", extra("iphone 16"))
+
+    def test_exact_conflict_does_not_fill_detail_page_resolution_gap(self):
+        from python.phone_research_pages import missing_labels
+        card = {
+            "model_key": "example|exact model", "brand": "Example", "model": "Exact model",
+            "missing_specifications": ["display_resolution"],
+            "audit_extra_specifications": {
+                "display_resolution": {"value": "1600 × 720 versus 1612 × 720", "status": "conflicting",
+                                       "source_url": "https://example.test/model"}
+            },
+        }
+        self.assertIn("Display resolution", missing_labels(card, []))
+        card["audit_extra_specifications"]["display_resolution"] = {"value": "1600 × 720"}
+        self.assertNotIn("Display resolution", missing_labels(card, []))
