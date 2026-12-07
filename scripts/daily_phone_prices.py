@@ -875,6 +875,20 @@ def publish(output, snapshot_path=None):
         '<p>Prices vary by storage, colour, seller and delivery PIN. Confirm your variant, '
         'availability and total price at checkout.</p>'
     )
+    page += (
+        '<section class="phone-watch-video" aria-labelledby="phone-watch-video-title">'
+        '<h2 id="phone-watch-video-title">Video guide in Hindi: phones under ₹30,000</h2>'
+        '<p>Gaming, battery, camera and overall picks, with variant prices checked on 7 Dec 2026. '
+        'Prices change, so confirm the current price on the cards below.</p>'
+        '<div style="position:relative;aspect-ratio:16/9;max-width:860px">'
+        '<iframe src="https://www.youtube-nocookie.com/embed/ZjNwO1hEJHI" '
+        'title="₹30,000 से कम में कौन-सा फोन लें? Gaming, Battery, Camera और Overall के Top 3" '
+        'loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen '
+        'style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>'
+        '<p><a href="https://youtu.be/ZjNwO1hEJHI" rel="noopener">Watch on YouTube</a></p>'
+        '</section>'
+    )
     page += render_price_gaps(rows, cards, stores, now)
     page += f'<p><a href="{UPCOMING_ROUTE}">Upcoming phones and India launch checks</a></p>'
     page += (
