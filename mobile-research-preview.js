@@ -674,6 +674,78 @@
         (theirs.length === nums.length && others.indexOf(other) < others.indexOf(entry));
     });
   }
+  var SPEC_ICONS = {
+    performance: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    display: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18.5h3"/>',
+    camera: '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
+    battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M6.5 10v4M9.5 10v4"/>',
+    software: '<rect x="5" y="9" width="14" height="10" rx="2"/><path d="M8 9a4 4 0 0 1 8 0M8.5 5.5 7.5 4M15.5 5.5l1-1.5"/><circle cx="9.5" cy="13" r=".4"/><circle cx="14.5" cy="13" r=".4"/>',
+    connectivity: '<path d="M3.5 9a12 12 0 0 1 17 0M6.5 12.2a7.5 7.5 0 0 1 11 0M9.5 15.3a3.2 3.2 0 0 1 5 0"/><circle cx="12" cy="18.5" r=".6"/>',
+    build: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    other: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'
+  };
+  function specIcon(group) {
+    return '<svg class="spec-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (SPEC_ICONS[group] || SPEC_ICONS.other) + '</svg>';
+  }
+  function specFind(entries, keys, labelPattern) {
+    for (var i = 0; i < keys.length; i += 1) {
+      var hit = entries.find(function (e) { return e.key === keys[i]; });
+      if (hit) return hit.value;
+    }
+    var byLabel = labelPattern && entries.find(function (e) { return labelPattern.test(e.label); });
+    return byLabel ? byLabel.value : "";
+  }
+  function specShort(value, max) {
+    value = String(value || "").replace(/\s*\([^)]*\)?/g, "").replace(/\s+typical\b/i, "")
+      .replace(/^(Qualcomm|MediaTek|Samsung|Google)\s+(?=\S)/i, "").trim();
+    return value.length > max ? value.slice(0, max - 1).replace(/[\s,;]+$/, "") + "…" : value;
+  }
+  function specTileNote(group, note) {
+    if (group === "camera" && /^\d+(\.\d+)?\s*MP$/i.test(note)) return note + " front";
+    if (group === "battery" && /^\d+(\.\d+)?\s*W$/i.test(note)) return note + " charging";
+    return note;
+  }
+  function specHighlights(entries) {
+    // Headline tiles only repeat recorded values; nothing is scored or ranked.
+    var tiles = [
+      ["display", "Display", specFind(entries, ["display_inches", "display_size_description"], /display size/i) ||
+        (String(specFind(entries, ["display_type_description", "display"], /^display( details)?$/i)).match(/\d+(?:\.\d+)?\s*(?:-?\s*inch|″|")/i) || [""])[0],
+        specFind(entries, ["display_refresh_max_hz", "display_refresh_description"], /refresh/i)],
+      ["battery", "Battery", specFind(entries, ["battery_mah_typical", "battery_capacity_description"], /battery capacity/i),
+        specFind(entries, ["wired_charging_max_w", "charging_description"], /wired charging|charging support/i)],
+      ["camera", "Camera", specFind(entries, ["rear_main_mp", "rear_camera_system"], /main camera|rear camera/i),
+        specFind(entries, ["front_mp", "front_camera_system"], /front camera/i)],
+      ["performance", "Processor", specFind(entries, ["chipset"], /^(processor|chipset)$/i), specFind(entries, ["gpu"], /^gpu$/i)]
+    ].filter(function (t) { return t[2]; });
+    if (tiles.length < 2) return "";
+    return '<div class="spec-tiles">' + tiles.map(function (t) {
+      return '<div class="spec-tile"><span class="spec-tile-label">' + specIcon(t[0]) + escapeHtml(t[1]) + '</span>' +
+        '<strong title="' + escapeHtml(t[2]) + '">' + escapeHtml(specShort(t[2], 24)) + '</strong>' +
+        (t[3] ? '<small title="' + escapeHtml(t[3]) + '">' + escapeHtml(specTileNote(t[0], specShort(t[3], 30))) + '</small>' : '') + '</div>';
+    }).join("") + '</div>';
+  }
+  function specBadges(entries) {
+    var all = entries.map(function (e) { return e.label + " " + e.value; }).join(" | ");
+    var network = specFind(entries, ["network_support"], /^network/i);
+    var badges = [];
+    if (/\b5G\b/i.test(network) && !/not 5G|no 5G/i.test(network)) badges.push(["yes", "5G"]);
+    else if (network && (/not 5G|no 5G/i.test(network) || !/5G/i.test(all))) badges.push(["no", "No 5G"]);
+    var ip = all.match(/\bIP(?:X)?\d{2}\b/);
+    if (ip) badges.push(["yes", ip[0] + " rated"]);
+    var security = specFind(entries, ["security_support_years"], /security/i);
+    var years = String(security).match(/(\d+|four|five|six|seven)\s+years?\s+of\s+security|(\d+)\s*years?$/i);
+    if (years) badges.push(["yes", "Security updates: " + (years[1] || years[2]) + " years"]);
+    var ois = specFind(entries, ["ois"], /^(ois|optical (image )?stabili[sz]ation)$/i);
+    if (/^yes\b|hardware optical|rear optical stabili[sz]ation on/i.test(ois)) badges.push(["yes", "OIS"]);
+    var ultrawide = specFind(entries, ["rear_ultrawide_mp"], /ultrawide/i);
+    if (/^no\b|not equipped|no dedicated/i.test(ultrawide)) badges.push(["no", "No ultrawide camera"]);
+    if (!badges.length) return "";
+    return '<div class="spec-badges">' + badges.map(function (b) {
+      return '<span class="spec-badge spec-badge-' + b[0] + '">' + (b[0] === "yes" ? "✓ " : "✕ ") + escapeHtml(b[1]) + '</span>';
+    }).join("") + '</div>';
+  }
+
   function groupedSpecSheet(entries) {
     var buckets = {};
     var sheetSources = [];
@@ -681,7 +753,7 @@
     var order = SPEC_GROUPS.map(function (g) { return [g[0], g[1]]; }).concat([["other", "More details"]]);
     var html = order.filter(function (g) { return buckets[g[0]]; }).map(function (g) {
       var rows = buckets[g[0]].filter(function (entry, _, all) { return !specCovered(entry, all); });
-      return '<section class="spec-group spec-group-' + g[0] + '"><h5>' + escapeHtml(g[1]) + '</h5><ul class="mobile-research-model-specs">' +
+      return '<section class="spec-group spec-group-' + g[0] + '"><h5>' + specIcon(g[0]) + escapeHtml(g[1]) + '</h5><ul class="mobile-research-model-specs">' +
         rows.map(function (entry) {
           var mark = "";
           if (entry.source) {
@@ -693,9 +765,10 @@
           return '<li><span>' + escapeHtml(entry.label) + '</span><strong>' + escapeHtml(entry.value) + mark + '</strong></li>';
         }).join("") + '</ul></section>';
     }).join("");
-    var sourceLine = sheetSources.length ? '<p class="spec-sheet-sources">Sources: ' +
-      sheetSources.map(function (s) { return link(s[0], s[1]); }).join(" · ") + '</p>' : '';
-    return '<p class="mobile-research-known"><strong>Source-backed specifications:</strong></p><div class="spec-sheet">' + html + '</div>' + sourceLine;
+    var sourceLine = sheetSources.length ? '<section class="spec-group spec-group-sources"><h5>' + specIcon("other") + 'Sources</h5><p class="spec-sheet-sources">' +
+      sheetSources.map(function (s) { return link(s[0], s[1]); }).join(" · ") + '</p></section>' : '';
+    return '<p class="mobile-research-known"><strong>Source-backed specifications:</strong></p>' + specHighlights(entries) + specBadges(entries) +
+      '<div class="spec-sheet">' + html + sourceLine + '</div>';
   }
 
   function specValue(key, item) {
