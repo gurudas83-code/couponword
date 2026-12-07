@@ -223,7 +223,7 @@ def _takeaway(model: dict) -> str:
     return standout(short, fit, caveat, _link(url, "Feature evidence"))
 
 
-def _detail(model: dict, checked: str, *, gpu=None) -> str:
+def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
     has_amazon_listing = any(
         urlsplit(model[key]).hostname in {"amazon.in", "www.amazon.in"}
         for key in ("listing", "secondary_listing") if model[key]
@@ -244,6 +244,17 @@ def _detail(model: dict, checked: str, *, gpu=None) -> str:
         from python.phone_graphics_evidence import display_label, short_gpu
         specs += (f'<tr><th scope="row">GPU</th><td>{esc(short_gpu(gpu))}</td>'
                   f'<td>{_link(gpu["source_url"], display_label(gpu))}</td></tr>')
+    from python.spec_sheet import render as render_spec_sheet
+    from python.phone_spec_completeness_reviews import extra_spec_entries
+    entries = [{"key": key, "label": LABELS[key], "value": model["specifications"][key],
+                "source": _spec_sources(model, key)[0][0], "source_label": _spec_sources(model, key)[0][1]}
+               for key in LABELS]
+    if gpu:
+        from python.phone_graphics_evidence import display_label as gpu_label, short_gpu as gpu_short
+        entries.append({"key": "gpu", "label": "GPU", "value": gpu_short(gpu), "source": gpu["source_url"],
+                        "source_label": gpu_label(gpu)})
+    entries += extra_spec_entries(card or {})
+    sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
     return (
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
@@ -257,10 +268,8 @@ def _detail(model: dict, checked: str, *, gpu=None) -> str:
         f'<strong>Historical launch price:</strong> {esc(model["historical_launch_price"])}</p>'
         '<p>Technical rows link to the relevant model, launch or exact-SKU evidence. '
         'Some rows combine sources; retail-listed and regional details are not necessarily manufacturer-confirmed.</p>'
-        f'<div style="overflow:auto"><table><caption>Documented hardware and software</caption>'
-        '<thead><tr><th>Specification</th><th>India audit finding</th><th>Supporting evidence</th></tr></thead>'
-        f'<tbody>{specs}</tbody></table></div>'
-        f'<p><strong>Maker and India distribution:</strong> {esc(model["maker_and_distribution"])}</p>'
+        + sheet
+        + f'<p><strong>Maker and India distribution:</strong> {esc(model["maker_and_distribution"])}</p>'
         '<p>Manufacturer claims are not independent tests. Retailer observations, launch offers, '
         'bank benefits and checkout prices are separate.</p><ul>'
         + "".join("<li>" + link + "</li>" for link in sources if link) + "</ul>"
@@ -375,7 +384,7 @@ def publish(output: Path) -> dict:
         card = _feed_card(model, route or "", checked)
         gpu = card["specifications"].get("gpu")
         from python.phone_spec_completeness_reviews import render_extra_specs
-        detail = _detail(model, checked, gpu=gpu) + render_extra_specs(card)
+        detail = _detail(model, checked, gpu=gpu, card=card)
         if route:
             path = output / route.strip("/") / "index.html"
             prior = path.read_text(encoding="utf-8")

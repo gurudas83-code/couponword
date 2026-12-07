@@ -112,7 +112,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                                    "Price and availability", "FAQ", "Official source and last checked date"):
                         self.assertIn(marker, content)
                     self.assertEqual(len(card["detail_review"]["highlights"]), 4)
-                self.assertGreaterEqual(content.count('class="cr-fact"'), 2)
+                self.assertGreaterEqual(content.count('<ul class="spec-rows"><li>'), 1)
+                self.assertGreaterEqual(content.count('class="spec-source-mark"'), 2)
                 self.assertIn('name="robots" content="noindex,follow"', content)
                 self.assertIn('Maker source', content)
 

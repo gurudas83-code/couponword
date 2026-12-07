@@ -13,7 +13,8 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
 from python.phone_guides import budget_band_cards, budget_band_preview, budget_examples
-from python.phone_spec_completeness_reviews import render_extra_specs
+from python.phone_spec_completeness_reviews import extra_spec_entries, render_extra_specs
+from python.spec_sheet import render as render_spec_sheet
 from python.phone_research_pages import (
     EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
     display_specs, missing_labels, render_catalogue_card,
@@ -203,6 +204,7 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
 <script type="application/ld+json">{jsonld}</script></head>
 <body><a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header><nav aria-label="मुख्य नेविगेशन"><a class="brand" href="/">Coupon World</a>
@@ -300,6 +302,7 @@ def build(destination: Path) -> dict:
         route = PHONE_HUB + slug + "/"
         eng = "/phones/" + slug + "/"
         rows = []
+        sheet_entries = []
         specs = accepted_specs(card)
         for key, item in display_specs(specs):
             label = SPEC_LABELS.get(key, str(item.get("label") or key.replace("_", " ")))
@@ -322,6 +325,7 @@ def build(destination: Path) -> dict:
                     "independent_lab": "स्वतंत्र हार्डवेयर जाँच",
                 }.get(item.get("source_kind"), source_label)
                 value = value.replace("(model number not listed)", "(मॉडल नंबर प्रकाशित नहीं)")
+            sheet_entries.append({"key": key, "label": label, "value": value, "source": source, "source_label": source_label})
             rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                         f'<td><a href="{esc(source)}" rel="noopener noreferrer" target="_blank">{esc(source_label)}</a>'
                         + (f' · जाँच: {esc(checked)}' if checked else '') + '</td></tr>')
@@ -357,12 +361,10 @@ def build(destination: Path) -> dict:
                 f'<p class="byline">स्रोतों की रिसर्च जाँच: {esc(card.get("research_checked_at") or "तिथि उपलब्ध नहीं")}</p>'
                 + model_decision_lens(card, hindi=True) +
                 '<section><h2>निर्माता से दर्ज स्पेसिफिकेशन</h2>'
-                '<div class="mobile-fact-table-wrap"><table class="mobile-fact-table">'
-                '<thead><tr><th>तकनीकी जानकारी</th><th>दर्ज मान</th><th>प्रमाण</th></tr></thead>'
-                '<tbody>' + "".join(rows) + '</tbody></table></div>'
+                + render_spec_sheet(sheet_entries + extra_spec_entries(card, hindi=True), True,
+                                    sources_note="कंपनी के स्पेसिफिकेशन, हाथ से की गई जाँच नहीं।") +
                 '<p>स्पेसिफिकेशन कंपनी के पेज से जैसे के तैसे लिए गए हैं; मॉडल और फीचर के नाम अंग्रेज़ी में रखे हैं'
                 ' ताकि पहचानने में गलती न हो।</p></section>'
-                + render_extra_specs(card, hindi=True) +
                 '<section><h2>अपूर्ण जानकारी और सावधानियाँ</h2>'
                 f'<p>{("ये बातें अभी कंपनी के पेज से पक्की नहीं हुईं: " + esc(missing_text) + "।") if missing_text else "मुख्य स्पेसिफिकेशन हमारे पास हैं, फिर भी खरीदने से पहले अपना वेरिएंट ज़रूर जाँचें।"}</p>'
                 + ('<p>पुरानी कीमत से बस अंदाज़ा मिलता है कि फोन आपके बजट के आसपास है या नहीं। '

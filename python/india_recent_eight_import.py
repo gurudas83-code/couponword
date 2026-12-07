@@ -438,6 +438,12 @@ def _detail_page(card: dict) -> str:
         '" rel="noopener noreferrer" target="_blank">' + escape(display_label(field) if key == 'gpu' else 'Maker source') + '</a></dd></div>'
         for key, field in card["specifications"].items()
     )
+    from python.spec_sheet import render as render_spec_sheet
+    from python.phone_spec_completeness_reviews import extra_spec_entries
+    sheet = render_spec_sheet([{"key": key, "label": _field_name(key),
+                                "value": _unit_style(short_gpu(field) if key == 'gpu' else field["value"]),
+                                "source": field["source_url"], "source_label": display_label(field) if key == 'gpu' else 'Maker source'}
+                               for key, field in card["specifications"].items()] + extra_spec_entries(card))
     links = "".join(
         '<li><a href="' + escape(x["url"], quote=True) +
         '" target="_blank" rel="noopener noreferrer nofollow' +
@@ -510,10 +516,10 @@ def _detail_page(card: dict) -> str:
         + visual
         + '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>'
         + '<h2>Specifications</h2>' +
-        ('<dl class="cr-detail-facts">' + specs + '</dl>' if specs else
+        (sheet if sheet else
          '<p>Manufacturer model source is recorded; technical fields are pending '
          'source-by-source verification. Do not assume missing specifications.</p>') +
-        render_extra_specs(card) + '<h2>Price and availability</h2>'
+        '<h2>Price and availability</h2>'
         + price_note + ("" if fold6 else dated_note) + '<h2>Check retailer listings</h2><ul>' + links + '</ul>'
         '<p><a href="' + escape(card["manufacturer_page"], quote=True) +
         '" rel="noopener noreferrer" target="_blank">Official manufacturer page '

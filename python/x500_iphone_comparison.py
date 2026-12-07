@@ -43,6 +43,7 @@ def page(title: str, description: str, canonical: str, body: str, schema: dict) 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta name="robots" content="index,follow"><link rel="canonical" href="{e(canonical)}">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":"))}</script>{STYLE}</head>
 <body><header class="top"><div class="wrap"><a href="{SITE}/">Coupon World</a> · <a href="{SITE}/phones/">Phones</a> · <a href="{SITE}/compare/">Compare</a></div></header>
 <main class="wrap">{body}</main><footer class="wrap"><p><a href="{SITE}/">Coupon World</a> · Source-linked research; prices and availability can change.</p></footer></body></html>"""
@@ -68,7 +69,8 @@ def vivo_page(destination: Path) -> str:
         ("Telephoto extender", "200mm-equivalent vivo ZEISS Telephoto Extender Gen 2 supported; accessory sold separately"),
         ("Availability", "India sale from 3 December 2026 through vivo e-store, Flipkart, Amazon and retail partners"),
     ]
-    rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts)
+    from python.spec_sheet import render as render_spec_sheet
+    sheet = render_spec_sheet([{"key": "", "label": k, "value": v} for k, v in facts])
     body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › vivo X500 Pro</p>
 <article class="hero"><span class="badge">Official India model · Research checked {CHECKED}</span>
 <h1>vivo X500 Pro Price in India and Full Specifications</h1>
@@ -76,7 +78,7 @@ def vivo_page(destination: Path) -> str:
 <p class="notice">Official vivo India e-store price for the listed India variant. This is not a live retailer deal or a guaranteed final payable price.</p>
 <a class="cta" href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">View on vivo India e-Store ↗</a>
 <a class="cta" href="{VIVO_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
-<section><h2>vivo X500 Pro technical specifications</h2><div style="overflow-x:auto"><table class="facts">{rows}</table></div></section>
+<section><h2>vivo X500 Pro technical specifications</h2>{sheet}</section>
 <section><h2>Who should choose the vivo X500 Pro?</h2><div class="grid"><div class="good"><h3>Choose vivo if you want</h3><ul><li>ZEISS telephoto photography and long-range portraits</li><li>Much larger battery and faster wired charging</li><li>Compact flagship size with a high-refresh LTPO screen</li><li>Android flexibility and long stated update support</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Some brightness, battery and performance figures are laboratory claims.</li><li>Telephoto extender is an additional accessory, not included with the standard phone.</li><li>Confirm the exact colour, stock, warranty and final price at checkout.</li></ul></div></div></section>
 <section><h2>Official vivo sources</h2><ul><li><a href="{VIVO_PARAM}" target="_blank" rel="nofollow noopener">vivo India parameter/specification page ↗</a></li><li><a href="https://www.mediatek.com/products/smartphones/mediatek-dimensity-9600-pro" target="_blank" rel="nofollow noopener">MediaTek Dimensity 9600 Pro GPU specifications ↗</a></li><li><a href="{VIVO_URL}" target="_blank" rel="nofollow noopener">vivo India X500 Pro product page ↗</a></li><li><a href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">vivo India e-Store listing ↗</a></li><li><a href="{VIVO_NEWS}" target="_blank" rel="nofollow noopener">vivo India sale announcement ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
@@ -106,7 +108,8 @@ def iphone_page(destination: Path) -> str:
         ("Colours", "Burgundy, Glacier, Silver and Black"),
         ("Availability", "Apple India says available from 18 September 2026"),
     ]
-    rows = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts)
+    from python.spec_sheet import render as render_spec_sheet
+    sheet = render_spec_sheet([{"key": "", "label": k, "value": v} for k, v in facts])
     body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › iPhone 18 Pro</p>
 <article class="hero"><span class="badge">Official Apple India model · Research checked {CHECKED}</span>
 <h1>iPhone 18 Pro Price in India and Full Specifications</h1>
@@ -114,7 +117,7 @@ def iphone_page(destination: Path) -> str:
 <p class="notice">Apple India listed price for the 256GB configuration. Colour, capacity, offers, delivery and final checkout price can vary.</p>
 <a class="cta" href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">View on Apple India Store ↗</a>
 <a class="cta" href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
-<section><h2>iPhone 18 Pro technical specifications</h2><div style="overflow-x:auto"><table class="facts">{rows}</table></div></section>
+<section><h2>iPhone 18 Pro technical specifications</h2>{sheet}</section>
 <section><h2>Who should choose the iPhone 18 Pro?</h2><div class="grid"><div class="good"><h3>Choose iPhone if you want</h3><ul><li>Consistent pro video, ProRes and Apple ecosystem integration</li><li>Long-term iOS support and Apple Intelligence features</li><li>Compact 6.3-inch flagship with strong camera versatility</li><li>Apple Store service, resale ecosystem and accessories</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Apple does not publish battery capacity in mAh.</li><li>Charging adapter is sold separately.</li><li>Confirm storage and colour before comparing prices.</li></ul></div></div></section>
 <section><h2>Official Apple sources</h2><ul><li><a href="{APPLE_SPECS}" target="_blank" rel="nofollow noopener">Apple India technical specifications ↗</a></li><li><a href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Apple India iPhone 18 Pro page ↗</a></li><li><a href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Apple India Store pricing ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""

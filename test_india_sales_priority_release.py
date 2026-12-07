@@ -55,7 +55,8 @@ class IndiaMarketCoverageTests(unittest.TestCase):
             for item in validate()["models"]:
                 page=(root/model_route(item).lstrip("/")/"index.html").read_text(encoding="utf-8")
                 self.assertIn('name="robots" content="noindex,follow"',page)
-                self.assertEqual(page.count("Manufacturer source"),len(item["specs"]))
+                # One source link per recorded spec row in the grouped spec sheet.
+                self.assertEqual(page.count('class="spec-source-mark"'),len(item["specs"]))
                 self.assertIn(item["source_report_url"],page)
                 self.assertNotIn('"@type": "Offer"',page)
                 self.assertNotIn('class="shop-button"',page)
