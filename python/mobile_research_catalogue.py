@@ -391,7 +391,28 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
                 source_host = (urlparse(source_url).hostname or "").casefold()
                 if not source_url.startswith("https://") or source_host.endswith("amazon.in"):
                     continue
+                if (identity == ("samsung", "galaxy s24 5g")
+                        and key == "security_update_policy"
+                        and value == "31 st October, 2031"
+                        and official_url == "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+                        and source_url == "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-fe-blue-256gb-sm-s721blbcins/"):
+                    continue
                 observed = str(raw_item.get("observed_at") or record.get("observed_at") or "")
+                # The manufacturer's retail JSON-LD for this exact India model embeds
+                # the wrong brand skin. Its model campaign and India release identify realme UI.
+                if (record.get("model_key") == "realme|narzo 100x 5g midnight"
+                        and key == "operating_system" and value == "ColorOS 16.0"
+                        and official_url == "https://www.realme.com/in/realme-narzo-100x-5g/specs"):
+                    value = "realme UI 7.0 based on Android 16."
+                    source_url = "https://www.realme.com/in/realme-narzo-100x-5g"
+                    observed = "2026-12-07"
+                if (identity == ("realme", "p4r 5g smartphone")
+                        and key == "operating_system"
+                        and value == "ColorOS 16.0, realme UI 7.0 based on Android 16"
+                        and official_url == "https://www.realme.com/in/realme-p4r-5g/specs"):
+                    value = "realme UI 7.0 based on Android 16."
+                    source_url = "https://www.realme.com/in/realme-p4r-5g"
+                    observed = "2026-12-07"
                 mapped[key] = {
                     "label": TECHNICAL_FIELD_LABELS[key],
                     "value": value,
@@ -463,12 +484,15 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
 # unchanged. Unknown 'corrected' fields fail publication rather than silently
 # superseding existing source evidence.
 APPROVED_SPEC_CORRECTIONS = {
+    ("xiaomi|14", "wired_charging_max_w"): (90, "https://www.mi.com/in/product/xiaomi-14/faq/"),
+    ("samsung|galaxy m06 5g", "security_support_years"): (4, "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"),
     ("oppo|a38", "display_refresh_max_hz"): (90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
     ('oppo|a5x', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a5x/specs/'),
     ('oppo|a3x 128gb', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a3x/specs/'),
     ("samsung|galaxy f05", "network_support"): ("4G LTE", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"),
     ("xiaomi|14 ultra", "network_support"): ("5G", "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"),
     ("poco|x7 pro", "battery_mah_typical"): (6550, "https://www.mi.com/global/support/faq/details/KA-522489/"),
+    ("poco|x7 pro 5g", "battery_mah_typical"): (6550, "https://www.mi.com/global/support/faq/details/KA-522489/"),
     ("samsung|galaxy a57 5g", "chipset"): ("Exynos 1680", "https://news.samsung.com/sg/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-at-awesome-price"),
     ("samsung|galaxy f70 pro 5g", "chipset"): ("Qualcomm Snapdragon 6 Gen 3", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"),
     ("samsung|galaxy m47 5g", "chipset"): ("Qualcomm Snapdragon 6 Gen 3", "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"),
@@ -1166,13 +1190,13 @@ APPLE_MODEL_SUPPLEMENTS = {
         "display_type_description": "6.83-inch 1.5K 120Hz AMOLED display.",
         "chipset": "Qualcomm Snapdragon 8s Gen 4.",
         "rear_camera_system": "50MP Sony OIS main and 8MP ultra-wide cameras.",
-        "battery_and_charging": "6500mAh battery with 90W HyperCharge.",
+        "battery_and_charging": "7550mAh typical in India with 90W wired charging.",
         "durability": "IP68 dust and water resistance.",
     },
     "poco|m7 pro": {
         "display_type_description": "6.67-inch AMOLED display with up to 120Hz refresh rate and 2400 × 1080 resolution.",
         "chipset": "MediaTek Dimensity 7025-Ultra.",
-        "rear_camera_system": "50MP OIS main and 2MP depth cameras.",
+        "rear_camera_system": "50MP OIS main and 2MP secondary rear camera.",
         "front_camera_system": "20MP front camera.",
         "battery_and_charging": "5110mAh battery with 45W turbo charging.",
     },
@@ -1202,7 +1226,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "chipset": "Qualcomm Snapdragon 6s Gen 4.",
         "rear_camera_system": "50MP OIS main and 2MP depth cameras.",
         "front_camera_system": "16MP front camera.",
-        "battery_and_charging": "8340mAh battery with 67W HyperCharge.",
+        "battery_and_charging": "9000mAh silicon-carbon battery in India with up to 67W wired charging.",
         "durability": "IP66, IP68, IP69 and IP69K water and dust resistance.",
     },
     "poco|x8 pro max": {
@@ -1282,16 +1306,16 @@ APPLE_MODEL_SUPPLEMENTS = {
     "realme|narzo 100 lite 5g frost": {
         "display_type_description": "17.3cm LCD display with 144Hz refresh rate and HD+ 1570 × 720 resolution.",
         "chipset": "MediaTek Dimensity 6300.",
-        "rear_camera_system": "32MP main camera.",
+        "rear_camera_system": "13MP autofocus main camera.",
         "front_camera_system": "5MP front camera.",
-        "battery_and_charging": "6000mAh battery with 45W charging.",
+        "battery_and_charging": "7000mAh typical battery with up to 15W wired charging.",
     },
     "realme|narzo 100 lite 5g thunder": {
         "display_type_description": "17.3cm LCD display with 144Hz refresh rate and HD+ 1570 × 720 resolution.",
         "chipset": "MediaTek Dimensity 6300.",
-        "rear_camera_system": "32MP main camera.",
+        "rear_camera_system": "13MP autofocus main camera.",
         "front_camera_system": "5MP front camera.",
-        "battery_and_charging": "6000mAh battery with 45W charging.",
+        "battery_and_charging": "7000mAh typical battery with up to 15W wired charging.",
     },
     "realme|narzo 100x 5g midnight": {
         "display_type_description": "17.30cm LCD display with 144Hz refresh rate and HD+ 1570 × 720 resolution.",
@@ -1614,10 +1638,10 @@ APPLE_MODEL_SUPPLEMENTS = {
         "network_support": "5G support with 12 5G bands.",
     },
     "samsung|galaxy m14 4g": {
-        "display_type_description": "6.6-inch FHD+ PLS LCD display.",
+        "display_type_description": "6.7-inch FHD+ PLS LCD display.",
         "rear_camera_system": "50MP, 2MP and 2MP triple rear cameras.",
         "front_camera_system": "13MP front camera.",
-        "battery_and_charging": "6000mAh typical battery with 25W fast charging.",
+        "battery_and_charging": "5000mAh typical battery with 25W fast charging.",
         "operating_system": "Android 14 with One UI 6.1.",
         "network_support": "4G LTE.",
     },
@@ -1627,7 +1651,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "rear_camera_system": "50MP main, 5MP ultra-wide and 2MP macro cameras.",
         "front_camera_system": "13MP front camera.",
         "battery_and_charging": "5000mAh battery with 25W fast charging.",
-        "operating_system": "Android 15 with One UI 7.",
+        "operating_system": "Android 14 with One UI Core 6.1 at launch.",
         "network_support": "5G network support.",
     },
     "samsung|galaxy m17 5g": {
@@ -1922,7 +1946,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "display_type_description": "6.36-inch LTPO AMOLED display with 2670 × 1200 resolution and 120Hz refresh rate.",
         "rear_camera_system": "50MP main, 50MP ultra-wide and 50MP telephoto cameras.",
         "front_camera_system": "32MP front camera.",
-        "battery_and_charging": "4610mAh battery with 120W wired charging.",
+        "battery_and_charging": "4610mAh battery; up to 90W wired charging on the phone. Xiaomi India lists a 120W adapter in the box.",
         "durability": "IP68 water and dust resistance.",
     },
     "xiaomi|14 civi": {
@@ -1932,14 +1956,14 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "xiaomi|14 ultra": {
         "display_type_description": "6.73-inch AMOLED display with 3200 × 1440 resolution and 120Hz refresh rate.",
-        "rear_camera_system": "50MP main, 50MP ultra-wide and 50MP telephoto cameras.",
+        "rear_camera_system": "Four 50MP rear cameras: main, ultrawide, 75mm floating telephoto and 120mm periscope telephoto.",
         "front_camera_system": "32MP front camera.",
         "battery_and_charging": "5000mAh battery with 90W wired charging.",
         "durability": "IP68 water and dust resistance.",
     },
     "xiaomi|17 ultra": {
         "display_type_description": "OLED display with 2608 × 1200 resolution and 120Hz refresh rate.",
-        "rear_camera_system": "50MP main, 50MP ultra-wide and 50MP telephoto cameras.",
+        "rear_camera_system": "50MP Light Fusion 1050L main with OIS, 50MP ultrawide, and 200MP Samsung HPE 75–100mm telephoto with OIS.",
         "front_camera_system": "50MP front camera.",
         "battery_and_charging": "6000mAh battery with 90W wired charging.",
         "durability": "IP68 water and dust resistance.",
@@ -2052,6 +2076,17 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
     reviewed_supplement_sources = {
+        ("xiaomi|17 ultra", "rear_camera_system"): ("https://www.mi.com/in/product/xiaomi-17-ultra/specs/", "2026-12-07"),
+        ("xiaomi|14 ultra", "rear_camera_system"): ("https://www.mi.com/in/product/xiaomi-14-ultra/specs/", "2026-12-07"),
+        ("xiaomi|14", "battery_and_charging"): ("https://www.mi.com/in/product/xiaomi-14/faq/", "2026-12-07"),
+        ('samsung|galaxy m16 5g', 'operating_system'): ('https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf#page=185', "2026-12-07"),
+        ('samsung|galaxy m14 4g', 'display_type_description'): ('https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/', "2026-12-07"),
+        ('samsung|galaxy m14 4g', 'battery_and_charging'): ('https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/', "2026-12-07"),
+        ("realme|narzo 100 lite 5g frost", "rear_camera_system"): ("https://www.realme.com/in/realme-narzo-100-lite-5g/specs", "2026-12-07"),
+        ("realme|narzo 100 lite 5g thunder", "rear_camera_system"): ("https://www.realme.com/in/realme-narzo-100-lite-5g/specs", "2026-12-07"),
+        ("poco|x8 5g", "battery_and_charging"): ("https://www.poco.in/product-details/X8", "2026-12-07"),
+        ("poco|f7", "battery_and_charging"): ("https://www.poco.in/product-details/F7", "2026-12-07"),
+        ("poco|m7 pro", "rear_camera_system"): ("https://www.poco.in/product-details/M7Pro", "2026-12-07"),
         ("oppo|k13 turbo", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),
         ("oppo|k13 turbo 5g", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),
         ("oppo|k14x 5g", "durability"): ("https://www.oppo.com/in/smartphones/series-k/k14x-5g/", "2026-12-07"),

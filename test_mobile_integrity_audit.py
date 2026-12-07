@@ -44,8 +44,11 @@ class MobileIntegrityAuditTests(unittest.TestCase):
         self.assertIn("2026-11-03", dates)
         self.assertIn("2026-11-04", dates)
         # 2026-11-29: Redmi A3 re-checked on mi.com/in (rear 8 MP, 4G only, 90 Hz).
-        # 2026-12-07: only the exact OPPO source corrections were re-checked.
+        # 2026-12-07: exact-model OPPO corrections and one India POCO battery were re-checked.
         revised_specs = {
+            "xiaomi|14": ("wired_charging_max_w", 90, "https://www.mi.com/in/product/xiaomi-14/faq/"),
+            "samsung|galaxy m06 5g": ("security_support_years", 4, "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"),
+            "poco|x7 pro 5g": ("battery_mah_typical", 6550, "https://www.mi.com/global/support/faq/details/KA-522489/"),
             "oppo|a3x 128gb": ("network_support", "4G LTE", "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"),
             "oppo|a5x": ("network_support", "4G LTE", "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"),
             "oppo|a38": ("display_refresh_max_hz", 90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
@@ -84,6 +87,9 @@ class MobileIntegrityAuditTests(unittest.TestCase):
         self.assertFalse(safe_url("https://127.0.0.1:8443/"))
         self.assertFalse(safe_url("https://www.amazon.in@attacker.example/"))
         self.assertTrue(safe_url("https://www.croma.com/search/?text=Galaxy%20A56"))
+        self.assertTrue(safe_url("https://www.poco.in/product-details/F7"))
+        self.assertFalse(safe_url("https://www.poco.in/product-details/F7?redirect=unknown"))
+        self.assertFalse(safe_url("https://www.poco.in.evil.example/product-details/F7"))
 
 
 if __name__ == "__main__":

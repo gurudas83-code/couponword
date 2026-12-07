@@ -55,14 +55,15 @@ def vivo_page(destination: Path) -> str:
         ("Display", "6.36-inch LTPO ZEISS Master Color display; 1216×2660; up to 144Hz adaptive refresh; 459 ppi"),
         ("Peak brightness", "6,000 nits local peak; 2,000 nits global peak (vivo lab claims)"),
         ("Processor", "MediaTek Dimensity 9600 Pro; 2nm process"),
+        ("GPU", "Arm G2-Ultra NX, as listed by MediaTek for the Dimensity 9600 Pro"),
         ("Memory / storage", "12GB LPDDR5X Ultra + 256GB UFS 4.1"),
         ("Rear cameras", "50MP ZEISS TrueDynamic main, 64MP ZEISS APO telephoto with AF/OIS, 50MP ZEISS ultra-wide with AF"),
         ("Video", "Native 4K 240fps cinematic slow motion; 4K 120fps telephoto tracking video"),
-        ("Front camera", "Not separately confirmed in the reviewed official India parameter extract"),
+        ("Front camera", "50 MP autofocus, f/2.0 (vivo India)"),
         ("Battery / charging", "6,510mAh typical; 90W wired FlashCharge + 40W wireless FlashCharge"),
         ("Software", "OriginOS 7 based on Android 17; vivo announces 5 OS upgrades and 7 years of security updates"),
         ("Durability", "IP68 and IP69 under controlled laboratory conditions; liquid damage is not covered by warranty"),
-        ("Dimensions / weight", "Official page should be checked for the selected colour and batch; exact values are not reproduced here"),
+        ("Dimensions / weight", "151.78 × 71.92 × 7.95 mm, 192 g (Eternal Black); 151.78 × 71.92 × 8.12 mm, 197 g (Apex Orange). Weights exclude protective display film."),
         ("Colours", "Eternal Black and Apex Orange"),
         ("Telephoto extender", "200mm-equivalent vivo ZEISS Telephoto Extender Gen 2 supported; accessory sold separately"),
         ("Availability", "India sale from 3 December 2026 through vivo e-store, Flipkart, Amazon and retail partners"),
@@ -77,7 +78,7 @@ def vivo_page(destination: Path) -> str:
 <a class="cta" href="{VIVO_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
 <section><h2>vivo X500 Pro technical specifications</h2><div style="overflow-x:auto"><table class="facts">{rows}</table></div></section>
 <section><h2>Who should choose the vivo X500 Pro?</h2><div class="grid"><div class="good"><h3>Choose vivo if you want</h3><ul><li>ZEISS telephoto photography and long-range portraits</li><li>Much larger battery and faster wired charging</li><li>Compact flagship size with a high-refresh LTPO screen</li><li>Android flexibility and long stated update support</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Some brightness, battery and performance figures are laboratory claims.</li><li>Telephoto extender is an additional accessory, not included with the standard phone.</li><li>Confirm the exact colour, stock, warranty and final price at checkout.</li></ul></div></div></section>
-<section><h2>Official vivo sources</h2><ul><li><a href="{VIVO_PARAM}" target="_blank" rel="nofollow noopener">vivo India parameter/specification page ↗</a></li><li><a href="{VIVO_URL}" target="_blank" rel="nofollow noopener">vivo India X500 Pro product page ↗</a></li><li><a href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">vivo India e-Store listing ↗</a></li><li><a href="{VIVO_NEWS}" target="_blank" rel="nofollow noopener">vivo India sale announcement ↗</a></li></ul></section>
+<section><h2>Official vivo sources</h2><ul><li><a href="{VIVO_PARAM}" target="_blank" rel="nofollow noopener">vivo India parameter/specification page ↗</a></li><li><a href="https://www.mediatek.com/products/smartphones/mediatek-dimensity-9600-pro" target="_blank" rel="nofollow noopener">MediaTek Dimensity 9600 Pro GPU specifications ↗</a></li><li><a href="{VIVO_URL}" target="_blank" rel="nofollow noopener">vivo India X500 Pro product page ↗</a></li><li><a href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">vivo India e-Store listing ↗</a></li><li><a href="{VIVO_NEWS}" target="_blank" rel="nofollow noopener">vivo India sale announcement ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
     schema = {"@context": "https://schema.org", "@type": "Product", "name": "vivo X500 Pro", "brand": {"@type": "Brand", "name": "vivo"}, "url": SITE + route}
     return page("vivo X500 Pro Price in India & Full Specifications | Coupon World", "vivo X500 Pro India price ₹1,49,999, camera, ZEISS telephoto, display, battery, charging, OriginOS 7 and official manufacturer sources.", SITE + route, body, schema)

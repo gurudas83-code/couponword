@@ -48,7 +48,26 @@ function fetch(url) {
 let testNow = Date.parse("2026-12-05T12:00:00Z");
 class FixtureDate extends Date { static now() { return testNow; } }
 const context = vm.createContext({window, document, fetch, console, URL, URLSearchParams, Map, Set, Date: FixtureDate});
-vm.runInContext(fs.readFileSync("mobile-research-preview.js", "utf8"), context);
+const previewSource = fs.readFileSync("mobile-research-preview.js", "utf8");
+const cardMarker = "  function renderInventoryCard(card, compact) {";
+assert(previewSource.includes(cardMarker));
+vm.runInContext(previewSource.replace(cardMarker, "  window.__renderInventoryCardForTest = renderInventoryCard;\n" + cardMarker), context);
+const evidenceCard = {
+  ...catalogue.model_cards[0],
+  specifications: {}, frozen_variant_ids: [],
+  missing_specifications: ["gpu", "ip_rating", "display_resolution"],
+  audit_extra_specifications: {
+    gpu: {label: "GPU", value: "Verified graphics", source_url: "https://example.test/chip"},
+    ip_rating: {label: "IP rating", value: "Not disclosed", status: "not_disclosed", source_url: "https://example.test/ip"},
+    display_resolution: {label: "Display resolution", value: "Untrusted source", source_url: "http://example.test/display"}
+  }
+};
+const evidenceHTML = window.__renderInventoryCardForTest(evidenceCard, false);
+assert(evidenceHTML.includes("Verified graphics"));
+const pendingLine = evidenceHTML.match(/<strong>Verification pending:<\/strong> ([^<]*)/)[1];
+assert(!pendingLine.includes("GPU"), "confirmed audited GPU is not pending");
+assert(pendingLine.includes("IP rating"), "not-disclosed evidence must remain pending");
+assert(pendingLine.includes("Display resolution"), "non-HTTPS evidence must remain pending");
 
 const appSource = fs.readFileSync("app.js", "utf8");
 const routeStart = appSource.indexOf("function isExplicitTopThreeQuery(");

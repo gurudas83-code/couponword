@@ -13872,12 +13872,12 @@
           "applicability": "MODEL_SHARED"
         },
         "battery_mah_typical": {
-          "value": 6000,
+          "value": 6550,
           "label": "Battery capacity",
-          "source_url": "https://www.po.co/global/product/poco-x7-pro/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
+          "source_url": "https://www.mi.com/global/support/faq/details/KA-522489/",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
+          "applicability": "INDIA_MARKET_ONLY"
         },
         "wired_charging_max_w": {
           "value": 90,
@@ -20021,11 +20021,11 @@
           "applicability": "MODEL_SHARED"
         },
         "security_support_years": {
-          "value": 6,
+          "value": 4,
           "label": "Security updates",
           "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         }
       },
@@ -24669,11 +24669,11 @@
           "applicability": "MODEL_SHARED"
         },
         "wired_charging_max_w": {
-          "value": 120,
+          "value": 90,
           "label": "Wired charging",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/faq/",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         },
         "ip_rating": {

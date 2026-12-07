@@ -11,7 +11,7 @@ from python.phone_graphics_evidence import _device_source
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_reviews.json"
 ALLOWED = frozenset("""
-storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video
+storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
@@ -58,10 +58,48 @@ APPLE_INDIA_PRODUCT_SPECS = {
 
 # Fixed exact India listing paths, never offer/price evidence.
 EXACT_BRAND_CAMPAIGN = {
+    'poco|x8 5g': 'https://www.poco.in/product-details/X8',
+    'poco|x8 power 5g': 'https://www.poco.in/product-details/X8Power',
+    'poco|x8 pro max': 'https://www.poco.in/product-details/X8ProMax',
+    'poco|c85 5g': 'https://www.poco.in/product-details/C85',
+    'poco|f7': 'https://www.poco.in/product-details/F7',
+    'poco|m7 5g': 'https://www.poco.in/product-details/M75G',
+    'poco|m7 pro': 'https://www.poco.in/product-details/M7Pro',
+    'poco|m8 power 5g': 'https://www.poco.in/product-details/M8Power',
+    'poco|x7 pro': 'https://www.poco.in/product-details/X7Pro',
+    'poco|x7 pro 5g': 'https://www.poco.in/product-details/X7Pro',
     "karbonn|rebel": "https://karbonnr-bel.com/",
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
+EXACT_LAUNCH_FIELD = {
+    ('lava|virat v1 pro 5g', 'wired_charge_reference'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
+}
+
 EXACT_LAUNCH = {
+    'infinix|hot 30i': 'https://www.digit.in/infinix-hot-30i-launched-in-india-here-are-its-5-key-features-67478',
+    'lava|blaze duo 3': 'https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html',
+    'karbonn|rebel pro': 'https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692',
+    'karbonn|rebel': 'https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692',
+    'infinix|hot 11': 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    'xiaomi|14 ultra': 'https://www.fonearena.com/blog/418736/xiaomi-14-ultra-price-india-specifications.html',
+    'xiaomi|14': 'https://www.fonearena.com/blog/418733/xiaomi-14-price-india-specifications.html',
+    'samsung|galaxy m14 4g': 'https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html',
+    'samsung|galaxy m17 5g': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
+    'samsung|galaxy m17 5g mobile moonlight': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
+    'samsung|galaxy m17 5g mobile sapphire': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
+    'samsung|galaxy m47 5g': 'https://www.fonearena.com/blog/486075/samsung-galaxy-m47-5g-price-india-specifications.html',
+    'samsung|galaxy f16 5g': 'https://www.fonearena.com/blog/448621/samsung-galaxy-f16-5g-price-india-specifications.html',
+    'samsung|galaxy f70 5g': 'https://www.gadgets360.com/mobiles/news/samsung-galaxy-f70-5g-price-in-india-goes-on-sale-offers-discounts-specifications-features-12209686',
+    'samsung|galaxy f70 pro 5g': 'https://www.fonearena.com/blog/488661/samsung-galaxy-f70-pro-5g-price-india-specifications.html',
+    'realme|gt 7 pro': 'https://www.gadgets360.com/mobiles/news/realme-gt-7-pro-price-india-launch-sale-date-specifications-7107990',
+    'realme|narzo 100x 5g midnight': 'https://www.gadgets360.com/mobiles/news/realme-narzo-100x-5g-price-in-india-launch-specifications-features-11773821',
+    'realme|p3': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
+    'realme|p3 ultra': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
+    'realme|p4 pro': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
+    'poco|x8 power 5g': 'https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html',
+    'poco|m7 5g': 'https://www.business-standard.com/technology/gadgets/poco-m7-budget-5g-smartphone-launched-with-snapdragon-4-gen-2-price-specs-125030300421_1.html',
+    'poco|x6 neo 5g': 'https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html',
+    'poco|x6 pro 5g': 'https://www.gadgets360.com/mobiles/news/poco-x6-pro-price-in-india-launch-sale-date-specifications-features-4842656',
     'oneplus|n6 lite': 'https://gadgets.beebom.com/news/oneplus-n6-lite-launched-india-key-specs-price-sale-date',
 
     "lava|virat v1 5g": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
@@ -79,17 +117,10 @@ INDIA_LISTING = {
     'apple|iphone 13': 'https://www.flipkart.com/apple-iphone-13-midnight-128-gb/p/itmca361aab1c5b0',
     'apple|iphone 15': 'https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4',
     'apple|iphone 15 256gb': 'https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4',
-    'poco|f7': 'https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a',
-    'poco|m7 5g': 'https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef',
-    'poco|x6 neo 5g': 'https://www.flipkart.com/poco-x6-neo-5g-martian-orange-128-gb/p/itmb53368ff4b262',
     'poco|x7 pro': 'https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb',
     'poco|x8 5g': 'https://www.flipkart.com/poco-x8-fiery-orange-256-gb/p/itmfbdbeb1f0cbe1',
     'redmi|15 5g': 'https://www.flipkart.com/redmi-15-5g-sandy-purple-128-gb/p/itmd7bced8727891',
-    'samsung|galaxy a07 5g': 'https://www.flipkart.com/samsung-galaxy-a07-5g-black-128-gb/p/itm375542879d8d6',
     'samsung|galaxy a17 5g': 'https://www.flipkart.com/samsung-galaxy-a17-5g-blue-128-gb/p/itm14e4e5394d6c7',
-    'samsung|galaxy f22': 'https://www.flipkart.com/samsung-galaxy-f22-denim-black-128-gb/p/itm9f921a1b4f96c',
-    'samsung|galaxy m04': 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-128-gb/p/itm51be2bd2271b2',
-    'samsung|galaxy m04 128gb': 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-128-gb/p/itm51be2bd2271b2',
     'tecno|camon 50 ultra': 'https://www.flipkart.com/tecno-camon-50-ultra-5g-nebula-titanium-256-gb/p/itm89fba76dcabdd',
     'tecno|pova 8 5g': 'https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc',
     'tecno|pova 8 pro 5g': 'https://www.flipkart.com/pova-8-pro-5g/p/itmdbdaacf8daef1',
@@ -97,6 +128,24 @@ INDIA_LISTING = {
     'tecno|pova curve 5g': 'https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267',
     'tecno|spark 50 5g': 'https://www.flipkart.com/tecno-spark-50-5g-mint-green-128-gb/p/itmb3923bf4ff9a6',
 
+    'xiaomi redmi|redmi 13 5g': 'https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689',
+    'samsung|galaxy s24 plus': 'https://www.croma.com/samsung-galaxy-s24-plus-5g-12gb-ram-256gb-cobalt-violet-/p/303862',
+    'samsung|galaxy s26': 'https://www.croma.com/samsung-galaxy-s26-5g-12gb-ram-256gb-black-/p/321482',
+    'samsung|galaxy m14 4g': 'https://www.flipkart.com/samsung-galaxy-m14-sapphire-blue-64-gb/p/itmf0b3183d78466',
+    'samsung|galaxy m17e 5g': 'https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae',
+    'samsung|galaxy f22': 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
+    'samsung|galaxy m04': 'https://www.flipkart.com/samsung-galaxy-m04-light-green-64-gb/p/itm9f66183eb520d',
+    'samsung|galaxy m04 128gb': 'https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077',
+    'samsung|galaxy a07 5g': 'https://www.croma.com/samsung-galaxy-a07-5g-4gb-ram-128gb-black-/p/326646',
+    'samsung|galaxy f05': 'https://www.flipkart.com/x/p/itm84a914081ab93',
+    "redmi|redmi 13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
+    "redmi|redmi 15a 5g": "https://www.croma.com/a/p/322224",
+    "redmi|13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
+    'poco|x8 power 5g': 'https://www.flipkart.com/poco-x8-power/p/itm353bda5b44384',
+    'poco|f7': 'https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a',
+    'poco|m7 5g': 'https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef',
+    'poco|m8 power 5g': 'https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5',
+    'poco|x6 neo 5g': 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
     'oneplus|n6x 5g': 'https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue',
 
     'nothing|phone 4b': 'https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572',
@@ -114,6 +163,19 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('vivo|x200 pro', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-x200-and-x200-pro-with-indias-first-200-mp-zeiss-apo-telephoto-camera-goes-on-sale-with-exciting-offers/',
+    ('xiaomi redmi|redmi 17 5g', 'display_type'): 'https://www.mi.com/global/product/redmi-17-5g/specs/',
+    ('xiaomi redmi|redmi 17 5g', 'display_resolution'): 'https://www.mi.com/global/product/redmi-17-5g/specs/',
+    ('xiaomi redmi|redmi 17 5g', 'comparison_software'): 'https://www.mi.com/sg/support/faq/details/KA-721382/',
+    ('vivo|t5 pro', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|t5 pro', 'comparison_software'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|t5 pro 5g', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|t5 pro 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|v60', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/',
+    ('vivo|v70 elite', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/',
+    ('vivo|t4x', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
+    ('vivo|t4x 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
+    ('realme|c61 6gb ram', 'storage_options'): 'https://c.realme.com/in/post-details/1806593358823456768',
     ('nothing|phone 4b', 'chipset'): 'https://nothing.community/d/59495/2',
     ('nothing|phone 4b', 'wired_charge_reference'): 'https://nothing.community/d/59495/2',
 
@@ -125,6 +187,17 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('karbonn|rebel pro', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
+    ('karbonn|rebel', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
+    ('tecno|spark 50 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400',
+    ('samsung|galaxy s24', 'gpu'): 'https://www.qualcomm.com/news/releases/2024/01/qualcomm-and-samsung-bring-the-most-advanced-snapdragon-ever-to-',
+    ('samsung|galaxy s24 plus', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2400/',
+    ('samsung|galaxy s26', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2600/',
+    ('samsung|galaxy m14 4g', 'gpu'): 'https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/product_brief_-_snapdragon_680_4g_mobile_platform.pdf#page=2',
+    ('samsung|galaxy a07 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
+    ('samsung|galaxy a16 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
+    ('poco|m8 power 5g', 'gpu'): 'https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform',
+    ('poco|x6 neo 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6080',
     ("lava|virat v1 pro 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|bold n2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|shark 2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
@@ -132,6 +205,48 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('karbonn|rebel', 'rear_ultrawide_note'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
+    ('infinix|smart 8 hd', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427',
+    ('samsung|galaxy m04 128gb', 'wired_charge_reference'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('samsung|galaxy m04 128gb', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('samsung|galaxy m04', 'wired_charge_reference'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('samsung|galaxy m04', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('oneplus|n6 5g', 'gpu'): 'https://www.91mobiles.com/oneplus-n6-5g-price-in-india',
+    ('lava|yuva 5g 128gb', 'gpu'): 'https://benchmarks.ul.com/hardware/phone/Lava%2BYuva%2B5G%2Breview',
+    ('lava|blaze duo 3', 'gpu'): 'https://www.91mobiles.com/lava-blaze-duo-3-price-in-india',
+    ('iqoo|z11 5g', 'gpu'): 'https://www.91mobiles.com/iqoo-z11-price-in-india',
+    ('infinix|hot 11', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/infinix-hot-11',
+    ('vivo|x300 ultra', 'comparison_software'): 'https://www.91mobiles.com/reviews/vivo-x300-ultra-review/',
+    ('vivo|x fold6', 'gpu'): 'https://benchmarks.ul.com/en-sc/hardware/tablet/Vivo%2BX%2BFold6%2Breview',
+    ('xiaomi|14 civi', 'display_resolution'): 'https://www.gadgets360.com/mobiles/reviews/xiaomi-14-civi-review-6004424',
+    ('xiaomi|17 ultra', 'comparison_software'): 'https://www.gsmarena.com/xiaomi_17_ultra_global-review-2933p4.php',
+    ('vivo|t5 5g', 'gpu'): 'https://www.91mobiles.com/vivo-t5-5g-price-in-india',
+    ('vivo|t5x', 'ois'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|t5x', 'rear_video'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|t5x 5g', 'ois'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|t5x 5g', 'rear_video'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|v30 pro', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/vivo-v30-pro-review-5414138',
+    ('vivo|v30 pro', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/vivo-v30-pro-review-5414138',
+    ('vivo|v40 pro', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/vivo-v40-pro-review-6900322',
+    ('vivo|x200 fe', 'comparison_software'): 'https://www.fonearena.com/blog/459570/vivo-x200-fe-review.html',
+    ('tecno|camon 50 ultra', 'comparison_software'): 'https://www.91mobiles.com/reviews/tecno-camon-50-ultra-review/',
+    ('tecno|pova curve 5g', 'display_resolution'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'rear_camera_system'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'ois'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'comparison_software'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('tecno|pova curve 5g', 'rear_video'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
+    ('vivo|s2 5g', 'gpu'): 'https://benchmarks.ul.com/en/hardware/phone/Vivo%2BS2%2Breview',
+    ('samsung|galaxy m36 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html',
+    ('samsung|galaxy m36 5g mobile velvet', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html',
+    ('poco|x8 power 5g', 'ois'): 'https://www.91mobiles.com/reviews/poco-x8-power-review/',
+    ('realme|12 pro plus', 'comparison_software'): 'https://indianexpress.com/article/technology/tech-reviews/realme-12-pro-plus-review-9135051/',
+    ('realme|13 pro plus', 'comparison_software'): 'https://www.91mobiles.com/hub/realme-13-pro-plus-review/',
+    ('realme|gt 6', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/realme-gt-6-review-5910870',
+    ('realme|gt 6t', 'comparison_software'): 'https://www.gsmarena.com/realme_gt_6t-review-2730p4.php',
+    ('realme|gt 6t', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/realme-gt-6t-review-6268252',
+    ('realme|gt 7', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/realme-gt-7-and-gt-7t-review-8594110',
+    ('poco|x6 neo 5g', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/poco-x6-neo-first-impressions-5230034',
     ('oneplus|nord 5', 'ip_rating'): 'https://www.indiatoday.in/technology/reviews/story/oneplus-nord-5-review-true-value-for-money-phone-with-slick-performance-and-long-lasting-battery-2752614-2025-07-08',
     ('oneplus|nord ce4', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-nord-ce4-5g-review-5351429',
     ('oneplus|nord ce 6 lite 5g', 'ois'): 'https://gadgets.beebom.com/reviews/oneplus-nord-ce-6-lite-review',
@@ -155,6 +270,7 @@ LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "co
                            "dimensions", "storage_options", "display_brightness", "charging_port",
                            "bluetooth", "wifi", "nfc", "sim_type", "ois"))
 SOURCE_LABELS = {
+    "unresolved_evidence": ("Evidence checked", "जाँचा गया स्रोत"),
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
     "independent_model_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
@@ -162,17 +278,47 @@ SOURCE_LABELS = {
     "matched_chipmaker": ("Chip manufacturer", "चिप निर्माता"),
 }
 
+EXACT_UNRESOLVED_SOURCE = {
+    ('infinix|hot 11', 'ois'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'ip_rating'): 'https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783',
+    ('infinix|smart 8 128gb', 'ip_rating'): 'https://infinixmobiles.in/pages/smart-8-specs',
+    ('karbonn|rebel', 'display_resolution'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
+    ('karbonn|rebel pro', 'display_resolution'): 'https://karbonnr-bel.com/rebel-pro',
+    ('lava|blaze duo 3', 'ois'): 'https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html',
+    ('lava|bold n2', 'rear_ultrawide_note'): 'https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html',
+    ('lava|bold n2', 'ois'): 'https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html',
+    ('lava|bold n2 5g', 'display_resolution'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 5g', 'rear_ultrawide_note'): 'https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e',
+    ('lava|bold n2 5g', 'ois'): 'https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/',
+    ('lava|bold n2 lite', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'ois'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|shark 2 5g', 'display_resolution'): 'https://www.fonearena.com/blog/483657/lava-shark-2-5g-price-specifications.html',
+    ('lava|shark 2 5g', 'ois'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
+    ('lava|virat v1', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1', 'ois'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1 5g', 'ois'): 'https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html',
+    ('lava|virat v1 pro 5g', 'ois'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|yuva 5g 128gb', 'ois'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'ip_rating'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('motorola|moto g34 5g', 'ois'): 'https://www.gadgets360.com/mobiles/reviews/moto-g34-review-4924169',
+}
+
+
 def _field_source(key, field, fact, default):
     url = fact.get("source_url", default)
     if fact.get("source_kind") == "independent_refresh_review":
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
+    if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
+        return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
-        return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")) and url == INDIA_LISTING.get(key)
+        return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")
+                or ((key, field) == ("poco|x6 neo 5g", "ois") and fact.get("status") == "not_disclosed")) and url == INDIA_LISTING.get(key)
     if kind == "exact_launch_report":
-        return field in LISTING_FIELDS and url == EXACT_LAUNCH.get(key)
+        return field in LISTING_FIELDS and url in (EXACT_LAUNCH.get(key), EXACT_LAUNCH_FIELD.get((key, field)))
     if kind == "matched_chipmaker":
         return url == CHIP_SOURCE.get((key, field))
     return kind is None and (_device_source(url) or url == EXACT_BRAND_CAMPAIGN.get(key)
