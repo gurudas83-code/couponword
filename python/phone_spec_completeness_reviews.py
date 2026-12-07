@@ -74,6 +74,29 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    # Exact-model Flipkart listings used only where the maker's India page did not state the field (7 Dec 2026).
+    'apple|iphone 11': 'https://www.flipkart.com/apple-iphone-11-white-128-gb/p/itme32df47ea6742',
+    'apple|iphone 13': 'https://www.flipkart.com/apple-iphone-13-midnight-128-gb/p/itmca361aab1c5b0',
+    'apple|iphone 15': 'https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4',
+    'apple|iphone 15 256gb': 'https://www.flipkart.com/apple-iphone-15-blue-256-gb/p/itm986f66c53cae4',
+    'poco|f7': 'https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a',
+    'poco|m7 5g': 'https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef',
+    'poco|x6 neo 5g': 'https://www.flipkart.com/poco-x6-neo-5g-martian-orange-128-gb/p/itmb53368ff4b262',
+    'poco|x7 pro': 'https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb',
+    'poco|x8 5g': 'https://www.flipkart.com/poco-x8-fiery-orange-256-gb/p/itmfbdbeb1f0cbe1',
+    'redmi|15 5g': 'https://www.flipkart.com/redmi-15-5g-sandy-purple-128-gb/p/itmd7bced8727891',
+    'samsung|galaxy a07 5g': 'https://www.flipkart.com/samsung-galaxy-a07-5g-black-128-gb/p/itm375542879d8d6',
+    'samsung|galaxy a17 5g': 'https://www.flipkart.com/samsung-galaxy-a17-5g-blue-128-gb/p/itm14e4e5394d6c7',
+    'samsung|galaxy f22': 'https://www.flipkart.com/samsung-galaxy-f22-denim-black-128-gb/p/itm9f921a1b4f96c',
+    'samsung|galaxy m04': 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-128-gb/p/itm51be2bd2271b2',
+    'samsung|galaxy m04 128gb': 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-128-gb/p/itm51be2bd2271b2',
+    'tecno|camon 50 ultra': 'https://www.flipkart.com/tecno-camon-50-ultra-5g-nebula-titanium-256-gb/p/itm89fba76dcabdd',
+    'tecno|pova 8 5g': 'https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc',
+    'tecno|pova 8 pro 5g': 'https://www.flipkart.com/pova-8-pro-5g/p/itmdbdaacf8daef1',
+    'tecno|pova curve 2': 'https://www.flipkart.com/tecno-pova-curve-2-5g-melting-silver-128-gb/p/itm1160d6853298d',
+    'tecno|pova curve 5g': 'https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267',
+    'tecno|spark 50 5g': 'https://www.flipkart.com/tecno-spark-50-5g-mint-green-128-gb/p/itmb3923bf4ff9a6',
+
     'oneplus|n6x 5g': 'https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue',
 
     'nothing|phone 4b': 'https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572',
@@ -127,7 +150,10 @@ EXACT_REVIEW = {
 LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "comparison_refresh_note",
                            "battery_capacity_description", "weight", "rear_camera_system",
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
-                           "wired_charge_reference", "ip_rating", "storage_gb"))
+                           "wired_charge_reference", "ip_rating", "storage_gb",
+                           # Plain listing facts, used only when the maker page is silent.
+                           "dimensions", "storage_options", "display_brightness", "charging_port",
+                           "bluetooth", "wifi", "nfc", "sim_type", "ois"))
 SOURCE_LABELS = {
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
