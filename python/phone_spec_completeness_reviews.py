@@ -71,7 +71,16 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel": "https://karbonnr-bel.com/",
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
+EXACT_LAUNCH_FIELD = {
+    ('lava|virat v1 pro 5g', 'wired_charge_reference'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
+}
+
 EXACT_LAUNCH = {
+    'infinix|hot 30i': 'https://www.digit.in/infinix-hot-30i-launched-in-india-here-are-its-5-key-features-67478',
+    'lava|blaze duo 3': 'https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html',
+    'karbonn|rebel pro': 'https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692',
+    'karbonn|rebel': 'https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692',
+    'infinix|hot 11': 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
     'xiaomi|14 ultra': 'https://www.fonearena.com/blog/418736/xiaomi-14-ultra-price-india-specifications.html',
     'xiaomi|14': 'https://www.fonearena.com/blog/418733/xiaomi-14-price-india-specifications.html',
     'samsung|galaxy m14 4g': 'https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html',
@@ -162,6 +171,8 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('karbonn|rebel pro', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
+    ('karbonn|rebel', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
     ('tecno|spark 50 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400',
     ('samsung|galaxy s24', 'gpu'): 'https://www.qualcomm.com/news/releases/2024/01/qualcomm-and-samsung-bring-the-most-advanced-snapdragon-ever-to-',
     ('samsung|galaxy s24 plus', 'gpu'): 'https://semiconductor.samsung.com/processor/mobile-processor/exynos-2400/',
@@ -178,6 +189,16 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('infinix|smart 8 hd', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427',
+    ('samsung|galaxy m04 128gb', 'wired_charge_reference'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('samsung|galaxy m04 128gb', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('samsung|galaxy m04', 'wired_charge_reference'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('samsung|galaxy m04', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs',
+    ('oneplus|n6 5g', 'gpu'): 'https://www.91mobiles.com/oneplus-n6-5g-price-in-india',
+    ('lava|yuva 5g 128gb', 'gpu'): 'https://benchmarks.ul.com/hardware/phone/Lava%2BYuva%2B5G%2Breview',
+    ('lava|blaze duo 3', 'gpu'): 'https://www.91mobiles.com/lava-blaze-duo-3-price-in-india',
+    ('iqoo|z11 5g', 'gpu'): 'https://www.91mobiles.com/iqoo-z11-price-in-india',
+    ('infinix|hot 11', 'comparison_refresh_note'): 'https://gadgets.beebom.com/mobile/infinix-hot-11',
     ('vivo|x300 ultra', 'comparison_software'): 'https://www.91mobiles.com/reviews/vivo-x300-ultra-review/',
     ('vivo|x fold6', 'gpu'): 'https://benchmarks.ul.com/en-sc/hardware/tablet/Vivo%2BX%2BFold6%2Breview',
     ('xiaomi|14 civi', 'display_resolution'): 'https://www.gadgets360.com/mobiles/reviews/xiaomi-14-civi-review-6004424',
@@ -247,7 +268,7 @@ def _field_source(key, field, fact, default):
         return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")
                 or ((key, field) == ("poco|x6 neo 5g", "ois") and fact.get("status") == "not_disclosed")) and url == INDIA_LISTING.get(key)
     if kind == "exact_launch_report":
-        return field in LISTING_FIELDS and url == EXACT_LAUNCH.get(key)
+        return field in LISTING_FIELDS and url in (EXACT_LAUNCH.get(key), EXACT_LAUNCH_FIELD.get((key, field)))
     if kind == "matched_chipmaker":
         return url == CHIP_SOURCE.get((key, field))
     return kind is None and (_device_source(url) or url == EXACT_BRAND_CAMPAIGN.get(key)

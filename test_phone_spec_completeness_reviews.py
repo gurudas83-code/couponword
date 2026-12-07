@@ -165,7 +165,7 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertFalse(_field_source("infinix|hot 30i", "gpu", gpu, ""))
         card = enrich({"model_key": "infinix|note 40x 5g", "specifications": {}})
         extra = card["audit_extra_specifications"]
-        self.assertNotIn("ois", extra)
+        self.assertEqual(extra["ois"]["status"], "conflicting")
         self.assertEqual(extra["display_resolution"]["value"], "2460 × 1080 pixels")
         self.assertIn("18 W", extra["wired_charge_reference"]["value"])
         self.assertEqual(extra["display_resolution"]["source_kind"], "exact_india_listing")
@@ -189,7 +189,8 @@ class PhoneCompletenessTests(unittest.TestCase):
         data = json.loads((dest / "data/india_recent_manufacturer_research.json").read_text())
         card = next(c for c in data["model_cards"] if c["model_key"] == "karbonn|rebel pro")
         self.assertEqual(card["audit_extra_specifications"]["ip_rating"]["value"], "IP64")
-        self.assertIn("More specifications verified", render_extra_specs(card))
+        self.assertIn("More source-verified specifications", render_extra_specs(card))
+        self.assertIn("Chip manufacturer", render_extra_specs(card))
         from python.phone_spec_completeness_reviews import _field_source
         self.assertFalse(_field_source("karbonn|rebel", "ip_rating", {"source_url":"https://karbonnr-bel.com/rebel-pro"}, ""))
 
@@ -197,7 +198,7 @@ class PhoneCompletenessTests(unittest.TestCase):
         standard = enrich({"model_key": "lava|virat v1 5g", "specifications": {}})
         pro = enrich({"model_key": "lava|virat v1 pro 5g", "specifications": {}})
         self.assertIn("10 W charger", standard["audit_extra_specifications"]["wired_charge_reference"]["value"])
-        self.assertNotIn("wired_charge_reference", pro["audit_extra_specifications"])
+        self.assertIn("18 W", pro["audit_extra_specifications"]["wired_charge_reference"]["value"])
         self.assertEqual(pro["audit_extra_specifications"]["gpu"]["value"], "Arm Mali-G57 MC2 (T8200)")
         fusion = enrich({"model_key": "motorola|edge 50 fusion", "specifications": {}})
         ultra = enrich({"model_key": "motorola|edge 50 ultra", "specifications": {}})
@@ -223,7 +224,8 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(lite["specifications"]["rear_main_mp"]["value"], 13)
         self.assertEqual(lite["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
         n6 = enrich({"model_key": "oneplus|n6 5g"})["audit_extra_specifications"]
-        self.assertNotIn("gpu", n6)
+        self.assertIn("Mali-G57 dual-core", n6["gpu"]["value"])
+        self.assertFalse(_field_source("oneplus|n6 lite", "gpu", n6["gpu"], ""))
         self.assertEqual(n6["display_resolution"]["value"], "1570 × 720 pixels")
 
     def test_oppo_lte_variants_do_not_inherit_wifi_5ghz_as_cellular_5g(self):
