@@ -8052,6 +8052,12 @@
         "sim_type": {
           "label": "SIM and microSD",
           "value": "Hybrid SIM or microSD slot; supports up to 1.5 TB microSD"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://www.fonearena.com/blog/448621/samsung-galaxy-f16-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },

@@ -72,6 +72,7 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'samsung|galaxy f16 5g': 'https://www.fonearena.com/blog/448621/samsung-galaxy-f16-5g-price-india-specifications.html',
     'samsung|galaxy f70 5g': 'https://www.gadgets360.com/mobiles/news/samsung-galaxy-f70-5g-price-in-india-goes-on-sale-offers-discounts-specifications-features-12209686',
     'samsung|galaxy f70 pro 5g': 'https://www.fonearena.com/blog/488661/samsung-galaxy-f70-pro-5g-price-india-specifications.html',
     'realme|gt 7 pro': 'https://www.gadgets360.com/mobiles/news/realme-gt-7-pro-price-india-launch-sale-date-specifications-7107990',
