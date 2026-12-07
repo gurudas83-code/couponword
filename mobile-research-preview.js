@@ -452,17 +452,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-exact-battery-gpu", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-iphone16-ram", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-exact-battery-gpu", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-iphone16-ram", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-exact-battery-gpu", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-iphone16-ram", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -1241,6 +1241,7 @@
     if (fact.source_kind === "exact_india_listing") return "Exact India retailer listing";
     if (fact.source_kind === "exact_launch_report") return "India launch coverage";
     if (fact.source_kind === "matched_chipmaker") return "Chip manufacturer";
+    if (fact.source_kind === "manufacturer_interview") return "Manufacturer interview";
     return fallback;
   }
 

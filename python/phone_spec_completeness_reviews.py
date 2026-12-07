@@ -301,6 +301,7 @@ LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "co
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
                            "wired_charge_reference", "ip_rating", "storage_gb"))
 SOURCE_LABELS = {
+    "manufacturer_interview": ("Manufacturer interview", "निर्माता का साक्षात्कार"),
     "unresolved_evidence": ("Evidence checked", "जाँचा गया स्रोत"),
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
@@ -342,6 +343,8 @@ def _field_source(key, field, fact, default):
     if fact.get("source_kind") == "independent_refresh_review":
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
+    if kind == "manufacturer_interview":
+        return field == "ram_capacity" and key in ('apple|iphone 16 plus', 'apple|iphone 16 pro') and url == 'https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s'
     if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
         return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")
     if kind == "independent_model_review":
