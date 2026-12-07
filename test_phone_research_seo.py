@@ -217,7 +217,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 7 + len(expected_under25),
+            len(self.selected) + 8 + len(expected_under25),  # +1: /phones/all/ repository
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
@@ -235,7 +235,7 @@ class ResearchSeoTests(unittest.TestCase):
     def test_no_unreviewed_records_silently_get_seo_pages(self):
         allowed = {slug_for(card) for card in self.selected}
         produced = {p.name for p in (PUBLIC / "phones").iterdir() if p.is_dir()}
-        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro"})
+        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"})
         for page in (PUBLIC / "phones" / "india-market-demand-q3-2026").glob("*/index.html"):
             self.assertIn('name="robots" content="noindex,follow"', page.read_text(encoding="utf-8"))
         self.assertFalse((PUBLIC / "phones" / "apple-iphone-11" / "index.html").exists())

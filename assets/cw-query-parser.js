@@ -42,6 +42,14 @@
     [/अच्छा|बढ़िया|बढिया|जबरदस्त|शानदार|दमदार/g,"good"],
     [/कैमरा/g,"camera"],[/बैटरी/g,"battery"],[/गेमिंग|खेलने/g,"gaming"],
     [/डिस्प्ले|स्क्रीन/g,"display"],[/रैम/g,"ram"],[/स्टोरेज/g,"storage"],
+    [/वनप्लस/g,"oneplus"],[/गैलेक्सी|गैलक्सी/g,"galaxy"],[/पिक्सल|पिक्सेल/g,"pixel"],[/नोट/g,"note"],[/प्रो/g,"pro"],
+    [/मैक्स/g,"max"],[/प्लस/g,"plus"],[/अल्ट्रा/g,"ultra"],[/मिनी/g,"mini"],[/नॉर्ड|नोर्ड/g,"nord"],
+    [/नार्ज़ो|नार्जो/g,"narzo"],[/रेनो/g,"reno"],[/लावा/g,"lava"],[/इनफिनिक्स|इन्फिनिक्स/g,"infinix"],
+    [/टेक्नो/g,"tecno"],[/गूगल/g,"google"],[/एप्पल|ऐपल/g,"apple"],[/फाइव\s*जी|5\s*जी/g,"5g"],[/फोर\s*जी|4\s*जी/g,"4g"],
+    // Spoken model letters before a number: "ए 56" -> "a56", "एम 35" -> "m35".
+    [/(?:^|\s)(एक्स|वाई|जेड|एम|एफ|एस|सी|टी|ए|बी|जी|एन|आर|यू|वी|के|ओ|पी)\s*(?=\d)/g,function(m,l){
+      var map={"ए":"a","बी":"b","सी":"c","एफ":"f","जी":"g","के":"k","एम":"m","एन":"n","ओ":"o","पी":"p","आर":"r","एस":"s","टी":"t","यू":"u","वी":"v","एक्स":"x","वाई":"y","जेड":"z"};
+      return " "+map[l];}],
     [/सैमसंग/g,"samsung"],[/रेडमी/g,"redmi"],[/आईफोन/g,"iphone"],
     [/वनप्लस/g,"oneplus"],[/विवो/g,"vivo"],[/ओप्पो/g,"oppo"],
     [/मोबाइल|स्मार्टफोन|फ़ोन|फोन/g,"phone"],[/टीवी|टेलीविज़न|टेलीविजन/g,"tv"],
@@ -50,6 +58,12 @@
     [/नहीं चाहिए/g,"nahi chahiye"],[/छोड़कर|छोड़कर/g,"chhodkar"],
     [/मुझे|बताओ|दिखाओ|चाहिए|कौन सा|कौनसे|के अंदर|के नीचे|से कम|वाला|वाले|में|का|की|के|और|ज़रा|जरा/g," "]
   ];
+  var MODEL_WORD=/\b(?:samsung|galaxy|iphone|apple|pixel|google|oneplus|nord|redmi|xiaomi|poco|vivo|iqoo|oppo|reno|realme|narzo|motorola|moto|nothing|cmf|lava|infinix|tecno|itel|honor|hmd|nokia|karbonn)\b/;
+  function isShortFollowUp(text) {
+    var words=String(text||"").split(/\s+/).filter(Boolean);
+    if (MODEL_WORD.test(text)) return false;
+    return words.length<=5 || /^(?:aur|and|also|ab|phir|then)\b/.test(text);
+  }
   function modulate(input, previous) {
     var raw=String(input == null ? "" : input).trim().slice(0,240);
     var memory=previous || {};
@@ -63,13 +77,17 @@
     // Replace only number + explicit price magnitude, not TV sizes, RAM, or model names.
     text=text.replace(/(\d+(?:\.\d+)?)\s*(thousand|k)\b/g,function(_,n){return String(Number(n)*1000);})
       .replace(/(\d+(?:\.\d+)?)\s*lakh\b/g,function(_,n){return String(Number(n)*100000);});
-    var explicitPhone=/\b(phone|mobile|smartphone|iphone|galaxy|pixel)\b|फ़ोन|फोन|मोबाइल/i.test(text);
+    var explicitPhone=/\b(phone|mobile|smartphone|iphone|galaxy|pixel|redmi|oneplus|realme|poco|iqoo|vivo|oppo|motorola|moto|nothing|infinix|tecno|lava)\b|फ़ोन|फोन|मोबाइल|गैलेक्सी|आईफोन|रेडमी|वनप्लस|रियलमी|पोको|विवो|ओप्पो|सैमसंग/i.test(text);
     var explicitTv=/\b(tv|television|smart tv|mini led|oled tv|qled)\b|टीवी/i.test(text);
     var explicitAudio=/\b(earbuds?|earphones?|headphones?|tws|audio|buds)\b|ईयरबड/i.test(text);
     var explicitAccessory=/\b(charger|charging adapter|power bank|powerbank|accessor(?:y|ies))\b|चार्जर|पावरबैंक/i.test(text);
     var categories=[explicitPhone,explicitTv,explicitAudio,explicitAccessory].filter(Boolean).length;
     var category=categories>1?"all":explicitTv?"tvs":explicitAudio?"earbuds":explicitAccessory?"accessories":explicitPhone?"phones":(memory.category||"phones");
     terms.forEach(function(pair){text=text.replace(pair[0],pair[1]);});
+    // Spoken/typed model codes: "a 56" -> "a56", "m 35" -> "m35" (not "ram 8 gb", "in 15").
+    text=text.replace(/(^|\s)([a-z]{1,2})\s+(\d{1,3}[a-z]?)(?!\s*(?:gb|tb|mah|hz|k|inch|mp|w|thousand)\b)(?=\s|$)/g,function(m,lead,letters,num){
+      return /^(?:in|at|of|to|me|se|ka|ki|ke|ko|rs|is|on|or|vs)$/.test(letters)?m:lead+letters+num;
+    });
     text=text.replace(/[?।!,]+/g," ").replace(/\s+/g," ").trim();
     var budget=null;
     var priceText=text.match(/(?:₹|rs\.?|inr|rupees|under|below|within|upto|up to|budget|price|maximum|less than)\s*(\d{4,7})\b/i);
@@ -91,7 +109,9 @@
     if(budget!==null && (budget<1000 || budget>1000000)) budget=null;
     var clearBudget=/\b(?:no budget|remove budget|any budget|forget budget)\b|बजट हटाओ/i.test(raw);
     if (clearBudget) budget=null;
-    else if (budget===null && category===memory.category && memory.budget!=null) budget=memory.budget;
+    // Carry the earlier budget only into a short follow-up ("aur camera?", "5g wala"),
+    // never into a fresh question that names a phone model or a brand.
+    else if (budget===null && category===memory.category && memory.budget!=null && isShortFollowUp(text)) budget=memory.budget;
     // Strip only price-amount expressions. Do not turn 55-inch, 8GB or
     // the number inside a model identifier into an assumed price.
     var base=text.replace(/(?:₹|rs\.?|inr|rupees|under|below|within|upto|up to|budget(?: of)?|price|maximum|less than)\s*\d{4,7}\b/gi," ")
