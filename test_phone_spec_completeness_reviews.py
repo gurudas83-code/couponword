@@ -78,6 +78,24 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
 
+    def test_exact_realme_variants_keep_verified_source_details(self):
+        dest = Path(__file__).with_name("public")
+        cards = {c["model_key"]: c for c in json.loads(
+            (dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]}
+        for color in ("frost", "thunder"):
+            c = cards["realme|narzo 100 lite 5g " + color]
+            self.assertEqual(c["specifications"]["rear_camera_system"]["value"], "13MP autofocus main camera.")
+            self.assertEqual(c["specifications"]["battery_mah_typical"]["value"], 7000)
+            self.assertEqual(c["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
+        c = cards["realme|narzo 100x 5g midnight"]
+        self.assertEqual(c["specifications"]["operating_system"]["value"], "realme UI 7.0 based on Android 16.")
+        self.assertEqual(c["specifications"]["operating_system"]["source_url"], "https://www.realme.com/in/realme-narzo-100x-5g")
+        p3 = cards["realme|p3"]["audit_extra_specifications"]
+        self.assertEqual(p3["display_resolution"]["value"], "2400 × 1080 pixels")
+        self.assertIn("three OS upgrades and four years", p3["comparison_software"]["value"])
+        self.assertEqual(cards["realme|p3 ultra"]["audit_extra_specifications"]["ip_rating"]["value"],
+                         "IP66, IP68 and IP69 under manufacturer lab conditions")
+
     def test_poco_x8_india_battery_and_power_variant_do_not_mix(self):
         dest = Path(__file__).with_name("public")
         cards = {c["model_key"]: c for c in json.loads(
