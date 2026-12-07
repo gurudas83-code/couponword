@@ -3794,6 +3794,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C (USB 3.2)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "208 g (with battery)",
+          "source_url": "https://www.lavamobiles.com/smartphones/agni-4"
         }
       }
     },
@@ -3867,6 +3872,12 @@
           "source_url": "https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "181 g (Moonlight Black, 6 GB / 128 GB India launch listing)",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-india-launch-teaser-amazon-listing-specifications-features-10755630",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -3902,6 +3913,12 @@
           "source_url": "https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "187 g (Indus Black, 4 GB / 64 GB India listing)",
+          "source_url": "https://www.flipkart.com/hi/lava-bold-n2-indus-black-64-gb/p/itm525af7ffb8e2c",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -3955,6 +3972,12 @@
           "source_url": "https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "187 g (Billionaire Blue, 4 GB / 64 GB India listing)",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -4006,6 +4029,12 @@
           "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 192 g",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-bold-n2-lite-price-in-india-launch-sale-date-specifications-features-11295122",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -4048,6 +4077,12 @@
           "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "210 g (Sonar Gold, 4 GB / 64 GB India listing)",
+          "source_url": "https://www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -4144,6 +4179,12 @@
           "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "198 g (Sonar Gold, 4 GB / 128 GB India listing)",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-128-gb/p/itm69174bc608491",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -4674,6 +4715,11 @@
         "comparison_software": {
           "label": "Software / security support",
           "value": "Android 15 at launch; Motorola lists one year of OS upgrades and three years of security maintenance"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "198 g",
+          "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563"
         }
       }
     },
@@ -4688,6 +4734,11 @@
         "ois": {
           "label": "Optical stabilization",
           "value": "Motorola lists 3.5° optical stabilization for the camera system"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "186 g",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=609"
         }
       }
     },
@@ -4723,6 +4774,11 @@
           "label": "Software / security support",
           "value": "Seven OS updates and up to seven years of security updates from global launch",
           "source_url": "https://www.motorola.com/in/blogs/press-news/signature-27"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "227 g",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p"
         }
       }
     },
@@ -5404,6 +5460,12 @@
           "value": "5 MP",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "214 g (India 4 GB / 128 GB listings)",
+          "source_url": "https://www.croma.com/oneplus-n6x-5g-4gb-ram-128gb-ice-blue-/p/325440",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -5929,6 +5991,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 189 g (CPH2477)",
+          "source_url": "https://www.oppo.com/en/smartphones/series-a/a17/specs/"
         }
       }
     },
@@ -5965,6 +6032,11 @@
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 5.3 LE"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 190 g (CPH2579)",
+          "source_url": "https://www.oppo.com/en/smartphones/series-a/a38/specs/"
         }
       }
     },
@@ -6283,6 +6355,11 @@
         "wireless_charging": {
           "label": "Wireless charging",
           "value": "Up to 50 W AIRVOOC"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 216 g (India model)",
+          "source_url": "https://www.oppo.com/in/product/find-x10"
         }
       }
     },
@@ -6833,6 +6910,12 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 4K at 60 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "179 g",
+          "source_url": "https://www.flipkart.com/poco-f6-5g-black-512-gb/p/itm847fc18c9acc8",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7067,6 +7150,12 @@
         "storage_options": {
           "label": "Storage configurations",
           "value": "India: 6 GB or 8 GB RAM paired with 128 GB storage"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "225 g (Black, 6 GB / 128 GB India listing)",
+          "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7173,6 +7262,12 @@
           "label": "Front camera",
           "value": "16 MP, f/2.4",
           "source_url": "https://www.mi.com/global/product/poco-x6-pro/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g (Yellow, 8 GB / 256 GB India listing)",
+          "source_url": "https://www.flipkart.com/poco-x6-pro-5g-yellow-512-gb/p/itm46a0b51f57a68",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7207,6 +7302,12 @@
         "storage_options": {
           "label": "Storage configurations",
           "value": "India: 8 GB or 12 GB RAM paired with 256 GB storage; LPDDR5X and UFS 4.0"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "195 g (Nebula Green, 12 GB / 256 GB; India 6,550 mAh listing)",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7241,6 +7342,12 @@
         "storage_options": {
           "label": "Storage configurations",
           "value": "India: 8 GB or 12 GB RAM paired with 256 GB storage; LPDDR5X and UFS 4.0"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "195 g (Nebula Green, 12 GB / 256 GB; India 6,550 mAh listing)",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7278,6 +7385,12 @@
           "label": "Rear video",
           "value": "Up to 1080p at 30 fps",
           "source_url": "https://www.po.co/global/product/poco-x8/specs/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "226 g (Indian 9,000 mAh model, selected India listings)",
+          "source_url": "https://www.flipkart.com/poco-x8-5g-black-256-gb/p/itm54d793f4001d7?ov_redirect=true",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7368,6 +7481,12 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "20 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "218 g (India reviewed handset)",
+          "source_url": "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -8676,6 +8795,12 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g (Starry White, 4 GB / 128 GB India listing)",
+          "source_url": "https://www.flipkart.com/redmi-a3x-midnight-black-128-gb/p/itmae02f9f3f765a",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -8735,6 +8860,12 @@
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "174.5 g (reviewed India handset)",
+          "source_url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -9814,6 +9945,12 @@
           "value": "Up to 15 W via USB-C",
           "source_url": "https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g (Dark Blue, 4 GB / 64 GB India listing)",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -9856,6 +9993,12 @@
           "value": "Up to 15 W via USB-C",
           "source_url": "https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g (Light Green, 4 GB / 128 GB India listing)",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -10912,6 +11055,12 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "13 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "225 g (Terminal Green, 6 GB / 128 GB India listing)",
+          "source_url": "https://www.flipkart.com/tecno-pova-8-5g-16-bit-white-128-gb/p/itm575d24d0ce5fc",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -10928,6 +11077,12 @@
           "label": "Rear ultrawide",
           "value": "8 MP dedicated rear ultrawide",
           "source_url": "https://www.tecno.com/phones/tech-specs/techspecs/pova-8-pro-5g/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "189 g (Tundra Green, India listing)",
+          "source_url": "https://www.flipkart.com/tecno-pova-8-pro-5g-tundra-green-256-gb/p/itmff783095ed31c",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -10956,6 +11111,12 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "13 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "195 g (Storm Titanium, India listing)",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-2-5g/p/itm1160d6853298d?BU=Mobile",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -11014,6 +11175,12 @@
           "value": "Up to 4K at 30 fps",
           "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "177 g (Magic Silver India listing)",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-5g-magic-silver-128-gb/p/itma403c7d655267?ov_redirect=true",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -11048,6 +11215,12 @@
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "210 g (Mint Green, 6 GB / 128 GB India listing)",
+          "source_url": "https://www.flipkart.com/tecno-spark-50-5g-fantasy-purple-128-gb/p/itmb3923bf4ff9a6?q=Tecno+Spark+50+5G",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -11343,7 +11516,7 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "187 g in Authentic Black"
+          "value": "187 g in Authentic Black; 194 g in Passion Red and Sand Beige"
         }
       }
     },

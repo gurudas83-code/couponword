@@ -72,6 +72,8 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH_FIELD = {
+    ("lava|blaze duo 3", "weight"): "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-india-launch-teaser-amazon-listing-specifications-features-10755630",
+    ("lava|bold n2 lite", "weight"): "https://www.gadgets360.com/mobiles/news/lava-bold-n2-lite-price-in-india-launch-sale-date-specifications-features-11295122",
     ("motorola|moto g34 5g", "weight"): "https://www.gadgets360.com/mobiles/news/moto-g34-5g-india-price-launch-specifications-sale-january-17-flipkart-features-4828196",
     ('lava|virat v1 pro 5g', 'wired_charge_reference'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
 }
@@ -190,6 +192,8 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ("poco|x8 pro max", "weight"): "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
+    ("redmi|note 13 5g", "weight"): "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
     ("nothing|phone 3a pro", "weight"): "https://timesofindia.indiatimes.com/technology/reviews/nothing-phone-3a-pro-review-this-is-the-way-to-do-midrange-right/articleshow/120519155.cms",
     ("infinix|smart 20 4g", "weight"): "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
     ('karbonn|rebel', 'rear_ultrawide_note'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
@@ -249,6 +253,27 @@ EXACT_REVIEW = {
     ("iqoo|neo 9 pro", "ip_rating"): "https://www.gadgets360.com/mobiles/reviews/iqoo-neo-9-pro-review-5104455",
     ("infinix|gt 30 pro", "ois"): "https://www.fonearena.com/blog/457383/infinix-gt-30-pro-review.html",
 }
+# Exact handset weight sheets may use a different retailer from other audited fields.
+EXACT_INDIA_WEIGHT_LISTING = {
+    "lava|bold n2": "https://www.flipkart.com/hi/lava-bold-n2-indus-black-64-gb/p/itm525af7ffb8e2c",
+    "lava|bold n2 5g": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
+    "lava|shark 2 5g": "https://www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170",
+    "lava|virat v1 5g": "https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-128-gb/p/itm69174bc608491",
+    "oneplus|n6x 5g": "https://www.croma.com/oneplus-n6x-5g-4gb-ram-128gb-ice-blue-/p/325440",
+    "poco|f6 5g": "https://www.flipkart.com/poco-f6-5g-black-512-gb/p/itm847fc18c9acc8",
+    "poco|x6 pro 5g": "https://www.flipkart.com/poco-x6-pro-5g-yellow-512-gb/p/itm46a0b51f57a68",
+    "poco|x7 pro": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
+    "poco|x7 pro 5g": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
+    "poco|x8 5g": "https://www.flipkart.com/poco-x8-5g-black-256-gb/p/itm54d793f4001d7?ov_redirect=true",
+    "redmi|a3x": "https://www.flipkart.com/redmi-a3x-midnight-black-128-gb/p/itmae02f9f3f765a",
+    "samsung|galaxy m04": "https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1",
+    "tecno|pova 8 5g": "https://www.flipkart.com/tecno-pova-8-5g-16-bit-white-128-gb/p/itm575d24d0ce5fc",
+    "tecno|pova 8 pro 5g": "https://www.flipkart.com/tecno-pova-8-pro-5g-tundra-green-256-gb/p/itmff783095ed31c",
+    "tecno|pova curve 2": "https://www.flipkart.com/tecno-pova-curve-2-5g/p/itm1160d6853298d?BU=Mobile",
+    "tecno|pova curve 5g": "https://www.flipkart.com/tecno-pova-curve-5g-magic-silver-128-gb/p/itma403c7d655267?ov_redirect=true",
+    "tecno|spark 50 5g": "https://www.flipkart.com/tecno-spark-50-5g-fantasy-purple-128-gb/p/itmb3923bf4ff9a6?q=Tecno+Spark+50+5G"
+}
+
 LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "comparison_refresh_note",
                            "battery_capacity_description", "weight", "rear_camera_system",
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
@@ -299,6 +324,8 @@ def _field_source(key, field, fact, default):
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
+        if field == "weight" and url == EXACT_INDIA_WEIGHT_LISTING.get(key):
+            return True
         return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")
                 or ((key, field) == ("poco|x6 neo 5g", "ois") and fact.get("status") == "not_disclosed")) and url == INDIA_LISTING.get(key)
     if kind == "exact_launch_report":
