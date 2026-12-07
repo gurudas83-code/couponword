@@ -1038,6 +1038,51 @@
         "sim_type": {
           "label": "SIM options",
           "value": "Nano-SIM + eSIM; dual eSIM also supported, subject to carrier"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Ceramic Shield front, aluminium body and glass back.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode and second-generation Ultra Wideband.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS; GLONASS, Galileo, QZSS and BeiDou.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K/60 fps; Cinematic mode up to 4K/30 fps.",
+          "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB, 256 GB and 512 GB.",
+          "source_url": "https://support.apple.com/en-in/121030"
         }
       }
     },
@@ -1084,6 +1129,51 @@
         "sim_type": {
           "label": "SIM options",
           "value": "Nano-SIM + eSIM; dual eSIM also supported, subject to carrier"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Titanium frame design, Ceramic Shield front and textured matte glass back.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode and second-generation Ultra Wideband.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Precision dual-frequency GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Main Fusion camera: Dolby Vision up to 4K/120 fps. External recording is required for ProRes at 4K/120 fps.",
+          "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB, 256 GB and 512 GB or 1 TB.",
+          "source_url": "https://support.apple.com/en-in/121031"
         }
       }
     },
@@ -1126,6 +1216,56 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "256 GB / 512 GB / 1 TB"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Titanium frame design, Ceramic Shield front and textured matte glass back.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode and second-generation Ultra Wideband.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Precision dual-frequency GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Main Fusion camera: Dolby Vision up to 4K/120 fps. External recording is required for ProRes at 4K/120 fps.",
+          "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "battery_endurance": {
+          "label": "Apple rated runtime",
+          "value": "India model: up to 33 hours local video or 29 hours streamed video, in Apple testing.",
+          "source_url": "https://support.apple.com/en-in/121032"
         }
       }
     },
@@ -1182,6 +1322,51 @@
           "value": "60 Hz (independent hands-on review; not stated by Apple India)",
           "source_kind": "independent_refresh_review",
           "source_url": "https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Ceramic Shield front, aluminium body and glass back.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2×2 MIMO.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
+          "source_url": "https://support.apple.com/en-in/122208"
         }
       }
     },
@@ -1242,6 +1427,51 @@
           "value": "60 Hz (independent hands-on review; not stated by Apple India)",
           "source_kind": "independent_refresh_review",
           "source_url": "https://www.notebookcheck.net/Apple-s-new-budget-wonder-weapon-against-the-competition-Apple-iPhone-16e-review.1009234.0.html"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Ceramic Shield front, aluminium body and glass back.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2×2 MIMO.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
+          "source_url": "https://support.apple.com/en-in/122208"
         }
       }
     },
@@ -1280,6 +1510,61 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "256 GB / 512 GB"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Ceramic Shield 2 front, aluminium body and glass back.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode and second-generation Ultra Wideband.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Precision dual-frequency GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K/60 fps; Cinematic mode up to 4K/30 fps.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "battery_endurance": {
+          "label": "Apple rated runtime",
+          "value": "India model: up to 30 hours local video or 27 hours streamed video, in Apple testing.",
+          "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
+          "source_url": "https://support.apple.com/en-in/125089"
         }
       }
     },
@@ -1318,6 +1603,61 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "256 GB / 512 GB / 1 TB"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Aluminium unibody with Ceramic Shield 2 on the front and Ceramic Shield on the back.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode and second-generation Ultra Wideband.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Precision dual-frequency GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Main Fusion camera: Dolby Vision up to 4K/120 fps. External recording is required for ProRes at 4K/120 fps.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "battery_endurance": {
+          "label": "Apple rated runtime",
+          "value": "India model: up to 31 hours local video or 28 hours streamed video, in Apple testing.",
+          "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
+          "source_url": "https://support.apple.com/en-in/125090"
         }
       }
     },
@@ -1356,6 +1696,61 @@
         "charging_port": {
           "label": "Connector and data",
           "value": "USB-C; USB 3 up to 10 Gb/s with a suitable cable"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Aluminium unibody with Ceramic Shield 2 on the front and Ceramic Shield on the back.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode and second-generation Ultra Wideband.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Precision dual-frequency GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Main Fusion camera: Dolby Vision up to 4K/120 fps. External recording is required for ProRes at 4K/120 fps.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "battery_endurance": {
+          "label": "Apple rated runtime",
+          "value": "India model: up to 37 hours local video or 33 hours streamed video, in Apple testing.",
+          "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
+          "source_url": "https://support.apple.com/en-in/125091"
         }
       }
     },
@@ -1408,6 +1803,56 @@
           "value": "60 Hz (independent hands-on review; not stated by Apple India)",
           "source_url": "https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html",
           "source_kind": "independent_refresh_review"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Ceramic Shield 2 front, aluminium body and glass back.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2×2 MIMO.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C charging and USB 2 data transfer at up to 480 Mb/s.",
+          "source_url": "https://support.apple.com/en-in/126470"
         }
       }
     },
@@ -1464,6 +1909,56 @@
           "value": "60 Hz (independent hands-on review; not stated by Apple India)",
           "source_url": "https://www.notebookcheck.net/A-big-seller-despite-many-cut-corners-Apple-iPhone-17e-smartphone-review.1260530.0.html",
           "source_kind": "independent_refresh_review"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Ceramic Shield 2 front, aluminium body and glass back.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2×2 MIMO.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "nfc": {
+          "label": "NFC / Ultra Wideband",
+          "value": "NFC reader mode.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS; GLONASS, Galileo, QZSS and BeiDou and NavIC.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "speaker_system": {
+          "label": "Audio playback",
+          "value": "Spatial Audio and Dolby Atmos playback.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
+          "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C charging and USB 2 data transfer at up to 480 Mb/s.",
+          "source_url": "https://support.apple.com/en-in/126470"
         }
       }
     },
