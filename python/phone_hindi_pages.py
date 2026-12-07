@@ -132,6 +132,24 @@ SPEC_LABELS = {
 }
 
 
+def hindi_variant_line(card: dict) -> str:
+    """RAM/storage versions in Hindi, built only from the numbers already on the
+    English page (verified India list, else the source note). Numbers unchanged."""
+    def size(gb: int) -> str:
+        return "1 TB" if gb == 1024 else f"{gb} GB"
+    pairs = [(int(i["ram_gb"]), int(i["storage_gb"])) for i in card.get("verified_india_variants") or []]
+    if pairs:
+        text = " / ".join(f"{ram} GB + {size(st)}" for ram, st in pairs)
+        return f'<p>कंपनी के भारत पेज पर दर्ज RAM/स्टोरेज वेरिएंट: {esc(text)}।</p>'
+    note = str(card.get("physical_variant_note") or "")
+    found = re.findall(r"(\d+)\s*GB\s*\+\s*(\d+)\s*(GB|TB)\b", note)
+    if not found:
+        return ""
+    text = " / ".join(f"{ram} GB + {st} {unit}" for ram, st, unit in dict.fromkeys(found))
+    return (f'<p>स्रोत में दर्ज RAM/स्टोरेज वेरिएंट: {esc(text)} — भारत में कौन-सा वेरिएंट बिकता है, '
+            'यह कंपनी के भारत पेज या विक्रेता पर जाँचें।</p>')
+
+
 def hindi_summary(card: dict, model: str) -> str:
     """A direct, source-backed answer paragraph for search and AI answer engines."""
     def val(key):
@@ -351,6 +369,7 @@ def build(destination: Path) -> dict:
                    'परफॉर्मेंस में कीमत नहीं गिनी जाती। किसी पुरानी कीमत को आज का ऑफर न मानें।</p>'
                    if card.get("research_budget_reference") else
                    '<p>इस फोन की तारीख़ वाली दुकान-कीमत हमारे पास नहीं है, इसलिए इसे किसी बजट रेंज में नहीं रखा गया।</p>') +
+                hindi_variant_line(card) +
                 '<p>खरीदने से पहले भौतिक RAM, स्टोरेज, भारत का मॉडल नंबर, वारंटी, विक्रेता और '
                 'डिलीवरी की स्वतंत्र पुष्टि करें।</p></section>'
                 '<section><h2>इस मॉडल की तुलना करें</h2>'

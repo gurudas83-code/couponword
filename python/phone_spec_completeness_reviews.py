@@ -197,6 +197,30 @@ def enrich(card):
     return card
 
 
+HINDI_EXTRA_LABELS = {
+    # Keyed by the exact English label, so a label carrying a caveat
+    # (e.g. "Wired charging (Google test/reference)") stays as written.
+    "Display brightness": "डिस्प्ले ब्राइटनेस", "Optical stabilization": "कैमरा स्टेबिलाइज़ेशन (OIS)",
+    "Optical image stabilization": "कैमरा स्टेबिलाइज़ेशन (OIS)", "Rear camera stabilization": "रियर कैमरा स्टेबिलाइज़ेशन",
+    "Rear ultrawide": "अल्ट्रा-वाइड कैमरा", "Ultrawide camera": "अल्ट्रा-वाइड कैमरा", "Weight": "वज़न",
+    "Display refresh rate": "डिस्प्ले रिफ्रेश रेट", "Maximum display refresh rate": "अधिकतम डिस्प्ले रिफ्रेश रेट",
+    "Wireless charging": "वायरलेस चार्जिंग", "Wired charging": "वायर्ड चार्जिंग",
+    "Ingress protection": "धूल-पानी से सुरक्षा (IP रेटिंग)", "Dust and water resistance": "धूल-पानी से सुरक्षा",
+    "Water / dust resistance": "धूल-पानी से सुरक्षा", "Dimensions": "आकार",
+    "Dimensions (H × W × D)": "आकार (लंबाई × चौड़ाई × मोटाई)", "Display resolution": "स्क्रीन रेज़ोल्यूशन",
+    "CPU layout": "CPU कोर", "Software / security support": "सॉफ़्टवेयर / सिक्योरिटी सपोर्ट",
+    "Software / updates": "सॉफ़्टवेयर / अपडेट", "Software support": "सॉफ़्टवेयर सपोर्ट",
+    "Launch software": "लॉन्च के समय सॉफ़्टवेयर", "Maker-listed storage options": "कंपनी के बताए स्टोरेज विकल्प",
+    "Storage configurations": "स्टोरेज विकल्प", "Rear video recording": "रियर वीडियो रिकॉर्डिंग", "Rear video": "रियर वीडियो",
+    "USB port": "USB पोर्ट", "Front camera": "फ्रंट कैमरा", "Rear cameras": "रियर कैमरे", "Display type": "डिस्प्ले का प्रकार",
+    "Processor": "प्रोसेसर", "Integrated GPU": "ग्राफ़िक्स प्रोसेसर", "Speakers": "स्पीकर", "Audio": "ऑडियो",
+    "Battery": "बैटरी", "Battery capacity": "बैटरी क्षमता", "Biometrics and sensors": "बायोमेट्रिक और सेंसर",
+    "Security patch schedule": "सिक्योरिटी पैच का अंतराल", "Rated video playback": "कंपनी के अनुसार वीडियो प्लेबैक",
+    "Manufacturer-rated video playback": "कंपनी के अनुसार वीडियो प्लेबैक",
+    "Apple-rated video playback": "Apple के अनुसार वीडियो प्लेबैक",
+}
+
+
 def render_extra_specs(card, *, hindi=False):
     fields = card.get("audit_extra_specifications") or {}
     if not fields:
@@ -207,9 +231,12 @@ def render_extra_specs(card, *, hindi=False):
         title = "स्रोतों से सत्यापित अतिरिक्त स्पेसिफिकेशन" if hindi else "More source-verified specifications"
     def source_label(fact):
         return SOURCE_LABELS.get(fact.get("source_kind"), ("Manufacturer source", "कंपनी का स्रोत"))[int(hindi)]
+    def label(key, fact):
+        # Hindi pages get Hindi field names; values stay exactly as the source wrote them.
+        return HINDI_EXTRA_LABELS.get(fact["label"], fact["label"]) if hindi else fact["label"]
     rows = "".join(
-        f'<div><dt>{escape(fact["label"])}</dt><dd>{escape(fact["value"])} · '
+        f'<div><dt>{escape(label(key, fact))}</dt><dd>{escape(fact["value"])} · '
         f'<a href="{escape(fact["source_url"], quote=True)}">{source_label(fact)}</a></dd></div>'
-        for fact in fields.values()
+        for key, fact in fields.items()
     )
     return f'<section class="phone-audit-extra"><h2>{title}</h2><dl>{rows}</dl></section>'
