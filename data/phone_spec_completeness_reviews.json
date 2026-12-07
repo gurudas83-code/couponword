@@ -94,6 +94,11 @@
           "value": "3110 mAh (11.91 Wh) in the iFixit teardown. Apple’s transport sheet also lists 11.91 Wh for model A2221.",
           "source_url": "https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_11_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -192,6 +197,11 @@
           "value": "3227 mAh (12.41 Wh), documented by iFixit. Apple’s transport sheet also lists 12.41 Wh for model A2633.",
           "source_url": "https://www.ifixit.com/Device/iPhone_13",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_13_iPhone_13_mini_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -299,6 +309,11 @@
           "value": "6 GB in the TechInsights A3090 teardown sample.",
           "source_url": "https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -404,6 +419,11 @@
           "label": "Rated battery capacity",
           "value": "3349 mAh (Apple declared; A3090)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -509,6 +529,11 @@
           "label": "Rated battery capacity",
           "value": "3349 mAh (Apple declared; A3090)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -966,6 +991,11 @@
           "value": "LPDDR5X identified in the A3094 256 GB handset examined by TechInsights.",
           "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1091,6 +1121,11 @@
           "value": "Kioxia 256 GB 3D TLC NAND in the A3094 sample; storage interface not identified in this source.",
           "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1199,6 +1234,11 @@
           "value": "8 GB in the A3287 128 GB handset examined by TechInsights.",
           "source_url": "https://www.techinsights.com/ja/node/58611",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1307,6 +1347,11 @@
           "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
           "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
           "source_kind": "manufacturer_interview"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1409,6 +1454,11 @@
           "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
           "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
           "source_kind": "manufacturer_interview"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://support.apple.com/en-in/120803"
         }
       }
     },
@@ -4589,6 +4639,22 @@
           "value": "201 g",
           "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
         },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Arm Cortex-A76 cores at up to 2.4 GHz and six Cortex-A55 cores at up to 2.0 GHz (Dimensity 6300).",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300",
+          "source_kind": "matched_chipmaker"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Multi-function NFC is listed for the India model.",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual speakers with DTS audio.",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "5000 mAh (typical)",
@@ -4607,11 +4673,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C",
-          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
           "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
         },
         "sim_type": {
@@ -4647,33 +4708,79 @@
           "value": "195.4 g (Titanium Grey, Enchanted Purple); 198.9 g (Sea Breeze Green, Sunset Spice Pink)",
           "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "165.42 × 76.41 × 7.98 mm (Titanium Grey, Enchanted Purple) / 165.42 × 76.41 × 8.18 mm (Sea Breeze Green, Sunset Spice Pink)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB; extended RAM is not physical RAM.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB"
+          "label": "India storage configurations",
+          "value": "128 GB with 6 GB or 8 GB of physical RAM.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "560 nits (typical), 672 nits (peak)"
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 802.11 a/b/g/n/ac/ax"
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Hybrid microSD slot uses the second SIM position; maximum microSD capacity is not stated in the India sheet.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "2 Nano SIMs or 1 Nano SIM + microSD"
+          "value": "Two nano-SIMs or one nano-SIM plus microSD.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "560 nits typical; 672 nits peak.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Up to 4K at 30 fps; 1080p slow motion at 120 fps or 240 fps.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax; a/b/g/n/ac also listed).",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed; the India table does not identify other constellations.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; USB data speed is not specified here.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual speakers with Hi-Res Audio and DTS.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side fingerprint reader, accelerometer, e-compass, gyroscope, ambient light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.42 × 76.41 × 7.98 mm (Titanium Grey, Enchanted Purple) / 165.42 × 76.41 × 8.18 mm (Sea Breeze Green, Sunset Spice Pink)"
         }
       }
     },
@@ -4710,33 +4817,79 @@
           "value": "200 g",
           "source_url": "https://infinixmobiles.in/products/launch-note-60-pro"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "162.37 × 77.17 × 7.45 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical, with a separate extended RAM mode.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB (plus 8 GB extended RAM)"
+          "label": "India storage configurations",
+          "value": "128 GB or 256 GB, each with 8 GB physical RAM.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
+        "build_material": {
+          "label": "Display cover glass",
+          "value": "Corning Gorilla Glass 7i; this does not describe the frame or rear enclosure.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax)"
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Up to 4K at 30 fps; 1080p up to 60 fps in standard recording.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual JBL-tuned speakers, DTS, and Hi-Res Audio/Wireless.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM"
+          "value": "Two nano-SIMs.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG and USB-C earphone support.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "In-display fingerprint, accelerometer, compass, gyroscope, ambient light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.37 × 77.17 × 7.45 mm (H × W × D)"
         }
       }
     },
@@ -4768,9 +4921,29 @@
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical; another 8 GB may be reserved as virtual RAM.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X on the India 8 GB / 128 GB launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "RAM 4 GB | 8 GB; storage 64 GB / 128 GB (as listed)"
+          "label": "India storage configurations",
+          "value": "128 GB in this 8 GB configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1 on the exact India 8 GB / 128 GB launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -4822,29 +4995,58 @@
           "status": "not_disclosed",
           "source_kind": "independent_model_review"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "3 GB physical; the advertised 6 GB includes extended RAM.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated microSD slot compatible with two nano-SIMs; a maximum capacity is not specified in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs plus microSD.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; separate 3.5 mm headphone jack.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Fingerprint reader, accelerometer, e-compass, ambient light and proximity sensors; the gyroscope is software-based.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.60 × 75.60 × 8.5 mm"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "3 GB + 64 GB (RAM expandable up to 6 GB)"
-        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "500 nits (peak)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 802.11 a/b/g/n/ac"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM + microSD"
         }
       }
     },
@@ -4887,24 +5089,59 @@
           "source_url": "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
           "source_kind": "independent_model_review"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on both India storage options.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB or 128 GB, each with 4 GB physical RAM.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC; Infinix India does not specify a version.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated microSD slot up to 2 TB.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "560 nits (typical), 700 nits (HBM)",
-          "source_url": "https://infinixmobiles.in/products/smart-20"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C",
-          "source_url": "https://infinixmobiles.in/products/smart-20"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "Not supported",
+          "value": "560 nits typical; 700 nits in high-brightness mode.",
           "source_url": "https://infinixmobiles.in/products/smart-20"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM + microSD",
+          "value": "Two nano-SIMs and a separate microSD slot.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; separate 3.5 mm headphone jack.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported, per the India technical specifications.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Fingerprint reader, accelerometer, e-compass, ambient light and proximity sensors; software-based gyroscope and infrared blaster.",
           "source_url": "https://infinixmobiles.in/products/smart-20"
         }
       }
@@ -4934,6 +5171,51 @@
           "value": "213 g",
           "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7, 6 and 5.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; data speed is not stated in this sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Ultrasonic fingerprint reader, accelerometer, ambient light, proximity sensor and e-compass.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1 is specified for the 16 GB / 512 GB India version only.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo13"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.37 × 76.71 × 8.13 mm (H × W × D)"
@@ -4941,26 +5223,6 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "RAM 12 GB | 16 GB; storage 256 GB | 512 GB"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 / 6 / 5"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM"
         }
       }
     },
@@ -4988,34 +5250,59 @@
           "value": "216.2 g (Alpha); 220 g (Legend); 221 g (Apex)",
           "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 16 GB + 512 GB",
-          "source_url": "https://shop.iqoo.com/in/product/2067"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C",
-          "source_url": "https://shop.iqoo.com/in/product/2067"
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7, 6 and 5.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
         },
         "bluetooth": {
           "label": "Bluetooth",
-          "value": "Bluetooth 6.0",
-          "source_url": "https://shop.iqoo.com/in/product/2067"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 / 6 / 5",
-          "source_url": "https://shop.iqoo.com/in/product/2067"
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://shop.iqoo.com/in/product/2067"
+          "value": "NFC is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; data speed is not stated in this sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Ultrasonic fingerprint reader, accelerometer, ambient light, proximity sensor, e-compass and gyroscope.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X Ultra up to 9600 Mbps is specified for the 16 GB / 512 GB India version only.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "12 GB + 256 GB / 16 GB + 512 GB",
           "source_url": "https://shop.iqoo.com/in/product/2067"
         }
       }
@@ -5044,6 +5331,31 @@
           "value": "202 g (Dark Knight); 206 g (Triumph Silver)",
           "source_url": "https://www.iqoo.com/in/products/param/iqoo15r"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "3D ultrasonic fingerprint reader, accelerometer, ambient light, proximity sensor, e-compass and gyroscope.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "157.61 × 74.42 × 7.90 mm (Dark Knight) / 8.10 mm thick (Triumph Silver)",
@@ -5062,16 +5374,6 @@
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 6.0",
-          "source_url": "https://shop.iqoo.com/in/product/2068"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7",
-          "source_url": "https://shop.iqoo.com/in/product/2068"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM",
           "source_url": "https://shop.iqoo.com/in/product/2068"
         }
       }
@@ -5105,6 +5407,41 @@
           "value": "196 g (Conqueror Black); 190 g (Fiery Red)",
           "source_url": "https://shop.iqoo.com/in/product/2054?skuId=8336"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; data speed is not stated in this sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity sensor, e-compass and gyroscope are listed; the fingerprint implementation is not specified in this section.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1 for 128 GB; UFS 4.0 for 256 GB.",
+          "source_url": "https://www.iqoo.com/in/products/neo9pro?id=39"
+        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 3000 nits (local peak); 1400 nits (global excitation)",
@@ -5117,22 +5454,6 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "8 GB + 256 GB / 12 GB + 256 GB"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.3"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM"
         }
       }
     },
