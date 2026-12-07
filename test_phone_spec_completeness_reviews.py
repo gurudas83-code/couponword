@@ -78,6 +78,20 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
 
+    def test_p4r_alias_and_redmi_display_fields_use_exact_india_evidence(self):
+        dest = Path(__file__).with_name("public")
+        cards = {c["model_key"]: c for c in json.loads(
+            (dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]}
+        budget = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())
+        cards.update({c["model_key"]: c for c in budget["model_cards"]})
+        self.assertEqual(cards["realme|p4r 5g smartphone"]["specifications"]["operating_system"]["value"],
+                         "realme UI 7.0 based on Android 16.")
+        exact = cards["redmi|15c 5g"]["audit_extra_specifications"]
+        self.assertEqual(exact["display_resolution"]["value"], "1600 × 720 pixels")
+        self.assertIn("HD+", exact["display_type"]["value"])
+        self.assertEqual(cards["redmi|13 5g"]["audit_extra_specifications"]["display_resolution"]["source_kind"],
+                         "exact_india_listing")
+
     def test_exact_realme_variants_keep_verified_source_details(self):
         dest = Path(__file__).with_name("public")
         cards = {c["model_key"]: c for c in json.loads(
