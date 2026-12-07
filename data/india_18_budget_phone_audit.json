@@ -90,7 +90,7 @@
         "chipset": "Dimensity 7025-Ultra",
         "display": "6.67″ AMOLED, 1080×2400, 120 Hz, up to 2,100 nits peak, Gorilla Glass 5; HDR10+/Dolby Vision",
         "memory": "India 6/128 and 8/256; LPDDR4X/UFS 2.2 per OEM; hybrid microSD",
-        "rear_camera_description": "50 MP f/1.5 OIS + 2 MP depth; 20 MP front; rear up to 1080p30",
+        "rear_camera_description": "50 MP OIS main + 2 MP secondary camera; 20 MP front; rear up to 1080p30",
         "battery_and_charging": "5,110 mAh; 45 W; charger listed",
         "os_and_updates": "Android 14 / HyperOS; 2 OS upgrades and 4 years security per launch coverage",
         "connectivity": "India 5G SA n1/3/5/8/28/40/78, NSA n1/3/40/78; Wi-Fi 5; BT 5.3; USB-C; 3.5 mm; stereo Dolby Atmos; in-display fingerprint",

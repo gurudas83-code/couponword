@@ -5256,6 +5256,530 @@
           "value": "32 MP autofocus, f/2.4"
         }
       }
+    },
+    "oppo|reno 12 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12-pro/specs/",
+      "fields": {
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "80 W SUPERVOOC charging system; charging speed depends on use of a compatible adapter",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 14.1 (Android 14) at launch; OPPO India announced three years of OS updates and four years of security updates",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits adjustable; 1200 nits in sunlight"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "poco|c85 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/C85",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the India dual-camera specification"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "POCO India does not specify optical stabilization for the 50 MP main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "660 nits typical; 810 nits high-brightness mode"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS (Android 15) at launch; two years of OS updates and four years of security updates"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 33 W wired charging, 33 W adapter included; up to 10 W wired reverse charging"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.0"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "211 g"
+        }
+      }
+    },
+    "poco|f6 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.po.co/global/product/poco-f6/specs/",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical image stabilization on the 50 MP Sony IMX882 main camera; electronic stabilization also listed",
+          "source_url": "https://www.po.co/global/product/poco-f6/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.mi.com/uk/support/faq/details/KA-165389/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000–1200 nits high-brightness mode; 2400 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP, f/2.2"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps"
+        }
+      }
+    },
+    "poco|f7": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/F7",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2772 × 1280 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical and electronic stabilization on the 50 MP Sony IMX882 main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 2 (Android 15) at launch; four Android version upgrades and six years of security updates"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66 and IP68; POCO also lists IP69 support",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3200 nits peak"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 12 GB RAM with 256 GB or 512 GB storage"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP, f/2.2"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "222 g"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7550 mAh typical for India; do not use the 6500 mAh global figure"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "90 W Turbo Charging; up to 22.5 W wired reverse charging"
+        }
+      }
+    },
+    "poco|m7 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/M75G",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.88-inch HD+ LCD panel with adaptive refresh up to 120 Hz"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1640 × 720 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is specified in the 50 MP dual-camera setup"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "POCO India does not specify optical stabilization on the main camera",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 18 W phone charging; the 33 W rating refers to the included adapter"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS (Android 14) at launch; two years of Android updates and four years of security updates reported at the India launch",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.business-standard.com/technology/gadgets/poco-m7-budget-5g-smartphone-launched-with-snapdragon-4-gen-2-price-specs-125030300421_1.html"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP52"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 205 g"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India unlocked listings: 6 GB + 128 GB and 8 GB + 128 GB; UFS 2.2"
+        }
+      }
+    },
+    "poco|m7 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/M7Pro",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; the rear module has a 50 MP OIS main camera and one 2 MP secondary camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS (Android 14) at launch; POCO India lists a 2+4 update policy (OS upgrades/security years)"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2100 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP, f/2.45"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 6 GB + 128 GB or 8 GB + 256 GB; LPDDR4X and UFS 2.2"
+        }
+      }
+    },
+    "poco|m8 power 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/M8Power",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Qualcomm Snapdragon 4 Gen 4"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Qualcomm Adreno; Qualcomm does not publish a numeric GPU model for this platform",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.99-inch AMOLED (OLED)"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2396 × 1080 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP Light Fusion 400 main camera in a dual-camera setup"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed for the India model",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "POCO India does not specify optical stabilization for the 50 MP main camera",
+          "status": "not_disclosed"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "8000 mAh typical"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired and 22.5 W wired reverse charging; 45 W adapter included"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 3 (Android 16) at launch; four Android generation upgrades and six years of security updates"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1200 nits high-brightness mode; 1800 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 6 GB or 8 GB RAM paired with 128 GB storage"
+        }
+      }
+    },
+    "poco|x6 neo 5g": {
+      "source_kind": "exact_india_listing",
+      "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G57 MC2",
+          "source_kind": "matched_chipmaker",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6080"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.67-inch FHD+ AMOLED",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "108 MP main plus a 2 MP secondary camera",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide listed in the dual rear camera specifications",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization is not specified in the reviewed exact India listing",
+          "status": "not_disclosed",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Supports up to 33 W wired charging",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "MIUI 14 (Android 13) at launch; two Android upgrades and four years of security updates reported in an India hands-on",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/poco-x6-neo-first-impressions-5230034"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "175 g",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4"
+        }
+      }
+    },
+    "poco|x6 pro 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.mi.com/global/support/faq/details/KA-90062/",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 64 MP rear main camera; electronic stabilization also listed",
+          "source_url": "https://www.mi.com/global/product/poco-x6-pro/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS (Android 14) at launch; three OS upgrades and four years of security updates reported at the India launch",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/poco-x6-pro-price-in-india-launch-sale-date-specifications-features-4842656"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1200 nits typical high-brightness mode; up to 1800 nits peak",
+          "source_url": "https://www.mi.com/global/product/poco-x6-pro/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP, f/2.4",
+          "source_url": "https://www.mi.com/global/product/poco-x6-pro/"
+        }
+      }
+    },
+    "poco|x7 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/X7Pro",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 2 (Android 15) at launch; three years of Android updates and four years of security updates"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66 and IP68; POCO also lists IP69 support for India"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3200 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "90 W Turbo Charging with a 90 W adapter included"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 8 GB or 12 GB RAM paired with 256 GB storage; LPDDR5X and UFS 4.0"
+        }
+      }
+    },
+    "poco|x7 pro 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.poco.in/product-details/X7Pro",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 2 (Android 15) at launch; three years of Android updates and four years of security updates"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66 and IP68; POCO also lists IP69 support for India"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3200 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "90 W Turbo Charging with a 90 W adapter included"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 8 GB or 12 GB RAM paired with 256 GB storage; LPDDR5X and UFS 4.0"
+        }
+      }
     }
   }
 }

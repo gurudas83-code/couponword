@@ -78,6 +78,23 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
 
+    def test_poco_india_model_scoped_evidence(self):
+        from python.phone_spec_completeness_reviews import _field_source
+        dest = Path(__file__).with_name("public")
+        cards = {c["model_key"]: c for c in json.loads(
+            (dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]}
+        for key in ("poco|x7 pro", "poco|x7 pro 5g"):
+            self.assertEqual(cards[key]["specifications"]["battery_mah_typical"]["value"], 6550)
+        self.assertIn("7550mAh", cards["poco|f7"]["specifications"]["battery_and_charging"]["value"])
+        m8 = cards["poco|m8 power 5g"]["audit_extra_specifications"]
+        self.assertEqual(m8["chipset"]["value"], "Qualcomm Snapdragon 4 Gen 4")
+        self.assertEqual(m8["display_resolution"]["source_kind"], "exact_india_listing")
+        self.assertEqual(m8["gpu"]["source_kind"], "matched_chipmaker")
+        self.assertEqual(m8["ois"]["status"], "not_disclosed")
+        self.assertFalse(_field_source("poco|m7 5g", "gpu", m8["gpu"], ""))
+        self.assertIn("18 W phone charging", enrich({"model_key": "poco|m7 5g"}
+                      )["audit_extra_specifications"]["wired_charge_reference"]["value"])
+
     def test_oppo_india_conflicts_are_not_confirmed_specs(self):
         dest = Path(__file__).with_name("public")
         cards = {c["model_key"]: c for c in json.loads(

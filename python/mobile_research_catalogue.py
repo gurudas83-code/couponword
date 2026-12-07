@@ -469,6 +469,7 @@ APPROVED_SPEC_CORRECTIONS = {
     ("samsung|galaxy f05", "network_support"): ("4G LTE", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"),
     ("xiaomi|14 ultra", "network_support"): ("5G", "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"),
     ("poco|x7 pro", "battery_mah_typical"): (6550, "https://www.mi.com/global/support/faq/details/KA-522489/"),
+    ("poco|x7 pro 5g", "battery_mah_typical"): (6550, "https://www.mi.com/global/support/faq/details/KA-522489/"),
     ("samsung|galaxy a57 5g", "chipset"): ("Exynos 1680", "https://news.samsung.com/sg/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-at-awesome-price"),
     ("samsung|galaxy f70 pro 5g", "chipset"): ("Qualcomm Snapdragon 6 Gen 3", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"),
     ("samsung|galaxy m47 5g", "chipset"): ("Qualcomm Snapdragon 6 Gen 3", "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"),
@@ -1166,13 +1167,13 @@ APPLE_MODEL_SUPPLEMENTS = {
         "display_type_description": "6.83-inch 1.5K 120Hz AMOLED display.",
         "chipset": "Qualcomm Snapdragon 8s Gen 4.",
         "rear_camera_system": "50MP Sony OIS main and 8MP ultra-wide cameras.",
-        "battery_and_charging": "6500mAh battery with 90W HyperCharge.",
+        "battery_and_charging": "7550mAh typical in India with 90W wired charging.",
         "durability": "IP68 dust and water resistance.",
     },
     "poco|m7 pro": {
         "display_type_description": "6.67-inch AMOLED display with up to 120Hz refresh rate and 2400 × 1080 resolution.",
         "chipset": "MediaTek Dimensity 7025-Ultra.",
-        "rear_camera_system": "50MP OIS main and 2MP depth cameras.",
+        "rear_camera_system": "50MP OIS main and 2MP secondary rear camera.",
         "front_camera_system": "20MP front camera.",
         "battery_and_charging": "5110mAh battery with 45W turbo charging.",
     },
@@ -2052,6 +2053,8 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
     reviewed_supplement_sources = {
+        ("poco|f7", "battery_and_charging"): ("https://www.poco.in/product-details/F7", "2026-12-07"),
+        ("poco|m7 pro", "rear_camera_system"): ("https://www.poco.in/product-details/M7Pro", "2026-12-07"),
         ("oppo|k13 turbo", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),
         ("oppo|k13 turbo 5g", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),
         ("oppo|k14x 5g", "durability"): ("https://www.oppo.com/in/smartphones/series-k/k14x-5g/", "2026-12-07"),
