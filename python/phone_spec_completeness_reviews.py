@@ -72,6 +72,11 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'realme|gt 7 pro': 'https://www.gadgets360.com/mobiles/news/realme-gt-7-pro-price-india-launch-sale-date-specifications-7107990',
+    'realme|narzo 100x 5g midnight': 'https://www.gadgets360.com/mobiles/news/realme-narzo-100x-5g-price-in-india-launch-specifications-features-11773821',
+    'realme|p3': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
+    'realme|p3 ultra': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
+    'realme|p4 pro': 'https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp',
     'poco|x8 power 5g': 'https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html',
     'poco|m7 5g': 'https://www.business-standard.com/technology/gadgets/poco-m7-budget-5g-smartphone-launched-with-snapdragon-4-gen-2-price-specs-125030300421_1.html',
     'poco|x6 neo 5g': 'https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html',

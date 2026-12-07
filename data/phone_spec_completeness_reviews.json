@@ -6250,6 +6250,475 @@
           "value": "32 MP Sony IMX615"
         }
       }
+    },
+    "realme|gt 7 pro": {
+      "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 6.0 (Android 15) at launch; realme announced three years of OS and four years of security updates at the India launch",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/realme-gt-7-pro-price-india-launch-sale-date-specifications-7107990"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69 under manufacturer lab conditions",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 6500 nits local lab peak, not typical brightness",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 220.2 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP Sony, f/2.45"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 120 W SUPERVOOC; 120 W adapter included"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 8K at 24 fps or 4K at 60 fps"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 12 GB + 256 GB or 16 GB + 512 GB storage"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|narzo 80 lite 4g see": {
+      "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the India 13 MP rear camera specification"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for this 4G model",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 563 nits peak, according to realme India"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, f/2.2"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 201 g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W VOOC; 15 W adapter included"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|narzo 100 lite 5g frost": {
+      "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; exact India technical sheet lists one 13 MP autofocus rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the 13 MP main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 7.0 (Android 16) at launch",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W via USB PD or DCP"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, f/2.2"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|narzo 100 lite 5g thunder": {
+      "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; exact India technical sheet lists one 13 MP autofocus rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the 13 MP main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 7.0 (Android 16) at launch",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W via USB PD or DCP"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, f/2.2"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|narzo 100x 5g midnight": {
+      "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed; India sheet identifies the 50 MP autofocus wide camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the 50 MP main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 dust and water resistance",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 7.0 (Android 16) at launch",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.gadgets360.com/mobiles/news/realme-narzo-100x-5g-price-in-india-launch-specifications-features-11773821"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.0"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the reviewed India model"
+        }
+      }
+    },
+    "realme|p1 5g": {
+      "source_url": "https://www.realme.com/in/realme-p1-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.67-inch AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; exact India camera list is 50 MP main plus 2 MP monochrome"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for this rear camera",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W SUPERVOOC"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 5.0 (Android 14) at launch. Exact India end date for software support was not verified."
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-p1-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 188 g"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|p3": {
+      "source_url": "https://www.realme.com/in/realme-p3-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the reviewed India camera specification"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the 50 MP rear camera on the base P3",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 6.0 (Android 15) at launch; revised India policy promises three OS upgrades and four years of security updates",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP69 dust and water resistance in manufacturer lab testing",
+          "source_url": "https://www.realme.com/in/realme-p3-5g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; up to 2000 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP, f/2.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 194 g"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W with 45 W adapter included"
+        }
+      }
+    },
+    "realme|p3 ultra": {
+      "source_url": "https://www.realme.com/in/realme-p3-ultra/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69 under manufacturer lab conditions",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 6.0 (Android 15) at launch; revised India policy promises three OS upgrades and four years of security updates",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1500 nits peak as specified by realme India"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP Sony, f/2.4"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 80 W SUPERVOOC with 80 W adapter included"
+        }
+      }
+    },
+    "realme|p4 lite 5g": {
+      "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; India P4 Lite 5G sheet documents one 13 MP autofocus rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the main camera on the 5G model",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, f/2.2"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W PD or 15 W DCP"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 7.0 (Android 16) at launch",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g"
+        }
+      }
+    },
+    "realme|p4 power": {
+      "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69 under manufacturer lab conditions",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 80 W Ultra Charge"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|p4 pro": {
+      "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2800 × 1280 pixels"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 80 W Ultra Charge; 80 W adapter included"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 and IP66 dust and water resistance under manufacturer lab conditions",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 6.0 (Android 15) at launch; realme India announced three OS upgrades and four years of security updates",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits in high-brightness mode; up to 6500 nits peak"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 189 g"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
     }
   }
 }

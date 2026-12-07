@@ -392,6 +392,14 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
                 if not source_url.startswith("https://") or source_host.endswith("amazon.in"):
                     continue
                 observed = str(raw_item.get("observed_at") or record.get("observed_at") or "")
+                # The manufacturer's retail JSON-LD for this exact India model embeds
+                # the wrong brand skin. Its model campaign and India release identify realme UI.
+                if (record.get("model_key") == "realme|narzo 100x 5g midnight"
+                        and key == "operating_system" and value == "ColorOS 16.0"
+                        and official_url == "https://www.realme.com/in/realme-narzo-100x-5g/specs"):
+                    value = "realme UI 7.0 based on Android 16."
+                    source_url = "https://www.realme.com/in/realme-narzo-100x-5g"
+                    observed = "2026-12-07"
                 mapped[key] = {
                     "label": TECHNICAL_FIELD_LABELS[key],
                     "value": value,
@@ -1283,16 +1291,16 @@ APPLE_MODEL_SUPPLEMENTS = {
     "realme|narzo 100 lite 5g frost": {
         "display_type_description": "17.3cm LCD display with 144Hz refresh rate and HD+ 1570 × 720 resolution.",
         "chipset": "MediaTek Dimensity 6300.",
-        "rear_camera_system": "32MP main camera.",
+        "rear_camera_system": "13MP autofocus main camera.",
         "front_camera_system": "5MP front camera.",
-        "battery_and_charging": "6000mAh battery with 45W charging.",
+        "battery_and_charging": "7000mAh typical battery with up to 15W wired charging.",
     },
     "realme|narzo 100 lite 5g thunder": {
         "display_type_description": "17.3cm LCD display with 144Hz refresh rate and HD+ 1570 × 720 resolution.",
         "chipset": "MediaTek Dimensity 6300.",
-        "rear_camera_system": "32MP main camera.",
+        "rear_camera_system": "13MP autofocus main camera.",
         "front_camera_system": "5MP front camera.",
-        "battery_and_charging": "6000mAh battery with 45W charging.",
+        "battery_and_charging": "7000mAh typical battery with up to 15W wired charging.",
     },
     "realme|narzo 100x 5g midnight": {
         "display_type_description": "17.30cm LCD display with 144Hz refresh rate and HD+ 1570 × 720 resolution.",
@@ -2053,6 +2061,8 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
     reviewed_supplement_sources = {
+        ("realme|narzo 100 lite 5g frost", "rear_camera_system"): ("https://www.realme.com/in/realme-narzo-100-lite-5g/specs", "2026-12-07"),
+        ("realme|narzo 100 lite 5g thunder", "rear_camera_system"): ("https://www.realme.com/in/realme-narzo-100-lite-5g/specs", "2026-12-07"),
         ("poco|x8 5g", "battery_and_charging"): ("https://www.poco.in/product-details/X8", "2026-12-07"),
         ("poco|f7", "battery_and_charging"): ("https://www.poco.in/product-details/F7", "2026-12-07"),
         ("poco|m7 pro", "rear_camera_system"): ("https://www.poco.in/product-details/M7Pro", "2026-12-07"),
