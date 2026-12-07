@@ -1229,6 +1229,7 @@
   }
 
   function auditSourceLabel(fact, fallback) {
+    if (fact.source_kind === "unresolved_evidence") return "Evidence checked";
     if (fact.source_kind === "independent_refresh_review" || fact.source_kind === "independent_model_review") return "Independent hands-on review";
     if (fact.source_kind === "exact_india_listing") return "Exact India retailer listing";
     if (fact.source_kind === "exact_launch_report") return "India launch coverage";

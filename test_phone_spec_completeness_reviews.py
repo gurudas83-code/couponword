@@ -361,6 +361,7 @@ class PhoneCompletenessTests(unittest.TestCase):
             self.assertEqual(f["status"], "conflicting")
             self.assertIn("1612", f["value"])
             self.assertIn("1600", f["value"])
+            self.assertIn(">Evidence checked</a>", render_extra_specs({"audit_extra_specifications": {"display_resolution": f}}))
         self.assertEqual(extra("infinix|smart 8 128gb")["ip_rating"]["status"], "not_disclosed")
         self.assertEqual(extra("motorola|moto g34 5g")["ois"]["status"], "not_disclosed")
         self.assertIn("0.8 MP", extra("karbonn|rebel")["rear_ultrawide_note"]["value"])

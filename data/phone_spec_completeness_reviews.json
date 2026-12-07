@@ -2055,13 +2055,15 @@
           "label": "Optical stabilization",
           "value": "The original India Helio G70 launch and exact Silver Wave listing do not specify optical stabilization.",
           "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ip_rating": {
           "label": "Ingress protection",
           "value": "The exact India Helio G70 listing does not publish a certified IP rating.",
           "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -2356,7 +2358,8 @@
           "label": "Ingress protection",
           "value": "Infinix India does not publish an IP rating in the technical sheet for the 50 MP Smart 8 with the 128 GB option.",
           "source_url": "https://infinixmobiles.in/pages/smart-8-specs",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -2807,7 +2810,8 @@
           "label": "Display resolution",
           "value": "Karbonn lists HD+; the India hands-on confirms 720p but does not give the full pixel dimensions.",
           "source_url": "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -2862,7 +2866,8 @@
           "label": "Display resolution",
           "value": "Karbonn lists a 6.7-inch HD+ display but does not give the full pixel dimensions in the India campaign.",
           "source_url": "https://karbonnr-bel.com/rebel-pro",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -2974,7 +2979,8 @@
           "label": "Optical stabilization",
           "value": "The detailed India launch lists the Sony IMX752 main camera but does not specify optical stabilization.",
           "source_url": "https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3001,13 +3007,15 @@
           "label": "Rear ultrawide",
           "value": "The 4G India launch lists a 13 MP dual rear setup, but does not identify a dedicated ultrawide lens.",
           "source_url": "https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ois": {
           "label": "Optical stabilization",
           "value": "Optical stabilization is not specified in India launch coverage for the Bold N2 4G.",
           "source_url": "https://www.livemint.com/technology/tech-news/lava-bold-n2-launched-in-india-with-a-5-000mah-battery-price-specifications-and-more-11771320468157.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3045,19 +3053,22 @@
           "label": "Display resolution",
           "value": "India launch and equipment reporting disagree: 1612 × 720 versus 1600 × 720. HD+ is agreed; exact dimensions remain unconfirmed.",
           "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
-          "status": "conflicting"
+          "status": "conflicting",
+          "source_kind": "unresolved_evidence"
         },
         "rear_ultrawide_note": {
           "label": "Rear ultrawide",
           "value": "The India Bold N2 5G listing identifies a 13 MP main camera, but does not confirm any ultrawide lens.",
           "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ois": {
           "label": "Optical stabilization",
           "value": "The India Bold N2 5G launch does not specify optical stabilization.",
           "source_url": "https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3100,13 +3111,15 @@
           "label": "Rear ultrawide",
           "value": "The India Bold N2 Lite launch does not identify a dedicated ultrawide lens.",
           "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ois": {
           "label": "Optical stabilization",
           "value": "Optical stabilization is not specified for Bold N2 Lite in the India launch specification.",
           "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3140,13 +3153,15 @@
           "label": "Display resolution",
           "value": "India reports disagree: FoneArena lists 1612 × 720; 91mobiles lists 1600 × 720. HD+ is agreed; exact dimensions remain unconfirmed.",
           "source_url": "https://www.fonearena.com/blog/483657/lava-shark-2-5g-price-specifications.html",
-          "status": "conflicting"
+          "status": "conflicting",
+          "source_kind": "unresolved_evidence"
         },
         "ois": {
           "label": "Optical stabilization",
           "value": "The India Shark 2 5G launch and exact hands-on review do not establish optical stabilization for the 13 MP rear camera.",
           "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3189,13 +3204,15 @@
           "label": "Rear ultrawide",
           "value": "The India launch lists a 13 MP AI dual setup for Virat V1 4G without identifying an ultrawide lens.",
           "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ois": {
           "label": "Optical stabilization",
           "value": "The India launch does not disclose optical stabilization for Virat V1 4G.",
           "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3232,13 +3249,15 @@
           "label": "Rear ultrawide",
           "value": "The India launch lists a 13 MP AI dual setup for Virat V1 5G without identifying an ultrawide lens.",
           "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ois": {
           "label": "Optical stabilization",
           "value": "The India launch does not disclose optical stabilization for Virat V1 5G.",
           "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3322,7 +3341,8 @@
           "label": "Optical stabilization",
           "value": "The exact India LXX527 camera specification does not disclose optical stabilization.",
           "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "weight": {
           "label": "Weight",
@@ -3406,13 +3426,15 @@
           "label": "Optical stabilization",
           "value": "The India launch lists 50 MP main and 2 MP rear cameras but does not specify optical stabilization for the 128 GB version.",
           "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         },
         "ip_rating": {
           "label": "Ingress protection",
           "value": "A certified IP rating is not specified in the India launch for the 128 GB Yuva 5G.",
           "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },
@@ -3653,7 +3675,8 @@
           "label": "Optical stabilization",
           "value": "Indian model documentation does not state OIS. Independent G34 reviews found no stabilization, but exact India hardware evidence does not establish its absence.",
           "source_url": "https://www.gadgets360.com/mobiles/reviews/moto-g34-review-4924169",
-          "status": "not_disclosed"
+          "status": "not_disclosed",
+          "source_kind": "unresolved_evidence"
         }
       }
     },

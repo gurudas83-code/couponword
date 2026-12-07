@@ -251,6 +251,7 @@ LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "co
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
                            "wired_charge_reference", "ip_rating", "storage_gb"))
 SOURCE_LABELS = {
+    "unresolved_evidence": ("Evidence checked", "जाँचा गया स्रोत"),
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
     "independent_model_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
@@ -291,7 +292,7 @@ def _field_source(key, field, fact, default):
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
     if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
-        return kind is None and fact.get("status") in ("not_disclosed", "conflicting")
+        return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
