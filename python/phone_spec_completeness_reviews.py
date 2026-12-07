@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
-storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah storage_chip
+storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -203,6 +203,8 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('apple|iphone 11', 'battery_mah'): 'https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192',
+    ('apple|iphone 13', 'battery_mah'): 'https://www.ifixit.com/Device/iPhone_13',
     ('apple|iphone 15', 'ram_capacity'): 'https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15',
     ('apple|iphone 15 plus', 'ram_capacity'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
     ('apple|iphone 15 plus', 'ram_type'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
