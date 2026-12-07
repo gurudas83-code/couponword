@@ -83,6 +83,17 @@
           "label": "Wireless charging",
           "value": "Works with Qi wireless chargers; no MagSafe claim.",
           "source_url": "https://support.apple.com/en-in/111865"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Glass back with an anodised aluminium frame.",
+          "source_url": "https://support.apple.com/en-in/108044"
+        },
+        "battery_mah": {
+          "label": "Battery capacity (teardown)",
+          "value": "3110 mAh (11.91 Wh) in the iFixit teardown. Apple’s transport sheet also lists 11.91 Wh for model A2221.",
+          "source_url": "https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -175,6 +186,12 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111872"
+        },
+        "battery_mah": {
+          "label": "Battery capacity (teardown)",
+          "value": "3227 mAh (12.41 Wh), documented by iFixit. Apple’s transport sheet also lists 12.41 Wh for model A2633.",
+          "source_url": "https://www.ifixit.com/Device/iPhone_13",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -271,6 +288,17 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3349 mAh (Apple declared; A3090)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM (teardown)",
+          "value": "6 GB in the TechInsights A3090 teardown sample.",
+          "source_url": "https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -371,6 +399,11 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3349 mAh (Apple declared; A3090)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -471,6 +504,11 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3349 mAh (Apple declared; A3090)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -911,6 +949,23 @@
           "label": "Apple rated runtime",
           "value": "Up to 26 hours local video, 20 hours streamed video, or 100 hours audio playback.",
           "source_url": "https://support.apple.com/en-in/111830"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4383 mAh (Apple declared; A3094)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3094_V1%2FA3094%2FA3094_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM (teardown)",
+          "value": "6 GB in the A3094 256 GB handset examined by TechInsights.",
+          "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type (teardown)",
+          "value": "LPDDR5X identified in the A3094 256 GB handset examined by TechInsights.",
+          "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -1013,6 +1068,29 @@
           "label": "Apple rated runtime",
           "value": "Up to 26 hours local video, 20 hours streamed video, or 100 hours audio playback.",
           "source_url": "https://support.apple.com/en-in/111830"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4383 mAh (Apple declared; A3094)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3094_V1%2FA3094%2FA3094_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM (teardown)",
+          "value": "6 GB in the A3094 256 GB handset examined by TechInsights.",
+          "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type (teardown)",
+          "value": "LPDDR5X identified in the A3094 256 GB handset examined by TechInsights.",
+          "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
+          "source_kind": "independent_model_review"
+        },
+        "storage_chip": {
+          "label": "Storage chip (teardown)",
+          "value": "Kioxia 256 GB 3D TLC NAND in the A3094 sample; storage interface not identified in this source.",
+          "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -1105,6 +1183,22 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/121029"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3561 mAh (Apple declared; A3287)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3287_V1%2FA3287%2FA3287_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB, 256 GB or 512 GB",
+          "source_url": "https://support.apple.com/en-in/121029"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM (teardown)",
+          "value": "8 GB in the A3287 128 GB handset examined by TechInsights.",
+          "source_url": "https://www.techinsights.com/ja/node/58611",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -1202,6 +1296,17 @@
           "label": "India storage options",
           "value": "128 GB, 256 GB and 512 GB.",
           "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4674 mAh (Apple declared; A3290)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3290_V1%2FA3290%2FA3290_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
+          "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
+          "source_kind": "manufacturer_interview"
         }
       }
     },
@@ -1293,6 +1398,17 @@
           "label": "India storage options",
           "value": "128 GB, 256 GB and 512 GB or 1 TB.",
           "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3582 mAh (Apple declared; A3293)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3293_V1%2FA3293%2FA3293_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
+          "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
+          "source_kind": "manufacturer_interview"
         }
       }
     },
@@ -1385,6 +1501,11 @@
           "label": "Apple rated runtime",
           "value": "India model: up to 33 hours local video or 29 hours streamed video, in Apple testing.",
           "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4685 mAh rated in Apple’s product information sheet for model A3296.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3296_V1%2FA3296%2FA3296_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1486,6 +1607,11 @@
           "label": "Rear camera video",
           "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
           "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3409.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1591,6 +1717,11 @@
           "label": "Rear camera video",
           "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
           "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3409.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1684,6 +1815,11 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "3692 mAh rated in Apple’s product information sheet for model A3520.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3520_V1%2FA3520%2FA3520_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1777,6 +1913,11 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "3988 mAh rated in Apple’s product information sheet for model A3523.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3523_V1%2FA3523%2FA3523_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1870,6 +2011,11 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4823 mAh rated in Apple’s product information sheet for model A3526.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3526_V1%2FA3526%2FA3526_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1972,6 +2118,11 @@
           "label": "USB / connector",
           "value": "USB-C charging and USB 2 data transfer at up to 480 Mb/s.",
           "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3634.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf"
         }
       }
     },
@@ -2078,6 +2229,11 @@
           "label": "USB / connector",
           "value": "USB-C charging and USB 2 data transfer at up to 480 Mb/s.",
           "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3634.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf"
         }
       }
     },
@@ -2164,6 +2320,11 @@
           "label": "Biometrics and sensors",
           "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
           "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4056 mAh rated in Apple’s product information sheet for model A3714.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3714_V1/A3714/A3714_PIS_LotX_EU_English.pdf"
         }
       }
     },
@@ -2250,6 +2411,11 @@
           "label": "Biometrics and sensors",
           "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
           "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "5391 mAh rated in Apple’s product information sheet for model A3717.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3717_V1/A3717/A3717_PIS_LotX_EU_English.pdf"
         }
       }
     },
@@ -3712,37 +3878,84 @@
           "label": "CPU layout",
           "value": "4 Cortex-A715 cores up to 3.35 GHz + 4 Cortex-A510 cores up to 2.2 GHz"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "163.7 × 75.8 × 7.99 mm"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB; extended RAM is not physical RAM.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB / 12 GB + 256 GB"
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB or 12 GB RAM.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 4500 nits (peak); 1600 nits (HBM)"
+          "value": "700 nits typical, 1,600 nits high-brightness mode, 4,500 nits peak.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
+        "build_material": {
+          "label": "Display cover glass",
+          "value": "Corning Gorilla Glass 7i on the front; other enclosure materials are not specified in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Main rear up to 4K at 60 fps, ultrawide up to 2K at 30 fps, front up to 4K at 30 fps.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax)"
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual speakers with Hi-Res Audio and Hi-Res Audio Wireless.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "In-display fingerprint, accelerometer, compass, gyroscope, light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM"
+          "value": "Dual nano-SIM.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; USB speed not published in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.7 × 75.8 × 7.99 mm"
         }
       }
     },
@@ -3836,27 +4049,69 @@
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "164.7 × 76.2 × 8.9 mm (H × W × D)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Cortex-A75 cores up to 2.0 GHz plus six Cortex-A55 cores (MediaTek Helio G70).",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
+          "source_kind": "matched_chipmaker"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the original India launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+          "label": "India storage configurations",
+          "value": "64 GB on the India launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4, as reported for the 2021 India Helio G70 launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Dedicated microSD slot, up to 256 GB.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "500 nits",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+          "value": "Up to 500 nits, as reported for the 2021 India launch.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Rear fingerprint reader, ambient light, accelerometer, proximity, gyroscope and compass.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
         },
         "bluetooth": {
           "label": "Bluetooth",
-          "value": "Bluetooth 5.0",
+          "value": "Bluetooth 5 (subversion not stated).",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.7 × 76.2 × 8.9 mm (H × W × D)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
         },
@@ -3869,12 +4124,6 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
         }
@@ -3923,17 +4172,30 @@
           "source_url": "https://www.digit.in/infinix-hot-30i-launched-in-india-here-are-its-5-key-features-67478",
           "source_kind": "exact_launch_report"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "164 × 75.75 × 8.4 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the manufacturer-listed X669C India configuration.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB"
+          "label": "India storage configurations",
+          "value": "128 GB with 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Dedicated microSD slot, up to 1 TB.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual SIM"
+          "value": "Dual SIM with a separate memory-card slot.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "dimensions": {
+          "label": "Handset dimensions",
+          "value": "164 × 75.75 × 8.4 mm (height × width × depth).",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
         }
       }
     },
@@ -3963,10 +4225,70 @@
           "value": "188 g",
           "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 8 GB on the X6720 India configurations.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 128 GB / 8 GB + 128 GB",
-          "source_url": "https://infinixmobiles.in/products/hot-50-5g"
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB or 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Cortex-A76 cores up to 2.4 GHz plus six Cortex-A55 cores up to 2.0 GHz.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "Infinix’s India specification lists LPDDR4.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS; Infinix’s India specification does not specify the version.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Up to 1 TB of expanded storage.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "480 nits typical; no separate peak measurement is specified.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side fingerprint reader, accelerometer, compass, light and proximity sensors.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou and Galileo.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; 3.5 mm headphone jack.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
         }
       }
     },
@@ -3996,37 +4318,69 @@
           "value": "204 g",
           "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "166.85 × 79.54 × 7.85 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB; extended RAM is not physical RAM.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB"
+          "label": "India storage configurations",
+          "value": "128 GB with 6 GB or 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Four Cortex-A78 cores up to 2.4 GHz and four Cortex-A55 cores up to 2.0 GHz.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "MicroSD slot; maximum capacity is not specified in the India sheet.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 910 nits (HBM); 760 nits (typical)"
+          "value": "760 nits typical and 910 nits in high-brightness mode.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 802.11 a/b/g/n/ac"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side fingerprint reader, accelerometer, compass, gyroscope, ambient light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM + microSD"
+          "value": "Dual nano-SIM plus a microSD slot.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.85 × 79.54 × 7.85 mm (H × W × D)"
         }
       }
     },
@@ -4084,9 +4438,74 @@
           "value": "Infinix India does not identify a dedicated ultrawide in its camera specification",
           "status": "not_disclosed"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB in the manufacturer-listed X6852 India configuration.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Cortex-A78 cores up to 2.2 GHz and six Cortex-A55 cores up to 2.0 GHz.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Infinix lists a memory-card slot; maximum capacity is not specified in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
         "front_camera_detail": {
           "label": "Front camera",
-          "value": "32 MP (f/2.2)",
+          "value": "32 MP, f/2.2.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Fingerprint reader, accelerometer, compass, gyroscope, ambient light and proximity sensors; infrared port.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM plus a memory-card slot.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth is supported; version not specified.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
           "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
         },
         "battery_capacity_description": {
@@ -4097,21 +4516,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "165.51 × 75.93 × 7.91 mm",
-          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C",
-          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM + microSD (T-card)",
           "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
         }
       }

@@ -76,7 +76,12 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(audited["cmf|phone 1"]["audit_extra_specifications"]["display_resolution"]["value"], "2400 × 1080")
         js = (dest / "mobile-research-preview.js").read_text()
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
-        self.assertIn("More manufacturer-verified specifications", js)
+        # Audited extra facts are merged into the one grouped specification sheet.
+        self.assertIn("audit_extra_specifications", js)
+        self.assertIn("groupedSpecSheet(specEntries)", js)
+        for group in ("Performance", "Display", "Camera", "Battery and charging",
+                      "Software and updates", "Connectivity", "Build and design"):
+            self.assertIn('"' + group + '"', js)
 
     def test_p4r_alias_and_redmi_display_fields_use_exact_india_evidence(self):
         dest = Path(__file__).with_name("public")

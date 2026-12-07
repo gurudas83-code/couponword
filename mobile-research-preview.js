@@ -304,24 +304,23 @@
     discoveryRows.forEach(function (row) { (row.verified_fields || []).forEach(function (field) { fieldSet[String(field).replace(/_/g, " ")] = true; }); });
     var fields = Object.keys(fieldSet).join(", ") || "No exact fields verified in discovery record";
     var specSet = {};
-    Object.keys(card.specifications || {}).forEach(function (key) {
-      var item = card.specifications[key] || {};
-      var label = String(specificationLabel(key, item)).replace(/_/g, " ");
+    var specEntries = [];
+    function addSpecEntry(key, item) {
+      var label = specLabelText(String(specificationLabel(key, item)).replace(/_/g, " "));
       var value = specValue(key, item);
-      if (value != null && value !== "") specSet[label + "|" + String(value)] = true;
+      if (value == null || value === "" || specSet[label + "|" + String(value)]) return;
+      specSet[label + "|" + String(value)] = true;
+      specEntries.push({key:key, label:label, value:String(value)});
+    }
+    Object.keys(card.specifications || {}).forEach(function (key) {
+      addSpecEntry(key, card.specifications[key] || {});
     });
     frozenRows.forEach(function (row) {
       Object.keys(row.specifications || {}).forEach(function (key) {
-        var item = row.specifications[key] || {};
-        var label = String(specificationLabel(key, item)).replace(/_/g, " ");
-        var value = specValue(key, item);
-        if (value != null && value !== "") specSet[label + "|" + String(value)] = true;
+        addSpecEntry(key, row.specifications[key] || {});
       });
     });
-    var frozenSpecs = Object.keys(specSet).map(function (entry) {
-      var separator = entry.indexOf("|");
-      return '<li><span>' + escapeHtml(entry.slice(0, separator)) + '</span><strong>' + escapeHtml(entry.slice(separator + 1)) + '</strong></li>';
-    }).join("");
+    var frozenSpecs = specEntries.length ? "1" : "";
     var knownLabels = {};
     Object.keys(specSet).forEach(function (entry) {
       var separator = entry.indexOf("|");
@@ -334,19 +333,13 @@
       if (!knownLabels[String(label).toLowerCase()] && missingSpecs.indexOf(label) < 0) missingSpecs.push(label);
     });
     var pending = missingSpecs.length ? '<p class="mobile-research-pending"><strong>Verification pending:</strong> ' + escapeHtml(missingSpecs.join(", ")) + '</p>' : '';
-    var details = frozenSpecs ? '<p class="mobile-research-known"><strong>Source-backed specifications:</strong></p><ul class="mobile-research-model-specs">' + frozenSpecs + '</ul>' + pending : '<p>Source-backed technical specifications are not yet available for this model.</p>' + pending;
-    var auditedDetails = Object.values(card.audit_extra_specifications || {}).filter(function (fact) {
+    Object.values(card.audit_extra_specifications || {}).filter(function (fact) {
       return fact && fact.label && fact.value && /^https:\/\/[^\s<>"']+$/i.test(String(fact.source_url || ""));
-    }).map(function (fact) {
-      return '<li><span>' + escapeHtml(fact.label) + '</span><strong>' +
-        escapeHtml(fact.value) + '</strong> ' + link(fact.source_url, auditSourceLabel(fact, "Manufacturer source")) + '</li>';
-    }).join("");
-    if (auditedDetails) {
-      var mixedAudit = Object.values(card.audit_extra_specifications || {}).some(function (fact) { return auditSourceLabel(fact, "") !== ""; });
-      details += '<p class="mobile-research-known"><strong>' +
-        (mixedAudit ? 'More source-verified specifications:' : 'More manufacturer-verified specifications:') + '</strong></p>' +
-        '<ul class="mobile-research-model-specs">' + auditedDetails + '</ul>';
-    }
+    }).forEach(function (fact) {
+      specEntries.push({key:"", label:specLabelText(fact.label), value:String(fact.value), source:fact.source_url,
+        sourceLabel:auditSourceLabel(fact, "Manufacturer source")});
+    });
+    var details = specEntries.length ? groupedSpecSheet(specEntries) + pending : '<p>Source-backed technical specifications are not yet available for this model.</p>' + pending;
     var sourceUrls = [];
     discoveryRows.forEach(function (row) { (row.source_urls || []).forEach(function (url) { if (sourceUrls.indexOf(url) < 0) sourceUrls.push(url); }); });
     (card.source_urls || []).forEach(function (url) { if (sourceUrls.indexOf(url) < 0) sourceUrls.push(url); });
@@ -452,17 +445,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-a-z-030-034", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-a-z-035-040", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-a-z-030-034", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-a-z-035-040", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-a-z-030-034", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-a-z-035-040", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -634,6 +627,75 @@
         if (inventoryCount) inventoryCount.textContent = "Research catalogue unavailable";
         inventoryGrid.innerHTML = "<p>Existing research records are currently unavailable.</p>" + researchGuideFallback();
       });
+  }
+
+  // One structured sheet for every phone: fixed groups, fixed order, each fact once.
+  var SPEC_GROUPS = [
+    ["performance", "Performance", /^(chipset|gpu|memory|india_variant_description|memory_storage_description)$|processor|chipset|gpu|cpu|\bram\b|storage|memory|variant|neural|ai engine/i],
+    ["display", "Display", /^display|display|screen|brightness|resolution|refresh/i],
+    ["camera", "Camera", /camera|_mp$|ultrawide|telephoto|stabili|\bois\b|video/i],
+    ["battery", "Battery and charging", /battery|charg|mah|runtime/i],
+    ["software", "Software and updates", /operating|launch_android|os_|security|software|update|android/i],
+    ["connectivity", "Connectivity", /network|5g|wi-?fi|bluetooth|connectivity|usb|nfc|sim|navigation|bands|audio|connector|speaker|positioning/i],
+    ["build", "Build and design", /weight|dimension|ip_rating|ingress|durab|water|dust|build|colou?r|sensor|in_box|security$|enclosure|biometric|glass/i]
+  ];
+  function specLabelText(label) {
+    var text = String(label || "").replace(/_/g, " ").trim();
+    if (/^india variant description$/i.test(text)) return "India variant";
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+  function specGroupFor(entry) {
+    for (var i = 0; i < SPEC_GROUPS.length; i += 1) {
+      if (entry.key && SPEC_GROUPS[i][2].test(entry.key)) return SPEC_GROUPS[i][0];
+    }
+    for (var j = 0; j < SPEC_GROUPS.length; j += 1) {
+      if (SPEC_GROUPS[j][2].test(entry.label)) return SPEC_GROUPS[j][0];
+    }
+    return "other";
+  }
+  function specNumbers(value) {
+    return (String(value).replace(/(\d),(?=\d{3})/g, "$1").match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  }
+  function specTopic(label) {
+    var match = String(label).toLowerCase().match(/resolution|refresh|charg|battery|weight|bluetooth|wi-?fi|front|ultrawide|stabili|ingress|size|brightness|gpu/);
+    return match ? match[0] : "";
+  }
+  function specCovered(entry, others) {
+    // A row whose numbers all appear in a fuller row on the same topic adds nothing new:
+    // "Display details 720 x 1640" is the same fact as "Display resolution 1640 x 720".
+    var nums = specNumbers(entry.value);
+    var topic = specTopic(entry.label);
+    if (!nums.length || !topic) return false;
+    return others.some(function (other) {
+      if (other === entry || specTopic(other.label) !== topic) return false;
+      var theirs = specNumbers(other.value);
+      if (!nums.every(function (n) { return theirs.indexOf(n) >= 0; })) return false;
+      return theirs.length > nums.length || String(other.value).length > String(entry.value).length ||
+        (theirs.length === nums.length && others.indexOf(other) < others.indexOf(entry));
+    });
+  }
+  function groupedSpecSheet(entries) {
+    var buckets = {};
+    var sheetSources = [];
+    entries.forEach(function (entry) { var g = specGroupFor(entry); (buckets[g] = buckets[g] || []).push(entry); });
+    var order = SPEC_GROUPS.map(function (g) { return [g[0], g[1]]; }).concat([["other", "More details"]]);
+    var html = order.filter(function (g) { return buckets[g[0]]; }).map(function (g) {
+      var rows = buckets[g[0]].filter(function (entry, _, all) { return !specCovered(entry, all); });
+      return '<section class="spec-group spec-group-' + g[0] + '"><h5>' + escapeHtml(g[1]) + '</h5><ul class="mobile-research-model-specs">' +
+        rows.map(function (entry) {
+          var mark = "";
+          if (entry.source) {
+            var label = entry.sourceLabel || "Source";
+            if (!sheetSources.some(function (s) { return s[0] === entry.source; })) sheetSources.push([entry.source, label]);
+            mark = ' <a class="spec-source-mark" href="' + escapeHtml(entry.source) + '" target="_blank" rel="noopener noreferrer" title="' +
+              escapeHtml(label) + '" aria-label="' + escapeHtml(label + " for " + entry.label) + '">↗</a>';
+          }
+          return '<li><span>' + escapeHtml(entry.label) + '</span><strong>' + escapeHtml(entry.value) + mark + '</strong></li>';
+        }).join("") + '</ul></section>';
+    }).join("");
+    var sourceLine = sheetSources.length ? '<p class="spec-sheet-sources">Sources: ' +
+      sheetSources.map(function (s) { return link(s[0], s[1]); }).join(" · ") + '</p>' : '';
+    return '<p class="mobile-research-known"><strong>Source-backed specifications:</strong></p><div class="spec-sheet">' + html + '</div>' + sourceLine;
   }
 
   function specValue(key, item) {
@@ -1241,6 +1303,7 @@
     if (fact.source_kind === "exact_india_listing") return "Exact India retailer listing";
     if (fact.source_kind === "exact_launch_report") return "India launch coverage";
     if (fact.source_kind === "matched_chipmaker") return "Chip manufacturer";
+    if (fact.source_kind === "manufacturer_interview") return "Manufacturer interview";
     return fallback;
   }
 
@@ -1259,7 +1322,7 @@
       ["Refresh rate", ["display_refresh_max_hz", "display_refresh_description", "comparison_refresh_note"]],
       ["Main camera", ["rear_main_mp", "rear_camera_system"]],
       ["Ultrawide", ["rear_ultrawide_mp", "rear_ultrawide_note"]], ["Optical stabilization", ["ois"]],
-      ["Battery", ["battery_mah_typical", "battery_capacity_description", "battery_and_charging"]],
+      ["Battery", ["battery_mah_typical", "battery_rated_mah", "battery_mah", "battery_capacity_description", "battery_and_charging"]],
       ["Charging", ["wired_charging_max_w", "charging_description", "wired_charge_reference", "wireless_charging"]],
       ["Software / updates", ["comparison_software", "security_update_policy", "security_support_years", "operating_system"]],
       ["Water / dust resistance", ["ip_rating"]]

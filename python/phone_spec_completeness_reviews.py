@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference
-storage_expansion ram_capacity ram_type storage_type security_hardware
+storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -208,6 +208,54 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('infinix|gt 30 pro', 'ram_capacity'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'storage_options'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'ram_type'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'storage_type'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'display_brightness'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'build_material'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'rear_video'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'speaker_system'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'phone_sensors'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'sim_type'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'wifi'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'bluetooth'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'nfc'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'positioning'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|gt 30 pro', 'charging_port'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
+    ('infinix|note 40 5g', 'ram_capacity'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'storage_options'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'cpu_layout'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'ram_type'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'storage_type'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'storage_expansion'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'front_camera_detail'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'phone_sensors'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'sim_type'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'wifi'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'bluetooth'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'nfc'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'positioning'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('infinix|note 40 5g', 'charging_port'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
+    ('apple|iphone 16 pro max', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3296_V1%2FA3296%2FA3296_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16e 256gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16e iphone se 4', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3520_V1%2FA3520%2FA3520_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17 pro', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3523_V1%2FA3523%2FA3523_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17 pro max', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3526_V1%2FA3526%2FA3526_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17e', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf',
+    ('apple|iphone 17e 512gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf',
+    ('apple|iphone 18 pro', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3714_V1/A3714/A3714_PIS_LotX_EU_English.pdf',
+    ('apple|iphone 18 pro max', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3717_V1/A3717/A3717_PIS_LotX_EU_English.pdf',
+    ('apple|iphone 11', 'build_material'): 'https://support.apple.com/en-in/108044',
+    ('apple|iphone 15', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 15 256gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 15 512gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 15 plus', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3094_V1%2FA3094%2FA3094_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 15 plus 256gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3094_V1%2FA3094%2FA3094_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3287_V1%2FA3287%2FA3287_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16 plus', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3290_V1%2FA3290%2FA3290_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16 pro', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3293_V1%2FA3293%2FA3293_Product_Information_Sheet_EN_EU.pdf',
     ('vivo|x200 pro', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-x200-and-x200-pro-with-indias-first-200-mp-zeiss-apo-telephoto-camera-goes-on-sale-with-exciting-offers/',
     ('xiaomi redmi|redmi 17 5g', 'display_type'): 'https://www.mi.com/global/product/redmi-17-5g/specs/',
     ('xiaomi redmi|redmi 17 5g', 'display_resolution'): 'https://www.mi.com/global/product/redmi-17-5g/specs/',
@@ -232,6 +280,7 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('infinix|hot 11', 'cpu_layout'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g70',
     ('karbonn|rebel pro', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
     ('karbonn|rebel', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
     ('tecno|spark 50 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400',
@@ -250,6 +299,24 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('infinix|hot 11', 'ram_capacity'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'storage_options'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'ram_type'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'storage_expansion'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'display_brightness'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'phone_sensors'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'sim_type'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'bluetooth'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('infinix|hot 11', 'charging_port'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
+    ('apple|iphone 11', 'battery_mah'): 'https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192',
+    ('apple|iphone 13', 'battery_mah'): 'https://www.ifixit.com/Device/iPhone_13',
+    ('apple|iphone 15', 'ram_capacity'): 'https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15',
+    ('apple|iphone 15 plus', 'ram_capacity'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus', 'ram_type'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus 256gb', 'ram_capacity'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus 256gb', 'ram_type'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 15 plus 256gb', 'storage_chip'): 'https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone',
+    ('apple|iphone 16', 'ram_capacity'): 'https://www.techinsights.com/ja/node/58611',
     ("karbonn|rebel", "weight"): "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/",
     ("poco|x8 pro max", "weight"): "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
     ("redmi|note 13 5g", "weight"): "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
@@ -342,6 +409,7 @@ LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "co
                            "dimensions", "storage_options", "display_brightness", "charging_port",
                            "bluetooth", "wifi", "nfc", "sim_type", "ois"))
 SOURCE_LABELS = {
+    "manufacturer_interview": ("Manufacturer interview", "निर्माता का साक्षात्कार"),
     "unresolved_evidence": ("Evidence checked", "जाँचा गया स्रोत"),
     "exact_launch_report": ("India launch coverage", "भारतीय लॉन्च रिपोर्ट"),
     "independent_refresh_review": ("Independent hands-on review", "स्वतंत्र समीक्षा"),
@@ -383,6 +451,8 @@ def _field_source(key, field, fact, default):
     if fact.get("source_kind") == "independent_refresh_review":
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
+    if kind == "manufacturer_interview":
+        return field == "ram_capacity" and key in ('apple|iphone 16 plus', 'apple|iphone 16 pro') and url == 'https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s'
     if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
         return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")
     if kind == "independent_model_review":
