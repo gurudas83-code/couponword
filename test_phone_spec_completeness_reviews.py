@@ -266,6 +266,7 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("50 MP main", more("a17 5g")["ois"]["value"])
         self.assertIn("25 W", more("a27 5g")["wired_charge_reference"]["value"])
         self.assertIn("45 W", more("a37 5g")["wired_charge_reference"]["value"])
+        self.assertIn("sm-a376ezagins", more("a37 5g")["ois"]["source_url"])
         f05 = more("f05")
         self.assertEqual(f05["ip_rating"]["status"], "not_disclosed")
         self.assertEqual(f05["comparison_refresh_note"]["value"], "60 Hz display refresh")

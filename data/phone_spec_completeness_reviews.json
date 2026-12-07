@@ -7801,8 +7801,7 @@
       "fields": {
         "ois": {
           "label": "Optical stabilization",
-          "value": "Rear optical image stabilization; Samsung specifies it on the 50 MP main camera",
-          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-in-camera-and-ai"
+          "value": "Rear optical image stabilization, as listed by Samsung India"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
