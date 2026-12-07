@@ -35,6 +35,11 @@ APPROVED_SUFFIXES = (
     "reliancedigital.in", "notebookcheck.net", "phonearena.com",
     "nothing.community", "motorolanews.com", "vijaysales.com", "poorvika.com",
 )
+# Exact first-party India spec paths; never approve arbitrary POCO URLs.
+APPROVED_EXACT_SPEC_URLS = frozenset({
+    "https://www.poco.in/product-details/F7",
+    "https://www.poco.in/product-details/M7Pro",
+})
 MERCHANTS = {
     "Amazon": ("www.amazon.in", "/s", "k"),
     "Flipkart": ("www.flipkart.com", "/search", "q"),
@@ -49,8 +54,9 @@ def safe_url(value: str) -> bool:
         return (parsed.scheme == "https" and parsed.username is None
                 and parsed.password is None and parsed.port in (None, 443)
                 and host and not re.fullmatch(r"[\d.]+", host)
-                and any(host == suffix or host.endswith("." + suffix)
-                        for suffix in APPROVED_SUFFIXES))
+                and (value in APPROVED_EXACT_SPEC_URLS
+                     or any(host == suffix or host.endswith("." + suffix)
+                            for suffix in APPROVED_SUFFIXES)))
     except ValueError:
         return False
 
