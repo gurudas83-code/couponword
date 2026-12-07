@@ -282,6 +282,12 @@
       (card.price_watch_url ? '<a class="research-current-price-link" href="' + escapeHtml(card.price_watch_url) + '">Recent retailer prices &amp; variants →</a>' : '') + '</details>';
   }
 
+  function confirmedAuditField(card, key) {
+    var fact = (card.audit_extra_specifications || {})[key];
+    return !!fact && !fact.status && fact.value != null &&
+      String(fact.value).trim() !== "" && /^https:\/\/[^\s<>"']+$/i.test(String(fact.source_url || ""));
+  }
+
   function renderInventoryCard(card, compact) {
     var rows = inventoryRowsForCard(card);
     var discoveryRows = rows.filter(function (row) { return !row.canonical_product_id; });
@@ -323,6 +329,7 @@
     });
     var missingSpecs = [];
     (card.missing_specifications || []).forEach(function (key) {
+      if (confirmedAuditField(card, key)) return;
       var label = TECHNICAL_FIELD_LABELS[key] || String(key).replace(/_/g, " ");
       if (!knownLabels[String(label).toLowerCase()] && missingSpecs.indexOf(label) < 0) missingSpecs.push(label);
     });
@@ -445,17 +452,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-gap-pass-02", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-apple-a-z-001-008", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-gap-pass-02", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-apple-a-z-001-008", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-gap-pass-02", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-apple-a-z-001-008", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
