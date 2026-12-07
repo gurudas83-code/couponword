@@ -7534,6 +7534,418 @@
           "value": "Up to 1080p at 30 fps"
         }
       }
+    },
+    "samsung|galaxy a07 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "MediaTek Dimensity 6300",
+          "source_url": "https://www.croma.com/samsung-galaxy-a07-5g-4gb-ram-128gb-black-/p/326646",
+          "source_kind": "exact_india_listing"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G57 MC2",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300",
+          "source_kind": "matched_chipmaker"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP depth camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization, per Samsung India"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://www.croma.com/samsung-galaxy-a07-5g-4gb-ram-128gb-black-/p/326646",
+          "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "One UI 8 at launch; six generations of OS upgrades and six years of security updates from global launch"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        }
+      }
+    },
+    "samsung|galaxy a16 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G57 MC2",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300",
+          "source_kind": "matched_chipmaker"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.7-inch Super AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz"
+        },
+        "rear_camera_system": {
+          "label": "Rear camera system",
+          "value": "50 MP main, 5 MP ultrawide and 2 MP macro"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization, per Samsung India"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://news.samsung.com/uk/samsung-introduces-the-galaxy-a16-series-featuring-two-new-devices/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Up to six generations of OS upgrades and six years of security maintenance"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        }
+      }
+    },
+    "samsung|galaxy a17 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Samsung Exynos 1330",
+          "source_url": "https://news.samsung.com/in/samsung-launches-stylish-galaxy-a17-5g-with-ai-innovations-enhanced-durability-and-ois-enabled-no-shake-camera"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical image stabilization on the 50 MP main camera",
+          "source_url": "https://news.samsung.com/in/samsung-launches-stylish-galaxy-a17-5g-with-ai-innovations-enhanced-durability-and-ois-enabled-no-shake-camera"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://news.samsung.com/in/samsung-launches-stylish-galaxy-a17-5g-with-ai-innovations-enhanced-durability-and-ois-enabled-no-shake-camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Six generations of OS upgrades and six years of security updates from global launch"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        }
+      }
+    },
+    "samsung|galaxy a27 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, 115° field of view",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-a27-5g-brings-an-immersive-display-and-awesome-intelligence-to-more-users"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "200 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 with One UI 8.5 at launch; six OS generations and six years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
+        }
+      }
+    },
+    "samsung|galaxy a35 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Samsung Exynos 1380",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging; adapter sold separately"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "209 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Up to four OS generations and up to five years of security updates"
+        }
+      }
+    },
+    "samsung|galaxy a36 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP67 dust and water resistance under Samsung’s stated test conditions"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "195 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Six generations of OS upgrades and six years of security updates"
+        }
+      }
+    },
+    "samsung|galaxy a37 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical image stabilization; Samsung specifies it on the 50 MP main camera",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-in-camera-and-ai"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired charging",
+          "source_url": "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-users-ai-tools-for-photo-editing-productivity-and-social-media"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "196 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Up to six Android and One UI generations and up to six years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-in-camera-and-ai"
+        }
+      }
+    },
+    "samsung|galaxy a55 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "12 MP dedicated rear ultrawide"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging; adapter sold separately"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "213 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Up to four OS generations and up to five years of security updates"
+        }
+      }
+    },
+    "samsung|galaxy a56 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "198 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Up to six generations of OS upgrades and six years of security updates"
+        }
+      }
+    },
+    "samsung|galaxy a57 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired charging",
+          "source_url": "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-users-ai-tools-for-photo-editing-productivity-and-social-media"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "179 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Up to six Android and One UI generations and up to six years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-in-camera-and-ai"
+        }
+      }
+    },
+    "samsung|galaxy f05": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz display refresh",
+          "source_url": "https://www.flipkart.com/x/p/itm84a914081ab93",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main with a 2 MP depth camera",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f05-with-stylish-leather-pattern-design-and-high-resolution-50-mp-dual-camera-in-india"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch; two generations of OS upgrades and four years of security updates",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f05-with-stylish-leather-pattern-design-and-high-resolution-50-mp-dual-camera-in-india"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for this exact Galaxy F05 model",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 60 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "195 g"
+        }
+      }
     }
   }
 }

@@ -253,3 +253,20 @@ class PhoneCompletenessTests(unittest.TestCase):
         variant = more("samsung|galaxy a06 5g light")["rear_ultrawide_note"]
         self.assertIn("light-gray-64gb-sm-a066bzadins", variant["source_url"])
         self.assertIn("2 MP depth", variant["value"])
+
+    def test_samsung_india_variants_have_model_specific_charging_and_camera(self):
+        def more(key):
+            return enrich({"model_key": f"samsung|galaxy {key}"})["audit_extra_specifications"]
+
+        a07 = more("a07 5g")
+        self.assertEqual(a07["chipset"]["source_kind"], "exact_india_listing")
+        self.assertEqual(a07["gpu"]["value"], "Arm Mali-G57 MC2")
+        self.assertEqual(a07["gpu"]["source_kind"], "matched_chipmaker")
+        self.assertIn("No rear optical", more("a16 5g")["ois"]["value"])
+        self.assertIn("50 MP main", more("a17 5g")["ois"]["value"])
+        self.assertIn("25 W", more("a27 5g")["wired_charge_reference"]["value"])
+        self.assertIn("45 W", more("a37 5g")["wired_charge_reference"]["value"])
+        f05 = more("f05")
+        self.assertEqual(f05["ip_rating"]["status"], "not_disclosed")
+        self.assertEqual(f05["comparison_refresh_note"]["value"], "60 Hz display refresh")
+        self.assertIn("1080p at 60 fps", f05["rear_video"]["value"])
