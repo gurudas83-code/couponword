@@ -1680,3 +1680,15 @@ body.clean-ui .cw-compact-phone{min-width:0;border-color:#c9ddd8;border-radius:1
 .cw-home-watch-set>p{margin:0 0 12px;color:#465d72}
 .cw-watch-tile-copy h4{font-size:1.15rem;line-height:1.3;margin:0;color:#17314d}
 .cw-watch-tile-copy h4 a{color:inherit;text-decoration:none}
+
+/* Structured specification sheet: same groups and order for every phone */
+.spec-sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:8px}
+.spec-group{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px}
+.spec-group h5{margin:2px 0 4px;font-size:.78rem;font-weight:650;letter-spacing:.01em;color:#9fe1cb}
+.spec-group .mobile-research-model-specs li:last-child{border-bottom:0}
+body.clean-ui .spec-group{background:#fff;border:1px solid #e2e8f0}
+body.clean-ui .spec-group h5{color:#155d4b}
+.spec-source-mark{font-weight:400;font-size:.8em;text-decoration:none;margin-left:3px;color:#5dcaa5}
+body.clean-ui .spec-source-mark{color:#155d4b}
+.spec-sheet-sources{font-size:.75rem;margin:8px 0 0;color:#9fb3ae}
+body.clean-ui .spec-sheet-sources{color:#64748b}
