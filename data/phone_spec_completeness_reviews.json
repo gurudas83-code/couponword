@@ -3180,29 +3180,70 @@
           "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB"
+          "label": "Maker-listed India storage",
+          "value": "256 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2)"
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.3"
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass 3 front, matte composite back and satin metal frame.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6E (2.4 GHz, 5 GHz, 6 GHz, 2x2 MIMO)"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Google estimates over 30 hours; up to 100 hours with Extreme Battery Saver.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual SIM (single nano-SIM + eSIM)"
+          "value": "Nano-SIM plus eSIM; carrier support required.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6E (802.11ax) listed by Google India, with 2×2 MIMO; band availability may vary.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 with antenna diversity.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers and two microphones.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
         }
       }
     },
@@ -3246,25 +3287,70 @@
           "label": "Rear video recording",
           "value": "4K at up to 60 fps"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C 3.2",
-          "source_url": "https://store.google.com/gb/product/pixel_10_specs?hl=en-GB"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth v6 (with antenna diversity)",
-          "source_url": "https://store.google.com/gb/product/pixel_10_specs?hl=en-GB"
+        "storage_options": {
+          "label": "Maker-listed India storage",
+          "value": "256 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass Victus 2 front and polished rear glass, with a satin aluminium frame.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Google estimates over 24 hours; up to 100 hours with Extreme Battery Saver.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM plus eSIM; carrier support required.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 6E (802.11ax), 2.4 GHz / 5 GHz / 6 GHz, 2x2 MIMO",
-          "source_url": "https://store.google.com/gb/product/pixel_10_specs?hl=en-GB"
+          "value": "Wi-Fi 6E (802.11ax) listed by Google India, with 2×2 MIMO; band availability may vary.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6 with antenna diversity.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://store.google.com/gb/product/pixel_10_specs?hl=en-GB"
+          "value": "NFC.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS, GLONASS, Galileo, BeiDou and QZSS, plus NavIC.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, three microphones, noise suppression and spatial audio.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
         }
       }
     },
@@ -3312,29 +3398,70 @@
           "label": "Rear video recording",
           "value": "4K at 30 or 60 fps"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB"
+          "label": "Maker-listed India storage",
+          "value": "256 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C 3.2"
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth v6 (with antenna diversity)"
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass 7i front, matte composite back and satin aluminium frame.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6E, 2.4 GHz / 5 GHz / 6 GHz, 2x2 MIMO"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Google estimates over 30 hours; up to 120 hours with Extreme Battery Saver.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual SIM (single nano-SIM + eSIM)"
+          "value": "Nano-SIM plus eSIM; carrier support required.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6E (802.11ax) listed by Google India, with 2×2 MIMO; band availability may vary.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6 with antenna diversity.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers and two microphones.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
         }
       }
     },
@@ -3382,29 +3509,75 @@
           "label": "Rear video recording",
           "value": "4K at up to 60 fps"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 12 GB + 512 GB"
+          "label": "Maker-listed India storage",
+          "value": "256 GB or 512 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C 3.2"
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "Google lists Zoned UFS for the 512 GB configuration only.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth v6 (with antenna diversity)"
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M3 security coprocessor.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6E (802.11ax), 2.4 GHz / 5 GHz / 6 GHz, 2x2 MIMO"
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass Victus 2 front and polished rear glass, with a satin aluminium frame.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
         },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Google estimates over 30 hours under its test conditions.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual SIM (single nano-SIM + eSIM)"
+          "value": "Nano-SIM plus eSIM; carrier support required.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6E (802.11ax) listed by Google India, with 2×2 MIMO; band availability may vary.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6 with antenna diversity.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS, GLONASS, Galileo, BeiDou and QZSS, plus NavIC.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, three microphones, noise suppression and spatial audio.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
         }
       }
     },
@@ -3440,25 +3613,80 @@
           "label": "Rear camera stabilization",
           "value": "OIS and EIS on the main wide and telephoto cameras"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C 3.2",
-          "source_url": "https://store.google.com/gb/product/pixel_11_pro_specs?hl=en-GB"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB with 256 GB storage; 16 GB with 512 GB storage.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth v6 (with antenna diversity)",
-          "source_url": "https://store.google.com/gb/product/pixel_11_pro_specs?hl=en-GB"
+        "storage_options": {
+          "label": "Maker-listed India storage",
+          "value": "256 GB or 512 GB.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "Google lists Zoned UFS for the 512 GB configuration only.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M3 security coprocessor.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass Victus 2 with an anti-scratch coating on the front; matte Victus 2 rear glass and aluminium frame. Obsidian has a matte frame.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Google estimates over 30 hours under its test conditions.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM plus eSIM; carrier support required.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 7 (802.11be), 2.4 GHz / 5 GHz / 6 GHz, 2x2 MIMO",
-          "source_url": "https://store.google.com/gb/product/pixel_11_pro_specs?hl=en-GB"
+          "value": "Wi-Fi 7 (802.11be) listed by Google India, with 2×2 MIMO; band availability may vary.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6 with antenna diversity.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
         },
         "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://store.google.com/gb/product/pixel_11_pro_specs?hl=en-GB"
+          "label": "NFC / ultra-wideband",
+          "value": "NFC and ultra-wideband.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS, GLONASS, Galileo, BeiDou and QZSS, plus NavIC.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, three microphones, noise suppression and spatial audio.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "4K at up to 60 fps; 8K at up to 30 fps requires Video Boost.",
+          "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
         }
       }
     },
