@@ -72,6 +72,8 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'xiaomi|14 ultra': 'https://www.fonearena.com/blog/418736/xiaomi-14-ultra-price-india-specifications.html',
+    'xiaomi|14': 'https://www.fonearena.com/blog/418733/xiaomi-14-price-india-specifications.html',
     'samsung|galaxy m14 4g': 'https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html',
     'samsung|galaxy m17 5g': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
     'samsung|galaxy m17 5g mobile moonlight': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
@@ -101,6 +103,7 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'xiaomi redmi|redmi 13 5g': 'https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689',
     'samsung|galaxy s24 plus': 'https://www.croma.com/samsung-galaxy-s24-plus-5g-12gb-ram-256gb-cobalt-violet-/p/303862',
     'samsung|galaxy s26': 'https://www.croma.com/samsung-galaxy-s26-5g-12gb-ram-256gb-black-/p/321482',
     'samsung|galaxy m14 4g': 'https://www.flipkart.com/samsung-galaxy-m14-sapphire-blue-64-gb/p/itmf0b3183d78466',
@@ -135,6 +138,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('vivo|x200 pro', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-x200-and-x200-pro-with-indias-first-200-mp-zeiss-apo-telephoto-camera-goes-on-sale-with-exciting-offers/',
+    ('xiaomi redmi|redmi 17 5g', 'display_type'): 'https://www.mi.com/global/product/redmi-17-5g/specs/',
+    ('xiaomi redmi|redmi 17 5g', 'display_resolution'): 'https://www.mi.com/global/product/redmi-17-5g/specs/',
+    ('xiaomi redmi|redmi 17 5g', 'comparison_software'): 'https://www.mi.com/sg/support/faq/details/KA-721382/',
     ('vivo|t5 pro', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
     ('vivo|t5 pro', 'comparison_software'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
     ('vivo|t5 pro 5g', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
@@ -171,6 +178,10 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('vivo|x300 ultra', 'comparison_software'): 'https://www.91mobiles.com/reviews/vivo-x300-ultra-review/',
+    ('vivo|x fold6', 'gpu'): 'https://benchmarks.ul.com/en-sc/hardware/tablet/Vivo%2BX%2BFold6%2Breview',
+    ('xiaomi|14 civi', 'display_resolution'): 'https://www.gadgets360.com/mobiles/reviews/xiaomi-14-civi-review-6004424',
+    ('xiaomi|17 ultra', 'comparison_software'): 'https://www.gsmarena.com/xiaomi_17_ultra_global-review-2933p4.php',
     ('vivo|t5 5g', 'gpu'): 'https://www.91mobiles.com/vivo-t5-5g-price-in-india',
     ('vivo|t5x', 'ois'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
     ('vivo|t5x', 'rear_video'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',

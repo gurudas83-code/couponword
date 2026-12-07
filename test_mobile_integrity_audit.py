@@ -46,6 +46,7 @@ class MobileIntegrityAuditTests(unittest.TestCase):
         # 2026-11-29: Redmi A3 re-checked on mi.com/in (rear 8 MP, 4G only, 90 Hz).
         # 2026-12-07: exact-model OPPO corrections and one India POCO battery were re-checked.
         revised_specs = {
+            "xiaomi|14": ("wired_charging_max_w", 90, "https://www.mi.com/in/product/xiaomi-14/faq/"),
             "samsung|galaxy m06 5g": ("security_support_years", 4, "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"),
             "poco|x7 pro 5g": ("battery_mah_typical", 6550, "https://www.mi.com/global/support/faq/details/KA-522489/"),
             "oppo|a3x 128gb": ("network_support", "4G LTE", "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"),

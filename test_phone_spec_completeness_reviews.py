@@ -339,3 +339,13 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("IP68", extra("v40 pro")["ip_rating"]["value"])
         self.assertIn("2750", extra("v80")["display_resolution"]["value"])
         self.assertIn("8 MP", extra("x200 fe")["rear_ultrawide_note"]["value"])
+
+    def test_exact_last_india_models_retain_source_distinctions(self):
+        def extra(k):
+            return enrich({"model_key": k})["audit_extra_specifications"]
+
+        self.assertIn("2504 × 2312", extra("vivo|x fold6")["display_resolution"]["value"])
+        self.assertEqual(extra("xiaomi redmi|redmi note 17 5g")["ip_rating"]["value"], "IP65")
+        self.assertEqual(extra("xiaomi|14 civi")["ip_rating"]["status"], "conflicting")
+        self.assertIn("13 MP", extra("vivo|y11 5g")["rear_ultrawide_note"]["value"])
+        self.assertIn("50 MP", extra("vivo|y21 5g")["rear_ultrawide_note"]["value"])

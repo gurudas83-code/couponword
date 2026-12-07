@@ -9871,6 +9871,368 @@
           "value": "186 g"
         }
       }
+    },
+    "vivo|x200 pro": {
+      "source_url": "https://www.vivo.com/in/products/param/x200-pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on 50 MP Sony LYT-818 main and 200 MP ZEISS APO telephoto cameras"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android upgrades and five years of security updates",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-x200-and-x200-pro-with-indias-first-200-mp-zeiss-apo-telephoto-camera-goes-on-sale-with-exciting-offers/"
+        }
+      }
+    },
+    "vivo|x300 ultra": {
+      "source_url": "https://www.vivo.com/in/products/param/x300-ultra",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP Sony LYT-818 ultrawide with autofocus"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 200 MP main and 200 MP telephoto cameras"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Five years of OS upgrades and seven years of security updates on the India X300 Ultra",
+          "source_url": "https://www.91mobiles.com/reviews/vivo-x300-ultra-review/",
+          "source_kind": "independent_model_review"
+        }
+      }
+    },
+    "vivo|x500 pro max": {
+      "source_url": "https://www.vivo.com/in/products/param/x500-pro-max",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "3168 × 1440 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "1–144 Hz adaptive refresh"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP main and 200 MP telephoto cameras"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69"
+        }
+      }
+    },
+    "vivo|x fold6": {
+      "source_url": "https://www.vivo.com/in/products/param/x-fold6",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G1 Ultra MC12, as identified by UL Benchmarks on the X Fold6",
+          "source_url": "https://benchmarks.ul.com/en-sc/hardware/tablet/Vivo%2BX%2BFold6%2Breview",
+          "source_kind": "independent_model_review"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2504 × 2312 pixels inner; 2528 × 1120 pixels cover"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz on the inner and cover displays"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 200 MP main and 50 MP telephoto cameras"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 80 W FlashCharge"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP58 / IP59 / IPX8 / IPX9"
+        }
+      }
+    },
+    "vivo|y11 5g": {
+      "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; OEM lists a 13 MP rear main and auxiliary sensor only"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No explicit OIS specification in vivo’s Indian technical sheet",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16; no exact update-support term stated on the India technical page"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        }
+      }
+    },
+    "vivo|y21 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; OEM lists a 50 MP rear main and auxiliary sensor only"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No explicit OIS specification in vivo’s Indian technical sheet",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16; no exact update-support term stated on the India technical page"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        }
+      }
+    },
+    "vivo|y31 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1608 × 720 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; 50 MP main and auxiliary sensor only"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No explicit OIS specification for this exact India 5G model",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 44 W FlashCharge"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15; five-year battery health is not a software support promise"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69"
+        }
+      }
+    },
+    "xiaomi redmi|redmi 13 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2460 × 1080 pixels",
+          "source_url": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; the rear setup is 108 MP main and 2 MP macro"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Xiaomi India does not explicitly state OIS on this rear camera",
+          "status": "not_disclosed"
+        }
+      }
+    },
+    "xiaomi redmi|redmi 17 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.9-inch HD+ LCD",
+          "source_url": "https://www.mi.com/global/product/redmi-17-5g/specs/"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_url": "https://www.mi.com/global/product/redmi-17-5g/specs/"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; OEM lists a 50 MP main and auxiliary lens only"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No OIS confirmation in the exact India technical sheet",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Xiaomi HyperOS 3 based on Android 16",
+          "source_url": "https://www.mi.com/sg/support/faq/details/KA-721382/"
+        }
+      }
+    },
+    "xiaomi redmi|redmi note 15": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 108 MP rear main camera"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired charging"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android upgrades and six years of security updates for India",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/"
+        }
+      }
+    },
+    "xiaomi redmi|redmi note 17 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not separately listed; OEM documents one 50 MP rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization is not specified in the India sheet",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 / HyperOS 3; four Android upgrades and six years of security updates",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/faq/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/faq/"
+        }
+      }
+    },
+    "xiaomi redmi|redmi turbo 5": {
+      "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear camera system",
+          "value": "50 MP Sony IMX882 main and 8 MP ultrawide"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX882 main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android upgrades and six years of security updates for India",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/faq/"
+        }
+      }
+    },
+    "xiaomi|14": {
+      "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14-based HyperOS at launch; four Android upgrades and five years of security patches",
+          "source_url": "https://www.fonearena.com/blog/418733/xiaomi-14-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "xiaomi|14 civi": {
+      "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2750 × 1236 pixels",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/xiaomi-14-civi-review-6004424",
+          "source_kind": "independent_model_review"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch; three Android upgrades and four years of security updates",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/faq/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "India reviews disagree (IP53 / IP54); manufacturer did not publish a classification in the linked sheet",
+          "status": "conflicting"
+        }
+      }
+    },
+    "xiaomi|14 ultra": {
+      "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14-based HyperOS at launch; four Android upgrades and five years of security patches",
+          "source_url": "https://www.fonearena.com/blog/418736/xiaomi-14-ultra-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "xiaomi|17 ultra": {
+      "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Xiaomi HyperOS 3 at launch; model’s global published commitment is five OS upgrades and six security years",
+          "source_url": "https://www.gsmarena.com/xiaomi_17_ultra_global-review-2933p4.php",
+          "source_kind": "independent_model_review"
+        }
+      }
     }
   }
 }
