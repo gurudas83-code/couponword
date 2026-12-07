@@ -74,6 +74,8 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'oneplus|n6x 5g': 'https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue',
+
     'nothing|phone 4b': 'https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572',
     'oneplus|15r 16gb 512gb': 'https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596',
 
@@ -107,6 +109,10 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('oneplus|nord 5', 'ip_rating'): 'https://www.indiatoday.in/technology/reviews/story/oneplus-nord-5-review-true-value-for-money-phone-with-slick-performance-and-long-lasting-battery-2752614-2025-07-08',
+    ('oneplus|nord ce4', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-nord-ce4-5g-review-5351429',
+    ('oneplus|nord ce 6 lite 5g', 'ois'): 'https://gadgets.beebom.com/reviews/oneplus-nord-ce-6-lite-review',
+
     ('oneplus|13s', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-13s-review-8580559',
     ('oneplus|13s', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-13s-review-8580559',
     ('oneplus|15', 'comparison_software'): 'https://www.techradar.com/phones/oneplus-phones/oneplus-15-review',
