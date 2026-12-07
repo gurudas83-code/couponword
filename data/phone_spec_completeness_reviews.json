@@ -2020,6 +2020,46 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "256 GB / 512 GB / 1 TB / 2 TB"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Aluminium unibody with Ceramic Shield 2 front and Ceramic Shield back.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "nfc": {
+          "label": "NFC / ultra-wideband",
+          "value": "NFC reader mode and second-generation Apple ultra-wideband.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM and eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency positioning with GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C charging, DisplayPort and USB 3 data up to 10 Gb/s.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
         }
       }
     },
@@ -2066,6 +2106,46 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "256 GB / 512 GB / 1 TB / 2 TB"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Aluminium unibody with Ceramic Shield 2 front and Ceramic Shield back.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "nfc": {
+          "label": "NFC / ultra-wideband",
+          "value": "NFC reader mode and second-generation Apple ultra-wideband.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India: nano-SIM and eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency positioning with GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C charging, DisplayPort and USB 3 data up to 10 Gb/s.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
         }
       }
     },
@@ -2108,6 +2188,56 @@
         "sim_type": {
           "label": "SIM options",
           "value": "Dual eSIM; no physical SIM tray"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Titanium design with Ceramic Shield 2 front and Ceramic Shield back.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be), 2×2 MIMO where supported.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "nfc": {
+          "label": "NFC / ultra-wideband",
+          "value": "NFC reader mode and second-generation Apple ultra-wideband.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency positioning with GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C charging; USB 2 data up to 480 Mb/s.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Face ID, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "256 GB, 512 GB or 1 TB.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Dolby Vision up to 4K at 60 frames per second.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 20 W via MagSafe or Qi2 with compatible equipment.",
+          "source_url": "https://www.apple.com/in/iphone-air/specs/"
         }
       }
     },
@@ -2160,6 +2290,51 @@
           "value": "60 Hz (independent hands-on review; not stated by Apple India)",
           "source_url": "https://www.dxomark.com/apple-iphone-se-2022-display-test/",
           "source_kind": "independent_refresh_review"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Up to 4K at 60 frames per second.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM plus eSIM, or dual eSIM where carrier-supported.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) with 2×2 MIMO.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC reader mode.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, QZSS and BeiDou.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "Lightning.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio playback.",
+          "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Touch ID, barometer, gyroscope, accelerometer, proximity and ambient light sensors.",
+          "source_url": "https://support.apple.com/en-in/111866"
         }
       }
     },
@@ -2211,6 +2386,56 @@
         "comparison_software": {
           "label": "Software / updates",
           "value": "Nothing OS (Android 14 at launch) · 2 years of major Android updates and 3 years of security updates (manufacturer policy)",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "cpu_layout": {
+          "label": "CPU",
+          "value": "Eight cores at up to 2.5 GHz.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Up to 4K at 30 fps; 1080p at 30 or 60 fps; EIS listed.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Not supported; reverse wired charging up to 5 W is listed.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 with A2DP and BLE.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported; the manufacturer lists no NFC for this model.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB-C.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Optical in-display fingerprint sensor.",
+          "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "microSD expansion supported up to 2 TB.",
           "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
         }
       }
@@ -2283,6 +2508,46 @@
         "nfc": {
           "label": "NFC",
           "value": "Supported"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "ram_type": {
+          "label": "Memory type",
+          "value": "LPDDR5.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 3.1.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_options": {
+          "label": "India storage option",
+          "value": "128 GB.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Over 24 hours in Google testing; up to 72 hours with Extreme Battery Saver, which restricts features.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass 3 front, composite back and alloy frame.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
         }
       }
     },
@@ -2363,6 +2628,41 @@
         "nfc": {
           "label": "NFC",
           "value": "Supported"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "ram_type": {
+          "label": "Memory type",
+          "value": "LPDDR5X.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 3.1.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Over 24 hours in Google testing; up to 72 hours with Extreme Battery Saver, which restricts features.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass 3 front, matte composite back and matte aluminium frame.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
         }
       }
     },
@@ -2414,6 +2714,66 @@
         "comparison_software": {
           "label": "Software support",
           "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Over 24 hours in Google testing; up to 100 hours with Extreme Battery Saver, which restricts features.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass Victus 2 front and rear; polished glass back and satin metal frame.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Fingerprint and Face Unlock; proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM plus eSIM; check carrier support.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "India: Wi-Fi 6 (802.11ax) on 2.4/5 GHz, HE160 and MIMO.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 with dual antennas.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GNSS with GPS, GLONASS, Galileo, BeiDou, QZSS and NavIC.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2; supplied cable is USB 2.0.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, three microphones and noise suppression.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
         }
       }
@@ -2467,6 +2827,66 @@
           "label": "Software support",
           "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Over 24 hours in Google testing; up to 100 hours with Extreme Battery Saver, which restricts features.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass Victus 2 front and rear; matte glass back and polished metal frame.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Fingerprint and Face Unlock; proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer; temperature sensor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM plus eSIM; check carrier support.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "India: Wi-Fi 6 (802.11ax) on 2.4/5 GHz, HE160 and MIMO.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 with dual antennas.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "nfc": {
+          "label": "NFC / ultra-wideband",
+          "value": "NFC and ultra-wideband.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GNSS with GPS, GLONASS, Galileo, BeiDou, QZSS and NavIC.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2; supplied cable is USB 2.0.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, three microphones and noise suppression; spatial audio.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
         }
       }
     },
@@ -2518,6 +2938,66 @@
         "comparison_software": {
           "label": "Software support",
           "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "security_hardware": {
+          "label": "Security chip",
+          "value": "Google Titan M2 security coprocessor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "battery_endurance": {
+          "label": "Google rated runtime",
+          "value": "Over 24 hours in Google testing; up to 100 hours with Extreme Battery Saver, which restricts features.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass Victus 2 front and rear; matte glass back and polished metal frame.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Fingerprint and Face Unlock; proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer; temperature sensor.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM plus eSIM; check carrier support.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "India: Wi-Fi 6 (802.11ax) on 2.4/5 GHz, HE160 and MIMO.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 with dual antennas.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "nfc": {
+          "label": "NFC / ultra-wideband",
+          "value": "NFC and ultra-wideband.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GNSS with GPS, GLONASS, Galileo, BeiDou, QZSS and NavIC.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C 3.2; supplied cable is USB 2.0.",
+          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, three microphones and noise suppression; spatial audio.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
         }
       }
