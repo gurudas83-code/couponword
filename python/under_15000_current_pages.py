@@ -5,6 +5,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from python.product_artwork import GENERIC_CAPTION
+from python.phone_spec_completeness_reviews import render_extra_specs
+from python.under_15000_review_search import MODEL_IDS, build_overlay
 from python.under_15000_standouts import GUIDE_FEATURE_SOURCES, GUIDE_USE, STYLE as STANDOUT_STYLE, standout
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,7 +71,7 @@ def price_text(model):
     return prefix + " market reference"
 
 
-def reviewed_detail(model, checked, hub, compare_route):
+def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     name = esc(model["name"])
     compare = compare_route + "#compare-" + model["route"]
     first_sale = model.get("sale_date", "Not confirmed")
@@ -80,7 +82,6 @@ def reviewed_detail(model, checked, hub, compare_route):
     ))
     rows = "".join(f'<div><dt>{esc(key)}</dt><dd>{esc(value)} <small>{evidence_link(model["source"], primary_source)}</small></dd></div>'
                    for key, value in model["specs"].items())
-    from python.under_15000_review_search import MODEL_IDS
     from python.phone_graphics_evidence import display_label, graphics_for, short_gpu
     model_id = MODEL_IDS.get(model["route"])
     chipset = {"value":model["specs"].get("Chipset"), "source_url":model.get("manufacturer") or model["source"]}
@@ -115,6 +116,7 @@ def reviewed_detail(model, checked, hub, compare_route):
 <section class="review-box" id="specs"><h2>Documented India specifications</h2>
 <p>Unknown fields are marked. Manufacturer claims and launch reporting are not independent performance tests.</p>
 <dl class="review-facts">{rows}</dl></section>
+{render_extra_specs(exact_audit_card or {})}
 <section class="review-box" id="sources"><h2>Manufacturer and evidence</h2><p>{esc(model["make_note"])}</p>
 <ul>{refs}</ul><p>Retail references and any conditional offer are separate from launch pricing.</p></section>'''
 
@@ -122,6 +124,7 @@ def reviewed_detail(model, checked, hub, compare_route):
 def publish(destination: Path):
     payload=json.loads(DATA.read_text(encoding="utf-8"))
     models=payload["models"]
+    audit_cards = {card["model_key"]: card for card in build_overlay(payload)[0]}
     model_count = len(models)
     hub="/phones/under-15000/"
     # Exact identity check against the frozen catalogue and its reviewed market
@@ -146,7 +149,9 @@ def publish(destination: Path):
         target=destination / 'phones/under-15000' / m['route']
         target.mkdir(parents=True,exist_ok=True)
         if m.get("price_state"):
-            detail = reviewed_detail(m, payload["checked_on"], hub, compare_route)
+            identity = MODEL_IDS.get(m["route"])
+            exact_audit_card = audit_cards.get(identity[1]) if identity else None
+            detail = reviewed_detail(m, payload["checked_on"], hub, compare_route, exact_audit_card)
             (target / "index.html").write_text(page(
                 m["name"] + " India specs, variants and price check",
                 "Documented India specifications, exact variant price and stock evidence, strengths and trade-offs for " + m["name"],

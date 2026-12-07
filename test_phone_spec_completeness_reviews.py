@@ -78,6 +78,18 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
 
+    def test_poco_x8_india_battery_and_power_variant_do_not_mix(self):
+        dest = Path(__file__).with_name("public")
+        cards = {c["model_key"]: c for c in json.loads(
+            (dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]}
+        base = cards["poco|x8 5g"]
+        self.assertIn("9000mAh silicon-carbon battery in India", base["specifications"]["battery_and_charging"]["value"])
+        more = cards["poco|x8 power 5g"]["audit_extra_specifications"]
+        self.assertEqual(more["chipset"]["value"], "Qualcomm Snapdragon 6 Gen 5")
+        self.assertIn("10000 mAh", more["battery_capacity_description"]["value"])
+        self.assertIn("27 W wired reverse", more["wired_charge_reference"]["value"])
+        self.assertEqual(more["ois"]["source_kind"], "independent_model_review")
+
     def test_poco_india_model_scoped_evidence(self):
         from python.phone_spec_completeness_reviews import _field_source
         dest = Path(__file__).with_name("public")
