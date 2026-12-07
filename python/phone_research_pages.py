@@ -556,7 +556,7 @@ def render_catalogue_card(card: dict, *, image_root: Path | None = None, hindi: 
             if key.startswith("display_"):
                 value = " · ".join(
                     ("Up to " + specification_value(k, v)) if k == "display_refresh_max_hz"
-                    else re.sub(r"\b(\d+(?:\.\d+)?) inch(?:es)?\b", r"\1 in", specification_value(k, v))
+                    else specification_value(k, v)
                     for k, v in available
                 )
             if key == "rear_camera_system" and (len(value) > 92 or "photography features" in value.lower()):
