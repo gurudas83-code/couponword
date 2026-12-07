@@ -93,6 +93,8 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'samsung|galaxy a07 5g': 'https://www.croma.com/samsung-galaxy-a07-5g-4gb-ram-128gb-black-/p/326646',
+    'samsung|galaxy f05': 'https://www.flipkart.com/x/p/itm84a914081ab93',
     "redmi|redmi 13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
     "redmi|redmi 15a 5g": "https://www.croma.com/a/p/322224",
     "redmi|13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
@@ -130,6 +132,8 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('samsung|galaxy a07 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
+    ('samsung|galaxy a16 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
     ('poco|m8 power 5g', 'gpu'): 'https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform',
     ('poco|x6 neo 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6080',
     ("lava|virat v1 pro 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
