@@ -152,6 +152,16 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('apple|iphone 11', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_11_Recycler_Guide_English.pdf',
+    ('apple|iphone 13', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_13_iPhone_13_mini_Recycler_Guide_English.pdf',
+    ('apple|iphone 15', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 256gb', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 512gb', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 plus', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 plus 256gb', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 16', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 16 plus', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 16 pro', 'storage_expansion'): 'https://support.apple.com/en-in/120803',
     ('infinix|gt 30 pro', 'ram_capacity'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
     ('infinix|gt 30 pro', 'storage_options'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
     ('infinix|gt 30 pro', 'ram_type'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',

@@ -94,6 +94,11 @@
           "value": "3110 mAh (11.91 Wh) in the iFixit teardown. Apple’s transport sheet also lists 11.91 Wh for model A2221.",
           "source_url": "https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_11_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -192,6 +197,11 @@
           "value": "3227 mAh (12.41 Wh), documented by iFixit. Apple’s transport sheet also lists 12.41 Wh for model A2633.",
           "source_url": "https://www.ifixit.com/Device/iPhone_13",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_13_iPhone_13_mini_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -299,6 +309,11 @@
           "value": "6 GB in the TechInsights A3090 teardown sample.",
           "source_url": "https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -404,6 +419,11 @@
           "label": "Rated battery capacity",
           "value": "3349 mAh (Apple declared; A3090)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -509,6 +529,11 @@
           "label": "Rated battery capacity",
           "value": "3349 mAh (Apple declared; A3090)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -862,6 +887,11 @@
           "value": "LPDDR5X identified in the A3094 256 GB handset examined by TechInsights.",
           "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -987,6 +1017,11 @@
           "value": "Kioxia 256 GB 3D TLC NAND in the A3094 sample; storage interface not identified in this source.",
           "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1095,6 +1130,11 @@
           "value": "8 GB in the A3287 128 GB handset examined by TechInsights.",
           "source_url": "https://www.techinsights.com/ja/node/58611",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1203,6 +1243,11 @@
           "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
           "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
           "source_kind": "manufacturer_interview"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1305,6 +1350,11 @@
           "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
           "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
           "source_kind": "manufacturer_interview"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://support.apple.com/en-in/120803"
         }
       }
     },
