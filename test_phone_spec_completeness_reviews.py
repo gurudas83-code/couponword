@@ -386,6 +386,26 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("7 (", extra("iphone 16")["wifi"]["value"])
         self.assertNotIn("battery_capacity_description", extra("iphone 16"))
 
+    def test_apple_india_a_z_keeps_sim_playback_and_camera_boundaries(self):
+        def extra(key):
+            return enrich({"model_key": "apple|" + key})["audit_extra_specifications"]
+        for key, local, streamed in (
+            ("iphone 16 pro max", "33", "29"), ("iphone 17", "30", "27"),
+            ("iphone 17 pro", "31", "28"), ("iphone 17 pro max", "37", "33")
+        ):
+            fields = extra(key)
+            self.assertIn(f"{local} hours local", fields["battery_endurance"]["value"])
+            self.assertIn(f"{streamed} hours streamed", fields["battery_endurance"]["value"])
+            self.assertIn("nano-SIM", fields["sim_type"]["value"])
+            self.assertNotIn("battery_capacity_description", fields)
+        self.assertIn("120 fps", extra("iphone 16 pro")["rear_video"]["value"])
+        self.assertNotIn("120 fps", extra("iphone 16 plus")["rear_video"]["value"])
+        self.assertIn("Wi-Fi 6", extra("iphone 16e 256gb")["wifi"]["value"])
+        self.assertIn("Wi-Fi 7", extra("iphone 17 pro")["wifi"]["value"])
+        self.assertIn("512", extra("iphone 17e 512gb")["storage_gb"]["value"])
+        self.assertIn("480", extra("iphone 17e 512gb")["charging_port"]["value"])
+        self.assertNotIn("Ultra Wideband", extra("iphone 17e")["nfc"]["value"])
+
     def test_exact_conflict_does_not_fill_detail_page_resolution_gap(self):
         from python.phone_research_pages import missing_labels
         card = {
