@@ -114,12 +114,13 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
                      + (f'<p>{specs}</p>' if specs else '') + '</li>')
     pre = ((intent + ". ") if intent else "") + ("यह तारीख़ वाले रिकॉर्ड की सूची है, आज का स्टॉक या प्रदर्शन रैंकिंग नहीं।"
            if hindi else "Ordered by documented evidence, not tested performance. Current price and stock are unverified.")
-    pre += f' {"स्नैपशॉट" if hindi else "Snapshot"}: {asof} IST · {len(picks)}/3.'
+    pre += (f' सूची की तारीख़: {asof} IST · 3 में से {len(picks)} विकल्प।' if hindi
+            else f' List as of {asof} IST · {len(picks)} of 3 picks.')
     content = ('<ol class="cw-rank-grid">' + ''.join(cards) + '</ol>') if cards else (
         '<p>' + ("इस दायरे में सटीक भारत वेरिएंट का पर्याप्त तारीख़ वाला मूल्य प्रमाण नहीं मिला।"
                 if hindi else "No exact India variant passed every requirement and the saved-price gate. This does not mean no phone is sold in this range.") + '</p>')
-    formula = ("पहले सटीक भारत वेरिएंट और बजट का तारीख़ वाला मूल्य। फिर खोजे गए मॉडल का सटीक मिलान, प्राथमिकता वाले स्पेक्स के स्रोत, कुल स्रोत वाले स्पेक्स और बराबरी पर नाम। कीमत फ़िल्टर है, अंक नहीं।"
-               if hindi else "Gate: exact India variant and an in-range dated price. Order: exact requested model match → more sourced specs for the requested feature → more sourced specs overall → model name if tied. Price filters membership; it earns no points.")
+    formula = ("सूची में सिर्फ़ वे फोन हैं जिनका सटीक भारत RAM/स्टोरेज वेरिएंट और इस बजट के अंदर तारीख़ वाला मूल्य दर्ज है। फिर क्रम: खोजे गए मॉडल से सटीक मिलान, माँगे गए फीचर के ज़्यादा स्रोत वाले स्पेक्स, कुल ज़्यादा स्रोत वाले स्पेक्स, और बराबरी पर मॉडल का नाम। कीमत से सिर्फ़ तय होता है कि फोन सूची में आए या नहीं, क्रम नहीं।"
+               if hindi else "Only phones with an exact India RAM/storage version and a dated price inside this range are listed. They are then ordered by: an exact match to the model searched, more source-linked specs for the feature asked about, more source-linked specs overall, and model name if still tied. Price decides who is listed, not the order.")
     return (f'<section class="cw-rank-answer" id="{fragment(lo,hi)}" aria-labelledby="{fragment(lo,hi)}-title">'
             f'<{heading} id="{fragment(lo,hi)}-title">{h(name)}</{heading}><p>{h(pre)}</p>{content}'
             f'<details class="cw-rank-formula"><summary>{"क्रम कैसे तय हुआ" if hindi else "How this order was decided"}</summary><p>{h(formula)}</p></details>'
