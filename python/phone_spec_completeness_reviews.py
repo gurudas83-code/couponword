@@ -93,6 +93,8 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    "redmi|redmi 13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
+    "redmi|redmi 15a 5g": "https://www.croma.com/a/p/322224",
     "redmi|13 5g": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
     'poco|x8 power 5g': 'https://www.flipkart.com/poco-x8-power/p/itm353bda5b44384',
     'poco|f7': 'https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a',

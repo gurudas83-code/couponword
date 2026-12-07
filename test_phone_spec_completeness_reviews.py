@@ -240,3 +240,16 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("Dual-axis", ce6["value"])
         self.assertIn("No optical stabilization", ce6_lite["value"])
         self.assertEqual(ce6_lite["source_kind"], "independent_model_review")
+
+    def test_redmi_india_specs_distinguish_base_pro_and_update_policies(self):
+        def more(key):
+            return enrich({"model_key": key})["audit_extra_specifications"]
+
+        self.assertEqual(more("redmi|a5")["display_resolution"]["value"], "1650 × 720 pixels")
+        self.assertEqual(more("redmi|note 13 5g")["ois"]["status"], "not_disclosed")
+        self.assertIn("HP3", more("redmi|note 13 pro 5g")["ois"]["value"])
+        self.assertIn("six years", more("redmi|redmi 15a 5g")["comparison_software"]["value"])
+        self.assertIn("four years", more("redmi|redmi a7")["comparison_software"]["value"])
+        variant = more("samsung|galaxy a06 5g light")["rear_ultrawide_note"]
+        self.assertIn("light-gray-64gb-sm-a066bzadins", variant["source_url"])
+        self.assertIn("2 MP depth", variant["value"])

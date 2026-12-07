@@ -340,6 +340,31 @@
         "comparison_software": {
           "label": "Software / updates",
           "value": "Xiaomi HyperOS · Xiaomi promises 4 years of OS updates and 6 years of security patches"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "3200 nits peak, 800 nits typical",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Nano-SIM plus a hybrid nano-SIM or microSD slot",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         }
       }
     },
@@ -7153,6 +7178,360 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        }
+      }
+    },
+    "redmi|a5": {
+      "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1650 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed for the 32 MP AI dual-camera system"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Xiaomi India does not specify rear optical image stabilization",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP52 dust and splash resistance"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; two major Android updates and four years of security patches"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        }
+      }
+    },
+    "redmi|note 13 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels",
+          "source_url": "https://www.mi.com/global/support/faq/details/KA-91453/"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide, f/2.2"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Xiaomi does not specify optical stabilization for the 108 MP main; do not apply the Pro model’s OIS",
+          "status": "not_disclosed"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p or 720p at 30 fps"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        }
+      }
+    },
+    "redmi|note 13 pro 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz display refresh"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide, f/2.2"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "200 MP ISOCELL HP3 main camera supports OIS and EIS"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits peak"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "187 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three major Android updates and four years of security patches stated by Xiaomi India"
+        }
+      }
+    },
+    "redmi|note 13 pro plus 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits peak"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three major Android updates and four years of security patches stated by Xiaomi India"
+        }
+      }
+    },
+    "redmi|note 14 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "2100 nits peak"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS based on Android 14 at launch; two OS and four security years as stated by Xiaomi India"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C with OTG"
+        }
+      }
+    },
+    "redmi|redmi 13 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2460 × 1080 pixels",
+          "source_url": "https://www.croma.com/redmi-13-5g-6gb-ram-128gb-black-diamond-/p/307689",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 108 MP main and 2 MP macro"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Xiaomi India does not specify optical stabilization for the 108 MP main",
+          "status": "not_disclosed"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "550 nits in high-brightness mode"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "13 MP, f/2.45"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS based on Android 14 at launch; two major Android updates and four years of security updates"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "redmi|redmi 15a 5g": {
+      "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_url": "https://www.croma.com/a/p/322224",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed for the India 32 MP setup"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Xiaomi India does not specify optical stabilization for the 32 MP main",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP52 dust and splash resistance"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 3 based on Android 16; four Android updates and six years of security updates"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits peak"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.0"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "210 g"
+        }
+      }
+    },
+    "redmi|redmi a7": {
+      "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1640 × 720 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed for the India 13 MP setup"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Xiaomi India does not specify optical stabilization for the 13 MP main",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP52 dust and splash resistance"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; two years of Android updates and four years of security updates"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W wired, with 7.5 W wired reverse charging"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits peak"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "193 g"
+        }
+      }
+    },
+    "samsung|galaxy a06 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP depth camera in the India 5G model"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 and Wi-Fi Direct"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Nano-SIM plus hybrid SIM/microSD; supports up to 1.5 TB microSD"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
+        }
+      }
+    },
+    "samsung|galaxy a06 5g light": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP depth camera in the Light Gray India SKU"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 and Wi-Fi Direct"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Nano-SIM plus hybrid SIM/microSD; supports up to 1.5 TB microSD"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps"
         }
       }
     }
