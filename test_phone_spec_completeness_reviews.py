@@ -271,3 +271,15 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(f05["ip_rating"]["status"], "not_disclosed")
         self.assertEqual(f05["comparison_refresh_note"]["value"], "60 Hz display refresh")
         self.assertIn("1080p at 60 fps", f05["rear_video"]["value"])
+
+    def test_samsung_f_series_does_not_inherit_ip_or_confuse_charger_with_phone(self):
+        def more(key):
+            return enrich({"model_key": f"samsung|galaxy {key}"})["audit_extra_specifications"]
+
+        self.assertIn("No rear optical", more("f06 5g")["ois"]["value"])
+        self.assertIn("64gb-sm-e066bzbdins", more("f06 5g bahama")["ip_rating"]["source_url"])
+        self.assertEqual(more("f06 5g bahama")["ip_rating"]["status"], "not_disclosed")
+        self.assertEqual(more("f70 pro 5g")["ip_rating"]["status"], "conflicting")
+        self.assertIn("25 W", more("f22")["wired_charge_reference"]["value"])
+        self.assertIn("15 W", more("f22")["wired_charge_reference"]["value"])
+        self.assertIn("128-gb", more("m04 128gb")["display_resolution"]["source_url"])

@@ -7945,6 +7945,387 @@
           "value": "195 g"
         }
       }
+    },
+    "samsung|galaxy f06 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "MediaTek Dimensity 6300"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the 50 MP + 2 MP rear camera system"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization, per Samsung India"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for this Galaxy F06 5G SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Hybrid SIM or microSD slot; supports up to 1.5 TB microSD"
+        }
+      }
+    },
+    "samsung|galaxy f06 5g bahama": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the Bahama Blue 4/64 rear camera system"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for the Bahama Blue 4/64 SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Hybrid SIM or microSD slot; supports up to 1.5 TB microSD"
+        }
+      }
+    },
+    "samsung|galaxy f16 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization, per Samsung India"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for this Galaxy F16 5G SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Hybrid SIM or microSD slot; supports up to 1.5 TB microSD"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://www.fonearena.com/blog/448621/samsung-galaxy-f16-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        }
+      }
+    },
+    "samsung|galaxy f22": {
+      "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
+          "source_kind": "exact_india_listing"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz display refresh"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization is not specified in Samsung’s India launch documentation",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "An IP rating is not stated in Samsung’s India launch documentation",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Handset supports up to 25 W wired; 15 W USB-C charger supplied in India"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "203 g",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
+          "source_kind": "exact_india_listing"
+        }
+      }
+    },
+    "samsung|galaxy f36 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide",
+          "source_url": "https://www.samsung.com/in/explore/brand/budget-smartphones-you-should-not-miss-in-this-festive-season/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for the red F36 5G SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Hybrid SIM or microSD slot; supports up to 2 TB microSD"
+        }
+      }
+    },
+    "samsung|galaxy f36 5g violet": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide on the Luxe Violet variant",
+          "source_url": "https://www.samsung.com/in/explore/brand/budget-smartphones-you-should-not-miss-in-this-festive-season/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for the Luxe Violet SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Hybrid SIM or microSD slot; supports up to 2 TB microSD"
+        }
+      }
+    },
+    "samsung|galaxy f70 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://www.gadgets360.com/mobiles/news/samsung-galaxy-f70-5g-price-in-india-goes-on-sale-offers-discounts-specifications-features-12209686",
+          "source_kind": "exact_launch_report"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical image stabilization confirmed by Samsung India"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not publish an IP rating for this Galaxy F70 5G SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        }
+      }
+    },
+    "samsung|galaxy f70 pro 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://www.fonearena.com/blog/488661/samsung-galaxy-f70-pro-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung’s exact SKU sheet omits an IP rating and India reports disagree between IP54 and IP64; neither is confirmed for this variant",
+          "status": "conflicting"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "206 g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired charging"
+        }
+      }
+    },
+    "samsung|galaxy f70e 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP depth camera",
+          "source_url": "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        },
+        "sim_type": {
+          "label": "SIM and microSD",
+          "value": "Supports up to 2 TB microSD"
+        }
+      }
+    },
+    "samsung|galaxy m04": {
+      "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-64-gb/p/itm9f66183eb520d",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the 13 MP + 2 MP rear camera system"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization is not stated in Samsung’s India launch documentation",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "An IP rating is not stated in Samsung’s India launch documentation",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Samsung India announced two OS upgrades and four years of security updates"
+        }
+      }
+    },
+    "samsung|galaxy m04 128gb": {
+      "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077",
+          "source_kind": "exact_india_listing"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the 13 MP + 2 MP rear camera system"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization is not stated for the Galaxy M04 128 GB in Samsung’s India launch documentation",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "An IP rating is not stated for the Galaxy M04 128 GB in Samsung’s India launch documentation",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Samsung India announced two OS upgrades and four years of security updates"
+        }
+      }
     }
   }
 }
