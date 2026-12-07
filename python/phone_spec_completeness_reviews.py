@@ -171,7 +171,7 @@ def source_manifest():
         for field, fact in row["fields"].items():
             if (field not in ALLOWED or not isinstance(fact.get("label"), str) or
                     not _field_source(key, field, fact, url) or
-                    (fact.get("status") not in (None, "not_disclosed")) or
+                    (fact.get("status") not in (None, "not_disclosed", "conflicting")) or
                     not isinstance(fact.get("value"), str) or not 0 < len(fact["label"]) < 75 or
                     not 0 < len(fact["value"]) < 320):
                 raise ValueError("Invalid specification review field: " + field)

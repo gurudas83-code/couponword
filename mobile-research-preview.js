@@ -445,17 +445,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-112-122", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-123-133", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-112-122", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-123-133", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-112-122", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-123-133", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -1277,8 +1277,9 @@
         if (key === "wireless_charging") value = "Wireless: " + value;
         var source = String(item.source_url || "");
         var validSource = /^https:\/\/[^\s<>"']+$/i.test(source);
-        return { value: value, confirmed: validSource && item.status !== "not_disclosed",
-          html: (item.status === "not_disclosed" ? '<span class="research-missing-evidence">' + escapeHtml(value) + '</span>' : escapeHtml(value)) +
+        var unresolved = item.status === "not_disclosed" || item.status === "conflicting";
+        return { value: value, confirmed: validSource && !unresolved,
+          html: (unresolved ? '<span class="research-missing-evidence">' + escapeHtml(value) + '</span>' : escapeHtml(value)) +
             (validSource ? ' <a href="' + escapeHtml(source) + '" target="_blank" rel="noopener noreferrer" aria-label="Source for ' + escapeHtml(key) + '">' + auditSourceLabel(item, "Source") + '</a>' :
             ' <small>(source link unavailable)</small>') };
       }).filter(function (part) {

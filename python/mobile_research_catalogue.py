@@ -1978,14 +1978,14 @@ APPLE_MODEL_SUPPLEMENTS = {
         "display_type_description": "1.5K 120Hz flat display with 2800 × 1280 resolution.",
         "chipset": "MediaTek Dimensity 8450.",
         "battery_and_charging": "7000mAh battery with 80W SUPERVOOC charging.",
-        "rear_camera_system": "50MP main camera with OIS.",
+        "rear_camera_system": "50MP main and one 2MP monochrome rear camera.",
         "durability": "IP66, IP68 and IP69 water and dust resistance; cooling-fan module is independently sealed.",
     },
     "oppo|k13 turbo 5g": {
         "display_type_description": "1.5K 120Hz flat display with 2800 × 1280 resolution.",
         "chipset": "MediaTek Dimensity 8450.",
         "battery_and_charging": "7000mAh battery with 80W SUPERVOOC charging.",
-        "rear_camera_system": "50MP main camera with OIS.",
+        "rear_camera_system": "50MP main and one 2MP monochrome rear camera.",
         "durability": "IP66, IP68 and IP69 water and dust resistance; cooling-fan module is independently sealed.",
     },
     "oppo|k14x 5g": {
@@ -1995,7 +1995,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "front_camera_system": "5MP front camera.",
         "battery_and_charging": "6500mAh battery with 45W SUPERVOOC charging.",
         "operating_system": "ColorOS 15.0.",
-        "durability": "IP64 water and dust resistance.",
+        "durability": "Splash resistance stated; OPPO India gives conflicting IP54 and IP64 ratings.",
     },
     "oppo|reno 11 pro": {
         "display_type_description": "6.7-inch 120Hz AMOLED display.",
@@ -2051,6 +2051,11 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
     official_source_overrides = {
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
+    reviewed_supplement_sources = {
+        ("oppo|k13 turbo", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),
+        ("oppo|k13 turbo 5g", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),
+        ("oppo|k14x 5g", "durability"): ("https://www.oppo.com/in/smartphones/series-k/k14x-5g/", "2026-12-07"),
+    }
     for card in model_cards:
         identity = f"{_norm(card.get('brand'))}|{_norm(card.get('model'))}"
         base = re.sub(r"\s+(?:256|512)gb$", "", identity)
@@ -2088,12 +2093,13 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
             continue
         for key, value in supplements.items():
             if key not in card.get("specifications", {}):
+                fact_source, fact_date = reviewed_supplement_sources.get((base, key), (source, "2026-11-03"))
                 card["specifications"][key] = {
                     "label": TECHNICAL_FIELD_LABELS[key],
                     "value": value,
-                    "source_url": source,
+                    "source_url": fact_source,
                     "applicability": "MODEL_SHARED",
-                    "checked_date": "2026-11-03",
+                    "checked_date": fact_date,
                 }
         card["missing_specifications"] = [key for key in TECHNICAL_FIELD_LABELS if key not in card["specifications"]]
         card["available_specification_fields"] = [TECHNICAL_FIELD_LABELS[key] for key in card["specifications"]]

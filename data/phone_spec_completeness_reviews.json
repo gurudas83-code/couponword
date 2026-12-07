@@ -392,8 +392,8 @@
       }
     },
     "oppo|k13 turbo": {
-      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
       "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
       "fields": {
         "rear_ultrawide_note": {
           "label": "Ultrawide camera",
@@ -401,8 +401,10 @@
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         },
         "ois": {
-          "label": "Optical image stabilization",
-          "value": "Yes — 50 MP main rear camera"
+          "label": "Optical stabilization",
+          "value": "Unconfirmed on the base CPH2761: OPPO marketing claims OIS, but its exact specification lists electronic stabilization only. The separate Turbo Pro explicitly supports OIS.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+          "status": "conflicting"
         },
         "comparison_software": {
           "label": "Software / updates",
@@ -412,12 +414,42 @@
         "ip_rating": {
           "label": "Water / dust resistance",
           "value": "IP66 / IP68 / IP69"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1600 nits HBM",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 with 2×2 MIMO",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP, f/2.4",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps; electronic video stabilization listed",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
     },
     "oppo|k13 turbo 5g": {
-      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
       "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
       "fields": {
         "rear_ultrawide_note": {
           "label": "Ultrawide camera",
@@ -425,8 +457,10 @@
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         },
         "ois": {
-          "label": "Optical image stabilization",
-          "value": "Yes — 50 MP main rear camera"
+          "label": "Optical stabilization",
+          "value": "Unconfirmed on the base CPH2761: OPPO marketing claims OIS, but its exact specification lists electronic stabilization only. The separate Turbo Pro explicitly supports OIS.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+          "status": "conflicting"
         },
         "comparison_software": {
           "label": "Software / updates",
@@ -436,6 +470,36 @@
         "ip_rating": {
           "label": "Water / dust resistance",
           "value": "IP66 / IP68 / IP69"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1600 nits HBM",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 with 2×2 MIMO",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP, f/2.4",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps; electronic video stabilization listed",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
     },
@@ -4801,6 +4865,395 @@
         "wireless_charging": {
           "label": "Wireless charging",
           "value": "Up to 50 W AIRVOOC"
+        }
+      }
+    },
+    "oppo|find x10 pro max": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2772 × 1272 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "200 MP dedicated rear ultrawide with autofocus; 124° field of view"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Two-axis optical stabilization on the 200 MP rear main and 200 MP telephoto cameras"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical; 2000 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.2 with BLE Audio"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C with USB 3.2 Gen 1"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W AIRVOOC"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "12 GB RAM + 512 GB storage for the India configuration",
+          "source_url": "https://www.oppo.com/in/articles/find-x10-series/find-x10-pro-max-details/"
+        }
+      }
+    },
+    "oppo|k12x": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "32 MP main with autofocus plus 2 MP fixed-focus portrait camera"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; the 2 MP secondary camera is for portraits"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization on the main rear camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch (ColorOS); OPPO India promised two OS updates and three years of security updates",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-K12x-5G-introduced-at-inr-12%2C999/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-K12x-5G-introduced-at-inr-12%2C999/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1000 nits in sunlight, typical"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "oppo|k13 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP monochrome"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India documents electronic stabilization but does not specify optical stabilization",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 15 (Android 15) at launch; two years of OS updates and three years of security updates",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1200 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP Sony IMX480, fixed focus",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/"
+        }
+      }
+    },
+    "oppo|k14x 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP monochrome"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization on the main rear camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Unconfirmed: OPPO India labels the phone IP64 in the headline but IP54 in the testing footnote. Both refer to splash resistance.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/",
+          "status": "conflicting"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical; 1125 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "oppo|reno12": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/",
+      "fields": {
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "80 W SUPERVOOC charging system, per OPPO India launch; USB PD 9 V/1.5 A separately listed",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 14.1 (Android 14) at launch; three years of OS updates and four years of security updates",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits adjustable; 1200 nits in sunlight"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India specification"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP autofocus, f/2.0"
+        }
+      }
+    },
+    "oppo|reno14": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-unveils-mint-green-reno14-37999/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1200 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps with listed EIS/OIS modes"
+        }
+      }
+    },
+    "oppo|reno16 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 16 (Android 16) at launch. Six-year fluency testing is not a software update commitment.",
+          "source_url": "https://www.oppo.com/in/store/events/reno16-group-selfie-photo-tips"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68, IP69 and IP69K",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-elevates-photography-reno-16-series-aipotraitcamera/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1800 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 with 2×2 MIMO"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India specification"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0, 100° field of view"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps, including listed HDR and EIS/OIS video modes"
+        }
+      }
+    },
+    "oppo|reno16c 5g": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16-c/specs/",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68, IP69 and IP69K",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-india-elevates-photography-reno-16-series-aipotraitcamera/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 16 (Android 16) at launch; model-specific update duration not verified",
+          "source_url": "https://www.oppo.com/in/store/events/reno16-group-selfie-photo-tips"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "600 nits typical; 1400 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India specification"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP autofocus, f/2.0, 100° field of view"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP OIS main, 8 MP autofocus ultrawide, and 50 MP OIS telephoto"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps, including a listed EIS/OIS mode"
+        }
+      }
+    },
+    "oppo|reno 11 pro": {
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno11-pro/specs/",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 14 (Android 14) at launch. Two OPPO India releases give different OS and security support periods; duration not confirmed.",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-reno11-coloros14/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "OPPO India does not specify an IP rating in the reviewed exact-model specification",
+          "status": "not_disclosed"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "950 nits local peak"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3 LE"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the India specification"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP autofocus, f/2.4"
         }
       }
     }
