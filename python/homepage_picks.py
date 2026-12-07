@@ -87,7 +87,8 @@ def phone_card(card: dict, band: str = "") -> str:
         facts.append(chipset(card))
     size, hz = spec(card, "display_inches"), spec(card, "display_refresh_max_hz")
     if size:
-        facts.append(f'{size}" display' + (f", {hz} Hz" if hz else ""))
+        # Same unit style as the rest of the site ("6.7-inch"); value unchanged.
+        facts.append(f'{size}-inch display' + (f", {hz} Hz" if hz else ""))
     if spec(card, "battery_mah_typical"):
         facts.append(f'{spec(card, "battery_mah_typical")} mAh')
     if spec(card, "rear_main_mp"):
