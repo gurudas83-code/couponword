@@ -484,6 +484,7 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
 # unchanged. Unknown 'corrected' fields fail publication rather than silently
 # superseding existing source evidence.
 APPROVED_SPEC_CORRECTIONS = {
+    ("xiaomi|14", "wired_charging_max_w"): (90, "https://www.mi.com/in/product/xiaomi-14/faq/"),
     ("samsung|galaxy m06 5g", "security_support_years"): (4, "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"),
     ("oppo|a38", "display_refresh_max_hz"): (90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
     ('oppo|a5x', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a5x/specs/'),
@@ -1945,7 +1946,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "display_type_description": "6.36-inch LTPO AMOLED display with 2670 × 1200 resolution and 120Hz refresh rate.",
         "rear_camera_system": "50MP main, 50MP ultra-wide and 50MP telephoto cameras.",
         "front_camera_system": "32MP front camera.",
-        "battery_and_charging": "4610mAh battery with 120W wired charging.",
+        "battery_and_charging": "4610mAh battery; up to 90W wired charging on the phone. Xiaomi India lists a 120W adapter in the box.",
         "durability": "IP68 water and dust resistance.",
     },
     "xiaomi|14 civi": {
@@ -1955,14 +1956,14 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "xiaomi|14 ultra": {
         "display_type_description": "6.73-inch AMOLED display with 3200 × 1440 resolution and 120Hz refresh rate.",
-        "rear_camera_system": "50MP main, 50MP ultra-wide and 50MP telephoto cameras.",
+        "rear_camera_system": "Four 50MP rear cameras: main, ultrawide, 75mm floating telephoto and 120mm periscope telephoto.",
         "front_camera_system": "32MP front camera.",
         "battery_and_charging": "5000mAh battery with 90W wired charging.",
         "durability": "IP68 water and dust resistance.",
     },
     "xiaomi|17 ultra": {
         "display_type_description": "OLED display with 2608 × 1200 resolution and 120Hz refresh rate.",
-        "rear_camera_system": "50MP main, 50MP ultra-wide and 50MP telephoto cameras.",
+        "rear_camera_system": "50MP Light Fusion 1050L main with OIS, 50MP ultrawide, and 200MP Samsung HPE 75–100mm telephoto with OIS.",
         "front_camera_system": "50MP front camera.",
         "battery_and_charging": "6000mAh battery with 90W wired charging.",
         "durability": "IP68 water and dust resistance.",
@@ -2075,6 +2076,9 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
     reviewed_supplement_sources = {
+        ("xiaomi|17 ultra", "rear_camera_system"): ("https://www.mi.com/in/product/xiaomi-17-ultra/specs/", "2026-12-07"),
+        ("xiaomi|14 ultra", "rear_camera_system"): ("https://www.mi.com/in/product/xiaomi-14-ultra/specs/", "2026-12-07"),
+        ("xiaomi|14", "battery_and_charging"): ("https://www.mi.com/in/product/xiaomi-14/faq/", "2026-12-07"),
         ('samsung|galaxy m16 5g', 'operating_system'): ('https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf#page=185', "2026-12-07"),
         ('samsung|galaxy m14 4g', 'display_type_description'): ('https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/', "2026-12-07"),
         ('samsung|galaxy m14 4g', 'battery_and_charging'): ('https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/', "2026-12-07"),
