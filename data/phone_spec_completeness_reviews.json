@@ -9230,6 +9230,378 @@
           "value": "193 g"
         }
       }
+    },
+    "samsung|galaxy s26 ultra": {
+      "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-sky-blue-512gb-sm-s948blbcins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical stabilization is listed by Samsung for the S26 Ultra’s rear camera system",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-sky-blue-512gb-sm-s948blbcins/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 under Samsung’s stated dust and freshwater lab conditions",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "214 g",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
+        }
+      }
+    },
+    "samsung|galaxy z fold 8": {
+      "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "Inner: 2448 × 1848; cover: 1972 × 1248 pixels",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Both displays support adaptive 1–120 Hz",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "50 MP dedicated rear ultrawide, f/1.9 with Quad Pixel autofocus",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP wide rear camera",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired; adapter sold separately",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 20 W wireless charging and Wireless PowerShare",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 17 / One UI 9 at launch",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP48 per Samsung India",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "201 g",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
+        }
+      }
+    },
+    "tecno|camon 50 ultra": {
+      "source_url": "https://www.tecno-mobile.in/products/mobile/camon-50-ultra-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2644 × 1208 pixels",
+          "source_url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz display refresh"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 with HiOS 16 at launch; three OS upgrades and five years of security patches reported for India",
+          "source_url": "https://www.91mobiles.com/reviews/tecno-camon-50-ultra-review/",
+          "source_kind": "independent_model_review"
+        }
+      }
+    },
+    "tecno|pova 8 5g": {
+      "source_url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/pova-8-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2344 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed; 50 MP autofocus camera, with an Alive Matrix light panel that is not a camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "TECNO does not specify optical stabilization for the 50 MP rear camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.tecno.com/phones/product-detail/product/pova-8-5g/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "13 MP"
+        }
+      }
+    },
+    "tecno|pova 8 pro 5g": {
+      "source_url": "https://www.tecno-mobile.com/phones/product-detail/product/pova-8-pro-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2644 × 1208 pixels",
+          "source_url": "https://www.tecno.com/phones/tech-specs/techspecs/pova-8-pro-5g/"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide",
+          "source_url": "https://www.tecno.com/phones/tech-specs/techspecs/pova-8-pro-5g/"
+        }
+      }
+    },
+    "tecno|pova curve 2": {
+      "source_url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/pova-curve-2-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed for the 50 MP + 2 MP rear camera system"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "TECNO does not specify rear optical stabilization in the exact POVA Curve 2 5G technical sheet",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.tecno-mobile.com/ae/phones/product-detail/product/pova-curve-2-5g/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "13 MP"
+        }
+      }
+    },
+    "tecno|pova curve 5g": {
+      "source_url": "https://www.tecno.com/phones/product-detail/product/pova-curve-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.78-inch curved AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2436 × 1080 pixels",
+          "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz refresh"
+        },
+        "rear_camera_system": {
+          "label": "Rear camera system",
+          "value": "64 MP Sony IMX682 main plus 2 MP portrait camera",
+          "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; the 2 MP secondary camera is for portraits",
+          "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Electronic stabilization available; hands-on review confirms no optical stabilization",
+          "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 45 W wired"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HiOS 15 / Android 15 at launch; one Android upgrade and two years of security updates announced in India",
+          "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps",
+          "source_url": "https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html",
+          "source_kind": "independent_model_review"
+        }
+      }
+    },
+    "tecno|spark 50 5g": {
+      "source_url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/spark-50-5g/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G57 MC2",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400",
+          "source_kind": "matched_chipmaker"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; technical sheet lists one 50 MP rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "TECNO does not specify optical stabilization for the 50 MP rear camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at launch; no model-specific update term stated in this technical sheet"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance",
+          "source_url": "https://www.tecno.com/phones/product-detail/product/spark-50-5g/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        }
+      }
+    },
+    "vivo|s2 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/s2?id=835",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G615 MC2",
+          "source_url": "https://benchmarks.ul.com/en/hardware/phone/Vivo%2BS2%2Breview",
+          "source_kind": "independent_model_review"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP secondary rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "vivo does not specify rear OIS; third-party descriptions disagree, so optical stabilization is not confirmed",
+          "status": "conflicting"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at launch; three generations of OS updates and five years of security updates",
+          "source_url": "https://www.vivo.com/in/products/s2"
+        }
+      }
+    },
+    "vivo|s2 fe": {
+      "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2800 × 1260 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed; 50 MP main and 2 MP secondary"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "vivo India does not state rear optical stabilization for the India S2 FE",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69 under vivo’s specified lab tests"
+        }
+      }
+    },
+    "vivo|t4x": {
+      "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP bokeh camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "vivo India does not specify rear optical stabilization in the T4x 5G technical sheet",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Funtouch OS 15 based on Android 15 at launch; two Android years and three years of security patches",
+          "source_url": "https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/"
+        }
+      }
+    },
+    "vivo|t4x 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP bokeh camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "vivo India does not specify rear optical stabilization in the T4x 5G technical sheet",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Funtouch OS 15 based on Android 15 at launch; two Android years and three years of security patches",
+          "source_url": "https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/"
+        }
+      }
     }
   }
 }
