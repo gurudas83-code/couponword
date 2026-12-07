@@ -257,6 +257,7 @@ EXACT_REVIEW = {
 }
 # Exact handset weight sheets may use a different retailer from other audited fields.
 EXACT_INDIA_WEIGHT_LISTING = {
+    "lava|virat v1": "https://www.telephoneshoppees.com/products/lava-virat-v1-4g-4-64gb",
     "lava|bold n2": "https://www.flipkart.com/hi/lava-bold-n2-indus-black-64-gb/p/itm525af7ffb8e2c",
     "lava|bold n2 5g": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
     "lava|shark 2 5g": "https://www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170",
@@ -291,7 +292,6 @@ SOURCE_LABELS = {
 
 EXACT_UNRESOLVED_SOURCE = {
     ("karbonn|rebel pro", "weight"): "https://karbonnr-bel.com/rebel-pro",
-    ("lava|virat v1", "weight"): "https://www.flipkart.com/lava-virat-v1-nilgiri-blue-64-gb/p/itmed225fe6c3db4",
     ('infinix|hot 11', 'ois'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
     ('infinix|hot 11', 'ip_rating'): 'https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783',
     ('infinix|smart 8 128gb', 'ip_rating'): 'https://infinixmobiles.in/pages/smart-8-specs',
