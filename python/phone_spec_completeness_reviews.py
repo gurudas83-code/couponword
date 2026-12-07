@@ -72,6 +72,7 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH_FIELD = {
+    ("tecno|camon 50 ultra", "weight"): "https://www.moneycontrol.com/technology/tecno-camon-50-ultra-with-144hz-oled-display-mediatek-dimensity-7400-soc-launched-in-india-article-13977274.html",
     ("lava|blaze duo 3", "weight"): "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-india-launch-teaser-amazon-listing-specifications-features-10755630",
     ("lava|bold n2 lite", "weight"): "https://www.gadgets360.com/mobiles/news/lava-bold-n2-lite-price-in-india-launch-sale-date-specifications-features-11295122",
     ("motorola|moto g34 5g", "weight"): "https://www.gadgets360.com/mobiles/news/moto-g34-5g-india-price-launch-specifications-sale-january-17-flipkart-features-4828196",
@@ -248,6 +249,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ("karbonn|rebel", "weight"): "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/",
     ("poco|x8 pro max", "weight"): "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
     ("redmi|note 13 5g", "weight"): "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
     ("nothing|phone 3a pro", "weight"): "https://timesofindia.indiatimes.com/technology/reviews/nothing-phone-3a-pro-review-this-is-the-way-to-do-midrange-right/articleshow/120519155.cms",
@@ -347,6 +349,8 @@ SOURCE_LABELS = {
 }
 
 EXACT_UNRESOLVED_SOURCE = {
+    ("karbonn|rebel pro", "weight"): "https://karbonnr-bel.com/rebel-pro",
+    ("lava|virat v1", "weight"): "https://www.flipkart.com/lava-virat-v1-nilgiri-blue-64-gb/p/itmed225fe6c3db4",
     ('infinix|hot 11', 'ois'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
     ('infinix|hot 11', 'ip_rating'): 'https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783',
     ('infinix|smart 8 128gb', 'ip_rating'): 'https://infinixmobiles.in/pages/smart-8-specs',
