@@ -441,6 +441,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <script defer src="/assets/discovery-analytics.js?v=20261104"></script>
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/page-feedback.css?v=20261112">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
 {hub_assets}
 <style>
 .page-shell{{max-width:1050px;margin:0 auto;padding:1rem}}
@@ -732,6 +733,7 @@ def render_model(card: dict, related: list[dict]) -> str:
     seo_title = search_title(title, dict(specs))
     description = f"{title} specs for India: {documented_topics(specs)}, each linked to its source, plus what to check before buying."
     rows = []
+    sheet_entries = []
     for key, item in display_specs(specs):
         label = specification_label(key, item)
         value = specification_value(key, item)
@@ -744,6 +746,11 @@ def render_model(card: dict, related: list[dict]) -> str:
         source_chain = " · " + link(device_source, "Phone chipset source", "noopener noreferrer") if device_source else ""
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                     f'<td>{link(source, source_label, "noopener noreferrer")}{source_chain} {source_note}</td></tr>')
+        sheet_entries.append({"key": key, "label": label, "value": value, "source": source, "source_label": source_label})
+    from python.phone_spec_completeness_reviews import extra_spec_entries
+    from python.spec_sheet import render as render_spec_sheet
+    spec_sheet_html = render_spec_sheet(sheet_entries + extra_spec_entries(card),
+                                        sources_note="Specs from the maker, not a hands-on review.")
     missing = missing_labels(card, specs)
     # Mid-sentence list: lowercase plain words, keep acronyms (GPU, OIS, OS).
     incomplete = ", ".join(label if label[:2].isupper() else label[:1].lower() + label[1:] for label in missing)
@@ -844,10 +851,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <p>Use the exact source links in the table; a headline battery capacity or megapixel count does not establish real-world battery or camera quality.</p></section>
 <section><h2>Specifications and original sources</h2>
 <p>{len(display_specs(specs))} specs, each with a link to where we found it. If the phone comes in more than one RAM/storage version, check the one you want on the maker’s India page.</p>
-<div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Specs from the maker, not a hands-on review</caption>
-<thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
-<tbody>{"".join(rows)}</tbody></table></div></section>
-{render_extra_specs(card)}
+{spec_sheet_html}</section>
 <section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>

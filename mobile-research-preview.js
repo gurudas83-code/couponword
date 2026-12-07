@@ -635,7 +635,7 @@
     ["display", "Display", /^display|display|screen|brightness|resolution|refresh/i],
     ["camera", "Camera", /camera|_mp$|ultrawide|telephoto|stabili|\bois\b|video/i],
     ["battery", "Battery and charging", /battery|charg|mah|runtime/i],
-    ["software", "Software and updates", /operating|launch_android|os_|security|software|update|android/i],
+    ["software", "Software and updates", /operating|launch_android|os_|^os$|\bos and|security|software|update|android/i],
     ["connectivity", "Connectivity", /network|5g|wi-?fi|bluetooth|connectivity|usb|nfc|sim|navigation|bands|audio|connector|speaker|positioning/i],
     ["build", "Build and design", /weight|dimension|ip_rating|ingress|durab|water|dust|build|colou?r|sensor|in_box|security$|enclosure|biometric|glass/i]
   ];
@@ -668,6 +668,7 @@
     if (!nums.length || !topic) return false;
     return others.some(function (other) {
       if (other === entry || specTopic(other.label) !== topic) return false;
+      if (entry.source && entry.source !== other.source) return false;
       var theirs = specNumbers(other.value);
       if (!nums.every(function (n) { return theirs.indexOf(n) >= 0; })) return false;
       return theirs.length > nums.length || String(other.value).length > String(entry.value).length ||

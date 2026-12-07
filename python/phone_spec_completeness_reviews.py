@@ -440,6 +440,18 @@ HINDI_EXTRA_LABELS = {
 }
 
 
+def extra_spec_entries(card, *, hindi=False):
+    """Audited extra facts as spec-sheet entries (python/spec_sheet.py)."""
+    out = []
+    for key, fact in (card.get("audit_extra_specifications") or {}).items():
+        if not fact.get("label") or fact.get("value") in (None, ""):
+            continue
+        out.append({"key": "", "label": HINDI_EXTRA_LABELS.get(fact["label"], fact["label"]) if hindi else fact["label"],
+                    "value": str(fact["value"]), "source": fact.get("source_url"),
+                    "source_label": SOURCE_LABELS.get(fact.get("source_kind"), ("Manufacturer source", "कंपनी का स्रोत"))[int(hindi)]})
+    return out
+
+
 def render_extra_specs(card, *, hindi=False):
     fields = card.get("audit_extra_specifications") or {}
     if not fields:

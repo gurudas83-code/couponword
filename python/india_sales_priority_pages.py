@@ -92,13 +92,16 @@ def _detail(row):
       '</dt><dd>'+esc(f["value"])+
       ' <a href="'+esc(f["source_url"])+'" rel="noopener noreferrer" target="_blank">Manufacturer source</a></dd></div>'
       for f in row["specs"])
+    from python.spec_sheet import render as render_spec_sheet
+    sheet=render_spec_sheet([{"key":"","label":f["label"],"value":f["value"],"source":f["source_url"],
+                              "source_label":"Manufacturer source"} for f in row["specs"]])
     status="Also in our main phone list" if row["repository_snapshot_status"]=="EXISTING_232_MODEL" else "New addition, specs from the maker"
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> /
 <a href="{ROUTE}">India Q3 2026 market research</a> / {esc(title)}</p>
 <article class="cr-detail"><p class="cr-eyebrow">Model-level market research · {esc(status)}</p>
 <h1>{esc(title)}</h1>
 <p class="cr-lead">Industry analysts named this phone (or its series) among the models behind India smartphone shipments in Q3 2026. That is not a bestseller rank, and it does not tell you which RAM/storage version sold.</p>
-<h2>Manufacturer-sourced technical facts</h2><dl class="cr-detail-facts">{facts}</dl>
+<h2>Manufacturer-sourced technical facts</h2>{sheet}
 <p><a href="{esc(row["official_spec_url"])}" target="_blank" rel="noopener noreferrer">View original maker specifications</a></p>
 <h2>Important model and sales limitations</h2><p>{esc(row["notes"])}</p>
 <ul><li>The market report names a model or series, not a colour, RAM/storage version or sales rank</li>

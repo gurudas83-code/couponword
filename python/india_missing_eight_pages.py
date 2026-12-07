@@ -197,6 +197,12 @@ def _research_page(card: dict) -> str:
         ' · <a href="' + esc(field["source_url"]) + '" rel="noopener noreferrer" target="_blank">' + esc(display_label(field) if key == 'gpu' else 'Maker source') + '</a></dd></div>'
         for key, field in card["specifications"].items()
     )
+    from python.spec_sheet import render as render_spec_sheet
+    from python.phone_spec_completeness_reviews import extra_spec_entries
+    sheet = render_spec_sheet([{"key": key, "label": SPEC_LABELS.get(key, key.replace("_", " ").title()),
+                                "value": short_gpu(field) if key == 'gpu' else field["value"],
+                                "source": field["source_url"], "source_label": display_label(field) if key == 'gpu' else 'Maker source'}
+                               for key, field in card["specifications"].items()] + extra_spec_entries(card))
     searches = "".join('<li><a rel="noopener noreferrer nofollow' +
        (' sponsored' if store["retailer"] == "amazon" else "") +
        '" target="_blank" href="' + esc(store["url"]) + '">Search ' +
@@ -208,8 +214,7 @@ def _research_page(card: dict) -> str:
 <p class="cr-lead">Source-reviewed research model. {esc(card["market_reference"])}.
 This is not a certified exact retailer SKU, a live stock check or an independently tested recommendation.</p>
 {image_html if image_verified else f'<figure>{image_html}<figcaption>{GENERIC_CAPTION}</figcaption></figure>'}
-<h2>Manufacturer-linked specifications</h2><dl class="cr-detail-facts">{facts}</dl>
-{render_extra_specs(card)}
+<h2>Manufacturer-linked specifications</h2>{sheet}
 {commerce}
 <h2>Check this model at retailers</h2><p>These three links open model-specific store searches.
 Confirm exact RAM/storage, model number, warranty, seller, payable price and availability independently before buying.</p>
