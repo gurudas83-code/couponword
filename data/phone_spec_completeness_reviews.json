@@ -88,6 +88,12 @@
           "label": "Enclosure",
           "value": "Glass back with an anodised aluminium frame.",
           "source_url": "https://support.apple.com/en-in/108044"
+        },
+        "battery_mah": {
+          "label": "Battery capacity (teardown)",
+          "value": "3110 mAh (11.91 Wh) in the iFixit teardown. Apple’s transport sheet also lists 11.91 Wh for model A2221.",
+          "source_url": "https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -180,6 +186,12 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111872"
+        },
+        "battery_mah": {
+          "label": "Battery capacity (teardown)",
+          "value": "3227 mAh (12.41 Wh), documented by iFixit. Apple’s transport sheet also lists 12.41 Wh for model A2633.",
+          "source_url": "https://www.ifixit.com/Device/iPhone_13",
+          "source_kind": "independent_model_review"
         }
       }
     },
