@@ -271,6 +271,11 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3349 mAh (Apple declared; A3090)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -371,6 +376,11 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3349 mAh (Apple declared; A3090)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -471,6 +481,11 @@
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
           "source_url": "https://support.apple.com/en-in/111831"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3349 mAh (Apple declared; A3090)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -807,6 +822,11 @@
           "label": "Apple rated runtime",
           "value": "Up to 26 hours local video, 20 hours streamed video, or 100 hours audio playback.",
           "source_url": "https://support.apple.com/en-in/111830"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4383 mAh (Apple declared; A3094)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3094_V1%2FA3094%2FA3094_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -909,6 +929,11 @@
           "label": "Apple rated runtime",
           "value": "Up to 26 hours local video, 20 hours streamed video, or 100 hours audio playback.",
           "source_url": "https://support.apple.com/en-in/111830"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4383 mAh (Apple declared; A3094)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3094_V1%2FA3094%2FA3094_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1000,6 +1025,16 @@
         "build_material": {
           "label": "Enclosure",
           "value": "Ceramic Shield front, glass back and aluminium body.",
+          "source_url": "https://support.apple.com/en-in/121029"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3561 mAh (Apple declared; A3287)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3287_V1%2FA3287%2FA3287_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB, 256 GB or 512 GB",
           "source_url": "https://support.apple.com/en-in/121029"
         }
       }
@@ -1098,6 +1133,11 @@
           "label": "India storage options",
           "value": "128 GB, 256 GB and 512 GB.",
           "source_url": "https://support.apple.com/en-in/121030"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4674 mAh (Apple declared; A3290)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3290_V1%2FA3290%2FA3290_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1189,6 +1229,11 @@
           "label": "India storage options",
           "value": "128 GB, 256 GB and 512 GB or 1 TB.",
           "source_url": "https://support.apple.com/en-in/121031"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3582 mAh (Apple declared; A3293)",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3293_V1%2FA3293%2FA3293_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
