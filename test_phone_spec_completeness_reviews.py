@@ -136,3 +136,18 @@ class PhoneCompletenessTests(unittest.TestCase):
         n6 = enrich({"model_key": "oneplus|n6 5g"})["audit_extra_specifications"]
         self.assertNotIn("gpu", n6)
         self.assertEqual(n6["display_resolution"]["value"], "1570 × 720 pixels")
+
+    def test_oppo_lte_variants_do_not_inherit_wifi_5ghz_as_cellular_5g(self):
+        public = Path(__file__).with_name("public")
+        cards = {c["model_key"]: c for c in json.loads((public / "data/mobile_research_catalogue.json").read_text())["model_cards"]}
+        for key in ("oppo|a3x 128gb", "oppo|a5x"):
+            network = cards[key]["specifications"]["network_support"]
+            self.assertEqual(network["value"], "4G LTE")
+            self.assertEqual(network["evidence_status"], "MANUFACTURER_CORRECTED")
+        self.assertEqual(cards["oppo|a5 5g"]["specifications"]["network_support"]["value"], "5G")
+        self.assertEqual(cards["oppo|a6 pro"]["specifications"]["network_support"]["value"], "5G")
+        ce6 = cards["oneplus|nord ce 6 5g"]["audit_extra_specifications"]["ois"]
+        ce6_lite = cards["oneplus|nord ce 6 lite 5g"]["audit_extra_specifications"]["ois"]
+        self.assertIn("Dual-axis", ce6["value"])
+        self.assertIn("No optical stabilization", ce6_lite["value"])
+        self.assertEqual(ce6_lite["source_kind"], "independent_model_review")

@@ -10727,11 +10727,11 @@
           "applicability": "MODEL_SHARED"
         },
         "network_support": {
-          "value": "5G",
+          "value": "4G LTE",
           "label": "Network support",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         }
       },
@@ -10970,11 +10970,11 @@
           "applicability": "MODEL_SHARED"
         },
         "network_support": {
-          "value": "5G",
+          "value": "4G LTE",
           "label": "Network support",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         }
       },

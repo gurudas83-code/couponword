@@ -44,7 +44,27 @@ class MobileIntegrityAuditTests(unittest.TestCase):
         self.assertIn("2026-11-03", dates)
         self.assertIn("2026-11-04", dates)
         # 2026-11-29: Redmi A3 re-checked on mi.com/in (rear 8 MP, 4G only, 90 Hz).
-        self.assertTrue(all(date in ("2026-11-03", "2026-11-04", "2026-11-21", "2026-11-29") for date in dates))
+        # 2026-12-07: only the two India OPPO LTE corrections were re-checked.
+        revised_specs = {
+            "oppo|a3x 128gb": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/",
+            "oppo|a5x": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
+        }
+        rereviewed = set()
+        for card in self.catalogue["model_cards"]:
+            date = card["research_checked_at"]
+            if date == "2026-12-07":
+                key = card["model_key"]
+                self.assertIn(key, revised_specs)
+                spec = card["specifications"]["network_support"]
+                self.assertEqual(spec["checked_at"], date)
+                self.assertEqual(spec["source_url"], revised_specs[key])
+                self.assertEqual(spec["evidence_status"], "MANUFACTURER_CORRECTED")
+                self.assertEqual(spec["value"], "4G LTE")
+                rereviewed.add(key)
+            else:
+                self.assertIn(date, ("2026-11-03", "2026-11-04", "2026-11-21", "2026-11-29"))
+        self.assertEqual(rereviewed, set(revised_specs))
+        self.assertEqual(dates.count("2026-12-07"), len(revised_specs))
         self.assertEqual(dates.count("2026-11-29"), 1)
         self.assertEqual(dates.count("2026-11-21"), 5)
         # 86 workbook references + five new reviewed snapshots - mismatched

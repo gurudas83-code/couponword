@@ -3966,6 +3966,363 @@
           "value": "GPS, GLONASS, Galileo, QZSS and BeiDou"
         }
       }
+    },
+    "oneplus|n6x 5g": {
+      "source_url": "https://www.oneplus.in/n6x",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1570 × 720 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed; the published rear camera is a 13 MP main camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OnePlus India does not specify optical stabilization for the main camera",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W wired",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue"
+        }
+      }
+    },
+    "oneplus|nord 4": {
+      "source_url": "https://www.oneplus.in/nord-4",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the main rear camera"
+        }
+      }
+    },
+    "oneplus|nord 5": {
+      "source_url": "https://www.oneplus.in/nord-5",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Processor",
+          "value": "Snapdragon 8s Gen 3"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated ultrawide",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113182"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony LYT-700 main camera",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113182"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.indiatoday.in/technology/reviews/story/oneplus-nord-5-review-true-value-for-money-phone-with-slick-performance-and-long-lasting-battery-2752614-2025-07-08"
+        }
+      }
+    },
+    "oneplus|nord 6": {
+      "source_url": "https://www.oneplus.in/nord-6",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2772 × 1272 pixels"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits adjustable; 1800 nits HBM; up to 3600 nits peak",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.5 × 77.5 × 8.5 mm (H × W × D)",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "217 g",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "8 GB + 256 GB or 12 GB + 256 GB, UFS 4.1",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854"
+        }
+      }
+    },
+    "oneplus|nord ce4": {
+      "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/oneplus-nord-ce4-5g-review-5351429"
+        }
+      }
+    },
+    "oneplus|nord ce 6 5g": {
+      "source_url": "https://www.oneplus.in/oneplus-nord-ce6",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP OmniVision OV50D40 main plus 2 MP assistance camera"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; the second rear module is a 2 MP assistance camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Dual-axis optical stabilization on the 50 MP main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OxygenOS 16 based on Android 16 at launch; six-year fluency testing is not a software update commitment"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP with autofocus"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits adjustable; 1800 nits HBM; up to 3600 nits peak"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 with 1×1 single-input single-output"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (USB 2.0)"
+        }
+      }
+    },
+    "oneplus|nord ce 6 lite 5g": {
+      "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "Integrated GPU",
+          "value": "Arm Mali-G615 at 1300 MHz"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; 50 MP main with a 2 MP auxiliary camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No optical stabilization on the main camera, as documented in the exact India hands-on review",
+          "source_kind": "independent_model_review",
+          "source_url": "https://gadgets.beebom.com/reviews/oneplus-nord-ce-6-lite-review"
+        }
+      }
+    },
+    "oppo|a3x 128gb": {
+      "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide listed for this 4G model; the sole rear camera is 8 MP"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization on the 8 MP main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0 LE"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 (2.4 GHz and 5 GHz)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "oppo|a5 5g": {
+      "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; 50 MP main and 2 MP monochrome rear cameras"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization for the main camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 15.0 listed by OPPO India; a model-specific update duration was not established"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-a5-5g-marathon-battery/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "850 nits typical; 1000 nits HBM"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.0"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 60 fps"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "6 GB + 128 GB or 8 GB + 128 GB (UFS 2.2)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
+        }
+      }
+    },
+    "oppo|a5x": {
+      "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; a single 32 MP rear camera is listed"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization for the main camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "ColorOS 15.0 listed by OPPO India; a model-specific update duration was not established"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, f/2.2"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "850 nits typical; 1000 nits HBM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 (2.4 GHz and 5 GHz)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0 LE"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps on this 4G variant"
+        }
+      }
+    },
+    "oppo|a6 pro": {
+      "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP main plus 2 MP monochrome"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated ultrawide; the second rear module is a 2 MP monochrome camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OPPO India does not specify optical stabilization for the main camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68 and IP69",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP, f/2.4"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "900 nits typical; 1125 nits HBM"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 60 fps"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 LE"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the reviewed India edition"
+        }
+      }
     }
   }
 }
