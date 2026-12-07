@@ -406,6 +406,19 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("480", extra("iphone 17e 512gb")["charging_port"]["value"])
         self.assertNotIn("Ultra Wideband", extra("iphone 17e")["nfc"]["value"])
 
+    def test_india_weight_preserves_finishes_and_existing_values(self):
+        def weight(model):
+            return enrich({"model_key": model})["audit_extra_specifications"]["weight"]
+        self.assertEqual(weight("iqoo|15")["value"], "216.2 g (Alpha); 220 g (Legend); 221 g (Apex)")
+        self.assertEqual(weight("iqoo|z9x 5g")["value"], "199 g (Tornado Green and Storm Grey)")
+        self.assertIn("198.9 g", weight("infinix|note 50x")["value"])
+        self.assertIn("Frost Silver", weight("realme|narzo 100 lite 5g frost")["value"])
+        self.assertIn("protective films", weight("vivo|x300 ultra")["value"])
+        self.assertEqual(weight("infinix|smart 20 4g")["source_kind"], "independent_model_review")
+        old = {"model_key": "iqoo|15", "specifications": {"weight": {"value": "221 g Apex", "source_url": "https://www.iqoo.com/in/products/param/iqoo15"}}}
+        self.assertEqual(enrich(old)["specifications"], old["specifications"])
+        self.assertNotIn("weight", enrich(old).get("audit_extra_specifications", {}))
+
     def test_exact_conflict_does_not_fill_detail_page_resolution_gap(self):
         from python.phone_research_pages import missing_labels
         card = {

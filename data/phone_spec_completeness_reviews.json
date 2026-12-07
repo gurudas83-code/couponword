@@ -510,6 +510,11 @@
           "label": "Rear video",
           "value": "Up to 4K at 30 fps",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "178 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         }
       }
     },
@@ -638,6 +643,11 @@
           "label": "Rear video",
           "value": "Up to 4K at 60 fps; electronic video stabilization listed",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 207 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
     },
@@ -693,6 +703,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 4K at 60 fps; electronic video stabilization listed",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 207 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
@@ -2912,6 +2927,11 @@
         "rear_video": {
           "label": "Rear video recording",
           "value": "Up to 2K at 30 fps, or 1080p at 60 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
         }
       }
     },
@@ -2935,6 +2955,11 @@
         "rear_video": {
           "label": "Rear video recording",
           "value": "Up to 2K at 30 fps, or 1080p at 60 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         }
       }
     },
@@ -3057,6 +3082,11 @@
           "value": "Infinix India lists OIS for Note 40X; the exact India hands-on reports no OIS. Not accepted as verified.",
           "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs",
           "status": "conflicting"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "201 g",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
         }
       }
     },
@@ -3080,6 +3110,11 @@
         "comparison_software": {
           "label": "Launch software",
           "value": "XOS 15 based on Android 15"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "195.4 g (Titanium Grey, Enchanted Purple); 198.9 g (Sea Breeze Green, Sunset Spice Pink)",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         }
       }
     },
@@ -3110,6 +3145,11 @@
         "wireless_charging": {
           "label": "Wireless charging",
           "value": "Up to 30 W"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "200 g",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro"
         }
       }
     },
@@ -3205,6 +3245,12 @@
           "label": "Optical stabilization",
           "value": "Infinix India does not specify optical stabilization for X6840",
           "status": "not_disclosed"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "189 g (India review unit)",
+          "source_url": "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -3227,6 +3273,11 @@
           "value": "Optical stabilization on the 50 MP Sony IMX921 main camera",
           "source_url": "https://www.gadgets360.com/mobiles/reviews/iqoo-13-review-7161627",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "213 g",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
         }
       }
     },
@@ -3248,6 +3299,11 @@
           "label": "Optical stabilization",
           "value": "OIS on the main Sony IMX921 camera",
           "source_url": "https://www.iqoo.com/in/products/iqoo15"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "216.2 g (Alpha); 220 g (Legend); 221 g (Apex)",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
         }
       }
     },
@@ -3269,6 +3325,11 @@
           "label": "Optical stabilization",
           "value": "OIS on the 50 MP Sony LYT-700V main camera",
           "source_url": "https://www.iqoo.com/in/products/iqoo15r"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "202 g (Dark Knight); 206 g (Triumph Silver)",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15r"
         }
       }
     },
@@ -3295,6 +3356,11 @@
           "value": "IP54 reported by the India hands-on review",
           "source_url": "https://www.gadgets360.com/mobiles/reviews/iqoo-neo-9-pro-review-5104455",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "196 g (Conqueror Black); 190 g (Fiery Red)",
+          "source_url": "https://shop.iqoo.com/in/product/2054?skuId=8336"
         }
       }
     },
@@ -3321,6 +3387,11 @@
           "label": "Software / security support",
           "value": "Three Android upgrades and four years of security updates advertised",
           "source_url": "https://www.iqoo.com/in/products/neo10"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "206 g",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
         }
       }
     },
@@ -3353,6 +3424,11 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "163.17 × 75.81 × 7.83 mm (H × W × D)"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
         }
       }
     },
@@ -3378,6 +3454,11 @@
           "label": "Dust and water resistance",
           "value": "IP64",
           "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g (Tornado Green and Storm Grey)",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
         }
       }
     },
@@ -3403,6 +3484,11 @@
         "rear_ultrawide_note": {
           "label": "Rear ultrawide",
           "value": "No dedicated ultrawide; second rear camera is a 2 MP bokeh sensor"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "183.5 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g"
         }
       }
     },
@@ -3453,6 +3539,11 @@
           "label": "Wired charging",
           "value": "Up to 44 W FlashCharge; actual power varies",
           "source_url": "https://www.iqoo.com/in/products/z10x"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
         }
       }
     },
@@ -3475,6 +3566,11 @@
           "value": "Arm Mali-G625 MC2 on the exact India Dimensity 7500 Turbo",
           "source_url": "https://www.91mobiles.com/iqoo-z11-price-in-india",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
         }
       }
     },
@@ -3507,6 +3603,11 @@
         "wired_charge_reference": {
           "label": "Wired charging",
           "value": "Up to 44 W FlashCharge"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "209 g",
+          "source_url": "https://shop.iqoo.com/in/product/2077"
         }
       }
     },
@@ -3536,6 +3637,11 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "219 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
         }
       }
     },
@@ -4600,6 +4706,11 @@
         "ois": {
           "label": "Optical stabilization",
           "value": "Optical and electronic stabilization on the main camera"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "190 g",
+          "source_url": "https://in.nothing.tech/pages/beta-program"
         }
       }
     },
@@ -4841,6 +4952,11 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP68 and IP69"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "213 g (Arctic Dawn, Black Eclipse); 210 g (Midnight Ocean)",
+          "source_url": "https://www.oneplus.in/13/specs"
         }
       }
     },
@@ -4917,6 +5033,11 @@
         "wifi": {
           "label": "Wi-Fi",
           "value": "Wi-Fi 7 with 2×2 MIMO"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "185 g",
+          "source_url": "https://www.oneplus.in/13s"
         }
       }
     },
@@ -5210,6 +5331,11 @@
         "ois": {
           "label": "Optical stabilization",
           "value": "Optical stabilization on the main rear camera"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199.5 g",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
         }
       }
     },
@@ -5278,6 +5404,11 @@
           "value": "IP54",
           "source_kind": "independent_model_review",
           "source_url": "https://www.gadgets360.com/mobiles/reviews/oneplus-nord-ce4-5g-review-5351429"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 186 g",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
         }
       }
     },
@@ -5384,6 +5515,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 186 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"
         }
       }
     },
@@ -5432,6 +5568,11 @@
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 194 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
         }
       }
     },
@@ -5476,6 +5617,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 1080p at 30 fps on this 4G variant"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 193 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
         }
       }
     },
@@ -5520,6 +5666,11 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported on the reviewed India edition"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 216 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
         }
       }
     },
@@ -5570,6 +5721,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 215 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
         }
       }
     },
@@ -5626,6 +5782,11 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 212 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
         }
       }
     },
@@ -5747,6 +5908,11 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 185 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
         }
       }
     },
@@ -5779,6 +5945,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 195 g (Gemstone Blue); 204 g (Himalayan White, Festival Pink)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
         }
       }
     },
@@ -5823,6 +5994,11 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 194 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
         }
       }
     },
@@ -5945,6 +6121,11 @@
         "wireless_charging": {
           "label": "Wireless charging",
           "value": "Up to 50 W AIRVOOC"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 203 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
         }
       }
     },
@@ -6097,6 +6278,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 186 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
         }
       }
     },
@@ -6144,6 +6330,11 @@
           "label": "Front camera",
           "value": "16 MP Sony IMX480, fixed focus",
           "source_url": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 208 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
         }
       }
     },
@@ -6181,6 +6372,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 212 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
         }
       }
     },
@@ -6222,6 +6418,11 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP autofocus, f/2.0"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 177 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
         }
       }
     },
@@ -6257,6 +6458,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 4K at 60 fps with listed EIS/OIS modes"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 187 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
         }
       }
     },
@@ -6301,6 +6507,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 4K at 60 fps, including listed HDR and EIS/OIS video modes"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 193 g (Starry White); 182 g (Twilight Violet, Stellar Purple)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/"
         }
       }
     },
@@ -6349,6 +6560,11 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 4K at 30 fps, including a listed EIS/OIS mode"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 197 g (Starry White); 195 g (Twilight Violet, Stellar Purple)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16-c/specs/"
         }
       }
     },
@@ -6389,6 +6605,11 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP autofocus, f/2.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 181 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno11-pro/specs/"
         }
       }
     },
@@ -6426,6 +6647,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 180 g (Space Brown, Sunset Gold)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12-pro/specs/"
         }
       }
     },
@@ -7205,6 +7431,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 187 g",
+          "source_url": "https://www.realme.com/in/realme-c61-in/specs"
         }
       }
     },
@@ -7517,6 +7748,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 212 g (Frost Silver)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
         }
       }
     },
@@ -7562,6 +7798,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 212 g (Thunder Black)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
         }
       }
     },
@@ -7608,6 +7849,11 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported on the reviewed India model"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 224 g (Midnight Black)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
         }
       }
     },
@@ -7739,6 +7985,11 @@
         "wired_charge_reference": {
           "label": "Wired charging",
           "value": "Up to 80 W SUPERVOOC with 80 W adapter included"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 186 g (Neptune Blue, Orion Red); 183 g (Glowing Lunar White)",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra/specs"
         }
       }
     },
@@ -7784,6 +8035,11 @@
           "label": "Software / security support",
           "value": "realme UI 7.0 (Android 16) at launch",
           "source_url": "https://www.realme.com/in/realme-p4-lite-5g"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 212 g",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
         }
       }
     },
@@ -7811,6 +8067,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 219 g",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
         }
       }
     },
@@ -7888,6 +8149,11 @@
         "display_resolution": {
           "label": "Display resolution",
           "value": "1570 × 720 pixels"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 224 g",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
         }
       }
     },
@@ -7924,6 +8190,11 @@
         "display_resolution": {
           "label": "Display resolution",
           "value": "1570 × 720 pixels"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 224 g",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
         }
       }
     },
@@ -7948,6 +8219,11 @@
         "rear_ultrawide_note": {
           "label": "Rear ultrawide",
           "value": "8 MP dedicated rear ultrawide"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approx. 208 g",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
         }
       }
     },
@@ -8070,6 +8346,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         }
       }
     },
@@ -8252,6 +8533,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g (Midnight Black, Lake Blue); 193 g (Olive Green)",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
         }
       }
     },
@@ -8411,6 +8697,11 @@
         "comparison_software": {
           "label": "Software / security support",
           "value": "Three major Android updates and four years of security patches stated by Xiaomi India"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204.5 g (standard finish); 199 g (PU leather finish)",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
         }
       }
     },
@@ -8482,6 +8773,11 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         }
       }
     },
@@ -10671,6 +10967,11 @@
           "label": "Software / security support",
           "value": "Android 16 at launch; three generations of OS updates and five years of security updates",
           "source_url": "https://www.vivo.com/in/products/s2"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g (Sapphire Blue, Regal Bronze); 199 g (Silk White)",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
         }
       }
     },
@@ -10714,6 +11015,11 @@
           "label": "Software / security support",
           "value": "Funtouch OS 15 based on Android 15 at launch; two Android years and three years of security patches",
           "source_url": "https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "208 g (Marine Blue); 204 g (Pronto Purple)",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         }
       }
     },
@@ -10734,6 +11040,11 @@
           "label": "Software / security support",
           "value": "Funtouch OS 15 based on Android 15 at launch; two Android years and three years of security patches",
           "source_url": "https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "208 g (Marine Blue); 204 g (Pronto Purple)",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         }
       }
     },
@@ -10898,6 +11209,11 @@
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g (Mist Gray); 200 g (Auspicious Gold); 201 g (Moonlit Blue)",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
         }
       }
     },
@@ -10994,6 +11310,11 @@
           "label": "Software / security support",
           "value": "Four Android upgrades and five years of security updates",
           "source_url": "https://vivonewsroom.in/press-release/vivo-x200-and-x200-pro-with-indias-first-200-mp-zeiss-apo-telephoto-camera-goes-on-sale-with-exciting-offers/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "228 g (Titanium Gray); 223 g (Cosmos Black)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         }
       }
     },
@@ -11014,6 +11335,11 @@
           "value": "Five years of OS upgrades and seven years of security updates on the India X300 Ultra",
           "source_url": "https://www.91mobiles.com/reviews/vivo-x300-ultra-review/",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "232 g (Eclipse Black); 237 g (Victory Green); excludes main display protective films",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         }
       }
     },
@@ -11103,6 +11429,11 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP65"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "209 g",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825"
         }
       }
     },
@@ -11130,6 +11461,11 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP65"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "209 g",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         }
       }
     },
@@ -11165,6 +11501,11 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP68 and IP69"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "209 g",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767"
         }
       }
     },
@@ -11186,6 +11527,11 @@
           "label": "Optical stabilization",
           "value": "Xiaomi India does not explicitly state OIS on this rear camera",
           "status": "not_disclosed"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         }
       }
     },
@@ -11216,6 +11562,11 @@
           "label": "Software / security support",
           "value": "Xiaomi HyperOS 3 based on Android 16",
           "source_url": "https://www.mi.com/sg/support/faq/details/KA-721382/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "232 g",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
         }
       }
     },
@@ -11235,6 +11586,11 @@
           "label": "Software / security support",
           "value": "Four Android upgrades and six years of security updates for India",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "178 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         }
       }
     },
@@ -11260,6 +11616,11 @@
           "label": "Ingress protection",
           "value": "IP65",
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/faq/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "225 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
         }
       }
     },
@@ -11283,6 +11644,11 @@
           "label": "Software / security support",
           "value": "Four Android upgrades and six years of security updates for India",
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/faq/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "204 g",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
         }
       }
     },
@@ -11295,6 +11661,11 @@
           "value": "Android 14-based HyperOS at launch; four Android upgrades and five years of security patches",
           "source_url": "https://www.fonearena.com/blog/418733/xiaomi-14-price-india-specifications.html",
           "source_kind": "exact_launch_report"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "193 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         }
       }
     },
@@ -11317,6 +11688,11 @@
           "label": "Ingress protection",
           "value": "India reviews disagree (IP53 / IP54); manufacturer did not publish a classification in the linked sheet",
           "status": "conflicting"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "179.3 g (Shadow Black, Cruise Blue); 177.6 g (Matcha Green)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
         }
       }
     },
@@ -11329,6 +11705,11 @@
           "value": "Android 14-based HyperOS at launch; four Android upgrades and five years of security patches",
           "source_url": "https://www.fonearena.com/blog/418736/xiaomi-14-ultra-price-india-specifications.html",
           "source_kind": "exact_launch_report"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "219.8 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         }
       }
     },
@@ -11341,6 +11722,11 @@
           "value": "Xiaomi HyperOS 3 at launch; model’s global published commitment is five OS upgrades and six security years",
           "source_url": "https://www.gsmarena.com/xiaomi_17_ultra_global-review-2933p4.php",
           "source_kind": "independent_model_review"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "218.4 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         }
       }
     }
