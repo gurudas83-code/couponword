@@ -761,7 +761,7 @@ APPLE_MODEL_SUPPLEMENTS = {
     "infinix|hot 70 pro 5g": {
         "display_type_description": "6.76-inch LCD display with a 144Hz refresh rate.",
         "rear_camera_system": "50MP main rear camera (Sony IMX882) with autofocus.",
-        "front_camera_system": "Front camera specification is not confirmed in the cited product page.",
+        "front_camera_system": "8 MP front camera, f/2.0, fixed focus.",
         "battery_and_charging": "6000mAh battery with 45W wired charging.",
         "operating_system": "XOS 16 powered by Android 16.",
         "durability": "IP68-rated dust and water resistance.",
