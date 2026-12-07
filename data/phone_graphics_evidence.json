@@ -1,6 +1,12 @@
 {
   "checked_on": "2026-12-06",
   "model_gpus": {
+    "nothing|phone 3a": {
+      "precision": "model",
+      "source_kind": "phone_manufacturer",
+      "source_url": "https://checkout-eu.nothing.tech/pages/phone-3a#compare",
+      "value": "Qualcomm Adreno 810"
+    },
     "oppo|f35 5g": {
       "precision": "model",
       "source_kind": "phone_manufacturer",

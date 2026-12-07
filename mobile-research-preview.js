@@ -452,17 +452,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-packet-001-battery", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-exact-battery-gpu", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-packet-001-battery", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-exact-battery-gpu", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-packet-001-battery", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-exact-battery-gpu", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -1259,7 +1259,7 @@
       ["Refresh rate", ["display_refresh_max_hz", "display_refresh_description", "comparison_refresh_note"]],
       ["Main camera", ["rear_main_mp", "rear_camera_system"]],
       ["Ultrawide", ["rear_ultrawide_mp", "rear_ultrawide_note"]], ["Optical stabilization", ["ois"]],
-      ["Battery", ["battery_mah_typical", "battery_capacity_description", "battery_and_charging"]],
+      ["Battery", ["battery_mah_typical", "battery_rated_mah", "battery_mah", "battery_capacity_description", "battery_and_charging"]],
       ["Charging", ["wired_charging_max_w", "charging_description", "wired_charge_reference", "wireless_charging"]],
       ["Software / updates", ["comparison_software", "security_update_policy", "security_support_years", "operating_system"]],
       ["Water / dust resistance", ["ip_rating"]]
