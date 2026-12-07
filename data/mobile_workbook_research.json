@@ -13872,12 +13872,12 @@
           "applicability": "MODEL_SHARED"
         },
         "battery_mah_typical": {
-          "value": 6000,
+          "value": 6550,
           "label": "Battery capacity",
-          "source_url": "https://www.po.co/global/product/poco-x7-pro/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
-          "applicability": "MODEL_SHARED"
+          "source_url": "https://www.mi.com/global/support/faq/details/KA-522489/",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
+          "applicability": "INDIA_MARKET_ONLY"
         },
         "wired_charging_max_w": {
           "value": 90,

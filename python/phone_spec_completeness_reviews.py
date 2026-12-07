@@ -58,10 +58,20 @@ APPLE_INDIA_PRODUCT_SPECS = {
 
 # Fixed exact India listing paths, never offer/price evidence.
 EXACT_BRAND_CAMPAIGN = {
+    'poco|c85 5g': 'https://www.poco.in/product-details/C85',
+    'poco|f7': 'https://www.poco.in/product-details/F7',
+    'poco|m7 5g': 'https://www.poco.in/product-details/M75G',
+    'poco|m7 pro': 'https://www.poco.in/product-details/M7Pro',
+    'poco|m8 power 5g': 'https://www.poco.in/product-details/M8Power',
+    'poco|x7 pro': 'https://www.poco.in/product-details/X7Pro',
+    'poco|x7 pro 5g': 'https://www.poco.in/product-details/X7Pro',
     "karbonn|rebel": "https://karbonnr-bel.com/",
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'poco|m7 5g': 'https://www.business-standard.com/technology/gadgets/poco-m7-budget-5g-smartphone-launched-with-snapdragon-4-gen-2-price-specs-125030300421_1.html',
+    'poco|x6 neo 5g': 'https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html',
+    'poco|x6 pro 5g': 'https://www.gadgets360.com/mobiles/news/poco-x6-pro-price-in-india-launch-sale-date-specifications-features-4842656',
     'oneplus|n6 lite': 'https://gadgets.beebom.com/news/oneplus-n6-lite-launched-india-key-specs-price-sale-date',
 
     "lava|virat v1 5g": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
@@ -74,6 +84,10 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'poco|f7': 'https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a',
+    'poco|m7 5g': 'https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef',
+    'poco|m8 power 5g': 'https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5',
+    'poco|x6 neo 5g': 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
     'oneplus|n6x 5g': 'https://www.vijaysales.com/p/259647/oneplus-n6x-5g-4gb-ram-128gb-storage-mediatek-dimensity-6360-apex-7000mah-battery-13mp-ai-camera-ice-blue',
 
     'nothing|phone 4b': 'https://www.croma.com/nothing-phone-4b-5g-8gb-ram-128gb-white-/p/324572',
@@ -102,6 +116,8 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('poco|m8 power 5g', 'gpu'): 'https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform',
+    ('poco|x6 neo 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6080',
     ("lava|virat v1 pro 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|bold n2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
     ("lava|shark 2 5g", "gpu"): "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
@@ -109,6 +125,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('poco|x6 neo 5g', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/poco-x6-neo-first-impressions-5230034',
     ('oneplus|nord 5', 'ip_rating'): 'https://www.indiatoday.in/technology/reviews/story/oneplus-nord-5-review-true-value-for-money-phone-with-slick-performance-and-long-lasting-battery-2752614-2025-07-08',
     ('oneplus|nord ce4', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-nord-ce4-5g-review-5351429',
     ('oneplus|nord ce 6 lite 5g', 'ois'): 'https://gadgets.beebom.com/reviews/oneplus-nord-ce-6-lite-review',
@@ -144,7 +161,8 @@ def _field_source(key, field, fact, default):
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
-        return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")) and url == INDIA_LISTING.get(key)
+        return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")
+                or ((key, field) == ("poco|x6 neo 5g", "ois") and fact.get("status") == "not_disclosed")) and url == INDIA_LISTING.get(key)
     if kind == "exact_launch_report":
         return field in LISTING_FIELDS and url == EXACT_LAUNCH.get(key)
     if kind == "matched_chipmaker":
