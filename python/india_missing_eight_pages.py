@@ -160,6 +160,7 @@ def import_eight() -> dict:
 
 
 def _research_page(card: dict) -> str:
+    from python.phone_spec_completeness_reviews import render_extra_specs
     name = _phone_name(card)
     route = _route(card["model_key"])
     variant_fields = {
@@ -208,6 +209,7 @@ def _research_page(card: dict) -> str:
 This is not a certified exact retailer SKU, a live stock check or an independently tested recommendation.</p>
 {image_html if image_verified else f'<figure>{image_html}<figcaption>{GENERIC_CAPTION}</figcaption></figure>'}
 <h2>Manufacturer-linked specifications</h2><dl class="cr-detail-facts">{facts}</dl>
+{render_extra_specs(card)}
 {commerce}
 <h2>Check this model at retailers</h2><p>These three links open model-specific store searches.
 Confirm exact RAM/storage, model number, warranty, seller, payable price and availability independently before buying.</p>
@@ -255,8 +257,10 @@ Each model page links every specification to the manufacturer page it came from,
 def publish_eight(destination: Path) -> dict:
     payload = import_eight()
     from python.phone_graphics_evidence import enrich
+    from python.phone_spec_completeness_reviews import enrich as enrich_audited_specs
     for card in payload["model_cards"]:
         enrich(card)
+        enrich_audited_specs(card)
     if publish_art(destination, payload["model_cards"]) != 8:
         raise ValueError("Missing sales-research illustrations")
     target = destination / "data" / "india_sales_eight_research.json"

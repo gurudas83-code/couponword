@@ -463,6 +463,7 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
 # unchanged. Unknown 'corrected' fields fail publication rather than silently
 # superseding existing source evidence.
 APPROVED_SPEC_CORRECTIONS = {
+    ("oppo|a38", "display_refresh_max_hz"): (90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
     ('oppo|a5x', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a5x/specs/'),
     ('oppo|a3x 128gb', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a3x/specs/'),
     ("samsung|galaxy f05", "network_support"): ("4G LTE", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"),
@@ -1113,7 +1114,7 @@ APPLE_MODEL_SUPPLEMENTS = {
     },
     "oppo|f31": {
         "display_type_description": "120Hz AMOLED display.",
-        "rear_camera_system": "50MP main camera with two 2MP portrait cameras.",
+        "rear_camera_system": "50MP main and one 2MP monochrome rear camera.",
         "front_camera_system": "16MP front camera.",
         "battery_and_charging": "7000mAh battery with 80W SUPERVOOC charging.",
         "durability": "IP69, IP68 and IP66 water and dust resistance.",

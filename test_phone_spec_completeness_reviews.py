@@ -44,7 +44,19 @@ class PhoneCompletenessTests(unittest.TestCase):
         india_feed = json.loads((dest / "data/india_18_budget_phone_research.json").read_text())
         india_cards = india_feed["model_cards"] + india_feed["current_review_cards"]
         recent_cards = json.loads((dest / "data/india_recent_manufacturer_research.json").read_text())["model_cards"]
-        audited.update({c["model_key"]: c for c in india_cards + recent_cards if c.get("audit_extra_specifications")})
+        market_cards = json.loads((dest / "data/india_sales_eight_research.json").read_text())["model_cards"]
+        audited.update({c["model_key"]: c for c in india_cards + recent_cards + market_cards if c.get("audit_extra_specifications")})
+        market_a6x = audited["oppo|a6x 5g"]
+        self.assertEqual(market_a6x["audit_extra_specifications"]["ip_rating"]["value"], "IP64")
+        self.assertEqual(market_a6x["audit_extra_specifications"]["display_resolution"]["value"], "1570 × 720 pixels")
+        self.assertFalse(market_a6x["verified_retailer_links"])
+        self.assertEqual(market_a6x["status"], "RESEARCH_ONLY")
+        f31 = audited["oppo|f31"]
+        self.assertEqual(f31["specifications"]["rear_camera_system"]["value"],
+                         "50MP main and one 2MP monochrome rear camera.")
+        self.assertIn("2 years of OS updates", f31["audit_extra_specifications"]["comparison_software"]["value"])
+        self.assertEqual(audited["oppo|f35 pro 5g"]["audit_extra_specifications"]["ois"]["value"],
+                         "Two-axis optical stabilization on the 50 MP rear main camera")
         self.assertTrue(set(manifest).issubset(audited))
         for key in manifest:
             self.assertFalse(set(audited[key]["specifications"]) & set(audited[key]["audit_extra_specifications"]))

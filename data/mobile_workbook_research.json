@@ -10572,11 +10572,11 @@
           "applicability": "MODEL_SHARED"
         },
         "display_refresh_max_hz": {
-          "value": 60,
+          "value": 90,
           "label": "Refresh rate",
-          "source_url": "https://www.oppo.com/ae/smartphones/series-a/a38/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "source_url": "https://www.oppo.com/en/smartphones/series-a/a38/specs/",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         },
         "rear_main_mp": {
