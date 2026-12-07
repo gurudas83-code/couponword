@@ -1397,6 +1397,11 @@
           "label": "Apple rated runtime",
           "value": "India model: up to 33 hours local video or 29 hours streamed video, in Apple testing.",
           "source_url": "https://support.apple.com/en-in/121032"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4685 mAh rated in Apple’s product information sheet for model A3296.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3296_V1%2FA3296%2FA3296_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1498,6 +1503,11 @@
           "label": "Rear camera video",
           "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
           "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3409.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1603,6 +1613,11 @@
           "label": "Rear camera video",
           "value": "Dolby Vision up to 4K/60 fps; 1080p slow motion up to 240 fps.",
           "source_url": "https://support.apple.com/en-in/122208"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3409.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1696,6 +1711,11 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125089"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "3692 mAh rated in Apple’s product information sheet for model A3520.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3520_V1%2FA3520%2FA3520_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1789,6 +1809,11 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125090"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "3988 mAh rated in Apple’s product information sheet for model A3523.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3523_V1%2FA3523%2FA3523_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1882,6 +1907,11 @@
           "label": "Wireless charging",
           "value": "Up to 25 W via MagSafe or Qi2; compatible equipment required.",
           "source_url": "https://support.apple.com/en-in/125091"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4823 mAh rated in Apple’s product information sheet for model A3526.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3526_V1%2FA3526%2FA3526_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -1984,6 +2014,11 @@
           "label": "USB / connector",
           "value": "USB-C charging and USB 2 data transfer at up to 480 Mb/s.",
           "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3634.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf"
         }
       }
     },
@@ -2090,6 +2125,11 @@
           "label": "USB / connector",
           "value": "USB-C charging and USB 2 data transfer at up to 480 Mb/s.",
           "source_url": "https://support.apple.com/en-in/126470"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4005 mAh rated in Apple’s product information sheet for model A3634.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf"
         }
       }
     },
@@ -2176,6 +2216,11 @@
           "label": "Biometrics and sensors",
           "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
           "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "4056 mAh rated in Apple’s product information sheet for model A3714.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3714_V1/A3714/A3714_PIS_LotX_EU_English.pdf"
         }
       }
     },
@@ -2262,6 +2307,11 @@
           "label": "Biometrics and sensors",
           "value": "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity and dual ambient light sensors.",
           "source_url": "https://www.apple.com/in/iphone-18-pro/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Battery capacity (rated)",
+          "value": "5391 mAh rated in Apple’s product information sheet for model A3717.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3717_V1/A3717/A3717_PIS_LotX_EU_English.pdf"
         }
       }
     },
