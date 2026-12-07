@@ -72,6 +72,7 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH_FIELD = {
+    ("motorola|moto g34 5g", "weight"): "https://www.gadgets360.com/mobiles/news/moto-g34-5g-india-price-launch-specifications-sale-january-17-flipkart-features-4828196",
     ('lava|virat v1 pro 5g', 'wired_charge_reference'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
 }
 
@@ -245,6 +246,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ("nothing|phone 3a pro", "weight"): "https://timesofindia.indiatimes.com/technology/reviews/nothing-phone-3a-pro-review-this-is-the-way-to-do-midrange-right/articleshow/120519155.cms",
     ("infinix|smart 20 4g", "weight"): "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
     ('karbonn|rebel', 'rear_ultrawide_note'): 'https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/',
     ('infinix|smart 8 hd', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427',
