@@ -78,6 +78,22 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn('"charging_description", "wired_charge_reference", "wireless_charging"', js)
         self.assertIn("More manufacturer-verified specifications", js)
 
+    def test_oppo_india_conflicts_are_not_confirmed_specs(self):
+        dest = Path(__file__).with_name("public")
+        cards = {c["model_key"]: c for c in json.loads(
+            (dest / "data/mobile_research_catalogue.json").read_text())["model_cards"]}
+        for key in ("oppo|k13 turbo", "oppo|k13 turbo 5g"):
+            card = cards[key]
+            self.assertEqual(card["specifications"]["rear_camera_system"]["value"],
+                             "50MP main and one 2MP monochrome rear camera.")
+            self.assertTrue(card["specifications"]["rear_camera_system"]["source_url"].endswith("/k13-turbo/specs/"))
+            self.assertEqual(card["audit_extra_specifications"]["ois"]["status"], "conflicting")
+            self.assertNotIn("ois", card["specifications"])
+        k14 = cards["oppo|k14x 5g"]
+        self.assertIn("conflicting IP54 and IP64", k14["specifications"]["durability"]["value"])
+        self.assertEqual(k14["audit_extra_specifications"]["ip_rating"]["status"], "conflicting")
+        self.assertIn("validSource && !unresolved", (dest / "mobile-research-preview.js").read_text())
+
     def test_infinix_exact_india_fallback_and_conflicting_source_handling(self):
         from python.phone_spec_completeness_reviews import _field_source
         card = enrich({"model_key": "infinix|hot 11", "specifications": {}})
