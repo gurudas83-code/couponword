@@ -58,6 +58,9 @@ APPLE_INDIA_PRODUCT_SPECS = {
 
 # Fixed exact India listing paths, never offer/price evidence.
 EXACT_BRAND_CAMPAIGN = {
+    'poco|x8 5g': 'https://www.poco.in/product-details/X8',
+    'poco|x8 power 5g': 'https://www.poco.in/product-details/X8Power',
+    'poco|x8 pro max': 'https://www.poco.in/product-details/X8ProMax',
     'poco|c85 5g': 'https://www.poco.in/product-details/C85',
     'poco|f7': 'https://www.poco.in/product-details/F7',
     'poco|m7 5g': 'https://www.poco.in/product-details/M75G',
@@ -69,6 +72,7 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'poco|x8 power 5g': 'https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html',
     'poco|m7 5g': 'https://www.business-standard.com/technology/gadgets/poco-m7-budget-5g-smartphone-launched-with-snapdragon-4-gen-2-price-specs-125030300421_1.html',
     'poco|x6 neo 5g': 'https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html',
     'poco|x6 pro 5g': 'https://www.gadgets360.com/mobiles/news/poco-x6-pro-price-in-india-launch-sale-date-specifications-features-4842656',
@@ -84,6 +88,7 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'poco|x8 power 5g': 'https://www.flipkart.com/poco-x8-power/p/itm353bda5b44384',
     'poco|f7': 'https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a',
     'poco|m7 5g': 'https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef',
     'poco|m8 power 5g': 'https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5',
@@ -105,6 +110,7 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('realme|c61 6gb ram', 'storage_options'): 'https://c.realme.com/in/post-details/1806593358823456768',
     ('nothing|phone 4b', 'chipset'): 'https://nothing.community/d/59495/2',
     ('nothing|phone 4b', 'wired_charge_reference'): 'https://nothing.community/d/59495/2',
 
@@ -125,6 +131,13 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('poco|x8 power 5g', 'ois'): 'https://www.91mobiles.com/reviews/poco-x8-power-review/',
+    ('realme|12 pro plus', 'comparison_software'): 'https://indianexpress.com/article/technology/tech-reviews/realme-12-pro-plus-review-9135051/',
+    ('realme|13 pro plus', 'comparison_software'): 'https://www.91mobiles.com/hub/realme-13-pro-plus-review/',
+    ('realme|gt 6', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/realme-gt-6-review-5910870',
+    ('realme|gt 6t', 'comparison_software'): 'https://www.gsmarena.com/realme_gt_6t-review-2730p4.php',
+    ('realme|gt 6t', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/realme-gt-6t-review-6268252',
+    ('realme|gt 7', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/realme-gt-7-and-gt-7t-review-8594110',
     ('poco|x6 neo 5g', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/poco-x6-neo-first-impressions-5230034',
     ('oneplus|nord 5', 'ip_rating'): 'https://www.indiatoday.in/technology/reviews/story/oneplus-nord-5-review-true-value-for-money-phone-with-slick-performance-and-long-lasting-battery-2752614-2025-07-08',
     ('oneplus|nord ce4', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/oneplus-nord-ce4-5g-review-5351429',

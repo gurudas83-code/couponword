@@ -1203,7 +1203,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "chipset": "Qualcomm Snapdragon 6s Gen 4.",
         "rear_camera_system": "50MP OIS main and 2MP depth cameras.",
         "front_camera_system": "16MP front camera.",
-        "battery_and_charging": "8340mAh battery with 67W HyperCharge.",
+        "battery_and_charging": "9000mAh silicon-carbon battery in India with up to 67W wired charging.",
         "durability": "IP66, IP68, IP69 and IP69K water and dust resistance.",
     },
     "poco|x8 pro max": {
@@ -2053,6 +2053,7 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
     reviewed_supplement_sources = {
+        ("poco|x8 5g", "battery_and_charging"): ("https://www.poco.in/product-details/X8", "2026-12-07"),
         ("poco|f7", "battery_and_charging"): ("https://www.poco.in/product-details/F7", "2026-12-07"),
         ("poco|m7 pro", "rear_camera_system"): ("https://www.poco.in/product-details/M7Pro", "2026-12-07"),
         ("oppo|k13 turbo", "rear_camera_system"): ("https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/", "2026-12-07"),

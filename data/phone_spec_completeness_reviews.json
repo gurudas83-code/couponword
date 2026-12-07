@@ -5780,6 +5780,476 @@
           "value": "India: 8 GB or 12 GB RAM paired with 256 GB storage; LPDDR5X and UFS 4.0"
         }
       }
+    },
+    "poco|x8 5g": {
+      "source_url": "https://www.poco.in/product-details/X8",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP OIS main and a 2 MP depth camera",
+          "source_url": "https://www.po.co/global/product/poco-x8/specs/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 3 (Android 16) at launch; POCO India advertises four years of Android updates and six years of security patches"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "9000 mAh silicon-carbon in India; global POCO X8 is 8340 mAh"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 67 W wired and 22.5 W reverse wired"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3500 nits at 25% APL in POCO lab conditions"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP",
+          "source_url": "https://www.po.co/global/product/poco-x8/specs/"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 1080p at 30 fps",
+          "source_url": "https://www.po.co/global/product/poco-x8/specs/"
+        }
+      }
+    },
+    "poco|x8 power 5g": {
+      "source_url": "https://www.poco.in/product-details/X8Power",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Qualcomm Snapdragon 6 Gen 5"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.83-inch 1.5K AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2772 × 1280 pixels",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x8-power/p/itm353bda5b44384"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_camera_system": {
+          "label": "Rear camera system",
+          "value": "50 MP main plus 8 MP dedicated rear ultrawide",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP main camera",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.91mobiles.com/reviews/poco-x8-power-review/"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "10000 mAh typical silicon-carbon battery"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 100 W wired or 27 W wired reverse charging as advertised by POCO India"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 3 (Android 16) at launch; POCO India advertises four years of Android updates and six years of security patches"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP66, IP68, IP69 and IP69K dust and water resistance",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3500 nits at 25% APL in POCO lab conditions"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP",
+          "source_kind": "exact_launch_report",
+          "source_url": "https://www.fonearena.com/blog/491520/poco-x8-power-5g-price-india-specifications.html"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "229 g",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x8-power/p/itm353bda5b44384"
+        }
+      }
+    },
+    "poco|x8 pro max": {
+      "source_url": "https://www.poco.in/product-details/X8ProMax",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "HyperOS 3 (Android 16) at launch; four Android generation upgrades and six years of security updates"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP"
+        }
+      }
+    },
+    "realme|12 pro plus": {
+      "source_url": "https://www.realme.com/in/realme-12-pro-plus/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 5.0 (Android 14) at launch; two years of major OS updates and three years of security updates reported in an India hands-on",
+          "source_kind": "independent_model_review",
+          "source_url": "https://indianexpress.com/article/technology/tech-reviews/realme-12-pro-plus-review-9135051/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-12-pro-plus"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 196 g"
+        }
+      }
+    },
+    "realme|13 pro plus": {
+      "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 5.0 (Android 14) at launch; two years of major OS updates and three years of security updates reported in an India hands-on",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.91mobiles.com/hub/realme-13-pro-plus-review/"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 185.5 g leather or 190 g glass"
+        }
+      }
+    },
+    "realme|16x 5g": {
+      "source_url": "https://www.realme.com/in/realme-16x-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; the India specification lists one 50 MP wide-angle main camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the rear camera",
+          "status": "not_disclosed"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-16x-5g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "975 nits typical; 1200 nits in high-brightness mode"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 7.0 (Android 16) at launch",
+          "source_url": "https://www.realme.com/in/realme-16x-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.0"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 217 g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India: 4/128 GB, 6/128 GB and 6/256 GB; LPDDR4X and UFS 2.2"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps; 60 fps is specified only for models with at least 6 GB RAM"
+        }
+      }
+    },
+    "realme|c61 6gb ram": {
+      "source_url": "https://www.realme.com/in/realme-c61-in/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed in the India 32 MP rear camera specification"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the 32 MP rear camera",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at launch; official advisory for RMX3939 lists Android 15 and security support through May 2027",
+          "source_url": "https://www.realme.com/global/legal/AndroidSecurityAdvisories"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-c61-in"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "This India variant has 6 GB physical RAM and 128 GB storage; dynamic RAM is not physical RAM",
+          "source_url": "https://c.realme.com/in/post-details/1806593358823456768"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        }
+      }
+    },
+    "realme|c83 5g": {
+      "source_url": "https://www.realme.com/in/realme-c83/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1570 × 720 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz display refresh; 180 Hz is maximum touch sampling"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; realme India lists one 13 MP autofocus rear camera"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "realme India does not specify optical stabilization for the 13 MP rear camera",
+          "status": "not_disclosed"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W wired charging"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical; 900 nits in high-brightness mode"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, f/2.2"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 212 g"
+        }
+      }
+    },
+    "realme|gt 6": {
+      "source_url": "https://www.realme.com/in/realme-gt-6/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 5.0 (Android 14) at launch; three Android updates and four years of security updates reported in the original hands-on",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/realme-gt-6-review-5910870"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 dust and splash resistance",
+          "source_url": "https://www.realme.com/in/realme-gt-6"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical, 1600 nits HBM and up to 6000 nits local lab peak",
+          "source_url": "https://www.realme.com/in/realme-gt-6"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 199 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "India options: 8/256 GB, 12/256 GB and 16/512 GB; LPDDR5X and UFS 4.0"
+        }
+      }
+    },
+    "realme|gt 6t": {
+      "source_url": "https://www.realme.com/in/realme-gt-6t/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 5.0 (Android 14) at launch; three Android updates and four years of security updates reported in the original hands-on",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gsmarena.com/realme_gt_6t-review-2730p4.php"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP65 dust and splash resistance",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/realme-gt-6t-review-6268252"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits typical, 1600 nits HBM and up to 6000 nits local lab peak",
+          "source_url": "https://www.realme.com/in/realme-gt-6t"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 191 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 60 fps"
+        },
+        "storage_options": {
+          "label": "Storage configurations",
+          "value": "8 or 12 GB RAM; 128 GB uses UFS 3.1, higher storage tiers use UFS 4.0"
+        }
+      }
+    },
+    "realme|gt 7": {
+      "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical stabilization on the 50 MP Sony IMX906 main camera",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "realme UI 6.0 (Android 15) at launch; four major Android updates and six years of security updates reported in the India hands-on",
+          "source_kind": "independent_model_review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/realme-gt-7-and-gt-7t-review-8594110"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP69 marketed by realme; India test footnote also names IP68",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "Approximately 206 g; Dream Edition approximately 211 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP Sony IMX615"
+        }
+      }
     }
   }
 }

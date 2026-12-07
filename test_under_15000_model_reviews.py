@@ -98,6 +98,9 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn("/?q=top%203%20phones%20under%2015000#mobileResearchSearch", (folder / "index.html").read_text())
             c85 = pages["poco-c85-5g"]
             self.assertIn("Dimensity 6300", c85)
+            self.assertIn("1600 × 720 pixels", c85)
+            self.assertIn("POCO India does not specify optical stabilization", c85)
+            self.assertIn("https://www.poco.in/product-details/C85", c85)
             self.assertIn("₹15,880 listing · above budget", c85)
             self.assertNotIn("<dd>MediaTek Helio", c85)
             self.assertIn("₹14,799 listing · out of stock", pages["lava-shark-2-5g"])

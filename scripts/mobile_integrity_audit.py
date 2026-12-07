@@ -38,6 +38,7 @@ APPROVED_SUFFIXES = (
 # Exact first-party India spec paths; never approve arbitrary POCO URLs.
 APPROVED_EXACT_SPEC_URLS = frozenset({
     "https://www.poco.in/product-details/F7",
+    "https://www.poco.in/product-details/X8",
     "https://www.poco.in/product-details/M7Pro",
 })
 MERCHANTS = {
