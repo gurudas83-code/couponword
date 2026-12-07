@@ -3753,6 +3753,81 @@
         "cpu_layout": {
           "label": "CPU layout",
           "value": "4 Cortex-A715 cores up to 3.35 GHz + 4 Cortex-A510 cores up to 2.2 GHz"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB; extended RAM is not physical RAM.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB or 12 GB RAM.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits typical, 1,600 nits high-brightness mode, 4,500 nits peak.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "build_material": {
+          "label": "Display cover glass",
+          "value": "Corning Gorilla Glass 7i on the front; other enclosure materials are not specified in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Main rear up to 4K at 60 fps, ultrawide up to 2K at 30 fps, front up to 4K at 30 fps.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual speakers with Hi-Res Audio and Hi-Res Audio Wireless.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "In-display fingerprint, accelerometer, compass, gyroscope, light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; USB speed not published in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
         }
       }
     },
@@ -3845,6 +3920,66 @@
           "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Cortex-A75 cores up to 2.0 GHz plus six Cortex-A55 cores (MediaTek Helio G70).",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
+          "source_kind": "matched_chipmaker"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the original India launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB on the India launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4, as reported for the 2021 India Helio G70 launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Dedicated microSD slot, up to 256 GB.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 500 nits, as reported for the 2021 India launch.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Rear fingerprint reader, ambient light, accelerometer, proximity, gyroscope and compass.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5 (subversion not stated).",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -3890,6 +4025,31 @@
           "value": "IP53 for the India 50 MP / Helio G37 version",
           "source_url": "https://www.digit.in/infinix-hot-30i-launched-in-india-here-are-its-5-key-features-67478",
           "source_kind": "exact_launch_report"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the manufacturer-listed X669C India configuration.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Dedicated microSD slot, up to 1 TB.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM with a separate memory-card slot.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "dimensions": {
+          "label": "Handset dimensions",
+          "value": "164 × 75.75 × 8.4 mm (height × width × depth).",
+          "source_url": "https://infinixmobiles.in/products/hot-30i"
         }
       }
     },
@@ -3918,6 +4078,71 @@
           "label": "Weight",
           "value": "188 g",
           "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 8 GB on the X6720 India configurations.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB or 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Cortex-A76 cores up to 2.4 GHz plus six Cortex-A55 cores up to 2.0 GHz.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "Infinix’s India specification lists LPDDR4.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS; Infinix’s India specification does not specify the version.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Up to 1 TB of expanded storage.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "480 nits typical; no separate peak measurement is specified.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side fingerprint reader, accelerometer, compass, light and proximity sensors.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou and Galileo.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; 3.5 mm headphone jack.",
+          "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
         }
       }
     },
@@ -3945,6 +4170,66 @@
         "weight": {
           "label": "Weight",
           "value": "204 g",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB; extended RAM is not physical RAM.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 6 GB or 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Four Cortex-A78 cores up to 2.4 GHz and four Cortex-A55 cores up to 2.0 GHz.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "MicroSD slot; maximum capacity is not specified in the India sheet.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "760 nits typical and 910 nits in high-brightness mode.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side fingerprint reader, accelerometer, compass, gyroscope, ambient light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM plus a microSD slot.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
           "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         }
       }
@@ -4002,6 +4287,76 @@
           "label": "Rear ultrawide",
           "value": "Infinix India does not identify a dedicated ultrawide in its camera specification",
           "status": "not_disclosed"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB in the manufacturer-listed X6852 India configuration.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB RAM.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Cortex-A78 cores up to 2.2 GHz and six Cortex-A55 cores up to 2.0 GHz.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "storage_expansion": {
+          "label": "Expansion",
+          "value": "Infinix lists a memory-card slot; maximum capacity is not specified in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP, f/2.2.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Fingerprint reader, accelerometer, compass, gyroscope, ambient light and proximity sensors; infrared port.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM plus a memory-card slot.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth is supported; version not specified.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
         }
       }
     },
