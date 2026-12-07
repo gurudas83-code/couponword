@@ -152,6 +152,16 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('apple|iphone 16 pro max', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3296_V1%2FA3296%2FA3296_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16e 256gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 16e iphone se 4', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3520_V1%2FA3520%2FA3520_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17 pro', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3523_V1%2FA3523%2FA3523_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17 pro max', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3526_V1%2FA3526%2FA3526_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone 17e', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf',
+    ('apple|iphone 17e 512gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf',
+    ('apple|iphone 18 pro', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3714_V1/A3714/A3714_PIS_LotX_EU_English.pdf',
+    ('apple|iphone 18 pro max', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3717_V1/A3717/A3717_PIS_LotX_EU_English.pdf',
     ('apple|iphone 11', 'build_material'): 'https://support.apple.com/en-in/108044',
     ('apple|iphone 15', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
     ('apple|iphone 15 256gb', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf',
