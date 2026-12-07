@@ -283,3 +283,19 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("25 W", more("f22")["wired_charge_reference"]["value"])
         self.assertIn("15 W", more("f22")["wired_charge_reference"]["value"])
         self.assertIn("128-gb", more("m04 128gb")["display_resolution"]["source_url"])
+
+    def test_exact_m_series_corrections_do_not_blend_sibling_hardware(self):
+        cards = json.loads((Path(__file__).with_name("public") / "data/mobile_research_catalogue.json").read_text())["model_cards"]
+        by_key = {c["model_key"]: c["specifications"] for c in cards}
+        m06 = by_key["samsung|galaxy m06 5g"]
+        m16 = by_key["samsung|galaxy m16 5g"]
+        self.assertEqual(m06["security_support_years"]["value"], 4)
+        self.assertEqual(m16["security_support_years"]["value"], 6)
+        self.assertIn("Android 14", m16["operating_system"]["value"])
+        self.assertIn("Interim_Report.pdf", m16["operating_system"]["source_url"])
+        m14 = by_key["samsung|galaxy m14 4g"]
+        self.assertIn("5000mAh", m14["battery_and_charging"]["value"])
+        self.assertIn("6.7-inch", m14["display_type_description"]["value"])
+        self.assertEqual(m14["battery_mah_typical"]["value"], 5000)
+        m47 = enrich({"model_key": "samsung|galaxy m47 5g"})["audit_extra_specifications"]
+        self.assertIn("IP64", m47["ip_rating"]["value"])

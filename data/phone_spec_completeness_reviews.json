@@ -8326,6 +8326,438 @@
           "value": "Samsung India announced two OS upgrades and four years of security updates"
         }
       }
+    },
+    "samsung|galaxy m06 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "1600 × 720 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP depth camera",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization, per Samsung India"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired; adapter sold separately"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not state an IP rating for this model",
+          "status": "not_disclosed"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four OS generations and four security years announced at India launch",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "191 g"
+        },
+        "security_cadence": {
+          "label": "Security support date",
+          "value": "Samsung’s exact India SKU sheet currently lists security support valid until 31 March 2030"
+        }
+      }
+    },
+    "samsung|galaxy m14 4g": {
+      "source_url": "https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "chipset": {
+          "label": "Chipset",
+          "value": "Qualcomm Snapdragon 680 4G",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m14-sapphire-blue-64-gb/p/itmf0b3183d78466",
+          "source_kind": "exact_india_listing"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Qualcomm Adreno 610",
+          "source_url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/product_brief_-_snapdragon_680_4g_mobile_platform.pdf#page=2",
+          "source_kind": "matched_chipmaker"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080 pixels",
+          "source_url": "https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz",
+          "source_url": "https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main plus 2 MP macro and 2 MP depth",
+          "source_url": "https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization on Samsung’s exact SM-M145F technical sheet"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung does not publish an IP rating in the exact SM-M145F technical sheet",
+          "status": "not_disclosed"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 60 fps on the exact SM-M145F manufacturer sheet"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "194 g"
+        }
+      }
+    },
+    "samsung|galaxy m16 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "No rear optical image stabilization, per Samsung India"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not state an IP rating in the Galaxy M16 5G product specification",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Six OS generations and six years of security updates announced by Samsung India",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"
+        }
+      }
+    },
+    "samsung|galaxy m17 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2",
+          "source_url": "https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1100 nits in high-brightness mode",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+        }
+      }
+    },
+    "samsung|galaxy m17 5g mobile moonlight": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2 on the Moonlight Silver variant",
+          "source_url": "https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1100 nits in high-brightness mode",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+        }
+      }
+    },
+    "samsung|galaxy m17 5g mobile sapphire": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide, f/2.2 on the Sapphire Black variant",
+          "source_url": "https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1100 nits in high-brightness mode",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+        }
+      }
+    },
+    "samsung|galaxy m17e 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide is listed; Samsung’s exact India model has 50 MP + 2 MP rear cameras"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae",
+          "source_kind": "exact_india_listing"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "1080p at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        }
+      }
+    },
+    "samsung|galaxy m35 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_type": {
+          "label": "Display type",
+          "value": "6.6-inch Full HD+ Super AMOLED"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz"
+        },
+        "rear_camera_system": {
+          "label": "Rear camera system",
+          "value": "50 MP main camera with OIS, 8 MP ultrawide and 2 MP macro",
+          "source_url": "https://www.samsung.com/in/explore/brand/top-smartphones-with-the-best-camera-feature-under-rs30000-in-india/"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide",
+          "source_url": "https://www.samsung.com/in/explore/brand/top-smartphones-with-the-best-camera-feature-under-rs30000-in-india/"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Optical image stabilization on the 50 MP main",
+          "source_url": "https://www.samsung.com/in/explore/brand/top-smartphones-with-the-best-camera-feature-under-rs30000-in-india/"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 25 W wired charging",
+          "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-m35-5g-with-segment-leading-monster-features-in-india"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four generations of OS updates and five years of security updates"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India documents Gorilla Glass protection but does not specify a device IP rating",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "222 g"
+        }
+      }
+    },
+    "samsung|galaxy m36 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide; the exact India technical table and original review take precedence over generic promotional copy",
+          "source_url": "https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical stabilization on the 50 MP main camera",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m36-5g-in-india-introduces-advanced-ai-innovations-in-mid-segment-smartphones"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not state a device IP rating in the exact Velvet Black spec",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g"
+        }
+      }
+    },
+    "samsung|galaxy m36 5g mobile velvet": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2340 × 1080 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide on the India Velvet Black model",
+          "source_url": "https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Rear optical stabilization on the 50 MP main camera",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m36-5g-in-india-introduces-advanced-ai-innovations-in-mid-segment-smartphones"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "Samsung India does not state a device IP rating for this Velvet Black SKU",
+          "status": "not_disclosed"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "197 g"
+        }
+      }
+    },
+    "samsung|galaxy m47 5g": {
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "5 MP dedicated rear ultrawide",
+          "source_url": "https://www.fonearena.com/blog/486075/samsung-galaxy-m47-5g-price-india-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64 dust and splash resistance per Samsung India support",
+          "source_url": "https://www.samsung.com/in/support/mobile-devices/galaxy-phone-water-resistance/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "206 g"
+        }
+      }
     }
   }
 }

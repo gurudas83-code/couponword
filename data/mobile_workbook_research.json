@@ -20021,11 +20021,11 @@
           "applicability": "MODEL_SHARED"
         },
         "security_support_years": {
-          "value": 6,
+          "value": 4,
           "label": "Security updates",
           "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "checked_at": "2026-12-07",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         }
       },

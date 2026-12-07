@@ -72,6 +72,11 @@ EXACT_BRAND_CAMPAIGN = {
     "karbonn|rebel pro": "https://karbonnr-bel.com/rebel-pro",
 }
 EXACT_LAUNCH = {
+    'samsung|galaxy m14 4g': 'https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html',
+    'samsung|galaxy m17 5g': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
+    'samsung|galaxy m17 5g mobile moonlight': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
+    'samsung|galaxy m17 5g mobile sapphire': 'https://www.fonearena.com/blog/466390/samsung-galaxy-m17-5g-price-india-specifications.html',
+    'samsung|galaxy m47 5g': 'https://www.fonearena.com/blog/486075/samsung-galaxy-m47-5g-price-india-specifications.html',
     'samsung|galaxy f16 5g': 'https://www.fonearena.com/blog/448621/samsung-galaxy-f16-5g-price-india-specifications.html',
     'samsung|galaxy f70 5g': 'https://www.gadgets360.com/mobiles/news/samsung-galaxy-f70-5g-price-in-india-goes-on-sale-offers-discounts-specifications-features-12209686',
     'samsung|galaxy f70 pro 5g': 'https://www.fonearena.com/blog/488661/samsung-galaxy-f70-pro-5g-price-india-specifications.html',
@@ -96,6 +101,8 @@ EXACT_LAUNCH = {
     "lava|virat v1": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
 }
 INDIA_LISTING = {
+    'samsung|galaxy m14 4g': 'https://www.flipkart.com/samsung-galaxy-m14-sapphire-blue-64-gb/p/itmf0b3183d78466',
+    'samsung|galaxy m17e 5g': 'https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae',
     'samsung|galaxy f22': 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
     'samsung|galaxy m04': 'https://www.flipkart.com/samsung-galaxy-m04-light-green-64-gb/p/itm9f66183eb520d',
     'samsung|galaxy m04 128gb': 'https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077',
@@ -138,6 +145,7 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('samsung|galaxy m14 4g', 'gpu'): 'https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/product_brief_-_snapdragon_680_4g_mobile_platform.pdf#page=2',
     ('samsung|galaxy a07 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
     ('samsung|galaxy a16 5g', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
     ('poco|m8 power 5g', 'gpu'): 'https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform',
@@ -149,6 +157,8 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('samsung|galaxy m36 5g', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html',
+    ('samsung|galaxy m36 5g mobile velvet', 'rear_ultrawide_note'): 'https://www.fonearena.com/blog/461119/samsung-galaxy-m36-5g-review.html',
     ('poco|x8 power 5g', 'ois'): 'https://www.91mobiles.com/reviews/poco-x8-power-review/',
     ('realme|12 pro plus', 'comparison_software'): 'https://indianexpress.com/article/technology/tech-reviews/realme-12-pro-plus-review-9135051/',
     ('realme|13 pro plus', 'comparison_software'): 'https://www.91mobiles.com/hub/realme-13-pro-plus-review/',

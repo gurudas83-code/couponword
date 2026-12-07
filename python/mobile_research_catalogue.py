@@ -478,6 +478,7 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
 # unchanged. Unknown 'corrected' fields fail publication rather than silently
 # superseding existing source evidence.
 APPROVED_SPEC_CORRECTIONS = {
+    ("samsung|galaxy m06 5g", "security_support_years"): (4, "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance"),
     ("oppo|a38", "display_refresh_max_hz"): (90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
     ('oppo|a5x', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a5x/specs/'),
     ('oppo|a3x 128gb', "network_support"): ("4G LTE", 'https://www.oppo.com/in/smartphones/series-a/a3x/specs/'),
@@ -1630,10 +1631,10 @@ APPLE_MODEL_SUPPLEMENTS = {
         "network_support": "5G support with 12 5G bands.",
     },
     "samsung|galaxy m14 4g": {
-        "display_type_description": "6.6-inch FHD+ PLS LCD display.",
+        "display_type_description": "6.7-inch FHD+ PLS LCD display.",
         "rear_camera_system": "50MP, 2MP and 2MP triple rear cameras.",
         "front_camera_system": "13MP front camera.",
-        "battery_and_charging": "6000mAh typical battery with 25W fast charging.",
+        "battery_and_charging": "5000mAh typical battery with 25W fast charging.",
         "operating_system": "Android 14 with One UI 6.1.",
         "network_support": "4G LTE.",
     },
@@ -1643,7 +1644,7 @@ APPLE_MODEL_SUPPLEMENTS = {
         "rear_camera_system": "50MP main, 5MP ultra-wide and 2MP macro cameras.",
         "front_camera_system": "13MP front camera.",
         "battery_and_charging": "5000mAh battery with 25W fast charging.",
-        "operating_system": "Android 15 with One UI 7.",
+        "operating_system": "Android 14 with One UI Core 6.1 at launch.",
         "network_support": "5G network support.",
     },
     "samsung|galaxy m17 5g": {
@@ -2068,6 +2069,9 @@ def _apply_model_supplements(model_cards: list[dict[str, Any]]) -> None:
         "nothing|phone 3": "https://nothing.tech/products/phone-3",
     }
     reviewed_supplement_sources = {
+        ('samsung|galaxy m16 5g', 'operating_system'): ('https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_1Q_Interim_Report.pdf#page=185', "2026-12-07"),
+        ('samsung|galaxy m14 4g', 'display_type_description'): ('https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/', "2026-12-07"),
+        ('samsung|galaxy m14 4g', 'battery_and_charging'): ('https://www.samsung.com/bd/smartphones/galaxy-m/galaxy-m14-blue-128gb-6gb-sm-m145fzbkbck/', "2026-12-07"),
         ("realme|narzo 100 lite 5g frost", "rear_camera_system"): ("https://www.realme.com/in/realme-narzo-100-lite-5g/specs", "2026-12-07"),
         ("realme|narzo 100 lite 5g thunder", "rear_camera_system"): ("https://www.realme.com/in/realme-narzo-100-lite-5g/specs", "2026-12-07"),
         ("poco|x8 5g", "battery_and_charging"): ("https://www.poco.in/product-details/X8", "2026-12-07"),
