@@ -1197,6 +1197,12 @@
           "label": "Rated battery capacity",
           "value": "4674 mAh (Apple declared; A3290)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3290_V1%2FA3290%2FA3290_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
+          "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
+          "source_kind": "manufacturer_interview"
         }
       }
     },
@@ -1293,6 +1299,12 @@
           "label": "Rated battery capacity",
           "value": "3582 mAh (Apple declared; A3293)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3293_V1%2FA3293%2FA3293_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
+          "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
+          "source_kind": "manufacturer_interview"
         }
       }
     },
