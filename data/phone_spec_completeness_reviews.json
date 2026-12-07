@@ -2038,6 +2038,18 @@
           "value": "XOS 7.6 based on Android 11; update end date not confirmed",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz on the original Helio G70 India model",
+          "source_url": "https://gadgets.beebom.com/mobile/infinix-hot-11",
+          "source_kind": "independent_model_review"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "10 W via USB-C",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -2077,6 +2089,12 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "5 MP"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP53 for the India 50 MP / Helio G37 version",
+          "source_url": "https://www.digit.in/infinix-hot-30i-launched-in-india-here-are-its-5-key-features-67478",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -2239,6 +2257,12 @@
           "value": "Android 14; the listing does not confirm an update end date",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/infinix-note-40x-5g-starlit-black-256-gb/p/itm9c39960257804"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "Infinix India lists OIS for Note 40X; the exact India hands-on reports no OIS. Not accepted as verified.",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs",
+          "status": "conflicting"
         }
       }
     },
@@ -2338,6 +2362,13 @@
         "wired_charge_reference": {
           "label": "Wired charging",
           "value": "10 W (5 V / 2 A)"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "No official IP rating identified for the India Smart 8 HD in the hands-on review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427",
+          "status": "not_disclosed",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -2637,6 +2668,12 @@
           "label": "Optical stabilization",
           "value": "OIS on the 50 MP Sony IMX882 main camera",
           "source_url": "https://www.iqoo.com/in/products/z11"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G625 MC2 on the exact India Dimensity 7500 Turbo",
+          "source_url": "https://www.91mobiles.com/iqoo-z11-price-in-india",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -2729,6 +2766,24 @@
           "label": "Optical stabilization",
           "value": "The exact Karbonn campaign does not specify optical stabilization",
           "status": "not_disclosed"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G52 MC2",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g81",
+          "source_kind": "matched_chipmaker"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 90 Hz on the India Karbonn Rebel (non-Pro)",
+          "source_url": "https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692",
+          "source_kind": "exact_launch_report"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; only one 50 MP rear camera is documented for the India Rebel.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -2760,6 +2815,24 @@
           "label": "Optical stabilization",
           "value": "The exact Karbonn campaign does not specify optical stabilization",
           "status": "not_disclosed"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G52 MC2",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-helio-g81",
+          "source_kind": "matched_chipmaker"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "6.7-inch HD+ LCD, up to 120 Hz",
+          "source_url": "https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692",
+          "source_kind": "exact_launch_report"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; the India Rebel Pro lists one 64 MP rear camera.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/karbonn-rebel-pro-price-in-india-launch-sale-date-specifications-features-12270692",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -2836,6 +2909,36 @@
           "label": "Battery",
           "value": "5000 mAh",
           "source_kind": "exact_india_listing"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 33 W wired charging on the India Blaze Duo 3",
+          "source_url": "https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; one Android upgrade to 16 and two years of security updates",
+          "source_url": "https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "IMG BXM-8-256 on the exact India Dimensity 7060",
+          "source_url": "https://www.91mobiles.com/lava-blaze-duo-3-price-in-india",
+          "source_kind": "independent_model_review"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_url": "https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; the complete India launch camera list shows a single 50 MP main rear lens.",
+          "source_url": "https://www.fonearena.com/blog/473707/lava-blaze-duo-3-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -2948,6 +3051,12 @@
           "label": "Front camera",
           "value": "5 MP",
           "source_kind": "exact_launch_report"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "Not equipped; release reporting explicitly documents a single 13 MP rear camera.",
+          "source_url": "https://www.fonearena.com/blog/483657/lava-shark-2-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -2978,6 +3087,12 @@
         "battery_capacity_description": {
           "label": "Battery",
           "value": "5000 mAh (4G model)",
+          "source_kind": "exact_launch_report"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP64",
+          "source_url": "https://www.fonearena.com/blog/488189/lava-virat-v1-5g-price-specifications-virat-v1.html",
           "source_kind": "exact_launch_report"
         }
       }
@@ -3076,6 +3191,12 @@
           "label": "Storage",
           "value": "128 GB in the reviewed India configuration",
           "source_kind": "exact_india_listing"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "18 W wired charging",
+          "source_url": "https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -3142,6 +3263,12 @@
           "label": "Weight",
           "value": "208 g",
           "source_kind": "exact_launch_report"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G57 MP2 (dual-core) on Unisoc T750",
+          "source_url": "https://benchmarks.ul.com/hardware/phone/Lava%2BYuva%2B5G%2Breview",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -4003,6 +4130,12 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 1080p/60 fps on the 6 GB version; 30 fps with Retouch"
+        },
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G57 dual-core (listed as MP2 in India performance testing) on Dimensity 6360 Apex",
+          "source_url": "https://www.91mobiles.com/oneplus-n6-5g-price-in-india",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -8318,6 +8451,18 @@
         "comparison_software": {
           "label": "Software / security support",
           "value": "Samsung India announced two OS upgrades and four years of security updates"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz",
+          "source_url": "https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs",
+          "source_kind": "independent_model_review"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W via USB-C",
+          "source_url": "https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -8348,6 +8493,18 @@
         "comparison_software": {
           "label": "Software / security support",
           "value": "Samsung India announced two OS upgrades and four years of security updates"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "60 Hz",
+          "source_url": "https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs",
+          "source_kind": "independent_model_review"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 15 W via USB-C",
+          "source_url": "https://gadgets.beebom.com/mobile/samsung-galaxy-m04?view=specs",
+          "source_kind": "independent_model_review"
         }
       }
     },
