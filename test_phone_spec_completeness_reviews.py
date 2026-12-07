@@ -63,7 +63,7 @@ class PhoneCompletenessTests(unittest.TestCase):
             if key.startswith("apple|") and manifest[key]["source_url"].endswith(("111865", "111872", "111831")):
                 self.assertIn("wifi", audited[key]["audit_extra_specifications"])
         self.assertEqual(audited["oppo|k13 turbo"]["audit_extra_specifications"]["ip_rating"]["value"], "IP66 / IP68 / IP69")
-        self.assertEqual(audited["vivo|t5x 5g"]["audit_extra_specifications"]["ois"]["status"], "not_disclosed")
+        self.assertIn("no optical", audited["vivo|t5x 5g"]["audit_extra_specifications"]["ois"]["value"].lower())
         self.assertEqual(audited["apple|iphone 15 plus 256gb"]["audit_extra_specifications"]["storage_gb"]["value"], "256 GB (one of Apple’s listed storage options)")
         self.assertIn("10 Gb/s", audited["apple|iphone 16 pro"]["audit_extra_specifications"]["charging_port"]["value"])
         self.assertEqual(audited["apple|iphone 16"]["audit_extra_specifications"]["comparison_refresh_note"]["source_kind"], "independent_refresh_review")
@@ -329,3 +329,13 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertEqual(more("vivo|s2 5g")["ois"]["status"], "conflicting")
         self.assertIn("Mali-G615", more("vivo|s2 5g")["gpu"]["value"])
         self.assertEqual(more("vivo|s2 fe")["display_resolution"]["value"], "2800 × 1260 pixels")
+
+    def test_exact_vivo_ois_and_india_support_terms(self):
+        def extra(k):
+            return enrich({"model_key": "vivo|" + k})["audit_extra_specifications"]
+
+        self.assertIn("G625", extra("t5 5g")["gpu"]["value"])
+        self.assertIn("IP54", extra("v30 pro")["ip_rating"]["value"])
+        self.assertIn("IP68", extra("v40 pro")["ip_rating"]["value"])
+        self.assertIn("2750", extra("v80")["display_resolution"]["value"])
+        self.assertIn("8 MP", extra("x200 fe")["rear_ultrawide_note"]["value"])

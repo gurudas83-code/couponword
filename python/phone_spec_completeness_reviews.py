@@ -135,6 +135,12 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('vivo|t5 pro', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|t5 pro', 'comparison_software'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|t5 pro 5g', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|t5 pro 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
+    ('vivo|v60', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/',
+    ('vivo|v70 elite', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/',
     ('vivo|t4x', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
     ('vivo|t4x 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
     ('realme|c61 6gb ram', 'storage_options'): 'https://c.realme.com/in/post-details/1806593358823456768',
@@ -165,6 +171,15 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('vivo|t5 5g', 'gpu'): 'https://www.91mobiles.com/vivo-t5-5g-price-in-india',
+    ('vivo|t5x', 'ois'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|t5x', 'rear_video'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|t5x 5g', 'ois'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|t5x 5g', 'rear_video'): 'https://gadgets.beebom.com/reviews/vivo-t5x-review',
+    ('vivo|v30 pro', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/vivo-v30-pro-review-5414138',
+    ('vivo|v30 pro', 'ip_rating'): 'https://www.gadgets360.com/mobiles/reviews/vivo-v30-pro-review-5414138',
+    ('vivo|v40 pro', 'comparison_software'): 'https://www.gadgets360.com/mobiles/reviews/vivo-v40-pro-review-6900322',
+    ('vivo|x200 fe', 'comparison_software'): 'https://www.fonearena.com/blog/459570/vivo-x200-fe-review.html',
     ('tecno|camon 50 ultra', 'comparison_software'): 'https://www.91mobiles.com/reviews/tecno-camon-50-ultra-review/',
     ('tecno|pova curve 5g', 'display_resolution'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',
     ('tecno|pova curve 5g', 'rear_camera_system'): 'https://www.fonearena.com/blog/455238/tecno-pova-curve-5g-review.html',

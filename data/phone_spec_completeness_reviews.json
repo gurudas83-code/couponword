@@ -377,9 +377,10 @@
           "value": "Not equipped — vivo lists a 50 MP main and a 2 MP bokeh camera"
         },
         "ois": {
-          "label": "Optical image stabilization",
-          "value": "Not stated in vivo's India camera specifications",
-          "status": "not_disclosed"
+          "label": "Optical stabilization",
+          "value": "No optical stabilization on the rear main camera; verified by hands-on India review",
+          "source_url": "https://gadgets.beebom.com/reviews/vivo-t5x-review",
+          "source_kind": "independent_model_review"
         },
         "comparison_software": {
           "label": "Software / updates",
@@ -389,6 +390,17 @@
           "label": "Security patch schedule",
           "value": "Currently listed for monthly patches; duration not stated",
           "source_url": "https://www.vivo.com/en/security"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "219 g",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps on the rear main camera",
+          "source_url": "https://gadgets.beebom.com/reviews/vivo-t5x-review",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -401,9 +413,10 @@
           "value": "Not equipped — vivo lists a 50 MP main and a 2 MP bokeh camera"
         },
         "ois": {
-          "label": "Optical image stabilization",
-          "value": "Not stated in vivo's India camera specifications",
-          "status": "not_disclosed"
+          "label": "Optical stabilization",
+          "value": "No optical stabilization on the rear main camera; verified by hands-on India review",
+          "source_url": "https://gadgets.beebom.com/reviews/vivo-t5x-review",
+          "source_kind": "independent_model_review"
         },
         "comparison_software": {
           "label": "Software / updates",
@@ -413,6 +426,17 @@
           "label": "Security patch schedule",
           "value": "Currently listed for monthly patches; duration not stated",
           "source_url": "https://www.vivo.com/en/security"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "219 g",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "Up to 4K at 30 fps on the rear main camera",
+          "source_url": "https://gadgets.beebom.com/reviews/vivo-t5x-review",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -9600,6 +9624,251 @@
           "label": "Software / security support",
           "value": "Funtouch OS 15 based on Android 15 at launch; two Android years and three years of security patches",
           "source_url": "https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/"
+        }
+      }
+    },
+    "vivo|t5 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "gpu": {
+          "label": "GPU",
+          "value": "Arm Mali-G625 MC2 in the Dimensity 7500 Turbo India handset",
+          "source_url": "https://www.91mobiles.com/vivo-t5-5g-price-in-india",
+          "source_kind": "independent_model_review"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX882 main camera",
+          "source_url": "https://www.vivo.com/in/products/t5-5g"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 with OriginOS 6 at launch; three Android OS generations and five years of security patches",
+          "source_url": "https://www.vivo.com/in/products/t5-5g"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "199 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP, f/2.0"
+        }
+      }
+    },
+    "vivo|t5 pro": {
+      "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP bokeh cameras"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX882 main camera",
+          "source_url": "https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 with OriginOS 6 at launch; three OS generations and five years of security updates",
+          "source_url": "https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "213 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP, f/2.0"
+        }
+      }
+    },
+    "vivo|t5 pro 5g": {
+      "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "No dedicated rear ultrawide; 50 MP main and 2 MP bokeh cameras"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX882 main camera",
+          "source_url": "https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 with OriginOS 6 at launch; three OS generations and five years of security updates",
+          "source_url": "https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "213 g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP, f/2.0"
+        }
+      }
+    },
+    "vivo|v30 pro": {
+      "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX920 main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 / Funtouch OS 14 at launch; two major OS updates and three years of security patches reported by the India review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/vivo-v30-pro-review-5414138",
+          "source_kind": "independent_model_review"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP54 dust and splash resistance reported on the tested India V30 Pro",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/vivo-v30-pro-review-5414138",
+          "source_kind": "independent_model_review"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "188 g"
+        }
+      }
+    },
+    "vivo|v40 pro": {
+      "source_url": "https://www.vivo.com/in/products/param/v40-pro",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP ZEISS Sony IMX921 main camera"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 / Funtouch OS 14 at launch; three years of OS and four years of security updates reported by the India review",
+          "source_url": "https://www.gadgets360.com/mobiles/reviews/vivo-v40-pro-review-6900322",
+          "source_kind": "independent_model_review"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 under vivo India’s stated lab test conditions",
+          "source_url": "https://www.vivo.com/in/products/v40-pro"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "192 g"
+        }
+      }
+    },
+    "vivo|v60": {
+      "source_url": "https://www.vivo.com/in/products/param/v60",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on both the 50 MP ZEISS main and 50 MP ZEISS super-telephoto cameras"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 at launch; four years of OS and six years of security updates stated by vivo India",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        }
+      }
+    },
+    "vivo|v70 elite": {
+      "source_url": "https://www.vivo.com/in/products/param/v70-elite",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on both the 50 MP ZEISS main and 50 MP ZEISS super-telephoto cameras"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 with OriginOS 6 at launch; four OS generations and six years of security updates",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "187 g in Authentic Black"
+        }
+      }
+    },
+    "vivo|v80": {
+      "source_url": "https://www.vivo.com/in/products/param/v80",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2750 × 1260 pixels"
+        },
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide, OV08F10 fixed focus, 115° field of view"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony LYTIA 700V main and 50 MP Sony IMX882 telephoto"
+        },
+        "ip_rating": {
+          "label": "Ingress protection",
+          "value": "IP68 and IP69 under vivo India’s stated lab test conditions"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "203 g"
+        }
+      }
+    },
+    "vivo|x200 fe": {
+      "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429",
+      "source_kind": "phone_manufacturer",
+      "fields": {
+        "rear_ultrawide_note": {
+          "label": "Rear ultrawide",
+          "value": "8 MP dedicated rear ultrawide with 120° field of view and fixed focus"
+        },
+        "ois": {
+          "label": "Optical stabilization",
+          "value": "OIS on the 50 MP Sony IMX921 main and the 50 MP Sony IMX882 3× periscope"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 15 / Funtouch OS 15 at launch; four OS years and five years of security updates reported in the India review",
+          "source_url": "https://www.fonearena.com/blog/459570/vivo-x200-fe-review.html",
+          "source_kind": "independent_model_review"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "186 g"
         }
       }
     }
