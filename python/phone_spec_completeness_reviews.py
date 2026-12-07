@@ -208,6 +208,22 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('iqoo|z10r', 'wifi'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'bluetooth'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'charging_port'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'sim_type'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'positioning'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'phone_sensors'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z11 lite 5g', 'wifi'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'bluetooth'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'charging_port'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'sim_type'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'phone_sensors'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z10r', 'speaker_system'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z11 lite 5g', 'nfc'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'storage_expansion'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z10r', 'ram_capacity'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z11 lite 5g', 'ram_capacity'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
     ('infinix|note 40x 5g', 'nfc'): 'https://infinixmobiles.in/pages/note-40x-5g-specs',
     ('infinix|note 40x 5g', 'speaker_system'): 'https://infinixmobiles.in/pages/note-40x-5g-specs',
     ('infinix|note 60 pro 5g', 'ram_capacity'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
