@@ -400,6 +400,13 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
                     value = "realme UI 7.0 based on Android 16."
                     source_url = "https://www.realme.com/in/realme-narzo-100x-5g"
                     observed = "2026-12-07"
+                if (identity == ("realme", "p4r 5g smartphone")
+                        and key == "operating_system"
+                        and value == "ColorOS 16.0, realme UI 7.0 based on Android 16"
+                        and official_url == "https://www.realme.com/in/realme-p4r-5g/specs"):
+                    value = "realme UI 7.0 based on Android 16."
+                    source_url = "https://www.realme.com/in/realme-p4r-5g"
+                    observed = "2026-12-07"
                 mapped[key] = {
                     "label": TECHNICAL_FIELD_LABELS[key],
                     "value": value,
