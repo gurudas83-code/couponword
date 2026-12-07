@@ -99,7 +99,10 @@ def iphone_page(destination: Path) -> str:
         ("Software", "iOS 27 with Apple Intelligence and Siri AI features"),
         ("Durability", "IP68; up to 6m for 30 minutes under IEC 60529 controlled testing"),
         ("Dimensions / weight", "150.0 × 71.9 × 8.75mm; 211g"),
-        ("Connectivity", "5G, Wi‑Fi 7, Bluetooth 6, USB-C, eSIM; exact regional network support should be checked"),
+        ("Connectivity", "5G, Wi‑Fi 7 (2×2 MIMO), Bluetooth 6; NFC reader mode and second-generation Ultra Wideband"),
+        ("SIM / eSIM", "India: nano-SIM plus eSIM, or dual eSIM; carrier support required"),
+        ("USB / connector", "USB-C charging, DisplayPort and USB 3 data up to 10 Gb/s"),
+        ("Enclosure", "Aluminium unibody; Ceramic Shield 2 front and Ceramic Shield back"),
         ("Colours", "Burgundy, Glacier, Silver and Black"),
         ("Availability", "Apple India says available from 18 September 2026"),
     ]
