@@ -726,8 +726,13 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
             return "See full specs"
         title = model_title(item)
         url = HUB + slug_for(item) + "/"
+        compare_specs = [
+            {"key": key, "label": specification_label(key, spec), "value": specification_value(key, spec)}
+            for key, spec in display_specs(specs)
+        ]
+        compare_payload = esc(json.dumps(compare_specs, ensure_ascii=False, separators=(",", ":")))
         rows.append(
-            f'<tr data-iphone-row="{esc(title)}"><th scope="row"><a href="{esc(url)}">{esc(title)}</a></th>'
+            f'<tr data-iphone-row="{esc(title)}" data-iphone-specs="{compare_payload}"><th scope="row"><a href="{esc(url)}">{esc(title)}</a></th>'
             f'<td>{esc(value("display_size", "display_description", "display"))}</td>'
             f'<td>{esc(value("chipset", "processor"))}</td>'
             f'<td>{esc(value("rear_camera", "rear_camera_description", "camera"))}</td>'
@@ -778,32 +783,37 @@ const result=root.querySelector('#iphone-compare-result');
 const sideBySide=root.querySelector('#iphone-compare-side-by-side');
 const sideWrap=root.querySelector('#iphone-compare-side-wrap');
 const selected=new Set();
-const fields=['Display','Processor','Rear camera','Battery / charging'];
-function cell(tag,text){{
- const node=document.createElement(tag);
- node.textContent=text;
- return node;
-}}
+const fallbackFields=['Display','Processor','Rear camera','Battery / charging'];
 function renderSideBySide(){{
  sideWrap.textContent='';
  if(selected.size<2){{
    sideBySide.hidden=true;
    return;
  }}
+ const records=[...selected].map(name=>{{
+   const row=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
+   let specs=[];
+   try{{ specs=JSON.parse(row?.dataset.iphoneSpecs||'[]'); }}catch(error){{ specs=[]; }}
+   return {{name,row,specs}};
+ }});
+ const labels=[];
+ records.forEach(record=>record.specs.forEach(spec=>{{
+   if(spec.label && !labels.includes(spec.label)) labels.push(spec.label);
+ }}));
+ const fields=labels.length?labels:fallbackFields;
  const table=document.createElement('table');
  table.className='iphone-compare-side-table';
  const head=document.createElement('thead');
  const headRow=document.createElement('tr');
  headRow.appendChild(cell('th','Specification'));
- [...selected].forEach(name=>{{
-   const row=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
-   const th=cell('th',name);
-   const link=row?.querySelector('th a');
+ records.forEach(record=>{{
+   const th=cell('th',record.name);
+   const link=record.row?.querySelector('th a');
    if(link){{
      th.textContent='';
      const a=document.createElement('a');
      a.href=link.href;
-     a.textContent=name;
+     a.textContent=record.name;
      th.appendChild(a);
    }}
    headRow.appendChild(th);
@@ -811,13 +821,12 @@ function renderSideBySide(){{
  head.appendChild(headRow);
  table.appendChild(head);
  const body=document.createElement('tbody');
- fields.forEach((label,index)=>{{
+ fields.forEach(label=>{{
    const row=document.createElement('tr');
    row.appendChild(cell('th',label));
-   [...selected].forEach(name=>{{
-     const sourceRow=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
-     const values=[...sourceRow.querySelectorAll('td')].slice(0,4);
-     row.appendChild(cell('td',values[index]?.textContent.trim()||'See full specs'));
+   records.forEach(record=>{{
+     const spec=record.specs.find(item=>item.label===label);
+     row.appendChild(cell('td',spec?.value||'Not documented on this page'));
    }});
    body.appendChild(row);
  }});
