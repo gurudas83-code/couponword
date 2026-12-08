@@ -99,6 +99,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_11_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "First-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -202,6 +207,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_13_iPhone_13_mini_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "First-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -314,6 +324,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Second-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -424,6 +439,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Second-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -534,6 +554,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Second-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -1187,6 +1212,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Second-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -1317,6 +1347,11 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Second-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -1430,6 +1465,17 @@
           "label": "Built-in storage expansion",
           "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
           "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
+        },
+        "ram_type": {
+          "label": "RAM type (teardown)",
+          "value": "LPDDR5-family memory reported for the A3287 128 GB teardown sample. The exact LPDDR5 subtype is not established for the India model.",
+          "source_url": "https://www.techinsights.com/ja/node/58611",
+          "source_kind": "independent_model_review"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Second-generation Ultra Wideband hardware. Apple notes that feature availability varies by country or region.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
