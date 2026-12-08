@@ -114,6 +114,7 @@ def doc(title: str, description: str, route: str, body: str, schema: dict, data:
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:url" content="{esc(canonical)}">
 <link rel="stylesheet" href="/assets/category-research.css?v=accessory-desk-20261205">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
 <script type="application/ld+json">{schema_txt}</script>
 </head><body class="category-research">
 <a class="cr-skip" href="#content">Skip to content</a>

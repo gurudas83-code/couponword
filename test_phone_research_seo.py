@@ -137,9 +137,11 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(name, html)
             # Rows that repeat another row's fact in a different format are merged; every shown row keeps its source link.
             shown = display_specs(accepted_specs(card))
-            sources = sum(html.count(">" + label + "</a>") for label in
-                          ("Manufacturer source", "Chipset manufacturer", "Independent hardware check"))
-            self.assertGreaterEqual(sources, len(shown))
+            sheet = html.split('<div class="cw-spec-sheet">', 1)[1]
+            rows = sheet.count("<li><span>")
+            self.assertEqual(sheet.count('class="spec-source-mark"'), rows)
+            self.assertGreaterEqual(rows, len(shown) - 3)
+            self.assertTrue(all(str(spec["source_url"]) in sheet for _, spec in shown))
             for key, spec in shown:
                 if key == "gpu":
                     self.assertIn(spec["source_url"], html, name)

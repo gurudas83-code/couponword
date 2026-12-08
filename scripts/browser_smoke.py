@@ -615,8 +615,8 @@ def run(root: Path):
                     assert page.locator("#variant-12-256").get_by_text("Manufacturer India source").is_visible(), width
                     assert page.locator("figcaption").get_by_text("CC BY-SA 4.0").is_visible(), width
                     assert "Galaxy A56 5G" in page.locator("h1").inner_text(), width
-                    assert page.locator(".mobile-fact-table tbody tr").count() >= 8, width
-                    assert page.locator('a:has-text("Manufacturer source")').count() >= 8, width
+                    assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 8, width
+                    assert page.locator('.cw-spec-sheet a.spec-source-mark[title="Manufacturer source"]').count() >= 8, width
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == (
                         "https://coupon-world.in/phones/samsung-galaxy-a56-5g/"
                     ), width
@@ -641,10 +641,10 @@ def run(root: Path):
                     assert page.locator('a[href="/phones/apple-iphone-17/"]').count() >= 1, width
                     assert page.locator('a[href="/phones/google-pixel-10/"]').count() >= 1, width
                     page.goto(url + "phones/samsung-galaxy-f05/", wait_until="domcontentloaded", timeout=30000)
-                    assert "4G LTE" in page.locator(".mobile-fact-table").inner_text(), width
-                    assert "5G" not in page.locator(".mobile-fact-table").inner_text(), width
+                    assert "4G LTE" in page.locator(".cw-spec-sheet .spec-sheet").inner_text(), width
+                    assert "5G" not in page.locator(".cw-spec-sheet .spec-sheet").inner_text(), width
                     page.goto(url + "phones/google-pixel-10/", wait_until="domcontentloaded", timeout=30000)
-                    assert page.locator(".mobile-fact-table tbody tr").count() >= 10, width
+                    assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 10, width
                     assert not page.locator(".shop-button").count(), width
                     # New research categories must work in the same public
                     # artifact at mobile, tablet and desktop widths.
@@ -728,7 +728,7 @@ def run(root: Path):
                     assert "Current price unavailable" in page.locator("main").inner_text(), width
                     assert page.locator("img[src='/assets/phone-illustrations/recent-india-pairs/samsung-galaxy-f70-5g.webp']").count() == 1, width
                     assert "AI-generated" in page.locator(".cr-detail figcaption").inner_text(), width
-                    assert page.locator(".cr-detail-facts .cr-fact").count() >= 5, width
+                    assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5, width
                     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow", width
                     assert page.locator("a:has-text('Search Amazon')").count() == 1, width
                     assert page.locator("a:has-text('Search Flipkart')").count() == 1, width
@@ -742,7 +742,7 @@ def run(root: Path):
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     page.goto(url + "phones/india-market-demand-q3-2026/samsung-galaxy-a07-5g/", wait_until="domcontentloaded", timeout=30000)
                     assert "Galaxy A07 5G" in page.locator("h1").inner_text()
-                    assert page.locator(".cr-detail-facts .cr-fact").count() >= 5
+                    assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5
                     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
                     assert not page.locator(".shop-button,.purchase-cta").count()
                     for guide in ("compare/", "hi/compare/", "phones/under-25000/", "hi/phones/under-25000/"):
