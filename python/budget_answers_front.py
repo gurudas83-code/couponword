@@ -118,7 +118,7 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
             else f' List as of {asof} IST · {len(picks)} of 3 picks.')
     content = ('<ol class="cw-rank-grid">' + ''.join(cards) + '</ol>') if cards else (
         '<p>' + ("इस दायरे में सटीक भारत वेरिएंट का पर्याप्त तारीख़ वाला मूल्य प्रमाण नहीं मिला।"
-                if hindi else "No exact India variant passed every requirement and the saved-price gate. This does not mean no phone is sold in this range.") + '</p>')
+                if hindi else "No exact India variant passed every requirement and the saved-price gate. This does not mean no phone is sold in this range. Try the next budget up or the phone search below.") + '</p>')
     formula = ("सूची में सिर्फ़ वे फोन हैं जिनका सटीक भारत RAM/स्टोरेज वेरिएंट और इस बजट के अंदर तारीख़ वाला मूल्य दर्ज है। फिर क्रम: खोजे गए मॉडल से सटीक मिलान, माँगे गए फीचर के ज़्यादा स्रोत वाले स्पेक्स, कुल ज़्यादा स्रोत वाले स्पेक्स, और बराबरी पर मॉडल का नाम। कीमत से सिर्फ़ तय होता है कि फोन सूची में आए या नहीं, क्रम नहीं।"
                if hindi else "Only phones with an exact India RAM/storage version and a dated price inside this range are listed. They are then ordered by: an exact match to the model searched, more source-linked specs for the feature asked about, more source-linked specs overall, and model name if still tied. Price decides who is listed, not the order.")
     return (f'<section class="cw-rank-answer" id="{fragment(lo,hi)}" aria-labelledby="{fragment(lo,hi)}-title">'
@@ -154,9 +154,13 @@ def publish(destination: Path):
     for prefix in ("", "hi/"):
         hi = bool(prefix)
         hub = destination / prefix / "guides/phone-budget-guides/index.html"
-        nav = "".join(f'<a href="#{fragment(*band)}">{h(band_label(*band, hi))}</a>' for band in BANDS)
+        def nav_label(band):
+            if band == (10000, 20000):
+                return "पूरा ₹10,000–₹20,000" if hi else "Whole ₹10,000–₹20,000 range"
+            return band_label(*band, hi)
+        nav = "".join(f'<a href="#{fragment(*band)}">{h(nav_label(band))}</a>' for band in BANDS)
         groups = "".join(summary(*band, snapshots[q(*band)], asof, hi, nested=True) for band in BANDS)
-        title = "बजट के सीधे जवाब" if hi else "Short answers by budget"
+        title = "बजट के सीधे जवाब" if hi else "Top 3 to research in each budget"
         block = (f'<section id="budget-answers" aria-labelledby="budget-answers-title"><h2 id="budget-answers-title">{title}</h2>'
                  f'<nav class="cw-rank-nav" aria-label="{title}">{nav}</nav><div class="cw-rank-bands">{groups}</div></section>')
         if hi:
