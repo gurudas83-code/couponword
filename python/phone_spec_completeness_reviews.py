@@ -153,6 +153,12 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('google|pixel 10', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/5-reasons-why-google-tensor-g5-is-a-game-changer-for-pixel/',
+    ('google|pixel 11', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/',
+    ('google|pixel 11 pro', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/',
+    ('infinix|hot 70 pro 5g', 'speaker_system'): 'https://infinixmobiles.in/products/hot-70-pro',
+    ('infinix|note 40 5g', 'speaker_system'): 'https://activity.infinixmobility.com/note-40-5g',
+    ('infinix|note 40 5g', 'battery_capacity_description'): 'https://infinixmobiles.in/pages/note-40-5g-specs',
     ('apple|iphone air', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3517_V1%2FA3517%2FA3517_Product_Information_Sheet_EN_EU.pdf',
     ('apple|iphone se 2022 iphone se 3', 'build_material'): 'https://www.apple.com/in/newsroom/2022/03/apple-announces-the-new-iphone-se-a-powerful-smartphone-in-an-iconic-design/',
     ('google|pixel 7a', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
@@ -2016,6 +2022,7 @@ SOURCE_LABELS = {
 }
 
 EXACT_UNRESOLVED_SOURCE = {
+    ('infinix|hot 50 5g', 'speaker_system'): 'https://www.91mobiles.com/hub/infinix-hot-50-review/',
     ("karbonn|rebel pro", "weight"): "https://karbonnr-bel.com/rebel-pro",
     ('infinix|hot 11', 'ois'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
     ('infinix|hot 11', 'ip_rating'): 'https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783',

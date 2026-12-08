@@ -3854,6 +3854,11 @@
           "label": "Biometrics and sensors",
           "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
           "source_url": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+        },
+        "neural_engine": {
+          "label": "On-device AI accelerator",
+          "value": "Google Tensor G5 includes a Tensor Processing Unit (TPU) for AI processing on the handset.",
+          "source_url": "https://blog.google/intl/en-in/products/hardware/5-reasons-why-google-tensor-g5-is-a-game-changer-for-pixel/"
         }
       }
     },
@@ -4081,6 +4086,11 @@
           "label": "Biometrics and sensors",
           "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
           "source_url": "https://store.google.com/in/product/pixel_11_specs?hl=en-IN"
+        },
+        "neural_engine": {
+          "label": "On-device AI accelerator",
+          "value": "Google Tensor G6 includes a TPU for on-device AI workloads.",
+          "source_url": "https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/"
         }
       }
     },
@@ -4190,6 +4200,11 @@
           "label": "Rear camera video",
           "value": "4K at up to 60 fps; 8K at up to 30 fps requires Video Boost.",
           "source_url": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+        },
+        "neural_engine": {
+          "label": "On-device AI accelerator",
+          "value": "Google Tensor G6 includes a TPU for on-device AI workloads.",
+          "source_url": "https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/"
         }
       }
     },
@@ -4604,6 +4619,13 @@
           "label": "USB / connector",
           "value": "USB-C with OTG; 3.5 mm headphone jack.",
           "source_url": "https://infinixmobiles.in/pages/hot-50-5g-specs"
+        },
+        "speaker_system": {
+          "label": "Speaker configuration (sources disagree)",
+          "value": "India review units were reported as mono, while Infinix India’s page advertises dual speakers. The exact retail configuration is unconfirmed.",
+          "source_url": "https://www.91mobiles.com/hub/infinix-hot-50-review/",
+          "source_kind": "unresolved_evidence",
+          "status": "conflicting"
         }
       }
     },
@@ -4691,6 +4713,11 @@
         "charging_port": {
           "label": "USB / connector",
           "value": "USB-C with OTG.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "speaker_system": {
+          "label": "Audio technologies",
+          "value": "Infinix India lists DTS and Hi-Res Audio for the Dimensity 7100 5G model; this does not establish the speaker count.",
           "source_url": "https://infinixmobiles.in/products/hot-70-pro"
         }
       }
@@ -4817,6 +4844,16 @@
         "charging_port": {
           "label": "USB / connector",
           "value": "USB-C with OTG.",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Dual stereo speakers with Sound by JBL tuning, as listed for the Note 40 5G.",
+          "source_url": "https://activity.infinixmobility.com/note-40-5g"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "5,000 mAh typical, as listed in Infinix India’s Note 40 5G specification.",
           "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
         }
       }
