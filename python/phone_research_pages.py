@@ -749,6 +749,14 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
 .iphone-compare-toggle{{border:1px solid #0f5b8d;border-radius:999px;background:#fff;color:#0f5b8d;padding:7px 10px;font-weight:700;cursor:pointer}}
 .iphone-compare-toggle[aria-pressed=true]{{background:#0f5b8d;color:#fff}}
 .iphone-compare-result{{margin-top:14px;padding:12px;background:#fff;border-left:4px solid #f26722}}
+.iphone-compare-side-by-side{{margin-top:14px;padding:14px;background:#fff;border:1px solid #dbe4ef;border-radius:12px}}
+.iphone-compare-side-by-side[hidden]{{display:none}}
+.iphone-compare-side-by-side h3{{margin:0 0 6px;color:#102a43}}
+.iphone-compare-side-note{{margin:0 0 10px;color:#486581}}
+.iphone-compare-side-wrap{{overflow-x:auto}}
+.iphone-compare-side-table{{border-collapse:collapse;min-width:680px;width:100%}}
+.iphone-compare-side-table th,.iphone-compare-side-table td{{padding:10px;border:1px solid #e5eaf1;text-align:left;vertical-align:top}}
+.iphone-compare-side-table thead th{{background:#eaf3fb}}
 </style>
 <h2>Compare iPhone models on this page</h2>
 <p>Start with {esc(current_title)}, select up to three available iPhone models, and see their documented India-research specs together. This is a specification comparison, not a camera or battery lab ranking.</p>
