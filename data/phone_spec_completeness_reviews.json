@@ -10279,21 +10279,59 @@
           "value": "Approx. 216 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "166.6 × 78.5 × 8.6 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB"
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state its maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac)"
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C audio.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.6 × 78.5 × 8.6 mm (H × W × D)"
         },
         "sim_type": {
           "label": "SIM",
@@ -10354,13 +10392,49 @@
           "value": "Approx. 215 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "4 GB / 64 GB, 4 GB / 128 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state its maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm jack.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "166.5 × 78.2 × 9.0 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB"
         },
         "sim_type": {
           "label": "SIM",
@@ -10427,6 +10501,46 @@
           "value": "Approx. 212 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 or 6 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "4 GB / 64 GB, 4 GB / 128 GB, 6 GB / 128 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state its maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm jack.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "5 MP (f/2.2)"
@@ -10483,6 +10597,18 @@
           "label": "Weight",
           "value": "Approx. 189 g (CPH2477)",
           "source_url": "https://www.oppo.com/en/smartphones/series-a/a17/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configuration",
+          "value": "4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -10524,6 +10650,30 @@
           "label": "Weight",
           "value": "Approx. 190 g (CPH2579)",
           "source_url": "https://www.oppo.com/en/smartphones/series-a/a38/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical.",
+          "source_url": "https://www.flipkart.com/oppo-a38-glowing-black-128-gb/p/itm8ae979c4999fd",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configuration",
+          "value": "4 GB / 128 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a38-glowing-black-128-gb/p/itm8ae979c4999fd",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1.",
+          "source_url": "https://www.flipkart.com/oppo-a38-glowing-black-128-gb/p/itm8ae979c4999fd",
+          "source_kind": "exact_india_listing"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.flipkart.com/oppo-a38-glowing-black-128-gb/p/itm8ae979c4999fd",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -10575,13 +10725,49 @@
           "value": "Approx. 185 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state its maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital and analog headphones supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "158.2 × 75.0 × 8.0 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB"
         },
         "sim_type": {
           "label": "SIM",
@@ -10624,17 +10810,49 @@
           "value": "Approx. 195 g (Gemstone Blue); 204 g (Himalayan White, Festival Pink)",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "163.1 × 77.6 × 7.7 mm (Gemstone Blue) / 163.1 × 77.6 × 7.9 mm (Himalayan White, Festival Pink) (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 or 12 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB / 12 GB + 256 GB"
+          "label": "India storage configurations",
+          "value": "8 GB / 256 GB, 12 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax)"
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital and analog headphones supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS (L1/L5); NavIC L5, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.1 × 77.6 × 7.7 mm (Gemstone Blue) / 163.1 × 77.6 × 7.9 mm (Himalayan White, Festival Pink) (H × W × D)"
         },
         "sim_type": {
           "label": "SIM",
@@ -10689,13 +10907,49 @@
           "value": "Approx. 194 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state its maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital and analog headphones supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "158.4 × 75.2 × 8.3 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB"
         },
         "sim_type": {
           "label": "SIM",
@@ -10745,6 +10999,51 @@
           "label": "NFC",
           "value": "Not supported"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 or 8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "6 GB / 128 GB, 8 GB / 128 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state its maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (eSIM not supported)"
@@ -10791,6 +11090,51 @@
         "nfc": {
           "label": "NFC",
           "value": "Not supported"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 or 8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "6 GB / 128 GB, 8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
         },
         "sim_type": {
           "label": "SIM",
