@@ -726,8 +726,13 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
             return "See full specs"
         title = model_title(item)
         url = HUB + slug_for(item) + "/"
+        compare_specs = [
+            {"key": key, "label": specification_label(key, spec), "value": specification_value(key, spec)}
+            for key, spec in display_specs(accepted_specs(item))
+        ]
+        compare_payload = esc(json.dumps(compare_specs, ensure_ascii=False, separators=(",", ":")))
         rows.append(
-            f'<tr data-iphone-row="{esc(title)}"><th scope="row"><a href="{esc(url)}">{esc(title)}</a></th>'
+            f'<tr data-iphone-row="{esc(title)}" data-iphone-specs="{compare_payload}"><th scope="row"><a href="{esc(url)}">{esc(title)}</a></th>'
             f'<td>{esc(value("display_size", "display_description", "display"))}</td>'
             f'<td>{esc(value("chipset", "processor"))}</td>'
             f'<td>{esc(value("rear_camera", "rear_camera_description", "camera"))}</td>'
@@ -749,6 +754,14 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
 .iphone-compare-toggle{{border:1px solid #0f5b8d;border-radius:999px;background:#fff;color:#0f5b8d;padding:7px 10px;font-weight:700;cursor:pointer}}
 .iphone-compare-toggle[aria-pressed=true]{{background:#0f5b8d;color:#fff}}
 .iphone-compare-result{{margin-top:14px;padding:12px;background:#fff;border-left:4px solid #f26722}}
+.iphone-compare-side-by-side{{margin-top:14px;padding:14px;background:#fff;border:1px solid #dbe4ef;border-radius:12px}}
+.iphone-compare-side-by-side[hidden]{{display:none}}
+.iphone-compare-side-by-side h3{{margin:0 0 6px;color:#102a43}}
+.iphone-compare-side-note{{margin:0 0 10px;color:#486581}}
+.iphone-compare-side-wrap{{overflow-x:auto}}
+.iphone-compare-side-table{{border-collapse:collapse;min-width:680px;width:100%}}
+.iphone-compare-side-table th,.iphone-compare-side-table td{{padding:10px;border:1px solid #e5eaf1;text-align:left;vertical-align:top}}
+.iphone-compare-side-table thead th{{background:#eaf3fb}}
 </style>
 <h2>Compare iPhone models on this page</h2>
 <p>Start with {esc(current_title)}, select up to three available iPhone models, and see their documented India-research specs together. This is a specification comparison, not a camera or battery lab ranking.</p>
@@ -756,26 +769,97 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
 <thead><tr><th>Model</th><th>Display</th><th>Processor</th><th>Rear camera</th><th>Battery / charging</th><th>Choose</th></tr></thead>
 <tbody>{table}</tbody></table></div>
 <p class="iphone-compare-result" id="iphone-compare-result" role="status">Selected: none. Choose 2–3 models to compare.</p>
+<div class="iphone-compare-side-by-side" id="iphone-compare-side-by-side" hidden aria-live="polite">
+<h3>Side-by-side comparison</h3>
+<p class="iphone-compare-side-note">Compare the selected models below. Values come from each phone's documented specification page.</p>
+<div class="iphone-compare-side-wrap" id="iphone-compare-side-wrap"></div>
+</div>
 <script>
 (()=>{{
 const root=document.getElementById('iphone-compare');
 if(!root)return;
 const buttons=[...root.querySelectorAll('[data-iphone-compare]')];
 const result=root.querySelector('#iphone-compare-result');
+const sideBySide=root.querySelector('#iphone-compare-side-by-side');
+const sideWrap=root.querySelector('#iphone-compare-side-wrap');
 const selected=new Set();
+const fallbackFields=['Display','Processor','Rear camera','Battery / charging'];
+function renderSideBySide(){{
+ sideWrap.textContent='';
+ if(selected.size<2){{
+   sideBySide.hidden=true;
+   return;
+ }}
+ const records=[...selected].map(name=>{{
+   const row=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
+   let specs=[];
+   try{{ specs=JSON.parse(row?.dataset.iphoneSpecs||'[]'); }}catch(error){{ specs=[]; }}
+   return {{name,row,specs}};
+ }});
+ const labels=[];
+ records.forEach(record=>record.specs.forEach(spec=>{{
+   if(spec.label && !labels.includes(spec.label)) labels.push(spec.label);
+ }}));
+ const fields=labels.length?labels:fallbackFields;
+ const table=document.createElement('table');
+ table.className='iphone-compare-side-table';
+ const head=document.createElement('thead');
+ const headRow=document.createElement('tr');
+ headRow.appendChild(cell('th','Specification'));
+ records.forEach(record=>{{
+   const th=cell('th',record.name);
+   const link=record.row?.querySelector('th a');
+   if(link){{
+     th.textContent='';
+     const a=document.createElement('a');
+     a.href=link.href;
+     a.textContent=record.name;
+     th.appendChild(a);
+   }}
+   headRow.appendChild(th);
+ }});
+ head.appendChild(headRow);
+ table.appendChild(head);
+ const body=document.createElement('tbody');
+ fields.forEach(label=>{{
+   const row=document.createElement('tr');
+   row.appendChild(cell('th',label));
+   records.forEach(record=>{{
+     const spec=record.specs.find(item=>item.label===label);
+     row.appendChild(cell('td',spec?.value||'Not documented on this page'));
+   }});
+   body.appendChild(row);
+ }});
+ table.appendChild(body);
+ sideWrap.appendChild(table);
+ sideBySide.hidden=false;
+}}
 function update(){{
- result.textContent=selected.size?'Selected: '+[...selected].join(' · ')+'. Open each model for the source-linked full specification.':'Selected: none. Choose 2–3 models to compare.';
- buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected.has(b.dataset.iphoneCompare))));
+ const names=[...selected];
+ if(names.length===0) result.textContent='Selected: none. Choose 2–3 models to compare.';
+ else if(names.length===1) result.textContent='Selected: '+names[0]+'. Select one more model to see the side-by-side comparison.';
+ else result.textContent='Selected: '+names.join(' · ')+'. Side-by-side comparison is shown below.';
+ buttons.forEach(b=>{{
+   const active=selected.has(b.dataset.iphoneCompare);
+   b.setAttribute('aria-pressed',String(active));
+   b.textContent=active?'Remove from comparison':'Add to compare';
+ }});
+ renderSideBySide();
 }}
 buttons.forEach(b=>b.addEventListener('click',()=>{{
  const name=b.dataset.iphoneCompare;
  if(selected.has(name)) selected.delete(name);
  else if(selected.size<3) selected.add(name);
- else result.textContent='You can compare up to three models at once.';
+ else {{
+   result.textContent='You can compare up to three models at once.';
+   return;
+ }}
  update();
+ if(selected.size>=2) sideBySide.scrollIntoView({{behavior:'smooth',block:'start'}});
 }}));
 }})();
-</script></section>'''
+</script>
+</section>'''
 
 def render_model(card: dict, related: list[dict], iphone_models: list[dict] | None = None) -> str:
     title = model_title(card)
