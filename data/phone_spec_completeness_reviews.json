@@ -639,6 +639,101 @@
           "value": "Up to 4K at 30 fps on the rear main camera",
           "source_url": "https://gadgets.beebom.com/reviews/vivo-t5x-review",
           "source_kind": "independent_model_review"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.64 × 78.43 × 8.39 mm (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.6 GHz × 4 + 2.0 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7200 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
         }
       }
     },
@@ -675,6 +770,101 @@
           "value": "Up to 4K at 30 fps on the rear main camera",
           "source_url": "https://gadgets.beebom.com/reviews/vivo-t5x-review",
           "source_kind": "independent_model_review"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.64 × 78.43 × 8.39 mm (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.6 GHz × 4 + 2.0 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7200 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
         }
       }
     },
@@ -18936,6 +19126,111 @@
           "label": "Weight",
           "value": "197 g (Sapphire Blue, Regal Bronze); 199 g (Silk White)",
           "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.42 × 75.25 × 7.99 mm (Sapphire Blue and Regal Bronze) or 164.42 × 75.25 × 8.10 mm (Silk White) (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.5 GHz × 4 + 2.0 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "3000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7050 mAh typical, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
         }
       }
     },
@@ -18959,6 +19254,101 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP68 and IP69 under vivo’s specified lab tests"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.5 GHz × 4 + 2.0 GHz × 4 (6 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "display_type": {
+          "label": "Display panel",
+          "value": "AMOLED, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "OriginOS 6 (based on Android 16).",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
         }
       }
     },
@@ -18984,6 +19374,101 @@
           "label": "Weight",
           "value": "208 g (Marine Blue); 204 g (Pronto Purple)",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.70 × 76.30 × 8.19 mm (Marine Blue) or 165.70 × 76.30 × 8.09 mm (Pronto Purple) (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.5 GHz × 4 + 2.0 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6500 mAh typical, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side-mounted fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         }
       }
     },
@@ -19008,6 +19493,101 @@
         "weight": {
           "label": "Weight",
           "value": "208 g (Marine Blue); 204 g (Pronto Purple)",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.70 × 76.30 × 8.19 mm (Marine Blue) or 165.70 × 76.30 × 8.09 mm (Pronto Purple) (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.5 GHz × 4 + 2.0 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6500 mAh typical, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side-mounted fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         }
       }
@@ -19039,6 +19619,96 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP, f/2.0"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 / 12 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.42 × 75.25 × 7.99 mm (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.6 GHz × 4 + 2.0 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7050 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
         }
       }
     },
@@ -19067,6 +19737,101 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP, f/2.0"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.73 × 76.18 × 8.25 mm (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.7 GHz × 1 + 2.4 GHz × 3 + 1.8 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "5000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "9020 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "90 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
         }
       }
     },
@@ -19095,6 +19860,101 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP, f/2.0"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Not supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.73 × 76.18 × 8.25 mm (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "2.7 GHz × 1 + 2.4 GHz × 3 + 1.8 GHz × 4 (4 nm).",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Plastic composite sheet, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "5000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "9020 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "90 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
         }
       }
     },
@@ -19125,6 +19985,66 @@
         "weight": {
           "label": "Weight",
           "value": "188 g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB across listed India options; extended RAM is not physical RAM.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "256 / 512 GB across listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.36 × 75.10 × 7.45 mm (H × W × D).",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "build_material": {
+          "label": "Back cover material",
+          "value": "Glass, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP with autofocus.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "2800 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
         }
       }
     },
