@@ -54,7 +54,7 @@ class HindiSEOContracts(unittest.TestCase):
         cls.routes=["/hi/seo/"+g["slug"]+".html" for g in cls.guides]
         cls.routes+=["/hi/phones/"+slug_for(card)+"/" for card in cls.phones]
         cls.routes+=["/hi/guides/phone-budget-guides/","/hi/phones/","/hi/budgets/"]
-        cls.routes+=["/hi/seo/top-30-phone-research-india.html"]
+        cls.routes+=["/hi/seo/top-30-phone-research-india.html", "/hi/guides/smartphone-buying-guide/"]
         coverage=json.loads((PUBLIC/"data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
         cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"] if x["indexable"]]
         cls.routes+=cls.answer_routes
@@ -77,8 +77,8 @@ class HindiSEOContracts(unittest.TestCase):
             self.assertIn("स्पेसिफिकेशन",get("/hi/phones/"+slug_for(card)+"/"))
 
     def test_03_unique_hindi_canonical_urls_and_single_h1(self):
-        self.assertEqual(len(self.routes),74+len(self.answer_routes))
-        self.assertEqual(len(set(self.routes)),74+len(self.answer_routes))
+        self.assertEqual(len(self.routes),75+len(self.answer_routes))
+        self.assertEqual(len(set(self.routes)),75+len(self.answer_routes))
         for route in self.routes:
             parsed=Parsed(get(route))
             self.assertEqual(parsed.lang,"hi-IN",route)
@@ -88,7 +88,7 @@ class HindiSEOContracts(unittest.TestCase):
     def test_04_self_referencing_english_and_hindi_hreflang(self):
         pairs=[("/seo/"+p["slug"]+".html","/hi/seo/"+p["slug"]+".html") for p in self.guides]
         pairs += [("/phones/"+slug_for(c)+"/","/hi/phones/"+slug_for(c)+"/") for c in self.phones]
-        pairs += [("/phones/","/hi/phones/"),("/guides/phone-budget-guides/","/hi/guides/phone-budget-guides/")]
+        pairs += [("/phones/","/hi/phones/"),("/guides/phone-budget-guides/","/hi/guides/phone-budget-guides/"),("/guides/smartphone-buying-guide/","/hi/guides/smartphone-buying-guide/")]
         pairs += [(route.removeprefix("/hi"),route) for route in self.answer_routes]
         for english,hindi in pairs:
             required={("en-IN",SITE+english),("hi-IN",SITE+hindi)}

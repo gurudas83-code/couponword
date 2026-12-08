@@ -1,0 +1,24 @@
+{
+  "schema": "phone_chooser_fact_checks_v1",
+  "note": "Facts the phone feeds do not carry yet, checked by hand for the buying-guide checker. Each value has its source and the date it was read. 'not_published' marks a fact the maker does not publish, so it stays unknown with that reason.",
+  "phones": {
+    "Redmi 13 5G": {
+      "amoled": {"value": false, "detail": "6.79-inch FHD+ 120 Hz LCD", "source": "https://mi.com/in/product/redmi-13-5g/faq", "checked": "2026-12-08"},
+      "ois": {"value": false, "detail": "108 MP main camera without OIS", "source": "https://www.outlookbusiness.com/deeptech/tech/redmi-13-5g-review-a-budget-5g-smartphone-that-will-appeal-to-many", "checked": "2026-12-08"}
+    },
+    "Redmi Note 15 5G": {
+      "ois": {"value": true, "detail": "108 MP main camera with OIS", "source": "https://www.mi.com/in/product/redmi-note-15-5g/", "checked": "2026-12-08"},
+      "security_years": {"value": 6, "detail": "4 years of OS updates and 6 years of security patches", "source": "https://www.mi.com/in/product/redmi-note-15-5g/", "checked": "2026-12-08"}
+    },
+    "Samsung Galaxy M16 5G": {
+      "refresh_hz": {"value": 90, "detail": "6.7-inch Super AMOLED, 90 Hz", "source": "https://m.gsmarena.com/_galaxy_m16-13680.php", "checked": "2026-12-08"},
+      "ip": {"value": "IP54", "detail": "IP54 dust and splash resistance", "source": "https://m.gsmarena.com/_galaxy_m16-13680.php", "checked": "2026-12-08"}
+    },
+    "Apple iPhone 17e": {
+      "battery_mah": {"not_published": "Apple does not publish battery capacity in mAh", "source": "https://www.apple.com/in/iphone-17e/specs/", "checked": "2026-12-08"},
+      "charging_w": {"not_published": "Apple states 50% in 30 minutes with a 20W adapter, not a maximum wattage", "source": "https://www.apple.com/in/iphone-17e/specs/", "checked": "2026-12-08"},
+      "refresh_hz": {"not_published": "Apple does not state a refresh rate for iPhone 17e", "source": "https://www.apple.com/in/iphone-17e/specs/", "checked": "2026-12-08"},
+      "security_years": {"not_published": "Apple does not publish a fixed number of update years", "source": "https://www.apple.com/in/iphone-17e/specs/", "checked": "2026-12-08"}
+    }
+  }
+}

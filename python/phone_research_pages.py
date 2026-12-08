@@ -713,7 +713,71 @@ def readable_date_html(value) -> str:
 from python.phone_spec_completeness_reviews import render_extra_specs
 
 
-def render_model(card: dict, related: list[dict]) -> str:
+
+def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
+    """Render an on-page, source-linked iPhone comparison chooser."""
+    rows = []
+    for item in sorted(iphones, key=lambda x: model_title(x).casefold()):
+        specs = dict(accepted_specs(item))
+        def value(*keys):
+            for key in keys:
+                if key in specs:
+                    return specification_value(key, specs[key])
+            return "See full specs"
+        title = model_title(item)
+        url = HUB + slug_for(item) + "/"
+        rows.append(
+            f'<tr data-iphone-row="{esc(title)}"><th scope="row"><a href="{esc(url)}">{esc(title)}</a></th>'
+            f'<td>{esc(value("display_size", "display_description", "display"))}</td>'
+            f'<td>{esc(value("chipset", "processor"))}</td>'
+            f'<td>{esc(value("rear_camera", "rear_camera_description", "camera"))}</td>'
+            f'<td>{esc(value("battery_mah_typical", "battery_capacity_description", "battery_and_charging"))}</td>'
+            f'<td><button type="button" class="iphone-compare-toggle" data-iphone-compare="{esc(title)}" aria-pressed="false">Add to compare</button></td></tr>'
+        )
+    if len(rows) < 2:
+        return ""
+    table = "".join(rows)
+    current_title = model_title(current)
+    return f'''<section class="iphone-compare" id="iphone-compare">
+<style>
+.iphone-compare{{border:1px solid #dbe4ef;border-radius:16px;padding:20px;margin:22px 0;background:#f8fbff}}
+.iphone-compare h2{{margin-top:0;color:#102a43}}
+.iphone-compare-wrap{{overflow-x:auto}}
+.iphone-compare table{{border-collapse:collapse;min-width:980px;width:100%;background:#fff}}
+.iphone-compare th,.iphone-compare td{{padding:10px;border-bottom:1px solid #e5eaf1;text-align:left;vertical-align:top}}
+.iphone-compare thead th{{background:#eaf3fb}}
+.iphone-compare-toggle{{border:1px solid #0f5b8d;border-radius:999px;background:#fff;color:#0f5b8d;padding:7px 10px;font-weight:700;cursor:pointer}}
+.iphone-compare-toggle[aria-pressed=true]{{background:#0f5b8d;color:#fff}}
+.iphone-compare-result{{margin-top:14px;padding:12px;background:#fff;border-left:4px solid #f26722}}
+</style>
+<h2>Compare iPhone models on this page</h2>
+<p>Start with {esc(current_title)}, select up to three available iPhone models, and see their documented India-research specs together. This is a specification comparison, not a camera or battery lab ranking.</p>
+<div class="iphone-compare-wrap"><table>
+<thead><tr><th>Model</th><th>Display</th><th>Processor</th><th>Rear camera</th><th>Battery / charging</th><th>Choose</th></tr></thead>
+<tbody>{table}</tbody></table></div>
+<p class="iphone-compare-result" id="iphone-compare-result" role="status">Selected: none. Choose 2–3 models to compare.</p>
+<script>
+(()=>{{
+const root=document.getElementById('iphone-compare');
+if(!root)return;
+const buttons=[...root.querySelectorAll('[data-iphone-compare]')];
+const result=root.querySelector('#iphone-compare-result');
+const selected=new Set();
+function update(){{
+ result.textContent=selected.size?'Selected: '+[...selected].join(' · ')+'. Open each model for the source-linked full specification.':'Selected: none. Choose 2–3 models to compare.';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected.has(b.dataset.iphoneCompare))));
+}}
+buttons.forEach(b=>b.addEventListener('click',()=>{{
+ const name=b.dataset.iphoneCompare;
+ if(selected.has(name)) selected.delete(name);
+ else if(selected.size<3) selected.add(name);
+ else result.textContent='You can compare up to three models at once.';
+ update();
+}}));
+}})();
+</script></section>'''
+
+def render_model(card: dict, related: list[dict], iphone_models: list[dict] | None = None) -> str:
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
     canonical = SITE + path
@@ -851,6 +915,7 @@ def render_model(card: dict, related: list[dict]) -> str:
             'the exact listing with the retailer.</p><ul>' + "".join(entries) + '</ul></section>'
         )
     similar = "".join(render_card(item) for item in related)
+    iphone_compare = iphone_compare_box(card, iphone_models or []) if str(card.get("brand", "")).casefold() == "apple" else ""
     if guide:
         guide_retail = " · ".join(retail)
         guide_top = (guides.summary_box(guide) + guides.jump_nav(guide) + guides.price_box(guide, guide_retail)
@@ -874,7 +939,7 @@ def render_model(card: dict, related: list[dict]) -> str:
 <section id="specifications"><h2>Specifications and original sources</h2>
 <p>{len(display_specs(specs))} specs, each with a link to where we found it. If the phone comes in more than one RAM/storage version, check the one you want on the maker’s India page.</p>
 {spec_sheet_html}</section>
-{guide_mid}<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
+{guide_mid}{iphone_compare}<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
@@ -985,7 +1050,8 @@ def render_phone_research_pages(destination: Path) -> list[str]:
                                                 model_title(c).casefold()))[:3]
         target = output / name
         target.mkdir(parents=True, exist_ok=True)
-        (target / "index.html").write_text(render_model(card, related), encoding="utf-8")
+        iphone_models = [c for c in selected if str(c.get("brand", "")).casefold() == "apple"]
+        (target / "index.html").write_text(render_model(card, related, iphone_models), encoding="utf-8")
         urls.append(SITE + HUB + name + "/")
 
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"

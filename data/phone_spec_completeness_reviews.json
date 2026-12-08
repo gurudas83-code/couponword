@@ -13690,6 +13690,11 @@
           "value": "Approx. 187 g",
           "source_url": "https://www.realme.com/in/realme-c61-in/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB physical on this edition; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-c61-in"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.26 × 76.67 × ≈7.84 mm (H × W × D)"
@@ -13759,6 +13764,26 @@
           "label": "Weight",
           "value": "Approximately 212 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "64 GB or 128 GB; up to 6 GB RAM / 128 GB storage.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "7000 mAh (typical)"
@@ -13766,10 +13791,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "166.3 × 78.1 × 8.4 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "RAM 4 GB / 6 GB; storage 64 GB / 128 GB (max 6 GB + 128 GB)"
         },
         "charging_port": {
           "label": "USB port",
@@ -13820,6 +13841,26 @@
         "storage_options": {
           "label": "Storage configurations",
           "value": "India options: 8/256 GB, 12/256 GB and 16/512 GB; LPDDR5X and UFS 4.0"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB, 12 GB or 16 GB physical.",
+          "source_url": "https://www.realme.com/in/realme-gt-6/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.realme.com/in/realme-gt-6/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0, described by realme as overclocked.",
+          "source_url": "https://www.realme.com/in/realme-gt-6/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS L1/L5; Galileo, BeiDou, QZSS and NavIC are listed.",
+          "source_url": "https://www.realme.com/in/realme-gt-6/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -13883,6 +13924,26 @@
         "storage_options": {
           "label": "Storage configurations",
           "value": "8 or 12 GB RAM; 128 GB uses UFS 3.1, higher storage tiers use UFS 4.0"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical.",
+          "source_url": "https://www.realme.com/in/realme-gt-6t/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.realme.com/in/realme-gt-6t/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "8 GB / 128 GB uses UFS 3.1; higher storage versions use UFS 4.0.",
+          "source_url": "https://www.realme.com/in/realme-gt-6t/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS L1/L5; Galileo, BeiDou, QZSS and NavIC are listed.",
+          "source_url": "https://www.realme.com/in/realme-gt-6t/specs"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -13954,13 +14015,34 @@
           "label": "Front camera",
           "value": "32 MP Sony IMX615"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical on standard editions; the separate Dream Edition has 16 GB.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "Standard editions list 256 GB or 512 GB; Dream Edition is 16 GB RAM / 512 GB.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS L1/L5; BeiDou, GLONASS, Galileo, QZSS and NavIC L5.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.42 × 76.13 × 8.30 mm (L × W × D; Dream Edition 8.73 mm)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 256 GB / 512 GB; Dream Edition 16 GB + 512 GB"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -14015,6 +14097,26 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB physical; advertised Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS L1/L5; BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -14079,6 +14181,26 @@
           "label": "USB port",
           "value": "USB-C"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB physical in the India 4G series; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS L1, BeiDou B1I, GLONASS G1 and Galileo E1.",
+          "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2.",
+          "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.20 × 76.60 × 7.94 mm (L × W × D)"
@@ -14086,14 +14208,6 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "RAM 4 GB / 6 GB; storage 64 GB / 128 GB"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.2"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4/5 GHz"
         },
         "sim_type": {
           "label": "SIM",
@@ -14147,6 +14261,31 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 212 g (Frost Silver)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; the India spec sheet does not state a maximum size.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1.",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
         },
         "dimensions": {
@@ -14219,6 +14358,31 @@
           "value": "Approx. 212 g (Thunder Black)",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
         },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; the India spec sheet does not state a maximum size.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "About 166.3 × 78.1 × 8.4 mm (H × W × D)"
@@ -14288,6 +14452,36 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 224 g (Midnight Black)",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; the India spec sheet does not state a maximum size.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital and analog headphones supported.",
           "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
         },
         "dimensions": {

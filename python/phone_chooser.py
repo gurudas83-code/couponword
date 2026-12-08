@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote, quote_plus, urlsplit
 
 FEEDS = (
     "mobile_research_catalogue.json",
@@ -96,6 +97,38 @@ def _chip(text: str) -> str | None:
     return name[:40] or None
 
 
+RETAILERS = (("amazon", "Amazon", {"www.amazon.in", "amazon.in"}),
+             ("flipkart", "Flipkart", {"www.flipkart.com", "flipkart.com"}),
+             ("croma", "Croma", {"www.croma.com", "croma.com"}))
+AMAZON_TAG = "guru07cc-21"  # the site-wide tag already used in every feed search link
+
+
+def retail_links(card: dict, name: str) -> list[dict]:
+    """Amazon, Flipkart and Croma for every phone: a verified product link where the feed
+    has one, otherwise the feed's model search, otherwise a model search we build."""
+    direct, search = {}, {}
+    for bucket, items in ((direct, card.get("verified_retailer_links")), (search, card.get("retailer_search_links"))):
+        for item in items or []:
+            url = str(item.get("url") or "")
+            host = urlsplit(url).hostname or ""
+            for key, _, hosts in RETAILERS:
+                if host in hosts and key not in bucket and url.startswith("https://"):
+                    if bucket is direct and not item.get("exact_identity_verified"):
+                        continue
+                    bucket[key] = url
+    query = quote_plus(f"{name} mobile")
+    built = {"amazon": f"https://www.amazon.in/s?k={query}&tag={AMAZON_TAG}",
+             "flipkart": f"https://www.flipkart.com/search?q={query}",
+             "croma": "https://www.croma.com/search/?text=" + quote(name.casefold())}
+    out = []
+    for key, label, _ in RETAILERS:
+        if key in direct:
+            out.append({"retailer": label, "url": direct[key], "direct": True})
+        else:
+            out.append({"retailer": label, "url": search.get(key) or built[key], "direct": False})
+    return out
+
+
 def brand_name(card: dict) -> str:
     raw = str(card.get("brand") or "").strip()
     return BRAND_DISPLAY.get(raw.casefold(), raw[:1].upper() + raw[1:] if raw.islower() else raw)
@@ -128,6 +161,7 @@ def collect(destination: Path) -> list[dict]:
             price = ref.get("reference_price_inr")
             checked = re.search(r"\d{4}-\d{2}-\d{2}", str(ref.get("checked_at") or ""))
             entry = {"name": title, "brand": brand_name(card), "url": url, "facts": fact,
+                     "retail": retail_links(card, title),
                      "price": int(price) if isinstance(price, (int, float)) and price > 0 else None,
                      "price_checked": checked.group(0) if checked else None,
                      "retailer": ref.get("retailer") or None, "_known": known}
@@ -140,8 +174,32 @@ def collect(destination: Path) -> list[dict]:
     return phones
 
 
+FACT_CHECKS = Path(__file__).resolve().parents[1] / "data" / "phone_chooser_fact_checks.json"
+
+
+def apply_fact_checks(phones: list[dict]) -> list[dict]:
+    """Fill gaps from the hand-checked, sourced file; never overwrite a fact the feed already has."""
+    if not FACT_CHECKS.is_file():
+        return phones
+    checks = json.loads(FACT_CHECKS.read_text(encoding="utf-8"))["phones"]
+    by_name = {p["name"].casefold(): p for p in phones}
+    for name, items in checks.items():
+        phone = by_name.get(name.casefold())
+        if not phone:
+            continue
+        for key, item in items.items():
+            if phone["facts"].get(key) is not None:
+                continue
+            if "value" in item:
+                phone["facts"][key] = item["value"]
+                phone.setdefault("fact_sources", {})[key] = {"source": item["source"], "checked": item["checked"]}
+            elif item.get("not_published"):
+                phone.setdefault("unpublished", {})[key] = item["not_published"]
+    return phones
+
+
 def publish_chooser_data(destination: Path) -> list[dict]:
-    phones = collect(destination)
+    phones = apply_fact_checks(collect(destination))
     (destination / "data" / "phone_chooser.json").write_text(
         json.dumps({"schema": "phone_chooser_v1", "count": len(phones), "phones": phones},
                    ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

@@ -1,0 +1,91 @@
+/* /guides/phone-budget-guides/ hub. Scoped to .hub so other guide pages are unaffected. */
+.hub{--ink:#173d30;--muted:#566b5c;--line:#d9e3d1;--soft:#f1f6ee;--brand:#1f5a43;--brand2:#2e7a5a}
+.hub section{margin:3rem 0}
+.hub h2{font-size:clamp(1.35rem,2.6vw,1.7rem);margin:0 0 .5rem}
+.hub-muted{color:var(--muted);font-size:.95rem;line-height:1.65;max-width:780px;margin:.2rem 0 1rem}
+.hub-hero{margin-top:.5rem!important}
+.hub-hero h1{margin:.6rem 0 .9rem}
+.hub-hero .lead{max-width:760px}
+.hub-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.3rem 0}
+.hub .button{min-height:46px;display:inline-flex;align-items:center;padding:.7rem 1.3rem;font-size:.95rem}
+body .hub .button.button-secondary{background:#fff;color:#0b736c;border:1.5px solid #0b736c}
+body .hub .button.button-secondary:hover{background:#eef7f6;color:#0b736c}
+.hub-stats{list-style:none;padding:0;margin:1.2rem 0 .6rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;max-width:760px}
+.hub-stats li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;line-height:1.3}
+.hub-stats strong{display:block;font-size:1.5rem;color:var(--brand)}
+.hub-stats span{font-size:.8rem;color:var(--muted)}
+.hub-jump{position:sticky;top:0;z-index:5;display:flex;gap:.45rem;overflow-x:auto;padding:.6rem 0;margin:1.5rem 0 0;background:rgba(244,247,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.hub-jump a{flex:none;padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--ink)}
+.hub-jump a:hover{border-color:var(--brand2)}
+.hub [id]{scroll-margin-top:4.5rem}
+/* Finder */
+.hub-finder{background:linear-gradient(180deg,#eef6ef,#f7fbf6);border:1px solid #cfe1d2;border-radius:18px;padding:clamp(1rem,3vw,1.75rem)}
+.hub-step{margin:1rem 0}
+.hub-step h3{display:flex;align-items:center;gap:.5rem;font-size:1rem;margin:0 0 .55rem}
+.hub-step h3 span{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.hub-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.hub-chips button{min-height:42px;padding:.4rem 1rem;border:1px solid #a9c1b0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.hub-chips button:hover{border-color:var(--brand)}
+.hub-chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.hub-status{font-weight:650;color:var(--brand);margin:1.2rem 0 .7rem}
+.hub-r-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:.8rem}
+.hub-r{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem;line-height:1.45}
+.hub-r h3{margin:0;font-size:1.02rem}
+.hub-r-chip{margin:0!important;font-size:.82rem;color:var(--muted)!important}
+.hub-r-price{margin:0!important;font-weight:750;color:var(--ink)!important}
+.hub-r-price small{font-weight:400;color:var(--muted)}
+.hub-r>a{margin-top:auto;font-weight:650;font-size:.9rem}
+.hub-checks{list-style:none;padding:0;margin:.2rem 0;display:flex;flex-wrap:wrap;gap:.35rem}
+.hub-checks li{font-size:.78rem;padding:.18rem .55rem;border-radius:8px;line-height:1.5}
+.hub-checks small{opacity:.8}
+.hub .ck-yes{background:#e2f3e8;color:#1d6a3a}.hub .ck-no{background:#fbe8e8;color:#9b2c2c}.hub .ck-unk{background:#eef1f4;color:#4b5563}
+.hub-more{margin-top:.8rem;min-height:42px;padding:.4rem 1.1rem;border-radius:9px;border:1px solid var(--brand);background:#fff;color:var(--brand);font:inherit;font-weight:650;cursor:pointer}
+.hub-empty{padding:1rem;background:#fff8e6;border-radius:10px;color:#6b4f12!important}
+.hub-next{font-size:.92rem;margin:1rem 0 .3rem}
+.hub-how{margin-top:.6rem;font-size:.9rem}
+.hub-how summary{cursor:pointer;font-weight:650}
+/* Budget facts table */
+.hub-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.hub-table{width:100%;border-collapse:collapse;min-width:720px;font-size:.92rem}
+.hub-table th,.hub-table td{padding:.6rem .75rem;border-bottom:1px solid #edf2ea;text-align:left;line-height:1.35;white-space:nowrap}
+.hub-table thead th{background:var(--soft);font-size:.8rem;color:var(--muted)}
+.hub-table tbody tr:last-child>*{border-bottom:0}
+.hub-table tbody th a{font-weight:700}
+.hub-table td small{color:var(--muted)}
+.hub-meter{display:inline-block;width:34px;height:6px;border-radius:4px;margin-right:.45rem;vertical-align:middle;background:linear-gradient(90deg,var(--brand2) var(--p),#e4ebe2 var(--p))}
+.hub-na{color:#9aa79c}
+/* Guide cards */
+.hub .guide-card{display:flex;flex-direction:column;gap:.2rem;transition:border-color .15s,box-shadow .15s}
+.hub .guide-card h3{margin:.2rem 0}
+.hub .guide-card>span:last-child{margin-top:auto}
+.hub .guide-card-kicker{font-size:.72rem!important;letter-spacing:.06em;text-transform:uppercase;color:var(--brand2)}
+.hub .budget-guide-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.hub .budget-guide-card{padding:1rem}
+.hub .budget-guide-card h3{font-size:.95rem}
+/* Short answers block injected by python/budget_answers_front.py */
+.hub #budget-answers .cw-rank-nav{gap:.4rem;margin:.6rem 0}
+.hub #budget-answers .cw-rank-nav a{padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-size:.85rem;font-weight:600}
+/* Steps, pay check, FAQ, method */
+.hub-steps ol{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.hub-steps li{counter-increment:s;position:relative;padding:.85rem 1rem .85rem 3.2rem;background:#fff;border:1px solid var(--line);border-radius:12px;line-height:1.55;font-size:.95rem}
+.hub-steps li::before{content:counter(s);position:absolute;left:1rem;top:.85rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.hub-pay-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.hub-pay-grid div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--brand2);border-radius:12px;padding:.9rem 1rem}
+.hub-pay-grid h3{margin:0 0 .3rem;font-size:1rem}
+.hub-pay-grid p{margin:0;font-size:.88rem;line-height:1.55}
+.hub-faq details{border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin:.5rem 0;background:#fff}
+.hub-faq summary{font-weight:650;cursor:pointer}
+.hub-faq details p{margin:.5rem 0 0;line-height:1.65}
+.hub-method dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0 0 1rem}
+.hub-method dl div{background:var(--soft);border-radius:12px;padding:.8rem 1rem}
+.hub-method dt{font-weight:700}
+.hub-method dd{margin:.2rem 0 0;font-size:.9rem;color:var(--muted);line-height:1.5}
+.hub-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.hub-index h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--brand2);margin:0 0 .4rem}
+.hub-index ul{list-style:none;padding:0;margin:0}
+.hub-index li{padding:.55rem 0;border-bottom:1px solid #e6ece2;line-height:1.4}
+.hub-index li a{font-weight:650;text-decoration:none}
+.hub-index li span{display:block;font-size:.82rem;color:var(--muted);margin-top:.15rem}
+@media(max-width:900px){.hub .budget-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-pay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-index{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hub-stats{grid-template-columns:1fr 1fr}.hub .budget-guide-grid,.hub-steps ol,.hub-pay-grid,.hub-method dl,.hub-index{grid-template-columns:1fr}.hub-cta .button{flex:1;justify-content:center}}
+@media print{.hub-finder,.hub-jump,header,footer{display:none}}
