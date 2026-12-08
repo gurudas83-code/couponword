@@ -21023,6 +21023,86 @@
           "label": "Weight",
           "value": "209 g",
           "source_url": "https://www.vivo.com/in/product/productSpecification?id=825"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB across confirmed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "64 / 128 GB on the listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "Hybrid microSD slot shared with the second SIM, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "One nano-SIM plus a second shared nano-SIM / microSD slot.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side-mounted capacitive fingerprint reader.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "display_type": {
+          "label": "Display technology",
+          "value": "LCD, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "15 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
         }
       }
     },
@@ -21054,6 +21134,81 @@
         "weight": {
           "label": "Weight",
           "value": "209 g",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 / 6 / 8 GB across confirmed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB on the listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "Hybrid microSD slot shared with the second SIM, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "One nano-SIM plus a second shared nano-SIM / microSD slot.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side-mounted capacitive fingerprint reader.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "display_type": {
+          "label": "Display technology",
+          "value": "LCD, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W wired charging, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         }
       }
@@ -21095,6 +21250,81 @@
           "label": "Weight",
           "value": "209 g",
           "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 / 6 GB across confirmed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB on the listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "eMMC 5.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "Hybrid microSD slot shared with the second SIM, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "One nano-SIM plus a second shared nano-SIM / microSD slot.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 4.2, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side-mounted capacitive fingerprint reader.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "display_type": {
+          "label": "Display technology",
+          "value": "LCD, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,355 mAh rated (distinct from 6,500 mAh typical).",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         }
       }
     },
@@ -21120,6 +21350,76 @@
         "weight": {
           "label": "Weight",
           "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "Hybrid microSD support up to 1 TB, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "One nano-SIM plus a second shared nano-SIM / microSD slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "3.5 mm headphone jack, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.60 × 76.28 × 8.30 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 3.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Single bottom-firing loudspeaker.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi 5 (802.11ac).",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "display_brightness": {
+          "label": "High-brightness mode",
+          "value": "550 nits in high-brightness mode per Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "manufacturer_update_policy": {
+          "label": "Software update policy",
+          "value": "Two major Android updates and four years of security updates, as stated by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         }
       }
@@ -21156,6 +21456,56 @@
           "label": "Weight",
           "value": "232 g",
           "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "Hybrid microSD support up to 2 TB, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "One nano-SIM plus a second shared nano-SIM / microSD slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "3.5 mm headphone jack, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "170.12 × 78.42 × 8.80 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
         }
       }
     },
@@ -21179,6 +21529,51 @@
         "weight": {
           "label": "Weight",
           "value": "178 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "Hybrid microSD support up to 1 TB, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "One nano-SIM plus a second shared nano-SIM / microSD slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Dual speakers.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         }
       }
@@ -21210,6 +21605,51 @@
           "label": "Weight",
           "value": "225 g",
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 / 8 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "169.70 × 79.14 × 8.40 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 7i.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Memory card",
+          "value": "microSD support, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
         }
       }
     },
@@ -21238,6 +21678,51 @@
           "label": "Weight",
           "value": "204 g",
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "256 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X Ultra on the 12 GB variant only as explicitly specified.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.1, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "157.53 × 75.19 × 8.18 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Dual stereo speakers.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Dual-band Wi-Fi 6 (2.4 and 5 GHz) with 2×2 MIMO.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC support is listed by Xiaomi India for this model.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
         }
       }
     },
@@ -21254,6 +21739,71 @@
         "weight": {
           "label": "Weight",
           "value": "193 g",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "512 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.0, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "152.80 × 71.50 × 8.20 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass Victus.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo speakers.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 capable per Xiaomi India; use depends on network and local availability.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "50 W wireless HyperCharge and reverse wireless charging, per Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         }
       }
@@ -21281,6 +21831,51 @@
         "weight": {
           "label": "Weight",
           "value": "179.3 g (Shadow Black, Cruise Blue); 177.6 g (Matcha Green)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "256 / 512 GB across configurations listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.0, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "157.20 × 72.77 × 7.45 mm (Shadow Black and Cruise Blue); 157.20 × 72.77 × 7.75 mm (Matcha Green) (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo speakers.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
         }
       }
