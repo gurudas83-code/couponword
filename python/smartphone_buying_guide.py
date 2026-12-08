@@ -145,11 +145,15 @@ def example_cards(phones: list[dict], destination: Path) -> str:
             links.append(f'<a href="{esc(phone["url"])}">Full specifications</a>')
         if product and (destination / product.strip("/") / "index.html").is_file():
             links.append(f'<a href="{esc(product)}">Product page</a>')
+        stores = "".join(
+            f'<a class="bg-store" href="{esc(r["url"])}" target="_blank" rel="nofollow sponsored noopener noreferrer">'
+            f'{esc(("Go to " if r["direct"] else "") + r["retailer"])} ↗</a>' for r in phone.get("retail") or [])
         met = sum(1 for cid, _, _ in CHECKS if check_result(cid, f) is True)
         known = sum(1 for cid, _, _ in CHECKS if check_result(cid, f) is not None)
         cards.append(f'<article class="bg-example"><h3>{esc(phone["name"])}</h3><p class="bg-example-facts">{esc(facts)}</p>'
                      f'<p class="bg-example-score">Meets {met} of the {known} checks we could confirm</p>'
-                     f'<ul class="bg-checks">{"".join(rows)}</ul><p class="bg-example-links">{" · ".join(links)}</p></article>')
+                     f'<ul class="bg-checks">{"".join(rows)}</ul><p class="bg-example-links">{" · ".join(links)}</p>'
+                     f'<p class="bg-stores">{stores}</p></article>')
     return "".join(cards)
 
 
@@ -200,7 +204,8 @@ def page(phones: list[dict], destination: Path) -> str:
 <section id="before-you-pay" class="bg-before"><h2>Before you pay: 10-point checklist</h2><p class="bg-muted">Tick each item on the store page. Print this page or keep it open while you shop.</p><ol>{checklist}</ol></section>
 <section id="examples"><h2>The checks applied to six phones</h2>
 <p class="bg-muted">The same eight checks, using what each maker has published. "Not recorded" means we have not confirmed that fact yet; it is not counted for or against the phone. This is not a ranking.</p>
-<div class="bg-examples">{example_cards(phones, destination)}</div></section>
+<div class="bg-examples">{example_cards(phones, destination)}</div>
+<p class="bg-muted">Store links: "Go to" opens a product page we matched to this exact phone; the others open a search for the model on that store, so confirm the variant there. As an Amazon Associate we earn from qualifying purchases.</p></section>
 <section id="faq"><h2>Frequently asked questions</h2>{faq}</section>
 <section><h2>Sources</h2><ul>{sources}</ul><p class="bg-muted">Phone facts in the checker come from each phone's research record on Coupon World, where every specification links to the maker's page.</p></section>
 </article>'''
@@ -221,10 +226,10 @@ def page(phones: list[dict], destination: Path) -> str:
 <title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{SITE + ROUTE}"><meta name="robots" content="index,follow,max-snippet:-1">
 <meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{SITE + ROUTE}">
-<link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205"><link rel="stylesheet" href="/assets/cw-buying-guide.css?v=20261208">
+<link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205"><link rel="stylesheet" href="/assets/cw-buying-guide.css?v=20261208-stores">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")}</script>
 <script defer src="/assets/pilot-analytics.js?v=site-20261206" data-cw-ga-id="G-921WL91ZGW"></script>
-<script defer src="/assets/cw-phone-chooser.js?v=20261208"></script></head>
+<script defer src="/assets/cw-phone-chooser.js?v=20261208-stores"></script></head>
 <body><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="/phones/">Phone specifications</a><a href="/guides/">Buying guides</a><a href="/compare/">Compare</a><a href="/#mobileResearchSearch">Search phones</a></nav></header>
 <main id="main" class="bg-main">{body}</main>
 <footer><p>Editorial guide based on manufacturer specifications. No hands-on testing or live price is claimed. As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/">About and privacy</a></p></footer></body></html>'''

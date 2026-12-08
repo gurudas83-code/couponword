@@ -46,6 +46,17 @@ class GuidePageTests(unittest.TestCase):
             if phone["url"]:
                 self.assertTrue((PUBLIC / phone["url"].strip("/") / "index.html").is_file(), phone["url"])
 
+    def test_every_phone_has_amazon_flipkart_croma_links(self):
+        for phone in self.data["phones"]:
+            stores = [r["retailer"] for r in phone["retail"]]
+            self.assertEqual(stores, ["Amazon", "Flipkart", "Croma"], phone["name"])
+            for r in phone["retail"]:
+                self.assertTrue(r["url"].startswith("https://"), r)
+            amazon = phone["retail"][0]["url"]
+            self.assertIn("tag=guru07cc-21", amazon)
+        self.assertGreaterEqual(self.page.count('class="bg-store"'), 15)
+        self.assertIn('rel="nofollow sponsored noopener noreferrer"', self.page)
+
     def test_homepage_links_to_checker(self):
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/guides/smartphone-buying-guide/#chooser"', home)

@@ -60,8 +60,13 @@
       : '<p class="bg-r-price bg-muted">No dated price recorded · check the store</p>';
     var link = p.url ? '<a href="' + esc(p.url) + '">Full specifications →</a>'
       : '<a href="/?q=' + encodeURIComponent(p.name) + '#mobileResearchSearch">Open in phone search →</a>';
+    var stores = (p.retail || []).map(function (r) {
+      return '<a class="bg-store" href="' + esc(r.url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">' +
+        esc((r.direct ? "Go to " : "") + r.retailer) + " ↗</a>";
+    }).join("");
     var chip = p.facts.chipset ? '<p class="bg-r-chip">' + esc(p.facts.chipset) + "</p>" : "";
-    return '<article class="bg-r"><h4>' + esc(p.name) + "</h4>" + chip + price + '<ul class="bg-checks">' + rows + "</ul>" + link + "</article>";
+    return '<article class="bg-r"><h4>' + esc(p.name) + "</h4>" + chip + price + '<ul class="bg-checks">' + rows + "</ul>" + link +
+      (stores ? '<p class="bg-stores">' + stores + "</p>" : "") + "</article>";
   }
   function render() {
     syncControls();
@@ -82,7 +87,7 @@
     var budgetText = budget == null ? "any budget" : "a dated price up to " + rupees(budget);
     statusEl.textContent = scored.length + " phones with " + budgetText + " pass every must-have you ticked" +
       (failed ? " (" + failed + " others in this budget fail at least one)" : "") +
-      ". Sorted by checks confirmed, then price. Not a ranking.";
+      ". Sorted by checks confirmed, then price. Not a ranking. Store links: “Go to” is a matched product page; the others search the model, so confirm the variant.";
     if (!scored.length) {
       resultsEl.innerHTML = '<p class="bg-empty">No phone in our research passes all of these together. Untick one must-have or raise the budget.' +
         (budget != null ? " Many phones have no dated price yet; try “Any budget” to see them." : "") + "</p>";

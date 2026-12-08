@@ -48,3 +48,6 @@
 .bg details{border:1px solid #e2e8f0;border-radius:10px;padding:.7rem 1rem;margin:.5rem 0;background:#fff}
 .bg summary{font-weight:600;cursor:pointer}
 @media print{.bg-chooser,.bg-jump,header,footer{display:none}}
+.bg-stores{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 0}
+.bg-store{padding:.35rem .7rem;border:1px solid #c8d4df;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;background:#fff}
+.bg-store:hover{border-color:#123b63}
