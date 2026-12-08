@@ -4,6 +4,24 @@
    Results are filters, not a ranking. */
 (function () {
   "use strict";
+  // "Before you pay" checklist: ticks are kept on this device only.
+  var list = document.querySelector(".bg-checklist[data-store]");
+  if (list) {
+    var key = list.dataset.store, boxes = list.querySelectorAll("input[type=checkbox]");
+    var saved = document.querySelector(".bg-saved");
+    var load = function () { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { return []; } };
+    var save = function () {
+      var on = [];
+      boxes.forEach(function (b, i) { if (b.checked) on.push(i); });
+      try { if (on.length) localStorage.setItem(key, JSON.stringify(on)); else localStorage.removeItem(key); } catch (e) {}
+      if (saved) saved.hidden = !on.length;
+    };
+    load().forEach(function (i) { if (boxes[i]) boxes[i].checked = true; });
+    if (saved) saved.hidden = !load().length;
+    list.addEventListener("change", save);
+    var clear = document.querySelector(".bg-clear");
+    if (clear) clear.addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); });
+  }
   var root = document.getElementById("chooser");
   if (!root) return;
   var HI = root.dataset.lang === "hi";
@@ -15,7 +33,8 @@
     charging: "33 W+ charging", ois: "OIS", ip: "IP54+", updates: "4+ yrs updates"
   };
   var L = HI ? {
-    notRec: "दर्ज नहीं", seenAt: " देखी गई ", on: " पर, ", dated: "तारीख़ वाली क़ीमत, आज की नहीं", aStore: "किसी स्टोर",
+    notRec: "दर्ज नहीं", unpub: "कंपनी यह नहीं बताती",
+    tip: function (label, n) { return "सुझाव: “" + label + "” हटाएँ तो " + n + " फोन दिखेंगे"; }, seenAt: " देखी गई ", on: " पर, ", dated: "तारीख़ वाली क़ीमत, आज की नहीं", aStore: "किसी स्टोर",
     noPrice: "तारीख़ वाली क़ीमत दर्ज नहीं · स्टोर पर देखें", full: "पूरी स्पेसिफिकेशन →", search: "फोन सर्च में खोलें →",
     go: function (r) { return r.direct ? r.retailer + " पर जाएँ" : r.retailer; },
     anyBudget: "कोई भी बजट", upTo: function (b) { return b + " तक की तारीख़ वाली क़ीमत"; },
@@ -28,7 +47,8 @@
     emptyBudget: " कई फोन की तारीख़ वाली क़ीमत अभी दर्ज नहीं; उन्हें देखने के लिए “कोई भी बजट” चुनें।",
     more: function (n) { return n + " और दिखाएँ"; }, fail: "फोन की सूची लोड नहीं हुई। फोन स्पेसिफिकेशन पेज देखें।"
   } : {
-    notRec: "not recorded", seenAt: " seen at ", on: " on ", dated: "dated, not today's price", aStore: "a store",
+    notRec: "not recorded", unpub: "maker doesn't publish",
+    tip: function (label, n) { return "Tip: untick “" + label + "” to see " + n + " phones"; }, seenAt: " seen at ", on: " on ", dated: "dated, not today's price", aStore: "a store",
     noPrice: "No dated price recorded · check the store", full: "Full specifications →", search: "Open in phone search →",
     go: function (r) { return (r.direct ? "Go to " : "") + r.retailer; },
     anyBudget: "any budget", upTo: function (b) { return "a dated price up to " + b; },
@@ -41,6 +61,8 @@
     emptyBudget: " Many phones have no dated price yet; try “Any budget” to see them.",
     more: function (n) { return "Show " + n + " more"; }, fail: "The phone list could not load. Browse phone specifications instead."
   };
+  var FACT = { five_g: "five_g", amoled: "amoled", hz120: "refresh_hz", battery: "battery_mah",
+    charging: "charging_w", ois: "ois", ip: "ip", updates: "security_years" };
   var PRESETS = {
     everyday: ["five_g", "battery"], camera: ["ois", "amoled"], gaming: ["hz120", "charging", "amoled"],
     battery: ["battery", "charging"], longterm: ["updates", "ip"]
@@ -84,7 +106,7 @@
       var cls = r === true ? "yes" : r === false ? "no" : "unk";
       var mark = r === true ? "✓" : r === false ? "✕" : "?";
       return '<li class="ck-' + cls + '"><span aria-hidden="true">' + mark + "</span> " + esc(CHECKS[c]) +
-        (r == null ? " <small>" + L.notRec + "</small>" : "") + "</li>";
+        (r == null ? " <small>" + ((p.unpublished || {})[FACT[c]] ? L.unpub : L.notRec) + "</small>" : "") + "</li>";
     }).join("");
     var price = p.price ? '<p class="bg-r-price">' + rupees(p.price) + " <small>" +
       (HI ? esc(p.retailer || L.aStore) + " पर" + (p.price_checked ? " " + esc(p.price_checked) + " को" : "") + " देखी गई · " + L.dated
@@ -118,11 +140,22 @@
     });
     var budgetText = budget == null ? L.anyBudget : L.upTo(rupees(budget));
     statusEl.textContent = L.status(scored.length, budgetText, failed);
+    // Few results: name the one must-have whose removal opens up the most phones.
+    var tip = "";
+    if (scored.length < 3 && state.must.length > 1) {
+      var best = null;
+      state.must.forEach(function (c) {
+        var rest = state.must.filter(function (x) { return x !== c; });
+        var n = inBudget.filter(function (p) { return !rest.some(function (x) { return result(x, p.facts) === false; }); }).length;
+        if (n > scored.length && (!best || n > best.n)) best = { c: c, n: n };
+      });
+      if (best) tip = '<button type="button" class="bg-tip" data-drop="' + best.c + '">' + esc(L.tip(CHECKS[best.c], best.n)) + "</button>";
+    }
     if (!scored.length) {
-      resultsEl.innerHTML = '<p class="bg-empty">' + L.empty + (budget != null ? L.emptyBudget : "") + "</p>";
+      resultsEl.innerHTML = tip + '<p class="bg-empty">' + L.empty + (budget != null ? L.emptyBudget : "") + "</p>";
       return;
     }
-    resultsEl.innerHTML = '<div class="bg-r-grid">' + scored.slice(0, state.shown).map(card).join("") + "</div>" +
+    resultsEl.innerHTML = tip + '<div class="bg-r-grid">' + scored.slice(0, state.shown).map(card).join("") + "</div>" +
       (scored.length > state.shown ? '<button type="button" class="bg-more" data-more>' + L.more(Math.min(12, scored.length - state.shown)) + "</button>" : "");
   }
   root.addEventListener("click", function (event) {
@@ -131,6 +164,7 @@
     if (t.dataset.budget !== undefined) { state.budget = t.dataset.budget; state.shown = 12; }
     else if (t.dataset.use) { state.use = t.dataset.use; state.must = PRESETS[state.use].slice(); state.shown = 12; }
     else if (t.hasAttribute("data-more")) { state.shown += 12; }
+    else if (t.dataset.drop) { state.must = state.must.filter(function (c) { return c !== t.dataset.drop; }); state.shown = 12; }
     else return;
     render();
   });

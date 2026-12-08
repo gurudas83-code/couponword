@@ -83,6 +83,22 @@ class GuidePageTests(unittest.TestCase):
         sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("https://coupon-world.in/hi/guides/smartphone-buying-guide/", sitemap)
 
+    def test_sourced_fact_checks_fill_example_gaps(self):
+        phones = {p["name"]: p for p in self.data["phones"]}
+        self.assertIs(phones["Redmi 13 5G"]["facts"]["amoled"], False)
+        self.assertIs(phones["Redmi Note 15 5G"]["facts"]["ois"], True)
+        self.assertEqual(phones["Samsung Galaxy M16 5G"]["facts"]["refresh_hz"], 90)
+        self.assertIn("mi.com", phones["Redmi 13 5G"]["fact_sources"]["amoled"]["source"])
+        self.assertIn("security_years", phones["Apple iPhone 17e"]["unpublished"])
+        self.assertIn("maker doesn&#x27;t publish", self.page.replace("maker doesn't publish", "maker doesn&#x27;t publish"))
+
+    def test_default_shortlist_is_in_the_html(self):
+        self.assertNotIn("Loading phones", self.page)
+        self.assertRegex(self.page, r'id="bg-results"><div class="bg-r-grid"><article class="bg-r">')
+        self.assertIn('"@type": "ItemList"', self.page)
+        self.assertIn('id="see-the-difference"', self.page)
+        self.assertIn('data-store="cw-bg-checklist-en"', self.page)
+
     def test_homepage_links_to_checker(self):
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/guides/smartphone-buying-guide/#chooser"', home)

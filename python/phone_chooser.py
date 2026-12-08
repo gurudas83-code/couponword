@@ -174,8 +174,32 @@ def collect(destination: Path) -> list[dict]:
     return phones
 
 
+FACT_CHECKS = Path(__file__).resolve().parents[1] / "data" / "phone_chooser_fact_checks.json"
+
+
+def apply_fact_checks(phones: list[dict]) -> list[dict]:
+    """Fill gaps from the hand-checked, sourced file; never overwrite a fact the feed already has."""
+    if not FACT_CHECKS.is_file():
+        return phones
+    checks = json.loads(FACT_CHECKS.read_text(encoding="utf-8"))["phones"]
+    by_name = {p["name"].casefold(): p for p in phones}
+    for name, items in checks.items():
+        phone = by_name.get(name.casefold())
+        if not phone:
+            continue
+        for key, item in items.items():
+            if phone["facts"].get(key) is not None:
+                continue
+            if "value" in item:
+                phone["facts"][key] = item["value"]
+                phone.setdefault("fact_sources", {})[key] = {"source": item["source"], "checked": item["checked"]}
+            elif item.get("not_published"):
+                phone.setdefault("unpublished", {})[key] = item["not_published"]
+    return phones
+
+
 def publish_chooser_data(destination: Path) -> list[dict]:
-    phones = collect(destination)
+    phones = apply_fact_checks(collect(destination))
     (destination / "data" / "phone_chooser.json").write_text(
         json.dumps({"schema": "phone_chooser_v1", "count": len(phones), "phones": phones},
                    ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
