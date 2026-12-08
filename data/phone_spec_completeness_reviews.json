@@ -16402,6 +16402,56 @@
         "security_cadence": {
           "label": "Security support date",
           "value": "Samsung’s exact India SKU sheet currently lists security support valid until 31 March 2030"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-M066BZKGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 128 GB storage on SM-M066BZKGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 1.5 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm wired headphone jack.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 March 2030 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
         }
       }
     },
@@ -16461,6 +16511,16 @@
         "weight": {
           "label": "Weight",
           "value": "194 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed Galaxy M14 4G India variant.",
+          "source_url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/pre-reserve-paradigm-tnc.pdf#page=11"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 64 GB, as listed by Samsung India for SM-M145FZBD.",
+          "source_url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/pre-reserve-paradigm-tnc.pdf#page=11"
         }
       }
     },
@@ -16507,6 +16567,56 @@
           "label": "Weight",
           "value": "191 g (Black, 6 GB/128 GB India listing)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-M166PZKGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-M166PZKGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 1.5 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 October 2030 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
         }
       }
     },
@@ -16536,6 +16646,46 @@
           "label": "Display brightness",
           "value": "Up to 1100 nits in high-brightness mode",
           "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-M176BZKAINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 128 GB storage on SM-M176BZKAINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
         }
       }
     },
@@ -16565,6 +16715,51 @@
           "label": "Display brightness",
           "value": "Up to 1100 nits in high-brightness mode",
           "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-M176BZSAINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 128 GB storage on SM-M176BZSAINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 30 September 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
         }
       }
     },
@@ -16594,6 +16789,51 @@
           "label": "Display brightness",
           "value": "Up to 1100 nits in high-brightness mode",
           "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-M176BZKAINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 128 GB storage on SM-M176BZKAINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 30 September 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
         }
       }
     },
@@ -16622,6 +16862,51 @@
         "weight": {
           "label": "Weight",
           "value": "199 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-M076BLBAINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 128 GB storage on SM-M076BLBAINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm wired headphone jack.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
         }
       }
     },
@@ -16681,6 +16966,51 @@
         "weight": {
           "label": "Weight",
           "value": "222 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-M356BZABINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-M356BZABINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 1 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
         }
       }
     },
@@ -16719,6 +17049,51 @@
         "weight": {
           "label": "Weight",
           "value": "197 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-M366BZKDINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 128 GB storage on SM-M366BZKDINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 December 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
         }
       }
     },
@@ -16757,6 +17132,51 @@
         "weight": {
           "label": "Weight",
           "value": "197 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-M366BZKBINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-M366BZKBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 December 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
         }
       }
     },
