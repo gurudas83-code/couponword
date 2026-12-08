@@ -728,7 +728,7 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
         url = HUB + slug_for(item) + "/"
         compare_specs = [
             {"key": key, "label": specification_label(key, spec), "value": specification_value(key, spec)}
-            for key, spec in display_specs(specs)
+            for key, spec in display_specs(accepted_specs(item))
         ]
         compare_payload = esc(json.dumps(compare_specs, ensure_ascii=False, separators=(",", ":")))
         rows.append(
