@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_r
 ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
-speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection
+speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
 storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
@@ -153,6 +153,52 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('redmi|note 13 pro plus 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/',
+    ('redmi|note 13 pro plus 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/',
+    ('redmi|note 13 pro plus 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/',
+    ('redmi|note 13 pro plus 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/',
+    ('redmi|note 13 pro plus 5g', 'display_protection'): 'https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/',
+    ('redmi|note 14 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-note-14-5g/specs/',
+    ('redmi|note 14 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-note-14-5g/specs/',
+    ('redmi|note 14 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-note-14-5g/specs/',
+    ('redmi|note 14 5g', 'display_protection'): 'https://www.mi.com/in/product/redmi-note-14-5g/specs/',
+    ('redmi|redmi 13 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|redmi 13 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|redmi 13 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|redmi 13 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|redmi 13 5g', 'display_protection'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|redmi 15a 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-15a-5g/specs/',
+    ('redmi|redmi 15a 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-15a-5g/specs/',
+    ('redmi|redmi 15a 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-15a-5g/specs/',
+    ('redmi|redmi 15a 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-15a-5g/specs/',
+    ('redmi|redmi 15a 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-15a-5g/specs/',
+    ('redmi|redmi a7', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-a7/specs/',
+    ('redmi|redmi a7', 'ram_type'): 'https://www.mi.com/in/product/redmi-a7/specs/',
+    ('redmi|redmi a7', 'storage_options'): 'https://www.mi.com/in/product/redmi-a7/specs/',
+    ('redmi|redmi a7', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-a7/specs/',
+    ('redmi|redmi note 15 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-note-15-5g/specs/',
+    ('redmi|redmi note 15 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-note-15-5g/specs/',
+    ('redmi|redmi note 15 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-note-15-5g/specs/',
+    ('redmi|redmi note 15 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-note-15-5g/specs/',
+    ('redmi|redmi note 15 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-note-15-5g/specs/',
+    ('samsung|galaxy a06 5g', 'ram_capacity'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/',
+    ('samsung|galaxy a06 5g', 'storage_options'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/',
+    ('samsung|galaxy a06 5g', 'storage_expansion'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/',
+    ('samsung|galaxy a06 5g', 'connector_data_version'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/',
+    ('samsung|galaxy a06 5g', 'security_update_end'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/',
+    ('samsung|galaxy a06 5g light', 'ram_capacity'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/',
+    ('samsung|galaxy a06 5g light', 'storage_options'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/',
+    ('samsung|galaxy a06 5g light', 'storage_expansion'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/',
+    ('samsung|galaxy a06 5g light', 'connector_data_version'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/',
+    ('samsung|galaxy a07 5g', 'ram_capacity'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/',
+    ('samsung|galaxy a07 5g', 'storage_expansion'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/',
+    ('samsung|galaxy a07 5g', 'connector_data_version'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/',
+    ('samsung|galaxy a07 5g', 'security_update_end'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/',
+    ('samsung|galaxy a16 5g', 'ram_capacity'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/',
+    ('samsung|galaxy a16 5g', 'storage_expansion'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/',
+    ('samsung|galaxy a16 5g', 'connector_data_version'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/',
+    ('samsung|galaxy a16 5g', 'nfc'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/',
+    ('samsung|galaxy a16 5g', 'security_update_end'): 'https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/',
     ('realme|p4x', 'storage_options'): 'https://www.realme.com/in/realme-p4x-5g/specs',
     ('realme|p4x', 'storage_type'): 'https://www.realme.com/in/realme-p4x-5g/specs',
     ('redmi|13 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
