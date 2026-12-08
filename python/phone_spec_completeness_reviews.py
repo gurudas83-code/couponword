@@ -153,6 +153,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('apple|iphone 16e 256gb', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 16e iphone se 4', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 17e', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 17e 512gb', 'uwb'): 'https://support.apple.com/en-in/109512',
     ('apple|iphone 16', 'uwb'): 'https://support.apple.com/en-in/109512',
     ('apple|iphone 11', 'uwb'): 'https://support.apple.com/en-in/109512',
     ('apple|iphone 13', 'uwb'): 'https://support.apple.com/en-in/109512',
