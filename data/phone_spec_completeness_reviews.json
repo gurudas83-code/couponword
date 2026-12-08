@@ -16924,6 +16924,46 @@
           "label": "Weight",
           "value": "192 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A176BZBMINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 August 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "164.4 × 77.9 × 7.5 mm (H × W × D)"
@@ -16931,10 +16971,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "802.11 a/b/g/n/ac (2.4 GHz + 5 GHz)"
         },
         "nfc": {
           "label": "NFC",
@@ -16979,26 +17015,63 @@
           "value": "Android 16 with One UI 8.5 at launch; six OS generations and six years of security updates",
           "source_url": "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A276BZKGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 128 GB storage on SM-A276BZKGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 July 2032 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.4 × 78.2 × 7.8 mm (H × W × D)"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB / 8 GB + 256 GB",
-          "source_url": "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "802.11 a/b/g/n/ac (2.4 GHz + 5 GHz)"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
         },
         "sim_type": {
           "label": "SIM",
@@ -17039,14 +17112,54 @@
           "label": "Software / security support",
           "value": "Up to four OS generations and up to five years of security updates"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A356EZKKINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 256 GB storage on SM-A356EZKKINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 1 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.7 × 78.0 × 8.2 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-iceblue-128gb-sm-a356elbjins/"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -17055,14 +17168,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2.4 GHz + 5 GHz)"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
         },
         "sim_type": {
           "label": "SIM",
@@ -17094,6 +17199,51 @@
           "label": "Software / security support",
           "value": "Six generations of OS upgrades and six years of security updates"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A366EZKJINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 128 GB storage on SM-A366EZKJINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 March 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.9 × 78.2 × 7.4 mm (H × W × D)",
@@ -17107,21 +17257,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2.4 GHz + 5 GHz)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (SIM 1 + SIM 2)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB, 8 GB or 12 GB memory; 128 GB or 256 GB storage",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
         },
         "nfc": {
@@ -17162,34 +17297,59 @@
           "value": "Up to six Android and One UI generations and up to six years of security updates",
           "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-in-camera-and-ai"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A376EZADINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 128 GB storage on SM-A376EZADINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.9 × 78.2 × 7.4 mm (H × W × D)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2.4 GHz + 5 GHz)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (SIM 1 + SIM 2)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
         }
       }
@@ -17222,6 +17382,56 @@
           "label": "Software / security support",
           "value": "Up to four OS generations and up to five years of security updates"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A556ELBGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 256 GB storage on SM-A556ELBGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 1 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Physical SIM plus a hybrid SIM/microSD tray, or eSIM, is listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.1 × 77.4 × 8.2 mm (H × W × D)"
@@ -17233,22 +17443,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2.4 GHz + 5 GHz)"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM: nano-SIM + eSIM (SIM 1 + hybrid SIM/microSD, or eSIM)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB or 12 GB memory; 128 GB or 256 GB storage"
         }
       }
     },
@@ -17272,6 +17466,46 @@
           "label": "Software / security support",
           "value": "Up to six generations of OS upgrades and six years of security updates"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A566EZAGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 256 GB storage on SM-A566EZAGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.2 × 77.5 × 7.4 mm (H × W × D)",
@@ -17287,25 +17521,9 @@
           "value": "USB Type-C (USB 2.0)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax, 2.4 GHz + 5 GHz)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM: nano-SIM + eSIM (SIM 1 + SIM 2 / SIM 1 + eSIM / dual eSIM)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
-        },
         "nfc": {
           "label": "NFC",
           "value": "NFC supported",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-graphite-256-gb/p/itmfc74a277c6fb4"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-graphite-256-gb/p/itmfc74a277c6fb4"
         }
@@ -17337,6 +17555,51 @@
           "value": "Up to six Android and One UI generations and up to six years of security updates",
           "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-in-camera-and-ai"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-A576BDBFINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 256 GB storage on SM-A576BDBFINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6E hardware (802.11ax); the India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.5 × 76.8 × 6.9 mm (H × W × D)",
@@ -17345,26 +17608,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6E (802.11 a/b/g/n/ac/ax, 2.4 GHz + 5 GHz + 6 GHz)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM: nano-SIM + eSIM (SIM 1 + SIM 2 / SIM 1 + eSIM / dual eSIM)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB / 12 GB + 512 GB",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
         },
         "display_brightness": {
@@ -17411,22 +17654,58 @@
           "label": "Weight",
           "value": "195 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-E055FDBDINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 64 GB storage on SM-E055FDBDINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "microSD up to 1 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm wired headphone jack.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "168.8 × 78.2 × 8.8 mm (H × W × D)"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB",
-          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f05-with-stylish-leather-pattern-design-and-high-resolution-50-mp-dual-camera-in-india"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "802.11 a/b/g/n/ac (2.4 GHz + 5 GHz)"
         },
         "sim_type": {
           "label": "SIM",
@@ -17477,6 +17756,46 @@
           "label": "SIM and microSD",
           "value": "Hybrid SIM or microSD slot; supports up to 1.5 TB microSD"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-E066BZBGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 128 GB storage on SM-E066BZBGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm wired headphone jack.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.4 × 77.4 × 8.0 mm (H × W × D)"
@@ -17484,15 +17803,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz + 5 GHz"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 128 GB / 6 GB + 128 GB",
-          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f06-5g-its-most-affordable-5g-smartphone-in-india"
         },
         "display_brightness": {
           "label": "Display brightness",
