@@ -1709,3 +1709,10 @@ body.clean-ui .spec-group h5{color:#172235;border-bottom-color:#e4eaf0}
 body.clean-ui .spec-group h5 .spec-icon{color:#1d6fb8}
 body.clean-ui .spec-source-mark{color:#155d4b}
 body.clean-ui .spec-sheet-sources{color:#64748b}
+
+/* Homepage entry to the 3-step phone checker (python/smartphone_buying_guide.py) */
+.bg-home{margin:2rem auto;padding:1.2rem 1.4rem;border-radius:16px;background:#f2f7fc;border:1px solid #cfe0f0;color:#172235}
+.bg-home h2{margin:0 0 .4rem;color:#172235}
+.bg-home p{margin:.4rem 0;line-height:1.6}
+.bg-home a{font-weight:600;margin-right:1rem}
+.bg-home .bg-home-cta{display:inline-block;padding:.6rem 1rem;border-radius:10px;background:#123b63;color:#fff;text-decoration:none}

@@ -815,6 +815,9 @@ def build(output: Path) -> Path:
     publish_daily_phone_prices(output, os.environ.get("CW_DAILY_PRICE_SNAPSHOT"))
 
     # Consolidate repeated/unsupported landing-page batches into reviewed guides.
+    # Smartphone buying guide with the 3-step phone checker (also linked from the homepage).
+    from python.smartphone_buying_guide import publish_buying_guide
+    publish_buying_guide(output)
     from python.publication_policy import apply_policy
     apply_policy(output)
 
