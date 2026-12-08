@@ -6895,6 +6895,36 @@
           "label": "Weight",
           "value": "Approx. 175 g",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, assisted GPS, GLONASS, Galileo and QZSS are listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical; RAM Boost is separate.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB or 12 GB / 256 GB on the India catalogue.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366"
         }
       }
     },
@@ -6917,6 +6947,41 @@
         "weight": {
           "label": "Weight",
           "value": "186 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6E listed; availability depends on country and compatible router.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, assisted GPS, GLONASS, Galileo and NavIC are listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two physical SIMs.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers with Dolby Atmos tuning.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical, excluding virtual RAM Boost.",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/178982"
         }
       }
@@ -6958,6 +7023,56 @@
         "weight": {
           "label": "Weight",
           "value": "197 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB physical; RAM Boost is separate.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "512 GB with 12 GB RAM.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Motorola lists no memory-card slot.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers with Dolby Atmos.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
+        },
+        "build_material": {
+          "label": "Build materials",
+          "value": "Gorilla Glass Victus front, sandblasted aluminium frame; rear material varies by finish.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/p/1422,2690,2791,"
         }
       }
     },
@@ -6982,6 +7097,56 @@
         "weight": {
           "label": "Weight",
           "value": "180.1 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Motorola India support lists no NFC.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS and Galileo are listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "India version uses two physical SIMs; the separate eSIM option is for other regions.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical, with separate RAM Boost.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2 in the listed 256 GB configuration.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD up to 1 TB; slot sharing not established here.",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
         }
       }
@@ -7009,6 +7174,31 @@
           "label": "Weight",
           "value": "186 g",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS and Galileo are listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two physical SIMs.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Motorola support lists Wi-Fi 6E.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/190368"
         }
       }
     },
@@ -7029,6 +7219,41 @@
         "weight": {
           "label": "Weight",
           "value": "193 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, assisted GPS, Galileo and GLONASS are listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Motorola support lists Wi-Fi 6E.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers.",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/192848"
         }
       }
@@ -7054,6 +7279,36 @@
           "label": "Weight",
           "value": "221 g",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical.",
+          "source_url": "https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993",
+          "source_kind": "exact_launch_report"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB or 12 GB physical RAM.",
+          "source_url": "https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993",
+          "source_kind": "exact_launch_report"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 25 W Qi2.2 magnetic wireless charging.",
+          "source_url": "https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -7124,6 +7379,18 @@
           "value": "179 g (standard); 181 g (vegan leather)",
           "source_url": "https://www.gadgets360.com/mobiles/news/moto-g34-5g-india-price-launch-specifications-sale-january-17-flipkart-features-4828196",
           "source_kind": "exact_launch_report"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X on the matched Charcoal Black India listing.",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3",
+          "source_kind": "exact_india_listing"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac), 2.4 GHz and 5 GHz on the matched India listing.",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7184,6 +7451,26 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 183 g",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187379"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187379"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, assisted GPS, GLONASS, Galileo and QZSS are listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187379"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187379"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac), 2.4 GHz and 5 GHz.",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187379"
         }
       }
@@ -14502,12 +14789,36 @@
     },
     "motorola|edge 70": {
       "source_kind": "phone_manufacturer",
-      "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-pro/p?skuId=642",
+      "source_url": "https://www.youtube.com/watch?v=0p7VsJv8A-Q",
       "fields": {
         "weight": {
           "label": "Weight",
           "value": "159 g",
-          "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-pro/p?skuId=642"
+          "source_url": "https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5",
+          "source_kind": "exact_india_listing"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X on the matched 8 GB / 256 GB India listing.",
+          "source_url": "https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5",
+          "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the matched India listing.",
+          "source_url": "https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB RAM on the matched Bronze Green India listing.",
+          "source_url": "https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5",
+          "source_kind": "exact_india_listing"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 15 W wireless charging on the India model.",
+          "source_url": "https://www.youtube.com/watch?v=0p7VsJv8A-Q"
         }
       }
     }
