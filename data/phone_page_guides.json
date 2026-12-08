@@ -1,0 +1,156 @@
+{
+  "schema": "phone_page_guides_v1",
+  "note": "Editorial buyer guides for individual /phones/<slug>/ pages. Every fact carries a source; prices carry the date they were read. Edit a price only after reading it again on the source page.",
+  "guides": {
+    "apple-iphone-17": {
+      "title": "iPhone 17 price in India ₹99,900 & full specs",
+      "description": "Apple iPhone 17 price in India: ₹99,900 (256GB) and ₹1,24,900 (512GB) on Apple's India store, checked 7 Dec 2026. Launch price, specs, what's new vs iPhone 16, and FAQs.",
+      "h1": "Apple iPhone 17: price in India and full specifications",
+      "summary": "The iPhone 17 is Apple's standard 2025 iPhone: a 6.3-inch 120 Hz ProMotion display, the A19 chip, two 48 MP rear cameras, an 18 MP Center Stage front camera and 256 GB base storage.",
+      "price": {
+        "heading": "iPhone 17 price in India",
+        "rows": [
+          {
+            "variant": "256 GB",
+            "current": 99900,
+            "launch": 82900
+          },
+          {
+            "variant": "512 GB",
+            "current": 124900,
+            "launch": 102900
+          }
+        ],
+        "current_label": "Apple India store MRP",
+        "current_checked": "2026-12-07",
+        "current_source": "https://www.apple.com/in/shop/buy-iphone/iphone-17",
+        "current_note": "Maximum retail price including all taxes, as listed by Apple. Retailer prices, bank offers and exchange deals can be lower; check the exact variant on the store page.",
+        "launch_label": "Launch price (September 2025)",
+        "launch_source": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/",
+        "launch_source_extra": "https://www.business-standard.com/technology/gadgets/apple-iphone-17-series-india-pricing-availability-details-specifications-125091000241_1.html",
+        "launch_note": "Apple announced India pricing from ₹82,900; pre-orders opened 12 September 2025 and sales began 19 September 2025. The 512 GB launch price is from Business Standard's launch report."
+      },
+      "fit": {
+        "source": "https://www.apple.com/in/iphone-17/specs/",
+        "good": [
+          "You want a smooth 120 Hz ProMotion display with Always-On on a non-Pro iPhone",
+          "You need room for photos and apps: storage starts at 256 GB",
+          "You take a lot of selfies or video calls: 18 MP Center Stage front camera with 4K60 video",
+          "You want long battery life: Apple lists up to 30 hours of video playback"
+        ],
+        "think_twice": [
+          "You move large files over a cable: the USB-C port is USB 2 (up to 480 Mbps)",
+          "You want a real telephoto lens: the 2x option is a 12 MP crop from the 48 MP main sensor",
+          "You expect a charger in the box: only a USB-C cable is included",
+          "You need a microSD slot or a published RAM figure: neither is offered by Apple"
+        ]
+      },
+      "new": {
+        "heading": "What's new compared with iPhone 16",
+        "source": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/",
+        "items": [
+          "ProMotion display with adaptive refresh up to 120 Hz and Always-On, now on the standard model",
+          "Bigger 6.3-inch display with thinner borders and up to 3,000 nits outdoor peak brightness, the highest on any iPhone at launch",
+          "Ceramic Shield 2 front cover with 3x better scratch resistance",
+          "New 48 MP Fusion Ultra Wide camera with up to 4x the resolution of the previous generation",
+          "New 18 MP Center Stage front camera with Dual Capture (front and rear video at the same time)",
+          "256 GB starting storage, double the previous entry storage",
+          "Up to 30 hours of video playback, eight hours more than the previous generation",
+          "Up to 50% charge in 20 minutes with a 40 W or higher adapter",
+          "A19 chip on third-generation 3 nm technology and the Apple N1 wireless chip (Wi-Fi 7, Bluetooth 6, Thread)"
+        ]
+      },
+      "compare": [
+        {
+          "label": "iPhone 17 Pro",
+          "url": "/phones/apple-iphone-17-pro/"
+        },
+        {
+          "label": "iPhone 17 Pro Max",
+          "url": "/phones/apple-iphone-17-pro-max/"
+        },
+        {
+          "label": "iPhone 16",
+          "url": "/phones/apple-iphone-16/"
+        },
+        {
+          "label": "iPhone 16 Pro",
+          "url": "/phones/apple-iphone-16-pro/"
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the iPhone 17 price in India?",
+          "a": "Apple's India store lists the iPhone 17 at ₹99,900 for 256 GB and ₹1,24,900 for 512 GB (MRP including taxes, checked 7 December 2026). Retailer prices and bank or exchange offers can bring the amount you pay lower.",
+          "source": "https://www.apple.com/in/shop/buy-iphone/iphone-17"
+        },
+        {
+          "q": "What was the iPhone 17 launch price in India?",
+          "a": "At launch in September 2025 the iPhone 17 started at ₹82,900 for 256 GB; the 512 GB model was ₹1,02,900.",
+          "source": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/"
+        },
+        {
+          "q": "Does the iPhone 17 have a 120 Hz display?",
+          "a": "Yes. The 6.3-inch Super Retina XDR OLED has ProMotion with adaptive refresh up to 120 Hz and an Always-On mode.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "Does the iPhone 17 come with a charger?",
+          "a": "No. The box has the iPhone and a 1 m USB-C charge cable. A power adapter is sold separately.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "How fast does the iPhone 17 charge?",
+          "a": "Apple says up to 50% in 20 minutes with a 40 W or higher USB-C adapter, and up to 50% in 30 minutes with a 30 W or higher adapter and MagSafe Charger. MagSafe and Qi2 wireless charging go up to 25 W.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "How long will the iPhone 17 get software updates?",
+          "a": "Apple does not publish a fixed number of years of iOS or security updates. The iPhone 17 shipped with iOS 26 in September 2025 and Apple's India specifications page now lists iOS 27.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "Is the iPhone 17 waterproof?",
+          "a": "It is rated IP68 (up to 6 metres for up to 30 minutes). Apple notes the resistance can decrease with normal wear and liquid damage is not covered under warranty.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "Does the iPhone 17 support a physical SIM?",
+          "a": "Apple's specifications list Dual SIM: nano-SIM and eSIM, with support for two active eSIMs.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "How much RAM does the iPhone 17 have?",
+          "a": "Apple does not publish RAM for the iPhone 17, so we do not list a figure.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "q": "Does the iPhone 17 have a telephoto camera?",
+          "a": "There is no separate telephoto lens. The 2x option is a 12 MP optical-quality image from the 48 MP Fusion Main sensor; with the Ultra Wide that gives a 4x optical zoom range and up to 10x digital zoom.",
+          "source": "https://www.apple.com/in/iphone-17/specs/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Apple India: iPhone 17 technical specifications",
+          "url": "https://www.apple.com/in/iphone-17/specs/"
+        },
+        {
+          "label": "Apple India store: iPhone 17 prices",
+          "url": "https://www.apple.com/in/shop/buy-iphone/iphone-17"
+        },
+        {
+          "label": "Apple Newsroom India: Apple debuts iPhone 17 (9 Sep 2025)",
+          "url": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/"
+        },
+        {
+          "label": "Business Standard: iPhone 17 series India pricing (10 Sep 2025)",
+          "url": "https://www.business-standard.com/technology/gadgets/apple-iphone-17-series-india-pricing-availability-details-specifications-125091000241_1.html"
+        }
+      ],
+      "resolved_unknowns": [
+        "charging speed"
+      ]
+    }
+  }
+}
