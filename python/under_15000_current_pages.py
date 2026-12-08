@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from python.product_artwork import GENERIC_CAPTION
-from python.phone_spec_completeness_reviews import render_extra_specs
+from python.phone_spec_completeness_reviews import render_extra_specs, source_manifest
 from python.under_15000_review_search import MODEL_IDS, build_overlay
 from python.under_15000_standouts import GUIDE_FEATURE_SOURCES, GUIDE_USE, STYLE as STANDOUT_STYLE, standout
 
@@ -167,9 +167,18 @@ def publish(destination: Path):
         model_page = is_model_page(m.get("manufacturer"))
         row_link = f' <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a>' if model_page else ''
         from python.spec_sheet import render as render_spec_sheet
-        specs_sheet=render_spec_sheet([{"key":"","label":k,"value":v,
-                                        "source":m["manufacturer"] if model_page else None,"source_label":"OEM source"}
-                                       for k,v in m['specs'].items()])
+        sheet_rows=[{"key":"","label":k,"value":v,"source":m["manufacturer"] if model_page else None,
+                     "source_label":"OEM source"} for k,v in m['specs'].items()]
+        if m["route"] == "infinix-note-50x-5g":
+            verified = source_manifest()["models"]["infinix|note 50x"]["fields"]
+            for key in ("ram_type", "storage_type", "storage_expansion", "display_brightness",
+                        "rear_video", "sim_type", "wifi", "bluetooth", "positioning",
+                        "charging_port", "speaker_system", "phone_sensors"):
+                fact = verified.get(key)
+                if fact and fact.get("source_url") and not fact.get("status"):
+                    sheet_rows.append({"key":"","label":fact["label"],"value":fact["value"],
+                                       "source":fact["source_url"],"source_label":"OEM source"})
+        specs_sheet=render_spec_sheet(sheet_rows)
         if model_page:
             spec_heading = "Complete manufacturer-backed specifications"
             spec_note = "Every row is linked to the manufacturer/OEM page. If a field says “confirm”, the OEM source did not provide a safe exact value in the reviewed record; it is deliberately not guessed."

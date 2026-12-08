@@ -152,6 +152,76 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('lava|agni 4', 'ram_capacity'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|agni 4', 'ram_type'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|agni 4', 'storage_options'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|agni 4', 'storage_type'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|agni 4', 'wifi'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|agni 4', 'bluetooth'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|agni 4', 'positioning'): 'https://www.lavamobiles.com/smartphone/agni-4',
+    ('lava|bold n2', 'ram_capacity'): 'https://www.youtube.com/watch?v=3BhwftKkryg',
+    ('lava|bold n2', 'storage_options'): 'https://www.youtube.com/watch?v=3BhwftKkryg',
+    ('iqoo|z10r', 'wifi'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'bluetooth'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'charging_port'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'sim_type'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'positioning'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z10r', 'phone_sensors'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z11 lite 5g', 'wifi'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'bluetooth'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'charging_port'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'sim_type'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'phone_sensors'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z10r', 'speaker_system'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z11 lite 5g', 'nfc'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z11 lite 5g', 'storage_expansion'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('iqoo|z10r', 'ram_capacity'): 'https://www.iqoo.com/in/products/param/z10r-5g?id=66',
+    ('iqoo|z11 lite 5g', 'ram_capacity'): 'https://www.iqoo.com/in/products/param/z11-Lite-44w',
+    ('infinix|note 40x 5g', 'nfc'): 'https://infinixmobiles.in/pages/note-40x-5g-specs',
+    ('infinix|note 40x 5g', 'speaker_system'): 'https://infinixmobiles.in/pages/note-40x-5g-specs',
+    ('infinix|note 60 pro 5g', 'ram_capacity'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'ram_type'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'storage_options'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'storage_type'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'build_material'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'rear_video'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'speaker_system'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'sim_type'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'positioning'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'wifi'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'bluetooth'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'charging_port'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'nfc'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'phone_sensors'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|smart 20 4g', 'ram_capacity'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'ram_type'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'storage_options'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'storage_type'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'storage_expansion'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'display_brightness'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'sim_type'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'positioning'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'charging_port'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'nfc'): 'https://infinixmobiles.in/products/smart-20',
+    ('infinix|smart 20 4g', 'phone_sensors'): 'https://infinixmobiles.in/products/smart-20',
+    ('iqoo|15r', 'wifi'): 'https://www.iqoo.com/in/product/productSpecification?id=70',
+    ('iqoo|15r', 'sim_type'): 'https://www.iqoo.com/in/product/productSpecification?id=70',
+    ('iqoo|15r', 'positioning'): 'https://www.iqoo.com/in/product/productSpecification?id=70',
+    ('iqoo|15r', 'phone_sensors'): 'https://www.iqoo.com/in/product/productSpecification?id=70',
+    ('iqoo|15r', 'speaker_system'): 'https://www.iqoo.com/in/product/productSpecification?id=70',
+    ('iqoo|13', 'storage_type'): 'https://www.iqoo.com/in/products/iqoo13',
+    ('iqoo|15', 'ram_type'): 'https://www.iqoo.com/in/products/iqoo15',
+    ('iqoo|neo 9 pro', 'storage_type'): 'https://www.iqoo.com/in/products/neo9pro?id=39',
+    ('apple|iphone 11', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_11_Recycler_Guide_English.pdf',
+    ('apple|iphone 13', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_13_iPhone_13_mini_Recycler_Guide_English.pdf',
+    ('apple|iphone 15', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 256gb', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 512gb', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 plus', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 15 plus 256gb', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 16', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 16 plus', 'storage_expansion'): 'https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf',
+    ('apple|iphone 16 pro', 'storage_expansion'): 'https://support.apple.com/en-in/120803',
     ('infinix|gt 30 pro', 'ram_capacity'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
     ('infinix|gt 30 pro', 'storage_options'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
     ('infinix|gt 30 pro', 'ram_type'): 'https://infinixmobiles.in/pages/gt-30-pro-5g',
@@ -224,6 +294,7 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('motorola|moto g34 5g', 'ip_rating'): 'https://theprint.in/ani-press-releases/motorola-launches-moto-g34-5g-the-segments-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design/1916457/',
 }
 CHIP_SOURCE = {
+    ('infinix|note 40x 5g', 'cpu_layout'): 'https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300',
     ('infinix|hot 11', 'cpu_layout'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g70',
     ('karbonn|rebel pro', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
     ('karbonn|rebel', 'gpu'): 'https://www.mediatek.com/products/smartphones/mediatek-helio-g81',
@@ -243,6 +314,14 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('lava|shark 2 5g', 'ram_capacity'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
+    ('lava|shark 2 5g', 'ram_type'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
+    ('lava|shark 2 5g', 'storage_options'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
+    ('lava|shark 2 5g', 'storage_type'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
+    ('infinix|smart 8 128gb', 'ram_capacity'): 'https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282',
+    ('infinix|smart 8 128gb', 'ram_type'): 'https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282',
+    ('infinix|smart 8 128gb', 'storage_options'): 'https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282',
+    ('infinix|smart 8 128gb', 'storage_type'): 'https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282',
     ('infinix|hot 11', 'ram_capacity'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
     ('infinix|hot 11', 'storage_options'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
     ('infinix|hot 11', 'ram_type'): 'https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115',
@@ -345,6 +424,52 @@ EXACT_INDIA_WEIGHT_LISTING = {
     "tecno|spark 50 5g": "https://www.flipkart.com/tecno-spark-50-5g-fantasy-purple-128-gb/p/itmb3923bf4ff9a6?q=Tecno+Spark+50+5G"
 }
 
+EXACT_DEVICE_VARIANT_FIELD = {
+    ('lava|virat v1', 'ram_capacity'): 'https://www.flipkart.com/lava-virat-v1-deccan-grey-64-gb/p/itmed225fe6c3db4',
+    ('lava|virat v1', 'storage_options'): 'https://www.flipkart.com/lava-virat-v1-deccan-grey-64-gb/p/itmed225fe6c3db4',
+    ('lava|virat v1 pro 5g', 'ram_capacity'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|virat v1 pro 5g', 'storage_options'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+}
+
+EXACT_LAUNCH_ADDENDUM = {
+    ('lava|virat v1 5g', 'ram_capacity'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'ram_type'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'storage_options'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'storage_type'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'storage_expansion'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'display_brightness'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'sim_type'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'wifi'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'bluetooth'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'positioning'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'charging_port'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|virat v1 5g', 'phone_sensors'): 'https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'ram_capacity'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'storage_type'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'storage_expansion'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'sim_type'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'wifi'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'bluetooth'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'positioning'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'charging_port'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'phone_sensors'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|yuva 5g 128gb', 'build_material'): 'https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html',
+    ('lava|blaze duo 3', 'ram_capacity'): 'https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-price-in-india-launch-specifications-features-10783866',
+    ('lava|blaze duo 3', 'storage_options'): 'https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-price-in-india-launch-specifications-features-10783866',
+    ('lava|bold n2 5g', 'ram_capacity'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 5g', 'ram_type'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 5g', 'storage_options'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 5g', 'storage_type'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 5g', 'storage_expansion'): 'https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html',
+    ('lava|bold n2 lite', 'ram_capacity'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'storage_options'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'storage_expansion'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'wifi'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'bluetooth'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'positioning'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+    ('lava|bold n2 lite', 'charging_port'): 'https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html',
+}
+
 LISTING_FIELDS = frozenset(("chipset", "display_type", "display_resolution", "comparison_refresh_note",
                            "battery_capacity_description", "weight", "rear_camera_system",
                            "front_camera_detail", "rear_ultrawide_note", "comparison_software",
@@ -399,11 +524,15 @@ def _field_source(key, field, fact, default):
     if kind == "independent_model_review":
         return url == EXACT_REVIEW.get((key, field))
     if kind == "exact_india_listing":
+        if isinstance(url, str) and url and url == EXACT_DEVICE_VARIANT_FIELD.get((key, field)):
+            return True
         if field == "weight" and url == EXACT_INDIA_WEIGHT_LISTING.get(key):
             return True
         return (field in LISTING_FIELDS or (key, field) == ("nothing|phone 4b", "gpu")
                 or ((key, field) == ("poco|x6 neo 5g", "ois") and fact.get("status") == "not_disclosed")) and url == INDIA_LISTING.get(key)
     if kind == "exact_launch_report":
+        if isinstance(url, str) and url and url == EXACT_LAUNCH_ADDENDUM.get((key, field)):
+            return True
         return field in LISTING_FIELDS and url in (EXACT_LAUNCH.get(key), EXACT_LAUNCH_FIELD.get((key, field)))
     if kind == "matched_chipmaker":
         return url == CHIP_SOURCE.get((key, field))

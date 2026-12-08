@@ -94,6 +94,11 @@
           "value": "3110 mAh (11.91 Wh) in the iFixit teardown. Apple’s transport sheet also lists 11.91 Wh for model A2221.",
           "source_url": "https://www.ifixit.com/Teardown/iPhone%2B11%2BTeardown/126192",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_11_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -192,6 +197,11 @@
           "value": "3227 mAh (12.41 Wh), documented by iFixit. Apple’s transport sheet also lists 12.41 Wh for model A2633.",
           "source_url": "https://www.ifixit.com/Device/iPhone_13",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_13_iPhone_13_mini_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -299,6 +309,11 @@
           "value": "6 GB in the TechInsights A3090 teardown sample.",
           "source_url": "https://electronics360.globalspec.com/article/20734/techinsights-teardown-apple-iphone-15",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -404,6 +419,11 @@
           "label": "Rated battery capacity",
           "value": "3349 mAh (Apple declared; A3090)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -509,6 +529,11 @@
           "label": "Rated battery capacity",
           "value": "3349 mAh (Apple declared; A3090)",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3090_V1%2FA3090%2FA3090_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -862,6 +887,11 @@
           "value": "LPDDR5X identified in the A3094 256 GB handset examined by TechInsights.",
           "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -987,6 +1017,11 @@
           "value": "Kioxia 256 GB 3D TLC NAND in the A3094 sample; storage interface not identified in this source.",
           "source_url": "https://www.techinsights.com/blog/deep-dive-teardown-apple-iphone-15-plus-a3094-smartphone",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_15_iPhone_15_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1095,6 +1130,11 @@
           "value": "8 GB in the A3287 128 GB handset examined by TechInsights.",
           "source_url": "https://www.techinsights.com/ja/node/58611",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1203,6 +1243,11 @@
           "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
           "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
           "source_kind": "manufacturer_interview"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://www.apple.com/in/recycling/recycler-guides/pdf/products/iphone/iPhone_16_iPhone_16_Plus_Recycler_Guide_English.pdf"
         }
       }
     },
@@ -1305,6 +1350,11 @@
           "value": "8 GB. Apple’s hardware lead confirmed this capacity for the iPhone 16 lineup in an interview; memory type was not stated.",
           "source_url": "https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s",
           "source_kind": "manufacturer_interview"
+        },
+        "storage_expansion": {
+          "label": "Built-in storage expansion",
+          "value": "No built-in microSD card slot. The nano-SIM tray is not a storage slot.",
+          "source_url": "https://support.apple.com/en-in/120803"
         }
       }
     },
@@ -4428,6 +4478,22 @@
           "label": "Weight",
           "value": "201 g",
           "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "cpu_layout": {
+          "label": "CPU layout",
+          "value": "Two Arm Cortex-A76 cores at up to 2.4 GHz and six Cortex-A55 cores at up to 2.0 GHz (Dimensity 6300).",
+          "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300",
+          "source_kind": "matched_chipmaker"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Multi-function NFC is listed for the India model.",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual speakers with DTS audio.",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
         }
       }
     },
@@ -4455,6 +4521,76 @@
         "weight": {
           "label": "Weight",
           "value": "195.4 g (Titanium Grey, Enchanted Purple); 198.9 g (Sea Breeze Green, Sunset Spice Pink)",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB; extended RAM is not physical RAM.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 6 GB or 8 GB of physical RAM.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Hybrid microSD slot uses the second SIM position; maximum microSD capacity is not stated in the India sheet.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs or one nano-SIM plus microSD.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "560 nits typical; 672 nits peak.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Up to 4K at 30 fps; 1080p slow motion at 120 fps or 240 fps.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax; a/b/g/n/ac also listed).",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed; the India table does not identify other constellations.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; USB data speed is not specified here.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual speakers with Hi-Res Audio and DTS.",
+          "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side fingerprint reader, accelerometer, e-compass, gyroscope, ambient light and proximity sensors; infrared blaster.",
           "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs"
         }
       }
@@ -4491,6 +4627,76 @@
           "label": "Weight",
           "value": "200 g",
           "source_url": "https://infinixmobiles.in/products/launch-note-60-pro"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical, with a separate extended RAM mode.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB or 256 GB, each with 8 GB physical RAM.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "build_material": {
+          "label": "Display cover glass",
+          "value": "Corning Gorilla Glass 7i; this does not describe the frame or rear enclosure.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "rear_video": {
+          "label": "Rear camera video",
+          "value": "Up to 4K at 30 fps; 1080p up to 60 fps in standard recording.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual JBL-tuned speakers, DTS, and Hi-Res Audio/Wireless.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG and USB-C earphone support.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "In-display fingerprint, accelerometer, compass, gyroscope, ambient light and proximity sensors; infrared blaster.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580"
         }
       }
     },
@@ -4521,6 +4727,30 @@
           "source_url": "https://infinixmobiles.in/pages/smart-8-specs",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical; another 8 GB may be reserved as virtual RAM.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X on the India 8 GB / 128 GB launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB in this 8 GB configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1 on the exact India 8 GB / 128 GB launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/infinix-smart-8-new-variant-launch-india-price-specifications-features-5004282",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -4551,6 +4781,51 @@
           "source_url": "https://www.gadgets360.com/mobiles/reviews/infinix-smart-8-hd-review-5783427",
           "status": "not_disclosed",
           "source_kind": "independent_model_review"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "3 GB physical; the advertised 6 GB includes extended RAM.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated microSD slot compatible with two nano-SIMs; a maximum capacity is not specified in this sheet.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs plus microSD.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; separate 3.5 mm headphone jack.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Fingerprint reader, accelerometer, e-compass, ambient light and proximity sensors; the gyroscope is software-based.",
+          "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs"
         }
       }
     },
@@ -4592,6 +4867,61 @@
           "value": "189 g (India review unit)",
           "source_url": "https://www.smartprix.com/bytes/infinix-smart-20-4g-review-built-for-the-basics/",
           "source_kind": "independent_model_review"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on both India storage options.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB or 128 GB, each with 4 GB physical RAM.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC; Infinix India does not specify a version.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated microSD slot up to 2 TB.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "560 nits typical; 700 nits in high-brightness mode.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs and a separate microSD slot.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; separate 3.5 mm headphone jack.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported, per the India technical specifications.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Fingerprint reader, accelerometer, e-compass, ambient light and proximity sensors; software-based gyroscope and infrared blaster.",
+          "source_url": "https://infinixmobiles.in/products/smart-20"
         }
       }
     },
@@ -4619,6 +4949,51 @@
           "label": "Weight",
           "value": "213 g",
           "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7, 6 and 5.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; data speed is not stated in this sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Ultrasonic fingerprint reader, accelerometer, ambient light, proximity sensor and e-compass.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo13"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1 is specified for the 16 GB / 512 GB India version only.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo13"
         }
       }
     },
@@ -4645,6 +5020,56 @@
           "label": "Weight",
           "value": "216.2 g (Alpha); 220 g (Legend); 221 g (Apex)",
           "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7, 6 and 5.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; data speed is not stated in this sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Ultrasonic fingerprint reader, accelerometer, ambient light, proximity sensor, e-compass and gyroscope.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/iqoo15"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X Ultra up to 9600 Mbps is specified for the 16 GB / 512 GB India version only.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15"
         }
       }
     },
@@ -4671,6 +5096,31 @@
           "label": "Weight",
           "value": "202 g (Dark Knight); 206 g (Triumph Silver)",
           "source_url": "https://www.iqoo.com/in/products/param/iqoo15r"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "3D ultrasonic fingerprint reader, accelerometer, ambient light, proximity sensor, e-compass and gyroscope.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=70"
         }
       }
     },
@@ -4702,6 +5152,41 @@
           "label": "Weight",
           "value": "196 g (Conqueror Black); 190 g (Fiery Red)",
           "source_url": "https://shop.iqoo.com/in/product/2054?skuId=8336"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou, NavIC and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG; data speed is not stated in this sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity sensor, e-compass and gyroscope are listed; the fingerprint implementation is not specified in this section.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo9pro"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1 for 128 GB; UFS 4.0 for 256 GB.",
+          "source_url": "https://www.iqoo.com/in/products/neo9pro?id=39"
         }
       }
     },
@@ -4732,6 +5217,51 @@
         "weight": {
           "label": "Weight",
           "value": "206 g",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS; NavIC also listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Optical fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB, 12 GB or 16 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/neo10"
         }
       }
@@ -4770,6 +5300,46 @@
           "label": "Weight",
           "value": "188 g",
           "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual standby: one nano-SIM plus a hybrid second position.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. In-display fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB or 256 GB, each with 8 GB RAM.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9_5g"
         }
       }
     },
@@ -4799,6 +5369,46 @@
         "weight": {
           "label": "Weight",
           "value": "199 g (Tornado Green and Storm Grey)",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual standby: one nano-SIM plus a hybrid second position.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Side-mounted fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB, 6 GB or 8 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB, 6 GB or 8 GB RAM.",
           "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
         }
       }
@@ -4830,6 +5440,46 @@
           "label": "Weight",
           "value": "183.5 g",
           "source_url": "https://www.iqoo.com/in/products/param/z10r-5g"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM with dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. In-display optical fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
         }
       }
     },
@@ -4885,6 +5535,36 @@
           "label": "Weight",
           "value": "204 g",
           "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM; dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Side-mounted capacitive fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB in the current India technical sheet.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x"
         }
       }
     },
@@ -4911,6 +5591,41 @@
         "weight": {
           "label": "Weight",
           "value": "199 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; 5G + 5G dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS; NavIC also listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB, 8 GB or 12 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/z11"
         }
       }
@@ -4949,6 +5664,46 @@
           "label": "Weight",
           "value": "209 g",
           "source_url": "https://shop.iqoo.com/in/product/2077"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz bands are listed; Wi-Fi generation is not given in this table.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C (USB 2.0) with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "One nano-SIM and a second hybrid nano-SIM/microSD slot.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is software-based.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported, per the India model specification.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD uses the hybrid second SIM position; maximum expansion is not given in this table.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
         }
       }
     },
@@ -4982,6 +5737,46 @@
         "weight": {
           "label": "Weight",
           "value": "219 g",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz and 5 GHz bands are listed; Wi-Fi generation is not given in this table.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with OTG.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; 5G + 5G dual standby.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, BeiDou and QZSS.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Accelerometer, ambient light, proximity and e-compass. Gyroscope is listed. Side-mounted capacitive fingerprint reader is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo audio is listed.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/z11x"
         }
       }
@@ -5045,6 +5840,16 @@
           "value": "215 g (independently reviewed India handset)",
           "source_url": "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/",
           "source_kind": "independent_model_review"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Up to 1 TB expansion advertised; the sheet does not establish SIM-slot sharing.",
+          "source_url": "https://karbonnr-bel.com/"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Face unlock and fingerprint unlock are advertised.",
+          "source_url": "https://karbonnr-bel.com/"
         }
       }
     },
@@ -5108,6 +5913,16 @@
           "source_url": "https://karbonnr-bel.com/rebel-pro",
           "source_kind": "unresolved_evidence",
           "status": "not_disclosed"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Up to 1 TB expansion advertised; the sheet does not establish SIM-slot sharing.",
+          "source_url": "https://karbonnr-bel.com/rebel-pro"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Face unlock and fingerprint unlock are advertised.",
+          "source_url": "https://karbonnr-bel.com/rebel-pro"
         }
       }
     },
@@ -5153,6 +5968,41 @@
           "label": "Weight",
           "value": "208 g (with battery)",
           "source_url": "https://www.lavamobiles.com/smartphones/agni-4"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical; up to 8 GB more is virtual RAM.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "256 GB with 8 GB physical RAM.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6E.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, assisted GPS and GLONASS are listed.",
+          "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
         }
       }
     },
@@ -5232,6 +6082,18 @@
           "value": "181 g (Moonlight Black, 6 GB / 128 GB India launch listing)",
           "source_url": "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-india-launch-teaser-amazon-listing-specifications-features-10755630",
           "source_kind": "exact_launch_report"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the exact India launch configuration.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-price-in-india-launch-specifications-features-10783866",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 6 GB physical RAM on the India launch model.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-price-in-india-launch-specifications-features-10783866",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -5273,6 +6135,16 @@
           "value": "187 g (Indus Black, 4 GB / 64 GB India listing)",
           "source_url": "https://www.flipkart.com/hi/lava-bold-n2-indus-black-64-gb/p/itm525af7ffb8e2c",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB; the separate advertised extra 4 GB is virtual.",
+          "source_url": "https://www.youtube.com/watch?v=3BhwftKkryg"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB with 4 GB physical RAM.",
+          "source_url": "https://www.youtube.com/watch?v=3BhwftKkryg"
         }
       }
     },
@@ -5332,6 +6204,36 @@
           "value": "187 g (Billionaire Blue, 4 GB / 64 GB India listing)",
           "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on the India launch model.",
+          "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB with 4 GB RAM.",
+          "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD, up to 1 TB as reported for India.",
+          "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -5389,6 +6291,48 @@
           "value": "Approx. 192 g",
           "source_url": "https://www.gadgets360.com/mobiles/news/lava-bold-n2-lite-price-in-india-launch-sale-date-specifications-features-11295122",
           "source_kind": "exact_launch_report"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "3 GB physical.",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB with 3 GB RAM.",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD up to 512 GB in the India launch report.",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 4.2.",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS is listed.",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C.",
+          "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -5437,6 +6381,30 @@
           "value": "210 g (Sonar Gold, 4 GB / 64 GB India listing)",
           "source_url": "https://www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB in the tested India variant.",
+          "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
+          "source_kind": "independent_model_review"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
+          "source_kind": "independent_model_review"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB with 4 GB physical RAM.",
+          "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
+          "source_kind": "independent_model_review"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -5494,6 +6462,18 @@
           "value": "200 g (listed for India 4G, 4 GB / 64 GB)",
           "source_url": "https://www.telephoneshoppees.com/products/lava-virat-v1-4g-4-64gb",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the exact 4G India listing.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-deccan-grey-64-gb/p/itmed225fe6c3db4",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB with 4 GB RAM in the matched India listing.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-deccan-grey-64-gb/p/itmed225fe6c3db4",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -5545,6 +6525,78 @@
           "value": "198 g (Sonar Gold, 4 GB / 128 GB India listing)",
           "source_url": "https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-128-gb/p/itm69174bc608491",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the 64 GB and 128 GB India releases.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "64 GB or 128 GB, each with 4 GB RAM.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD up to 1 TB.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 550 nits in high-brightness mode, as reported for the 128 GB India release.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs plus a dedicated microSD position, as reported for the 128 GB India model.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac) on the reported 128 GB variant.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0 on the reported 128 GB variant.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS and GLONASS are listed in the 128 GB India launch report.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C on the reported 128 GB variant.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Side-mounted fingerprint reader.",
+          "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -5636,6 +6688,18 @@
           "value": "207 g for the reviewed India Spiti Frost 128 GB configuration.",
           "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the exact India Spiti Frost / 128 GB listing.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 6 GB RAM on the verified India listing.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -5722,6 +6786,66 @@
           "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
           "status": "not_disclosed",
           "source_kind": "unresolved_evidence"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB; the additional 4 GB advertised as virtual is not physical RAM.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2 in the India Yuva 5G launch family.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated microSD slot, up to 1 TB.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM plus a dedicated microSD slot.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac).",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS and GLONASS.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C; separate 3.5 mm headphone jack.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "phone_sensors": {
+          "label": "Biometrics",
+          "value": "Side-mounted fingerprint reader.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "build_material": {
+          "label": "Rear enclosure",
+          "value": "Glass back as reported for the India launch; this does not establish front glass or frame material.",
+          "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
         }
       }
     },
