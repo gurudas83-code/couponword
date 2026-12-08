@@ -53,13 +53,19 @@ class MobileIntegrityAuditTests(unittest.TestCase):
             "oppo|a5x": ("network_support", "4G LTE", "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"),
             "oppo|a38": ("display_refresh_max_hz", 90, "https://www.oppo.com/en/smartphones/series-a/a38/specs/"),
         }
+        network_rereviews = {
+            "oppo|f33 pro 5g": ("network_support", "5G", "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"),
+            "xiaomi|14 civi": ("network_support", "5G", "https://www.mi.com/in/product/xiaomi-14-civi/specs/"),
+            "xiaomi|17 ultra": ("network_support", "5G", "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"),
+        }
         rereviewed = set()
         for card in self.catalogue["model_cards"]:
             date = card["research_checked_at"]
-            if date == "2026-12-07":
+            if date in ("2026-12-07", "2026-12-08"):
                 key = card["model_key"]
-                self.assertIn(key, revised_specs)
-                field, expected_value, expected_url = revised_specs[key]
+                dated_specs = revised_specs if date == "2026-12-07" else network_rereviews
+                self.assertIn(key, dated_specs)
+                field, expected_value, expected_url = dated_specs[key]
                 spec = card["specifications"][field]
                 self.assertEqual(spec["checked_at"], date)
                 self.assertEqual(spec["source_url"], expected_url)
@@ -68,8 +74,9 @@ class MobileIntegrityAuditTests(unittest.TestCase):
                 rereviewed.add(key)
             else:
                 self.assertIn(date, ("2026-11-03", "2026-11-04", "2026-11-21", "2026-11-29"))
-        self.assertEqual(rereviewed, set(revised_specs))
+        self.assertEqual(rereviewed, set(revised_specs) | set(network_rereviews))
         self.assertEqual(dates.count("2026-12-07"), len(revised_specs))
+        self.assertEqual(dates.count("2026-12-08"), len(network_rereviews))
         self.assertEqual(dates.count("2026-11-29"), 1)
         self.assertEqual(dates.count("2026-11-21"), 5)
         # 86 workbook references + five new reviewed snapshots - mismatched
