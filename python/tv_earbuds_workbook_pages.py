@@ -225,12 +225,32 @@ def spec_rank(field):
     return SPEC_ORDER.index(label) if label in SPEC_ORDER else len(SPEC_ORDER)
 
 
+# Labels that name the same fact; the later audit sometimes adds a second row.
+SPEC_SYNONYMS = {"driver": "drivers", "bluetooth": "bluetooth version",
+                 "dual-device connection": "dual connection"}
+
+def _spec_key(field):
+    label = str(field.get("label") or "").strip().casefold()
+    return SPEC_SYNONYMS.get(label, label)
+
 def public_specs(item):
     hidden = {"unknown", "unverified", "not verified", "n/a", "none", ""}
-    return sorted([field for field in research_specifications(item)
+    shown = sorted([field for field in research_specifications(item)
             if str(field.get("value") or "").strip().casefold() not in hidden
             and not any(token in str(field.get("value") or "").casefold() for token in ("unknown", "unverified"))],
             key=spec_rank)
+    # One row per fact: keep the first (highest-ranked) row for each label, and
+    # drop a summary "Connection" row when Bluetooth and codecs are already shown.
+    seen, unique = set(), []
+    for field in shown:
+        key = _spec_key(field)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(field)
+    if {"bluetooth version", "codecs"} <= seen:
+        unique = [field for field in unique if _spec_key(field) != "connection"]
+    return unique
 
 def dated_reference(item):
     for store in ("flipkart", "croma"):

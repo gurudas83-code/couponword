@@ -17,6 +17,13 @@ ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
 SITE = "https://coupon-world.in"
 
+
+def hindi_static_urls():
+    """Hand-written Hindi pages in hi-static/ are published under /hi/."""
+    root = Path(__file__).resolve().parent / "hi-static"
+    return {SITE + "/hi/" + str(page.parent.relative_to(root)).replace("\\", "/") + "/"
+            for page in root.rglob("index.html")} if root.is_dir() else set()
+
 class Parsed(HTMLParser):
     def __init__(self, content):
         super().__init__()
@@ -105,7 +112,8 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + COMPARE_HI)}, expected_compare)
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
-            {SITE + route for route in self.routes + self.tv_routes} | expected_under25 | expected_compare,
+            {SITE + route for route in self.routes + self.tv_routes} | expected_under25 | expected_compare
+            | hindi_static_urls(),
         )
 
     def test_06b_hindi_tv_pages_are_hindi_with_english_twins(self):

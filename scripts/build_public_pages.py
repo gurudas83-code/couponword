@@ -28,7 +28,9 @@ PUBLIC_FILES = (
 )
 PUBLIC_DATA_FILES = ("data/seo-pages.json", "data/mobile_research_preview.json", "data/retailer_price_observations.json")
 PUBLIC_DIRECTORIES = ("assets", "seo", "guides")
-PUBLIC_SOURCE_DIRECTORIES = ("assets", "products", "seo", "guides")
+PUBLIC_SOURCE_DIRECTORIES = ("assets", "products", "seo", "guides", "hi-static")
+# Hand-written Hindi pages; copied to /hi/ in the public artifact.
+PUBLIC_HINDI_STATIC_DIRECTORY = "hi-static"
 FORBIDDEN_NAMES = {
     "admin.html", "validator.html", "python", "reports", "outputs",
     "backups", ".git", "phase_e_current.zip",
@@ -693,6 +695,9 @@ def build(output: Path) -> Path:
         if not source.is_dir():
             raise FileNotFoundError(f"required public directory is missing: {relative}")
         shutil.copytree(source, output / relative)
+    hindi_static = ROOT / PUBLIC_HINDI_STATIC_DIRECTORY
+    if hindi_static.is_dir():
+        shutil.copytree(hindi_static, output / "hi", dirs_exist_ok=True)
 
     # Fail closed: source history stays intact, but visitors and the public
     # catalogue see only reviewed technical products.
