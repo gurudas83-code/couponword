@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
-storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip
+storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -1904,6 +1904,10 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('infinix|note 40x 5g', 'ram_type'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
+    ('infinix|note 40x 5g', 'storage_expansion'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
+    ('infinix|note 40x 5g', 'wifi'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
+    ('infinix|note 40x 5g', 'bluetooth'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
     ('cmf|phone 1', 'ram_type'): 'https://www.flipkart.com/cmf-nothing-phone-1-5g-blue-128-gb/p/itm56c65493e8ef9',
     ('google|pixel 9', 'storage_options'): 'https://www.flipkart.com/google-pixel-9-obsidian-256-gb/p/itm330ed8ebeefe1',
     ('google|pixel 9 pro', 'storage_options'): 'https://www.flipkart.com/google-pixel-9-pro-obsidian-256-gb/p/itm20409981866f4',
@@ -2094,6 +2098,8 @@ def source_manifest():
                 urlsplit(url).hostname != "support.apple.com" or not re.fullmatch(r"/en-in/\d{6}", urlsplit(url).path)):
             raise ValueError("Apple audit requires the reviewed India model technical specification")
         for field, fact in row["fields"].items():
+            if "checked_on" in fact:
+                date.fromisoformat(fact["checked_on"])
             if (field not in ALLOWED or not isinstance(fact.get("label"), str) or
                     not _field_source(key, field, fact, url) or
                     (fact.get("status") not in (None, "not_disclosed", "conflicting")) or
@@ -2116,7 +2122,7 @@ def enrich(card):
         value = existing.get("value") if isinstance(existing, dict) else existing
         if value not in (None, "", [], {}):
             continue
-        accepted[key] = dict(fact, source_url=fact.get("source_url", review["source_url"]), checked_on=data["checked_on"])
+        accepted[key] = dict(fact, source_url=fact.get("source_url", review["source_url"]), checked_on=fact.get("checked_on", data["checked_on"]))
     if accepted:
         card["audit_extra_specifications"] = accepted
     return card
