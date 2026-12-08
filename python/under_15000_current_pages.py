@@ -35,6 +35,43 @@ def evidence_link(url, label):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener nofollow">{esc(label)} ↗</a>'
 
 
+def quick_decision_section(models, checked, compare_route):
+    """Give visitors fast, honest routes into this dated shortlist.
+
+    This intentionally does not select universal category winners: the source
+    data contains manufacturer claims and dated listings, not current checkout
+    validation or comparable hands-on tests for every model.
+    """
+    checked_text = esc(checked)
+    sections = [
+        ("Battery first", "Compare rated battery capacity and charging, then check weight and exact variant.",
+         lambda m: "battery" in " ".join(m.get("specs", {}).keys()).lower()),
+        ("Gaming / performance", "Compare the India chipset and GPU evidence. Specs alone do not establish sustained gaming performance.",
+         lambda m: bool(m.get("specs", {}).get("Chipset"))),
+        ("Camera", "Check the main camera and video features; megapixels alone do not predict photo quality.",
+         lambda m: bool(m.get("specs", {}).get("Rear camera"))),
+        ("5G", "Confirm the exact India variant and carrier bands before buying.",
+         lambda m: "5g" in m.get("specs", {}).get("Network", "").lower()),
+    ]
+    cards = []
+    for title, description, predicate in sections:
+        matches = [m for m in models if predicate(m)]
+        names = ", ".join(esc(m["name"]) for m in matches[:3])
+        cards.append(
+            f'<article class="quick-answer"><h3>{title}</h3><p>{description}</p>'
+            f'<p><strong>Start with:</strong> {names or "No source-complete match in this shortlist"}</p></article>'
+        )
+    return f'''<section class="decision-panel" aria-labelledby="quick-decision-title">
+<p class="decision-kicker">Quick answer · India · shortlist checked {checked_text}</p>
+<h2 id="quick-decision-title">Choose by what matters to you</h2>
+<p>This is a source-linked research shortlist, not a live “best phone today” ranking. Prices and stock below are dated market references; confirm the exact RAM/storage variant and final checkout price before deciding.</p>
+<div class="quick-answer-grid">{"".join(cards)}</div>
+<p class="decision-actions"><a class="compare-button" href="{compare_route}">Compare the full shortlist ↔</a>
+<a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Ask the Research-Verified Top 3 tool ↗</a></p>
+<p class="decision-note"><strong>What “best” means here:</strong> the page does not invent a single winner from specification sheets. Use category filters to make a shortlist, then verify current price, stock, seller, warranty and delivery pincode.</p>
+</section>'''
+
+
 REVIEW_STYLE = '''<style>
 .u15{max-width:1120px;margin-inline:auto;padding:clamp(.85rem,2.6vw,1.55rem)}
 .u15 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
@@ -56,6 +93,15 @@ REVIEW_STYLE = '''<style>
 .review-facts dt{font-weight:700;margin-bottom:.25rem}
 .review-facts dd{margin:0}
 .review-facts small{display:block;margin-top:.4rem}
+.decision-panel{border:1px solid #b9d7cf;border-radius:1rem;padding:clamp(1rem,3vw,1.75rem);margin:1rem 0 1.4rem;background:linear-gradient(135deg,#eff8f4,#f6faff);color:#102b39}
+.decision-kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#31594f}
+.decision-panel h2{margin:.2rem 0 .65rem}
+.quick-answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin:1rem 0}
+.quick-answer{padding:.8rem;border:1px solid #cbded8;border-radius:.7rem;background:#fff}
+.quick-answer h3{margin:.1rem 0 .4rem;font-size:1rem}
+.quick-answer p{margin:.35rem 0;font-size:.9rem}
+.decision-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.decision-note{font-size:.9rem;border-top:1px solid #cbded8;padding-top:.75rem}
 @media(max-width:490px){.review-hero{grid-template-columns:minmax(0,1fr) 5.25rem;gap:.6rem}.review-hero h1{font-size:clamp(1.2rem,5.7vw,1.85rem);overflow-wrap:anywhere}}
 </style>'''
 
@@ -205,7 +251,8 @@ def publish(destination: Path):
     compare_file=destination/'phones/under-15000/compare/index.html'
     compare_file.parent.mkdir(parents=True,exist_ok=True)
     compare_file.write_text(page(f'Compare {model_count} India phones in the ₹15,000 buying guide',f'Compare {model_count} source-linked India phones, with retail price and stock limits.',compare_route,comparebody),encoding='utf-8')
-    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Phones under ₹15,000 in India: {model_count}-model research guide</h1><p>{model_count} models found in current India market coverage on {esc(payload["checked_on"])}. Each card shows one reason to consider the phone and its price status. Confirm the exact variant, current price and stock with the seller.</p><p><a class="compare-button" href="{compare_route}">Compare all {model_count} phones side by side ↔</a></p><p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check the current Research-Verified Top 3 ↗</a></p><div class="grid">{''.join(cards)}</div><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
+    quick_decision = quick_decision_section(models, payload["checked_on"], compare_route)
+    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Best phones under ₹15,000 in India: {model_count}-model research guide</h1><p>{model_count} models found in India market coverage, last checked {esc(payload["checked_on"])}. Use the quick answers to narrow your needs, then open each phone’s sources and price status.</p>{quick_decision}<p><a class="compare-button" href="{compare_route}">Compare all {model_count} phones side by side ↔</a></p><div class="grid">{''.join(cards)}</div><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
     hub_file=destination/'phones/under-15000/index.html'
     hub_file.parent.mkdir(parents=True,exist_ok=True)
     hub_file.write_text(page('Best phones under ₹15,000 in India','Current under ₹15,000 phone shortlist with OEM specifications, manufacturer links and dated market references.',hub,hubbody,guide_highlights=True),encoding='utf-8')
