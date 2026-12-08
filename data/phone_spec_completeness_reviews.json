@@ -1899,6 +1899,11 @@
           "label": "Battery capacity (rated)",
           "value": "4005 mAh rated in Apple’s product information sheet for model A3409.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -2009,6 +2014,11 @@
           "label": "Battery capacity (rated)",
           "value": "4005 mAh rated in Apple’s product information sheet for model A3409.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3409_V1%2FA3409%2FA3409_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -2410,6 +2420,11 @@
           "label": "Battery capacity (rated)",
           "value": "4005 mAh rated in Apple’s product information sheet for model A3634.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
@@ -2521,6 +2536,11 @@
           "label": "Battery capacity (rated)",
           "value": "4005 mAh rated in Apple’s product information sheet for model A3634.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3634_V1/A3634/A3634_Product_Information_Sheet_EU_English.pdf"
+        },
+        "uwb": {
+          "label": "Ultra Wideband hardware",
+          "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
+          "source_url": "https://support.apple.com/en-in/109512"
         }
       }
     },
