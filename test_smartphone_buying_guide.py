@@ -57,6 +57,32 @@ class GuidePageTests(unittest.TestCase):
         self.assertGreaterEqual(self.page.count('class="bg-store"'), 15)
         self.assertIn('rel="nofollow sponsored noopener noreferrer"', self.page)
 
+    def test_check_count_is_out_of_the_same_eight(self):
+        from python.smartphone_buying_guide import score_line
+        self.assertEqual(score_line(5, 1, 2), "<strong>5 of 8 checks pass</strong> · 1 fails · 2 not recorded yet (not counted)")
+        self.assertIn("8 में से 5 चेक पास", score_line(5, 1, 2, hi=True))
+        self.assertNotIn("checks we could confirm", self.page)
+        self.assertIn('class="bg-count-note"', self.page)
+        self.assertRegex(self.page, r"\d of 8 checks pass")
+
+    def test_spec_table_cells_are_labelled_for_mobile(self):
+        self.assertIn('data-label="Red flag"', self.page)
+        self.assertIn("phone-guide-needs.mp4", self.page)
+
+    def test_hindi_version_mirrors_the_guide(self):
+        hi = (PUBLIC / "hi/guides/smartphone-buying-guide/index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="hi-IN"', hi)
+        self.assertIn('rel="canonical" href="https://coupon-world.in/hi/guides/smartphone-buying-guide/"', hi)
+        for page in (hi, self.page):
+            self.assertIn('hreflang="hi-IN" href="https://coupon-world.in/hi/guides/smartphone-buying-guide/"', page)
+            self.assertIn('hreflang="en-IN" href="https://coupon-world.in/guides/smartphone-buying-guide/"', page)
+        self.assertIn('data-lang="hi"', hi)
+        self.assertIn("8 में से", hi)
+        self.assertEqual(hi.count("<details>"), 7)
+        self.assertEqual(hi.count('class="bg-store"'), self.page.count('class="bg-store"'))
+        sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://coupon-world.in/hi/guides/smartphone-buying-guide/", sitemap)
+
     def test_homepage_links_to_checker(self):
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/guides/smartphone-buying-guide/#chooser"', home)

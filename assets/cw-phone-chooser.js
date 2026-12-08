@@ -6,9 +6,40 @@
   "use strict";
   var root = document.getElementById("chooser");
   if (!root) return;
-  var CHECKS = {
+  var HI = root.dataset.lang === "hi";
+  var CHECKS = HI ? {
+    five_g: "5G", amoled: "AMOLED/OLED", hz120: "120 Hz+", battery: "5,000 mAh+",
+    charging: "33 W+ चार्जिंग", ois: "OIS", ip: "IP54+", updates: "4+ साल अपडेट"
+  } : {
     five_g: "5G", amoled: "AMOLED/OLED", hz120: "120 Hz+", battery: "5,000 mAh+",
     charging: "33 W+ charging", ois: "OIS", ip: "IP54+", updates: "4+ yrs updates"
+  };
+  var L = HI ? {
+    notRec: "दर्ज नहीं", seenAt: " देखी गई ", on: " पर, ", dated: "तारीख़ वाली क़ीमत, आज की नहीं", aStore: "किसी स्टोर",
+    noPrice: "तारीख़ वाली क़ीमत दर्ज नहीं · स्टोर पर देखें", full: "पूरी स्पेसिफिकेशन →", search: "फोन सर्च में खोलें →",
+    go: function (r) { return r.direct ? r.retailer + " पर जाएँ" : r.retailer; },
+    anyBudget: "कोई भी बजट", upTo: function (b) { return b + " तक की तारीख़ वाली क़ीमत"; },
+    status: function (n, bt, failed) {
+      return n + " फोन (" + bt + ") आपकी टिक की हुई हर ज़रूरी शर्त पूरी करते हैं" +
+        (failed ? " (इस बजट के " + failed + " दूसरे फोन कम से कम एक शर्त में फेल)" : "") +
+        "। क्रम: पक्के चेक, फिर क़ीमत। यह रैंकिंग नहीं है। “? दर्ज नहीं” वाला चेक गिना नहीं जाता। स्टोर लिंक: “पर जाएँ” मिलाया हुआ प्रोडक्ट पेज है; बाक़ी मॉडल की सर्च हैं, वेरिएंट मिला लें।";
+    },
+    empty: "हमारी रिसर्च का कोई फोन ये सब शर्तें एक साथ पूरी नहीं करता। एक शर्त हटाएँ या बजट बढ़ाएँ।",
+    emptyBudget: " कई फोन की तारीख़ वाली क़ीमत अभी दर्ज नहीं; उन्हें देखने के लिए “कोई भी बजट” चुनें।",
+    more: function (n) { return n + " और दिखाएँ"; }, fail: "फोन की सूची लोड नहीं हुई। फोन स्पेसिफिकेशन पेज देखें।"
+  } : {
+    notRec: "not recorded", seenAt: " seen at ", on: " on ", dated: "dated, not today's price", aStore: "a store",
+    noPrice: "No dated price recorded · check the store", full: "Full specifications →", search: "Open in phone search →",
+    go: function (r) { return (r.direct ? "Go to " : "") + r.retailer; },
+    anyBudget: "any budget", upTo: function (b) { return "a dated price up to " + b; },
+    status: function (n, bt, failed) {
+      return n + " phones with " + bt + " pass every must-have you ticked" +
+        (failed ? " (" + failed + " others in this budget fail at least one)" : "") +
+        ". Sorted by checks confirmed, then price. Not a ranking. A check marked “? not recorded” is not counted. Store links: “Go to” is a matched product page; the others search the model, so confirm the variant.";
+    },
+    empty: "No phone in our research passes all of these together. Untick one must-have or raise the budget.",
+    emptyBudget: " Many phones have no dated price yet; try “Any budget” to see them.",
+    more: function (n) { return "Show " + n + " more"; }, fail: "The phone list could not load. Browse phone specifications instead."
   };
   var PRESETS = {
     everyday: ["five_g", "battery"], camera: ["ois", "amoled"], gaming: ["hz120", "charging", "amoled"],
@@ -53,16 +84,17 @@
       var cls = r === true ? "yes" : r === false ? "no" : "unk";
       var mark = r === true ? "✓" : r === false ? "✕" : "?";
       return '<li class="ck-' + cls + '"><span aria-hidden="true">' + mark + "</span> " + esc(CHECKS[c]) +
-        (r == null ? " <small>not recorded</small>" : "") + "</li>";
+        (r == null ? " <small>" + L.notRec + "</small>" : "") + "</li>";
     }).join("");
-    var price = p.price ? '<p class="bg-r-price">' + rupees(p.price) + " <small>seen at " + esc(p.retailer || "a store") +
-      (p.price_checked ? " on " + esc(p.price_checked) : "") + " · dated, not today's price</small></p>"
-      : '<p class="bg-r-price bg-muted">No dated price recorded · check the store</p>';
-    var link = p.url ? '<a href="' + esc(p.url) + '">Full specifications →</a>'
-      : '<a href="/?q=' + encodeURIComponent(p.name) + '#mobileResearchSearch">Open in phone search →</a>';
+    var price = p.price ? '<p class="bg-r-price">' + rupees(p.price) + " <small>" +
+      (HI ? esc(p.retailer || L.aStore) + " पर" + (p.price_checked ? " " + esc(p.price_checked) + " को" : "") + " देखी गई · " + L.dated
+          : "seen at " + esc(p.retailer || L.aStore) + (p.price_checked ? " on " + esc(p.price_checked) : "") + " · " + L.dated) + "</small></p>"
+      : '<p class="bg-r-price bg-muted">' + L.noPrice + "</p>";
+    var link = p.url ? '<a href="' + esc(p.url) + '">' + L.full + "</a>"
+      : '<a href="/?q=' + encodeURIComponent(p.name) + '#mobileResearchSearch">' + L.search + "</a>";
     var stores = (p.retail || []).map(function (r) {
       return '<a class="bg-store" href="' + esc(r.url) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">' +
-        esc((r.direct ? "Go to " : "") + r.retailer) + " ↗</a>";
+        esc(L.go(r)) + " ↗</a>";
     }).join("");
     var chip = p.facts.chipset ? '<p class="bg-r-chip">' + esc(p.facts.chipset) + "</p>" : "";
     return '<article class="bg-r"><h4>' + esc(p.name) + "</h4>" + chip + price + '<ul class="bg-checks">' + rows + "</ul>" + link +
@@ -84,17 +116,14 @@
       return b.yes - a.yes || a.unk - b.unk || (a.phone.price || 9e9) - (b.phone.price || 9e9) ||
         a.phone.name.localeCompare(b.phone.name);
     });
-    var budgetText = budget == null ? "any budget" : "a dated price up to " + rupees(budget);
-    statusEl.textContent = scored.length + " phones with " + budgetText + " pass every must-have you ticked" +
-      (failed ? " (" + failed + " others in this budget fail at least one)" : "") +
-      ". Sorted by checks confirmed, then price. Not a ranking. Store links: “Go to” is a matched product page; the others search the model, so confirm the variant.";
+    var budgetText = budget == null ? L.anyBudget : L.upTo(rupees(budget));
+    statusEl.textContent = L.status(scored.length, budgetText, failed);
     if (!scored.length) {
-      resultsEl.innerHTML = '<p class="bg-empty">No phone in our research passes all of these together. Untick one must-have or raise the budget.' +
-        (budget != null ? " Many phones have no dated price yet; try “Any budget” to see them." : "") + "</p>";
+      resultsEl.innerHTML = '<p class="bg-empty">' + L.empty + (budget != null ? L.emptyBudget : "") + "</p>";
       return;
     }
     resultsEl.innerHTML = '<div class="bg-r-grid">' + scored.slice(0, state.shown).map(card).join("") + "</div>" +
-      (scored.length > state.shown ? '<button type="button" class="bg-more" data-more>Show ' + Math.min(12, scored.length - state.shown) + " more</button>" : "");
+      (scored.length > state.shown ? '<button type="button" class="bg-more" data-more>' + L.more(Math.min(12, scored.length - state.shown)) + "</button>" : "");
   }
   root.addEventListener("click", function (event) {
     var t = event.target.closest("button");
@@ -122,5 +151,5 @@
   fetch("/data/phone_chooser.json", { credentials: "same-origin" })
     .then(function (r) { if (!r.ok) throw new Error("load"); return r.json(); })
     .then(function (data) { phones = data.phones || []; render(); })
-    .catch(function () { statusEl.textContent = "The phone list could not load. Browse phone specifications instead."; });
+    .catch(function () { statusEl.textContent = L.fail; });
 })();
