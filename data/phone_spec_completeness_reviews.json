@@ -17206,6 +17206,51 @@
         "weight": {
           "label": "Weight",
           "value": "206 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-M476BZRBINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-M476BZRBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
         }
       }
     },
@@ -17250,6 +17295,51 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Samsung India lists up to 8K at 30 fps on this SM-S921E SKU"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-S921EZKWINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 256 GB storage on SM-S921EZKWINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, NavIC, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
         }
       }
     },
@@ -17288,6 +17378,51 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Samsung India lists up to 8K at 30 fps on this SM-S921E SKU"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-S921EZKWINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 256 GB storage on SM-S921EZKWINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, NavIC, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
         }
       }
     },
@@ -17355,6 +17490,56 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 8K at 30 fps"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S926BZABINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "12 GB RAM / 256 GB storage on SM-S926BZABINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6E hardware (802.11ax); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "uwb": {
+          "label": "UWB connectivity",
+          "value": "Ultra-wideband is supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
         }
       }
     },
@@ -17401,6 +17586,56 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 8K at 30 fps"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S928BZTQINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "12 GB RAM / 512 GB storage on SM-S928BZTQINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 7 (802.11be); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "uwb": {
+          "label": "UWB connectivity",
+          "value": "Ultra-wideband is supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
         }
       }
     },
@@ -17434,6 +17669,56 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 8K at 30 fps"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S931BLBCINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "12 GB RAM / 256 GB storage on SM-S931BLBCINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 7 (802.11be); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 January 2032 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
         }
       }
     },
@@ -17476,6 +17761,61 @@
         "weight": {
           "label": "Weight",
           "value": "163 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S937BZSBINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "12 GB RAM / 256 GB storage on SM-S937BZSBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 7 (802.11be); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "uwb": {
+          "label": "UWB connectivity",
+          "value": "Ultra-wideband is supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 May 2032 for this SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
         }
       }
     },
@@ -17499,6 +17839,51 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 8K at 30 fps"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-S731BDBBINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 128 GB storage on SM-S731BDBBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6E hardware (802.11ax); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, NavIC, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
         }
       }
     },
@@ -17545,6 +17930,61 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 8K at 30 fps"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S936BDBBINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "12 GB RAM / 256 GB storage on SM-S936BDBBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 7 (802.11be); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "uwb": {
+          "label": "UWB connectivity",
+          "value": "Ultra-wideband is supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 January 2032 for this SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
         }
       }
     },
@@ -17582,6 +18022,61 @@
         "rear_video": {
           "label": "Rear video",
           "value": "Up to 8K at 30 fps"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S938BZKBINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "12 GB RAM / 256 GB storage on SM-S938BZKBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical SIMs, one physical SIM plus eSIM, or dual eSIM are listed for this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 7 (802.11be); India spec lists 2.4, 5 and 6 GHz. 6 GHz availability can depend on region and network.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "uwb": {
+          "label": "UWB connectivity",
+          "value": "Ultra-wideband is supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Stereo speaker output supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 January 2032 for this SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
         }
       }
     },
