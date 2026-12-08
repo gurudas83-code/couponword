@@ -379,6 +379,35 @@ def _redmi_a5_editorial(card):
     return status, notes
 
 
+def _signature_editorial(card):
+    checked = _human_date(card["research_checked_at"])
+    status = f"""
+<section aria-labelledby="signature-status"><h2 id="signature-status">Motorola Signature 27 — India Research Status</h2>
+<dl class="cr-detail-facts">
+<div><dt>India launch</dt><dd>9 December 2026</dd></div>
+<div><dt>Manufacturer sources</dt><dd>Motorola India and Motorola global pages reviewed</dd></div>
+<div><dt>Current price</dt><dd>Not verified; no live price shown</dd></div>
+<div><dt>Stock and exact SKU</dt><dd>Not independently verified</dd></div>
+<div><dt>Hands-on testing</dt><dd>Not performed</dd></div>
+<div><dt>Last specification check</dt><dd>{checked}</dd></div></dl></section>
+<section><h2>Key highlights</h2><dl class="cr-detail-facts">
+<div><dt>Processor</dt><dd>Snapdragon 8 Elite Extreme Gen 6</dd></div>
+<div><dt>Display</dt><dd>6.8-inch Extreme AMOLED Duo</dd></div>
+<div><dt>Camera</dt><dd>Global-model listing includes a 200 MP periscope detail</dd></div>
+<div><dt>Battery</dt><dd>Global-model listing includes a 7000 mAh detail</dd></div></dl></section>
+"""
+    notes = f"""
+<section><h2>What is confirmed</h2><p>Motorola has announced the India launch date and chipset. The exact India product page is linked in every specification row.</p></section>
+<section><h2>What is not confirmed</h2><p>Do not treat global camera, battery, charging, colour, RAM/storage or display figures as guaranteed India-variant details until Motorola confirms the exact India SKU.</p></section>
+<section><h2>Price and availability</h2><p class="cr-muted"><strong>Current price is not shown.</strong> A fresh exact-SKU price and stock check is pending. Check Motorola India, Amazon or Flipkart after launch.</p></section>
+<section><h2>Pros based on published specifications</h2><ul><li>Flagship chipset and a tandem-OLED display are promising on paper.</li><li>The global specification set lists a periscope camera and wired/wireless charging.</li></ul></section>
+<section><h2>Limitations</h2><p>India variant, exact RAM/storage pairing, final price, stock, delivery, warranty and hands-on performance still require confirmation.</p></section>
+<section><h2>FAQ</h2><details><summary>Is the India price confirmed?</summary><p>No. It will be added only after an official India or verified exact-SKU retailer price is available.</p></details><details><summary>Are all global specifications valid for India?</summary><p>Not automatically. Global-model specifications are labelled separately because the India variant can differ.</p></details></section>
+<section><h2>Official source and last checked date</h2><p>Specifications checked {checked}. <a href="{escape(card["manufacturer_page"], quote=True)}">Motorola India official product page</a> · <a href="https://www.motorola.com/in/blogs/press-news/motorola-signature-27">Motorola India announcement</a></p></section>
+"""
+    return status, notes
+
+
 def _manufacturer_editorial(card, name):
     review = card["detail_review"]
     facts = card["specifications"]
@@ -487,7 +516,11 @@ def _detail_page(card: dict) -> str:
                       'We don’t have a recent price for this exact version yet. '
                       'Check the price, stock, delivery to your PIN code and warranty on the store’s website.</p>')
         editorial = ""
-    if card.get("detail_review"):
+    if card["model_key"] == "motorola|signature 27":
+        status, editorial = _signature_editorial(card)
+        intro = "<p>Manufacturer-linked India research. Global-model specifications are labelled separately; India price, stock and exact retail configuration are not confirmed.</p>" + status
+        price_note = "<p><strong>Current price unavailable.</strong> No exact-variant, fresh, publisher-authorized API price has passed verification.</p>"
+    elif card.get("detail_review"):
         intro, editorial = _manufacturer_editorial(card, name)
     if card["model_key"] == "redmi|a5":
         status, editorial = _redmi_a5_editorial(card)
@@ -533,6 +566,8 @@ def _detail_page(card: dict) -> str:
                "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
                        else ". No price is shown until one is verified."),
                route, body, schema(name, route, "phones"))
+    if card["model_key"] == "motorola|signature 27":
+        return html
     return html.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"', 1)
 
