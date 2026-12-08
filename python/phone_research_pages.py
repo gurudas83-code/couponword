@@ -756,26 +756,93 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
 <thead><tr><th>Model</th><th>Display</th><th>Processor</th><th>Rear camera</th><th>Battery / charging</th><th>Choose</th></tr></thead>
 <tbody>{table}</tbody></table></div>
 <p class="iphone-compare-result" id="iphone-compare-result" role="status">Selected: none. Choose 2–3 models to compare.</p>
+<div class="iphone-compare-side-by-side" id="iphone-compare-side-by-side" hidden aria-live="polite">
+<h3>Side-by-side comparison</h3>
+<p class="iphone-compare-side-note">Compare the selected models below. Values come from each phone's documented specification page.</p>
+<div class="iphone-compare-side-wrap" id="iphone-compare-side-wrap"></div>
+</div>
 <script>
 (()=>{{
 const root=document.getElementById('iphone-compare');
 if(!root)return;
 const buttons=[...root.querySelectorAll('[data-iphone-compare]')];
 const result=root.querySelector('#iphone-compare-result');
+const sideBySide=root.querySelector('#iphone-compare-side-by-side');
+const sideWrap=root.querySelector('#iphone-compare-side-wrap');
 const selected=new Set();
+const fields=['Display','Processor','Rear camera','Battery / charging'];
+function cell(tag,text){{
+ const node=document.createElement(tag);
+ node.textContent=text;
+ return node;
+}}
+function renderSideBySide(){{
+ sideWrap.textContent='';
+ if(selected.size<2){{
+   sideBySide.hidden=true;
+   return;
+ }}
+ const table=document.createElement('table');
+ table.className='iphone-compare-side-table';
+ const head=document.createElement('thead');
+ const headRow=document.createElement('tr');
+ headRow.appendChild(cell('th','Specification'));
+ [...selected].forEach(name=>{{
+   const row=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
+   const th=cell('th',name);
+   const link=row?.querySelector('th a');
+   if(link){{
+     th.textContent='';
+     const a=document.createElement('a');
+     a.href=link.href;
+     a.textContent=name;
+     th.appendChild(a);
+   }}
+   headRow.appendChild(th);
+ }});
+ head.appendChild(headRow);
+ table.appendChild(head);
+ const body=document.createElement('tbody');
+ fields.forEach((label,index)=>{{
+   const row=document.createElement('tr');
+   row.appendChild(cell('th',label));
+   [...selected].forEach(name=>{{
+     const sourceRow=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
+     const values=[...sourceRow.querySelectorAll('td')].slice(0,4);
+     row.appendChild(cell('td',values[index]?.textContent.trim()||'See full specs'));
+   }});
+   body.appendChild(row);
+ }});
+ table.appendChild(body);
+ sideWrap.appendChild(table);
+ sideBySide.hidden=false;
+}}
 function update(){{
- result.textContent=selected.size?'Selected: '+[...selected].join(' · ')+'. Open each model for the source-linked full specification.':'Selected: none. Choose 2–3 models to compare.';
- buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected.has(b.dataset.iphoneCompare))));
+ const names=[...selected];
+ if(names.length===0) result.textContent='Selected: none. Choose 2–3 models to compare.';
+ else if(names.length===1) result.textContent='Selected: '+names[0]+'. Select one more model to see the side-by-side comparison.';
+ else result.textContent='Selected: '+names.join(' · ')+'. Side-by-side comparison is shown below.';
+ buttons.forEach(b=>{{
+   const active=selected.has(b.dataset.iphoneCompare);
+   b.setAttribute('aria-pressed',String(active));
+   b.textContent=active?'Remove from comparison':'Add to compare';
+ }});
+ renderSideBySide();
 }}
 buttons.forEach(b=>b.addEventListener('click',()=>{{
  const name=b.dataset.iphoneCompare;
  if(selected.has(name)) selected.delete(name);
  else if(selected.size<3) selected.add(name);
- else result.textContent='You can compare up to three models at once.';
+ else {{
+   result.textContent='You can compare up to three models at once.';
+   return;
+ }}
  update();
+ if(selected.size>=2) sideBySide.scrollIntoView({{behavior:'smooth',block:'start'}});
 }}));
 }})();
-</script></section>'''
+</script>
+</section>'''
 
 def render_model(card: dict, related: list[dict], iphone_models: list[dict] | None = None) -> str:
     title = model_title(card)
