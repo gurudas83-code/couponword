@@ -9566,6 +9566,11 @@
           "value": "214 g (India 4 GB / 128 GB listings)",
           "source_url": "https://www.croma.com/oneplus-n6x-5g-4gb-ram-128gb-ice-blue-/p/325440",
           "source_kind": "exact_india_listing"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM operation up to 5G + 5G where the operator supports it.",
+          "source_url": "https://www.oneplus.in/n6x/specs"
         }
       }
     },
@@ -9586,6 +9591,51 @@
           "value": "199.5 g",
           "source_url": "https://www.oneplus.in/nord-4/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "128 GB uses UFS 3.1; 256 GB uses UFS 4.0.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB or 12 GB / 256 GB.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) is listed.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; dual-SIM dual-active support depends on the carrier.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.6 × 75.0 × 8.0 mm (H × W × D)",
@@ -9595,36 +9645,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "2150 nits",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi (IEEE 802.11 a/b/g/n/ac/ax)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (dual standby)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
         }
@@ -9659,6 +9679,31 @@
           "value": "Approx. 211 g; screen protector may add 3 g",
           "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113184"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) is listed.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM dual-active; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "NavIC, GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.4 × 77.0 × 8.1 mm (H × W × D)",
@@ -9674,30 +9719,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi (IEEE 802.11 a/b/g/n/ac/ax)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (dual standby)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
         }
@@ -9731,33 +9752,34 @@
           "value": "8 GB + 256 GB or 12 GB + 256 GB, UFS 4.1",
           "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-6-5g-8gb-ram-256gb-pitch-black-/p/322988"
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 is listed.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
         },
         "bluetooth": {
           "label": "Bluetooth",
-          "value": "Bluetooth 6.0",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-6-5g-8gb-ram-256gb-pitch-black-/p/322988"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 (IEEE 802.11be)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-6-5g-8gb-ram-256gb-pitch-black-/p/322988"
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-6-5g-8gb-ram-256gb-pitch-black-/p/322988"
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM (dual standby)",
+          "value": "Dual-SIM dual-active; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/oneplus-nord-6-5g-8gb-ram-256gb-pitch-black-/p/322988"
         }
@@ -9778,6 +9800,46 @@
           "value": "Approx. 186 g",
           "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical; separately listed RAM expansion is virtual.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1 on both listed storage capacities.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB or 8 GB / 256 GB.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD up to 1 TB in the hybrid SIM slot.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) is listed.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.5 × 75.3 × 8.4 mm (H × W × D)",
@@ -9787,24 +9849,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "1100 nits",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi (IEEE 802.11 a/b/g/n/ac/ax)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
         },
@@ -9875,15 +9919,19 @@
           "value": "Approx. 215 g; screen protector may add 3 g",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6?sku=5011119175"
         },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM dual-active; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-ce6/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oneplus.in/nord-ce6/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.5 × 77.5 × 8.5 mm (H × W × D)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce6-5g-8gb-ram-128gb-pitch-black-/p/323007"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (dual standby)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/oneplus-nord-ce6-5g-8gb-ram-128gb-pitch-black-/p/323007"
         }
@@ -9916,6 +9964,31 @@
           "value": "Approx. 208 g",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, QZSS and BeiDou are listed.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "8 MP",
@@ -9937,30 +10010,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi (IEEE 802.11 a/b/g/n/ac)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "Not supported",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (dual standby)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
         }
@@ -10000,6 +10049,18 @@
           "label": "Weight",
           "value": "Approx. 186 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on the matched CPH2641 India model.",
+          "source_url": "https://www.flipkart.com/p/p/itmb6580550fdab9",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB RAM on the exact Ocean Blue India listing.",
+          "source_url": "https://www.flipkart.com/p/p/itmb6580550fdab9",
+          "source_kind": "exact_india_listing"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10066,6 +10127,16 @@
           "value": "Approx. 194 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
         },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "165.7 × 76.2 × 7.9 mm (H × W × D)"
@@ -10127,13 +10198,29 @@
           "value": "Approx. 193 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "4 GB / 64 GB or 4 GB / 128 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "165.7 × 76.2 × 8.0 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB"
         },
         "charging_port": {
           "label": "USB port",
