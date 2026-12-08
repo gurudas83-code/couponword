@@ -110,14 +110,15 @@
     var apple=phrase.match(/\b(?:iphone\s*|apple\s+(?:(?:iphone|mobile|phone|smartphone)\s*)?)(\d{1,2}[a-z]?)(?:\s+(pro\s+max|pro|plus|max|mini|air))?(?=\s|$)/);
     if (apple) return "apple iphone "+apple[1]+(apple[2]?" "+apple[2]:"");
     var cleaned=phrase.replace(/\b(?:please|show|give|find|tell|me|i|want|need|a|the|best|top|good|suggest|recommend|for|with|camera|battery|gaming|display|storage|ram|price|model|models|buy|chahiye|batao|dikhao|hai|phone|mobile|smartphone)\b/g," ").replace(/\s+/g," ").trim();
-    // Spec words are not model names: "samsung 5g", "realme 8/128", "vivo 8gb 128gb".
-    cleaned=cleaned.replace(/\b[45]g\b/g," ").replace(/\b\d+\s*(?:gb|tb)\b/g," ")
-      .replace(/\b\d{1,2}\s+\d{2,4}\b/g," ").replace(/\b(?:under|below|ke|andar|tak|mein)\b/g," ").replace(/\s+/g," ").trim();
     if (/^nothing phone\b/.test(phrase)) cleaned=cleaned.replace(/^nothing\s+/,"nothing phone ");
+    // Spec words are not model names: "samsung 5g", "realme 8/128", "vivo 8gb 128gb".
+    // The model test runs without them; a real model keeps its full name ("galaxy a56 5g").
+    var withoutSpecs=cleaned.replace(/\b[45]g\b/g," ").replace(/\b\d+\s*(?:gb|tb)\b/g," ")
+      .replace(/\b\d{1,2}\s+\d{2,4}\b/g," ").replace(/\b(?:under|below|ke|andar|tak|mein)\b/g," ").replace(/\s+/g," ").trim();
     // Only infer a named model when brand AND a model identifier are explicit.
     // Broader brand/category searches keep the current evidence ordering.
-    if (/^(?:samsung|google|oneplus|xiaomi|redmi|vivo|oppo|realme|motorola|poco|nothing|iqoo|lava|honor|hmd|nokia|infinix|tecno)\s/.test(cleaned) &&
-        /\b(?:[a-z]{1,4}\d{1,4}[a-z]?|\d{1,3}[a-z]?)\b/.test(cleaned)) return cleaned;
+    if (/^(?:samsung|google|oneplus|xiaomi|redmi|vivo|oppo|realme|motorola|poco|nothing|iqoo|lava|honor|hmd|nokia|infinix|tecno)\s/.test(withoutSpecs) &&
+        /\b(?:[a-z]{1,4}\d{1,4}[a-z]?|\d{1,3}[a-z]?)\b/.test(withoutSpecs)) return cleaned;
     return "";
   }
   function classifyPhoneMatches(request,matches) {
