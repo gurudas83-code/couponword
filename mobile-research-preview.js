@@ -445,17 +445,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-az-271-272", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=audit-exact-india-021-030-v2", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-az-271-272", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=audit-exact-india-021-030-v2", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-az-271-272", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=audit-exact-india-021-030-v2", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -671,8 +671,12 @@
       if (entry.source && entry.source !== other.source) return false;
       var theirs = specNumbers(other.value);
       if (!nums.every(function (n) { return theirs.indexOf(n) >= 0; })) return false;
-      return theirs.length > nums.length || String(other.value).length > String(entry.value).length ||
-        (theirs.length === nums.length && others.indexOf(other) < others.indexOf(entry));
+      // Rank duplicates in one direction so they cannot hide each other.
+      if (theirs.length !== nums.length) return theirs.length > nums.length;
+      var entryLength = String(entry.value).length;
+      var otherLength = String(other.value).length;
+      if (otherLength !== entryLength) return otherLength > entryLength;
+      return others.indexOf(other) < others.indexOf(entry);
     });
   }
   var SPEC_ICONS = {

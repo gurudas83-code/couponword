@@ -102,12 +102,16 @@ def iphone_page(destination: Path) -> str:
         ("Rear cameras", "48MP Fusion main with variable aperture, 48MP Fusion ultra-wide, 48MP Fusion telephoto with 4x/8x optical-quality views"),
         ("Video", "Fusion Main: up to 4K Dolby Vision at 120 fps; external ProRes up to 4K/120; slow motion up to 1080p/240; Apple Log 2"),
         ("Front camera", "18MP Center Stage camera with autofocus; 4K Dolby Vision video"),
-        ("Battery", "Up to 34 hours local video / 31 hours streamed; exact mAh is not published by Apple"),
+        ("Battery", "Up to 34 hours local video / 31 hours streamed in Apple testing"),
         ("Charging", "Up to 50% in about 15 min via USB-C with a 60 W or higher adapter that supports Adjustable Voltage Supply (Apple test; not the phone’s maximum input); MagSafe up to 50% in 30 min with a 35 W or higher adapter"),
         ("Software", "iOS 27 with Apple Intelligence and Siri AI features"),
         ("Durability", "IP68; up to 6m for 30 minutes under IEC 60529 controlled testing"),
         ("Dimensions / weight", "150.0 × 71.9 × 8.75mm; 211g"),
         ("Connectivity", "5G, Wi‑Fi 7 (2×2 MIMO), Bluetooth 6; NFC reader mode and second-generation Ultra Wideband"),
+        ("Rated battery capacity", "4,056 mAh rated for model A3714 in Apple’s product information sheet. This is distinct from rated video runtime."),
+        ("Satellite positioning", "Dual-frequency GPS with GPS, GLONASS, Galileo, QZSS, BeiDou and NavIC."),
+        ("Biometrics and sensors", "Face ID, LiDAR scanner, barometer, gyroscope, accelerometer, proximity sensor and dual ambient light sensors."),
+        ("Audio playback", "Spatial Audio playback; listed formats include Dolby Atmos."),
         ("SIM / eSIM", "India: nano-SIM plus eSIM, or dual eSIM; carrier support required"),
         ("USB / connector", "USB-C charging, DisplayPort and USB 3 data up to 10 Gb/s"),
         ("Enclosure", "Aluminium unibody; Ceramic Shield 2 front and Ceramic Shield back"),
@@ -115,7 +119,13 @@ def iphone_page(destination: Path) -> str:
         ("Availability", "Apple India says available from 18 September 2026"),
     ]
     from python.spec_sheet import render as render_spec_sheet
-    sheet = render_spec_sheet([{"key": "", "label": k, "value": v} for k, v in facts])
+    exact_sources = {
+        "Rated battery capacity": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3714_V1%2FA3714%2FA3714_PIS_LotX_EU_English.pdf",
+        "Satellite positioning": APPLE_SPECS,
+        "Biometrics and sensors": APPLE_SPECS,
+        "Audio playback": APPLE_SPECS,
+    }
+    sheet = render_spec_sheet([{"key": "", "label": k, "value": v, "source": exact_sources.get(k)} for k, v in facts])
     body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › iPhone 18 Pro</p>
 <article class="hero"><span class="badge">Official Apple India model · Research checked {CHECKED}</span>
 <h1>iPhone 18 Pro Price in India and Full Specifications</h1>
@@ -124,7 +134,7 @@ def iphone_page(destination: Path) -> str:
 <a class="cta" href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">View on Apple India Store ↗</a>
 <a class="cta" href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
 <section><h2>iPhone 18 Pro technical specifications</h2>{sheet}</section>
-<section><h2>Who should choose the iPhone 18 Pro?</h2><div class="grid"><div class="good"><h3>Choose iPhone if you want</h3><ul><li>Consistent pro video, ProRes and Apple ecosystem integration</li><li>Long-term iOS support and Apple Intelligence features</li><li>Compact 6.3-inch flagship with strong camera versatility</li><li>Apple Store service, resale ecosystem and accessories</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Apple does not publish battery capacity in mAh.</li><li>Charging adapter is sold separately.</li><li>Confirm storage and colour before comparing prices.</li></ul></div></div></section>
+<section><h2>Who should choose the iPhone 18 Pro?</h2><div class="grid"><div class="good"><h3>Choose iPhone if you want</h3><ul><li>Consistent pro video, ProRes and Apple ecosystem integration</li><li>Long-term iOS support and Apple Intelligence features</li><li>Compact 6.3-inch flagship with strong camera versatility</li><li>Apple Store service, resale ecosystem and accessories</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Apple’s consumer specification page reports runtime; the model A3714 regulatory sheet separately declares the rated battery capacity.</li><li>Charging adapter is sold separately.</li><li>Confirm storage and colour before comparing prices.</li></ul></div></div></section>
 <section><h2>Official Apple sources</h2><ul><li><a href="{APPLE_SPECS}" target="_blank" rel="nofollow noopener">Apple India technical specifications ↗</a></li><li><a href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Apple India iPhone 18 Pro page ↗</a></li><li><a href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Apple India Store pricing ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
     schema = {"@context": "https://schema.org", "@type": "Product", "name": "iPhone 18 Pro", "brand": {"@type": "Brand", "name": "Apple"}, "url": SITE + route}
