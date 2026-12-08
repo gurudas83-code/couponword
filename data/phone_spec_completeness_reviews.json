@@ -14548,6 +14548,21 @@
           "label": "USB port",
           "value": "USB-C"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "Up to 8 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p1-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB or 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p1-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.realme.com/in/realme-p1-5g/specs"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "16 MP"
@@ -14615,13 +14630,19 @@
           "label": "Wired charging",
           "value": "Up to 45 W with 45 W adapter included"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 or 8 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p3-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB or 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p3-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.15 × 75.65 × 7.97 mm (L × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "RAM 6 GB / 8 GB; storage 128 GB / 256 GB (8 GB + 256 GB maximum option)"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -14679,13 +14700,24 @@
           "value": "Approx. 186 g (Neptune Blue, Orion Red); 183 g (Glowing Lunar White)",
           "source_url": "https://www.realme.com/in/realme-p3-ultra/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 or 12 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB or 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "The official 12 GB model uses LPDDR5X.",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.10 × 76.90 × 7.47 mm (Glowing Lunar White 7.38 mm)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -14755,13 +14787,39 @@
           "value": "Approx. 212 g",
           "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 or 6 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "4 GB / 64 GB, 4 GB / 128 GB or 6 GB / 128 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; realme does not state a maximum on this sheet.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "About 166.3 × 78.1 × 8.4 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -14807,13 +14865,39 @@
           "value": "Approx. 219 g",
           "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 or 12 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB or 12 GB / 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "About 162.26 × 76.15 × 9.08 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -14868,13 +14952,29 @@
           "label": "USB port",
           "value": "USB-C"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 or 12 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB or 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.27 × 76.16 × 7.68 mm (L × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB (12 GB + 256 GB maximum option)"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -14935,13 +15035,39 @@
           "value": "Approx. 224 g",
           "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 or 6 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "4 GB / 128 GB, 6 GB / 128 GB or 6 GB / 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; realme does not state a maximum on this sheet.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "About 166.4 × 78.2 × 8.8 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 128 GB / 6 GB + 128 GB / 6 GB + 256 GB"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -14996,13 +15122,39 @@
           "value": "Approx. 224 g",
           "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 or 6 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "4 GB / 128 GB, 6 GB / 128 GB or 6 GB / 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; realme does not state a maximum on this sheet.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "About 166.4 × 78.2 × 8.8 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 128 GB / 6 GB + 128 GB / 6 GB + 256 GB"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15045,13 +15197,39 @@
           "value": "Approx. 208 g",
           "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 or 12 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB or 12 GB / 256 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.6 × 77.6 × 8.6 mm (H × W × D) (about 16.26 × 7.76 × 0.86 cm)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15117,6 +15295,36 @@
           "label": "Software / security support",
           "value": "The exact India spec sheet does not publish a versioned Android release or dated update commitment",
           "status": "not_disclosed"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical; Dynamic RAM is separate.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "4 GB / 64 GB or 4 GB / 128 GB.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; realme does not state a maximum on this sheet.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
         },
         "display_brightness": {
           "label": "Display brightness",
