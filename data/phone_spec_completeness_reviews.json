@@ -7942,6 +7942,51 @@
           "label": "Storage configurations",
           "value": "12 GB + 256 GB or 16 GB + 512 GB (UFS 4.0)",
           "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB physical.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 and Wi-Fi 6E listed.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM; India spec sheet lists no eSIM.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 3.2 Gen 1.",
+          "source_url": "https://www.oneplus.in/12/specs"
         }
       }
     },
@@ -7993,6 +8038,31 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C (USB 2.0)"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB and 16 GB physical are listed on the India specs sheet.",
+          "source_url": "https://www.oneplus.in/12r/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/12r/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1, for the listed 128 GB and 256 GB configurations.",
+          "source_url": "https://www.oneplus.in/12r/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/12r/specs"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual stereo speakers with Dolby Atmos.",
+          "source_url": "https://www.oneplus.in/12r/specs"
         }
       }
     },
@@ -8007,6 +8077,51 @@
         "weight": {
           "label": "Weight",
           "value": "213 g (Arctic Dawn, Black Eclipse); 210 g (Midnight Ocean)",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB, 16 GB or 24 GB physical.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "12 GB / 256 GB, 16 GB / 512 GB or 24 GB / 1 TB.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 is listed.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 3.2 Gen 1.",
           "source_url": "https://www.oneplus.in/13/specs"
         }
       }
@@ -8037,6 +8152,46 @@
         "storage_options": {
           "label": "Storage configurations",
           "value": "12 GB + 256 GB or 16 GB + 512 GB (UFS 4.0)",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB physical.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 is listed.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIM slots.",
+          "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
           "source_url": "https://www.oneplus.in/13r/specs"
         }
       }
@@ -8089,6 +8244,36 @@
           "label": "Weight",
           "value": "185 g",
           "source_url": "https://www.oneplus.in/13s"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB physical.",
+          "source_url": "https://www.oneplus.in/13s/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/13s/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.0.",
+          "source_url": "https://www.oneplus.in/13s/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://www.oneplus.in/13s/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/13s/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/13s/specs"
         }
       }
     },
@@ -8148,6 +8333,51 @@
           "label": "Weight",
           "value": "Approx. 211 g (Sand Storm); 215 g (Ultra Violet, Infinite Black)",
           "source_url": "https://www.oneplus.in/support/answer/list"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB or 16 GB physical.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X Ultra on 12 GB; LPDDR5X Ultra+ on 16 GB.",
+          "source_url": "https://www.oneplus.in/15"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 is listed.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0 with Low Energy.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM hardware; OnePlus lists eSIM support.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/15/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 3.2 Gen 1.",
+          "source_url": "https://www.oneplus.in/15/specs"
         }
       }
     },
@@ -8199,6 +8429,31 @@
           "label": "Weight",
           "value": "Approx. 218 g (Charcoal Black); 219 g (Mint Breeze); 213 g (Electric Violet)",
           "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB physical on the India base configurations listed by OnePlus.",
+          "source_url": "https://www.oneplus.in/15r/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X Ultra on the 12 GB configuration.",
+          "source_url": "https://www.oneplus.in/15r/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://www.oneplus.in/15r/specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "OnePlus lists 12 GB / 256 GB and 12 GB / 512 GB; later 16 GB / 512 GB is tracked separately.",
+          "source_url": "https://www.oneplus.in/15r/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/15r/specs"
         }
       }
     },
@@ -8235,6 +8490,18 @@
           "label": "Weight",
           "value": "Approx. 218 g (Charcoal Black); 219 g (Mint Breeze), 16 GB / 512 GB India variant",
           "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB physical on the exact 512 GB India release.",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-15r-price-in-india-launch-16gb-ram-variant-specifications-features-11649643",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "512 GB with 16 GB RAM on the exact Mint Breeze India listing.",
+          "source_url": "https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -8276,6 +8543,21 @@
           "value": "Arm Mali-G57 dual-core (listed as MP2 in India performance testing) on Dimensity 6360 Apex",
           "source_url": "https://www.91mobiles.com/oneplus-n6-5g-price-in-india",
           "source_kind": "independent_model_review"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB physical on the India model.",
+          "source_url": "https://www.oneplus.in/n6"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB or 6 GB RAM.",
+          "source_url": "https://www.oneplus.in/n6"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Expandable storage up to 2 TB.",
+          "source_url": "https://www.oneplus.in/n6"
         }
       }
     },
@@ -8350,6 +8632,21 @@
         "positioning": {
           "label": "Positioning",
           "value": "GPS, GLONASS, Galileo, QZSS and BeiDou"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical; separately advertised memory expansion is virtual RAM.",
+          "source_url": "https://www.oneplus.in/n6-lite/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2 on the 64 GB India configuration.",
+          "source_url": "https://www.oneplus.in/n6-lite/specs"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated memory-card slot up to 2 TB, separate from the two nano-SIMs.",
+          "source_url": "https://www.oneplus.in/n6-lite/specs"
         }
       }
     },
