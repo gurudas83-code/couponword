@@ -484,6 +484,7 @@ def _load_existing_source_specs(root: Path) -> dict[tuple[str, str], list[dict[s
 # unchanged. Unknown 'corrected' fields fail publication rather than silently
 # superseding existing source evidence.
 APPROVED_SPEC_CORRECTIONS = {
+    ("xiaomi|17 ultra", "rear_telephoto_mp"): (200, "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"),
     ("oppo|f33 pro 5g", "network_support"): ("5G", "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"),
     ("xiaomi|14 civi", "network_support"): ("5G", "https://www.mi.com/in/product/xiaomi-14-civi/specs/"),
     ("xiaomi|17 ultra", "network_support"): ("5G", "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"),
