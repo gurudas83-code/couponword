@@ -153,6 +153,14 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('apple|iphone 16', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 11', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 13', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 15', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 15 256gb', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 15 512gb', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 15 plus', 'uwb'): 'https://support.apple.com/en-in/109512',
+    ('apple|iphone 15 plus 256gb', 'uwb'): 'https://support.apple.com/en-in/109512',
     ('xiaomi|14 ultra', 'ram_capacity'): 'https://www.mi.com/in/product/xiaomi-14-ultra/specs/',
     ('xiaomi|14 ultra', 'ram_type'): 'https://www.mi.com/in/product/xiaomi-14-ultra/specs/',
     ('xiaomi|14 ultra', 'storage_options'): 'https://www.mi.com/in/product/xiaomi-14-ultra/specs/',
@@ -1770,6 +1778,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('apple|iphone 16', 'ram_type'): 'https://www.techinsights.com/ja/node/58611',
     ('lava|shark 2 5g', 'ram_capacity'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('lava|shark 2 5g', 'ram_type'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('lava|shark 2 5g', 'storage_options'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
