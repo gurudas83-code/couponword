@@ -20733,20 +20733,75 @@
           "label": "Weight",
           "value": "167 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S942BZKCINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "storage_options": {
+          "label": "Internal storage",
+          "value": "256 GB on the reviewed India SKU SM-S942BZKCINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "connector_data_version": {
+          "label": "USB connector and data",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7; Samsung lists 2.4, 5 and 6 GHz hardware support. Use of 6 GHz depends on local rules and compatible equipment.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the reviewed Samsung India model.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "Samsung specifies USB-C for wired audio.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo sound supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "security_update_end": {
+          "label": "Security update end date",
+          "value": "Samsung India lists 28 February 2033 for this SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical nano-SIMs, one nano-SIM plus eSIM, or two eSIMs; eSIM requires carrier support.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
         "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "4300 mAh (typical)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
+          "label": "Typical battery capacity",
+          "value": "4,300 mAh typical, as stated by Samsung India.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 30 hours in Samsung testing; actual runtime varies.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "149.6 × 71.7 × 7.2 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
+          "value": "149.6 × 71.7 × 7.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 12 GB + 512 GB",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26/"
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "12 MP with autofocus.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -20756,21 +20811,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 (802.11 a/b/g/n/ac/ax/be), 2.4 + 5 + 6 GHz",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (Nano-SIM + eSIM)",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
         }
       }
@@ -20810,39 +20850,84 @@
           "label": "Weight",
           "value": "193 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-S741BZVCINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "storage_options": {
+          "label": "Internal storage",
+          "value": "256 GB on the reviewed India SKU SM-S741BZVCINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "connector_data_version": {
+          "label": "USB connector and data",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6E; Samsung lists 2.4, 5 and 6 GHz hardware support. Use of 6 GHz depends on local rules and compatible equipment.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the reviewed Samsung India model.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "Samsung specifies USB-C for wired audio.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo sound supported.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "security_update_end": {
+          "label": "Security update end date",
+          "value": "Samsung India lists 30 September 2033 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical nano-SIMs, one nano-SIM plus eSIM, or two eSIMs; eSIM requires carrier support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
         "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "4900 mAh (typical)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
+          "label": "Typical battery capacity",
+          "value": "4,900 mAh typical, as stated by Samsung India.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 29 hours in Samsung testing; actual runtime varies.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.6 × 76.9 × 7.4 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
+          "value": "161.6 × 76.9 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "128 GB / 256 GB / 512 GB (8 GB memory on listed 256 GB configuration)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "12 MP; fixed focus per Samsung India.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "manufacturer_update_policy": {
+          "label": "Manufacturer update policy",
+          "value": "Samsung India advertises up to seven OS upgrades and seven years of security updates; timing may vary by market and carrier.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
         },
         "charging_port": {
           "label": "USB port",
           "value": "USB 2.0",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6E (802.11 a/b/g/n/ac/ax), 2.4 + 5 + 6 GHz",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (Nano-SIM + eSIM)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
         }
       }
@@ -20871,19 +20956,84 @@
           "value": "214 g",
           "source_url": "https://news.samsung.com/in/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet"
         },
-        "comparison_software": {
-          "label": "Software / updates",
-          "value": "Android (One UI 8.5); security updates until 28 February 2033",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-S948BZKBINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "storage_options": {
+          "label": "Internal storage",
+          "value": "256 GB on the reviewed India SKU SM-S948BZKBINS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "connector_data_version": {
+          "label": "USB connector and data",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7; Samsung lists 2.4, 5 and 6 GHz hardware support. Use of 6 GHz depends on local rules and compatible equipment.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the reviewed Samsung India model.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "Samsung specifies USB-C for wired audio.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo sound supported.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "security_update_end": {
+          "label": "Security update end date",
+          "value": "Samsung India lists 28 February 2033 for this SKU.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "Two physical nano-SIMs, one nano-SIM plus eSIM, or two eSIMs; eSIM requires carrier support.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 8K (7680 × 4320) at 30 fps, per Samsung India.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "battery_endurance": {
+          "label": "Rated video playback",
+          "value": "Up to 31 hours in Samsung testing; actual runtime varies.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "163.6 × 78.1 × 7.9 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
+          "value": "163.6 × 78.1 × 7.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 12 GB + 512 GB / 16 GB + 1 TB",
+        "uwb": {
+          "label": "Ultra-wideband",
+          "value": "Supported on the reviewed Samsung India model.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "12 MP with autofocus.",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Android (One UI 8.5); security updates until 28 February 2033",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/"
         },
         "display_brightness": {
@@ -20894,21 +21044,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 (802.11 a/b/g/n/ac/ax/be), 2.4 + 5 + 6 GHz",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (Nano-SIM + eSIM)",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
         }
       }
@@ -20967,15 +21102,80 @@
           "value": "201 g",
           "source_url": "https://news.samsung.com/in/samsung-galaxy-z-fold8-ultra-fold8-and-flip8-foldables-perfected-for-every-way-of-living"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB on the reviewed India SKU SM-F971BZKDINS.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "storage_options": {
+          "label": "Internal storage",
+          "value": "256 GB on the reviewed India SKU SM-F971BZKDINS.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "connector_data_version": {
+          "label": "USB connector and data",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7; Samsung lists 2.4, 5 and 6 GHz hardware support. Use of 6 GHz depends on local rules and compatible equipment.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the reviewed Samsung India model.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "Samsung specifies USB-C for wired audio.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo sound supported.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "security_update_end": {
+          "label": "Security update end date",
+          "value": "Samsung India lists 31 July 2033 for this SKU.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "sim_type": {
+          "label": "SIM and eSIM",
+          "value": "One physical nano-SIM plus eSIM, or two eSIMs; carrier support required.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "4,800 mAh typical, as stated by Samsung India.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 8K (7680 × 4320) at 30 fps, per Samsung India.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "uwb": {
+          "label": "Ultra-wideband",
+          "value": "Supported on the reviewed Samsung India model.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "front_camera_detail": {
+          "label": "Front and cover cameras",
+          "value": "10 MP on the inner display and 10 MP on the cover display, as listed by Samsung India.",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "Folded 123.9 × 81.9 × 9.7 mm; unfolded 123.9 × 161.4 × 4.5 mm (H × W × D)",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 12 GB + 512 GB / 16 GB + 1 TB",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-z-fold8/"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -20985,21 +21185,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 (802.11 a/b/g/n/ac/ax/be), 2.4 + 5 + 6 GHz",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (Nano-SIM + eSIM)",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
         }
       }
@@ -21037,9 +21222,19 @@
           "source_url": "https://www.moneycontrol.com/technology/tecno-camon-50-ultra-with-144hz-oled-display-mediatek-dimensity-7400-soc-launched-in-india-article-13977274.html",
           "source_kind": "exact_launch_report"
         },
+        "display_type": {
+          "label": "Display panel",
+          "value": "Curved AMOLED with ProXDR, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
-          "value": "6500 mAh",
+          "value": "6,500 mAh, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "45 W fast charging, as listed by TECNO India.",
           "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/"
         },
         "sim_type": {
@@ -21090,6 +21285,26 @@
           "source_url": "https://www.flipkart.com/tecno-pova-8-5g-16-bit-white-128-gb/p/itm575d24d0ce5fc",
           "source_kind": "exact_india_listing"
         },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X, stated on the TECNO India product page.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-8-5g/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "TECNO India lists NFC support for the POVA 8 5G.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-8-5g/"
+        },
+        "speaker_system": {
+          "label": "Speaker audio",
+          "value": "Dolby Atmos support, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-8-5g/"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "TECNO India lists a 45 W in-box charger and a 50% charge in 34 minutes in its testing.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-8-5g/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "165.66 × 78.46 × 8.8 mm (H × W × D)",
@@ -21099,12 +21314,6 @@
         "storage_options": {
           "label": "Storage options on retailer listing",
           "value": "6 GB + 128 GB / 8 GB + 128 GB",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc"
         },
@@ -21135,6 +21344,16 @@
           "value": "189 g (Tundra Green, India listing)",
           "source_url": "https://www.flipkart.com/tecno-pova-8-pro-5g-tundra-green-256-gb/p/itmff783095ed31c",
           "source_kind": "exact_india_listing"
+        },
+        "display_protection": {
+          "label": "Display glass",
+          "value": "Corning Gorilla Glass 7i, as shown by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-8-pro-5g/"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6,500 mAh, as shown by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-8-pro-5g/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -21188,11 +21407,43 @@
           "source_url": "https://www.flipkart.com/tecno-pova-curve-2-5g/p/itm1160d6853298d?BU=Mobile",
           "source_kind": "exact_india_listing"
         },
+        "display_brightness": {
+          "label": "Peak display brightness",
+          "value": "Up to 4,500 nits peak, not sustained whole-screen brightness, per TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-2-5g/"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz on the TECNO India display.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-2-5g/"
+        },
+        "display_protection": {
+          "label": "Display glass",
+          "value": "Corning Gorilla Glass 7i, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-2-5g/"
+        },
         "storage_options": {
-          "label": "Storage options on retailer listing",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/tecno-pova-curve-2-5g-melting-silver-128-gb/p/itm1160d6853298d"
+          "label": "Internal storage options",
+          "value": "128 GB and 256 GB on the TECNO India product page.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-2-5g/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India Melting Silver 128 GB listing; Memory Fusion is not physical RAM.",
+          "source_url": "https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG",
+          "source_kind": "exact_india_listing"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X on the reviewed India Melting Silver 128 GB listing.",
+          "source_url": "https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG",
+          "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "8,000 mAh on the reviewed India Melting Silver 128 GB listing.",
+          "source_url": "https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG",
+          "source_kind": "exact_india_listing"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21278,7 +21529,32 @@
         },
         "battery_capacity_description": {
           "label": "Battery capacity",
-          "value": "5500 mAh",
+          "value": "5,500 mAh, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo speakers with Dolby Atmos, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, as listed by TECNO India.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "TECNO India lists NFC support on the POVA Curve 5G.",
+          "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
+        },
+        "display_brightness": {
+          "label": "Peak display brightness",
+          "value": "1,300 nits peak per TECNO India, not a sustained whole-screen brightness figure.",
           "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
         },
         "front_camera_detail": {
@@ -21290,12 +21566,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267"
         },
@@ -21344,6 +21614,16 @@
           "value": "210 g (Mint Green, 6 GB / 128 GB India listing)",
           "source_url": "https://www.flipkart.com/tecno-spark-50-5g-fantasy-purple-128-gb/p/itmb3923bf4ff9a6?q=Tecno+Spark+50+5G",
           "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6,500 mAh, as listed by TECNO India for SPARK 50 5G.",
+          "source_url": "https://www.tecno.in/products/mobile/spark-50-5g/"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "45 W fast charging, as listed by TECNO India for SPARK 50 5G.",
+          "source_url": "https://www.tecno.in/products/mobile/spark-50-5g/"
         },
         "storage_options": {
           "label": "Storage options on retailer listing",
