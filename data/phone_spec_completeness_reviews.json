@@ -2815,6 +2815,11 @@
           "label": "Wireless charging",
           "value": "Up to 20 W via MagSafe or Qi2 with compatible equipment.",
           "source_url": "https://www.apple.com/in/iphone-air/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,149 mAh rated in Apple’s product information sheet for model A3517.",
+          "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3517_V1%2FA3517%2FA3517_Product_Information_Sheet_EN_EU.pdf"
         }
       }
     },
@@ -2912,6 +2917,11 @@
           "label": "Biometrics and sensors",
           "value": "Touch ID, barometer, gyroscope, accelerometer, proximity and ambient light sensors.",
           "source_url": "https://support.apple.com/en-in/111866"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Aerospace-grade aluminium with glass front and back, as documented by Apple India.",
+          "source_url": "https://www.apple.com/in/newsroom/2022/03/apple-announces-the-new-iphone-se-a-powerful-smartphone-in-an-iconic-design/"
         }
       }
     },
@@ -3014,6 +3024,12 @@
           "label": "Storage expansion",
           "value": "microSD expansion supported up to 2 TB.",
           "source_url": "https://checkout-eu.nothing.tech/de/pages/cmf-phone-1"
+        },
+        "ram_type": {
+          "label": "RAM technology (reviewed India variant)",
+          "value": "LPDDR4X on the selected Blue 8 GB / 128 GB India listing; other variants were not certified by this listing.",
+          "source_url": "https://www.flipkart.com/cmf-nothing-phone-1-5g-blue-128-gb/p/itm56c65493e8ef9",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -3125,6 +3141,11 @@
           "label": "Sensors",
           "value": "proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "comparison_software": {
+          "label": "Google update policy",
+          "value": "Five years of Android OS and security updates from first availability on the US Google Store. Pixel Drops may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         }
       }
     },
@@ -3240,6 +3261,11 @@
           "label": "Sensors",
           "value": "proximity, ambient light, accelerometer, gyroscope, magnetometer and barometer.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB and 256 GB options announced by Google India; availability at retailers can vary.",
+          "source_url": "https://blog.google/intl/en-in/products/hardware/meet-pixel-8a-premium-ai-features-meet-affordability-in-a-phone-thats-built-to-last/"
         }
       }
     },
@@ -3352,6 +3378,12 @@
           "label": "Audio",
           "value": "Stereo speakers, three microphones and noise suppression.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_options": {
+          "label": "Reviewed India storage configuration",
+          "value": "256 GB confirmed on the reviewed Obsidian 12 GB / 256 GB India listing.",
+          "source_url": "https://www.flipkart.com/google-pixel-9-obsidian-256-gb/p/itm330ed8ebeefe1",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -3464,6 +3496,12 @@
           "label": "Audio",
           "value": "Stereo speakers, three microphones and noise suppression; spatial audio.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_options": {
+          "label": "Reviewed India storage configuration",
+          "value": "256 GB confirmed on the reviewed Obsidian 16 GB / 256 GB India listing.",
+          "source_url": "https://www.flipkart.com/google-pixel-9-pro-obsidian-256-gb/p/itm20409981866f4",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -3576,6 +3614,18 @@
           "label": "Audio",
           "value": "Stereo speakers, three microphones and noise suppression; spatial audio.",
           "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+        },
+        "storage_options": {
+          "label": "Reviewed India storage configuration",
+          "value": "512 GB confirmed on the reviewed Obsidian 16 GB / 512 GB India listing.",
+          "source_url": "https://www.flipkart.com/google-pixel-9-pro-xl-obsidian-512-gb/p/itm868968d53f326",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_gb": {
+          "label": "Another reviewed India storage configuration",
+          "value": "256 GB confirmed on the reviewed Hazel 16 GB / 256 GB India listing.",
+          "source_url": "https://www.flipkart.com/google-pixel-9-pro-xl-hazel-256-gb/p/itm68e9d85f9d9b2",
+          "source_kind": "exact_india_listing"
         }
       }
     },
