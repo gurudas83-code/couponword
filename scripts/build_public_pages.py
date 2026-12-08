@@ -823,6 +823,9 @@ def build(output: Path) -> Path:
     # adds only the approved answer routes to the sitemap.
     from python.mobile_query_answers import publish_answers
     publish_answers(output)
+    # One place that lists every researched phone (and the assistant's name -> page map).
+    from python.phone_repository import publish_repository
+    publish_repository(output)
 
     # Publish the exact, source-linked flagship pages requested for the current
     # vivo X500 Pro vs iPhone 18 Pro comparison. Keep this before sitemap and

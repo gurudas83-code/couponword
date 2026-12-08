@@ -110,6 +110,9 @@
     var apple=phrase.match(/\b(?:iphone\s*|apple\s+(?:(?:iphone|mobile|phone|smartphone)\s*)?)(\d{1,2}[a-z]?)(?:\s+(pro\s+max|pro|plus|max|mini|air))?(?=\s|$)/);
     if (apple) return "apple iphone "+apple[1]+(apple[2]?" "+apple[2]:"");
     var cleaned=phrase.replace(/\b(?:please|show|give|find|tell|me|i|want|need|a|the|best|top|good|suggest|recommend|for|with|camera|battery|gaming|display|storage|ram|price|model|models|buy|chahiye|batao|dikhao|hai|phone|mobile|smartphone)\b/g," ").replace(/\s+/g," ").trim();
+    // Spec words are not model names: "samsung 5g", "realme 8/128", "vivo 8gb 128gb".
+    cleaned=cleaned.replace(/\b[45]g\b/g," ").replace(/\b\d+\s*(?:gb|tb)\b/g," ")
+      .replace(/\b\d{1,2}\s+\d{2,4}\b/g," ").replace(/\b(?:under|below|ke|andar|tak|mein)\b/g," ").replace(/\s+/g," ").trim();
     if (/^nothing phone\b/.test(phrase)) cleaned=cleaned.replace(/^nothing\s+/,"nothing phone ");
     // Only infer a named model when brand AND a model identifier are explicit.
     // Broader brand/category searches keep the current evidence ordering.
@@ -205,7 +208,68 @@
     if(best&&best.score>=6)return best;
     return null;
   }
-  var core={fold:fold,sourceUrl:sourceUrl,resultFields:resultFields,selectResearch:selectResearch,retailerOption:retailerOption,retailerLinksFor:retailerLinksFor,
+  // --- Named-phone matching ---------------------------------------------
+  // "galaxy a56", "Samsung A 56", "सैमसंग गैलेक्सी ए 56" -> the phone's own entry.
+  var GENERIC=/\b(?:5g|4g|lte|\d+\s?gb|\d+\s?tb|ram|storage|smartphone|phone|mobile|india|edition)\b/g;
+  var VARIANT=/^(?:pro|max|plus|ultra|lite|neo|fe|prime|power|turbo|mini|air|edge|fold|flip|r|s|t|x)$/;
+  function joinCodes(text){return String(text||"").replace(/\b([a-z]{1,3})\s+(\d{1,3}[a-z]?)\b/g,"$1$2");}
+  function phoneCores(entry){
+    var name=fold(entry.name), brand=fold(entry.brand);
+    var model=name.indexOf(brand+" ")===0?name.slice(brand.length+1):name;
+    var core=joinCodes(model.replace(GENERIC," ").replace(/\s+/g," ").trim());
+    var cores=[core,brand+" "+core];
+    // "galaxy a56" is also said as "samsung a56".
+    if(/^galaxy\s/.test(core))cores.push(brand+" "+core.replace(/^galaxy\s+/,""));
+    // "Reno14" is said as "reno 14"; "Nord CE4" as "nord ce 4".
+    cores.slice().forEach(function(x){var spaced=x.replace(/([a-z])(\d)/g,"$1 $2");if(spaced!==x)cores.push(spaced);});
+    var code=core.match(/(?:^|\s)([a-z]{1,3}\d{2,4}[a-z]{0,2})$/);
+    return {core:core,cores:cores,brand:brand,code:code?code[1]:""};
+  }
+  function findNamedPhones(text,directory){
+    var phones=directory&&directory.phones||{};
+    var q=" "+joinCodes(fold(text).replace(GENERIC," ").replace(/\s+/g," "))+" ";
+    var BRANDS=/\b(samsung|apple|iphone|google|pixel|oneplus|redmi|xiaomi|poco|vivo|iqoo|oppo|realme|motorola|moto|nothing|cmf|lava|infinix|tecno|karbonn|honor|hmd|nokia)\b/g;
+    var askedBrands=(q.match(BRANDS)||[]);
+    var hits={};
+    Object.keys(phones).forEach(function(key){
+      var entry=phones[key];
+      var c=phoneCores(entry);
+      if(!/\d/.test(c.core))return;
+      var entryWords=" "+fold(entry.name)+" "+c.brand+" ";
+      // A brand the user said must be this phone's brand ("oppo reno 14" is never "Xiaomi 14").
+      if(askedBrands.length&&!askedBrands.some(function(b){return entryWords.indexOf(" "+b+" ")>=0||(b==="moto"&&c.brand==="motorola")||(b==="iphone"&&c.brand==="apple")||(b==="pixel"&&c.brand==="google")||(b==="xiaomi"&&c.brand==="redmi");}))return;
+      // A bare number ("14") needs the brand; a model code ("t4x", "c61") may stand alone
+      // only when it points to a single brand (checked below).
+      var codeOnly=!askedBrands.length&&!/[a-z]{3,}/.test(c.core);
+      if(codeOnly&&!/^[a-z]{1,3}\d{1,4}[a-z]{0,2}$/.test(c.core))return;
+      var best=0,variant="";
+      c.cores.forEach(function(core){
+        var at=core?q.indexOf(" "+core+" "):-1;
+        if(at<0)return;
+        var score=core.length+(core.indexOf(c.brand)===0?0:1);
+        if(score>best){
+          best=score;
+          // "redmi note 14 pro" must not be answered as plain "Redmi Note 14".
+          var next=q.slice(at+core.length+2).split(" ")[0];
+          variant=VARIANT.test(next)&&(" "+fold(entry.name)+" ").indexOf(" "+next+" ")<0?next:"";
+        }
+      });
+      // "a56" said alone: the model code by itself, allowed only if one brand has it.
+      if(!best&&!askedBrands.length&&c.code&&q.indexOf(" "+c.code+" ")>=0){
+        best=c.code.length;codeOnly=true;
+        var after=q.slice(q.indexOf(" "+c.code+" ")+c.code.length+2).split(" ")[0];
+        variant=VARIANT.test(after)&&(" "+fold(entry.name)+" ").indexOf(" "+after+" ")<0?after:"";
+      }
+      if(best&&(!hits[entry.url]||hits[entry.url].score<best))hits[entry.url]={entry:entry,key:key,score:best-(variant?3:0),exact:!variant,asked:variant,codeOnly:codeOnly};
+    });
+    var codeBrands={};
+    Object.keys(hits).forEach(function(k){if(hits[k].codeOnly)codeBrands[fold(hits[k].entry.brand)]=1;});
+    if(Object.keys(codeBrands).length>1)Object.keys(hits).forEach(function(k){if(hits[k].codeOnly)delete hits[k];});
+    var list=Object.keys(hits).map(function(k){return hits[k];}).sort(function(a,b){return b.score-a.score;});
+    // "iphone 17 pro" also contains "iphone 17": keep only the most specific names.
+    return list.filter(function(h){return h.score>=list[0].score-1;}).slice(0,3);
+  }
+  var core={fold:fold,findNamedPhones:findNamedPhones,joinCodes:joinCodes,sourceUrl:sourceUrl,resultFields:resultFields,selectResearch:selectResearch,retailerOption:retailerOption,retailerLinksFor:retailerLinksFor,
     requestedPhoneIdentity:requestedPhoneIdentity,classifyPhoneMatches:classifyPhoneMatches,
     answerTopic:answerTopic,matchAnswer:matchAnswer};
   root.CouponWorldAssistantCore=core;
@@ -222,6 +286,57 @@
   var session=null,turn=0,pending=false,recognizer=null;
   var categoryPromise=null;
   var answerCoveragePromise=null;
+  var directoryPromise=null;
+  function phoneDirectory(){
+    if(directoryPromise)return directoryPromise;
+    directoryPromise=fetch("/data/phone_directory.json",{credentials:"same-origin"})
+      .then(function(response){if(!response.ok)throw Error("Phone directory unavailable");return response.json();})
+      .catch(function(e){directoryPromise=null;throw e;});
+    return directoryPromise;
+  }
+  var GUIDE_BUDGETS=[[10000,"/seo/phones-under-10000.html"],[15000,"/seo/phones-under-15000.html"],[20000,"/seo/phones-under-20000.html"],
+    [25000,"/phones/under-25000/"],[30000,"/seo/phones-under-30000.html"],[50000,"/seo/phones-under-50000.html"]];
+  function budgetGuide(budget){
+    if(budget==null)return null;
+    for(var i=0;i<GUIDE_BUDGETS.length;i++){if(budget<=GUIDE_BUDGETS[i][0])return GUIDE_BUDGETS[i];}
+    return GUIDE_BUDGETS[GUIDE_BUDGETS.length-1];
+  }
+  // A named phone gets its own answer first, whatever the budget said.
+  function namedPhoneReply(request,named,research){
+    var paragraphs=[],links=[];
+    named.forEach(function(hit,index){
+      var found=research.search(hit.entry.name+" phone").find(function(item){
+        return item&&item.card&&(item.card.model_key===hit.key||fold(displayName(item.card))===fold(hit.entry.name));
+      });
+      var card=found&&found.card;
+      var fields=card?resultFields(card,request.query,4):[];
+      if(!index&&!hit.exact)paragraphs.push("आपने जिस '"+hit.asked+"' मॉडल के बारे में पूछा, वह हमारी रिसर्च में अभी नहीं है। सबसे पास का मॉडल नीचे है; इसे वही फोन न मानें।");
+      paragraphs.push((index||!hit.exact?"मिलता-जुलता मॉडल — ":"आपका पूछा फोन — ")+hit.entry.name+
+        (fields.length?": "+fields.map(function(f){return niceLabel(f.label)+" "+f.value;}).join("; "):"। इसकी पूरी जानकारी नीचे पेज पर है।"));
+      var ref=card&&card.research_budget_reference;
+      if(ref&&ref.reference_price_inr){
+        var day=String(ref.checked_at||"").match(/\d{4}-\d{2}-\d{2}/);
+        var price="₹"+Number(ref.reference_price_inr).toLocaleString("en-IN");
+        paragraphs.push(price+" "+(ref.retailer||"स्टोर")+" पर "+(day?day[0]:"")+" को दिखा था (आज का दाम नहीं)।"+
+          (request.budget!=null?(ref.reference_price_inr<=request.budget?" यह आपके ₹"+request.budget.toLocaleString("en-IN")+" बजट के अंदर था।":" यह आपके ₹"+request.budget.toLocaleString("en-IN")+" बजट से ज़्यादा था।"):""));
+      } else if(request.budget!=null){
+        paragraphs.push("इस फोन का तारीख़ वाला दाम हमारे पास नहीं है, इसलिए ₹"+request.budget.toLocaleString("en-IN")+" बजट में होना पक्का नहीं कह सकते। स्टोर पर दाम देखें।");
+      }
+      links.push({label:hit.entry.name+" — पूरी जानकारी",url:hit.entry.url});
+    });
+    return {paragraphs:paragraphs,links:links};
+  }
+  var NICE={"chipset":"प्रोसेसर","display type":"डिस्प्ले","display inches":"स्क्रीन","display refresh max hz":"रिफ्रेश रेट",
+    "battery mah typical":"बैटरी","rear main mp":"मुख्य कैमरा","front mp":"फ्रंट कैमरा","wired charging max w":"चार्जिंग",
+    "network support":"नेटवर्क","ois":"OIS","ip rating":"IP रेटिंग","gpu":"GPU","security support years":"सिक्योरिटी अपडेट (साल)",
+    "os upgrade generations":"Android अपडेट","operating system":"सॉफ़्टवेयर","rear camera system":"रियर कैमरा","front camera system":"फ्रंट कैमरा",
+    "battery capacity description":"बैटरी","charging description":"चार्जिंग","display type description":"डिस्प्ले"};
+  function niceLabel(label){var k=fold(String(label||"").replace(/_/g," "));return NICE[k]||label;}
+  function displayName(card){
+    var brand=String(card.brand||""),model=String(card.model||"");
+    if(card.audit_display_name)return String(card.audit_display_name);
+    return fold(model).indexOf(fold(brand)+" ")===0?model:(brand+" "+model).trim();
+  }
   function answerCoverage(){
     if(answerCoveragePromise)return answerCoveragePromise;
     answerCoveragePromise=fetch("/data/mobile_query_answer_coverage.json",{credentials:"same-origin"})
@@ -390,6 +505,40 @@
               })).slice(0,3);
             }
             var phone=phoneReply(request,matches||[]);
+            var directory=null;
+            try { directory=await phoneDirectory(); } catch(_) { directory=null; }
+            var named=directory?findNamedPhones(raw+" "+(request.baseQuery||""),directory):[];
+            var identityGroups=classifyPhoneMatches(request,matches);
+            var exactHit=!!(identityGroups.identity&&identityGroups.exact.length);
+            if(named.length&&exactHit){
+              // Exact model found by the research search: also link its own page.
+              phone.links=[{label:named[0].entry.name+" — पूरी जानकारी",url:named[0].entry.url}].concat(phone.links||[]);
+            }
+            if(named.length&&!exactHit&&local===turn){
+              // Name first: "Galaxy A56" is answered as the Galaxy A56 even if a budget was also said.
+              var own=namedPhoneReply(request,named,research);
+              phone={paragraphs:own.paragraphs,links:own.links.concat(phone.links||[]).slice(0,8)};
+            } else if(!(matches&&matches.length)&&local===turn){
+              // Nothing priced inside the budget: never stop at "not found".
+              var brand=answerBrand(raw+" "+(request.baseQuery||""));
+              var extra=[],extraLinks=[];
+              if(brand){
+                var brandMatches=research.search(brand+" phone").slice(0,3);
+                if(brandMatches.length){
+                  extra.push("इस बजट में पक्के दाम वाला "+brand+" फोन नहीं मिला। हमारी रिसर्च में "+brand+" के ये फोन हैं (दाम स्टोर पर देखें): "+
+                    brandMatches.map(function(item){return displayName(item.card);}).join(", ")+"।");
+                  brandMatches.forEach(function(item){
+                    var hit=directory&&directory.phones&&directory.phones[item.card.model_key];
+                    if(hit)extraLinks.push({label:hit.name+" — पूरी जानकारी",url:hit.url});
+                  });
+                }
+              }
+              var guide=budgetGuide(request.budget);
+              if(guide)extraLinks.push({label:"₹"+guide[0].toLocaleString("en-IN")+" तक के फोन की गाइड",url:guide[1]});
+              extraLinks.push({label:"सभी फोन एक जगह देखें",url:"/phones/all/"});
+              phone={paragraphs:(extra.length?extra:phone.paragraphs).concat(extra.length?[]:["नीचे बजट गाइड और सभी फोन की सूची खोलें।"]),
+                     links:extraLinks.concat(phone.links||[]),cards:phone.cards};
+            }
             // If this exact question already has a source-checked answer page,
             // lead with it. Best-effort: never block or break the normal reply.
             try {
@@ -456,5 +605,6 @@
       }
     });
   }
-  root.CouponWorldAssistant={ask:ask};
+  function reset(){session=null;}
+  root.CouponWorldAssistant={ask:ask,reset:reset};
 }(typeof window!=="undefined"?window:globalThis));
