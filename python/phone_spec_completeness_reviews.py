@@ -153,6 +153,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('apple|iphone air', 'battery_rated_mah'): 'https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3517_V1%2FA3517%2FA3517_Product_Information_Sheet_EN_EU.pdf',
+    ('apple|iphone se 2022 iphone se 3', 'build_material'): 'https://www.apple.com/in/newsroom/2022/03/apple-announces-the-new-iphone-se-a-powerful-smartphone-in-an-iconic-design/',
+    ('google|pixel 7a', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 8a', 'storage_options'): 'https://blog.google/intl/en-in/products/hardware/meet-pixel-8a-premium-ai-features-meet-affordability-in-a-phone-thats-built-to-last/',
     ('apple|iphone 16e 256gb', 'uwb'): 'https://support.apple.com/en-in/109512',
     ('apple|iphone 16e iphone se 4', 'uwb'): 'https://support.apple.com/en-in/109512',
     ('apple|iphone 17e', 'uwb'): 'https://support.apple.com/en-in/109512',
@@ -1894,6 +1898,11 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('cmf|phone 1', 'ram_type'): 'https://www.flipkart.com/cmf-nothing-phone-1-5g-blue-128-gb/p/itm56c65493e8ef9',
+    ('google|pixel 9', 'storage_options'): 'https://www.flipkart.com/google-pixel-9-obsidian-256-gb/p/itm330ed8ebeefe1',
+    ('google|pixel 9 pro', 'storage_options'): 'https://www.flipkart.com/google-pixel-9-pro-obsidian-256-gb/p/itm20409981866f4',
+    ('google|pixel 9 pro xl', 'storage_options'): 'https://www.flipkart.com/google-pixel-9-pro-xl-obsidian-512-gb/p/itm868968d53f326',
+    ('google|pixel 9 pro xl', 'storage_gb'): 'https://www.flipkart.com/google-pixel-9-pro-xl-hazel-256-gb/p/itm68e9d85f9d9b2',
     ('tecno|pova curve 2', 'ram_capacity'): 'https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG',
     ('tecno|pova curve 2', 'ram_type'): 'https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG',
     ('tecno|pova curve 2', 'battery_capacity_description'): 'https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG',
