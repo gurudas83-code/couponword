@@ -17846,6 +17846,46 @@
           "label": "SIM and microSD",
           "value": "Hybrid SIM or microSD slot; supports up to 1.5 TB microSD"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB on the reviewed India SKU SM-E066BZBDINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "4 GB RAM / 64 GB storage on SM-E066BZBDINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm wired headphone jack.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.4 × 77.4 × 8.0 mm (H × W × D)"
@@ -17853,14 +17893,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz + 5 GHz"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB (page: 4 GB and 6 GB memory models support up to 128 GB storage)"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -17918,6 +17950,51 @@
           "source_url": "https://www.fonearena.com/blog/448621/samsung-galaxy-f16-5g-price-india-specifications.html",
           "source_kind": "exact_launch_report"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-E166PZBGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-E166PZBGINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 October 2030 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "164.4 × 77.9 × 7.9 mm (H × W × D)",
@@ -17927,21 +18004,6 @@
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzggins/"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz + 5 GHz",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzggins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzggins/"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 128 GB / 6 GB + 128 GB / 8 GB + 128 GB",
-          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india"
         }
       }
     },
@@ -17983,6 +18045,31 @@
           "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
           "source_kind": "exact_india_listing"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB physical at India launch.",
+          "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
+        },
+        "storage_options": {
+          "label": "India configurations",
+          "value": "4 GB RAM / 64 GB or 6 GB RAM / 128 GB.",
+          "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 5.",
+          "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
+        },
+        "display_brightness": {
+          "label": "High Brightness Mode",
+          "value": "600 nits in High Brightness Mode, as stated by Samsung India.",
+          "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated runtime",
+          "value": "Up to 25 hours video playback and 24 hours internet use, as stated at India launch.",
+          "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6000 mAh"
@@ -17990,14 +18077,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "159.9 × 74.0 × 9.3 mm"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 6 GB + 128 GB"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "600 nits (High Brightness Mode)"
         },
         "charging_port": {
           "label": "USB port",
@@ -18053,22 +18132,48 @@
           "label": "SIM and microSD",
           "value": "Hybrid SIM or microSD slot; supports up to 2 TB microSD"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the reviewed India SKU SM-E366BZRDINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "8 GB RAM / 128 GB storage on SM-E366BZRDINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "164.4 × 77.9 × 7.7 mm (H × W × D)"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB / 8 GB + 256 GB",
-          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f36-5g-with-premium-leather-finish-segment-leading-camera-and-ai-innovations-in-india"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax), 2.4 GHz + 5 GHz"
         },
         "nfc": {
           "label": "NFC",
@@ -18108,22 +18213,48 @@
           "label": "SIM and microSD",
           "value": "Hybrid SIM or microSD slot; supports up to 2 TB microSD"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-E366BZVBINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-E366BZVBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 6 (802.11ax), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "164.4 × 77.9 × 7.7 mm (H × W × D)"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB / 8 GB + 256 GB",
-          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f36-5g-with-premium-leather-finish-segment-leading-camera-and-ai-innovations-in-india"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax), 2.4 GHz + 5 GHz"
         }
       }
     },
@@ -18161,6 +18292,26 @@
         "weight": {
           "label": "Weight",
           "value": "192 g"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 30 September 2031 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -18200,6 +18351,56 @@
           "label": "Wired charging",
           "value": "Up to 45 W wired charging"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-E476BZGBINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-E476BZGBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "SIM 1 plus a shared SIM or microSD slot.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.4 × 78.2 × 8.1 mm (H × W × D)"
@@ -18207,18 +18408,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz + 5 GHz"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (hybrid: SIM 2 shared with microSD)"
         }
       }
     },
@@ -18252,14 +18441,49 @@
           "label": "SIM and microSD",
           "value": "Supports up to 2 TB microSD"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB on the reviewed India SKU SM-E076BDBBINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "storage_options": {
+          "label": "Reviewed India configuration",
+          "value": "6 GB RAM / 128 GB storage on SM-E076BDBBINS; other India variants may exist.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0 over USB-C.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi‑Fi 5 (802.11ac), 2.4 and 5 GHz.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm wired headphone jack.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Samsung does not list stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.4 × 77.4 × 8.2 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 128 GB / 6 GB + 128 GB",
-          "source_url": "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -18268,10 +18492,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz + 5 GHz"
         }
       }
     },
@@ -18321,9 +18541,25 @@
           "source_url": "https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1",
           "source_kind": "exact_india_listing"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical; the advertised up to 8 GB includes RAM Plus.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB"
+          "label": "India configuration",
+          "value": "4 GB RAM / 64 GB storage on this entry.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Up to 1 TB, per Samsung India.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "cpu_layout": {
+          "label": "CPU speed",
+          "value": "MediaTek Helio P35, clocked up to 2.3 GHz per Samsung India.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
         }
       }
     },
@@ -18373,9 +18609,25 @@
           "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077",
           "source_kind": "exact_india_listing"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical; the advertised up to 8 GB includes RAM Plus.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB"
+          "label": "India configuration",
+          "value": "4 GB RAM / 128 GB storage on this entry.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Up to 1 TB, per Samsung India.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "cpu_layout": {
+          "label": "CPU speed",
+          "value": "MediaTek Helio P35, clocked up to 2.3 GHz per Samsung India.",
+          "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
         }
       }
     },
