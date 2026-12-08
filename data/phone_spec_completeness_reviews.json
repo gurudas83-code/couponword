@@ -8686,6 +8686,11 @@
           "value": "214 g (India 4 GB / 128 GB listings)",
           "source_url": "https://www.croma.com/oneplus-n6x-5g-4gb-ram-128gb-ice-blue-/p/325440",
           "source_kind": "exact_india_listing"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM operation up to 5G + 5G where the operator supports it.",
+          "source_url": "https://www.oneplus.in/n6x/specs"
         }
       }
     },
@@ -8704,6 +8709,51 @@
         "weight": {
           "label": "Weight",
           "value": "199.5 g",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "128 GB uses UFS 3.1; 256 GB uses UFS 4.0.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB or 12 GB / 256 GB.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) is listed.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; dual-SIM dual-active support depends on the carrier.",
+          "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
           "source_url": "https://www.oneplus.in/nord-4/specs"
         }
       }
@@ -8736,6 +8786,31 @@
           "label": "Weight",
           "value": "Approx. 211 g; screen protector may add 3 g",
           "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113184"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) is listed.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM dual-active; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "NavIC, GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oneplus.in/nord-5/specs"
         }
       }
     },
@@ -8766,6 +8841,31 @@
           "label": "Storage configurations",
           "value": "8 GB + 256 GB or 12 GB + 256 GB, UFS 4.1",
           "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 is listed.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC enabled.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM dual-active; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
+          "source_url": "https://www.oneplus.in/nord-6/specs"
         }
       }
     },
@@ -8782,6 +8882,46 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 186 g",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical; separately listed RAM expansion is virtual.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1 on both listed storage capacities.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB or 8 GB / 256 GB.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD up to 1 TB in the hybrid SIM slot.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax) is listed.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "charging_port": {
+          "label": "USB / connector",
+          "value": "USB-C with USB 2.0.",
           "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
         }
       }
@@ -8838,6 +8978,16 @@
           "label": "Weight",
           "value": "Approx. 215 g; screen protector may add 3 g",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6?sku=5011119175"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual-SIM dual-active; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-ce6/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oneplus.in/nord-ce6/specs"
         }
       }
     },
@@ -8867,6 +9017,31 @@
           "label": "Weight",
           "value": "Approx. 208 g",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11ac), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Two nano-SIMs; OnePlus lists no eSIM.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, Galileo, QZSS and BeiDou are listed.",
+          "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
         }
       }
     },
@@ -8904,6 +9079,18 @@
           "label": "Weight",
           "value": "Approx. 186 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a3x/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on the matched CPH2641 India model.",
+          "source_url": "https://www.flipkart.com/p/p/itmb6580550fdab9",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 4 GB RAM on the exact Ocean Blue India listing.",
+          "source_url": "https://www.flipkart.com/p/p/itmb6580550fdab9",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -8957,6 +9144,16 @@
           "label": "Weight",
           "value": "Approx. 194 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
         }
       }
     },
@@ -9005,6 +9202,26 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 193 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "4 GB / 64 GB or 4 GB / 128 GB.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
         }
       }
