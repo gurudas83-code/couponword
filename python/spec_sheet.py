@@ -85,8 +85,10 @@ def _covered(entry: dict, others: list[dict]) -> bool:
         theirs = _numbers(other["value"])
         if not all(n in theirs for n in nums):
             continue
-        if (len(theirs) > len(nums) or len(str(other["value"])) > len(str(entry["value"]))
-                or (len(theirs) == len(nums) and others.index(other) < others.index(entry))):
+        # Strict priority prevents equivalent rows from hiding each other.
+        current_priority = (len(nums), len(str(entry["value"])), -others.index(entry))
+        other_priority = (len(theirs), len(str(other["value"])), -others.index(other))
+        if other_priority > current_priority:
             return True
     return False
 
