@@ -711,6 +711,46 @@
           "label": "Weight",
           "value": "Approx. 207 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital and analog headphones supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
     },
@@ -771,6 +811,46 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 207 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital and analog headphones supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
@@ -10113,6 +10193,46 @@
           "label": "Weight",
           "value": "Approx. 203 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 or 16 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "12 GB / 256 GB, 16 GB / 512 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
         }
       }
     },
@@ -10173,6 +10293,46 @@
           "label": "Weight",
           "value": "Approx. 216 g (India model)",
           "source_url": "https://www.oppo.com/in/product/find-x10"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "12 GB / 256 GB, 12 GB / 512 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
         }
       }
     },
@@ -10225,6 +10385,41 @@
           "label": "Storage configurations",
           "value": "12 GB RAM + 512 GB storage for the India configuration",
           "source_url": "https://www.oppo.com/in/articles/find-x10-series/find-x10-pro-max-details/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "No supported memory card slot.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
         }
       }
     },
@@ -10274,6 +10469,46 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 186 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 or 8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "6 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state the maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
         }
       }
@@ -10327,6 +10562,41 @@
           "label": "Weight",
           "value": "Approx. 208 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 128 GB, 8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C audio.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
         }
       }
     },
@@ -10368,6 +10638,46 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 212 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 or 6 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "4 GB / 64 GB, 4 GB / 128 GB, 6 GB / 128 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory card supported; OPPO does not state the maximum size on this sheet.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
         }
       }
@@ -10415,6 +10725,46 @@
           "label": "Weight",
           "value": "Approx. 177 g",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 256 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "SD 3.0 memory cards are supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C audio.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
         }
       }
     },
@@ -10454,6 +10804,41 @@
         "weight": {
           "label": "Weight",
           "value": "Approx. 187 g",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 or 12 GB physical.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "8 GB / 256 GB, 12 GB / 256 GB, 12 GB / 512 GB. Mint Green is not listed with 512 GB.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "positioning": {
+          "label": "Navigation",
+          "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
         }
       }
