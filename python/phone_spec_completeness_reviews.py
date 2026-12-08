@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_r
 ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
-speaker_system phone_sensors wired_charge_reference audio_jack usb_otg
+speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection
 storage_expansion ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
@@ -209,6 +209,54 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('realme|p4x', 'storage_options'): 'https://www.realme.com/in/realme-p4x-5g/specs',
+    ('realme|p4x', 'storage_type'): 'https://www.realme.com/in/realme-p4x-5g/specs',
+    ('redmi|13 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|13 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|13 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|13 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|13 5g', 'display_protection'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|13 5g', 'manufacturer_update_policy'): 'https://www.mi.com/in/product/redmi-13-5g/specs/',
+    ('redmi|15 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-15-5g/specs/',
+    ('redmi|15 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-15-5g/specs/',
+    ('redmi|15 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-15-5g/specs/',
+    ('redmi|15 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-15-5g/specs/',
+    ('redmi|15 5g', 'build_material'): 'https://www.mi.com/in/product/redmi-15-5g/specs/',
+    ('redmi|15c 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-15c-5g/specs/',
+    ('redmi|15c 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-15c-5g/specs/',
+    ('redmi|15c 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-15c-5g/specs/',
+    ('redmi|15c 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-15c-5g/specs/',
+    ('redmi|15c 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-15c-5g/specs/',
+    ('redmi|17c 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-17c-5g/specs/',
+    ('redmi|17c 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-17c-5g/specs/',
+    ('redmi|17c 5g', 'audio_jack'): 'https://www.mi.com/in/product/redmi-17c-5g/specs/',
+    ('redmi|a3', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-a3/specs/',
+    ('redmi|a3', 'storage_options'): 'https://www.mi.com/in/product/redmi-a3/specs/',
+    ('redmi|a3', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-a3/specs/',
+    ('redmi|a3', 'display_protection'): 'https://www.mi.com/in/product/redmi-a3/specs/',
+    ('redmi|a3', 'build_material'): 'https://www.mi.com/in/product/redmi-a3/specs/',
+    ('redmi|a3x', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a3x', 'ram_type'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a3x', 'storage_options'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a3x', 'storage_type'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a3x', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a3x', 'display_protection'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a3x', 'manufacturer_update_policy'): 'https://www.mi.com/in/product/redmi-a3x/specs/',
+    ('redmi|a5', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-a5/specs/',
+    ('redmi|a5', 'manufacturer_update_policy'): 'https://www.mi.com/in/product/redmi-a5/specs/',
+    ('redmi|note 13 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-note-13-5g/specs/',
+    ('redmi|note 13 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-note-13-5g/specs/',
+    ('redmi|note 13 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-note-13-5g/specs/',
+    ('redmi|note 13 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-note-13-5g/specs/',
+    ('redmi|note 13 5g', 'storage_expansion'): 'https://www.mi.com/in/product/redmi-note-13-5g/specs/',
+    ('redmi|note 13 5g', 'display_protection'): 'https://www.mi.com/in/product/redmi-note-13-5g/specs/',
+    ('redmi|note 13 pro 5g', 'ram_capacity'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
+    ('redmi|note 13 pro 5g', 'ram_type'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
+    ('redmi|note 13 pro 5g', 'storage_options'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
+    ('redmi|note 13 pro 5g', 'storage_type'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
+    ('redmi|note 13 pro 5g', 'display_protection'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
+    ('redmi|note 13 pro 5g', 'build_material'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
+    ('redmi|note 13 pro 5g', 'manufacturer_update_policy'): 'https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/',
     ('realme|p1 5g', 'ram_capacity'): 'https://www.realme.com/in/realme-p1-5g/specs',
     ('realme|p1 5g', 'storage_options'): 'https://www.realme.com/in/realme-p1-5g/specs',
     ('realme|p1 5g', 'storage_type'): 'https://www.realme.com/in/realme-p1-5g/specs',
