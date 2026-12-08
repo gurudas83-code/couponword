@@ -1555,7 +1555,6 @@ APPLE_MODEL_SUPPLEMENTS = {
         "front_camera_system": "8MP front camera.",
         "battery_and_charging": "5000mAh typical battery with 25W fast charging.",
         "operating_system": "Android 15.",
-        "durability": "IP54 dust and splash resistance.",
         "network_support": "5G support with 12 5G bands.",
     },
     "samsung|galaxy f06 5g bahama": {
@@ -1564,7 +1563,6 @@ APPLE_MODEL_SUPPLEMENTS = {
         "front_camera_system": "8MP front camera.",
         "battery_and_charging": "5000mAh typical battery with 25W fast charging.",
         "operating_system": "Android 15.",
-        "durability": "IP54 dust and splash resistance.",
         "network_support": "5G support with 12 5G bands.",
     },
     "samsung|galaxy f16 5g": {
