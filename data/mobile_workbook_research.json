@@ -25040,11 +25040,11 @@
           "applicability": "MODEL_SHARED"
         },
         "rear_telephoto_mp": {
-          "value": 50,
+          "value": 200,
           "label": "Telephoto camera",
           "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
-          "checked_at": "2026-11-03",
-          "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW",
+          "checked_at": "2026-12-08",
+          "evidence_status": "MANUFACTURER_CORRECTED",
           "applicability": "MODEL_SHARED"
         },
         "front_mp": {

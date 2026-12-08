@@ -24773,37 +24773,89 @@
           "value": "219.8 g",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "161.4 × 75.3 × 9.20 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB in the manufacturer-listed India configuration.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "16 GB + 512 GB"
+          "label": "Internal storage",
+          "value": "512 GB in the manufacturer-listed India configuration.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.0, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.40 × 75.30 × 9.20 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Xiaomi Shield Glass.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 3000 nits (peak); HBM 1000 nits (typ)"
+          "value": "1,000 nits HBM (typical); 3,000 nits peak; not a sustained whole-screen peak figure.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "80 W; reverse wireless charging supported, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 capable; use depends on network and local availability.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo speakers, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-screen fingerprint reader.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "positioning": {
+          "label": "Satellite navigation",
+          "value": "GPS, Galileo, GLONASS, BeiDou and NavIC.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 2 over USB-C.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIMs.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
         "charging_port": {
           "label": "USB port",
           "value": "USB-C 3.2 Gen 2"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7 / Wi-Fi 6E / Wi-Fi 6"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (nano SIM + nano SIM)"
         }
       }
     },
@@ -24822,29 +24874,75 @@
           "value": "218.4 g",
           "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "162.9 × 77.6 × 8.29 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB in the manufacturer-listed India configuration.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "16 GB + 512 GB"
+          "label": "Internal storage",
+          "value": "512 GB in the manufacturer-listed India configuration.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.1, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.90 × 77.60 × 8.29 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Xiaomi Shield Glass 3.0.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 3500 nits (multi-scenario peak)"
+          "value": "3,500 nits multi-scenario peak brightness; not a sustained whole-screen peak figure.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "bluetooth": {
           "label": "Bluetooth",
-          "value": "Bluetooth 6.0 (Dual-Bluetooth)"
+          "value": "Bluetooth 6.0, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "50 W, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 7 Ready (Wi-Fi 6E / Wi-Fi 6 capability varies by region)"
+          "value": "Wi-Fi 7 capable; use depends on network and local availability.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported"
+          "value": "NFC listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "speaker_system": {
+          "label": "Speaker system",
+          "value": "Stereo speakers, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Ultrasonic in-screen fingerprint reader.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "positioning": {
+          "label": "Satellite navigation",
+          "value": "Xiaomi India lists support for Galileo, GLONASS, BeiDou, QZSS and NavIC.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
         "sim_type": {
           "label": "SIM",
