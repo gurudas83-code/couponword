@@ -22781,34 +22781,59 @@
           "label": "Weight",
           "value": "192 g"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "164.36 × 75.10 × 7.58 mm (H × W × D)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB / 12 GB + 512 GB"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 4500 nits (local peak)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 7",
-          "source_url": "https://www.vivo.com/in/products/v40-pro"
+          "label": "Internal storage options",
+          "value": "256 / 512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
         },
         "nfc": {
           "label": "NFC",
-          "value": "Not supported"
+          "value": "Not supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
         },
         "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM"
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "5,500 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "4,500 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.36 × 75.10 × 7.58 mm (H × W × D)"
         }
       }
     },
@@ -22834,34 +22859,88 @@
           "value": "192 g (Mist Gray); 200 g (Auspicious Gold); 201 g (Moonlit Blue)",
           "source_url": "https://www.vivo.com/in/products/param/v60"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 / 16 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 / 256 / 512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 2.2, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "6,500 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 90 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "5,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.53 × 76.96 × 7.53 mm (Mist Gray; 7.65 mm Auspicious Gold, 7.75 mm Moonlit Blue)"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB / 16 GB + 512 GB"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 5000 nits (local peak); 1500 nits max global",
-          "source_url": "https://www.vivo.com/in/products/v60"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB 2.0"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 2.4 GHz / 5 GHz"
         }
       }
     },
@@ -22886,33 +22965,88 @@
           "label": "Weight",
           "value": "187 g in Authentic Black; 194 g in Passion Red and Sand Beige"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 / 12 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "256 / 512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "vivo India lists NFC reader/writer and card-emulation modes.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "6,500 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 90 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "3D ultrasonic fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "5,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "157.52 × 74.33 × 7.40 mm (H × W × D; 7.59 mm Passion Red/Sand Beige)"
         },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB / 12 GB + 256 GB / 12 GB + 512 GB"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 5000 nits (local peak)"
-        },
         "charging_port": {
           "label": "USB port",
           "value": "USB 2.0"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 2.4 GHz, 5 GHz"
         }
       }
     },
@@ -22944,9 +23078,90 @@
           "label": "Weight",
           "value": "203 g"
         },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR4X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical SIMs, one SIM plus eSIM, or dual eSIM per vivo India; eSIM needs carrier support.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "OriginOS 7 (based on Android 17).",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "display_type": {
+          "label": "Display panel",
+          "value": "AMOLED, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum rated battery capacity",
+          "value": "7,015 mAh minimum rated (7,200 mAh typical), per vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 90 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "3D ultrasonic single-point fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
         "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 5000 nits (local peak)"
+          "label": "Local peak brightness",
+          "value": "5,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/v80"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on all three configurations announced by vivo India.",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-v80-with-4k-cinematic-video1-zeiss-co-engineered-imaging5-and-ai-creativity15-now-on-sale/"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "128 GB, 256 GB and 512 GB options announced by vivo India.",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-v80-with-4k-cinematic-video1-zeiss-co-engineered-imaging5-and-ai-creativity15-now-on-sale/"
         }
       }
     },
@@ -22976,39 +23191,94 @@
           "label": "Weight",
           "value": "186 g"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "150.83 × 71.76 × 7.99 mm (H × W × D)",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 / 16 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 16 GB + 512 GB",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
+          "label": "Internal storage options",
+          "value": "256 / 512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 5000 nits (local peak)",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 3.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported (reader mode only)",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
+          "value": "vivo India explicitly lists NFC reader mode.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
         "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (eSIM not supported)",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 2.4 GHz, 5 GHz",
+          "value": "2.4 and 5 GHz Wi-Fi, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "6,500 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum rated battery capacity",
+          "value": "6,340 mAh minimum rated (6,500 mAh typical), per vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 90 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "In-display optical fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "5,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "150.83 × 71.76 × 7.99 mm (H × W × D)",
           "source_url": "https://www.vivo.com/in/products/param/x200-fe"
         }
       }
@@ -23031,37 +23301,94 @@
           "value": "228 g (Titanium Gray); 223 g (Cosmos Black)",
           "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "162.36 × 75.95 × 8.49 mm (Titanium Gray; 8.20 mm Cosmos Black)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "16 GB + 512 GB"
+          "label": "Internal storage options",
+          "value": "512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 4500 nits (local peak)"
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)"
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported"
+          "value": "Supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 Gen 1 over USB-C.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM + eSIM"
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 2.4 GHz, 5 GHz, 6 GHz"
+          "value": "2.4, 5 and 6 GHz Wi-Fi hardware; 6 GHz use depends on local rules and compatible equipment.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "0.1–120 Hz LTPO per vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "6,000 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 90 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Ultrasonic fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "4,500 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.36 × 75.95 × 8.49 mm (Titanium Gray; 8.20 mm Cosmos Black)"
         }
       }
     },
@@ -23088,37 +23415,99 @@
           "value": "232 g (Eclipse Black); 237 g (Victory Green); excludes main display protective films",
           "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "162.98 × 76.81 × 8.19 mm (Eclipse Black; 8.49 mm Victory Green)"
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "16 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "16 GB + 512 GB"
+          "label": "Internal storage options",
+          "value": "512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 4500 nits (local peak)"
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X Ultra Pro, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2)"
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 6.0"
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "nfc": {
           "label": "NFC",
-          "value": "NFC supported"
+          "value": "Supported on the vivo India model.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "sim_type": {
-          "label": "SIM",
-          "value": "Dual nano-SIM (dual SIM dual active)"
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 2.4 GHz, 5 GHz, 6 GHz"
+          "value": "2.4, 5 and 6 GHz Wi-Fi hardware; 6 GHz use depends on local rules and compatible equipment.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 144 Hz, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "battery_capacity_description": {
+          "label": "Typical battery capacity",
+          "value": "6,600 mAh, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum rated battery capacity",
+          "value": "6,395 mAh minimum rated (6,600 mAh typical), per vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 100 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "3D ultrasonic single-point fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "display_brightness": {
+          "label": "Local peak brightness",
+          "value": "4,500 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.98 × 76.81 × 8.19 mm (Eclipse Black; 8.49 mm Victory Green)"
         }
       }
     },
@@ -23146,10 +23535,90 @@
           "label": "Ingress protection",
           "value": "IP68 and IP69"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "256 / 512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X Ultra, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4, 5 and 6 GHz Wi-Fi hardware; 6 GHz use depends on local rules and compatible equipment.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "OriginOS 7 (based on Android 17).",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "display_type": {
+          "label": "Display panel",
+          "value": "AMOLED, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum rated battery capacity",
+          "value": "7,605 mAh minimum rated (7,800 mAh typical), per vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "Up to 90 W wired with compatible vivo hardware.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "3D ultrasonic single-point fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
         "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 5000 nits (local peak); 2000 nits global peak",
-          "source_url": "https://www.vivo.com/in/products/x500-pro-max"
+          "label": "Local peak brightness",
+          "value": "5,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
         }
       }
     },
@@ -23187,6 +23656,81 @@
           "label": "Ingress protection",
           "value": "IP58 / IP59 / IPX8 / IPX9"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "12 GB in vivo India’s listed configuration options. Virtual memory is excluded.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "storage_options": {
+          "label": "Internal storage options",
+          "value": "512 GB across the manufacturer-listed India configurations.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "ram_type": {
+          "label": "RAM technology",
+          "value": "LPDDR5X Ultra, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "storage_type": {
+          "label": "Internal storage technology",
+          "value": "UFS 4.1, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Memory-card expansion is not supported, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "charging_port": {
+          "label": "Charging connector",
+          "value": "USB-C, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "sim_type": {
+          "label": "SIM slots",
+          "value": "Two physical nano-SIM slots, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4, 5 and 6 GHz Wi-Fi hardware; 6 GHz use depends on local rules and compatible equipment.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "comparison_software": {
+          "label": "Launch software",
+          "value": "OriginOS 7 (based on Android 17).",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "display_type": {
+          "label": "Display panel",
+          "value": "AMOLED, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum rated battery capacity",
+          "value": "6,670 mAh minimum rated (6,900 mAh typical), per vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "phone_sensors": {
+          "label": "Fingerprint reader",
+          "value": "Side-mounted capacitive fingerprint sensor, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "20 MP (front and front secondary)"
@@ -23198,14 +23742,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 5000 nits (local peak)"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 6.0"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 2.4 GHz, 5 GHz, 6 GHz"
         }
       }
     },
