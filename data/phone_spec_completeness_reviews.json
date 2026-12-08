@@ -13635,6 +13635,16 @@
         "weight": {
           "label": "Weight",
           "value": "Approximately 208 g"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "Up to 256 GB on the India specification sheet.",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs"
         }
       }
     },
@@ -13676,6 +13686,36 @@
         "weight": {
           "label": "Weight",
           "value": "205 g",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB physical.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Up to 1 TB via a hybrid SIM slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 3.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "manufacturer_update_policy": {
+          "label": "OS and security updates",
+          "value": "Xiaomi India lists 2 major Android upgrades and 4 years of security updates.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         }
       }
@@ -13732,6 +13772,31 @@
         "weight": {
           "label": "Weight",
           "value": "217 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB physical; virtual RAM is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "6 GB RAM / 128 GB or 8 GB RAM / 256 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
+        },
+        "build_material": {
+          "label": "Build materials",
+          "value": "Plastic back with metal camera trim.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
         }
       }
     },
@@ -13791,6 +13856,31 @@
         "weight": {
           "label": "Weight",
           "value": "211 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB, 6 GB or 8 GB physical; Memory Extension is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB; India sheet lists 4, 6 and 8 GB RAM versions.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Dedicated microSD with dual SIM; up to 1 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
         }
       }
     },
@@ -13823,6 +13913,21 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "660 nits typical; 810 nits in high-brightness mode"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB physical; Memory Extension is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB; India sheet lists 4 and 6 GB RAM versions.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/"
         }
       }
     },
@@ -13863,6 +13968,31 @@
         "weight": {
           "label": "Weight",
           "value": "199 g (Midnight Black, Lake Blue); 193 g (Olive Green)",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "3 GB, 4 GB or 6 GB physical.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "3 GB RAM / 64 GB, 4 GB RAM / 128 GB or 6 GB RAM / 128 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Dedicated microSD with dual SIM; up to 1 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 3.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
+        },
+        "build_material": {
+          "label": "Build materials",
+          "value": "Glass back on Midnight Black and Lake Blue; PU leather-texture back on Olive Green.",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
         }
       }
@@ -13906,6 +14036,41 @@
           "value": "199 g (Starry White, 4 GB / 128 GB India listing)",
           "source_url": "https://www.flipkart.com/redmi-a3x-midnight-black-128-gb/p/itmae02f9f3f765a",
           "source_kind": "exact_india_listing"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "3 GB or 4 GB physical; extended RAM is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "3 GB RAM / 64 GB or 4 GB RAM / 128 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "eMMC 5.1.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Dedicated microSD with dual SIM; up to 1 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass; grade not stated in the India sheet.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "manufacturer_update_policy": {
+          "label": "OS and security updates",
+          "value": "Xiaomi India lists 2 major Android updates and 3 years of security patches.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
         }
       }
     },
@@ -13937,6 +14102,16 @@
         "rear_video": {
           "label": "Rear video",
           "value": "1080p at 30 fps"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Dedicated microSD with dual SIM; up to 2 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
+        },
+        "manufacturer_update_policy": {
+          "label": "OS and security updates",
+          "value": "Xiaomi India lists 2 major Android updates and 4 years of security patches.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
         }
       }
     },
@@ -13971,6 +14146,36 @@
           "value": "174.5 g (reviewed India handset)",
           "source_url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
           "source_kind": "independent_model_review"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB, 8 GB or 12 GB physical; virtual memory is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "Up to 256 GB as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "microSD up to 1 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 5.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
         }
       }
     },
@@ -14009,6 +14214,41 @@
         "comparison_software": {
           "label": "Software / security support",
           "value": "Three major Android updates and four years of security patches stated by Xiaomi India"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical; virtual RAM is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "8 GB RAM / 128 GB, 8 GB RAM / 256 GB or 12 GB RAM / 256 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass Victus.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "build_material": {
+          "label": "Build materials",
+          "value": "Glass back.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "manufacturer_update_policy": {
+          "label": "OS and security updates",
+          "value": "Xiaomi India lists 3 major Android updates and 4 years of security patches.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
         }
       }
     },
