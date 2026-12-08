@@ -7491,6 +7491,48 @@
           "label": "Weight",
           "value": "198 g",
           "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB on the matched India listing.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X on the matched India model.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "India storage configurations",
+          "value": "128 GB with 8 GB RAM on the matched India listing.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "MicroSD up to 1 TB using a hybrid slot on the matched India model.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 on the matched India listing.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not listed as supported on the matched India model.",
+          "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7510,6 +7552,36 @@
           "label": "Weight",
           "value": "186 g",
           "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=609"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 4.1.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC is listed.",
+          "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Up to 50 W with compatible Motorola TurboPower wireless equipment.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=613"
         }
       }
     },
@@ -7565,6 +7637,11 @@
           "label": "Weight",
           "value": "190 g",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/22960522674321-What-are-the-dimensions-weight-of-Phone-2a"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "No expandable storage.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/22960532929425-Is-there-expandable-memory-storage-on-Phone-2a"
         }
       }
     },
@@ -7584,6 +7661,21 @@
           "label": "Weight",
           "value": "190 g",
           "source_url": "https://in.nothing.tech/pages/beta-program"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.74 × 76.32 × 8.55 mm (H × W × D).",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/26184942377489-What-are-the-dimensions-of-Phone-2a-Plus"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Not supported.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/26184927928337-Does-Phone-2a-Plus-support-wireless-charging"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "No expandable storage.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/26185272353169-Is-there-expandable-memory-storage-on-Nothing-Phone"
         }
       }
     },
@@ -7630,6 +7722,11 @@
           "label": "Weight",
           "value": "218 g",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/36457446865169-What-are-the-dimensions-and-weight-of-Nothing-Phone-3"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "No expandable storage.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/36457421024017-Does-Nothing-Phone-3-have-expandable-memory"
         }
       }
     },
@@ -7650,6 +7747,21 @@
           "label": "Weight",
           "value": "201 g",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/32978945259281-What-are-the-dimensions-and-weight-of-the-Phone-3a"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.52 × 77.50 × 8.35 mm (H × W × D).",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/32978945259281-What-are-the-dimensions-and-weight-of-the-Phone-3a"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Not supported.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/32978974952593-Does-the-Phone-support-wireless-charging"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "No eSIM on the India model; Nothing lists eSIM for Japan only.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/32978926804753-Does-the-Phone-support-eSIM"
         }
       }
     },
@@ -7677,6 +7789,26 @@
           "value": "211 g (reviewed India unit)",
           "source_url": "https://timesofindia.indiatimes.com/technology/reviews/nothing-phone-3a-pro-review-this-is-the-way-to-do-midrange-right/articleshow/120519155.cms",
           "source_kind": "independent_model_review"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Not supported.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/33045835772689-Does-the-Phone-support-wireless-charging"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "No eSIM on the India model; Nothing lists eSIM for Japan only.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/33045821782545-Does-the-Phone-support-eSIM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 is supported.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/33048464426769-Does-Nothing-Phone-support-WiFi-6"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "No expandable storage.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/33048453681553-Is-there-expandable-memory-storage-on-Nothing-Phone"
         }
       }
     },
@@ -7704,6 +7836,16 @@
           "label": "Weight",
           "value": "210 g",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/43270507668113-What-are-the-dimensions-weight-of-Phone-4a-Pro"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.66 × 76.62 × 7.95 mm (H × W × D).",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/43270507668113-What-are-the-dimensions-weight-of-Phone-4a-Pro"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Not supported.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/43227895171985-Does-the-Phone-support-wireless-charging"
         }
       }
     },
@@ -7755,6 +7897,16 @@
           "label": "Weight",
           "value": "210 g",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/47859704583569-What-are-the-dimensions-weight-of-Phone-4b"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not available on the India edition, per Nothing support.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/43193510116113-How-do-I-enable-NFC"
+        },
+        "wireless_charging": {
+          "label": "Wireless charging",
+          "value": "Not supported.",
+          "source_url": "https://support.nothing.tech/hc/en-us/articles/47859626450065-Does-the-Phone-support-wireless-charging"
         }
       }
     },
