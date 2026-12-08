@@ -209,6 +209,28 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('motorola|signature', 'ram_type'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/191001',
+    ('motorola|signature', 'storage_type'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/191001',
+    ('motorola|signature', 'bluetooth'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/191001',
+    ('motorola|signature', 'wifi'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/191001',
+    ('motorola|signature', 'nfc'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/191001',
+    ('motorola|signature', 'wireless_charging'): 'https://www.motorola.in/smartphones-motorola-signature/p?skuId=613',
+    ('nothing|phone 2a', 'storage_expansion'): 'https://support.nothing.tech/hc/en-us/articles/22960532929425-Is-there-expandable-memory-storage-on-Phone-2a',
+    ('nothing|phone 2a plus', 'dimensions'): 'https://support.nothing.tech/hc/en-us/articles/26184942377489-What-are-the-dimensions-of-Phone-2a-Plus',
+    ('nothing|phone 2a plus', 'wireless_charging'): 'https://support.nothing.tech/hc/en-us/articles/26184927928337-Does-Phone-2a-Plus-support-wireless-charging',
+    ('nothing|phone 2a plus', 'storage_expansion'): 'https://support.nothing.tech/hc/en-us/articles/26185272353169-Is-there-expandable-memory-storage-on-Nothing-Phone',
+    ('nothing|phone 3', 'storage_expansion'): 'https://support.nothing.tech/hc/en-us/articles/36457421024017-Does-Nothing-Phone-3-have-expandable-memory',
+    ('nothing|phone 3a', 'dimensions'): 'https://support.nothing.tech/hc/en-us/articles/32978945259281-What-are-the-dimensions-and-weight-of-the-Phone-3a',
+    ('nothing|phone 3a', 'wireless_charging'): 'https://support.nothing.tech/hc/en-us/articles/32978974952593-Does-the-Phone-support-wireless-charging',
+    ('nothing|phone 3a', 'sim_type'): 'https://support.nothing.tech/hc/en-us/articles/32978926804753-Does-the-Phone-support-eSIM',
+    ('nothing|phone 3a pro', 'wireless_charging'): 'https://support.nothing.tech/hc/en-us/articles/33045835772689-Does-the-Phone-support-wireless-charging',
+    ('nothing|phone 3a pro', 'sim_type'): 'https://support.nothing.tech/hc/en-us/articles/33045821782545-Does-the-Phone-support-eSIM',
+    ('nothing|phone 3a pro', 'wifi'): 'https://support.nothing.tech/hc/en-us/articles/33048464426769-Does-Nothing-Phone-support-WiFi-6',
+    ('nothing|phone 3a pro', 'storage_expansion'): 'https://support.nothing.tech/hc/en-us/articles/33048453681553-Is-there-expandable-memory-storage-on-Nothing-Phone',
+    ('nothing|phone 4a pro', 'dimensions'): 'https://support.nothing.tech/hc/en-us/articles/43270507668113-What-are-the-dimensions-weight-of-Phone-4a-Pro',
+    ('nothing|phone 4a pro', 'wireless_charging'): 'https://support.nothing.tech/hc/en-us/articles/43227895171985-Does-the-Phone-support-wireless-charging',
+    ('nothing|phone 4b', 'nfc'): 'https://support.nothing.tech/hc/en-us/articles/43193510116113-How-do-I-enable-NFC',
+    ('nothing|phone 4b', 'wireless_charging'): 'https://support.nothing.tech/hc/en-us/articles/47859626450065-Does-the-Phone-support-wireless-charging',
     ('motorola|edge 50 fusion', 'nfc'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366',
     ('motorola|edge 50 fusion', 'charging_port'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366',
     ('motorola|edge 50 fusion', 'positioning'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366',
@@ -532,6 +554,13 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('motorola|moto g86 power', 'ram_capacity'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
+    ('motorola|moto g86 power', 'ram_type'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
+    ('motorola|moto g86 power', 'storage_options'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
+    ('motorola|moto g86 power', 'storage_expansion'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
+    ('motorola|moto g86 power', 'bluetooth'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
+    ('motorola|moto g86 power', 'wifi'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
+    ('motorola|moto g86 power', 'nfc'): 'https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8',
     ('motorola|edge 70', 'ram_type'): 'https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5',
     ('motorola|edge 70', 'ram_capacity'): 'https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5',
     ('motorola|edge 70', 'storage_options'): 'https://www.flipkart.com/motorola-edge-70/p/itmc5fb119ade9e5',
@@ -727,6 +756,18 @@ HINDI_EXTRA_LABELS = {
     "Manufacturer-rated video playback": "कंपनी के अनुसार वीडियो प्लेबैक",
     "Apple-rated video playback": "Apple के अनुसार वीडियो प्लेबैक",
 }
+
+
+def extra_spec_entries(card, *, hindi=False):
+    """Audited extra facts as spec-sheet entries (python/spec_sheet.py)."""
+    out = []
+    for key, fact in (card.get("audit_extra_specifications") or {}).items():
+        if not fact.get("label") or fact.get("value") in (None, ""):
+            continue
+        out.append({"key": "", "label": HINDI_EXTRA_LABELS.get(fact["label"], fact["label"]) if hindi else fact["label"],
+                    "value": str(fact["value"]), "source": fact.get("source_url"),
+                    "source_label": SOURCE_LABELS.get(fact.get("source_kind"), ("Manufacturer source", "कंपनी का स्रोत"))[int(hindi)]})
+    return out
 
 
 def render_extra_specs(card, *, hindi=False):

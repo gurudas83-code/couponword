@@ -66,21 +66,21 @@ class EightMarketAdditionsTests(unittest.TestCase):
                 self.assertIn("Generic smartphone illustration", page)
                 for site in ("Amazon", "Flipkart", "Croma"):
                     self.assertIn("Search " + site + " for this model", page)
-                core = page.split('<dl class="cr-detail-facts">', 1)[1].split("</dl>", 1)[0]
-                count = sum(core.count(">" + label + "</a>") for label in
-                            ("Maker source", "Manufacturer source", "Chipset manufacturer",
-                             "Independent hardware check"))
-                self.assertEqual(count, len(card["specifications"]))
+                # Grouped spec sheet: every shown row keeps its own source link.
+                core = page.split('<div class="cw-spec-sheet">', 1)[1]
+                rows = core.count("<li><span>")
+                self.assertGreaterEqual(rows, 2)
+                self.assertEqual(core.count('class="spec-source-mark"'), rows)
+                self.assertTrue(all(field["source_url"] in core for field in card["specifications"].values()))
                 added = card.get("audit_extra_specifications", {})
                 if added:
-                    audit = page.split('<section class="phone-audit-extra">', 1)[1].split("</section>", 1)[0]
-                    self.assertEqual(audit.count("<dt>"), len(added))
-                    self.assertTrue(all(fact["source_url"] in audit for fact in added.values()))
+                    # Audited extras are merged into the same grouped sheet.
+                    self.assertTrue(all(fact["source_url"] in core for fact in added.values()))
                     self.assertFalse(added.keys() & card["specifications"].keys())
                 else:
-                    self.assertNotIn('<section class="phone-audit-extra">', page)
+                    self.assertNotIn('<section class="phone-audit-extra">', page)  # retired markup
                 if gpu := card["specifications"].get("gpu"):
-                    self.assertIn('<dt>GPU</dt>', page)
+                    self.assertIn('<li><span>GPU</span>', page)
                     self.assertIn(gpu["source_url"], page)
                 self.assertNotIn('"@type": "Offer"', page)
                 self.assertNotIn("Verified listing", page)

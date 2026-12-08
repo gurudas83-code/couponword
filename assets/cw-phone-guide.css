@@ -1,0 +1,32 @@
+.guide-summary{font-size:1.08rem;line-height:1.7;max-width:760px}
+.guide-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.25rem}
+.guide-jump a{padding:.4rem .8rem;border:1px solid #c8d4df;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:600}
+.guide-price{border:1px solid #cfe3d8;background:#f4fbf7;border-radius:14px;padding:1rem 1.25rem;margin:1.25rem 0}
+.guide-price h2{margin-top:0}
+.guide-price-from{font-size:1rem;margin:.25rem 0 .75rem}
+.guide-price-from strong{font-size:1.9rem;color:#14532d;margin-right:.35rem}
+.guide-price-from span{color:#4b5d55}
+.guide-table-wrap{overflow-x:auto}
+.guide-price-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+.guide-price-table th,.guide-price-table td{padding:.65rem .8rem;border-bottom:1px solid #e3ece7;text-align:left;font-size:.95rem}
+.guide-price-table thead th{background:#e6f3ec;font-size:.85rem}
+.guide-price-table small{font-weight:400;color:#4b5d55}
+.guide-now{font-weight:700;color:#14532d}
+.guide-note{font-size:.88rem;color:#4b5d55;line-height:1.6;margin:.6rem 0 0}
+.guide-retail{margin:.8rem 0 0;font-weight:600}
+.guide-source{white-space:nowrap}
+.guide-fit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.guide-fit-grid>div{border-radius:12px;padding:.9rem 1.1rem}
+.guide-fit-good{background:#eef8f1;border:1px solid #cde8d6}
+.guide-fit-bad{background:#fdf3f1;border:1px solid #f3d6cf}
+.guide-fit h3{margin:.1rem 0 .4rem;font-size:1.02rem}
+.guide-fit-good h3{color:#1f6b3a}.guide-fit-bad h3{color:#9b2c2c}
+.guide-fit ul,.guide-new ul{margin:0;padding-left:1.2rem;line-height:1.7}
+.guide-compare{margin:1.5rem 0}
+.guide-compare div{display:flex;flex-wrap:wrap;gap:.5rem}
+.guide-compare a{padding:.55rem .9rem;border-radius:10px;background:#123b63;color:#fff;text-decoration:none;font-weight:600}
+.guide-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:.7rem 1rem;margin:.5rem 0;background:#fff}
+.guide-faq summary{font-weight:600;cursor:pointer}
+.guide-faq p{margin:.6rem 0 0;line-height:1.7}
+.guide-sources ul{line-height:1.9}
+.guide-sources .guide-source{white-space:normal;overflow-wrap:anywhere}

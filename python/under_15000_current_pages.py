@@ -17,7 +17,7 @@ def esc(x): return html.escape(str(x), quote=True)
 
 def page(title, description, canonical, body, *, index=True, reviewed=False, guide_highlights=False):
     robots = "index,follow" if index else "noindex,follow"
-    return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{SITE}{canonical}"><link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"><style>.u15{{max-width:1100px;margin:2rem auto;padding:1rem}}.u15 table{{border-collapse:collapse;width:100%}}.u15 td,.u15 th{{padding:.65rem;border-bottom:1px solid #d8dfd6;text-align:left;vertical-align:top}}.u15 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}}.u15 article{{padding:1rem;border:1px solid #d8dfd6;border-radius:14px;background:#fff}}.u15 small,.muted{{color:#59665f}}.u15 a{{overflow-wrap:anywhere}}.u15-list-card{{display:grid;gap:.48rem;align-content:start;min-width:0}}.u15-list-card :is(h2,h4,p){{margin:.15rem 0}}.u15-list-card h2,.u15-list-card h4{{font-size:1.13rem}}.u15-highlight{{padding:.44rem .6rem;border-radius:8px;background:#edf7f3;color:#20483d;font-weight:650}}.u15-price-state{{color:#284a5a;font-size:.85rem}}.u15-actions{{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}}.u15-actions a{{font-size:.87rem;display:inline-flex;align-items:center;min-height:44px;font-weight:750}}.u15-list-card summary{{font-size:.85rem;min-height:44px;cursor:pointer;font-weight:650;padding-top:.45rem;border-top:1px solid #e2ebe7}}.compare-button{{display:inline-block;padding:.55rem .8rem;border-radius:8px;background:#123b63;color:#fff;text-decoration:none;font-weight:700}}.compare-table{{overflow-x:auto;border:1px solid #d8dfd6;border-radius:12px;background:#fff}}.compare-table table{{min-width:1500px}}.compare-table th:first-child{{position:sticky;left:0;background:#f7fafc;z-index:1}}</style>{REVIEW_STYLE if reviewed else ""}{STANDOUT_STYLE if reviewed or guide_highlights else ""}</head><body data-cw-theme="navy-mint"><main class="u15">{body}</main></body></html>'''
+    return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{SITE}{canonical}"><link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207"><style>.u15{{max-width:1100px;margin:2rem auto;padding:1rem}}.u15 table{{border-collapse:collapse;width:100%}}.u15 td,.u15 th{{padding:.65rem;border-bottom:1px solid #d8dfd6;text-align:left;vertical-align:top}}.u15 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}}.u15 article{{padding:1rem;border:1px solid #d8dfd6;border-radius:14px;background:#fff}}.u15 small,.muted{{color:#59665f}}.u15 a{{overflow-wrap:anywhere}}.u15-list-card{{display:grid;gap:.48rem;align-content:start;min-width:0}}.u15-list-card :is(h2,h4,p){{margin:.15rem 0}}.u15-list-card h2,.u15-list-card h4{{font-size:1.13rem}}.u15-highlight{{padding:.44rem .6rem;border-radius:8px;background:#edf7f3;color:#20483d;font-weight:650}}.u15-price-state{{color:#284a5a;font-size:.85rem}}.u15-actions{{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}}.u15-actions a{{font-size:.87rem;display:inline-flex;align-items:center;min-height:44px;font-weight:750}}.u15-list-card summary{{font-size:.85rem;min-height:44px;cursor:pointer;font-weight:650;padding-top:.45rem;border-top:1px solid #e2ebe7}}.compare-button{{display:inline-block;padding:.55rem .8rem;border-radius:8px;background:#123b63;color:#fff;text-decoration:none;font-weight:700}}.compare-table{{overflow-x:auto;border:1px solid #d8dfd6;border-radius:12px;background:#fff}}.compare-table table{{min-width:1500px}}.compare-table th:first-child{{position:sticky;left:0;background:#f7fafc;z-index:1}}</style>{REVIEW_STYLE if reviewed else ""}{STANDOUT_STYLE if reviewed or guide_highlights else ""}</head><body data-cw-theme="navy-mint"><main class="u15">{body}</main></body></html>'''
 
 
 def is_model_page(url):
@@ -89,6 +89,14 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     if gpu:
         rows += (f'<div><dt>GPU</dt><dd>{esc(short_gpu(gpu))} '
                  f'<small>{evidence_link(gpu["source_url"], display_label(gpu))}</small></dd></div>')
+    from python.spec_sheet import render as render_spec_sheet
+    from python.phone_spec_completeness_reviews import extra_spec_entries
+    entries = [{"key": "", "label": key, "value": value, "source": model["source"], "source_label": primary_source}
+               for key, value in model["specs"].items()]
+    if gpu:
+        entries.append({"key": "gpu", "label": "GPU", "value": short_gpu(gpu), "source": gpu["source_url"],
+                        "source_label": display_label(gpu)})
+    sheet = render_spec_sheet(entries + extra_spec_entries(exact_audit_card or {}))
     offers = "".join(f'<li><strong>{esc(store)} · {esc(variant)}</strong><br>'
                      + (f'₹{price:,} observed listing' if price else 'Current price unverified')
                      + f' · {esc(state)}<br>{evidence_link(url, "Open exact listing")}</li>'
@@ -115,8 +123,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <p><strong>Historical:</strong> {esc(model["launch_price"])}</p>{disclosure}</section>
 <section class="review-box" id="specs"><h2>Documented India specifications</h2>
 <p>Unknown fields are marked. Manufacturer claims and launch reporting are not independent performance tests.</p>
-<dl class="review-facts">{rows}</dl></section>
-{render_extra_specs(exact_audit_card or {})}
+{sheet}</section>
 <section class="review-box" id="sources"><h2>Manufacturer and evidence</h2><p>{esc(model["make_note"])}</p>
 <ul>{refs}</ul><p>Retail references and any conditional offer are separate from launch pricing.</p></section>'''
 
@@ -159,7 +166,9 @@ def publish(destination: Path):
             continue
         model_page = is_model_page(m.get("manufacturer"))
         row_link = f' <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a>' if model_page else ''
-        specs=''.join(f'<tr><th>{esc(k)}</th><td>{esc(v)}{row_link}</td></tr>' for k,v in m['specs'].items())
+        from python.spec_sheet import render as render_spec_sheet
+        sheet_rows=[{"key":"","label":k,"value":v,"source":m["manufacturer"] if model_page else None,
+                     "source_label":"OEM source"} for k,v in m['specs'].items()]
         if m["route"] == "infinix-note-50x-5g":
             verified = source_manifest()["models"]["infinix|note 50x"]["fields"]
             for key in ("ram_type", "storage_type", "storage_expansion", "display_brightness",
@@ -167,8 +176,9 @@ def publish(destination: Path):
                         "charging_port", "speaker_system", "phone_sensors"):
                 fact = verified.get(key)
                 if fact and fact.get("source_url") and not fact.get("status"):
-                    specs += (f'<tr><th>{esc(fact["label"])}</th><td>{esc(fact["value"])} '
-                              f'{evidence_link(fact["source_url"], "OEM source")}</td></tr>')
+                    sheet_rows.append({"key":"","label":fact["label"],"value":fact["value"],
+                                       "source":fact["source_url"],"source_label":"OEM source"})
+        specs_sheet=render_spec_sheet(sheet_rows)
         if model_page:
             spec_heading = "Complete manufacturer-backed specifications"
             spec_note = "Every row is linked to the manufacturer/OEM page. If a field says “confirm”, the OEM source did not provide a safe exact value in the reviewed record; it is deliberately not guessed."
@@ -177,7 +187,7 @@ def publish(destination: Path):
             spec_heading = "Specifications"
             spec_note = "This record holds only the maker’s home page, not a model page, so these rows are not manufacturer-confirmed. Values follow the market source linked below; a field that says “confirm” is deliberately not guessed."
             maker_link = evidence_link(m.get("manufacturer"), "Manufacturer website (home page, not a model page)")
-        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(m['evidence'])}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p><div style="overflow:auto"><table><tbody>{specs}</tbody></table></div><h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
+        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(m['evidence'])}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         (target/'index.html').write_text(page(m['name']+' under ₹15,000', 'Source-linked specifications, OEM link and dated India price reference for '+m['name'], route, detail, guide_highlights=True),encoding='utf-8')
     compare_rows=[]
     fields=[]

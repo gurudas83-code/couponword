@@ -441,6 +441,8 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <script defer src="/assets/discovery-analytics.js?v=20261104"></script>
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/page-feedback.css?v=20261112">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
+<link rel="stylesheet" href="/assets/cw-phone-guide.css?v=20261208">
 {hub_assets}
 <style>
 .page-shell{{max-width:1050px;margin:0 auto;padding:1rem}}
@@ -731,7 +733,14 @@ def render_model(card: dict, related: list[dict]) -> str:
     headline = f"{title} specifications in India"
     seo_title = search_title(title, dict(specs))
     description = f"{title} specs for India: {documented_topics(specs)}, each linked to its source, plus what to check before buying."
+    from python import phone_page_guides as guides
+    guide = guides.guide_for(slug_for(card))
+    if guide:
+        seo_title = guide.get("title") or seo_title
+        description = guide.get("description") or description
+        headline = guide.get("h1") or headline
     rows = []
+    sheet_entries = []
     for key, item in display_specs(specs):
         label = specification_label(key, item)
         value = specification_value(key, item)
@@ -744,7 +753,16 @@ def render_model(card: dict, related: list[dict]) -> str:
         source_chain = " · " + link(device_source, "Phone chipset source", "noopener noreferrer") if device_source else ""
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                     f'<td>{link(source, source_label, "noopener noreferrer")}{source_chain} {source_note}</td></tr>')
+        sheet_entries.append({"key": key, "label": label, "value": value, "source": source, "source_label": source_label})
+    from python.phone_spec_completeness_reviews import extra_spec_entries
+    from python.spec_sheet import render as render_spec_sheet
+    spec_sheet_html = render_spec_sheet(sheet_entries + extra_spec_entries(card),
+                                        sources_note="Specs from the maker, not a hands-on review.")
     missing = missing_labels(card, specs)
+    if guide:
+        # Topics the buyer guide answers from the maker's page are no longer "unknown".
+        resolved = {str(x).casefold() for x in guide.get("resolved_unknowns") or []}
+        missing = [label for label in missing if label.casefold() not in resolved]
     # Mid-sentence list: lowercase plain words, keep acronyms (GPU, OIS, OS).
     incomplete = ", ".join(label if label[:2].isupper() else label[:1].lower() + label[1:] for label in missing)
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
@@ -753,6 +771,9 @@ def render_model(card: dict, related: list[dict]) -> str:
     budget_text = ('We have an older, dated store price for this phone. We use it only to place the phone in a budget range; '
                    'it is not today\'s price, a stock signal or a ranking input.' if c else
                    'We don\'t have a dated store price for this phone, so it is not placed in a budget range.')
+    if guide and guide.get("price"):
+        budget_text = (f'The prices above are Apple India store MRPs checked on {guides.nice_date(guide["price"]["current_checked"])}; '
+                       'store prices and offers change, so confirm the amount on the retailer page before buying.')
     retail = []
     direct_by_retailer = {
         str(item.get("retailer") or "").casefold(): item
@@ -830,11 +851,19 @@ def render_model(card: dict, related: list[dict]) -> str:
             'the exact listing with the retailer.</p><ul>' + "".join(entries) + '</ul></section>'
         )
     similar = "".join(render_card(item) for item in related)
+    if guide:
+        guide_retail = " · ".join(retail)
+        guide_top = (guides.summary_box(guide) + guides.jump_nav(guide) + guides.price_box(guide, guide_retail)
+                     + guides.fit_box(guide))
+        guide_mid = guides.new_box(guide) + guides.compare_box(guide)
+        guide_end = guides.faq_box(guide) + guides.sources_box(guide)
+    else:
+        guide_top = f'<p class="lead">{esc(description)}</p>\n'
+        guide_mid = guide_end = ""
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA SMARTPHONE RESEARCH / MANUFACTURER SOURCES</div>
 <h1>{esc(headline)}</h1>
-<p class="lead">{esc(description)}</p>
-<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
+{guide_top}<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
 {date_label}
 {checked_sources}
 {photo_html}
@@ -842,18 +871,15 @@ def render_model(card: dict, related: list[dict]) -> str:
 {model_decision_lens(card)}
 <section><h2>Key documented facts</h2><ul>{facts}</ul>
 <p>Use the exact source links in the table; a headline battery capacity or megapixel count does not establish real-world battery or camera quality.</p></section>
-<section><h2>Specifications and original sources</h2>
+<section id="specifications"><h2>Specifications and original sources</h2>
 <p>{len(display_specs(specs))} specs, each with a link to where we found it. If the phone comes in more than one RAM/storage version, check the one you want on the maker’s India page.</p>
-<div class="mobile-fact-table-wrap"><table class="mobile-fact-table"><caption>Specs from the maker, not a hands-on review</caption>
-<thead><tr><th scope="col">Field</th><th scope="col">Documented value</th><th scope="col">Original evidence</th></tr></thead>
-<tbody>{"".join(rows)}</tbody></table></div></section>
-{render_extra_specs(card)}
-<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
+{spec_sheet_html}</section>
+{guide_mid}<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
-<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
+{guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": headline, "url": canonical,
@@ -862,6 +888,8 @@ def render_model(card: dict, related: list[dict]) -> str:
          **({"dateModified": published_check} if published_check else {})},
         breadcrumb_schema(title, canonical),
     ]}
+    if guide and guides.faq_schema(guide):
+        schema["@graph"].append(guides.faq_schema(guide))
     return html_doc(seo_title, description, path, body, schema)
 
 

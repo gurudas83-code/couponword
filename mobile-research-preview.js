@@ -445,17 +445,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-az-071-080", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=comparison-audit-az-081-090", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-az-071-080", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=comparison-audit-az-081-090", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-az-071-080", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=comparison-audit-az-081-090", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -635,7 +635,7 @@
     ["display", "Display", /^display|display|screen|brightness|resolution|refresh/i],
     ["camera", "Camera", /camera|_mp$|ultrawide|telephoto|stabili|\bois\b|video/i],
     ["battery", "Battery and charging", /battery|charg|mah|runtime/i],
-    ["software", "Software and updates", /operating|launch_android|os_|security|software|update|android/i],
+    ["software", "Software and updates", /operating|launch_android|os_|^os$|\bos and|security|software|update|android/i],
     ["connectivity", "Connectivity", /network|5g|wi-?fi|bluetooth|connectivity|usb|nfc|sim|navigation|bands|audio|connector|speaker|positioning/i],
     ["build", "Build and design", /weight|dimension|ip_rating|ingress|durab|water|dust|build|colou?r|sensor|in_box|security$|enclosure|biometric|glass/i]
   ];
@@ -668,6 +668,7 @@
     if (!nums.length || !topic) return false;
     return others.some(function (other) {
       if (other === entry || specTopic(other.label) !== topic) return false;
+      if (entry.source && entry.source !== other.source) return false;
       var theirs = specNumbers(other.value);
       if (!nums.every(function (n) { return theirs.indexOf(n) >= 0; })) return false;
       return theirs.length > nums.length || String(other.value).length > String(entry.value).length ||
