@@ -579,14 +579,34 @@
           "value": "178 g",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple",
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB",
+          "label": "India storage options",
+          "value": "8 GB RAM / 128 GB or 8 GB RAM / 256 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Up to 1 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         }
       }
@@ -16164,13 +16184,34 @@
           "value": "204.5 g (standard finish); 199 g (PU leather finish)",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB or 12 GB physical; virtual RAM is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 3.1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "8 GB RAM / 256 GB, 12 GB RAM / 256 GB or 12 GB RAM / 512 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass Victus.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.4 × 74.2 × 8.9 mm (H × W × D) (Fusion Purple 9 mm thick)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 256 GB / 12 GB + 256 GB / 12 GB + 512 GB"
         },
         "charging_port": {
           "label": "USB port",
@@ -16209,6 +16250,26 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB-C with OTG"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "microSD supported through a hybrid slot; the India sheet does not state a capacity limit.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass; grade not stated in this sheet.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16268,13 +16329,34 @@
           "value": "205 g",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "6 GB or 8 GB physical.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Up to 1 TB via a hybrid SIM slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 3.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "168.6 × 76.28 × 8.3 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "6 GB + 128 GB / 8 GB + 128 GB (UFS 2.2)"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -16332,6 +16414,31 @@
         "weight": {
           "label": "Weight",
           "value": "210 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB or 6 GB physical; Virtual RAM is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
+        },
+        "storage_type": {
+          "label": "Storage technology",
+          "value": "UFS 2.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "4 GB RAM / 64 GB, 4 GB RAM / 128 GB or 6 GB RAM / 128 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "microSD up to 2 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16396,6 +16503,26 @@
           "label": "Weight",
           "value": "193 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "3 GB physical; up to 3 GB of virtual RAM is separate.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "3 GB RAM / 64 GB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Dedicated microSD up to 2 TB.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "171.79 × 79.77 × 8.26 mm"
@@ -16438,14 +16565,34 @@
           "label": "Rear video",
           "value": "Up to 1080p at 30 fps"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on the Black SM-A066BZKGINS SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "128 GB on this Black SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD support up to 1.5 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 March 2030 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkhins/buy/"
         },
         "charging_port": {
           "label": "USB port",
@@ -16487,14 +16634,29 @@
           "label": "Rear video",
           "value": "Up to 1080p at 30 fps"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on the Light Gray SM-A066BZADINS SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+        },
+        "storage_options": {
+          "label": "India storage options",
+          "value": "64 GB on this Light Gray SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD support up to 1.5 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkhins/buy/"
         },
         "charging_port": {
           "label": "USB port",
@@ -16561,6 +16723,26 @@
         "weight": {
           "label": "Weight",
           "value": "199 g"
+        },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "4 GB physical on the Black SM-A076BZKBINS SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD support up to 2 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 31 January 2032 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -16643,6 +16825,31 @@
           "label": "Weight",
           "value": "192 g"
         },
+        "ram_capacity": {
+          "label": "Physical RAM",
+          "value": "8 GB physical on the Blue Black SM-A166PZKIINS SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+        },
+        "storage_expansion": {
+          "label": "Storage expansion",
+          "value": "Hybrid microSD support up to 1.5 TB.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+        },
+        "connector_data_version": {
+          "label": "USB data version",
+          "value": "USB 2.0.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on this India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+        },
+        "security_update_end": {
+          "label": "Security updates through",
+          "value": "Samsung India lists 30 September 2030 for this SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "13 MP (F2.0)",
@@ -16661,11 +16868,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
-        },
-        "nfc": {
-          "label": "NFC",
-          "value": "NFC supported",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
         },
         "sim_type": {
