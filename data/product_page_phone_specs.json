@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "purpose": "Manufacturer-sourced technical specifications shown on /products/ phone pages linked from the smartphone buying guide.",
+  "policy": "Values come from the manufacturer's India specification page named in source_url. A field the manufacturer does not state is left out, never estimated.",
+  "products": {
+    "10": {
+      "model": "Redmi 13 5G",
+      "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+      "research_page": "/phones/redmi-13-5g/",
+      "checked_on": "2026-12-08",
+      "specs": [
+        ["Processor", "Qualcomm Snapdragon 4 Gen 2 AE (2× Cortex-A78 at 2.3 GHz + 6× Cortex-A55 at 2.0 GHz)"],
+        ["GPU", "Qualcomm Adreno (model not listed by Xiaomi)"],
+        ["RAM / storage", "6 GB or 8 GB RAM, 128 GB UFS 2.2; microSD up to 1 TB (hybrid slot)"],
+        ["Display", "6.79-inch FHD+ (2460 × 1080), up to 120 Hz, 240 Hz touch sampling, 550 nits (HBM)"],
+        ["Rear cameras", "108 MP main (f/1.75) + 2 MP macro; no ultrawide"],
+        ["Front camera", "13 MP (f/2.45)"],
+        ["Rear video", "1080p or 720p at 30 fps"],
+        ["Battery", "5030 mAh (typical)"],
+        ["Charging", "33 W wired (33 W charger in the box)"],
+        ["Software", "Xiaomi HyperOS based on Android 14; 2 major Android updates + 4 years of security updates"],
+        ["Water / dust resistance", "IP53"],
+        ["Dimensions / weight", "168.6 × 76.28 × 8.3 mm, 205 g"],
+        ["SIM / network", "Dual SIM (hybrid slot), dual 5G; SA n1/n3/n5/n8/n28/n40/n78"],
+        ["Connectivity", "Wi-Fi 5 (2.4 + 5 GHz), Bluetooth 5.0, USB-C, 3.5 mm headphone jack, IR blaster"],
+        ["Fingerprint", "Side-mounted"],
+        ["Colours", "Black Diamond, Hawaiian Blue, Orchid Pink"]
+      ]
+    },
+    "14": {
+      "model": "Apple iPhone 17e",
+      "source_url": "https://support.apple.com/en-in/126470",
+      "research_page": "/seo/apple-iphone-17e-512gb-india.html",
+      "checked_on": "2026-12-08",
+      "specs": [
+        ["Chip", "Apple A19 — 6-core CPU (2 performance + 4 efficiency), 4-core GPU, 16-core Neural Engine"],
+        ["Storage", "256 GB or 512 GB"],
+        ["Display", "6.1-inch Super Retina XDR OLED, 2532 × 1170 at 460 ppi; 800 nits typical, 1200 nits peak (HDR)"],
+        ["Rear camera", "48 MP Fusion main (26 mm, f/1.6, OIS); also enables 12 MP 2× telephoto crop (52 mm)"],
+        ["Front camera", "12 MP TrueDepth (f/1.9, autofocus)"],
+        ["Video", "Rear and front up to 4K Dolby Vision at 60 fps; 1080p slow motion up to 240 fps (rear)"],
+        ["Battery life", "Up to 26 hours video playback (up to 21 hours streamed) — Apple test"],
+        ["Charging", "Up to 50% in about 30 min with a 20 W or higher adapter (sold separately); MagSafe / Qi2 wireless up to 15 W"],
+        ["Water / dust resistance", "IP68 (up to 6 m for 30 minutes)"],
+        ["Dimensions / weight", "146.7 × 71.5 × 7.80 mm, 170 g"],
+        ["SIM / network", "Nano-SIM + eSIM; 5G (sub-6 GHz, 4×4 MIMO), Apple C1X modem"],
+        ["Connectivity", "Wi-Fi 6 (2×2 MIMO), Bluetooth 5.3, NFC with reader mode, USB-C"],
+        ["Security", "Face ID"],
+        ["Colours", "Black, White, Soft Pink"]
+      ]
+    },
+    "30": {
+      "model": "OnePlus Nord CE 5G",
+      "source_url": "https://www.oneplus.in/nord-ce-5g/specs",
+      "checked_on": "2026-12-08",
+      "note": "These are the specifications of the original OnePlus Nord CE 5G (2021). Newer models such as Nord CE4 or Nord CE 6 are different phones; check the exact model name on the retailer page.",
+      "specs": [
+        ["Processor", "Qualcomm Snapdragon 750G 5G"],
+        ["GPU", "Adreno 619"],
+        ["RAM / storage", "6 / 8 / 12 GB LPDDR4X; 128 / 256 GB UFS 2.1"],
+        ["Display", "6.43-inch Fluid AMOLED, 2400 × 1080 (410 ppi), 90 Hz"],
+        ["Rear cameras", "64 MP main (f/1.79) + 8 MP ultrawide (119°) + 2 MP mono"],
+        ["Front camera", "16 MP Sony IMX471 (f/2.45)"],
+        ["Video", "Rear up to 4K at 30 fps; front 1080p at 30/60 fps"],
+        ["Battery", "4500 mAh"],
+        ["Charging", "30 W Warp Charge 30T Plus"],
+        ["Software at launch", "OxygenOS based on Android 11"],
+        ["Dimensions / weight", "159.2 × 73.5 × 7.9 mm, 170 g"],
+        ["SIM", "Dual nano-SIM"],
+        ["Connectivity", "Wi-Fi 5 (2.4 + 5 GHz), Bluetooth 5.1, USB-C (USB 2.0), 3.5 mm headphone jack"],
+        ["Fingerprint", "In-display"],
+        ["Colours", "Blue Void, Charcoal Ink, Silver Ray"]
+      ]
+    },
+    "38": {
+      "model": "Samsung Galaxy M16 5G",
+      "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+      "checked_on": "2026-12-08",
+      "specs": [
+        ["Processor", "MediaTek Dimensity 6300, octa-core (2.4 GHz + 2.0 GHz)"],
+        ["RAM / storage", "6 GB RAM / 128 GB on the listing checked; microSD up to 1.5 TB (hybrid slot)"],
+        ["Display", "6.7-inch (16.91 cm) Super AMOLED, FHD+ 2340 × 1080, 90 Hz"],
+        ["Rear cameras", "50 MP main (f/1.8, autofocus) + 5 MP ultrawide (f/2.2) + 2 MP (f/2.4); no OIS"],
+        ["Front camera", "13 MP (f/2.0)"],
+        ["Video", "1080p at 30 fps"],
+        ["Battery", "5000 mAh (typical)"],
+        ["Charging", "Up to 25 W wired (charger sold separately)"],
+        ["Software", "Android with One UI; six OS upgrades and six years of security updates (Samsung India)"],
+        ["Water / dust resistance", "Not stated by Samsung India"],
+        ["Dimensions / weight", "164.4 × 77.9 × 7.9 mm, 191 g"],
+        ["SIM / network", "Dual nano-SIM (SIM 2 hybrid with microSD), 5G"],
+        ["Connectivity", "Wi-Fi 5 (2.4 + 5 GHz), Bluetooth 5.3, NFC, USB-C (USB 2.0); no 3.5 mm jack"],
+        ["Fingerprint", "Yes (fingerprint sensor listed)"]
+      ]
+    },
+    "57": {
+      "model": "Redmi Note 15 5G",
+      "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+      "checked_on": "2026-12-08",
+      "specs": [
+        ["Processor", "Qualcomm Snapdragon 6 Gen 3 (4 nm), octa-core up to 2.4 GHz"],
+        ["GPU", "Qualcomm Adreno"],
+        ["RAM / storage", "8 GB LPDDR4X, 128 GB or 256 GB UFS 2.2; microSD up to 1 TB (hybrid slot)"],
+        ["Display", "6.77-inch AMOLED, 2392 × 1080, up to 120 Hz; 3200 nits peak, 800 nits typical"],
+        ["Rear cameras", "108 MP main (f/1.7) with OIS + 8 MP ultrawide (f/2.2)"],
+        ["Front camera", "20 MP (f/2.2)"],
+        ["Video", "Rear up to 4K at 30 fps; front 1080p at 30 fps"],
+        ["Battery", "5520 mAh (typical)"],
+        ["Charging", "45 W wired; 18 W reverse wired"],
+        ["Software", "Xiaomi HyperOS 3; 4 years of OS updates + 6 years of security patches"],
+        ["Water / dust resistance", "IP65 + IP66"],
+        ["Dimensions / weight", "164 × 75.42 × 7.35 mm (Mist Purple 7.40 mm), 178 g"],
+        ["SIM / network", "Nano-SIM + hybrid (nano-SIM or microSD); 5G SA n1/n3/n5/n8/n28/n40/n78"],
+        ["Connectivity", "Wi-Fi 5 (2.4 + 5 GHz), Bluetooth 5.1, USB-C, IR blaster"],
+        ["Audio", "Dual speakers, Dolby Atmos"],
+        ["Fingerprint", "In-display"],
+        ["Colours", "Black, Glacier Blue, Mist Purple"]
+      ]
+    },
+    "69": {
+      "model": "Redmi Note 13 5G",
+      "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+      "research_page": "/phones/redmi-note-13-5g/",
+      "checked_on": "2026-12-08",
+      "specs": [
+        ["Processor", "MediaTek Dimensity 6080 (6 nm), 2× Cortex-A76 up to 2.4 GHz + 6× Cortex-A55"],
+        ["GPU", "Mali-G57 MC2"],
+        ["RAM / storage", "6 / 8 / 12 GB LPDDR4X, up to 256 GB UFS 2.2; microSD up to 1 TB (hybrid slot)"],
+        ["Display", "6.67-inch FHD+ AMOLED (2400 × 1080), 120 Hz, 1000 nits"],
+        ["Rear cameras", "108 MP main (f/1.75) + 8 MP ultrawide (f/2.2) + 2 MP macro (f/2.4)"],
+        ["Front camera", "16 MP"],
+        ["Rear video", "1080p or 720p at 30 fps"],
+        ["Battery", "5000 mAh (typical)"],
+        ["Charging", "33 W wired (33 W charger in the box)"],
+        ["Software at launch", "MIUI 14 based on Android 13"],
+        ["Water / dust resistance", "IP54"],
+        ["Dimensions / weight", "161.11 × 74.95 × 7.6 mm, 173.5 g"],
+        ["SIM / network", "Dual 5G SIM, hybrid slot"],
+        ["Connectivity", "Wi-Fi 5 (2.4 + 5 GHz), Bluetooth 5.3, USB-C, 3.5 mm headphone jack, IR blaster"],
+        ["Fingerprint", "Side-mounted"],
+        ["Colours", "Stealth Black, Prism Gold, Arctic White"]
+      ]
+    }
+  }
+}

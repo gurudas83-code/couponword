@@ -20,6 +20,7 @@ import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "coupons.json"
@@ -496,6 +497,53 @@ def render_verified_intelligence(product: dict) -> str:
     )
 
 
+PHONE_SPECS_FILE = ROOT / "data" / "product_page_phone_specs.json"
+
+
+def load_phone_specs() -> dict[str, dict]:
+    try:
+        payload = json.loads(PHONE_SPECS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    products = payload.get("products")
+    return products if isinstance(products, dict) else {}
+
+
+PHONE_SPECS = load_phone_specs()
+
+
+def render_phone_specs(product: dict) -> str:
+    entry = PHONE_SPECS.get(str(product.get("id") or "").strip())
+    if not isinstance(entry, dict):
+        return ""
+    source = str(entry.get("source_url") or "")
+    if not source.startswith("https://"):
+        return ""
+    rows = "".join(
+        "<tr><th>" + html.escape(str(label)) + "</th><td>" + html.escape(str(value)) + "</td></tr>"
+        for label, value in entry.get("specs") or []
+        if str(label).strip() and str(value).strip()
+    )
+    if not rows:
+        return ""
+    host = urlsplit(source).hostname or source
+    note = entry.get("note")
+    research = str(entry.get("research_page") or "")
+    return (
+        '<section class="phone-specs" data-spec-source="manufacturer">'
+        "<h2>Technical specifications</h2>"
+        + (f'<p class="intel-note">{html.escape(str(note))}</p>' if note else "")
+        + '<div class="spec-table-wrap"><table class="spec-table"><tbody>'
+        + rows
+        + "</tbody></table></div>"
+        + '<p class="intel-note">Source: <a href="' + html.escape(source) + '" rel="nofollow noopener">'
+        + html.escape(host) + "</a> (manufacturer), checked "
+        + html.escape(str(entry.get("checked_on") or "")) + ". Confirm the exact variant on the retailer page before buying.</p>"
+        + (f'<p><a href="{html.escape(research)}">Open the full Coupon World research page →</a></p>' if research.startswith("/") else "")
+        + "</section>"
+    )
+
+
 def render(product, products):
     multi_retailer_html = render_multi_retailer_section(
         product,
@@ -762,7 +810,7 @@ def render(product, products):
             '</section>'
         )
 
-    intelligence_html = render_verified_intelligence(product) + render_mobile_evidence(product)
+    intelligence_html = render_phone_specs(product) + render_verified_intelligence(product) + render_mobile_evidence(product)
 
     related_html = ""
     if cards:
