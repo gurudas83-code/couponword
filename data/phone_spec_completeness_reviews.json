@@ -23347,6 +23347,18 @@
           "label": "Local peak brightness",
           "value": "4,500 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,380 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/v40-pro",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23446,6 +23458,18 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/v60",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "4K video recording on both the front and rear cameras, as stated by vivo India.",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23544,6 +23568,24 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,320 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/v70-elite",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "4K at 60 fps on both the front and rear cameras, as stated by vivo India.",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23659,6 +23701,12 @@
           "label": "Internal storage options",
           "value": "128 GB, 256 GB and 512 GB options announced by vivo India.",
           "source_url": "https://vivonewsroom.in/press-release/vivo-v80-with-4k-cinematic-video1-zeiss-co-engineered-imaging5-and-ai-creativity15-now-on-sale/"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/v80",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23772,6 +23820,12 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23877,6 +23931,18 @@
           "label": "Local peak brightness",
           "value": "4,500 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro",
+          "checked_on": "2026-12-10"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,865 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/activity/x200-series-launch",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23992,6 +24058,12 @@
           "label": "Local peak brightness",
           "value": "4,500 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24103,6 +24175,12 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24214,6 +24292,12 @@
           "label": "Fingerprint reader",
           "value": "Side-mounted capacitive fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning, Wi-Fi positioning and geofencing.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6",
+          "checked_on": "2026-12-10"
         }
       }
     },
