@@ -17,9 +17,18 @@ IQOO_PARAMS = "https://www.iqoo.com/in/products/param/neo10"
 
 PIXEL_10 = "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
 PIXEL_10A = "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+PIXEL_9A = "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
 PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
 
 BUYER_NOTES = {
+    "google|pixel 10a": {
+        "fit": "Choose the Pixel 10a if you want a 183 g phone with a 6.3-inch OLED and Gorilla Glass 7i. It is 21 g lighter than the Pixel 10.",
+        "tradeoff": "The rear cameras are wide and ultrawide only. Choose the Pixel 10 if you often photograph distant subjects and want a separate 5× lens.",
+        "source": PIXEL_10A, "variants_source": PIXEL_10A,
+        "variants": (("8 GB + 256 GB", "The configuration on Google Store India. Check the seller lists the same RAM and storage before buying."),),
+        "facts": (("battery_minimum_mah", "Minimum battery capacity", "5,000 mAh minimum; 5,100 mAh typical. Neither is measured runtime.", PIXEL_10A),),
+        "faq": ("Do I get a newer processor than in the Pixel 9a?", "No. Google lists Tensor G4 on both and the same typical battery capacity. Compare the display glass and brightness before upgrading.", PIXEL_10A),
+    },
     "google|pixel 10": {
         "fit": "Choose the Pixel 10 if you want a 6.3-inch phone with a dedicated 10.8 MP 5× optical zoom camera for distant subjects.",
         "tradeoff": "It weighs 204 g. The Pixel 10a is lighter at 183 g if you can give up the dedicated telephoto.",
@@ -140,6 +149,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "google|pixel 10a": (
+        ("Pixel 10a", "", "Choose it for the 183 g weight and Gorilla Glass 7i. Google lists up to 2,000 nits HDR and 3,000 nits peak; those are different measurements.", PIXEL_10A),
+        ("Pixel 9a", "/phones/google-pixel-9a/", "If you already own one, the 10a still has the same Tensor G4 and 5,100 mAh typical battery. The 9a has Gorilla Glass 3 and is rated up to 1,800 nits HDR.", PIXEL_9A),
+        ("Pixel 10", "/phones/google-pixel-10/", "Pick it for a dedicated 5× optical telephoto or magnetic Qi2 charging. At 204 g, it is heavier than the 10a.", PIXEL_10),
+    ),
     "google|pixel 10": (
         ("Pixel 10", "", "The 10.8 MP 5× telephoto is the main reason to choose it over the 10a. Google also lists Qi2 wireless charging up to 15 W.", PIXEL_10),
         ("Pixel 10a", "/phones/google-pixel-10a/", "Choose the 183 g 10a if you want a lighter phone and only need its wide and ultrawide rear cameras.", PIXEL_10A),
@@ -194,6 +208,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "google|pixel 10a": (
+        ("Does the Pixel 10a support wireless charging?", "Yes. Google lists Qi-certified charging for the 10a. Do not assume it has the Pixel 10’s magnetic Pixelsnap charging.", PIXEL_10A),
+        ("Does a 45 W adapter mean the phone charges at 45 W?", "No. Google used a USB-C PPS adapter rated 45 W or higher for its roughly 50% in 30 minutes claim. That does not state the phone’s maximum draw.", PIXEL_10A),
+    ),
     "google|pixel 10": (
         ("Does the India Pixel 10 support magnetic wireless charging?", "Yes. Google lists Pixelsnap (Qi2-certified) wireless charging up to 15 W with compatible equipment.", PIXEL_10),
         ("Is 30 W the phone’s maximum wired charging draw?", "Google specifies a 30 W or higher USB-C PPS adapter. That adapter requirement does not state the phone’s maximum draw.", PIXEL_10),
