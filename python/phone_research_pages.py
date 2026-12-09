@@ -866,6 +866,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     path = HUB + slug_for(card) + "/"
     canonical = SITE + path
     specs = accepted_specs(card)
+    nord4 = card["model_key"] == "oneplus|nord 4"
     published_check = dated(card.get("research_checked_at"))
     from python.phone_guides import readable_check_date
     date_label = f'<p class="mobile-fact-small">Specs last checked against the maker’s pages on <time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>. This is a research date, not a price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
@@ -902,6 +903,14 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                     f'<td>{link(source, source_label, "noopener noreferrer")}{source_chain} {source_note}</td></tr>')
         sheet_entries.append({"key": key, "label": label, "value": value, "source": source, "source_label": source_label})
+    if nord4:
+        for key, label, value, url in (
+            ("body_material", "Build", "Aluminum unibody.", "https://www.oneplus.in/nord-4"),
+            ("android_updates", "Android upgrades", "At least four Android OS generations from launch.", "https://www.oneplus.in/nord-4/specs"),
+        ):
+            if not any(entry["key"] == key for entry in sheet_entries):
+                sheet_entries.append({"key": key, "label": label, "value": value, "source": url,
+                                      "source_label": "OnePlus India"})
     from python.phone_spec_completeness_reviews import extra_spec_entries
     from python.spec_sheet import render as render_spec_sheet
     spec_sheet_html = render_spec_sheet(sheet_entries + extra_spec_entries(card),
@@ -1029,6 +1038,40 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
 {guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
+</article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
+    if nord4:
+        # Editorial layout for this exact page only. Keep the shared source-backed
+        # sheet, retailer-search links, comparison tools and canonical route.
+        description = ("OnePlus Nord 4 India buying guide: who should buy it, 128 GB vs 256 GB storage, "
+                       "metal build, update promise and source-linked specs.")
+        seo_title = "OnePlus Nord 4 India: Buying Advice, Variants & Specs"
+        evidence = link("https://www.oneplus.in/nord-4/specs", "OnePlus India specifications")
+        build_source = link("https://www.oneplus.in/nord-4", "OnePlus India build and IP65 details")
+        body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
+<article><div class="eyebrow">INDIA BUYING GUIDE</div>
+<h1>{esc(headline)}</h1>
+<section class="cw-decision-lens" aria-labelledby="nord4-verdict"><div class="mobile-fact-note">
+<h2 id="nord4-verdict">Who should buy the OnePlus Nord 4?</h2>
+<p><strong>Consider it for the aluminum body, 100 W charging and long software support.</strong>
+Look elsewhere if you want a dedicated telephoto camera: the rear setup is a 50 MP main camera with OIS and an 8 MP ultrawide. {link("https://www.oneplus.in/nord-4/specs", "Original source")}.</p>
+<p><a href="#nord4-variants">Choose a variant</a> · <a href="#nord4-price">Check retailer listings</a> · <a href="#specifications">See full specs</a></p>
+</div></section>
+<section id="nord4-variants"><h2>128 GB or 256 GB?</h2>
+<div class="mobile-fact-grid">
+<div class="mobile-fact-card"><h3>8 GB + 128 GB</h3><p>Uses UFS 3.1. Pick this if the price saving matters more than extra space.</p></div>
+<div class="mobile-fact-card"><h3>8 GB or 12 GB + 256 GB</h3><p>Uses faster UFS 4.0. Pick this if you keep large games or shoot a lot of video.</p></div>
+</div><p class="mobile-fact-small">India configurations: {evidence}.</p></section>
+<section id="nord4-price"><h2>Check today’s price and stock</h2>
+<p>No verified current price is shown. These links open store searches; match the RAM and storage before buying.</p>
+<p class="mobile-fact-links">{" · ".join(retail)}</p></section>
+<section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet_html}</section>
+<section><h2>Buyer FAQs</h2>
+<details><summary>How long will it get updates?</summary><p>OnePlus promises at least four Android OS upgrades and six years of security updates, counted from launch, not from your purchase date. {evidence}.</p></details>
+<details><summary>Is a charger included in India?</summary><p>Yes. OnePlus lists a 100 W SUPERVOOC adapter in the India box. {evidence}.</p></details>
+<details><summary>Is it waterproof?</summary><p>It is rated IP65 for dust and water resistance. Do not treat it as safe to submerge. {build_source}.</p></details>
+</section>
+<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find Nord 4 in the catalogue")}</p></section>
+<details><summary>Unknowns and purchasing limitations</summary><p>This buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": headline, "url": canonical,
