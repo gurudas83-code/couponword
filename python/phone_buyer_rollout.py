@@ -20,7 +20,23 @@ PIXEL_10A = "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
 PIXEL_9A = "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
 PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
 
+IPHONE_16 = "https://support.apple.com/en-in/121029"
+IPHONE_16_PRO = "https://support.apple.com/en-in/121031"
+IPHONE_17 = "https://www.apple.com/in/iphone-17/"
+
 BUYER_NOTES = {
+    "apple|iphone 16": {
+        "fit": "Consider the iPhone 16 if you want a 170 g, 6.1-inch iPhone with the A18 chip and a 48 MP main camera.",
+        "tradeoff": "The 2× framing uses the main camera. If you regularly shoot distant subjects, compare the 16 Pro’s dedicated 5× lens; for smoother scrolling, compare the iPhone 17’s ProMotion display.",
+        "source": IPHONE_16, "variants_source": IPHONE_16,
+        "variants": (
+            ("128 GB", "A starting point if you mainly stream and keep few videos on the phone."),
+            ("256 GB", "Extra room for apps, photos and offline downloads without choosing the highest capacity."),
+            ("512 GB", "Consider this if you often keep large videos or files locally. Apple lists the capacity; that does not confirm present stock."),
+        ),
+        "facts": (("telephoto_framing", "2× camera framing", "The 48 MP Fusion main camera enables 12 MP 2× framing; there is no separate 2× rear lens.", IPHONE_16),),
+        "faq": ("Does it have a dedicated 2× lens?", "No. The 48 MP Fusion main camera provides the 12 MP 2× framing. The iPhone 16 Pro has a separate 5× telephoto camera.", IPHONE_16),
+    },
     "google|pixel 9a": {
         "fit": "Choose the 186 g Pixel 9a if you want a 6.3-inch OLED, a 5,100 mAh typical battery and Qi charging. Its Tensor G4 and India storage match the Pixel 10a.",
         "tradeoff": "The 10a has brighter quoted HDR output and Gorilla Glass 7i rather than Gorilla Glass 3. Neither has a dedicated telephoto; choose the Pixel 10 if 5× optical zoom matters.",
@@ -157,6 +173,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "apple|iphone 16": (
+        ("iPhone 16", "", "Choose it for the 170 g body and 6.1-inch display. The main camera handles 1× and 2× framing.", IPHONE_16),
+        ("iPhone 16 Pro", "/phones/apple-iphone-16-pro/", "Choose it for the dedicated 5× telephoto camera or ProMotion. At 199 g, it weighs 29 g more.", IPHONE_16_PRO),
+        ("iPhone 17", "/phones/apple-iphone-17/", "Compare for a 6.3-inch display with ProMotion up to 120 Hz and the 18 MP Center Stage front camera.", IPHONE_17),
+    ),
     "google|pixel 9a": (
         ("Pixel 9a", "", "The 186 g model has Qi charging and a 5,100 mAh typical battery. Google lists up to 1,800 nits HDR, separately from the 2,700 nits peak rating.", PIXEL_9A),
         ("Pixel 10a", "/phones/google-pixel-10a/", "Compare for Gorilla Glass 7i and up to 2,000 nits HDR brightness. Google lists the same Tensor G4, 8 GB RAM and 256 GB storage on both.", PIXEL_10A),
@@ -221,6 +242,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "apple|iphone 16": (
+        ("Which iPhone 16 storage sizes did Apple list?", "Apple’s specifications list 128 GB, 256 GB and 512 GB. Check what the seller currently stocks.", IPHONE_16),
+        ("Does the iPhone 16 use USB-C?", "Yes. Apple lists USB-C with USB 2 data transfer, up to 480 Mb/s. The connector shape does not imply USB 3 speeds.", IPHONE_16),
+    ),
     "google|pixel 9a": (
         ("Is 2,700 nits its HDR brightness?", "No. Google lists up to 1,800 nits for HDR and up to 2,700 nits peak separately.", PIXEL_9A),
         ("Does the Pixel 9a charge wirelessly?", "Yes. Google lists Qi-certified wireless charging. Do not assume compatibility with the dedicated magnetic charging features on the Pixel 10.", PIXEL_9A),
