@@ -209,6 +209,7 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('nothing|phone 4b', 'dimensions'): 'https://support.nothing.tech/hc/en-us/categories/43042083804945-Nothing-Phone-4b',
     ('motorola|edge 50 fusion', 'dimensions'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
     ('motorola|edge 50 fusion', 'audio_jack'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
     ('motorola|edge 50 fusion', 'microphones'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
@@ -1978,6 +1979,10 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('nothing|phone 2a', 'display_protection'): 'https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932',
+    ('nothing|phone 2a', 'display_brightness'): 'https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932',
+    ('nothing|phone 3a', 'wifi'): 'https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c',
+    ('nothing|phone 3a', 'nfc'): 'https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c',
     ('motorola|edge 70', 'wifi'): 'https://www.flipkart.com/motorola-edge-70-pantone-bronze-green-256-gb/p/itmc5fb119ade9e5',
     ('motorola|edge 70', 'nfc'): 'https://www.flipkart.com/motorola-edge-70-pantone-bronze-green-256-gb/p/itmc5fb119ade9e5',
     ('lava|bold n2', 'usb_otg'): 'https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c',
