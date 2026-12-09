@@ -185,7 +185,7 @@ def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
 def doc(title: str, desc: str, path: str, en_path: str, main: str,
-        *, indexed: bool = True, schema_type: str = "WebPage") -> str:
+        *, indexed: bool = True, schema_type: str = "WebPage", faq_schema: list[dict] | None = None) -> str:
     canonical = SITE + path
     en_url = SITE + en_path
     graph = {"@context": "https://schema.org", "@type": schema_type,
@@ -194,6 +194,10 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
                "name": "Coupon World", "url": SITE + "/"}}
     robots = "index,follow,max-image-preview:large" if indexed else "noindex,follow"
     jsonld = json.dumps(graph, ensure_ascii=False).replace("<", "\\u003c")
+    faq_jsonld = ""
+    if faq_schema:
+        faq_graph = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_schema}
+        faq_jsonld = f'<script type="application/ld+json">{json.dumps(faq_graph, ensure_ascii=False).replace("<", "\\u003c")}</script>'
     alts = (f'<link rel="alternate" hreflang="en-IN" href="{esc(en_url)}">'
             f'<link rel="alternate" hreflang="hi-IN" href="{esc(canonical)}">'
             f'<link rel="alternate" hreflang="x-default" href="{esc(en_url)}">') if en_path else ""
@@ -207,7 +211,7 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <meta property="og:description" content="{esc(desc)}">
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
-<script type="application/ld+json">{jsonld}</script></head>
+<script type="application/ld+json">{jsonld}</script>{faq_jsonld}</head>
 <body><a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header><nav aria-label="मुख्य नेविगेशन"><a class="brand" href="/">Coupon World</a>
 <a href="{HUB}">मोबाइल गाइड</a><a href="{PHONE_HUB}">फोन स्पेसिफिकेशन</a>
