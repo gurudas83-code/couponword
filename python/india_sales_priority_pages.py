@@ -93,8 +93,18 @@ def _detail(row):
       ' <a href="'+esc(f["source_url"])+'" rel="noopener noreferrer" target="_blank">Manufacturer source</a></dd></div>'
       for f in row["specs"])
     from python.spec_sheet import render as render_spec_sheet
-    sheet=render_spec_sheet([{"key":"","label":f["label"],"value":f["value"],"source":f["source_url"],
-                              "source_label":"Manufacturer source"} for f in row["specs"]])
+    entries = [{"key": "", "label": fact["label"], "value": fact["value"], "source": fact["source_url"],
+                "source_label": "Manufacturer source"} for fact in row["specs"]]
+    # This research page has its own editorial source. Include the audited
+    # rated battery only when both exact model identity and OEM URL match.
+    from python.phone_spec_completeness_reviews import source_manifest
+    reviewed = source_manifest()["models"].get(row["repository_model_key"], {}).get("fields", {})
+    rated = reviewed.get("battery_rated_mah")
+    if rated and not rated.get("status") and rated.get("source_url") == row["official_spec_url"]:
+        if not any(e["label"].casefold() == rated["label"].casefold() for e in entries):
+            entries.append({"key": "battery_rated_mah", "label": rated["label"], "value": rated["value"],
+                            "source": rated["source_url"], "source_label": "Manufacturer source"})
+    sheet = render_spec_sheet(entries)
     status="Also in our main phone list" if row["repository_snapshot_status"]=="EXISTING_232_MODEL" else "New addition, specs from the maker"
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> /
 <a href="{ROUTE}">India Q3 2026 market research</a> / {esc(title)}</p>

@@ -1923,6 +1923,20 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('poco|c85 5g', 'storage_expansion'): 'https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad',
+    ('poco|c85 5g', 'bluetooth'): 'https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad',
+    ('poco|f6 5g', 'display_protection'): 'https://www.flipkart.com/poco-f6-5g-black-512-gb/p/itm4b341425e7e8a?ov_redirect=true',
+    ('poco|f7', 'wifi'): 'https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a',
+    ('poco|f7', 'nfc'): 'https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a',
+    ('poco|f7', 'reverse_charging'): 'https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a',
+    ('poco|m7 5g', 'bluetooth'): 'https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f',
+    ('poco|m7 5g', 'wifi'): 'https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f',
+    ('poco|m7 5g', 'nfc'): 'https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f',
+    ('poco|m7 pro', 'usb_otg'): 'https://www.flipkart.com/poco-m7-pro-5g-olive-twilight-128-gb/p/itm39b8c2a99ab7d',
+    ('poco|m7 pro', 'bluetooth'): 'https://www.flipkart.com/poco-m7-pro-5g-olive-twilight-128-gb/p/itm39b8c2a99ab7d',
+    ('poco|m7 pro', 'wifi'): 'https://www.flipkart.com/poco-m7-pro-5g-olive-twilight-128-gb/p/itm39b8c2a99ab7d',
+    ('poco|m8 power 5g', 'usb_otg'): 'https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5',
+    ('poco|m8 power 5g', 'bluetooth'): 'https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5',
     ('oppo|a17', 'ram_type'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
     ('oppo|a17', 'storage_type'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
     ('oppo|a17', 'usb_otg'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
