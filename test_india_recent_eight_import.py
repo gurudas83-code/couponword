@@ -71,8 +71,9 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 image = f"assets/phone-illustrations/recent-india-pairs/{slug}.webp"
-                self.assertIn(f'src="/{image}"', html)
-                self.assertTrue((Path(folder) / image).is_file())
+                if card["model_key"] != "motorola|signature 27":
+                    self.assertIn(f'src="/{image}"', html)
+                    self.assertTrue((Path(folder) / image).is_file())
             for card in payload["model_cards"]:
                 detail = Path(folder) / card["detail_url"].lstrip("/") / "index.html"
                 content = detail.read_text(encoding="utf-8")
@@ -96,7 +97,12 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         self.assertIn(marker, content)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
-                self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
+                if card["model_key"] == "motorola|signature 27":
+                    self.assertNotIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
+                    self.assertNotIn("AI-generated illustration · NOT an actual model photo", content)
+                    self.assertNotIn("data-research-art=", content)
+                else:
+                    self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
                 if card["model_key"] == "vivo|x fold6":
                     for marker in ("India Research Status", "NOT an actual model photo",
                                    "2504 × 2312", "2528 × 1120", "Galaxy Z Fold7",

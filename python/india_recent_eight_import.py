@@ -458,7 +458,10 @@ def _detail_page(card: dict) -> str:
         ' GB storage · observed ' + escape(ref["checked_at"]) + ' on <a href="' +
         escape(ref["source_url"], quote=True) + '" rel="noopener noreferrer nofollow" target="_blank">' +
         escape(ref["retailer"]) + '</a>. Current price and local availability unverified.</p>') if ref else ""
-    visual = _review_views(card, name, linked=False)
+    # This model's local illustration is AI-generated, not a Motorola product photo.
+    # Omit it from this detail page until a suitable licensed product image is available.
+    hide_model_illustration = card["model_key"] == "motorola|signature 27"
+    visual = "" if hide_model_illustration else _review_views(card, name, linked=False)
     if fold6:
         status, editorial = _fold6_editorial(card)
         visual = visual.replace('alt="Two illustrated views of vivo X Fold6"',
@@ -515,7 +518,7 @@ def _detail_page(card: dict) -> str:
         '<article class="cr-detail"><h1>' + escape(name) + '</h1>'
         + intro
         + visual
-        + '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>'
+        + ("" if hide_model_illustration else '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>')
         + '<h2>Specifications</h2>' +
         (sheet if sheet else
          '<p>Manufacturer model source is recorded; technical fields are pending '
