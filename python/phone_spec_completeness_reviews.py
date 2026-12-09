@@ -1934,6 +1934,9 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('samsung|galaxy f22', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
+    ('samsung|galaxy m04', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1',
+    ('samsung|galaxy m04 128gb', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077',
     ('poco|x6 neo 5g', 'bluetooth'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
     ('poco|x6 neo 5g', 'wifi'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
     ('poco|x6 neo 5g', 'storage_expansion'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
