@@ -783,6 +783,24 @@
           "label": "Fingerprint reader",
           "value": "Side fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1,200 nits in High Brightness Mode (HBM).",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -914,6 +932,24 @@
           "label": "Fingerprint reader",
           "value": "Side fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1,200 nits in High Brightness Mode (HBM).",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22298,6 +22334,12 @@
           "label": "Fingerprint reader",
           "value": "In-display optical fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, GLONASS, Galileo, QZSS and BeiDou.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22416,6 +22458,24 @@
           "label": "Fingerprint reader",
           "value": "In-display optical fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "9,800 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "2,000 nits HBM, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22536,6 +22596,18 @@
           "label": "Fingerprint reader",
           "value": "Side-mounted fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,360 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22656,6 +22728,18 @@
           "label": "Fingerprint reader",
           "value": "Side-mounted fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,360 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22776,6 +22860,36 @@
           "label": "Fingerprint reader",
           "value": "In-display optical fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,850 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Up to 4K at 30 fps on front and rear cameras; vivo specifies OIS and EIS on the main camera and EIS on the front.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "2,000 nits HBM and 3,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS (L1), BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22899,6 +23013,18 @@
           "label": "Fingerprint reader",
           "value": "In-display optical, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "8,820 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Up to 4K at 30 fps on front and rear cameras, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23022,6 +23148,18 @@
           "label": "Fingerprint reader",
           "value": "In-display optical, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "8,820 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Up to 4K at 30 fps on front and rear cameras, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23112,6 +23250,24 @@
           "label": "Local peak brightness",
           "value": "2800 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,895 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/v30-pro",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, Galileo, GLONASS, QZSS, NavIC and GNSS.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+          "checked_on": "2026-12-10"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, ambient light, proximity, electronic compass and gyroscope.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+          "checked_on": "2026-12-10"
         }
       }
     },
