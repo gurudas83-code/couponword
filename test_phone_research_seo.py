@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_vivo_x500_pro_max_guide_separates_telephoto_from_accessory(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-x500-pro-max/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6.85-inch display', '7,800 mAh typical', '7,605 mAh rated',
+                      '256 GB and 512 GB', 'built-in stabilized 200 MP telephoto', '64 MP stabilized telephoto',
+                      'not in the standard phone box'):
+            self.assertIn(value, page)
+
     def test_vivo_x_fold6_guide_distinguishes_main_and_telephoto(self):
         page = (PUBLIC / "phones/new-india-mobiles/vivo-x-fold6/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '8.02-inch inner screen', '6.51-inch cover screen',

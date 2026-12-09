@@ -513,6 +513,13 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "vivo|x500 pro max":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the vivo X500 Pro Max?</h2>
+<p><strong>Consider it if you want a larger 6.85-inch display and a built-in stabilized 200 MP telephoto without buying a foldable.</strong> vivo lists 7,800 mAh typical and 7,605 mAh rated. That does not tell you how many hours it will last.</p>
+<h3>Which India variant?</h3><p>Both 256 GB and 512 GB configurations have 12 GB of physical RAM. Choose 512 GB if you routinely keep large video files on the phone.</p>
+<h3 id="buyer-comparison">Should you choose the smaller X500 Pro?</h3><p>The India X500 Pro has a 6.36-inch display and a dedicated 64 MP stabilized telephoto; its listed configuration is 12 GB + 256 GB. The Pro Max adds the larger screen, 512 GB option and a different telephoto. Compare practical framing and screen size rather than megapixels alone.</p>
+<details><summary>Is the 200 MP telephoto an accessory?</summary><p>No. It is part of the phone. The compatible telephoto extender is separate from the built-in lens and is not in the standard phone box.</p></details>
+<p><a href="https://www.vivo.com/in/products/param/x500-pro-max">vivo India Pro Max specifications</a> · <a href="https://www.vivo.com/in/products/param/x500-pro">vivo India X500 Pro specifications</a></p></section>""" + intro
     if card["model_key"] == "vivo|x fold6":
         intro = """<section id="buyer-verdict"><h2>Who should buy the vivo X Fold6?</h2>
 <p><strong>Consider it if you regularly need the 8.02-inch inner screen for documents or two apps side by side.</strong> The 6.51-inch cover screen handles quicker tasks without unfolding. The India phone has 6,900 mAh typical and 6,670 mAh rated capacity.</p>
