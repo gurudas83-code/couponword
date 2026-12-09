@@ -79,6 +79,12 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertNotIn("7,000 mAh rated 6,790 mAh", page)
             self.assertIn("6,790 mAh rated", page)
 
+    def test_vivo_y31_sales_page_compares_ingress_and_indian_variants(self):
+        page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y31-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'IP68 and IP69', 'IP65 for the Y21', '1608 × 720',
+                      '6 GB + 128 GB', '8 GB + 128 GB option not listed for the Y31', 'eMMC 5.1', 'second nano-SIM'):
+            self.assertIn(value, page)
+
     def test_vivo_y21_sales_page_displays_exact_india_buying_comparison(self):
         page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y21-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '44 W charging', '15 W for Y11', '6,500 mAh typical',

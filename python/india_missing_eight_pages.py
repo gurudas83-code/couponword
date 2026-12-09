@@ -217,6 +217,13 @@ def _research_page(card: dict) -> str:
 <details><summary>Can I expand the 128 GB storage?</summary><p>Yes. vivo India lists microSD support up to 2 TB. The slot is shared with the second nano-SIM, so use either that SIM or the memory card.</p></details>
 <details><summary>Does the Y21 5G come with a charger?</summary><p>vivo India lists a charger in the box and 44 W as the phone’s supported charging power. Check the exact India box contents if buying imported or used stock.</p></details>
 <p>Sources: <a href="https://www.vivo.com/in/products/param/y21-5g">vivo India Y21 specs</a> · <a href="https://shop.vivo.com/in/product/10340">India variants at vivo Store</a> · <a href="https://www.vivo.com/in/products/param/y11-5g">Y11 specs</a> · <a href="https://www.vivo.com/in/products/param/y31-5g">Y31 specs</a>.</p></section>"""
+    elif card["model_key"] == "vivo|y31 5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the vivo Y31 5G?</h2>
+<p><strong>Consider it if you want the higher ingress-protection rating within this vivo pair.</strong> vivo India lists IP68 and IP69 for the Y31 versus IP65 for the Y21. Ratings reflect controlled test conditions, not a reason to use the phone underwater. Both list a 6,500 mAh typical battery and 44 W charging.</p>
+<h3>Which India variant?</h3><p>Choose between 4 GB + 128 GB and 6 GB + 128 GB. The 6 GB version gives you more physical memory for switching apps, not more internal space. The 1608 × 720 LCD remains HD+ even when it refreshes at up to 120 Hz.</p>
+<h3 id="buyer-comparison">vivo Y31 5G vs Y21 5G</h3><p>The Y31 lists an 8 MP front camera and the higher IP ratings; the Y21 lists a 5 MP front camera and offers an 8 GB + 128 GB option not listed for the Y31. Pick the Y31 for the ratings. The Y21 offers more physical RAM and UFS 2.2 storage rather than the Y31’s eMMC 5.1; compare these if you often copy large files. Megapixels alone do not predict selfie quality.</p>
+<details><summary>Can I use a second SIM and a microSD card together?</summary><p>No. vivo India lists a hybrid slot that takes either a second nano-SIM or a microSD card.</p></details>
+<p>Sources: <a href="https://www.vivo.com/in/products/param/y31-5g">vivo India Y31 specifications</a> · <a href="https://www.vivo.com/in/products/param/y21-5g">vivo India Y21 specifications</a>.</p></section>"""
     body = f'''<p class="cr-crumb"><a href="/">Home</a> /
 <a href="{HUB}">Market additions</a> / {esc(name)}</p>
 <article class="cr-detail"><h1>{esc(name)}</h1>{buyer}
