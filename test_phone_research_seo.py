@@ -158,6 +158,13 @@ class ResearchSeoTests(unittest.TestCase):
                   'href="/phones/new-india-mobiles/redmi-17c-5g/"'):
             self.assertIn(x, page)
 
+    def test_redmi_15_buyer_distinguishes_reverse_charging_from_in_box(self):
+        page = (PUBLIC / "phones/under-15000/redmi-15-5g/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', '7,000 mAh typical', '6,000 mAh typical', '6 GB + 128 GB',
+                  '8 GB + 256 GB', '33 W in-box charger', '18 W refers to reverse charging',
+                  'href="/phones/under-15000/redmi-15c-5g/"'):
+            self.assertIn(x, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
