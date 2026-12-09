@@ -253,6 +253,16 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn('href="/phones/google-pixel-10-pro/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_pixel_10a_guide_explains_the_9a_and_10_tradeoffs(self):
+        page = (PUBLIC / "phones/google-pixel-10a/index.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+        for expected in ("21 g lighter", "5,000 mAh minimum", "Gorilla Glass 7i",
+                         "Qi-certified", "5× optical telephoto", "8 GB + 256 GB"):
+            self.assertIn(expected, page)
+        for route in ('/phones/google-pixel-9a/', '/phones/google-pixel-10/'):
+            self.assertIn(f'href="{route}"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
