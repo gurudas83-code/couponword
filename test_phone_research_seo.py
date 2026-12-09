@@ -376,6 +376,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_poco_x7_pro_buyer_guide_distinguishes_india_and_global_capacity(self):
+        page = (PUBLIC / "phones/poco-x7-pro/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "6,550 mAh typical", "6,410 mAh rated", "6,000 mAh typical",
+                  "8 GB + 256 GB", "12 GB + 256 GB", "itm8fdd9bc638443"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/iqoo-neo-10/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
