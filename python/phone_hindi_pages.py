@@ -285,9 +285,16 @@ def budget_30000_editorial(destination: Path) -> tuple[str, list[dict]]:
         variant_label = str(variant.get("variant") or "")
         seller = str(offer.get("retailer") or "").capitalize()
         checked = readable_check_date(str(offer["observed_at"])[:10])
+        spec_values = []
+        for field_key in ("display_type", "chipset", "battery_mah_typical"):
+            field = (card.get("specifications") or {}).get(field_key) or {}
+            value = field.get("value") if isinstance(field, dict) else None
+            if value:
+                spec_values.append(str(value))
+        key_specs = " · ".join(spec_values[:3]) or "Official spec page से verify करें"
         records.append(
             f'<tr data-budget-price="{price:g}"><th scope="row">{esc(model_title(card))}</th><td>{esc(variant_label or memory)}'
-            + f'</td><td><a href="{esc(source)}" rel="sponsored nofollow noopener">₹{price:,.0f}</a> · {esc(seller)}'
+            + f'</td><td>{esc(key_specs)}</td><td><a href="{esc(source)}" rel="sponsored nofollow noopener">₹{price:,.0f}</a> · {esc(seller)}'
               f'<br><small>देखा गया {esc(checked)}</small></td><td>{esc(best)}</td><td>{esc(watch)}</td></tr>'
         )
     cells = "".join(records) or '<tr><td colspan="5">इस बैंड में किसी सटीक वेरिएंट का दर्ज मूल्य नहीं मिला।</td></tr>'
@@ -309,9 +316,9 @@ def budget_30000_editorial(destination: Path) -> tuple[str, list[dict]]:
         for q, answer in faqs
     ]
     html = (
-        '<section id="budget-band" data-budget-floor="20000" data-budget-cap="30000"><h2>₹20,000 से ₹30,000 से कम: दर्ज वेरिएंट</h2>'
+        '<section class="budget-lanes" id="budget-band" data-budget-floor="20000" data-budget-cap="30000"><h2>₹20,000 से ₹30,000 से कम: दर्ज वेरिएंट</h2>'
         '<div class="table-wrap"><table><caption>दर्ज कीमत, वेरिएंट और खरीद से पहले क्या जाँचें</caption><thead><tr>'
-        '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Price snapshot</th>'
+        '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Key specs</th><th scope="col">Price snapshot</th>'
         '<th scope="col">किस काम के लिए देखें</th><th scope="col">क्या जाँचें</th></tr></thead><tbody>' + cells +
         '</tbody></table></div></section>'
         '<section><h2 id="hi-budget-30-category">Category verdicts</h2>'
