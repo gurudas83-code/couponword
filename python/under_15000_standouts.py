@@ -47,7 +47,7 @@ AUDIT_USE = {
 GUIDE_USE = {
     "boltt-ace-5g": ("6.79-inch, 120 Hz screen", "For buyers who want larger controls and smoother supported scrolling.",
                     "This is an HD+ screen, per India launch reporting."),
-    "oppo-a6x-5g": ("6,500 mAh + 45 W SUPERVOOC", "For buyers who value a larger rated battery and wired top-ups.",
+    "oppo-a6x-5g": ("6,500 mAh typical + 45 W SUPERVOOC", "For buyers who want a large battery and wired top-ups.",
                    "It is an HD+ LCD; rated charging depends on compatible equipment."),
     "realme-14x-5g": ("IP69 rating listed by realme", "For buyers who want a stated ingress-resistance rating.",
                      "Controlled test ratings do not mean waterproof or that liquid damage is covered."),
