@@ -19420,6 +19420,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 March 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.0 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19585,6 +19597,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 October 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19654,6 +19678,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19728,6 +19764,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 30 September 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19802,6 +19850,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 30 September 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19875,6 +19935,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,830 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19979,6 +20051,12 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.3 × 78.6 × 9.1 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20062,6 +20140,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 December 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20145,6 +20235,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 December 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
