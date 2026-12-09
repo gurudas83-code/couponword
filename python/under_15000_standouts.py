@@ -4,7 +4,7 @@ from html import escape
 # Takeaways are editorial use cases, not performance-test or exclusivity claims.
 # Audit rows resolve their relevant existing field-level evidence separately.
 AUDIT_USE = {
-    "iqoo-z10x-5g": ("6,500 mAh + 44 W wired", "For buyers who value rated capacity and quicker top-ups.",
+    "iqoo-z10x-5g": ("6,500 mAh typical + 44 W wired", "For buyers who want a large battery and quicker top-ups.",
                     "The audited 6/128 OEM listing was above ₹15,000.", "battery_and_charging"),
     "poco-m7-5g": ("6.88-inch, up-to-120 Hz screen", "For reading, scrolling and a larger touch area.",
                    "The display is HD+, not FHD+, and the audit is for the unlocked India 5G edition.", "display"),
