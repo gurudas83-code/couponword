@@ -127,13 +127,13 @@ def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, pho
     return f'''<section class="cw-decision-lens" aria-labelledby="buyer-verdict"><div class="mobile-fact-note">
 <h2 id="buyer-verdict">Who should buy the {escape(title)}?</h2>
 <p><strong>{escape(note["fit"])}</strong> {escape(note["tradeoff"])} {_source(note["source"], "Original source")}.</p>
-<p><a href="#buyer-variants">Choose a variant</a> · <a href="#buyer-retailers">Check retailer listings</a> · <a href="#specifications">See full specs</a></p>
+<p><a href="#buyer-variants">Choose a variant</a> · <a href="#buyer-retailers">Open retailer searches</a> · <a href="#specifications">See full specs</a></p>
 </div></section>
 {photo}
 <section id="buyer-variants"><h2>Choose an India variant</h2><div class="mobile-fact-grid">{cards}</div>
 <p class="mobile-fact-small">{_source(note["variants_source"], "India manufacturer source")}.</p>{exact_variants}</section>
-<section id="buyer-retailers"><h2>Check today’s price and stock</h2>
-<p>No verified current price is shown here. Match the RAM and storage on the retailer’s page.</p>
+<section id="buyer-retailers"><h2>Retailer search links</h2>
+<p>This page shows no prices or stock claims. Retailer searches may list other models; match the exact RAM and storage configuration before deciding.</p>
 <p class="mobile-fact-links">{" · ".join(retail_links)}</p></section>
 <section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet}</section>
 <section><h2>Buyer FAQ</h2><details><summary>{escape(question)}</summary><p>{escape(answer)} {_source(faq_source,"Original source")}.</p></details></section>'''
