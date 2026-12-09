@@ -14193,6 +14193,18 @@
           "label": "Physical RAM",
           "value": "6 GB physical on this edition; Dynamic RAM is separate.",
           "source_url": "https://www.realme.com/in/realme-c61-in"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,880 mAh rated on the India realme C61; 5,000 mAh is typical.",
+          "source_url": "https://www.realme.com/in/realme-c61-in/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Two nano-SIM slots plus a separate microSD slot.",
+          "source_url": "https://www.realme.com/in/realme-c61-in/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14256,6 +14268,24 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS.",
           "source_url": "https://www.realme.com/in/realme-c83/specs"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Two nano-SIM slots.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs",
+          "checked_on": "2026-12-09"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Rear video up to 1080p at 30 fps; front video up to 1080p at 30 fps with Retouch turned on.",
+          "source_url": "https://www.realme.com/in/realme-c83/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14318,6 +14348,12 @@
           "label": "Navigation",
           "value": "Dual-frequency GPS L1/L5; Galileo, BeiDou, QZSS and NavIC are listed.",
           "source_url": "https://www.realme.com/in/realme-gt-6/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
+          "source_url": "https://www.realme.com/in/realme-gt-6/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14381,6 +14417,12 @@
           "label": "Navigation",
           "value": "Dual-frequency GPS L1/L5; Galileo, BeiDou, QZSS and NavIC are listed.",
           "source_url": "https://www.realme.com/in/realme-gt-6t/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
+          "source_url": "https://www.realme.com/in/realme-gt-6t/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14456,6 +14498,12 @@
           "label": "Storage technology",
           "value": "UFS 4.0.",
           "source_url": "https://www.realme.com/in/realme-gt-7-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "6,850 mAh minimum; 7,000 mAh is typical on the India realme GT 7.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14522,6 +14570,36 @@
           "label": "Storage technology",
           "value": "UFS 4.0.",
           "source_url": "https://www.realme.com/in/realme-gt-7-pro"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "5,640 mAh minimum; 5,800 mAh is typical on the India realme GT 7 Pro.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11be); 2.4 GHz and 5 GHz listed by realme India.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the India realme GT 7 Pro.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Two nano-SIM slots.",
+          "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14585,6 +14663,18 @@
           "label": "Wi-Fi",
           "value": "Wi-Fi 5 (802.11ac), 2.4 and 5 GHz.",
           "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "6,235 mAh minimum; 6,300 mAh is typical on the India narzo 80 Lite 4G.",
+          "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Hybrid layout: two nano-SIMs, or one nano-SIM plus a microSD card.",
+          "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14660,6 +14750,24 @@
           "label": "Storage technology",
           "value": "eMMC 5.1.",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated (26.47 Wh); 7,000 mAh typical on the India narzo 100 Lite 5G.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14735,6 +14843,24 @@
           "label": "Storage technology",
           "value": "eMMC 5.1.",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated (26.47 Wh); 7,000 mAh typical on the India narzo 100 Lite 5G.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -14816,6 +14942,18 @@
           "label": "Headphone connector",
           "value": "USB-C digital and analog headphones supported.",
           "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,780 mAh rated (30.50 Wh), single-cell; 8,000 mAh typical on the India narzo 100x 5G.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
