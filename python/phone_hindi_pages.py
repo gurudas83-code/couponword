@@ -197,7 +197,8 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
     faq_jsonld = ""
     if faq_schema:
         faq_graph = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_schema}
-        faq_jsonld = f'<script type="application/ld+json">{json.dumps(faq_graph, ensure_ascii=False).replace("<", "\\u003c")}</script>'
+        faq_json = json.dumps(faq_graph, ensure_ascii=False).replace("<", "\\u003c")
+        faq_jsonld = f'<script type="application/ld+json">{faq_json}</script>'
     alts = (f'<link rel="alternate" hreflang="en-IN" href="{esc(en_url)}">'
             f'<link rel="alternate" hreflang="hi-IN" href="{esc(canonical)}">'
             f'<link rel="alternate" hreflang="x-default" href="{esc(en_url)}">') if en_path else ""
