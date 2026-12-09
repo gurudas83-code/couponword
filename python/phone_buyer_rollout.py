@@ -22,9 +22,22 @@ PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
 
 IPHONE_16 = "https://support.apple.com/en-in/121029"
 IPHONE_16_PRO = "https://support.apple.com/en-in/121031"
+IPHONE_17_PRO = "https://support.apple.com/en-in/125090"
 IPHONE_17 = "https://www.apple.com/in/iphone-17/"
 
 BUYER_NOTES = {
+    "apple|iphone 16 pro": {
+        "fit": "Consider the iPhone 16 Pro if you want a dedicated 120 mm-equivalent 5× telephoto and a 6.3-inch display with ProMotion up to 120 Hz.",
+        "tradeoff": "It weighs 199 g, 29 g more than the iPhone 16. Choose the lighter model if you rarely need a separate zoom lens.",
+        "source": IPHONE_16_PRO, "variants_source": IPHONE_16_PRO,
+        "variants": (
+            ("128 GB", "A starting point if you mostly stream and store videos elsewhere."),
+            ("256 GB or 512 GB", "More room for local photos and videos. Choose based on the space you already use."),
+            ("1 TB", "Apple lists this capacity for users who need a large on-device library; it does not confirm current stock."),
+        ),
+        "facts": (("native_telephoto_16_pro", "Dedicated telephoto", "12 MP, 120 mm equivalent, 5× optical telephoto with sensor-shift stabilisation and autofocus.", IPHONE_16_PRO),),
+        "faq": ("Does the iPhone 16 Pro have the same USB data speed as the iPhone 16?", "No. Apple lists up to 10 Gb/s USB 3 on the Pro with a compatible cable; the standard iPhone 16 is USB 2.", IPHONE_16_PRO),
+    },
     "apple|iphone 16": {
         "fit": "Consider the iPhone 16 if you want a 170 g, 6.1-inch iPhone with the A18 chip and a 48 MP main camera.",
         "tradeoff": "The 2× framing uses the main camera. If you regularly shoot distant subjects, compare the 16 Pro’s dedicated 5× lens; for smoother scrolling, compare the iPhone 17’s ProMotion display.",
@@ -173,6 +186,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "apple|iphone 16 pro": (
+        ("iPhone 16 Pro", "", "The separate 5× telephoto is the reason to choose it for distant subjects. It has a 6.3-inch ProMotion display.", IPHONE_16_PRO),
+        ("iPhone 16", "/phones/apple-iphone-16/", "Choose the 170 g model if a lighter phone matters more than a dedicated telephoto. Its 2× framing comes from the main camera.", IPHONE_16),
+        ("iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Compare its dedicated 4× telephoto and 8× optical-quality mode. The 8× mode is not a separate lens.", IPHONE_17_PRO),
+    ),
     "apple|iphone 16": (
         ("iPhone 16", "", "Choose it for the 170 g body and 6.1-inch display. The main camera handles 1× and 2× framing.", IPHONE_16),
         ("iPhone 16 Pro", "/phones/apple-iphone-16-pro/", "Choose it for the dedicated 5× telephoto camera or ProMotion. At 199 g, it weighs 29 g more.", IPHONE_16_PRO),
@@ -242,6 +260,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "apple|iphone 16 pro": (
+        ("Is the 5× telephoto a separate camera?", "Yes. Apple lists a separate 12 MP, 120 mm-equivalent 5× telephoto.", IPHONE_16_PRO),
+        ("How much storage can I choose?", "Apple lists 128 GB, 256 GB, 512 GB and 1 TB. Exact current stock depends on the seller.", IPHONE_16_PRO),
+    ),
     "apple|iphone 16": (
         ("Which iPhone 16 storage sizes did Apple list?", "Apple’s specifications list 128 GB, 256 GB and 512 GB. Check what the seller currently stocks.", IPHONE_16),
         ("Does the iPhone 16 use USB-C?", "Yes. Apple lists USB-C with USB 2 data transfer, up to 480 Mb/s. The connector shape does not imply USB 3 speeds.", IPHONE_16),
