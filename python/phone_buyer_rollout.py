@@ -22,10 +22,22 @@ PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
 
 IPHONE_16 = "https://support.apple.com/en-in/121029"
 IPHONE_16_PRO = "https://support.apple.com/en-in/121031"
+IPHONE_17_PRO_MAX = "https://support.apple.com/en-in/125091"
 IPHONE_17_PRO = "https://support.apple.com/en-in/125090"
 IPHONE_17 = "https://www.apple.com/in/iphone-17/"
 
 BUYER_NOTES = {
+    "apple|iphone 17 pro": {
+        "fit": "Choose the iPhone 17 Pro for a dedicated 4× telephoto in the 6.3-inch size. The standard iPhone 17 also has ProMotion but does not have a separate zoom camera.",
+        "tradeoff": "Pick the 17 Pro Max if you want a 6.9-inch screen. The 17 Pro is 206 g, 27 g lighter than the Pro Max.",
+        "source": IPHONE_17_PRO, "variants_source": IPHONE_17_PRO,
+        "variants": (
+            ("256 GB", "Start here if you do not keep a large video library locally."),
+            ("512 GB or 1 TB", "Choose more space if you keep large video projects or downloads on the phone; check exact stock with the retailer."),
+        ),
+        "facts": (("native_and_optical_quality_17_pro", "Dedicated telephoto and crop", "48 MP at 4× optical (100 mm equivalent); 12 MP optical-quality at 8× (200 mm equivalent) from the same camera.", IPHONE_17_PRO),),
+        "faq": ("Is 8× a separate physical lens?", "No. Apple lists a dedicated 4× telephoto lens and an 8× optical-quality mode from that camera.", IPHONE_17_PRO),
+    },
     "apple|iphone 16 pro": {
         "fit": "Consider the iPhone 16 Pro if you want a dedicated 120 mm-equivalent 5× telephoto and a 6.3-inch display with ProMotion up to 120 Hz.",
         "tradeoff": "It weighs 199 g, 29 g more than the iPhone 16. Choose the lighter model if you rarely need a separate zoom lens.",
@@ -186,6 +198,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "apple|iphone 17 pro": (
+        ("iPhone 17 Pro", "", "A dedicated 4× telephoto in the 6.3-inch size. The 8× optical-quality mode uses the same camera.", IPHONE_17_PRO),
+        ("iPhone 17", "/phones/apple-iphone-17/", "Choose the standard phone if you want a similar display size and 120 Hz ProMotion but do not need a dedicated zoom lens.", IPHONE_17),
+        ("iPhone 17 Pro Max", "/phones/apple-iphone-17-pro-max/", "Choose the larger 6.9-inch screen if you prefer the extra space and are comfortable carrying 233 g. It has the same 4× dedicated lens.", IPHONE_17_PRO_MAX),
+    ),
     "apple|iphone 16 pro": (
         ("iPhone 16 Pro", "", "The separate 5× telephoto is the reason to choose it for distant subjects. It has a 6.3-inch ProMotion display.", IPHONE_16_PRO),
         ("iPhone 16", "/phones/apple-iphone-16/", "Choose the 170 g model if a lighter phone matters more than a dedicated telephoto. Its 2× framing comes from the main camera.", IPHONE_16),
@@ -260,6 +277,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "apple|iphone 17 pro": (
+        ("Which storage options does Apple list?", "Apple lists 256 GB, 512 GB and 1 TB for the 17 Pro. Check availability with the seller.", IPHONE_17_PRO),
+        ("Does the Pro Max have the longer native zoom?", "No. Apple lists the 100 mm-equivalent 4× Fusion Telephoto for both models.", IPHONE_17_PRO_MAX),
+    ),
     "apple|iphone 16 pro": (
         ("Is the 5× telephoto a separate camera?", "Yes. Apple lists a separate 12 MP, 120 mm-equivalent 5× telephoto.", IPHONE_16_PRO),
         ("How much storage can I choose?", "Apple lists 128 GB, 256 GB, 512 GB and 1 TB. Exact current stock depends on the seller.", IPHONE_16_PRO),
