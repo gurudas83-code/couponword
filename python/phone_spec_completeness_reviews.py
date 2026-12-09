@@ -153,6 +153,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('tecno|pova 8 5g', "dimensions"): 'https://pova.me/products/pova-8-5g',
+    ('tecno|pova 8 pro 5g', "dimensions"): 'https://pova.me/products/pova-8-pro-5g',
+    ('tecno|pova curve 2', "dimensions"): 'https://pova.me/products/pova-curve-2-5g',
+    ('tecno|pova curve 5g', "dimensions"): 'https://pova.me/products/pova-curve',
     ('poco|x7 pro', 'battery_rated_mah'): 'https://www.mi.com/global/support/faq/details/KA-522489/',
     ('poco|x7 pro 5g', 'battery_rated_mah'): 'https://www.mi.com/global/support/faq/details/KA-522489/',
     ('realme|12 pro plus', 'rear_video'): 'https://www.realme.com/in/realme-12-pro-plus/specs',
@@ -1934,6 +1938,7 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('tecno|spark 50 5g', "dimensions"): 'https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6',
     ('samsung|galaxy f22', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
     ('samsung|galaxy m04', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1',
     ('samsung|galaxy m04 128gb', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077',
