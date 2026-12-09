@@ -1923,6 +1923,12 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('oppo|a17', 'ram_type'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
+    ('oppo|a17', 'storage_type'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
+    ('oppo|a17', 'usb_otg'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
+    ('oppo|a17', 'storage_expansion'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
+    ('oppo|a17', 'microphones'): 'https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca',
+    ('oppo|a38', 'dimensions'): 'https://www.flipkart.com/oppo-a38-glowing-gold-128-gb/p/itm8ae979c4999fd',
     ('oppo|a3x 128gb', 'ram_type'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
     ('oppo|a3x 128gb', 'storage_type'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
     ('oppo|a3x 128gb', 'dimensions'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
