@@ -196,6 +196,19 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn("OS upgrade promise", nord)
         self.assertNotIn("₹29,999", nord)
 
+    def test_nord4_rivals_has_all_sources_and_no_prices(self):
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        other = (PUBLIC / "phones/oneplus-13r/index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>OnePlus Nord 4 India: Specs, Variants &amp; Buying Guide</h1>", nord)
+        rivals = nord.split('<section id="nord4-rivals"', 1)[1].split("</section>", 1)[0]
+        for value in ("realme GT 6T", "POCO F6", "Snapdragon 8s Gen 3",
+                      "5,500 mAh", "5,000 mAh", "100 W", "120 W", "90 W",
+                      "www.oneplus.in/nord-4/specs", "www.realme.com/in/realme-gt-6t/specs",
+                      "www.mi.com/global/product/poco-f6/specs/"):
+            self.assertIn(value, rivals)
+        self.assertNotIn("₹", rivals)
+        self.assertNotIn('id="nord4-rivals"', other)
+
     def test_buyer_rollout_preserves_the_source_linked_sheet(self):
         expected = {
             "nothing-phone-3a": ("8 GB + 256 GB", "50 MP"),

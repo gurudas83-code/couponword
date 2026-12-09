@@ -1066,6 +1066,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         description = ("OnePlus Nord 4 India buying guide: who should buy it, 128 GB vs 256 GB storage, "
                        "metal build, update promise and source-linked specs.")
         seo_title = "OnePlus Nord 4 India: Buying Advice, Variants & Specs"
+        headline = "OnePlus Nord 4 India: Specs, Variants & Buying Guide"
         evidence = link("https://www.oneplus.in/nord-4/specs", "OnePlus India specifications")
         build_source = link("https://www.oneplus.in/nord-4", "OnePlus India build and IP65 details")
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
@@ -1075,7 +1076,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 <h2 id="nord4-verdict">Who should buy the OnePlus Nord 4?</h2>
 <p><strong>Consider it for the aluminum body, 100 W charging and long software support.</strong>
 Look elsewhere if you want a dedicated telephoto camera: the rear setup is a 50 MP main camera with OIS and an 8 MP ultrawide. {link("https://www.oneplus.in/nord-4/specs", "Original source")}.</p>
-<p><a href="#nord4-variants">Choose a variant</a> · <a href="#nord4-price">Check retailer listings</a> · <a href="#specifications">See full specs</a></p>
+<p><a href="#nord4-variants">Choose a variant</a> · <a href="#nord4-price">Check retailer listings</a> · <a href="#nord4-rivals">Compare rivals</a> · <a href="#specifications">See full specs</a></p>
 </div></section>
 <section id="nord4-variants"><h2>128 GB or 256 GB?</h2>
 <div class="mobile-fact-grid">
@@ -1085,13 +1086,27 @@ Look elsewhere if you want a dedicated telephoto camera: the rear setup is a 50 
 <section id="nord4-price"><h2>Check today’s price and stock</h2>
 <p>No verified current price is shown. These links open store searches; match the RAM and storage before buying.</p>
 <p class="mobile-fact-links">{" · ".join(retail)}</p></section>
+<section id="nord4-rivals" aria-labelledby="nord4-rivals-heading">
+<h2 id="nord4-rivals-heading">OnePlus Nord 4 vs realme GT 6T vs POCO F6</h2>
+<div class="mobile-fact-table-wrap" role="region" aria-label="Scrollable phone comparison" tabindex="0">
+<table class="mobile-fact-table" style="min-width:34rem">
+<caption>Manufacturer specifications for three alternatives. Swipe or scroll on a small screen.</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col">OnePlus Nord 4</th><th scope="col">realme GT 6T</th><th scope="col">POCO F6</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chipset</th><td>Snapdragon 7+ Gen 3</td><td>Snapdragon 7+ Gen 3</td><td>Snapdragon 8s Gen 3</td></tr>
+<tr><th scope="row">Battery (typical)</th><td>5,500 mAh</td><td>5,500 mAh</td><td>5,000 mAh</td></tr>
+<tr><th scope="row">Wired charging (up to)</th><td>100 W</td><td>120 W</td><td>90 W</td></tr>
+<tr><th scope="row">Original specifications</th><td>{evidence}</td><td>{link("https://www.realme.com/in/realme-gt-6t/specs", "realme India specs")}</td><td>{link("https://www.mi.com/global/product/poco-f6/specs/", "POCO specs")} · {link("https://www.flipkart.com/poco-f6-5g-titanium-256-gb/p/itme731d9a334947", "India configuration")}</td></tr>
+</tbody></table></div>
+<p>Choose what matters most: Nord 4 for the aluminum body, GT 6T for the higher rated wired charging power, or POCO F6 if you specifically want the Snapdragon 8s Gen 3. Wattage is not a measured charge time. This is not a current price or stock comparison.</p>
+<p>{link("/compare/", "Open the full comparison workspace")} · {link(search, "Find Nord 4 in the catalogue")}</p></section>
 <section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet_html}</section>
 <section><h2>Buyer FAQs</h2>
 <details><summary>How long will it get updates?</summary><p>OnePlus promises at least four Android OS upgrades and six years of security updates, counted from launch, not from your purchase date. {evidence}.</p></details>
 <details><summary>Is a charger included in India?</summary><p>Yes. OnePlus lists a 100 W SUPERVOOC adapter in the India box. {evidence}.</p></details>
 <details><summary>Is it waterproof?</summary><p>It is rated IP65 for dust and water resistance. Do not treat it as safe to submerge. {build_source}.</p></details>
 </section>
-<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find Nord 4 in the catalogue")}</p></section>
+
 <details><summary>Unknowns and purchasing limitations</summary><p>This buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
