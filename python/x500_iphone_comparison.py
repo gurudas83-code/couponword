@@ -76,7 +76,11 @@ def vivo_page(destination: Path) -> str:
         ("Availability", "India sale from 3 December 2026 through vivo e-store, Flipkart, Amazon and retail partners"),
     ]
     from python.spec_sheet import render as render_spec_sheet
-    sheet = render_spec_sheet([{"key": "", "label": k, "value": v} for k, v in facts])
+    spec_entries = [{"key": "", "label": k, "value": v} for k, v in facts]
+    spec_entries.append({"key": "positioning", "label": "Other navigation systems",
+                         "value": "BeiDou, GLONASS, Galileo, QZSS and NavIC; A-GPS, cellular and Wi-Fi positioning.",
+                         "source": VIVO_PARAM, "source_label": "vivo India specifications"})
+    sheet = render_spec_sheet(spec_entries)
     body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › vivo X500 Pro</p>
 <article class="hero"><span class="badge">Official India model · Research checked {CHECKED}</span>
 <h1>vivo X500 Pro Price in India and Full Specifications</h1>
