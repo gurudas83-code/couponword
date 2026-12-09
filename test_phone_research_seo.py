@@ -349,6 +349,15 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn('href="/phones/redmi-note-14-pro-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_f36_guide_does_not_confuse_charging_or_main_camera(self):
+        page = (PUBLIC / "phones/samsung-galaxy-f36-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "50 MP", "6 GB or 8 GB + 128 GB", "8 GB + 256 GB",
+                  "25 W", "45 W", "120 Hz Super AMOLED", "six years of security updates"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-a36-5g/"', page)
+        self.assertIn('href="/phones/samsung-galaxy-f70e-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

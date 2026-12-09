@@ -39,7 +39,22 @@ SAMSUNG_A56 = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-
 REDMI_NOTE14 = "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
 REDMI_NOTE14_PRO = "https://www.mi.com/in/product/redmi-note-14-pro-5g/specs/"
 
+SAMSUNG_F36 = "https://news.samsung.com/in/samsung-launches-galaxy-f36-5g-with-premium-leather-finish-segment-leading-camera-and-ai-innovations-in-india"
+SAMSUNG_F36_SPEC = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-onyx-black-128gb-sm-e366bzkbins/"
+SAMSUNG_F70E = "https://www.samsung.com/in/multistore/in_plus_store/feature.SM-E076BLGBINS/"
+
 BUYER_NOTES = {
+    "samsung|galaxy f36 5g": {
+        "fit": "Consider the Galaxy F36 5G if you want a stabilised 50 MP main camera and a 120 Hz Super AMOLED display.",
+        "tradeoff": "It supports 25 W wired charging. Compare the Galaxy A36 5G if you want 45 W; charging specifications do not give a full charge-time comparison.",
+        "source": SAMSUNG_F36, "variants_source": SAMSUNG_F36,
+        "variants": (
+            ("6 GB or 8 GB + 128 GB", "Samsung lists two RAM choices at 128 GB; pick the one that fits how many apps you keep open."),
+            ("8 GB + 256 GB", "Choose more internal space if you keep large video clips or offline files. Launch options do not confirm current retailer stock."),
+        ),
+        "facts": (("rear_ois_f36_buyer", "Main camera stabilisation", "The 50 MP main camera has optical image stabilisation. The 8 MP ultrawide and 2 MP camera are separate.", SAMSUNG_F36_SPEC),),
+        "faq": ("Which rear camera has OIS?", "Samsung highlights OIS on the 50 MP main camera; do not assume it applies to the ultrawide.", SAMSUNG_F36),
+    },
     "redmi|note 14 5g": {
         "fit": "Consider the Redmi Note 14 5G if you want a 120 Hz AMOLED display and a 50 MP Sony LYT-600 main camera with optical stabilisation.",
         "tradeoff": "Its 2× framing uses the main sensor; there is no separate telephoto lens. The IP64 rating covers splashes, not immersion.",
@@ -252,6 +267,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy f36 5g": (
+        ("Galaxy F36 5G", "", "Choose it for 50 MP OIS and a 120 Hz Super AMOLED display. Samsung’s launch promise is six Android upgrades and six years of security updates.", SAMSUNG_F36),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if you value 45 W wired charging; the F36 lists 25 W.", SAMSUNG_A56),
+        ("Galaxy F70e 5G", "/phones/samsung-galaxy-f70e-5g/", "Consider it if the maker-listed 6,000 mAh typical capacity matters more to you. Capacity alone does not establish longer runtime.", SAMSUNG_F70E),
+    ),
     "redmi|note 14 5g": (
         ("Redmi Note 14 5G", "", "Choose it for 120 Hz AMOLED and the stabilised 50 MP main camera if IP64 splash protection suits you.", REDMI_NOTE14),
         ("Redmi Note 14 Pro 5G", "", "Compare for the IP68 rating and the 5,500 mAh typical battery on the India specification sheet. Capacity alone does not establish longer runtime.", REDMI_NOTE14_PRO),
@@ -353,6 +373,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy f36 5g": (
+        ("Does it use the same charging power as the A36?", "No. Samsung lists 25 W for the F36 and 45 W for the A36.", SAMSUNG_F36),
+        ("How many updates did Samsung promise?", "Samsung’s India launch announcement lists six generations of Android upgrades and six years of security updates. This is a launch commitment, not six years remaining today.", SAMSUNG_F36),
+    ),
     "redmi|note 14 5g": (
         ("How much charging power does Xiaomi list?", "Xiaomi India lists 45 W charging for this India model; actual charging rates vary.", REDMI_NOTE14),
         ("Does IP64 cover submersion?", "No. Xiaomi describes the protection as splash resistance for this model, not an immersion rating.", REDMI_NOTE14),
