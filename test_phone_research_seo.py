@@ -324,6 +324,15 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_z10_lite_under_15000_uses_exact_oem_source_without_changing_price_status(self):
+        page = (PUBLIC / "phones/under-15000/iqoo-z10-lite-5g/index.html").read_text(encoding="utf-8")
+        for marker in ('id="buyer-verdict"', 'id="buyer-comparison"', 'id="buyer-variants"',
+                       'id="buyer-faq"', "6,000 mAh typical", "iQOO India exact model specifications",
+                       "not an immersion rating", "dated market reference"):
+            self.assertIn(marker, page)
+        self.assertIn('href="/phones/oneplus-n6-lite/"', page)
+        self.assertNotIn("This record holds only the maker", page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
