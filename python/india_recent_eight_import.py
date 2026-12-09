@@ -512,6 +512,12 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "redmi|17c 5g":
+        intro += """<section id="buyer-verdict"><h2>Who should buy the Redmi 17C 5G?</h2>
+<p><strong>Consider it for everyday 5G use if you want a newer starting software version.</strong> Xiaomi India lists HyperOS 3 based on Android 16, a 6,000 mAh typical battery, a 33 W charger in the box and up to 10 W reverse charging. Its 6.9-inch display is HD+ (1600 × 720), not Full HD+; choose a sharper screen if you read a lot of small text.</p>
+<h3>Which India variant?</h3><p>Both options have 128 GB storage. Choose 6 GB of physical RAM over 4 GB if you often switch between several apps. Xiaomi's advertised extended memory uses storage and is not extra physical RAM. A microSD card can add up to 1 TB of storage.</p>
+<h3 id="buyer-comparison">Redmi 17C 5G vs Redmi 15C 5G</h3><p>Both India models list a Dimensity 6300, 6,000 mAh typical battery, and a 33 W charger in the box. The 17C starts on Android 16, versus Android 15 on the 15C. If your priority is more physical memory, the 15C is also listed in an 8 GB + 128 GB configuration, compared with up to 6 GB physical RAM on the 17C. Xiaomi advertises two years of OS updates and four years of security updates for each; this is the stated policy, not an independent check of either phone's current software.</p>
+<p>Sources: <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">Xiaomi India 17C specs</a> · <a href="https://www.mi.com/in/product/redmi-17c-5g/">17C software policy</a> · <a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">15C specs</a> · <a href="https://www.mi.com/in/product/redmi-15c-5g/">15C software policy</a>.</p></section>"""
     if card["model_key"] == "vivo|v80":
         intro += """<section id="buyer-verdict"><h2>Who should buy the vivo V80?</h2>
 <p><strong>Consider it for portraits and travel video.</strong> The India model has a dedicated 50 MP stabilized telephoto alongside its 50 MP main camera. The telephoto gives you a tighter frame without moving closer. The 8 MP ultrawide has fixed focus, so don't choose this phone for close-up work with that lens.</p>
