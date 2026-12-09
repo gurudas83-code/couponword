@@ -20321,6 +20321,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.4 × 78.2 × 8.1 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,882 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20410,6 +20422,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "147.0 × 70.6 × 7.6 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,880 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20493,6 +20517,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "147.0 × 70.6 × 7.6 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,880 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20610,6 +20646,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.5 × 75.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20706,6 +20754,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.3 × 79.0 × 8.6 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20789,6 +20849,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 January 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "146.9 × 70.5 × 7.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,885 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20886,6 +20958,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 May 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.2 × 75.6 × 5.8 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,786 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20954,6 +21038,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.3 × 76.6 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -21055,6 +21151,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 January 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.4 × 75.8 × 7.3 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -21147,6 +21255,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 January 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.8 × 77.6 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
