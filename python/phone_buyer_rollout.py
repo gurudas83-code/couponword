@@ -51,8 +51,8 @@ BUYER_NOTES = {
         "faq": ("Is the ultrawide 12 MP?", "No. It is 8 MP; 12 MP is the front camera.", SAMSUNG),
     },
     "oneplus|13r": {
-        "fit": "Consider it for the Snapdragon 8 Gen 3 and a dedicated 50 MP 2× telephoto camera.",
-        "tradeoff": "It weighs 206 g. The front camera records up to 1080p at 30 fps, so skip it if you specifically need 4K selfie video.",
+        "fit": "Choose the 13R if you want Snapdragon 8 Gen 3, a 6,000 mAh typical battery and a dedicated 50 MP 2× lens for portraits.",
+        "tradeoff": "Choose the OnePlus 12 instead if you need 3× optical reach or wireless charging. The 13R weighs 206 g and its front camera tops out at 1080p at 30 fps.",
         "source": ONEPLUS, "variants_source": ONEPLUS,
         "variants": (
             ("12 GB + 256 GB", "UFS 4.0. Start here if you do not keep a large offline library."),
@@ -125,6 +125,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "oneplus|13r": (
+        ("OnePlus 13R", "", "A 50 MP 2× optical portrait lens, 6,000 mAh typical battery and 80 W wired charging. The India spec sheet lists wired charging only.", ONEPLUS),
+        ("OnePlus 12", "/phones/oneplus-12/", "Same Snapdragon 8 Gen 3, but a 3× telephoto and up to 50 W wireless charging. Heavier at 220 g, with a 5,400 mAh typical battery.", OP12_SPEC),
+        ("OnePlus 13", "/phones/oneplus-13/", "Choose it for Snapdragon 8 Elite, 3× optical zoom or up to 50 W wireless charging. It also has a 6,000 mAh typical battery.", OP13_SPEC),
+    ),
     "oneplus|13": (
         ("OnePlus 13", "", "Snapdragon 8 Elite, 6,000 mAh typical and up to 50 W wireless charging.", OP13_SPEC),
         ("OnePlus 12", "/phones/oneplus-12/", "Consider it if the same storage costs noticeably less and you still want 3× optical zoom and 50 W wireless charging.", OP12_SPEC),
@@ -169,6 +174,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "oneplus|13r": (
+        ("Does the OnePlus 13R record 4K selfie video?", "No. The front camera records up to 1080p at 30 fps; the rear camera supports 4K recording.", ONEPLUS),
+        ("Does 512 GB use faster storage than 256 GB?", "No. OnePlus India lists UFS 4.0 for both. Choose 512 GB for capacity, not a different storage standard.", ONEPLUS),
+    ),
     "oneplus|13": (
         ("Does the India model support eSIM?", "OnePlus India lists eSIM. Confirm that your carrier and plan support it.", OP13_SPEC),
         ("How fast can it charge?", "OnePlus lists up to 100 W wired and 50 W wireless with compatible charging equipment.", OP13_SPEC),
