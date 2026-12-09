@@ -343,6 +343,24 @@ def accepted_specs(card: dict) -> list[tuple[str, dict]]:
     return sorted(result, key=lambda row: str(row[1].get("label") or row[0]).casefold())
 
 
+
+def phone_detail_specs(card: dict) -> list[tuple[str, dict]]:
+    """Reconcile an exact-model manufacturer report with the prior India clock row."""
+    specs = accepted_specs(card)
+    if card.get("model_key") != "samsung|galaxy a37 5g":
+        return specs
+    result = []
+    for key, item in specs:
+        if key != "chipset" or "chip name not confirmed" not in specification_label(key, item):
+            result.append((key, item))
+            continue
+        result.append(("chipset", {"label": "Chipset", "value": "Samsung Exynos 1480",
+                                   "source_url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=174",
+                                   "checked_at": "2026-12-09"}))
+        result.append(("cpu_clock", {**item, "label": "CPU clock"}))
+    return result
+
+
 def eligible(card: dict) -> bool:
     # Existing 20 publisher-approved records preserve the original evidence
     # status contract. Additional models require a separately reviewed
@@ -631,7 +649,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     Vary the lens among documented topics to avoid duplicating the same boilerplate
     under every model.
     """
-    facts = dict(accepted_specs(card))
+    facts = dict(accepted_specs(card) if compact else phone_detail_specs(card))
     topics = (
         (("rear_main_mp", "ois"), "Camera evidence", "कैमरा प्रमाण",
          "A sensor resolution and an OIS claim do not establish better photographs. Compare similar original low-light and video samples before deciding.",
@@ -865,7 +883,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
     canonical = SITE + path
-    specs = accepted_specs(card)
+    specs = phone_detail_specs(card)
     nord4 = card["model_key"] == "oneplus|nord 4"
     from python import phone_buyer_rollout
     buyer_note = phone_buyer_rollout.BUYER_NOTES.get(card["model_key"])

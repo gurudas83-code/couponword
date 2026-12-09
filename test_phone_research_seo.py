@@ -434,6 +434,18 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_a37_has_confirmed_chip_and_preserves_india_sources(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a37-5g/index.html").read_text(encoding="utf-8")
+        hindi = (PUBLIC / "hi/phones/samsung-galaxy-a37-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Samsung Exynos 1480', 'CPU clock', '8 GB + 256 GB',
+                      '12 GB + 256 GB', 'Interim_Report.pdf#page=174', 'creativecommons.org/licenses/by/4.0',
+                      'href="/phones/samsung-galaxy-a36-5g/"'):
+            self.assertIn(value, page)
+        self.assertIn('Samsung Exynos 1480', hindi)
+        self.assertNotIn('chip name not confirmed', page)
+        self.assertNotIn('चिपसेट का नाम पक्का नहीं', hindi)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

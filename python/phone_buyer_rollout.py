@@ -71,7 +71,20 @@ A27_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-light-
 A27_LAUNCH = "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
 A27_SUPPORT = "https://news.samsung.com/in/samsung-galaxy-a27-5g-brings-an-immersive-display-and-awesome-intelligence-to-more-users"
 
+A37_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+A37_INDIA = "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-users-ai-tools-for-photo-editing-productivity-and-social-media"
+
 BUYER_NOTES = {
+    "samsung|galaxy a37 5g": {
+        "fit": "Choose the Galaxy A37 5G if you want its IP68-rated build, a 50 MP optically stabilised main camera and 45 W wired charging.",
+        "tradeoff": "The rear ultrawide is 8 MP and there is no dedicated telephoto, so compare camera samples if reach is the priority.",
+        "source": A37_SPEC, "variants_source": A37_INDIA,
+        "variants": (("8 GB + 128 GB", "For the same 8 GB of RAM with less internal storage."),
+                     ("8 GB + 256 GB", "For more room for offline videos and large apps without paying for more RAM."),
+                     ("12 GB + 256 GB", "For more physical RAM at the same storage capacity.")),
+        "facts": (),
+        "faq": ("Is the IP68 rating a reason to take it swimming?", "No. Samsung’s rating is for controlled freshwater test conditions, not routine swimming or beach use.", A37_SPEC),
+    },
     "samsung|galaxy a27 5g": {
         "fit": "Consider the Galaxy A27 5G if you want a 120 Hz Full HD+ AMOLED screen, a memory card for offline media, and long software support.",
         "tradeoff": "The 5 MP ultrawide has lower resolution than the A36’s 8 MP ultrawide. IP64 is for dust and splashes, not immersion.",
@@ -387,6 +400,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy a37 5g": (
+        ("Galaxy A37 5G", "", "Choose it for the IP68 rating and the 12 GB RAM India option.", A37_INDIA),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if it costs less and IP67 is enough. Samsung lists 45 W charging for both.", A36_INDIA_LAUNCH),
+    ),
     "samsung|galaxy a27 5g": (
         ("Galaxy A27 5G", "", "Choose it for up to 2 TB microSD support or for its software update promise; confirm the exact India variant.", A27_SPEC),
         ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Consider it if 45 W wired charging and an 8 MP ultrawide matter more than the A27’s memory card option.", SAMSUNG),
@@ -530,6 +547,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy a37 5g": (
+        ("Is 12 GB a different storage tier?", "No. Samsung India lists both 8 GB and 12 GB RAM versions with 256 GB of storage.", A37_INDIA),
+    ),
     "samsung|galaxy a27 5g": (
         ("Does it have optical zoom?", "Samsung lists digital zoom, not a separate optical zoom camera. OIS applies to the main camera.", A27_SPEC),
         ("Do the security updates start when I buy it?", "No. Samsung measures the support term from the model’s initial global launch.", A27_SUPPORT),
