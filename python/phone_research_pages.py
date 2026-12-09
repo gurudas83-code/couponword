@@ -991,6 +991,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         )
     variants = card.get("verified_india_variants") or []
     variant_html = ""
+    variant_entries = []
 
     def storage_label(gb: int, sep: str = " ") -> str:
         return f"1{sep}TB" if gb == 1024 else f"{gb}{sep}GB"
@@ -1002,11 +1003,10 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         if variants else _tidy_memory_note(str(card.get("physical_variant_note") or ""))
     )
     if variants:
-        entries = []
         for item in variants:
             ram, storage = item["ram_gb"], item["storage_gb"]
             variant_query = urlencode({"q": f"{title} {ram}GB RAM {storage}GB storage"})
-            entries.append(
+            variant_entries.append(
                 f'<li id="variant-{ram}-{storage}"><strong>{ram} GB RAM / {storage_label(storage)} storage</strong> · '
                 f'{link(item["source_url"], "Manufacturer India source")} · '
                 f'{link("/?" + variant_query + "#mobileResearchSearch", "Open in comparison tool")}</li>'
@@ -1014,7 +1014,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         variant_html = (
             '<section><h2>Manufacturer-listed India configurations</h2><p>Memory options listed '
             'for India. The model photo shows the handset design. Confirm current price, stock and '
-            'the exact listing with the retailer.</p><ul>' + "".join(entries) + '</ul></section>'
+            'the exact listing with the retailer.</p><ul>' + "".join(variant_entries) + '</ul></section>'
         )
     similar = "".join(render_card(item) for item in related)
     iphone_compare = iphone_compare_box(card, iphone_models or []) if str(card.get("brand", "")).casefold() == "apple" else ""
@@ -1052,8 +1052,12 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         description = f"{title} India buying guide: who it suits, which storage to pick, trade-offs and source-linked specifications."
         seo_title = f"{title} India: Buying Advice, Variants & Specs"
         # Keep a credited model photo, but don't lead with generic artwork.
+        exact_variants = (
+            '<h3>Exact configurations and sources</h3><ul>' + "".join(variant_entries) + '</ul>'
+            if variant_entries else ""
+        )
         buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
-                                                  photo_html if photo else "")
+                                                  photo_html if photo else "", exact_variants)
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
 {buyer_content}

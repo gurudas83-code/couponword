@@ -228,6 +228,16 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('id="nord4-verdict"', nord)
         self.assertNotIn('id="buyer-verdict"', nord)
 
+    def test_buyer_pages_keep_source_links_for_exact_variants(self):
+        for slug, anchor in (("samsung-galaxy-a56-5g", "variant-12-256"),
+                             ("oneplus-13", "variant-24-1024"),
+                             ("oneplus-13r", "variant-12-256"),
+                             ("samsung-galaxy-a36-5g", "variant-8-128")):
+            page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
+            row = page.split(f'id="{anchor}"', 1)[1].split("</li>", 1)[0]
+            self.assertIn("Manufacturer India source", row, slug)
+            self.assertIn("Open in comparison tool", row, slug)
+
     def test_navigation_and_sitemap_include_research_hub(self):
         homepage = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertGreaterEqual(homepage.count('href="/phones/"'), 3)
