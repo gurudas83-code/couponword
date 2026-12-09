@@ -10804,6 +10804,12 @@
           "label": "Headphone connector",
           "value": "USB-C audio.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India CPH2827.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -10899,6 +10905,12 @@
           "label": "Headphone connector",
           "value": "3.5 mm jack.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated (26.47 Wh) on the India CPH2895.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11000,6 +11012,12 @@
           "label": "Headphone connector",
           "value": "3.5 mm jack.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,335 mAh rated (24.58 Wh) on the India CPH2823.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11056,6 +11074,41 @@
           "label": "India storage configuration",
           "value": "4 GB / 64 GB.",
           "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "source_kind": "exact_india_listing"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X on the reviewed India CPH2477 Midnight Black 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "eMMC 5.1 on the reviewed India CPH2477 Midnight Black 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported on the reviewed India CPH2477 Midnight Black 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Dedicated memory-card slot on the reviewed India CPH2477 Midnight Black 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "microphones": {
+          "label": "Microphones",
+          "value": "One microphone listed on the reviewed India CPH2477 Midnight Black 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a17-midnight-black-64-gb/p/itm972be448027ca",
+          "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
         }
       }
@@ -11121,6 +11174,13 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.flipkart.com/oppo-a38-glowing-black-128-gb/p/itm8ae979c4999fd",
+          "source_kind": "exact_india_listing"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "163.74 × 75.03 × 8.16 mm on the reviewed India CPH2579 4 GB / 128 GB.",
+          "source_url": "https://www.flipkart.com/oppo-a38-glowing-gold-128-gb/p/itm8ae979c4999fd",
+          "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
         }
       }
@@ -11212,6 +11272,18 @@
           "label": "Headphone connector",
           "value": "USB-C digital and analog headphones supported.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India CPH2781.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "AGC DT-Star D+ cover glass.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11289,6 +11361,12 @@
           "label": "Navigation",
           "value": "Dual-frequency GPS (L1/L5); NavIC L5, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated (26.74 Wh) on the India F31 Pro+ 5G.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11378,6 +11456,18 @@
           "label": "Headphone connector",
           "value": "USB-C digital and analog headphones supported.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India CPH2835.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "AGC DT-Star D+ cover glass.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11467,6 +11557,18 @@
           "label": "Headphone connector",
           "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,820 mAh rated (30.66 Wh) on the India CPH2931.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Crystal Guard cover glass.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11555,6 +11657,18 @@
           "label": "Headphone connector",
           "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,780 mAh rated (30.50 Wh) on the India CPH2829.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "AGC DT-Star D+ cover glass.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
