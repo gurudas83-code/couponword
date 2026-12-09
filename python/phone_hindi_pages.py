@@ -50,12 +50,12 @@ GUIDE_COPY = {
   ("बड़ी कीमत, बड़ी अपेक्षा", "इस स्तर पर डिस्प्ले, कैमरा स्थिरीकरण, अपडेट नीति, नेटवर्क संगतता और दीर्घकालिक विश्वसनीयता के प्रमाण तलाशें। बड़े ब्रांड या ऊँची कीमत को अपने आप बेहतर प्रदर्शन का प्रमाण न मानें।"),
   ("परीक्षण के तरीके की तुलना", "अलग-अलग वेबसाइटों के बैटरी या कैमरा स्कोर बिना एक जैसी परीक्षण-पद्धति के सीधे तुलनीय नहीं होते। परीक्षण की तारीख, सॉफ़्टवेयर संस्करण और उपयोग की गई डिवाइस भी पढ़ें।"),
   ("खरीदने से पहले", "अंग्रेज़ी शॉर्टकट का संदर्भ ₹45,000 से ₹50,000 से कम है। मौजूदा कीमत, एक्सचेंज, वारंटी, अधिकृत विक्रेता और स्टॉक को भुगतान से पहले स्वतंत्र रूप से जाँचें।")]),
- "camera-phone-buying-guide": ("भारत में Best Camera Phone (2026): सही मॉडल कैसे चुनें", [
-  ("पहले अपना camera use तय करें", "Family photos, बच्चों की moving photos, low-light streets, portraits, landscapes, selfies और video—आपका main use shortlist बदल देता है। पहले अपना use तय करें, फिर phones compare करें।"),
-  ("Main camera, OIS और video को अलग देखें", "Megapixels अकेले photo quality तय नहीं करते। Sensor, lens, image processing, OIS (Optical Image Stabilization), ultrawide और telephoto को अलग-अलग देखें। Video में 4K, stabilization और moving subjects का result भी check करें।"),
-  ("Camera specs को practical तरीके से पढ़ें", "50MP या 200MP देखकर तुरंत winner मत चुनिए। Daylight, low-light, skin tones, portrait edges और zoom के original-size samples को same conditions में compare करें। Manufacturer specs hardware बताते हैं; photo quality के लिए independent camera tests भी चाहिए।"),
-  ("Source और exact model variant मिलाएँ", "Camera phone का India model, RAM/storage variant और official camera setup पहले verify करें। जहाँ comparable independent test available नहीं है, वहाँ हम ranking या Top-3 claim नहीं करेंगे—सीधे लिखेंगे कि evidence pending है।")]),
- "battery-phone-buying-guide": ("बैटरी फोन में वास्तविक बैकअप", [
+ "camera-phone-buying-guide": ("भारत में Best Camera Phones (2026): अपने लिए सही phone कैसे चुनें", [
+  ("पहले तय करें phone से क्या काम लेना है", "आपको family photos लेनी हैं, बच्चों की moving photos, रात में photos, portrait, landscape, selfie या video बनानी है—यह पहले तय करें। आपका main use पता होगा तो सही phones shortlist करना आसान रहेगा।"),
+  ("Main camera, OIS और video को अलग-अलग देखें", "सिर्फ 50MP या 200MP देखकर phone को best मत मानिए। Sensor, lens, image processing, OIS (Optical Image Stabilization), ultrawide और telephoto भी देखिए। Video के लिए 4K, stabilization और moving subjects का actual result check करें।"),
+  ("Camera specs को असली samples के साथ समझें", "Daylight, low-light, skin tones, portrait edges और zoom के original-size samples देखिए। Samples same conditions में compare करें। Manufacturer specs आपको hardware बताते हैं, लेकिन photo quality समझने के लिए independent camera tests भी ज़रूरी हैं।"),
+  ("Source और exact India variant check करें", "Phone का India model, RAM/storage variant और official camera setup पहले verify करें। अगर किसी phone का comparable independent test available नहीं है, तो हम उसे बिना proof के rank नहीं करेंगे। वहाँ साफ़ लिखा रहेगा: evidence pending।")]),
+"battery-phone-buying-guide": ("बैटरी फोन में वास्तविक बैकअप", [
   ("mAh और चलने का समय अलग हैं", "बैटरी क्षमता केवल ऊर्जा-संग्रह का संकेत देती है। स्क्रीन, नेटवर्क, चिपसेट, तापमान और ऐप्स के उपयोग से वास्तविक बैकअप बदलता है। अधिक mAh हमेशा अधिक घंटों की गारंटी नहीं है।"),
   ("तुलनीय रनटाइम खोजें", "एक जैसी ब्राइटनेस, नेटवर्क परिस्थिति और उपयोग-पैटर्न में हुए स्वतंत्र परीक्षणों की तुलना करें। स्टैंडबाय समय और सक्रिय स्क्रीन उपयोग को एक ही आँकड़ा न मानें।"),
   ("चार्जिंग का दूसरा पहलू", "निर्माता द्वारा बताए गए वॉट, वास्तविक चार्ज समय, संगत चार्जर तथा बैटरी की दीर्घकालिक देखभाल को अलग-अलग जाँचें। बिना मापे हुए रनटाइम को सर्वश्रेष्ठ कहना उचित नहीं है।")]),
