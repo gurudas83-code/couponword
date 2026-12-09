@@ -22,3 +22,13 @@ class SourceRowCoverageTests(unittest.TestCase):
             {"label": "Display refresh detail", "value": "Up to 120 Hz", "source": "https://example.org/test"},
         ]
         self.assertEqual(len(re.findall(r"<li>", render(items, show_tiles=False))), 2)
+
+    def test_reverse_charging_cannot_hide_incoming_flash_charge(self):
+        source = "https://www.iqoo.com/in/products/z11-Lite-44w"
+        incoming = {"label": "Wired charging", "value": "Up to 44 W FlashCharge", "source": source}
+        outgoing = {"label": "Reverse charging", "value": "Up to 6 W output (5 V / 1.2 A) on the India Z11 Lite 44W 5G.", "source": source}
+        for items in ([incoming, outgoing], [outgoing, incoming]):
+            sheet = render(items, show_tiles=False)
+            self.assertIn(incoming["value"], sheet)
+            self.assertIn(outgoing["value"], sheet)
+            self.assertEqual(len(re.findall(r"<li>", sheet)), 2)

@@ -7018,6 +7018,42 @@
           "value": "GPS, assisted GPS and GLONASS are listed.",
           "source_url": "https://www.lavamobiles.com/smartphone/agni-4"
         },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "No microSD expansion.",
+          "source_url": "https://www.lavamobiles.com/smartphones/agni-4",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "No 3.5 mm audio jack.",
+          "source_url": "https://www.lavamobiles.com/smartphones/agni-4",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.lavamobiles.com/smartphones/agni-4",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "In-display fingerprint, accelerometer, proximity, gyroscope, magnetometer and ambient-light sensors; IR blaster works with third-party apps.",
+          "source_url": "https://www.lavamobiles.com/smartphones/agni-4",
+          "checked_on": "2026-12-09"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Aluminium alloy frame and AG glass back.",
+          "source_url": "https://shop.lavamobiles.com/products/lava-agni-4",
+          "checked_on": "2026-12-09"
+        },
+        "manufacturer_update_policy": {
+          "label": "Software updates",
+          "value": "Lava advertises three OS upgrades and four years of security updates.",
+          "source_url": "https://shop.lavamobiles.com/products/lava-agni-4",
+          "checked_on": "2026-12-09"
+        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual SIM (hybrid slot)",
@@ -7115,6 +7151,18 @@
           "source_url": "https://www.gadgets360.com/mobiles/news/lava-blaze-duo-3-price-in-india-launch-specifications-features-10783866",
           "source_kind": "exact_launch_report"
         },
+        "secondary_display": {
+          "label": "Rear display",
+          "value": "1.6-inch secondary AMOLED display on the back.",
+          "source_url": "https://www.youtube.com/watch?v=B7sKQtlZVm0",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers, as shown in Lava’s India launch materials.",
+          "source_url": "https://www.youtube.com/watch?v=B7sKQtlZVm0",
+          "checked_on": "2026-12-09"
+        },
         "bluetooth": {
           "label": "Bluetooth",
           "value": "Bluetooth 5.2",
@@ -7183,6 +7231,20 @@
           "label": "India storage configurations",
           "value": "64 GB with 4 GB physical RAM.",
           "source_url": "https://www.youtube.com/watch?v=3BhwftKkryg"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on India LZG412, 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Hybrid memory-card slot is listed for India LZG412; maximum capacity is not confirmed by this listing.",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         },
         "battery_capacity_description": {
           "label": "Battery capacity",
@@ -7284,6 +7346,13 @@
           "value": "MicroSD, up to 1 TB as reported for India.",
           "source_url": "https://www.fonearena.com/blog/484131/lava-bold-n2-5g-price-specifications.html",
           "source_kind": "exact_launch_report"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on India LXX528, Billionaire Blue, 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         },
         "nfc": {
           "label": "NFC",
@@ -7396,15 +7465,23 @@
           "source_url": "https://www.fonearena.com/blog/478879/lava-bold-n2-price-specifications.html",
           "source_kind": "exact_launch_report"
         },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "164.96 × 76.10 × 8.80 mm on the listed Nilgiri Blue India variant.",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on India LZG411, Nilgiri Blue, 3 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "5000 mAh",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/lava-bold-n2-lite-kolar-gold-64-gb/p/itmf13defc3865da"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "164.96 × 76.1 × 8.8 mm (H × W × D)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/lava-bold-n2-lite-kolar-gold-64-gb/p/itmf13defc3865da"
         },
@@ -7485,6 +7562,20 @@
           "value": "UFS 2.2.",
           "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
           "source_kind": "independent_model_review"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "165.9 × 76.8 × 8.8 mm on the listed Arya Blue India 4 GB / 64 GB.",
+          "source_url": "https://www.bajajfinserv.in/bmall/lava-shark-2-5g-64-gb-storage-arya-blue-4-gb-ram-smartphone/p/29185",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "Side-mounted fingerprint reader, accelerometer and proximity sensor are listed for Arya Blue 4 GB / 64 GB.",
+          "source_url": "https://www.bajajfinserv.in/bmall/lava-shark-2-5g-64-gb-storage-arya-blue-4-gb-ram-smartphone/p/29185",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7553,6 +7644,13 @@
           "label": "India storage configurations",
           "value": "64 GB with 4 GB RAM in the matched India listing.",
           "source_url": "https://www.flipkart.com/lava-virat-v1-deccan-grey-64-gb/p/itmed225fe6c3db4",
+          "source_kind": "exact_india_listing"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on India LZG415, Himalayan Silver, 4 GB / 64 GB.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-himalayan-silver-64-gb/p/itmed225fe6c3db4?hl_lid=",
+          "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
         }
       }
@@ -7677,6 +7775,13 @@
           "value": "Side-mounted fingerprint reader.",
           "source_url": "https://www.fonearena.com/blog/491138/lava-virat-v1-5g-128gb-price-specifications.html",
           "source_kind": "exact_launch_report"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on the India Sonar Gold 4 GB / 128 GB variant.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-128-gb/p/itm69174bc608491",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -7779,6 +7884,34 @@
           "label": "India storage configurations",
           "value": "128 GB with 6 GB RAM on the verified India listing.",
           "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "source_kind": "exact_india_listing"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "168.29 × 77.64 × 8.68 mm on the reviewed Spiti Frost India LXX527.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 on the reviewed Spiti Frost India LXX527.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 on the reviewed Spiti Frost India LXX527.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on the India LXX527 Spiti Frost 6 GB / 128 GB.",
+          "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
         }
       }
@@ -7926,6 +8059,13 @@
           "value": "Glass back as reported for the India launch; this does not establish front glass or frame material.",
           "source_url": "https://www.fonearena.com/blog/425180/lava-yuva-5g-price-specifications.html",
           "source_kind": "exact_launch_report"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Listed on the reviewed 4 GB / 128 GB India LXX510.",
+          "source_url": "https://www.flipkart.com/lava-yuva-5g-mystic-blue-128-gb/p/itmb4e1b9f316328",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },

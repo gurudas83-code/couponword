@@ -178,6 +178,26 @@ def publish(destination: Path):
                 if fact and fact.get("source_url") and not fact.get("status"):
                     sheet_rows.append({"key":"","label":fact["label"],"value":fact["value"],
                                        "source":fact["source_url"],"source_label":"OEM source"})
+        if m["route"] == "lava-virat-v1-pro-5g":
+            from python.phone_spec_completeness_reviews import extra_spec_entries
+            verified = source_manifest()["models"]["lava|virat v1 pro 5g"]["fields"]
+            # This exact record appears in the Finder, but the legacy guide branch
+            # previously rendered only older guide placeholders. Keep one route;
+            # rely on the source for each audited fact, not the maker's home page.
+            verified = {key: fact for key, fact in verified.items() if not fact.get("status")}
+            covered_placeholder_fields = {
+                "RAM/storage": {"storage_options", "ram_capacity"},
+                "Display": {"display_type", "display_resolution"},
+                "Rear camera": {"rear_camera_system"},
+                "Front camera": {"front_camera_detail"},
+                "Battery": {"battery_capacity_description"},
+                "Charging": {"wired_charge_reference"},
+                "Availability": set(),
+            }
+            sheet_rows = [entry for entry in sheet_rows
+                          if not covered_placeholder_fields.get(entry["label"], set()) <= verified.keys()
+                          or entry["label"] not in covered_placeholder_fields]
+            sheet_rows.extend(extra_spec_entries({"audit_extra_specifications": verified}))
         specs_sheet=render_spec_sheet(sheet_rows)
         if model_page:
             spec_heading = "Complete manufacturer-backed specifications"
@@ -187,7 +207,17 @@ def publish(destination: Path):
             spec_heading = "Specifications"
             spec_note = "This record holds only the maker’s home page, not a model page, so these rows are not manufacturer-confirmed. Values follow the market source linked below; a field that says “confirm” is deliberately not guessed."
             maker_link = evidence_link(m.get("manufacturer"), "Manufacturer website (home page, not a model page)")
-        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(m['evidence'])}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
+        detail_evidence = m["evidence"]
+        if m["route"] == "lava-virat-v1-pro-5g":
+            sku = "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
+            spec_note = ("No model-specific Lava page was available. Each audited row names its evidence; "
+                         "retailer fields for the reviewed India LXX527 refer to the Spiti Frost 6 GB / 128 GB listing.")
+            detail_evidence = ("India variant checked: Spiti Frost, 6 GB RAM / 128 GB storage, model LXX527. "
+                               "The listing does not confirm today's stock or payable price.")
+            takeaway = standout(guide_takeaway[0], guide_takeaway[1],
+                                "The T8200 appears in the reviewed India listing. Confirm seller stock separately.",
+                                evidence_link(sku, "Exact India Flipkart listing"))
+        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         (target/'index.html').write_text(page(m['name']+' under ₹15,000', 'Source-linked specifications, OEM link and dated India price reference for '+m['name'], route, detail, guide_highlights=True),encoding='utf-8')
     compare_rows=[]
     fields=[]
