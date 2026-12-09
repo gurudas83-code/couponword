@@ -17623,6 +17623,24 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 August 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17706,6 +17724,24 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 July 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.4 × 78.2 × 7.8 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 23 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17786,6 +17822,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.7 × 78.0 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 26 hours of wireless video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17857,6 +17911,24 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 March 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.9 × 78.2 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17934,6 +18006,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.9 × 78.2 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18014,6 +18104,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.1 × 77.4 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 28 hours of wireless video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18076,6 +18184,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.2 × 77.5 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18149,6 +18275,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.5 × 76.8 × 6.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18233,6 +18377,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.8 × 78.2 × 8.8 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,900 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18312,6 +18468,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.0 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
