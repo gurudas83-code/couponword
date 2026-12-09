@@ -106,7 +106,19 @@ S25_FE_IN = "https://news.samsung.com/in/meet-samsung-galaxy-s25-fe-the-gateway-
 S25_FE_SKUS = "https://news.samsung.com/in/samsung-launches-galaxy-s25-fe-with-special-storage-upgrade-offer-in-india"
 S24_IN_HANDSET = "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzycins/"
 
+X200_PRO_IN = "https://www.vivo.com/in/products/param/x200-pro"
+X200_PRO_LAUNCH_IN = "https://www.vivo.com/in/activity/x200-series-launch"
+X500_PRO_IN = "https://www.vivo.com/in/products/param/x500-pro"
+
 BUYER_NOTES = {
+    "vivo|x200 pro": {
+        "fit": "Consider the vivo X200 Pro for a dedicated 200 MP stabilized telephoto with 3.7× optical zoom, which gives you a tighter view of distant subjects.",
+        "tradeoff": "The 6.78-inch display comes on a phone weighing 223 g in Cosmos Black or 228 g in Titanium Gray, without protective films. Compare the compact X500 Pro if size matters.",
+        "source": X200_PRO_IN, "variants_source": X200_PRO_IN,
+        "variants": (("16 GB + 512 GB", "The India pairing listed by vivo. Check colour, seller and local stock before buying."),),
+        "facts": (("x200_pro_battery_typical_rated", "Typical and rated battery", "6,000 mAh typical and 5,865 mAh rated on the India X200 Pro.", X200_PRO_LAUNCH_IN),),
+        "faq": ("Does the vivo X200 Pro support wireless charging?", "Yes. vivo India lists up to 30 W Wireless FlashCharge and up to 90 W wired charging. Supported power is not a recharge-time estimate.", X200_PRO_IN),
+    },
     "samsung|galaxy s25 fe": {
         "fit": "Consider the Galaxy S25 FE for the 6.7-inch AMOLED screen, the stabilized 3× telephoto and Samsung's stated seven generations of OS upgrades and seven years of security updates from global launch.",
         "tradeoff": "At 190 g, the S25 FE is heavier than the 167 g S24 listed by Samsung India. The 45 W adapter is sold separately.",
@@ -535,6 +547,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "vivo|x200 pro": (
+        ("vivo X200 Pro", "", "Consider it for the 3.7× optical telephoto and 6.78-inch display if you do not mind the extra weight.", X200_PRO_IN),
+        ("vivo X500 Pro", "", "Compare if you prefer a 6.36-inch screen. The India X500 Pro lists a 64 MP OIS telephoto; do not mistake it for the Pro Max's 200 MP unit.", X500_PRO_IN),
+    ),
     "samsung|galaxy s25 fe": (
         ("Galaxy S25 FE", "", "Choose it for a 6.7-inch screen and 4,900 mAh typical capacity (4,755 mAh rated) if you prefer a larger phone.", S25_FE_IN),
         ("Galaxy S24", "/phones/samsung-galaxy-s24/", "Compare for one-handed use: the reviewed India S24 is 6.2 inches and 167 g, with a 4,000 mAh typical battery.", S24_IN_HANDSET),
