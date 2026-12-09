@@ -136,7 +136,17 @@ def _detail(row):
 <p>Sales source: <a href="{esc(row["source_report_url"])}" target="_blank" rel="noopener noreferrer">Omdia India Q3 2026 report</a></p>
 <p><a href="{ROUTE}">Back to India Q3 2026 market research</a> · <a href="/phones/">Browse phone specifications</a></p>
 </article>'''
-    content=doc(title+" India model research",
+    if row["repository_model_key"] == "oppo|reno16 5g":
+        from python.phone_buyer_rollout import RENO16_NOTE, render as render_buyer
+        buyer_content = render_buyer(RENO16_NOTE, title, [], sheet, "", model_key=row["repository_model_key"])
+        prefix, rest = body.split('<h1>', 1)
+        _, rest = rest.split('</h1>', 1)
+        market = rest.split('<h2>Important model and sales limitations</h2>', 1)[1]
+        body = (prefix + f'<h1>{esc(title)} India: Specs, Variants &amp; Buying Guide</h1>'
+                + buyer_content + '<h2>India market research and limitations</h2>'
+                + '<p>Omdia named this phone or its series among Q3 2026 shipment drivers. This is not a bestseller rank or proof that a specific variant sold.</p>'
+                + market)
+    content=doc(title+(" India buying guide and market research" if row["repository_model_key"] == "oppo|reno16 5g" else " India model research"),
       "India model-level manufacturer facts and Q3 2026 shipment-signal research for "+title+". No ranked sales figures or live prices.",
       route,body,schema(title,route,"phones"))
     # Non-indexable until certified editorial status/variant review. The
