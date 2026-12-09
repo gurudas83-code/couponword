@@ -165,6 +165,12 @@ class ResearchSeoTests(unittest.TestCase):
                   'href="/phones/under-15000/redmi-15c-5g/"'):
             self.assertIn(x, page)
 
+    def test_moto_g45_buyer_uses_hd_plus_and_physical_india_ram(self):
+        page = (PUBLIC / "phones/under-15000/moto-g45-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Snapdragon 6s Gen 3', '1600 × 720', '3.5 mm jack',
+                      '4 GB + 128 GB', '8 GB + 128 GB', 'second SIM position', 'Snapdragon 695'):
+            self.assertIn(value, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
