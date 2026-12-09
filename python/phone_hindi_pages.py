@@ -38,10 +38,10 @@ GUIDE_COPY = {
   ("Problem पहले समझो", "Phone बार-बार charge करना पड़ता है, apps switch करते समय slow लगता है या storage जल्दी भर जाती है? पहले अपनी सबसे बड़ी need तय करो। सिर्फ़ बड़ी battery या ज्यादा megapixels का मतलब बेहतर real-world experience नहीं होता।"),
   ("Same variant compare करो", "हर seller पर एक ही RAM और storage वाला exact variant compare करो। Bank offer, exchange और membership discount को normal price मत मानो—इनसे final payment बदल सकता है।"),
   ("Old price को live price मत समझो", "यहाँ दिखाई गई पुरानी price सिर्फ़ research reference है। आज का price, stock, delivery और warranty checkout से पहले seller page पर verify करो।")]),
- "phones-under-20000": ("₹20,000 तक संतुलित स्मार्टफोन", [
-  ("प्राथमिकता से खोजें", "एक ही फोन कैमरा, गेमिंग और बैटरी में सर्वोत्तम हो, यह आवश्यक नहीं। फोटो और वीडियो के लिए वास्तविक नमूने, गेमिंग के लिए टिकाऊ फ्रेम रेट तथा दैनिक काम के लिए स्टोरेज और सॉफ़्टवेयर सहायता की जाँच करें।"),
-  ("मॉडल के नाम में अंतर", "समान नाम वाले 4G, 5G, Pro और सामान्य संस्करण अलग हो सकते हैं। सही मॉडल नंबर, प्रोसेसर तथा भारत में बेचे जाने वाले RAM/स्टोरेज संयोजन को निर्माता की वेबसाइट से मिलाएं।"),
-  ("संदर्भ, निश्चित प्रस्ताव नहीं", "पुराने रिसर्च संदर्भ ₹15,000 से ₹20,000 से कम के बैंड के लिए हैं। बैंक छूट या सेल कीमत बदल सकती है; इस पेज से किसी आज के ऑफर का दावा नहीं किया जा रहा।")]),
+ "phones-under-20000": ("Best Phones Under ₹20,000 in India (2026): Camera, Battery, Gaming और 5G", [
+  ("अपनी priority पहले तय करो", "एक ही phone camera, gaming और battery में हर user के लिए best नहीं होगा। पहले तय करो कि आपकी priority camera, performance, battery, display या software updates में क्या है।"),
+  ("Exact model और variant check करो", "4G, 5G, Pro और normal version अलग phones हो सकते हैं। Model number, processor और India में मिलने वाला exact RAM/storage variant seller और manufacturer page पर match करो।"),
+  ("Price snapshot को live offer मत समझो", "यहाँ दिखाई गई पुरानी prices research reference हैं, आज का guaranteed deal नहीं। Bank discount, sale price, stock, delivery और warranty checkout से पहले verify करो।")]),
  "phones-under-30000": ("₹30,000 तक फोन: सही प्राथमिकता", [
   ("कैमरा, बैटरी या गेमिंग", "खरीदने से पहले तय करें कि आपकी पहली प्राथमिकता क्या है। कैमरा-केंद्रित और गेमिंग-केंद्रित शॉर्टलिस्ट अलग हो सकती हैं। केवल किसी फीचर के मौजूद होने से उसे स्वतंत्र परीक्षण में विजेता नहीं कहा जा सकता।"),
   ("डिवाइस के प्रमाण", "कैमरा के लिए कम रोशनी, चलती वस्तु और वीडियो के परीक्षण देखें। गेमिंग के लिए तापमान तथा लंबे समय का फ्रेम रेट देखें। बैटरी के लिए समान परीक्षण-पद्धति पर वास्तविक रनटाइम उपयोगी है।"),
