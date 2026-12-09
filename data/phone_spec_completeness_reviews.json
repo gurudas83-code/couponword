@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-07",
+  "checked_on": "2026-12-09",
   "models": {
     "apple|iphone 11": {
       "source_url": "https://support.apple.com/en-in/111865",
@@ -12533,76 +12533,98 @@
         "ip_rating": {
           "label": "Ingress protection",
           "value": "IP66, IP68 and IP69",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "800 nits typical; 1800 nits HBM"
+          "value": "800 nits typical; 1800 nits HBM",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "bluetooth": {
           "label": "Bluetooth",
-          "value": "Bluetooth 6.0 with BLE Audio"
+          "value": "Bluetooth 6.0 with BLE Audio",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "wifi": {
           "label": "Wi-Fi",
-          "value": "Wi-Fi 7"
+          "value": "Wi-Fi 7",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB-C",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "nfc": {
           "label": "NFC",
-          "value": "Supported"
+          "value": "Supported",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "wireless_charging": {
           "label": "Wireless charging",
-          "value": "Up to 50 W AIRVOOC"
+          "value": "Up to 50 W AIRVOOC",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "weight": {
           "label": "Weight",
           "value": "Approx. 203 g",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "ram_capacity": {
           "label": "Physical RAM",
           "value": "12 or 16 GB physical.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "ram_type": {
           "label": "RAM type",
           "value": "LPDDR5X.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "storage_type": {
           "label": "Storage technology",
           "value": "UFS 4.1.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "storage_options": {
           "label": "India storage configurations",
           "value": "12 GB / 256 GB, 16 GB / 512 GB.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "usb_otg": {
           "label": "USB OTG",
           "value": "Supported.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "storage_expansion": {
           "label": "Storage expansion",
           "value": "No supported memory card slot.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "audio_jack": {
           "label": "Headphone connector",
           "value": "USB-C digital headphones supported; analog USB-C headphones not supported.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "positioning": {
           "label": "Navigation",
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
-          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
