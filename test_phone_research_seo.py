@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_vivo_x200_pro_uses_india_zoom_and_exact_battery_labels(self):
+        page = (PUBLIC / "phones/vivo-x200-pro/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '200 MP stabilized telephoto', '3.7× optical', '5,865 mAh rated',
+                      '223 g', '228 g', '16 GB + 512 GB', '30 W Wireless FlashCharge', '64 MP OIS telephoto',
+                      'href="https://www.vivo.com/in/products/param/x500-pro"'):
+            self.assertIn(value, page)
+
     def test_galaxy_s25_fe_guide_explains_india_charger_and_size_tradeoff(self):
         page = (PUBLIC / "phones/samsung-galaxy-s25-fe/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '4,755 mAh rated', '4,900 mAh typical', '190 g', '167 g',
