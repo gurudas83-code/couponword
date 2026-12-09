@@ -74,7 +74,19 @@ A27_SUPPORT = "https://news.samsung.com/in/samsung-galaxy-a27-5g-brings-an-immer
 A37_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
 A37_INDIA = "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-users-ai-tools-for-photo-editing-productivity-and-social-media"
 
+A57_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbgins/"
+A57_8GB = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-lilac-256gb-sm-a576bzvfins/"
+
 BUYER_NOTES = {
+    "samsung|galaxy a57 5g": {
+        "fit": "Consider the Galaxy A57 5G if you want a 179 g phone with a 12 MP ultrawide and a 120 Hz Super AMOLED Plus screen.",
+        "tradeoff": "There is no dedicated telephoto lens. Both confirmed India variants have 256 GB of storage, so paying for more RAM does not buy more space.",
+        "source": A57_SPEC, "variants_source": A37_INDIA,
+        "variants": (("8 GB + 256 GB", "Choose it if the standard physical RAM tier is enough. It has the same storage and camera configuration as the 12 GB tier."),
+                     ("12 GB + 256 GB", "Choose it if you routinely keep more large apps open. Internal storage is still 256 GB.")),
+        "facts": (),
+        "faq": ("Does the higher India RAM option have more storage?", "No. Samsung India lists 256 GB for both the 8 GB and 12 GB configurations reviewed here.", A37_INDIA),
+    },
     "samsung|galaxy a37 5g": {
         "fit": "Choose the Galaxy A37 5G if you want its IP68-rated build, a 50 MP optically stabilised main camera and 45 W wired charging.",
         "tradeoff": "The rear ultrawide is 8 MP and there is no dedicated telephoto, so compare camera samples if reach is the priority.",
@@ -400,6 +412,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy a57 5g": (
+        ("Galaxy A57 5G", "", "Choose it if the 179 g design and 12 MP ultrawide matter.", A57_SPEC),
+        ("Galaxy A37 5G", "/phones/samsung-galaxy-a37-5g/", "Compare if an 8 MP ultrawide is enough or if you prefer a 128 GB configuration. Samsung India lists 45 W charging and an optically stabilised 50 MP main camera for both models.", A37_INDIA),
+    ),
     "samsung|galaxy a37 5g": (
         ("Galaxy A37 5G", "", "Choose it for the IP68 rating and the 12 GB RAM India option.", A37_INDIA),
         ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if it costs less and IP67 is enough. Samsung lists 45 W charging for both.", A36_INDIA_LAUNCH),
@@ -547,6 +563,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy a57 5g": (
+        ("Is the 12 MP rear camera a zoom lens?", "No. It is the ultrawide; Samsung lists a 50 MP main and 5 MP macro as the other rear cameras.", A57_8GB),
+    ),
     "samsung|galaxy a37 5g": (
         ("Is 12 GB a different storage tier?", "No. Samsung India lists both 8 GB and 12 GB RAM versions with 256 GB of storage.", A37_INDIA),
     ),
