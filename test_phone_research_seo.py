@@ -425,6 +425,15 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_a27_guide_preserves_exact_variants_and_rated_battery(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a27-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'MicroSD up to 2 TB', '4,860 mAh rated minimum',
+                      'initial global launch', '6 GB + 128 GB', '8 GB + 256 GB',
+                      'href="/phones/samsung-galaxy-a36-5g/"', 'href="/phones/samsung-galaxy-a35-5g/"',
+                      'Samsung+Galaxy+A27+5G+8GB+RAM+256GB+storage', 'creativecommons.org/licenses/by/4.0'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
