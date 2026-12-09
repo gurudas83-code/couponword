@@ -10703,6 +10703,12 @@
           "label": "SIM",
           "value": "Dual-SIM operation up to 5G + 5G where the operator supports it.",
           "source_url": "https://www.oneplus.in/n6x/specs"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "OnePlus India lists reverse charging support.",
+          "source_url": "https://www.oneplus.in/n6x",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -10767,6 +10773,12 @@
           "label": "USB / connector",
           "value": "USB-C with USB 2.0.",
           "source_url": "https://www.oneplus.in/nord-4/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,360 mAh equivalent at 3.91 V (2,680 mAh at 7.82 V); 20.96 Wh rated.",
+          "source_url": "https://www.oneplus.in/nord-4/specs",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10835,6 +10847,18 @@
           "label": "Navigation",
           "value": "NavIC, GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oneplus.in/nord-5/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,650 mAh rated (26.07 Wh) on the India model.",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113180",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 5 W wired reverse charging.",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113182",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10909,6 +10933,18 @@
           "value": "GPS, GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
           "source_url": "https://www.oneplus.in/nord-6/specs"
         },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 27 W wired reverse charging.",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6?sku=5011118854",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "8,760 mAh rated (32.59 Wh) on the India model.",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6",
+          "checked_on": "2026-12-09"
+        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C",
@@ -10971,6 +11007,12 @@
           "label": "USB / connector",
           "value": "USB-C with USB 2.0.",
           "source_url": "https://www.oneplus.in/nord-ce4-5g/specs"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual stereo speakers.",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11061,6 +11103,18 @@
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oneplus.in/nord-ce6/specs"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,830 mAh rated (30.7 Wh).",
+          "source_url": "https://www.oneplus.in/oneplus-nord-ce6",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 27 W wired reverse charging.",
+          "source_url": "https://www.oneplus.in/oneplus-nord-ce6",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.5 × 77.5 × 8.5 mm (H × W × D)",
@@ -11120,6 +11174,18 @@
           "label": "Navigation",
           "value": "GPS, GLONASS, Galileo, QZSS and BeiDou are listed.",
           "source_url": "https://www.oneplus.in/nord-ce6-lite/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh).",
+          "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 10 W wired reverse charging.",
+          "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834",
+          "checked_on": "2026-12-09"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -11194,9 +11260,33 @@
           "source_url": "https://www.flipkart.com/p/p/itmb6580550fdab9",
           "source_kind": "exact_india_listing"
         },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR4X on the reviewed India CPH2641 4 GB / 128 GB listing.",
+          "source_url": "https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "eMMC 5.1 on the reviewed India CPH2641 4 GB / 128 GB listing.",
+          "source_url": "https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
         "dimensions": {
-          "label": "Dimensions",
-          "value": "165.8 × 76.1 × 7.7 mm (H × W × D)"
+          "label": "Dimensions (H × W × D)",
+          "value": "165.77 × 76.08 × 7.68 mm on the reviewed India CPH2641 4 GB / 128 GB listing.",
+          "source_url": "https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported on the reviewed India CPH2641 4 GB / 128 GB listing.",
+          "source_url": "https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -11268,6 +11358,24 @@
           "label": "Storage technology",
           "value": "UFS 2.2.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,860 mAh rated on the India CPH2751.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 7i on the India CPH2751.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported on the India CPH2751.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11349,6 +11457,24 @@
           "label": "India storage configurations",
           "value": "4 GB / 64 GB or 4 GB / 128 GB.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,860 mAh rated (22.98 Wh) on the India CPH2725.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "3.5 mm headset jack on the India CPH2725.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported on the India CPH2725.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
