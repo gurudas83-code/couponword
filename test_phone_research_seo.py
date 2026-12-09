@@ -543,6 +543,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ('id="buyer-verdict"', 'id="buyer-comparison"', '144 Hz AMOLED', '177 g', '7.45 mm', '6 GB / 128 GB', '8 GB / 256 GB', 'POVA Curve 2'):
             self.assertIn(value, page)
 
+    def test_iqoo_z9x_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/iqoo-z9x-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh typical', '5,870 mAh minimum', '44 W', '128 GB internal storage']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
