@@ -66,6 +66,9 @@ def _numbers(value) -> list[float]:
 
 
 def _topic(label: str) -> str:
+    # Outgoing reverse charging is distinct from power flowing into the phone.
+    if re.search(r"(?:reverse|रिवर्स).*charg|रिवर्स.*चार्ज", str(label), re.I):
+        return "reverse-charge"
     match = re.search(r"resolution|refresh|charg|battery|weight|bluetooth|wi-?fi|front|ultrawide|stabili|ingress|size|brightness|gpu",
                       str(label).lower())
     return match.group(0) if match else ""
