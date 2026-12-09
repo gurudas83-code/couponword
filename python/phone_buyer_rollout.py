@@ -133,7 +133,7 @@ def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, pho
 <section id="buyer-variants"><h2>Choose an India variant</h2><div class="mobile-fact-grid">{cards}</div>
 <p class="mobile-fact-small">{_source(note["variants_source"], "India manufacturer source")}.</p>{exact_variants}</section>
 <section id="buyer-retailers"><h2>Retailer search links</h2>
-<p>This page shows no prices or stock claims. Retailer searches may list other models; match the exact RAM and storage configuration before deciding.</p>
+<p>{("This page shows no prices or stock claims. Retailer searches may list other models; match the exact RAM and storage configuration before deciding." if title == "OPPO Find X9 5G" else "No verified current price is shown here. Match the RAM and storage on the retailer’s page.")}</p>
 <p class="mobile-fact-links">{" · ".join(retail_links)}</p></section>
 <section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet}</section>
 <section><h2>Buyer FAQ</h2><details><summary>{escape(question)}</summary><p>{escape(answer)} {_source(faq_source,"Original source")}.</p></details></section>'''
