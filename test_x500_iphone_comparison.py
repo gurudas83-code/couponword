@@ -35,6 +35,10 @@ class FlagshipComparisonPublisherTest(unittest.TestCase):
             comparison = (root / routes[2]).read_text(encoding="utf-8")
             self.assertIn('name="robots" content="index,follow"', vivo)
             self.assertIn("https://www.vivo.com/in/products/x500-pro", vivo)
+            for value in ('id="buyer-comparison"', '64 MP stabilized telephoto', '12 GB + 256 GB',
+                          '192 g Eternal Black', '197 g for Apex Orange', 'extender is sold separately',
+                          'href="/phones/vivo-x200-pro/"', 'href="/phones/new-india-mobiles/vivo-x500-pro-max/"'):
+                self.assertIn(value, vivo)
             self.assertIn("https://www.apple.com/in/iphone-18-pro/", iphone)
             for marker in ('id="buyer-comparison"', 'id="buyer-variants"', 'id="buyer-faq"', "4× dedicated telephoto", "8× optical-quality", "/phones/apple-iphone-17-pro/"):
                 self.assertIn(marker, iphone)
