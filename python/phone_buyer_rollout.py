@@ -97,7 +97,23 @@ VIVO_T5X_INDIA = "https://www.vivo.com/in/products/param/t5x?id=819"
 VIVO_V60_INDIA = "https://www.vivo.com/in/products/param/v60"
 VIVO_V80_INDIA = "https://www.vivo.com/in/products/param/v80"
 
+M47_IN = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrdins/"
+M47_IN_6 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+M47_IN_256 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-256gb-sm-m476bzrgins/"
+M36_IN = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+
 BUYER_NOTES = {
+    "samsung|galaxy m47 5g": {
+        "fit": "Consider the Galaxy M47 5G for a 6,000 mAh typical battery, up to 45 W charging and a stabilized 50 MP main camera.",
+        "tradeoff": "Its 206 g weight is higher than the 197 g Samsung lists for the reviewed Galaxy M36 5G. If you carry the phone all day, compare the difference before buying.",
+        "source": M47_IN, "variants_source": M47_IN,
+        "variants": (("6 GB + 128 GB", "The India entry configuration if 128 GB meets your storage needs. A microSD card can replace the second SIM, not run alongside it."),
+                     ("8 GB + 128 GB", "More physical RAM with the same amount of storage."),
+                     ("8 GB + 256 GB", "More internal space for offline media and apps.")),
+        "facts": (("m47_india_6_128", "India 6 GB / 128 GB variant", "Rogue Red, model SM-M476BZRBINS.", M47_IN_6),
+                  ("m47_india_8_256", "India 8 GB / 256 GB variant", "Rogue Red, model SM-M476BZRGINS.", M47_IN_256)),
+        "faq": ("Is the battery 6,000 mAh or 5,882 mAh?", "6,000 mAh is typical and 5,882 mAh is Samsung's rated minimum on the reviewed India model. Neither is a runtime measurement.", M47_IN),
+    },
     "vivo|v60": {
         "fit": "Consider the vivo V60 if you want a dedicated 50 MP stabilized telephoto for tighter framing, 90 W charging and a 6,500 mAh typical battery.",
         "tradeoff": "The V80 lists UFS 3.1 and a larger battery. The V60 lists UFS 2.2 and no microSD expansion.",
@@ -505,6 +521,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy m47 5g": (
+        ("Galaxy M47 5G", "", "Choose it if the 6,000 mAh typical battery and up to 45 W charging matter more than a lighter phone.", M47_IN),
+        ("Galaxy M36 5G", "/phones/under-15000/samsung-galaxy-m36-5g/", "Compare if you want a lighter device. Samsung lists 197 g, 5,000 mAh typical and 25 W charging for the reviewed India version.", M36_IN),
+    ),
     "vivo|v60": (
         ("vivo V60", "", "Consider it for the 192 g Mist Gray finish and larger physical RAM options. Both models have a 50 MP dedicated stabilized telephoto.", VIVO_V60_INDIA),
         ("vivo V80", "/phones/new-india-mobiles/vivo-v80/", "Compare for 7,200 mAh typical versus 6,500 mAh and UFS 3.1 versus UFS 2.2; both list 90 W wired charging.", VIVO_V80_INDIA),

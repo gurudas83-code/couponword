@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_galaxy_m47_preserves_india_variants_and_battery_labels(self):
+        page = (PUBLIC / "phones/samsung-galaxy-m47-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,000 mAh typical', '5,882 mAh', '206 g', '197 g',
+                      '6 GB + 128 GB', '8 GB + 128 GB', '8 GB + 256 GB', 'SM-M476BZRBINS',
+                      'SM-M476BZRGINS', 'href="/phones/under-15000/samsung-galaxy-m36-5g/"'):
+            self.assertIn(value, page)
+
     def test_vivo_v60_buyer_guide_uses_india_variants_and_weights(self):
         page = (PUBLIC / "phones/vivo-v60/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '6,500 mAh typical', '7,200 mAh typical', '192 g',
