@@ -220,7 +220,7 @@ class ResearchSeoTests(unittest.TestCase):
             page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
             self.assertLess(page.index('id="buyer-verdict"'), page.index('id="specifications"'))
             self.assertEqual(page.count('id="buyer-variants"'), 1)
-            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10"}:
+            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10", "oneplus-13r"}:
                 self.assertIn("confirm current price, stock and seller warranty", page)
             else:
                 self.assertIn("No verified current price is shown", page)
@@ -230,6 +230,18 @@ class ResearchSeoTests(unittest.TestCase):
         nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
         self.assertIn('id="nord4-verdict"', nord)
         self.assertNotIn('id="buyer-verdict"', nord)
+
+    def test_oneplus_13r_buying_guide_compares_the_correct_india_models(self):
+        page = (PUBLIC / "phones/oneplus-13r/index.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
+        comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
+        for value in ('/phones/oneplus-12/', '/phones/oneplus-13/', '2× optical',
+                      '3× telephoto', '6,000 mAh typical', '50 W wireless',
+                      'www.oneplus.in/13r/specs', 'www.oneplus.in/12/specs', 'www.oneplus.in/13/specs'):
+            self.assertIn(value, comparison)
+        self.assertNotIn("₹", comparison)
+        self.assertNotIn('"@type": "Offer"', page)
+        self.assertIn('rel="canonical" href="https://coupon-world.in/phones/oneplus-13r/"', page)
 
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
