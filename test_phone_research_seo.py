@@ -341,6 +341,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/samsung-galaxy-a56-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
+        page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
+                  "8 GB + 128 GB", "8 GB + 256 GB", "mi.com/in/product/redmi-note-14-pro-5g/specs/"):
+            self.assertIn(v, page)
+        self.assertNotIn('href="/phones/redmi-note-14-pro-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

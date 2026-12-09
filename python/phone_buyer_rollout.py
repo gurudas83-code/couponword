@@ -36,7 +36,21 @@ SAMSUNG_A55_12 = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-
 SAMSUNG_A55_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
 SAMSUNG_A56 = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
 
+REDMI_NOTE14 = "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
+REDMI_NOTE14_PRO = "https://www.mi.com/in/product/redmi-note-14-pro-5g/specs/"
+
 BUYER_NOTES = {
+    "redmi|note 14 5g": {
+        "fit": "Consider the Redmi Note 14 5G if you want a 120 Hz AMOLED display and a 50 MP Sony LYT-600 main camera with optical stabilisation.",
+        "tradeoff": "Its 2× framing uses the main sensor; there is no separate telephoto lens. The IP64 rating covers splashes, not immersion.",
+        "source": REDMI_NOTE14, "variants_source": REDMI_NOTE14,
+        "variants": (
+            ("8 GB + 128 GB", "One configuration on the Xiaomi India specification page; useful if you mainly stream or regularly back up photos."),
+            ("8 GB + 256 GB", "Another Xiaomi-listed configuration. Choose more internal space if you keep large games or offline video."),
+        ),
+        "facts": (("main_camera_crop_note14", "Main camera zoom", "The 2× mode uses in-sensor zoom from the 50 MP Sony LYT-600 main camera, not a dedicated telephoto lens.", REDMI_NOTE14),),
+        "faq": ("Is there a separate 2× camera?", "No. Xiaomi lists 2× in-sensor zoom on the main camera. The other rear cameras are ultrawide and macro.", REDMI_NOTE14),
+    },
     "samsung|galaxy a55 5g": {
         "fit": "Choose the Galaxy A55 5G if you want removable storage. Samsung India lists a microSD card slot for cards up to 1 TB.",
         "tradeoff": "The second physical slot is shared: choose a second nano-SIM or a microSD card. At 213 g, compare it in hand before buying if you prefer a lighter phone.",
@@ -238,6 +252,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "redmi|note 14 5g": (
+        ("Redmi Note 14 5G", "", "Choose it for 120 Hz AMOLED and the stabilised 50 MP main camera if IP64 splash protection suits you.", REDMI_NOTE14),
+        ("Redmi Note 14 Pro 5G", "", "Compare for the IP68 rating and the 5,500 mAh typical battery on the India specification sheet. Capacity alone does not establish longer runtime.", REDMI_NOTE14_PRO),
+    ),
     "samsung|galaxy a55 5g": (
         ("Galaxy A55 5G", "", "Consider it for microSD expansion and a 120 Hz Super AMOLED display. A memory card uses the hybrid slot.", SAMSUNG_A55),
         ("Galaxy A56 5G", "/phones/samsung-galaxy-a56-5g/", "Compare if you value the newer model’s 45 W wired charging or Samsung’s promise of six OS generations and six years of security updates.", SAMSUNG_A56),
@@ -335,6 +353,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "redmi|note 14 5g": (
+        ("How much charging power does Xiaomi list?", "Xiaomi India lists 45 W charging for this India model; actual charging rates vary.", REDMI_NOTE14),
+        ("Does IP64 cover submersion?", "No. Xiaomi describes the protection as splash resistance for this model, not an immersion rating.", REDMI_NOTE14),
+    ),
     "samsung|galaxy a55 5g": (
         ("Is the 12 GB + 256 GB version documented for India?", "Yes. Samsung India lists a 12 GB + 256 GB Awesome Lilac variant. This does not confirm current seller stock.", SAMSUNG_A55_12),
         ("Is a microSD card the same as internal storage?", "No. It adds removable file storage, not RAM or additional built-in capacity.", SAMSUNG_A55),
