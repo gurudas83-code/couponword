@@ -625,6 +625,17 @@ def run(root: Path):
                     assert document_width <= width + 8, (
                         f"Phone research page overflows {width}px viewport: {document_width}"
                     )
+                    # New editorial formats also work at both mobile and desktop widths.
+                    for guide_route, marker in (
+                        ("phones/new-india-mobiles/oppo-f35-5g/", "expandable storage"),
+                        ("phones/india-market-demand-q3-2026/oppo-reno16-5g/", "6,490 mAh rated"),
+                        ("phones/under-15000/lava-virat-v1-pro-5g/", "LXX527"),
+                    ):
+                        page.goto(url + guide_route, wait_until="domcontentloaded", timeout=30000)
+                        assert page.locator("#buyer-verdict").is_visible(), (width, guide_route)
+                        assert page.locator("#buyer-comparison a").count() >= 2, (width, guide_route)
+                        assert marker in page.locator("main").inner_text(), (width, guide_route)
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, (width, guide_route)
                     page.goto(url + "phones/", wait_until="domcontentloaded", timeout=30000)
                     assert page.locator(".phone-catalogue-card").count() == 50, width
                     finder = page.locator("#phone-hub-query")

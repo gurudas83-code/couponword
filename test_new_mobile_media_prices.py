@@ -50,7 +50,12 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 html = (target / row["detail_url"].lstrip("/") / "index.html").read_text("utf-8")
                 self.assertIn('name="robots" content="noindex,follow"', html)
                 self.assertIn(row["research_art_url"], html)
-                self.assertIn("Current price unavailable", html)
+                if row["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
+                    self.assertIn("confirm current price, stock and seller warranty at the store", html)
+                    self.assertIn("Retailer links open searches, not verified offers.", html)
+                    self.assertNotIn("Dated budget reference:", html)
+                else:
+                    self.assertIn("Current price unavailable", html)
                 amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] in {"vivo|x fold6", "redmi|a5"} else "Search Amazon")
                 self.assertIn(amazon_cta, html)
                 self.assertIn("Search Flipkart", html)
