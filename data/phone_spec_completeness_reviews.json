@@ -9861,6 +9861,18 @@
           "label": "USB / connector",
           "value": "USB-C with USB 3.2 Gen 1.",
           "source_url": "https://www.oneplus.in/12/specs"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass Victus 2.",
+          "source_url": "https://www.oneplus.in/12/specs",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,260 mAh equivalent at 3.91 V (2,630 mAh at 7.82 V); 20.57 Wh rated.",
+          "source_url": "https://www.oneplus.in/12/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -9937,6 +9949,18 @@
           "label": "Audio",
           "value": "Dual stereo speakers with Dolby Atmos.",
           "source_url": "https://www.oneplus.in/12r/specs"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass Victus 2.",
+          "source_url": "https://www.oneplus.in/12r/specs",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,360 mAh equivalent at 3.91 V (2,680 mAh at 7.82 V); 20.96 Wh rated.",
+          "source_url": "https://www.oneplus.in/12r/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -9997,6 +10021,18 @@
           "label": "USB / connector",
           "value": "USB-C with USB 3.2 Gen 1.",
           "source_url": "https://www.oneplus.in/13/specs"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "OnePlus lists Ceramic Guard cover glass.",
+          "source_url": "https://www.oneplus.in/13/specs",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,840 mAh equivalent from a 2,920 mAh series dual-cell pack; 22.31 Wh rated.",
+          "source_url": "https://www.oneplus.in/13/specs",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10085,6 +10121,18 @@
           "label": "USB / connector",
           "value": "USB-C with USB 2.0.",
           "source_url": "https://www.oneplus.in/13r/specs"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 7i.",
+          "source_url": "https://www.oneplus.in/13r/specs",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,860 mAh rated (23.03 Wh); 6,000 mAh typical.",
+          "source_url": "https://www.oneplus.in/13r/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -10166,6 +10214,12 @@
           "label": "Navigation",
           "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
           "source_url": "https://www.oneplus.in/13s/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,700 mAh rated (22.35 Wh); 5,850 mAh typical.",
+          "source_url": "https://www.oneplus.in/oneplus-13s?sku=5011122874",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10289,6 +10343,12 @@
           "value": "USB-C with USB 3.2 Gen 1.",
           "source_url": "https://www.oneplus.in/15/specs"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,150 mAh equivalent from a 3,575 mAh series dual-cell pack; 27.03 Wh rated.",
+          "source_url": "https://www.oneplus.in/oneplus-15?sku=5011116579",
+          "checked_on": "2026-12-09"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP",
@@ -10376,6 +10436,12 @@
           "label": "Navigation",
           "value": "Dual-band GPS; GLONASS, BeiDou, Galileo, QZSS and NavIC are listed.",
           "source_url": "https://www.oneplus.in/15r/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,200 mAh rated (28.23 Wh); 7,400 mAh typical on the reviewed India configuration.",
+          "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10486,6 +10552,18 @@
           "label": "Expandable storage",
           "value": "Expandable storage up to 2 TB.",
           "source_url": "https://www.oneplus.in/n6"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,780 mAh rated equivalent; 8,000 mAh typical equivalent.",
+          "source_url": "https://www.oneplus.in/n6",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 5 W reverse output, as listed by OnePlus India.",
+          "source_url": "https://www.oneplus.in/n6",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -10575,6 +10653,12 @@
           "label": "Expandable storage",
           "value": "Dedicated memory-card slot up to 2 TB, separate from the two nano-SIMs.",
           "source_url": "https://www.oneplus.in/n6-lite/specs"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "USB-C reverse charging, 5 V / 1 A typical output.",
+          "source_url": "https://www.oneplus.in/n6-lite",
+          "checked_on": "2026-12-09"
         }
       }
     },
