@@ -1923,6 +1923,10 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('oppo|a3x 128gb', 'ram_type'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
+    ('oppo|a3x 128gb', 'storage_type'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
+    ('oppo|a3x 128gb', 'dimensions'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
+    ('oppo|a3x 128gb', 'usb_otg'): 'https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9',
     ('nothing|phone 2a', 'display_protection'): 'https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932',
     ('nothing|phone 2a', 'display_brightness'): 'https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932',
     ('nothing|phone 3a', 'wifi'): 'https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c',
