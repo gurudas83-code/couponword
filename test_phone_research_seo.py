@@ -263,6 +263,15 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(f'href="{route}"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_pixel_9a_guide_distinguishes_hdr_from_peak_and_has_india_variants(self):
+        page = (PUBLIC / "phones/google-pixel-9a/index.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+        for expected in ("1,800 nits HDR", "2,700 nits peak", "186 g", "5,000 mAh minimum", "8 GB + 256 GB"):
+            self.assertIn(expected, page)
+        for route in ("/phones/google-pixel-10a/", "/phones/google-pixel-10/"):
+            self.assertIn(f'href="{route}"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
