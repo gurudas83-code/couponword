@@ -151,6 +151,13 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(item, page)
         self.assertNotIn('5,500 mAh rated', page)
 
+    def test_redmi_15c_buyer_distinguishes_india_ram_and_17c(self):
+        page = (PUBLIC / "phones/under-15000/redmi-15c-5g/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', '6,000 mAh typical', '4 GB, 6 GB and 8 GB',
+                  '33 W in-box charger', '10 W wired reverse', 'Android 16 versus Android 15',
+                  'href="/phones/new-india-mobiles/redmi-17c-5g/"'):
+            self.assertIn(x, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
