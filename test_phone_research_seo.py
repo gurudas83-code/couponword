@@ -137,6 +137,13 @@ class ResearchSeoTests(unittest.TestCase):
                      'href="/phones/under-15000/realme-14x-5g/"'):
             self.assertIn(item, page)
 
+    def test_iqoo_z10x_buyer_uses_typical_capacity_and_india_variants(self):
+        page = (PUBLIC / "phones/under-15000/iqoo-z10x-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,500 mAh typical', '6,000 mAh typical', '8 GB + 256 GB',
+                      '204 g', '199 g', 'https://shop.iqoo.com/in/product/2062?skuId=8370'):
+            self.assertIn(value, page)
+        self.assertNotIn('manufacturer-rated capacity', page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")

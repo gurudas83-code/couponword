@@ -20,14 +20,14 @@
       "availability": "Listed; PIN unverified",
       "listing_notes": "OEM store showed ₹16,999 (MRP ₹17,499); its exchange-widget notice is not a stock badge. Flipkart Titanium 6/128 showed ₹14,000 but out of stock.",
       "checkout_pin_verified": false,
-      "highlight": "6,500 mAh battery with 44 W wired charging. This is manufacturer-rated capacity, not a measured runtime.",
+      "highlight": "6,500 mAh typical and up to 44 W wired charging, as listed by iQOO India. Capacity does not establish measured runtime.",
       "maker_and_distribution": "vivo Mobile India Pvt Ltd is the iQOO India e-store operator. Flipkart lists IQOO INDIA PRIVATE LIMITED as manufacturer/packer for its Titanium SKU; physical assembler not independently verified.",
       "specifications": {
         "chipset": "Dimensity 7300",
         "display": "6.72″ LCD, 1080×2408, 120 Hz",
         "memory": "6/128; 8/128; 8/256; UFS 3.1",
         "rear_camera_description": "50 MP AF + 2 MP bokeh; 8 MP selfie; up to 4K rear",
-        "battery_and_charging": "6,500 mAh; 44 W",
+        "battery_and_charging": "6,500 mAh typical; up to 44 W wired",
         "os_and_updates": "Android 15 / Funtouch OS 15; 2 OS upgrades and 3 years security",
         "connectivity": "Dual nano-SIM 5G; Wi-Fi 6; BT 5.4; USB-C; GPS; stereo speakers",
         "build_and_sensors": "IP64; 165.7 × 76.3 × 8.09 mm; 204 g; Titanium or Ultramarine"
