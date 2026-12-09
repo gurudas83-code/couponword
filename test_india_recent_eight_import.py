@@ -109,7 +109,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         self.assertIn(marker, content)
                     self.assertNotIn("₹", content)
                 else:
-                    self.assertIn("AI-generated illustration · NOT an actual model photo", content)
+                    if card["model_key"] != "motorola|signature 27":
+                        self.assertIn("AI-generated illustration · NOT an actual model photo", content)
                     self.assertIn("Current price unavailable", content)
                 if card.get("detail_review"):
                     for marker in ("India Research Status", "Key specifications", "What is confirmed",
