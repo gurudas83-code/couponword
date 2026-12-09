@@ -265,8 +265,10 @@ def build(destination: Path) -> dict:
             f'<section><h2>{esc(h)}</h2><p>{esc(paragraph)}</p></section>'
             for h, paragraph in sections)
         check = f'<p><a href="/?{esc(urlencode({"q": p["query"]}))}#mobileResearchSearch">मौजूदा मोबाइल रिसर्च टूल में खोजें</a></p>'
+        lead = ("रात की फोटो, portraits या video? अपने काम के हिसाब से main camera, OIS और lens देखें। नीचे उन्हीं विकल्पों की दर्ज कीमतें हैं जिनमें OIS का स्रोत मिलता है।"
+                if slug == "camera-phone-buying-guide" else heading + ": सटीक मॉडल, विश्वसनीय प्रमाण और खरीद से पहले की जाँच।")
         body = (f'<article><div class="eyebrow">भारत के मोबाइल खरीदारों के लिए</div>'
-                f'<h1>{esc(heading)}</h1><p class="lead">{esc(heading)}: सटीक मॉडल, विश्वसनीय प्रमाण और खरीद से पहले की जाँच।</p>'
+                f'<h1>{esc(heading)}</h1><p class="lead">{esc(lead)}</p>'
                 f'<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: {esc(guides["updated"])}</p>'
                 f'<aside class="note"><strong>महत्वपूर्ण सीमा:</strong><p>यह उपयोगी खरीद मार्गदर्शिका है,'
                 ' लाइव कीमत का दावा, स्वतंत्र प्रयोगशाला परीक्षण या प्रमाणित Top-3 रैंकिंग नहीं।</p></aside>'
