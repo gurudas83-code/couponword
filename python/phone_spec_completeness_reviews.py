@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
-storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor
+storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor secondary_display
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -153,6 +153,8 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('lava|blaze duo 3', 'secondary_display'): 'https://www.youtube.com/watch?v=B7sKQtlZVm0',
+    ('lava|blaze duo 3', 'speaker_system'): 'https://www.youtube.com/watch?v=B7sKQtlZVm0',
     ('google|pixel 10', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/5-reasons-why-google-tensor-g5-is-a-game-changer-for-pixel/',
     ('google|pixel 11', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/',
     ('google|pixel 11 pro', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/',
@@ -1904,6 +1906,20 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('lava|bold n2', 'usb_otg'): 'https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c',
+    ('lava|bold n2', 'storage_expansion'): 'https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c',
+    ('lava|bold n2 5g', 'usb_otg'): 'https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e',
+    ('lava|bold n2 lite', 'dimensions'): 'https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999',
+    ('lava|bold n2 lite', 'usb_otg'): 'https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999',
+    ('lava|shark 2 5g', 'dimensions'): 'https://www.bajajfinserv.in/bmall/lava-shark-2-5g-64-gb-storage-arya-blue-4-gb-ram-smartphone/p/29185',
+    ('lava|shark 2 5g', 'phone_sensors'): 'https://www.bajajfinserv.in/bmall/lava-shark-2-5g-64-gb-storage-arya-blue-4-gb-ram-smartphone/p/29185',
+    ('lava|virat v1', 'usb_otg'): 'https://www.flipkart.com/lava-virat-v1-himalayan-silver-64-gb/p/itmed225fe6c3db4?hl_lid=',
+    ('lava|virat v1 5g', 'usb_otg'): 'https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-128-gb/p/itm69174bc608491',
+    ('lava|virat v1 pro 5g', 'dimensions'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|virat v1 pro 5g', 'bluetooth'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|virat v1 pro 5g', 'wifi'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|virat v1 pro 5g', 'usb_otg'): 'https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e',
+    ('lava|yuva 5g 128gb', 'usb_otg'): 'https://www.flipkart.com/lava-yuva-5g-mystic-blue-128-gb/p/itmb4e1b9f316328',
     ('infinix|note 40x 5g', 'ram_type'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
     ('infinix|note 40x 5g', 'storage_expansion'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
     ('infinix|note 40x 5g', 'wifi'): 'https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804',
