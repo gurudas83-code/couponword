@@ -78,6 +78,11 @@ class UsabilityTests(unittest.TestCase):
                     section = match.group()
                     self.assertIn(f'data-budget-floor="{low}" data-budget-cap="{high}"', section)
                     other_section = 'id="budget-lanes-title"' if 'id="budget-lanes-title"' in content else '<h2>Shortlist comparison</h2>'
+                    if prefix == "/hi" and high == 30000:
+                        self.assertEqual(section.count("<table>"), 1)
+                        self.assertIn('id="hi-budget-30-category"', content)
+                        self.assertIn("FAQ", content)
+                        other_section = 'id="hi-budget-30-category"'
                     self.assertLess(content.index('id="budget-band"'), content.index(other_section))
                     prices = [float(v) for v in re.findall(r'data-budget-price="([^"]+)"', section)]
                     self.assertTrue(all(low <= price < high for price in prices))
