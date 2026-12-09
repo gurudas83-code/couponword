@@ -291,6 +291,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/apple-iphone-17-pro/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_iphone_17_pro_buying_guide_distinguishes_native_zoom_from_crop(self):
+        page = (PUBLIC / "phones/apple-iphone-17-pro/index.html").read_text(encoding="utf-8")
+        for value in ('id="iphone-compare"', 'id="buyer-comparison"', "4× optical",
+                      "8× optical-quality mode", "206 g", "233 g", "256 GB", "1 TB"):
+            self.assertIn(value, page)
+        self.assertIn('href="/phones/apple-iphone-17-pro-max/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
