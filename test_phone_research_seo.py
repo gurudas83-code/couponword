@@ -272,6 +272,17 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(f'href="{route}"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_iphone_16_buyer_guide_keeps_interactive_comparison(self):
+        page = (PUBLIC / "phones/apple-iphone-16/index.html").read_text(encoding="utf-8")
+        for text in ('id="buyer-comparison"', 'id="iphone-compare"', 'data-iphone-compare=',
+                     "170 g", "dedicated 5× telephoto", "12 MP 2× framing",
+                     "128 GB", "256 GB", "512 GB", "480 Mb/s"):
+            self.assertIn(text, page)
+        self.assertIn('href="/phones/apple-iphone-16-pro/"', page)
+        self.assertIn('href="/phones/apple-iphone-17/"', page)
+        self.assertIn('rel="canonical" href="https://coupon-world.in/phones/apple-iphone-16/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
