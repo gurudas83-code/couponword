@@ -15,7 +15,22 @@ NOTHING_SPECS = "https://in.nothing.tech/products/phone-3a"
 IQOO = "https://www.iqoo.com/in/product/productDetails?id=64"
 IQOO_PARAMS = "https://www.iqoo.com/in/products/param/neo10"
 
+PIXEL_10 = "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+PIXEL_10A = "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
+
 BUYER_NOTES = {
+    "google|pixel 10": {
+        "fit": "Choose the Pixel 10 if you want a 6.3-inch phone with a dedicated 10.8 MP 5× optical zoom camera for distant subjects.",
+        "tradeoff": "It weighs 204 g. The Pixel 10a is lighter at 183 g if you can give up the dedicated telephoto.",
+        "source": PIXEL_10, "variants_source": PIXEL_10,
+        "variants": (("12 GB + 256 GB", "Google Store India lists this configuration. Match the listing before buying; do not assume variants shown in other countries are sold in India."),),
+        "facts": (
+            ("telephoto_optical_zoom", "Telephoto optical zoom", "5× optical on the dedicated 10.8 MP camera, with optical image stabilisation.", PIXEL_10),
+            ("battery_minimum_mah", "Minimum battery capacity", "4,835 mAh minimum; 4,970 mAh typical.", PIXEL_10),
+        ),
+        "faq": ("Is 20× zoom optical?", "No. Google lists a dedicated 5× optical telephoto and Super Zoom up to 20×. These are different specifications.", PIXEL_10),
+    },
     "oppo|find x9 5g": {
         "fit": "Consider it if you want a 6.59-inch 120 Hz display, a 7,025 mAh typical battery and a dedicated telephoto camera.",
         "tradeoff": "These specifications do not establish battery life, camera quality or sustained gaming performance. Compare independent tests if those decide your purchase.",
@@ -125,6 +140,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "google|pixel 10": (
+        ("Pixel 10", "", "The 10.8 MP 5× telephoto is the main reason to choose it over the 10a. Google also lists Qi2 wireless charging up to 15 W.", PIXEL_10),
+        ("Pixel 10a", "/phones/google-pixel-10a/", "Choose the 183 g 10a if you want a lighter phone and only need its wide and ultrawide rear cameras.", PIXEL_10A),
+        ("Pixel 10 Pro", "", "Consider the Pro if you want a 48 MP 5× telephoto and 16 GB RAM. Both phones have 5× optical zoom; that alone does not establish image quality.", PIXEL_10_PRO),
+    ),
     "oneplus|13r": (
         ("OnePlus 13R", "", "A 50 MP 2× optical portrait lens, 6,000 mAh typical battery and 80 W wired charging. The India spec sheet lists wired charging only.", ONEPLUS),
         ("OnePlus 12", "/phones/oneplus-12/", "Same Snapdragon 8 Gen 3, but a 3× telephoto and up to 50 W wireless charging. Heavier at 220 g, with a 5,400 mAh typical battery.", OP12_SPEC),
@@ -174,6 +194,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "google|pixel 10": (
+        ("Does the India Pixel 10 support magnetic wireless charging?", "Yes. Google lists Pixelsnap (Qi2-certified) wireless charging up to 15 W with compatible equipment.", PIXEL_10),
+        ("Is 30 W the phone’s maximum wired charging draw?", "Google specifies a 30 W or higher USB-C PPS adapter. That adapter requirement does not state the phone’s maximum draw.", PIXEL_10),
+    ),
     "oneplus|13r": (
         ("Does the OnePlus 13R record 4K selfie video?", "No. The front camera records up to 1080p at 30 fps; the rear camera supports 4K recording.", ONEPLUS),
         ("Does 512 GB use faster storage than 256 GB?", "No. OnePlus India lists UFS 4.0 for both. Choose 512 GB for capacity, not a different storage standard.", ONEPLUS),
