@@ -48,7 +48,23 @@ SAMSUNG_F70E_LAUNCH = "https://news.samsung.com/in/samsung-india-unveils-galaxy-
 VIVO_T4X = "https://www.vivo.com/in/products/param/t4x-5g"
 VIVO_T4X_FEATURES = "https://www.vivo.com/in/products/t4x-5g"
 
+POCO_X7_PRO = "https://www.mi.com/global/support/faq/details/KA-522489/"
+POCO_X7_PRO_BATTERY = "https://www.mi.com/global/support/faq/details/KA-528010/"
+POCO_X7_PRO_8 = "https://www.flipkart.com/poco-x7-pro-5g/p/itm83a82908d7dbb"
+POCO_X7_PRO_12 = "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443"
+
 BUYER_NOTES = {
+    "poco|x7 pro": {
+        "fit": "Consider the India POCO X7 Pro if you want a Dimensity 8400-Ultra, a 6,550 mAh typical battery and 90 W wired charging.",
+        "tradeoff": "Check the region before buying. Xiaomi lists a different battery for the global version. The India specification is also not a measured battery-life or gaming result.",
+        "source": POCO_X7_PRO, "variants_source": POCO_X7_PRO_8, "source_label": "Exact India retail listing",
+        "variants": (
+            ("8 GB + 256 GB", "The reviewed Obsidian Black India Flipkart listing. No stock or checkout price is assumed."),
+            ("12 GB + 256 GB", "The reviewed Nebula Green adds physical RAM, not more storage. Its exact listing is linked in the FAQ."),
+        ),
+        "facts": (),
+        "faq": ("Does the India phone have a 6,000 mAh battery?", "Xiaomi lists 6,550 mAh typical and 6,410 mAh rated for India. The 6,000 mAh typical figure is for the global variant.", POCO_X7_PRO_BATTERY),
+    },
     "vivo|t4x 5g": {
         "fit": "Consider the vivo T4x 5G if you want a 6,500 mAh typical battery, 44 W charging and support for rear 4K recording at 30 fps.",
         "tradeoff": "The screen is LCD, not AMOLED. The 50 MP main camera is paired with a 2 MP bokeh camera, not an ultrawide or a telephoto.",
@@ -294,6 +310,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "poco|x7 pro": (
+        ("POCO X7 Pro", "", "The India version combines 6,550 mAh typical capacity and 90 W charging. Use Xiaomi’s India-specific note, not the global marketing capacity.", POCO_X7_PRO),
+        ("iQOO Neo 10", "/phones/iqoo-neo-10/", "Compare for 120 W wired charging and a 7,000 mAh typical battery. Those figures do not by themselves establish real-world runtime or charging time.", IQOO_PARAMS),
+    ),
     "vivo|t4x 5g": (
         ("vivo T4x 5G", "", "The 6,500 mAh typical capacity, 44 W charging and rear 4K recording are the reasons to consider it. Its display is LCD.", VIVO_T4X),
         ("Redmi Note 14 5G", "/phones/redmi-note-14-5g/", "Compare if an AMOLED display, ultrawide camera or stabilised main camera matters more to you.", REDMI_NOTE14),
@@ -410,6 +430,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "poco|x7 pro": (
+        ("Where was the 12 GB + 256 GB India variant checked?", "The linked India retailer listing is Nebula Green. Availability needs a fresh seller check.", POCO_X7_PRO_12),
+        ("Does 90 W mean it draws that power throughout a charge?", "No. Xiaomi lists 90 W HyperCharge as supported charging power, not a constant rate.", POCO_X7_PRO_BATTERY),
+    ),
     "vivo|t4x 5g": (
         ("Is the battery 6,500 mAh or 6,360 mAh?", "Both are from vivo India: 6,500 mAh is typical, and 6,360 mAh is rated.", VIVO_T4X),
         ("Does it have an ultrawide camera?", "No. vivo lists a 50 MP main camera and a 2 MP bokeh camera on the back.", VIVO_T4X),
