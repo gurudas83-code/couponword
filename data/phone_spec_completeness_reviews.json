@@ -628,6 +628,30 @@
           "label": "Storage expansion",
           "value": "Up to 1 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS L1, GLONASS G1, BeiDou B1I/B1C and Galileo E1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Dual speakers, Dolby Atmos and Hi-Res support.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front video recording",
+          "value": "Up to 1080p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Virtual proximity, ambient light, accelerometer, compass, IR blaster and gyroscope.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16719,6 +16743,42 @@
           "label": "Display protection",
           "value": "Corning Gorilla Glass Victus.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 4K at 24 or 30 fps; 1080p at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front video recording",
+          "value": "1080p at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM, dual standby.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS L1, BeiDou B1I, GLONASS G1, Galileo E1 and QZSS L1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Dual stereo speakers, Dolby Atmos and Hi-Res Audio.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.4 × 74.2 × 8.9 mm; Fusion Purple is 9 mm thick.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16769,6 +16829,36 @@
           "label": "Display protection",
           "value": "Corning Gorilla Glass; grade not stated in this sheet.",
           "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 1080p at 30 fps, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Dual stereo speakers and Dolby Atmos; two microphones.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM support; the microSD slot is shared.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16840,6 +16930,30 @@
           "label": "Display protection",
           "value": "Corning Gorilla Glass 3.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "cpu_layout": {
+          "label": "CPU layout and clocks",
+          "value": "Two Cortex-A78 cores at 2.3 GHz and six Cortex-A55 cores at 2.0 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "1080p or 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Bottom-firing loudspeaker and one microphone.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Ambient light sensor, electronic compass, accelerometer, IR blaster and side fingerprint reader.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16914,6 +17028,36 @@
           "label": "Storage expansion",
           "value": "microSD up to 2 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
+        },
+        "cpu_layout": {
+          "label": "CPU layout and clocks",
+          "value": "Two Cortex-A78 cores at 2.2 GHz and six Cortex-A55 cores at 2.0 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "7.5 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS, GLONASS and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual 5G SIM supported; a microSD slot is documented. The India spec does not identify slot sharing.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "171.56 × 79.47 × 8.15 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16985,6 +17129,42 @@
           "label": "Storage expansion",
           "value": "Dedicated microSD up to 2 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-a7/specs/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Single speaker and single microphone.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "7.5 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB Type-C.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus a dedicated microSD slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17040,6 +17220,30 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 March 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on the reviewed India SKU SM-A066BZKGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone connector.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Samsung lists no stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17090,6 +17294,30 @@
           "label": "USB data version",
           "value": "USB 2.0.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on the reviewed India SKU SM-A066BZADINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone connector.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Samsung lists no stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17166,6 +17394,30 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 January 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on the reviewed India SKU SM-A076BZKBINS.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone connector.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Samsung lists no stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17252,6 +17504,36 @@
           "label": "Security updates through",
           "value": "Samsung India lists 30 September 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on India SKU SM-A166PZKIINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11a/b/g/n/ac), 2.4 and 5 GHz; Wi-Fi Direct.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB Type-C headset connection.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera detail",
+          "value": "13 MP, f/2.0; front autofocus and optical stabilisation are not supported on the reviewed India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
