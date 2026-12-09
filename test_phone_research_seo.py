@@ -538,6 +538,11 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/samsung-galaxy-a56-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_pova_curve_buyer_keeps_curved_panel_and_exact_india_variants(self):
+        page = (PUBLIC / "phones/under-15000/tecno-pova-curve-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-verdict"', 'id="buyer-comparison"', '144 Hz AMOLED', '177 g', '7.45 mm', '6 GB / 128 GB', '8 GB / 256 GB', 'POVA Curve 2'):
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
