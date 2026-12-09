@@ -43,7 +43,20 @@ SAMSUNG_F36 = "https://news.samsung.com/in/samsung-launches-galaxy-f36-5g-with-p
 SAMSUNG_F36_SPEC = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-onyx-black-128gb-sm-e366bzkbins/"
 SAMSUNG_F70E = "https://www.samsung.com/in/multistore/in_plus_store/feature.SM-E076BLGBINS/"
 
+SAMSUNG_F70E_LAUNCH = "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
+
 BUYER_NOTES = {
+    "samsung|galaxy f70e 5g": {
+        "fit": "Consider the Galaxy F70e 5G if you want Samsung’s 6,000 mAh typical battery figure and a display that goes up to 120 Hz.",
+        "tradeoff": "Samsung lists IP54 splash protection, not immersion. If you need a stabilised main camera, compare the Galaxy F36 5G’s documented OIS.",
+        "source": SAMSUNG_F70E, "variants_source": SAMSUNG_F70E_LAUNCH,
+        "variants": (
+            ("4 GB + 128 GB", "A starting point if you mainly browse, call or stream."),
+            ("6 GB + 128 GB", "More physical RAM, not more storage. Check current availability before paying."),
+        ),
+        "facts": (("ip54_f70e_buyer", "Dust and water resistance", "IP54 under Samsung’s specified test conditions; not protection for underwater use.", SAMSUNG_F70E),),
+        "faq": ("Does the 6 GB version add storage?", "No. Samsung’s India launch lists 128 GB on both; the RAM changes from 4 GB to 6 GB.", SAMSUNG_F70E_LAUNCH),
+    },
     "samsung|galaxy f36 5g": {
         "fit": "Consider the Galaxy F36 5G if you want a stabilised 50 MP main camera and a 120 Hz Super AMOLED display.",
         "tradeoff": "It supports 25 W wired charging. Compare the Galaxy A36 5G if you want 45 W; charging specifications do not give a full charge-time comparison.",
@@ -267,6 +280,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy f70e 5g": (
+        ("Galaxy F70e 5G", "", "Choose it if its 6,000 mAh typical battery is a priority. Listed capacity is not measured battery life.", SAMSUNG_F70E),
+        ("Galaxy F36 5G", "/phones/samsung-galaxy-f36-5g/", "Compare if you want an optically stabilised 50 MP main camera and Super AMOLED. Samsung lists 5,000 mAh for this model.", SAMSUNG_F36),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you want another 6,000 mAh typical 5G phone. iQOO lists IP64 on that model, not an immersion rating.", "https://www.iqoo.com/in/products/z10-lite"),
+    ),
     "samsung|galaxy f36 5g": (
         ("Galaxy F36 5G", "", "Choose it for 50 MP OIS and a 120 Hz Super AMOLED display. Samsung’s launch promise is six Android upgrades and six years of security updates.", SAMSUNG_F36),
         ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if you value 45 W wired charging; the F36 lists 25 W.", SAMSUNG_A56),
@@ -373,6 +391,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy f70e 5g": (
+        ("Can IP54 be used under water?", "No. IP54 describes dust and splash protection, not immersion.", SAMSUNG_F70E),
+        ("Is 6,000 mAh a battery life figure?", "No. It is Samsung’s typical capacity, not a number of hours.", SAMSUNG_F70E),
+    ),
     "samsung|galaxy f36 5g": (
         ("Does it use the same charging power as the A36?", "No. Samsung lists 25 W for the F36 and 45 W for the A36.", SAMSUNG_F36),
         ("How many updates did Samsung promise?", "Samsung’s India launch announcement lists six generations of Android upgrades and six years of security updates. This is a launch commitment, not six years remaining today.", SAMSUNG_F36),

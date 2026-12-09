@@ -358,6 +358,15 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/samsung-galaxy-f70e-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_f70e_guide_explains_ip54_and_two_ram_options(self):
+        page = (PUBLIC / "phones/samsung-galaxy-f70e-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "6,000 mAh typical", "4 GB + 128 GB",
+                  "6 GB + 128 GB", "IP54", "not immersion"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-f36-5g/"', page)
+        self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
