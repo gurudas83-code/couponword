@@ -333,6 +333,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/oneplus-n6-lite/"', page)
         self.assertNotIn("This record holds only the maker", page)
 
+    def test_galaxy_a55_guide_explains_shared_slot_and_india_variants(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a55-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "microSD", "1 TB", "213 g", "8 GB + 128 GB",
+                  "8 GB or 12 GB + 256 GB", "hybrid slot"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-a56-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

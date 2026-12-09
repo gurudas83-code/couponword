@@ -31,7 +31,23 @@ N6_LITE = "https://www.oneplus.in/n6-lite/specs"
 N6_LITE_FEATURES = "https://www.oneplus.in/n6-lite"
 IQOO_Z10_LITE = "https://www.iqoo.com/in/products/param/z10-lite"
 
+SAMSUNG_A55 = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+SAMSUNG_A55_12 = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-lilac-256gb-sm-a556elvhins/"
+SAMSUNG_A55_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
+SAMSUNG_A56 = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
+
 BUYER_NOTES = {
+    "samsung|galaxy a55 5g": {
+        "fit": "Choose the Galaxy A55 5G if you want removable storage. Samsung India lists a microSD card slot for cards up to 1 TB.",
+        "tradeoff": "The second physical slot is shared: choose a second nano-SIM or a microSD card. At 213 g, compare it in hand before buying if you prefer a lighter phone.",
+        "source": SAMSUNG_A55, "variants_source": SAMSUNG_A55_INDIA,
+        "variants": (
+            ("8 GB + 128 GB", "A starting point if you keep fewer large apps on the phone."),
+            ("8 GB or 12 GB + 256 GB", "Choose 256 GB if you keep many large apps internally. Samsung lists separate 8 GB and 12 GB RAM options for this storage capacity."),
+        ),
+        "facts": (("hybrid_sim_micro_sd_a55", "Hybrid second slot", "The second physical slot takes a SIM or microSD card, not both at once. Samsung lists microSD support up to 1 TB.", SAMSUNG_A55),),
+        "faq": ("Can I use two physical SIMs plus a microSD card?", "No. The second physical slot is shared by SIM and microSD. The reviewed India SKU also lists eSIM; confirm your carrier and plan.", SAMSUNG_A55),
+    },
     "oneplus|n6 lite": {
         "fit": "Consider the N6 Lite if you want a 7,000 mAh typical battery and expandable storage and are happy to use 4G.",
         "tradeoff": "It does not support 5G. It has 4 GB physical RAM and 64 GB internal storage; the advertised virtual RAM does not add physical memory.",
@@ -222,6 +238,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy a55 5g": (
+        ("Galaxy A55 5G", "", "Consider it for microSD expansion and a 120 Hz Super AMOLED display. A memory card uses the hybrid slot.", SAMSUNG_A55),
+        ("Galaxy A56 5G", "/phones/samsung-galaxy-a56-5g/", "Compare if you value the newer model’s 45 W wired charging or Samsung’s promise of six OS generations and six years of security updates.", SAMSUNG_A56),
+    ),
     "oneplus|n6 lite": (
         ("OnePlus N6 Lite", "", "Choose it if 4G is enough and the 7,000 mAh typical battery or expandable storage is a priority.", N6_LITE),
         ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Consider it if you need 5G. iQOO lists a 6,000 mAh typical battery. Capacity alone does not compare battery life.", IQOO_Z10_LITE),
@@ -315,6 +335,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy a55 5g": (
+        ("Is the 12 GB + 256 GB version documented for India?", "Yes. Samsung India lists a 12 GB + 256 GB Awesome Lilac variant. This does not confirm current seller stock.", SAMSUNG_A55_12),
+        ("Is a microSD card the same as internal storage?", "No. It adds removable file storage, not RAM or additional built-in capacity.", SAMSUNG_A55),
+    ),
     "oneplus|n6 lite": (
         ("Does RAM Boost give the phone 12 GB of physical RAM?", "No. OnePlus lists 4 GB physical RAM and up to 8 GB virtual RAM from storage.", N6_LITE_FEATURES),
         ("Can it share power with another USB-C device?", "OnePlus lists up to 5 W wired reverse charging with OTG enabled and compatible equipment; performance can vary.", N6_LITE_FEATURES),
