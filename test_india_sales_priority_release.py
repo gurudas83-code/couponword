@@ -55,8 +55,14 @@ class IndiaMarketCoverageTests(unittest.TestCase):
             for item in validate()["models"]:
                 page=(root/model_route(item).lstrip("/")/"index.html").read_text(encoding="utf-8")
                 self.assertIn('name="robots" content="noindex,follow"',page)
-                # One source link per recorded spec row in the grouped spec sheet.
-                self.assertEqual(page.count('class="spec-source-mark"'),len(item["specs"]))
+                # Reno16 receives one additional India OEM audit row; every other
+                # model keeps the original count and the original source links.
+                is_reno16 = item["repository_model_key"] == "oppo|reno16 5g"
+                self.assertEqual(page.count('class="spec-source-mark"'), len(item["specs"]) + int(is_reno16))
+                if is_reno16:
+                    self.assertIn("Rated battery capacity", page)
+                    self.assertIn("6,490 mAh rated (24.15 Wh) on the India CPH2865.", page)
+                    self.assertEqual(page.count("6,490 mAh rated (24.15 Wh) on the India CPH2865."), 1)
                 self.assertIn(item["source_report_url"],page)
                 self.assertNotIn('"@type": "Offer"',page)
                 self.assertNotIn('class="shop-button"',page)
