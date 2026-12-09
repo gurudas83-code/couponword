@@ -247,6 +247,61 @@ def append_sitemap(destination: Path, urls: list[str], updated: str) -> None:
         existing.add(url)
     tree.write(target, encoding="utf-8", xml_declaration=True)
 
+def budget_30000_editorial() -> tuple[str, list[dict]]:
+    """Single, readable comparison flow for the Hindi ₹30,000 guide."""
+    rows = [
+        ("OPPO K13 Turbo", "8GB/128GB", "Flexible AMOLED · Dimensity 8450 · 7000mAh", "₹27,999", "Heavy gaming और बड़ी battery", "Camera samples और software check करें"),
+        ("vivo T5x 5G", "6GB/128GB", "LCD · Dimensity 7400-Turbo · 7200mAh", "₹27,999", "Maximum battery capacity", "इस price पर AMOLED panel नहीं है"),
+        ("Redmi Note 15 5G", "8GB/128GB", "AMOLED · Snapdragon 6 Gen 3 · 5520mAh", "₹28,999", "Display और everyday use", "Chipset gaming-focused नहीं है"),
+        ("Samsung Galaxy A36 5G", "8GB/128GB", "Official spec page से verify करें", "₹28,599", "Samsung UI और long-term updates", "Charger और live price check करें"),
+        ("iQOO Z11x", "6GB/128GB", "Official spec page से verify करें", "₹26,962", "Value performance shortlist", "Exact RAM/storage variant verify करें"),
+        ("POCO X8 5G", "6GB/128GB", "Official spec page से verify करें", "₹27,999", "Performance-focused budget", "Heating/FPS reviews check करें"),
+        ("OnePlus N6 5G", "6GB/128GB", "Official spec page से verify करें", "₹26,905", "Clean software preference", "Camera और charging specs verify करें"),
+        ("Tecno Pova 8 5G", "6GB/128GB", "Official spec page से verify करें", "₹29,999", "Budget edge option", "Software update policy check करें"),
+        ("POCO M8 Power 5G", "6GB/128GB", "Official spec page से verify करें", "₹22,999", "₹25k से कम में budget बचत", "₹28k–₹30k phones से specs compare करें"),
+    ]
+    cells = "".join(
+        "<tr><th scope=\"row\">" + esc(phone) + "</th><td>" + esc(variant) + "</td><td>" +
+        esc(specs) + "</td><td>" + esc(price) + "</td><td>" + esc(best) + "</td><td>" +
+        esc(watch) + "</td></tr>"
+        for phone, variant, specs, price, best, watch in rows
+    )
+    faqs = [
+        ("₹30,000 में AMOLED या LCD में क्या चुनना चाहिए?",
+         "AMOLED बेहतर contrast और generally richer viewing experience दे सकता है। LCD भी ठीक है, खासकर जब बड़ी battery और लंबा runtime आपकी priority हो।"),
+        ("क्या 6GB RAM पर्याप्त है या 8GB लेना चाहिए?",
+         "Basic daily use और normal multitasking के लिए 6GB चल सकता है। Long-term use, heavy games और ज्यादा apps के लिए 8GB ज्यादा practical हो सकता है।"),
+        ("क्या ज्यादा megapixels का मतलब better camera है?",
+         "नहीं। Sensor, image processing, stabilisation, lens quality और real camera samples ज्यादा important हैं।"),
+        ("क्या ₹30,000 के अंदर gaming phone ही लेना चाहिए?",
+         "अगर gaming आपकी main priority है तो processor, long-session heat और stable FPS देखें। Balanced use के लिए display, camera, battery और software support को भी साथ compare करें।"),
+        ("क्या ये prices live हैं?",
+         "नहीं। ये dated research snapshots हैं। Checkout से पहले exact variant, seller, stock, colour, warranty, return policy और final price verify करें।"),
+    ]
+    faq_schema = [
+        {"@type": "Question", "name": q,
+         "acceptedAnswer": {"@type": "Answer", "text": answer}}
+        for q, answer in faqs
+    ]
+    html = (
+        '<p class="lead">अगर आपका budget ₹30,000 तक है, तो आपको AMOLED display, fast processor और बड़ी battery वाले strong 5G options मिल सकते हैं। '
+        'लेकिन एक ही phone हर काम में best नहीं होता—पहले तय करें कि आपकी priority gaming/performance है, बड़ी battery, या clean software। '
+        'नीचे दिए गए prices dated snapshots हैं; checkout से पहले exact variant और final price seller page पर जरूर check करें।</p>'
+        '<section><h2>₹30,000 के अंदर सभी unique phones</h2>'
+        '<div class="table-wrap"><table><caption>Price snapshots और practical buying notes</caption><thead><tr>'
+        '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Key specs</th><th scope="col">Price snapshot</th>'
+        '<th scope="col">Best for</th><th scope="col">Main watch-out</th></tr></thead><tbody>' + cells +
+        '</tbody></table></div></section>'
+        '<section><h2>Category verdicts</h2>'
+        '<h3>Gaming और Performance</h3><p><strong>OPPO K13 Turbo</strong> और <strong>vivo T5x 5G</strong> को performance shortlist में देखें। vivo में LCD display है, इसलिए display preference को अलग से weigh करें। Final decision से पहले long-session heat और FPS reviews check करें।</p>'
+        '<h3>Display और Balanced Use</h3><p><strong>Redmi Note 15 5G</strong> और <strong>Samsung Galaxy A36 5G</strong> को AMOLED/display और brand-software preference के लिए compare करें। कोई universal #1 घोषित नहीं किया जा रहा।</p>'
+        '<h3>Budget बचाने के लिए</h3><p><strong>POCO M8 Power 5G</strong> ₹25,000 से कम वाला budget-saver alternative है। इसे ₹28,000–₹30,000 phones के specs और support के साथ compare करें।</p></section>'
+        '<section><h2>FAQ</h2>' +
+        "".join("<details><summary>" + esc(q) + "</summary><p>" + esc(answer) + "</p></details>" for q, answer in faqs) +
+        '</section>'
+    )
+    return html, faq_schema
+
 def build(destination: Path) -> dict:
     guides = json.loads((ROOT / "data/phone-guides.json").read_text(encoding="utf-8"))
     source_pages = guides["pages"]
