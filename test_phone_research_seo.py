@@ -67,6 +67,18 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_moto_g37_power_typical_and_rated_not_conflated(self):
+        root = PUBLIC / "phones/under-15000"
+        detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '7,000 mAh typical', '6,790 mAh rated',
+                      '4 GB + 64 GB', '8 GB + 128 GB', 'https://www.mi.com/in/product/redmi-15-5g/specs/'):
+            self.assertIn(value, detail)
+        for route in ("index.html", "compare/index.html", "moto-g37-power/index.html"):
+            page = (root / route).read_text(encoding="utf-8")
+            self.assertNotIn("7,000 mAh rated capacity", page)
+            self.assertNotIn("7,000 mAh rated 6,790 mAh", page)
+            self.assertIn("6,790 mAh rated", page)
+
     def test_redmi_a5_buyer_distinguishes_in_box_chargers_from_maximum(self):
         page = (PUBLIC / "phones/new-india-mobiles/redmi-a5/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '5,200 mAh typical', '15 W adapter in the box',
