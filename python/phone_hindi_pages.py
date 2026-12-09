@@ -42,10 +42,10 @@ GUIDE_COPY = {
   ("अपनी priority पहले तय करो", "एक ही phone camera, gaming और battery में हर user के लिए best नहीं होगा। पहले तय करो कि आपकी priority camera, performance, battery, display या software updates में क्या है।"),
   ("Exact model और variant check करो", "4G, 5G, Pro और normal version अलग phones हो सकते हैं। Model number, processor और India में मिलने वाला exact RAM/storage variant seller और manufacturer page पर match करो।"),
   ("Price snapshot को live offer मत समझो", "यहाँ दिखाई गई पुरानी prices research reference हैं, आज का guaranteed deal नहीं। Bank discount, sale price, stock, delivery और warranty checkout से पहले verify करो।")]),
- "phones-under-30000": ("₹30,000 तक फोन: सही प्राथमिकता", [
-  ("कैमरा, बैटरी या गेमिंग", "खरीदने से पहले तय करें कि आपकी पहली प्राथमिकता क्या है। कैमरा-केंद्रित और गेमिंग-केंद्रित शॉर्टलिस्ट अलग हो सकती हैं। केवल किसी फीचर के मौजूद होने से उसे स्वतंत्र परीक्षण में विजेता नहीं कहा जा सकता।"),
-  ("डिवाइस के प्रमाण", "कैमरा के लिए कम रोशनी, चलती वस्तु और वीडियो के परीक्षण देखें। गेमिंग के लिए तापमान तथा लंबे समय का फ्रेम रेट देखें। बैटरी के लिए समान परीक्षण-पद्धति पर वास्तविक रनटाइम उपयोगी है।"),
-  ("तय बजट में सही संस्करण", "₹30,000 से कम के सभी दस्तावेज़ित फोन पुराने कीमत-संदर्भ पर आधारित खोज में शामिल हैं। पास की मूल्य-सीमा के लिए अलग फ़िल्टर चुनें। सटीक भारतीय वेरिएंट और विक्रेता की अंतिम भुगतान राशि अलग से देखें।")]),
+ "phones-under-30000": ("Best Phones Under ₹30,000 in India (2026): Camera, Battery, Gaming और 5G", [
+  ("अपनी priority पहले तय करो", "₹30,000 budget में camera, gaming और battery के लिए अलग-अलग strong options मिल सकते हैं। पहले अपनी primary need चुनो, फिर उसी हिसाब से shortlist बनाओ।"),
+  ("Real tests और exact variant check करो", "Camera के लिए low-light photos और video samples, gaming के लिए long-session heat/FPS और battery के लिए comparable runtime test देखो। साथ में India वाला exact RAM/storage variant verify करो।"),
+  ("Price snapshot को live offer मत समझो", "यहाँ दी गई पुरानी prices research reference हैं, guaranteed checkout price नहीं। Sale, bank discount, exchange, stock, delivery और warranty payment से पहले seller page पर check करो।")]),
  "phones-under-50000": ("₹50,000 तक प्रीमियम फोन के सवाल", [
   ("बड़ी कीमत, बड़ी अपेक्षा", "इस स्तर पर डिस्प्ले, कैमरा स्थिरीकरण, अपडेट नीति, नेटवर्क संगतता और दीर्घकालिक विश्वसनीयता के प्रमाण तलाशें। बड़े ब्रांड या ऊँची कीमत को अपने आप बेहतर प्रदर्शन का प्रमाण न मानें।"),
   ("परीक्षण के तरीके की तुलना", "अलग-अलग वेबसाइटों के बैटरी या कैमरा स्कोर बिना एक जैसी परीक्षण-पद्धति के सीधे तुलनीय नहीं होते। परीक्षण की तारीख, सॉफ़्टवेयर संस्करण और उपयोग की गई डिवाइस भी पढ़ें।"),
