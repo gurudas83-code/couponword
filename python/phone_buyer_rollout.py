@@ -21,6 +21,14 @@ PIXEL_9A = "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
 PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
 
 BUYER_NOTES = {
+    "google|pixel 9a": {
+        "fit": "Choose the 186 g Pixel 9a if you want a 6.3-inch OLED, a 5,100 mAh typical battery and Qi charging. Its Tensor G4 and India storage match the Pixel 10a.",
+        "tradeoff": "The 10a has brighter quoted HDR output and Gorilla Glass 7i rather than Gorilla Glass 3. Neither has a dedicated telephoto; choose the Pixel 10 if 5× optical zoom matters.",
+        "source": PIXEL_9A, "variants_source": PIXEL_9A,
+        "variants": (("8 GB + 256 GB", "Google Store India lists this configuration. Match the listing and warranty before buying."),),
+        "facts": (("battery_minimum_mah", "Minimum battery capacity", "5,000 mAh minimum; 5,100 mAh typical. These numbers do not describe runtime.", PIXEL_9A),),
+        "faq": ("Does it have a dedicated telephoto camera?", "No. Google lists a 48 MP wide camera and 13 MP ultrawide. The 8× Super Zoom figure is not 8× optical zoom.", PIXEL_9A),
+    },
     "google|pixel 10a": {
         "fit": "Choose the Pixel 10a if you want a 183 g phone with a 6.3-inch OLED and Gorilla Glass 7i. It is 21 g lighter than the Pixel 10.",
         "tradeoff": "The rear cameras are wide and ultrawide only. Choose the Pixel 10 if you often photograph distant subjects and want a separate 5× lens.",
@@ -149,6 +157,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "google|pixel 9a": (
+        ("Pixel 9a", "", "The 186 g model has Qi charging and a 5,100 mAh typical battery. Google lists up to 1,800 nits HDR, separately from the 2,700 nits peak rating.", PIXEL_9A),
+        ("Pixel 10a", "/phones/google-pixel-10a/", "Compare for Gorilla Glass 7i and up to 2,000 nits HDR brightness. Google lists the same Tensor G4, 8 GB RAM and 256 GB storage on both.", PIXEL_10A),
+        ("Pixel 10", "/phones/google-pixel-10/", "Choose it for the dedicated 5× optical telephoto or magnetic Qi2 charging. It weighs 204 g.", PIXEL_10),
+    ),
     "google|pixel 10a": (
         ("Pixel 10a", "", "Choose it for the 183 g weight and Gorilla Glass 7i. Google lists up to 2,000 nits HDR and 3,000 nits peak; those are different measurements.", PIXEL_10A),
         ("Pixel 9a", "/phones/google-pixel-9a/", "If you already own one, the 10a still has the same Tensor G4 and 5,100 mAh typical battery. The 9a has Gorilla Glass 3 and is rated up to 1,800 nits HDR.", PIXEL_9A),
@@ -208,6 +221,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "google|pixel 9a": (
+        ("Is 2,700 nits its HDR brightness?", "No. Google lists up to 1,800 nits for HDR and up to 2,700 nits peak separately.", PIXEL_9A),
+        ("Does the Pixel 9a charge wirelessly?", "Yes. Google lists Qi-certified wireless charging. Do not assume compatibility with the dedicated magnetic charging features on the Pixel 10.", PIXEL_9A),
+    ),
     "google|pixel 10a": (
         ("Does the Pixel 10a support wireless charging?", "Yes. Google lists Qi-certified charging for the 10a. Do not assume it has the Pixel 10’s magnetic Pixelsnap charging.", PIXEL_10A),
         ("Does a 45 W adapter mean the phone charges at 45 W?", "No. Google used a USB-C PPS adapter rated 45 W or higher for its roughly 50% in 30 minutes claim. That does not state the phone’s maximum draw.", PIXEL_10A),
