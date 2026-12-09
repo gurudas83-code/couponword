@@ -267,6 +267,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3 id="buyer-comparison">iQOO Z10x 5G vs iQOO Z9x 5G</h3><p>Both list up to 44 W, but the <a href="/phones/under-15000/iqoo-z9x-5g/">Z9x 5G</a> lists 6,000 mAh typical and weighs 199 g, versus 6,500 mAh typical and 204 g on the Z10x. Compare exact variants and payable prices rather than assuming longer use from capacity alone.</p>
 <details><summary>Is 6,500 mAh the rated minimum?</summary><p>No. The manufacturer labels 6,500 mAh as typical and does not specify a separate rated minimum on the India specification page.</p></details>
 <p><a href="https://www.iqoo.com/in/products/param/z10x">iQOO India specifications</a> · <a href="https://shop.iqoo.com/in/product/2062?skuId=8370">India variant choices</a> · <a href="https://www.iqoo.com/in/products/param/z9x_5g">iQOO India Z9x specifications</a></p></section>"""
+    if model["slug"] == "redmi-15c-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Redmi 15C 5G?</h2>
+<p><strong>Consider it if you want a large 120 Hz-capable screen and an included 33 W charger.</strong> It is a 6.9-inch HD+ panel, not Full HD+. The India phone lists 6,000 mAh typical and up to 10 W wired reverse charging for compatible devices.</p>
+<h3>Which India variant?</h3><p>4 GB, 6 GB and 8 GB are the physical RAM options; all include 128 GB. Compare the 6 GB and 8 GB versions for multitasking rather than buying more RAM to get extra storage.</p>
+<h3 id="buyer-comparison">Redmi 15C 5G vs Redmi 17C 5G</h3><p>Both India phones list 6,000 mAh typical, a 33 W in-box charger and 10 W wired reverse. The <a href="/phones/new-india-mobiles/redmi-17c-5g/">17C</a> starts on Android 16 versus Android 15 on 15C, but Xiaomi India lists only up to 6 GB physical RAM on 17C. Choose based on software or memory, not a battery figure they share.</p>
+<p><a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">Xiaomi India 15C specs</a> · <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">Xiaomi India 17C specs</a></p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
