@@ -24410,6 +24410,18 @@
           "label": "Front camera",
           "value": "5 MP, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,355 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24517,6 +24529,18 @@
           "label": "Front camera",
           "value": "5 MP, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,355 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24632,6 +24656,12 @@
           "label": "Rated battery capacity",
           "value": "6,355 mAh rated (distinct from 6,500 mAh typical).",
           "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24728,6 +24758,18 @@
           "label": "Software update policy",
           "value": "Two major Android updates and four years of security updates, as stated by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS with A-GPS (L1), GLONASS, BeiDou and Galileo (E1).",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "1080p or 720p at 30 fps, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24813,6 +24855,18 @@
           "label": "Bluetooth",
           "value": "Bluetooth 5.1, as listed by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, GLONASS, Galileo and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "825 nits in High Brightness Mode (HBM).",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24882,6 +24936,24 @@
           "label": "Speaker system",
           "value": "Dual speakers.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS L1, GLONASS G1, BeiDou B1I and B1C, and Galileo E1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits typical and up to 3,200 nits peak.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 4K, 1080p or 720p at 30 fps. Front: 1080p or 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24957,6 +25029,18 @@
           "label": "Memory card",
           "value": "microSD support, as listed by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1,800 nits multi-scenario peak.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 1080p or 720p at 30 fps; separate 720p slow motion at 120 fps. Front: 1080p or 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -25030,6 +25114,24 @@
           "label": "NFC",
           "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3,500 nits peak at 25% average picture level.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K or 1080p at 30 or 60 fps; 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS L1/L5, Galileo E1/E5a, GLONASS G1, BeiDou B1I/B1C/B2a, QZSS L1/L5 and NavIC L5.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -25112,6 +25214,24 @@
           "label": "NFC",
           "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1,000 nits HBM (typical) and up to 3,000 nits peak.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 8K at 24 fps or 4K at up to 60 fps; Dolby Vision up to 4K at 60 fps. Front: Up to 4K at 60 fps; front Dolby Vision up to 1080p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS L1/L5, Galileo E1/E5a, GLONASS G1, BeiDou and NavIC L5, with A-GPS.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -25184,6 +25304,24 @@
           "label": "NFC",
           "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3,000 nits peak.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: Up to 4K at 60 fps; rear HDR video up to 4K at 30 fps. Front: 4K at 30 fps or 1080p at up to 60 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, Galileo, GLONASS and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },

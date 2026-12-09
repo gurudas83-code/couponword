@@ -58,6 +58,14 @@ class IndiaMarketCoverageTests(unittest.TestCase):
                 is_reno16 = item["repository_model_key"] == "oppo|reno16 5g"
                 is_x8 = item["repository_model_key"] == "poco|x8 5g"
                 exact_rated = {
+                    "vivo|y11 5g": (
+                        "6,355 mAh rated, as stated by vivo India.",
+                        "https://www.vivo.com/in/product/productSpecification?id=825",
+                    ),
+                    "vivo|y21 5g": (
+                        "6,355 mAh rated, as stated by vivo India.",
+                        "https://www.vivo.com/in/products/param/y21-5g",
+                    ),
                     "samsung|galaxy a17 5g": (
                         "4,860 mAh rated (minimum).",
                         "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
