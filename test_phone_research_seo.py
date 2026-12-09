@@ -479,6 +479,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_motorola_signature_guide_stays_distinct_from_signature_27(self):
+        page = (PUBLIC / "phones/motorola-signature/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '3× optical', '100× zoom number is not optical',
+                      '90 W wired', '50 W wireless', '186 g', '16 GB + 1 TB',
+                      'href="/phones/new-india-mobiles/motorola-signature-27/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
