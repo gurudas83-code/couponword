@@ -87,7 +87,21 @@ MOTO60_INDIA = "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?sk
 MOTO60_SUPPORT = "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
 MOTO60_CARD = "https://en-in.support.motorola.com/app/answers/detail/a_id/184827"
 
+MOTOSIG_SUPPORT = "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+MOTOSIG_INDIA = "https://www.motorola.in/smartphones/"
+MOTOSIG27_INDIA = "https://www.motorola.in/smartphones-motorola-signature-27/p"
+
 BUYER_NOTES = {
+    "motorola|signature": {
+        "fit": "Consider the Motorola Signature if you want a dedicated 3× optical periscope camera and 50 W wireless charging in a phone Motorola lists at 186 g.",
+        "tradeoff": "The 100× zoom number is not optical. To reach the listed 50 W wireless charging rate, use compatible Motorola TurboPower equipment.",
+        "source": MOTOSIG_SUPPORT, "variants_source": MOTOSIG_INDIA,
+        "variants": (("12 GB + 256 GB", "Choose this if your apps and video library fit within 256 GB."),
+                     ("16 GB + 512 GB", "More physical RAM and storage for larger games or regular high-resolution video."),
+                     ("16 GB + 1 TB", "The largest built-in storage option listed in Motorola India’s catalog; check the exact listing separately.")),
+        "facts": (),
+        "faq": ("Is 100× the optical zoom range?", "No. Motorola lists a 3× optical periscope camera and calls 100× its Super Zoom Pro mode.", MOTOSIG_SUPPORT),
+    },
     "motorola|edge 60 fusion": {
         "fit": "Choose the India Edge 60 Fusion if you want a 2712 × 1220 curved pOLED screen and a microSD card for offline media.",
         "tradeoff": "Motorola India support lists no NFC. Consider the shape in person if you prefer a flat display.",
@@ -450,6 +464,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "motorola|signature": (
+        ("Motorola Signature", "", "Consider it for the 186 g design, 3× optical camera and the 1 TB option in the India catalog.", MOTOSIG_SUPPORT),
+        ("Motorola Signature 27", "/phones/new-india-mobiles/motorola-signature-27/", "Compare if you need the newer model’s larger manufacturer-listed battery. Do not treat a larger capacity as a measured runtime result.", MOTOSIG27_INDIA),
+    ),
     "motorola|edge 60 fusion": (
         ("Motorola Edge 60 Fusion", "", "Choose it for a curved 1.5K display and 68 W wired charging. Motorola India documents a 5,500 mAh battery and Dimensity 7400.", MOTO60_SUPPORT),
         ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if Samsung’s six-generation software promise matters more than the Edge 60 Fusion’s 68 W charging. Samsung lists 45 W for the A36.", A36_INDIA_LAUNCH),
@@ -613,6 +631,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "motorola|signature": (
+        ("Is the 50 W rating for wired or wireless charging?", "It is the listed maximum for TurboPower wireless charging. Motorola separately lists 90 W wired charging.", MOTOSIG_SUPPORT),
+    ),
     "motorola|edge 60 fusion": (
         ("Is this the same battery as overseas listings?", "Use the Motorola India value, 5,500 mAh. Motorola notes that some specifications vary by market.", MOTO60_SUPPORT),
     ),
