@@ -558,6 +558,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main camera', '120 Hz AMOLED', '8 GB + 256 GB', '1080p at 30 fps']:
             self.assertIn(token, page)
 
+    def test_poco_x6_neo_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/poco-x6-neo-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '175 g handset', '33 W charger', '12 GB + 256 GB', 'hybrid slot']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",

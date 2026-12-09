@@ -327,6 +327,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Compare 6 GB + 128 GB with 8 GB + 256 GB if you keep many photos or videos on the phone. Check the exact storage and seller; the dated observation here is for the 6 GB / 128 GB Lunar Dust SKU. <a href="https://www.flipkart.com/poco-m7-pro-5g-lunar-dust-256-gb/p/itmf2e9e7e09f237">India 8 GB / 256 GB listing</a>.</p>
 <h3 id="buyer-comparison">POCO M7 Pro or M7?</h3><p>The <a href="/phones/under-15000/poco-m7-5g/">M7 5G</a> has a larger 6.88-inch screen but is HD+. The Pro is worth comparing if you care more about screen sharpness and a stabilized main camera. Do not assume the same camera merely because the model names are similar.</p>
 <h3>Does OIS mean 4K video?</h3><p>No. The reviewed India Lunar Dust listing specifies up to 1080p at 30 fps on the rear main camera. Check a different model if 4K matters.</p></section>"""
+    if model["slug"] == "poco-x6-neo-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the POCO X6 Neo 5G?</h2>
+<p><strong>Consider it if you want a lighter phone with a 120 Hz Full HD+ AMOLED screen.</strong> The reviewed 8 GB + 128 GB India pack lists a 175 g handset, a 33 W charger in the box and a rear main video limit of 1080p at 30 fps. <a href="https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4">Exact India 8 GB / 128 GB listing</a>.</p>
+<h3>Which India variant?</h3><p>Choose the 8 GB + 128 GB version if you have modest storage needs, or compare the 12 GB + 256 GB pack for offline video and more physical RAM. That is a hardware comparison, not confirmation either pack is in stock. <a href="https://www.flipkart.com/poco-x6-neo-5g-astral-black-256-gb/p/itm92b6e8a77371b">Exact India 12 GB / 256 GB listing</a>.</p>
+<h3 id="buyer-comparison">POCO X6 Neo or M7 Pro?</h3><p>Compare the <a href="/phones/under-15000/poco-m7-pro-5g/">M7 Pro</a> when optical stabilization is important. The X6 Neo remains worth a look for the lighter body if you find the right SKU at a good price.</p>
+<h3>Can I keep two SIMs and a microSD card in the reviewed pack?</h3><p>Not at the same time. The 8 GB / 128 GB India listing describes a hybrid slot, so a memory card uses the second SIM position.</p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
