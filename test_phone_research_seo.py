@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_vivo_x_fold6_guide_distinguishes_main_and_telephoto(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-x-fold6/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '8.02-inch inner screen', '6.51-inch cover screen',
+                      '6,900 mAh typical', '6,670 mAh rated', '12 GB + 512 GB', 'Prism Black and Nebula Teal',
+                      '200 MP refers to the main camera', 'separate stabilized telephoto is 50 MP'):
+            self.assertIn(value, page)
+
     def test_oppo_find_x10_pro_max_guidance_keeps_pro_max_india_variant(self):
         root = PUBLIC / "phones/new-india-mobiles"
         page = (root / "oppo-find-x10-pro-max/index.html").read_text(encoding="utf-8")
