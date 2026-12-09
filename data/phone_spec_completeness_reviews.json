@@ -991,6 +991,12 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India K13 Turbo 5G CPH2761.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -1092,6 +1098,12 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India K13 Turbo 5G CPH2761.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11749,6 +11761,12 @@
           "label": "Navigation",
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,840 mAh rated (25.65 Wh) on the India CPH2797.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11849,6 +11867,12 @@
           "label": "Navigation",
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,770 mAh rated on the India Find X10.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/?frmapp=yes",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -11936,6 +11960,12 @@
           "label": "Navigation",
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,790 mAh rated (28.98 Wh) on the India CPH2913.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -12026,6 +12056,12 @@
           "label": "Navigation",
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,970 mAh rated (19.44 Wh) on the India CPH2667.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -12113,6 +12149,12 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated on the India CPH2729.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -12195,6 +12237,12 @@
           "label": "Navigation",
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,335 mAh rated (24.58 Wh) on the India CPH2871.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -12281,6 +12329,12 @@
           "label": "Navigation",
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,880 mAh rated (19.09 Wh) on the India CPH2625.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -12356,6 +12410,12 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,840 mAh rated (22.90 Wh) on the India CPH2737.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
