@@ -79,7 +79,20 @@ A57_8GB = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome
 
 REALME_P4_LITE_5G = "https://www.realme.com/in/realme-p4-lite-5g/specs"
 
+IQOO13_SPEC = "https://www.iqoo.com/in/products/param/iqoo13"
+IQOO13_FEATURES = "https://www.iqoo.com/in/product/productDetails?id=56"
+IQOO13_INDIA_SKUS = "https://shop.iqoo.com/in/product/2052"
+
 BUYER_NOTES = {
+    "iqoo|13": {
+        "fit": "Consider the iQOO 13 if you want a 3168 × 1440 AMOLED display and a dedicated 2× telephoto camera for portraits.",
+        "tradeoff": "It weighs 213 g in the India specification, and the optical telephoto is 2×. The display’s 144 Hz maximum does not mean that every game renders at 144 frames per second.",
+        "source": IQOO13_SPEC, "variants_source": IQOO13_INDIA_SKUS,
+        "variants": (("12 GB + 256 GB", "Choose it if 256 GB is enough for your apps and offline files."),
+                     ("16 GB + 512 GB", "Choose it for more room for large game installs or offline videos; it also comes with 16 GB physical RAM.")),
+        "facts": (),
+        "faq": ("Is the India battery the same as the overseas specification?", "Use iQOO India’s 6,000 mAh typical figure for this page. The brand’s overseas specification explicitly excludes India.", IQOO13_SPEC),
+    },
     "realme|p4 lite 5g": {
         "fit": "Consider the realme P4 Lite 5G if you want 5G, a 7,000 mAh typical battery and an HD+ screen rated up to 144 Hz.",
         "tradeoff": "Charging is 15 W. It uses eMMC 5.1 storage and has a single 13 MP rear camera, so compare alternatives if camera flexibility is more important.",
@@ -424,6 +437,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "iqoo|13": (
+        ("iQOO 13", "", "Choose it for Snapdragon 8 Elite, the 3168 × 1440 display or its dedicated 2× camera.", IQOO13_SPEC),
+        ("iQOO Neo 10", "/phones/iqoo-neo-10/", "Compare if the dedicated telephoto is not a priority. Both models list 120 W charging; the Neo 10 has a 7,000 mAh typical India battery versus 6,000 mAh on the iQOO 13.", IQOO_PARAMS),
+    ),
     "realme|p4 lite 5g": (
         ("realme P4 Lite 5G", "", "Choose it if the 7,000 mAh typical battery or the up-to-144 Hz refresh rate is the deciding factor.", REALME_P4_LITE_5G),
         ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you want a 50 MP main camera. iQOO lists 6,000 mAh typical and 15 W charging; the camera numbers alone do not establish image quality.", IQOO_Z10_LITE),
@@ -579,6 +596,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "iqoo|13": (
+        ("Does the 144 Hz display guarantee native 144 fps gaming?", "No. iQOO describes display refresh and game frame interpolation separately. Native performance varies by title and settings.", IQOO13_FEATURES),
+    ),
     "realme|p4 lite 5g": (
         ("Is every realme P4 Lite a 5G phone?", "No. realme lists P4 Lite and P4 Lite 5G separately; match the full name on the box or retailer listing.", REALME_P4_LITE_5G),
     ),
