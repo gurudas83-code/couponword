@@ -196,6 +196,25 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn("OS upgrade promise", nord)
         self.assertNotIn("₹29,999", nord)
 
+    def test_buyer_rollout_preserves_the_source_linked_sheet(self):
+        expected = {
+            "nothing-phone-3a": ("8 GB + 256 GB", "50 MP"),
+            "samsung-galaxy-a36-5g": ("six years of security updates", "8 MP"),
+            "oneplus-13r": ("16 GB + 512 GB", "1080p at 30 fps"),
+            "iqoo-neo-10": ("6,800 mAh rated", "7,000 mAh typical"),
+        }
+        for slug, scopes in expected.items():
+            page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertLess(page.index('id="buyer-verdict"'), page.index('id="specifications"'))
+            self.assertEqual(page.count('id="buyer-variants"'), 1)
+            self.assertIn("No verified current price is shown", page)
+            self.assertNotIn('"@type": "Offer"', page)
+            for value in scopes:
+                self.assertIn(value, page, slug)
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        self.assertIn('id="nord4-verdict"', nord)
+        self.assertNotIn('id="buyer-verdict"', nord)
+
     def test_navigation_and_sitemap_include_research_hub(self):
         homepage = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertGreaterEqual(homepage.count('href="/phones/"'), 3)
