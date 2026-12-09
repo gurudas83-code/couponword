@@ -367,6 +367,15 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_vivo_t4x_guide_keeps_rated_and_typical_distinct(self):
+        page = (PUBLIC / "phones/vivo-t4x-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "6,500 mAh typical", "6,360 mAh rated", "44 W",
+                  "4K recording at 30 fps", "LCD, not AMOLED", "8 GB + 256 GB"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/redmi-note-14-5g/"', page)
+        self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
