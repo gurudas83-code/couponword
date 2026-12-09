@@ -309,6 +309,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Match the exact memory option at checkout. One India retail page groups multiple memory options and can change its heading when you choose a SKU. A 6 GB / 128 GB listing is not interchangeable with an 8 GB / 256 GB listing. <a href="https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267">Reviewed India selector</a>.</p>
 <h3 id="buyer-comparison">POVA Curve or POCO M7 Pro?</h3><p>Compare the <a href="/phones/under-15000/poco-m7-pro-5g/">M7 Pro</a> if a stabilized main camera matters more than the curved panel. Do not pick by refresh rate alone. Compare how the edges feel in your hand and check the exact payable price.</p>
 <h3>Is this the POVA Curve 2?</h3><p>No. TECNO lists the Curve 2 separately. Its specifications should not be reused for this original POVA Curve.</p></section>"""
+    if model["slug"] == "iqoo-z9x-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the iQOO Z9x 5G?</h2>
+<p><strong>Consider it for a Full HD+ LCD, stereo speakers and up to 44 W wired charging in a 199 g phone.</strong> iQOO lists 6,000 mAh typical and 5,870 mAh minimum for India; neither is a runtime measurement. <a href="https://www.iqoo.com/in/products/param/z9x_5g">iQOO India specifications</a>.</p>
+<h3>Which India variant?</h3><p>India lists 4 GB, 6 GB and 8 GB of physical RAM, all with 128 GB internal storage. A refurbished listing is not the same as a new handset, so compare condition and warranty as well as RAM. <a href="https://shop.iqoo.com/in/product/2045">Official India Z9x listing</a>.</p>
+<h3 id="buyer-comparison">Z9x 5G or Z10x 5G?</h3><p>The <a href="/phones/under-15000/iqoo-z10x-5g/">Z10x 5G</a> lists 6,500 mAh typical and has a 256 GB option. Pick the Z9x if it is meaningfully cheaper in the same condition and 128 GB is enough. <a href="https://www.iqoo.com/in/products/param/z10x">iQOO India Z10x specifications</a>.</p>
+<h3>Are all RAM options also larger-storage options?</h3><p>No. The reviewed Z9x India specification shows 128 GB for the 4 GB, 6 GB and 8 GB memory choices.</p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
