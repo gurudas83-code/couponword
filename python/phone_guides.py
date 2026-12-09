@@ -201,6 +201,34 @@ def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False)
     )
 
 
+def _camera_fact(specs, key):
+    """Use explicitly named camera fields with existing evidence links."""
+    f = specs.get(key)
+    if not isinstance(f, dict) or f.get("status"):
+        return "", ""
+    value, source = str(f.get("value") or "").strip(), str(f.get("source_url") or "").strip()
+    url = urlsplit(source)
+    if not value or url.scheme != "https" or not url.hostname:
+        return "", ""
+    return value, source
+
+
+def _camera_lane_evidence(card, hindi=False):
+    specs = card.get("specifications") or {}
+    ois, ois_source = _camera_fact(specs, "ois")
+    if ois.casefold().rstrip(".") not in {"yes", "supported", "true"}:
+        return ""
+    lens_parts = []
+    for key, en, hi in (("rear_camera_system", "Rear cameras", "पीछे के कैमरे"),
+                        ("front_camera_system", "Selfie camera", "सेल्फी कैमरा")):
+        value, _ = _camera_fact(specs, key)
+        if value and re.search(r"\b\d+(?:\.\d+)?\s*mp\b", value, re.IGNORECASE):
+            lens_parts.append(f'<strong>{hi if hindi else en}:</strong> {esc(value)}')
+    ois_link = '<a href="' + esc(ois_source) + '" rel="noopener noreferrer">' + ("स्रोत" if hindi else "source") + '</a>'
+    lens_parts.append('<strong>OIS:</strong> ' + ("हाँ" if hindi else "Yes") + ' (' + ois_link + ')')
+    return '<p class="budget-lane-camera"><strong>' + ("कैमरा प्रमाण:" if hindi else "Camera evidence:") + '</strong> ' + ' · '.join(lens_parts) + '</p>'
+
+
 def budget_lane_widgets(destination, guide, hindi=False):
     """Show budget slots from the saved retailer observations, with gates visible."""
     from python.phone_research_pages import model_title, slug_for
@@ -210,6 +238,7 @@ def budget_lane_widgets(destination, guide, hindi=False):
         caps = (int(budget_match[1]),)
     observed = _observed_phone_rows(destination)
     guide_slug = str(guide.get("slug", "")).casefold()
+    camera_focus = guide_slug == "camera-phone-buying-guide"
     focus_terms = ("gaming", ("chipset", "processor", "snapdragon", "dimensity", "gpu")) if "gaming" in guide_slug else ("camera", ("camera", "ois", "telephoto", "periscope")) if "camera" in guide_slug else ("battery", ("battery", "charging", "mah")) if "battery" in guide_slug or "charging" in guide_slug else ("5g", ("5g", "network")) if "5g" in guide_slug else ("phone", ())
     def relevance(card):
         text = json.dumps(card.get("specifications", {}), ensure_ascii=False).casefold()
@@ -225,10 +254,11 @@ def budget_lane_widgets(destination, guide, hindi=False):
             return str(value)[:10] or ("हाल में" if hindi else "recently")
     for cap in caps:
         candidates = [row for row in observed if row[0] < cap]
-        # A feature guide must never fall back to an unrelated phone merely
-        # because it has a saved price. Camera candidates need at least one
-        # camera-specific evidence term, and each model is shown once per guide.
-        if focus_terms[0] == "camera":
+        # This price shortlist is expressly for documented optical stabilization.
+        # Never turn an ordinary camera mention or missing OIS into a qualifying pick.
+        if camera_focus:
+            candidates = [row for row in candidates if _camera_lane_evidence(row[3], hindi)]
+        elif focus_terms[0] == "camera":
             candidates = [row for row in candidates if relevance(row[3]) > 0]
         candidates = [row for row in candidates if row[3].get("model_key") not in used_model_keys]
         if candidates:
@@ -241,7 +271,9 @@ def budget_lane_widgets(destination, guide, hindi=False):
             slug = slug_for(card)
             detail = f'{prefix}/phones/{slug}/' if (Path(destination) / "phones" / slug / "index.html").is_file() else f'{prefix}/phones/'
             camera_line = ""
-            if focus_terms[0] == "camera":
+            if camera_focus:
+                camera_line = _camera_lane_evidence(card, hindi)
+            elif focus_terms[0] == "camera":
                 camera_fields = []
                 for field_key, field in (card.get("specifications") or {}).items():
                     label = str(field_key).casefold()
@@ -251,12 +283,42 @@ def budget_lane_widgets(destination, guide, hindi=False):
                     camera_line = '<p class="budget-lane-camera"><strong>' + ("कैमरा प्रमाण:" if hindi else "Camera evidence:") + ' ' + esc(" · ".join(camera_fields[:3])) + '</p>'
             items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f}</strong> {("· " + esc(store) + " पर स्टॉक में दिखा") if hindi else ("· in stock on " + esc(store))}</p><p class="budget-lane-meta">{esc(re.sub(r"\s*·\s*SKU\s+\S+", "", str(row.get("variant", "Exact variant"))))} · {"देखा गया" if hindi else "seen"} {esc(seen_date(offer.get("observed_at", "")))}</p>{camera_line}<a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{(esc(store) + " पर देखें") if hindi else ("Open on " + esc(store))}</a></article>')
         else:
-            items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
+            cap_text = f"₹{cap:,} से कम" if hindi else f"Under ₹{cap:,}"
+            camera = camera_focus
+            empty_title = (("इस बजट में OIS वाला विकल्प दर्ज नहीं" if hindi else "No verified OIS option in this price lane")
+                           if camera else "No observed phone in this lane")
+            empty_text = (("इस सीमा में OIS और सटीक वेरिएंट की दर्ज कीमत, दोनों वाला कोई नया विकल्प नहीं मिला।" if hindi
+                           else "No additional model had both documented OIS and a saved exact-variant price below this cap.")
+                          if camera else "Search the documented 232-phone catalogue and confirm today’s exact offer.")
+            empty_href = "/hi/phones/" if hindi and camera else f"{prefix}/#mobileResearchSearch"
+            items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">{cap_text}</p><h3>{empty_title}</h3><p>{empty_text}</p><a href="{empty_href}">{("रिसर्च में देखें" if hindi and camera else "Search documented phones")}</a></article>')
     heading = ("कैमरा-रिसर्च से संबंधित हाल में दिखी कीमतें" if hindi else "Recently seen camera-relevant phone prices by budget") if focus_terms[0] == "camera" else ("बजट के हिसाब से हाल में दिखी कीमतें" if hindi else "Recently seen phone prices by budget")
+    if camera_focus:
+        heading = "OIS वाले फ़ोन: बजट के हिसाब से दर्ज कीमतें" if hindi else "Phones with documented OIS: observed prices by budget"
     if budget_match:
         cap_label = f"₹{caps[0]:,}"
         heading = f"{cap_label} से कम के दर्ज फोन मूल्य" if hindi else f"Observed phone prices below {cap_label}"
-    return f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>{"ये कीमतें किसी तारीख़ पर दुकान की साइट पर स्टॉक में दिखी थीं। आज की कीमत, वेरिएंट और डिलीवरी खरीदने से पहले दोबारा जाँचें।" if hindi else "These prices were seen in stock on the store’s site on the date shown. Prices change, so check the version, price and delivery before you buy."}</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
+    lanes = f'<section class="budget-lanes" aria-labelledby="budget-lanes-title"><h2 id="budget-lanes-title">{esc(heading)}</h2><p>{"ये कीमतें किसी तारीख़ पर दुकान की साइट पर स्टॉक में दिखी थीं। आज की कीमत, वेरिएंट और डिलीवरी खरीदने से पहले दोबारा जाँचें।" if hindi else "These prices were seen in stock on the store’s site on the date shown. Prices change, so check the version, price and delivery before you buy."}</p><div class="budget-lane-grid">' + "".join(items) + '</div></section>'
+    if not camera_focus:
+        return lanes
+    premium_heading = "प्रीमियम कैमरा फ़ोन: किनका मुकाबला देखें" if hindi else "Premium camera phones worth comparing"
+    note = ("ये कैमरा हार्डवेयर की तुलना के लिए हैं, बजट में आज की कीमत या स्टॉक की पुष्टि नहीं।" if hindi
+            else "Compare the hardware; these are not verified offers at a particular price or current stock.")
+    premium = (
+        ("Google Pixel 10", "https://store.google.com/in/product/pixel_10_specs?hl=en-IN",
+         "दूर के विषयों के लिए अलग 5× optical telephoto।", "A dedicated 5× optical telephoto for distant subjects."),
+        ("Apple iPhone 16", "https://support.apple.com/en-in/121029",
+         "मुख्य कैमरे में sensor-shift OIS और 4K Dolby Vision video; अलग telephoto lens नहीं।",
+         "Sensor-shift OIS on the main camera and 4K Dolby Vision video; no separate telephoto lens."),
+        ("Samsung Galaxy S25 FE", "https://news.samsung.com/in/meet-samsung-galaxy-s25-fe-the-gateway-to-the-galaxy-ai-and-flagship-essentials",
+         "Portrait और zoom के लिए अलग 3× optical telephoto, OIS के साथ।",
+         "A dedicated stabilized 3× optical telephoto for portraits and zoom."),
+    )
+    models = "".join(f'<li><strong>{esc(name)}</strong>: {esc(hi if hindi else en)} '
+                     f'<a href="{esc(source)}" rel="noopener noreferrer">{("निर्माता का स्रोत" if hindi else "Manufacturer source")}</a></li>'
+                     for name, source, hi, en in premium)
+    return lanes + f'<section id="camera-premium-research"><h2>{premium_heading}</h2><p>{note}</p><ul>{models}</ul></section>'
+
 
 
 def decision_support(guide):
