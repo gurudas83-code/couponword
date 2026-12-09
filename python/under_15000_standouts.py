@@ -57,7 +57,7 @@ GUIDE_USE = {
                         "The manufacturer lists 15 W charging. Confirm the exact memory configuration."),
     "mivi-one-5g": ("Android 16 with 128 GB storage listed", "For buyers who want the brand’s clean Android setup.",
                     "Confirm the RAM tier and software support terms on the selected SKU."),
-    "moto-g37-power": ("7,000 mAh rated capacity", "For buyers who put capacity ahead of minimum weight.",
+    "moto-g37-power": ("7,000 mAh typical / 6,790 mAh rated", "For buyers who put capacity ahead of minimum weight.",
                       "Capacity does not guarantee runtime; Motorola lists 30 W charging and an HD+ screen."),
     "ai-plus-nova-2-5g": ("6,000 mAh + IP64 on Nova 2 5G", "For buyers who value rated capacity and a stated splash-resistance rating.",
                         "IP64 is not submersion protection; verify charger and storage for the SKU."),
