@@ -39,7 +39,8 @@ _FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "di
 
 
 LEGACY_ROUTES = {
-    "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-17c-5g/",
+    "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-redmi-17c-5g/",
+    "/phones/motorola-signature-27/": "/phones/new-india-mobiles/motorola-signature-27/",
 }
 
 

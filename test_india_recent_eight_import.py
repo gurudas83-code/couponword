@@ -31,7 +31,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 allowed_sources.add("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/")
             self.assertTrue(all(field["source_url"] in allowed_sources
                                 for field in card["specifications"].values()))
-            reviewed = {"motorola|signature 27": "2026-11-22",
+            reviewed = {"motorola|signature 27": "2026-12-09",
                         "samsung|galaxy f70 5g": "2026-12-01", "vivo|x500 pro max": "2026-12-03"}.get(card["model_key"], "2026-11-29")
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
