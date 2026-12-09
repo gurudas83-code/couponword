@@ -83,7 +83,20 @@ IQOO13_SPEC = "https://www.iqoo.com/in/products/param/iqoo13"
 IQOO13_FEATURES = "https://www.iqoo.com/in/product/productDetails?id=56"
 IQOO13_INDIA_SKUS = "https://shop.iqoo.com/in/product/2052"
 
+MOTO60_INDIA = "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=500"
+MOTO60_SUPPORT = "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+MOTO60_CARD = "https://en-in.support.motorola.com/app/answers/detail/a_id/184827"
+
 BUYER_NOTES = {
+    "motorola|edge 60 fusion": {
+        "fit": "Choose the India Edge 60 Fusion if you want a 2712 × 1220 curved pOLED screen and a microSD card for offline media.",
+        "tradeoff": "Motorola India support lists no NFC. Consider the shape in person if you prefer a flat display.",
+        "source": MOTO60_SUPPORT, "variants_source": MOTO60_INDIA,
+        "variants": (("8 GB + 256 GB", "The standard RAM tier with 256 GB of internal storage. Motorola calls virtual memory RAM Boost; it does not increase physical RAM."),
+                     ("12 GB + 256 GB", "Choose the explicitly labelled 12/256 retail variant if you need more physical RAM, not more storage.")),
+        "facts": (),
+        "faq": ("Can I install apps on the microSD card?", "Motorola describes it as portable storage for media files, not a destination for installing apps. It lists up to 1 TB.", MOTO60_CARD),
+    },
     "iqoo|13": {
         "fit": "Consider the iQOO 13 if you want a 3168 × 1440 AMOLED display and a dedicated 2× telephoto camera for portraits.",
         "tradeoff": "It weighs 213 g in the India specification, and the optical telephoto is 2×. The display’s 144 Hz maximum does not mean that every game renders at 144 frames per second.",
@@ -437,6 +450,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "motorola|edge 60 fusion": (
+        ("Motorola Edge 60 Fusion", "", "Choose it for a curved 1.5K display and 68 W wired charging. Motorola India documents a 5,500 mAh battery and Dimensity 7400.", MOTO60_SUPPORT),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if Samsung’s six-generation software promise matters more than the Edge 60 Fusion’s 68 W charging. Samsung lists 45 W for the A36.", A36_INDIA_LAUNCH),
+    ),
     "iqoo|13": (
         ("iQOO 13", "", "Choose it for Snapdragon 8 Elite, the 3168 × 1440 display or its dedicated 2× camera.", IQOO13_SPEC),
         ("iQOO Neo 10", "/phones/iqoo-neo-10/", "Compare if the dedicated telephoto is not a priority. Both models list 120 W charging; the Neo 10 has a 7,000 mAh typical India battery versus 6,000 mAh on the iQOO 13.", IQOO_PARAMS),
@@ -596,6 +613,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "motorola|edge 60 fusion": (
+        ("Is this the same battery as overseas listings?", "Use the Motorola India value, 5,500 mAh. Motorola notes that some specifications vary by market.", MOTO60_SUPPORT),
+    ),
     "iqoo|13": (
         ("Does the 144 Hz display guarantee native 144 fps gaming?", "No. iQOO describes display refresh and game frame interpolation separately. Native performance varies by title and settings.", IQOO13_FEATURES),
     ),
