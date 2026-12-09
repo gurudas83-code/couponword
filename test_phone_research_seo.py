@@ -67,6 +67,12 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_redmi_17c_buyer_compares_launch_os_and_physical_ram(self):
+        page = (PUBLIC / "phones/new-india-mobiles/redmi-17c-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Android 16', 'Android 15', '6 GB of physical RAM', '8 GB + 128 GB',
+                      '33 W charger in the box', '10 W reverse charging', '1600 × 720'):
+            self.assertIn(value, page)
+
     def test_v80_buyer_uses_exact_indian_variants_and_comparable_battery(self):
         page = (PUBLIC / "phones/new-india-mobiles/vivo-v80/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '7,200 mAh typical', '7,015 mAh rated minimum', '6,500 mAh typical',
