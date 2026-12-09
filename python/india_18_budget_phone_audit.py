@@ -315,6 +315,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>India lists 4 GB, 6 GB and 8 GB of physical RAM, all with 128 GB internal storage. A refurbished listing is not the same as a new handset, so compare condition and warranty as well as RAM. <a href="https://shop.iqoo.com/in/product/2045">Official India Z9x listing</a>.</p>
 <h3 id="buyer-comparison">Z9x 5G or Z10x 5G?</h3><p>The <a href="/phones/under-15000/iqoo-z10x-5g/">Z10x 5G</a> lists 6,500 mAh typical and has a 256 GB option. Pick the Z9x if it is meaningfully cheaper in the same condition and 128 GB is enough. <a href="https://www.iqoo.com/in/products/param/z10x">iQOO India Z10x specifications</a>.</p>
 <h3>Are all RAM options also larger-storage options?</h3><p>No. The reviewed Z9x India specification shows 128 GB for the 4 GB, 6 GB and 8 GB memory choices.</p></section>"""
+    if model["slug"] == "poco-m7-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the POCO M7 5G?</h2>
+<p><strong>Consider the unlocked India M7 if you mainly want a large display for calls, messaging and scrolling.</strong> The India listing shows a 6.88-inch HD+ panel at up to 120 Hz. A high refresh rate does not make small text sharper. <a href="https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f">Reviewed India 6 GB / 128 GB listing</a>.</p>
+<h3>Which India variant?</h3><p>The reviewed unlocked listings offer 6 GB or 8 GB physical RAM with the same 128 GB storage. Choose 8 GB for frequent app switching if it costs little more. <a href="https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itmfcda6248f1fdd">India 8 GB / 128 GB listing</a>.</p>
+<h3 id="buyer-comparison">POCO M7 or M7 Pro?</h3><p>Compare the <a href="/phones/under-15000/poco-m7-pro-5g/">M7 Pro</a> if a sharper AMOLED screen and a stabilized main camera are more useful to you. Stay with the M7 if a larger, lower-resolution panel is enough and the unlocked variant costs less at checkout.</p>
+<h3>Can I buy any listing with the same RAM and storage?</h3><p>Check the full title. An Airtel prepaid-locked listing is a different purchase from the unlocked India model, even if both show 6 GB and 128 GB.</p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
