@@ -77,7 +77,19 @@ A37_INDIA = "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-use
 A57_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbgins/"
 A57_8GB = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-lilac-256gb-sm-a576bzvfins/"
 
+REALME_P4_LITE_5G = "https://www.realme.com/in/realme-p4-lite-5g/specs"
+
 BUYER_NOTES = {
+    "realme|p4 lite 5g": {
+        "fit": "Consider the realme P4 Lite 5G if you want 5G, a 7,000 mAh typical battery and an HD+ screen rated up to 144 Hz.",
+        "tradeoff": "Charging is 15 W. It uses eMMC 5.1 storage and has a single 13 MP rear camera, so compare alternatives if camera flexibility is more important.",
+        "source": REALME_P4_LITE_5G, "variants_source": REALME_P4_LITE_5G,
+        "variants": (("4 GB + 64 GB", "For lighter app use and fewer local downloads."),
+                     ("4 GB + 128 GB", "Double the built-in storage without changing physical RAM."),
+                     ("6 GB + 128 GB", "The highest listed physical RAM option. Storage capacity is the same as the 4 GB + 128 GB version.")),
+        "facts": (),
+        "faq": ("Is 7,000 mAh the rated battery capacity?", "No. It is the typical capacity. realme lists 6,820 mAh rated for the India 5G model.", REALME_P4_LITE_5G),
+    },
     "samsung|galaxy a57 5g": {
         "fit": "Consider the Galaxy A57 5G if you want a 179 g phone with a 12 MP ultrawide and a 120 Hz Super AMOLED Plus screen.",
         "tradeoff": "There is no dedicated telephoto lens. Both confirmed India variants have 256 GB of storage, so paying for more RAM does not buy more space.",
@@ -412,6 +424,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "realme|p4 lite 5g": (
+        ("realme P4 Lite 5G", "", "Choose it if the 7,000 mAh typical battery or the up-to-144 Hz refresh rate is the deciding factor.", REALME_P4_LITE_5G),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you want a 50 MP main camera. iQOO lists 6,000 mAh typical and 15 W charging; the camera numbers alone do not establish image quality.", IQOO_Z10_LITE),
+    ),
     "samsung|galaxy a57 5g": (
         ("Galaxy A57 5G", "", "Choose it if the 179 g design and 12 MP ultrawide matter.", A57_SPEC),
         ("Galaxy A37 5G", "/phones/samsung-galaxy-a37-5g/", "Compare if an 8 MP ultrawide is enough or if you prefer a 128 GB configuration. Samsung India lists 45 W charging and an optically stabilised 50 MP main camera for both models.", A37_INDIA),
@@ -563,6 +579,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "realme|p4 lite 5g": (
+        ("Is every realme P4 Lite a 5G phone?", "No. realme lists P4 Lite and P4 Lite 5G separately; match the full name on the box or retailer listing.", REALME_P4_LITE_5G),
+    ),
     "samsung|galaxy a57 5g": (
         ("Is the 12 MP rear camera a zoom lens?", "No. It is the ultrawide; Samsung lists a 50 MP main and 5 MP macro as the other rear cameras.", A57_8GB),
     ),

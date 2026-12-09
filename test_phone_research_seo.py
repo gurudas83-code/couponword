@@ -454,6 +454,15 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_realme_p4_lite_5g_guide_uses_exact_india_model(self):
+        page = (PUBLIC / "phones/realme-p4-lite-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '7,000 mAh typical', '6,820 mAh rated',
+                      'up to 144 Hz', 'eMMC 5.1', '4 GB + 64 GB', '6 GB + 128 GB',
+                      'href="/phones/under-15000/iqoo-z10-lite-5g/"',
+                      'https://www.realme.com/in/realme-p4-lite-5g/specs'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
