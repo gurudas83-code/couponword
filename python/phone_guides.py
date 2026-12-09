@@ -167,22 +167,12 @@ def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False)
             variant += " · " + str(row["color"])
         display_price = f"{price:,.0f}" if price.is_integer() else f"{price:,.2f}"
         card_cta = f"{store} पर देखें" if hindi else f"Check on {store}"
-        camera_line = ""
-        if focus_terms[0] == "camera":
-            camera_fields = []
-            for field_key, field in (card.get("specifications") or {}).items():
-                label = str(field_key).casefold()
-                if any(term in label for term in ("camera", "ois", "telephoto", "periscope", "ultrawide", "video")):
-                    camera_fields.append(str(field.get("value", "")))
-            if camera_fields:
-                camera_line = '<p class="budget-lane-camera"><strong>' + ("कैमरा प्रमाण:" if hindi else "Camera evidence:") + ' ' + esc(" · ".join(camera_fields[:3])) + '</p>'
         cards.append(
             f'<article class="budget-lane-card" data-budget-price="{price:g}">'
             f'<h3><a href="{path}">{esc(model_title(card))}</a></h3>'
             f'<p><strong>₹{display_price}</strong> · {store}</p>'
             f'<p class="budget-lane-meta">{esc(variant)} · {"जाँच" if hindi else "checked"} '
             f'<time datetime="{checked.date().isoformat()}">{esc(readable_check_date(checked.date()))}</time></p>'
-            + camera_line +
             f'<a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{card_cta}</a></article>'
         )
         if len(cards) == 6:
@@ -246,7 +236,16 @@ def budget_lane_widgets(destination, guide, hindi=False):
             store = str(offer.get("retailer") or "").strip().title() or ("दुकान" if hindi else "the retailer")
             slug = slug_for(card)
             detail = f'{prefix}/phones/{slug}/' if (Path(destination) / "phones" / slug / "index.html").is_file() else f'{prefix}/phones/'
-            items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f}</strong> {("· " + esc(store) + " पर स्टॉक में दिखा") if hindi else ("· in stock on " + esc(store))}</p><p class="budget-lane-meta">{esc(re.sub(r"\s*·\s*SKU\s+\S+", "", str(row.get("variant", "Exact variant"))))} · {"देखा गया" if hindi else "seen"} {esc(seen_date(offer.get("observed_at", "")))}</p><a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{(esc(store) + " पर देखें") if hindi else ("Open on " + esc(store))}</a></article>')
+            camera_line = ""
+            if focus_terms[0] == "camera":
+                camera_fields = []
+                for field_key, field in (card.get("specifications") or {}).items():
+                    label = str(field_key).casefold()
+                    if any(term in label for term in ("camera", "ois", "telephoto", "periscope", "ultrawide", "video")):
+                        camera_fields.append(str(field.get("value", "")))
+                if camera_fields:
+                    camera_line = '<p class="budget-lane-camera"><strong>' + ("कैमरा प्रमाण:" if hindi else "Camera evidence:") + ' ' + esc(" · ".join(camera_fields[:3])) + '</p>'
+            items.append(f'<article class="budget-lane-card"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3><a href="{detail}">{esc(model_title(card))}</a></h3><p><strong>₹{price:,.0f}</strong> {("· " + esc(store) + " पर स्टॉक में दिखा") if hindi else ("· in stock on " + esc(store))}</p><p class="budget-lane-meta">{esc(re.sub(r"\s*·\s*SKU\s+\S+", "", str(row.get("variant", "Exact variant"))))} · {"देखा गया" if hindi else "seen"} {esc(seen_date(offer.get("observed_at", "")))}</p>{camera_line}<a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{(esc(store) + " पर देखें") if hindi else ("Open on " + esc(store))}</a></article>')
         else:
             items.append(f'<article class="budget-lane-card budget-lane-empty"><p class="budget-lane-cap">{(f"₹{cap:,} से कम") if hindi else (f"Under ₹{cap:,}")}</p><h3>No observed phone in this lane</h3><p>Search the documented 232-phone catalogue and confirm today’s exact offer.</p><a href="{prefix}/#mobileResearchSearch">Search documented phones</a></article>')
     heading = ("कैमरा-रिसर्च से संबंधित हाल में दिखी कीमतें" if hindi else "Recently seen camera-relevant phone prices by budget") if focus_terms[0] == "camera" else ("बजट के हिसाब से हाल में दिखी कीमतें" if hindi else "Recently seen phone prices by budget")

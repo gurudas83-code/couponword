@@ -14,6 +14,36 @@ class Page(HTMLParser):
     def handle_data(self,text):self.text.append(text)
 
 class ReleaseTests(unittest.TestCase):
+    def test_camera_evidence_stays_in_camera_widget_without_breaking_budget_preview(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from python.phone_guides import budget_band_preview, budget_lane_widgets
+
+        card = {
+            "model_key": "test|camera phone", "brand": "Test", "model": "Camera Phone",
+            "specifications": {"main_camera": {"value": "50 MP OIS"}, "battery": {"value": "5,000 mAh"}},
+        }
+        general = {
+            "model_key": "test|battery phone", "brand": "Test", "model": "Battery Phone",
+            "specifications": {"battery": {"value": "6,000 mAh"}},
+        }
+        offer = {"retailer": "flipkart", "currency": "INR", "observed_at": "2026-12-08T12:00:00+00:00"}
+        variant = {"ram_gb": 6, "storage_gb": 128}
+        retailer = "https://www.flipkart.com/example/p/itm-audit-test"
+        rows = [(12500.0, offer, variant, card, retailer), (13000.0, offer, variant, general, retailer)]
+        with TemporaryDirectory() as tmp, patch("python.phone_guides._observed_phone_rows", return_value=rows):
+            preview = budget_band_preview(Path(tmp), {"slug": "phones-under-15000"}, feature_guide=True)
+            self.assertIn("Test Camera Phone", preview)
+            self.assertIn("Test Battery Phone", preview)
+            self.assertNotIn("budget-lane-camera", preview)
+            for hindi in (False, True):
+                camera = budget_lane_widgets(Path(tmp), {"slug": "camera-phone-buying-guide"}, hindi=hindi)
+                self.assertEqual(camera.count("Test Camera Phone"), 1)
+                self.assertNotIn("Test Battery Phone", camera)
+                self.assertIn("कैमरा प्रमाण:" if hindi else "Camera evidence:", camera)
+                self.assertIn("50 MP OIS", camera)
+                self.assertNotIn("5,000 mAh", camera)
+
     def test_tag_replaces_only_amazon_india(self):
         u=amazon_link('https://www.amazon.in/s?k=phone&tag=old-21&tag=other-21')
         self.assertEqual(parse_qs(urlsplit(u).query)['tag'],['guru07cc-21'])
