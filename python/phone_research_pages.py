@@ -1067,7 +1067,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
 {buyer_content}
-<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
+{iphone_compare}<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
 <details><summary>Unknowns and purchasing limitations</summary><p>Buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if nord4:

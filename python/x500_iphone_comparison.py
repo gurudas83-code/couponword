@@ -133,7 +133,17 @@ def iphone_page(destination: Path) -> str:
 <p class="notice">Apple India listed price for the 256GB configuration. Colour, capacity, offers, delivery and final checkout price can vary.</p>
 <a class="cta" href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">View on Apple India Store ↗</a>
 <a class="cta" href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Manufacturer page ↗</a></article>
+<section id="buyer-comparison"><h2>Compare before buying</h2><ul>
+<li><strong>iPhone 18 Pro:</strong> Choose it if you specifically want a 48 MP main camera with four aperture settings. Its separate telephoto is 4×; 8× is an optical-quality mode from that camera. <a href="{APPLE_SPECS}">Apple India specifications</a>.</li>
+<li><strong><a href="/phones/apple-iphone-17-pro/">iPhone 17 Pro</a>:</strong> Compare if you already have it or find it at a lower exact-variant price. It has a 6.3-inch ProMotion display and a separate 4× camera too, but Apple does not list variable aperture on its main camera. <a href="https://support.apple.com/en-in/125090">Apple specifications</a>.</li>
+</ul></section>
+<section id="buyer-variants"><h2>Choose a storage size</h2><ul><li><strong>256 GB or 512 GB:</strong> Choose based on the space your current photos, apps and downloads use.</li><li><strong>1 TB or 2 TB:</strong> Consider these if you want to keep large video projects or an offline library on the phone. Apple lists these capacities, not guaranteed stock.</li></ul>
+<p><a href="{APPLE_SPECS}">Check Apple’s India specification sheet</a>.</p></section>
 <section><h2>iPhone 18 Pro technical specifications</h2>{sheet}</section>
+<section id="buyer-faq"><h2>Buyer FAQ</h2>
+<details><summary>What does variable aperture change?</summary><p>The main camera can change the size of its opening. Apple lists four settings from ƒ/1.48 to ƒ/4.0. This is a camera specification, not a comparison of image quality. <a href="{APPLE_SPECS}">Apple India specifications</a>.</p></details>
+<details><summary>Is 8× a separate physical camera?</summary><p>No. Apple lists a 4× dedicated telephoto and 8× optical-quality framing from that camera. <a href="{APPLE_SPECS}">Apple India specifications</a>.</p></details>
+</section>
 <section><h2>Who should choose the iPhone 18 Pro?</h2><div class="grid"><div class="good"><h3>Choose iPhone if you want</h3><ul><li>Consistent pro video, ProRes and Apple ecosystem integration</li><li>Long-term iOS support and Apple Intelligence features</li><li>Compact 6.3-inch flagship with strong camera versatility</li><li>Apple Store service, resale ecosystem and accessories</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Apple’s consumer specification page reports runtime; the model A3714 regulatory sheet separately declares the rated battery capacity.</li><li>Charging adapter is sold separately.</li><li>Confirm storage and colour before comparing prices.</li></ul></div></div></section>
 <section><h2>Official Apple sources</h2><ul><li><a href="{APPLE_SPECS}" target="_blank" rel="nofollow noopener">Apple India technical specifications ↗</a></li><li><a href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Apple India iPhone 18 Pro page ↗</a></li><li><a href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Apple India Store pricing ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""

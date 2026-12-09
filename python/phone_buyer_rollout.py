@@ -15,7 +15,91 @@ NOTHING_SPECS = "https://in.nothing.tech/products/phone-3a"
 IQOO = "https://www.iqoo.com/in/product/productDetails?id=64"
 IQOO_PARAMS = "https://www.iqoo.com/in/products/param/neo10"
 
+PIXEL_10 = "https://store.google.com/in/product/pixel_10_specs?hl=en-IN"
+PIXEL_10A = "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+PIXEL_9A = "https://store.google.com/in/product/pixel_9a_specs?hl=en-IN"
+PIXEL_10_PRO = "https://store.google.com/in/product/pixel_10_pro_specs?hl=en-IN"
+
+IPHONE_16 = "https://support.apple.com/en-in/121029"
+IPHONE_16_PRO = "https://support.apple.com/en-in/121031"
+IPHONE_17_PRO_MAX = "https://support.apple.com/en-in/125091"
+IPHONE_17_PRO = "https://support.apple.com/en-in/125090"
+IPHONE_17 = "https://www.apple.com/in/iphone-17/"
+
 BUYER_NOTES = {
+    "apple|iphone 17 pro max": {
+        "fit": "Choose the iPhone 17 Pro Max for the 6.9-inch display or if you specifically need the 2 TB storage option.",
+        "tradeoff": "It weighs 233 g. The 206 g iPhone 17 Pro has the same dedicated 4× telephoto if you prefer a smaller phone.",
+        "source": IPHONE_17_PRO_MAX, "variants_source": IPHONE_17_PRO_MAX,
+        "variants": (
+            ("256 GB or 512 GB", "Choose based on your current library size and how much you keep offline."),
+            ("1 TB or 2 TB", "Consider these for large on-device video or file libraries. Apple’s 17 Pro tops out at 1 TB; current availability depends on the seller."),
+        ),
+        "facts": (("top_storage_17_pro_max", "Largest listed storage", "2 TB on the iPhone 17 Pro Max; the iPhone 17 Pro is listed up to 1 TB.", IPHONE_17_PRO_MAX),),
+        "faq": ("Is the camera zoom different from the 17 Pro?", "No. Apple lists a dedicated 4× Fusion Telephoto and an 8× optical-quality mode on both.", IPHONE_17_PRO_MAX),
+    },
+    "apple|iphone 17 pro": {
+        "fit": "Choose the iPhone 17 Pro for a dedicated 4× telephoto in the 6.3-inch size. The standard iPhone 17 also has ProMotion but does not have a separate zoom camera.",
+        "tradeoff": "Pick the 17 Pro Max if you want a 6.9-inch screen. The 17 Pro is 206 g, 27 g lighter than the Pro Max.",
+        "source": IPHONE_17_PRO, "variants_source": IPHONE_17_PRO,
+        "variants": (
+            ("256 GB", "Start here if you do not keep a large video library locally."),
+            ("512 GB or 1 TB", "Choose more space if you keep large video projects or downloads on the phone; check exact stock with the retailer."),
+        ),
+        "facts": (("native_and_optical_quality_17_pro", "Dedicated telephoto and crop", "48 MP at 4× optical (100 mm equivalent); 12 MP optical-quality at 8× (200 mm equivalent) from the same camera.", IPHONE_17_PRO),),
+        "faq": ("Is 8× a separate physical lens?", "No. Apple lists a dedicated 4× telephoto lens and an 8× optical-quality mode from that camera.", IPHONE_17_PRO),
+    },
+    "apple|iphone 16 pro": {
+        "fit": "Consider the iPhone 16 Pro if you want a dedicated 120 mm-equivalent 5× telephoto and a 6.3-inch display with ProMotion up to 120 Hz.",
+        "tradeoff": "It weighs 199 g, 29 g more than the iPhone 16. Choose the lighter model if you rarely need a separate zoom lens.",
+        "source": IPHONE_16_PRO, "variants_source": IPHONE_16_PRO,
+        "variants": (
+            ("128 GB", "A starting point if you mostly stream and store videos elsewhere."),
+            ("256 GB or 512 GB", "More room for local photos and videos. Choose based on the space you already use."),
+            ("1 TB", "Apple lists this capacity for users who need a large on-device library; it does not confirm current stock."),
+        ),
+        "facts": (("native_telephoto_16_pro", "Dedicated telephoto", "12 MP, 120 mm equivalent, 5× optical telephoto with sensor-shift stabilisation and autofocus.", IPHONE_16_PRO),),
+        "faq": ("Does the iPhone 16 Pro have the same USB data speed as the iPhone 16?", "No. Apple lists up to 10 Gb/s USB 3 on the Pro with a compatible cable; the standard iPhone 16 is USB 2.", IPHONE_16_PRO),
+    },
+    "apple|iphone 16": {
+        "fit": "Consider the iPhone 16 if you want a 170 g, 6.1-inch iPhone with the A18 chip and a 48 MP main camera.",
+        "tradeoff": "The 2× framing uses the main camera. If you regularly shoot distant subjects, compare the 16 Pro’s dedicated 5× lens; for smoother scrolling, compare the iPhone 17’s ProMotion display.",
+        "source": IPHONE_16, "variants_source": IPHONE_16,
+        "variants": (
+            ("128 GB", "A starting point if you mainly stream and keep few videos on the phone."),
+            ("256 GB", "Extra room for apps, photos and offline downloads without choosing the highest capacity."),
+            ("512 GB", "Consider this if you often keep large videos or files locally. Apple lists the capacity; that does not confirm present stock."),
+        ),
+        "facts": (("telephoto_framing", "2× camera framing", "The 48 MP Fusion main camera enables 12 MP 2× framing; there is no separate 2× rear lens.", IPHONE_16),),
+        "faq": ("Does it have a dedicated 2× lens?", "No. The 48 MP Fusion main camera provides the 12 MP 2× framing. The iPhone 16 Pro has a separate 5× telephoto camera.", IPHONE_16),
+    },
+    "google|pixel 9a": {
+        "fit": "Choose the 186 g Pixel 9a if you want a 6.3-inch OLED, a 5,100 mAh typical battery and Qi charging. Its Tensor G4 and India storage match the Pixel 10a.",
+        "tradeoff": "The 10a has brighter quoted HDR output and Gorilla Glass 7i rather than Gorilla Glass 3. Neither has a dedicated telephoto; choose the Pixel 10 if 5× optical zoom matters.",
+        "source": PIXEL_9A, "variants_source": PIXEL_9A,
+        "variants": (("8 GB + 256 GB", "Google Store India lists this configuration. Match the listing and warranty before buying."),),
+        "facts": (("battery_minimum_mah", "Minimum battery capacity", "5,000 mAh minimum; 5,100 mAh typical. These numbers do not describe runtime.", PIXEL_9A),),
+        "faq": ("Does it have a dedicated telephoto camera?", "No. Google lists a 48 MP wide camera and 13 MP ultrawide. The 8× Super Zoom figure is not 8× optical zoom.", PIXEL_9A),
+    },
+    "google|pixel 10a": {
+        "fit": "Choose the Pixel 10a if you want a 183 g phone with a 6.3-inch OLED and Gorilla Glass 7i. It is 21 g lighter than the Pixel 10.",
+        "tradeoff": "The rear cameras are wide and ultrawide only. Choose the Pixel 10 if you often photograph distant subjects and want a separate 5× lens.",
+        "source": PIXEL_10A, "variants_source": PIXEL_10A,
+        "variants": (("8 GB + 256 GB", "The configuration on Google Store India. Check the seller lists the same RAM and storage before buying."),),
+        "facts": (("battery_minimum_mah", "Minimum battery capacity", "5,000 mAh minimum; 5,100 mAh typical. Neither is measured runtime.", PIXEL_10A),),
+        "faq": ("Do I get a newer processor than in the Pixel 9a?", "No. Google lists Tensor G4 on both and the same typical battery capacity. Compare the display glass and brightness before upgrading.", PIXEL_10A),
+    },
+    "google|pixel 10": {
+        "fit": "Choose the Pixel 10 if you want a 6.3-inch phone with a dedicated 10.8 MP 5× optical zoom camera for distant subjects.",
+        "tradeoff": "It weighs 204 g. The Pixel 10a is lighter at 183 g if you can give up the dedicated telephoto.",
+        "source": PIXEL_10, "variants_source": PIXEL_10,
+        "variants": (("12 GB + 256 GB", "Google Store India lists this configuration. Match the listing before buying; do not assume variants shown in other countries are sold in India."),),
+        "facts": (
+            ("telephoto_optical_zoom", "Telephoto optical zoom", "5× optical on the dedicated 10.8 MP camera, with optical image stabilisation.", PIXEL_10),
+            ("battery_minimum_mah", "Minimum battery capacity", "4,835 mAh minimum; 4,970 mAh typical.", PIXEL_10),
+        ),
+        "faq": ("Is 20× zoom optical?", "No. Google lists a dedicated 5× optical telephoto and Super Zoom up to 20×. These are different specifications.", PIXEL_10),
+    },
     "oppo|find x9 5g": {
         "fit": "Consider it if you want a 6.59-inch 120 Hz display, a 7,025 mAh typical battery and a dedicated telephoto camera.",
         "tradeoff": "These specifications do not establish battery life, camera quality or sustained gaming performance. Compare independent tests if those decide your purchase.",
@@ -51,8 +135,8 @@ BUYER_NOTES = {
         "faq": ("Is the ultrawide 12 MP?", "No. It is 8 MP; 12 MP is the front camera.", SAMSUNG),
     },
     "oneplus|13r": {
-        "fit": "Consider it for the Snapdragon 8 Gen 3 and a dedicated 50 MP 2× telephoto camera.",
-        "tradeoff": "It weighs 206 g. The front camera records up to 1080p at 30 fps, so skip it if you specifically need 4K selfie video.",
+        "fit": "Choose the 13R if you want Snapdragon 8 Gen 3, a 6,000 mAh typical battery and a dedicated 50 MP 2× lens for portraits.",
+        "tradeoff": "Choose the OnePlus 12 instead if you need 3× optical reach or wireless charging. The 13R weighs 206 g and its front camera tops out at 1080p at 30 fps.",
         "source": ONEPLUS, "variants_source": ONEPLUS,
         "variants": (
             ("12 GB + 256 GB", "UFS 4.0. Start here if you do not keep a large offline library."),
@@ -125,6 +209,46 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "apple|iphone 17 pro max": (
+        ("iPhone 17 Pro Max", "", "Choose it for a 6.9-inch display or for 2 TB storage. It weighs 233 g.", IPHONE_17_PRO_MAX),
+        ("iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Choose the 206 g phone if 6.3 inches is enough. It has the same dedicated 4× telephoto, with storage up to 1 TB.", IPHONE_17_PRO),
+        ("iPhone 17", "/phones/apple-iphone-17/", "Consider it if you want a 120 Hz ProMotion display but do not need a separate telephoto or the larger Max screen.", IPHONE_17),
+    ),
+    "apple|iphone 17 pro": (
+        ("iPhone 17 Pro", "", "A dedicated 4× telephoto in the 6.3-inch size. The 8× optical-quality mode uses the same camera.", IPHONE_17_PRO),
+        ("iPhone 17", "/phones/apple-iphone-17/", "Choose the standard phone if you want a similar display size and 120 Hz ProMotion but do not need a dedicated zoom lens.", IPHONE_17),
+        ("iPhone 17 Pro Max", "/phones/apple-iphone-17-pro-max/", "Choose the larger 6.9-inch screen if you prefer the extra space and are comfortable carrying 233 g. It has the same 4× dedicated lens.", IPHONE_17_PRO_MAX),
+    ),
+    "apple|iphone 16 pro": (
+        ("iPhone 16 Pro", "", "The separate 5× telephoto is the reason to choose it for distant subjects. It has a 6.3-inch ProMotion display.", IPHONE_16_PRO),
+        ("iPhone 16", "/phones/apple-iphone-16/", "Choose the 170 g model if a lighter phone matters more than a dedicated telephoto. Its 2× framing comes from the main camera.", IPHONE_16),
+        ("iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Compare its dedicated 4× telephoto and 8× optical-quality mode. The 8× mode is not a separate lens.", IPHONE_17_PRO),
+    ),
+    "apple|iphone 16": (
+        ("iPhone 16", "", "Choose it for the 170 g body and 6.1-inch display. The main camera handles 1× and 2× framing.", IPHONE_16),
+        ("iPhone 16 Pro", "/phones/apple-iphone-16-pro/", "Choose it for the dedicated 5× telephoto camera or ProMotion. At 199 g, it weighs 29 g more.", IPHONE_16_PRO),
+        ("iPhone 17", "/phones/apple-iphone-17/", "Compare for a 6.3-inch display with ProMotion up to 120 Hz and the 18 MP Center Stage front camera.", IPHONE_17),
+    ),
+    "google|pixel 9a": (
+        ("Pixel 9a", "", "The 186 g model has Qi charging and a 5,100 mAh typical battery. Google lists up to 1,800 nits HDR, separately from the 2,700 nits peak rating.", PIXEL_9A),
+        ("Pixel 10a", "/phones/google-pixel-10a/", "Compare for Gorilla Glass 7i and up to 2,000 nits HDR brightness. Google lists the same Tensor G4, 8 GB RAM and 256 GB storage on both.", PIXEL_10A),
+        ("Pixel 10", "/phones/google-pixel-10/", "Choose it for the dedicated 5× optical telephoto or magnetic Qi2 charging. It weighs 204 g.", PIXEL_10),
+    ),
+    "google|pixel 10a": (
+        ("Pixel 10a", "", "Choose it for the 183 g weight and Gorilla Glass 7i. Google lists up to 2,000 nits HDR and 3,000 nits peak; those are different measurements.", PIXEL_10A),
+        ("Pixel 9a", "/phones/google-pixel-9a/", "If you already own one, the 10a still has the same Tensor G4 and 5,100 mAh typical battery. The 9a has Gorilla Glass 3 and is rated up to 1,800 nits HDR.", PIXEL_9A),
+        ("Pixel 10", "/phones/google-pixel-10/", "Pick it for a dedicated 5× optical telephoto or magnetic Qi2 charging. At 204 g, it is heavier than the 10a.", PIXEL_10),
+    ),
+    "google|pixel 10": (
+        ("Pixel 10", "", "The 10.8 MP 5× telephoto is the main reason to choose it over the 10a. Google also lists Qi2 wireless charging up to 15 W.", PIXEL_10),
+        ("Pixel 10a", "/phones/google-pixel-10a/", "Choose the 183 g 10a if you want a lighter phone and only need its wide and ultrawide rear cameras.", PIXEL_10A),
+        ("Pixel 10 Pro", "", "Consider the Pro if you want a 48 MP 5× telephoto and 16 GB RAM. Both phones have 5× optical zoom; that alone does not establish image quality.", PIXEL_10_PRO),
+    ),
+    "oneplus|13r": (
+        ("OnePlus 13R", "", "A 50 MP 2× optical portrait lens, 6,000 mAh typical battery and 80 W wired charging. The India spec sheet lists wired charging only.", ONEPLUS),
+        ("OnePlus 12", "/phones/oneplus-12/", "Same Snapdragon 8 Gen 3, but a 3× telephoto and up to 50 W wireless charging. Heavier at 220 g, with a 5,400 mAh typical battery.", OP12_SPEC),
+        ("OnePlus 13", "/phones/oneplus-13/", "Choose it for Snapdragon 8 Elite, 3× optical zoom or up to 50 W wireless charging. It also has a 6,000 mAh typical battery.", OP13_SPEC),
+    ),
     "oneplus|13": (
         ("OnePlus 13", "", "Snapdragon 8 Elite, 6,000 mAh typical and up to 50 W wireless charging.", OP13_SPEC),
         ("OnePlus 12", "/phones/oneplus-12/", "Consider it if the same storage costs noticeably less and you still want 3× optical zoom and 50 W wireless charging.", OP12_SPEC),
@@ -169,6 +293,38 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "apple|iphone 17 pro max": (
+        ("Can I get 2 TB on the smaller 17 Pro?", "No. Apple lists up to 1 TB on the 17 Pro; 2 TB is an option on the 17 Pro Max.", IPHONE_17_PRO),
+        ("Is 8× a separate optical lens?", "No. Apple lists 4× as the dedicated telephoto and 8× as an optical-quality mode from that camera.", IPHONE_17_PRO_MAX),
+    ),
+    "apple|iphone 17 pro": (
+        ("Which storage options does Apple list?", "Apple lists 256 GB, 512 GB and 1 TB for the 17 Pro. Check availability with the seller.", IPHONE_17_PRO),
+        ("Does the Pro Max have the longer native zoom?", "No. Apple lists the 100 mm-equivalent 4× Fusion Telephoto for both models.", IPHONE_17_PRO_MAX),
+    ),
+    "apple|iphone 16 pro": (
+        ("Is the 5× telephoto a separate camera?", "Yes. Apple lists a separate 12 MP, 120 mm-equivalent 5× telephoto.", IPHONE_16_PRO),
+        ("How much storage can I choose?", "Apple lists 128 GB, 256 GB, 512 GB and 1 TB. Exact current stock depends on the seller.", IPHONE_16_PRO),
+    ),
+    "apple|iphone 16": (
+        ("Which iPhone 16 storage sizes did Apple list?", "Apple’s specifications list 128 GB, 256 GB and 512 GB. Check what the seller currently stocks.", IPHONE_16),
+        ("Does the iPhone 16 use USB-C?", "Yes. Apple lists USB-C with USB 2 data transfer, up to 480 Mb/s. The connector shape does not imply USB 3 speeds.", IPHONE_16),
+    ),
+    "google|pixel 9a": (
+        ("Is 2,700 nits its HDR brightness?", "No. Google lists up to 1,800 nits for HDR and up to 2,700 nits peak separately.", PIXEL_9A),
+        ("Does the Pixel 9a charge wirelessly?", "Yes. Google lists Qi-certified wireless charging. Do not assume compatibility with the dedicated magnetic charging features on the Pixel 10.", PIXEL_9A),
+    ),
+    "google|pixel 10a": (
+        ("Does the Pixel 10a support wireless charging?", "Yes. Google lists Qi-certified charging for the 10a. Do not assume it has the Pixel 10’s magnetic Pixelsnap charging.", PIXEL_10A),
+        ("Does a 45 W adapter mean the phone charges at 45 W?", "No. Google used a USB-C PPS adapter rated 45 W or higher for its roughly 50% in 30 minutes claim. That does not state the phone’s maximum draw.", PIXEL_10A),
+    ),
+    "google|pixel 10": (
+        ("Does the India Pixel 10 support magnetic wireless charging?", "Yes. Google lists Pixelsnap (Qi2-certified) wireless charging up to 15 W with compatible equipment.", PIXEL_10),
+        ("Is 30 W the phone’s maximum wired charging draw?", "Google specifies a 30 W or higher USB-C PPS adapter. That adapter requirement does not state the phone’s maximum draw.", PIXEL_10),
+    ),
+    "oneplus|13r": (
+        ("Does the OnePlus 13R record 4K selfie video?", "No. The front camera records up to 1080p at 30 fps; the rear camera supports 4K recording.", ONEPLUS),
+        ("Does 512 GB use faster storage than 256 GB?", "No. OnePlus India lists UFS 4.0 for both. Choose 512 GB for capacity, not a different storage standard.", ONEPLUS),
+    ),
     "oneplus|13": (
         ("Does the India model support eSIM?", "OnePlus India lists eSIM. Confirm that your carrier and plan support it.", OP13_SPEC),
         ("How fast can it charge?", "OnePlus lists up to 100 W wired and 50 W wireless with compatible charging equipment.", OP13_SPEC),
