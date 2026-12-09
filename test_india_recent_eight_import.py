@@ -96,6 +96,14 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                                    "Virtual proximity", "29 November 2026"):
                         self.assertIn(marker, content)
                     continue
+                if card["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
+                    for marker in ('id="buyer-verdict"', 'id="buyer-comparison"', 'id="buyer-variants"',
+                                   "Buyer FAQ", "Specifications last checked", "India manufacturer source",
+                                   'name="robots" content="noindex,follow"', "data-research-art"):
+                        self.assertIn(marker, content)
+                    self.assertNotIn("AI-generated illustration", content)
+                    self.assertGreaterEqual(content.count('class="spec-source-mark"'), 12)
+                    continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 if card["model_key"] == "motorola|signature 27":
                     self.assertNotIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)

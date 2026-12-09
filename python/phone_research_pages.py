@@ -936,7 +936,8 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
                     if missing else "<p>We have the main specs for this phone, but always check the exact version you buy.</p>")
     c = card.get("research_budget_reference")
-    budget_text = ('We have an older, dated store price for this phone. We use it only to place the phone in a budget range; '
+    budget_text = ("No price is shown on this page." if card.get("model_key") == "oppo|find x9 5g" else
+                   'We have an older, dated store price for this phone. We use it only to place the phone in a budget range; '
                    'it is not today\'s price, a stock signal or a ranking input.' if c else
                    'We don\'t have a dated store price for this phone, so it is not placed in a budget range.')
     if guide and guide.get("price"):
@@ -1060,8 +1061,9 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
             '<h3>Exact configurations and sources</h3><ul>' + "".join(variant_entries) + '</ul>'
             if variant_entries else ""
         )
+        model_key = card["model_key"]
         buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
-                                                  photo_html if photo else "", exact_variants)
+                                                  photo_html if photo else "", exact_variants, model_key)
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
 {buyer_content}
@@ -1106,7 +1108,11 @@ Look elsewhere if you want a dedicated telephoto camera: the rear setup is a 50 
 <tr><th scope="row">Wired charging (up to)</th><td>100 W</td><td>120 W</td><td>90 W</td></tr>
 <tr><th scope="row">Original specifications</th><td>{evidence}</td><td>{link("https://www.realme.com/in/realme-gt-6t/specs", "realme India specs")}</td><td>{link("https://www.mi.com/global/product/poco-f6/specs/", "POCO specs")} · {link("https://www.flipkart.com/poco-f6-5g-titanium-256-gb/p/itme731d9a334947", "India configuration")}</td></tr>
 </tbody></table></div>
-<p>Choose what matters most: Nord 4 for the aluminum body, GT 6T for the higher rated wired charging power, or POCO F6 if you specifically want the Snapdragon 8s Gen 3. Wattage is not a measured charge time. This is not a current price or stock comparison.</p>
+<h3>Which one is right for you?</h3>
+<ul><li><strong>Nord 4:</strong> Pick it for the aluminum unibody and the stated six years of security updates. If buying for storage speed, choose 256 GB: the 128 GB variant uses UFS 3.1, not UFS 4.0. {evidence}.</li>
+<li><strong>realme GT 6T:</strong> Compare it if the higher supported 120 W wired charging power matters. It uses the same Snapdragon 7+ Gen 3 as the Nord 4, and the India 128 GB variant also uses UFS 3.1. {link("https://www.realme.com/in/realme-gt-6t/specs", "realme India specs")}.</li>
+<li><strong>POCO F6:</strong> Compare it if you specifically want Snapdragon 8s Gen 3 and UFS 4.0. The manufacturer specification is global; use the linked India listing to check the exact configuration. {link("https://www.mi.com/global/product/poco-f6/specs/", "POCO global specs")}.</li></ul>
+<p>Charging wattage is not measured charge time. This is not a price or stock comparison.</p>
 <p>{link("/compare/", "Open the full comparison workspace")} · {link(search, "Find Nord 4 in the catalogue")}</p></section>
 <section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet_html}</section>
 <section><h2>Buyer FAQs</h2>

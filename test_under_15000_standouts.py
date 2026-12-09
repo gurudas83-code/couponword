@@ -29,7 +29,14 @@ class BudgetStandouts(unittest.TestCase):
         for slug in (*AUDIT_USE, *GUIDE_USE):
             with self.subTest(slug=slug):
                 html = (root / slug / "index.html").read_text()
-                self.assertIn("<strong>Useful for:</strong>", html)
+                if slug == "lava-virat-v1-pro-5g":
+                    # This exact detail now opens with buyer fit and the real trade-off.
+                    verdict = html.split('id="buyer-verdict"', 1)[1].split("</section>", 1)[0]
+                    for value in ("6,000 mAh", "120 Hz", "Unisoc T8200", "HD+, not Full HD+"):
+                        self.assertIn(value, verdict)
+                    self.assertIn("does not confirm it currently costs under", html)
+                else:
+                    self.assertIn("<strong>Useful for:</strong>", html)
         c85 = (root / "poco-c85-5g/index.html").read_text()
         self.assertIn("body[data-cw-theme] .review-hero h1{color:#fff}", c85)
         note50x = (root / "infinix-note-50x-5g/index.html").read_text()
