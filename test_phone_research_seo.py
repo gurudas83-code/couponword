@@ -417,6 +417,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_a35_buyer_guide_sets_hybrid_slot_and_software_tradeoffs(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a35-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'MicroSD up to 1 TB', '8 MP ultrawide',
+                      '8 GB + 256 GB', 'sold separately', 'not from the day you buy it',
+                      'href="/phones/samsung-galaxy-a36-5g/"', 'href="/phones/samsung-galaxy-a55-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

@@ -63,7 +63,20 @@ M17E_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17e-5g-redefi
 
 M17E_SPEC = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbbins/"
 
+A35_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-128gb-sm-a356ezkjins/"
+A35_LAUNCH = "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
+A36_INDIA_LAUNCH = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
+
 BUYER_NOTES = {
+    "samsung|galaxy a35 5g": {
+        "fit": "Consider the Galaxy A35 5G if you want expandable storage for offline media alongside a 50 MP optically stabilised main camera.",
+        "tradeoff": "Charging is up to 25 W and the compatible wall adapter is sold separately. Samsung promised up to four Android upgrades and five years of security updates from launch, not from the day you buy it.",
+        "source": A35_SPEC, "variants_source": A35_LAUNCH,
+        "variants": (("8 GB + 128 GB", "Same RAM as the 256 GB version; use microSD if most of what you add is media."),
+                     ("8 GB + 256 GB", "Choose this for more internal space for large apps and offline files without needing a card.")),
+        "facts": (("a35_hybrid_expansion", "Expandable storage", "MicroSD up to 1 TB. The second SIM position is shared with the card.", A35_SPEC),),
+        "faq": ("Can I use two SIMs and a microSD at once?", "No. The hybrid slot takes a second SIM or a microSD card.", A35_SPEC),
+    },
     "samsung|galaxy m17e 5g": {
         "fit": "Consider the Galaxy M17e 5G if you want a 6,000 mAh typical battery and 120 Hz scrolling.",
         "tradeoff": "It uses an HD+ PLS LCD rather than Full HD+ AMOLED. Samsung lists no optical stabilisation for its rear camera.",
@@ -356,6 +369,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy a35 5g": (
+        ("Galaxy A35 5G", "", "Choose it if the microSD slot matters and the 8 MP ultrawide is enough.", A35_SPEC),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if you want 45 W charging or Samsung’s longer six-generation OS upgrade promise.", A36_INDIA_LAUNCH),
+        ("Galaxy A55 5G", "/phones/samsung-galaxy-a55-5g/", "Compare if you want a 12 MP ultrawide or the 12 GB physical RAM option listed at launch.", A35_LAUNCH),
+    ),
     "samsung|galaxy m17e 5g": (
         ("Galaxy M17e 5G", "", "Choose it for the 120 Hz option and the larger stated battery capacity. Capacity alone does not establish battery life.", M17E_SPEC),
         ("Galaxy M17 5G", "/phones/samsung-galaxy-m17-5g/", "Choose the M17 if you want a sharper Full HD+ Super AMOLED display, optical stabilisation and a separate ultrawide.", M17_SPEC),
@@ -489,6 +507,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy a35 5g": (
+        ("Is the ultrawide 12 MP like the Galaxy A55?", "No. Samsung lists an 8 MP ultrawide on the A35 and a 12 MP ultrawide on the A55.", A35_LAUNCH),
+        ("Is a 25 W charger included?", "No. Samsung says the compatible wall charger is sold separately.", A35_SPEC),
+    ),
     "samsung|galaxy m17e 5g": (
         ("Is the 2 MP camera an ultrawide?", "No. Samsung describes it as a depth camera paired with the 50 MP main camera.", M17E_INDIA),
         ("How long is the update promise?", "Samsung India promises six generations of OS upgrades and six years of security updates from launch.", M17E_INDIA),
