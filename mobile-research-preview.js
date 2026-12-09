@@ -445,17 +445,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=audit-exact-india-051-060-v2", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=audit-exact-india-051-060-charge-v3", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=audit-exact-india-051-060-v2", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=audit-exact-india-051-060-charge-v3", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=audit-exact-india-051-060-v2", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=audit-exact-india-051-060-charge-v3", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -657,6 +657,8 @@
     return (String(value).replace(/(\d),(?=\d{3})/g, "$1").match(/\d+(?:\.\d+)?/g) || []).map(Number);
   }
   function specTopic(label) {
+    // Power flowing out of the phone cannot make an incoming charging row redundant.
+    if (/(?:reverse|रिवर्स).*charg|रिवर्स.*चार्ज/i.test(String(label))) return "reverse-charge";
     var match = String(label).toLowerCase().match(/resolution|refresh|charg|battery|weight|bluetooth|wi-?fi|front|ultrawide|stabili|ingress|size|brightness|gpu/);
     return match ? match[0] : "";
   }

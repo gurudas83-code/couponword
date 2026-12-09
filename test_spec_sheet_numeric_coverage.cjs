@@ -18,3 +18,10 @@ for (const input of [[terse, complete], [complete, terse]]) {
 const corroborating = {...complete, source:"https://example.org/test"};
 assert.equal(covers(terse, [terse, corroborating]), false);
 console.log("Connected Finder spec-sheet duplicate resolution preserves source and richer value.");
+
+const iqoo = "https://www.iqoo.com/in/products/z11-Lite-44w";
+const incoming = {label:"Wired charging", value:"Up to 44 W FlashCharge", source:iqoo};
+const outgoing = {label:"Reverse charging", value:"Up to 6 W output (5 V / 1.2 A) on the India Z11 Lite 44W 5G.", source:iqoo};
+for (const input of [[incoming, outgoing], [outgoing, incoming]]) {
+ assert.deepEqual(input.filter(row => !covers(row, input)), input);
+}
