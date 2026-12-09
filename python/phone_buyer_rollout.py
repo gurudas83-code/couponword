@@ -94,7 +94,21 @@ MOTOSIG27_INDIA = "https://www.motorola.in/smartphones-motorola-signature-27/p"
 VIVO_T5_PRO_INDIA = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
 VIVO_T5X_INDIA = "https://www.vivo.com/in/products/param/t5x?id=819"
 
+VIVO_V60_INDIA = "https://www.vivo.com/in/products/param/v60"
+VIVO_V80_INDIA = "https://www.vivo.com/in/products/param/v80"
+
 BUYER_NOTES = {
+    "vivo|v60": {
+        "fit": "Consider the vivo V60 if you want a dedicated 50 MP stabilized telephoto for tighter framing, 90 W charging and a 6,500 mAh typical battery.",
+        "tradeoff": "The V80 lists UFS 3.1 and a larger battery. The V60 lists UFS 2.2 and no microSD expansion.",
+        "source": VIVO_V60_INDIA, "variants_source": VIVO_V60_INDIA,
+        "variants": (("8 GB + 128 GB", "The entry option if you mostly stream."),
+                     ("8 GB + 256 GB", "More local photo and video storage at the same RAM."),
+                     ("12 GB + 256 GB", "The same storage with more physical RAM for switching between apps."),
+                     ("16 GB + 512 GB", "The largest maker-listed pairing; not a current stock claim.")),
+        "facts": (),
+        "faq": ("How much does the vivo V60 weigh?", "vivo lists Mist Gray at 192 g, Auspicious Gold at 200 g and Moonlit Blue at 201 g.", VIVO_V60_INDIA),
+    },
     "vivo|t5x 5g": {
         "fit": "Choose the vivo T5x 5G if you want a large 7,200 mAh battery and fast UFS 3.1 storage without needing an AMOLED screen.",
         "tradeoff": "At 219 g it is a substantial phone to carry. Its 120 Hz display is LCD, and the India specifications list no storage expansion.",
@@ -491,6 +505,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "vivo|v60": (
+        ("vivo V60", "", "Consider it for the 192 g Mist Gray finish and larger physical RAM options. Both models have a 50 MP dedicated stabilized telephoto.", VIVO_V60_INDIA),
+        ("vivo V80", "/phones/new-india-mobiles/vivo-v80/", "Compare for 7,200 mAh typical versus 6,500 mAh and UFS 3.1 versus UFS 2.2; both list 90 W wired charging.", VIVO_V80_INDIA),
+    ),
     "vivo|t5x 5g": (
         ("vivo T5x 5G", "", "Pick it if 7,200 mAh capacity, 44 W charging and a 120 Hz LCD fit your use.", VIVO_T5X_INDIA),
         ("vivo T5 Pro 5G", "/phones/vivo-t5-pro-5g/", "Compare if you want 90 W charging, higher listed battery capacity or AMOLED. Battery capacity alone does not prove runtime.", VIVO_T5_PRO_INDIA),
