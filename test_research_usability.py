@@ -28,6 +28,11 @@ class UsabilityTests(unittest.TestCase):
             guide = {'slug': f'phones-under-{cap}'}
             english = budget_examples(ROOT/'public', guide)
             hindi = budget_examples(ROOT/'public', guide, hindi=True)
+            if cap == 15000:
+                # Dedicated under-15k presentation owns the exact-price band.
+                # The generic appendage must not add a second model or price list.
+                self.assertEqual((english, hindi), ("", ""))
+                continue
             self.assertEqual(english.count('<li>'), hindi.count('<li>'))
             self.assertLessEqual(english.count('<li>'), 6)
             research_examples = english.split('<section class="budget-lanes"', 1)[0]
@@ -78,7 +83,13 @@ class UsabilityTests(unittest.TestCase):
                     section = match.group()
                     self.assertIn(f'data-budget-floor="{low}" data-budget-cap="{high}"', section)
                     other_section = 'id="budget-lanes-title"' if 'id="budget-lanes-title"' in content else '<h2>Shortlist comparison</h2>'
-                    self.assertLess(content.index('id="budget-band"'), content.index(other_section))
+                    if prefix == "/hi" and high == 15000:
+                        self.assertNotIn('id="budget-lanes-title"', content)
+                        self.assertIn('id="top-10-15"', content)
+                        self.assertLess(content.index('id="top-10-15"'), content.index('id="budget-band"'))
+                        self.assertNotIn('<h2>Shortlist comparison</h2>', content)
+                    else:
+                        self.assertLess(content.index('id="budget-band"'), content.index(other_section))
                     prices = [float(v) for v in re.findall(r'data-budget-price="([^"]+)"', section)]
                     self.assertTrue(all(low <= price < high for price in prices))
                     self.assertIn(f'rel="canonical" href="https://coupon-world.in{path}"', content)
