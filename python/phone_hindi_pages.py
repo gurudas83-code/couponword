@@ -16,7 +16,7 @@ from python.phone_guides import budget_band_cards, budget_band_preview, budget_e
 from python.phone_spec_completeness_reviews import extra_spec_entries, render_extra_specs
 from python.spec_sheet import render as render_spec_sheet
 from python.phone_research_pages import (
-    EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
+    EDITORIAL_MODEL_KEYS, phone_detail_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
     display_specs, missing_labels, render_catalogue_card,
 )
 
@@ -113,6 +113,7 @@ GUIDE_COPY = {
 }
 
 SPEC_LABELS = {
+    "cpu_clock": "CPU क्लॉक",
  "chipset": "चिपसेट", "gpu": "ग्राफ़िक्स प्रोसेसर", "display_type": "स्क्रीन का प्रकार",
  "display_inches": "स्क्रीन का आकार", "display_resolution": "स्क्रीन रेज़ोल्यूशन",
  "display_refresh_max_hz": "अधिकतम रिफ्रेश रेट", "battery_mah_typical": "सामान्य बैटरी क्षमता",
@@ -303,7 +304,7 @@ def build(destination: Path) -> dict:
         eng = "/phones/" + slug + "/"
         rows = []
         sheet_entries = []
-        specs = accepted_specs(card)
+        specs = phone_detail_specs(card)
         for key, item in display_specs(specs):
             label = SPEC_LABELS.get(key, str(item.get("label") or key.replace("_", " ")))
             corrected_label = specification_label(key, item, hindi=True)
