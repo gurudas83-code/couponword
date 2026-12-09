@@ -67,6 +67,12 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_redmi_a5_buyer_distinguishes_in_box_chargers_from_maximum(self):
+        page = (PUBLIC / "phones/new-india-mobiles/redmi-a5/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '5,200 mAh typical', '15 W adapter in the box',
+                      '10 W adapter in the box', '3 GB + 64 GB', '4 GB + 128 GB', 'four years of security patches'):
+            self.assertIn(value, page)
+
     def test_redmi_17c_buyer_compares_launch_os_and_physical_ram(self):
         page = (PUBLIC / "phones/new-india-mobiles/redmi-17c-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', 'Android 16', 'Android 15', '6 GB of physical RAM', '8 GB + 128 GB',

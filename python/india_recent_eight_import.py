@@ -350,6 +350,7 @@ def _redmi_a5_editorial(card):
     checked = _human_date(card["research_checked_at"])
     source = escape(card["manufacturer_page"], quote=True)
     status = f"""
+<section id="buyer-verdict"><h2>Who should buy the Redmi A5?</h2><p>Consider it for calls, messages and video if you do not need 5G. The 3 GB + 64 GB variant is for basic use; choose 4 GB + 128 GB if you need more space for apps and downloads.</p></section>
 <section aria-labelledby="a5-status"><h2 id="a5-status">Redmi A5 — India Research Status</h2>
 <dl class="cr-detail-facts">
 <div><dt>India variants</dt><dd>3 GB RAM + 64 GB or 4 GB RAM + 128 GB</dd></div>
@@ -369,7 +370,7 @@ def _redmi_a5_editorial(card):
 <section><h2>What is not confirmed</h2><p>Checkout price, delivery stock, seller warranty and hands-on performance remain unverified. Xiaomi India describes the CPU speed and core count without naming the chipset on its specification sheet.</p></section>
 <section><h2>Pros based on specifications</h2><ul><li>The 6.88-inch screen gives messages and videos more room. Supported apps can use up to 120 Hz.</li><li>microSD support can add room for media. The 3.5 mm jack supports wired headphones without an adapter.</li></ul></section>
 <section><h2>Limitations</h2><p>The phone supports up to 4G, and the 1650 × 720 display has HD+ resolution. The base model has 3 GB of physical RAM. IP52 covers limited dust and drip protection. Actual battery life and camera quality require testing.</p></section>
-<section><h2>Redmi A5 vs Redmi A4 5G</h2><p>Both have 6.88-inch HD+ screens with up to 120 Hz. The A5 has a 5,200 mAh typical battery, 15 W charging and dual 4G. The A4 5G has a 5,160 mAh typical battery, supports 18 W charging and adds standalone 5G on listed bands. Choose based on your carrier's 5G support and the price of the exact variant.</p><p><a href="https://www.mi.com/in/product/redmi-a4-5g/specs/">Xiaomi India Redmi A4 5G specifications</a></p></section>
+<section id="buyer-comparison"><h2>Redmi A5 vs Redmi A4 5G</h2><p>Both have 6.88-inch HD+ screens with up to 120 Hz. The A5 has a 5,200 mAh typical battery, 15 W charging and dual 4G. The A4 5G has a 5,160 mAh typical battery, supports 18 W charging and adds standalone 5G on listed bands. Choose based on your carrier's 5G support and the price of the exact variant.</p><p><a href="https://www.mi.com/in/product/redmi-a4-5g/specs/">Xiaomi India Redmi A4 5G specifications</a></p><p>For a 4G alternative, the Infinix Smart 20 also lists a 5,200 mAh typical battery and 15 W charging support. Redmi lists a 15 W adapter in the box; Infinix lists a 10 W adapter in the box. The Smart 20 starts on Android 16. The A5 started on Android 15, and Xiaomi states two major upgrades and four years of security patches. <a href="https://infinixmobiles.in/products/smart-20">Infinix India Smart 20 specs and box contents</a></p></section>
 <section><h2>FAQ</h2>
 <details><summary>Does the Redmi A5 support 5G?</summary><p>It supports 4G, 3G and 2G.</p></details>
 <details><summary>Does the Redmi A5 come with a charger?</summary><p>Xiaomi India lists a 15 W adapter and a USB Type-C cable in the box.</p></details>

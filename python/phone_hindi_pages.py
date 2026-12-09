@@ -248,25 +248,49 @@ def append_sitemap(destination: Path, urls: list[str], updated: str) -> None:
         existing.add(url)
     tree.write(target, encoding="utf-8", xml_declaration=True)
 
-def budget_30000_editorial() -> tuple[str, list[dict]]:
-    """Single, readable comparison flow for the Hindi ₹30,000 guide."""
-    rows = [
-        ("OPPO K13 Turbo", "8GB/128GB", "Flexible AMOLED · Dimensity 8450 · 7000mAh", "₹27,999", "Heavy gaming और बड़ी battery", "Camera samples और software check करें"),
-        ("vivo T5x 5G", "6GB/128GB", "LCD · Dimensity 7400-Turbo · 7200mAh", "₹27,999", "Maximum battery capacity", "इस price पर AMOLED panel नहीं है"),
-        ("Redmi Note 15 5G", "8GB/128GB", "AMOLED · Snapdragon 6 Gen 3 · 5520mAh", "₹28,999", "Display और everyday use", "Chipset gaming-focused नहीं है"),
-        ("Samsung Galaxy A36 5G", "8GB/128GB", "Official spec page से verify करें", "₹28,599", "Samsung UI और long-term updates", "Charger और live price check करें"),
-        ("iQOO Z11x", "6GB/128GB", "Official spec page से verify करें", "₹26,962", "Value performance shortlist", "Exact RAM/storage variant verify करें"),
-        ("POCO X8 5G", "6GB/128GB", "Official spec page से verify करें", "₹27,999", "Performance-focused budget", "Heating/FPS reviews check करें"),
-        ("OnePlus N6 5G", "6GB/128GB", "Official spec page से verify करें", "₹26,905", "Clean software preference", "Camera और charging specs verify करें"),
-        ("Tecno Pova 8 5G", "6GB/128GB", "Official spec page से verify करें", "₹29,999", "Budget edge option", "Software update policy check करें"),
-        ("POCO M8 Power 5G", "6GB/128GB", "Official spec page से verify करें", "₹22,999", "₹25k से कम में budget बचत", "₹28k–₹30k phones से specs compare करें"),
-    ]
-    cells = "".join(
-        "<tr><th scope=\"row\">" + esc(phone) + "</th><td>" + esc(variant) + "</td><td>" +
-        esc(specs) + "</td><td>" + esc(price) + "</td><td>" + esc(best) + "</td><td>" +
-        esc(watch) + "</td></tr>"
-        for phone, variant, specs, price, best, watch in rows
-    )
+def budget_30000_editorial(destination: Path) -> tuple[str, list[dict]]:
+    """Single Hindi comparison table sourced from exact dated observations."""
+    from python.phone_guides import _observed_phone_rows, readable_check_date
+    floor, cap = 20000, 30000
+    preferences = {
+        "oppo|k13 turbo": ("Gaming पर ध्यान है", "Long-session heat और FPS देखें"),
+        "vivo|t5x 5g": ("बड़ी battery चाहिए", "LCD है; AMOLED नहीं"),
+        "redmi|redmi note 15 5g": ("Display और everyday use", "Gaming के लिए sustained FPS देखें"),
+        "samsung|galaxy a36 5g": ("Samsung software और updates", "बॉक्स में charger और नया price जाँचें"),
+        "iqoo|z11x": ("Performance की तुलना", "Exact RAM/storage match करें"),
+        "poco|x8 5g": ("Performance की तुलना", "Heating और FPS reviews देखें"),
+        "oneplus|n6 5g": ("Software experience की तुलना", "Camera और charging जाँचें"),
+        "tecno|pova 8 5g": ("₹30,000 से कम का विकल्प", "Update policy जाँचें"),
+        "poco|m8 power 5g": ("कम बजट का विकल्प", "Exact storage और seller check करें"),
+    }
+    # Never publish undated amounts or silently swap an exact variant.
+    selected = {}
+    obs = sorted(_observed_phone_rows(destination),
+                 key=lambda item: (str(item[1].get("observed_at") or ""), -item[0]), reverse=True)
+    for price, offer, variant, card, source in obs:
+        key = card.get("model_key")
+        observed_at = str(offer.get("observed_at") or "")
+        if key not in preferences or key in selected or not (floor <= price < cap) or not observed_at:
+            continue
+        ram, storage = variant.get("ram_gb"), variant.get("storage_gb")
+        if not ram or not storage:
+            continue
+        selected[key] = (price, offer, variant, card, source)
+    records = []
+    for key, (best, watch) in preferences.items():
+        if key not in selected:
+            continue
+        price, offer, variant, card, source = selected[key]
+        memory = f"{variant['ram_gb']} GB RAM / {variant['storage_gb']} GB"
+        variant_label = str(variant.get("variant") or "")
+        seller = str(offer.get("retailer") or "").capitalize()
+        checked = readable_check_date(str(offer["observed_at"])[:10])
+        records.append(
+            f'<tr data-budget-price="{price:g}"><th scope="row">{esc(model_title(card))}</th><td>{esc(variant_label or memory)}'
+            + f'</td><td><a href="{esc(source)}" rel="sponsored nofollow noopener">₹{price:,.0f}</a> · {esc(seller)}'
+              f'<br><small>देखा गया {esc(checked)}</small></td><td>{esc(best)}</td><td>{esc(watch)}</td></tr>'
+        )
+    cells = "".join(records) or '<tr><td colspan="5">इस बैंड में किसी सटीक वेरिएंट का दर्ज मूल्य नहीं मिला।</td></tr>'
     faqs = [
         ("₹30,000 में AMOLED या LCD में क्या चुनना चाहिए?",
          "AMOLED बेहतर contrast और generally richer viewing experience दे सकता है। LCD भी ठीक है, खासकर जब बड़ी battery और लंबा runtime आपकी priority हो।"),
@@ -285,12 +309,12 @@ def budget_30000_editorial() -> tuple[str, list[dict]]:
         for q, answer in faqs
     ]
     html = (
-        '<section><h2>₹30,000 के अंदर सभी unique phones</h2>'
-        '<div class="table-wrap"><table><caption>Price snapshots और practical buying notes</caption><thead><tr>'
-        '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Key specs</th><th scope="col">Price snapshot</th>'
-        '<th scope="col">Best for</th><th scope="col">Main watch-out</th></tr></thead><tbody>' + cells +
+        '<section id="budget-band" data-budget-floor="20000" data-budget-cap="30000"><h2>₹20,000 से ₹30,000 से कम: दर्ज वेरिएंट</h2>'
+        '<div class="table-wrap"><table><caption>दर्ज कीमत, वेरिएंट और खरीद से पहले क्या जाँचें</caption><thead><tr>'
+        '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Price snapshot</th>'
+        '<th scope="col">किस काम के लिए देखें</th><th scope="col">क्या जाँचें</th></tr></thead><tbody>' + cells +
         '</tbody></table></div></section>'
-        '<section><h2>Category verdicts</h2>'
+        '<section><h2 id="hi-budget-30-category">Category verdicts</h2>'
         '<h3>Gaming और Performance</h3><p><strong>OPPO K13 Turbo</strong> और <strong>vivo T5x 5G</strong> को performance shortlist में देखें। vivo में LCD display है, इसलिए display preference को अलग से weigh करें। Final decision से पहले long-session heat और FPS reviews check करें।</p>'
         '<h3>Display और Balanced Use</h3><p><strong>Redmi Note 15 5G</strong> और <strong>Samsung Galaxy A36 5G</strong> को AMOLED/display और brand-software preference के लिए compare करें। कोई universal #1 घोषित नहीं किया जा रहा।</p>'
         '<h3>Budget बचाने के लिए</h3><p><strong>POCO M8 Power 5G</strong> ₹25,000 से कम वाला budget-saver alternative है। इसे ₹28,000–₹30,000 phones के specs और support के साथ compare करें।</p></section>'
@@ -326,7 +350,7 @@ def build(destination: Path) -> dict:
                 if slug == "phones-under-30000" else
                 "रात की फोटो, portraits या video? अपने काम के हिसाब से main camera, OIS और lens देखें। नीचे उन्हीं विकल्पों की दर्ज कीमतें हैं जिनमें OIS का स्रोत मिलता है।"
                 if slug == "camera-phone-buying-guide" else heading + ": सटीक मॉडल, विश्वसनीय प्रमाण और खरीद से पहले की जाँच।")
-        custom_content, faq_schema = budget_30000_editorial() if slug == "phones-under-30000" else ("", None)
+        custom_content, faq_schema = budget_30000_editorial(destination) if slug == "phones-under-30000" else ("", None)
         body = (f'<article><div class="eyebrow">भारत के मोबाइल खरीदारों के लिए</div>'
                 f'<h1>{esc(heading)}</h1><p class="lead">{esc(lead)}</p>'
                 f'<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: {esc(guides["updated"])}</p>'
