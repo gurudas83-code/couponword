@@ -289,10 +289,12 @@ class ResearchSeoTests(unittest.TestCase):
     def test_no_unreviewed_records_silently_get_seo_pages(self):
         allowed = {slug_for(card) for card in self.selected}
         produced = {p.name for p in (PUBLIC / "phones").iterdir() if p.is_dir()}
-        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"})
+        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"})
         for page in (PUBLIC / "phones" / "india-market-demand-q3-2026").glob("*/index.html"):
             self.assertIn('name="robots" content="noindex,follow"', page.read_text(encoding="utf-8"))
         self.assertFalse((PUBLIC / "phones" / "apple-iphone-11" / "index.html").exists())
+        signature = PUBLIC / "phones" / "motorola-signature-27" / "index.html"
+        self.assertIn('name="robots" content="noindex,follow"', signature.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
