@@ -279,6 +279,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Choose 6 GB + 128 GB for lighter storage use, or 8 GB + 256 GB for more physical RAM and local storage. Do not treat the historical launch price as today's checkout price.</p>
 <h3 id="buyer-comparison">Redmi 15 5G vs Redmi 15C 5G</h3><p>The <a href="/phones/under-15000/redmi-15c-5g/">15C 5G</a> has a 6,000 mAh typical battery and an HD+ screen. Both variants list a 33 W in-box charger, but wired reverse charging is up to 18 W on 15 and 10 W on 15C. These are specifications, not runtime or charge-time tests.</p>
 <p><a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Xiaomi India Redmi 15 specifications</a> · <a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">Xiaomi India Redmi 15C specifications</a></p></section>"""
+    if model["slug"] == "moto-g45-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Moto G45 5G?</h2>
+<p><strong>Consider it if you want stereo speakers but still use wired headphones.</strong> Motorola India lists a 3.5 mm jack, Snapdragon 6s Gen 3, and a 6.5-inch HD+ IPS screen at up to 120 Hz. The resolution is 1600 × 720, not Full HD+.</p>
+<h3>Which India variant?</h3><p>The 4 GB + 128 GB and 8 GB + 128 GB options have the same internal storage. Choose 8 GB if you switch between apps often or specifically want the Smart Connect feature listed for that variant at launch. An added microSD card uses the second SIM position.</p>
+<h3 id="buyer-comparison">Moto G45 5G vs Moto G34 5G</h3><p>Both are 120 Hz-class HD+ phones with stereo speakers. The <a href="/phones/under-15000/moto-g34-5g/">G34</a> uses Snapdragon 695; the G45 uses Snapdragon 6s Gen 3. Match the physical RAM and checkout price on the listing; processor names alone do not prove a speed advantage.</p>
+<p><a href="https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536">Motorola India G45 specifications</a> · <a href="https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf">Motorola India launch variant footnote</a> · <a href="https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itmcf3922f5c94b2">Exact India Moto G34 listing</a></p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
