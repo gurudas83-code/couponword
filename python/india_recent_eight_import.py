@@ -513,6 +513,12 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "vivo|x fold6":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the vivo X Fold6?</h2>
+<p><strong>Consider it if you regularly need the 8.02-inch inner screen for documents or two apps side by side.</strong> The 6.51-inch cover screen handles quicker tasks without unfolding. The India phone has 6,900 mAh typical and 6,670 mAh rated capacity.</p>
+<h3>Which India variant?</h3><p>vivo India lists 12 GB + 512 GB in Prism Black and Nebula Teal. Both colour choices have the same storage and RAM in the reviewed India configuration.</p>
+<h3 id="buyer-comparison">Do you need the fold-out screen?</h3><p>If not, the <a href="/phones/new-india-mobiles/vivo-x500-pro-max/">X500 Pro Max</a> has a single 6.85-inch screen, a larger 7,800 mAh typical battery and a dedicated 200 MP telephoto. On X Fold6, 200 MP refers to the main camera; the separate stabilized telephoto is 50 MP. Compare how you shoot rather than treating resolution as an image-quality score.</p>
+<p><a href="https://www.vivo.com/in/products/param/x-fold6">vivo India X Fold6 specifications</a> · <a href="https://shop.vivo.com/in/product/10372">vivo India variants</a> · <a href="https://www.vivo.com/in/products/param/x500-pro-max">vivo India X500 Pro Max specifications</a></p></section>""" + intro
     if card["model_key"] == "oppo|find x10 pro max":
         intro = """<section id="buyer-verdict"><h2>Who should buy the OPPO Find X10 Pro Max?</h2>
 <p><strong>Consider the India Pro Max if you often use the ultrawide or prefer the larger 6.78-inch screen.</strong> Its stated 200 MP ultrawide differs from the standard X10's 50 MP ultrawide. Both have a 200 MP main and dedicated 200 MP telephoto, so do not choose by the headline megapixel count alone.</p>
