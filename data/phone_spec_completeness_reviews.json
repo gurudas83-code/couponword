@@ -15825,6 +15825,30 @@
           "label": "Storage technology",
           "value": "UFS 3.1.",
           "source_url": "https://www.realme.com/in/realme-p4x-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh).",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "Single-band BeiDou, GPS, GLONASS, Galileo and QZSS; A-GPS and A-GNSS.",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15897,6 +15921,30 @@
           "label": "OS and security updates",
           "value": "Xiaomi India lists 2 major Android upgrades and 4 years of security updates.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11a/b/g/n/ac), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual 5G SIM support as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS (L1), GLONASS, BeiDou and Galileo (E1).",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15977,6 +16025,12 @@
           "label": "Build materials",
           "value": "Plastic back with metal camera trim.",
           "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "Up to 18 W wired reverse charging on the India model.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16061,6 +16115,30 @@
           "label": "Storage expansion",
           "value": "Dedicated microSD with dual SIM; up to 1 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "10 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus microSD.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, Galileo and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16108,6 +16186,30 @@
           "label": "Headphone jack",
           "value": "3.5 mm jack.",
           "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "10 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus microSD.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, Galileo and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16174,6 +16276,30 @@
           "label": "Build materials",
           "value": "Glass back on Midnight Black and Lake Blue; PU leather-texture back on Olive Green.",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, A-GPS, GLONASS, BeiDou and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.3 × 76.3 × 8.32 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16251,6 +16377,30 @@
           "label": "OS and security updates",
           "value": "Xiaomi India lists 2 major Android updates and 3 years of security patches.",
           "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed on the India specification page.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.4 × 76.3 × 8.3 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16292,6 +16442,36 @@
           "label": "OS and security updates",
           "value": "Xiaomi India lists 2 major Android updates and 4 years of security patches.",
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB Type-C.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus microSD; dual 4G supported.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS, GLONASS and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16356,6 +16536,30 @@
           "label": "Display protection",
           "value": "Corning Gorilla Glass 5.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11a/b/g/n/ac), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Hybrid SIM slot, with dual 5G SIM support.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS and GLONASS.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -16429,6 +16633,36 @@
           "label": "OS and security updates",
           "value": "Xiaomi India lists 3 major Android updates and 4 years of security patches.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB Type-C.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS, BeiDou and GLONASS.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers; Dolby Atmos support.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 4K at 30 fps; 1080p at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
