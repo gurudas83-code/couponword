@@ -463,6 +463,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_iqoo_13_buyer_guide_uses_india_capacity_and_separates_refresh_from_frame_rate(self):
+        page = (PUBLIC / "phones/iqoo-13/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '3168 × 1440', 'dedicated 2×', '6,000 mAh',
+                      '213 g', '7,000 mAh typical India battery', 'frame interpolation separately', '16 GB + 512 GB',
+                      'href="/phones/iqoo-neo-10/"', 'https://shop.iqoo.com/in/product/2052'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
