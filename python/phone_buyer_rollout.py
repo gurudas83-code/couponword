@@ -105,7 +105,7 @@ def _source(url: str, label: str) -> str:
     return f'<a href="{escape(url)}" rel="noopener noreferrer">{escape(label)}</a>'
 
 
-def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, photo: str) -> str:
+def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, photo: str, exact_variants: str = "") -> str:
     """Insert a purchase-first layout before the existing sources and related navigation."""
     cards = "".join(
         f'<div class="mobile-fact-card"><h3>{escape(label)}</h3><p>{escape(detail)}</p></div>'
@@ -119,7 +119,7 @@ def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, pho
 </div></section>
 {photo}
 <section id="buyer-variants"><h2>Choose an India variant</h2><div class="mobile-fact-grid">{cards}</div>
-<p class="mobile-fact-small">{_source(note["variants_source"], "India manufacturer source")}.</p></section>
+<p class="mobile-fact-small">{_source(note["variants_source"], "India manufacturer source")}.</p>{exact_variants}</section>
 <section id="buyer-retailers"><h2>Check today’s price and stock</h2>
 <p>No verified current price is shown here. Match the RAM and storage on the retailer’s page.</p>
 <p class="mobile-fact-links">{" · ".join(retail_links)}</p></section>
