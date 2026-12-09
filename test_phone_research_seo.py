@@ -171,6 +171,12 @@ class ResearchSeoTests(unittest.TestCase):
                       '4 GB + 128 GB', '8 GB + 128 GB', 'second SIM position', 'Snapdragon 695'):
             self.assertIn(value, page)
 
+    def test_moto_g34_buyer_keeps_exact_india_memory_and_hd_plus(self):
+        page = (PUBLIC / "phones/under-15000/moto-g34-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Snapdragon 695', '1600 × 720', '4 GB + 128 GB',
+                      '8 GB + 128 GB', 'RAM Boost', 'href="/phones/under-15000/moto-g45-5g/"'):
+            self.assertIn(value, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
