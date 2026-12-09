@@ -177,6 +177,13 @@ class ResearchSeoTests(unittest.TestCase):
                       '8 GB + 128 GB', 'RAM Boost', 'href="/phones/under-15000/moto-g45-5g/"'):
             self.assertIn(value, page)
 
+    def test_galaxy_m36_buyer_uses_exact_india_capacity_and_slimmer_tradeoff(self):
+        page = (PUBLIC / "phones/under-15000/samsung-galaxy-m36-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '5,000 mAh typical', '4,905 mAh rated', '6,000 mAh typical',
+                      '197 g', '222 g', '8 GB + 256 GB', 'matching wall adapter separately',
+                      'href="/phones/under-15000/samsung-galaxy-m35-5g/"'):
+            self.assertIn(value, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
