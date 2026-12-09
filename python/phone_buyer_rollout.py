@@ -53,7 +53,22 @@ POCO_X7_PRO_BATTERY = "https://www.mi.com/global/support/faq/details/KA-528010/"
 POCO_X7_PRO_8 = "https://www.flipkart.com/poco-x7-pro-5g/p/itm83a82908d7dbb"
 POCO_X7_PRO_12 = "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443"
 
+SAMSUNG_F70PRO = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-128gb-sm-e476bzkbins/"
+SAMSUNG_F70PRO_8 = "https://www.samsung.com/in/multistore/in_family/feature.SM-E476BZKDINS/"
+SAMSUNG_F70PRO_256 = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-256gb-sm-e476bzkgins/"
+
 BUYER_NOTES = {
+    "samsung|galaxy f70 pro 5g": {
+        "fit": "Consider the Galaxy F70 Pro 5G if you want Samsung’s 6,000 mAh typical battery and 45 W wired charging in the same phone.",
+        "tradeoff": "Samsung’s reviewed India SKU lists a 50 MP + 5 MP + 2 MP rear array; the 50 MP figure does not apply to every camera. We do not assign an IP rating without stronger India model evidence.",
+        "source": SAMSUNG_F70PRO, "variants_source": SAMSUNG_F70PRO,
+        "variants": (
+            ("6 GB or 8 GB + 128 GB", "Samsung India documents both RAM choices; the 8 GB listing is linked below."),
+            ("8 GB + 256 GB", "Choose more storage for offline media. Samsung India lists this capacity, but that does not establish current stock."),
+        ),
+        "facts": (("rated_battery_f70pro_buyer", "Rated battery capacity", "5,830 mAh rated (minimum), separately from Samsung’s 6,000 mAh typical figure.", SAMSUNG_F70PRO),),
+        "faq": ("Is the 5 MP camera also 50 MP?", "No. Samsung’s India SKU gives the rear camera resolutions separately: 50 MP, 5 MP and 2 MP.", SAMSUNG_F70PRO),
+    },
     "poco|x7 pro": {
         "fit": "Consider the India POCO X7 Pro if you want a Dimensity 8400-Ultra, a 6,550 mAh typical battery and 90 W wired charging.",
         "tradeoff": "Check the region before buying. Xiaomi lists a different battery for the global version. The India specification is also not a measured battery-life or gaming result.",
@@ -310,6 +325,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy f70 pro 5g": (
+        ("Galaxy F70 Pro 5G", "", "Choose it if the combination of 6,000 mAh typical and 45 W charging suits you. These numbers are not a battery-runtime test.", SAMSUNG_F70PRO),
+        ("Galaxy F70e 5G", "/phones/samsung-galaxy-f70e-5g/", "Compare if the shared 6,000 mAh typical capacity matters more than getting the Pro model’s other features.", SAMSUNG_F70E),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if 45 W charging is your priority. Samsung lists 45 W on both, but the A36 has a 5,000 mAh typical battery.", SAMSUNG_A56),
+    ),
     "poco|x7 pro": (
         ("POCO X7 Pro", "", "The India version combines 6,550 mAh typical capacity and 90 W charging. Use Xiaomi’s India-specific note, not the global marketing capacity.", POCO_X7_PRO),
         ("iQOO Neo 10", "/phones/iqoo-neo-10/", "Compare for 120 W wired charging and a 7,000 mAh typical battery. Those figures do not by themselves establish real-world runtime or charging time.", IQOO_PARAMS),
@@ -430,6 +450,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy f70 pro 5g": (
+        ("Where can I check the 8 GB + 128 GB specification?", "The linked Samsung India SKU lists 8 GB memory and 128 GB storage.", SAMSUNG_F70PRO_8),
+        ("Did Samsung list a 256 GB option?", "Yes, Samsung India documents an 8 GB + 256 GB configuration; check stock separately.", SAMSUNG_F70PRO_256),
+    ),
     "poco|x7 pro": (
         ("Where was the 12 GB + 256 GB India variant checked?", "The linked India retailer listing is Nebula Green. Availability needs a fresh seller check.", POCO_X7_PRO_12),
         ("Does 90 W mean it draws that power throughout a charge?", "No. Xiaomi lists 90 W HyperCharge as supported charging power, not a constant rate.", POCO_X7_PRO_BATTERY),
