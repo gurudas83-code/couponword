@@ -866,6 +866,9 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     path = HUB + slug_for(card) + "/"
     canonical = SITE + path
     specs = accepted_specs(card)
+    nord4 = card["model_key"] == "oneplus|nord 4"
+    from python import phone_buyer_rollout
+    buyer_note = phone_buyer_rollout.BUYER_NOTES.get(card["model_key"])
     published_check = dated(card.get("research_checked_at"))
     from python.phone_guides import readable_check_date
     date_label = f'<p class="mobile-fact-small">Specs last checked against the maker’s pages on <time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>. This is a research date, not a price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
@@ -902,9 +905,24 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td>{esc(value)}</td>'
                     f'<td>{link(source, source_label, "noopener noreferrer")}{source_chain} {source_note}</td></tr>')
         sheet_entries.append({"key": key, "label": label, "value": value, "source": source, "source_label": source_label})
+    if nord4:
+        for key, label, value, url in (
+            ("body_material", "Build", "Aluminum unibody.", "https://www.oneplus.in/nord-4"),
+            ("android_updates", "Android upgrades", "At least four Android OS generations from launch.", "https://www.oneplus.in/nord-4/specs"),
+        ):
+            if not any(entry["key"] == key for entry in sheet_entries):
+                sheet_entries.append({"key": key, "label": label, "value": value, "source": url,
+                                      "source_label": "OnePlus India"})
     from python.phone_spec_completeness_reviews import extra_spec_entries
     from python.spec_sheet import render as render_spec_sheet
-    spec_sheet_html = render_spec_sheet(sheet_entries + extra_spec_entries(card),
+    extra_entries = extra_spec_entries(card)
+    if buyer_note:
+        keys = {entry["key"] for entry in sheet_entries + extra_entries}
+        for key, label, value, url in buyer_note["facts"]:
+            if key not in keys:
+                sheet_entries.append({"key": key, "label": label, "value": value,
+                                      "source": url, "source_label": "Manufacturer India source"})
+    spec_sheet_html = render_spec_sheet(sheet_entries + extra_entries,
                                         sources_note="Specs from the maker, not a hands-on review.")
     missing = missing_labels(card, specs)
     if guide:
@@ -1029,6 +1047,67 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
 {guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
+</article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
+    if buyer_note:
+        description = f"{title} India buying guide: who it suits, which storage to pick, trade-offs and source-linked specifications."
+        seo_title = f"{title} India: Buying Advice, Variants & Specs"
+        # Keep a credited model photo, but don't lead with generic artwork.
+        buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
+                                                  photo_html if photo else "")
+        body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
+<article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
+{buyer_content}
+<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
+<details><summary>Unknowns and purchasing limitations</summary><p>Buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
+</article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
+    if nord4:
+        # Editorial layout for this exact page only. Keep the shared source-backed
+        # sheet, retailer-search links, comparison tools and canonical route.
+        description = ("OnePlus Nord 4 India buying guide: who should buy it, 128 GB vs 256 GB storage, "
+                       "metal build, update promise and source-linked specs.")
+        seo_title = "OnePlus Nord 4 India: Buying Advice, Variants & Specs"
+        headline = "OnePlus Nord 4 India: Specs, Variants & Buying Guide"
+        evidence = link("https://www.oneplus.in/nord-4/specs", "OnePlus India specifications")
+        build_source = link("https://www.oneplus.in/nord-4", "OnePlus India build and IP65 details")
+        body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
+<article><div class="eyebrow">INDIA BUYING GUIDE</div>
+<h1>{esc(headline)}</h1>
+<section class="cw-decision-lens" aria-labelledby="nord4-verdict"><div class="mobile-fact-note">
+<h2 id="nord4-verdict">Who should buy the OnePlus Nord 4?</h2>
+<p><strong>Consider it for the aluminum body, 100 W charging and long software support.</strong>
+Look elsewhere if you want a dedicated telephoto camera: the rear setup is a 50 MP main camera with OIS and an 8 MP ultrawide. {link("https://www.oneplus.in/nord-4/specs", "Original source")}.</p>
+<p><a href="#nord4-variants">Choose a variant</a> · <a href="#nord4-price">Check retailer listings</a> · <a href="#nord4-rivals">Compare rivals</a> · <a href="#specifications">See full specs</a></p>
+</div></section>
+<section id="nord4-variants"><h2>128 GB or 256 GB?</h2>
+<div class="mobile-fact-grid">
+<div class="mobile-fact-card"><h3>8 GB + 128 GB</h3><p>Uses UFS 3.1. Pick this if the price saving matters more than extra space.</p></div>
+<div class="mobile-fact-card"><h3>8 GB or 12 GB + 256 GB</h3><p>Uses faster UFS 4.0. Pick this if you keep large games or shoot a lot of video.</p></div>
+</div><p class="mobile-fact-small">India configurations: {evidence}.</p></section>
+<section id="nord4-price"><h2>Check today’s price and stock</h2>
+<p>No verified current price is shown. These links open store searches; match the RAM and storage before buying.</p>
+<p class="mobile-fact-links">{" · ".join(retail)}</p></section>
+<section id="nord4-rivals" aria-labelledby="nord4-rivals-heading">
+<h2 id="nord4-rivals-heading">OnePlus Nord 4 vs realme GT 6T vs POCO F6</h2>
+<div class="mobile-fact-table-wrap" role="region" aria-label="Scrollable phone comparison" tabindex="0">
+<table class="mobile-fact-table" style="min-width:34rem">
+<caption>Manufacturer specifications for three alternatives. Swipe or scroll on a small screen.</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col">OnePlus Nord 4</th><th scope="col">realme GT 6T</th><th scope="col">POCO F6</th></tr></thead>
+<tbody>
+<tr><th scope="row">Chipset</th><td>Snapdragon 7+ Gen 3</td><td>Snapdragon 7+ Gen 3</td><td>Snapdragon 8s Gen 3</td></tr>
+<tr><th scope="row">Battery (typical)</th><td>5,500 mAh</td><td>5,500 mAh</td><td>5,000 mAh</td></tr>
+<tr><th scope="row">Wired charging (up to)</th><td>100 W</td><td>120 W</td><td>90 W</td></tr>
+<tr><th scope="row">Original specifications</th><td>{evidence}</td><td>{link("https://www.realme.com/in/realme-gt-6t/specs", "realme India specs")}</td><td>{link("https://www.mi.com/global/product/poco-f6/specs/", "POCO specs")} · {link("https://www.flipkart.com/poco-f6-5g-titanium-256-gb/p/itme731d9a334947", "India configuration")}</td></tr>
+</tbody></table></div>
+<p>Choose what matters most: Nord 4 for the aluminum body, GT 6T for the higher rated wired charging power, or POCO F6 if you specifically want the Snapdragon 8s Gen 3. Wattage is not a measured charge time. This is not a current price or stock comparison.</p>
+<p>{link("/compare/", "Open the full comparison workspace")} · {link(search, "Find Nord 4 in the catalogue")}</p></section>
+<section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet_html}</section>
+<section><h2>Buyer FAQs</h2>
+<details><summary>How long will it get updates?</summary><p>OnePlus promises at least four Android OS upgrades and six years of security updates, counted from launch, not from your purchase date. {evidence}.</p></details>
+<details><summary>Is a charger included in India?</summary><p>Yes. OnePlus lists a 100 W SUPERVOOC adapter in the India box. {evidence}.</p></details>
+<details><summary>Is it waterproof?</summary><p>It is rated IP65 for dust and water resistance. Do not treat it as safe to submerge. {build_source}.</p></details>
+</section>
+
+<details><summary>Unknowns and purchasing limitations</summary><p>This buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": headline, "url": canonical,

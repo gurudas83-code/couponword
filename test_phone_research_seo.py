@@ -184,6 +184,50 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertNotIn('"@type": "Review"', html)
             self.assertNotIn('"@type": "Offer"', hindi)
 
+    def test_nord4_buyer_guide_is_scoped_and_preserves_verified_specs(self):
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        other = (PUBLIC / "phones/oneplus-13/index.html").read_text(encoding="utf-8")
+        self.assertLess(nord.index('id="nord4-verdict"'), nord.index('id="specifications"'))
+        self.assertNotIn('id="nord4-verdict"', other)
+        for value in ("Aluminum unibody.", "At least four Android OS generations",
+                      "six years of security updates", "5,360 mAh equivalent",
+                      "199.5 g", "UFS 3.1", "UFS 4.0", "No verified current price is shown"):
+            self.assertIn(value, nord)
+        self.assertNotIn("OS upgrade promise", nord)
+        self.assertNotIn("₹29,999", nord)
+
+    def test_nord4_rivals_has_all_sources_and_no_prices(self):
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        other = (PUBLIC / "phones/oneplus-13r/index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>OnePlus Nord 4 India: Specs, Variants &amp; Buying Guide</h1>", nord)
+        rivals = nord.split('<section id="nord4-rivals"', 1)[1].split("</section>", 1)[0]
+        for value in ("realme GT 6T", "POCO F6", "Snapdragon 8s Gen 3",
+                      "5,500 mAh", "5,000 mAh", "100 W", "120 W", "90 W",
+                      "www.oneplus.in/nord-4/specs", "www.realme.com/in/realme-gt-6t/specs",
+                      "www.mi.com/global/product/poco-f6/specs/"):
+            self.assertIn(value, rivals)
+        self.assertNotIn("₹", rivals)
+        self.assertNotIn('id="nord4-rivals"', other)
+
+    def test_buyer_rollout_preserves_the_source_linked_sheet(self):
+        expected = {
+            "nothing-phone-3a": ("8 GB + 256 GB", "50 MP"),
+            "samsung-galaxy-a36-5g": ("six years of security updates", "8 MP"),
+            "oneplus-13r": ("16 GB + 512 GB", "1080p at 30 fps"),
+            "iqoo-neo-10": ("6,800 mAh rated", "7,000 mAh typical"),
+        }
+        for slug, scopes in expected.items():
+            page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertLess(page.index('id="buyer-verdict"'), page.index('id="specifications"'))
+            self.assertEqual(page.count('id="buyer-variants"'), 1)
+            self.assertIn("No verified current price is shown", page)
+            self.assertNotIn('"@type": "Offer"', page)
+            for value in scopes:
+                self.assertIn(value, page, slug)
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        self.assertIn('id="nord4-verdict"', nord)
+        self.assertNotIn('id="buyer-verdict"', nord)
+
     def test_navigation_and_sitemap_include_research_hub(self):
         homepage = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertGreaterEqual(homepage.count('href="/phones/"'), 3)
