@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
-storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor secondary_display
+storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor secondary_display microphones
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -209,6 +209,22 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('motorola|edge 50 fusion', 'dimensions'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
+    ('motorola|edge 50 fusion', 'audio_jack'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
+    ('motorola|edge 50 fusion', 'microphones'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
+    ('motorola|edge 50 ultra', 'dimensions'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187312/~/specifications---motorola-edge-50-ultra',
+    ('motorola|edge 50 ultra', 'microphones'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187312/~/specifications---motorola-edge-50-ultra',
+    ('motorola|edge 50 ultra', 'audio_jack'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187312/~/specifications---motorola-edge-50-ultra',
+    ('motorola|moto g34 5g', 'storage_type'): 'https://www.businesswireindia.com/motorola-launches-moto-g34-5gsegment-s-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design-88201.html',
+    ('motorola|moto g34 5g', 'storage_expansion'): 'https://www.businesswireindia.com/motorola-launches-moto-g34-5gsegment-s-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design-88201.html',
+    ('motorola|moto g34 5g', 'build_material'): 'https://www.businesswireindia.com/motorola-launches-moto-g34-5gsegment-s-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design-88201.html',
+    ('motorola|moto g45 5g', 'audio_jack'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187379/p/1422%2C1450%2C4070%2C',
+    ('motorola|moto g45 5g', 'microphones'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187379/p/1422%2C1450%2C4070%2C',
+    ('motorola|moto g45 5g', 'dimensions'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187379/p/1422%2C1450%2C4070%2C',
+    ('motorola|moto g45 5g', 'storage_expansion'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187379/p/1422%2C1450%2C4070%2C',
+    ('motorola|moto g45 5g', 'ram_type'): 'https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf#page=2',
+    ('motorola|moto g45 5g', 'storage_type'): 'https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf#page=2',
+    ('motorola|moto g45 5g', 'display_protection'): 'https://bwi-api-react.businesswireindia.com/Uploads/news-multimedia/documents/8f34a50f-1154-439f-ad69-e73368e2e02a.pdf#page=2',
     ('lava|blaze duo 3', 'secondary_display'): 'https://www.youtube.com/watch?v=B7sKQtlZVm0',
     ('lava|blaze duo 3', 'speaker_system'): 'https://www.youtube.com/watch?v=B7sKQtlZVm0',
     ('google|pixel 10', 'neural_engine'): 'https://blog.google/intl/en-in/products/hardware/5-reasons-why-google-tensor-g5-is-a-game-changer-for-pixel/',
@@ -1962,6 +1978,8 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('motorola|edge 70', 'wifi'): 'https://www.flipkart.com/motorola-edge-70-pantone-bronze-green-256-gb/p/itmc5fb119ade9e5',
+    ('motorola|edge 70', 'nfc'): 'https://www.flipkart.com/motorola-edge-70-pantone-bronze-green-256-gb/p/itmc5fb119ade9e5',
     ('lava|bold n2', 'usb_otg'): 'https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c',
     ('lava|bold n2', 'storage_expansion'): 'https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c',
     ('lava|bold n2 5g', 'usb_otg'): 'https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e',
