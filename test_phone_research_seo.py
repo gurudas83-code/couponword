@@ -316,6 +316,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn('href="/phones/nothing-phone-3a-pro/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_n6_lite_buyer_guide_does_not_label_virtual_ram_or_4g_as_an_upgrade(self):
+        page = (PUBLIC / "phones/oneplus-n6-lite/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "It does not support 5G", "4 GB physical RAM",
+                  "4 GB + 64 GB", "7,000 mAh typical", "up to 5 W wired reverse charging"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

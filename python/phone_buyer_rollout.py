@@ -27,7 +27,19 @@ IPHONE_17_PRO_MAX = "https://support.apple.com/en-in/125091"
 IPHONE_17_PRO = "https://support.apple.com/en-in/125090"
 IPHONE_17 = "https://www.apple.com/in/iphone-17/"
 
+N6_LITE = "https://www.oneplus.in/n6-lite/specs"
+N6_LITE_FEATURES = "https://www.oneplus.in/n6-lite"
+IQOO_Z10_LITE = "https://www.iqoo.com/in/products/param/z10-lite"
+
 BUYER_NOTES = {
+    "oneplus|n6 lite": {
+        "fit": "Consider the N6 Lite if you want a 7,000 mAh typical battery and expandable storage and are happy to use 4G.",
+        "tradeoff": "It does not support 5G. It has 4 GB physical RAM and 64 GB internal storage; the advertised virtual RAM does not add physical memory.",
+        "source": N6_LITE, "variants_source": N6_LITE,
+        "variants": (("4 GB + 64 GB", "OnePlus India lists 64 GB of UFS 2.2 storage. It lists microSD expansion up to 2 TB for media; additional card storage is not additional RAM."),),
+        "facts": (("wired_reverse_charging_n6_lite", "Wired reverse charging", "Up to 5 W (5 V / 1 A typical) to a compatible device over USB-C; OnePlus specifies enabling OTG.", N6_LITE_FEATURES),),
+        "faq": ("Does the N6 Lite support 5G?", "No. OnePlus specifies 4G for this N6 Lite. Check the full model name so you do not confuse it with other Nord or N-series phones.", N6_LITE),
+    },
     "apple|iphone 17 pro max": {
         "fit": "Choose the iPhone 17 Pro Max for the 6.9-inch display or if you specifically need the 2 TB storage option.",
         "tradeoff": "It weighs 233 g. The 206 g iPhone 17 Pro has the same dedicated 4× telephoto if you prefer a smaller phone.",
@@ -210,6 +222,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "oneplus|n6 lite": (
+        ("OnePlus N6 Lite", "", "Choose it if 4G is enough and the 7,000 mAh typical battery or expandable storage is a priority.", N6_LITE),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Consider it if you need 5G. iQOO lists a 6,000 mAh typical battery. Capacity alone does not compare battery life.", IQOO_Z10_LITE),
+    ),
     "nothing|phone 3a": (
         ("Nothing Phone (3a)", "", "Choose it for the dedicated 2× optical portrait camera. Nothing lists the 4× setting separately as lossless zoom, not a second lens.", NOTHING_SPECS),
         ("Nothing Phone (3a) Pro", "", "Compare if you want more optical reach: the Pro uses a dedicated 3× optical camera with a different sensor.", NOTHING_3A_PRO),
@@ -299,6 +315,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "oneplus|n6 lite": (
+        ("Does RAM Boost give the phone 12 GB of physical RAM?", "No. OnePlus lists 4 GB physical RAM and up to 8 GB virtual RAM from storage.", N6_LITE_FEATURES),
+        ("Can it share power with another USB-C device?", "OnePlus lists up to 5 W wired reverse charging with OTG enabled and compatible equipment; performance can vary.", N6_LITE_FEATURES),
+    ),
     "nothing|phone 3a": (
         ("Is 4× a separate optical lens?", "No. Nothing lists 2× optical zoom and a separate 4× lossless mode.", NOTHING_SPECS),
         ("Which storage should I choose?", "The reviewed launch configurations have 8 GB RAM. Choose 256 GB if you keep many large videos or apps offline; check current availability separately.", NOTHING),
