@@ -400,6 +400,15 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn("✓ IP54 rated", verified)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_m17_buying_guide_distinguishes_m17e_and_hybrid_slot(self):
+        page = (PUBLIC / "phones/samsung-galaxy-m17-5g/index.html").read_text(encoding="utf-8")
+        for text in ('id="buyer-comparison"', "5 MP (f/2.2)", "Six generations of OS upgrades",
+                     "30 September 2031", "4 GB + 128 GB", "8 GB + 128 GB",
+                     "A memory card takes the second SIM slot.",
+                     'href="/phones/samsung-galaxy-m17e-5g/"'):
+            self.assertIn(text, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
