@@ -6057,14 +6057,39 @@
           "value": "8 GB, 12 GB or 16 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/neo10"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,800 mAh equivalent at 3.85 V (3,400 mAh at 7.7 V), 26.18 Wh rated; 7,000 mAh equivalent typical.",
+          "source_url": "https://www.iqoo.com/in/products/neo10?id=64",
+          "checked_on": "2026-12-09"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 4.1 confirmed for 256 GB and 512 GB; the cited footnote does not specify the 128 GB version.",
+          "source_url": "https://www.iqoo.com/in/products/neo10?id=64",
+          "checked_on": "2026-12-09"
+        },
+        "gaming_coprocessor": {
+          "label": "Gaming coprocessor",
+          "value": "iQOO Supercomputing Chip Q1, separate from the Snapdragon GPU.",
+          "source_url": "https://www.iqoo.com/in/products/neo10?id=64",
+          "checked_on": "2026-12-09"
+        },
+        "storage_options": {
+          "label": "Storage options",
+          "value": "India store configurations: 8 GB / 128 GB, 8 GB / 256 GB, 12 GB / 256 GB and 16 GB / 512 GB.",
+          "source_url": "https://shop.iqoo.com/in/product/2063?skuId=8381",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.iqoo.com/in/products/param/neo10",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.72 × 75.88 × 8.09 mm (H × W × D)"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB / 16 GB + 512 GB",
-          "source_url": "https://shop.iqoo.com/in/product/2063"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -6150,7 +6175,9 @@
         },
         "front_camera_detail": {
           "label": "Front camera",
-          "value": "16 MP"
+          "value": "16 MP, f/2.0.",
+          "source_url": "https://www.iqoo.com/in/product/productSpecification?id=42",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -6227,6 +6254,18 @@
           "value": "128 GB with 4 GB, 6 GB or 8 GB RAM.",
           "source_url": "https://www.iqoo.com/in/products/param/z9x_5g"
         },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "165.70 × 76.00 × 7.99 mm.",
+          "source_url": "https://www.iqoo.com/in/products/param/z9x_5g?id=45",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual stereo speakers, per the India store.",
+          "source_url": "https://shop.iqoo.com/in/product/2045/",
+          "checked_on": "2026-12-09"
+        },
         "display_type": {
           "label": "Display type",
           "value": "LCD",
@@ -6261,11 +6300,6 @@
           "label": "Software / updates",
           "value": "Funtouch OS 14 based on Android 14",
           "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "165.70 × 76.00 × 7.99 mm (H × W × D)",
-          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -6342,10 +6376,23 @@
           "value": "8 GB or 12 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/z10r-5g?id=66"
         },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "163.29 × 76.72 × 7.39 mm.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10r-5g",
+          "checked_on": "2026-12-09"
+        },
         "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB",
-          "source_url": "https://shop.iqoo.com/in/product/2065"
+          "label": "Storage options",
+          "value": "India store configurations: 8 GB / 128 GB, 8 GB / 256 GB and 12 GB / 256 GB.",
+          "source_url": "https://shop.iqoo.com/in/product/2065?skuId=8394",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -6437,6 +6484,18 @@
           "value": "6 GB or 8 GB in the current India technical sheet.",
           "source_url": "https://www.iqoo.com/in/products/param/z10x"
         },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "165.70 × 76.30 × 8.09 mm.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x",
+          "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP, f/2.05.",
+          "source_url": "https://www.iqoo.com/in/products/param/z10x",
+          "checked_on": "2026-12-09"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6500 mAh (typical); 6360 mAh (rated)",
@@ -6446,14 +6505,6 @@
           "label": "Display brightness",
           "value": "Up to 1050 nits (High Brightness Mode)",
           "source_url": "https://www.iqoo.com/in/products/z10x"
-        },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "8 MP"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "165.70 × 76.30 × 8.09 mm (H × W × D)"
         }
       }
     },
@@ -6518,9 +6569,16 @@
           "source_url": "https://www.iqoo.com/in/products/param/z11"
         },
         "dimensions": {
-          "label": "Dimensions",
-          "value": "164.42 × 75.25 × 7.99 mm (H × W × D)",
-          "source_url": "https://shop.iqoo.com/in/product/2078"
+          "label": "Dimensions (H × W × D)",
+          "value": "164.42 × 75.25 × 7.99 mm.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11",
+          "checked_on": "2026-12-09"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -6603,6 +6661,18 @@
           "label": "Physical RAM",
           "value": "4 GB or 6 GB.",
           "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 6 W output (5 V / 1.2 A) on the India Z11 Lite 44W 5G.",
+          "source_url": "https://www.iqoo.com/in/products/z11-Lite-44w",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,355 mAh rated; 6,500 mAh typical.",
+          "source_url": "https://www.iqoo.com/in/products/z11-Lite-44w",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -6689,9 +6759,22 @@
           "source_url": "https://www.iqoo.com/in/products/param/z11x"
         },
         "dimensions": {
-          "label": "Dimensions",
-          "value": "166.64 × 78.43 × 8.39 mm (H × W × D)",
-          "source_url": "https://shop.iqoo.com/in/product/2069"
+          "label": "Dimensions (H × W × D)",
+          "value": "166.64 × 78.43 × 8.39 mm.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.iqoo.com/in/products/param/z11x",
+          "checked_on": "2026-12-09"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 3.1 is specifically advertised for the India 256 GB configuration.",
+          "source_url": "https://www.iqoo.com/in/products/z11x",
+          "checked_on": "2026-12-09"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -6769,6 +6852,12 @@
           "label": "Biometrics",
           "value": "Face unlock and fingerprint unlock are advertised.",
           "source_url": "https://karbonnr-bel.com/"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "3.5 mm audio jack, advertised for connecting a microphone.",
+          "source_url": "https://karbonnr-bel.com/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -6842,6 +6931,12 @@
           "label": "Biometrics",
           "value": "Face unlock and fingerprint unlock are advertised.",
           "source_url": "https://karbonnr-bel.com/rebel-pro"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "3.5 mm audio jack, advertised for connecting a microphone.",
+          "source_url": "https://karbonnr-bel.com/rebel-pro",
+          "checked_on": "2026-12-09"
         }
       }
     },
