@@ -18551,6 +18551,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.0 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18641,6 +18653,18 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 October 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18706,6 +18730,13 @@
           "label": "Manufacturer-rated runtime",
           "value": "Up to 25 hours video playback and 24 hours internet use, as stated at India launch.",
           "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160 × 74 × 9.4 mm (H × W × D; retailer-rounded).",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -18773,6 +18804,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18840,6 +18889,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18897,6 +18964,24 @@
           "label": "Security updates through",
           "value": "Samsung India lists 30 September 2031 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -18980,6 +19065,24 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.4 × 78.2 × 8.1 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,830 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 28 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19052,6 +19155,18 @@
           "label": "Sensors",
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,830 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -19120,6 +19235,13 @@
           "label": "CPU speed",
           "value": "MediaTek Helio P35, clocked up to 2.3 GHz per Samsung India.",
           "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 76 × 9 mm (H × W × D; retailer-rounded).",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -19188,6 +19310,13 @@
           "label": "CPU speed",
           "value": "MediaTek Helio P35, clocked up to 2.3 GHz per Samsung India.",
           "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 76 × 9 mm (H × W × D; retailer-rounded).",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
