@@ -518,7 +518,7 @@ def _detail_page(card: dict) -> str:
         '<article class="cr-detail"><h1>' + escape(name) + '</h1>'
         + intro
         + visual
-        + ("" if hide_model_illustration else '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>')
+        + '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>'
         + '<h2>Specifications</h2>' +
         (sheet if sheet else
          '<p>Manufacturer model source is recorded; technical fields are pending '

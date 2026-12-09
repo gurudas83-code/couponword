@@ -100,7 +100,6 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 if card["model_key"] == "motorola|signature 27":
                     self.assertNotIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
                     self.assertNotIn("AI-generated illustration · NOT an actual model photo", content)
-                    self.assertNotIn("data-research-art=", content)
                 else:
                     self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
                 if card["model_key"] == "vivo|x fold6":
