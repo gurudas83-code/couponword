@@ -113,27 +113,183 @@ BUYER_NOTES = {
 }
 
 
+OP12_SPEC = "https://www.oneplus.in/12/specs"
+OP13_SPEC = "https://www.oneplus.in/13/specs"
+FIND_X9_SPEC = "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
+RENO16_SPEC = "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/"
+F35_SPEC = "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/"
+F35_PRO_SPEC = "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/"
+VIRAT_PRO_SKU = "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
+GALAXY_A_SERIES = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
+GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-with-ai-for-everyone-by-introducing-new-galaxy-a56-5g-galaxy-a36-5g-and-galaxy-a26-5g"
+
+# Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
+TRUST_COMPARISONS = {
+    "oneplus|13": (
+        ("OnePlus 13", "", "Snapdragon 8 Elite, 6,000 mAh typical and up to 50 W wireless charging.", OP13_SPEC),
+        ("OnePlus 12", "/phones/oneplus-12/", "Consider it if the same storage costs noticeably less and you still want 3× optical zoom and 50 W wireless charging.", OP12_SPEC),
+        ("OPPO Find X9 5G", "/phones/oppo-find-x9-5g/", "Compare for a smaller 6.59-inch display and a larger 7,025 mAh typical capacity. Capacity alone does not predict runtime.", FIND_X9_SPEC),
+    ),
+    "samsung|galaxy a56 5g": (
+        ("Galaxy A56 5G", "", "Choose this for Exynos 1580 and a 12 MP ultrawide. It has no dedicated telephoto lens.", GALAXY_A_CAMERAS),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Consider it if it costs less and an 8 MP ultrawide is enough. Both Galaxy models have 45 W charging and Samsung’s six-generation OS upgrade promise.", GALAXY_A_SERIES),
+        ("OnePlus 13R", "/phones/oneplus-13r/", "Compare if a dedicated 2× portrait lens and 6,000 mAh battery matter more to you.", ONEPLUS),
+    ),
+    "oppo|find x9 5g": (
+        ("OPPO Find X9 5G", "", "Choose it for the 6.59-inch screen, 7,025 mAh typical battery, and up to 50 W wireless charging.", FIND_X9_SPEC),
+        ("OnePlus 13", "/phones/oneplus-13/", "Compare for a larger 6.82-inch display and Snapdragon 8 Elite; it also supports up to 50 W wireless charging.", OP13_SPEC),
+        ("OPPO Reno16 5G", "/phones/india-market-demand-q3-2026/oppo-reno16-5g/", "Consider it if it is meaningfully cheaper and a dedicated rear telephoto plus an autofocus selfie camera are your priorities.", RENO16_SPEC),
+    ),
+    "samsung|galaxy a36 5g": (
+        ("Galaxy A36 5G", "", "Choose it for six generations of OS upgrades and 45 W wired charging. The rear ultrawide is 8 MP.", GALAXY_A_SERIES),
+        ("Galaxy A56 5G", "/phones/samsung-galaxy-a56-5g/", "Consider paying more if you want Exynos 1580 and a 12 MP ultrawide, rather than the A36’s 8 MP.", GALAXY_A_CAMERAS),
+        ("OnePlus 13R", "/phones/oneplus-13r/", "Compare if a dedicated 2× portrait camera and a 6,000 mAh battery matter more to you.", ONEPLUS),
+    ),
+    "iqoo|neo 10": (
+        ("iQOO Neo 10", "", "Choose it for the 7,000 mAh typical battery, up to 120 W wired charging, and bypass charging in supported games.", IQOO),
+        ("OnePlus 13R", "/phones/oneplus-13r/", "Compare if you want a dedicated 2× optical portrait camera and a Snapdragon 8 Gen 3.", ONEPLUS),
+        ("OnePlus Nord 4", "/phones/oneplus-nord-4/", "Compare for an aluminum body and the stated long update commitment, rather than gaming-specific charging modes.", "https://www.oneplus.in/nord-4"),
+    ),
+    "oppo|f35 5g": (
+        ("OPPO F35 5G", "", "Choose it for a 50 MP autofocus selfie camera and expandable storage. It has no rear ultrawide.", F35_SPEC),
+        ("OPPO F35 Pro 5G", "/phones/new-india-mobiles/oppo-f35-pro-5g/", "Consider the Pro for an 8 MP rear ultrawide, OIS on the main camera, or the 256 GB configuration. Both list 80 W and 8,000 mAh typical.", F35_PRO_SPEC),
+    ),
+    "oppo|f35 pro 5g": (
+        ("OPPO F35 Pro 5G", "", "Choose it for the OIS main camera, rear ultrawide and 256 GB option. Compare these upgrades, not just the Pro name.", F35_PRO_SPEC),
+        ("OPPO F35 5G", "/phones/new-india-mobiles/oppo-f35-5g/", "Choose the standard model if you want the selfie camera and a memory card. OPPO lists card support on the F35, not on the Pro.", F35_SPEC),
+    ),
+    "lava|virat v1 pro 5g": (
+        ("Lava Virat V1 Pro 5G", "", "The checked LXX527 is 6 GB / 128 GB with a Unisoc T8200, 6,000 mAh battery and 120 Hz HD+ screen.", VIRAT_PRO_SKU),
+        ("Lava Virat V1 5G", "/phones/under-15000/lava-virat-v1-5g/", "The reviewed Sonar Gold India listing has 4 GB physical RAM / 128 GB and a 13 MP main camera. Compare exact variants rather than assuming Pro specs.", "https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-128-gb/p/itm69174bc608491"),
+    ),
+    "oppo|reno16 5g": (
+        ("OPPO Reno16 5G", "", "Choose it for a 50 MP autofocus selfie camera and a separate 50 MP stabilized rear telephoto.", RENO16_SPEC),
+        ("OPPO Find X9 5G", "/phones/oppo-find-x9-5g/", "Compare if wireless charging or the larger listed battery capacity matters. OPPO lists up to 50 W wireless charging and 7,025 mAh typical.", FIND_X9_SPEC),
+        ("Galaxy A56 5G", "/phones/samsung-galaxy-a56-5g/", "Compare if Samsung’s six-generation OS upgrade commitment matters more than a dedicated telephoto camera.", GALAXY_A_SERIES),
+    ),
+}
+EXTRA_FAQS = {
+    "oneplus|13": (
+        ("Does the India model support eSIM?", "OnePlus India lists eSIM. Confirm that your carrier and plan support it.", OP13_SPEC),
+        ("How fast can it charge?", "OnePlus lists up to 100 W wired and 50 W wireless with compatible charging equipment.", OP13_SPEC),
+    ),
+    "samsung|galaxy a56 5g": (
+        ("What changes from the Galaxy A36?", "The A56 uses Exynos 1580 and a 12 MP ultrawide. The A36 uses Snapdragon 6 Gen 3 and an 8 MP ultrawide. Both list a 5,000 mAh battery and 45 W charging.", GALAXY_A_CAMERAS),
+        ("Does it have a 2× optical zoom lens?", "No dedicated telephoto is listed. The rear cameras are a 50 MP main, 12 MP ultrawide and 5 MP macro.", GALAXY_A_CAMERAS),
+    ),
+    "oppo|find x9 5g": (
+        ("What is the difference between 7,025 mAh and 6,840 mAh?", "OPPO lists 7,025 mAh typical and 6,840 mAh rated for India model CPH2797.", FIND_X9_SPEC),
+        ("Does it support wireless charging?", "OPPO lists up to 50 W AIRVOOC wireless charging with compatible equipment.", FIND_X9_SPEC),
+    ),
+    "samsung|galaxy a36 5g": (
+        ("How long does the reviewed India 8 GB / 128 GB model get security updates?", "Samsung’s product sheet lists security update validity through 31 March 2031 for this SKU.", SAMSUNG),
+        ("How fast does it charge?", "Samsung lists up to 45 W wired charging with compatible equipment.", GALAXY_A_SERIES),
+    ),
+    "iqoo|neo 10": (
+        ("Does the 128 GB variant use UFS 4.1?", "iQOO specifically lists UFS 4.1 for the 256 GB and 512 GB versions. Do not assume it applies to 128 GB.", IQOO),
+        ("What does bypass charging do?", "On supported games and settings it can prioritize powering the phone over charging the battery. It does not increase battery charging speed.", IQOO),
+    ),
+    "oppo|f35 5g": (
+        ("Can I choose more than 128 GB of internal storage?", "OPPO India lists 128 GB internal for the 6 GB and 8 GB RAM variants. It lists memory-card support but does not specify a maximum here.", F35_SPEC),
+        ("Is there a rear ultrawide?", "No. OPPO lists a 50 MP main and 2 MP monochrome camera on the back.", F35_SPEC),
+    ),
+    "oppo|f35 pro 5g": (
+        ("Does the main camera have OIS?", "Yes. OPPO lists two-axis optical stabilization on the 50 MP main camera, and a separate autofocus 8 MP ultrawide.", F35_PRO_SPEC),
+        ("Is the screen always 144 Hz?", "No. OPPO lists up to 144 Hz maximum and 60, 90 and 120 Hz adaptive modes. Actual refresh varies by use.", F35_PRO_SPEC),
+    ),
+    "lava|virat v1 pro 5g": (
+        ("Is the display Full HD+?", "No. The reviewed India LXX527 listing shows 720 × 1600 (HD+) and up to 120 Hz.", VIRAT_PRO_SKU),
+        ("Does it have a rear ultrawide?", "The reviewed listing identifies the rear main camera and does not list an ultrawide.", VIRAT_PRO_SKU),
+    ),
+    "oppo|reno16 5g": (
+        ("How fast is wired charging?", "OPPO lists up to 80 W SUPERVOOC with compatible charging equipment; this is peak supported input, not a full-charge time.", RENO16_SPEC),
+        ("Does the front camera autofocus?", "Yes. OPPO lists autofocus on the 50 MP front camera.", RENO16_SPEC),
+    ),
+}
+
+RENO16_NOTE = {
+    "fit": "Consider it if you take lots of selfies or portraits and want autofocus up front and a dedicated rear telephoto camera.",
+    "tradeoff": "If wireless charging is essential, compare the Find X9 first: OPPO confirms it on the Find X9, while the Reno16 India specification lists wired charging.",
+    "source": RENO16_SPEC, "variants_source": RENO16_SPEC,
+    "variants": (
+        ("8 GB + 128 GB", "Start here if you mostly stream and keep little video offline."),
+        ("8 GB + 256 GB", "Twice the storage for photos, video and downloads without changing the RAM."),
+        ("12 GB + 256 GB", "More RAM, not more storage. Choose it only if that extra headroom matters to you."),
+    ),
+    "faq": ("Is the battery 6,700 mAh or 6,490 mAh?", "Both are for India model CPH2865: 6,700 mAh is typical and 6,490 mAh is rated. Neither number is a runtime test.", RENO16_SPEC),
+}
+
+REGIONAL_BUYER_NOTES = {
+    "oppo|f35 5g": {
+        "fit": "Consider it for the 50 MP autofocus selfie camera, 8,000 mAh typical battery and expandable storage.",
+        "tradeoff": "Choose the Pro if you need a wider rear camera or more than 128 GB of internal storage.",
+        "source": F35_SPEC, "variants_source": F35_SPEC,
+        "variants": (("6 GB + 128 GB", "Choose this if the saving matters and 6 GB of RAM suits your use."),
+                     ("8 GB + 128 GB", "More RAM with the same internal storage.")),
+        "faq": ("Why are both 8,000 mAh and 7,820 mAh listed?", "8,000 mAh is typical; 7,820 mAh is rated for India model CPH2931. These are capacity figures, not runtime tests.", F35_SPEC),
+    },
+    "oppo|f35 pro 5g": {
+        "fit": "Consider the Pro for the optically stabilized 50 MP rear main camera and a dedicated autofocus ultrawide.",
+        "tradeoff": "The standard F35 shares the selfie camera, typical battery capacity and 80 W charging. Only the standard model supports a memory card.",
+        "source": F35_PRO_SPEC, "variants_source": F35_PRO_SPEC,
+        "variants": (("6 GB or 8 GB + 128 GB", "Choose either RAM option if 128 GB is enough."),
+                     ("8 GB + 256 GB", "Twice the internal storage for photos, long video clips and large apps.")),
+        "faq": ("Does the Pro have a bigger rated battery than the F35?", "No. OPPO lists 7,780 mAh rated on the Pro (India CPH2829) and 7,820 mAh rated on the standard F35. Both list 8,000 mAh typical.", F35_PRO_SPEC),
+    },
+    "lava|virat v1 pro 5g": {
+        "fit": "Consider the reviewed Virat V1 Pro 5G for a 6,000 mAh battery, 120 Hz scrolling and Unisoc T8200.",
+        "tradeoff": "The screen is HD+, not Full HD+. If sharper text is a priority, compare display resolutions before buying.",
+        "source": VIRAT_PRO_SKU, "variants_source": VIRAT_PRO_SKU, "source_label": "Reviewed India retailer listing",
+        "variants": (("Spiti Frost · 6 GB + 128 GB", "The exact India LXX527 listing checked here. Do not confuse it with the standard Virat V1 or assume another configuration is verified."),),
+        "faq": ("Is this the same as the Virat V1 5G?", "No. This guide covers the Virat V1 Pro 5G, model LXX527 with 6 GB physical RAM. Virtual RAM is not additional physical RAM.", VIRAT_PRO_SKU),
+    },
+}
+
+
+def _comparison(model_key: str) -> str:
+    rows = TRUST_COMPARISONS.get(model_key)
+    if not rows:
+        return ""
+    items = []
+    for name, route, reason, source in rows:
+        label = _source(route, name) if route else escape(name)
+        source_label = ("Coupon World source notes" if source.startswith("/") else
+                        "Reviewed India retailer listing" if "flipkart.com" in source else "India specification source")
+        items.append(f'<li><strong>{label}</strong>: {escape(reason)} {_source(source, source_label)}.</li>')
+    return f'<section id="buyer-comparison"><h2>Compare before buying</h2><ul>{"".join(items)}</ul></section>'
+
+
 def _source(url: str, label: str) -> str:
     return f'<a href="{escape(url)}" rel="noopener noreferrer">{escape(label)}</a>'
 
 
-def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, photo: str, exact_variants: str = "") -> str:
+def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, photo: str, exact_variants: str = "", model_key: str = "") -> str:
     """Insert a purchase-first layout before the existing sources and related navigation."""
     cards = "".join(
         f'<div class="mobile-fact-card"><h3>{escape(label)}</h3><p>{escape(detail)}</p></div>'
         for label, detail in note["variants"]
     )
-    question, answer, faq_source = note["faq"]
+    scoped = model_key in TRUST_COMPARISONS
+    comparison = _comparison(model_key)
+    comparison_link = ' · <a href="#buyer-comparison">Compare alternatives</a>' if scoped else ""
+    retailer_link = '<a href="#buyer-retailers">Check retailer listings</a>' if retail_links else '<a href="#buyer-retailers">Before you buy</a>'
+    variant_source_label = note.get("source_label", "India manufacturer source")
+    retailer_heading = "Check today’s price and stock" if retail_links else "Before you buy"
+    retailer_note = ("Match the exact RAM and storage and confirm current price, stock and seller warranty at the store."
+                     if scoped else "No verified current price is shown here. Match the RAM and storage on the retailer’s page.")
+    retailers = f'<p class="mobile-fact-links">{" · ".join(retail_links)}</p>' if retail_links else ""
+    faq_html = "".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)} {_source(u, "Original source")}.</p></details>'
+                       for q, a, u in (note["faq"], *EXTRA_FAQS.get(model_key, ())))
     return f'''<section class="cw-decision-lens" aria-labelledby="buyer-verdict"><div class="mobile-fact-note">
 <h2 id="buyer-verdict">Who should buy the {escape(title)}?</h2>
 <p><strong>{escape(note["fit"])}</strong> {escape(note["tradeoff"])} {_source(note["source"], "Original source")}.</p>
-<p><a href="#buyer-variants">Choose a variant</a> · <a href="#buyer-retailers">Check retailer listings</a> · <a href="#specifications">See full specs</a></p>
+<p><a href="#buyer-variants">Choose a variant</a> · {retailer_link}{comparison_link} · <a href="#specifications">See full specs</a></p>
 </div></section>
-{photo}
+{comparison}{photo}
 <section id="buyer-variants"><h2>Choose an India variant</h2><div class="mobile-fact-grid">{cards}</div>
-<p class="mobile-fact-small">{_source(note["variants_source"], "India manufacturer source")}.</p>{exact_variants}</section>
-<section id="buyer-retailers"><h2>Check today’s price and stock</h2>
-<p>No verified current price is shown here. Match the RAM and storage on the retailer’s page.</p>
-<p class="mobile-fact-links">{" · ".join(retail_links)}</p></section>
+<p class="mobile-fact-small">{_source(note["variants_source"], variant_source_label)}.</p>{exact_variants}</section>
+<section id="buyer-retailers"><h2>{retailer_heading}</h2>
+<p>{retailer_note}</p>
+{retailers}</section>
 <section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet}</section>
-<section><h2>Buyer FAQ</h2><details><summary>{escape(question)}</summary><p>{escape(answer)} {_source(faq_source,"Original source")}.</p></details></section>'''
+<section><h2>Buyer FAQ</h2>{faq_html}</section>'''

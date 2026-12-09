@@ -218,6 +218,23 @@ def publish(destination: Path):
                                 "The T8200 appears in the reviewed India listing. Confirm seller stock separately.",
                                 evidence_link(sku, "Exact India Flipkart listing"))
         detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
+        if m["route"] == "lava-virat-v1-pro-5g":
+            from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, render as render_buyer
+            key = "lava|virat v1 pro 5g"
+            exact_link = evidence_link(sku, "Check the reviewed Flipkart variant")
+            guide = render_buyer(REGIONAL_BUYER_NOTES[key], m["name"], [exact_link], specs_sheet, "", model_key=key)
+            detail = (
+                f'<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m["name"])}</p>'
+                f'<h1>{esc(m["name"])} India buying guide</h1>' + guide
+                + f'<p><a href="{compare_route}#compare-{m["route"]}">Compare with all {model_count} phones in the guide</a></p>'
+                + f'<section><h2>How we checked this model</h2><p>{spec_note} Coupon World did not lab-test it. '
+                + f'Being in this guide does not confirm it currently costs under ₹15,000.</p><p>{detail_evidence}</p></section>'
+            )
+            (target/'index.html').write_text(page(
+                m['name'] + ' India: Buying Advice, Variants & Specs',
+                'India LXX527 variant, display and battery trade-offs, and source-linked specifications for ' + m['name'],
+                route, detail, guide_highlights=True), encoding='utf-8')
+            continue
         (target/'index.html').write_text(page(m['name']+' under ₹15,000', 'Source-linked specifications, OEM link and dated India price reference for '+m['name'], route, detail, guide_highlights=True),encoding='utf-8')
     compare_rows=[]
     fields=[]

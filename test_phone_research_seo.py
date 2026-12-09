@@ -220,13 +220,64 @@ class ResearchSeoTests(unittest.TestCase):
             page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
             self.assertLess(page.index('id="buyer-verdict"'), page.index('id="specifications"'))
             self.assertEqual(page.count('id="buyer-variants"'), 1)
-            self.assertIn("No verified current price is shown", page)
+            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10"}:
+                self.assertIn("confirm current price, stock and seller warranty", page)
+            else:
+                self.assertIn("No verified current price is shown", page)
             self.assertNotIn('"@type": "Offer"', page)
             for value in scopes:
                 self.assertIn(value, page, slug)
         nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
         self.assertIn('id="nord4-verdict"', nord)
         self.assertNotIn('id="buyer-verdict"', nord)
+
+    def test_four_scoped_buying_guides_compare_existing_phones(self):
+        wanted = {
+            "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
+            "samsung-galaxy-a56-5g": ("Galaxy A36 5G", "OnePlus 13R", "12 MP ultrawide"),
+            "oppo-find-x9-5g": ("OnePlus 13", "OPPO Reno16 5G", "7,025 mAh"),
+            "india-market-demand-q3-2026/oppo-reno16-5g": ("OPPO Find X9 5G", "Galaxy A56 5G", "6,490 mAh rated"),
+        }
+        for slug, (rival_a, rival_b, evidence) in wanted.items():
+            with self.subTest(slug=slug):
+                route = "phones/" + slug + "/"
+                page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
+                self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
+                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
+                self.assertLess(page.index('id="buyer-variants"'), page.index('id="specifications"'))
+                comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
+                for wanted_text in (rival_a, rival_b, "India specification source"):
+                    self.assertIn(wanted_text, comparison)
+                self.assertIn(evidence, page)
+                faq = page.split("<h2>Buyer FAQ</h2>", 1)[1].split("</section>", 1)[0]
+                self.assertEqual(faq.count("<summary>"), 3)
+                self.assertNotIn("FAQPage", page)
+                self.assertNotIn('"@type": "Offer"', page)
+                self.assertIn(f'rel="canonical" href="https://coupon-world.in/{route}"', page)
+                if slug.endswith("oppo-reno16-5g"):
+                    for existing in ("6700 mAh typical", "Omdia India Q3 2026 report",
+                                     'name="robots" content="noindex,follow"'):
+                        self.assertIn(existing, page)
+
+    def test_six_more_guides_keep_exact_model_scope(self):
+        for slug, marker, cue in (
+            ("new-india-mobiles/oppo-f35-5g", "CPH2931", "expandable storage"),
+            ("new-india-mobiles/oppo-f35-pro-5g", "CPH2829", "ultrawide"),
+            ("iqoo-neo-10", "7,000 mAh", "bypass charging"),
+            ("samsung-galaxy-a36-5g", "31 March 2031", "8 MP"),
+            ("under-15000/lava-virat-v1-pro-5g", "LXX527", "HD+"),
+        ):
+            with self.subTest(slug=slug):
+                page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
+                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+                self.assertIn(marker, page)
+                self.assertIn(cue, page)
+                self.assertNotIn('"@type": "Offer"', page)
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        self.assertIn('id="nord4-rivals"', nord)
+        self.assertIn("Which one is right for you?", nord)
+        self.assertIn("The manufacturer specification is global", nord)
 
     def test_buyer_pages_keep_source_links_for_exact_variants(self):
         for slug, anchor in (("samsung-galaxy-a56-5g", "variant-12-256"),
