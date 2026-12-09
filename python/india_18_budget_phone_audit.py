@@ -255,7 +255,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
                         "source_label": gpu_label(gpu)})
     entries += extra_spec_entries(card or {})
     sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
-    return (
+    buyer = """<section id="buyer-verdict"><h2>Who should buy the Galaxy M35 5G?</h2>
+<p><strong>Consider it if you want a 120 Hz Super AMOLED screen and a large battery, and do not mind a heavier phone.</strong> Samsung India lists 6,000 mAh typical and 222 g for the reviewed 6 GB / 128 GB India model. Typical capacity is not tested runtime. <a href="https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/">Samsung India M35 specifications</a>.</p>
+<h3>Which India variant?</h3><p>Compare 6 GB / 128 GB, 8 GB / 128 GB and 8 GB / 256 GB. Pay for 256 GB if you often store videos offline, or compare the 128 GB versions if you only need more physical RAM. <a href="https://news.samsung.com/in/samsung-unveils-galaxy-m35-5g-with-segment-leading-monster-features-in-india">Samsung India launch variants</a>.</p>
+<h3 id="buyer-comparison">Galaxy M35 or Galaxy M36?</h3><p>The <a href="/phones/under-15000/samsung-galaxy-m36-5g/">M36 5G</a> is the lighter option at 197 g for the reviewed India 6 GB variant, with a listed 5,000 mAh battery. Both list 120 Hz Super AMOLED and 25 W charging. Choose based on the weight and battery trade-off, then compare exact retail variants. <a href="https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/">Samsung India M36 specifications</a>.</p>
+<h3>Is the 25 W charger included?</h3><p>Samsung says the compatible 25 W wall charger is sold separately. Match the seller’s exact pack. The 6,000 mAh figure above is typical; a separate minimum rating was not used here because the reviewed manufacturer figures did not agree.</p></section>""" if model["slug"] == "samsung-galaxy-m35-5g" else ""
+    return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
         + _link(model["manufacturer"], "Model source") + "</p>" + _takeaway(model)
