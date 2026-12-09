@@ -513,6 +513,12 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "oppo|find x10 pro max":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the OPPO Find X10 Pro Max?</h2>
+<p><strong>Consider the India Pro Max if you often use the ultrawide or prefer the larger 6.78-inch screen.</strong> Its stated 200 MP ultrawide differs from the standard X10's 50 MP ultrawide. Both have a 200 MP main and dedicated 200 MP telephoto, so do not choose by the headline megapixel count alone.</p>
+<h3>Which India variant?</h3><p>OPPO lists CPH2913 in 12 GB + 512 GB. If you only need 256 GB, the <a href="/phones/new-india-mobiles/oppo-find-x10/">standard India Find X10</a> gives you that option at the same physical RAM.</p>
+<h3 id="buyer-comparison">Does Pro Max have a larger typical battery?</h3><p>No. They both list 8,000 mAh typical and up to 80 W wired and 50 W wireless charging. The Pro Max's other optical difference is the stated 3× versus 2.8× telephoto zoom. Those specifications do not guarantee better photos or longer runtime.</p>
+<p><a href="https://www.oppo.com/in/articles/find-x10-series/find-x10-pro-max-details/">OPPO India Pro Max variant and comparison evidence</a></p></section>""" + intro
     if card["model_key"] == "oppo|find x10":
         intro = """<section id="buyer-verdict"><h2>Who should buy the OPPO Find X10?</h2>
 <p><strong>Choose the India Find X10 if you want the 200 MP main and dedicated 200 MP telephoto without the larger Pro Max display.</strong> The India model code is CPH2911. Its 50 MP ultrawide is the main camera-system trade-off versus the Pro Max's 200 MP ultrawide.</p>
