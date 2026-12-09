@@ -57,7 +57,27 @@ SAMSUNG_F70PRO = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro
 SAMSUNG_F70PRO_8 = "https://www.samsung.com/in/multistore/in_family/feature.SM-E476BZKDINS/"
 SAMSUNG_F70PRO_256 = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-256gb-sm-e476bzkgins/"
 
+M17_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+M17_SPEC = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsbins/"
+M17E_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17e-5g-redefining-the-smartphone-experience-for-indias-young-on-the-go-generation"
+
 BUYER_NOTES = {
+    "samsung|galaxy m17 5g": {
+        "fit": "Choose the Galaxy M17 5G if you want optical stabilisation on the 50 MP main camera and a Full HD+ Super AMOLED screen.",
+        "tradeoff": "The display tops out at 90 Hz, and Samsung lists no stereo support. Consider the M17e if 120 Hz scrolling matters more than the camera setup.",
+        "source": M17_SPEC, "variants_source": M17_INDIA,
+        "variants": (
+            ("4 GB + 128 GB", "For basic calling, messaging and browsing."),
+            ("6 GB + 128 GB", "More room for apps to stay open, with the same internal storage."),
+            ("8 GB + 128 GB", "The higher physical RAM option at launch, not an increase in internal storage."),
+        ),
+        "facts": (
+            ("os_upgrade_generations", "OS upgrades", "Six generations of OS upgrades from launch, per Samsung India.", M17_INDIA),
+            ("rear_ultrawide_mp", "Ultra-wide camera", "5 MP (f/2.2); the 2 MP macro is separate.", M17_SPEC),
+            ("storage_expansion_hybrid_m17", "Expandable storage", "MicroSD up to 2 TB. A memory card takes the second SIM slot.", M17_SPEC),
+        ),
+        "faq": ("Does Samsung give a security support end date?", "Yes. Its India specification for the 6 GB + 128 GB model lists 30 September 2031.", M17_SPEC),
+    },
     "samsung|galaxy f70 pro 5g": {
         "fit": "Consider the Galaxy F70 Pro 5G if you want Samsung’s 6,000 mAh typical battery and 45 W wired charging in the same phone.",
         "tradeoff": "Samsung’s reviewed India SKU lists a 50 MP + 5 MP + 2 MP rear array; the 50 MP figure does not apply to every camera. We do not assign an IP rating without stronger India model evidence.",
@@ -325,6 +345,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy m17 5g": (
+        ("Galaxy M17 5G", "", "Choose it for the stabilised main camera, a separate ultrawide, and a Full HD+ Super AMOLED display.", M17_SPEC),
+        ("Galaxy M17e 5G", "/phones/samsung-galaxy-m17e-5g/", "Compare if a 120 Hz display and 6,000 mAh listed battery capacity matter more. Its rear setup is a main camera and a depth camera; capacity alone does not measure runtime.", M17E_INDIA),
+    ),
     "samsung|galaxy f70 pro 5g": (
         ("Galaxy F70 Pro 5G", "", "Choose it if the combination of 6,000 mAh typical and 45 W charging suits you. These numbers are not a battery-runtime test.", SAMSUNG_F70PRO),
         ("Galaxy F70e 5G", "/phones/samsung-galaxy-f70e-5g/", "Compare if the shared 6,000 mAh typical capacity matters more than getting the Pro model’s other features.", SAMSUNG_F70E),
@@ -450,6 +474,9 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy m17 5g": (
+        ("Does the phone take two SIMs and a microSD card at once?", "No. The second slot is shared, so choose a second nano-SIM or a memory card.", M17_SPEC),
+    ),
     "samsung|galaxy f70 pro 5g": (
         ("Where can I check the 8 GB + 128 GB specification?", "The linked Samsung India SKU lists 8 GB memory and 128 GB storage.", SAMSUNG_F70PRO_8),
         ("Did Samsung list a 256 GB option?", "Yes, Samsung India documents an 8 GB + 256 GB configuration; check stock separately.", SAMSUNG_F70PRO_256),
