@@ -5,26 +5,26 @@
     {
       "name": "Motorola Signature 27",
       "source": "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780",
-      "evidence": "Specifications reviewed against Motorola India's product listing. Current retailer price, stock and exact India RAM/storage combinations have not been independently confirmed.",
-      "context": "https://www.motorola.com/in/blogs/press-news/motorola-signature-27",
+      "evidence": "Motorola India product page reviewed 2026-12-09. Official listing shows 12GB/256GB and 16GB/512GB configurations and currently says out of stock. India price and sale date not displayed; no retailer offer or current stock independently verified.",
+      "context": "https://www.motorola.com/in/blogs/articles/motorola-signature-27",
       "photo_reuse": {
         "status": "WRITTEN_PERMISSION_REQUIRED",
         "review_source": "https://www.motorola.in/legal/terms-of-use"
       },
       "reviewed_specs": {
         "chipset": "Qualcomm Snapdragon 8 Elite Extreme Gen 6",
-        "display_type_description": "6.8-inch Extreme AMOLED Duo, 2772 × 1272, LTPO",
+        "display_type_description": "6.8-inch Extreme AMOLED Duo tandem LTPO display; 1.5K Super HD (2772 × 1272); up to 12,000 nits peak brightness",
         "battery_capacity_description": "7000 mAh silicon-carbon battery",
-        "rear_camera_system": "50 MP Sony LYTIA L910 main (OIS), 50 MP ultrawide and 200 MP periscope (OIS), 3.5× optical zoom",
-        "charging_description": "90 W wired and 50 W wireless TurboPower",
+        "rear_camera_system": "50 MP Sony LYTIA L910 main with OIS, 50 MP ultrawide with autofocus, 200 MP periscope telephoto with OIS and 3.5× optical zoom; dedicated EVS Action Sensor",
+        "charging_description": "90 W wired and 50 W wireless TurboPower; reverse charging",
         "front_camera_system": "50 MP with autofocus",
-        "memory_storage_description": "12 GB or 16 GB LPDDR5X RAM; 256 GB or 512 GB UFS 4.1 storage listed. Exact RAM/storage pairings depend on the SKU.",
-        "operating_system": "Android 17; Motorola lists up to seven years of OS and security support.",
-        "durability": "IP68 and IP69; Gorilla Glass Ceramic 3 front; aluminium frame",
-        "audio": "Audio by Bang & Olufsen",
-        "colour_options": "PANTONE Capulet Olive or PANTONE Coal Smoke"
+        "memory_storage_description": "Official India listing shows 12 GB + 256 GB and 16 GB + 512 GB; LPDDR5X RAM and UFS 4.1 storage",
+        "operating_system": "Android 17; Motorola lists up to seven years of OS upgrades and security patches",
+        "durability": "IP68/IP69 and MIL-STD-810H; Corning Gorilla Glass Ceramic 3; aerospace-grade aluminium frame",
+        "audio": "Audio by Bang & Olufsen; Dolby Atmos",
+        "colour_options": "PANTONE Capulet Olive (Green) and PANTONE Coal Smoke (Dark Gray)"
       },
-      "reviewed_on": "2026-11-22",
+      "reviewed_on": "2026-12-09",
       "detail_review": {
         "variant_field": "memory_storage_description",
         "highlights": [
@@ -33,14 +33,16 @@
           "rear_camera_system",
           "charging_description"
         ],
-        "pros": "The earlier India review records a high-resolution display, a periscope camera and both wired and wireless charging.",
-        "limitations": "The current Motorola page did not expose a readable specification table. Exact RAM and storage pairings, box contents and current offers still need confirmation.",
+        "pros": "The official India listing documents a high-brightness tandem AMOLED display, a 200 MP periscope camera, a dedicated action sensor, and wired plus wireless charging.",
+        "limitations": "Motorola India currently marks the listing out of stock. India price and confirmed sale date, box contents, independent performance results and current retailer offers remain unverified.",
+        "question": "What is the Motorola Signature 27 price in India?",
+        "answer": "No confirmed India price is displayed on Motorola India's product listing checked on 9 December 2026. Check the manufacturer page for confirmed price and sale status.",
+        "historical_specs": false,
         "comparison_model": "vivo X Fold6",
-        "comparison": "The Signature 27 has a conventional screen in the earlier review. The Fold6 has separate inner and cover displays and a documented 12 GB / 512 GB India configuration.",
-        "question": "Does the Signature 27 have a telephoto camera?",
-        "answer": "The earlier review records a 200 MP periscope with 3.5× optical zoom. Confirm this on the official listing before ordering.",
-        "historical_specs": true
-      }
+        "comparison": "The Signature 27 has a conventional screen. The vivo X Fold6 has separate inner and cover displays and a documented 12 GB / 512 GB India configuration."
+      },
+      "launch_date_india": "2026-12-09",
+      "india_status": "India launch date announced for 9 December 2026. Motorola India product listing is live but currently shows out of stock; confirmed India price and sale date are not shown on the official listing checked on 9 December 2026."
     },
     {
       "name": "Karbonn Rebel",

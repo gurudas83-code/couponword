@@ -228,6 +228,16 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('id="nord4-verdict"', nord)
         self.assertNotIn('id="buyer-verdict"', nord)
 
+    def test_buyer_pages_keep_source_links_for_exact_variants(self):
+        for slug, anchor in (("samsung-galaxy-a56-5g", "variant-12-256"),
+                             ("oneplus-13", "variant-24-1024"),
+                             ("oneplus-13r", "variant-12-256"),
+                             ("samsung-galaxy-a36-5g", "variant-8-128")):
+            page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
+            row = page.split(f'id="{anchor}"', 1)[1].split("</li>", 1)[0]
+            self.assertIn("Manufacturer India source", row, slug)
+            self.assertIn("Open in comparison tool", row, slug)
+
     def test_navigation_and_sitemap_include_research_hub(self):
         homepage = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertGreaterEqual(homepage.count('href="/phones/"'), 3)
@@ -279,10 +289,12 @@ class ResearchSeoTests(unittest.TestCase):
     def test_no_unreviewed_records_silently_get_seo_pages(self):
         allowed = {slug_for(card) for card in self.selected}
         produced = {p.name for p in (PUBLIC / "phones").iterdir() if p.is_dir()}
-        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"})
+        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"})
         for page in (PUBLIC / "phones" / "india-market-demand-q3-2026").glob("*/index.html"):
             self.assertIn('name="robots" content="noindex,follow"', page.read_text(encoding="utf-8"))
         self.assertFalse((PUBLIC / "phones" / "apple-iphone-11" / "index.html").exists())
+        signature = PUBLIC / "phones" / "motorola-signature-27" / "index.html"
+        self.assertIn('name="robots" content="noindex,follow"', signature.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

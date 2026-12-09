@@ -1005,6 +1005,12 @@
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India K13 Turbo 5G CPH2761.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.8 × 77.2 × 8.3 mm (H × W × D)",
@@ -1115,6 +1121,12 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh) on the India K13 Turbo 5G CPH2761.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -12592,6 +12604,12 @@
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,840 mAh rated (25.65 Wh) on the India CPH2797.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "157.0 × 73.9 × 8.0 mm (H × W × D)"
@@ -12700,6 +12718,12 @@
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/specs/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,770 mAh rated on the India Find X10.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/?frmapp=yes",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "156.5 × 74.3 × 8.4 mm (H × W × D)"
@@ -12795,6 +12819,12 @@
           "value": "Dual-frequency GPS (L1/L5); GLONASS, BeiDou, Galileo, QZSS and NavIC (L5) are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,790 mAh rated (28.98 Wh) on the India CPH2913.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
+          "checked_on": "2026-12-09"
+        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM + eSIM supported"
@@ -12888,6 +12918,12 @@
           "label": "Navigation",
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,970 mAh rated (19.44 Wh) on the India CPH2667.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -12984,6 +13020,12 @@
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated on the India CPH2729.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.2 × 76.1 × 8.5 mm (H × W × D)"
@@ -13073,6 +13115,12 @@
           "label": "Navigation",
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,335 mAh rated (24.58 Wh) on the India CPH2871.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -13168,6 +13216,12 @@
           "value": "GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,880 mAh rated (19.09 Wh) on the India CPH2625.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.4 × 74.1 × 7.6 mm (H × W × D)"
@@ -13254,6 +13308,12 @@
           "label": "Navigation",
           "value": "Single-band GPS, GLONASS, BeiDou, Galileo and QZSS are listed.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,840 mAh rated (22.90 Wh) on the India CPH2737.",
+          "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",

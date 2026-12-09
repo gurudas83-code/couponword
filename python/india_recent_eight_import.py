@@ -39,7 +39,8 @@ _FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "di
 
 
 LEGACY_ROUTES = {
-    "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-17c-5g/",
+    "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-redmi-17c-5g/",
+    "/phones/motorola-signature-27/": "/phones/new-india-mobiles/motorola-signature-27/",
 }
 
 
@@ -457,7 +458,10 @@ def _detail_page(card: dict) -> str:
         ' GB storage · observed ' + escape(ref["checked_at"]) + ' on <a href="' +
         escape(ref["source_url"], quote=True) + '" rel="noopener noreferrer nofollow" target="_blank">' +
         escape(ref["retailer"]) + '</a>. Current price and local availability unverified.</p>') if ref else ""
-    visual = _review_views(card, name, linked=False)
+    # This model's local illustration is AI-generated, not a Motorola product photo.
+    # Omit it from this detail page until a suitable licensed product image is available.
+    hide_model_illustration = card["model_key"] == "motorola|signature 27"
+    visual = "" if hide_model_illustration else _review_views(card, name, linked=False)
     if fold6:
         status, editorial = _fold6_editorial(card)
         visual = visual.replace('alt="Two illustrated views of vivo X Fold6"',
