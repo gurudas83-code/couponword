@@ -45,7 +45,21 @@ SAMSUNG_F70E = "https://www.samsung.com/in/multistore/in_plus_store/feature.SM-E
 
 SAMSUNG_F70E_LAUNCH = "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
 
+VIVO_T4X = "https://www.vivo.com/in/products/param/t4x-5g"
+VIVO_T4X_FEATURES = "https://www.vivo.com/in/products/t4x-5g"
+
 BUYER_NOTES = {
+    "vivo|t4x 5g": {
+        "fit": "Consider the vivo T4x 5G if you want a 6,500 mAh typical battery, 44 W charging and support for rear 4K recording at 30 fps.",
+        "tradeoff": "The screen is LCD, not AMOLED. The 50 MP main camera is paired with a 2 MP bokeh camera, not an ultrawide or a telephoto.",
+        "source": VIVO_T4X, "variants_source": VIVO_T4X,
+        "variants": (
+            ("6 GB or 8 GB + 128 GB", "Two physical RAM choices with the same storage. Check the retailer’s exact model listing."),
+            ("8 GB + 256 GB", "Choose more space if you regularly keep 4K video clips on the phone."),
+        ),
+        "facts": (("india_battery_typical_rated_t4x", "Typical and rated capacity", "6,500 mAh typical and 6,360 mAh rated; vivo India documents both.", VIVO_T4X),),
+        "faq": ("Which India versions can record in 4K?", "vivo lists rear 4K at 30 fps for the 6 GB and 8 GB RAM editions.", VIVO_T4X_FEATURES),
+    },
     "samsung|galaxy f70e 5g": {
         "fit": "Consider the Galaxy F70e 5G if you want Samsung’s 6,000 mAh typical battery figure and a display that goes up to 120 Hz.",
         "tradeoff": "Samsung lists IP54 splash protection, not immersion. If you need a stabilised main camera, compare the Galaxy F36 5G’s documented OIS.",
@@ -280,6 +294,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "vivo|t4x 5g": (
+        ("vivo T4x 5G", "", "The 6,500 mAh typical capacity, 44 W charging and rear 4K recording are the reasons to consider it. Its display is LCD.", VIVO_T4X),
+        ("Redmi Note 14 5G", "/phones/redmi-note-14-5g/", "Compare if an AMOLED display, ultrawide camera or stabilised main camera matters more to you.", REDMI_NOTE14),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you need 5G but not the vivo’s chipset or video features. iQOO lists 6,000 mAh typical, not measured runtime.", IQOO_Z10_LITE),
+    ),
     "samsung|galaxy f70e 5g": (
         ("Galaxy F70e 5G", "", "Choose it if its 6,000 mAh typical battery is a priority. Listed capacity is not measured battery life.", SAMSUNG_F70E),
         ("Galaxy F36 5G", "/phones/samsung-galaxy-f36-5g/", "Compare if you want an optically stabilised 50 MP main camera and Super AMOLED. Samsung lists 5,000 mAh for this model.", SAMSUNG_F36),
@@ -391,6 +410,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "vivo|t4x 5g": (
+        ("Is the battery 6,500 mAh or 6,360 mAh?", "Both are from vivo India: 6,500 mAh is typical, and 6,360 mAh is rated.", VIVO_T4X),
+        ("Does it have an ultrawide camera?", "No. vivo lists a 50 MP main camera and a 2 MP bokeh camera on the back.", VIVO_T4X),
+    ),
     "samsung|galaxy f70e 5g": (
         ("Can IP54 be used under water?", "No. IP54 describes dust and splash protection, not immersion.", SAMSUNG_F70E),
         ("Is 6,000 mAh a battery life figure?", "No. It is Samsung’s typical capacity, not a number of hours.", SAMSUNG_F70E),
