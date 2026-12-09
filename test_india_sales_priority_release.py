@@ -57,7 +57,32 @@ class IndiaMarketCoverageTests(unittest.TestCase):
                 self.assertIn('name="robots" content="noindex,follow"',page)
                 is_reno16 = item["repository_model_key"] == "oppo|reno16 5g"
                 is_x8 = item["repository_model_key"] == "poco|x8 5g"
-                self.assertEqual(page.count('class="spec-source-mark"'), len(item["specs"]) + int(is_reno16) + 2 * int(is_x8))
+                exact_rated = {
+                    "samsung|galaxy a17 5g": (
+                        "4,860 mAh rated (minimum).",
+                        "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+                    ),
+                    "samsung|galaxy a27 5g": (
+                        "4,860 mAh rated (minimum).",
+                        "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+                    ),
+                }
+                rated = exact_rated.get(item["repository_model_key"])
+                self.assertEqual(
+                    page.count('class="spec-source-mark"'),
+                    len(item["specs"]) + int(is_reno16) + 2 * int(is_x8) + int(rated is not None),
+                    item["repository_model_key"],
+                )
+                if rated:
+                    value, exact_url = rated
+                    self.assertEqual(item["official_spec_url"], exact_url)
+                    # Ensure the new source marker belongs to the rated row, not
+                    # merely to another row on the same manufacturer page.
+                    rated_label = "<li><span>Rated battery capacity</span><strong>"
+                    self.assertEqual(page.count(rated_label), 1)
+                    rated_html = page.split(rated_label, 1)[1].split("</li>", 1)[0]
+                    self.assertIn(value, rated_html)
+                    self.assertIn(f'class="spec-source-mark" href="{exact_url}"', rated_html)
                 if is_x8:
                     self.assertIn("India variant: Fiery Orange 6 GB / 128 GB", page)
                     self.assertIn("USB OTG", page)
