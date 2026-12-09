@@ -67,6 +67,12 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_v80_buyer_uses_exact_indian_variants_and_comparable_battery(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-v80/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '7,200 mAh typical', '7,015 mAh rated minimum', '6,500 mAh typical',
+                      '8 GB of RAM', '512 GB', '50 MP OIS telephoto', 'https://www.vivo.com/in/products/param/v60'):
+            self.assertIn(value, page)
+
     def test_s2_fe_buyer_matches_vivo_india_capacity_and_variant_mode(self):
         page = (PUBLIC / "phones/new-india-mobiles/vivo-s2-fe/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '10,000 mAh typical', '9,800 mAh rated', '44 W', '90 W',

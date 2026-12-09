@@ -512,6 +512,12 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "vivo|v80":
+        intro += """<section id="buyer-verdict"><h2>Who should buy the vivo V80?</h2>
+<p><strong>Consider it for portraits and travel video.</strong> The India model has a dedicated 50 MP stabilized telephoto alongside its 50 MP main camera. The telephoto gives you a tighter frame without moving closer. The 8 MP ultrawide has fixed focus, so don't choose this phone for close-up work with that lens.</p>
+<h3>Which India variant?</h3><p>All three India configurations have 8 GB of RAM: 128 GB is the starting option, 256 GB is useful for regular video, and 512 GB is the largest option if you keep footage on the phone. There is no microSD expansion.</p>
+<h3 id="buyer-comparison">vivo V80 vs vivo V60</h3><p>Both list a 50 MP OIS telephoto and 90 W wired charging. The V80 has a 7,200 mAh typical battery (7,015 mAh rated minimum) and weighs 203 g without its display film; the V60 lists 6,500 mAh typical and weighs 192–201 g depending on colour. Choose the V80 for the larger listed battery and UFS 3.1 storage; the V60 is the lighter option and retains a dedicated stabilized telephoto. Battery capacities are not measured runtimes.</p>
+<p>Sources: <a href="https://www.vivo.com/in/products/param/v80">vivo India V80 specifications</a> · <a href="https://vivonewsroom.in/press-release/vivo-v80-with-4k-cinematic-video1-zeiss-co-engineered-imaging5-and-ai-creativity15-now-on-sale/">vivo India variant announcement</a> · <a href="https://www.vivo.com/in/products/param/v60">vivo India V60 specifications</a>.</p></section>"""
     if card["model_key"] == "vivo|s2 fe":
         vivo_s2_specs = "https://www.vivo.com/in/products/param/s2-fe"
         vivo_t5_specs = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
