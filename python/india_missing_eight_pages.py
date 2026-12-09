@@ -224,6 +224,13 @@ def _research_page(card: dict) -> str:
 <h3 id="buyer-comparison">vivo Y31 5G vs Y21 5G</h3><p>The Y31 lists an 8 MP front camera and the higher IP ratings; the Y21 lists a 5 MP front camera and offers an 8 GB + 128 GB option not listed for the Y31. Pick the Y31 for the ratings. The Y21 offers more physical RAM and UFS 2.2 storage rather than the Y31’s eMMC 5.1; compare these if you often copy large files. Megapixels alone do not predict selfie quality.</p>
 <details><summary>Can I use a second SIM and a microSD card together?</summary><p>No. vivo India lists a hybrid slot that takes either a second nano-SIM or a microSD card.</p></details>
 <p>Sources: <a href="https://www.vivo.com/in/products/param/y31-5g">vivo India Y31 specifications</a> · <a href="https://www.vivo.com/in/products/param/y21-5g">vivo India Y21 specifications</a>.</p></section>"""
+    elif card["model_key"] == "vivo|y11 5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the vivo Y11 5G?</h2>
+<p><strong>Consider it for a basic 5G phone if you don't need fast top-ups.</strong> The India model lists a 6,500 mAh typical battery and up to 15 W wired charging. Its 6.74-inch LCD can refresh at up to 120 Hz, but its 1600 × 720 resolution is HD+, not Full HD+. The 209 g weight is worth checking if you prefer a lighter phone.</p>
+<h3>Which India variant?</h3><p>vivo lists 4 GB + 64 GB and 4 GB + 128 GB. Choose 128 GB if you want more space for apps or offline media; the two versions have the same 4 GB of physical RAM.</p>
+<h3 id="buyer-comparison">vivo Y11 5G vs Y21 5G</h3><p>Both India phones list a 6,500 mAh typical battery. The Y21 lists 44 W charging and offers 6 GB or 8 GB of physical RAM in addition to a 4 GB option. Pick the Y21 if top-ups or extra memory matter more. Compare the exact variant price before you buy.</p>
+<details><summary>Is the extra RAM advertised by vivo physical memory?</summary><p>No. Both India variants include 4 GB of physical RAM. The extra 4 GB listed as Extended RAM is software-based.</p></details>
+<p>Sources: <a href="https://www.vivo.com/in/products/param/y11-5g">vivo India Y11 specifications</a> · <a href="https://www.vivo.com/in/products/param/y21-5g">vivo India Y21 specifications</a>.</p></section>"""
     body = f'''<p class="cr-crumb"><a href="/">Home</a> /
 <a href="{HUB}">Market additions</a> / {esc(name)}</p>
 <article class="cr-detail"><h1>{esc(name)}</h1>{buyer}
