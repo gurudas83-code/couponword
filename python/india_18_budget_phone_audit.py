@@ -321,6 +321,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>The reviewed unlocked listings offer 6 GB or 8 GB physical RAM with the same 128 GB storage. Choose 8 GB for frequent app switching if it costs little more. <a href="https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itmfcda6248f1fdd">India 8 GB / 128 GB listing</a>.</p>
 <h3 id="buyer-comparison">POCO M7 or M7 Pro?</h3><p>Compare the <a href="/phones/under-15000/poco-m7-pro-5g/">M7 Pro</a> if a sharper AMOLED screen and a stabilized main camera are more useful to you. Stay with the M7 if a larger, lower-resolution panel is enough and the unlocked variant costs less at checkout.</p>
 <h3>Can I buy any listing with the same RAM and storage?</h3><p>Check the full title. An Airtel prepaid-locked listing is a different purchase from the unlocked India model, even if both show 6 GB and 128 GB.</p></section>"""
+    if model["slug"] == "poco-m7-pro-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the POCO M7 Pro 5G?</h2>
+<p><strong>Consider it for a 120 Hz AMOLED screen and optical stabilization on the 50 MP main camera.</strong> OIS helps with hand shake; it does not guarantee better pictures of moving subjects. <a href="https://www.po.co/global/product/poco-m7-pro-5g/specs/">POCO hardware specifications</a> and <a href="https://www.flipkart.com/poco-m7-pro-5g-lunar-dust-128-gb/p/itm59a079d57519a">reviewed India 6 GB / 128 GB listing</a>.</p>
+<h3>Which India variant?</h3><p>Compare 6 GB + 128 GB with 8 GB + 256 GB if you keep many photos or videos on the phone. Check the exact storage and seller; the dated observation here is for the 6 GB / 128 GB Lunar Dust SKU. <a href="https://www.flipkart.com/poco-m7-pro-5g-lunar-dust-256-gb/p/itmf2e9e7e09f237">India 8 GB / 256 GB listing</a>.</p>
+<h3 id="buyer-comparison">POCO M7 Pro or M7?</h3><p>The <a href="/phones/under-15000/poco-m7-5g/">M7 5G</a> has a larger 6.88-inch screen but is HD+. The Pro is worth comparing if you care more about screen sharpness and a stabilized main camera. Do not assume the same camera merely because the model names are similar.</p>
+<h3>Does OIS mean 4K video?</h3><p>No. The reviewed India Lunar Dust listing specifies up to 1080p at 30 fps on the rear main camera. Check a different model if 4K matters.</p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
