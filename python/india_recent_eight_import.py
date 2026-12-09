@@ -532,7 +532,26 @@ def _detail_page(card: dict) -> str:
         'a price comparison. As an Amazon Associate I earn from qualifying purchases.</p>'
         + editorial + '</article>'
     )
-    html = doc(name + " — manufacturer-source India specifications",
+    key = card["model_key"]
+    if key in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
+        from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, render as render_buyer
+        note = REGIONAL_BUYER_NOTES[key]
+        retail = [part.removeprefix("<li>") for part in links.split("</li>") if part]
+        guide = render_buyer(note, name, retail, sheet, "", model_key=key)
+        checked = _human_date(card["research_checked_at"])
+        body = (
+            '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB
+            + '">New India mobiles</a> / ' + escape(name) + '</p>'
+            + '<article class="cr-detail"><h1>' + escape(name) + '</h1>'
+            + '<p class="cr-eyebrow">India buying guide</p>'
+            + '<span hidden data-research-art="' + escape(card["research_art_url"], quote=True) + '"></span>'
+            + guide
+            + '<section><h2>How we checked this model</h2><p>Specifications last checked '
+            + checked + '. <a href="' + escape(card["manufacturer_page"], quote=True)
+            + '">India manufacturer source</a>. Coupon World did not lab-test this phone. '
+            + 'Retailer links open searches, not verified offers. As an Amazon Associate I earn from qualifying purchases.</p></section></article>'
+        )
+    html = doc(name + (" India: Buying Advice, Variants & Specs" if key in {"oppo|f35 5g", "oppo|f35 pro 5g"} else " — manufacturer-source India specifications"),
                name + " specifications for India, each linked to the maker's own India page, "
                "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
                        else ". No price is shown until one is verified."),
