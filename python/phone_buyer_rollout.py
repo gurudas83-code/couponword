@@ -27,6 +27,17 @@ IPHONE_17_PRO = "https://support.apple.com/en-in/125090"
 IPHONE_17 = "https://www.apple.com/in/iphone-17/"
 
 BUYER_NOTES = {
+    "apple|iphone 17 pro max": {
+        "fit": "Choose the iPhone 17 Pro Max for the 6.9-inch display or if you specifically need the 2 TB storage option.",
+        "tradeoff": "It weighs 233 g. The 206 g iPhone 17 Pro has the same dedicated 4× telephoto if you prefer a smaller phone.",
+        "source": IPHONE_17_PRO_MAX, "variants_source": IPHONE_17_PRO_MAX,
+        "variants": (
+            ("256 GB or 512 GB", "Choose based on your current library size and how much you keep offline."),
+            ("1 TB or 2 TB", "Consider these for large on-device video or file libraries. Apple’s 17 Pro tops out at 1 TB; current availability depends on the seller."),
+        ),
+        "facts": (("top_storage_17_pro_max", "Largest listed storage", "2 TB on the iPhone 17 Pro Max; the iPhone 17 Pro is listed up to 1 TB.", IPHONE_17_PRO_MAX),),
+        "faq": ("Is the camera zoom different from the 17 Pro?", "No. Apple lists a dedicated 4× Fusion Telephoto and an 8× optical-quality mode on both.", IPHONE_17_PRO_MAX),
+    },
     "apple|iphone 17 pro": {
         "fit": "Choose the iPhone 17 Pro for a dedicated 4× telephoto in the 6.3-inch size. The standard iPhone 17 also has ProMotion but does not have a separate zoom camera.",
         "tradeoff": "Pick the 17 Pro Max if you want a 6.9-inch screen. The 17 Pro is 206 g, 27 g lighter than the Pro Max.",
@@ -198,6 +209,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "apple|iphone 17 pro max": (
+        ("iPhone 17 Pro Max", "", "Choose it for a 6.9-inch display or for 2 TB storage. It weighs 233 g.", IPHONE_17_PRO_MAX),
+        ("iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Choose the 206 g phone if 6.3 inches is enough. It has the same dedicated 4× telephoto, with storage up to 1 TB.", IPHONE_17_PRO),
+        ("iPhone 17", "/phones/apple-iphone-17/", "Consider it if you want a 120 Hz ProMotion display but do not need a separate telephoto or the larger Max screen.", IPHONE_17),
+    ),
     "apple|iphone 17 pro": (
         ("iPhone 17 Pro", "", "A dedicated 4× telephoto in the 6.3-inch size. The 8× optical-quality mode uses the same camera.", IPHONE_17_PRO),
         ("iPhone 17", "/phones/apple-iphone-17/", "Choose the standard phone if you want a similar display size and 120 Hz ProMotion but do not need a dedicated zoom lens.", IPHONE_17),
@@ -277,6 +293,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "apple|iphone 17 pro max": (
+        ("Can I get 2 TB on the smaller 17 Pro?", "No. Apple lists up to 1 TB on the 17 Pro; 2 TB is an option on the 17 Pro Max.", IPHONE_17_PRO),
+        ("Is 8× a separate optical lens?", "No. Apple lists 4× as the dedicated telephoto and 8× as an optical-quality mode from that camera.", IPHONE_17_PRO_MAX),
+    ),
     "apple|iphone 17 pro": (
         ("Which storage options does Apple list?", "Apple lists 256 GB, 512 GB and 1 TB for the 17 Pro. Check availability with the seller.", IPHONE_17_PRO),
         ("Does the Pro Max have the longer native zoom?", "No. Apple lists the 100 mm-equivalent 4× Fusion Telephoto for both models.", IPHONE_17_PRO_MAX),
