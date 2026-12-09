@@ -67,7 +67,25 @@ A35_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesom
 A35_LAUNCH = "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
 A36_INDIA_LAUNCH = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
 
+A27_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-light-green-128gb-sm-a276blggins/"
+A27_LAUNCH = "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
+A27_SUPPORT = "https://news.samsung.com/in/samsung-galaxy-a27-5g-brings-an-immersive-display-and-awesome-intelligence-to-more-users"
+
 BUYER_NOTES = {
+    "samsung|galaxy a27 5g": {
+        "fit": "Consider the Galaxy A27 5G if you want a 120 Hz Full HD+ AMOLED screen, a memory card for offline media, and long software support.",
+        "tradeoff": "The 5 MP ultrawide has lower resolution than the A36’s 8 MP ultrawide. IP64 is for dust and splashes, not immersion.",
+        "source": A27_SPEC, "variants_source": A27_LAUNCH,
+        "variants": (("6 GB + 128 GB", "The base India launch variant; pick it for lighter app use."),
+                     ("8 GB + 128 GB", "More physical RAM with the same internal storage."),
+                     ("8 GB + 256 GB", "More internal storage with the same 8 GB RAM; useful if you want both SIM slots for SIMs.")),
+        "facts": (
+            ("a27_hybrid_expansion", "Expandable storage", "MicroSD up to 2 TB, sharing the second SIM slot.", A27_SPEC),
+            ("a27_os_upgrade", "Software support", "Up to six Android OS upgrades and up to six years of security updates from the initial global launch.", A27_SUPPORT),
+            ("a27_battery_minimum", "Rated battery capacity", "4,860 mAh rated minimum; Samsung lists 5,000 mAh typical.", A27_SPEC),
+        ),
+        "faq": ("Can I use a microSD and two SIMs?", "No. Samsung lists a hybrid second slot; choose a second nano-SIM or a memory card.", A27_SPEC),
+    },
     "samsung|galaxy a35 5g": {
         "fit": "Consider the Galaxy A35 5G if you want expandable storage for offline media alongside a 50 MP optically stabilised main camera.",
         "tradeoff": "Charging is up to 25 W and the compatible wall adapter is sold separately. Samsung promised up to four Android upgrades and five years of security updates from launch, not from the day you buy it.",
@@ -369,6 +387,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy a27 5g": (
+        ("Galaxy A27 5G", "", "Choose it for up to 2 TB microSD support or for its software update promise; confirm the exact India variant.", A27_SPEC),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Consider it if 45 W wired charging and an 8 MP ultrawide matter more than the A27’s memory card option.", SAMSUNG),
+        ("Galaxy A35 5G", "/phones/samsung-galaxy-a35-5g/", "Consider it if you value its documented IP67 rating and up to 1 TB microSD support; it launched with a shorter update promise.", A35_SPEC),
+    ),
     "samsung|galaxy a35 5g": (
         ("Galaxy A35 5G", "", "Choose it if the microSD slot matters and the 8 MP ultrawide is enough.", A35_SPEC),
         ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if you want 45 W charging or Samsung’s longer six-generation OS upgrade promise.", A36_INDIA_LAUNCH),
@@ -507,6 +530,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy a27 5g": (
+        ("Does it have optical zoom?", "Samsung lists digital zoom, not a separate optical zoom camera. OIS applies to the main camera.", A27_SPEC),
+        ("Do the security updates start when I buy it?", "No. Samsung measures the support term from the model’s initial global launch.", A27_SUPPORT),
+    ),
     "samsung|galaxy a35 5g": (
         ("Is the ultrawide 12 MP like the Galaxy A55?", "No. Samsung lists an 8 MP ultrawide on the A35 and a 12 MP ultrawide on the A55.", A35_LAUNCH),
         ("Is a 25 W charger included?", "No. Samsung says the compatible wall charger is sold separately.", A35_SPEC),
