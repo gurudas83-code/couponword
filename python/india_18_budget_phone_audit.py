@@ -273,6 +273,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>4 GB, 6 GB and 8 GB are the physical RAM options; all include 128 GB. Compare the 6 GB and 8 GB versions for multitasking rather than buying more RAM to get extra storage.</p>
 <h3 id="buyer-comparison">Redmi 15C 5G vs Redmi 17C 5G</h3><p>Both India phones list 6,000 mAh typical, a 33 W in-box charger and 10 W wired reverse. The <a href="/phones/new-india-mobiles/redmi-17c-5g/">17C</a> starts on Android 16 versus Android 15 on 15C, but Xiaomi India lists only up to 6 GB physical RAM on 17C. Choose based on software or memory, not a battery figure they share.</p>
 <p><a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">Xiaomi India 15C specs</a> · <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">Xiaomi India 17C specs</a></p></section>"""
+    if model["slug"] == "redmi-15-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Redmi 15 5G?</h2>
+<p><strong>Consider it if you want a larger battery and sharper text than on the 15C.</strong> Xiaomi India lists 7,000 mAh typical and a 6.9-inch Full HD+ display, with up to 144 Hz limited to supported apps. The supplied charger is 33 W; 18 W refers to reverse charging a compatible device, not charging the phone.</p>
+<h3>Which India variant?</h3><p>Choose 6 GB + 128 GB for lighter storage use, or 8 GB + 256 GB for more physical RAM and local storage. Do not treat the historical launch price as today's checkout price.</p>
+<h3 id="buyer-comparison">Redmi 15 5G vs Redmi 15C 5G</h3><p>The <a href="/phones/under-15000/redmi-15c-5g/">15C 5G</a> has a 6,000 mAh typical battery and an HD+ screen. Both variants list a 33 W in-box charger, but wired reverse charging is up to 18 W on 15 and 10 W on 15C. These are specifications, not runtime or charge-time tests.</p>
+<p><a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Xiaomi India Redmi 15 specifications</a> · <a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">Xiaomi India Redmi 15C specifications</a></p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
