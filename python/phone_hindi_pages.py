@@ -42,7 +42,7 @@ GUIDE_COPY = {
   ("अपनी priority पहले तय करो", "एक ही phone camera, gaming और battery में हर user के लिए best नहीं होगा। पहले तय करो कि आपकी priority camera, performance, battery, display या software updates में क्या है।"),
   ("Exact model और variant check करो", "4G, 5G, Pro और normal version अलग phones हो सकते हैं। Model number, processor और India में मिलने वाला exact RAM/storage variant seller और manufacturer page पर match करो।"),
   ("Price snapshot को live offer मत समझो", "यहाँ दिखाई गई पुरानी prices research reference हैं, आज का guaranteed deal नहीं। Bank discount, sale price, stock, delivery और warranty checkout से पहले verify करो।")]),
- "phones-under-30000": ("Best Phones Under ₹30,000 in India (2026): Camera, Battery, Gaming और 5G", [
+ "phones-under-30000": ("₹30,000 के अंदर Best Phones in India (2026): Camera, Battery, Gaming और 5G", [
   ("अपनी priority पहले तय करो", "₹30,000 budget में camera, gaming और battery के लिए अलग-अलग strong options मिल सकते हैं। पहले अपनी primary need चुनो, फिर उसी हिसाब से shortlist बनाओ।"),
   ("Real tests और exact variant check करो", "Camera के लिए low-light photos और video samples, gaming के लिए long-session heat/FPS और battery के लिए comparable runtime test देखो। साथ में India वाला exact RAM/storage variant verify करो।"),
   ("Price snapshot को live offer मत समझो", "यहाँ दी गई पुरानी prices research reference हैं, guaranteed checkout price नहीं। Sale, bank discount, exchange, stock, delivery और warranty payment से पहले seller page पर check करो।")]),
@@ -284,9 +284,6 @@ def budget_30000_editorial() -> tuple[str, list[dict]]:
         for q, answer in faqs
     ]
     html = (
-        '<p class="lead">अगर आपका budget ₹30,000 तक है, तो आपको AMOLED display, fast processor और बड़ी battery वाले strong 5G options मिल सकते हैं। '
-        'लेकिन एक ही phone हर काम में best नहीं होता—पहले तय करें कि आपकी priority gaming/performance है, बड़ी battery, या clean software। '
-        'नीचे दिए गए prices dated snapshots हैं; checkout से पहले exact variant और final price seller page पर जरूर check करें।</p>'
         '<section><h2>₹30,000 के अंदर सभी unique phones</h2>'
         '<div class="table-wrap"><table><caption>Price snapshots और practical buying notes</caption><thead><tr>'
         '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Key specs</th><th scope="col">Price snapshot</th>'
