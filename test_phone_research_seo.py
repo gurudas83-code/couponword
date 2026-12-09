@@ -144,6 +144,13 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('manufacturer-rated capacity', page)
 
+    def test_infinix_note_50x_buyer_labels_india_battery_and_display(self):
+        page = (PUBLIC / "phones/under-15000/infinix-note-50x-5g/index.html").read_text(encoding="utf-8")
+        for item in ('id="buyer-comparison"', '5,500 mAh typical', '45 W wired',
+                     '1600 × 720', '6 GB + 128 GB', '8 GB + 128 GB', '15 W wireless'):
+            self.assertIn(item, page)
+        self.assertNotIn('5,500 mAh rated', page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
