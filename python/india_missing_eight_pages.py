@@ -208,9 +208,18 @@ def _research_page(card: dict) -> str:
        '" target="_blank" href="' + esc(store["url"]) + '">Search ' +
        esc(store["retailer"].title()) + ' for this model</a> (search only; not a verified listing)</li>'
        for store in card["retailer_search_links"])
+    buyer = ""
+    if card["model_key"] == "vivo|y21 5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the vivo Y21 5G?</h2>
+<p><strong>Consider it if you want a big battery and quicker top-ups than the Y11 5G.</strong> Both India phones list a 6,500 mAh typical battery, but vivo lists 44 W charging for Y21 and 15 W for Y11. Those are supported charging powers, not measured recharge times.</p>
+<h3>Which India variant?</h3><p>India options are 4 GB, 6 GB and 8 GB of physical RAM, each with 128 GB storage. Choose 6 GB if you regularly switch apps; the 8 GB variant adds memory but not storage. The 1600 × 720 LCD is HD+, not Full HD+.</p>
+<h3 id="buyer-comparison">vivo Y21 5G vs Y31 5G</h3><p>Both list 44 W charging and a 6,500 mAh typical battery. The Y31 lists an 8 MP front camera versus 5 MP on the Y21; compare real photos if selfie quality is the deciding factor. vivo lists a 50 MP main and a 0.08 MP secondary rear camera, not a dedicated ultrawide.</p>
+<details><summary>Can I expand the 128 GB storage?</summary><p>Yes. vivo India lists microSD support up to 2 TB. The slot is shared with the second nano-SIM, so use either that SIM or the memory card.</p></details>
+<details><summary>Does the Y21 5G come with a charger?</summary><p>vivo India lists a charger in the box and 44 W as the phone’s supported charging power. Check the exact India box contents if buying imported or used stock.</p></details>
+<p>Sources: <a href="https://www.vivo.com/in/products/param/y21-5g">vivo India Y21 specs</a> · <a href="https://shop.vivo.com/in/product/10340">India variants at vivo Store</a> · <a href="https://www.vivo.com/in/products/param/y11-5g">Y11 specs</a> · <a href="https://www.vivo.com/in/products/param/y31-5g">Y31 specs</a>.</p></section>"""
     body = f'''<p class="cr-crumb"><a href="/">Home</a> /
 <a href="{HUB}">Market additions</a> / {esc(name)}</p>
-<article class="cr-detail"><h1>{esc(name)}</h1>
+<article class="cr-detail"><h1>{esc(name)}</h1>{buyer}
 <p class="cr-lead">Source-reviewed research model. {esc(card["market_reference"])}.
 This is not a certified exact retailer SKU, a live stock check or an independently tested recommendation.</p>
 {image_html if image_verified else f'<figure>{image_html}<figcaption>{GENERIC_CAPTION}</figcaption></figure>'}
