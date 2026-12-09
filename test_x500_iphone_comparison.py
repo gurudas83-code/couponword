@@ -36,6 +36,10 @@ class FlagshipComparisonPublisherTest(unittest.TestCase):
             self.assertIn('name="robots" content="index,follow"', vivo)
             self.assertIn("https://www.vivo.com/in/products/x500-pro", vivo)
             self.assertIn("https://www.apple.com/in/iphone-18-pro/", iphone)
+            for marker in ('id="buyer-comparison"', 'id="buyer-variants"', 'id="buyer-faq"', "4× dedicated telephoto", "8× optical-quality", "/phones/apple-iphone-17-pro/"):
+                self.assertIn(marker, iphone)
+            self.assertNotIn('id="buyer-variants"', vivo)
+            self.assertNotIn('id="buyer-variants"', comparison)
             self.assertIn("Would you choose the vivo X500 Pro over the iPhone 18 Pro?", comparison)
             self.assertIn("₹1,49,999", comparison)
             self.assertIn("₹1,79,900", comparison)
