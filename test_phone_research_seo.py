@@ -446,6 +446,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn('चिपसेट का नाम पक्का नहीं', hindi)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_a57_buyer_guide_keeps_india_configuration_links_and_photo(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a57-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '179 g', '12 MP ultrawide', '8 GB + 256 GB',
+                      '12 GB + 256 GB', 'href="/phones/samsung-galaxy-a37-5g/"',
+                      'Samsung+Galaxy+A57+5G+12GB+RAM+256GB+storage', 'creativecommons.org/licenses/by/4.0'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
