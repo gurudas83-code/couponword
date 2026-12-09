@@ -167,12 +167,22 @@ def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False)
             variant += " · " + str(row["color"])
         display_price = f"{price:,.0f}" if price.is_integer() else f"{price:,.2f}"
         card_cta = f"{store} पर देखें" if hindi else f"Check on {store}"
+        camera_line = ""
+        if focus_terms[0] == "camera":
+            camera_fields = []
+            for field_key, field in (card.get("specifications") or {}).items():
+                label = str(field_key).casefold()
+                if any(term in label for term in ("camera", "ois", "telephoto", "periscope", "ultrawide", "video")):
+                    camera_fields.append(str(field.get("value", "")))
+            if camera_fields:
+                camera_line = '<p class="budget-lane-camera"><strong>' + ("कैमरा प्रमाण:" if hindi else "Camera evidence:") + ' ' + esc(" · ".join(camera_fields[:3])) + '</p>'
         cards.append(
             f'<article class="budget-lane-card" data-budget-price="{price:g}">'
             f'<h3><a href="{path}">{esc(model_title(card))}</a></h3>'
             f'<p><strong>₹{display_price}</strong> · {store}</p>'
             f'<p class="budget-lane-meta">{esc(variant)} · {"जाँच" if hindi else "checked"} '
             f'<time datetime="{checked.date().isoformat()}">{esc(readable_check_date(checked.date()))}</time></p>'
+            + camera_line +
             f'<a class="budget-lane-cta" href="{esc(link)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{card_cta}</a></article>'
         )
         if len(cards) == 6:
