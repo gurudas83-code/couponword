@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_vivo_v60_buyer_guide_uses_india_variants_and_weights(self):
+        page = (PUBLIC / "phones/vivo-v60/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,500 mAh typical', '7,200 mAh typical', '192 g',
+                      '200 g', '201 g', '8 GB + 128 GB', '8 GB + 256 GB', '12 GB + 256 GB',
+                      '16 GB + 512 GB', 'UFS 2.2', 'UFS 3.1', 'href="/phones/new-india-mobiles/vivo-v80/"'):
+            self.assertIn(value, page)
+
     def test_vivo_t5x_uses_india_lcd_and_44w_not_t5_pro_specs(self):
         page = (PUBLIC / "phones/vivo-t5x-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', "7,200 mAh", "44 W", "219 g", "Full HD+ LCD", "6 GB + 128 GB",
