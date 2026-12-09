@@ -867,6 +867,8 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     canonical = SITE + path
     specs = accepted_specs(card)
     nord4 = card["model_key"] == "oneplus|nord 4"
+    from python import phone_buyer_rollout
+    buyer_note = phone_buyer_rollout.BUYER_NOTES.get(card["model_key"])
     published_check = dated(card.get("research_checked_at"))
     from python.phone_guides import readable_check_date
     date_label = f'<p class="mobile-fact-small">Specs last checked against the maker’s pages on <time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>. This is a research date, not a price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
@@ -913,7 +915,14 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
                                       "source_label": "OnePlus India"})
     from python.phone_spec_completeness_reviews import extra_spec_entries
     from python.spec_sheet import render as render_spec_sheet
-    spec_sheet_html = render_spec_sheet(sheet_entries + extra_spec_entries(card),
+    extra_entries = extra_spec_entries(card)
+    if buyer_note:
+        keys = {entry["key"] for entry in sheet_entries + extra_entries}
+        for key, label, value, url in buyer_note["facts"]:
+            if key not in keys:
+                sheet_entries.append({"key": key, "label": label, "value": value,
+                                      "source": url, "source_label": "Manufacturer India source"})
+    spec_sheet_html = render_spec_sheet(sheet_entries + extra_entries,
                                         sources_note="Specs from the maker, not a hands-on review.")
     missing = missing_labels(card, specs)
     if guide:
@@ -1038,6 +1047,18 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 <p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
 {guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
+</article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
+    if buyer_note:
+        description = f"{title} India buying guide: who it suits, which storage to pick, trade-offs and source-linked specifications."
+        seo_title = f"{title} India: Buying Advice, Variants & Specs"
+        # Keep a credited model photo, but don't lead with generic artwork.
+        buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
+                                                  photo_html if photo else "")
+        body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
+<article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
+{buyer_content}
+<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
+<details><summary>Unknowns and purchasing limitations</summary><p>Buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if nord4:
         # Editorial layout for this exact page only. Keep the shared source-backed
