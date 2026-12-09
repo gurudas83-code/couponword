@@ -384,6 +384,22 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/iqoo-neo-10/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_f70_pro_keeps_camera_resolutions_and_ip_uncertainty_separate(self):
+        page = (PUBLIC / "phones/samsung-galaxy-f70-pro-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "50 MP + 5 MP + 2 MP", "5,830 mAh rated",
+                  "6,000 mAh typical", "45 W", "8 GB + 256 GB", "do not assign an IP rating"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-f70e-5g/"', page)
+        self.assertNotIn("✓ IP54 rated", page)
+        self.assertNotIn("✓ IP64 rated", page)
+        self.assertIn("neither is confirmed for this variant", page)
+        hi = (PUBLIC / "hi/phones/samsung-galaxy-f70-pro-5g/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("✓ IP54 रेटिंग", hi)
+        self.assertNotIn("✓ IP64 रेटिंग", hi)
+        verified = (PUBLIC / "phones/samsung-galaxy-f70e-5g/index.html").read_text(encoding="utf-8")
+        self.assertIn("✓ IP54 rated", verified)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

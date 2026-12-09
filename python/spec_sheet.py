@@ -183,7 +183,13 @@ def badges(entries: list[dict], hi: bool = False) -> str:
         found.append(("yes", "5G"))
     elif network and (re.search(r"not 5G|no 5G", network, re.I) or not re.search(r"5G", text, re.I)):
         found.append(("no", "5G नहीं" if hi else "No 5G"))
-    ip = re.search(r"\bIP(?:X)?\d{2}\b", text)
+    # An evidence row may name competing ratings precisely to explain why
+    # neither is confirmed. Keep the full note visible without asserting a badge.
+    ip_evidence = " | ".join(
+        f'{entry["label"]} {entry["value"]}' for entry in entries
+        if "neither is confirmed for this variant" not in str(entry["value"]).casefold()
+    )
+    ip = re.search(r"\bIP(?:X)?\d{2}\b", ip_evidence)
     if ip:
         found.append(("yes", ip.group(0) + (" रेटिंग" if hi else " rated")))
     security = _find(entries, ["security_support_years"], re.compile(r"security|सिक्योरिटी", re.I))
