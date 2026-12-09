@@ -184,6 +184,18 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertNotIn('"@type": "Review"', html)
             self.assertNotIn('"@type": "Offer"', hindi)
 
+    def test_nord4_buyer_guide_is_scoped_and_preserves_verified_specs(self):
+        nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
+        other = (PUBLIC / "phones/oneplus-13/index.html").read_text(encoding="utf-8")
+        self.assertLess(nord.index('id="nord4-verdict"'), nord.index('id="specifications"'))
+        self.assertNotIn('id="nord4-verdict"', other)
+        for value in ("Aluminum unibody.", "At least four Android OS generations",
+                      "six years of security updates", "5,360 mAh equivalent",
+                      "199.5 g", "UFS 3.1", "UFS 4.0", "No verified current price is shown"):
+            self.assertIn(value, nord)
+        self.assertNotIn("OS upgrade promise", nord)
+        self.assertNotIn("₹29,999", nord)
+
     def test_navigation_and_sitemap_include_research_hub(self):
         homepage = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertGreaterEqual(homepage.count('href="/phones/"'), 3)
