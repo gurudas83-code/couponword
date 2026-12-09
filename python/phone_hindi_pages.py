@@ -324,21 +324,24 @@ def build(destination: Path) -> dict:
             f'<section><h2>{esc(h)}</h2><p>{esc(paragraph)}</p></section>'
             for h, paragraph in sections)
         check = f'<p><a href="/?{esc(urlencode({"q": p["query"]}))}#mobileResearchSearch">मौजूदा मोबाइल रिसर्च टूल में खोजें</a></p>'
-        lead = ("रात की फोटो, portraits या video? अपने काम के हिसाब से main camera, OIS और lens देखें। नीचे उन्हीं विकल्पों की दर्ज कीमतें हैं जिनमें OIS का स्रोत मिलता है।"
+        lead = ("अगर आपका budget ₹30,000 तक है, तो आपको AMOLED display, fast processor और बड़ी battery वाले strong 5G options मिल सकते हैं। लेकिन एक ही phone हर काम में best नहीं होता—पहले तय करें कि आपकी priority gaming/performance है, बड़ी battery, या clean software। नीचे दिए गए prices dated snapshots हैं; checkout से पहले exact variant और final price seller page पर जरूर check करें।"
+                if slug == "phones-under-30000" else
+                "रात की फोटो, portraits या video? अपने काम के हिसाब से main camera, OIS और lens देखें। नीचे उन्हीं विकल्पों की दर्ज कीमतें हैं जिनमें OIS का स्रोत मिलता है।"
                 if slug == "camera-phone-buying-guide" else heading + ": सटीक मॉडल, विश्वसनीय प्रमाण और खरीद से पहले की जाँच।")
+        custom_content, faq_schema = budget_30000_editorial() if slug == "phones-under-30000" else ("", None)
         body = (f'<article><div class="eyebrow">भारत के मोबाइल खरीदारों के लिए</div>'
                 f'<h1>{esc(heading)}</h1><p class="lead">{esc(lead)}</p>'
                 f'<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: {esc(guides["updated"])}</p>'
                 f'<aside class="note"><strong>महत्वपूर्ण सीमा:</strong><p>यह उपयोगी खरीद मार्गदर्शिका है,'
                 ' लाइव कीमत का दावा, स्वतंत्र प्रयोगशाला परीक्षण या प्रमाणित Top-3 रैंकिंग नहीं।</p></aside>'
-                + budget_band_preview(destination, p, hindi=True) + sections_html + budget_examples(destination, p, hindi=True) +
+                + (custom_content if custom_content else budget_band_preview(destination, p, hindi=True) + sections_html + budget_examples(destination, p, hindi=True)) +
                 '<section><h2>खरीद से पहले तीन चरण</h2><p>पहले मॉडल और भौतिक RAM/स्टोरेज पहचानें; '
                 'फिर निर्माता का मूल दस्तावेज़ और उपलब्ध स्वतंत्र परीक्षण देखें; अंत में खुद विक्रेता पर '
                 'वास्तविक कीमत, स्टॉक, शर्तें और वारंटी जाँचें।</p>' + check +
                 '<p><a href="/hi/phones/">मूल निर्माता स्रोतों वाले फोन देखें</a> · '
                 '<a href="/hi/budgets/">बजट और प्रमाणित रैंकिंग की स्थिति</a></p></section></article>')
         save(destination, route, doc(heading, f"{heading} — सटीक वेरिएंट और प्रमाण की जाँच के साथ हिंदी खरीद गाइड।",
-                                     route, english, body, schema_type="Article"))
+                                     route, english, body, schema_type="Article", faq_schema=faq_schema))
         routes.append(route)
         guide_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(heading)}</h3>'
                            '<p>साक्ष्य, तुलना और खरीद से पहले जाँच</p><span>हिंदी में पढ़ें →</span></a>')
