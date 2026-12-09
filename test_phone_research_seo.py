@@ -79,6 +79,15 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertNotIn("7,000 mAh rated 6,790 mAh", page)
             self.assertIn("6,790 mAh rated", page)
 
+    def test_vivo_y21_sales_page_displays_exact_india_buying_comparison(self):
+        page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y21-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '44 W charging', '15 W for Y11', '6,500 mAh typical',
+                      '8 MP front camera versus 5 MP', '8 GB of physical RAM', '1600 × 720',
+                      'microSD support up to 2 TB', 'charger in the box'):
+            self.assertIn(value, page)
+        duplicate = (PUBLIC / "phones/india-market-demand-q3-2026/vivo-y21-5g/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('id="buyer-comparison"', duplicate)
+
     def test_redmi_a5_buyer_distinguishes_in_box_chargers_from_maximum(self):
         page = (PUBLIC / "phones/new-india-mobiles/redmi-a5/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '5,200 mAh typical', '15 W adapter in the box',
