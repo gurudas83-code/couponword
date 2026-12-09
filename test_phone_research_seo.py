@@ -67,6 +67,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_s2_fe_buyer_matches_vivo_india_capacity_and_variant_mode(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-s2-fe/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '10,000 mAh typical', '9,800 mAh rated', '44 W', '90 W',
+                      '6 GB + 128 GB', '8 GB + 128 GB', 'variant only', 'href="/phones/vivo-t5-pro-5g/"',
+                      'name="robots" content="noindex,follow"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_editorial_curation_and_source_quality(self):
         self.assertEqual(len(self.cards), 232)
         self.assertEqual(len(EDITORIAL_MODEL_KEYS), 50)
