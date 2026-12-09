@@ -870,6 +870,8 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     from python import phone_buyer_rollout
     buyer_note = phone_buyer_rollout.BUYER_NOTES.get(card["model_key"])
     published_check = dated(card.get("research_checked_at"))
+    if review_check := dated(REVIEWED_ADDITIONS.get(card["model_key"], {}).get("review_date")):
+        published_check = review_check
     from python.phone_guides import readable_check_date
     date_label = f'<p class="mobile-fact-small">Specs last checked against the maker’s pages on <time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>. This is a research date, not a price or lab-test date.</p>' if published_check else '<p class="mobile-fact-small">Research check date not available.</p>'
     review = REVIEWED_ADDITIONS.get(card["model_key"])
@@ -982,6 +984,8 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
             f'alt="AI illustration of {esc(title)}" decoding="async">'
             f'<figcaption>{AI_CAPTION}</figcaption></figure>'
         )
+    elif card.get("model_key") == "oppo|find x9 5g":
+        photo_html = ""
     else:
         photo_html = (
             '<figure class="mobile-fact-media">'

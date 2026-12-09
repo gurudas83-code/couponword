@@ -16,6 +16,18 @@ IQOO = "https://www.iqoo.com/in/product/productDetails?id=64"
 IQOO_PARAMS = "https://www.iqoo.com/in/products/param/neo10"
 
 BUYER_NOTES = {
+    "oppo|find x9 5g": {
+        "fit": "Consider it if you want a 6.59-inch 120 Hz display, a 7,025 mAh typical battery and a dedicated telephoto camera.",
+        "tradeoff": "These specifications do not establish battery life, camera quality or sustained gaming performance. Compare independent tests if those decide your purchase.",
+        "source": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+        "variants_source": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
+        "variants": (
+            ("12 GB + 256 GB", "The lower-capacity India configuration; OPPO lists LPDDR5X RAM and UFS 4.1 storage."),
+            ("16 GB + 512 GB", "Twice the storage and more RAM; useful only if your apps or offline files need the extra capacity."),
+        ),
+        "facts": (("battery_rated_mah", "Rated battery capacity", "6,840 mAh rated (25.65 Wh) for India model CPH2797; this is capacity, not measured screen time.", "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"),),
+        "faq": ("Does 7,025 mAh tell me how long the battery lasts?", "No. It is OPPO’s typical capacity figure. Battery runtime depends on use and needs independent testing.", "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"),
+    },
     "nothing|phone 3a": {
         "fit": "Consider it if you want a dedicated 2× portrait camera and the Glyph lights.",
         "tradeoff": "Skip it if wireless charging matters. Charging is wired, up to 50 W.",

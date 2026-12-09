@@ -313,13 +313,13 @@
     {
       "model_key": "oppo|find x9 5g",
       "manufacturer_source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
-      "review_date": "2026-11-04",
+      "review_date": "2026-12-09",
       "manufacturer_page_verified": true,
-      "source_review_scope": "Model and official source page identified; individual fields remain upstream manufacturer-research data, not independent device tests",
+      "source_review_scope": "OPPO India Find X9 specifications page rechecked on this date. Individual fields are manufacturer claims, not independent device tests.",
       "minimum_source_fields": 10,
       "editorial_group": "source_research_addition",
       "model_label": "OPPO Find X9 5G",
-      "known_limitations": "We haven't tested this phone, and this page doesn't show a live price."
+      "known_limitations": "No Coupon World hands-on or lab testing; no verified current price or stock is shown. GPU name follows OPPO's own spelling."
     },
     {
       "model_key": "vivo|x200 pro",
