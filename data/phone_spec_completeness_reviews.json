@@ -15039,6 +15039,12 @@
           "label": "Storage technology",
           "value": "UFS 3.1.",
           "source_url": "https://www.realme.com/in/realme-p1-5g/specs"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Two nano-SIM slots.",
+          "source_url": "https://www.realme.com/in/realme-p1-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15099,6 +15105,18 @@
           "label": "India storage options",
           "value": "128 GB or 256 GB.",
           "source_url": "https://www.realme.com/in/realme-p3-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "5,860 mAh minimum on the India realme P3 5G.",
+          "source_url": "https://www.realme.com/in/realme-p3-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Hybrid layout: two nano-SIMs or one nano-SIM plus a microSD card.",
+          "source_url": "https://www.realme.com/in/realme-p3-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15152,6 +15170,18 @@
           "label": "RAM type",
           "value": "The official 12 GB model uses LPDDR5X.",
           "source_url": "https://www.realme.com/in/realme-p3-ultra"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,860 mAh rated.",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Two nano-SIM slots.",
+          "source_url": "https://www.realme.com/in/realme-p3-ultra/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15232,6 +15262,24 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated (26.47 Wh).",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15294,6 +15342,24 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "9,750 mAh rated (36.27 Wh).",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM; eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15355,6 +15421,18 @@
           "label": "Storage technology",
           "value": "UFS 3.1.",
           "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Minimum battery capacity",
+          "value": "6,830 mAh minimum.",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Two nano-SIM slots.",
+          "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15426,6 +15504,24 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,780 mAh rated (30.50 Wh), single-cell.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15497,6 +15593,24 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.realme.com/in/realme-p4r-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,780 mAh rated (30.50 Wh), single-cell.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15556,6 +15670,24 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.realme.com/in/realme-p4s-5g/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "7,820 mAh rated (30.66 Wh).",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM; eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4s-5g/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -15627,6 +15759,18 @@
           "label": "USB OTG",
           "value": "Supported.",
           "source_url": "https://www.realme.com/in/realme-p4s-lite/specs"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,820 mAh rated.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM type",
+          "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
+          "source_url": "https://www.realme.com/in/realme-p4s-lite/specs",
+          "checked_on": "2026-12-09"
         }
       }
     },
