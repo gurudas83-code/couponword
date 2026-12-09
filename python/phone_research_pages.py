@@ -936,7 +936,8 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
                     if missing else "<p>We have the main specs for this phone, but always check the exact version you buy.</p>")
     c = card.get("research_budget_reference")
-    budget_text = ('We have an older, dated store price for this phone. We use it only to place the phone in a budget range; '
+    budget_text = ("No price is shown on this page." if card.get("model_key") == "oppo|find x9 5g" else
+                   'We have an older, dated store price for this phone. We use it only to place the phone in a budget range; '
                    'it is not today\'s price, a stock signal or a ranking input.' if c else
                    'We don\'t have a dated store price for this phone, so it is not placed in a budget range.')
     if guide and guide.get("price"):
