@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_vivo_t5x_uses_india_lcd_and_44w_not_t5_pro_specs(self):
+        page = (PUBLIC / "phones/vivo-t5x-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', "7,200 mAh", "44 W", "219 g", "Full HD+ LCD", "6 GB + 128 GB",
+                      "8 GB + 128 GB", "8 GB + 256 GB", 'href="/phones/vivo-t5-pro-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_vivo_t5_pro_buyer_guide_keeps_india_variants_and_rival_separate(self):
         page = (PUBLIC / "phones/vivo-t5-pro-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '9,020 mAh', 'up to 144 Hz', '213 g', '8 GB + 128 GB',

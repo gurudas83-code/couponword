@@ -95,6 +95,18 @@ VIVO_T5_PRO_INDIA = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
 VIVO_T5X_INDIA = "https://www.vivo.com/in/products/param/t5x?id=819"
 
 BUYER_NOTES = {
+    "vivo|t5x 5g": {
+        "fit": "Choose the vivo T5x 5G if you want a large 7,200 mAh battery and fast UFS 3.1 storage without needing an AMOLED screen.",
+        "tradeoff": "At 219 g it is a substantial phone to carry. Its 120 Hz display is LCD, and the India specifications list no storage expansion.",
+        "source": VIVO_T5X_INDIA, "variants_source": VIVO_T5X_INDIA,
+        "variants": (
+            ("6 GB + 128 GB", "The entry configuration if you stream most of your media."),
+            ("8 GB + 128 GB", "The same storage, with more physical RAM for switching apps."),
+            ("8 GB + 256 GB", "More room for offline video and games; you cannot add microSD later."),
+        ),
+        "facts": (("t5x_display_type", "Display type", "Full HD+ LCD with refresh up to 120 Hz, not an AMOLED panel.", VIVO_T5X_INDIA),),
+        "faq": ("Does the T5x charge at the same speed as the T5 Pro?", "No. Vivo lists 44 W for the T5x and 90 W for the T5 Pro; these are supported charging figures, not time-to-full estimates.", VIVO_T5X_INDIA),
+    },
     "vivo|t5 pro 5g": {
         "fit": "Choose the vivo T5 Pro 5G if battery capacity and charging matter more than camera versatility. Its 9,020 mAh battery and 90 W charging are the clearest reasons to consider it.",
         "tradeoff": "It weighs 213 g, has no microSD expansion, and vivo lists a 50 MP main camera and a 2 MP bokeh camera rather than a dedicated ultrawide.",
@@ -479,6 +491,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "vivo|t5x 5g": (
+        ("vivo T5x 5G", "", "Pick it if 7,200 mAh capacity, 44 W charging and a 120 Hz LCD fit your use.", VIVO_T5X_INDIA),
+        ("vivo T5 Pro 5G", "/phones/vivo-t5-pro-5g/", "Compare if you want 90 W charging, higher listed battery capacity or AMOLED. Battery capacity alone does not prove runtime.", VIVO_T5_PRO_INDIA),
+    ),
     "vivo|t5 pro 5g": (
         ("vivo T5 Pro 5G", "", "Choose it for the larger 9,020 mAh battery, 90 W charging and an AMOLED display up to 144 Hz.", VIVO_T5_PRO_INDIA),
         ("vivo T5x 5G", "/phones/vivo-t5x-5g/", "Compare if 7,200 mAh, 44 W charging and a 120 Hz LCD meet your needs. Capacity is not measured battery life.", VIVO_T5X_INDIA),
