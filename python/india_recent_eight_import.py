@@ -512,6 +512,15 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "vivo|s2 fe":
+        vivo_s2_specs = "https://www.vivo.com/in/products/param/s2-fe"
+        vivo_t5_specs = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        intro += f"""<section id="buyer-verdict"><h2>Who should choose the vivo S2 FE?</h2>
+<p>Choose it if your first priority is battery capacity and you want an AMOLED screen. Vivo India lists 10,000 mAh typical and 9,800 mAh rated. It supports up to 44 W charging, not the faster charging of some smaller-battery alternatives. Battery capacity alone does not establish runtime. <a href="{vivo_s2_specs}" rel="noopener nofollow">vivo India specifications</a>.</p></section>
+<section id="buyer-comparison"><h2>S2 FE or T5 Pro 5G?</h2>
+<p>Consider the <a href="/phones/vivo-t5-pro-5g/">vivo T5 Pro 5G</a> if charging speed is the priority. Its India specification lists 9,020 mAh and up to 90 W, versus the S2 FE's 10,000 mAh typical and up to 44 W. These are manufacturer specifications, not measured charging times. <a href="{vivo_t5_specs}" rel="noopener nofollow">T5 Pro India specifications</a>.</p></section>
+<section id="buyer-variants"><h2>Choose an India variant</h2><ul><li><strong>6 GB + 128 GB</strong>: Consider it if you do not need simultaneous video from the front and back cameras.</li><li><strong>8 GB + 128 GB</strong>: Same storage and more physical RAM; the maker lists Dual View video for this variant only.</li></ul><p><a href="{vivo_s2_specs}" rel="noopener nofollow">India variant and mode footnotes</a>.</p></section>
+<section id="buyer-faq"><h2>Buyer FAQ</h2><details><summary>Why are there two battery figures?</summary><p>10,000 mAh is typical and 9,800 mAh is rated for the S2 FE. They describe the same India phone under different capacity definitions. <a href="{vivo_s2_specs}" rel="noopener nofollow">Manufacturer battery source</a>.</p></details></section>"""
     body = (
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB +
         '">New India mobiles</a> / ' + escape(name) + '</p>'
