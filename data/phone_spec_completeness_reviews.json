@@ -25419,6 +25419,12 @@
           "label": "SIM slots",
           "value": "Two physical nano-SIMs.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 8K at 30 fps or 4K at up to 120 fps; Dolby Vision up to 4K at 60 fps. Front: Up to 4K at 60 fps; front Dolby Vision up to 4K at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -25506,6 +25512,12 @@
           "label": "Satellite navigation",
           "value": "Xiaomi India lists support for Galileo, GLONASS, BeiDou, QZSS and NavIC.",
           "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 8K at 30 fps; 4K Dolby Vision or Log at up to 120 fps. Front: 4K Dolby Vision at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
