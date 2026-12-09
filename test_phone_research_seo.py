@@ -129,6 +129,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+
+    def test_oppo_a6x_guide_preserves_india_variants_and_fluency_scope(self):
+        page = (PUBLIC / "phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
+        for item in ('id="buyer-comparison"', 'CPH2823', '6,500 mAh typical', '6,335 mAh rated',
+                     '4 GB + 64 GB', '6 GB + 128 GB', 'laboratory fluency test',
+                     'href="/phones/under-15000/realme-14x-5g/"'):
+            self.assertIn(item, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
