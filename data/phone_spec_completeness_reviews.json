@@ -8599,6 +8599,30 @@
           "value": "Not listed as supported on the matched India model.",
           "source_url": "https://www.flipkart.com/motorola-g86-power/p/itm7a10bb7b619d8",
           "source_kind": "exact_india_listing"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "161.21 × 74.74 × 8.65 mm on the reviewed India SKU.",
+          "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563",
+          "checked_on": "2026-12-09"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Gorilla Glass 7i front, plastic frame, and PU vegan-leather back.",
+          "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563",
+          "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C with USB 2.0.",
+          "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Biometrics and sensors",
+          "value": "In-display fingerprint, proximity, ambient light, accelerometer, gyroscope, SAR sensor and e-compass.",
+          "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8648,6 +8672,18 @@
           "label": "Wireless charging",
           "value": "Up to 50 W with compatible Motorola TurboPower wireless equipment.",
           "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=613"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C with USB 3.2, as listed on the reviewed India SKU.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=613",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Dual stereo speakers on the reviewed India SKU.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=613",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8688,6 +8724,60 @@
           "label": "Weight",
           "value": "227 g",
           "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C with USB 3.2 Gen 2 and DisplayPort 1.4.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "microphones": {
+          "label": "Microphones",
+          "value": "Five built-in microphones.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Coaxial stereo speakers, Audio by B&O and Dolby Atmos.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "uwb": {
+          "label": "Ultra-wideband (UWB)",
+          "value": "UWB hardware is listed by Motorola India.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Wired audio",
+          "value": "No 3.5 mm headphone jack.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "4.55 W reverse wired and 5 W reverse wireless, as stated by Motorola India.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "eSIM plus physical SIM, per Motorola India.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 4.1; listed capacities 256 GB and 512 GB.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X; listed physical RAM 12 GB or 16 GB. RAM Boost is separate.",
+          "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8708,6 +8798,20 @@
           "label": "Expandable storage",
           "value": "No expandable storage.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/22960532929425-Is-there-expandable-memory-storage-on-Phone-2a"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 5 on the reviewed Blue 8 GB / 128 GB India listing.",
+          "source_url": "https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1,300 nits peak, 1,100 nits outdoor and 700 nits typical on the reviewed India listing.",
+          "source_url": "https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -8742,6 +8846,36 @@
           "label": "Expandable storage",
           "value": "No expandable storage.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/26185272353169-Is-there-expandable-memory-storage-on-Nothing-Phone"
+        },
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass 5.",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2.4 GHz and 5 GHz.",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3.",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported by the India model.",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Audio",
+          "value": "Stereo speakers.",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8793,6 +8927,36 @@
           "label": "Expandable storage",
           "value": "No expandable storage.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/36457421024017-Does-Nothing-Phone-3-have-expandable-memory"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X on the reviewed White 12 GB / 256 GB India configuration.",
+          "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
+          "checked_on": "2026-12-09"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 4.0 on the reviewed White 12 GB / 256 GB India configuration.",
+          "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
+          "checked_on": "2026-12-09"
+        },
+        "build_material": {
+          "label": "Enclosure",
+          "value": "Corning Gorilla Glass front and rear and an aluminium frame.",
+          "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7, as listed on the India product page.",
+          "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
+          "checked_on": "2026-12-09"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported by the India product page.",
+          "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8828,6 +8992,20 @@
           "label": "SIM",
           "value": "No eSIM on the India model; Nothing lists eSIM for Japan only.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/32978926804753-Does-the-Phone-support-eSIM"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 on the reviewed India 8 GB / 128 GB A059 listing.",
+          "source_url": "https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Supported on the reviewed India 8 GB / 128 GB A059 listing.",
+          "source_url": "https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -8875,6 +9053,12 @@
           "label": "Expandable storage",
           "value": "No expandable storage.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/33048453681553-Is-there-expandable-memory-storage-on-Nothing-Phone"
+        },
+        "storage_options": {
+          "label": "Storage options",
+          "value": "The reviewed India product selector lists the Grey 8 GB / 128 GB configuration.",
+          "source_url": "https://in.nothing.tech/products/phone-3a-pro",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8912,6 +9096,18 @@
           "label": "Wireless charging",
           "value": "Not supported.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/43227895171985-Does-the-Phone-support-wireless-charging"
+        },
+        "ram_type": {
+          "label": "RAM type",
+          "value": "LPDDR5X, according to Nothing India.",
+          "source_url": "https://in.nothing.tech/products/phone-4a-pro",
+          "checked_on": "2026-12-09"
+        },
+        "storage_type": {
+          "label": "Storage type",
+          "value": "UFS 3.1, according to Nothing India.",
+          "source_url": "https://in.nothing.tech/products/phone-4a-pro",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -8973,6 +9169,12 @@
           "label": "Wireless charging",
           "value": "Not supported.",
           "source_url": "https://support.nothing.tech/hc/en-us/articles/47859626450065-Does-the-Phone-support-wireless-charging"
+        },
+        "dimensions": {
+          "label": "Dimensions (H × W × D)",
+          "value": "164.4 × 78.2 × 8.6 mm in Nothing’s model support data.",
+          "source_url": "https://support.nothing.tech/hc/en-us/categories/43042083804945-Nothing-Phone-4b",
+          "checked_on": "2026-12-09"
         }
       }
     },
