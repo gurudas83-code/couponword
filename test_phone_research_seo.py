@@ -243,6 +243,16 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn('"@type": "Offer"', page)
         self.assertIn('rel="canonical" href="https://coupon-world.in/phones/oneplus-13r/"', page)
 
+    def test_pixel_10_buying_guide_distinguishes_optical_zoom_from_super_zoom(self):
+        page = (PUBLIC / "phones/google-pixel-10/index.html").read_text(encoding="utf-8")
+        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+        for expected in ("10.8 MP 5× optical", "Super Zoom up to 20×", "48 MP 5× telephoto",
+                         "12 GB + 256 GB", "Qi2", "183 g", "4,835 mAh minimum"):
+            self.assertIn(expected, page)
+        self.assertIn('href="/phones/google-pixel-10a/"', page)
+        self.assertNotIn('href="/phones/google-pixel-10-pro/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
