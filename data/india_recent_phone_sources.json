@@ -35,10 +35,12 @@
           "charging_description"
         ],
         "pros": "The official India listing documents a high-brightness tandem AMOLED display, a 200 MP periscope camera, a dedicated action sensor, and wired plus wireless charging.",
-        "limitations": "Motorola India currently marks the listing out of stock. India price, confirmed sale date, box contents, independent performance results and exact current retailer offers remain unverified.",
+        "limitations": "Motorola India currently marks the listing out of stock. India price and confirmed sale date, box contents, independent performance results and current retailer offers remain unverified.",
         "question": "What is the Motorola Signature 27 price in India?",
-        "answer": "No confirmed India price is shown on the official Motorola India product listing checked on 9 December 2026. Check the manufacturer page for a confirmed price and sale status.",
-        "historical_specs": false
+        "answer": "No confirmed India price is displayed on Motorola India's product listing checked on 9 December 2026. Check the manufacturer page for confirmed price and sale status.",
+        "historical_specs": false,
+        "comparison_model": "vivo X Fold6",
+        "comparison": "The Signature 27 has a conventional screen. The vivo X Fold6 has separate inner and cover displays and a documented 12 GB / 512 GB India configuration."
       },
       "launch_date_india": "2026-12-09",
       "india_status": "India launch date announced for 9 December 2026. Motorola India product listing is live but currently shows out of stock; confirmed India price and sale date are not shown on the official listing checked on 9 December 2026."
