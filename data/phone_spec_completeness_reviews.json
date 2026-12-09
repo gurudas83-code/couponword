@@ -21396,6 +21396,12 @@
           "label": "Front camera",
           "value": "12 MP with autofocus.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,175 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-sky-blue-256gb-sm-s942blbcins/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21508,6 +21514,12 @@
           "label": "Manufacturer update policy",
           "value": "Samsung India advertises up to seven OS upgrades and seven years of security updates; timing may vary by market and carrier.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s26-fe-delivering-the-latest-flagship-experience-focused-on-what-matters-most",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21609,6 +21621,12 @@
           "label": "Front camera",
           "value": "12 MP with autofocus.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/explore/brand/samsung-galaxy-s26-ultra-full-features/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21735,6 +21753,18 @@
           "label": "Front and cover cameras",
           "value": "10 MP on the inner display and 10 MP on the cover display, as listed by Samsung India.",
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,660 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+          "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "Folded: 123.9 × 81.9 × 9.7 mm; unfolded: 123.9 × 161.4 × 4.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21785,6 +21815,12 @@
           "label": "Wired charging",
           "value": "45 W fast charging, as listed by TECNO India.",
           "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "7.75 mm body thickness listed by TECNO India; height and width not confirmed for the India variant.",
+          "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21847,6 +21883,12 @@
           "label": "Wired charging",
           "value": "TECNO India lists a 45 W in-box charger and a 50% charge in 34 minutes in its testing.",
           "source_url": "https://www.tecno.in/products/mobile/pova-8-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.66 × 78.46 × 8.80 mm (H × W × D).",
+          "source_url": "https://pova.me/products/pova-8-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21879,6 +21921,12 @@
           "label": "Battery capacity",
           "value": "6,500 mAh, as shown by TECNO India.",
           "source_url": "https://www.tecno.in/products/mobile/pova-8-pro-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.48 × 77.27 × 7.39 mm (H × W × D).",
+          "source_url": "https://pova.me/products/pova-8-pro-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -21951,6 +21999,12 @@
           "value": "8,000 mAh on the reviewed India Melting Silver 128 GB listing.",
           "source_url": "https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG",
           "source_kind": "exact_india_listing"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.68 × 77.15 × 7.42 mm (H × W × D); thickness excludes the camera module.",
+          "source_url": "https://pova.me/products/pova-curve-2-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22045,6 +22099,12 @@
           "label": "Peak display brightness",
           "value": "1,300 nits peak per TECNO India, not a sustained whole-screen brightness figure.",
           "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.3 × 74.6 × 7.45 mm (H × W × D).",
+          "source_url": "https://pova.me/products/pova-curve",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -22095,6 +22155,13 @@
           "label": "Wired charging",
           "value": "45 W fast charging, as listed by TECNO India for SPARK 50 5G.",
           "source_url": "https://www.tecno.in/products/mobile/spark-50-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "79.3 mm wide × 8.18 mm deep on the reviewed India 6 GB / 128 GB listing; handset height not reliably specified.",
+          "source_url": "https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6",
+          "checked_on": "2026-12-10",
+          "source_kind": "exact_india_listing"
         }
       }
     },
