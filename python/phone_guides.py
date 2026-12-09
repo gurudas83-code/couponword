@@ -49,7 +49,7 @@ def budget_examples(destination, guide, hindi=False):
     cap = int(match[1])
     # The under-₹15,000 page already renders one exact-variant price band above.
     # Do not append a second research-model list or another price lane.
-    if guide.get("slug") in {"phones-under-15000", "phones-under-20000"}:
+    if guide.get("slug") in {"phones-under-10000", "phones-under-15000", "phones-under-20000", "phones-under-25000", "phones-under-30000"}:
         return budget_lane_widgets(destination, guide, hindi)
     catalogue = json.loads((Path(destination) / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
     selected = []
