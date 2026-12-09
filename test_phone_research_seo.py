@@ -53,6 +53,16 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_oppo_find_x10_buyer_uses_exact_india_models_and_options(self):
+        root = PUBLIC / "phones/new-india-mobiles"
+        page = (root / "oppo-find-x10/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', 'CPH2911', '200 MP telephoto', '50 MP ultrawide',
+                  '256 GB', '512 GB', '12 GB of physical RAM', '8,000 mAh typical',
+                  'href="/phones/new-india-mobiles/oppo-find-x10-pro-max/"'):
+            self.assertIn(x, page)
+        max_page = (root / "oppo-find-x10-pro-max/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('Who should buy the OPPO Find X10?</h2>', max_page)
+
     def test_vivo_x200_pro_uses_india_zoom_and_exact_battery_labels(self):
         page = (PUBLIC / "phones/vivo-x200-pro/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '200 MP stabilized telephoto', '3.7× optical', '5,865 mAh rated',

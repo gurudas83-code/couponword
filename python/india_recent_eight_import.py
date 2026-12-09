@@ -513,6 +513,12 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "oppo|find x10":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the OPPO Find X10?</h2>
+<p><strong>Choose the India Find X10 if you want the 200 MP main and dedicated 200 MP telephoto without the larger Pro Max display.</strong> The India model code is CPH2911. Its 50 MP ultrawide is the main camera-system trade-off versus the Pro Max's 200 MP ultrawide.</p>
+<h3>Which India variant?</h3><p>Both variants have 12 GB of physical RAM. Pick 256 GB if you primarily stream and back up photos; pick 512 GB if you save large videos locally.</p>
+<h3 id="buyer-comparison">Find X10 or Find X10 Pro Max?</h3><p>Both India models list 8,000 mAh typical, up to 80 W wired charging and up to 50 W wireless charging. Compare the <a href="/phones/new-india-mobiles/oppo-find-x10-pro-max/">Pro Max</a> if you specifically want a bigger screen, the higher-resolution ultrawide or the stated 3× instead of 2.8× optical zoom. Those figures do not measure photo quality or battery runtime.</p>
+<p><a href="https://www.oppo.com/in/articles/find-x10-series/find-x10-details/">OPPO India Find X10 and Pro Max evidence</a></p></section>""" + intro
     if card["model_key"] == "redmi|17c 5g":
         intro += """<section id="buyer-verdict"><h2>Who should buy the Redmi 17C 5G?</h2>
 <p><strong>Consider it for everyday 5G use if you want a newer starting software version.</strong> Xiaomi India lists HyperOS 3 based on Android 16, a 6,000 mAh typical battery, a 33 W charger in the box and up to 10 W reverse charging. Its 6.9-inch display is HD+ (1600 × 720), not Full HD+; choose a sharper screen if you read a lot of small text.</p>
