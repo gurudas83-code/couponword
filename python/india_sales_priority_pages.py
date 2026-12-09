@@ -105,6 +105,20 @@ def _detail(row):
             entries.append({"key": "battery_rated_mah", "label": rated["label"], "value": rated["value"],
                             "source": rated["source_url"], "source_label": "Manufacturer source"})
     sheet = render_spec_sheet(entries)
+    variant_sheet = ""
+    # The market report is series-level. Display exact retail evidence separately
+    # and never mix it into the manufacturer-sourced section or other variants.
+    if row["repository_model_key"] == "poco|x8 5g":
+        scoped_url = "https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0"
+        scoped_rows = []
+        for field in ("usb_otg", "sim_type"):
+            fact = reviewed.get(field, {})
+            if (fact.get("source_kind") == "exact_india_listing"
+                    and fact.get("source_url") == scoped_url and not fact.get("status")):
+                scoped_rows.append({"key": field, "label": fact["label"], "value": fact["value"],
+                                    "source": scoped_url, "source_label": "Reviewed India retailer listing"})
+        if scoped_rows:
+            variant_sheet = '<h2>India variant: Fiery Orange 6 GB / 128 GB</h2>' + render_spec_sheet(scoped_rows)
     status="Also in our main phone list" if row["repository_snapshot_status"]=="EXISTING_232_MODEL" else "New addition, specs from the maker"
     body=f'''<p class="cr-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> /
 <a href="{ROUTE}">India Q3 2026 market research</a> / {esc(title)}</p>
@@ -113,6 +127,7 @@ def _detail(row):
 <p class="cr-lead">Industry analysts named this phone (or its series) among the models behind India smartphone shipments in Q3 2026. That is not a bestseller rank, and it does not tell you which RAM/storage version sold.</p>
 <h2>Manufacturer-sourced technical facts</h2>{sheet}
 <p><a href="{esc(row["official_spec_url"])}" target="_blank" rel="noopener noreferrer">View original maker specifications</a></p>
+{variant_sheet}
 <h2>Important model and sales limitations</h2><p>{esc(row["notes"])}</p>
 <ul><li>The market report names a model or series, not a colour, RAM/storage version or sales rank</li>
 <li>This page shows no live price, stock, buy link or performance score</li>
