@@ -91,7 +91,22 @@ MOTOSIG_SUPPORT = "https://en-in.support.motorola.com/app/answers/detail/a_id/19
 MOTOSIG_INDIA = "https://www.motorola.in/smartphones/"
 MOTOSIG27_INDIA = "https://www.motorola.in/smartphones-motorola-signature-27/p"
 
+VIVO_T5_PRO_INDIA = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+VIVO_T5X_INDIA = "https://www.vivo.com/in/products/param/t5x?id=819"
+
 BUYER_NOTES = {
+    "vivo|t5 pro 5g": {
+        "fit": "Choose the vivo T5 Pro 5G if battery capacity and charging matter more than camera versatility. Its 9,020 mAh battery and 90 W charging are the clearest reasons to consider it.",
+        "tradeoff": "It weighs 213 g, has no microSD expansion, and vivo lists a 50 MP main camera and a 2 MP bokeh camera rather than a dedicated ultrawide.",
+        "source": VIVO_T5_PRO_INDIA, "variants_source": VIVO_T5_PRO_INDIA,
+        "variants": (
+            ("8 GB + 128 GB", "Start here if you mostly stream and keep few large offline files."),
+            ("8 GB + 256 GB", "Double the space for downloads and video, with the same amount of physical RAM."),
+            ("12 GB + 256 GB", "Choose this if you want more physical RAM for multitasking; storage is unchanged."),
+        ),
+        "facts": (("display_refresh_t5pro", "Display refresh rate", "The AMOLED panel supports up to 144 Hz; this is not a promise of 144 fps in games.", VIVO_T5_PRO_INDIA),),
+        "faq": ("Can I add storage later with microSD?", "No. Pick the 256 GB version if you expect to keep large games or offline video on the phone.", VIVO_T5_PRO_INDIA),
+    },
     "motorola|signature": {
         "fit": "Consider the Motorola Signature if you want a dedicated 3× optical periscope camera and 50 W wireless charging in a phone Motorola lists at 186 g.",
         "tradeoff": "The 100× zoom number is not optical. To reach the listed 50 W wireless charging rate, use compatible Motorola TurboPower equipment.",
@@ -464,6 +479,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "vivo|t5 pro 5g": (
+        ("vivo T5 Pro 5G", "", "Choose it for the larger 9,020 mAh battery, 90 W charging and an AMOLED display up to 144 Hz.", VIVO_T5_PRO_INDIA),
+        ("vivo T5x 5G", "/phones/vivo-t5x-5g/", "Compare if 7,200 mAh, 44 W charging and a 120 Hz LCD meet your needs. Capacity is not measured battery life.", VIVO_T5X_INDIA),
+    ),
     "motorola|signature": (
         ("Motorola Signature", "", "Consider it for the 186 g design, 3× optical camera and the 1 TB option in the India catalog.", MOTOSIG_SUPPORT),
         ("Motorola Signature 27", "/phones/new-india-mobiles/motorola-signature-27/", "Compare if you need the newer model’s larger manufacturer-listed battery. Do not treat a larger capacity as a measured runtime result.", MOTOSIG27_INDIA),
