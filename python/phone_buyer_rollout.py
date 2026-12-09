@@ -102,7 +102,21 @@ M47_IN_6 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-
 M47_IN_256 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-256gb-sm-m476bzrgins/"
 M36_IN = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
 
+S25_FE_IN = "https://news.samsung.com/in/meet-samsung-galaxy-s25-fe-the-gateway-to-the-galaxy-ai-and-flagship-essentials"
+S25_FE_SKUS = "https://news.samsung.com/in/samsung-launches-galaxy-s25-fe-with-special-storage-upgrade-offer-in-india"
+S24_IN_HANDSET = "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzycins/"
+
 BUYER_NOTES = {
+    "samsung|galaxy s25 fe": {
+        "fit": "Consider the Galaxy S25 FE for the 6.7-inch AMOLED screen, the stabilized 3× telephoto and Samsung's stated seven generations of OS upgrades and seven years of security updates from global launch.",
+        "tradeoff": "At 190 g, the S25 FE is heavier than the 167 g S24 listed by Samsung India. The 45 W adapter is sold separately.",
+        "source": S25_FE_IN, "variants_source": S25_FE_SKUS,
+        "variants": (("8 GB + 128 GB", "Choose this if you mostly stream and keep few large games."),
+                     ("8 GB + 256 GB", "Double the 128 GB model’s storage while physical RAM remains at 8 GB."),
+                     ("8 GB + 512 GB", "The largest India launch storage option; current stock is not implied.")),
+        "facts": (),
+        "faq": ("Does Samsung include the 45 W power adapter?", "No. Samsung's specifications state that the 45 W power adapter is sold separately.", S25_FE_IN),
+    },
     "samsung|galaxy m47 5g": {
         "fit": "Consider the Galaxy M47 5G for a 6,000 mAh typical battery, up to 45 W charging and a stabilized 50 MP main camera.",
         "tradeoff": "Its 206 g weight is higher than the 197 g Samsung lists for the reviewed Galaxy M36 5G. If you carry the phone all day, compare the difference before buying.",
@@ -521,6 +535,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy s25 fe": (
+        ("Galaxy S25 FE", "", "Choose it for a 6.7-inch screen and 4,900 mAh typical capacity (4,755 mAh rated) if you prefer a larger phone.", S25_FE_IN),
+        ("Galaxy S24", "/phones/samsung-galaxy-s24/", "Compare for one-handed use: the reviewed India S24 is 6.2 inches and 167 g, with a 4,000 mAh typical battery.", S24_IN_HANDSET),
+    ),
     "samsung|galaxy m47 5g": (
         ("Galaxy M47 5G", "", "Choose it if the 6,000 mAh typical battery and up to 45 W charging matter more than a lighter phone.", M47_IN),
         ("Galaxy M36 5G", "/phones/under-15000/samsung-galaxy-m36-5g/", "Compare if you want a lighter device. Samsung lists 197 g, 5,000 mAh typical and 25 W charging for the reviewed India version.", M36_IN),

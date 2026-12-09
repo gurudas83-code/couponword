@@ -53,6 +53,13 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_galaxy_s25_fe_guide_explains_india_charger_and_size_tradeoff(self):
+        page = (PUBLIC / "phones/samsung-galaxy-s25-fe/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '4,755 mAh rated', '4,900 mAh typical', '190 g', '167 g',
+                      '8 GB + 128 GB', '8 GB + 256 GB', '8 GB + 512 GB', '45 W power adapter is sold separately',
+                      'href="/phones/samsung-galaxy-s24/"'):
+            self.assertIn(value, page)
+
     def test_galaxy_m47_preserves_india_variants_and_battery_labels(self):
         page = (PUBLIC / "phones/samsung-galaxy-m47-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '6,000 mAh typical', '5,882 mAh', '206 g', '197 g',
