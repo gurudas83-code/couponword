@@ -53,6 +53,16 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_oppo_find_x10_pro_max_guidance_keeps_pro_max_india_variant(self):
+        root = PUBLIC / "phones/new-india-mobiles"
+        page = (root / "oppo-find-x10-pro-max/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', 'CPH2913', '200 MP ultrawide', '6.78-inch screen',
+                  '12 GB + 512 GB', '8,000 mAh typical', '3× versus 2.8×',
+                  'href="/phones/new-india-mobiles/oppo-find-x10/"'):
+            self.assertIn(x, page)
+        std_page = (root / "oppo-find-x10/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('Who should buy the OPPO Find X10 Pro Max?</h2>', std_page)
+
     def test_oppo_find_x10_buyer_uses_exact_india_models_and_options(self):
         root = PUBLIC / "phones/new-india-mobiles"
         page = (root / "oppo-find-x10/index.html").read_text(encoding="utf-8")
