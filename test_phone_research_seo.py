@@ -471,6 +471,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_motorola_edge_60_fusion_buyer_guide_keeps_india_storage_distinction(self):
+        page = (PUBLIC / "phones/motorola-edge-60-fusion/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '2712 × 1220', '5,500 mAh', 'no NFC',
+                      'RAM Boost', 'portable storage for media files', '12 GB + 256 GB',
+                      'href="/phones/samsung-galaxy-a36-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
