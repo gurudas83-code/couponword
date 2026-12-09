@@ -184,6 +184,13 @@ class ResearchSeoTests(unittest.TestCase):
                       'href="/phones/under-15000/samsung-galaxy-m35-5g/"'):
             self.assertIn(value, page)
 
+    def test_realme_p1_buyer_differentiates_india_amoled_and_physical_ram(self):
+        page = (PUBLIC / "phones/under-15000/realme-p1-5g/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', 'FHD+ 120 Hz AMOLED', '4,880 mAh rated',
+                  '6 GB + 128 GB', '8 GB + 128 GB', '8 GB + 256 GB', 'Dynamic RAM uses storage',
+                  'href="/phones/under-15000/realme-14x-5g/"'):
+            self.assertIn(x, page)
+
     def test_moto_g37_power_typical_and_rated_not_conflated(self):
         root = PUBLIC / "phones/under-15000"
         detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
