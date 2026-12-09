@@ -409,6 +409,14 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(text, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_m17e_buyer_guide_separates_refresh_panel_and_ois(self):
+        page = (PUBLIC / "phones/samsung-galaxy-m17e-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,000 mAh typical', '120 Hz', 'HD+ PLS LCD',
+                      'no optical stabilisation', 'a depth camera', 'six generations of OS upgrades',
+                      '4 GB + 128 GB', '6 GB + 128 GB', 'href="/phones/samsung-galaxy-m17-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),

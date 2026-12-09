@@ -61,7 +61,18 @@ M17_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-seg
 M17_SPEC = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsbins/"
 M17E_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17e-5g-redefining-the-smartphone-experience-for-indias-young-on-the-go-generation"
 
+M17E_SPEC = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbbins/"
+
 BUYER_NOTES = {
+    "samsung|galaxy m17e 5g": {
+        "fit": "Consider the Galaxy M17e 5G if you want a 6,000 mAh typical battery and 120 Hz scrolling.",
+        "tradeoff": "It uses an HD+ PLS LCD rather than Full HD+ AMOLED. Samsung lists no optical stabilisation for its rear camera.",
+        "source": M17E_SPEC, "variants_source": M17E_INDIA,
+        "variants": (("4 GB + 128 GB", "The base launch configuration for calls, messaging and light app use."),
+                     ("6 GB + 128 GB", "More physical RAM for switching apps, with the same storage.")),
+        "facts": (("rear_camera_ois_m17e", "Rear camera stabilisation", "No optical image stabilisation, per Samsung India.", M17E_SPEC),),
+        "faq": ("Does 120 Hz mean this is an AMOLED screen?", "No. 120 Hz is the maximum refresh rate; the panel is an HD+ PLS LCD.", M17E_SPEC),
+    },
     "samsung|galaxy m17 5g": {
         "fit": "Choose the Galaxy M17 5G if you want optical stabilisation on the 50 MP main camera and a Full HD+ Super AMOLED screen.",
         "tradeoff": "The display tops out at 90 Hz, and Samsung lists no stereo support. Consider the M17e if 120 Hz scrolling matters more than the camera setup.",
@@ -345,6 +356,10 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "samsung|galaxy m17e 5g": (
+        ("Galaxy M17e 5G", "", "Choose it for the 120 Hz option and the larger stated battery capacity. Capacity alone does not establish battery life.", M17E_SPEC),
+        ("Galaxy M17 5G", "/phones/samsung-galaxy-m17-5g/", "Choose the M17 if you want a sharper Full HD+ Super AMOLED display, optical stabilisation and a separate ultrawide.", M17_SPEC),
+    ),
     "samsung|galaxy m17 5g": (
         ("Galaxy M17 5G", "", "Choose it for the stabilised main camera, a separate ultrawide, and a Full HD+ Super AMOLED display.", M17_SPEC),
         ("Galaxy M17e 5G", "/phones/samsung-galaxy-m17e-5g/", "Compare if a 120 Hz display and 6,000 mAh listed battery capacity matter more. Its rear setup is a main camera and a depth camera; capacity alone does not measure runtime.", M17E_INDIA),
@@ -474,6 +489,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "samsung|galaxy m17e 5g": (
+        ("Is the 2 MP camera an ultrawide?", "No. Samsung describes it as a depth camera paired with the 50 MP main camera.", M17E_INDIA),
+        ("How long is the update promise?", "Samsung India promises six generations of OS upgrades and six years of security updates from launch.", M17E_INDIA),
+    ),
     "samsung|galaxy m17 5g": (
         ("Does the phone take two SIMs and a microSD card at once?", "No. The second slot is shared, so choose a second nano-SIM or a memory card.", M17_SPEC),
     ),
