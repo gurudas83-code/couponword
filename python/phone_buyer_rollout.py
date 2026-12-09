@@ -63,6 +63,41 @@ BUYER_NOTES = {
         "facts": (("bypass_charging", "Bypass charging", "iQOO lists a bypass mode that prioritizes powering the phone during supported gaming use.", IQOO),),
         "faq": ("Is its battery 6,800 or 7,000 mAh?", "Both are manufacturer figures: 6,800 mAh rated and 7,000 mAh typical, expressed at the equivalent single-cell voltage.", IQOO),
     },
+    "oneplus|12": {
+        "fit": "Consider it if you want a dedicated 3× optical zoom camera and wireless charging.",
+        "tradeoff": "If you mainly carry your phone one-handed, compare it with a lighter option first: OnePlus lists 220 g.",
+        "source": "https://www.oneplus.in/12/specs", "variants_source": "https://www.oneplus.in/12/specs",
+        "variants": (
+            ("12 GB + 256 GB", "Pick this if you do not maintain a large offline library."),
+            ("16 GB + 512 GB", "The extra storage is useful for long video clips and large games."),
+        ),
+        "facts": (("telephoto_optical_zoom", "Telephoto optical zoom", "3× on the dedicated 64 MP lens.", "https://www.oneplus.in/12/specs"),),
+        "faq": ("Does it charge wirelessly?", "OnePlus lists up to 50 W AIRVOOC wireless charging with compatible equipment.", "https://www.oneplus.in/12/specs"),
+    },
+    "oneplus|13": {
+        "fit": "Consider it for Snapdragon 8 Elite performance and fast wired and wireless charging.",
+        "tradeoff": "If you want 1 TB in a different finish, check the listing carefully. OnePlus India specifies 1 TB with Black Eclipse.",
+        "source": "https://www.oneplus.in/13/specs", "variants_source": "https://www.oneplus.in/13/specs",
+        "variants": (
+            ("12 GB + 256 GB", "Start here for streaming, apps and ordinary photo storage."),
+            ("16 GB + 512 GB", "Pick this if you keep large games or shoot and retain lots of video."),
+            ("24 GB + 1 TB", "Listed for Black Eclipse; useful for a large offline library."),
+        ),
+        "facts": (("india_top_finish", "1 TB India finish", "24 GB RAM / 1 TB storage is listed for Black Eclipse.", "https://www.oneplus.in/13/specs"),),
+        "faq": ("Is the storage type the same across variants?", "OnePlus India lists UFS 4.0 for the 256 GB, 512 GB and 1 TB options.", "https://www.oneplus.in/13/specs"),
+    },
+    "samsung|galaxy a56 5g": {
+        "fit": "Consider it if your priorities are long software support and an ultrawide camera for group photos.",
+        "tradeoff": "Choose a different model if you want dedicated optical zoom. Samsung lists a main, ultrawide and macro camera, not a telephoto.",
+        "source": "https://www.samsung.com/in/business/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezahins/",
+        "variants_source": "https://www.samsung.com/in/smartphones/galaxy-a56/buy/",
+        "variants": (
+            ("8 GB + 128 GB", "Consider this if you do not store many large apps or videos locally."),
+            ("8 GB or 12 GB + 256 GB", "Choose 256 GB for more space, and 12 GB RAM only if you need the extra headroom."),
+        ),
+        "facts": (("india_configurations", "India RAM and storage", "8 GB + 128 GB, 8 GB + 256 GB or 12 GB + 256 GB.", "https://www.samsung.com/in/smartphones/galaxy-a56/buy/"),),
+        "faq": ("What update support does Samsung promise?", "Up to six generations of OS upgrades and up to six years of security updates.", "https://www.samsung.com/in/business/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezahins/"),
+    },
 }
 
 
