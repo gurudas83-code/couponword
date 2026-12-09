@@ -220,7 +220,7 @@ class ResearchSeoTests(unittest.TestCase):
             page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
             self.assertLess(page.index('id="buyer-verdict"'), page.index('id="specifications"'))
             self.assertEqual(page.count('id="buyer-variants"'), 1)
-            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10", "oneplus-13r"}:
+            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10", "oneplus-13r", "nothing-phone-3a"}:
                 self.assertIn("confirm current price, stock and seller warranty", page)
             else:
                 self.assertIn("No verified current price is shown", page)
@@ -305,6 +305,15 @@ class ResearchSeoTests(unittest.TestCase):
                   "dedicated 4× Fusion Telephoto", "6.9-inch", "8× optical-quality"):
             self.assertIn(v, page)
         self.assertIn('href="/phones/apple-iphone-17-pro/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_nothing_3a_keeps_standard_model_source_and_compares_zoom(self):
+        page = (PUBLIC / "phones/nothing-phone-3a/index.html").read_text(encoding="utf-8")
+        part = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
+        for v in ("2× optical", "4× setting", "3× optical", "phone-3a-pro",
+                  "/phones/samsung-galaxy-a36-5g/"):
+            self.assertIn(v, part)
+        self.assertNotIn('href="/phones/nothing-phone-3a-pro/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
     def test_four_scoped_buying_guides_compare_existing_phones(self):

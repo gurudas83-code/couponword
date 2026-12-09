@@ -11,6 +11,7 @@ ONEPLUS = "https://www.oneplus.in/13r/specs"
 SAMSUNG = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-white-128gb-sm-a366ezajins/"
 SAMSUNG_VARIANTS = "https://www.samsung.com/in/smartphones/galaxy-a36/buy/"
 NOTHING = "https://nothing.community/d/27793/5"
+NOTHING_3A_PRO = "https://in.nothing.tech/products/phone-3a-pro"
 NOTHING_SPECS = "https://in.nothing.tech/products/phone-3a"
 IQOO = "https://www.iqoo.com/in/product/productDetails?id=64"
 IQOO_PARAMS = "https://www.iqoo.com/in/products/param/neo10"
@@ -113,7 +114,7 @@ BUYER_NOTES = {
         "faq": ("Does 7,025 mAh tell me how long the battery lasts?", "No. It is OPPO’s typical capacity figure. Battery runtime depends on use and needs independent testing.", "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"),
     },
     "nothing|phone 3a": {
-        "fit": "Consider it if you want a dedicated 2× portrait camera and the Glyph lights.",
+        "fit": "Consider it for a dedicated 50 MP 2× optical lens for portraits and the Glyph lights. You get a separate zoom camera rather than relying only on the main sensor.",
         "tradeoff": "Skip it if wireless charging matters. Charging is wired, up to 50 W.",
         "source": NOTHING_SPECS, "variants_source": NOTHING,
         "variants": (
@@ -209,6 +210,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "nothing|phone 3a": (
+        ("Nothing Phone (3a)", "", "Choose it for the dedicated 2× optical portrait camera. Nothing lists the 4× setting separately as lossless zoom, not a second lens.", NOTHING_SPECS),
+        ("Nothing Phone (3a) Pro", "", "Compare if you want more optical reach: the Pro uses a dedicated 3× optical camera with a different sensor.", NOTHING_3A_PRO),
+        ("Samsung Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if Samsung’s six years of security updates matter more than a dedicated telephoto. The A36 uses main, ultrawide and macro rear cameras.", SAMSUNG),
+    ),
     "apple|iphone 17 pro max": (
         ("iPhone 17 Pro Max", "", "Choose it for a 6.9-inch display or for 2 TB storage. It weighs 233 g.", IPHONE_17_PRO_MAX),
         ("iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Choose the 206 g phone if 6.3 inches is enough. It has the same dedicated 4× telephoto, with storage up to 1 TB.", IPHONE_17_PRO),
@@ -293,6 +299,10 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "nothing|phone 3a": (
+        ("Is 4× a separate optical lens?", "No. Nothing lists 2× optical zoom and a separate 4× lossless mode.", NOTHING_SPECS),
+        ("Which storage should I choose?", "The reviewed launch configurations have 8 GB RAM. Choose 256 GB if you keep many large videos or apps offline; check current availability separately.", NOTHING),
+    ),
     "apple|iphone 17 pro max": (
         ("Can I get 2 TB on the smaller 17 Pro?", "No. Apple lists up to 1 TB on the 17 Pro; 2 TB is an option on the 17 Pro Max.", IPHONE_17_PRO),
         ("Is 8× a separate optical lens?", "No. Apple lists 4× as the dedicated telephoto and 8× as an optical-quality mode from that camera.", IPHONE_17_PRO_MAX),
