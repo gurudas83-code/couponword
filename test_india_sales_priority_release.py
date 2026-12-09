@@ -55,10 +55,14 @@ class IndiaMarketCoverageTests(unittest.TestCase):
             for item in validate()["models"]:
                 page=(root/model_route(item).lstrip("/")/"index.html").read_text(encoding="utf-8")
                 self.assertIn('name="robots" content="noindex,follow"',page)
-                # Reno16 receives one additional India OEM audit row; every other
-                # model keeps the original count and the original source links.
                 is_reno16 = item["repository_model_key"] == "oppo|reno16 5g"
-                self.assertEqual(page.count('class="spec-source-mark"'), len(item["specs"]) + int(is_reno16))
+                is_x8 = item["repository_model_key"] == "poco|x8 5g"
+                self.assertEqual(page.count('class="spec-source-mark"'), len(item["specs"]) + int(is_reno16) + 2 * int(is_x8))
+                if is_x8:
+                    self.assertIn("India variant: Fiery Orange 6 GB / 128 GB", page)
+                    self.assertIn("USB OTG", page)
+                    self.assertIn("Dual nano-SIM on the reviewed Fiery Orange", page)
+                    self.assertEqual(page.split("India variant: Fiery Orange 6 GB / 128 GB", 1)[1].split("Important model and sales limitations", 1)[0].count('class="spec-source-mark" href="https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0"'), 2)
                 if is_reno16:
                     self.assertIn("Rated battery capacity", page)
                     self.assertIn("6,490 mAh rated (24.15 Wh) on the India CPH2865.", page)

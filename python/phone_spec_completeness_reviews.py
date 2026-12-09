@@ -209,6 +209,17 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('poco|x7 pro', 'battery_rated_mah'): 'https://www.mi.com/global/support/faq/details/KA-522489/',
+    ('poco|x7 pro 5g', 'battery_rated_mah'): 'https://www.mi.com/global/support/faq/details/KA-522489/',
+    ('realme|12 pro plus', 'rear_video'): 'https://www.realme.com/in/realme-12-pro-plus/specs',
+    ('realme|12 pro plus', 'sim_type'): 'https://www.realme.com/in/realme-12-pro-plus/specs',
+    ('realme|13 pro plus', 'rear_video'): 'https://www.realme.com/in/realme-13-pro-plus-5g/specs',
+    ('realme|13 pro plus', 'sim_type'): 'https://www.realme.com/in/realme-13-pro-plus-5g/specs',
+    ('realme|16x 5g', 'battery_rated_mah'): 'https://www.realme.com/in/realme-16x-5g/specs',
+    ('realme|16x 5g', 'bluetooth'): 'https://www.realme.com/in/realme-16x-5g/specs',
+    ('realme|16x 5g', 'audio_jack'): 'https://www.realme.com/in/realme-16x-5g/specs',
+    ('realme|16x 5g', 'nfc'): 'https://www.realme.com/in/realme-16x-5g/specs',
+    ('realme|16x 5g', 'sim_type'): 'https://www.realme.com/in/realme-16x-5g/specs',
     ('nothing|phone 4b', 'dimensions'): 'https://support.nothing.tech/hc/en-us/categories/43042083804945-Nothing-Phone-4b',
     ('motorola|edge 50 fusion', 'dimensions'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
     ('motorola|edge 50 fusion', 'audio_jack'): 'https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion',
@@ -1979,6 +1990,22 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('poco|x6 neo 5g', 'bluetooth'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
+    ('poco|x6 neo 5g', 'wifi'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
+    ('poco|x6 neo 5g', 'storage_expansion'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
+    ('poco|x6 neo 5g', 'rear_video'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
+    ('poco|x6 pro 5g', 'bluetooth'): 'https://www.flipkart.com/poco-x6-pro-5g-yellow-256-gb/p/itm46a0b51f57a68',
+    ('poco|x6 pro 5g', 'wifi'): 'https://www.flipkart.com/poco-x6-pro-5g-yellow-256-gb/p/itm46a0b51f57a68',
+    ('poco|x6 pro 5g', 'rear_video'): 'https://www.flipkart.com/poco-x6-pro-5g-yellow-256-gb/p/itm46a0b51f57a68',
+    ('poco|x8 5g', 'usb_otg'): 'https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0',
+    ('poco|x8 5g', 'sim_type'): 'https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0',
+    ('poco|x8 power 5g', 'bluetooth'): 'https://www.flipkart.com/poco-x8-power-black-128-gb/p/itm351aa5817ed35',
+    ('poco|x8 power 5g', 'usb_otg'): 'https://www.flipkart.com/poco-x8-power-black-128-gb/p/itm351aa5817ed35',
+    ('poco|x8 power 5g', 'sim_type'): 'https://www.flipkart.com/poco-x8-power-black-128-gb/p/itm351aa5817ed35',
+    ('poco|x8 pro max', 'bluetooth'): 'https://www.flipkart.com/poco-x8-pro-max-black-512-gb/p/itmd4046d994145a',
+    ('poco|x8 pro max', 'wifi'): 'https://www.flipkart.com/poco-x8-pro-max-black-512-gb/p/itmd4046d994145a',
+    ('poco|x8 pro max', 'audio_jack'): 'https://www.flipkart.com/poco-x8-pro-max-black-512-gb/p/itmd4046d994145a',
+    ('poco|x8 pro max', 'positioning'): 'https://www.flipkart.com/poco-x8-pro-max-black-512-gb/p/itmd4046d994145a',
     ('poco|c85 5g', 'storage_expansion'): 'https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad',
     ('poco|c85 5g', 'bluetooth'): 'https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad',
     ('poco|f6 5g', 'display_protection'): 'https://www.flipkart.com/poco-f6-5g-black-512-gb/p/itm4b341425e7e8a?ov_redirect=true',
