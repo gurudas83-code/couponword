@@ -270,7 +270,9 @@ def _link_from_hubs(destination: Path, count: int) -> None:
     home = destination / "index.html"
     if home.is_file():
         text = home.read_text(encoding="utf-8")
-        section = (f'<section class="container"><h2><a href="{ROUTE}">India phone repository: all {count} phones</a></h2>'
-                   '<p>Every researched phone in one list, grouped by brand, with key specs and a link to full specifications.</p></section>')
-        if f'href="{ROUTE}"' not in text and "</main>" in text:
-            home.write_text(text.replace("</main>", section + "</main>", 1), encoding="utf-8")
+        # The early build validates existing links before the repository exists.
+        # Upgrade the one static home link only after the repository is built.
+        marker = 'href="/phones/" data-home-repository-link'
+        if text.count(marker) != 1:
+            raise RuntimeError("homepage phone-repository link marker moved")
+        home.write_text(text.replace(marker, f'href="{ROUTE}"', 1), encoding="utf-8")

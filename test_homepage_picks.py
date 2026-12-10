@@ -26,6 +26,14 @@ class HomepagePicksTests(unittest.TestCase):
         self.assertIn("not a ranking", self.block)
         self.assertIn("dated checks, not live prices", self.block)
 
+    def test_tv_preview_keeps_all_selected_models_in_native_disclosure(self):
+        from python.homepage_picks import tv_cards
+        tvs = self.block.split("Gaming TVs for PS5 / Xbox", 1)[1]
+        first, rest = tvs.split('<details class="cw-pick-more-tvs">', 1)
+        self.assertEqual(first.count('class="cw-pick"'), 4)
+        self.assertEqual(rest.count('class="cw-pick"'), len(tv_cards()) - 4)
+        self.assertIn('href="/tvs/"', rest)
+
     def test_every_amazon_link_is_tagged_and_sponsored(self):
         links = re.findall(r'<a[^>]+href="(https://www\.amazon\.in[^"]*)"[^>]*>', self.block)
         self.assertGreaterEqual(len(links), 6)

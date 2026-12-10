@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="/style.css?v=price-watch-20261206">
   <link id="cw-catalogue-preload" rel="preload" href="/data/mobile_research_catalogue.json?v=audit-india-pixel-infinix-031-040-v1" as="fetch" fetchpriority="high" crossorigin="anonymous">
   <script defer src="/app.js?v=offer-shortlist-20261206"></script>
-  <script defer src="/mobile-research-preview.js?v=audit-india-pixel-infinix-031-040-v1-home-recent-v1"></script>
+  <script defer src="/mobile-research-preview.js?v=audit-india-pixel-infinix-031-040-v1-home-static-v2"></script>
   <script defer src="/assets/cw-shopping-experience.js?v=price-watch-20261206"></script>
   <link rel="stylesheet" href="/assets/cw-research-assistant.css?v=chat-budget-20261202">
   <script defer src="/assets/cw-query-parser.js?v=voice-names-20261207"></script>
@@ -228,7 +228,7 @@
           <details class="cw-explore-more"><summary>Explore guides, comparisons &amp; new phones <span aria-hidden="true">＋</span></summary>
           <div class="hero-actions cw-primary-actions" aria-label="Popular ways to start">
             <a class="btn btn-primary" data-analytics-intent="budget_25000" href="/phones/under-25000/">Phones under ₹25k</a>
-            <a class="btn btn-ghost" href="#mobileResearchCatalogue">Browse all phones</a>
+            <a class="btn btn-ghost" href="/phones/" data-home-repository-link>Browse all phones by brand</a>
             <a class="btn btn-ghost" data-analytics-intent="compare" href="/compare/">Compare phones</a>
             <a class="btn btn-ghost" href="/seo/top-30-phone-research-india.html">30 phones to research</a>
             <a class="btn btn-primary" href="/phones/new-india-mobiles/">New India phones</a>
@@ -377,20 +377,19 @@
       <p class="cw-category-research-disclaimer">Accessory and TV research starts with a small curated set and will expand only after manufacturer evidence review. The phone shopping filters do not claim to search these categories.</p>
     </section>
 
-    <section class="container mobile-research-new-section" id="mobileResearchNew" aria-labelledby="mobileResearchNewTitle" hidden>
+    <section class="container mobile-research-new-section" id="mobileResearchNew" aria-labelledby="mobileResearchNewTitle">
       <div class="section-panel premium-panel">
         <div class="section-heading">
           <div>
             <span class="section-kicker">Just added · India smartphone research</span>
             <h2 id="mobileResearchNewTitle">New phones to explore</h2>
-            <p id="mobileResearchNewCount">Loading recently added phones…</p>
-            <p>Open a model to see its specifications and sources.</p>
+            <p id="mobileResearchNewCount">Open a model to see its specifications and sources.</p>
           </div>
           <span class="research-badge">Specs reviewed · Current prices not verified here</span>
         </div>
         <p><a class="btn btn-primary" href="/phones/new-india-mobiles/">See all new phones</a>
           <a class="btn btn-ghost" href="/phones/india-sales-coverage-2026/">See phones from India market reports</a></p>
-        <div id="mobileResearchNewGrid" class="mobile-research-results" aria-live="polite"></div>
+        <div id="mobileResearchNewGrid" class="mobile-research-results"><!-- CW_HOME_RECENT_CARDS --></div>
       </div>
     </section>
 
@@ -434,7 +433,7 @@
         </div>
         <p class="mobile-research-notice">No current price, stock, purchase link or ranking claim is shown here. Battery and camera observations are labelled when they describe the model rather than the exact RAM/storage variant.</p>
         <div id="mobileResearchGrid" class="mobile-research-grid" aria-live="polite">
-          Loading verified mobile research…
+          <p><a href="/compare/">Open phone comparisons →</a></p>
         </div>
       </div>
     </section>
@@ -445,7 +444,7 @@
           <div>
             <span class="section-kicker">Existing mobile inventory</span>
             <h2 id="mobileResearchCatalogueTitle">Explore the phone catalogue</h2>
-            <p id="mobileResearchCatalogueCount">Loading phone catalogue…</p>
+            <p id="mobileResearchCatalogueCount">Filter the documented phone catalogue below.</p>
           </div>
           <span class="research-badge catalogue-badge">Research browsing</span>
         </div>
@@ -458,7 +457,7 @@
           <label>Evidence<select id="mobileResearchCatalogueStatus"><option value="">All evidence statuses</option></select></label>
         </div>
         <div id="mobileResearchCatalogueGrid" class="mobile-research-catalogue-grid" aria-live="polite">
-          Loading existing mobile research…
+          <p><a href="/phones/">Browse documented phone specifications →</a></p>
         </div>
         <button id="mobileResearchCatalogueMore" class="btn btn-ghost catalogue-more" type="button" hidden>Load more research models</button>
       </div>

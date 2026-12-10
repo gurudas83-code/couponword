@@ -34,24 +34,19 @@ class NewMobileVisibleTests(unittest.TestCase):
             self.assertNotIn("price", card)
             self.assertNotIn("stock", card)
 
-    def test_homepage_and_client_show_new_models_not_just_verified_launches(self):
+    def test_homepage_recent_links_no_longer_depend_on_client_fetch(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         js = (ROOT / "mobile-research-preview.js").read_text(encoding="utf-8")
-        self.assertIn('id="mobileResearchNew"', home)
+        self.assertRegex(home, r'id="mobileResearchNew" aria-labelledby="mobileResearchNewTitle">')
         self.assertIn('href="' + HUB + '"', home)
-        self.assertIn("mobileResearchNewCount", home)
-        self.assertIn("india_recent_manufacturer_research.json", js)
-        self.assertIn("card.market_intake === true", js)
-        function = js.split("  function renderNewNoteworthy() {", 1)[1].split(
-            '\n  fetch("/data/mobile_research_preview.json"', 1
-        )[0]
-        self.assertNotIn('card.status === "OFFICIAL_VERIFIED"', function)
-        self.assertNotIn('launch_date_india', function)
-        self.assertIn('recent.slice(0, 6)', function)
-        self.assertIn('researchTitleLink(card)', function)
-        self.assertNotIn('renderRecentPhoneCard(', function)
-        self.assertNotIn('researchPhoneImage(', function)
-        self.assertNotIn('Show all ', function)
+        self.assertIn("<!-- CW_HOME_RECENT_CARDS -->", home)
+        self.assertIn("india_recent_manufacturer_research.json", js)  # Finder still uses actual model intake
+        self.assertNotIn("renderNewNoteworthy", js)
+        for placeholder in (
+            "Loading recently added phones", "Loading verified mobile research",
+            "Loading phone catalogue", "Loading existing mobile research",
+        ):
+            self.assertNotIn(placeholder, home)
 
     def test_built_hub_and_data_have_usable_discovery_paths(self):
         public = ROOT / "public"
@@ -67,6 +62,33 @@ class NewMobileVisibleTests(unittest.TestCase):
         self.assertNotIn('Karbonn Rebel', sources)
         self.assertIn('Source-checked phone answers', sources)
         self.assertIn('Specs reviewed · Current prices not verified here', home)
+        from html.parser import HTMLParser
+
+        class RecentProbe(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = []
+                self.keys = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if attrs.get("class") == "research-model-name-link":
+                    self.links.append(attrs["href"])
+                if tag == "article" and "cw-home-recent-brief" in attrs.get("class", "").split():
+                    self.keys.append(attrs["data-mobile-model-card"])
+
+        section = home.split('id="mobileResearchNew"', 1)[1].split("</section>", 1)[0]
+        parser = RecentProbe()
+        parser.feed(section)
+        self.assertEqual(len(parser.keys), 6)
+        self.assertEqual(len(set(parser.keys)), 6)
+        self.assertEqual(len(parser.links), 6)
+        self.assertIn('23 recently added phones', section)
+        self.assertNotIn('CW_HOME_RECENT_CARDS', section)
+        self.assertIn('href="/phones/all/"', home)
+        self.assertNotIn('India phone repository: all 268 phones', home)
+        for link in parser.links:
+            self.assertTrue((public / link.strip("/") / "index.html").is_file(), link)
         html = (public / HUB.lstrip("/") / "index.html").read_text(encoding="utf-8")
         self.assertIn('rel="canonical" href="https://coupon-world.in' + HUB + '"', html)
         for name in ("Galaxy F70 5G", "17C 5G", "P4s Lite"):
