@@ -38,6 +38,10 @@ _FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "di
 
 
 
+# Explicitly approved, source-backed detail pages. Other recent phones stay noindex.
+INDEXABLE_MODELS = frozenset({"motorola|signature 27"})
+
+
 LEGACY_ROUTES = {
     "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-redmi-17c-5g/",
     "/phones/motorola-signature-27/": "/phones/new-india-mobiles/motorola-signature-27/",
@@ -427,7 +431,7 @@ def _manufacturer_editorial(card, name):
 
 
 def _detail_page(card: dict) -> str:
-    """Model identity and documented facts; not thin indexable SEO or a priced offer."""
+    """Render documented model facts without implying a verified offer."""
     name = _name(card)
     fold6 = card["model_key"] == "vivo|x fold6"
     route = detail_route(card["model_key"])
@@ -618,6 +622,8 @@ def _detail_page(card: dict) -> str:
                "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
                        else ". No price is shown until one is verified."),
                route, body, schema(name, route, "phones"))
+    if key in INDEXABLE_MODELS:
+        return html
     return html.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"', 1)
 
@@ -663,10 +669,18 @@ def publish_recent(destination: Path) -> dict:
     sitemap = destination / "sitemap.xml"
     tree = ET.parse(sitemap)
     root = tree.getroot()
-    if SITE + HUB in {loc.text for loc in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}:
-        raise ValueError("Recent manufacturer hub duplicated in sitemap")
-    item = ET.SubElement(root, f"{{{ns}}}url")
-    ET.SubElement(item, f"{{{ns}}}loc").text = SITE + HUB
+    existing = {loc.text for loc in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
+    approved_routes = [HUB] + [
+        detail_route(card["model_key"]) for card in payload["model_cards"]
+        if card["model_key"] in INDEXABLE_MODELS
+    ]
+    for route in approved_routes:
+        url = SITE + route
+        if url in existing:
+            raise ValueError("Recent manufacturer URL duplicated in sitemap: " + route)
+        item = ET.SubElement(root, f"{{{ns}}}url")
+        ET.SubElement(item, f"{{{ns}}}loc").text = url
+        existing.add(url)
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print(len(payload["model_cards"]), "recent manufacturer-sourced India phone models available in research")
     return payload

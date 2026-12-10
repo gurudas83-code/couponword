@@ -56,6 +56,14 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 Path(folder) / "sitemap.xml", encoding="utf-8"
             )
             payload = publish_recent(Path(folder))
+            sitemap = ET.parse(Path(folder) / "sitemap.xml")
+            canonical = "https://coupon-world.in/phones/new-india-mobiles/motorola-signature-27/"
+            self.assertEqual({node.text for node in sitemap.findall(f".//{{{ns}}}loc")}, {
+                "https://coupon-world.in/phones/new-india-mobiles/", canonical,
+            })
+            legacy = (Path(folder) / "phones/motorola-signature-27/index.html").read_text()
+            self.assertIn('name="robots" content="noindex,follow"', legacy)
+            self.assertIn(f'rel="canonical" href="{canonical}"', legacy)
             output = Path(folder) / "data/india_recent_manufacturer_research.json"
             self.assertEqual(json.loads(output.read_text(encoding="utf-8")), payload)
             page = Path(folder) / "phones/new-india-mobiles/index.html"
@@ -128,7 +136,12 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertEqual(len(card["detail_review"]["highlights"]), 4)
                 self.assertGreaterEqual(content.count('<ul class="spec-rows"><li>'), 1)
                 self.assertGreaterEqual(content.count('class="spec-source-mark"'), 2)
-                self.assertIn('name="robots" content="noindex,follow"', content)
+                if card["model_key"] == "motorola|signature 27":
+                    self.assertIn('name="robots" content="index,follow"', content)
+                    self.assertNotIn("noindex", content)
+                    self.assertIn(f'rel="canonical" href="{canonical}"', content)
+                else:
+                    self.assertIn('name="robots" content="noindex,follow"', content)
                 self.assertIn('Maker source', content)
 
 

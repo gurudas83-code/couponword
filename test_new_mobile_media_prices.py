@@ -48,7 +48,8 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 self.assertIn("NOT AN ACTUAL PRODUCT PHOTO", artwork)
                 self.assertNotIn("<image", artwork)
                 html = (target / row["detail_url"].lstrip("/") / "index.html").read_text("utf-8")
-                self.assertIn('name="robots" content="noindex,follow"', html)
+                robots = "index,follow" if row["model_key"] == "motorola|signature 27" else "noindex,follow"
+                self.assertIn(f'name="robots" content="{robots}"', html)
                 self.assertIn(row["research_art_url"], html)
                 if row["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
                     self.assertIn("confirm current price, stock and seller warranty at the store", html)

@@ -764,7 +764,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_recent_motorola_signature_27_makes_variant_scope_clear(self):
         page = (PUBLIC / 'phones/new-india-mobiles/motorola-signature-27/index.html').read_text(encoding="utf-8")
-        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter']:
+        for value in ['buyer-verdict', 'buyer-comparison', 'index,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter']:
             self.assertIn(value, page)
 
     def test_remaining_market_apple_iphone_17(self):
@@ -1037,7 +1037,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 8 + len(expected_under25),  # +1: /phones/all/ repository
+            len(self.selected) + 9 + len(expected_under25),  # includes the approved Motorola Signature 27 detail
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
