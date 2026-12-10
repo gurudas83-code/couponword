@@ -1,3 +1,5 @@
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,7 +53,22 @@ class FlagshipComparisonPublisherTest(unittest.TestCase):
             self.assertNotIn('id="buyer-variants"', comparison)
             self.assertIn("Would you choose the vivo X500 Pro over the iPhone 18 Pro?", comparison)
             self.assertIn("₹1,49,999", comparison)
-            self.assertIn("₹1,79,900", comparison)
+            self.assertIn("₹1,64,900", comparison)
+            self.assertIn("₹1,64,900", iphone)
+            self.assertNotIn("₹1,79,900", iphone + comparison)
+            self.assertIn('name="robots" content="index,follow"', iphone)
+            schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', iphone).group(1))
+            self.assertEqual(schema["@type"], "Product")
+            self.assertEqual(schema["name"], "iPhone 18 Pro")
+            offer = schema["offers"]
+            self.assertEqual(offer["@type"], "Offer")
+            self.assertEqual((offer["price"], offer["priceCurrency"]), (164900, "INR"))
+            self.assertEqual(offer["name"], "iPhone 18 Pro, 256 GB, Silver")
+            self.assertTrue(offer["url"].endswith("/6.3%22-display-256gb-silver"))
+            self.assertIn(offer["url"], iphone)
+            self.assertNotIn("availability", offer)
+            self.assertNotIn("review", schema)
+            self.assertNotIn("aggregateRating", schema)
 
             root_xml = ET.parse(root / "sitemap.xml").getroot()
             locs = {node.text for node in root_xml.iter() if node.tag.endswith("loc")}
