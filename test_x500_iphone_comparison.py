@@ -40,6 +40,11 @@ class FlagshipComparisonPublisherTest(unittest.TestCase):
                           'href="/phones/vivo-x200-pro/"', 'href="/phones/new-india-mobiles/vivo-x500-pro-max/"'):
                 self.assertIn(value, vivo)
             self.assertIn("https://www.apple.com/in/iphone-18-pro/", iphone)
+            self.assertIn("Up to 50% in about 15 min", iphone)
+            self.assertIn("60 W or higher adapter", iphone)
+            self.assertIn("Up to 25 W with compatible MagSafe or Qi2 equipment", iphone)
+            self.assertNotIn(">60 W charging</small>", iphone)
+            self.assertNotIn(">35 W charging</small>", iphone)
             for marker in ('id="buyer-comparison"', 'id="buyer-variants"', 'id="buyer-faq"', "4× dedicated telephoto", "8× optical-quality", "/phones/apple-iphone-17-pro/"):
                 self.assertIn(marker, iphone)
             self.assertNotIn('id="buyer-variants"', vivo)

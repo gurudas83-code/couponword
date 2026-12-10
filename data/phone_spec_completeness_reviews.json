@@ -3019,6 +3019,12 @@
       "source_kind": "phone_manufacturer",
       "source_url": "https://support.apple.com/en-in/111866",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists the iPhone SE (3rd generation) as compatible with iOS 27 (checked 10 December 2026). The compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/guide/iphone/iphe3fa5df43/27/ios/27",
+          "checked_on": "2026-12-10"
+        },
         "cpu_layout": {
           "label": "CPU layout",
           "value": "6 cores (2 performance + 4 efficiency)"
@@ -3388,8 +3394,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "wifi": {
           "label": "Wi-Fi (India)",
@@ -3508,8 +3514,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3626,8 +3632,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3744,8 +3750,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3872,8 +3878,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
