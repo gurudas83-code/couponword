@@ -747,6 +747,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', 'optical stabilization on the main camera', '90 Hz', '6 GB + 128 GB', '8 GB + 256 GB']:
             self.assertIn(value, page)
 
+    def test_market_poco_x8_5g_makes_variant_scope_clear(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/poco-x8-5g/index.html').read_text(encoding="utf-8")
+        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '9,000 mAh', '8,340 mAh', '6 GB + 128 GB', '8 GB + 256 GB', '6,550 mAh']:
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
