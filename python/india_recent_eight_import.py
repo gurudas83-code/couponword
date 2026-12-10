@@ -430,6 +430,46 @@ def _manufacturer_editorial(card, name):
     return status, notes
 
 
+_REBEL_REVIEW = "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/"
+_REBEL_LAUNCH = "https://www.91mobiles.com/hub/karbonn-rebel-pro-launched-india-price-specifications/"
+
+
+def _rebel_detail_rows(base_rows, extra_rows):
+    """Select one public row per fact without deleting catalogue evidence."""
+    extras = {
+        "Ingress protection": "ip_rating", "Bluetooth": "bluetooth",
+        "Biometrics": "biometrics", "Wired audio": "wired_audio",
+        "Wired charging": "charging_description",
+        "Software / security support": "operating_system",
+        "Display refresh rate": "display_refresh_rate",
+    }
+    replaces = {"durability", "audio", "wireless_connectivity", "security",
+                "in_box", "charging_description", "operating_system"}
+    rows = []
+    for row in base_rows:
+        key = row["key"]
+        if key in replaces:
+            continue
+        if key == "chipset":
+            row = dict(row, value="MediaTek Helio G81 (octa-core, 4G; reviewed India unit)",
+                       source=_REBEL_REVIEW, source_label="Independent hands-on review")
+        elif key == "display_type_description":
+            row = dict(row, value="6.75-inch display")
+        elif key == "memory_storage_description":
+            row = dict(row, value="Campaign lists up to 6 GB RAM and 128 GB storage; check the exact seller variant.")
+        rows.append(row)
+    for row in extra_rows:
+        label = row["label"]
+        if label == "Display refresh rate":
+            row = dict(row, value="Up to 90 Hz (reviewed India unit)",
+                       source=_REBEL_REVIEW, source_label="Independent hands-on review")
+        rows.append(dict(row, key=extras.get(label, row["key"])))
+    rows.append({"key": "front_camera_system", "label": "Front camera",
+                 "value": "5 MP (reviewed India unit)", "source": _REBEL_REVIEW,
+                 "source_label": "Independent hands-on review"})
+    return rows
+
+
 def _detail_page(card: dict) -> str:
     """Render documented model facts without implying a verified offer."""
     name = _name(card)
@@ -446,10 +486,15 @@ def _detail_page(card: dict) -> str:
     )
     from python.spec_sheet import render as render_spec_sheet
     from python.phone_spec_completeness_reviews import extra_spec_entries
-    sheet = render_spec_sheet([{"key": key, "label": _field_name(key),
-                                "value": _unit_style(short_gpu(field) if key == 'gpu' else field["value"]),
-                                "source": field["source_url"], "source_label": display_label(field) if key == 'gpu' else 'Maker source'}
-                               for key, field in card["specifications"].items()] + extra_spec_entries(card))
+    base_rows = [{"key": key, "label": _field_name(key),
+                  "value": _unit_style(short_gpu(field) if key == 'gpu' else field["value"]),
+                  "source": field["source_url"],
+                  "source_label": display_label(field) if key == 'gpu' else 'Maker source'}
+                 for key, field in card["specifications"].items()]
+    added_rows = extra_spec_entries(card)
+    rebel = card["model_key"] == "karbonn|rebel"
+    sheet = render_spec_sheet(_rebel_detail_rows(base_rows, added_rows) if rebel
+                              else base_rows + added_rows)
     links = "".join(
         '<li><a href="' + escape(x["url"], quote=True) +
         '" target="_blank" rel="noopener noreferrer nofollow' +
@@ -510,8 +555,22 @@ def _detail_page(card: dict) -> str:
             '<time datetime="2026-11-29">29 November 2026</time>. '
             'Check the variant and delivery PIN on Flipkart.</p>'
         )
-    if card["model_key"] == 'karbonn|rebel':
-        intro = '<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel?</h2><p><strong>Consider the standard Rebel if battery capacity is more important to you than a high-refresh display.</strong> Karbonn lists 7,000 mAh and up to 18 W charging. The screen is HD+, so it is not the choice for sharp small text.</p><h3 id="buyer-variants">Which India version?</h3><p>The campaign mentions up to 6 GB and 128 GB. India coverage names differing RAM options, so read the exact seller’s physical RAM and storage separately before you buy.</p><h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel-pro/">Rebel Pro</a> has a 120 Hz HD+ display and supports 20 W charging, but its listed battery is 6,000 mAh. Check whether screen motion or listed capacity matters more.</p><details><summary>Does the Rebel Pro have the larger battery?</summary><p>No. The maker lists 7,000 mAh on the standard Rebel and 6,000 mAh on the Rebel Pro. There is no runtime measurement in those capacity figures.</p></details><p><a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a> · <a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a>.</p></section>' + intro
+    if rebel:
+        intro = intro.replace("Reviewed against the linked India manufacturer source.",
+                              "Karbonn campaign plus independent India handset evidence where labelled.")
+        editorial = editorial.replace("The specification table links each listed value to its India manufacturer source.",
+                                      "Each specification links to its source, including independent handset testing where the campaign does not give a number.")
+        intro = """<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel?</h2>
+<p><strong>Choose the standard Rebel for its larger listed battery if you do not need 5G.</strong> The trade-off is a lower refresh rate than the Pro and an HD+ screen.</p>
+<h3 id="buyer-variants">Which India version?</h3><p>Check the seller's exact physical RAM and internal storage: launch and hands-on reports describe different configurations.</p>
+<h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel-pro/">Rebel Pro</a> has a 120 Hz HD+ screen and supports 20 W charging, but lists a smaller battery: 6,000 mAh versus 7,000 mAh.</p>
+<p><a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a> · <a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a>.</p></section>""" + intro
+        price_note = (
+            '<p><strong>Reported India launch price: ₹11,999</strong> on '
+            '<time datetime="2026-11-02">2 November 2026</time>, before bank discounts. '
+            f'<a href="{_REBEL_LAUNCH}" rel="noopener noreferrer">India launch report</a>.</p>'
+            '<p><strong>Current price unavailable.</strong> Check today’s price and delivery for your PIN with the retailer.</p>'
+        )
     if card["model_key"] == 'karbonn|rebel pro':
         intro = '<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel Pro?</h2><p><strong>Choose the Rebel Pro over the standard Rebel if you prefer the 120 Hz screen and the 20 W charging support.</strong> The display is still HD+, and the Pro’s listed battery capacity is smaller.</p><h3 id="buyer-variants">Which India version?</h3><p>The campaign lists expandable storage up to 1 TB, but does not reconcile the RAM pairings in launch coverage. Confirm the seller’s physical RAM and internal capacity; a microSD card does not add RAM.</p><h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel/">standard Rebel</a> lists 7,000 mAh versus the Pro’s 6,000 mAh. Choose the standard model if the larger listed battery matters more than the Pro’s screen refresh rate.</p><details><summary>Is the Pro handset weight confirmed?</summary><p>Not in the exact India sources checked. Use a confirmed handset-only figure, not a seller’s packed shipping weight.</p></details><p><a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a> · <a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a>.</p></section>' + intro
     if card["model_key"] == 'motorola|signature 27':
@@ -617,11 +676,15 @@ def _detail_page(card: dict) -> str:
             + '">India manufacturer source</a>. Coupon World did not lab-test this phone. '
             + 'Retailer links open searches, not verified offers. As an Amazon Associate I earn from qualifying purchases.</p></section></article>'
         )
+    description = (
+        "Karbonn Rebel 4G India specifications, manufacturer and hands-on sources, "
+        "reported launch price and how it differs from the Rebel Pro."
+        if rebel else name + " specifications for India, each linked to the maker's own India page, "
+        "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
+                                        else ". No price is shown until one is verified.")
+    )
     html = doc(name + (" India: Buying Advice, Variants & Specs" if key in {"oppo|f35 5g", "oppo|f35 pro 5g"} else " — manufacturer-source India specifications"),
-               name + " specifications for India, each linked to the maker's own India page, "
-               "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
-                       else ". No price is shown until one is verified."),
-               route, body, schema(name, route, "phones"))
+               description, route, body, schema(name, route, "phones"))
     if key in INDEXABLE_MODELS:
         return html
     return html.replace('name="robots" content="index,follow"',
