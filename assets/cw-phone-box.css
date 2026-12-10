@@ -1,0 +1,7 @@
+.cw-phone-box{margin:1rem 0;padding:.8rem 1rem;border:1px solid #a6bbc9;border-radius:12px;overflow-wrap:anywhere}
+.cw-phone-box summary{cursor:pointer;font-weight:700;min-height:1.5rem}
+.cw-phone-box summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cw-phone-box summary small{display:inline-block;margin-inline-start:.55rem;padding:.1rem .45rem;border:1px solid currentColor;border-radius:1rem}
+.cw-phone-box h3{margin:1rem 0 .3rem;font-size:1rem}
+.cw-phone-box p,.cw-phone-box li{margin:.3rem 0;line-height:1.55}
+.cw-phone-box .cw-box-source{font-size:.88em}

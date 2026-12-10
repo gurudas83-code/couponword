@@ -835,6 +835,13 @@ def build(output: Path) -> Path:
     from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
     publish_x500_iphone_comparison(output)
 
+    from python.phone_box_protection import publish as publish_phone_buyer_extras
+    buyer_extras = publish_phone_buyer_extras(output)
+    print("Phone buyer extras:", len(buyer_extras["pages"]), "detail pages;",
+          len(buyer_extras["box_pages"]), "with sourced box notes;",
+          len(buyer_extras["rated_pages"]), "with source-backed IP ratings;",
+          len(buyer_extras["archive_entries"]), "catalogue-only cards with evidence")
+
     # The source sitemap still lists historical catalogue URLs. Keep those
     # pages online, but do not encourage indexing without current offer proof.
     _prune_unverified_product_sitemap_entries(output)
