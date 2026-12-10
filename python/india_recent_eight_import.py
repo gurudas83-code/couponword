@@ -513,6 +513,13 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "samsung|galaxy f70 5g":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the Galaxy F70 5G?</h2>
+<p><strong>Consider the base F70 5G if you specifically want a 50 MP main camera with optical image stabilization.</strong> Samsung calls that feature No Shake Cam. It is not a promise of blur-free results. The reviewed SM-E176E lists 5,000 mAh and up to 25 W charging.</p>
+<h3>Which India variant?</h3><p>The two reviewed Samsung India options are 4 GB + 128 GB and 6 GB + 128 GB. Choose 6 GB to get more physical RAM without changing storage. Check the exact model code and box contents before paying; a listing does not establish stock.</p>
+<h3 id="buyer-comparison">Galaxy F70 5G vs Galaxy F70 Pro 5G</h3><p>The <a href="/phones/samsung-galaxy-f70-pro-5g/">F70 Pro</a> lists 6,000 mAh and 45 W, and has a reviewed 8 GB + 256 GB model. Compare for battery capacity or storage, not because the base F70 shares its name.</p>
+<details><summary>Does the base F70 include a 25 W charger?</summary><p>Samsung describes the compatible 25 W charger as sold separately. Compare the exact package, not just the maximum rate.</p></details>
+<p><a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/">Samsung India 4/128 source</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/">Samsung India 6/128 source</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-256gb-sm-e476bzkgins/">Samsung India Pro comparison source</a></p></section>""" + intro
     if card["model_key"] == "vivo|x500 pro max":
         intro = """<section id="buyer-verdict"><h2>Who should buy the vivo X500 Pro Max?</h2>
 <p><strong>Consider it if you want a larger 6.85-inch display and a built-in stabilized 200 MP telephoto without buying a foldable.</strong> vivo lists 7,800 mAh typical and 7,605 mAh rated. That does not tell you how many hours it will last.</p>
