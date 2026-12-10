@@ -57,7 +57,11 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                     self.assertNotIn("Dated budget reference:", html)
                 else:
                     self.assertIn("Current price unavailable", html)
-                amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] in {"vivo|x fold6", "redmi|a5"} else "Search Amazon")
+                if row["model_key"] == "karbonn|rebel":
+                    amazon_cta = "Check Amazon price for Champagne (4 GB / 128 GB)"
+                    self.assertIn('href="https://www.amazon.in/dp/B0HMRVGQLQ?tag=guru07cc-21"', html)
+                else:
+                    amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] in {"vivo|x fold6", "redmi|a5"} else "Search Amazon")
                 self.assertIn(amazon_cta, html)
                 self.assertIn("Search Flipkart", html)
                 self.assertIn("Search Croma", html)

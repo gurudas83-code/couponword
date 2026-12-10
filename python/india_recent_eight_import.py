@@ -610,10 +610,8 @@ def _detail_page(card: dict) -> str:
         editorial = editorial.replace("The specification table links each listed value to its India manufacturer source.",
                                       "Each specification links to its source, including independent handset testing where the campaign does not give a number.")
         missing_variant = "Exact RAM and storage pairings require confirmation with the manufacturer."
-        intro = intro.replace(missing_variant, _REBEL_VARIANT)
+        intro = intro.replace(missing_variant, "Champagne: 4 GB physical RAM / 128 GB, checked on Amazon India.")
         editorial = editorial.replace(
-            missing_variant, _REBEL_VARIANT
-        ).replace(
             "Exact RAM and storage pairings require confirmation with the manufacturer",
             "The checked Champagne listing has 4 GB physical RAM and 128 GB storage"
         ).replace(
