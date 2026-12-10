@@ -1962,16 +1962,19 @@
       researchNewGrid.innerHTML = "";
       return;
     }
-    var first = recent.slice(0, 6).map(function (card) {
-      return renderRecentPhoneCard(card, inventoryRowsForCard(card));
+    // Keep the homepage short; the full catalogue and results retain their
+    // evidence, images, comparison controls and detailed specifications.
+    researchNewGrid.innerHTML = recent.slice(0, 6).map(function (card) {
+      var facts = compactSpecRows(card, "");
+      var fact = facts.find(function (item) {
+        return /^(battery_mah_typical|battery_capacity_description|battery_and_charging)$/.test(item.key);
+      }) || facts[0];
+      var factText = fact ? String(fact.value) : "";
+      return '<article class="mobile-research-result-card cw-home-recent-brief" data-mobile-model-card="' +
+        escapeHtml(card.model_key) + '"><h3>' + researchTitleLink(card) + '</h3>' +
+        (fact ? '<p><strong>' + escapeHtml(fact.label) + ':</strong> ' + escapeHtml(factText.length > 95 ? factText.slice(0, 92) + "…" : factText) + '</p>' : '') +
+        '</article>';
     }).join("");
-    var rest = recent.slice(6).map(function (card) {
-      return renderRecentPhoneCard(card, inventoryRowsForCard(card));
-    }).join("");
-    researchNewGrid.innerHTML = first + (rest ?
-      '<details class="recent-mobile-more"><summary>Show all ' + recent.length +
-      ' newly added phones (' + (recent.length - 6) + ' more)</summary>' +
-      '<div class="mobile-research-results">' + rest + '</div></details>' : '');
   }
 
   fetch("/data/mobile_research_preview.json", { credentials: "omit" })

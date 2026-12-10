@@ -42,12 +42,16 @@ class NewMobileVisibleTests(unittest.TestCase):
         self.assertIn("mobileResearchNewCount", home)
         self.assertIn("india_recent_manufacturer_research.json", js)
         self.assertIn("card.market_intake === true", js)
-        self.assertIn('Show all ', js)
         function = js.split("  function renderNewNoteworthy() {", 1)[1].split(
             '\n  fetch("/data/mobile_research_preview.json"', 1
         )[0]
         self.assertNotIn('card.status === "OFFICIAL_VERIFIED"', function)
         self.assertNotIn('launch_date_india', function)
+        self.assertIn('recent.slice(0, 6)', function)
+        self.assertIn('researchTitleLink(card)', function)
+        self.assertNotIn('renderRecentPhoneCard(', function)
+        self.assertNotIn('researchPhoneImage(', function)
+        self.assertNotIn('Show all ', function)
 
     def test_built_hub_and_data_have_usable_discovery_paths(self):
         public = ROOT / "public"
@@ -56,6 +60,13 @@ class NewMobileVisibleTests(unittest.TestCase):
         payload = json.loads((public / "data" / PUBLIC_DATA_NAME).read_text(encoding="utf-8"))
         self.assertEqual(payload["mode"], MODE)
         self.assertEqual(len(payload["model_cards"]), 15)
+        home = (public / "index.html").read_text(encoding="utf-8")
+        sources = home.split('id="indiaPhoneSources"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('href="/phones/"', sources)
+        self.assertNotIn('Manufacturer page ↗', sources)
+        self.assertNotIn('Karbonn Rebel', sources)
+        self.assertIn('Source-checked phone answers', sources)
+        self.assertIn('Specs reviewed · Current prices not verified here', home)
         html = (public / HUB.lstrip("/") / "index.html").read_text(encoding="utf-8")
         self.assertIn('rel="canonical" href="https://coupon-world.in' + HUB + '"', html)
         for name in ("Galaxy F70 5G", "17C 5G", "P4s Lite"):
