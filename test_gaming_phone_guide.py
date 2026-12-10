@@ -1,0 +1,44 @@
+import json
+import unittest
+from pathlib import Path
+
+from python.gaming_phone_guide import _observation, choose
+
+PUBLIC=Path(__file__).parent / "public"
+EN="/answers/gaming-phone-under-30000/"
+HI="/hi/answers/gaming-phone-under-30000/"
+
+
+def card(k,ram=8,disk=128,price=16999,url="https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8",stock="STOCK_NOT_CONFIRMED"):
+    return {"model_key":k,"research_budget_reference":{"ram_gb":ram,"storage_gb":disk,
+            "reference_price_inr":price,"checked_at":"2026-12-11","source_url":url,"stock_indication":stock}}
+
+
+class GamingGuideTests(unittest.TestCase):
+    def test_exact_ram_budget_identity_and_stock_gate(self):
+        x=card("realme|p3")
+        self.assertEqual(_observation(x)[3],16999)
+        for y in (card("realme|p3",ram=6),card("realme|p3",disk=64),
+                  card("realme|p3",price=30000),card("realme|p3",url="https://www.flipkart.com/search?q=p3"),
+                  card("realme|p3",stock="OUT_OF_STOCK"),card("realme|16x 5g"),card("realme|narzo 100 lite 5g frost")):
+            self.assertIsNone(_observation(y))
+        duplicate=card("poco|x7 pro 5g",disk=256,price=23999,url="https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb/")
+        self.assertEqual(choose([x,duplicate,dict(duplicate,model_key="poco|x7 pro")]),[duplicate,x])
+
+    def test_live_guide_output_shape_and_evidence(self):
+        for route in EN,HI:
+            s=(PUBLIC / route.strip("/") / "index.html").read_text()
+            self.assertIn(f'<link rel="canonical" href="https://coupon-world.in{route}">',s)
+            self.assertEqual(s.count('<tr id="gaming-'),5)
+            self.assertEqual(s.count('data-label='),25)
+            self.assertLess(s.index('id="gaming-oppo-k13-turbo"'),s.index('id="gaming-realme-p3"'))
+            self.assertNotIn('id="gaming-realme-16x-5g"',s)
+            for item in ('50 MP','₹27,999','₹16,999','115 FPS','Dimensity 8400-Ultra','realme.com/in/realme-p4x-5g/specs','91mobiles.com/reviews/poco-x7-pro-review/'):
+                self.assertIn(item,s)
+            for item in ('₹35,000','Pixel 7a','Thunder','Nothing Phone','Current price check'):
+                self.assertNotIn(item,s)
+        d=json.loads((PUBLIC / 'data/mobile_query_answer_coverage.json').read_text())
+        row=next(r for r in d['answers'] if r['route']==EN)
+        self.assertEqual(len(row['matched_model_keys']),5)
+        self.assertEqual(row['price_weight'],0)
+        self.assertFalse(row['live_offer'])

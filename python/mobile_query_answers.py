@@ -895,15 +895,20 @@ def publish_answers(destination):
         if focus:
             rows=sort_rows(rows,focus['sort'],spec,model_title,[x[6:] for x in g['preferred'] if x.startswith('brand_')])
             rows=dedupe_rows(rows,spec,model_title)
-        from python import student_phone_guide as student
+        from python import gaming_phone_guide as gaming, student_phone_guide as student
         student_focus=bool(focus and norm(g['query'])==student.QUERY)
+        gaming_focus=bool(focus and norm(g['query'])==gaming.QUERY)
         if student_focus:
             rows=student.choose(rows,cards)
+        elif gaming_focus:
+            rows=gaming.choose(rows)
         for hi in (False,True):
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             if student_focus:
                 body=student.body(rows,hi,title,model_title,phone_page)
+            elif gaming_focus:
+                body=gaming.body(rows,hi,title,phone_page)
             elif focus:
                 body=focused_body(g,rows,cards,hi,focus,title,existing)
             else:
@@ -934,9 +939,13 @@ def publish_answers(destination):
                 search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
                                  else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
                                 if student_focus else meta_description(title,rows,hi))
-                save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,
-                                               reviewed=student.REVIEWED if student_focus else REVIEWED))
-        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
+                latest=student.REVIEWED if student_focus else REVIEWED
+                if gaming_focus:
+                    search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi
+                                    else "Compare gaming phones under ₹30,000 by chipset, GPU, physical RAM, exact dated prices and sustained gaming tests.")
+                    latest=gaming.REVIEWED
+                save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,reviewed=latest))
+        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or gaming_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
         groups={}
