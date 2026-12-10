@@ -767,6 +767,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter']:
             self.assertIn(value, page)
 
+    def test_remaining_market_apple_iphone_17(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/apple-iphone-17/index.html').read_text(encoding="utf-8")
+        for value in ('up to 120 Hz', 'noindex,follow', 'id="buyer-comparison"', 'https://support.apple.com/en-in/125089', 'https://support.apple.com/en-in/125090'):
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
