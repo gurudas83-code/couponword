@@ -126,6 +126,12 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <h3>Which India variant?</h3><p>Match the full model name and storage before paying. Avoid confusing this 5G phone with a 4G Shark listing or treating a saved listing price as today's checkout price.</p>
 <h3 id="buyer-comparison">Shark 2 5G vs Virat V1 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-virat-v1-5g/">Virat V1 5G</a> listing gives you 128 GB with 4 GB RAM instead of 64 GB. Both listings show 6,000 mAh. Compare storage and payable price, not runtime inferred from capacity.</p>
 <p><a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a> · <a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed Virat V1 5G 4/128 listing</a></p></section>"""
+    if model["route"] == "lava-bold-n2-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Lava Bold N2 5G?</h2>
+<p><strong>Consider the India Bold N2 5G if you want a large 120 Hz screen and a 6,000 mAh listed battery for everyday use.</strong> The reviewed 64 GB listing specifies a 6.75-inch HD+ screen. A high refresh rate does not make it Full HD+.</p>
+<h3>Which India variant?</h3><p>The reviewed Billionaire Blue listing is 4 GB physical RAM + 64 GB storage. An advertised 4 GB of virtual memory is not extra physical RAM. Confirm any 128 GB listing and its box contents separately before paying.</p>
+<h3 id="buyer-comparison">Bold N2 5G vs Lava Shark 2 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-shark-2-5g/">Shark 2 5G</a> pack also lists 4 GB + 64 GB and 6,000 mAh. Compare actual seller warranty, delivered price and the included adapter. Do not transfer specifications from Bold N2 4G or Bold N2 Lite.</p>
+<p><a href="https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e">Reviewed Bold N2 5G India 4/64 listing</a> · <a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a></p></section>"""
     return f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
 <section class="review-hero"><div><p class="review-kicker">India model guide · {esc(checked)} IST</p>
 <h1>{name}</h1><p>{esc(model["highlight"])}</p></div>
