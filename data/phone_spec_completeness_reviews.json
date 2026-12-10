@@ -7599,6 +7599,12 @@
           "source_url": "https://www.bajajfinserv.in/bmall/lava-shark-2-5g-64-gb-storage-arya-blue-4-gb-ram-smartphone/p/29185",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "An India hands-on review reports one major Android upgrade and two years of security patches for the Shark 2 5G.",
+          "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -7846,10 +7852,10 @@
           "source_kind": "exact_india_listing"
         },
         "front_camera_detail": {
-          "label": "Front camera",
-          "value": "8 MP",
-          "source_kind": "exact_launch_report",
-          "source_url": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514"
+          "label": "Selfie camera",
+          "value": "8 MP output is listed; the India launch specification marks it as software-interpolated. Native sensor resolution was not confirmed.",
+          "source_url": "https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999",
+          "source_kind": "exact_launch_report"
         },
         "ip_rating": {
           "label": "Ingress protection",
@@ -7864,8 +7870,9 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Android 16 at launch",
-          "source_kind": "exact_india_listing"
+          "value": "Android 16 at launch; the India launch announcement specifies one major Android upgrade and two years of security updates.",
+          "source_url": "https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
         },
         "storage_gb": {
           "label": "Storage",
@@ -7936,6 +7943,24 @@
           "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 550 nits in High Brightness Mode, as reported at the India launch.",
+          "source_url": "https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Up to 1 TB via microSD, using the shared second SIM position.",
+          "source_url": "https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999",
+          "source_kind": "exact_launch_report"
+        },
+        "sim_type": {
+          "label": "SIM and microSD slot",
+          "value": "Hybrid tray: two nano-SIMs, or one nano-SIM plus microSD, as listed for the India launch pack.",
+          "source_url": "https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999",
+          "source_kind": "exact_launch_report"
         }
       }
     },

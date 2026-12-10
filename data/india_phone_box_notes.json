@@ -440,5 +440,30 @@
         "चार्जर दर्ज है; सही पैक का वॉटेज विक्रेता से जाँचें"
       ]
     ]
+  },
+  "lava|virat v1 pro 5g": {
+    "source": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+    "included": [
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "Charger",
+        "चार्जर"
+      ],
+      [
+        "SIM eject pin",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Back cover",
+        "बैक कवर"
+      ]
+    ],
+    "fit_note": [
+      "This list is for the exact India LXX527 Spiti Frost 6 GB / 128 GB Flipkart pack. A screen protector is not confirmed by that listing.",
+      "यह सूची Flipkart के LXX527 Spiti Frost 6 GB / 128 GB भारतीय पैक की है। लिस्टिंग में स्क्रीन प्रोटेक्टर की पुष्टि नहीं है।"
+    ]
   }
 }
