@@ -120,6 +120,12 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <h3>Which India variant?</h3><p>The reviewed Power Black listings are 4 GB + 128 GB and 6 GB + 128 GB. They have equal storage, so pick 6 GB if you need more physical RAM. A listing does not establish stock or the final payable price.</p>
 <h3 id="buyer-comparison">POCO C85 5G vs Redmi A7 Pro 5G</h3><p>The <a href="/phones/under-15000/redmi-a7-pro-5g/">Redmi A7 Pro 5G</a> lists 15 W charging and 7.5 W wired reverse charging. The C85 listings quote higher charging rates, but neither figure tells you how fast the phone will charge in everyday use.</p>
 <p><a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad">India POCO C85 4/128 listing</a> · <a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm2003fa46382ff">India POCO C85 6/128 listing</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India comparator specifications</a></p></section>"""
+    if model["route"] == "lava-shark-2-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Lava Shark 2 5G?</h2>
+<p><strong>Consider the reviewed India 4 GB + 64 GB Shark 2 5G for calls and basic apps if 64 GB is enough.</strong> The Sonar Gold listing shows a 6,000 mAh battery, Unisoc T8200 and a 13 MP rear camera. These facts are tied to that listing, not every similarly named Shark handset.</p>
+<h3>Which India variant?</h3><p>Match the full model name and storage before paying. Avoid confusing this 5G phone with a 4G Shark listing or treating a saved listing price as today's checkout price.</p>
+<h3 id="buyer-comparison">Shark 2 5G vs Virat V1 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-virat-v1-5g/">Virat V1 5G</a> listing gives you 128 GB with 4 GB RAM instead of 64 GB. Both listings show 6,000 mAh. Compare storage and payable price, not runtime inferred from capacity.</p>
+<p><a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a> · <a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed Virat V1 5G 4/128 listing</a></p></section>"""
     return f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
 <section class="review-hero"><div><p class="review-kicker">India model guide · {esc(checked)} IST</p>
 <h1>{name}</h1><p>{esc(model["highlight"])}</p></div>
