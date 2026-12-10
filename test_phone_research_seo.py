@@ -613,6 +613,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '33 W wired charging', '10 W wired reverse charging', '4 GB + 128 GB', '6 GB + 128 GB']:
             self.assertIn(token, page)
 
+    def test_lava_virat_v1_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/lava-virat-v1-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '198 g', '4 GB + 128 GB', '6 GB + 128 GB', 'itm11c9a497c9644']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",

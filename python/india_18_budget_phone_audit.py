@@ -358,6 +358,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Infinix India shows 8 GB physical RAM and 256 GB storage. Treat marketed extended memory as separate from the physical RAM. Confirm the exact model and accessory contents before checkout.</p>
 <h3 id="buyer-comparison">Note 40 5G vs Note 40X 5G</h3><p>The similarly named <a href="/phones/under-15000/infinix-note-40x-5g/">Note 40X 5G</a> is model X6838 and lists 18 W wired charging. Do not carry over the Note 40 wireless-charging claim to its 40X namesake.</p>
 <p><a href="https://infinixmobiles.in/pages/note-40-5g-specs">Infinix India Note 40 5G specifications</a> · <a href="https://infinixmobiles.in/products/note-40-5g">India configuration</a> · <a href="https://infinixmobiles.in/pages/note-40x-5g-specs">India Note 40X specifications</a></p></section>"""
+    if model["slug"] == "lava-virat-v1-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Lava Virat V1 5G?</h2>
+<p><strong>Consider it for 5G and a 6,000 mAh listed battery if a 720 × 1600 screen suits you.</strong> The reviewed Arya Blue India listing identifies 4 GB + 128 GB and 198 g. This is not a weight claim about the 64 GB model or any of the Pro variants.</p>
+<h3>Which India variant?</h3><p>Confirm the selected 128 GB or 64 GB option in the retailer's title. A listing URL may still show a different selected storage option. Check the final seller and condition before comparing a dated price.</p>
+<h3 id="buyer-comparison">Virat V1 5G vs Virat V1 Pro 5G</h3><p>The <a href="/phones/under-15000/lava-virat-v1-pro-5g/">Virat V1 Pro 5G</a> India reference is the Spiti Frost 6 GB + 128 GB model. Compare it for more physical RAM; do not transfer specifications or prices from that model to this 4 GB handset.</p>
+<p><a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed India Arya Blue 4/128 source</a> · <a href="https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e">Reviewed India Virat V1 Pro 6/128 source</a></p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
