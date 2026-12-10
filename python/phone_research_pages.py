@@ -1001,13 +1001,17 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
             if key not in keys:
                 sheet_entries.append({"key": key, "label": label, "value": value,
                                       "source": url, "source_label": "Manufacturer India source"})
-    spec_sheet_html = render_spec_sheet(sheet_entries + extra_entries,
+    from python.phone_page_polish import clean_sheet, covered_unknowns, launch_note
+    model_key = card["model_key"]
+    historical_price = launch_note(model_key)
+    spec_sheet_html = render_spec_sheet(clean_sheet(model_key, sheet_entries + extra_entries),
                                         sources_note="Specs from the maker, not a hands-on review.")
     missing = missing_labels(card, specs)
     if guide:
         # Topics the buyer guide answers from the maker's page are no longer "unknown".
         resolved = {str(x).casefold() for x in guide.get("resolved_unknowns") or []}
         missing = [label for label in missing if label.casefold() not in resolved]
+    missing = [label for label in missing if label.casefold() not in covered_unknowns(model_key)]
     # Mid-sentence list: lowercase plain words, keep acronyms (GPU, OIS, OS).
     incomplete = ", ".join(label if label[:2].isupper() else label[:1].lower() + label[1:] for label in missing)
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
@@ -1109,10 +1113,12 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     else:
         guide_top = f'<p class="lead">{esc(description)}</p>\n'
         guide_mid = guide_end = ""
+    budget_guide = (link("/seo/phones-under-10000.html", "Browse the under-₹10k buying guide")
+                    if model_key == "redmi|a3x" else link("/phones/under-25000/", "Browse the under-₹25k guide"))
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA SMARTPHONE RESEARCH / MANUFACTURER SOURCES</div>
 <h1>{esc(headline)}</h1>
-{guide_top}<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
+{guide_top}{historical_price}<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
 {date_label}
 {checked_sources}
 {photo_html}
@@ -1126,24 +1132,29 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 {guide_mid}{iphone_compare}<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
-<p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
+<p>{link("/compare/", "Open the phone comparison workspace")} · {budget_guide} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
 {guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if buyer_note:
         description = f"{title} India buying guide: who it suits, which storage to pick, trade-offs and source-linked specifications."
         seo_title = f"{title} India: Buying Advice, Variants & Specs"
-        # Keep a credited model photo, but don't lead with generic artwork.
+        # Keep a credited model photo. Only the explicitly reviewed F70 Pro
+        # uses a labelled, compact generic illustration below the comparison.
         exact_variants = (
             '<h3>Exact configurations and sources</h3><ul>' + "".join(variant_entries) + '</ul>'
             if variant_entries else ""
         )
         model_key = card["model_key"]
+        buyer_photo = photo_html if photo else ""
+        if not buyer_photo and model_key == "samsung|galaxy f70 pro 5g":
+            from python.product_artwork import artwork_figure
+            buyer_photo = artwork_figure(PHONE_ART, "mobile-fact-media", size=144)
         buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
-                                                  photo_html if photo else "", exact_variants, model_key)
+                                                  buyer_photo, exact_variants, model_key)
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
-{buyer_content}
+{historical_price}{buyer_content}
 {iphone_compare}<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
 <details><summary>Unknowns and purchasing limitations</summary><p>Buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
