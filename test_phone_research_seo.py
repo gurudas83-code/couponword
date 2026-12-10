@@ -656,6 +656,12 @@ class ResearchSeoTests(unittest.TestCase):
             for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '5,000 mAh', '10 W', '4 GB + 128 GB', '90 Hz']:
                 self.assertIn(token, page)
 
+    def test_samsung_galaxy_f05_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/samsung-galaxy-f05/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP', '4 GB + 64 GB', '25 W', '1 TB']:
+                self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
