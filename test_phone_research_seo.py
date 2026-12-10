@@ -757,6 +757,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '7,000 mAh', '18 W charging', '6,000 mAh', '120 Hz']:
             self.assertIn(value, page)
 
+    def test_recent_karbonn_rebel_pro_makes_variant_scope_clear(self):
+        page = (PUBLIC / 'phones/new-india-mobiles/karbonn-rebel-pro/index.html').read_text(encoding="utf-8")
+        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '120 Hz screen', '20 W charging', '6,000 mAh', 'handset weight confirmed']:
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
