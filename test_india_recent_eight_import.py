@@ -1,5 +1,6 @@
 """Regression checks for thirteen new India manufacturer-linked research models."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -128,6 +129,17 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     if card["model_key"] != "motorola|signature 27":
                         self.assertIn("AI-generated illustration · NOT an actual model photo", content)
                     self.assertIn("Current price unavailable", content)
+                if card["model_key"] == "karbonn|rebel":
+                    rows = re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', content)
+                    for value in ("650 nits", "Android 16", "Bluetooth 5.0", "3.5 mm", "IP64",
+                                  "fingerprint unlock", "90 Hz", "5 MP (reviewed India unit)"):
+                        self.assertEqual(sum(value in row for _, row in rows), 1, value)
+                    self.assertNotIn("supported network bands, refresh rate", content)
+                    self.assertIn("90 Hz figure comes from an independent review", content)
+                    self.assertIn("Reported India launch price: ₹11,999", content)
+                    self.assertIn("before bank discounts", content)
+                    self.assertIn("https://karbonnr-bel.com/", content)
+                    self.assertNotIn('"@type": "Offer"', content)
                 if card.get("detail_review"):
                     for marker in ("India Research Status", "Key specifications", "What is confirmed",
                                    "What is not confirmed", "Pros based on specifications", "Limitations",
