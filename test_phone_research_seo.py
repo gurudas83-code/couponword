@@ -573,6 +573,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6838', 'UFS 2.2', '18 W USB-C', '15 W wireless charging']:
             self.assertIn(token, page)
 
+    def test_cmf_phone_1_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/cmf-phone-1/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '120 Hz AMOLED', 'removable battery', '6 GB + 128 GB', '8 GB + 128 GB', 'end of major software support', '/p/308336', '/nothing-os']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
