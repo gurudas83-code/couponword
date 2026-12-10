@@ -697,6 +697,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ('id="buyer-verdict"', 'id="buyer-comparison"', 'SM-E176E', '4 GB + 128 GB', '6 GB + 128 GB', 'compatible 25 W charger as sold separately', 'F70 Pro</a> lists 6,000 mAh and 45 W'):
             self.assertIn(token, page)
 
+    def test_market_redmi_redmi_a7_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/redmi-redmi-a7/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '5,200 mAh typical', '7.5 W wired reverse', '3 GB + 64 GB', 'Redmi A7 4G']:
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
