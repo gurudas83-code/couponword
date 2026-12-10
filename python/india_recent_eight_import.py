@@ -506,6 +506,8 @@ def _detail_page(card: dict) -> str:
             '<time datetime="2026-11-29">29 November 2026</time>. '
             'Check the variant and delivery PIN on Flipkart.</p>'
         )
+    if card["model_key"] == 'karbonn|rebel':
+        intro = '<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel?</h2><p><strong>Consider the standard Rebel if battery capacity is more important to you than a high-refresh display.</strong> Karbonn lists 7,000 mAh and up to 18 W charging. The screen is HD+, so it is not the choice for sharp small text.</p><h3 id="buyer-variants">Which India version?</h3><p>The campaign mentions up to 6 GB and 128 GB. India coverage names differing RAM options, so read the exact seller’s physical RAM and storage separately before you buy.</p><h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel-pro/">Rebel Pro</a> has a 120 Hz HD+ display and supports 20 W charging, but its listed battery is 6,000 mAh. Check whether screen motion or listed capacity matters more.</p><details><summary>Does the Rebel Pro have the larger battery?</summary><p>No. The maker lists 7,000 mAh on the standard Rebel and 6,000 mAh on the Rebel Pro. There is no runtime measurement in those capacity figures.</p></details><p><a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a> · <a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a>.</p></section>' + intro
     if card["model_key"] == "vivo|x500 pro max":
         price_note += (
             '<p>India launch prices announced by vivo on 3 December 2026: '
