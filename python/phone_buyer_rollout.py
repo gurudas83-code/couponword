@@ -498,7 +498,7 @@ BUYER_NOTES = {
         "faq": ("Is its battery 6,800 or 7,000 mAh?", "Both are manufacturer figures: 6,800 mAh rated and 7,000 mAh typical, expressed at the equivalent single-cell voltage.", IQOO),
     },
     "oneplus|12": {
-        "fit": "Consider it if you want a dedicated 3× optical zoom camera and wireless charging.",
+        "fit": "Consider it for a stabilized 3× optical periscope and 50 W AIRVOOC wireless charging with compatible equipment.",
         "tradeoff": "If you mainly carry your phone one-handed, compare it with a lighter option first: OnePlus lists 220 g.",
         "source": "https://www.oneplus.in/12/specs", "variants_source": "https://www.oneplus.in/12/specs",
         "variants": (
@@ -506,7 +506,7 @@ BUYER_NOTES = {
             ("16 GB + 512 GB", "The extra storage is useful for long video clips and large games."),
         ),
         "facts": (("telephoto_optical_zoom", "Telephoto optical zoom", "3× on the dedicated 64 MP lens.", "https://www.oneplus.in/12/specs"),),
-        "faq": ("Does it charge wirelessly?", "OnePlus lists up to 50 W AIRVOOC wireless charging with compatible equipment.", "https://www.oneplus.in/12/specs"),
+        "faq": ("Does the 6× setting use a separate lens?", "No. OnePlus lists a dedicated 64 MP 3× periscope with OIS and 6× in-sensor zoom from that camera.", "https://www.oneplus.in/12/specs"),
     },
     "oneplus|13": {
         "fit": "Consider it for Snapdragon 8 Elite performance and fast wired and wireless charging.",
@@ -547,6 +547,11 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "oneplus|12": (
+        ("OnePlus 12", "", "Choose it for the 3× optical periscope with OIS or the 6.82-inch QHD+ screen. Its 6× option is in-sensor zoom, not another lens.", OP12_SPEC),
+        ("OnePlus 13R", "/phones/oneplus-13r/", "Compare if a 206 g phone and a 6,000 mAh listed battery suit you better than the 220 g OnePlus 12. The 13R has 2× optical reach, rather than 3×. Capacity alone does not predict runtime.", ONEPLUS),
+        ("OnePlus 13", "/phones/oneplus-13/", "Compare if you need the 1 TB India variant or Snapdragon 8 Elite. OnePlus lists 100 W SUPERVOOC, 50 W AIRVOOC and a separate OIS 3× camera on the 13 too.", OP13_SPEC),
+    ),
     "vivo|x200 pro": (
         ("vivo X200 Pro", "", "Consider it for the 3.7× optical telephoto and 6.78-inch display if you do not mind the extra weight.", X200_PRO_IN),
         ("vivo X500 Pro", "", "Compare if you prefer a 6.36-inch screen. The India X500 Pro lists a 64 MP OIS telephoto; do not mistake it for the Pro Max's 200 MP unit.", X500_PRO_IN),
