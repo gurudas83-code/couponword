@@ -782,6 +782,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ('6,335 mAh rated', 'noindex,follow', 'id="buyer-comparison"', 'https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/', 'https://www.vivo.com/in/products/param/y21-5g'):
             self.assertIn(value, page)
 
+    def test_remaining_recent_realme_p4s_lite(self):
+        page = (PUBLIC / 'phones/new-india-mobiles/realme-p4s-lite/index.html').read_text(encoding="utf-8")
+        for value in ('6,820 mAh rated', 'noindex,follow', 'id="buyer-comparison"', 'https://www.realme.com/in/realme-p4s-lite/specs', 'https://infinixmobiles.in/products/smart-20'):
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
