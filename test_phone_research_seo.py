@@ -732,6 +732,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,300 mAh typical', '6 GB + 128 GB', '15 W in-box charger', '3 GB + 64 GB']:
             self.assertIn(value, page)
 
+    def test_sales_redmi_redmi_a7_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-sales-coverage-2026/redmi-redmi-a7/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '3 GB of physical RAM', '120 Hz', '15 W in-box charger', '4 GB + 128 GB']:
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
