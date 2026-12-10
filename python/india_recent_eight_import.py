@@ -434,6 +434,45 @@ _REBEL_REVIEW = "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/"
 _REBEL_LAUNCH = "https://www.91mobiles.com/hub/karbonn-rebel-pro-launched-india-price-specifications/"
 
 
+_REBEL_AMAZON = "https://www.amazon.in/dp/B0HMRVGQLQ"
+_REBEL_PRO_AMAZON = "https://www.amazon.in/dp/B0HMRW4MT9"
+_REBEL_VARIANT = (
+    "Amazon India lists Champagne with 4 GB physical RAM and 128 GB storage. "
+    "The independent India review tested that memory configuration. "
+    "Karbonn’s campaign mentions up to 6 GB; a 6 GB retail listing is not confirmed."
+)
+
+
+def _rebel_comparison():
+    rows = (
+        ("Mobile network", "4G LTE, no 5G", "4G LTE, no 5G"),
+        ("Display", "6.75-inch HD+, up to 90 Hz", "6.7-inch HD+, up to 120 Hz"),
+        ("Listed battery", "7,000 mAh", "6,000 mAh"),
+        ("Wired charging", "Up to 18 W; charger included", "Up to 20 W; charger included"),
+        ("Main / front camera", "50 MP / 5 MP", "64 MP / 16 MP"),
+        ("India variant checked", "Champagne: 4 GB / 128 GB", "Ice Blue: 4 GB / 128 GB"),
+        ("Reported India launch price", "₹11,999", "₹12,499"),
+    )
+    rendered_rows = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(base)}</td><td>{escape(pro)}</td></tr>'
+        for label, base, pro in rows
+    )
+    return (
+        '<section aria-labelledby="buyer-comparison"><h2 id="buyer-comparison">Karbonn Rebel 4G vs Rebel Pro 4G</h2>'
+        '<div class="cr-scroll" role="region" aria-labelledby="buyer-comparison" tabindex="0">'
+        '<table class="cr-compare-table"><thead><tr><th scope="col">Feature</th>'
+        '<th scope="col">Rebel 4G</th><th scope="col">Rebel Pro 4G</th></tr></thead>'
+        f'<tbody>{rendered_rows}</tbody></table></div>'
+        '<p>Pick the Rebel for the larger listed battery, or the Pro for its 120 Hz screen and higher wired charging rating. '
+        'Neither supports 5G. Battery capacity and charger ratings do not establish runtime or charging time.</p>'
+        f'<p>Sources: <a href="{_REBEL_REVIEW}">Rebel handset review</a> · '
+        f'<a href="{_REBEL_AMAZON}">Rebel India listing</a> · '
+        f'<a href="{_REBEL_PRO_AMAZON}">Rebel Pro India listing</a> · '
+        f'<a href="{_REBEL_LAUNCH}">India launch report</a>. Launch prices are not checkout prices.</p>'
+        '<p><a href="/phones/new-india-mobiles/karbonn-rebel-pro/">See the full Rebel Pro page</a></p></section>'
+    )
+
+
 def _rebel_detail_rows(base_rows, extra_rows):
     """Select one public row per fact without deleting catalogue evidence."""
     extras = {
@@ -456,7 +495,8 @@ def _rebel_detail_rows(base_rows, extra_rows):
         elif key == "display_type_description":
             row = dict(row, value="6.75-inch display")
         elif key == "memory_storage_description":
-            row = dict(row, value="Campaign lists up to 6 GB RAM and 128 GB storage; check the exact seller variant.")
+            row = dict(row, value="4 GB physical RAM / 128 GB storage (Champagne listing)",
+                       source=_REBEL_AMAZON, source_label="Exact Amazon India variant")
         rows.append(row)
     for row in extra_rows:
         label = row["label"]
@@ -467,6 +507,15 @@ def _rebel_detail_rows(base_rows, extra_rows):
     rows.append({"key": "front_camera_system", "label": "Front camera",
                  "value": "5 MP (reviewed India unit)", "source": _REBEL_REVIEW,
                  "source_label": "Independent hands-on review"})
+    for key, label, value, source in (
+        ("cellular_network", "Mobile network", "4G LTE only; no 5G. Dual SIM.", _REBEL_AMAZON),
+        ("display_glass", "Display protection", "Panda Glass (Champagne India listing)", _REBEL_AMAZON),
+        ("memory_storage_type", "RAM / storage type",
+         "LPDDR4X / eMMC 5.1 (reviewed 4 GB / 128 GB India unit)", _REBEL_REVIEW),
+        ("included_case", "Case", "Case listed in the box with the Champagne variant", _REBEL_AMAZON),
+    ):
+        rows.append({"key": key, "label": label, "value": value, "source": source,
+                     "source_label": "Independent hands-on review" if source == _REBEL_REVIEW else "Exact Amazon India variant"})
     return rows
 
 
@@ -560,16 +609,34 @@ def _detail_page(card: dict) -> str:
                               "Karbonn campaign plus independent India handset evidence where labelled.")
         editorial = editorial.replace("The specification table links each listed value to its India manufacturer source.",
                                       "Each specification links to its source, including independent handset testing where the campaign does not give a number.")
-        intro = """<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel?</h2>
-<p><strong>Choose the standard Rebel for its larger listed battery if you do not need 5G.</strong> The trade-off is a lower refresh rate than the Pro and an HD+ screen.</p>
-<h3 id="buyer-variants">Which India version?</h3><p>Check the seller's exact physical RAM and internal storage: launch and hands-on reports describe different configurations.</p>
-<h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel-pro/">Rebel Pro</a> has a 120 Hz HD+ screen and supports 20 W charging, but lists a smaller battery: 6,000 mAh versus 7,000 mAh.</p>
-<p><a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a> · <a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a>.</p></section>""" + intro
+        missing_variant = "Exact RAM and storage pairings require confirmation with the manufacturer."
+        intro = intro.replace(missing_variant, "Champagne: 4 GB physical RAM / 128 GB, checked on Amazon India.")
+        editorial = editorial.replace(
+            "Exact RAM and storage pairings require confirmation with the manufacturer",
+            "The checked Champagne listing has 4 GB physical RAM and 128 GB storage"
+        ).replace(
+            "Exact network bands and the full retail variant list are not confirmed.",
+            "Exact India LTE bands, the full retail variant list, full pixel dimensions and optical stabilization are not confirmed."
+        )
+        comparison_start = editorial.index("<section><h2>Karbonn Rebel vs Karbonn Rebel Pro</h2>")
+        comparison_end = editorial.index("</section>", comparison_start) + len("</section>")
+        editorial = editorial[:comparison_start] + _rebel_comparison() + editorial[comparison_end:]
+        intro = f"""<section id="buyer-verdict"><p><strong>4G only · No 5G</strong></p>
+<h2>Who should buy the Karbonn Rebel?</h2>
+<p>Consider it as a second phone or for calls, messaging and video if the listed 7,000 mAh battery matters most. Skip it if you need 5G or play demanding games.</p>
+<h3 id="buyer-variants">Which India version?</h3><p>{_REBEL_VARIANT} <a href="{_REBEL_AMAZON}">Check the exact listing</a>.</p>
+<p><a href="#buyer-comparison">Compare Rebel and Rebel Pro on this page</a></p></section>""" + intro
+        amazon_search = next(x["url"] for x in card["retailer_search_links"] if x["retailer"] == "amazon")
+        links = links.replace(escape(amazon_search, quote=True), _REBEL_AMAZON + "?tag=guru07cc-21").replace(
+            "Search Amazon for this model", "Check Amazon price for Champagne (4 GB / 128 GB)"
+        )
         price_note = (
             '<p><strong>Reported India launch price: ₹11,999</strong> on '
             '<time datetime="2026-11-02">2 November 2026</time>, before bank discounts. '
             f'<a href="{_REBEL_LAUNCH}" rel="noopener noreferrer">India launch report</a>.</p>'
-            '<p><strong>Current price unavailable.</strong> Check today’s price and delivery for your PIN with the retailer.</p>'
+            '<p><strong>Current price unavailable:</strong> the exact Amazon listing was checked on '
+            '<time datetime="2026-12-10">10 December 2026</time>, but its buy box did not show a standalone price. '
+            'A bundle-page price is not a checkout quote. Current bank offers and delivery to your PIN are not confirmed.</p>'
         )
     if card["model_key"] == 'karbonn|rebel pro':
         intro = '<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel Pro?</h2><p><strong>Choose the Rebel Pro over the standard Rebel if you prefer the 120 Hz screen and the 20 W charging support.</strong> The display is still HD+, and the Pro’s listed battery capacity is smaller.</p><h3 id="buyer-variants">Which India version?</h3><p>The campaign lists expandable storage up to 1 TB, but does not reconcile the RAM pairings in launch coverage. Confirm the seller’s physical RAM and internal capacity; a microSD card does not add RAM.</p><h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel/">standard Rebel</a> lists 7,000 mAh versus the Pro’s 6,000 mAh. Choose the standard model if the larger listed battery matters more than the Pro’s screen refresh rate.</p><details><summary>Is the Pro handset weight confirmed?</summary><p>Not in the exact India sources checked. Use a confirmed handset-only figure, not a seller’s packed shipping weight.</p></details><p><a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a> · <a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a>.</p></section>' + intro
