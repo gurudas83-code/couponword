@@ -624,7 +624,7 @@ def meta_description(title, rows, hi=False):
             options+=[core+tail,core]
     return next((o for o in options if len(o)<=160),options[-1])
 
-def document(title,body,path,hi,indexed,canonical=None,description=None):
+def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed=REVIEWED):
     other=path.removeprefix('/hi') if hi else '/hi'+path
     canon=SITE+(canonical or path)
     robots="index,follow,max-image-preview:large" if indexed else "noindex,follow"
@@ -632,13 +632,13 @@ def document(title,body,path,hi,indexed,canonical=None,description=None):
     crumb_home="होम" if hi else "Home"
     crumb_answers="मोबाइल सवाल" if hi else "Phone questions"
     crumb_current=title
-    schema={"@context":"https://schema.org","@type":"WebPage","name":title,"url":canon,"inLanguage":lang,"dateModified":REVIEWED,"isPartOf":{"@type":"WebSite","name":"Coupon World","url":SITE+"/"}}
+    schema={"@context":"https://schema.org","@type":"WebPage","name":title,"url":canon,"inLanguage":lang,"dateModified":reviewed,"isPartOf":{"@type":"WebSite","name":"Coupon World","url":SITE+"/"}}
     breadcrumb={"@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":crumb_home,"item":SITE+"/"},
         {"@type":"ListItem","position":2,"name":crumb_answers,"item":SITE+(HI if hi else EN)},
         {"@type":"ListItem","position":3,"name":crumb_current,"item":canon},
     ]}
-    article={"@type":"Article","headline":title,"url":canon,"dateModified":REVIEWED,"author":{"@type":"Organization","name":"Coupon World"},"publisher":{"@type":"Organization","name":"Coupon World"},"mainEntityOfPage":canon}
+    article={"@type":"Article","headline":title,"url":canon,"dateModified":reviewed,"author":{"@type":"Organization","name":"Coupon World"},"publisher":{"@type":"Organization","name":"Coupon World"},"mainEntityOfPage":canon}
     graph={"@context":"https://schema.org","@graph":[schema,article,breadcrumb]}
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
     related_label="इस जवाब से जुड़े पेज" if hi else "Related Coupon World pages"
@@ -895,10 +895,16 @@ def publish_answers(destination):
         if focus:
             rows=sort_rows(rows,focus['sort'],spec,model_title,[x[6:] for x in g['preferred'] if x.startswith('brand_')])
             rows=dedupe_rows(rows,spec,model_title)
+        from python import student_phone_guide as student
+        student_focus=bool(focus and norm(g['query'])==student.QUERY)
+        if student_focus:
+            rows=student.choose(rows,cards)
         for hi in (False,True):
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
-            if focus:
+            if student_focus:
+                body=student.body(rows,hi,title,model_title,phone_page)
+            elif focus:
                 body=focused_body(g,rows,cards,hi,focus,title,existing)
             else:
                 answer=description(g,rows,hi)
@@ -925,8 +931,12 @@ def publish_answers(destination):
             # The remaining historical groups stay in the coverage ledger and
             # are deliberately not emitted as crawlable page permutations.
             if indexed:
-                save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=meta_description(title,rows,hi)))
-        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
+                search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
+                                 else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
+                                if student_focus else meta_description(title,rows,hi))
+                save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,
+                                               reviewed=student.REVIEWED if student_focus else REVIEWED))
+        ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
         groups={}

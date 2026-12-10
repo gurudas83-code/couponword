@@ -1,0 +1,49 @@
+import json
+import unittest
+from pathlib import Path
+
+from python.student_phone_guide import _ref, body, choose
+from python.mobile_query_answers import model_title
+
+PUBLIC = Path(__file__).parent / "public"
+EN = "/answers/phone-for-student-under-18000/"
+HI = "/hi/answers/phone-for-student-under-18000/"
+
+
+class StudentGuideTests(unittest.TestCase):
+    def test_category_uses_sku_guards(self):
+        p3 = {"model_key":"realme|p3","research_budget_reference":{
+            "ram_gb":8,"storage_gb":128,"checked_at":"2026-11-03"}}
+        self.assertEqual(_ref(p3)[:2],(16999,"2026-12-10"))
+        p3["research_budget_reference"]["ram_gb"]=6
+        self.assertIsNone(_ref(p3)[0])
+        exact = {"model_key":"lava|bold n2","research_budget_reference":{
+            "ram_gb":4,"storage_gb":64,"checked_at":"2026-11-21",
+            "reference_price_inr":10799,"color":"Indus Black"}}
+        self.assertIsNone(_ref(exact)[0])
+        self.assertEqual(_ref(exact)[4],"Siachen White")
+
+    def test_two_student_pages_only_inherit_their_existing_public_indexing(self):
+        for route,labels in ((EN,("Physical RAM / storage","Display","Security support at launch")),
+                             (HI,("असली RAM / स्टोरेज","डिस्प्ले","लॉन्च से सिक्योरिटी सपोर्ट"))):
+            with self.subTest(route=route):
+                page=(PUBLIC / route.strip("/") / "index.html").read_text()
+                self.assertIn(f'<link rel="canonical" href="https://coupon-world.in{route}">',page)
+                self.assertIn('name="robots" content="index,follow',page)
+                self.assertEqual(page.count('<tr id="student-'),12)
+                self.assertIn('class="answer-glance student-compare"',page)
+                self.assertEqual(page.count('data-label='),72)
+                self.assertEqual(page.count('id="student-samsung-galaxy-a06-5g-light"'),1)
+                self.assertEqual(page.count('id="student-realme-narzo-100-lite-5g-frost"'),1)
+                self.assertNotIn('Thunder',page)
+                self.assertNotIn('₹23,000',page)
+                self.assertNotIn('data-live-price-check=',page)
+                for s in labels + ("₹16,999","₹12,499","https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g"):
+                    self.assertIn(s,page)
+                for bad in ('₹10,799','₹10,499'):
+                    self.assertNotIn(bad,page)
+        d=json.loads((PUBLIC / 'data/mobile_query_answer_coverage.json').read_text())
+        row=next(r for r in d['answers'] if r['route']==EN)
+        self.assertEqual(len(row['matched_model_keys']),12)
+        self.assertEqual(row['price_weight'],0)
+        self.assertFalse(row['live_offer'])
