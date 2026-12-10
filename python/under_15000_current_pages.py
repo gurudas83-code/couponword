@@ -235,6 +235,12 @@ def publish(destination: Path):
 <h3>Which India variant?</h3><p>6 GB + 128 GB and 8 GB + 128 GB have equal internal storage. Choose 8 GB if you need additional physical RAM; expanded RAM does not replace that.</p>
 <h3 id="buyer-comparison">realme 14x 5G vs realme P1 5G</h3><p>Choose the <a href="/phones/under-15000/realme-p1-5g/">P1</a> if a sharper FHD+ AMOLED screen matters more. Both list 45 W wired charging; the 14x lists the higher typical capacity. That does not by itself establish better runtime.</p>
 <p><a href="https://www.realme.com/in/realme-14x-5g/specs">realme India 14x specifications</a> · <a href="https://www.realme.com/in/realme-14x-5g">India ingress test conditions</a> · <a href="https://www.realme.com/in/realme-p1-5g/specs">realme India P1 specifications</a></p></section>"""
+        if m["route"] == "mivi-one-5g":
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Mivi One 5G?</h2>
+<p><strong>Consider it if you want 5G, 128 GB of UFS 2.2 storage and an included USB-PD charger.</strong> Mivi India lists 18 W charging. Don't assume the same charging speed from every adapter or infer the phone will charge faster because another adapter has a higher wattage.</p>
+<h3>Which India variant?</h3><p>Mivi lists 4 GB, 6 GB or 8 GB of physical LPDDR4X RAM, all with 128 GB internal storage. Choose more RAM for app switching; a microSD card occupies the second SIM position.</p>
+<h3 id="buyer-comparison">Mivi One 5G vs Boltt ACE 5G</h3><p>Mivi lists two Android OS upgrades. <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> lists three OS updates and four years of security support. Compare that stated support and the exact variant rather than treating 5G alone as a reason to pick one.</p>
+<p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/products/ace-5g">Boltt India support and specifications</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
 <p>Consider it if a large battery is more important than a sharp screen. For India model CPH2823, OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. Its 1570 × 720 screen is HD+. The A6x 4G has a different model code.</p>
