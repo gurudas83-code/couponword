@@ -568,6 +568,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'six generations of OS upgrades', '8 GB + 256 GB', '25 W wall charger', 'M35 5G']:
             self.assertIn(token, page)
 
+    def test_infinix_note_40x_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/infinix-note-40x-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6838', 'UFS 2.2', '18 W USB-C', '15 W wireless charging']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",

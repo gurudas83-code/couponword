@@ -339,6 +339,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Check the exact RAM and storage, not just the Gold or Blue Black colour. The reviewed Samsung listings include 6 GB + 128 GB, 8 GB + 128 GB and 8 GB + 256 GB. <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-gold-256gb-sm-a166pzdiins/">Samsung India 8 GB / 256 GB example</a>.</p>
 <h3 id="buyer-comparison">Galaxy A16 5G or M35 5G?</h3><p>Compare the <a href="/phones/under-15000/samsung-galaxy-m35-5g/">M35 5G</a> if a larger battery and optical stabilization on the main camera matter more to you. Choose the A16 for the stated update policy if the exact variant and seller price make sense.</p>
 <h3>Is the 25 W charger supplied?</h3><p>Samsung describes the compatible 25 W wall charger as sold separately. Confirm the exact seller pack. <a href="https://www.samsung.com/in/multistore/in_1001/feature.SM-A166PZKIINS-R/">Samsung India charger note</a>.</p></section>"""
+    if model["slug"] == "infinix-note-40x-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy the Infinix Note 40X 5G?</h2>
+<p><strong>Consider it if 256 GB matters more than faster charging.</strong> The reviewed X6838 India listing identifies UFS 2.2 storage, stereo speakers and 18 W USB-C charging. <a href="https://www.flipkart.com/infinix-note-40x-5g/p/itm9c39960257804">India X6838 listing</a>.</p>
+<h3>Which India variant?</h3><p>Both 8 GB and 12 GB physical RAM options were offered with 256 GB internal storage. Compare the exact RAM and colour; the retailer may show a different selected variant than the URL wording.</p>
+<h3 id="buyer-comparison">Note 40X or Note 40?</h3><p>Compare the <a href="/phones/under-15000/infinix-note-40-5g/">Note 40 5G</a> if you want its documented 15 W wireless charging. These are different models; do not transfer the Note 40’s charging options to the Note 40X.</p>
+<h3>Why aren’t all online specifications identical?</h3><p>Some listings combine details from different Note 40-family devices. Match the India X6838 model code before relying on a specification.</p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
