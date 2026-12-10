@@ -12,9 +12,10 @@ from __future__ import annotations
 import html
 import json
 import re
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from python.phone_research_pages import slug_for
+from python.phone_research_pages import model_title, slug_for
 
 BANDS = (
     ("Up to ₹20,000", 0, 20000),
@@ -22,6 +23,10 @@ BANDS = (
     ("Above ₹30,000", 30001, 10**9),
 )
 MARKER = '<section class="container mobile-research-search-section"'
+RECENT_MARKER = "<!-- CW_HOME_RECENT_CARDS -->"
+RECENT_DEFAULT = '<p id="mobileResearchNewCount">Open a model to see its specifications and sources.</p>'
+RECENT_FEEDS = ("india_sales_eight_research", "india_recent_manufacturer_research")
+TV_PREVIEW_COUNT = 4
 
 
 def esc(value: object) -> str:
@@ -103,7 +108,52 @@ def phone_card(card: dict, band: str = "") -> str:
     )
 
 
-def tv_cards() -> tuple[str, int]:
+def recent_phones(output: Path, *, today: date | None = None) -> tuple[str, int]:
+    """Pre-render the same sourced intake, without a second client-side sort."""
+    today = today or datetime.now(timezone.utc).date()
+    cutoff = today - timedelta(days=365)
+    selected = {}
+    for name in RECENT_FEEDS:
+        feed = json.loads((output / "data" / (name + ".json")).read_text(encoding="utf-8"))
+        for card in feed["model_cards"]:
+            if card.get("market_intake") is not True or not card.get("source_urls"):
+                continue
+            launch = card.get("india_launch_date")
+            if launch and not cutoff <= date.fromisoformat(launch) <= today:
+                continue
+            route = card.get("detail_url") or ""
+            if not re.fullmatch(r"/phones/[a-z0-9-]+/(?:[a-z0-9-]+/)?", route):
+                continue
+            if not (output / route.strip("/") / "index.html").is_file():
+                continue
+            key = card["model_key"]
+            if key in selected:
+                raise RuntimeError(f"Duplicate homepage phone identity: {key}")
+            selected[key] = card
+    cards = sorted(selected.values(), key=lambda c: c["model_key"])
+    cards.sort(key=lambda c: (bool(c.get("recent_source_intake")), c.get("research_checked_at") or ""), reverse=True)
+    lines = []
+    for card in cards[:6]:
+        details = card.get("specifications") or {}
+        fact = ""
+        for field, label in (("battery_mah_typical", "Battery"), ("battery_capacity_description", "Battery"),
+                             ("battery_and_charging", "Battery and charging"), ("chipset", "Processor")):
+            entry = details.get(field) or {}
+            value = entry.get("value")
+            if value in (None, "") or not str(entry.get("source_url") or "").startswith("https://"):
+                continue
+            value = f"{value} mAh" if field == "battery_mah_typical" and isinstance(value, (int, float)) else str(value)
+            value = value if len(value) <= 95 else value[:92].rstrip() + "…"
+            fact = f'<p><strong>{label}:</strong> {esc(value)}</p>'
+            break
+        lines.append(
+            f'<article class="mobile-research-result-card cw-home-recent-brief" data-mobile-model-card="{esc(card["model_key"])}">'
+            f'<h3><a class="research-model-name-link" href="{esc(card["detail_url"])}">{esc(model_title(card))}</a></h3>{fact}</article>'
+        )
+    return "".join(lines), len(cards)
+
+
+def tv_cards() -> list[str]:
     from python.tv_50_live_page import load_50_rows
     from python.tv_picker import model_route, shop_urls, use_tags
     rows = [r for r in load_50_rows() if "gaming" in use_tags(r)]
@@ -120,7 +170,7 @@ def tv_cards() -> tuple[str, int]:
             f'<a class="cw-pick-cta" href="{esc(shop_urls(r)["amazon"])}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
             f'<a class="cw-pick-more" href="{esc(model_route(r))}">Full specifications</a></article>'
         )
-    return "".join(cards), len(rows)
+    return cards
 
 
 STYLE = (
@@ -131,7 +181,7 @@ STYLE = (
     ".cw-pick-price{font-size:.82rem;color:#5b6473;margin:0}.cw-pick-cta{display:block;text-align:center;background:#0f766e;color:#fff;border-radius:8px;"
     "padding:10px 12px;font-weight:600;text-decoration:none;margin-top:auto}.cw-pick-more{font-size:.85rem;text-align:center}"
     ".cw-size-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.cw-size-row a{border:1px solid #0f766e;border-radius:999px;padding:6px 14px;"
-    "text-decoration:none;color:#0f766e;font-weight:600}</style>"
+    "text-decoration:none;color:#0f766e;font-weight:600}.cw-pick-more-tvs{margin:12px 0}.cw-pick-more-tvs>summary{cursor:pointer;font-weight:650;margin-bottom:10px}</style>"
 )
 
 
@@ -144,7 +194,10 @@ def block(output: Path) -> str:
     sizes = [p.name for p in sorted((output / "tvs").glob("*-inch")) if (p / "index.html").exists()]
     size_row = "".join(f'<a href="/tvs/{esc(s)}/">{esc(s.split("-")[0])}″ TVs</a>' for s in
                        sorted(sizes, key=lambda s: int(s.split("-")[0])))
-    tvs, tv_count = tv_cards()
+    tvs = tv_cards()
+    first, other = tvs[:TV_PREVIEW_COUNT], tvs[TV_PREVIEW_COUNT:]
+    more = (f'<details class="cw-pick-more-tvs"><summary>Show {len(other)} more gaming TVs</summary>'
+            f'<div class="cw-pick-grid">{"".join(other)}</div></details>') if other else ""
     return (
         STYLE
         + '<section class="container cw-picks" id="startHere" aria-labelledby="startHereTitle">'
@@ -155,7 +208,8 @@ def block(output: Path) -> str:
         f'{phones}'
         '<h3>TVs: choose by screen size</h3>'
         f'<div class="cw-size-row">{size_row}</div>'
-        f'<h3>{tv_count} TVs ready for PS5 / Xbox gaming</h3><div class="cw-pick-grid">{tvs}</div>'
+        f'<h3>Gaming TVs for PS5 / Xbox</h3><div class="cw-pick-grid">{"".join(first)}</div>{more}'
+        '<p><a href="/tvs/">Open the full TV catalogue →</a></p>'
         '<p class="cw-picks-rule">As an Amazon Associate I earn from qualifying purchases. '
         '<a href="/guides/about-coupon-world/">How we research and earn</a></p>'
         "</section>"
@@ -169,4 +223,11 @@ def inject(output: Path) -> None:
         if MARKER not in markup:
             raise RuntimeError("homepage marker for start-here block not found")
         return
+    if markup.count(RECENT_MARKER) != 1 or markup.count(RECENT_DEFAULT) != 1:
+        raise RuntimeError("homepage recent-phone markers moved")
+    cards, count = recent_phones(output)
+    count_label = (f"{count} recently added phones in the searchable catalogue. "
+                   "Open a model to see its specifications and sources.") if count else "Browse the linked phone research collections."
+    markup = markup.replace(RECENT_MARKER, cards, 1).replace(
+        RECENT_DEFAULT, f'<p id="mobileResearchNewCount">{count_label}</p>', 1)
     index.write_text(markup.replace(MARKER, block(output) + MARKER, 1), encoding="utf-8")

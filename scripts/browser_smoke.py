@@ -53,6 +53,32 @@ def run(root: Path):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
             try:
+                static_home = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
+                static_home.goto(url, wait_until="domcontentloaded", timeout=30000)
+                assert static_home.locator("#mobileResearchNew").is_visible()
+                recent_links = static_home.locator("#mobileResearchNewGrid h3 a")
+                assert recent_links.count() == 6
+                assert len(set(recent_links.evaluate_all("links => links.map(a => a.getAttribute('href'))"))) == 6
+                assert static_home.locator('a[href="/phones/all/"]').count() > 0
+                assert "India phone repository: all" not in static_home.content()
+                for status in ("Loading recently added phones", "Loading verified mobile research",
+                               "Loading phone catalogue", "Loading existing mobile research"):
+                    assert status not in static_home.content(), status
+                more_gaming_tvs = static_home.locator(".cw-pick-more-tvs")
+                assert more_gaming_tvs.get_attribute("open") is None
+                assert more_gaming_tvs.locator("article:visible").count() == 0
+                more_gaming_tvs.locator("summary").click()
+                assert more_gaming_tvs.locator("article:visible").count() > 0
+                assert static_home.evaluate("document.documentElement.scrollWidth") <= 398
+                static_home.close()
+
+                offline_feeds = browser.new_page(viewport={"width": 390, "height": 844})
+                offline_feeds.route("**/data/*research*.json*", lambda route: route.abort())
+                offline_feeds.goto(url, wait_until="domcontentloaded", timeout=30000)
+                assert offline_feeds.locator("#mobileResearchNewGrid h3 a:visible").count() == 6
+                assert offline_feeds.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').is_visible()
+                offline_feeds.close()
+
                 for width in (390, 768, 1440):
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     page_errors = []
