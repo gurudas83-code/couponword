@@ -717,6 +717,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '120 Hz Super AMOLED', '5 MP ultrawide', '8 GB + 256 GB']:
             self.assertIn(value, page)
 
+    def test_market_vivo_y11_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/vivo-y11-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,500 mAh typical', '15 W charging', '4 GB + 128 GB', '44 W']:
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
