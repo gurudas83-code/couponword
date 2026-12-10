@@ -345,6 +345,13 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Both 8 GB and 12 GB physical RAM options were offered with 256 GB internal storage. Compare the exact RAM and colour; the retailer may show a different selected variant than the URL wording.</p>
 <h3 id="buyer-comparison">Note 40X or Note 40?</h3><p>Compare the <a href="/phones/under-15000/infinix-note-40-5g/">Note 40 5G</a> if you want its documented 15 W wireless charging. These are different models; do not transfer the Note 40’s charging options to the Note 40X.</p>
 <h3>Why aren’t all online specifications identical?</h3><p>Some listings combine details from different Note 40-family devices. Match the India X6838 model code before relying on a specification.</p></section>"""
+    if model["slug"] == "cmf-phone-1":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy CMF Phone 1?</h2>
+<p><strong>Consider it if you want a 120 Hz AMOLED display and a back cover you can change yourself.</strong> A replaceable back cover does not mean a removable battery: Nothing lists only the enclosure parts that customers can remove.</p>
+<h3>Which India variant?</h3><p>Look for 6 GB + 128 GB or 8 GB + 128 GB. Both give you the same internal storage. If you switch among many apps, the 8 GB model has more physical RAM.</p>
+<h3 id="buyer-comparison">CMF Phone 1 vs POCO M7 Pro</h3><p>Choose by the feature you will use: CMF has a changeable back cover; the <a href="/phones/under-15000/poco-m7-pro-5g/">POCO M7 Pro</a> has optical stabilization on its main camera. Match condition and delivered price before deciding.</p>
+<h3>Will it get Nothing OS 5.0?</h3><p>No. Nothing lists the CMF Phone 1 as having reached the end of major software support. That statement is about major OS versions, not a claim that security patches ended on the same date.</p>
+<p><a href="https://in.nothing.tech/products/cmf-phone-1">Nothing India specifications</a> · <a href="https://www.croma.com/nothing-cmf-phone-1-5g-6gb-ram-128gb-blue-/p/308336">India 6 GB / 128 GB listing</a> · <a href="https://in.nothing.tech/nothing-os">Nothing India software support notice</a></p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
