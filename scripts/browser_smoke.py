@@ -206,7 +206,7 @@ def run(root: Path):
                         "document.querySelector('#mobileResearchNewCount').textContent.includes('23 recently added phones')",
                         timeout=20000,
                     )
-                    assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 23, width
+                    assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 6, width
                     assert page.locator(".hero-stats strong").all_text_contents() == expected_stats, width
                     page.wait_for_function(
                         "() => window.CouponWorldMobileResearch.search('POCO X6 Neo 5G').some("
@@ -217,7 +217,8 @@ def run(root: Path):
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy M36 5G').filter("
                         "x => x.card.model_key === 'samsung|galaxy m36 5g').length === 1"
                     ), width
-                    assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 23, width
+                    assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 6, width
+                    assert "23 recently added phones" in page.locator("#mobileResearchNewCount").inner_text(), width
                     if width == 390:
                         for name, key, slug in (
                             ("Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"),
@@ -233,28 +234,13 @@ def run(root: Path):
                             page.evaluate("(name) => { window.CouponWorldMobileResearch.submit('top 3 ' + name + ' under 15000'); }", name)
                             if key not in newly_reviewed_refs:
                                 assert page.locator("#mobileResearchResults .research-top3-result").count() == 0, name
-                    more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
-                    more_phones.evaluate("details => { details.open = true; }")
-                    new_cards = page.locator("#mobileResearchNewGrid [data-mobile-model-card]")
-                    for card in new_cards.all():
-                        image = card.locator(
-                            "img[src^='/assets/phone-photos/'], "
-                            "img[src^='/assets/phone-illustrations/'], "
-                            "img[src^='/assets/new-mobile-art/']"
-                        )
-                        assert image.count() == 1, width
-                        assert image.evaluate("img => img.getBoundingClientRect().height") >= 180, width
-                        assert card.locator("h3").evaluate(
-                            "heading => parseFloat(getComputedStyle(heading).fontSize)"
-                        ) >= 20, width
-                        src = image.get_attribute("src") or ""
-                        text = card.text_content() or ""
-                        if src.startswith("/assets/phone-photos/"):
-                            assert "Model photo:" in text, width
-                        elif src.startswith("/assets/phone-illustrations/"):
-                            assert "AI illustration" in text, width
-                    more_phones.evaluate("details => { details.open = false; }")
-                    assert "Price unavailable" in page.locator("#mobileResearchNewGrid").text_content(), width
+                    recent_preview = page.locator("#mobileResearchNewGrid")
+                    assert recent_preview.locator("article.cw-home-recent-brief").count() == 6, width
+                    assert recent_preview.locator("img, details, button").count() == 0, width
+                    assert page.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').count() == 1, width
+                    assert page.locator('#indiaPhoneSources a[href="/phones/"]').count() == 1, width
+                    assert page.locator('#indiaPhoneSources h3 a').count() == 0, width
+                    assert "current prices not verified here" in page.locator("#mobileResearchNew").inner_text().lower(), width
                     assert page.evaluate(
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy F70 5G').some("
                         "item => item.card.model_key === 'samsung|galaxy f70 5g' && item.card.market_intake === true)"
@@ -772,8 +758,9 @@ def run(root: Path):
                         assert response.status == 404, removed
                     page.goto(url, wait_until="domcontentloaded")
                     recent_links = page.locator("#indiaPhoneSources article h3 a[href^='/phones/new-india-mobiles/']")
-                    assert recent_links.count() == 15, width
-                    assert len(set(recent_links.evaluate_all("links => links.map(link => link.href)"))) == 15
+                    assert recent_links.count() == 0, width
+                    assert page.locator("#indiaPhoneSources").get_by_role("link", name="Browse the full phone catalogue").is_visible(), width
+                    assert "Source-checked phone answers" in page.locator("#indiaPhoneSources").inner_text(), width
                     watch_link = page.locator("#indiaPhoneSources a[href='/seo/india-30-phone-price-watch.html']")
                     assert watch_link.is_visible(), width
                     hero_phone = page.locator(".hero-copy h1 img[src$='phone-in-magnifier.webp']")
