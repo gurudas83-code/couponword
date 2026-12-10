@@ -270,6 +270,12 @@ def publish(destination: Path):
 <h3>Which India variant?</h3><p>Choose between 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. The 128 GB options offer the same storage; the 6 GB one adds physical RAM. Check that the item name says 5G.</p>
 <h3 id="buyer-comparison">Redmi A7 Pro 5G vs Redmi A7 Pro 4G</h3><p>The 4G namesake also lists 6,300 mAh typical. That common battery spec is not evidence of 5G support. Xiaomi India lists four years of Android updates and six years of security updates for the reviewed 5G model.</p>
 <p><a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India 5G model specifications and update policy</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro/specs/">Xiaomi India 4G namesake specifications</a></p></section>"""
+        if m["route"] == "ai-plus-nova-2-5g":
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Ai+ Nova 2 5G?</h2>
+<p><strong>Consider it if you want a 6,000 mAh listed battery and 5G in a basic everyday phone.</strong> The India maker support page lists Unisoc T8200 and an HD+ panel at 1600 × 720. Do not infer battery life from the capacity or an in-box charging rate from the battery size.</p>
+<h3>Which India variant?</h3><p>The maker documents 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Some retailer pages may list fewer options. Pick 128 GB for more storage, or 6 GB for additional physical RAM at that storage size.</p>
+<h3 id="buyer-comparison">Nova 2 5G vs Boltt ACE 5G</h3><p>Both maker pages list the T8200-class chipset and 6,000 mAh. The <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> has a documented 8 GB + 128 GB choice. If you prioritize RAM, check the exact listing rather than relying on the chipset name.</p>
+<p><a href="https://community.aiplusstore.com/products/nova-2-5g">Ai+ India specifications and variants</a> · <a href="https://aiplusstore.com/products/ai-nova-2-5g?variant=47290051100850">Ai+ India store display specifications</a> · <a href="https://boltt.com/phones/ace-5g/">Boltt India specifications and variants</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
 <p>Consider it if a large battery is more important than a sharp screen. For India model CPH2823, OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. Its 1570 × 720 screen is HD+. The A6x 4G has a different model code.</p>
