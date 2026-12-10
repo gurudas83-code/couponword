@@ -772,6 +772,11 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ('up to 120 Hz', 'noindex,follow', 'id="buyer-comparison"', 'https://support.apple.com/en-in/125089', 'https://support.apple.com/en-in/125090'):
             self.assertIn(value, page)
 
+    def test_remaining_market_redmi_redmi_15a_5g(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/redmi-redmi-15a-5g/index.html').read_text(encoding="utf-8")
+        for value in ('six years of security updates', 'noindex,follow', 'id="buyer-comparison"', 'https://www.mi.com/in/product/redmi-15a-5g/specs/', 'https://www.vivo.com/in/products/param/y21-5g'):
+            self.assertIn(value, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
