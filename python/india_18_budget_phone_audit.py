@@ -352,6 +352,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3 id="buyer-comparison">CMF Phone 1 vs POCO M7 Pro</h3><p>Choose by the feature you will use: CMF has a changeable back cover; the <a href="/phones/under-15000/poco-m7-pro-5g/">POCO M7 Pro</a> has optical stabilization on its main camera. Match condition and delivered price before deciding.</p>
 <h3>Will it get Nothing OS 5.0?</h3><p>No. Nothing lists the CMF Phone 1 as having reached the end of major software support. That statement is about major OS versions, not a claim that security patches ended on the same date.</p>
 <p><a href="https://in.nothing.tech/products/cmf-phone-1">Nothing India specifications</a> · <a href="https://www.croma.com/nothing-cmf-phone-1-5g-6gb-ram-128gb-blue-/p/308336">India 6 GB / 128 GB listing</a> · <a href="https://in.nothing.tech/nothing-os">Nothing India software support notice</a></p></section>"""
+    if model["slug"] == "infinix-note-40-5g":
+        buyer = """<section id="buyer-verdict"><h2>Who should buy Infinix Note 40 5G?</h2>
+<p><strong>Consider it if you want a 120 Hz AMOLED display and wireless charging.</strong> The India Note 40 5G, model X6852, lists up to 33 W wired and 15 W wireless charging. These are charging specifications, not timed results or a promise of what a retailer includes.</p>
+<h3>Which India variant?</h3><p>Infinix India shows 8 GB physical RAM and 256 GB storage. Treat marketed extended memory as separate from the physical RAM. Confirm the exact model and accessory contents before checkout.</p>
+<h3 id="buyer-comparison">Note 40 5G vs Note 40X 5G</h3><p>The similarly named <a href="/phones/under-15000/infinix-note-40x-5g/">Note 40X 5G</a> is model X6838 and lists 18 W wired charging. Do not carry over the Note 40 wireless-charging claim to its 40X namesake.</p>
+<p><a href="https://infinixmobiles.in/pages/note-40-5g-specs">Infinix India Note 40 5G specifications</a> · <a href="https://infinixmobiles.in/products/note-40-5g">India configuration</a> · <a href="https://infinixmobiles.in/pages/note-40x-5g-specs">India Note 40X specifications</a></p></section>"""
     return (buyer +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
