@@ -1925,6 +1925,12 @@
           "label": "Battery capacity (rated)",
           "value": "4685 mAh rated in Apple’s product information sheet for model A3296.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3296_V1%2FA3296%2FA3296_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2036,6 +2042,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2151,6 +2163,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2249,6 +2267,12 @@
           "label": "Battery capacity (rated)",
           "value": "3692 mAh rated in Apple’s product information sheet for model A3520.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3520_V1%2FA3520%2FA3520_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2347,6 +2371,12 @@
           "label": "Battery capacity (rated)",
           "value": "3988 mAh rated in Apple’s product information sheet for model A3523.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3523_V1%2FA3523%2FA3523_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2445,6 +2475,12 @@
           "label": "Battery capacity (rated)",
           "value": "4823 mAh rated in Apple’s product information sheet for model A3526.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3526_V1%2FA3526%2FA3526_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2557,6 +2593,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2673,6 +2715,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2764,6 +2812,12 @@
           "label": "Battery capacity (rated)",
           "value": "4056 mAh rated in Apple’s product information sheet for model A3714.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3714_V1/A3714/A3714_PIS_LotX_EU_English.pdf"
+        },
+        "wireless_charge_max_reference": {
+          "label": "Wireless charging maximum",
+          "value": "Up to 25 W with compatible MagSafe or Qi2 equipment. This is the listed wireless input ceiling, not the adapter rating used in Apple’s charge-time test.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2855,6 +2909,12 @@
           "label": "Battery capacity (rated)",
           "value": "5391 mAh rated in Apple’s product information sheet for model A3717.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3717_V1/A3717/A3717_PIS_LotX_EU_English.pdf"
+        },
+        "wireless_charge_max_reference": {
+          "label": "Wireless charging maximum",
+          "value": "Up to 25 W with compatible MagSafe or Qi2 equipment. This is the listed wireless input ceiling, not the adapter rating used in Apple’s charge-time test.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },

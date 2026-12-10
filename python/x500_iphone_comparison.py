@@ -114,6 +114,7 @@ def iphone_page(destination: Path) -> str:
         ("Front camera", "18MP Center Stage camera with autofocus; 4K Dolby Vision video"),
         ("Battery", "Up to 34 hours local video / 31 hours streamed in Apple testing"),
         ("Charging", "Up to 50% in about 15 min via USB-C with a 60 W or higher adapter that supports Adjustable Voltage Supply (Apple test; not the phone’s maximum input); MagSafe up to 50% in 30 min with a 35 W or higher adapter"),
+        ("Wireless charging maximum", "Up to 25 W with compatible MagSafe or Qi2 equipment. This is the listed wireless input ceiling, not the adapter rating used in Apple’s charge-time test."),
         ("Software", "iOS 27 with Apple Intelligence and Siri AI features"),
         ("Durability", "IP68; up to 6m for 30 minutes under IEC 60529 controlled testing"),
         ("Dimensions / weight", "150.0 × 71.9 × 8.75mm; 211g"),
@@ -134,6 +135,7 @@ def iphone_page(destination: Path) -> str:
         "Satellite positioning": APPLE_SPECS,
         "Biometrics and sensors": APPLE_SPECS,
         "Audio playback": APPLE_SPECS,
+        "Wireless charging maximum": APPLE_SPECS,
     }
     sheet = render_spec_sheet([{"key": "", "label": k, "value": v, "source": exact_sources.get(k)} for k, v in facts])
     body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › iPhone 18 Pro</p>
