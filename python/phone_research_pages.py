@@ -641,6 +641,22 @@ def quick_compare_table(cards: list[dict]) -> str:
             '<th scope="col">Model</th><th scope="col">Key specs</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></div>')
 
 
+_SCOPED_BUYER_NOTES = {
+    'samsung|galaxy a06 5g': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy A06 5G?</h2><p><strong>Consider it if you want 5G and a defined software-support policy and are comfortable with an LCD.</strong> The reviewed India model has a 90 Hz HD+ LCD. Samsung promised four generations of OS upgrades and four years of security updates at launch, not four years from your purchase.</p>
+<h3>Which India variant?</h3><p>Samsung launched 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Pick the second option for more storage or the last one for more physical RAM while keeping 128 GB.</p>
+<h3 id="buyer-comparison">Galaxy A06 5G vs Galaxy A16 5G</h3><p>Consider the <a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G</a> if the Full HD+ Super AMOLED screen and longer stated support justify the price difference. Match 5G in the seller’s title: A06 LTE is a different model.</p>
+<details><summary>Does IP54 mean you can submerge it?</summary><p>No. Samsung lists dust and splash resistance under test conditions, not protection when immersed.</p></details>
+<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India launch and variants</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">India A06 5G specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">India A16 5G specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy A06 5G किसके लिए है?</h2><p><strong>कम बजट में 5G और तय सॉफ्टवेयर सपोर्ट चाहिए, तो इसे देखें।</strong> भारत के मॉडल में 90 Hz वाला HD+ LCD है। चार Android वर्ज़न और चार साल के सुरक्षा अपडेट की घोषणा लॉन्च पर हुई थी, खरीद की तारीख से नहीं।</p>
+<h3>कौन-सा वेरिएंट लें?</h3><p>भारत में 4 GB + 64 GB, 4 GB + 128 GB और 6 GB + 128 GB लॉन्च हुए। ज़्यादा फ़ाइलें रखते हैं तो 128 GB चुनें; ज़्यादा ऐप साथ चलाने के लिए 6 GB RAM देखें।</p>
+<h3 id="buyer-comparison">Galaxy A06 5G या Galaxy A16 5G?</h3><p><a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G (अंग्रेज़ी गाइड)</a> का Full HD+ Super AMOLED पैनल और लंबा घोषित सपोर्ट देखें। A06 LTE को A06 5G समझकर न खरीदें।</p>
+<details><summary>क्या IP54 का मतलब फ़ोन पानी में डुबो सकते हैं?</summary><p>नहीं। यह धूल और छींटों से बचाव की रेटिंग है, डुबाने की नहीं।</p></details>
+<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India: लॉन्च और वेरिएंट</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">A06 5G स्पेसिफिकेशन</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">A16 5G स्पेसिफिकेशन</a></p></section>""",
+    ),
+}
+
+
 def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) -> str:
     """Explain one *documented* comparison question without inventing winners.
 
@@ -649,6 +665,8 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     Vary the lens among documented topics to avoid duplicating the same boilerplate
     under every model.
     """
+    narrow = _SCOPED_BUYER_NOTES.get(card.get("model_key")) if not compact else None
+    buyer = narrow[int(hindi)] if narrow else ""
     facts = dict(accepted_specs(card) if compact else phone_detail_specs(card))
     topics = (
         (("rear_main_mp", "ois"), "Camera evidence", "कैमरा प्रमाण",
@@ -669,7 +687,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     )
     matched = [topic for topic in topics if all(k in facts for k in topic[0])]
     if not matched:
-        return ""
+        return buyer
     # All choices require two admissible source-backed fields. Rotation only
     # selects which equally valid evidence question to explain on each page.
     topic = matched[sum(ord(char) for char in str(card.get("model_key") or "")) % len(matched)]
@@ -688,7 +706,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     question = hi_question if hindi else en_question
     if compact:
         return '<div class="cw-decision-lens"><strong>' + esc(heading) + ':</strong><ul>' + "".join(evidence) + '</ul><p>' + esc(question) + '</p></div>'
-    return ('<section class="cw-decision-lens"><h2>' +
+    return (buyer + '<section class="cw-decision-lens"><h2>' +
             ("खरीद से पहले इस मॉडल में क्या जाँचें?" if hindi else "What to check on this model") +
             '</h2><h3>' + esc(heading) + '</h3><ul>' +
             "".join(evidence) + '</ul><p>' + esc(question) + '</p></section>')
