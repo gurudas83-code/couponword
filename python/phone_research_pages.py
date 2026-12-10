@@ -642,6 +642,18 @@ def quick_compare_table(cards: list[dict]) -> str:
 
 
 _SCOPED_BUYER_NOTES = {
+    'redmi|13 5g': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Redmi 13 5G?</h2><p><strong>Consider it if you want 128 GB of UFS 2.2 storage and an included 33 W charger.</strong> Xiaomi India lists a 5,030 mAh typical battery and a 108 MP main camera. Megapixels alone do not predict better night shots or video.</p>
+<h3>Which India variant?</h3><p>Choose 6 GB + 128 GB or 8 GB + 128 GB; both have the same local storage. A microSD card shares the second SIM position in the hybrid slot.</p>
+<h3 id="buyer-comparison">Redmi 13 5G vs Redmi Note 14 5G</h3><p>Compare the <a href="/phones/redmi-note-14-5g/">Note 14 5G</a> if you want a main camera with documented optical stabilization. The 108 MP label on the Redmi 13 is not a reason to judge low-light quality without comparable samples.</p>
+<details><summary>What rear-video mode does Xiaomi list?</summary><p>Xiaomi India lists 1080p at 30 fps, not 4K.</p></details>
+<p><a href="https://www.mi.com/in/product/redmi-13-5g/specs/">Xiaomi India Redmi 13 specifications and box</a> · <a href="https://www.mi.com/in/product/redmi-note-14-5g/specs/">Xiaomi India Redmi Note 14 camera specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Redmi 13 5G किसके लिए है?</h2><p><strong>128 GB UFS 2.2 स्टोरेज और बॉक्स में 33 W चार्जर चाहिए, तो इसे देखें।</strong> Xiaomi India की सूची में 5,030 mAh टिपिकल बैटरी और 108 MP मुख्य कैमरा है। ज़्यादा मेगापिक्सल से रात की फोटो या वीडियो बेहतर होना तय नहीं है।</p>
+<h3>कौन-सा वेरिएंट लें?</h3><p>6 GB + 128 GB और 8 GB + 128 GB में स्टोरेज एक जैसा है। हाइब्रिड स्लॉट में microSD लगाने पर दूसरी SIM की जगह इस्तेमाल होती है।</p>
+<h3 id="buyer-comparison">Redmi 13 5G या Redmi Note 14 5G?</h3><p>अगर मुख्य कैमरे में ऑप्टिकल स्टेबलाइज़ेशन चाहिए, तो <a href="/hi/phones/redmi-note-14-5g/">Note 14 5G</a> देखें। कम रोशनी में फैसला करने के लिए समान परिस्थितियों के नमूने देखें।</p>
+<details><summary>पीछे के कैमरे की वीडियो सीमा क्या है?</summary><p>Xiaomi India 30 fps पर 1080p बताता है, 4K नहीं।</p></details>
+<p><a href="https://www.mi.com/in/product/redmi-13-5g/specs/">Xiaomi India: Redmi 13 स्पेसिफिकेशन और बॉक्स</a> · <a href="https://www.mi.com/in/product/redmi-note-14-5g/specs/">Redmi Note 14 कैमरा स्पेसिफिकेशन</a></p></section>""",
+    ),
     'samsung|galaxy a06 5g': (
         """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy A06 5G?</h2><p><strong>Consider it if you want 5G and a defined software-support policy and are comfortable with an LCD.</strong> The reviewed India model has a 90 Hz HD+ LCD. Samsung promised four generations of OS upgrades and four years of security updates at launch, not four years from your purchase.</p>
 <h3>Which India variant?</h3><p>Samsung launched 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Pick the second option for more storage or the last one for more physical RAM while keeping 128 GB.</p>
