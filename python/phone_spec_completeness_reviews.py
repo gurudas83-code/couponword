@@ -1855,6 +1855,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('lava|shark 2 5g', 'comparison_software'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('apple|iphone 16', 'ram_type'): 'https://www.techinsights.com/ja/node/58611',
     ('lava|shark 2 5g', 'ram_capacity'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('lava|shark 2 5g', 'ram_type'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
@@ -2094,6 +2095,11 @@ EXACT_DEVICE_VARIANT_FIELD = {
 }
 
 EXACT_LAUNCH_ADDENDUM = {
+    ('lava|virat v1 pro 5g', 'comparison_software'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
+    ('lava|virat v1 pro 5g', 'display_brightness'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
+    ('lava|virat v1 pro 5g', 'storage_expansion'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
+    ('lava|virat v1 pro 5g', 'sim_type'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
+    ('lava|virat v1 pro 5g', 'front_camera_detail'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
     ('oneplus|15r 16gb 512gb', 'ram_capacity'): 'https://www.gadgets360.com/mobiles/news/oneplus-15r-price-in-india-launch-16gb-ram-variant-specifications-features-11649643',
     ('motorola|edge 70 max', 'ram_capacity'): 'https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993',
     ('motorola|edge 70 max', 'ram_type'): 'https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993',
