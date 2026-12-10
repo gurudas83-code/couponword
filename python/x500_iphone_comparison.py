@@ -18,7 +18,6 @@ APPLE_URL = "https://www.apple.com/in/iphone-18-pro/"
 APPLE_SPECS = "https://www.apple.com/in/iphone-18-pro/specs/"
 APPLE_STORE = "https://www.apple.com/in/shop/buy-iphone/iphone-18-pro"
 APPLE_PRO_256_SILVER = APPLE_STORE + "/6.3%22-display-256gb-silver"
-APPLE_PRO_PRICE_INR = 164900
 APPLE_PRO_PRICE_LABEL = "₹1,64,900"
 APPLE_PRO_PRICE_CHECKED = "10 December 2026"
 
@@ -168,14 +167,11 @@ def iphone_page(destination: Path) -> str:
 <section><h2>Who should choose the iPhone 18 Pro?</h2><div class="grid"><div class="good"><h3>Choose iPhone if you want</h3><ul><li>Consistent pro video, ProRes and Apple ecosystem integration</li><li>Long-term iOS support and Apple Intelligence features</li><li>Compact 6.3-inch flagship with strong camera versatility</li><li>Apple Store service, resale ecosystem and accessories</li></ul></div><div class="caution"><h3>Check before buying</h3><ul><li>Apple’s consumer specification page reports runtime; the model A3714 regulatory sheet separately declares the rated battery capacity.</li><li>Charging adapter is sold separately.</li><li>Confirm storage and colour before comparing prices.</li></ul></div></div></section>
 <section><h2>Official Apple sources</h2><ul><li><a href="{APPLE_SPECS}" target="_blank" rel="nofollow noopener">Apple India technical specifications ↗</a></li><li><a href="{APPLE_URL}" target="_blank" rel="nofollow noopener">Apple India iPhone 18 Pro page ↗</a></li><li><a href="{APPLE_STORE}" target="_blank" rel="nofollow sponsored noopener">Apple India Store pricing ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
+    # This is a source-linked buying guide, not a checkout or a rated review.
+    # Keep the dated third-party price in visible text rather than live offer markup.
     schema = {
-        "@context": "https://schema.org", "@type": "Product", "name": "iPhone 18 Pro",
-        "brand": {"@type": "Brand", "name": "Apple"}, "url": SITE + route,
-        "offers": {
-            "@type": "Offer", "name": "iPhone 18 Pro, 256 GB, Silver",
-            "price": APPLE_PRO_PRICE_INR, "priceCurrency": "INR",
-            "url": APPLE_PRO_256_SILVER, "seller": {"@type": "Organization", "name": "Apple India"},
-        },
+        "@context": "https://schema.org", "@type": "WebPage",
+        "name": "iPhone 18 Pro India price and specifications", "url": SITE + route,
     }
     return page("iPhone 18 Pro Price in India & Full Specifications | Coupon World", f"iPhone 18 Pro India price {APPLE_PRO_PRICE_LABEL} for 256GB Silver, plus camera, A20 Pro, display, battery, video, iOS 27 and official Apple sources.", SITE + route, body, schema)
 
