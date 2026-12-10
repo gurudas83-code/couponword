@@ -4057,6 +4057,12 @@
           "label": "On-device AI accelerator",
           "value": "Google Tensor G5 includes a Tensor Processing Unit (TPU) for AI processing on the handset.",
           "source_url": "https://blog.google/intl/en-in/products/hardware/5-reasons-why-google-tensor-g5-is-a-game-changer-for-pixel/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4168,6 +4174,12 @@
           "label": "Biometrics and sensors",
           "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
           "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4289,6 +4301,12 @@
           "label": "On-device AI accelerator",
           "value": "Google Tensor G6 includes a TPU for on-device AI workloads.",
           "source_url": "https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4403,6 +4421,12 @@
           "label": "On-device AI accelerator",
           "value": "Google Tensor G6 includes a TPU for on-device AI workloads.",
           "source_url": "https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4502,6 +4526,18 @@
           "label": "USB / connector",
           "value": "USB-C with OTG; USB speed not published in this sheet.",
           "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "Up to 10 W wired output.",
+          "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564",
+          "checked_on": "2026-12-10"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Smart bypass charging is supported while gaming.",
+          "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4724,6 +4760,30 @@
           "label": "Handset dimensions",
           "value": "164 × 75.75 × 8.4 mm (height × width × depth).",
           "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported on the India X669C.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "Audio jack listed; connector diameter not specified in the India maker sheet.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "HD recording supported; frame rate not specified in the India maker sheet.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
+        },
+        "camera_flash": {
+          "label": "Camera flash",
+          "value": "Dual-LED flash on both the front and rear cameras.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4842,7 +4902,9 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "India listing advertises five years of updates including three major OS upgrades"
+          "value": "Infinix lists three years of OS updates and five years of security patches.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+          "checked_on": "2026-12-10"
         },
         "rear_video": {
           "label": "Rear video recording",
@@ -4917,6 +4979,18 @@
           "label": "Audio technologies",
           "value": "Infinix India lists DTS and Hi-Res Audio for the Dimensity 7100 5G model; this does not establish the speaker count.",
           "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 10 W output; distinct from the phone’s charging input.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+          "checked_on": "2026-12-10"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Infinix lists a bypass charging mode.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+          "checked_on": "2026-12-10"
         }
       }
     },

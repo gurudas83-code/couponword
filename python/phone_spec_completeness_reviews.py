@@ -14,7 +14,7 @@ ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
 battery_endurance wireless_charging wireless_charge_max_reference wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
-storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor secondary_display microphones
+storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging bypass_charging camera_flash gaming_coprocessor secondary_display microphones
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -153,6 +153,19 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('google|pixel 10', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 10a', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 11', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 11 pro', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('infinix|gt 30 pro', 'reverse_charging'): 'https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564',
+    ('infinix|gt 30 pro', 'bypass_charging'): 'https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564',
+    ('infinix|hot 30i', 'usb_otg'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 30i', 'audio_jack'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 30i', 'rear_video'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 30i', 'camera_flash'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 70 pro 5g', 'reverse_charging'): 'https://infinixmobiles.in/products/hot-70-pro',
+    ('infinix|hot 70 pro 5g', 'bypass_charging'): 'https://infinixmobiles.in/products/hot-70-pro',
+    ('infinix|hot 70 pro 5g', 'comparison_software'): 'https://infinixmobiles.in/products/hot-70-pro',
     ('tecno|pova 8 5g', "dimensions"): 'https://pova.me/products/pova-8-5g',
     ('tecno|pova 8 pro 5g', "dimensions"): 'https://pova.me/products/pova-8-pro-5g',
     ('tecno|pova curve 2', "dimensions"): 'https://pova.me/products/pova-curve-2-5g',
