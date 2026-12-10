@@ -598,6 +598,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.79-inch', 'three Android OS updates', '6 GB + 128 GB', '8 GB + 128 GB', 'EVO as 4G']:
             self.assertIn(token, page)
 
+    def test_redmi_a7_pro_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/redmi-a7-pro-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,300 mAh typical', '7.5 W wired reverse charging', '6 GB + 128 GB', 'six years of security updates']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
