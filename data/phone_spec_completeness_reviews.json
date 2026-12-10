@@ -6227,6 +6227,11 @@
           "value": "Supported.",
           "source_url": "https://www.iqoo.com/in/products/param/neo10",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Supports bypass charging in game mode; iQOO says the charger prioritises powering the phone directly when enabled.",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
         }
       }
     },
@@ -6480,6 +6485,11 @@
           "value": "India store configurations: 8 GB / 128 GB, 8 GB / 256 GB and 12 GB / 256 GB.",
           "source_url": "https://shop.iqoo.com/in/product/2065?skuId=8394",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Funtouch OS 15 based on Android 15 at launch; iQOO India promises two years of OS upgrades and up to three years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z10r-5g"
         }
       }
     },
@@ -6515,7 +6525,8 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Funtouch OS 15 based on Android 15 at launch"
+          "value": "Funtouch OS 15 based on Android 15 at launch; iQOO India lists two years of Android upgrades and three years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -6651,6 +6662,11 @@
           "value": "Supported.",
           "source_url": "https://www.iqoo.com/in/products/param/z11",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OriginOS 6 based on Android 16; iQOO’s India launch announcement lists three generations of Android upgrades and five years of security patches.",
+          "source_url": "https://community.iqoo.com/in/thread/167582"
         }
       }
     },
@@ -6832,6 +6848,21 @@
           "value": "UFS 3.1 is specifically advertised for the India 256 GB configuration.",
           "source_url": "https://www.iqoo.com/in/products/z11x",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OriginOS 6 based on Android 16 at launch; iQOO India lists four years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO India lists bypass charging on this model.",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "Up to 7.5 W output (5 V / 1.5 A) to compatible devices; separate from the phone’s 44 W charging input.",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
         }
       }
     },

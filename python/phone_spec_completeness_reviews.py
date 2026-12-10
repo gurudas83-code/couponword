@@ -153,6 +153,13 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('iqoo|neo 10', 'bypass_charging'): 'https://www.iqoo.com/in/products/neo10',
+    ('iqoo|z10r', 'comparison_software'): 'https://www.iqoo.com/in/products/z10r-5g',
+    ('iqoo|z10x 5g', 'comparison_software'): 'https://www.iqoo.com/in/products/z10x',
+    ('iqoo|z11 5g', 'comparison_software'): 'https://community.iqoo.com/in/thread/167582',
+    ('iqoo|z11x', 'comparison_software'): 'https://www.iqoo.com/in/products/z11x',
+    ('iqoo|z11x', 'bypass_charging'): 'https://www.iqoo.com/in/products/z11x',
+    ('iqoo|z11x', 'reverse_charging'): 'https://www.iqoo.com/in/products/z11x',
     ('infinix|note 60 pro 5g', 'bypass_charging'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
     ('infinix|note 60 pro 5g', 'battery_endurance'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
     ('iqoo|13', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo13',
