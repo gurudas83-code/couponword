@@ -5463,6 +5463,18 @@
           "value": "Up to 7.5 W wired and 5 W wireless reverse charging on the reviewed India variant.",
           "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52768411844884",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Infinix lists All-time Adaptive Bypass Charging.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580",
+          "checked_on": "2026-12-10"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated runtime",
+          "value": "Infinix advertises up to 34 hours of video playback or up to 22 hours of outdoor navigation. These are separate manufacturer ratings, not independent test results.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -5820,6 +5832,12 @@
           "value": "iQOO Supercomputing Chip Q2, separate from the Snapdragon GPU.",
           "source_url": "https://www.iqoo.com/in/products/iqoo13",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO lists bypass charging in supported game scenarios.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo13",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -5908,6 +5926,12 @@
           "value": "6,830 mAh rated; 7,000 mAh typical.",
           "source_url": "https://www.iqoo.com/in/products/iqoo15",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO lists bypass charging for gaming while connected to power.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -6001,6 +6025,24 @@
           "value": "iQOO Supercomputing Chip Q2, separate from the Snapdragon GPU.",
           "source_url": "https://shop.iqoo.com/in/product/2068?skuId=8419",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO lists Global Bypass Charging 2.0.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
+          "checked_on": "2026-12-10"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 7.5 W output; separate from 100 W charging input.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
+          "checked_on": "2026-12-10"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "Four generations of Android version upgrades and six years of security updates, as stated by iQOO India.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
+          "checked_on": "2026-12-10"
         }
       }
     },
