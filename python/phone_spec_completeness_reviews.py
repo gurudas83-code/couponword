@@ -153,6 +153,13 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('infinix|note 60 pro 5g', 'bypass_charging'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'battery_endurance'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('iqoo|13', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo13',
+    ('iqoo|15', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo15',
+    ('iqoo|15r', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo15r?id=70',
+    ('iqoo|15r', 'reverse_charging'): 'https://www.iqoo.com/in/products/iqoo15r?id=70',
+    ('iqoo|15r', 'comparison_software'): 'https://www.iqoo.com/in/products/iqoo15r?id=70',
     ('google|pixel 10', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
     ('google|pixel 10a', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
     ('google|pixel 11', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
