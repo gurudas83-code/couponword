@@ -32,6 +32,13 @@ ROWS = {
     "lava|virat v1": ("Lava Virat V1 (4G)", "4G LTE", "6.75″ HD+ · 1600 × 720", 5000, 10, None, LAVA),
     "lava|bold n2": ("Lava Bold N2 (4G)", "4G LTE", "6.75″ HD+ LCD · 1600 × 720", 5000, 10, None, LAVA_BOLD),
 }
+SHORTLIST = ("realme|p3", "samsung|galaxy f16 5g", "samsung|galaxy f70e 5g", "cmf|phone 1")
+CMF_STORE = "https://www.flipkart.com/cmf-nothing-phone-1-5g-blue-128-gb/p/itm56c65493e8ef9"
+BOX_SOURCES = {
+    "samsung|galaxy f16 5g": "https://www.flipkart.com/samsung-galaxy-f16-5g-blazing-blue-128-gb/p/itm21ffc210450ff",
+    "samsung|galaxy f70e 5g": "https://www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6",
+    "cmf|phone 1": CMF,
+}
 ALIASES = {
     "samsung|galaxy a06 5g": "samsung|galaxy a06 5g light",
     "realme|narzo 100 lite 5g thunder": "realme|narzo 100 lite 5g frost",
@@ -76,9 +83,10 @@ def choose(rows, cards):
         if (isinstance(ref.get("reference_price_inr"), int) and 0 < ref["reference_price_inr"] < 18000
                 and ref.get("ram_gb") and ref.get("storage_gb")):
             admitted[target] = wanted
-    # A missing field is reviewed explicitly rather than conjuring a value if
-    # a future feed switch admits a new model. Known routes retain determinism.
-    return [admitted[k] for k in ROWS if k in admitted] + [admitted[k] for k in sorted(admitted.keys()-ROWS.keys())]
+    # This is a study shortlist, not a dump of all saved budget records.
+    return [admitted[k] for k in SHORTLIST if k in admitted
+            and admitted[k]["research_budget_reference"]["storage_gb"] >= 128
+            and (ROWS[k][1] == "5G" or "FHD+" in ROWS[k][2])]
 
 
 def _link(url, text, sponsored=False):
@@ -92,6 +100,9 @@ def _ref(card):
     key = card["model_key"]
     r = card.get("research_budget_reference") or {}
     ram,storage = r.get("ram_gb"),r.get("storage_gb")
+    if key == "cmf|phone 1" and (ram, storage) == (8, 128):
+        # The exact variant exists; older saved and launch prices aren't a buy-now quote.
+        return None, "", "Flipkart", CMF_STORE, "Blue"
     if key in PRICE:
         p,d,store,u,rr,ss,col = PRICE[key]
         if (ram,storage)==(rr,ss):
@@ -132,6 +143,9 @@ def _fields(card,hi, model_title):
         wired=("10 W बॉक्स चार्जर; अधिकतम इनपुट अपुष्ट" if hi else "10 W in the box; max input unconfirmed")
     elif k=="samsung|galaxy f70e 5g":
         wired=_link(F70E,wired)
+    if k in BOX_SOURCES:
+        wired += "<br><small>" + _link(BOX_SOURCES[k],
+                    "बॉक्स में पावर अडैप्टर नहीं" if hi else "Power adapter not in box") + "</small>"
     term=(f'{years} साल' if hi else f'{years} years') if years else missing
     if k=="lava|virat v1 5g":
         term+=(" · भारत के रिव्यू में बताया" if hi else " · reported in India review")
@@ -155,8 +169,10 @@ def body(rows, hi, title, model_title, phone_page):
          l("8 GB / 128 GB, FHD+ AMOLED, 45 W wired. A better fit for dense notes and juggling apps; still check the price for 8 GB, not the cheaper 6 GB listing.","8 GB / 128 GB, FHD+ AMOLED और 45 W वायर्ड। छोटे अक्षर और कई ऐप्स के लिए बेहतर विकल्प; स्टोर पर 8 GB का दाम देखें, सस्ते 6 GB का नहीं।")),
         ("samsung|galaxy f16 5g",l("Longer software support","लंबे सॉफ़्टवेयर अपडेट"),
          l("FHD+ Super AMOLED, 128 GB and a six-year security promise at launch. The checked version has 4 GB RAM. The newer Galaxy F70e also has a six-year launch promise and a bigger battery, but its screen is HD+.","FHD+ Super AMOLED, 128 GB और लॉन्च से छह साल के सिक्योरिटी अपडेट का वादा। जाँचे गए वेरिएंट में 4 GB RAM है। नए Galaxy F70e को भी लॉन्च से छह साल का सपोर्ट और बड़ी बैटरी मिली है, लेकिन उसकी स्क्रीन HD+ है।")),
-        ("realme|narzo 100 lite 5g frost",l("Big battery with 5G","5G के साथ बड़ी बैटरी"),
-         l("7,000 mAh plus 5G, but 15 W charging, 64 GB storage and HD+ LCD. OnePlus N6 Lite has the same stated battery and charging; it is 4G only. Battery size alone doesn’t predict runtime.","7,000 mAh के साथ 5G, लेकिन 15 W चार्जिंग, 64 GB स्टोरेज और HD+ LCD। N6 Lite में बैटरी और चार्जिंग इतनी ही है, पर वह सिर्फ़ 4G है। बैटरी क्षमता से चलने का समय तय नहीं होता।")),
+        ("samsung|galaxy f70e 5g",l("Larger battery with 5G","5G के साथ बड़ी बैटरी"),
+         l("6,000 mAh and 128 GB. Choose it over the F16 only if the bigger battery matters more than sharper text; recheck the older store price.","6,000 mAh और 128 GB। F16 की जगह तभी देखें जब बड़ी बैटरी ज़्यादा ज़रूरी हो; स्टोर का पुराना दाम दोबारा जाँचें।")),
+        ("cmf|phone 1",l("8 GB RAM and a sharper screen","8 GB RAM और शार्प स्क्रीन"),
+         l("8 GB / 128 GB, FHD+ Super AMOLED and 33 W charging. A comparison option, not a confirmed buy under ₹18,000: check the current price, add any adapter cost, and compare the remaining security support.","8 GB / 128 GB, FHD+ Super AMOLED और 33 W चार्जिंग। ₹18,000 के अंदर अभी खरीद की पुष्टि नहीं है। मौजूदा दाम, अडैप्टर का खर्च और बचे हुए सिक्योरिटी अपडेट मिलाएँ।")),
     ]
     decision=""
     for k,label,reason in picks:
@@ -172,9 +188,19 @@ def body(rows, hi, title, model_title, phone_page):
         price,day,store,url,col=_ref(c)
         route=phone_page(c,hi) or phone_page(c,False)
         model=f'<a href="{esc(route)}">{esc(n)}</a>' if route else esc(n)
-        sources=f'<br><small>{_link(maker,l("Specs source","स्पेक स्रोत"))}</small>' if maker else ""
+        if not route and k == "cmf|phone 1":
+            route = "/phones/under-15000/cmf-phone-1/"
+        if route:
+            model = f'<a href="{esc(route)}">{esc(n)}</a>'
+            sources = f'<br><small><a href="{esc(route)}">{l("Full India specs","भारत के पूरे स्पेक्स")}</a></small>'
+        else:
+            sources = f'<br><small>{_link(maker,l("Manufacturer specs","कंपनी के स्पेक्स"))}</small>' if maker else ""
         exact=_link(url,store+" ↗",True) if url else l("No exact listing verified","सटीक लिस्टिंग सत्यापित नहीं")
         ref=f'₹{price:,} · {day}' if price else l("Price not verified for this SKU","इस वेरिएंट का दाम सत्यापित नहीं")
+        if price and day < REVIEWED:
+            ref += l(" · Older check", " · पुरानी जाँच")
+        if k == "cmf|phone 1":
+            ref = l("Current under-budget price not verified","अभी बजट के अंदर का दाम सत्यापित नहीं")
         contents = (
             net, esc(mem) + (f'<br><small>{esc(col)}</small>' if col else ''),
             panel, f'{esc(batt)}<br>{wired}', security, f'{exact}<br><small>{esc(ref)}</small>',
@@ -182,7 +208,7 @@ def body(rows, hi, title, model_title, phone_page):
         cells = "".join(f'<td data-label="{esc(label, quote=True)}">{content}</td>'
                         for label, content in zip(head[1:], contents))
         trs.append(f'<tr id="{_slug(k)}"><th scope="row">{model}{sources}</th>{cells}</tr>')
-    caption=l("India research examples by student need; not a performance ranking.","भारतीय वेरिएंट की तुलना; यह प्रदर्शन रैंकिंग नहीं है।")
+    caption=l("India shortlist: 128 GB or more, plus 5G or FHD+. Not a performance ranking.","भारत की शॉर्टलिस्ट: कम से कम 128 GB और 5G या FHD+। यह प्रदर्शन रैंकिंग नहीं है।")
     table=(f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(caption)}"><table class="answer-glance student-compare"><caption>{esc(caption)}</caption><thead><tr>'
            +''.join(f'<th scope="col">{esc(x)}</th>' for x in head)+'</tr></thead><tbody>'+''.join(trs)+'</tbody></table></div>')
     legend=l("The prices are dated retailer observations, not checkout quotes. Stock and delivery at your PIN are not confirmed. Ignore bank and exchange savings when comparing the ₹18,000 cap. A listing can switch colour or memory; match the table before paying.",
