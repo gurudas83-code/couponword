@@ -12,7 +12,7 @@ from python.phone_graphics_evidence import _device_source
 DATA = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_reviews.json"
 ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
-battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
+battery_endurance wireless_charging wireless_charge_max_reference wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
 storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor secondary_display microphones
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
