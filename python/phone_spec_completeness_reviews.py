@@ -153,6 +153,11 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('motorola|edge 50 fusion', 'comparison_software'): 'https://www.theweek.in/wire-updates/business/2024/05/16/dcm21-motorola.html',
+    ('motorola|edge 50 ultra', 'comparison_software'): 'https://www.theweek.in/wire-updates/business/2024/06/18/dcm30-motorola.html',
+    ('motorola|edge 60 fusion', 'comparison_software'): 'https://www.businesswireindia.com/motorola-launches-edge-60-fusion-true-upgrade-over-edge-50-fusion-with-1-5k-curved-display-true-colour-sony-lytia-700c-camera-segments-ai-experience-with-moto-ai-durability-starting-at-just-rs-20999-94232.html',
+    ('motorola|edge 60 pro', 'comparison_software'): 'https://www.businesswireindia.com/motorola-launches-edge-60-pro-in-india-with-true-flagship-grade-ai-experience-segment-s-only-50mp-50mp-50x-ai-camera-system-worlds-most-immersive-1-5k-true-colour-quad-curved-display-6000mah-battery-94628.html',
+    ('motorola|edge 70', 'comparison_software'): 'https://itnewsonline.com/BusinessWire/motorola-edge-70--No-Compromise-Ultra-Slim-Smartphone-with-Triple-50MP-AI-cameras-Snapdragon-7-Gen-4-and-Military-Grade-durability-Goes-on-Sale-today--At-just-Rs.-28999/36755',
     ('iqoo|neo 10', 'bypass_charging'): 'https://www.iqoo.com/in/products/neo10',
     ('iqoo|z10r', 'comparison_software'): 'https://www.iqoo.com/in/products/z10r-5g',
     ('iqoo|z10x 5g', 'comparison_software'): 'https://www.iqoo.com/in/products/z10x',

@@ -8211,6 +8211,12 @@
           "value": "Two microphones.",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at India launch; three OS upgrades and four years of security maintenance promised",
+          "source_url": "https://www.theweek.in/wire-updates/business/2024/05/16/dcm21-motorola.html",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -8389,6 +8395,12 @@
           "value": "USB-C audio; no separate 3.5 mm jack listed.",
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/~/specifications---motorola-edge-50-ultra",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at India launch; three OS upgrades and four years of security maintenance promised",
+          "source_url": "https://www.theweek.in/wire-updates/business/2024/06/18/dcm30-motorola.html",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -8402,8 +8414,9 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Android 15 at launch; three OS upgrades and four years of security maintenance listed",
-          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=623"
+          "value": "Android 15 at India launch; three OS upgrades and four years of security maintenance through 2029",
+          "source_url": "https://www.businesswireindia.com/motorola-launches-edge-60-fusion-true-upgrade-over-edge-50-fusion-with-1-5k-curved-display-true-colour-sony-lytia-700c-camera-segments-ai-experience-with-moto-ai-durability-starting-at-just-rs-20999-94232.html",
+          "checked_on": "2026-12-10"
         },
         "rear_video": {
           "label": "Rear video",
@@ -8501,8 +8514,9 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Three OS upgrades and four years of security maintenance listed",
-          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=525"
+          "value": "Android 15 at India launch; three years of OS upgrades and four years of security updates promised",
+          "source_url": "https://www.businesswireindia.com/motorola-launches-edge-60-pro-in-india-with-true-flagship-grade-ai-experience-segment-s-only-50mp-50mp-50x-ai-camera-system-worlds-most-immersive-1-5k-true-colour-quad-curved-display-6000mah-battery-94628.html",
+          "checked_on": "2026-12-10"
         },
         "weight": {
           "label": "Weight",
@@ -25865,6 +25879,12 @@
           "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-bronze-green-256-gb/p/itmc5fb119ade9e5",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at India launch; three OS upgrades and four years of security updates promised",
+          "source_url": "https://itnewsonline.com/BusinessWire/motorola-edge-70--No-Compromise-Ultra-Slim-Smartphone-with-Triple-50MP-AI-cameras-Snapdragon-7-Gen-4-and-Military-Grade-durability-Goes-on-Sale-today--At-just-Rs.-28999/36755",
+          "checked_on": "2026-12-10"
         }
       }
     }
