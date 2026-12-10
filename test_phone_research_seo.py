@@ -692,6 +692,11 @@ class ResearchSeoTests(unittest.TestCase):
             for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '75 mm', '120 mm', '16 GB + 512 GB', '90 W', '80 W', '120×']:
                 self.assertIn(token, page)
 
+    def test_f70_base_buyer_detail_does_not_confuse_the_pro(self):
+        page = (PUBLIC / "phones/new-india-mobiles/samsung-galaxy-f70-5g/index.html").read_text(encoding="utf-8")
+        for token in ('id="buyer-verdict"', 'id="buyer-comparison"', 'SM-E176E', '4 GB + 128 GB', '6 GB + 128 GB', 'compatible 25 W charger as sold separately', 'F70 Pro</a> lists 6,000 mAh and 45 W'):
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
