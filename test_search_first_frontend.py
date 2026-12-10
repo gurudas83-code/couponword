@@ -1,8 +1,12 @@
+import json
 import re
+import tempfile
+from datetime import date
 import unittest
 from pathlib import Path
 
 from python.mobile_research_catalogue import build_public_catalogue
+from python.homepage_picks import RECENT_FEEDS, recent_phones
 
 
 ROOT = Path(__file__).resolve().parent
@@ -31,13 +35,33 @@ class SearchFirstFrontendTests(unittest.TestCase):
         self.assertIn("submitMobileResearchIfApplicable", self.app)
         self.assertIn("research.submit(query)", self.app)
 
-    def test_new_noteworthy_uses_source_backed_market_intake(self):
-        # Current site intentionally distinguishes 13 recent source-linked
-        # additions from the frozen core 232, not by an arbitrary age cutoff.
-        self.assertIn("market_intake === true", self.script)
-        self.assertIn("(card.source_urls || []).length > 0", self.script)
-        self.assertIn("researchNewSection.hidden = recent.length === 0", self.script)
-        self.assertIn("recently added phones in the searchable catalogue", self.script)
+    def test_static_new_noteworthy_requires_source_backed_market_intake(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "data").mkdir()
+            fixtures = [
+                {"model_key": "test|reviewed", "brand": "Test", "model": "Reviewed", "market_intake": True,
+                 "source_urls": ["https://manufacturer.example/test"], "detail_url": "/phones/new-india-mobiles/reviewed/"},
+                {"model_key": "test|unsourced", "brand": "Test", "model": "Unsourced", "market_intake": True,
+                 "source_urls": [], "detail_url": "/phones/new-india-mobiles/unsourced/"},
+                {"model_key": "test|not-intake", "brand": "Test", "model": "Not intake", "market_intake": False,
+                 "source_urls": ["https://manufacturer.example/test"], "detail_url": "/phones/new-india-mobiles/not-intake/"},
+                {"model_key": "test|future", "brand": "Test", "model": "Future", "market_intake": True,
+                 "source_urls": ["https://manufacturer.example/test"], "detail_url": "/phones/new-india-mobiles/future/",
+                 "india_launch_date": "2027-01-01"},
+            ]
+            for card in fixtures:
+                route = root / card["detail_url"].strip("/")
+                route.mkdir(parents=True)
+                (route / "index.html").write_text("<html></html>", encoding="utf-8")
+            for name, cards in zip(RECENT_FEEDS, (fixtures, [])):
+                (root / "data" / (name + ".json")).write_text(json.dumps({"model_cards": cards}), encoding="utf-8")
+            markup, count = recent_phones(root, today=date(2026, 12, 10))
+            self.assertEqual(count, 1)
+            self.assertIn('href="/phones/new-india-mobiles/reviewed/"', markup)
+            for excluded in ("unsourced", "not-intake", "future"):
+                self.assertNotIn(excluded, markup)
+            self.assertNotIn("renderNewNoteworthy", self.script)
 
     def test_public_counts_and_no_commerce_change(self):
         counts = self.payload["source_counts"]
