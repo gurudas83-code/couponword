@@ -176,13 +176,15 @@ def render(query, hi, title, public_root):
     footer = l("These are dated phone-only listings, before bank or exchange discounts. Stock, checkout and delivery to your PIN are not confirmed. Add the cost of an adapter if you need one.",
                "ये बैंक या एक्सचेंज छूट से पहले के तारीख़ वाले फ़ोन दाम हैं। स्टॉक, चेकआउट और आपके PIN पर डिलीवरी की पुष्टि नहीं है। ज़रूरत हो तो अडैप्टर की कीमत जोड़ें।")
     caplabel=l("Compare exact India variants","भारत के सही वेरिएंट की तुलना")
+    compare_id = "amoled-compare" if query == AMOLED else "answer-compare"
+    jump = link("#"+compare_id,l("Compare the shortlist","शॉर्टलिस्ट की तुलना करें"))
     tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     return (f'<h1>{esc(title)}</h1><p class="byline">{l("Coupon World editorial research · 10 December 2026","Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026")}</p>'
-            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p></section>'
+            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
-            f'<section class="answer-numbers" id="answer-compare"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
+            f'<section class="answer-numbers" id="{compare_id}"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
             f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2><ul>{tips}'
-            f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul></section>')
+            f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>')
