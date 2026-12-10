@@ -137,7 +137,12 @@ def iphone_page(destination: Path) -> str:
         "Audio playback": APPLE_SPECS,
         "Wireless charging maximum": APPLE_SPECS,
     }
-    sheet = render_spec_sheet([{"key": "", "label": k, "value": v, "source": exact_sources.get(k)} for k, v in facts])
+    # A charge-time reference is not the handset's maximum wired input wattage.
+    sheet = render_spec_sheet([
+        {"key": "charging_description" if k == "Charging" else "",
+         "label": k, "value": v, "source": APPLE_SPECS if k == "Charging" else exact_sources.get(k)}
+        for k, v in facts
+    ])
     body = f"""<p class="crumb"><a href="{SITE}/">Home</a> › Phones › iPhone 18 Pro</p>
 <article class="hero"><span class="badge">Official Apple India model · Research checked {CHECKED}</span>
 <h1>iPhone 18 Pro Price in India and Full Specifications</h1>
