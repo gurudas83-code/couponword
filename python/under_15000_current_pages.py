@@ -109,6 +109,11 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     ]) if link)
     disclosure = "<p>As an Amazon Associate I earn from qualifying purchases.</p>" if any(
         line[4].startswith("https://www.amazon.in/") for line in model["offers"]) else ""
+    buyer = """<section id="buyer-verdict"><h2>Who should buy the Infinix Smart 20 4G?</h2>
+<p><strong>Consider it for calls and messaging if you don't need 5G.</strong> Infinix India lists model X6840 with a 5,200 mAh battery. The included charger is 10 W; 15 W supported is not the rating printed on the bundled adapter.</p>
+<h3>Which India variant?</h3><p>The documented 4 GB + 64 GB and 4 GB + 128 GB options have the same physical RAM. Choose 128 GB if you save more photos, messages or offline videos. Match X6840 rather than assuming a similarly named Smart 20 HD listing is identical.</p>
+<h3 id="buyer-comparison">Infinix Smart 20 4G vs Infinix Note 50x 5G+</h3><p>Buy this 4G model only if 5G is unnecessary. The <a href="/phones/under-15000/infinix-note-50x-5g/">Note 50x 5G+</a> supports 5G and lists 45 W wired charging. Compare the price of the exact model rather than relying on an older market reference.</p>
+<p><a href="https://infinixmobiles.in/products/smart-20">Infinix India X6840 specifications and box contents</a> · <a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India Note 50x specifications</a></p></section>""" if model["route"] == "infinix-smart-20-4g" else ""
     return f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
 <section class="review-hero"><div><p class="review-kicker">India model guide · {esc(checked)} IST</p>
 <h1>{name}</h1><p>{esc(model["highlight"])}</p></div>
@@ -116,7 +121,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <nav class="review-nav" aria-label="On this page"><a href="#prices">Price &amp; stock</a><a href="#specs">Specifications</a><a href="#sources">Sources</a><a href="{compare}">Compare models</a><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check Top 3</a></nav>
 <section class="review-box"><h2>What stands out, and what to check</h2><div class="review-grid">
 <article><h3>Standout feature</h3><p>{esc(model["highlight"])}</p><p><strong>Useful for:</strong> {esc(profile)}</p></article><article><h3>Trade-off</h3><p>{esc(model["tradeoff"])}</p></article></div><p>{esc(model["evidence"])}</p></section>
-<section class="review-box" id="prices"><h2>India price and availability</h2>
+{buyer}<section class="review-box" id="prices"><h2>India price and availability</h2>
 <p><strong>{esc(price_text(model))}</strong> · checked {esc(checked)} IST. A listing is not a checkout result; no delivery PIN was verified.</p>
 <p>{esc(model["stock_note"])}</p>{f'<ul class="review-offers">{offers}</ul>' if offers else ''}
 <p><strong>Launch:</strong> {esc(model["launch_date"])} · <strong>First sale:</strong> {esc(first_sale)}</p>
