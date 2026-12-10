@@ -186,8 +186,8 @@ BUYER_NOTES = {
         "faq": ("Is 100× the optical zoom range?", "No. Motorola lists a 3× optical periscope camera and calls 100× its Super Zoom Pro mode.", MOTOSIG_SUPPORT),
     },
     "motorola|edge 60 fusion": {
-        "fit": "Choose the India Edge 60 Fusion if you want a 2712 × 1220 curved pOLED screen and a microSD card for offline media.",
-        "tradeoff": "Motorola India support lists no NFC. Consider the shape in person if you prefer a flat display.",
+        "fit": "Choose the India Edge 60 Fusion if you want a 2712 × 1220 curved pOLED screen, a microSD card for offline media and 68 W wired charging.",
+        "tradeoff": "The India model does not support NFC, and UFS 2.2 is slower than newer storage standards. It launched with Android 15; Motorola lists three OS upgrades and four years of security updates, so buyers prioritising the longest remaining support window should compare newer releases. Consider another phone if you prefer a flat display.",
         "source": MOTO60_SUPPORT, "variants_source": MOTO60_INDIA,
         "variants": (("8 GB + 256 GB", "The standard RAM tier with 256 GB of internal storage. Motorola calls virtual memory RAM Boost; it does not increase physical RAM."),
                      ("12 GB + 256 GB", "Choose the explicitly labelled 12/256 retail variant if you need more physical RAM, not more storage.")),
@@ -954,6 +954,8 @@ def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, pho
     retailer_heading = ("Retailer search links" if neutral_retail else "Check today’s price and stock") if retail_links else "Before you buy"
     if model_key == "oppo|find x9 5g":
         retailer_note = "This page shows no prices or stock claims. Retailer searches may list other models; match the exact RAM and storage configuration before deciding."
+    elif model_key == "motorola|edge 60 fusion":
+        retailer_note = "No verified current price is shown here. Compare the current street price—not only the launch MRP—with newer Edge-series models, and match the exact 8 GB + 256 GB or 12 GB + 256 GB listing before buying."
     elif scoped:
         retailer_note = "Match the exact RAM and storage and confirm current price, stock and seller warranty at the store."
     else:
