@@ -140,6 +140,22 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertIn("before bank discounts", content)
                     self.assertIn("https://karbonnr-bel.com/", content)
                     self.assertNotIn('"@type": "Offer"', content)
+                    self.assertIn("4G only · No 5G", content.split("<h2>Specifications</h2>")[0])
+                    for fact in ("Champagne with 4 GB physical RAM and 128 GB storage",
+                                 "Panda Glass", "LPDDR4X / eMMC 5.1", "Dual SIM",
+                                 "B0HMRVGQLQ?tag=guru07cc-21", "Current bank offers"):
+                        self.assertIn(fact, content)
+                    self.assertNotIn("₹10,999", content)
+                    comparison = content.split('<h2 id="buyer-comparison">', 1)[1].split("</section>", 1)[0]
+                    self.assertIn("<table", comparison)
+                    self.assertEqual(comparison.count('<th scope="row">'), 7)
+                    for pair in (("90 Hz", "120 Hz"), ("7,000 mAh", "6,000 mAh"),
+                                 ("18 W", "20 W"), ("50 MP / 5 MP", "64 MP / 16 MP"),
+                                 ("₹11,999", "₹12,499")):
+                        self.assertRegex(comparison, re.escape(pair[0]) + r".*?</td><td>[^<]*" + re.escape(pair[1]))
+                    self.assertEqual(content.count('id="buyer-comparison"'), 1)
+                    self.assertIn("B0HMRW4MT9", comparison)
+                    self.assertNotIn("215 g", comparison)
                 if card.get("detail_review"):
                     for marker in ("India Research Status", "Key specifications", "What is confirmed",
                                    "What is not confirmed", "Pros based on specifications", "Limitations",
