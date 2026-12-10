@@ -1,0 +1,188 @@
+"""Three narrow buyer-intent guides with dated, exact India retailer evidence."""
+from html import escape as esc
+from urllib.parse import urlsplit, parse_qs
+
+REVIEWED = "2026-12-10"
+AMOLED = "120hz amoled phone under 25000"
+OFFICE = "phone for office use under 20000"
+OIS = "phone under 25000 with amoled ois and 8gb ram"
+FLIP = "https://www.flipkart.com/"
+SAMSUNG = "https://news.samsung.com/in/"
+REALME = "https://www.realme.com/in/"
+NOTHING = "https://in.nothing.tech/products/phone-3a"
+
+
+def item(name, ram, storage, colour, price, retailer, maker, route, battery, charge, packed):
+    return dict(name=name, ram=ram, storage=storage, variant=colour, price=price,
+                url=FLIP+retailer, maker=maker, route=route, battery=battery,
+                charge=charge, packed=packed)
+
+
+ITEMS = {
+    "p3": item("realme P3 5G", 8, 128, "Space Silver", 16999,
+               "realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8", REALME+"realme-p3-5g/specs", "", 6000, 45, "included"),
+    "poco": item("POCO X7 Pro", 8, 256, "Obsidian Black", 23999,
+                 "poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb?pid=MOBH7YZ9PPS9ZCNF",
+                 "https://www.mi.com/global/product/poco-x7-pro/specs/", "/phones/poco-x7-pro/", 6550, 90, "listed"),
+    "nothing": item("Nothing Phone (3a)", 8, 128, "White", 24999,
+                    "nothing-phone-3a-white-128-gb/p/itm49557c5a65f9c", NOTHING, "/phones/nothing-phone-3a/", 5000, 50, "separate"),
+    "f16": item("Samsung Galaxy F16 5G", 8, 128, "Glam Green", 15499,
+                "samsung-galaxy-f16-5g-glam-green-128-gb/p/itm05d1354ab28a9",
+                SAMSUNG+"samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india", "", 5000, 25, "separate"),
+    "vivo": item("vivo T4x 5G", 8, 128, "Pronto Purple", 18999,
+                 "vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b",
+                 "https://www.vivo.com/in/products/param/t4x-5g", "/phones/vivo-t4x-5g/", 6500, 44, "included"),
+    "f70e": item("Samsung Galaxy F70e 5G", 6, 128, "Spotlight Blue", 18999,
+                 "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itm61c2a75f6c91f",
+                 "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+                 "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate"),
+    "p3pro": item("realme P3 Pro 5G", 8, 128, "Nebula Glow", 20999,
+                  "realme-p3-pro-5g-nebula-glow-128-gb/p/itme2d563c696f88",
+                  REALME+"realme-p3-pro/specs", "", 6000, 80, "included"),
+}
+
+# Keys match card anchors; the two spec columns answer only this page's intent.
+DATA = {
+    AMOLED: (
+        25000,
+        ("Start with the realme P3 for 120 Hz AMOLED without using the whole budget. Pick POCO for the sharpest screen in this shortlist, or Nothing for the largest screen and 2× optical zoom.",
+         "पूरे बजट से कम में 120 Hz AMOLED चाहिए तो realme P3 देखें। इस सूची में सबसे शार्प स्क्रीन POCO की है; सबसे बड़ी स्क्रीन और 2× ऑप्टिकल ज़ूम के लिए Nothing देखें।"),
+        (("Display", "डिस्प्ले"), ("Maker brightness", "कंपनी का ब्राइटनेस आँकड़ा")),
+        (
+            ("p3", "Spend less", "कम खर्च", "FHD+ AMOLED and an included 45 W adapter. HBM is not stated.",
+             "FHD+ AMOLED और बॉक्स में 45 W अडैप्टर। HBM नहीं बताया गया।",
+             "6.67″ FHD+ AMOLED · 2400 × 1080 · 120 Hz", "600 nits typical / 2,000 peak · HBM not stated", "600 निट्स सामान्य / 2,000 पीक · HBM नहीं बताया"),
+            ("poco", "Sharper screen and more storage", "शार्प स्क्रीन और ज़्यादा स्टोरेज", "Higher resolution and 256 GB. Match the India battery variant.",
+             "ज़्यादा रिज़ॉल्यूशन और 256 GB। भारतीय बैटरी वाला वेरिएंट मिलाएँ।",
+             "6.67″ 1.5K AMOLED · 2712 × 1220 · 120 Hz", "700 typical / 1,400 HBM / 3,200 peak · global sheet", "700 सामान्य / 1,400 HBM / 3,200 पीक · ग्लोबल शीट"),
+            ("nothing", "Larger screen and zoom", "बड़ी स्क्रीन और ज़ूम", "6.77″ and a 2× optical telephoto. An adapter could take the total over ₹25,000.",
+             "6.77″ और 2× ऑप्टिकल टेलीफ़ोटो। अडैप्टर जोड़ने से ₹25,000 पार हो सकता है।",
+             "6.77″ FHD+ AMOLED · 2392 × 1080 · 120 Hz", "800 nits normal / 1,300 HBM / 3,000 peak", "800 निट्स सामान्य / 1,300 HBM / 3,000 पीक"),
+        ),
+        (("Compare HBM with HBM for outdoor use. Peak brightness does not describe sustained full-screen brightness, and 120 Hz does not mean 120 FPS.",
+          "धूप के लिए HBM की तुलना HBM से करें। पीक ब्राइटनेस पूरी स्क्रीन की लगातार चमक नहीं बताती, और 120 Hz का मतलब 120 FPS नहीं है।"),),
+    ),
+    OFFICE: (
+        20000,
+        ("For calls, email and documents, start with 128 GB. Prefer 8 GB physical RAM if you often switch between meetings, spreadsheets and work apps.",
+         "कॉल, ईमेल और दस्तावेज़ों के लिए 128 GB से शुरुआत करें। मीटिंग, शीट और ऐप्स के बीच बार-बार स्विच करते हैं तो 8 GB असली RAM देखें।"),
+        (("Display / network", "डिस्प्ले / नेटवर्क"), ("Security support", "सिक्योरिटी सपोर्ट")),
+        (
+            ("f16", "Longer updates and sharper text", "लंबे अपडेट और साफ़ टेक्स्ट", "FHD+ AMOLED with a six-year security promise from launch. Adapter separate.",
+             "FHD+ AMOLED और लॉन्च से छह साल का सिक्योरिटी वादा। अडैप्टर अलग।",
+             "6.7″ FHD+ Super AMOLED · 5G", "6 years from launch", "लॉन्च से 6 साल"),
+            ("p3", "Sharp display and bundled adapter", "शार्प स्क्रीन और साथ में अडैप्टर", "An AMOLED screen, 8 GB RAM and a 45 W adapter in the box.",
+             "AMOLED स्क्रीन, 8 GB RAM और बॉक्स में 45 W अडैप्टर।",
+             "6.67″ FHD+ AMOLED · 5G", "4 years reported under revised policy", "संशोधित नीति के तहत 4 साल की रिपोर्ट"),
+            ("vivo", "Larger battery for travel", "यात्रा के लिए बड़ी बैटरी", "The largest stated battery here; its display is LCD. Capacity does not measure runtime.",
+             "इस सूची में सबसे बड़ी बताई गई बैटरी; स्क्रीन LCD है। क्षमता से असली रनटाइम तय नहीं होता।",
+             "6.72″ FHD+ LCD · 5G", "3 years from launch", "लॉन्च से 3 साल"),
+            ("f70e", "Large battery and longer updates", "बड़ी बैटरी और लंबे अपडेट", "6,000 mAh and six years of security, but HD+ and 6 GB RAM in this variant.",
+             "6,000 mAh और छह साल की सिक्योरिटी, लेकिन इस वेरिएंट में HD+ और 6 GB RAM है।",
+             "6.7″ HD+ PLS LCD · 5G", "6 years from launch", "लॉन्च से 6 साल"),
+        ),
+        (("Ask your IT team about work profiles, authentication and minimum patch levels. Check Wi-Fi and calls where you work; these specifications do not measure call quality or runtime.",
+          "IT टीम से वर्क प्रोफ़ाइल, ऑथेंटिकेटर और पैच की शर्तें पूछें। काम की जगह Wi-Fi और कॉल जाँचें; स्पेक्स इनकी क्वालिटी या रनटाइम नहीं मापते।"),),
+    ),
+    OIS: (
+        25000,
+        ("All three have AMOLED, 8 GB physical RAM and optical stabilization on the main camera. Choose by lens options, storage and total cost, not by the 50 MP number.",
+         "तीनों में AMOLED, 8 GB असली RAM और मुख्य कैमरे में OIS है। सिर्फ़ 50 MP नहीं, लेंस, स्टोरेज और कुल खर्च देखकर चुनें।"),
+        (("AMOLED display", "AMOLED डिस्प्ले"), ("Main camera / other lenses", "मुख्य कैमरा / अन्य लेंस")),
+        (
+            ("p3pro", "Lower observed price with OIS", "कम देखी गई कीमत में OIS", "Main-camera OIS and an included 80 W adapter; no ultrawide lens.",
+             "मुख्य कैमरे में OIS और बॉक्स में 80 W अडैप्टर; अल्ट्रावाइड नहीं है।",
+             "6.83″ curved · 2800 × 1272 · 120 Hz", "50 MP OIS · no ultrawide", "50 MP OIS · अल्ट्रावाइड नहीं"),
+            ("poco", "More storage and charging", "ज़्यादा स्टोरेज और चार्जिंग", "256 GB and 90 W charging. OIS is on the main camera, not the ultrawide.",
+             "256 GB और 90 W चार्जिंग। OIS मुख्य कैमरे में है, अल्ट्रावाइड में नहीं।",
+             "6.67″ · 2712 × 1220 · 120 Hz", "50 MP OIS · 8 MP ultrawide", "50 MP OIS · 8 MP अल्ट्रावाइड"),
+            ("nothing", "2× portraits", "2× पोर्ट्रेट", "Dedicated optical telephoto and 8 MP ultrawide. Add an adapter if you need one.",
+             "अलग ऑप्टिकल टेलीफ़ोटो और 8 MP अल्ट्रावाइड। ज़रूरत हो तो अडैप्टर का खर्च जोड़ें।",
+             "6.77″ · 2392 × 1080 · 120 Hz", "50 MP OIS · 50 MP 2× tele · 8 MP ultrawide", "50 MP OIS · 50 MP 2× टेली · 8 MP अल्ट्रावाइड"),
+        ),
+        (("OIS helps with hand shake; it cannot freeze moving people. Galaxy A36 8/128 was above budget at ₹27,999 when checked. The checked Moto G86 Power showed conflicting availability and is not a main pick.",
+          "OIS हाथ का कंपन कम करता है; चलते लोगों को स्थिर नहीं कर सकता। जाँचा हुआ Galaxy A36 8/128 ₹27,999 पर बजट से ऊपर था। Moto G86 Power की उपलब्धता स्पष्ट नहीं थी, इसलिए मुख्य सूची में नहीं है।"),),
+    ),
+}
+
+CATALOGUE_KEYS = {
+    "p3": "realme|p3", "poco": "poco|x7 pro", "nothing": "nothing|phone 3a",
+    "f16": "samsung|galaxy f16 5g", "vivo": "vivo|t4x", "f70e": "samsung|galaxy f70e 5g",
+}
+
+
+def published_evidence(query, catalogue_keys):
+    picks = [entry[0] for entry in DATA[query][3]]
+    return {
+        "shown_model_keys": [CATALOGUE_KEYS[k] for k in picks
+                             if CATALOGUE_KEYS.get(k) in catalogue_keys],
+        "editorial_variant_references": [
+            dict(key=k, name=ITEMS[k]["name"], storage_gb=ITEMS[k]["storage"],
+                 ram_gb=ITEMS[k]["ram"], price_inr=ITEMS[k]["price"],
+                 checked_at=REVIEWED, url=ITEMS[k]["url"], live_offer=False)
+            for k in picks],
+    }
+
+
+SUPPORT = {
+    "poco": ("https://www.mi.com/global/support/faq/details/KA-522489/", "India battery", "भारत की बैटरी"),
+    "nothing": ("https://support.nothing.tech/hc/en-us/articles/32978953822609-What-s-included-in-the-box-for-Phone-3a", "Box contents", "बॉक्स की सामग्री"),
+    "p3": ("https://www.fonearena.com/blog/461755/realme-p4-series-realme-p3-series-android-updates-extended.html/amp", "Reported update policy", "रिपोर्ट की गई अपडेट नीति"),
+    "vivo": ("https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/", "Launch support", "लॉन्च सपोर्ट"),
+    "f70e": (SAMSUNG+"samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish", "Launch support", "लॉन्च सपोर्ट"),
+}
+
+
+def link(url, text, retail=False):
+    rel = ' rel="sponsored nofollow noopener noreferrer"' if retail else ''
+    return f'<a href="{esc(url, quote=True)}"{rel}>{esc(text)}</a>'
+
+
+def render(query, hi, title, public_root):
+    cap, short, heads, entries, notes = DATA[query]
+    h = int(hi)
+    def l(en, hn):
+        return (en, hn)[h]
+    labels = [l("Phone / exact India variant","फ़ोन / सही भारतीय वेरिएंट"), *[x[h] for x in heads],
+              l("Battery / charging / box","बैटरी / चार्जिंग / बॉक्स"), l("Dated store listing","तारीख़ वाली स्टोर लिस्टिंग")]
+    cards, rows = [], []
+    for k, label, label_hi, reason, reason_hi, display, spec, spec_hi in entries:
+        d = ITEMS[k]
+        assert 0 < d['price'] < cap and d['storage'] >= 128 and (query != OIS or d['ram'] >= 8)
+        assert urlsplit(d['url']).hostname == "www.flipkart.com" and "/p/itm" in d['url']
+        assert not any(key.lower().startswith("utm_") for u in (d['url'],d['maker']) for key in parse_qs(urlsplit(u).query))
+        anchor = f"pick-{k}"
+        cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link("#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
+        route = d["route"]
+        if route and hi and (public_root / ("hi"+route).strip("/") / "index.html").is_file():
+            route="/hi"+route
+        if route and not (public_root / route.strip("/") / "index.html").is_file():
+            route=""
+        sources = []
+        if route:
+            sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
+        sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
+        if k in SUPPORT and (query == OFFICE or k in {"poco", "nothing"}):
+            u, se, sh = SUPPORT[k]
+            sources.append(link(u,l(se,sh)))
+        box = {"included":l("Adapter in box","अडैप्टर बॉक्स में"),
+               "listed":l("Flipkart lists adapter in box","Flipkart के अनुसार अडैप्टर बॉक्स में"),
+               "separate":l("Power adapter not in box","पावर अडैप्टर बॉक्स में नहीं")}[d["packed"]]
+        variant = f'{d["ram"]} GB / {d["storage"]} GB · {d["variant"]}'
+        row_head = esc(d["name"]) + '<br><small>' + esc(variant) + '<br>' + ' · '.join(sources) + '</small>'
+        retail = link(d["url"],"Flipkart ↗",True) + f'<br><small>₹{d["price"]:,} · {REVIEWED}</small>'
+        cells = (esc(display),esc(l(spec,spec_hi)),f'{d["battery"]:,} mAh · {d["charge"]} W<br><small>{esc(box)}</small>',retail)
+        rows.append(f'<tr id="{anchor}"><th scope="row">{row_head}</th>'+''.join(f'<td data-label="{esc(label, quote=True)}">{val}</td>' for label,val in zip(labels[1:],cells))+'</tr>')
+    footer = l("These are dated phone-only listings, before bank or exchange discounts. Stock, checkout and delivery to your PIN are not confirmed. Add the cost of an adapter if you need one.",
+               "ये बैंक या एक्सचेंज छूट से पहले के तारीख़ वाले फ़ोन दाम हैं। स्टॉक, चेकआउट और आपके PIN पर डिलीवरी की पुष्टि नहीं है। ज़रूरत हो तो अडैप्टर की कीमत जोड़ें।")
+    caplabel=l("Compare exact India variants","भारत के सही वेरिएंट की तुलना")
+    tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
+    heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
+    return (f'<h1>{esc(title)}</h1><p class="byline">{l("Coupon World editorial research · 10 December 2026","Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026")}</p>'
+            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p></section>'
+            f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
+            f'<section class="answer-numbers" id="answer-compare"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
+            f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
+            f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
+            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2><ul>{tips}'
+            f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul></section>')

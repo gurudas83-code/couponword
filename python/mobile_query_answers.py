@@ -896,6 +896,9 @@ def publish_answers(destination):
             rows=sort_rows(rows,focus['sort'],spec,model_title,[x[6:] for x in g['preferred'] if x.startswith('brand_')])
             rows=dedupe_rows(rows,spec,model_title)
         from python import gaming_phone_guide as gaming, student_phone_guide as student
+        from python import curated_answer_guides as buyer_curated
+        buyer_query = norm(g['query'])
+        buyer_focus = bool(focus and buyer_query in buyer_curated.DATA)
         student_focus=bool(focus and norm(g['query'])==student.QUERY)
         gaming_focus=bool(focus and norm(g['query'])==gaming.QUERY)
         if student_focus:
@@ -905,7 +908,9 @@ def publish_answers(destination):
         for hi in (False,True):
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
-            if student_focus:
+            if buyer_focus:
+                body=buyer_curated.render(buyer_query,hi,title,dest)
+            elif student_focus:
                 body=student.body(rows,hi,title,model_title,phone_page)
             elif gaming_focus:
                 body=gaming.body(rows,hi,title,phone_page)
@@ -944,8 +949,13 @@ def publish_answers(destination):
                     search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi
                                     else "Compare gaming phones under ₹30,000 by chipset, GPU, physical RAM, exact dated prices and sustained gaming tests.")
                     latest=gaming.REVIEWED
+                if buyer_focus:
+                    search_summary=buyer_curated.DATA[buyer_query][1][int(hi)]
+                    latest=buyer_curated.REVIEWED
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,reviewed=latest))
         ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or gaming_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
+        if buyer_focus:
+            ledger[-1].update(buyer_curated.published_evidence(buyer_query, {c["model_key"] for c in cards}))
     # The public directory is a curated navigation aid, not a keyword dump.
     for hi in (False,True):
         groups={}
