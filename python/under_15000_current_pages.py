@@ -247,6 +247,12 @@ def publish(destination: Path):
 <h3>Which India variant?</h3><p>4 GB + 64 GB suits lighter storage needs. Choose 6 GB + 128 GB for more space or 8 GB + 128 GB for additional physical RAM at the same storage. Match the memory pair on the actual listing.</p>
 <h3 id="buyer-comparison">Boltt ACE 5G vs Boltt EVO</h3><p>Both appear in the same India brand catalogue, but Boltt lists the EVO as 4G. If you need 5G, match the ACE 5G model name and don't substitute an EVO listing.</p>
 <p><a href="https://boltt.com/phones/ace-5g/">Boltt India exact variants</a> · <a href="https://boltt.com/pages/compare">Boltt India network and support comparison</a></p></section>"""
+        if m["route"] == "redmi-a7-pro-5g":
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Redmi A7 Pro 5G?</h2>
+<p><strong>Consider it for its 6,300 mAh typical battery and long stated support if an HD+ screen suits you.</strong> Xiaomi India lists 15 W charging and 7.5 W wired reverse charging. Reverse charging is for powering a compatible accessory or device; it is not the input charging rating.</p>
+<h3>Which India variant?</h3><p>Choose between 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. The 128 GB options offer the same storage; the 6 GB one adds physical RAM. Check that the item name says 5G.</p>
+<h3 id="buyer-comparison">Redmi A7 Pro 5G vs Redmi A7 Pro 4G</h3><p>The 4G namesake also lists 6,300 mAh typical. That common battery spec is not evidence of 5G support. Xiaomi India lists four years of Android updates and six years of security updates for the reviewed 5G model.</p>
+<p><a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India 5G model specifications and update policy</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro/specs/">Xiaomi India 4G namesake specifications</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
 <p>Consider it if a large battery is more important than a sharp screen. For India model CPH2823, OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. Its 1570 × 720 screen is HD+. The A6x 4G has a different model code.</p>
