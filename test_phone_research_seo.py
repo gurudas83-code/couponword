@@ -633,6 +633,11 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '6.75-inch HD+', '4 GB physical RAM + 64 GB', 'Bold N2 4G', 'itm8645d1f65952e']:
             self.assertIn(token, page)
 
+    def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
+        page = (PUBLIC / "phones/under-15000/karbonn-rebel-4g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '7,000 mAh', '18 W charging', '6.75-inch', 'up to 6 GB + 128 GB', '5,200 mAh']:
+            self.assertIn(token, page)
+
     def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
         page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
