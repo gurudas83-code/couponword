@@ -241,6 +241,12 @@ def publish(destination: Path):
 <h3>Which India variant?</h3><p>Mivi lists 4 GB, 6 GB or 8 GB of physical LPDDR4X RAM, all with 128 GB internal storage. Choose more RAM for app switching; a microSD card occupies the second SIM position.</p>
 <h3 id="buyer-comparison">Mivi One 5G vs Boltt ACE 5G</h3><p>Mivi lists two Android OS upgrades. <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> lists three OS updates and four years of security support. Compare that stated support and the exact variant rather than treating 5G alone as a reason to pick one.</p>
 <p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/products/ace-5g">Boltt India support and specifications</a></p></section>"""
+        if m["route"] == "boltt-ace-5g":
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Boltt ACE 5G?</h2>
+<p><strong>Consider it if you want 5G and a large 6.79-inch screen.</strong> Boltt lists 120 Hz and three Android OS updates plus four years of security updates. The panel is HD+; a 120 Hz refresh rate does not make it Full HD+.</p>
+<h3>Which India variant?</h3><p>4 GB + 64 GB suits lighter storage needs. Choose 6 GB + 128 GB for more space or 8 GB + 128 GB for additional physical RAM at the same storage. Match the memory pair on the actual listing.</p>
+<h3 id="buyer-comparison">Boltt ACE 5G vs Boltt EVO</h3><p>Both appear in the same India brand catalogue, but Boltt lists the EVO as 4G. If you need 5G, match the ACE 5G model name and don't substitute an EVO listing.</p>
+<p><a href="https://boltt.com/phones/ace-5g/">Boltt India exact variants</a> · <a href="https://boltt.com/pages/compare">Boltt India network and support comparison</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
 <p>Consider it if a large battery is more important than a sharp screen. For India model CPH2823, OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. Its 1570 × 720 screen is HD+. The A6x 4G has a different model code.</p>
