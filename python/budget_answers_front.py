@@ -135,6 +135,14 @@ def insert_first_answer(markup, answer):
         return markup.replace('<h2 id="u15-catalogue">', '<details class="cw-u15-research-order">'
                               '<summary>See the evidence-ordered research shortlist</summary>'
                               + answer + '</details><h2 id="u15-catalogue">', 1)
+    if 'id="u25-buyer-guide"' in markup:
+        label = ("पुरानी कीमतों पर आधारित रिसर्च देखें" if '<html lang="hi-IN"' in markup
+                 else "See the earlier saved-price research")
+        heading = re.search(r'<h2 id="u25-check">', markup)
+        if not heading:
+            raise RuntimeError("No buyer checklist on the ₹25,000 budget guide")
+        section = '<details class="cw-u25-research-order"><summary>' + label + '</summary>' + answer + '</details>'
+        return markup[:heading.start()] + section + markup[heading.start():]
     where = re.search(r"</h1\s*>", markup, re.I)
     if not where:
         raise RuntimeError("No heading for budget answer")
