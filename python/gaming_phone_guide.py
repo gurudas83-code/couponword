@@ -28,6 +28,7 @@ PICKS={
 LIVE_CHECKS={
  "oppo|k13 turbo":(8,128,27999,REVIEWED,"Reliance Digital",OPPO_STORE),
  "poco|x7 pro":(8,256,23999,REVIEWED,"Flipkart","https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb?pid=MOBH7YZ9PPS9ZCNF"),
+ "lava|agni 4":(8,256,29999,"2026-12-11","Flipkart","https://www.flipkart.com/lava-agni-4-5g-lunar-mist-256-gb/p/itm7260ce75eee29"),
  "realme|p3":(8,128,16999,REVIEWED,"Flipkart",P3_STORE),
  "vivo|t4x 5g":(8,128,18999,REVIEWED,"Flipkart","https://www.flipkart.com/b/p/itm017656bdd097b"),
 }
@@ -37,7 +38,7 @@ REVIEWS={
     "The reviewer reported an average of about 115 FPS over an hour of BGMI on the build they tested. It’s a useful long-session datapoint, not a guaranteed setting today.",
     "रिव्यूअर ने अपने टेस्ट बिल्ड पर एक घंटे के BGMI में लगभग 115 FPS औसत बताया। आज के गेम वर्ज़न पर वही विकल्प मिलने की गारंटी नहीं है।"),
  "poco|x7 pro":("https://www.91mobiles.com/reviews/poco-x7-pro-review/",
-    "The reviewer ran separate 30-minute sessions in BGMI, COD Mobile and Real Racing 3. Their separate CPU stress test found a performance drop under heavy sustained load; that isn’t a direct FPS comparison with the OPPO.",
+    "The review used the 12 GB / 256 GB unit, not the 8 GB variant listed above. It reported a 71 FPS peak in BGMI at Ultra HDR with Wild Boost on, but no average. A separate CPU stress test showed reduced sustained performance. Neither result can be compared directly with the OPPO’s one-hour BGMI average.",
     "रिव्यू में BGMI, COD Mobile और Real Racing 3 के अलग 30 मिनट के सेशन थे। अलग CPU स्ट्रेस टेस्ट में लंबे भारी लोड पर प्रदर्शन घटा; इसे OPPO के FPS से सीधे न मिलाएँ।"),
  "lava|agni 4":("https://www.91mobiles.com/reviews/lava-agni-4-review/",
     "The India review reports stable performance and modest temperature rise in its 30-minute BGMI and COD Mobile sessions. The review’s settings and workload differ from the OPPO test.",
@@ -123,9 +124,20 @@ def body(rows,hi,title,phone_page):
         title_cell=f'<a href="{esc(route)}">{esc(name)}</a>' if route else esc(name)
         maker=_link(oem,l("Maker specs","निर्माता स्पेक्स"))
         if k=="poco|x7 pro":maker+=" · "+_link(POCO_INDIA_BATTERY,l("India battery","भारत की बैटरी"))
+        charger_note = ""
+        if not hi:
+            # Exact India maker pack or the exact variant's retailer box list.
+            pack_text, pack_url, is_store = {
+                "oppo|k13 turbo": ("Charger included", K13, False),
+                "poco|x7 pro": ("90 W charger listed in box", url, True),
+                "lava|agni 4": ("Adapter listed in box", url, True),
+                "realme|p3": ("45 W adapter included", P3, False),
+                "vivo|t4x 5g": ("vivo charger included", T4X, False),
+            }[k]
+            charger_note = f'<br><small>{_link(pack_url, pack_text, is_store)}</small>'
         cells=(f'{esc(chip)}<br><small>{esc(gpu)}</small>',
                f'{ram} GB / {rom} GB<br><small>{esc(colour)}</small>',esc(screen),
-               f'{batt:,} mAh<br>{watts} W',
+               f'{batt:,} mAh<br>{watts} W{charger_note}',
                f'<strong>₹{p:,}</strong> · {day}<br>{_link(url,store+" ↗",True)}')
         tds="".join(f'<td data-label="{esc(label,quote=True)}">{v}</td>' for label,v in zip(labels[1:],cells))
         trs.append(f'<tr id="{_anchor(k)}"><th scope="row">{title_cell}<br><small>{esc(tiers[tier])}<br>{maker}</small></th>{tds}</tr>')
@@ -140,6 +152,14 @@ def body(rows,hi,title,phone_page):
         evidence.append(f'<li><strong>{esc(PICKS[k][1])}:</strong> {esc((en,hn)[h])} {_link(source,l("Original test","मूल टेस्ट"))}</li>')
     methods=l("This editorial shortlist requires a selected gaming-capable platform, at least 8 GB physical RAM, 128 GB internal storage and an exact listing observed below ₹30,000. The 8 GB cutoff is a buying filter, not a game requirement. It puts stronger hardware first; within a tier, fresher dated evidence appears first. No mixed AnTuTu rankings. Prices are not checkout quotes; no stock or delivery PIN is confirmed.",
               "इस शॉर्टलिस्ट के लिए गेमिंग के अनुकूल चुना गया चिपसेट, कम से कम 8 GB असली RAM, 128 GB स्टोरेज और ₹30,000 से कम का तारीख़ वाला सटीक दाम चाहिए। 8 GB हमारी खरीद फ़िल्टर सीमा है, गेम की अनिवार्य शर्त नहीं। पहले मज़बूत हार्डवेयर है; एक श्रेणी में नई कीमत-जाँच पहले है। अलग-अलग AnTuTu टेस्ट मिलाकर रैंक नहीं दिए। आज का दाम, स्टॉक और PIN डिलीवरी सत्यापित नहीं हैं।")
+    if not hi:
+        by_key = {obs[0]: obs for row in rows if (obs := _observation(row))}
+        lava, poco = by_key.get("lava|agni 4"), by_key.get("poco|x7 pro")
+        if lava and poco and lava[3] > poco[3]:
+            methods += (f" The exact Lava Agni 4 listing was ₹{lava[3]:,} on {lava[4]}, "
+                        f"₹{lava[3] - poco[3]:,} more than the dated POCO X7 Pro listing "
+                        f"on {poco[4]} for the same 8 GB / 256 GB capacity. "
+                        "Compare final prices, including fees, before buying near the budget limit.")
     excluded=l("The realme P4x 5G has a Dimensity 7400 Ultra and a 50 MP main camera, but the matched budget listing here is 6 GB / 128 GB. It misses this guide’s 8 GB cutoff. A 144 Hz panel alone doesn’t make the Dimensity 6300 models gaming-first picks.",
                "realme P4x 5G में Dimensity 7400 Ultra और 50 MP मुख्य कैमरा है, लेकिन यहाँ जाँची गई लिस्टिंग 6 GB / 128 GB की है। इसलिए यह 8 GB वाली शॉर्टलिस्ट में नहीं है। सिर्फ़ 144 Hz स्क्रीन से Dimensity 6300 वाले फ़ोन गेमिंग पिक नहीं बन जाते।")
     faq=[
