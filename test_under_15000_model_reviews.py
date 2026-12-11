@@ -177,6 +177,41 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="infinix-note-50x-body"', detail)
             self.assertNotIn('/phones/under-15000/infinix-note-40-5g/', detail)
 
+    def test_iqoo_z10_lite_matrix_matches_exact_india_variant_sources(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        model = next(row for row in data["models"] if row["route"] == "iqoo-z10-lite-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertEqual(model["price_inr"], 10813)
+        self.assertIn("iqoo.com/in/index/warrantyTerms", model["spec_sources"]["Warranty"])
+        self.assertIn("mediatek.com", model["spec_sources"]["GPU"])
+        self.assertIn("fonearena.com", model["spec_sources"]["Box contents"])
+        self.assertIn("a 4 GB OS-upgrade term", model["specs"]["Support"])
+        note = json.loads(BOX_DATA.read_text(encoding="utf-8"))["exact|iqoo-z10-lite-5g"]
+        self.assertIn("15 W power adapter", _block([], note, 0))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            compare = (pages / "compare/index.html").read_text()
+            detail = (pages / "iqoo-z10-lite-5g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", compare, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[4] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for output in (cells, detail):
+                for marker in ("720 × 1600", "1,000 nits", "5,870 mAh", "Mali-G57 MC2",
+                               "167.30 mm", "202 g", "15 W charger", "6 months"):
+                    self.assertIn(marker, output)
+            self.assertIn('id="iqoo-z10-lite-screen"', detail)
+            self.assertIn('id="iqoo-z10-lite-body"', detail)
+            self.assertIn('href="/phones/oneplus-n6-lite/"', detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
