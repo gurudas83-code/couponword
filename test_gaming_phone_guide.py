@@ -37,6 +37,15 @@ class GamingGuideTests(unittest.TestCase):
                 self.assertIn(item,s)
             for item in ('₹35,000','Pixel 7a','Thunder','Nothing Phone','Current price check'):
                 self.assertNotIn(item,s)
+        en=(PUBLIC / EN.strip("/") / "index.html").read_text()
+        hi=(PUBLIC / HI.strip("/") / "index.html").read_text()
+        for page in (en, hi):
+            self.assertIn("₹29,999</strong> · 2026-12-11", page)
+            self.assertNotIn("₹24,990", page)
+        for item in ("71 FPS peak", "12 GB / 256 GB unit", "but no average",
+                     "90 W charger listed in box", "45 W adapter included",
+                     "Adapter listed in box", "vivo charger included", "₹6,000 more"):
+            self.assertIn(item, en)
         d=json.loads((PUBLIC / 'data/mobile_query_answer_coverage.json').read_text())
         row=next(r for r in d['answers'] if r['route']==EN)
         self.assertEqual(len(row['matched_model_keys']),5)
