@@ -269,10 +269,10 @@ jobs:
           targets = {
               "/compare/": (b"How to compare two phones", b"Galaxy A36", b"Galaxy A56"),
               "/hi/compare/": (b"Galaxy A36", b"Galaxy A56", b"hi-IN"),
-              "/phones/under-25000/": (b"Phones under \xe2\x82\xb925,000", b"6.67-inch", b"not a ranking"),
+              "/phones/under-25000/": (b'id="u25-buyer-guide"', b'id="u25-poco"', b'data-budget="25000"', b'class="cw-u25-research-order"'),
               "/seo/top-30-phone-research-india.html": (b"30 smartphones to research before buying in India", b"POCO X7 Pro", b"Samsung Galaxy A56"),
               "/hi/seo/top-30-phone-research-india.html": (b"hi-IN", b"Samsung Galaxy A56", b"Samsung Galaxy M17"),
-              "/hi/phones/under-25000/": (b"6.67-inch", b"hi-IN"),
+              "/hi/phones/under-25000/": (b'id="u25-buyer-guide"', b'id="u25-nothing"', b'data-budget="25000"', b'lang="hi-IN"'),
 
               "/": (b'href="/phones/"', b'href="/accessories/"', b'href="/tvs/"', b'href="/phones/india-market-demand-q3-2026/"'),
               "/phones/": (b'class="mobile-fact-brand-nav"', b'href="/phones/apple-iphone-17/"', b'href="/phones/google-pixel-10/"'),
