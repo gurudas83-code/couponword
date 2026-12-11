@@ -204,15 +204,6 @@ def publish(destination: Path):
         field_sources = m.get("spec_sources", {})
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
-        if m["route"] == "infinix-note-50x-5g":
-            verified = source_manifest()["models"]["infinix|note 50x"]["fields"]
-            for key in ("ram_type", "storage_type", "storage_expansion", "display_brightness",
-                        "rear_video", "sim_type", "wifi", "bluetooth", "positioning",
-                        "charging_port", "speaker_system", "phone_sensors"):
-                fact = verified.get(key)
-                if fact and fact.get("source_url") and not fact.get("status"):
-                    sheet_rows.append({"key":"","label":fact["label"],"value":fact["value"],
-                                       "source":fact["source_url"],"source_label":"OEM source"})
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_spec_completeness_reviews import extra_spec_entries
             verified = source_manifest()["models"]["lava|virat v1 pro 5g"]["fields"]
@@ -248,6 +239,8 @@ def publish(destination: Path):
         if field_sources:
             spec_heading = "Source-linked India specifications"
             spec_note = "Each field links to the manufacturer, chip maker or exact India retailer listing that supports it. Retailer box details refer to the checked configuration."
+            if m["route"] == "infinix-note-50x-5g":
+                spec_note = "Each field links to its evidence. Manufacturer specifications, support policies, launch reporting and exact retailer pack details are identified separately."
         detail_evidence = m["evidence"]
         if m["route"] == "lava-virat-v1-pro-5g":
             sku = "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
@@ -321,9 +314,11 @@ def publish(destination: Path):
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Infinix Note 50x 5G+?</h2>
 <p>Consider it for the Dimensity 7300 Ultimate and up to 45 W wired charging. The 120 Hz display is HD+. Infinix lists 5,500 mAh typical and does not give a separate rated minimum on the reviewed India page.</p>
 <h3>India variants</h3><p>Both 6 GB + 128 GB and 8 GB + 128 GB have the same storage; the second adds physical RAM. Extended RAM uses storage.</p>
-<h3 id="buyer-comparison">Infinix Note 50x 5G+ vs Note 40 5G</h3><p>The <a href="/phones/under-15000/infinix-note-40-5g/">Note 40 5G</a> lists FHD+ AMOLED and up to 15 W wireless charging; its wired charging is 33 W versus the Note 50x’s 45 W. Compare based on which type of charging and screen you want.</p>
-<details><summary>Does 120 Hz mean Full HD+?</summary><p>No. Refresh rate measures how often the panel updates. The India Note 50x uses 1600 × 720, which is HD+.</p></details>
-<p><a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India Note 50x specifications</a> · <a href="https://infinixmobiles.in/pages/note-40-5g-specs">Infinix India Note 40 specifications</a></p></section>"""
+<p id="infinix-note-50x-screen"><strong>Screen size:</strong> 6.67 inches diagonal. <strong>Resolution:</strong> 720 × 1600 px (width × height, portrait), HD+.</p>
+<p id="infinix-note-50x-body"><strong>Phone body:</strong> 165.42 mm tall × 76.41 mm wide. Grey/Purple: 7.98 mm and 195.4 g. Green/Pink: 8.18 mm and 198.9 g.</p>
+<h3 id="buyer-comparison">Infinix Note 50x 5G+ vs OPPO A6x 5G</h3><p>Both list up to 45 W wired charging and 120 Hz HD+ screens. Pick based on your needs: the Note 50x offers 8 GB physical RAM and 4K rear recording; the <a href="/phones/under-15000/oppo-a6x-5g/">OPPO A6x</a> lists a larger 6,500 mAh typical battery. Capacity alone does not settle runtime.</p>
+<details><summary>Does 120 Hz mean Full HD+?</summary><p>No. Refresh rate describes how often the screen updates, not the number of pixels.</p></details>
+<p><a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India Note 50x specifications</a> · <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India A6x specifications</a></p></section>"""
         detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}{model_buyer}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, render as render_buyer

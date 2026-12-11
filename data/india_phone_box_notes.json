@@ -1,4 +1,27 @@
 {
+  "infinix|note 50x": {
+    "source": "https://www.flipkart.com/infinix-note-50x-5g-45w-charger-box-ai-sunset-spice-pink-128-gb/p/itm012aed121baec",
+    "included": [
+      [
+        "45 W power adapter, USB-C cable, soft film, TPU case and SIM ejector",
+        "45 W पावर अडैप्टर, USB-C केबल, सॉफ्ट फिल्म, TPU कवर और SIM पिन"
+      ],
+      [
+        "Quick-start guide and warranty card",
+        "क्विक-स्टार्ट गाइड और वारंटी कार्ड"
+      ]
+    ],
+    "excluded": [
+      [
+        "Headset (USB-C is the wired audio connection)",
+        "हेडसेट (वायर्ड ऑडियो के लिए USB-C)"
+      ]
+    ],
+    "fit_note": [
+      "This list follows the reviewed Sunset Spice Pink X6857B 8 GB / 128 GB listing. Check the actual seller pack before buying.",
+      "यह सूची Sunset Spice Pink X6857B 8 GB / 128 GB लिस्टिंग की है। खरीदने से पहले अपने विक्रेता का पैक देखें।"
+    ]
+  },
   "exact|karbonn-rebel-4g": {
     "source": "https://karbonnr-bel.com/",
     "included": [

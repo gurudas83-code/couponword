@@ -145,6 +145,38 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn("No verified current price", detail)
             self.assertNotIn("7,000 mAh rated", detail)
 
+    def test_infinix_note_50x_x6857b_exact_india_comparison(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        data=json.loads(DATA.read_text(encoding="utf-8"))
+        m=next(row for row in data["models"] if row["route"]=="infinix-note-50x-5g")
+        self.assertEqual(len(m["specs"]), 22)
+        self.assertEqual(m["specs"].keys(), m["spec_sources"].keys())
+        self.assertIn("not verified", m["specs"]["Support"])
+        self.assertIn("carlcare.in/in/service-policy/infinix", m["spec_sources"]["Warranty"])
+        self.assertIn("flipkart.com", m["spec_sources"]["Box contents"])
+        note=json.loads(BOX_DATA.read_text(encoding="utf-8"))["infinix|note 50x"]
+        self.assertIn("45 W power adapter", _block([], note, 0))
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            p=root / "phones/under-15000"
+            compare=(p / "compare/index.html").read_text()
+            detail=(p / "infinix-note-50x-5g/index.html").read_text()
+            rows=[re.findall(r"<td>(.*?)</td>", body, re.S)
+                  for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", compare, re.S)
+                  if key!="Specification"]
+            self.assertEqual(len(rows), 22)
+            cells="".join(row[3] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for html in (detail,cells):
+                for text in ("720 × 1600", "Mali-G615 MC2", "195.4 g", "198.9 g", "365 days", "10 W reverse"):
+                    self.assertIn(text,html)
+            self.assertIn('id="infinix-note-50x-screen"', detail)
+            self.assertIn('id="infinix-note-50x-body"', detail)
+            self.assertNotIn('/phones/under-15000/infinix-note-40-5g/', detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
