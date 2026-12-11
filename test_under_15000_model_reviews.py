@@ -52,6 +52,40 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(value, row)
                 self.assertIn(url, row)
 
+    def test_oppo_a6x_uses_exact_india_sources_for_all_22_fields(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        model = next(m for m in data["models"] if m["route"] == "oppo-a6x-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertIn("128 GB and up", model["specs"]["Support"])
+        self.assertIn("India-specific", model["specs"]["Support"])
+        self.assertEqual(model["spec_sources"]["Warranty"], "https://www.croma.com/a/p/319723")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            folder = root / "phones/under-15000"
+            compare = (folder / "compare/index.html").read_text()
+            detail = (folder / "oppo-a6x-5g/index.html").read_text()
+            rows = [(key, re.findall(r"<td>(.*?)</td>", body, re.S))
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", compare, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            oppo = "".join(cells[1] for _, cells in rows)
+            self.assertNotIn("Not documented in reviewed OEM record", oppo)
+            for page in [detail, oppo]:
+                for value in ["CPH2823", "212 g", "166.6 × 78.5 × 8.6 mm", "1072 MHz", "12-month", "IP64", "LDAC"]:
+                    self.assertIn(value, page)
+            mivi = (folder / "mivi-one-5g/index.html").read_text()
+            self.assertNotIn("https://boltt.com/phones/ace-5g/", mivi)
+
+    def test_boltt_box_overlay_uses_active_manufacturer_evidence(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        note = json.loads(BOX_DATA.read_text(encoding="utf-8"))["exact|boltt-ace-5g"]
+        page = _block([], note, 0)
+        self.assertIn('https://boltt.com/pages/compare', page)
+        self.assertNotIn('https://boltt.com/phones/ace-5g/', page)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)

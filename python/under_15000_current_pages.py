@@ -278,7 +278,7 @@ def publish(destination: Path):
 <p><strong>Consider it if you want 5G, 128 GB of UFS 2.2 storage and an included USB-PD charger.</strong> Mivi India lists 18 W charging. Don't assume the same charging speed from every adapter or infer the phone will charge faster because another adapter has a higher wattage.</p>
 <h3>Which India variant?</h3><p>Mivi lists 4 GB, 6 GB or 8 GB of physical LPDDR4X RAM, all with 128 GB internal storage. Choose more RAM for app switching; a microSD card occupies the second SIM position.</p>
 <h3 id="buyer-comparison">Mivi One 5G vs Boltt ACE 5G</h3><p>Mivi lists two Android OS upgrades. <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> lists three OS updates and four years of security support. Compare that stated support and the exact variant rather than treating 5G alone as a reason to pick one.</p>
-<p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/phones/ace-5g/">Boltt India support and specifications</a></p></section>"""
+<p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/products/ace-5g">Boltt India support and specifications</a></p></section>"""
         if m["route"] == "boltt-ace-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Boltt ACE 5G?</h2>
 <p><strong>Consider it if you want 5G and a large 6.79-inch screen.</strong> Boltt lists 120 Hz and three Android OS updates plus four years of security updates. The panel is HD+; a 120 Hz refresh rate does not make it Full HD+.</p>
