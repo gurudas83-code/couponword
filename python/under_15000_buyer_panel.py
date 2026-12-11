@@ -7,7 +7,7 @@ ROWS = (
     ("moto-g45-5g", "Moto G45 5G", "8 GB / 128 GB · Brilliant Green", 11999, "2026-12-11",
      "Listing showed delivery; PIN not set", "More physical RAM for less",
      "Snapdragon 6s Gen 3", "6.5-inch HD+ IPS LCD · 120 Hz", "Comparable HBM not stated",
-     "5,000 mAh · up to 18 W", "20 W adapter and cable listed; case not confirmed",
+     "5,000 mAh · up to 18 W", "Charger included: 20 W adapter and cable listed; case not confirmed",
      "50 MP main + 2 MP macro · 16 MP selfie", "1 Android upgrade + 3 years of security at launch", "IP52",
      "Consider it for 8 GB RAM and stereo speakers. The 120 Hz screen is still HD+, and this Motorola has a shorter published update commitment than many newer models.",
      "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
@@ -15,7 +15,7 @@ ROWS = (
     ("realme-p1-5g", "realme P1 5G", "6 GB / 128 GB · Feather Blue", 13999, "2026-12-11",
      "Retailer showed a low-stock notice; PIN not set", "AMOLED without using the full budget",
      "Dimensity 7050", "6.67-inch FHD+ AMOLED · up to 120 Hz", "2,000 nits local peak (realme); HBM not stated",
-     "5,000 mAh typical · 45 W", "45 W adapter, cable, case and screen film listed",
+     "5,000 mAh typical · 45 W", "Charger included: 45 W adapter, cable, case and screen film listed",
      "50 MP main + 2 MP monochrome · 16 MP selfie", "Android 14 at launch; remaining support not verified here", "IP54",
      "Consider it for sharper small text and the included 45 W charger. It lacks an ultrawide; confirm the remaining software support before buying older stock.",
      "https://www.realme.com/in/realme-p1-5g/specs",
@@ -23,7 +23,7 @@ ROWS = (
     ("poco-m7-pro-5g", "POCO M7 Pro 5G", "6 GB / 128 GB · Lunar Dust", 14999, "2026-12-05",
      "Saved listing; current price and PIN stock not verified", "OIS main camera and an AMOLED screen",
      "Dimensity 7025-Ultra", "6.67-inch FHD+ AMOLED · up to 120 Hz", "1,200 nits HBM; 2,100 peak (POCO global spec)",
-     "5,110 mAh · up to 45 W", "45 W adapter, cable and case listed",
+     "5,110 mAh · up to 45 W", "Charger included: 45 W adapter, cable and case listed",
      "50 MP main with OIS + 2 MP depth · 20 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP64",
      "Consider it if OIS and an AMOLED screen matter more than keeping money aside. The ₹14,999 reference is only ₹1 below the ceiling, before delivery or accessories; recheck checkout first.",
      "https://www.mi.com/global/product/poco-m7-pro-5g/specs/",
@@ -31,7 +31,7 @@ ROWS = (
     ("poco-m7-5g", "POCO M7 5G", "6 GB / 128 GB · Satin Black", 12499, "2026-12-05",
      "Saved listing; current price and PIN stock not verified", "Large screen at a lower reference price",
      "Snapdragon 4 Gen 2", "6.88-inch HD+ LCD · up to 120 Hz", "Up to 600 nits listed; HBM not identified",
-     "5,160 mAh · up to 18 W", "33 W adapter listed; phone still charges at up to 18 W",
+     "5,160 mAh · up to 18 W", "Charger included: 33 W adapter listed; phone charges at up to 18 W",
      "50 MP main · 8 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP52",
      "Consider it for a large display and 128 GB. Its HD+ panel is less sharp on paper than the two FHD+ choices, and the supplied adapter wattage is not the phone’s charging rate.",
      "https://www.youtube.com/watch?v=PeXbxexNcF8",
@@ -91,14 +91,23 @@ def render():
 <label for="u15-bank">Instant bank discount (₹) · optional<input id="u15-bank" aria-describedby="u15-bank-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-bank-help">Select the eligible card on the store. Enter only the reduction actually shown, not “up to” or cashback credited later.</small></label>
 <label for="u15-exchange">Exchange credit (₹) · optional<input id="u15-exchange" aria-describedby="u15-exchange-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-exchange-help">Use the store’s exchange option for your old phone’s model and condition. Enter only the credit applied to this order; pickup inspection can change it.</small></label>
 </div></fieldset>
+<label class="cw-u15-extra-toggle" for="u15-add-extras"><input id="u15-add-extras" type="checkbox" aria-controls="u15-extra-fields"> Add a separately bought charger, case or other accessory</label>
+<fieldset id="u15-extra-fields" hidden disabled>
+<legend>Only add items that aren’t already in your store total</legend>
 <div class="cw-u15-cost-inputs">
-<label for="u15-adapter">Separately bought charger or accessories (₹) · optional<input id="u15-adapter" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help"><a href="#compare-india-variants">Check what’s in the box first.</a> All four comparison listings show an adapter. If buying extras on a separate order, use that order’s total including delivery. Leave blank if you aren’t buying extras or they’re already in the phone order.</small></label>
-</div>
+<label for="u15-adapter">Extra charger (₹) · optional<input id="u15-adapter" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help">Already have a compatible charger, or one comes in the box? Leave blank. Otherwise use the charger’s price from the store.</small></label>
+<label for="u15-accessories">Other separate accessories (₹) · optional<input id="u15-accessories" aria-describedby="u15-accessories-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-accessories-help">Add a case, screen protector or other items only if you need them. Include any fee for the separate purchase once.</small></label>
+</div></fieldset>
 <div class="cw-u15-form-actions"><button type="submit">Calculate total</button><button type="reset">Reset</button></div>
 <output id="u15-cost-result" aria-live="polite"></output></form>
+<details id="u15-charger-box"><summary>Which phones include a charger?</summary>
+<p><strong>Charger included:</strong> Moto G45 5G, realme P1 5G, POCO M7 Pro 5G and POCO M7 5G, for the <a href="#compare-india-variants">exact listings above</a>. No extra charger cost unless you choose to buy another.</p>
+<p><strong>Charger sold separately:</strong> <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/">Galaxy F06 5G</a> and <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/">Galaxy A06 5G</a>. If you already own a compatible USB-C PD/PPS charger, you don’t have to buy another. A retailer bundle may differ; check its box contents.</p>
+<p><strong>Optional charger example:</strong> <a href="https://www.samsung.com/in/mobile-accessories/25w-power-adapter-black-ep-t2510nbngin/">Samsung 25 W USB-C adapter, no cable (EP-T2510NBNGIN)</a>. <a href="https://www.zepto.com/pn/samsung-original-25w-single-port-type-c-fast-charger-black-cable-not-included/pvid/fa163d39-5ab0-46c5-bdb0-77012b2d8850">₹1,199 listed by Zepto</a> on <time datetime="2026-12-11">11 Dec 2026</time>; PIN, stock and fees not verified. <a href="https://www.amazon.in/dp/B0D2R26HFV" rel="nofollow noopener">Check Amazon</a> or <a href="https://www.flipkart.com/search?q=EP-T2510NBNGIN" rel="nofollow noopener">search this model on Flipkart</a>. No price is added automatically.</p>
+</details>
 <details><summary>Where do I find these amounts?</summary><ol>
 <li><strong>Delivery:</strong> Enter your PIN on Amazon or Flipkart. Use the delivery and other fees shown in the order summary, not a fee for a different address.</li>
-<li><strong>Charger and accessories:</strong> Check the exact phone’s box contents above. If something is missing, check the brand’s compatible accessory or an exact-model listing and use the amount charged.</li>
+<li><strong>Charger and accessories:</strong> Check the exact phone’s box contents above. If you need something separately, use that accessory’s store price. If Amazon or Flipkart already included it in the final total, don’t add it again.</li>
 <li><strong>Bank discount:</strong> Open the store’s offers and check your card type. Use only the instant discount reflected in the amount payable.</li>
 <li><strong>Exchange:</strong> Select the store’s exchange option, if offered. The amount depends on your old phone’s model and condition. If bank and exchange offers don’t combine, use only what the order summary applies.</li>
 </ol></details>

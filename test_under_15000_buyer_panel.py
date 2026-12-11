@@ -34,6 +34,10 @@ class Under15000BuyerPanel(unittest.TestCase):
         self.assertIn("You don’t need to place the order.", buyer)
         self.assertIn('Where do I find these amounts?', buyer)
         self.assertIn('pickup inspection can change it', buyer)
+        self.assertEqual(buyer.count('Charger included:'), 5)
+        self.assertIn('Charger sold separately:', buyer)
+        self.assertIn('id="u15-extra-fields" hidden disabled', buyer)
+        self.assertIn('No price is added automatically.', buyer)
 
     def test_missing_value_is_not_claimed_as_unsupported_hardware(self):
         row = card_spec_summary({'Display': 'LCD < 7 inches'})

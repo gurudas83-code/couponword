@@ -870,7 +870,7 @@ def run(root: Path):
                         assert table_region.evaluate("el => el.scrollWidth > el.clientWidth"), width
                     assert page.locator(".cw-u15-research-order").get_attribute("open") is None
                     mobile_layout = page.locator(".cw-u15-cost").evaluate("""el => {
-                        const inputs = [...el.querySelectorAll("input,select")].filter(n => n.getClientRects().length);
+                        const inputs = [...el.querySelectorAll("input:not([type=checkbox]),select")].filter(n => n.getClientRects().length);
                         const rect = n => n.getBoundingClientRect();
                         const within = inputs.every(n => rect(n).right <= rect(el).right
                             && rect(n).right <= rect(n.closest("label")).right + 1 && rect(n).height >= 44);
@@ -893,12 +893,20 @@ def run(root: Path):
                     assert mode.input_value() == "checkout"
                     assert not page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_disabled()
                     page.locator("#u15-checkout").fill("14999")
-                    page.locator("#u15-adapter").fill("1")
+                    extras = page.locator("#u15-add-extras")
+                    assert not page.locator("#u15-adapter").is_visible() and page.locator("#u15-adapter").is_disabled()
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "14,999" in page.locator("#u15-cost-result").inner_text()
+                    extras.check()
+                    page.locator("#u15-adapter").fill("0.50")
+                    page.locator("#u15-accessories").fill("0.50")
                     page.get_by_role("button", name="Calculate total").click()
                     answer = page.locator("#u15-cost-result").inner_text()
                     assert "Exactly ₹15,000" in answer and "store amount" in answer, answer
                     page.get_by_role("button", name="Reset", exact=True).last.click()
+                    assert not extras.is_checked() and not page.locator("#u15-adapter").is_visible()
                     mode.select_option("estimate")
+                    extras.check()
                     assert not page.locator("#u15-checkout").is_visible()
                     assert page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_enabled()
                     page.locator("#u15-preset").select_option("14999")
@@ -919,6 +927,9 @@ def run(root: Path):
                     page.get_by_role("button", name="Calculate total").click()
                     answer = page.locator("#u15-cost-result").inner_text()
                     assert "15,299" in answer and "over ₹15,000" in answer, answer
+                    extras.uncheck()
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "14,000" in page.locator("#u15-cost-result").inner_text()
                     page.get_by_role("button", name="Reset", exact=True).last.click()
                     assert not page.locator("#u15-cost-result").inner_text()
                     assert mode.input_value() == "checkout" and not page.locator("#u15-fees").is_visible()

@@ -15,6 +15,19 @@
   const checkout = by('checkout');
   const estimateFields = by('estimate-fields');
   const checkoutFields = by('checkout-fields');
+  const addExtras = by('add-extras');
+  const extraFields = by('extra-fields');
+  const syncExtras = () => {
+    if (!addExtras) return;
+    extraFields.hidden = !addExtras.checked;
+    extraFields.disabled = !addExtras.checked;
+    output.textContent = '';
+  };
+  if (addExtras) {
+    syncExtras();
+    addExtras.addEventListener('change', syncExtras);
+    by('accessories').addEventListener('input', () => { output.textContent = ''; });
+  }
   const syncMode = () => {
     if (!mode) return;
     const estimate = mode.value === 'estimate';
@@ -47,7 +60,8 @@
       output.textContent = choose('Bank discount and exchange credit cannot exceed the phone price. Check the amounts.', 'बैंक और एक्सचेंज की कुल छूट फ़ोन की कीमत से अधिक नहीं हो सकती।');
       return;
     }
-    const total = base + cents('adapter') + (checkoutMode ? 0 : cents('fees')) - discounts;
+    const extras = !addExtras ? cents('adapter') : addExtras.checked ? cents('adapter') + cents('accessories') : 0;
+    const total = base + extras + (checkoutMode ? 0 : cents('fees')) - discounts;
     const remaining = Math.round(cap * 100) - total;
     const diff = money.format(Math.abs(remaining) / 100);
     const budget = remaining > 0 ? choose(diff + ' below ' + ceiling + '.', ceiling + ' से ' + diff + ' कम।')
@@ -65,5 +79,5 @@
       : choose('Estimated checkout total: ', 'अनुमानित कुल खर्च: '))
       + money.format(total / 100) + '. ' + budget;
   });
-  form.addEventListener('reset', () => { usingExample = false; output.textContent = ''; if (mode) queueMicrotask(syncMode); });
+  form.addEventListener('reset', () => { usingExample = false; output.textContent = ''; if (mode) queueMicrotask(() => { syncMode(); syncExtras(); }); });
 })();
