@@ -118,6 +118,33 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="realme-14x-screen"', detail)
             self.assertIn('id="realme-14x-body"', detail)
 
+    def test_karbonn_rebel_exact_sources_and_unconfirmed_warranty(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        note = json.loads(BOX_DATA.read_text(encoding="utf-8"))["exact|karbonn-rebel-4g"]
+        box = _block([], note, 0)
+        self.assertIn("18 W charger", box)
+        self.assertIn("Confirm the cable, case and screen protector", box)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            folder = root / "phones/under-15000"
+            compare = (folder / "compare/index.html").read_text()
+            detail = (folder / "karbonn-rebel-4g/index.html").read_text()
+            rows = {key: re.findall(r"<td>(.*?)</td>", body, re.S)[13]
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", compare, re.S)
+                    if key != "Specification"}
+            self.assertEqual(len(rows), 22)
+            self.assertIn("4G only; no 5G", rows["Network"])
+            self.assertIn("91mobiles.com/reviews/karbonn-rebel-4g-review/", rows["Chipset"])
+            self.assertIn("not verified", rows["Warranty"])
+            self.assertNotIn("<a ", rows["Warranty"])
+            self.assertIn("exact height, width and thickness not verified", rows["Dimensions/weight"])
+            self.assertIn("4G only. Skip it if you need 5G.", detail)
+            self.assertIn("91mobiles.com/reviews/karbonn-rebel-4g-review/", detail)
+            self.assertIn("No verified current price", detail)
+            self.assertNotIn("7,000 mAh rated", detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)

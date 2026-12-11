@@ -56,6 +56,7 @@ STANDALONE = {
     "/phones/under-15000/moto-g37-power/": ("exact|moto-g37-power", "IP64", "https://www.motorola.in/smartphones-moto-g37-power/p"),
     "/phones/under-15000/mivi-one-5g/": ("exact|mivi-one-5g", "IP64", "https://www.mivi.in/mivi-one"),
     "/phones/under-15000/iqoo-z10-lite-5g/": ("exact|iqoo-z10-lite-5g", None, None),
+    "/phones/under-15000/karbonn-rebel-4g/": ("exact|karbonn-rebel-4g", "IP64", "https://karbonnr-bel.com/"),
     "/phones/under-15000/realme-14x-5g/": ("exact|realme-14x-5g", "IP69", "https://www.realme.com/in/realme-14x-5g"),
     "/phones/under-15000/boltt-ace-5g/": ("exact|boltt-ace-5g", None, None),
 }
