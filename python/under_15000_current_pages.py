@@ -13,6 +13,7 @@ from python.under_15000_standouts import GUIDE_FEATURE_SOURCES, GUIDE_USE, STYLE
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://coupon-world.in"
 DATA = ROOT / "data/under_15000_current_research.json"
+COMPARISON_WEIGHTS = ROOT / "data/under_15000_comparison_weights.json"
 
 def esc(x): return html.escape(str(x), quote=True)
 
@@ -197,8 +198,9 @@ def publish(destination: Path):
         model_page = is_model_page(m.get("manufacturer"))
         row_link = f' <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a>' if model_page else ''
         from python.spec_sheet import render as render_spec_sheet
-        sheet_rows=[{"key":"","label":k,"value":v,"source":m["manufacturer"] if model_page else None,
-                     "source_label":"OEM source"} for k,v in m['specs'].items()]
+        field_sources = m.get("spec_sources", {})
+        sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
+                     "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
         if m["route"] == "infinix-note-50x-5g":
             verified = source_manifest()["models"]["infinix|note 50x"]["fields"]
             for key in ("ram_type", "storage_type", "storage_expansion", "display_brightness",
@@ -240,6 +242,9 @@ def publish(destination: Path):
             spec_heading = "Specifications"
             spec_note = "This record holds only the maker’s home page, not a model page, so these rows are not manufacturer-confirmed. Values follow the market source linked below; a field that says “confirm” is deliberately not guessed."
             maker_link = evidence_link(m.get("manufacturer"), "Manufacturer website (home page, not a model page)")
+        if field_sources:
+            spec_heading = "Source-linked India specifications"
+            spec_note = "Each field links to the manufacturer, chip maker or exact India retailer listing that supports it. Retailer box details refer to the checked configuration."
         detail_evidence = m["evidence"]
         if m["route"] == "lava-virat-v1-pro-5g":
             sku = "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
@@ -273,13 +278,13 @@ def publish(destination: Path):
 <p><strong>Consider it if you want 5G, 128 GB of UFS 2.2 storage and an included USB-PD charger.</strong> Mivi India lists 18 W charging. Don't assume the same charging speed from every adapter or infer the phone will charge faster because another adapter has a higher wattage.</p>
 <h3>Which India variant?</h3><p>Mivi lists 4 GB, 6 GB or 8 GB of physical LPDDR4X RAM, all with 128 GB internal storage. Choose more RAM for app switching; a microSD card occupies the second SIM position.</p>
 <h3 id="buyer-comparison">Mivi One 5G vs Boltt ACE 5G</h3><p>Mivi lists two Android OS upgrades. <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> lists three OS updates and four years of security support. Compare that stated support and the exact variant rather than treating 5G alone as a reason to pick one.</p>
-<p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/products/ace-5g">Boltt India support and specifications</a></p></section>"""
+<p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/phones/ace-5g/">Boltt India support and specifications</a></p></section>"""
         if m["route"] == "boltt-ace-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Boltt ACE 5G?</h2>
 <p><strong>Consider it if you want 5G and a large 6.79-inch screen.</strong> Boltt lists 120 Hz and three Android OS updates plus four years of security updates. The panel is HD+; a 120 Hz refresh rate does not make it Full HD+.</p>
 <h3>Which India variant?</h3><p>4 GB + 64 GB suits lighter storage needs. Choose 6 GB + 128 GB for more space or 8 GB + 128 GB for additional physical RAM at the same storage. Match the memory pair on the actual listing.</p>
 <h3 id="buyer-comparison">Boltt ACE 5G vs Boltt EVO</h3><p>Both appear in the same India brand catalogue, but Boltt lists the EVO as 4G. If you need 5G, match the ACE 5G model name and don't substitute an EVO listing.</p>
-<p><a href="https://boltt.com/phones/ace-5g/">Boltt India exact variants</a> · <a href="https://boltt.com/pages/compare">Boltt India network and support comparison</a></p></section>"""
+<p><a href="https://boltt.com/products/ace-5g">Boltt India exact variants</a> · <a href="https://boltt.com/pages/compare">Boltt India network and support comparison</a></p></section>"""
         if m["route"] == "redmi-a7-pro-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Redmi A7 Pro 5G?</h2>
 <p><strong>Consider it for its 6,300 mAh typical battery and long stated support if an HD+ screen suits you.</strong> Xiaomi India lists 15 W charging and 7.5 W wired reverse charging. Reverse charging is for powering a compatible accessory or device; it is not the input charging rating.</p>
@@ -291,7 +296,7 @@ def publish(destination: Path):
 <p><strong>Consider it if you want a 6,000 mAh listed battery and 5G in a basic everyday phone.</strong> The India maker support page lists Unisoc T8200 and an HD+ panel at 1600 × 720. Do not infer battery life from the capacity or an in-box charging rate from the battery size.</p>
 <h3>Which India variant?</h3><p>The maker documents 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Some retailer pages may list fewer options. Pick 128 GB for more storage, or 6 GB for additional physical RAM at that storage size.</p>
 <h3 id="buyer-comparison">Nova 2 5G vs Boltt ACE 5G</h3><p>Both maker pages list the T8200-class chipset and 6,000 mAh. The <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> has a documented 8 GB + 128 GB choice. If you prioritize RAM, check the exact listing rather than relying on the chipset name.</p>
-<p><a href="https://community.aiplusstore.com/products/nova-2-5g">Ai+ India specifications and variants</a> · <a href="https://aiplusstore.com/products/ai-nova-2-5g?variant=47290051100850">Ai+ India store display specifications</a> · <a href="https://boltt.com/phones/ace-5g/">Boltt India specifications and variants</a></p></section>"""
+<p><a href="https://community.aiplusstore.com/products/nova-2-5g">Ai+ India specifications and variants</a> · <a href="https://aiplusstore.com/products/ai-nova-2-5g?variant=47290051100850">Ai+ India store display specifications</a> · <a href="https://boltt.com/products/ace-5g">Boltt India specifications and variants</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
 <p>Consider it if a large battery is more important than a sharp screen. For India model CPH2823, OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. Its 1570 × 720 screen is HD+. The A6x 4G has a different model code.</p>
@@ -333,6 +338,7 @@ def publish(destination: Path):
             continue
         (target/'index.html').write_text(page(m['name']+' under ₹15,000', 'Source-linked specifications, OEM link and dated India price reference for '+m['name'], route, detail, guide_highlights=True),encoding='utf-8')
     compare_rows=[]
+    weights = json.loads(COMPARISON_WEIGHTS.read_text(encoding="utf-8"))
     fields=[]
     for m in models:
         for key in m['specs']:
@@ -341,7 +347,10 @@ def publish(destination: Path):
         cells=[]
         for m in models:
             value=m['specs'].get(key,'Not documented in reviewed OEM record')
-            cells.append(f'<td>{esc(value)} {evidence_link(m["source"], "Evidence")}</td>')
+            source = m.get("spec_sources", {}).get(key, m["source"])
+            if key == "Weight" and m["route"] in weights:
+                value, source = weights[m["route"]]
+            cells.append(f'<td>{esc(value)} {evidence_link(source, "Evidence")}</td>')
         compare_rows.append(f'<tr><th>{esc(key)}</th>{"".join(cells)}</tr>')
     compare_headers=''.join(f'<th id="compare-{m["route"]}"><a href="/phones/under-15000/{m["route"]}/">{esc(m["name"])}</a></th>' for m in models)
     comparebody=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / Compare</p><h1>Compare all {model_count} phones under ₹15,000</h1><p>Side-by-side comparison of {model_count} India research models. Some listed variants cost more than ₹15,000 or are unavailable; the model page explains its exact evidence. Measured performance is not implied by specifications.</p><p><a class="compare-button" href="{hub}">Back to all phone pages ↑</a></p><div class="compare-table"><table><thead><tr><th>Specification</th>{compare_headers}</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div><h2>How to use this comparison</h2><p>First choose the exact RAM/storage variant, then verify current price, seller, stock, warranty and delivery at checkout. A larger battery, higher refresh rate or more megapixels alone does not prove better real-world performance.</p>'''

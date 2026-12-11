@@ -1,15 +1,57 @@
 from copy import deepcopy
+import re
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from urllib.parse import urlsplit
 
-from python.under_15000_current_pages import DATA, publish
+from python.under_15000_current_pages import COMPARISON_WEIGHTS, DATA, publish
 from python.under_15000_review_search import MODEL_IDS, build_overlay, reviewed_budget_reference
 
 
 class ReviewedBudgetPages(unittest.TestCase):
+    def test_boltt_review_uses_field_level_provenance(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        model = next(m for m in data["models"] if m["route"] == "boltt-ace-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertIn("No model-specific IP rating", model["specs"]["Durability"])
+        self.assertTrue(model["spec_sources"]["GPU"].startswith("https://www.unisoc.com/"))
+        self.assertTrue(model["spec_sources"]["Box contents"].startswith("https://www.flipkart.com/"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            folder = root / "phones/under-15000"
+            detail = (folder / "boltt-ace-5g/index.html").read_text()
+            compare = (folder / "compare/index.html").read_text()
+            for markup in (detail, compare):
+                self.assertIn(model["spec_sources"]["GPU"], markup)
+                self.assertIn("Mali-G57 MC2 at 850 MHz", markup)
+                self.assertIn("233 g", markup)
+                self.assertIn("BGMP5G01", markup)
+            self.assertNotIn("https://boltt.com/phones/ace-5g/", detail)
+
+    def test_comparison_has_linked_weights_for_every_exact_model(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        weights = json.loads(COMPARISON_WEIGHTS.read_text(encoding="utf-8"))
+        self.assertEqual(set(weights), {m["route"] for m in data["models"]})
+        self.assertEqual(len(weights), 15)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            compare = (root / "phones/under-15000/compare/index.html").read_text()
+            row = re.search(r"<tr><th>Weight</th>(.*?)</tr>", compare).group(1)
+            self.assertEqual(row.count("<td>"), 15)
+            self.assertNotIn("Not documented", row)
+            self.assertIn("195.4 g", row)
+            self.assertIn("198.9 g", row)
+            for value, url in weights.values():
+                self.assertIn(value, row)
+                self.assertIn(url, row)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
