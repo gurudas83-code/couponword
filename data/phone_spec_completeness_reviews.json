@@ -10587,6 +10587,12 @@
           "value": "5,360 mAh equivalent at 3.91 V (2,680 mAh at 7.82 V); 20.96 Wh rated.",
           "source_url": "https://www.oneplus.in/nord-4/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least four generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/nord-4/specs",
+          "checked_on": "2026-12-11"
         }
       }
     },
@@ -10655,6 +10661,12 @@
           "value": "Up to 5 W wired reverse charging.",
           "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113182",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least four generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113179",
+          "checked_on": "2026-12-11"
         }
       }
     },
@@ -10722,6 +10734,12 @@
           "value": "8,760 mAh rated (32.59 Wh) on the India model.",
           "source_url": "https://www.oneplus.in/oneplus-nord-6",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least four generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6",
+          "checked_on": "2026-12-11"
         }
       }
     },
@@ -10785,6 +10803,12 @@
           "value": "Dual stereo speakers.",
           "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least two generations of Android OS upgrades and three years of security updates from launch",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
+          "checked_on": "2026-12-11"
         }
       }
     },
@@ -10928,6 +10952,13 @@
           "value": "Up to 10 W wired reverse charging.",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Two years of Android OS updates and four years of security patches, reported in the India hands-on review",
+          "source_url": "https://www.91mobiles.com/reviews/oneplus-nord-ce6-lite-review/",
+          "checked_on": "2026-12-11",
+          "source_kind": "independent_model_review"
         }
       }
     },
