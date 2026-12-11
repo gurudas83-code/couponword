@@ -9694,6 +9694,13 @@
           "value": "5,260 mAh equivalent at 3.91 V (2,630 mAh at 7.82 V); 20.57 Wh rated.",
           "source_url": "https://www.oneplus.in/12/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four years of Android OS updates and five years of security patches, as stated by OnePlus in a launch-period interview",
+          "source_url": "https://www.tomsguide.com/phones/oneplus-phones/exclusive-oneplus-12-software-updates-oneplus-president-explains-why-you-get-5-years-not-7",
+          "checked_on": "2026-12-11",
+          "source_kind": "manufacturer_interview"
         }
       }
     },
@@ -9782,6 +9789,12 @@
           "value": "5,360 mAh equivalent at 3.91 V (2,680 mAh at 7.82 V); 20.96 Wh rated.",
           "source_url": "https://www.oneplus.in/12r/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least three generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/12r/specs",
+          "checked_on": "2026-12-11"
         }
       }
     },
@@ -9854,6 +9867,13 @@
           "value": "5,840 mAh equivalent from a 2,920 mAh series dual-cell pack; 22.31 Wh rated.",
           "source_url": "https://www.oneplus.in/13/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android OS upgrades after Android 15 and six years of security updates, as announced by OnePlus India",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659",
+          "checked_on": "2026-12-11",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -9936,6 +9956,13 @@
           "value": "5,860 mAh rated (23.03 Wh); 6,000 mAh typical.",
           "source_url": "https://www.oneplus.in/13r/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android OS upgrades after Android 15 and six years of security updates, as announced by OnePlus India",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659",
+          "checked_on": "2026-12-11",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -10215,6 +10242,13 @@
           "value": "7,200 mAh rated (28.23 Wh); 7,400 mAh typical on the reviewed India configuration.",
           "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android OS upgrades and six years of security updates, as reported in the India hands-on review",
+          "source_url": "https://www.fonearena.com/blog/471375/oneplus-15r-review.html",
+          "checked_on": "2026-12-11",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -10331,6 +10365,13 @@
           "value": "Up to 5 W reverse output, as listed by OnePlus India.",
           "source_url": "https://www.oneplus.in/n6",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Two major Android OS upgrades and three years of security updates, as reported at the India launch",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-n6-price-in-india-launch-sale-date-specifications-features-11706012",
+          "checked_on": "2026-12-11",
+          "source_kind": "exact_launch_report"
         }
       }
     },
