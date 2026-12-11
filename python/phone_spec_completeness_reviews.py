@@ -153,6 +153,7 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('oneplus|12r', 'comparison_software'): 'https://www.oneplus.in/12r/specs',
     ('motorola|signature', "comparison_software"): 'https://www.motorola.com/in/blogs/press-news/signature-dxomark',
     ('nothing|phone 2a plus', "comparison_software"): 'https://in.nothing.tech/pages/beta-program',
     ('nothing|phone 3a', "comparison_software"): 'https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here',
@@ -1866,6 +1867,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('oneplus|15r', 'comparison_software'): 'https://www.fonearena.com/blog/471375/oneplus-15r-review.html',
     ('lava|shark 2 5g', 'comparison_software'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('apple|iphone 16', 'ram_type'): 'https://www.techinsights.com/ja/node/58611',
     ('lava|shark 2 5g', 'ram_capacity'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
@@ -2107,6 +2109,9 @@ EXACT_DEVICE_VARIANT_FIELD = {
 }
 
 EXACT_LAUNCH_ADDENDUM = {
+    ('oneplus|n6 5g', 'comparison_software'): 'https://www.gadgets360.com/mobiles/news/oneplus-n6-price-in-india-launch-sale-date-specifications-features-11706012',
+    ('oneplus|13r', 'comparison_software'): 'https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659',
+    ('oneplus|13', 'comparison_software'): 'https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659',
     ('lava|virat v1 pro 5g', 'comparison_software'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
     ('lava|virat v1 pro 5g', 'display_brightness'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
     ('lava|virat v1 pro 5g', 'storage_expansion'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
@@ -2205,6 +2210,8 @@ def _field_source(key, field, fact, default):
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
     if kind == "manufacturer_interview":
+        if (key, field) == ('oneplus|12', 'comparison_software'):
+            return url == 'https://www.tomsguide.com/phones/oneplus-phones/exclusive-oneplus-12-software-updates-oneplus-president-explains-why-you-get-5-years-not-7'
         return field == "ram_capacity" and key in ('apple|iphone 16 plus', 'apple|iphone 16 pro') and url == 'https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s'
     if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
         return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")
