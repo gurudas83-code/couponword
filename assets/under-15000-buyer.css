@@ -1,7 +1,9 @@
 .cw-u15-buyer>section{margin:1.3rem 0;scroll-margin-top:1.2rem}
 .cw-u15-jump,.cw-u15-form-actions{display:flex;gap:.45rem;flex-wrap:wrap}
 .cw-u15-jump a,.cw-u15-store{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.cw-u15-jump a{padding:.3rem .7rem;background:#eaf4fa;border:1px solid #b8d8e7;border-radius:.6rem;color:#153b55}
+.cw-u15-jump a{padding:.3rem .7rem;background:transparent;border:1px solid #69747c;border-radius:.6rem;color:#252d32}
+.cw-u15-jump a:hover{text-decoration:underline}
+.cw-u15-jump a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .cw-u15-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem}
 .cw-u15-choices article{min-width:0;background:#f5fcf9;border-color:#bdddd1}
 .cw-u15-choices h3{margin:.15rem 0}
@@ -24,3 +26,8 @@
 .cw-u15-card-facts dd{margin:0;font-size:.9rem}
 .u15 .cw-u15-catalogue-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .u15:has(.cw-u15-buyer) .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+
+.u15-market-audit{margin:1.25rem 0;padding:.8rem 1rem;border:1px solid #ccd9d3;border-radius:.75rem}
+.u15-market-audit>summary{cursor:pointer;font-weight:750;overflow-wrap:anywhere}
+.u15-market-audit>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.u15-market-audit[open]>summary{margin-bottom:.7rem}

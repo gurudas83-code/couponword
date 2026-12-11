@@ -527,7 +527,7 @@ def publish(output: Path) -> dict:
             f'<p class="u15-price-state">{esc(_reference(model))} · {esc(_availability_text(model["availability"]))}</p>'
             f'<div class="u15-actions"><a href="{route}">Full specifications →</a></div>'
             '<details><summary>Variant, specifications, trade-offs &amp; sources</summary>'
-            + _illustrated_name(f'<p>{esc(model["exact_variant"])}</p>')
+            + f'<p>{esc(model["exact_variant"])}</p>'
             + card_spec_summary({
                 label: model["specifications"][key]
                 for label, key in (
@@ -557,7 +557,9 @@ def publish(output: Path) -> dict:
     if "</main>" not in markup or 'id="india-eighteen-audit"' in markup:
         raise RuntimeError("Unexpected phone hub markup")
     block = (
-        '<section id="india-eighteen-audit"><h2>18 additional India phone listing checks</h2>'
+        '<details id="india-eighteen-audit" class="u15-market-audit">'
+        '<summary>Extended market audit &amp; out-of-budget checks (18 models)</summary>'
+        '<h2>18 additional India phone listing checks</h2>'
         f'<p>Checked {checked} IST. This audit is separate from the editorial shortlist above. '
         'The figures are dated listing references, '
         'not current-buy promises; delivery may change with variant, seller and PIN.</p>'
@@ -567,12 +569,14 @@ def publish(output: Path) -> dict:
             f'<h3>{heading} ({len(groups[group_id])})</h3><div class="grid">' +
             ("".join(groups[group_id]) or "<p>None confirmed in this audit.</p>") + "</div>"
             for group_id, heading in BUCKETS
-        ) + "</section>"
+        ) + "</details>"
     )
     shortlist_count = len(previous_slugs)
     markup = markup.replace(f"Compare all {shortlist_count} phones side by side",
                             f"Compare the {shortlist_count} original shortlist phones side by side")
-    hub.write_text(_with_visual_styles(markup.replace("</main>", block + "</main>", 1)), encoding="utf-8")
+    hub.write_text(markup.replace("</main>", block + "</main>", 1).replace(
+        "</head>", (STANDOUT_STYLE if STANDOUT_STYLE not in markup else "") + "</head>", 1
+    ), encoding="utf-8")
 
     sitemap = output / "sitemap.xml"
     tree = ET.parse(sitemap)
