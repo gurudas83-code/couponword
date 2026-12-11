@@ -862,6 +862,28 @@ def run(root: Path):
                         assert dimensions["body"] > 180, (width, dimensions)
                     # Each audit card uses the same disclosed generic thumbnail.
                     page.goto(url + "phones/under-15000/#india-eighteen-audit", wait_until="domcontentloaded")
+                    assert page.locator("#compare-india-variants tbody tr").count() == 4
+                    assert page.locator("#u15-buyer-guide").is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
+                    table_region = page.locator(".cw-u15-table")
+                    if width < 900:
+                        assert table_region.evaluate("el => el.scrollWidth > el.clientWidth"), width
+                    assert page.locator(".cw-u15-research-order").get_attribute("open") is None
+                    page.locator("#u15-preset").select_option("14999")
+                    page.locator("#u15-adapter").fill("100")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "dated example" in answer and "15,099" in answer and "over ₹15,000" in answer, answer
+                    page.locator("#u15-price").fill("14000")
+                    page.locator("#u15-adapter").fill("1299")
+                    page.locator("#u15-fees").fill("100")
+                    page.locator("#u15-bank").fill("800")
+                    page.locator("#u15-exchange").fill("1000")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "13,599" in answer and "1,401" in answer and "dated example" not in answer, answer
+                    page.get_by_role("button", name="Reset", exact=True).last.click()
+                    assert not page.locator("#u15-cost-result").inner_text()
                     audit_cards = page.locator("#india-eighteen-audit article[data-audit-state]")
                     assert audit_cards.count() == 18, width
                     more = audit_cards.first.locator("details")

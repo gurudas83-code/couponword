@@ -129,6 +129,12 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
 
 def insert_first_answer(markup, answer):
     # Put the answer before explanatory copy, not in a JS-only area.
+    # This guide already starts with reviewed buyer choices. Keep the legacy
+    # evidence-count ranking accessible as methodology, not as top buying advice.
+    if 'id="u15-buyer-guide"' in markup:
+        return markup.replace('<h2 id="u15-catalogue">', '<details class="cw-u15-research-order">'
+                              '<summary>See the evidence-ordered research shortlist</summary>'
+                              + answer + '</details><h2 id="u15-catalogue">', 1)
     where = re.search(r"</h1\s*>", markup, re.I)
     if not where:
         raise RuntimeError("No heading for budget answer")

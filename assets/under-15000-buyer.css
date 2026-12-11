@@ -1,0 +1,26 @@
+.cw-u15-buyer>section{margin:1.3rem 0;scroll-margin-top:1.2rem}
+.cw-u15-jump,.cw-u15-form-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.cw-u15-jump a,.cw-u15-store{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.cw-u15-jump a{padding:.3rem .7rem;background:#eaf4fa;border:1px solid #b8d8e7;border-radius:.6rem;color:#153b55}
+.cw-u15-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem}
+.cw-u15-choices article{min-width:0;background:#f5fcf9;border-color:#bdddd1}
+.cw-u15-choices h3{margin:.15rem 0}
+.cw-u15-table{width:100%;overflow-x:auto;border:1px solid #c5d9e2;border-radius:.7rem}
+.cw-u15-table table{min-width:900px;font-size:.9rem}
+.cw-u15-table caption{padding:.55rem;text-align:left}
+.cw-u15-table thead,.cw-u15-table tbody th{background:#f0f7fb}
+.cw-u15-table td span,.cw-u15-table th span{display:block;margin:.25rem 0}
+.cw-u15-cost{padding:clamp(.75rem,3vw,1.3rem);border:1px solid #bfdbd1;border-radius:.9rem;background:#f4fbf9}
+.cw-u15-cost h2{margin-top:0}
+.cw-u15-cost-inputs{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:.65rem 0}
+.cw-u15-cost label{display:block;min-width:0;font-weight:650}
+.cw-u15-cost :is(input,select){display:block;max-width:100%;width:100%;min-height:44px;margin-top:.2rem;padding:.35rem .55rem;font:inherit;color:#14334b;background:#fff;border:1px solid #7e9aa5;border-radius:.4rem}
+.cw-u15-cost button{min-height:44px;border:1px solid #143e56;border-radius:.5rem;background:#143e56;color:#fff;font:inherit;font-weight:700;padding:.4rem .8rem}
+.cw-u15-cost button[type=reset]{background:#fff;color:#143e56}
+.cw-u15-cost output{display:block;font-weight:750;color:#113a35;margin:.65rem 0}
+.cw-u15-buyer summary{min-height:44px;padding:.55rem 0;cursor:pointer;font-weight:700}
+.cw-u15-card-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.45rem;margin:.6rem 0}
+.cw-u15-card-facts dt{font-size:.8rem;font-weight:750}
+.cw-u15-card-facts dd{margin:0;font-size:.9rem}
+.u15 .cw-u15-catalogue-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.u15:has(.cw-u15-buyer) .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
