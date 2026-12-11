@@ -952,6 +952,20 @@ def run(root: Path):
                         page.goto(url + phone_hub, wait_until="domcontentloaded")
                         assert page.locator(".phone-catalogue-card").count() == 50
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    gaming_route = "answers/gaming-phone-under-30000/"
+                    page.goto(url + gaming_route, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
+                    assert page.locator(".gaming-compare tbody tr").count() == 5
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    page.locator('.amoled-decisions a[href="#gaming-poco-x7-pro"]').click()
+                    assert page.url.endswith("#gaming-poco-x7-pro")
+                    assert page.locator("#gaming-poco-x7-pro").is_visible()
+                    assert page.locator("#gaming-poco-x7-pro").get_by_text("90 W charger listed in box", exact=True).is_visible()
+                    first_faq = page.locator("#answer-faq details").first
+                    first_faq.locator("summary").press("Enter")
+                    assert first_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px gaming guide, comparison anchor and keyboard FAQ")
+
                     page.goto(url + "tvs/", wait_until="domcontentloaded")
                     tv_cards = page.locator("#grid .tv50-card")
                     tv_visible = page.locator("#grid .tv50-card:visible")
