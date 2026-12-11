@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import unittest
 
+from python.india_18_budget_phone_audit import AUDIT_IMAGE
 from python.product_artwork import GENERIC_CAPTION, PHONE_ART
 
 
@@ -22,12 +23,26 @@ class ArtworkMarkup(HTMLParser):
 
 
 class PublicProductArtwork(unittest.TestCase):
+    def test_budget_hub_is_text_only_but_audit_detail_keeps_labeled_art(self):
+        root = Path(__file__).with_name("public")
+        hub = (root / "phones/under-15000/index.html").read_text()
+        parser = ArtworkMarkup()
+        parser.feed(hub)
+        self.assertEqual(parser.images, [])
+        self.assertNotIn(GENERIC_CAPTION, hub)
+
+        detail = (root / "phones/under-15000/samsung-galaxy-m35-5g/index.html").read_text()
+        self.assertIn(f'src="{AUDIT_IMAGE}"', detail)
+        self.assertIn(GENERIC_CAPTION, detail)
+        self.assertTrue((root / AUDIT_IMAGE.lstrip("/")).is_file())
+        self.assertNotRegex(detail, r'"image"\s*:\s*"(?:https://coupon-world\.in)?' + re.escape(AUDIT_IMAGE))
+
     def test_hubs_and_details_keep_credits_and_label_fallback(self):
         root = Path(__file__).with_name("public")
         for route in (
             "phones/index.html", "hi/phones/index.html",
             "phones/samsung-galaxy-f05/index.html", "phones/upcoming-india/index.html",
-            "phones/under-15000/index.html", "seo/india-30-phone-price-watch.html",
+            "phones/under-15000/samsung-galaxy-m35-5g/index.html", "seo/india-30-phone-price-watch.html",
             "tvs/index.html", "hi/tvs/index.html", "tvs/55-inch/index.html", "hi/tvs/55-inch/index.html",
             "accessories/index.html", "accessories/earbuds-20/index.html",
             "accessories/earbuds-20/eb01/index.html",
