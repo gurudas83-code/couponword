@@ -146,10 +146,14 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_infinix_note_50x_buyer_labels_india_battery_and_display(self):
         page = (PUBLIC / "phones/under-15000/infinix-note-50x-5g/index.html").read_text(encoding="utf-8")
-        for item in ('id="buyer-comparison"', '5,500 mAh typical', '45 W wired',
-                     '1600 × 720', '6 GB + 128 GB', '8 GB + 128 GB', '15 W wireless'):
+        for item in ('id="buyer-comparison"', '5,500 mAh typical; rated minimum not stated',
+                     '45 W wired', '720 × 1600 px (width × height, portrait)',
+                     '6 GB + 128 GB', '8 GB + 128 GB',
+                     'href="/phones/under-15000/oppo-a6x-5g/"',
+                     'https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/'):
             self.assertIn(item, page)
         self.assertNotIn('5,500 mAh rated', page)
+        self.assertNotIn('href="/phones/under-15000/infinix-note-40-5g/"', page)
 
     def test_redmi_15c_buyer_distinguishes_india_ram_and_17c(self):
         page = (PUBLIC / "phones/under-15000/redmi-15c-5g/index.html").read_text(encoding="utf-8")
