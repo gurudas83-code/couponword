@@ -7,7 +7,7 @@ ROWS = (
     ("moto-g45-5g", "Moto G45 5G", "8 GB / 128 GB · Brilliant Green", 11999, "2026-12-11",
      "Listing showed delivery; PIN not set", "More physical RAM for less",
      "Snapdragon 6s Gen 3", "6.5-inch HD+ IPS LCD · 120 Hz", "Comparable HBM not stated",
-     "5,000 mAh · up to 18 W", "20 W adapter and cable listed; case not confirmed",
+     "5,000 mAh · up to 18 W", "Charger included: 20 W adapter and cable listed; case not confirmed",
      "50 MP main + 2 MP macro · 16 MP selfie", "1 Android upgrade + 3 years of security at launch", "IP52",
      "Consider it for 8 GB RAM and stereo speakers. The 120 Hz screen is still HD+, and this Motorola has a shorter published update commitment than many newer models.",
      "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
@@ -15,7 +15,7 @@ ROWS = (
     ("realme-p1-5g", "realme P1 5G", "6 GB / 128 GB · Feather Blue", 13999, "2026-12-11",
      "Retailer showed a low-stock notice; PIN not set", "AMOLED without using the full budget",
      "Dimensity 7050", "6.67-inch FHD+ AMOLED · up to 120 Hz", "2,000 nits local peak (realme); HBM not stated",
-     "5,000 mAh typical · 45 W", "45 W adapter, cable, case and screen film listed",
+     "5,000 mAh typical · 45 W", "Charger included: 45 W adapter, cable, case and screen film listed",
      "50 MP main + 2 MP monochrome · 16 MP selfie", "Android 14 at launch; remaining support not verified here", "IP54",
      "Consider it for sharper small text and the included 45 W charger. It lacks an ultrawide; confirm the remaining software support before buying older stock.",
      "https://www.realme.com/in/realme-p1-5g/specs",
@@ -23,7 +23,7 @@ ROWS = (
     ("poco-m7-pro-5g", "POCO M7 Pro 5G", "6 GB / 128 GB · Lunar Dust", 14999, "2026-12-05",
      "Saved listing; current price and PIN stock not verified", "OIS main camera and an AMOLED screen",
      "Dimensity 7025-Ultra", "6.67-inch FHD+ AMOLED · up to 120 Hz", "1,200 nits HBM; 2,100 peak (POCO global spec)",
-     "5,110 mAh · up to 45 W", "45 W adapter, cable and case listed",
+     "5,110 mAh · up to 45 W", "Charger included: 45 W adapter, cable and case listed",
      "50 MP main with OIS + 2 MP depth · 20 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP64",
      "Consider it if OIS and an AMOLED screen matter more than keeping money aside. The ₹14,999 reference is only ₹1 below the ceiling, before delivery or accessories; recheck checkout first.",
      "https://www.mi.com/global/product/poco-m7-pro-5g/specs/",
@@ -31,7 +31,7 @@ ROWS = (
     ("poco-m7-5g", "POCO M7 5G", "6 GB / 128 GB · Satin Black", 12499, "2026-12-05",
      "Saved listing; current price and PIN stock not verified", "Large screen at a lower reference price",
      "Snapdragon 4 Gen 2", "6.88-inch HD+ LCD · up to 120 Hz", "Up to 600 nits listed; HBM not identified",
-     "5,160 mAh · up to 18 W", "33 W adapter listed; phone still charges at up to 18 W",
+     "5,160 mAh · up to 18 W", "Charger included: 33 W adapter listed; phone charges at up to 18 W",
      "50 MP main · 8 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP52",
      "Consider it for a large display and 128 GB. Its HD+ panel is less sharp on paper than the two FHD+ choices, and the supplied adapter wattage is not the phone’s charging rate.",
      "https://www.youtube.com/watch?v=PeXbxexNcF8",
@@ -58,7 +58,7 @@ def card_spec_summary(specs, *, audit_record=False):
 
 def render():
     jump = '<nav aria-label="On this page" class="cw-u15-jump"><a href="#compare-india-variants">Compare phones</a><a href="#budget-cost">Calculate total cost</a><a href="#u15-catalogue">Research catalogue</a><a href="#u15-buying-faqs">Buying FAQs</a></nav>'
-    options = ['<option value="">Enter a checkout price</option>']
+    options = ['<option value="">No example selected</option>']
     table = []
     choices, notes = [], []
     for i, (slug,name,variant,price,checked,status,need,chip,screen,bright,battery,box,camera,updates,ip,note,maker,store) in enumerate(ROWS):
@@ -75,20 +75,47 @@ def render():
         notes.append(f'<li><strong>{e(name)}:</strong> {e(note)} <a href="{e(maker)}" rel="noopener">Maker source ↗</a> · <a href="{href}">Full India specifications</a></li>')
     calculator = f"""<section class="cw-u15-cost" id="budget-cost" aria-labelledby="budget-cost-heading">
 <h2 id="budget-cost-heading">What will you actually pay?</h2>
-<p id="budget-cost-help">Enter the phone price before any discounts you plan to enter below. Only the phone price is required. Leave the other boxes blank if they don’t apply or the amount is already included.</p>
-<form id="u15-cost-form" aria-describedby="budget-cost-help">
-<label class="cw-u15-wide" for="u15-preset">Optional dated example <select id="u15-preset">{''.join(options)}</select></label>
-<div class="cw-u15-cost-inputs">
-<label for="u15-price"><span id="u15-price-label">Phone price (₹)</span><input id="u15-price" aria-labelledby="u15-price-label" aria-describedby="u15-price-help" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-price-help">Amazon or Flipkart order summary, before discounts entered below.</small></label>
-<label for="u15-adapter"><span id="u15-adapter-label">Charger or accessories (₹)</span><input id="u15-adapter" aria-labelledby="u15-adapter-label" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help">Use the price of any compatible charger or accessory you still need.</small></label>
-<label for="u15-fees"><span id="u15-fees-label">Delivery or other fees (₹)</span><input id="u15-fees" aria-labelledby="u15-fees-label" aria-describedby="u15-fees-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-fees-help">Enter your PIN and use the fees shown in the order summary.</small></label>
-<label for="u15-bank"><span id="u15-bank-label">Instant bank discount (₹)</span><input id="u15-bank" aria-labelledby="u15-bank-label" aria-describedby="u15-bank-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-bank-help">Use only the discount applied after selecting your eligible card.</small></label>
-<label for="u15-exchange"><span id="u15-exchange-label">Exchange credit (₹)</span><input id="u15-exchange" aria-labelledby="u15-exchange-label" aria-describedby="u15-exchange-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-exchange-help">Use only the exchange amount accepted for your old phone at checkout.</small></label>
+<p id="budget-cost-help">Open the exact phone listing in the <a href="#compare-india-variants">comparison above</a>. Set your delivery PIN, then copy the final amount payable from the store’s order summary. You don’t need to place the order.</p>
+<form id="u15-cost-form" data-checkout-first="true" aria-describedby="budget-cost-help">
+<label for="u15-mode">How do you want to calculate?
+<select id="u15-mode"><option value="checkout">I have the store’s final total</option><option value="estimate">I only have the phone price</option></select></label>
+<div id="u15-checkout-fields" class="cw-u15-cost-inputs">
+<label for="u15-checkout"><span>Store’s final payable amount (₹) · required</span><input id="u15-checkout" aria-describedby="u15-checkout-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-checkout-help">Use the amount after delivery fees and any discounts already applied. Don’t enter an EMI instalment or subtract future cashback.</small></label>
 </div>
+<fieldset id="u15-estimate-fields" hidden disabled>
+<legend>Build an estimate</legend>
+<label for="u15-preset">Load a dated phone-price example (optional)<select id="u15-preset">{''.join(options)}</select></label>
+<div class="cw-u15-cost-inputs">
+<label for="u15-price">Phone price before discounts (₹) · required<input id="u15-price" aria-describedby="u15-price-help" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-price-help">Use the exact variant’s price before the discounts you enter below.</small></label>
+<label for="u15-fees">Delivery or other fees (₹) · optional<input id="u15-fees" aria-describedby="u15-fees-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-fees-help">Set your PIN on the store. Copy extra fees from the order summary. Enter 0 if the store shows no fees; leave blank if unknown.</small></label>
+<label for="u15-bank">Instant bank discount (₹) · optional<input id="u15-bank" aria-describedby="u15-bank-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-bank-help">Select the eligible card on the store. Enter only the reduction actually shown, not “up to” or cashback credited later.</small></label>
+<label for="u15-exchange">Exchange credit (₹) · optional<input id="u15-exchange" aria-describedby="u15-exchange-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-exchange-help">Use the store’s exchange option for your old phone’s model and condition. Enter only the credit applied to this order; pickup inspection can change it.</small></label>
+</div></fieldset>
+<p id="u15-charger-estimate-help"><strong>Galaxy F06 5G / A06 5G:</strong> Charger sold separately. If you need one, budget about ₹1,200. Already have a compatible charger or paid for one in this order? Skip it. <a href="https://www.zepto.com/pn/samsung-original-25w-single-port-type-c-fast-charger-black-cable-not-included/pvid/fa163d39-5ab0-46c5-bdb0-77012b2d8850">Source: ₹1,199 listing, 11 Dec</a>.</p>
+<div class="cw-u15-form-actions"><button type="button" id="u15-add-charger-estimate" data-amount="1200" aria-describedby="u15-charger-estimate-help">Add ₹1,200 charger estimate</button></div>
+<label class="cw-u15-extra-toggle" for="u15-add-extras"><input id="u15-add-extras" type="checkbox" aria-controls="u15-extra-fields"> Add a separately bought charger, case or other accessory</label>
+<fieldset id="u15-extra-fields" hidden disabled>
+<legend>Only add items that aren’t already in your store total</legend>
+<div class="cw-u15-cost-inputs">
+<label for="u15-adapter">Extra charger (₹) · optional<input id="u15-adapter" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help">Already have a compatible charger, or one comes in the box? Leave blank. Otherwise use the charger’s price from the store.</small></label>
+<label for="u15-accessories">Other separate accessories (₹) · optional<input id="u15-accessories" aria-describedby="u15-accessories-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-accessories-help">Add a case, screen protector or other items only if you need them. Include any fee for the separate purchase once.</small></label>
+</div></fieldset>
 <div class="cw-u15-form-actions"><button type="submit">Calculate total</button><button type="reset">Reset</button></div>
 <output id="u15-cost-result" aria-live="polite"></output></form>
-<noscript><p>Add the phone price, charger and delivery. Subtract only eligible instant discounts and exchange credit confirmed at checkout.</p></noscript>
-<p class="muted">An estimate, not a deal or EMI quote. Check card eligibility, whether discounts stack, and any separate EMI fees at checkout. Check your phone maker’s compatible adapter if the box does not include one.</p>
+<details id="u15-charger-box"><summary>Which phones include a charger?</summary>
+<p><strong>Charger included:</strong> Moto G45 5G, realme P1 5G, POCO M7 Pro 5G and POCO M7 5G, for the <a href="#compare-india-variants">exact listings above</a>. No extra charger cost unless you choose to buy another.</p>
+<p><strong>Charger sold separately:</strong> <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/">Galaxy F06 5G</a> and <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/">Galaxy A06 5G</a>. If you already own a compatible USB-C PD/PPS charger, you don’t have to buy another. A retailer bundle may differ; check its box contents.</p>
+<p><strong>Optional charger example:</strong> <a href="https://www.samsung.com/in/mobile-accessories/25w-power-adapter-black-ep-t2510nbngin/">Samsung 25 W USB-C adapter, no cable (EP-T2510NBNGIN)</a>. <a href="https://www.zepto.com/pn/samsung-original-25w-single-port-type-c-fast-charger-black-cable-not-included/pvid/fa163d39-5ab0-46c5-bdb0-77012b2d8850">₹1,199 listed by Zepto</a> on <time datetime="2026-12-11">11 Dec 2026</time>; PIN, stock and fees not verified. <a href="https://www.amazon.in/dp/B0D2R26HFV" rel="nofollow noopener">Check Amazon</a> or <a href="https://www.flipkart.com/search?q=EP-T2510NBNGIN" rel="nofollow noopener">search this model on Flipkart</a>. No price is added automatically. The calculator shortcut rounds this listed price to ₹1,200.</p>
+<p class="muted">As an Amazon Associate I earn from qualifying purchases.</p>
+</details>
+<details><summary>Where do I find these amounts?</summary><ol>
+<li><strong>Delivery:</strong> Enter your PIN on Amazon or Flipkart. Use the delivery and other fees shown in the order summary, not a fee for a different address.</li>
+<li><strong>Charger and accessories:</strong> Check the exact phone’s box contents above. If you need something separately, use that accessory’s store price. If Amazon or Flipkart already included it in the final total, don’t add it again.</li>
+<li><strong>Bank discount:</strong> Open the store’s offers and check your card type. Use only the instant discount reflected in the amount payable.</li>
+<li><strong>Exchange:</strong> Select the store’s exchange option, if offered. The amount depends on your old phone’s model and condition. If bank and exchange offers don’t combine, use only what the order summary applies.</li>
+</ol></details>
+<noscript><p>Add the store’s final payable amount and any separate accessory order. If you only know the listing price, add fees and extras, then subtract only discounts applied by the store.</p></noscript>
+<p class="muted">This calculator doesn’t retrieve your store fees or offers. It never asks for card details or your address.</p>
 </section>"""
     return f"""<div id="u15-buyer-guide" class="cw-u15-buyer">
 <p>Compare exact Indian variants, what comes in the box and what you may pay in total. Pick by screen, camera or memory, not by the number of specifications listed.</p>{jump}

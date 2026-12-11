@@ -25,7 +25,20 @@ class Under15000BuyerPanel(unittest.TestCase):
         self.assertIn('No PIN checkout was completed', buyer)
         self.assertIn('No game-specific FPS claim'.lower(), buyer.lower())
         self.assertEqual(buyer.count('Check price at Flipkart'), 4)
-        self.assertIn('Confirmed instant bank discount', buyer)
+        self.assertIn('Instant bank discount (₹) · optional', buyer)
+
+    def test_calculator_defaults_to_store_total_and_names_sources(self):
+        buyer = render()
+        self.assertIn('<option value="checkout">I have the store’s final total</option>', buyer)
+        self.assertIn('id="u15-estimate-fields" hidden disabled', buyer)
+        self.assertIn("You don’t need to place the order.", buyer)
+        self.assertIn('Where do I find these amounts?', buyer)
+        self.assertIn('pickup inspection can change it', buyer)
+        self.assertEqual(buyer.count('Charger included:'), 5)
+        self.assertIn('Charger sold separately:', buyer)
+        self.assertIn('id="u15-extra-fields" hidden disabled', buyer)
+        self.assertIn('No price is added automatically.', buyer)
+        self.assertIn('id="u15-add-charger-estimate" data-amount="1200"', buyer)
 
     def test_missing_value_is_not_claimed_as_unsupported_hardware(self):
         row = card_spec_summary({'Display': 'LCD < 7 inches'})
