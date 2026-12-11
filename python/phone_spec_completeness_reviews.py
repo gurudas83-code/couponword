@@ -153,6 +153,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('oneplus|nord ce4', 'comparison_software'): 'https://www.oneplus.in/nord-ce4-5g/specs',
+    ('oneplus|nord 6', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-6',
+    ('oneplus|nord 5', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-5?sku=5011113179',
+    ('oneplus|nord 4', 'comparison_software'): 'https://www.oneplus.in/nord-4/specs',
     ('oneplus|12r', 'comparison_software'): 'https://www.oneplus.in/12r/specs',
     ('motorola|signature', "comparison_software"): 'https://www.motorola.com/in/blogs/press-news/signature-dxomark',
     ('nothing|phone 2a plus', "comparison_software"): 'https://in.nothing.tech/pages/beta-program',
@@ -1867,6 +1871,7 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('oneplus|nord ce 6 lite 5g', 'comparison_software'): 'https://www.91mobiles.com/reviews/oneplus-nord-ce6-lite-review/',
     ('oneplus|15r', 'comparison_software'): 'https://www.fonearena.com/blog/471375/oneplus-15r-review.html',
     ('lava|shark 2 5g', 'comparison_software'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('apple|iphone 16', 'ram_type'): 'https://www.techinsights.com/ja/node/58611',
