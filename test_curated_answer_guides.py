@@ -40,3 +40,21 @@ class CuratedAnswerTests(unittest.TestCase):
             references=row['editorial_variant_references']
             self.assertEqual(len(references),count)
             self.assertFalse(any(r['live_offer'] for r in references))
+
+    def test_buyer_notes_are_scoped_to_intent_and_localized(self):
+        for prefix in ("", "/hi"):
+            for query, (slug, count) in ROUTES.items():
+                html = (PUBLIC / f"{prefix}/answers/{slug}".strip("/") / "index.html").read_text()
+                ids = re.findall(r'data-buyer-note="([^"]+)"', html)
+                expected = {
+                    "120hz amoled phone under 25000": ["p3", "poco"],
+                    "phone for office use under 20000": ["f16", "vivo"],
+                }.get(query, [])
+                self.assertEqual(ids, expected)
+                if "poco" in expected:
+                    self.assertIn("poco-x7-and-x7-pro-review-7494414", html)
+                    self.assertIn("32978953822609", html)
+                    self.assertIn("अपने सॉफ़्टवेयर" if prefix else "your build", html)
+                if "f16" in expected:
+                    self.assertIn("sm-e166pzghins", html)
+                    self.assertIn("skuId=19139", html)

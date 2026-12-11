@@ -133,6 +133,28 @@ SUPPORT = {
 }
 
 
+# Buyer implications not already explained by the comparison table.
+BUYER_LIMITS = {
+    AMOLED: (
+        ("p3", "No ultrawide lens: for group photos indoors, you may need to step back.",
+         "अल्ट्रावाइड लेंस नहीं है। कमरे में ग्रुप फ़ोटो के लिए पीछे हटना पड़ सकता है।",
+         (("https://www.realme.com/in/realme-p3-5g/specs", "realme India", "realme India"),
+          ("https://www.91mobiles.com/hub/realme-p3-review/", "91mobiles hands-on", "91mobiles का हैंड्स-ऑन"))),
+        ("poco", "A launch-period Gadgets 360 review of the X7 series reported GetApps prompts. Check notification settings on your build; the review does not establish that current software behaves the same way.",
+         "लॉन्च के समय Gadgets 360 ने X7 सीरीज़ की समीक्षा में GetApps के नोटिफ़िकेशन देखे थे। अपने सॉफ़्टवेयर वर्ज़न की सेटिंग देखें; आज भी वही स्थिति है, इसकी पुष्टि नहीं है।",
+         (("https://www.gadgets360.com/mobiles/reviews/poco-x7-and-x7-pro-review-7494414", "Gadgets 360 hands-on", "Gadgets 360 का हैंड्स-ऑन"),)),
+    ),
+    OFFICE: (
+        ("f16", "The second slot is shared by SIM 2 and microSD. If you need two SIMs for work, plan to use the built-in storage.",
+         "दूसरा स्लॉट SIM 2 और microSD में साझा है। काम के लिए दो SIM चाहिए, तो फ़ोन की अपनी स्टोरेज पर निर्भर रहेंगे।",
+         (("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/", "Samsung India exact variant", "Samsung India का सही वेरिएंट"),)),
+        ("vivo", "The second rear sensor helps with portraits; there is no ultrawide lens for group shots or a wide whiteboard in a tight room.",
+         "दूसरा रियर सेंसर पोर्ट्रेट के लिए है। छोटे कमरे में ग्रुप फ़ोटो या चौड़े व्हाइटबोर्ड के लिए अल्ट्रावाइड लेंस नहीं है।",
+         (("https://shop.vivo.com/in/product/10303?skuId=19139", "vivo India exact variant", "vivo India का सही वेरिएंट"),)),
+    ),
+}
+
+
 def link(url, text, retail=False):
     rel = ' rel="sponsored nofollow noopener noreferrer"' if retail else ''
     return f'<a href="{esc(url, quote=True)}"{rel}>{esc(text)}</a>'
@@ -179,6 +201,11 @@ def render(query, hi, title, public_root):
     compare_id = "amoled-compare" if query == AMOLED else "answer-compare"
     jump = link("#"+compare_id,l("Compare the shortlist","शॉर्टलिस्ट की तुलना करें"))
     tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
+    buyer_tips = []
+    for k, en, hn, refs in BUYER_LIMITS.get(query, ()):
+        sources = " · ".join(link(url, l(label_en, label_hi)) for url, label_en, label_hi in refs)
+        buyer_tips.append(f'<li data-buyer-note="{k}"><strong>{esc(ITEMS[k]["name"])}</strong>: {esc(l(en, hn))} <small>{sources}</small></li>')
+    tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     return (f'<h1>{esc(title)}</h1><p class="byline">{l("Coupon World editorial research · 10 December 2026","Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026")}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
