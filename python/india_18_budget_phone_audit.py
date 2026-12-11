@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from python.product_artwork import GENERIC_CAPTION
+from python.under_15000_buyer_panel import card_spec_summary
 from python.under_15000_standouts import AUDIT_USE, STYLE as STANDOUT_STYLE, standout
 from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, SITE, esc, page
 from scripts.sitemap_canonical_audit import PageMetadata
@@ -525,8 +526,19 @@ def publish(output: Path) -> dict:
             f'<p class="u15-highlight">{esc(AUDIT_USE[model["slug"]][0])}</p>'
             f'<p class="u15-price-state">{esc(_reference(model))} · {esc(_availability_text(model["availability"]))}</p>'
             f'<div class="u15-actions"><a href="{route}">Full specifications →</a></div>'
-            '<details><summary>Variant, trade-offs &amp; sources</summary>'
-            + _illustrated_name(f'<p>{esc(model["exact_variant"])}</p>') + _takeaway(model) + '</details></article>'
+            '<details><summary>Variant, specifications, trade-offs &amp; sources</summary>'
+            + _illustrated_name(f'<p>{esc(model["exact_variant"])}</p>')
+            + card_spec_summary({
+                label: model["specifications"][key]
+                for label, key in (
+                    ("RAM/storage", "memory"), ("Display", "display"), ("Chipset", "chipset"),
+                    ("Battery & charging", "battery_and_charging"), ("Cameras", "rear_camera_description"),
+                    ("Software & support", "os_and_updates"), ("Connectivity", "connectivity"),
+                    ("Build & protection", "build_and_sensors"),
+                ) if model["specifications"].get(key)
+            }, audit_record=True) + _takeaway(model)
+            + '<p>' + _link(model["manufacturer"], "Maker source") + ' · '
+            + _link(model["listing"], "Reviewed listing") + '</p></details></article>' 
         )
         card = _feed_card(model, route, checked)
         feed.append(card)

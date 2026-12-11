@@ -6,6 +6,7 @@ from xml.etree import ElementTree as ET
 
 from python.product_artwork import GENERIC_CAPTION
 from python.phone_spec_completeness_reviews import render_extra_specs, source_manifest
+from python.under_15000_buyer_panel import card_spec_summary, render as render_buyer_panel
 from python.under_15000_review_search import MODEL_IDS, build_overlay
 from python.under_15000_standouts import GUIDE_FEATURE_SOURCES, GUIDE_USE, STYLE as STANDOUT_STYLE, standout
 
@@ -180,7 +181,7 @@ def publish(destination: Path):
         cards.append(f'''<article class="u15-list-card"><h2><a href="{route}">{esc(m['name'])}</a></h2>
 <p class="u15-highlight">{esc(guide_takeaway[0])}</p><p class="u15-price-state"><strong>{esc(price_text(m))}</strong></p>
 <div class="u15-actions"><a href="{route}">Full specifications →</a>{compare_link}</div>
-<details><summary>Trade-offs &amp; evidence</summary>{takeaway}<p>{esc(status)} · {esc(m.get("market_status", "Current stock requires seller verification"))}</p>
+<details><summary>Specifications, trade-offs &amp; evidence</summary>{card_spec_summary(m["specs"])}{takeaway}<p>{esc(status)} · {esc(m.get("market_status", "Current stock requires seller verification"))}</p>
 <p>{esc(m['evidence'])}</p><p>{evidence_link(m.get("source"), "Market source")}</p></details></article>''')
         target=destination / 'phones/under-15000' / m['route']
         target.mkdir(parents=True,exist_ok=True)
@@ -347,10 +348,12 @@ def publish(destination: Path):
     compare_file=destination/'phones/under-15000/compare/index.html'
     compare_file.parent.mkdir(parents=True,exist_ok=True)
     compare_file.write_text(page(f'Compare {model_count} India phones in the ₹15,000 buying guide',f'Compare {model_count} source-linked India phones, with retail price and stock limits.',compare_route,comparebody),encoding='utf-8')
-    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Phones under ₹15,000 in India: {model_count}-model research guide</h1><p>{model_count} models found in current India market coverage on {esc(payload["checked_on"])}. Each card shows one reason to consider the phone and its price status. Confirm the exact variant, current price and stock with the seller.</p><p><a class="compare-button" href="{compare_route}">Compare all {model_count} phones side by side ↔</a></p><p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check the current Research-Verified Top 3 ↗</a></p><div class="grid">{''.join(cards)}</div><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
+    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Phones under ₹15,000 in India: {model_count}-model research guide</h1>{render_buyer_panel()}<h2 id="u15-catalogue">Research catalogue</h2><p>{model_count} models found in current India market coverage on {esc(payload["checked_on"])}. Each card shows one reason to consider the phone and its price status. Confirm the exact variant, current price and stock with the seller.</p><p><a class="compare-button" href="{compare_route}">Compare all {model_count} phones side by side ↔</a></p><p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check the current Research-Verified Top 3 ↗</a></p><div class="grid">{''.join(cards)}</div><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
     hub_file=destination/'phones/under-15000/index.html'
     hub_file.parent.mkdir(parents=True,exist_ok=True)
-    hub_file.write_text(page('Best phones under ₹15,000 in India','Current under ₹15,000 phone shortlist with OEM specifications, manufacturer links and dated market references.',hub,hubbody,guide_highlights=True),encoding='utf-8')
+    hub_file.write_text(page('Best phones under ₹15,000 in India','Current under ₹15,000 phone shortlist with OEM specifications, manufacturer links and dated market references.',hub,hubbody,guide_highlights=True).replace("</head>",
+        '<link rel="stylesheet" href="/assets/under-15000-buyer.css"><script defer src="/assets/under-15000-buyer.js"></script></head>',
+        1),encoding='utf-8')
     home=destination/'index.html'; htmltext=home.read_text(encoding='utf-8')
     block=f'<section class="container premium-panel"><h2>Current phones under ₹15,000</h2><p>Compare {model_count} source-linked India models with OEM specifications and retailer checks.</p><p><a href="{hub}">Open the under-₹15,000 phone shortlist →</a></p></section>'
     if 'mobiles-under-15000-current.html' not in htmltext:
