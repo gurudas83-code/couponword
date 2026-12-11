@@ -860,7 +860,7 @@ def run(root: Path):
                         }""")
                         assert dimensions["body"] >= dimensions["available"] - 2, (width, dimensions)
                         assert dimensions["body"] > 180, (width, dimensions)
-                    # Each audit card uses the same disclosed generic thumbnail.
+                    # The buyer comparison remains visible above the collapsed market audit.
                     page.goto(url + "phones/under-15000/#india-eighteen-audit", wait_until="domcontentloaded")
                     assert page.locator("#compare-india-variants tbody tr").count() == 4
                     assert page.locator("#u15-buyer-guide").is_visible()
@@ -884,16 +884,29 @@ def run(root: Path):
                     assert "13,599" in answer and "1,401" in answer and "dated example" not in answer, answer
                     page.get_by_role("button", name="Reset", exact=True).last.click()
                     assert not page.locator("#u15-cost-result").inner_text()
-                    audit_cards = page.locator("#india-eighteen-audit article[data-audit-state]")
+                    audit = page.locator("#india-eighteen-audit")
+                    audit_cards = audit.locator("article[data-audit-state]")
                     assert audit_cards.count() == 18, width
+                    assert audit.get_attribute("open") is None and not audit_cards.first.is_visible()
+                    assert audit.locator("img").count() == 0
+                    audit.locator(":scope > summary").click()
+                    assert audit_cards.first.is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     more = audit_cards.first.locator("details")
                     assert more.get_attribute("open") is None
                     more.locator("summary").click()
-                    thumbnail = audit_cards.first.locator(".audit-phone-name-row img")
-                    thumbnail.scroll_into_view_if_needed()
-                    assert thumbnail.evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
+                    assert audit_cards.first.locator(".cw-u15-card-facts").is_visible()
+                    if width == 390:
+                        no_js = browser.new_page(java_script_enabled=False, viewport={"width": width, "height": 844})
+                        try:
+                            no_js.goto(url + "phones/under-15000/", wait_until="domcontentloaded")
+                            native_audit = no_js.locator("#india-eighteen-audit")
+                            assert native_audit.get_attribute("open") is None
+                            native_audit.locator(":scope > summary").press("Enter")
+                            assert native_audit.get_by_role("heading", name="Samsung Galaxy M35 5G").is_visible()
+                        finally:
+                            no_js.close()
                     label = "Original generic artwork · NOT an actual model photo"
-                    assert " ".join(audit_cards.first.locator(".audit-phone-illustration figcaption").inner_text().split()) == label, width
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width

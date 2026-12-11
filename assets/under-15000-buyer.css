@@ -24,3 +24,8 @@
 .cw-u15-card-facts dd{margin:0;font-size:.9rem}
 .u15 .cw-u15-catalogue-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .u15:has(.cw-u15-buyer) .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+
+.u15-market-audit{margin:1.25rem 0;padding:.8rem 1rem;border:1px solid #ccd9d3;border-radius:.75rem}
+.u15-market-audit>summary{cursor:pointer;font-weight:750;overflow-wrap:anywhere}
+.u15-market-audit>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.u15-market-audit[open]>summary{margin-bottom:.7rem}
