@@ -37,6 +37,21 @@
     checkout.disabled = estimate;
     output.textContent = '';
   };
+  const chargerEstimate = by('add-charger-estimate');
+  if (chargerEstimate) {
+    chargerEstimate.addEventListener('click', () => {
+      addExtras.checked = true;
+      syncExtras();
+      by('adapter').value = chargerEstimate.dataset.amount;
+      const currentPrice = mode.value === 'checkout' ? checkout : price;
+      if (currentPrice.value === '') {
+        output.textContent = 'Charger estimate added. Enter the store amount or phone price to see your total.';
+        currentPrice.focus();
+      } else {
+        form.requestSubmit();
+      }
+    });
+  }
   if (mode) {
     syncMode();
     mode.addEventListener('change', syncMode);

@@ -897,6 +897,15 @@ def run(root: Path):
                     assert not page.locator("#u15-adapter").is_visible() and page.locator("#u15-adapter").is_disabled()
                     page.get_by_role("button", name="Calculate total").click()
                     assert "14,999" in page.locator("#u15-cost-result").inner_text()
+                    charger_estimate = page.get_by_role("button", name="Add ₹1,200 charger estimate")
+                    charger_estimate.click()
+                    assert extras.is_checked() and page.locator("#u15-adapter").input_value() == "1200"
+                    assert "16,199" in page.locator("#u15-cost-result").inner_text()
+                    charger_estimate.click()
+                    assert "16,199" in page.locator("#u15-cost-result").inner_text()  # no double add
+                    extras.uncheck()
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "14,999" in page.locator("#u15-cost-result").inner_text()
                     extras.check()
                     page.locator("#u15-adapter").fill("0.50")
                     page.locator("#u15-accessories").fill("0.50")

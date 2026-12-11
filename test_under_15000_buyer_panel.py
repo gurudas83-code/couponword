@@ -38,6 +38,7 @@ class Under15000BuyerPanel(unittest.TestCase):
         self.assertIn('Charger sold separately:', buyer)
         self.assertIn('id="u15-extra-fields" hidden disabled', buyer)
         self.assertIn('No price is added automatically.', buyer)
+        self.assertIn('id="u15-add-charger-estimate" data-amount="1200"', buyer)
 
     def test_missing_value_is_not_claimed_as_unsupported_hardware(self):
         row = card_spec_summary({'Display': 'LCD < 7 inches'})
