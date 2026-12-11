@@ -1,4 +1,17 @@
 {
+  "exact|karbonn-rebel-4g": {
+    "source": "https://karbonnr-bel.com/",
+    "included": [
+      [
+        "18 W charger (Karbonn campaign)",
+        "18 W चार्जर (Karbonn की जानकारी)"
+      ]
+    ],
+    "fit_note": [
+      "Karbonn does not give a full packing list. Confirm the cable, case and screen protector with the seller for the exact pack.",
+      "Karbonn ने बॉक्स की पूरी सूची नहीं दी है। अपने पैक की केबल, कवर और स्क्रीन प्रोटेक्टर की जानकारी विक्रेता से लें।"
+    ]
+  },
   "apple|iphone 16": {
     "source": "https://support.apple.com/en-in/121029",
     "included": [

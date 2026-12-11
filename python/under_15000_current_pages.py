@@ -93,12 +93,15 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
                  f'<small>{evidence_link(gpu["source_url"], display_label(gpu))}</small></dd></div>')
     from python.spec_sheet import render as render_spec_sheet
     from python.phone_spec_completeness_reviews import extra_spec_entries
-    entries = [{"key": "", "label": key, "value": value, "source": model["source"], "source_label": primary_source}
+    field_sources = model.get("spec_sources", {})
+    entries = [{"key": "", "label": key, "value": value,
+                "source": field_sources.get(key, model["source"]),
+                "source_label": "Field source" if key in field_sources else primary_source}
                for key, value in model["specs"].items()]
-    if gpu:
+    if gpu and "GPU" not in model["specs"]:
         entries.append({"key": "gpu", "label": "GPU", "value": short_gpu(gpu), "source": gpu["source_url"],
                         "source_label": display_label(gpu)})
-    sheet = render_spec_sheet(entries + extra_spec_entries(exact_audit_card or {}))
+    sheet = render_spec_sheet(entries + (extra_spec_entries(exact_audit_card or {}) if not field_sources else []))
     offers = "".join(f'<li><strong>{esc(store)} · {esc(variant)}</strong><br>'
                      + (f'₹{price:,} observed listing' if price else 'Current price unverified')
                      + f' · {esc(state)}<br>{evidence_link(url, "Open exact listing")}</li>'
@@ -136,8 +139,8 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <p><a href="https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e">Reviewed Bold N2 5G India 4/64 listing</a> · <a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a></p></section>"""
     if model["route"] == "karbonn-rebel-4g":
         buyer = """<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel 4G?</h2>
-<p><strong>Consider it if you do not need 5G and want a 7,000 mAh listed battery.</strong> Karbonn lists 18 W charging and the matching charger in the box. The capacity is not a runtime measurement; the 6.75-inch screen is HD+.</p>
-<h3>Which India variant?</h3><p>Karbonn advertises up to 6 GB + 128 GB without a complete variant table. Check the seller for the actual physical RAM, internal storage, warranty and price before paying; do not assume the advertised maximum applies to every unit.</p>
+<p><strong>4G only. Skip it if you need 5G.</strong> Consider it for everyday use if you want a large listed 7,000 mAh battery. Karbonn lists 18 W charging and the matching charger in the box. The capacity is not a runtime measurement; the 6.75-inch screen is HD+.</p>
+<h3>Which India variant?</h3><p>The original India review identifies 4 GB physical RAM and 128 GB storage. The campaign advertises up to 6 GB + 128 GB, but we have not verified a 6 GB retail variant. Match the seller’s memory, warranty and price before buying.</p>
 <h3 id="buyer-comparison">Karbonn Rebel 4G vs Infinix Smart 20 4G</h3><p>The <a href="/phones/under-15000/infinix-smart-20-4g/">Infinix Smart 20 4G</a> maker lists 5,200 mAh and 4 GB physical RAM with a documented 64 GB or 128 GB choice. Compare published capacity and exact storage; either is a different purchase from the Rebel Pro.</p>
 <p><a href="https://karbonnr-bel.com/">Karbonn India feature and box claims</a> · <a href="https://infinixmobiles.in/products/smart-20">Infinix India X6840 specifications</a></p></section>"""
     return f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
