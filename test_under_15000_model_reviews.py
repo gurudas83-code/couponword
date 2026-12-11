@@ -92,6 +92,32 @@ class ReviewedBudgetPages(unittest.TestCase):
         self.assertIn('https://boltt.com/pages/compare', page)
         self.assertNotIn('https://boltt.com/phones/ace-5g/', page)
 
+    def test_realme_14x_india_data_is_visible_in_comparison_and_detail(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        model = next(m for m in data["models"] if m["route"] == "realme-14x-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertIn("not a standing benefit", model["specs"]["Warranty"])
+        self.assertIn("original India review", model["specs"]["Support"])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            p = root / "phones/under-15000"
+            compare = (p / "compare/index.html").read_text()
+            detail = (p / "realme-14x-5g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", compare, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[2] for row in rows)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for page in [detail, cells]:
+                for value in ["RMX3940", "720 × 1604", "45 W", "165.7 mm", "197 g", "IP68 and IP69", "12-month", "Golden Glow"]:
+                    self.assertIn(value, page)
+            self.assertIn('id="realme-14x-screen"', detail)
+            self.assertIn('id="realme-14x-body"', detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
