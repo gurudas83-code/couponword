@@ -9068,6 +9068,12 @@
           "value": "Dual stereo speakers on the reviewed India SKU.",
           "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=613",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at India launch; seven OS upgrades promised",
+          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9196,6 +9202,13 @@
           "source_url": "https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "India Blue 8 GB / 128 GB listing: Android 14 as shipped, three years of Android updates and four years of security updates",
+          "source_url": "https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932",
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9260,6 +9273,12 @@
           "value": "Stereo speakers.",
           "source_url": "https://in.nothing.tech/pages/beta-program",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three years of Android OS updates",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9390,6 +9409,12 @@
           "source_url": "https://www.flipkart.com/nothing-phone-3a-black-128-gb/p/itm49557c5a65f9c",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three years of Android updates, counted from first availability in the manufacturer announcement",
+          "source_url": "https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9443,6 +9468,12 @@
           "value": "The reviewed India product selector lists the Grey 8 GB / 128 GB configuration.",
           "source_url": "https://in.nothing.tech/products/phone-3a-pro",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three years of Android updates and six years of security updates, counted from first availability",
+          "source_url": "https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9492,6 +9523,12 @@
           "value": "UFS 3.1, according to Nothing India.",
           "source_url": "https://in.nothing.tech/products/phone-4a-pro",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16; three years of OS updates",
+          "source_url": "https://in.nothing.tech/products/phone-4a-pro",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9559,6 +9596,12 @@
           "value": "164.4 × 78.2 × 8.6 mm in Nothing’s model support data.",
           "source_url": "https://support.nothing.tech/hc/en-us/categories/43042083804945-Nothing-Phone-4b",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Nothing OS 4.1 (Android 16) at launch; three years of Android updates and six years of security patches",
+          "source_url": "https://nothing.community/d/59495/6",
+          "checked_on": "2026-12-10"
         }
       }
     },

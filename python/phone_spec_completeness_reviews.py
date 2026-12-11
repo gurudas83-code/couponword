@@ -153,6 +153,12 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('motorola|signature', "comparison_software"): 'https://www.motorola.com/in/blogs/press-news/signature-dxomark',
+    ('nothing|phone 2a plus', "comparison_software"): 'https://in.nothing.tech/pages/beta-program',
+    ('nothing|phone 3a', "comparison_software"): 'https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here',
+    ('nothing|phone 3a pro', "comparison_software"): 'https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here',
+    ('nothing|phone 4a pro', "comparison_software"): 'https://in.nothing.tech/products/phone-4a-pro',
+    ('nothing|phone 4b', "comparison_software"): 'https://nothing.community/d/59495/6',
     ('motorola|edge 50 fusion', 'comparison_software'): 'https://www.theweek.in/wire-updates/business/2024/05/16/dcm21-motorola.html',
     ('motorola|edge 50 ultra', 'comparison_software'): 'https://www.theweek.in/wire-updates/business/2024/06/18/dcm30-motorola.html',
     ('motorola|edge 60 fusion', 'comparison_software'): 'https://www.businesswireindia.com/motorola-launches-edge-60-fusion-true-upgrade-over-edge-50-fusion-with-1-5k-curved-display-true-colour-sony-lytia-700c-camera-segments-ai-experience-with-moto-ai-durability-starting-at-just-rs-20999-94232.html',
@@ -1973,6 +1979,7 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('nothing|phone 2a', 'comparison_software'): 'https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932',
     ('tecno|spark 50 5g', "dimensions"): 'https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6',
     ('samsung|galaxy f22', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
     ('samsung|galaxy m04', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1',
