@@ -94,5 +94,16 @@
       : choose('Estimated checkout total: ', 'अनुमानित कुल खर्च: '))
       + money.format(total / 100) + '. ' + budget;
   });
-  form.addEventListener('reset', () => { usingExample = false; output.textContent = ''; if (mode) queueMicrotask(() => { syncMode(); syncExtras(); }); });
+  form.addEventListener('reset', () => {
+    usingExample = false;
+    output.textContent = '';
+    if (mode) {
+      // The reset event fires before native controls return to their defaults.
+      // Restore the values governing visibility now; native reset clears amounts.
+      mode.value = 'checkout';
+      if (addExtras) addExtras.checked = false;
+      syncMode();
+      syncExtras();
+    }
+  });
 })();
