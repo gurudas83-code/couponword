@@ -75,15 +75,15 @@ def render():
         notes.append(f'<li><strong>{e(name)}:</strong> {e(note)} <a href="{e(maker)}" rel="noopener">Maker source ↗</a> · <a href="{href}">Full India specifications</a></li>')
     calculator = f"""<section class="cw-u15-cost" id="budget-cost" aria-labelledby="budget-cost-heading">
 <h2 id="budget-cost-heading">What will you actually pay?</h2>
-<p id="budget-cost-help">Enter the seller’s checkout price, or load a dated example and overwrite it. Only subtract a bank offer or exchange amount the store actually accepts for this order. Leave both blank if they don’t apply.</p>
+<p id="budget-cost-help">Enter the phone price before any discounts you plan to enter below. Only the phone price is required. Leave the other boxes blank if they don’t apply or the amount is already included.</p>
 <form id="u15-cost-form" aria-describedby="budget-cost-help">
 <label class="cw-u15-wide" for="u15-preset">Optional dated example <select id="u15-preset">{''.join(options)}</select></label>
 <div class="cw-u15-cost-inputs">
-<label for="u15-price">Phone price (₹)<input id="u15-price" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required></label>
-<label for="u15-adapter">Charger / accessory cost (₹)<input id="u15-adapter" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
-<label for="u15-fees">Delivery / other fees (₹)<input id="u15-fees" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
-<label for="u15-bank">Confirmed instant bank discount (₹)<input id="u15-bank" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
-<label for="u15-exchange">Confirmed exchange credit (₹)<input id="u15-exchange" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
+<label for="u15-price"><span id="u15-price-label">Phone price (₹)</span><input id="u15-price" aria-labelledby="u15-price-label" aria-describedby="u15-price-help" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-price-help">Amazon or Flipkart order summary, before discounts entered below.</small></label>
+<label for="u15-adapter"><span id="u15-adapter-label">Charger or accessories (₹)</span><input id="u15-adapter" aria-labelledby="u15-adapter-label" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help">Use the price of any compatible charger or accessory you still need.</small></label>
+<label for="u15-fees"><span id="u15-fees-label">Delivery or other fees (₹)</span><input id="u15-fees" aria-labelledby="u15-fees-label" aria-describedby="u15-fees-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-fees-help">Enter your PIN and use the fees shown in the order summary.</small></label>
+<label for="u15-bank"><span id="u15-bank-label">Instant bank discount (₹)</span><input id="u15-bank" aria-labelledby="u15-bank-label" aria-describedby="u15-bank-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-bank-help">Use only the discount applied after selecting your eligible card.</small></label>
+<label for="u15-exchange"><span id="u15-exchange-label">Exchange credit (₹)</span><input id="u15-exchange" aria-labelledby="u15-exchange-label" aria-describedby="u15-exchange-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-exchange-help">Use only the exchange amount accepted for your old phone at checkout.</small></label>
 </div>
 <div class="cw-u15-form-actions"><button type="submit">Calculate total</button><button type="reset">Reset</button></div>
 <output id="u15-cost-result" aria-live="polite"></output></form>

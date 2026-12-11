@@ -869,6 +869,30 @@ def run(root: Path):
                     if width < 900:
                         assert table_region.evaluate("el => el.scrollWidth > el.clientWidth"), width
                     assert page.locator(".cw-u15-research-order").get_attribute("open") is None
+                    mobile_layout = page.locator(".cw-u15-cost").evaluate("""el => {
+                        const inputs = [...el.querySelectorAll("input,select")];
+                        const rect = n => n.getBoundingClientRect();
+                        const within = inputs.every(n => rect(n).right <= rect(el).right
+                            && rect(n).right <= rect(n.closest("label")).right + 1 && rect(n).height >= 44);
+                        const separate = inputs.every((n,i) => inputs.slice(i+1).every(m => {
+                            const a = rect(n), b = rect(m);
+                            return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+                        }));
+                        return {within,separate,columns:getComputedStyle(el.querySelector(".cw-u15-cost-inputs")).gridTemplateColumns.split(" ").length};
+                    }""")
+                    assert mobile_layout == {"within": True, "separate": True, "columns": 1 if width < 672 else 2}, (width, mobile_layout)
+                    compare_links = page.locator("main.u15 a.compare-button")
+                    assert compare_links.count() == 16, width
+                    for link in compare_links.all():
+                        assert link.evaluate("""el => {
+                            const style = getComputedStyle(el);
+                            return style.color === "rgb(37, 45, 50)" && style.backgroundColor === "rgba(0, 0, 0, 0)"
+                                && el.getBoundingClientRect().height >= 44;
+                        }"""), width
+                    page.locator("#u15-price").fill("15000")
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "Exactly ₹15,000" in page.locator("#u15-cost-result").inner_text()
+                    page.get_by_role("button", name="Reset", exact=True).last.click()
                     page.locator("#u15-preset").select_option("14999")
                     page.locator("#u15-adapter").fill("100")
                     page.get_by_role("button", name="Calculate total").click()

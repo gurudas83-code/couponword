@@ -14,9 +14,11 @@
 .cw-u15-table td span,.cw-u15-table th span{display:block;margin:.25rem 0}
 .cw-u15-cost{padding:clamp(.75rem,3vw,1.3rem);border:1px solid #bfdbd1;border-radius:.9rem;background:#f4fbf9}
 .cw-u15-cost h2{margin-top:0}
-.cw-u15-cost-inputs{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:.65rem 0}
+.cw-u15-cost-inputs{display:grid;gap:.65rem;grid-template-columns:minmax(0,1fr);margin:.85rem 0}
 .cw-u15-cost label{display:block;min-width:0;font-weight:650}
-.cw-u15-cost :is(input,select){display:block;max-width:100%;width:100%;min-height:44px;margin-top:.2rem;padding:.35rem .55rem;font:inherit;color:#14334b;background:#fff;border:1px solid #7e9aa5;border-radius:.4rem}
+.cw-u15-cost label small{display:block;margin-top:.2rem;font-weight:400;line-height:1.35}
+@media(min-width:42rem){.cw-u15-cost-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cw-u15-cost :is(input,select){display:block;box-sizing:border-box;min-width:0;max-width:100%;width:100%;min-height:44px;margin-top:.2rem;padding:.35rem .55rem;font:inherit;font-size:max(1rem,16px);color:#14334b;background:#fff;border:1px solid #7e9aa5;border-radius:.4rem}
 .cw-u15-cost button{min-height:44px;border:1px solid #143e56;border-radius:.5rem;background:#143e56;color:#fff;font:inherit;font-weight:700;padding:.4rem .8rem}
 .cw-u15-cost button[type=reset]{background:#fff;color:#143e56}
 .cw-u15-cost output{display:block;font-weight:750;color:#113a35;margin:.65rem 0}
@@ -31,3 +33,16 @@
 .u15-market-audit>summary{cursor:pointer;font-weight:750;overflow-wrap:anywhere}
 .u15-market-audit>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .u15-market-audit[open]>summary{margin-bottom:.7rem}
+
+/* Prevent the global teal link rule from overriding these guide controls. */
+body[data-cw-theme] main.u15 .cw-u15-jump a{color:#252d32}
+body[data-cw-theme] main.u15:has(.cw-u15-buyer) a.compare-button{
+  display:inline-flex;align-items:center;min-height:44px;max-width:100%;
+  box-sizing:border-box;overflow-wrap:anywhere;padding:.45rem .75rem;
+  background:transparent;color:#252d32;border:1px solid #69747c;border-radius:.55rem;
+  line-height:1.35;text-decoration:none
+}
+body[data-cw-theme] main.u15:has(.cw-u15-buyer) a.compare-button:hover{text-decoration:underline}
+@media(max-width:41.99rem){
+  .u15:has(.cw-u15-buyer) .grid{grid-template-columns:minmax(0,1fr)}
+}
