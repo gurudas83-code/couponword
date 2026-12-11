@@ -299,7 +299,9 @@ def publish(destination: Path):
 <p><a href="https://community.aiplusstore.com/products/nova-2-5g">Ai+ India specifications and variants</a> · <a href="https://aiplusstore.com/products/ai-nova-2-5g?variant=47290051100850">Ai+ India store display specifications</a> · <a href="https://boltt.com/products/ace-5g">Boltt India specifications and variants</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
-<p>Consider it if a large battery is more important than a sharp screen. For India model CPH2823, OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. Its 1570 × 720 screen is HD+. The A6x 4G has a different model code.</p>
+<p id="oppo-a6x-screen"><strong>Screen size:</strong> 6.75 inches (17.15 cm diagonal). <strong>Resolution:</strong> 720 × 1570 pixels, HD+ (width × height in portrait).</p>
+<p id="oppo-a6x-body"><strong>Phone body:</strong> About 166.6 mm tall × 78.5 mm wide × 8.6 mm thick. <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India specifications for CPH2823</a>.</p>
+<p>Consider it if a large battery is more important than a sharp screen. OPPO lists 6,500 mAh typical, 6,335 mAh rated and up to 45 W SUPERVOOC. The A6x 4G has a different model code.</p>
 <h3>Which India variant?</h3><p>4 GB + 64 GB has the least storage. Pick 4 GB + 128 GB for more space at the same RAM, or 6 GB + 128 GB for additional physical RAM. Check the exact listed configuration before you pay.</p>
 <h3 id="buyer-comparison">OPPO A6x 5G vs realme 14x 5G</h3><p>Both list up to 45 W charging. The A6x is about 212 g with a 6,500 mAh typical battery. The <a href="/phones/under-15000/realme-14x-5g/">realme 14x 5G</a> is about 197 g and lists 6,000 mAh typical, with an 8 GB + 128 GB option. Weight and capacity are published specs, not endurance tests.</p>
 <details><summary>Is 48-Month Fluency Protection an Android update promise?</summary><p>No. OPPO describes a laboratory fluency test for 128 GB and higher storage, not an operating-system support period.</p></details>
