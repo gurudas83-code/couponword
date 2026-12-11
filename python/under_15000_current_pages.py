@@ -227,6 +227,9 @@ def publish(destination: Path):
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_page_polish import clean_sheet
             sheet_rows = clean_sheet("lava|virat v1 pro 5g", sheet_rows)
+        if m["route"] == "iqoo-z10-lite-5g":
+            # The sourced dimensions row already gives the exact weight on this detail page.
+            sheet_rows = [entry for entry in sheet_rows if entry["label"] != "Weight"]
         specs_sheet=render_spec_sheet(sheet_rows)
         if model_page:
             spec_heading = "Complete manufacturer-backed specifications"
@@ -254,14 +257,16 @@ def publish(destination: Path):
         model_buyer = ""
         if m["route"] == "iqoo-z10-lite-5g":
             oem = "https://www.iqoo.com/in/products/param/z10-lite"
-            features = "https://www.iqoo.com/in/products/z10-lite"
+            features = "https://www.iqoo.com/in/product/productDetails?id=65"
             maker_link = evidence_link(oem, "iQOO India exact model specifications")
-            spec_note = ("iQOO India now has an exact-model specification page, linked below. "
-                         "Individual rows keep their stated source; retailer and market evidence are not manufacturer confirmation.")
+            spec_note = ("iQOO India is the primary source. Chip-maker details, standard warranty and observations from an exact India review are labelled separately.")
             model_buyer = f'''<section id="buyer-verdict"><h2>Who should choose the iQOO Z10 Lite 5G?</h2>
 <p>Consider it if you need 5G and a 6,000 mAh typical battery. iQOO specifies a Dimensity 6300, 90 Hz display and IP64 splash resistance. Battery capacity does not predict runtime, and IP64 is not an immersion rating. {evidence_link(features, "iQOO India model details")}</p></section>
 <section id="buyer-comparison"><h2>What to compare</h2><p>If you are considering the <a href="/phones/oneplus-n6-lite/">OnePlus N6 Lite</a>, choose based on network support: the iQOO is 5G and the OnePlus is 4G. The OnePlus lists a larger 7,000 mAh typical battery, but that alone does not establish better battery life. {evidence_link("https://www.oneplus.in/n6-lite/specs", "OnePlus India specifications")}</p></section>
-<section id="buyer-variants"><h2>Match the India variant</h2><p>Compare the exact RAM/storage pair. The manufacturer’s specification options and a listed market price do not establish that every configuration is available. {evidence_link(oem, "iQOO India exact model specifications")}</p></section>
+<section id="buyer-variants"><h2>Match the India variant</h2><p>iQOO announced 4 GB / 128 GB, 6 GB / 128 GB and 8 GB / 256 GB. The India e-store also lists 4 GB / 64 GB, with half the storage of the 4 GB / 128 GB version. The maker’s OS-upgrade footnote names the 6 GB and 8 GB variants, not 4 GB. {evidence_link("https://community.iqoo.com/in/thread/98021", "iQOO India launch variants")} {evidence_link("https://shop.iqoo.com/in/product/2064", "iQOO India e-store options")}</p>
+<p id="iqoo-z10-lite-screen"><strong>Screen size:</strong> 6.74 inches (17.13 cm diagonal). <strong>Resolution:</strong> 720 × 1600 px (width × height, portrait), HD+.</p>
+<p id="iqoo-z10-lite-body"><strong>Phone body:</strong> 167.30 mm tall × 76.95 mm wide × 8.19 mm thick; 202 g. {evidence_link(oem, "iQOO India exact model specifications")}</p>
+<p>Need more storage? iQOO lists support for microSD cards up to 2 TB. The reviewed 8 GB / 256 GB India unit used LPDDR4X and UFS 2.2 and recorded up to 1080p at 30 fps on both cameras; the review's measurements apply only to that unit. {evidence_link("https://www.fonearena.com/blog/457704/iqoo-z10-lite-5g-review-budget-friendly-upgrade.html", "India hands-on review")}</p></section>
 <section id="buyer-faq"><h2>Buyer FAQ</h2><details><summary>Can I take this phone underwater?</summary><p>No. iQOO lists IP64 dust and splash resistance, not an immersion rating. {evidence_link(features, "iQOO India model details")}</p></details></section>'''
         if m["route"] == "realme-14x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the realme 14x 5G?</h2>
