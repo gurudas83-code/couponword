@@ -76,6 +76,12 @@ class ReviewedBudgetPages(unittest.TestCase):
             for page in [detail, oppo]:
                 for value in ["CPH2823", "212 g", "166.6 × 78.5 × 8.6 mm", "1072 MHz", "12-month", "IP64", "LDAC"]:
                     self.assertIn(value, page)
+            self.assertLess(detail.index('id="oppo-a6x-screen"'), detail.index("Source-linked India specifications"))
+            self.assertIn("<strong>Screen size:</strong> 6.75 inches (17.15 cm diagonal)", detail)
+            self.assertIn("<strong>Resolution:</strong> 720 × 1570 pixels, HD+", detail)
+            self.assertIn("<strong>Phone body:</strong> About 166.6 mm tall × 78.5 mm wide × 8.6 mm thick", detail)
+            self.assertIn("720 × 1570 pixels (width × height, portrait)", oppo)
+            self.assertNotIn("1570 × 720", detail)
             mivi = (folder / "mivi-one-5g/index.html").read_text()
             self.assertNotIn("https://boltt.com/phones/ace-5g/", mivi)
 
