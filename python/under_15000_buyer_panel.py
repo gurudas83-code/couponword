@@ -58,7 +58,7 @@ def card_spec_summary(specs, *, audit_record=False):
 
 def render():
     jump = '<nav aria-label="On this page" class="cw-u15-jump"><a href="#compare-india-variants">Compare phones</a><a href="#budget-cost">Calculate total cost</a><a href="#u15-catalogue">Research catalogue</a><a href="#u15-buying-faqs">Buying FAQs</a></nav>'
-    options = ['<option value="">Enter a checkout price</option>']
+    options = ['<option value="">No example selected</option>']
     table = []
     choices, notes = [], []
     for i, (slug,name,variant,price,checked,status,need,chip,screen,bright,battery,box,camera,updates,ip,note,maker,store) in enumerate(ROWS):
@@ -75,20 +75,35 @@ def render():
         notes.append(f'<li><strong>{e(name)}:</strong> {e(note)} <a href="{e(maker)}" rel="noopener">Maker source ↗</a> · <a href="{href}">Full India specifications</a></li>')
     calculator = f"""<section class="cw-u15-cost" id="budget-cost" aria-labelledby="budget-cost-heading">
 <h2 id="budget-cost-heading">What will you actually pay?</h2>
-<p id="budget-cost-help">Enter the phone price before any discounts you plan to enter below. Only the phone price is required. Leave the other boxes blank if they don’t apply or the amount is already included.</p>
-<form id="u15-cost-form" aria-describedby="budget-cost-help">
-<label class="cw-u15-wide" for="u15-preset">Optional dated example <select id="u15-preset">{''.join(options)}</select></label>
+<p id="budget-cost-help">Open the exact phone listing in the <a href="#compare-india-variants">comparison above</a>. Set your delivery PIN, then copy the final amount payable from the store’s order summary. You don’t need to place the order.</p>
+<form id="u15-cost-form" data-checkout-first="true" aria-describedby="budget-cost-help">
+<label for="u15-mode">How do you want to calculate?
+<select id="u15-mode"><option value="checkout">I have the store’s final total</option><option value="estimate">I only have the phone price</option></select></label>
+<div id="u15-checkout-fields" class="cw-u15-cost-inputs">
+<label for="u15-checkout"><span>Store’s final payable amount (₹) · required</span><input id="u15-checkout" aria-describedby="u15-checkout-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-checkout-help">Use the amount after delivery fees and any discounts already applied. Don’t enter an EMI instalment or subtract future cashback.</small></label>
+</div>
+<fieldset id="u15-estimate-fields" hidden disabled>
+<legend>Build an estimate</legend>
+<label for="u15-preset">Load a dated phone-price example (optional)<select id="u15-preset">{''.join(options)}</select></label>
 <div class="cw-u15-cost-inputs">
-<label for="u15-price"><span id="u15-price-label">Phone price (₹)</span><input id="u15-price" aria-labelledby="u15-price-label" aria-describedby="u15-price-help" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-price-help">Amazon or Flipkart order summary, before discounts entered below.</small></label>
-<label for="u15-adapter"><span id="u15-adapter-label">Charger or accessories (₹)</span><input id="u15-adapter" aria-labelledby="u15-adapter-label" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help">Use the price of any compatible charger or accessory you still need.</small></label>
-<label for="u15-fees"><span id="u15-fees-label">Delivery or other fees (₹)</span><input id="u15-fees" aria-labelledby="u15-fees-label" aria-describedby="u15-fees-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-fees-help">Enter your PIN and use the fees shown in the order summary.</small></label>
-<label for="u15-bank"><span id="u15-bank-label">Instant bank discount (₹)</span><input id="u15-bank" aria-labelledby="u15-bank-label" aria-describedby="u15-bank-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-bank-help">Use only the discount applied after selecting your eligible card.</small></label>
-<label for="u15-exchange"><span id="u15-exchange-label">Exchange credit (₹)</span><input id="u15-exchange" aria-labelledby="u15-exchange-label" aria-describedby="u15-exchange-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-exchange-help">Use only the exchange amount accepted for your old phone at checkout.</small></label>
+<label for="u15-price">Phone price before discounts (₹) · required<input id="u15-price" aria-describedby="u15-price-help" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-price-help">Use the exact variant’s price before the discounts you enter below.</small></label>
+<label for="u15-fees">Delivery or other fees (₹) · optional<input id="u15-fees" aria-describedby="u15-fees-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-fees-help">Set your PIN on the store. Copy extra fees from the order summary. Enter 0 if the store shows no fees; leave blank if unknown.</small></label>
+<label for="u15-bank">Instant bank discount (₹) · optional<input id="u15-bank" aria-describedby="u15-bank-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-bank-help">Select the eligible card on the store. Enter only the reduction actually shown, not “up to” or cashback credited later.</small></label>
+<label for="u15-exchange">Exchange credit (₹) · optional<input id="u15-exchange" aria-describedby="u15-exchange-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-exchange-help">Use the store’s exchange option for your old phone’s model and condition. Enter only the credit applied to this order; pickup inspection can change it.</small></label>
+</div></fieldset>
+<div class="cw-u15-cost-inputs">
+<label for="u15-adapter">Separately bought charger or accessories (₹) · optional<input id="u15-adapter" aria-describedby="u15-adapter-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-adapter-help"><a href="#compare-india-variants">Check what’s in the box first.</a> All four comparison listings show an adapter. If buying extras on a separate order, use that order’s total including delivery. Leave blank if you aren’t buying extras or they’re already in the phone order.</small></label>
 </div>
 <div class="cw-u15-form-actions"><button type="submit">Calculate total</button><button type="reset">Reset</button></div>
 <output id="u15-cost-result" aria-live="polite"></output></form>
-<noscript><p>Add the phone price, charger and delivery. Subtract only eligible instant discounts and exchange credit confirmed at checkout.</p></noscript>
-<p class="muted">An estimate, not a deal or EMI quote. Check card eligibility, whether discounts stack, and any separate EMI fees at checkout. Check your phone maker’s compatible adapter if the box does not include one.</p>
+<details><summary>Where do I find these amounts?</summary><ol>
+<li><strong>Delivery:</strong> Enter your PIN on Amazon or Flipkart. Use the delivery and other fees shown in the order summary, not a fee for a different address.</li>
+<li><strong>Charger and accessories:</strong> Check the exact phone’s box contents above. If something is missing, check the brand’s compatible accessory or an exact-model listing and use the amount charged.</li>
+<li><strong>Bank discount:</strong> Open the store’s offers and check your card type. Use only the instant discount reflected in the amount payable.</li>
+<li><strong>Exchange:</strong> Select the store’s exchange option, if offered. The amount depends on your old phone’s model and condition. If bank and exchange offers don’t combine, use only what the order summary applies.</li>
+</ol></details>
+<noscript><p>Add the store’s final payable amount and any separate accessory order. If you only know the listing price, add fees and extras, then subtract only discounts applied by the store.</p></noscript>
+<p class="muted">This calculator doesn’t retrieve your store fees or offers. It never asks for card details or your address.</p>
 </section>"""
     return f"""<div id="u15-buyer-guide" class="cw-u15-buyer">
 <p>Compare exact Indian variants, what comes in the box and what you may pay in total. Pick by screen, camera or memory, not by the number of specifications listed.</p>{jump}

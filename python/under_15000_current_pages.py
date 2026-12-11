@@ -352,7 +352,7 @@ def publish(destination: Path):
     hub_file=destination/'phones/under-15000/index.html'
     hub_file.parent.mkdir(parents=True,exist_ok=True)
     hub_file.write_text(page('Best phones under ₹15,000 in India','Current under ₹15,000 phone shortlist with OEM specifications, manufacturer links and dated market references.',hub,hubbody,guide_highlights=True).replace("</head>",
-        '<link rel="stylesheet" href="/assets/under-15000-buyer.css?v=20261211-mobile"><script defer src="/assets/under-15000-buyer.js"></script></head>',
+        '<link rel="stylesheet" href="/assets/under-15000-buyer.css?v=20261211-checkout"><script defer src="/assets/under-15000-buyer.js?v=20261211-checkout"></script></head>',
         1),encoding='utf-8')
     home=destination/'index.html'; htmltext=home.read_text(encoding='utf-8')
     block=f'<section class="container premium-panel"><h2>Current phones under ₹15,000</h2><p>Compare {model_count} source-linked India models with OEM specifications and retailer checks.</p><p><a href="{hub}">Open the under-₹15,000 phone shortlist →</a></p></section>'

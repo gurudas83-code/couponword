@@ -870,7 +870,7 @@ def run(root: Path):
                         assert table_region.evaluate("el => el.scrollWidth > el.clientWidth"), width
                     assert page.locator(".cw-u15-research-order").get_attribute("open") is None
                     mobile_layout = page.locator(".cw-u15-cost").evaluate("""el => {
-                        const inputs = [...el.querySelectorAll("input,select")];
+                        const inputs = [...el.querySelectorAll("input,select")].filter(n => n.getClientRects().length);
                         const rect = n => n.getBoundingClientRect();
                         const within = inputs.every(n => rect(n).right <= rect(el).right
                             && rect(n).right <= rect(n.closest("label")).right + 1 && rect(n).height >= 44);
@@ -889,15 +889,23 @@ def run(root: Path):
                             return style.color === "rgb(37, 45, 50)" && style.backgroundColor === "rgba(0, 0, 0, 0)"
                                 && el.getBoundingClientRect().height >= 44;
                         }"""), width
-                    page.locator("#u15-price").fill("15000")
+                    mode = page.locator("#u15-mode")
+                    assert mode.input_value() == "checkout"
+                    assert not page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_disabled()
+                    page.locator("#u15-checkout").fill("14999")
+                    page.locator("#u15-adapter").fill("1")
                     page.get_by_role("button", name="Calculate total").click()
-                    assert "Exactly ₹15,000" in page.locator("#u15-cost-result").inner_text()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "Exactly ₹15,000" in answer and "store amount" in answer, answer
                     page.get_by_role("button", name="Reset", exact=True).last.click()
+                    mode.select_option("estimate")
+                    assert not page.locator("#u15-checkout").is_visible()
+                    assert page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_enabled()
                     page.locator("#u15-preset").select_option("14999")
                     page.locator("#u15-adapter").fill("100")
                     page.get_by_role("button", name="Calculate total").click()
                     answer = page.locator("#u15-cost-result").inner_text()
-                    assert "dated example" in answer and "15,099" in answer and "over ₹15,000" in answer, answer
+                    assert "dated phone price" in answer and "15,099" in answer and "over ₹15,000" in answer and "Unknown store fees" in answer, answer
                     page.locator("#u15-price").fill("14000")
                     page.locator("#u15-adapter").fill("1299")
                     page.locator("#u15-fees").fill("100")
@@ -905,9 +913,15 @@ def run(root: Path):
                     page.locator("#u15-exchange").fill("1000")
                     page.get_by_role("button", name="Calculate total").click()
                     answer = page.locator("#u15-cost-result").inner_text()
-                    assert "13,599" in answer and "1,401" in answer and "dated example" not in answer, answer
+                    assert "13,599" in answer and "1,401" in answer and "Unknown store fees" not in answer, answer
+                    mode.select_option("checkout")
+                    page.locator("#u15-checkout").fill("14000")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "15,299" in answer and "over ₹15,000" in answer, answer
                     page.get_by_role("button", name="Reset", exact=True).last.click()
                     assert not page.locator("#u15-cost-result").inner_text()
+                    assert mode.input_value() == "checkout" and not page.locator("#u15-fees").is_visible()
                     audit = page.locator("#india-eighteen-audit")
                     audit_cards = audit.locator("article[data-audit-state]")
                     assert audit_cards.count() == 18, width
