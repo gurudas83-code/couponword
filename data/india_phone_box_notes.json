@@ -30,7 +30,7 @@
     ]
   },
   "apple|iphone 16 plus": {
-    "source": "https://support.apple.com/en-in/121029",
+    "source": "https://support.apple.com/en-in/121030",
     "included": [
       [
         "1 m USB‑C charge cable",
@@ -90,7 +90,7 @@
     ]
   },
   "apple|iphone 16 pro max": {
-    "source": "https://support.apple.com/en-in/121031",
+    "source": "https://support.apple.com/en-in/121032",
     "included": [
       [
         "1 m USB‑C charge cable",
@@ -464,6 +464,712 @@
     "fit_note": [
       "This list is for the exact India LXX527 Spiti Frost 6 GB / 128 GB Flipkart pack. A screen protector is not confirmed by that listing.",
       "यह सूची Flipkart के LXX527 Spiti Frost 6 GB / 128 GB भारतीय पैक की है। लिस्टिंग में स्क्रीन प्रोटेक्टर की पुष्टि नहीं है।"
+    ]
+  },
+  "apple|iphone 11": {
+    "source": "https://support.apple.com/en-in/111865",
+    "included": [
+      [
+        "USB-C to Lightning cable (Apple-documented later pack)",
+        "USB-C से Lightning केबल (Apple का बाद वाला पैक)"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods (later pack only; check older stock)",
+        "पावर अडैप्टर और EarPods (यह जानकारी बाद वाले पैक की है; पुराने स्टॉक का बॉक्स देखें)"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "For an older or refurbished unit, check the exact box with the seller.",
+      "पुराने या रिफर्बिश्ड फ़ोन का बॉक्स खरीदने से पहले विक्रेता की लिस्टिंग पर देखें।"
+    ]
+  },
+  "apple|iphone 13": {
+    "source": "https://support.apple.com/en-in/111872",
+    "included": [
+      [
+        "USB-C to Lightning cable",
+        "USB-C से Lightning केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 15": {
+    "source": "https://support.apple.com/en-in/111831",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 15 256gb": {
+    "source": "https://support.apple.com/en-in/111831",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 15 512gb": {
+    "source": "https://support.apple.com/en-in/111831",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 15 plus": {
+    "source": "https://support.apple.com/en-in/111830",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 15 plus 256gb": {
+    "source": "https://support.apple.com/en-in/111830",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 16e 256gb": {
+    "source": "https://support.apple.com/en-in/122208",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 16e iphone se 4": {
+    "source": "https://support.apple.com/en-in/122208",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 17": {
+    "source": "https://support.apple.com/en-in/125089",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 17 pro": {
+    "source": "https://support.apple.com/en-in/125090",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 17 pro max": {
+    "source": "https://support.apple.com/en-in/125091",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 17e": {
+    "source": "https://support.apple.com/en-in/126470",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 17e 512gb": {
+    "source": "https://support.apple.com/en-in/126470",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 18 pro max": {
+    "source": "https://www.apple.com/in/iphone-18-pro/specs/",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter, EarPods and MagSafe Charger",
+        "पावर अडैप्टर, EarPods और MagSafe चार्जर"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone air": {
+    "source": "https://support.apple.com/en-in/125092",
+    "included": [
+      [
+        "1 m USB-C charge cable",
+        "1 मीटर USB-C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "See Apple India USB-C adapters",
+        "Apple India के USB-C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "MagSafe Charger is a separate accessory.",
+      "MagSafe चार्जर अलग एक्सेसरी है।"
+    ]
+  },
+  "apple|iphone se 2022 iphone se 3": {
+    "source": "https://support.apple.com/en-in/111866",
+    "included": [
+      [
+        "USB-C to Lightning cable",
+        "USB-C से Lightning केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "See Apple India USB-C adapters",
+        "Apple India के USB-C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "This model uses Lightning on the phone side, not USB-C.",
+      "इस मॉडल में फ़ोन की तरफ़ Lightning पोर्ट है, USB-C नहीं।"
+    ]
+  },
+  "cmf|phone 1": {
+    "source": "https://in.nothing.tech/products/cmf-phone-1",
+    "included": [
+      [
+        "USB-C to USB-C cable",
+        "USB-C से USB-C केबल"
+      ],
+      [
+        "Pre-applied screen protector",
+        "पहले से लगी स्क्रीन प्रोटेक्टर फ़िल्म"
+      ],
+      [
+        "SIM tool and safety information",
+        "SIM पिन और सुरक्षा जानकारी"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Check for a separately supplied compatible adapter if you do not have one.",
+      "अगर संगत अडैप्टर नहीं है, तो अलग से मिलने वाला विकल्प देखें।"
+    ]
+  },
+  "google|pixel 7a": {
+    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick Switch data-transfer adapter",
+        "डेटा ट्रांसफ़र के लिए Quick Switch अडैप्टर"
+      ]
+    ],
+    "excluded": [
+      [
+        "USB-C wall charger (sold separately)",
+        "USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "See Google Store India USB-C charger",
+        "Google Store India का USB-C चार्जर देखें"
+      ]
+    ],
+    "fit_note": [
+      "The Quick Switch adapter transfers data; it is not a wall charger.",
+      "Quick Switch अडैप्टर डेटा ट्रांसफ़र के लिए है; यह वॉल चार्जर नहीं है।"
+    ]
+  },
+  "google|pixel 8a": {
+    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick Switch data-transfer adapter",
+        "डेटा ट्रांसफ़र के लिए Quick Switch अडैप्टर"
+      ]
+    ],
+    "excluded": [
+      [
+        "USB-C wall charger (sold separately)",
+        "USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "See Google Store India USB-C charger",
+        "Google Store India का USB-C चार्जर देखें"
+      ]
+    ],
+    "fit_note": [
+      "The Quick Switch adapter transfers data; it is not a wall charger.",
+      "Quick Switch अडैप्टर डेटा ट्रांसफ़र के लिए है; यह वॉल चार्जर नहीं है।"
+    ]
+  },
+  "google|pixel 9": {
+    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "Google 45 W USB-C wall charger (sold separately)",
+        "Google 45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "See Google Store India USB-C charger",
+        "Google Store India का USB-C चार्जर देखें"
+      ]
+    ],
+    "fit_note": [
+      "The adapter’s 45 W label is not the phone’s maximum charging rate.",
+      "अडैप्टर की 45 W रेटिंग फ़ोन की अधिकतम चार्जिंग स्पीड नहीं है।"
+    ]
+  },
+  "google|pixel 9 pro": {
+    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "Google 45 W USB-C wall charger (sold separately)",
+        "Google 45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "See Google Store India USB-C charger",
+        "Google Store India का USB-C चार्जर देखें"
+      ]
+    ],
+    "fit_note": [
+      "The adapter’s 45 W label is not the phone’s maximum charging rate.",
+      "अडैप्टर की 45 W रेटिंग फ़ोन की अधिकतम चार्जिंग स्पीड नहीं है।"
+    ]
+  },
+  "google|pixel 9 pro xl": {
+    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "Google 45 W USB-C wall charger (sold separately)",
+        "Google 45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "See Google Store India USB-C charger",
+        "Google Store India का USB-C चार्जर देखें"
+      ]
+    ],
+    "fit_note": [
+      "The adapter’s 45 W label is not the phone’s maximum charging rate.",
+      "अडैप्टर की 45 W रेटिंग फ़ोन की अधिकतम चार्जिंग स्पीड नहीं है।"
+    ]
+  },
+  "google|pixel 9a": {
+    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Check the India charging specifications before choosing a separate adapter.",
+      "अलग अडैप्टर लेने से पहले भारत की चार्जिंग स्पेसिफिकेशन देखें।"
     ]
   }
 }
