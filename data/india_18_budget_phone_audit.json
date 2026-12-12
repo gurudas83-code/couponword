@@ -93,7 +93,7 @@
         "rear_camera_description": "50 MP OIS main + 2 MP secondary camera; 20 MP front; rear up to 1080p30",
         "battery_and_charging": "5,110 mAh; 45 W; charger listed",
         "os_and_updates": "Android 14 / HyperOS; 2 OS upgrades and 4 years security per launch coverage",
-        "connectivity": "India 5G SA n1/3/5/8/28/40/78, NSA n1/3/40/78; Wi-Fi 5; BT 5.3; USB-C; 3.5 mm; stereo Dolby Atmos; in-display fingerprint",
+        "connectivity": "India 5G SA n1/3/5/8/28/40/78, NSA n1/3/8/40/78; Wi-Fi 5; BT 5.3; USB-C; 3.5 mm; stereo Dolby Atmos; in-display fingerprint",
         "build_and_sensors": "IP64; 162.4 × 75.7 × 7.99 mm; 190 g; Lunar Dust, Lavender Frost, Olive Twilight"
       }
     },
