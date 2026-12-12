@@ -174,13 +174,8 @@ def publish(destination: Path):
     audit_cards = {card["model_key"]: card for card in build_overlay(payload)[0]}
     model_count = len(models)
     hub="/phones/under-15000/"
-    # Exact identity check against the frozen catalogue and its reviewed market
-    # intakes. These flags are deliberately explicit so the hub can explain
-    # what was already present versus what this release newly covers.
-    existing = {
-        "OPPO A6x 5G", "Infinix Note 50X 5G", "Lava Virat V1 Pro 5G",
-    }
     cards=[]
+    catalogue_audit_cards=[]
     compare_route = "/phones/under-15000/compare/"
     for m in models:
         route=f"/phones/under-15000/{m['route']}/"
