@@ -599,7 +599,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_boltt_ace_5g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/boltt-ace-5g/index.html").read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.79-inch', 'three Android OS updates', '6 GB + 128 GB', '8 GB + 128 GB', 'EVO as 4G']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.79-inch', 'three Android OS upgrades', '6 GB + 128 GB', '8 GB + 128 GB', 'EVO as 4G']:
             self.assertIn(token, page)
 
     def test_redmi_a7_pro_5g_buyer_detail_has_india_decision_evidence(self):
