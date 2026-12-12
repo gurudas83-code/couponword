@@ -776,6 +776,30 @@ def battery_decision_guide(rows, hi):
             f'<a href="#battery-models">{details}</a><a href="{runtime}">{runtime_label}</a></div></section>')
 
 
+def fiveg_30000_decision_guide(rows, hi):
+    """A compact, shopper-facing choice rail for the reviewed 5G budget answer."""
+    def value(card, key):
+        raw = metric_value(card, key, spec)
+        return number(raw) if raw is not None else None
+
+    update = max(rows, key=lambda card: value(card, "security") or -1)
+    battery = max(rows, key=lambda card: value(card, "battery") or -1)
+    cards = [
+        ("लंबे समय तक रखना है",
+         f"{model_title(update)} से शुरुआत करें। निर्माता रिकॉर्ड में security updates का वादा सबसे लंबा है। "
+         "यह performance test या आज की खरीद की guarantee नहीं है; exact variant और seller फिर से check करें।"),
+        ("बार-बार charger नहीं लगाना",
+         f"{model_title(battery)} की listed battery सबसे बड़ी है: {fmt('battery', value(battery, 'battery'), True)}। "
+         "mAh से अपने-आप पूरे दिन का runtime साबित नहीं होता; same-condition battery test अलग चीज़ है।"),
+        ("5G सच में आपके काम आएगा?",
+         "5G label के साथ exact India bands, Jio/Airtel compatibility और आपके PIN पर network check करें। "
+         "कमज़ोर 5G signal में 4G mode कभी-कभी battery बचाता है।"),
+    ]
+    return '<section class="buyer-decision-rail" aria-label="खरीदने का आसान तरीका"><h2>अपनी जरूरत के हिसाब से चुनें</h2>' + ''.join(
+        f'<article><h3>{esc(label)}</h3><p>{esc(copy)}</p></article>' for label, copy in cards
+    ) + '</section>'
+
+
 def charging_decision_guide(rows, hi):
     cases = (
         ("छोटे ब्रेक में चार्जिंग", "एक जैसे टेस्ट में 20% से 80% तक का समय देखें। अधिकतम वॉट पूरे चार्ज के दौरान एक जैसे नहीं रहते।"),
@@ -833,6 +857,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if guide and rows:
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
+    if norm(g["query"]) == "5g mobile under 30000" and rows:
+        body += fiveg_30000_decision_guide(rows, hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
         section_id=f' id="{compare_id}"'
@@ -844,7 +870,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq_html(focus,hi)}</div>'
     if rows:
-        shown=len(rows) if expanded else min(len(rows),6)
+        shown=len(rows) if expanded else (min(len(rows),4) if norm(g["query"]) == "5g mobile under 30000" else min(len(rows),6))
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
         section_id=f' id="{section_prefix}-models"' if guide else ''
