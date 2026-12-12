@@ -325,6 +325,11 @@ class ReviewedBudgetPages(unittest.TestCase):
             cells = "".join(row[8] for row in rows)
             self.assertEqual(cells.count(">Evidence"), 22)
             self.assertIn(">Retailer specification", cells)
+            self.assertIn('id="redmi-store-price"', detail)
+            self.assertIn('above the ₹15,000 budget', detail)
+            self.assertIn('Older market reference only.', detail)
+            self.assertIn('Redmi A7 Pro 5G India: Specs, Box Contents', detail)
+            self.assertNotIn('big rated battery', detail)
             self.assertNotIn("Not documented in reviewed OEM record", cells)
             for marker in ("720 × 1600", "171.56 mm", "210 g", "7.5 W", "15 W", "26020RN1AI", "G.P.U G57 950MHz",
                            "four years of Android updates", "six years of security updates",
