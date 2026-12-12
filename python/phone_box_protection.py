@@ -221,6 +221,10 @@ def publish(destination: Path):
     for route, (key, value, source) in STANDALONE.items():
         if (destination / route.strip("/") / "index.html").is_file():
             specs = {"ip_rating": {"value": value, "source_url": source}} if value else {}
+            if key == "exact|lava-shark-2-5g":
+                # The exact launch release supersedes earlier feed citations for this route.
+                routes[route].clear()
+                specs["display_refresh_max_hz"] = {"value": 120, "source_url": source}
             routes[route][key] = [{"model_key": key, "specifications": specs}]
     result = {"pages": [], "box_pages": [], "rated_pages": [], "box_models": set()}
     for route, groups in sorted(routes.items()):
