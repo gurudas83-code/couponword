@@ -241,6 +241,115 @@ BUYER_FLOW = {
 }
 
 
+# Presentation only: the audit ledger, price history and finder are not changed.
+DETAIL_COMPACT = {
+    "moto-g45-5g": {
+        "chipset": [("chipset", "Processor", "Snapdragon 6s Gen 3, 6 nm")],
+        "display": [("display_refresh_max_hz", "Display refresh rate", "Up to 120 Hz")],
+        "memory": [("storage_options", "India RAM and storage options", "4 GB / 128 GB or 8 GB / 128 GB")],
+        "rear_camera_description": [("rear_main_mp", "Main camera", "50 MP with PDAF")],
+        "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,000 mAh"),
+                                 ("charge_protocol", "Charging protocols", "QC / USB Power Delivery")],
+        "connectivity": [("network_support", "India 5G bands", "n1/n3/n5/n7/n8/n20/n28/n38/n40/n41/n77/n78")],
+        "build_and_sensors": [("colours", "Colours", "Brilliant Blue, Brilliant Green, Viva Magenta")],
+    },
+    "realme-p1-5g": {
+        "chipset": [("chipset", "Processor", "Dimensity 7050")],
+        "display": [("display_refresh_max_hz", "Display refresh rate", "Up to 120 Hz")],
+        "memory": [("india_variant_pairs", "India RAM and storage options", "6 GB / 128 GB and 8 GB / 256 GB at launch; 8 GB / 128 GB also listed")],
+        "rear_camera_description": [("front_mp", "Front camera", "16 MP")],
+        "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,000 mAh typical")],
+        "connectivity": [("network_support", "India 5G SA bands", "n1/n3/n5/n8/n28A/n40/n41/n77/n78"),
+                         ("dual_standby", "SIM standby", "Dual standby"),
+                         ("wifi", "Wi-Fi", "Dual-band"),
+                         ("wired_audio", "Headphone jack", "3.5 mm"),
+                         ("fingerprint", "Fingerprint sensor", "In-display")],
+        "build_and_sensors": [("dimensions", "Dimensions (H × W × D)", "162.95 × 75.45 × approximately 7.97 mm")],
+    },
+    "poco-m7-pro-5g": {
+        "display": [("display_type", "Display type", "6.67-inch AMOLED"),
+                    ("display_resolution", "Display resolution", "2400 × 1080 pixels"),
+                    ("display_refresh_max_hz", "Display refresh rate", "Up to 120 Hz"),
+                    ("display_protection", "Display protection", "Gorilla Glass 5"),
+                    ("display_hdr", "Display video formats", "HDR10+ / Dolby Vision")],
+        "memory": [],
+        "rear_camera_description": [],
+        "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,110 mAh typical"),
+                                 ("wired_charge_reference", "Wired charging", "Up to 45 W")],
+        "connectivity": [("network_support", "India 5G bands", "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n40/n78"),
+                         ("wired_audio", "Headphone jack", "3.5 mm"),
+                         ("speaker_system", "Speakers", "Stereo with Dolby Atmos"),
+                         ("fingerprint", "Fingerprint sensor", "In-display")],
+        "build_and_sensors": [("dimensions", "Dimensions (H × W × D)", "162.4 × 75.7 × 7.99 mm"),
+                              ("colours", "Colours", "Lunar Dust, Lavender Frost, Olive Twilight")],
+    },
+    "poco-m7-5g": {
+        "chipset": [("chipset", "Processor", "Snapdragon 4 Gen 2")],
+        "display": [("display_touch_sampling", "Touch sampling rate", "Up to 240 Hz")],
+        "memory": [("storage_expansion", "Expandable storage", "Up to 1 TB; the unlocked Satin Black 6 GB / 128 GB listing specifies a dedicated microSD slot")],
+        "rear_camera_description": [("rear_main_mp", "Main camera", "50 MP Sony IMX852, with an auxiliary rear camera")],
+        "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,160 mAh typical")],
+        "connectivity": [("network_support", "Mobile network", "5G SA / NSA, dual SIM and 4G VoLTE"),
+                         ("positioning", "Positioning", "GPS"),
+                         ("wired_audio", "Headphone jack", "3.5 mm"),
+                         ("fingerprint", "Fingerprint sensor", "Side-mounted")],
+        "build_and_sensors": [("dimensions", "Dimensions (H × W × D)", "171.88 × 77.8 × 8.22 mm"),
+                              ("colours", "Colours", "Satin Black, Mint Green, Ocean Blue")],
+    },
+}
+DETAIL_DECISIONS = {
+    "moto-g45-5g": (
+        "You want stereo speakers, a headphone jack and the option of 8 GB physical RAM.",
+        "You need a sharper Full HD+ screen, an ultrawide camera or more than the single Android upgrade promised at launch.",
+        (("How many Android updates did Motorola promise?", "One major upgrade to Android 15 and three years of security maintenance from launch.", None),
+         ("Does the India box have a charger?", "The exact Brilliant Green 8 GB / 128 GB listing includes a 20 W adapter; handset input is rated up to 18 W. Verify what the selected seller will send.", "listing"))),
+    "realme-p1-5g": (
+        "You want a flat Full HD+ AMOLED display and up to 45 W wired charging.",
+        "You need a dedicated ultrawide lens, a confirmed OIS feature or a verified India support end date.",
+        (("Does the P1 5G take a microSD card?", "realme India lists two nano-SIM slots but does not specify microSD expansion here. Choose internal storage without relying on a card.", "manufacturer"),
+         ("Is a charger included in the standard India box?", "Yes. realme India lists a power adapter, cable, protective case and screen film. It lists up to 45 W phone charging separately; check the selected seller’s pack for the precise adapter rating.", "manufacturer"))),
+    "poco-m7-pro-5g": (
+        "You want a Full HD+ AMOLED display and OIS on the main camera for steadier handheld shots.",
+        "You need 4K video, a dedicated ultrawide lens, or verified simultaneous use of two SIMs and a microSD card.",
+        (("Can the rear camera record 4K?", "No 4K mode is documented for the reviewed India listing; rear main video is listed up to 1080p at 30 fps.", "listing"),
+         ("Can I use two SIMs and microSD at once?", "The Lunar Dust listing gives inconsistent tray details, and the global maker sheet describes a shared tray. Confirm the exact India tray before buying.", "listing"),
+         ("Does this Lunar Dust listing include a 45 W charger?", "Yes, the exact 6 GB / 128 GB listing names a 45 W charger. Confirm the selected seller and condition.", "listing"))),
+    "poco-m7-5g": (
+        "You want a large 120 Hz-class screen, a headphone jack and an unlocked India model.",
+        "You want a compact phone, Full HD+ or AMOLED, a dedicated ultrawide camera, or confirmed OIS.",
+        (("What's the difference between unlocked and Airtel prepaid listings?", "The listing reviewed here is unlocked. Before ordering, make sure the selected title does not say Locked with Airtel Prepaid.", "listing"),
+         ("Is the card slot separate from the SIM tray positions?", "The exact unlocked Satin Black listing specifies a dedicated microSD slot, up to 1 TB. Check the selected variant if you need both SIMs and the card.", "listing"),
+         ("What software support was reported at the India launch?", "Two Android upgrades and four years of security updates from launch were reported, not from the purchase date.", "reporting"))),
+}
+
+
+def _compact_detail_specs(entries, model):
+    slug = model["slug"]
+    tagged = DETAIL_COMPACT[slug]
+    rows = []
+    for entry in entries:
+        key = entry["key"]
+        if key == "os_and_updates":
+            # The granular comparison_software row carries the same commitment or caveat.
+            continue
+        if key == "gpu" and slug in {"moto-g45-5g", "realme-p1-5g", "poco-m7-5g"}:
+            if slug == "moto-g45-5g":
+                entry = dict(entry, value="Qualcomm Adreno 619 on the exact India listing; Qualcomm’s brief names the Adreno family without a number.", source=model["listing"], source_label="Exact Brilliant Green India listing")
+            elif slug == "realme-p1-5g":
+                entry = dict(entry, value="Arm Mali-G68 MC4", source=model["manufacturer"], source_label="realme India specifications")
+            else:
+                entry = dict(entry, value="Qualcomm Adreno; the earlier audit recorded 613, but the manufacturer and the exact listing reviewed do not confirm the number.")
+        if slug == "poco-m7-pro-5g" and entry["label"] in {"Bluetooth", "Wi-Fi", "USB OTG"}:
+            value = {"Bluetooth": "Bluetooth 5.3", "Wi-Fi": "Wi-Fi 5 (2.4 GHz and 5 GHz)",
+                     "USB OTG": "Supported"}[entry["label"]]
+            entry = dict(entry, value=value + " on the reviewed Lunar Dust 6 GB / 128 GB India listing.", source=model["listing"], source_label="Exact Lunar Dust India listing")
+        if key in LABELS and key in tagged:
+            rows.extend(dict(entry, key=k, label=l, value=v) for k, l, v in tagged[key])
+        else:
+            rows.append(entry)
+    return rows
+
+
 def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
     has_amazon_listing = any(
         urlsplit(model[key]).hostname in {"amazon.in", "www.amazon.in"}
@@ -262,7 +371,7 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         from python.phone_graphics_evidence import display_label, short_gpu
         specs += (f'<tr><th scope="row">GPU</th><td>{esc(short_gpu(gpu))}</td>'
                   f'<td>{_link(gpu["source_url"], display_label(gpu))}</td></tr>')
-    from python.spec_sheet import render as render_spec_sheet
+    from python.spec_sheet import render as render_spec_sheet, tiles as render_spec_tiles
     from python.phone_spec_completeness_reviews import extra_spec_entries
     entries = [{"key": key, "label": LABELS[key], "value": model["specifications"][key],
                 "source": _spec_sources(model, key)[0][0], "source_label": _spec_sources(model, key)[0][1]}
@@ -273,10 +382,15 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
                         "source_label": gpu_label(gpu)})
     entries += extra_spec_entries(card or {})
     flow = BUYER_FLOW.get(model["slug"])
-    sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources",
-                              extra_tiles=(("software", "OS at launch", "Android 14", ""),
-                                           ("build", "Weight", flow[0], "")) if flow else (),
-                              show_badges=not flow)
+    if flow:
+        tiles = render_spec_tiles(entries, extra_tiles=(("software", "OS at launch", "Android 14", ""),
+                                                       ("build", "Weight", flow[0], "")))
+        sheet = render_spec_sheet(_compact_detail_specs(entries, model),
+                                  sources_heading="Documented hardware and software sources",
+                                  show_tiles=False, show_badges=False)
+        sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
+    else:
+        sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
     buyer = """<section id="buyer-verdict"><h2>Who should buy the Galaxy M35 5G?</h2>
 <p><strong>Consider it if you want a 120 Hz Super AMOLED screen and a large battery, and do not mind a heavier phone.</strong> Samsung India lists 6,000 mAh typical and 222 g for the reviewed 6 GB / 128 GB India model. Typical capacity is not tested runtime. <a href="https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/">Samsung India M35 specifications</a>.</p>
 <h3>Which India variant?</h3><p>Compare 6 GB / 128 GB, 8 GB / 128 GB and 8 GB / 256 GB. Pay for 256 GB if you often store videos offline, or compare the 128 GB versions if you only need more physical RAM. <a href="https://news.samsung.com/in/samsung-unveils-galaxy-m35-5g-with-segment-leading-monster-features-in-india">Samsung India launch variants</a>.</p>
@@ -398,6 +512,15 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         if not observation or observation[3] != model["listing"]:
             raise RuntimeError("Priority price must match the exact India listing")
         variant, amount, observed_on, retailer = observation
+        buy, skip, extra_faq = DETAIL_DECISIONS[model["slug"]]
+        decisions = (f'<ul class="buyer-decisions"><li><strong>Buy if:</strong> {esc(buy)}</li>'
+                     f'<li><strong>Skip or compare first if:</strong> {esc(skip)}</li></ul>')
+        buyer = buyer.replace("<h3>Which India variant?", decisions + "<h3>Which India variant?", 1)
+        faq_html = "".join(
+            f'<details><summary>{esc(q)}</summary><p>{esc(answer_text)}'
+            + (" " + _link(model[source_key], "See the source") + "." if source_key else "")
+            + "</p></details>" for q, answer_text, source_key in extra_faq)
+        price, availability = "", ""
         intro = (
             '<section id="india-price-availability"><h2>India price and availability</h2>'
             f'<p><strong>₹{amount:,}</strong> on Flipkart · <time datetime="{esc(observed_on)}">{esc(observed_on)}</time> (IST)</p>'
@@ -410,11 +533,12 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
             'warranty, and total after setting your delivery PIN. The price reference above is not a live checkout quote.</p>'
             f'<p><a href="{HUB}#budget-cost">Calculate your total cost</a></p></section>'
             f'<section id="buyer-faqs"><h2>Buyer FAQ</h2><details><summary>{esc(question)}</summary>'
-            f'<p>{esc(answer)} {_link(source, "See the source")}.</p></details></section>')
+            f'<p>{esc(answer)} {_link(source, "See the source")}.</p></details>'
+            + faq_html + "</section>")
     return (intro +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
-        f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
-        + _link(model["manufacturer"], "Model source") + "</p>" + _takeaway(model)
+        + ("" if flow else f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
+            + _link(model["manufacturer"], "Model source") + "</p>") + _takeaway(model)
         + price + availability
         + f'<p><strong>India launch:</strong> {esc(model["launch_date"])} · '
         f'<strong>First sale:</strong> {esc(model["sale_date"])} · '
@@ -553,10 +677,12 @@ def publish(output: Path) -> dict:
             if path.exists():
                 raise RuntimeError("Unable to safely reuse audited model route: " + route)
             path.parent.mkdir(parents=True, exist_ok=True)
-            body = (
-                f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
-                f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
-            )
+            if slug in BUYER_FLOW:
+                crumb = (f'<nav aria-label="Breadcrumb"><a href="/">Home</a> / '
+                         f'<a href="{HUB}">Phones under ₹15,000</a> / <span aria-current="page">{esc(model["name"])}</span></nav>')
+            else:
+                crumb = f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
+            body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
             markup = _add_detail_visual(page(
                 model["name"] + " India specifications and listing check",
                 "Manufacturer sources, exact variant listing observations and India specifications for " + model["name"],
