@@ -243,6 +243,36 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('href="/phones/under-15000/boltt-ace-5g/"', detail)
             self.assertIn("those extras come with the retailer variant", detail)
 
+    def test_moto_g37_power_distinguishes_charger_phone_and_reverse_watts(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "moto-g37-power")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertEqual(model["price_inr"], 14499)
+        box = _block([], json.loads(BOX_DATA.read_text())["exact|moto-g37-power"], 0)
+        self.assertIn("33 W TurboPower charger", box)
+        self.assertIn("up to 30 W", box)
+        self.assertIn("Pantone Capri 4 GB / 128 GB", box)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            table = (pages / "compare/index.html").read_text()
+            detail = (pages / "moto-g37-power/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[6] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            for output in (cells, detail):
+                for marker in ("720 × 1604", "1,050 nits", "6,790 mAh", "Mali-G57 MP2", "166.23 mm", "215 g",
+                               "30 W", "33 W", "6 W", "Android 17", "three years of security updates"):
+                    self.assertIn(marker, output)
+            self.assertIn('id="moto-g37-screen"', detail)
+            self.assertIn("19 May 2026", detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
