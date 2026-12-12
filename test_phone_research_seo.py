@@ -629,7 +629,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_ai_plus_nova_2_5g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/ai-plus-nova-2-5g/index.html").read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '1600 × 720', '4 GB + 64 GB', '6 GB + 128 GB', '8 GB + 128 GB', '47290051100850']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '720 × 1600', '4 GB + 64 GB', '6 GB + 128 GB', '8 GB + 128 GB', 'https://aiplusstore.com/products/ai-nova-2-5g', '10 W', '18 W']:
             self.assertIn(token, page)
 
     def test_lava_bold_n2_5g_buyer_detail_has_exact_india_evidence(self):
