@@ -39,7 +39,10 @@ class GamingGuideTests(unittest.TestCase):
                 self.assertNotIn(item,s)
         en=(PUBLIC / EN.strip("/") / "index.html").read_text()
         hi=(PUBLIC / HI.strip("/") / "index.html").read_text()
+        self.assertIn("stayed at 120 Hz in most uses", en)
+        self.assertIn("120 Hz पर रही", hi)
         for page in (en, hi):
+            self.assertEqual(page.count("gadgets360.com/mobiles/reviews/realme-p4x-5g-review-9751238"), 1)
             self.assertIn("₹29,999</strong> · 2026-12-11", page)
             self.assertNotIn("₹24,990", page)
         for item in ("71 FPS peak", "12 GB / 256 GB unit", "but no average",
