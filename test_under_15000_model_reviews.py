@@ -345,6 +345,31 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
+    def test_infinix_smart_20_exact_india_coverage(self):
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "infinix-smart-20-4g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertTrue(model["spec_sources"]["Availability"].endswith("52573777232148"))
+        self.assertEqual(model["price_state"], "out_of_stock")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            table = (pages / "compare/index.html").read_text()
+            detail = (pages / "infinix-smart-20-4g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[10] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for marker in ("700 nits HBM", "NFC is not supported", "software gyroscope", "Mali-G52",
+                           "52573777232148", "₹12,999", "Notify me", "MIDI", "UltraLink", "365 days"):
+                self.assertIn(marker, cells)
+                self.assertIn(marker, detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
