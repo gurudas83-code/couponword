@@ -428,6 +428,34 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn("10 W", html)
                 self.assertIn("18 W", html)
 
+    def test_shark_2_uses_lava_launch_pack_and_original_chip_source(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        pack = json.loads(BOX_DATA.read_text())["exact|lava-shark-2-5g"]
+        self.assertIn("10 W wall adapter", _block([], pack, 0))
+        self.assertIn("up to 18 W", _block([], pack, 0))
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "lava-shark-2-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            detail = (pages / "lava-shark-2-5g/index.html").read_text()
+            self.assertIn("Lava launch release (published copy)", detail)
+            self.assertIn("Exact pixel count is not stated", detail)
+            self.assertNotIn("gadgets.beebom.com", detail)
+            self.assertNotIn("Integrated GPU", detail)
+            table = (pages / "compare/index.html").read_text()
+            cells = [re.findall(r"<td>(.*?)</td>", body, re.S)[12]
+                     for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                     if key != "Specification"]
+            self.assertEqual(len(cells), 22)
+            for html in (detail, "".join(cells)):
+                self.assertIn("Arm Mali-G57 MC2 @ 850 MHz", html)
+                self.assertIn("10 W", html)
+                self.assertIn("18 W", html)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
