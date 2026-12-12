@@ -136,7 +136,11 @@ def _block(cards, note, lang):
             notes.append(f'<p>{escape(why)}</p>')
         if options:
             notes.append(f'<p>{options}</p>')
-        notes.append(f'<p class="cw-box-source">{_link(note["source"], ("India box source","भारत के बॉक्स का स्रोत")[lang])}</p>')
+        extra_sources = " · ".join(_link(url, labels[lang]) for url, *labels in note.get("source_extras", []) if _source(url))
+        source_links = _link(note["source"], ("India box source","भारत के बॉक्स का स्रोत")[lang])
+        if extra_sources:
+            source_links += " · " + extra_sources
+        notes.append(f'<p class="cw-box-source">{source_links}</p>')
     elif len(pack_facts) == 1:
         value, source = next(iter(pack_facts.items()))
         heading = ("The maker lists","निर्माता की सूची")[lang]
