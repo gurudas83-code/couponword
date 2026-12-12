@@ -332,7 +332,11 @@ class ReviewedBudgetPages(unittest.TestCase):
                            "n1/n3/n5/n8/n28/n40/n41/n78", "2.4 GHz and 5 GHz Wi-Fi bands",
                            "Mono bottom-firing speaker", "single microphone", "/redmi-a7-pro-5g/faq/",
                            "12 Dec 2026", "Black 4 GB / 64 GB", "₹15,999 (above ₹15,000)",
-                           "PIN delivery, checkout stock and final price were not verified"):
+                           "PIN delivery, checkout stock and final price were not verified",
+                           "Widevine L1", "touch sampling at 120/180/240 Hz", "Wet Touch 2.0",
+                           "83% NTSC", "not a verified panel bit depth", "Smart Charging Engine",
+                           "6 GB additional virtual RAM", "Google Gemini", "Circle to Search",
+                           "Xiaomi Interconnectivity"):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
