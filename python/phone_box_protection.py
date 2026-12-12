@@ -51,6 +51,7 @@ ALIASES = {
 # Each path and evidence source is explicit, never inferred from another SKU.
 STANDALONE = {
     "/phones/vivo-x500-pro/": ("exact|vivo-x500-pro", "IP68 and IP69", "https://www.vivo.com/in/products/param/x500-pro"),
+    "/phones/under-15000/lava-shark-2-5g/": ("exact|lava-shark-2-5g", "IP64", "https://chennaipatrika.com/post/lava-launches-shark-2-5g-with-6000mah-battery-and-120hz-display-at-rs.-11999"),
     "/phones/under-15000/lava-bold-n2-5g/": ("exact|lava-bold-n2-5g", "IP64", "https://expressnews.asia/2026/06/lava-launches-bold-n2-5g-at-inr-11999-on-amazon/"),
     "/phones/under-15000/infinix-smart-20-4g/": ("exact|infinix-smart-20-4g", "IP64", "https://infinixmobiles.in/collections/smartphones/products/smart-20"),
     "/phones/under-15000/redmi-a7-pro-5g/": ("exact|redmi-a7-pro-5g", "IP52", "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/"),
