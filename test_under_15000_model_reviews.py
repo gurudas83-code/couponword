@@ -144,6 +144,15 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn("91mobiles.com/reviews/karbonn-rebel-4g-review/", detail)
             self.assertIn("No verified current price", detail)
             self.assertNotIn("7,000 mAh rated", detail)
+            self.assertIn("up to 820 MHz", rows["GPU"])
+            self.assertIn("handset clock was not measured", rows["GPU"])
+            self.assertIn("Wi‑Fi was used", rows["Connectivity"])
+            self.assertIn("B0HMRVGQLQ", rows["Availability"])
+            self.assertIn("B0HMRVGQLQ", detail)
+            self.assertIn("use its Amazon India Buy Now link", detail)
+            self.assertNotIn("https://www.amazon.in/dp/B0HMRVGQLQ", detail)
+            self.assertIn("18.4 hours", detail)
+            self.assertIn("not a runtime or charging guarantee", detail)
 
     def test_infinix_note_50x_x6857b_exact_india_comparison(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block
