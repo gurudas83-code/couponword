@@ -212,6 +212,37 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="iqoo-z10-lite-body"', detail)
             self.assertIn('href="/phones/oneplus-n6-lite/"', detail)
 
+    def test_mivi_india_sources_and_variant_pack_are_not_mixed(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        model = next(row for row in json.loads(DATA.read_text())["models"] if row["route"] == "mivi-one-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertEqual(model["price_inr"], 14999)
+        self.assertIn("no security patch duration", model["specs"]["Support"])
+        note = json.loads(BOX_DATA.read_text())["exact|mivi-one-5g"]
+        box = _block([], note, 0)
+        for marker in ("18 W USB-PD power adapter", "MVNOE0428GN", "USB-C cable"):
+            self.assertIn(marker, box)
+        self.assertIn("18 W USB-PD power adapter, USB-C cable.</p>", box)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            compare = (pages / "compare/index.html").read_text()
+            detail = (pages / "mivi-one-5g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", compare, re.S) if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[5] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for output in (cells, detail):
+                for marker in ("720 × 1600", "Adreno 613", "Android 18", "168.2 mm", "MVNOE0428GN", "210 g", "IP64"):
+                    self.assertIn(marker, output)
+            self.assertIn('href="/phones/under-15000/boltt-ace-5g/"', detail)
+            self.assertIn("those extras come with the retailer variant", detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)

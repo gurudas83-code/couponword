@@ -477,11 +477,19 @@
     ]
   },
   "exact|mivi-one-5g": {
-    "source": "https://www.mivi.in/mivi-one",
+    "source": "https://www.flipkart.com/mivi-one-5g/p/itm596121720eed0",
+    "fit_note": [
+      "Green, 4 GB RAM / 128 GB, MVNOE0428GN (Flipkart India)",
+      "ग्रीन, 4 GB रैम / 128 GB, MVNOE0428GN (Flipkart India)"
+    ],
     "included": [
       [
-        "Charging adapter listed; confirm other items with the seller",
-        "चार्जिंग अडैप्टर दर्ज है; बाकी सामान विक्रेता से जाँचें"
+        "18 W USB-PD power adapter",
+        "18 W USB-PD पावर अडैप्टर"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
       ]
     ]
   },
