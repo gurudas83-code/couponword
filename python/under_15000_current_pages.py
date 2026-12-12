@@ -82,7 +82,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
         "Karbonn campaign" if model["route"].startswith("karbonn") else (
         "Exact Flipkart SKU" if model["route"].startswith("poco") else "India launch reporting"
     ))
-    if model["route"] in {"lava-bold-n2-5g", "lava-shark-2-5g"}:
+    if model["route"] == "lava-bold-n2-5g":
         primary_source = "Lava launch release (published copy)"
     rows = "".join(f'<div><dt>{esc(key)}</dt><dd>{esc(value)} <small>{evidence_link(model["source"], primary_source)}</small></dd></div>'
                    for key, value in model["specs"].items())
@@ -111,7 +111,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     refs = "".join(f'<li>{link}</li>' for link in dict.fromkeys([
         evidence_link(model.get("manufacturer"), "Manufacturer product page"),
         evidence_link(model["source"], primary_source) if model["source"] != model.get("manufacturer") else "",
-        evidence_link(model.get("launch_source"), "Lava Mobiles official launch video" if model["route"] == "lava-bold-n2-5g" else "India launch or first-sale evidence") if model["route"] != "lava-shark-2-5g" else "",
+        evidence_link(model.get("launch_source"), "Lava Mobiles official launch video" if model["route"] == "lava-bold-n2-5g" else "India launch or first-sale evidence"),
         evidence_link(model.get("stock_evidence"), "OEM availability record"),
     ]) if link)
     disclosure = "<p>As an Amazon Associate I earn from qualifying purchases.</p>" if any(
@@ -131,7 +131,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <p><a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad">India POCO C85 4/128 listing</a> · <a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm2003fa46382ff">India POCO C85 6/128 listing</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India comparator specifications</a></p></section>"""
     if model["route"] == "lava-shark-2-5g":
         buyer = """<section id="buyer-verdict"><h2>Who should buy the Lava Shark 2 5G?</h2>
-<p><strong>Consider the reviewed India 4 GB + 64 GB Shark 2 5G for calls and basic apps if 64 GB is enough.</strong> Lava’s launch release lists a 6,000 mAh battery, UNISOC T8200 and a 13 MP rear camera for this model, not for every Shark handset.</p>
+<p><strong>Consider the reviewed India 4 GB + 64 GB Shark 2 5G for calls and basic apps if 64 GB is enough.</strong> The Sonar Gold listing shows a 6,000 mAh battery, Unisoc T8200 and a 13 MP rear camera. These facts are tied to that listing, not every similarly named Shark handset.</p>
 <h3>Which India variant?</h3><p>Match the full model name and storage before paying. Avoid confusing this 5G phone with a 4G Shark listing or treating a saved listing price as today's checkout price.</p>
 <h3 id="buyer-comparison">Shark 2 5G vs Virat V1 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-virat-v1-5g/">Virat V1 5G</a> listing gives you 128 GB with 4 GB RAM instead of 64 GB. Both listings show 6,000 mAh. Compare storage and payable price, not runtime inferred from capacity.</p>
 <p><a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a> · <a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed Virat V1 5G 4/128 listing</a></p></section>"""
@@ -340,7 +340,8 @@ def publish(destination: Path):
 <h3 id="buyer-comparison">Infinix Note 50x 5G+ vs OPPO A6x 5G</h3><p>Both list up to 45 W wired charging and 120 Hz HD+ screens. Pick based on your needs: the Note 50x offers 8 GB physical RAM and 4K rear recording; the <a href="/phones/under-15000/oppo-a6x-5g/">OPPO A6x</a> lists a larger 6,500 mAh typical battery. Capacity alone does not settle runtime.</p>
 <details><summary>Does 120 Hz mean Full HD+?</summary><p>No. Refresh rate describes how often the screen updates, not the number of pixels.</p></details>
 <p><a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India Note 50x specifications</a> · <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India A6x specifications</a></p></section>"""
-        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}{model_buyer}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p><strong>Catalogue identity check:</strong> {"This model identity was already present in the Coupon World system; this page adds the under-₹15,000 intent view." if m["name"] in existing else "This exact model identity was not found in the existing catalogue; this page is newly added."}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m['source'])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul><p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
+        source_links = "" if m["route"] == "boltt-ace-5g" else f'<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m["source"])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul>'
+        detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{takeaway}{model_buyer}<p><strong>₹{m['price_inr']:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p><p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}{source_links}<p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, render as render_buyer
             from python.phone_page_polish import launch_note
@@ -422,4 +423,5 @@ def publish(destination: Path):
                 u=ET.SubElement(root,f'{{{ns}}}url'); ET.SubElement(u,f'{{{ns}}}loc').text=url; ET.SubElement(u,f'{{{ns}}}changefreq').text='weekly'; ET.SubElement(u,f'{{{ns}}}priority').text='0.7'
         tree.write(sitemap,encoding='utf-8',xml_declaration=True)
     print('UNDER-15000 PAGES:', len(models), 'hub + detail pages')
+
 
