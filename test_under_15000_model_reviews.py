@@ -306,8 +306,10 @@ class ReviewedBudgetPages(unittest.TestCase):
         self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
         self.assertEqual(model["price_inr"], 14670)
         self.assertIn("/in/product/redmi-a7-pro-5g/specs/", model["spec_sources"]["Support"])
-        self.assertIn("unisoc.com", model["spec_sources"]["GPU"])
+        self.assertEqual(model["specs"]["GPU"], "G.P.U G57 950MHz")
+        self.assertEqual(model["spec_sources"]["GPU"], model["manufacturer"])
         self.assertIn("flipkart.com", model["spec_sources"]["Warranty"])
+        self.assertEqual(model["spec_sources"]["Availability"], "https://www.mi.com/in/product/redmi-a7-pro-5g/buy/")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "index.html").write_text("<body></body>")
@@ -324,8 +326,17 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertEqual(cells.count(">Evidence"), 22)
             self.assertIn(">Retailer specification", cells)
             self.assertNotIn("Not documented in reviewed OEM record", cells)
-            for marker in ("720 × 1600", "171.56 mm", "210 g", "7.5 W", "15 W", "26020RN1AI",
-                           "four years of Android updates", "six years of security updates"):
+            for marker in ("720 × 1600", "171.56 mm", "210 g", "7.5 W", "15 W", "26020RN1AI", "G.P.U G57 950MHz",
+                           "four years of Android updates", "six years of security updates",
+                           "2G GSM: B3/B5/B8", "3G WCDMA: B1/B5/B8", "LTE TDD: B40/B41",
+                           "n1/n3/n5/n8/n28/n40/n41/n78", "2.4 GHz and 5 GHz Wi-Fi bands",
+                           "Mono bottom-firing speaker", "single microphone", "/redmi-a7-pro-5g/faq/",
+                           "12 Dec 2026", "Black 4 GB / 64 GB", "₹15,999 (above ₹15,000)",
+                           "PIN delivery, checkout stock and final price were not verified",
+                           "Widevine L1", "touch sampling at 120/180/240 Hz", "Wet Touch 2.0",
+                           "83% NTSC", "not a verified panel bit depth", "Smart Charging Engine",
+                           "6 GB additional virtual RAM", "Google Gemini", "Circle to Search",
+                           "Xiaomi Interconnectivity"):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
