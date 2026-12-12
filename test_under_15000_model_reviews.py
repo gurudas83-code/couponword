@@ -94,6 +94,12 @@ class ReviewedBudgetPages(unittest.TestCase):
                 for value in ["CPH2823", "212 g", "166.6 × 78.5 × 8.6 mm", "1072 MHz", "12-month", "IP64", "LDAC"]:
                     self.assertIn(value, page)
             self.assertLess(detail.index('id="oppo-a6x-screen"'), detail.index("Source-linked India specifications"))
+            self.assertIn("₹12,999 dated market reference", detail)
+            self.assertLess(detail.index("₹12,999 dated market reference"), detail.index('id="buyer-verdict"'))
+            self.assertEqual(detail.count('class="spec-tile"'), 6)
+            self.assertNotIn('class="spec-badges"', detail)
+            self.assertIn("Do all RAM versions record rear 1080p video at 60 fps?", detail)
+            self.assertIn("OPPO excludes the 4 GB RAM versions from 60 fps", detail)
             self.assertIn("<strong>Screen size:</strong> 6.75 inches (17.15 cm diagonal)", detail)
             self.assertIn("<strong>Resolution:</strong> 720 × 1570 pixels, HD+", detail)
             self.assertIn("<strong>Phone body:</strong> About 166.6 mm tall × 78.5 mm wide × 8.6 mm thick", detail)
