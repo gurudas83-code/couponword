@@ -1,4 +1,14 @@
 {
+  "exact|infinix-smart-20-4g": {
+    "source": "https://infinixmobiles.in/collections/smartphones/products/smart-20",
+    "included": [
+      ["10 W adapter confirmed by Infinix India", "Infinix India ने 10 W अडैप्टर की पुष्टि की है"]
+    ],
+    "fit_note": [
+      "The X6840 accepts up to 15 W. Check the exact retail pack for the cable and case.",
+      "X6840 फ़ोन 15 W तक लेता है। केबल और कवर के लिए चुना हुआ रिटेल पैक जाँचें।"
+    ]
+  },
   "exact|ai-plus-nova-2-5g": {
     "source": "https://aiplusstore.com/products/ai-nova-2-5g",
     "included": [
