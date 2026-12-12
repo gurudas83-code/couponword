@@ -1,4 +1,25 @@
 {
+  "exact|lava-bold-n2-5g": {
+    "source": "https://expressnews.asia/2026/06/lava-launches-bold-n2-5g-at-inr-11999-on-amazon/",
+    "included": [
+      [
+        "10 W wall adapter",
+        "10 W वॉल अडैप्टर"
+      ],
+      [
+        "USB Type-C cable",
+        "USB Type-C केबल"
+      ],
+      [
+        "Protective cover",
+        "प्रोटेक्टिव कवर"
+      ]
+    ],
+    "fit_note": [
+      "Lava lists up to 18 W phone input. These accessories apply to the 4 GB / 64 GB India launch pack; verify later retailer packs separately.",
+      "Lava ने 18 W तक फ़ोन चार्जिंग बताई है। ये सामान 4 GB / 64 GB इंडिया लॉन्च पैक के हैं; नए रिटेल पैक अलग से जाँचें।"
+    ]
+  },
   "exact|infinix-smart-20-4g": {
     "source": "https://infinixmobiles.in/collections/smartphones/products/smart-20",
     "included": [
