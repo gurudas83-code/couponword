@@ -32,10 +32,10 @@
         "Weight": "233 g, also listed by Boltt",
         "Audio": "Boltt lists a loudspeaker module and earpiece; stereo and 3.5 mm jack not confirmed",
         "Availability": "BGMP5G01, Midnight Black, 6 GB / 128 GB listing reviewed; current price, stock and delivery PIN not verified",
-        "Dimensions": "170 × 77.71 × 8.5 mm (H × W × D)",
+        "Dimensions/weight": "170 × 77.71 × 8.5 mm (H × W × D); 233 g is listed in the Weight row",
         "Colours": "Arctic White, Midnight Black, Sky Blue, Forest Green, Burgundy Bliss and Lavender Bloom; check variant availability",
-        "Biometrics & security": "Side fingerprint reader named in Boltt’s service parts list",
-        "SIM & sensors": "Dual Nano-SIM with a hybrid slot; gyro, ambient-light and proximity sensors listed",
+        "Security/connectivity": "Side fingerprint reader named in Boltt’s service parts list",
+        "Connectivity/security": "Dual Nano-SIM with a hybrid slot; gyro, ambient-light and proximity sensors listed",
         "Warranty": "12 months for the phone and built-in battery; 6 months for the original charger and cable, subject to Boltt India terms"
       },
       "market_status": "Listed on Flipkart; checkout price, stock and delivery PIN not verified",
@@ -57,10 +57,10 @@
         "Weight": "https://boltt.com/pages/compare",
         "Audio": "https://boltt.com/pages/warranty-policy",
         "Availability": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
-        "Dimensions": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
+        "Dimensions/weight": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
         "Colours": "https://boltt.com/pages/compare",
-        "Biometrics & security": "https://boltt.com/pages/warranty-policy",
-        "SIM & sensors": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
+        "Security/connectivity": "https://boltt.com/pages/warranty-policy",
+        "Connectivity/security": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
         "Warranty": "https://boltt.com/pages/warranty-policy"
       }
     },
