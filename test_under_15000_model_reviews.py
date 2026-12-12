@@ -346,6 +346,9 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(marker, detail)
 
     def test_infinix_smart_20_exact_india_coverage(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        self.assertIn("10 W adapter confirmed by Infinix India",
+                      _block([], json.loads(BOX_DATA.read_text())["exact|infinix-smart-20-4g"], 0))
         model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "infinix-smart-20-4g")
         self.assertEqual(len(model["specs"]), 22)
         self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
@@ -358,6 +361,9 @@ class ReviewedBudgetPages(unittest.TestCase):
             pages = root / "phones/under-15000"
             table = (pages / "compare/index.html").read_text()
             detail = (pages / "infinix-smart-20-4g/index.html").read_text()
+            self.assertIn('id="smart20-listing"', detail)
+            self.assertIn('What is UltraLink offline contact?', detail)
+            self.assertIn('https://infinixmobiles.in/collections/smartphones/products/smart-20', detail)
             rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
                     for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
                     if key != "Specification"]
