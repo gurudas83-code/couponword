@@ -834,7 +834,7 @@
         ]
       ],
       "stock_note": "Poorvika labels both numbers effective online prices and both pages show out of stock. Treat neither as a standard purchase price.",
-      "make_note": "The linked launch release is Lava’s statement as republished by a third party. UNISOC is the original chipset source. The exact Lava-hosted model sheet could not be verified.",
+      "make_note": "Lava launch release (published copy). UNISOC is the original chipset source. The exact Lava-hosted model sheet could not be verified.",
       "spec_sources": {
         "Network": "https://chennaipatrika.com/post/lava-launches-shark-2-5g-with-6000mah-battery-and-120hz-display-at-rs.-11999",
         "Chipset": "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
