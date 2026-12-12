@@ -673,6 +673,10 @@ def _relevant_sources(g,rows,focus):
     when that phone is on this page. Before, a Galaxy A36 vs A56 comparison also
     listed vivo T4x and Nothing Phone (3a) sources, which had nothing to do with
     either phone."""
+    if norm(g.get('query')) == TARGET_5G_30000:
+        # This page already links each listed phone to its maker page. Do not
+        # append unrelated background notes from another answer's source set.
+        return []
     t=topic(g); keys={c['model_key'] for c in rows}
     picked=[]
     if keys & {'samsung|galaxy a36 5g'}:picked.append(SOURCE_NOTES[0])
