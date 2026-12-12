@@ -1,4 +1,21 @@
 {
+  "exact|moto-g37-power": {
+    "source": "https://www.flipkart.com/motorola-g37-power-pantone-capri-128-gb/p/itm30e95f8678f47",
+    "included": [
+      [
+        "33 W TurboPower charger and USB-C cable",
+        "33 W TurboPower चार्जर और USB-C केबल"
+      ],
+      [
+        "SIM tool and guides",
+        "SIM पिन और गाइड"
+      ]
+    ],
+    "fit_note": [
+      "Checked India Pantone Capri 4 GB / 128 GB pack. The phone accepts up to 30 W; the seller does not list a case.",
+      "भारत का Pantone Capri 4 GB / 128 GB पैक। फ़ोन अधिकतम 30 W लेता है; लिस्टिंग में कवर दर्ज नहीं है।"
+    ]
+  },
   "exact|iqoo-z10-lite-5g": {
     "source": "https://www.fonearena.com/blog/457704/iqoo-z10-lite-5g-review-budget-friendly-upgrade.html",
     "included": [

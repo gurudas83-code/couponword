@@ -313,8 +313,12 @@ def publish(destination: Path):
 <details><summary>Is 48-Month Fluency Protection an Android update promise?</summary><p>No. OPPO describes a laboratory fluency test for 128 GB and higher storage, not an operating-system support period.</p></details>
 <p><a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India CPH2823 specifications</a> · <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/">OPPO India feature details</a> · <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India 14x specifications</a></p></section>"""
         if m["route"] == "moto-g37-power":
+            spec_note = "Motorola India is the primary source. Box contents and warranty are also tied to the checked Pantone Capri 4 GB / 128 GB listing."
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the moto g37 power?</h2>
 <p><strong>Consider it if battery capacity matters more than a sharper screen.</strong> Motorola India distinguishes 7,000 mAh typical from 6,790 mAh rated. The 6.7-inch LCD is HD+, even at its up-to-120 Hz refresh rate. Neither battery figure is a runtime measurement.</p>
+<p id="moto-g37-screen"><strong>Screen size:</strong> 6.7 inches (16.94 cm diagonal). <strong>Resolution:</strong> 720 × 1604 pixels, HD+ (width × height, portrait).</p>
+<p><strong>Charger:</strong> The checked box includes a 33 W adapter, but the phone charges at up to 30 W and can give up to 6 W back to another device by cable.</p>
+<p><strong>Updates:</strong> Motorola announced an Android 17 upgrade and three years of security updates. <a href="https://www.motorola.com/in/blogs/press-news/moto-g37-buds-2">Motorola India launch announcement</a>.</p>
 <h3>Which India variant?</h3><p>The 4 GB + 64 GB option is for light storage use. Choose 4 GB + 128 GB for more storage or 8 GB + 128 GB for more physical RAM. Match the exact variant and checkout price at the store.</p>
 <h3 id="buyer-comparison">moto g37 power vs Redmi 15 5G</h3><p>Both India phones list 7,000 mAh typical. Redmi also documents a 6 GB + 128 GB and an 8 GB + 256 GB option. If you keep large videos offline, compare internal storage as well as the dated price.</p>
 <p><a href="https://www.motorola.in/smartphones-moto-g37-power/p">Motorola India battery specifications</a> · <a href="https://www.motorola.in/smartphones/moto-g-family">Motorola India variant listings</a> · <a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Xiaomi India Redmi 15 specifications</a></p></section>"""
