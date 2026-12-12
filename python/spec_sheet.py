@@ -167,8 +167,9 @@ def tiles(entries: list[dict], hi: bool = False) -> str:
     out = []
     for gid, label, main, note in rows:
         small = f'<small title="{esc(note)}">{esc(_note(gid, _short(note, 30), hi))}</small>' if note else ""
+        separator = '<span class="spec-tile-sep" aria-hidden="true"> · </span>' if note else ""
         out.append(f'<div class="spec-tile"><span class="spec-tile-label">{icon(gid)}{esc(label)}</span>'
-                   f'<strong title="{esc(main)}">{esc(_short(main, 24))}</strong>{small}</div>')
+                   f'<strong title="{esc(main)}">{esc(_short(main, 24))}</strong>{separator}{small}</div>')
     return '<div class="spec-tiles">' + "".join(out) + "</div>"
 
 
@@ -246,8 +247,19 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
         def host(url):
             name = urlsplit(url).hostname or url
             return name[4:] if name.startswith("www.") else name
-        links = " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer" title="{esc(l)}">{esc(host(u))} ↗</a>'
-                           for u, l in sources)
+        # Keep the footer compact when several fields cite different pages
+        # on the same publisher; inline row links retain the exact URLs.
+        footer_sources = []
+        seen_hosts = set()
+        for u, l in sources:
+            h = host(u)
+            if h in seen_hosts:
+                continue
+            seen_hosts.add(h)
+            footer_sources.append((u, l, h))
+        links = " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer" '
+                           f'title="{esc(l)}">{esc(h)} ↗</a>'
+                           for u, l, h in footer_sources)
         sections.append('<section class="spec-group spec-group-sources"><h3 class="spec-group-title">' + icon("other")
                         + esc(sources_heading or ("स्रोत" if hi else "Sources")) + '</h3><p class="spec-sheet-sources">'
                         + links + (" " if links and sources_note else "") + sources_note + "</p></section>")
