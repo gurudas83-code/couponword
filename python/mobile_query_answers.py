@@ -802,18 +802,22 @@ def fiveg_30000_decision_guide(rows, hi):
 
     update = max(rows, key=lambda card: value(card, "security") or -1)
     battery = max(rows, key=lambda card: value(card, "battery") or -1)
-    cards = [
-        ("किसे लंबे समय तक रखना है",
-         f"{display_model_title(update)} से शुरुआत करें। निर्माता रिकॉर्ड में security updates का वादा सबसे लंबा है। "
-         "यह performance test या आज की खरीद की guarantee नहीं है; exact variant और seller फिर से check करें।"),
-        ("किसे बार-बार charger नहीं लगाना",
-         f"{display_model_title(battery)} की listed battery सबसे बड़ी है: {fmt('battery', value(battery, 'battery'), True)}। "
-         "mAh से अपने-आप पूरे दिन का runtime साबित नहीं होता; same-condition battery test अलग चीज़ है।"),
-        ("किसे 5G सच में काम आएगा?",
-         "5G label के साथ exact India bands, Jio/Airtel compatibility और आपके PIN पर network check करें। "
-         "कमज़ोर 5G signal में 4G mode कभी-कभी battery बचाता है।"),
-    ]
-    return '<section class="buyer-decision-rail" aria-label="खरीदने का आसान तरीका"><h2>अपनी जरूरत के हिसाब से चुनें</h2>' + ''.join(
+    cards = ([("किसे लंबे समय तक रखना है",
+               f"{display_model_title(update)} से शुरुआत करें। निर्माता रिकॉर्ड में security updates का वादा सबसे लंबा है। यह performance test या आज की खरीद की guarantee नहीं है; exact variant और seller फिर से check करें।"),
+              ("किसे बार-बार charger नहीं लगाना",
+               f"{display_model_title(battery)} की listed battery सबसे बड़ी है: {fmt('battery', value(battery, 'battery'), True)}। mAh से अपने-आप पूरे दिन का runtime साबित नहीं होता; same-condition battery test अलग चीज़ है।"),
+              ("किसे 5G सच में काम आएगा?",
+               "5G label के साथ exact India bands, Jio/Airtel compatibility और आपके PIN पर network check करें। कमज़ोर 5G signal में 4G mode कभी-कभी battery बचाता है।")]
+             if hi else
+             [("Keeping the phone for years",
+               f"Start with {display_model_title(update)}: its maker record promises the longest security-update support here. That is not a performance test or today's buying guarantee; recheck the exact variant and seller."),
+              ("Avoiding frequent charging",
+               f"{display_model_title(battery)} lists the largest battery here: {fmt('battery', value(battery, 'battery'), False)}. Capacity alone does not prove all-day runtime; compare same-condition battery tests."),
+              ("Checking whether 5G helps you",
+               "Match the exact India model's bands with Jio/Airtel and check coverage at your PIN. In weak 5G signal, 4G mode can sometimes save battery.")])
+    heading = "अपनी जरूरत के हिसाब से चुनें" if hi else "Choose for your need"
+    aria = "खरीदने का आसान तरीका" if hi else "A simple way to choose"
+    return f'<section class="buyer-decision-rail" aria-label="{aria}"><h2>{heading}</h2>' + ''.join(
         f'<article><h3>{esc(label)}</h3><p>{esc(copy)}</p></article>' for label, copy in cards
     ) + '</section>'
 
