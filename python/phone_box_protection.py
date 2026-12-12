@@ -284,7 +284,8 @@ def publish(destination: Path):
         if route in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/",
                      "/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/",
                      "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/",
-                     "/phones/under-15000/infinix-note-50x-5g/", "/phones/under-15000/iqoo-z10-lite-5g/"):
+                     "/phones/under-15000/infinix-note-50x-5g/", "/phones/under-15000/iqoo-z10-lite-5g/",
+                     "/phones/under-15000/mivi-one-5g/"):
             at = re.search(r'<section\b[^>]*\bid="before-you-pay"[^>]*>', page) or at
         if not at:
             head = re.search(r'</h1\s*>', page, flags=re.I)
@@ -296,8 +297,8 @@ def publish(destination: Path):
         infinix_50x = route == "/phones/under-15000/infinix-note-50x-5g/"
         block = _block(
             cards, note, int(route.startswith("/hi/")),
-            spaced_badge=route in PRIORITY_BOXES or infinix_50x or route == "/phones/under-15000/iqoo-z10-lite-5g/",
-            include_handset=infinix_50x,
+            spaced_badge=route in PRIORITY_BOXES or infinix_50x or route in {"/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/"},
+            include_handset=infinix_50x or route == "/phones/under-15000/mivi-one-5g/",
             extra_benefits=(
                 "IP64 covers splashes in lab tests, not submersion. Infinix lists USB-C for wired earphones, so check your earphones or adapter before buying.",
             ) if infinix_50x else (),
