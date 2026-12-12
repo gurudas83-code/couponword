@@ -883,7 +883,7 @@ def run(root: Path):
                     assert mobile_layout == {"within": True, "separate": True, "columns": 1 if width < 672 else 2}, (width, mobile_layout)
                     market_audit = page.locator(".u15-market-audit").filter(has=page.locator("a.compare-button"))
                     assert market_audit.get_attribute("open") is None
-                    market_audit.locator("summary").click()
+                    market_audit.locator(":scope > summary").click()
                     assert market_audit.get_attribute("open") is not None
                     compare_links = page.locator("main.u15 a.compare-button")
                     assert compare_links.count() == 16, width
@@ -893,7 +893,7 @@ def run(root: Path):
                             return style.color === "rgb(37, 45, 50)" && style.backgroundColor === "rgba(0, 0, 0, 0)"
                                 && el.getBoundingClientRect().height >= 44;
                         }"""), width
-                    market_audit.locator("summary").click()
+                    market_audit.locator(":scope > summary").click()
                     assert market_audit.get_attribute("open") is None
                     mode = page.locator("#u15-mode")
                     assert mode.input_value() == "checkout"
