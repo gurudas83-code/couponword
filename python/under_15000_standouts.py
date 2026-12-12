@@ -59,7 +59,7 @@ GUIDE_USE = {
                     "Confirm the RAM tier and software support terms on the selected SKU."),
     "moto-g37-power": ("7,000 mAh typical / 6,790 mAh rated", "For buyers who put capacity ahead of minimum weight.",
                       "Capacity does not guarantee runtime; Motorola lists 30 W charging and an HD+ screen."),
-    "ai-plus-nova-2-5g": ("6,000 mAh + IP64 on Nova 2 5G", "For buyers who value rated capacity and a stated splash-resistance rating.",
+    "ai-plus-nova-2-5g": ("6,000 mAh + IP64 on Nova 2 5G", "For buyers who value a large listed battery and a stated splash-resistance rating.",
                         "IP64 is not submersion protection; verify charger and storage for the SKU."),
     "redmi-a7-pro-5g": ("6.9-inch display + 6,300 mAh", "For larger text and controls with a big rated battery.",
                        "The panel is HD+ and the listed adapter is 15 W."),

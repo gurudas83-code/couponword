@@ -1,4 +1,21 @@
 {
+  "exact|ai-plus-nova-2-5g": {
+    "source": "https://aiplusstore.com/products/ai-nova-2-5g",
+    "included": [
+      [
+        "10 W charger and USB-C cable",
+        "10 W चार्जर और USB-C केबल"
+      ],
+      [
+        "TPU case, screen protector film and SIM ejector",
+        "TPU कवर, स्क्रीन प्रोटेक्टर और SIM पिन"
+      ]
+    ],
+    "fit_note": [
+      "Ai+ India lists a 10 W adapter and no headset. FoneArena reports up to 18 W phone input with compatible equipment.",
+      "Ai+ India के अनुसार 10 W अडैप्टर है, हेडसेट नहीं। FoneArena के अनुसार संगत चार्जर से फ़ोन 18 W तक लेता है।"
+    ]
+  },
   "exact|moto-g37-power": {
     "source": "https://www.flipkart.com/motorola-g37-power-pantone-capri-128-gb/p/itm30e95f8678f47",
     "included": [

@@ -273,6 +273,33 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="moto-g37-screen"', detail)
             self.assertIn("19 May 2026", detail)
 
+    def test_ai_nova_2_distinguishes_source_scope_and_box_charger(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "ai-plus-nova-2-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertEqual(model["price_inr"], 13199)
+        self.assertIn("91mobiles reports", model["specs"]["Support"])
+        self.assertIn("conflicting Micro USB", model["specs"]["Connectivity"])
+        self.assertIn("10 W charger", _block([], json.loads(BOX_DATA.read_text())["exact|ai-plus-nova-2-5g"], 0))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            table = (pages / "compare/index.html").read_text()
+            detail = (pages / "ai-plus-nova-2-5g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[7] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            for marker in ("720 × 1600", "10 W", "18 W", "Mali-G57 MC2", "168.04 mm",
+                           "AIN268BLU5", "six months"):
+                self.assertIn(marker, cells)
+                self.assertIn(marker, detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
