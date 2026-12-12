@@ -300,6 +300,35 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
+    def test_redmi_a7_pro_5g_uses_india_variant_sources(self):
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "redmi-a7-pro-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertEqual(model["price_inr"], 14670)
+        self.assertIn("/in/product/redmi-a7-pro-5g/specs/", model["spec_sources"]["Support"])
+        self.assertIn("unisoc.com", model["spec_sources"]["GPU"])
+        self.assertIn("flipkart.com", model["spec_sources"]["Warranty"])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            table = (pages / "compare/index.html").read_text()
+            detail = (pages / "redmi-a7-pro-5g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            self.assertTrue(all(len(row) == 15 for row in rows))
+            cells = "".join(row[8] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            self.assertIn(">Retailer specification", cells)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for marker in ("720 × 1600", "171.56 mm", "210 g", "7.5 W", "15 W", "26020RN1AI",
+                           "four years of Android updates", "six years of security updates"):
+                self.assertIn(marker, cells)
+                self.assertIn(marker, detail)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)

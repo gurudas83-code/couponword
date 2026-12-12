@@ -461,7 +461,67 @@
         "Warranty": "https://aiplusstore.com/products/ai-nova-2-5g"
       }
     },
-    {"name":"Redmi A7 Pro 5G","route":"redmi-a7-pro-5g","price_inr":14670,"source":"https://www.mi.com/in/product/redmi-a7-pro-5g/specs/","manufacturer":"https://www.mi.com/in/","evidence":"Xiaomi India specification page lists the T8300 5G SoC, 6.9-inch display, 6300 mAh battery, India memory configurations and HyperOS 3.","specs":{"Network":"5G SA/NSA","Chipset":"Octa-core T8300 5G SoC","Display":"6.9-inch HD+, 60/90/120 Hz","Rear camera":"32 MP","Front camera":"8 MP","Battery":"6,300 mAh typical","Charging":"15 W; adapter in box","RAM/storage":"4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB; microSD up to 2 TB","OS":"Android 16 with HyperOS 3.0","Durability":"IP52"}},
+    {
+      "name": "Redmi A7 Pro 5G",
+      "route": "redmi-a7-pro-5g",
+      "price_inr": 14670,
+      "source": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+      "manufacturer": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+      "evidence": "Xiaomi India is the primary source for this 5G model. UNISOC identifies the GPU core count; the India retailer identifies model 26020RN1AI and lists the pixel count and warranty separately.",
+      "specs": {
+        "Network": "5G SA/NSA: n1/n3/n5/n8/n28/n40/n41/n78. LTE FDD: B1/B3/B5/B8/B28; LTE TDD: B40/B41.",
+        "Chipset": "UNISOC T8300 5G, 6 nm; 2 × Cortex-A78 at 2.2 GHz and 6 × Cortex-A55 at 2.0 GHz.",
+        "Display": "6.9 inches (17.53 cm) diagonal, HD+, 60/90/120 Hz; 800 nits peak, not HBM (Xiaomi India). The India retailer lists 720 × 1600 pixels (width × height, portrait).",
+        "Rear camera": "32 MP main, f/2.0, 1.12 µm pixels, single LED flash.",
+        "Front camera": "8 MP, f/2.0, 1.12 µm pixels, 1/4-inch sensor.",
+        "Battery": "6,300 mAh typical; separate rated capacity not stated on the India spec sheet.",
+        "Charging": "Up to 15 W wired; 15 W adapter included. Up to 7.5 W wired reverse charging.",
+        "RAM/storage": "4 GB / 64 GB, 4 GB / 128 GB or 6 GB / 128 GB physical RAM/storage; LPDDR4X and UFS 2.2; microSD up to 2 TB. Virtual RAM is separate.",
+        "OS": "Android 16 with Xiaomi HyperOS 3.0 as listed; check your installed build.",
+        "Support": "Xiaomi India lists four years of Android updates and six years of security updates. The spec sheet does not give a patch cadence or exact end date.",
+        "Box contents": "Xiaomi India lists the phone, 15 W adapter, USB-C cable, SIM eject tool, quick-start guide and warranty card. A case and earphones are not listed.",
+        "GPU": "Arm Mali-G57 MC2 at 950 MHz (UNISOC T8300 specifications).",
+        "Connectivity": "Wi-Fi 5 (2.4/5 GHz), Bluetooth 5.4, dual 5G SIM, GPS/A-GPS/GLONASS/Galileo, USB-C with OTG, FM. NFC not listed on the India spec sheet.",
+        "Durability": "IP52: limited dust ingress protection and resistance to dripping water when tilted up to 15° in test conditions; not rated for immersion.",
+        "Weight": "210 g (Xiaomi India).",
+        "Audio": "Xiaomi lists a bottom-firing speaker with 200% volume boost, a 3.5 mm jack and one microphone. Stereo is not confirmed by the listed speaker description.",
+        "Availability": "India retailer lists model 26020RN1AI. Seller stock, PIN delivery and checkout price are not verified.",
+        "Dimensions/weight": "171.56 mm tall × 79.47 mm wide × 8.15 mm thick; 210 g (Xiaomi India).",
+        "Colours": "Mist Blue, Sunset Orange and Black (Xiaomi India).",
+        "Security/connectivity": "Fingerprint scanner and e-compass; ambient light and proximity sensors are virtual.",
+        "Connectivity/security": "Dual 5G SIM and microSD support; the India sheet does not specify the tray layout or eSIM support.",
+        "Warranty": "The reviewed India retailer lists one year for the handset and six months for in-box accessories, including the battery. Confirm coverage with the seller."
+      },
+      "spec_sources": {
+        "Network": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Chipset": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Display": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Rear camera": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Front camera": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Battery": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Charging": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "RAM/storage": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "OS": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Support": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Box contents": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "GPU": "https://www.unisoc.com/en/product/SmartPhone/T8300",
+        "Connectivity": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Durability": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Weight": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Audio": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Availability": "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157",
+        "Dimensions/weight": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Colours": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Security/connectivity": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Connectivity/security": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+        "Warranty": "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157"
+      },
+      "spec_source_extras": {
+        "Display": [
+          "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157"
+        ]
+      }
+    },
     {"name":"Lava Virat V1 Pro 5G","route":"lava-virat-v1-pro-5g","price_inr":14999,"source":"https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html","manufacturer":"https://shop.lavamobiles.com/","launch_date":"24 August 2026","market_status":"Market-listed; verify current stock","evidence":"India launch coverage lists 6 GB RAM and 128 GB storage. The reviewed Flipkart Spiti Frost listing identifies LXX527; present-day checkout and stock remain unconfirmed.","specs":{"Network":"5G","Chipset":"Unisoc T8200","Display":"HD+ LCD, up to 120 Hz (India launch coverage; sources differ on exact pixel count)","Rear camera":"50 MP main camera (India launch coverage)","Front camera":"8 MP output reported at launch; native resolution unconfirmed","Battery":"6,000 mAh (India launch coverage)","Charging":"Up to 18 W via USB-C (India launch coverage)","RAM/storage":"6 GB physical RAM / 128 GB storage, Spiti Frost LXX527 (reviewed India Flipkart listing)","OS":"Android 16 (India launch coverage)","Availability":"Reviewed India retailer SKU LXX527; current stock and payable price unverified"}},
     {
       "name": "Infinix Smart 20 4G",
