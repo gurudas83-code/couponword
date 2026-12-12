@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from python.product_artwork import GENERIC_CAPTION
-from python.under_15000_buyer_panel import card_spec_summary
+from python.under_15000_buyer_panel import card_spec_summary, listing_observation
 from python.under_15000_standouts import AUDIT_USE, STYLE as STANDOUT_STYLE, standout
 from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, MODEL_SUMMARY_STYLE, SITE, esc, page
 from scripts.sitemap_canonical_audit import PageMetadata
@@ -394,10 +394,16 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
     closing = ""
     if flow:
         _, question, answer, source = flow
-        intro = ('<section id="india-price-availability"><h2>India price and availability</h2>'
-                 + price + availability + "<p>" + _link(model["listing"], "Check this exact India listing")
-                 + "</p></section>" + buyer)
-        price, availability = "", ""
+        observation = listing_observation(model["slug"])
+        if not observation or observation[3] != model["listing"]:
+            raise RuntimeError("Priority price must match the exact India listing")
+        variant, amount, observed_on, retailer = observation
+        intro = (
+            '<section id="india-price-availability"><h2>India price and availability</h2>'
+            f'<p><strong>₹{amount:,}</strong> on Flipkart · <time datetime="{esc(observed_on)}">{esc(observed_on)}</time> (IST)</p>'
+            f'<p><strong>Exact variant:</strong> {esc(variant)}. Price checked directly on the listing, before bank or exchange discounts. '
+            'Stock, delivery and final price depend on your PIN and seller and were not verified at checkout.</p>'
+            + "<p>" + _link(retailer, "Check this exact India listing on Flipkart") + "</p></section>" + buyer)
         closing = (
             '<section id="before-you-pay"><h2>Before you pay</h2>'
             f'<p>Match {esc(model["exact_variant"])} on the listing. Check the selected seller, sealed-box contents, '
