@@ -39,6 +39,16 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertNotIn(old, detail)
             self.assertIn("170 × 77.71 × 8.5 mm (H × W × D)", detail)
             self.assertIn("<span>Weight</span>", detail)
+            self.assertEqual(detail.count('class="spec-tile"'), 6)
+            self.assertNotIn('class="spec-badges"', detail)
+            self.assertIn("HI-846 as the front camera’s sensor model", detail)
+            self.assertIn("three Android OS upgrades", detail)
+            self.assertNotIn("updates (upgrades)", detail)
+            self.assertIn("Can I use two SIMs and a microSD card together?", detail)
+            self.assertNotIn("What should I verify before ordering?", detail)
+            self.assertLess(detail.index("</h1>"), detail.index("₹14,999 dated market reference"))
+            self.assertLess(detail.index("₹14,999 dated market reference"), detail.index('id="buyer-verdict"'))
+            self.assertLess(detail.index('id="buyer-verdict"'), detail.index('class="budget-standout"'))
 
     def test_comparison_has_linked_weights_for_every_exact_model(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))
