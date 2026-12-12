@@ -558,6 +558,15 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn("https://www.poco.in/product-details/C85", c85)
             self.assertIn("₹15,880 listing · above budget", c85)
             self.assertNotIn("<dd>MediaTek Helio", c85)
+            for token in ("Arm Mali-G57 MC2", "211 g", "Bluetooth 5.4", "33 W adapter",
+                          "two years of OS updates", "503 g", "Reliance Digital Black 6 GB / 128 GB"):
+                self.assertIn(token.lower(), c85.lower())
+            matrix = (folder / "compare/index.html").read_text()
+            self.assertNotIn("Not documented in reviewed OEM record", matrix)
+            self.assertIn("Arm Mali-G57 MC2", matrix)
+            from python.phone_box_protection import DATA as BOX_DATA, _block
+            pack = json.loads(BOX_DATA.read_text(encoding="utf-8"))["exact|poco-c85-5g"]
+            self.assertIn("33 W power adapter", _block([], pack, 0))
             self.assertIn("₹14,799 listing · out of stock", pages["lava-shark-2-5g"])
             self.assertIn("₹12,999 listing · out of stock", pages["infinix-smart-20-4g"])
             self.assertIn("No verified current price", pages["karbonn-rebel-4g"])
