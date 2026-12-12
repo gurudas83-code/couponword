@@ -64,7 +64,7 @@ def render():
     for i, (slug,name,variant,price,checked,status,need,chip,screen,bright,battery,box,camera,updates,ip,note,maker,store) in enumerate(ROWS):
         href=f"/phones/under-15000/{slug}/"
         options.append(f'<option value="{price}">{e(name)} · {e(variant)} · {fmt(price)} ({checked})</option>')
-        if i < 3:
+        if i < 4:
             choices.append(f'<article><h3>{e(need)}</h3><p><a href="#buyer-{slug}">{e(name)}</a></p><p>{e(note)}</p></article>')
         table.append(
           f'<tr id="buyer-{slug}"><th scope="row"><a href="{href}">{e(name)}</a><span>{e(variant)}</span></th>'
@@ -118,8 +118,8 @@ def render():
 <p class="muted">This calculator doesn’t retrieve your store fees or offers. It never asks for card details or your address.</p>
 </section>"""
     return f"""<div id="u15-buyer-guide" class="cw-u15-buyer">
-<p>Compare exact Indian variants, what comes in the box and what you may pay in total. Pick by screen, camera or memory, not by the number of specifications listed.</p>{jump}
-<section aria-labelledby="u15-needs"><h2 id="u15-needs">Which one suits you?</h2><div class="cw-u15-choices">{''.join(choices)}</div></section>
+<p>Compare exact Indian variants, what comes in the box and what you may pay in total. Pick by screen, camera, battery or memory—not by the number of specifications listed. These four are the editorial comparison set for this guide.</p>{jump}
+<section aria-labelledby="u15-needs"><h2 id="u15-needs">Our four editorial picks — which one suits you?</h2><div class="cw-u15-choices">{''.join(choices)}</div></section>
 <section id="compare-india-variants" aria-labelledby="u15-compare-heading">
 <h2 id="u15-compare-heading">Compare four exact India variants</h2>
 <p>These phone-only prices exclude bank offers and exchange. 11 December figures were rechecked on the listing; 5 December figures are saved references. No PIN checkout was completed. Check delivery and total before paying.</p>

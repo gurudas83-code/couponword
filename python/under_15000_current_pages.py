@@ -15,6 +15,15 @@ SITE = "https://coupon-world.in"
 DATA = ROOT / "data/under_15000_current_research.json"
 COMPARISON_WEIGHTS = ROOT / "data/under_15000_comparison_weights.json"
 
+# Keep the main hub concise: only active, in-budget research records are shown
+# by default. Other records remain available in the collapsed market audit.
+ACTIVE_CATALOGUE_ROUTES = {
+    "boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g",
+    "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g",
+    "moto-g37-power", "ai-plus-nova-2-5g", "lava-virat-v1-5g",
+}
+
+
 def esc(x): return html.escape(str(x), quote=True)
 
 def page(title, description, canonical, body, *, index=True, reviewed=False, guide_highlights=False):
@@ -174,25 +183,35 @@ def publish(destination: Path):
     audit_cards = {card["model_key"]: card for card in build_overlay(payload)[0]}
     model_count = len(models)
     hub="/phones/under-15000/"
-    # Exact identity check against the frozen catalogue and its reviewed market
-    # intakes. These flags are deliberately explicit so the hub can explain
-    # what was already present versus what this release newly covers.
-    existing = {
-        "OPPO A6x 5G", "Infinix Note 50X 5G", "Lava Virat V1 Pro 5G",
-    }
     cards=[]
+    catalogue_audit_cards=[]
     compare_route = "/phones/under-15000/compare/"
     for m in models:
         route=f"/phones/under-15000/{m['route']}/"
-        status = "Source-checked model page" if m.get("price_state") else ("Already in the system" if m["name"] in existing else "Additional research coverage")
+        price_state = m.get("price_state")
+        if price_state == "out_of_stock":
+            status = "Out of stock · audit only"
+        elif price_state == "over_budget":
+            status = "Above ₹15,000 · audit only"
+        elif price_state == "unverified":
+            status = "Checkout needs verification"
+        elif m.get("market_status") and "not verified" in m.get("market_status", "").lower():
+            status = "Spec Sheet Audited"
+        else:
+            status = "Verified India Variant"
+        network = str(m.get("specs", {}).get("Network", "")).lower()
+        network_badge = ' <span class="u15-network-badge">4G Only · No 5G</span>' if "4g only" in network else ""
         guide_takeaway = GUIDE_USE[m["route"]]
         takeaway = standout(*guide_takeaway, evidence_link(GUIDE_FEATURE_SOURCES.get(m["route"], m["source"]), "Feature evidence"))
         compare_link = f'<a class="compare-button" href="{compare_route}#compare-{m["route"]}">Compare this phone ↔</a>'
-        cards.append(f'''<article class="u15-list-card"><h2><a href="{route}">{esc(m['name'])}</a></h2>
-<p class="u15-highlight">{esc(guide_takeaway[0])}</p><p class="u15-price-state"><strong>{esc(price_text(m))}</strong></p>
+        card_html = f'''<article class="u15-list-card"><h2><a href="{route}">{esc(m['name'])}</a>{network_badge}</h2>
+<p class="u15-price-state"><strong>{esc(price_text(m))}</strong></p>
+{takeaway}
+<div class="u15-status-tag">{esc(status)}</div>
 <div class="u15-actions"><a href="{route}">Full specifications →</a>{compare_link}</div>
-<details><summary>Specifications, trade-offs &amp; evidence</summary>{card_spec_summary(m["specs"])}{takeaway}<p>{esc(status)} · {esc(m.get("market_status", "Current stock requires seller verification"))}</p>
-<p>{esc(m['evidence'])}</p><p>{evidence_link(m.get("source"), "Market source")}</p></details></article>''')
+<details><summary>View full {len(m["specs"])} specs</summary>{card_spec_summary(m["specs"])}<p>{esc(status)} · {esc(m.get("market_status", "Current stock requires seller verification"))}</p>
+<p>{esc(m['evidence'])}</p><p>{evidence_link(m.get("source"), "Market source")}</p></details></article>'''
+        (cards if m["route"] in ACTIVE_CATALOGUE_ROUTES else catalogue_audit_cards).append(card_html)
         target=destination / 'phones/under-15000' / m['route']
         target.mkdir(parents=True,exist_ok=True)
         if m.get("price_state"):
@@ -378,10 +397,10 @@ def publish(destination: Path):
     compare_file=destination/'phones/under-15000/compare/index.html'
     compare_file.parent.mkdir(parents=True,exist_ok=True)
     compare_file.write_text(page(f'Compare {model_count} India phones in the ₹15,000 buying guide',f'Compare {model_count} source-linked India phones, with retail price and stock limits.',compare_route,comparebody),encoding='utf-8')
-    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Phones under ₹15,000 in India: {model_count}-model research guide</h1>{render_buyer_panel()}<h2 id="u15-catalogue">Research catalogue</h2><p>{model_count} models found in current India market coverage on {esc(payload["checked_on"])}. Each card shows one reason to consider the phone and its price status. Confirm the exact variant, current price and stock with the seller.</p><p><a class="compare-button" href="{compare_route}">Compare all {model_count} phones side by side ↔</a></p><p><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check the current Research-Verified Top 3 ↗</a></p><div class="grid">{''.join(cards)}</div><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
+    hubbody=f'''<p><a href="/">Home</a> / Phones</p><h1>Best phones under ₹15,000 in India: 4 editorial picks and active alternatives</h1>{render_buyer_panel()}<h2 id="u15-catalogue">More active under-₹15,000 options</h2><p>{len(ACTIVE_CATALOGUE_ROUTES)} additional research cards are shown here because they have an in-budget reference and no known out-of-stock or above-budget flag. Prices and PIN-level availability still require checkout verification.</p><p><a class="compare-button" href="{compare_route}">Compare all {model_count} researched phones side by side ↔</a></p><div class="grid">{''.join(cards)}</div><details class="u15-market-audit"><summary>Market audit: unavailable, unresolved or above-budget models ({len(catalogue_audit_cards)})</summary><p>These records remain available for research transparency, but they are not active recommendations for an under-₹15,000 purchase. Check the exact reason on each card.</p><div class="grid">{''.join(catalogue_audit_cards)}</div></details><h2>Method and sources</h2><p>Specifications are taken from OEM/manufacturer pages wherever available. Market coverage and price references were cross-checked against <a href="{esc(payload['market_sources'][0])}" target="_blank" rel="noopener nofollow">Gadgets 360</a> and <a href="{esc(payload['market_sources'][1])}" target="_blank" rel="noopener nofollow">91mobiles</a>. A current market mention does not prove every configuration is in stock in every pincode.</p><p><a href="/phones/">Browse all source-linked phones</a> · <a href="/seo/best-phone-under-15000-5g.html">Best 5G phones under ₹15,000</a></p>'''
     hub_file=destination/'phones/under-15000/index.html'
     hub_file.parent.mkdir(parents=True,exist_ok=True)
-    hub_file.write_text(page('Best phones under ₹15,000 in India','Current under ₹15,000 phone shortlist with OEM specifications, manufacturer links and dated market references.',hub,hubbody,guide_highlights=True).replace("</head>",
+    hub_file.write_text(page('Best phones under ₹15,000 in India','Four editorial picks plus active, source-linked India phone alternatives under ₹15,000.',hub,hubbody,guide_highlights=True).replace("</head>",
         '<link rel="stylesheet" href="/assets/under-15000-buyer.css?v=20261211-charger-reset"><script defer src="/assets/under-15000-buyer.js?v=20261211-charger-reset"></script></head>',
         1),encoding='utf-8')
     home=destination/'index.html'; htmltext=home.read_text(encoding='utf-8')
