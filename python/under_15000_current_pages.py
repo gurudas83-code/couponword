@@ -127,6 +127,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
         buyer = """<section id="buyer-verdict"><h2>Who should buy the POCO C85 5G?</h2>
 <p><strong>Consider it if you want 5G and the option to power a compatible accessory from the phone.</strong> The reviewed India listing shows a 6,000 mAh battery, 33 W wired charging and 10 W wired reverse charging. Reverse and input rates are different; check your exact pack for the bundled adapter.</p>
 <h3>Which India variant?</h3><p>The reviewed Power Black listings are 4 GB + 128 GB and 6 GB + 128 GB. They have equal storage, so pick 6 GB if you need more physical RAM. A listing does not establish stock or the final payable price.</p>
+<p>The <a href="https://www.reliancedigital.in/product/poco-c85-5g-128-gb-6-gb-ram-black-mobile-phone-mj70to-9690586">reviewed Reliance Digital Black 6 GB / 128 GB pack</a> lists a 33 W adapter, USB-C cable, SIM tool, case and manual. Check your seller’s pack if choosing a different variant.</p>
 <h3 id="buyer-comparison">POCO C85 5G vs Redmi A7 Pro 5G</h3><p>The <a href="/phones/under-15000/redmi-a7-pro-5g/">Redmi A7 Pro 5G</a> lists 15 W charging and 7.5 W wired reverse charging. The C85 listings quote higher charging rates, but neither figure tells you how fast the phone will charge in everyday use.</p>
 <p><a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad">India POCO C85 4/128 listing</a> · <a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm2003fa46382ff">India POCO C85 6/128 listing</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India comparator specifications</a></p></section>"""
     if model["route"] == "lava-shark-2-5g":
@@ -212,9 +213,9 @@ def publish(destination: Path):
         detail_evidence = m.get("evidence", "")
         spec_heading = "Documented India specifications"
         model_buyer = ""
-        specs_sheet = render_spec_sheet(sheet_rows)
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
+        specs_sheet = render_spec_sheet(sheet_rows)
         if m["route"] == "boltt-ace-5g":
             model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Quick verdict: who should buy the Boltt ACE 5G?</h2>
 <p><strong>Consider it if you want an affordable 5G phone with a large 6.79-inch HD+ display, a 120 Hz refresh rate, a 6,000 mAh battery and Android 16 at launch.</strong> Boltt advertises three Android OS upgrades and four years of security updates. These are advertised support terms, not a guarantee of service quality in every location.</p>
