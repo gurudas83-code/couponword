@@ -1,4 +1,33 @@
 {
+  "exact|poco-c85-5g": {
+    "source": "https://www.reliancedigital.in/product/poco-c85-5g-128-gb-6-gb-ram-black-mobile-phone-mj70to-9690586",
+    "included": [
+      [
+        "33 W power adapter",
+        "33 W पावर अडैप्टर"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "SIM ejector tool",
+        "SIM इजेक्टर"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "User manual",
+        "यूज़र मैनुअल"
+      ]
+    ],
+    "fit_note": [
+      "Verified for the Reliance Digital Black 6 GB / 128 GB listing. The phone takes up to 33 W in and can supply up to 10 W by cable; check other packs separately.",
+      "Reliance Digital की Black 6 GB / 128 GB लिस्टिंग के लिए सत्यापित। फ़ोन 33 W तक चार्ज होता है और केबल से 10 W तक रिवर्स चार्जिंग देता है। दूसरे पैक अलग से जाँचें।"
+    ]
+  },
   "exact|lava-bold-n2-5g": {
     "source": "https://expressnews.asia/2026/06/lava-launches-bold-n2-5g-at-inr-11999-on-amazon/",
     "included": [
