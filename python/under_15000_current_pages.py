@@ -269,7 +269,23 @@ def publish(destination: Path):
                 ("build", "Weight", m["specs"]["Weight"].split(" (", 1)[0], ""),
             ), show_badges=False)
         elif m["route"] == "infinix-note-50x-5g":
-            specs_sheet = render_spec_sheet(sheet_rows, extra_tiles=(
+            # Keep the stored comparison fields intact; normalize only this detail layout.
+            layout = {
+                "Security/connectivity": ("biometric", "Fingerprint and sensors", None),
+                "Connectivity/security": ("nfc", "NFC", None),
+                "Support": ("software_support", "Software support", None),
+                "Display": ("display", "Display", "infinix-note-50x-screen"),
+                "Dimensions/weight": ("dimensions", "Dimensions and weight", "infinix-note-50x-body"),
+            }
+            detail_rows = []
+            for entry in sheet_rows:
+                if entry["label"] == "Box contents":
+                    continue  # The exact pack and source are in Box contents & protection.
+                if entry["label"] in layout:
+                    key, label, anchor = layout[entry["label"]]
+                    entry = dict(entry, key=key, label=label, anchor=anchor)
+                detail_rows.append(entry)
+            specs_sheet = render_spec_sheet(detail_rows, sources_heading="Sources and evidence", extra_tiles=(
                 ("software", "OS", "Android 15", "XOS 15 at launch · 5G"),
                 ("build", "Weight", "195.4 or 198.9 g", "Varies by colour"),
             ), show_badges=False)
@@ -325,14 +341,12 @@ def publish(destination: Path):
 <h3 id="buyer-comparison">moto g37 power vs Redmi 15 5G</h3><p>Both India phones list 7,000 mAh typical. Redmi also documents a 6 GB + 128 GB and an 8 GB + 256 GB option. If you keep large videos offline, compare internal storage as well as the dated price.</p>
 <p><a href="https://www.motorola.in/smartphones-moto-g37-power/p">Motorola India battery specifications</a> · <a href="https://www.motorola.in/smartphones/moto-g-family">Motorola India variant listings</a> · <a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Xiaomi India Redmi 15 specifications</a></p></section>"""
         if m["route"] == "infinix-note-50x-5g":
-            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Infinix Note 50x 5G+?</h2>
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Infinix Note 50X 5G?</h2>
 <p>Consider it if you want 4K rear video and up to 45 W wired charging without paying extra for an adapter in the reviewed India pack.</p>
 <ul><li><strong>Buy if:</strong> You want 128 GB storage, a choice of 6 GB or 8 GB physical RAM, and can live with an HD+ screen.</li>
 <li><strong>Skip or compare first if:</strong> You want Full HD+ for sharper small text, or you need two active SIMs and a microSD card at the same time.</li></ul>
 <h3>India variants</h3><p>Both 6 GB + 128 GB and 8 GB + 128 GB have the same storage; the second adds physical RAM. Extended RAM uses storage.</p>
-<p id="infinix-note-50x-screen"><strong>Screen size:</strong> 6.67 inches diagonal. <strong>Resolution:</strong> 720 × 1600 px (width × height, portrait), HD+.</p>
-<p id="infinix-note-50x-body"><strong>Phone body:</strong> 165.42 mm tall × 76.41 mm wide. Grey/Purple: 7.98 mm and 195.4 g. Green/Pink: 8.18 mm and 198.9 g.</p>
-<h3 id="buyer-comparison">Infinix Note 50x 5G+ vs OPPO A6x 5G</h3><p>Both list up to 45 W wired charging and 120 Hz HD+ screens. Pick based on your needs: the Note 50x offers 8 GB physical RAM and 4K rear recording; the <a href="/phones/under-15000/oppo-a6x-5g/">OPPO A6x</a> lists a larger 6,500 mAh typical battery. Capacity alone does not settle runtime.</p>
+<h3 id="buyer-comparison">Infinix Note 50X 5G vs OPPO A6x 5G</h3><p>Both list up to 45 W wired charging and 120 Hz HD+ screens. Pick based on your needs: the Note 50x offers 8 GB physical RAM and 4K rear recording; the <a href="/phones/under-15000/oppo-a6x-5g/">OPPO A6x</a> lists a larger 6,500 mAh typical battery. Capacity alone does not settle runtime.</p>
 <p><a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India Note 50x specifications</a> · <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India A6x specifications</a></p></section>"""
         if m["route"] == "iqoo-z10-lite-5g":
             oem = "https://www.iqoo.com/in/products/param/z10-lite"
@@ -366,7 +380,7 @@ def publish(destination: Path):
 <p><strong>Box contents:</strong> That seller lists the 18 W charger and cable. An <a href="https://www.cashify.in/review/mivi-one-5g-review-a-strong-first-smartphone-from-mivi">India review</a> also found a case and SIM tool in its test pack, but don't assume those extras come with the retailer variant.</p>
 <h3 id="buyer-comparison">Mivi One 5G vs Boltt ACE 5G</h3><p>Mivi lists two Android OS upgrades but does not state a security-update term. <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> lists three OS updates and four years of security support. Compare that stated support and the exact variant rather than treating 5G alone as a reason to pick one.</p>
 <p><a href="https://www.mivi.in/mivi-one">Mivi India product and support details</a> · <a href="https://boltt.com/products/ace-5g">Boltt India support and specifications</a></p></section>"""
-        source_links = "" if m["route"] == "boltt-ace-5g" else f'<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m["source"])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul>'
+        source_links = "" if m["route"] in {"boltt-ace-5g", "infinix-note-50x-5g"} else f'<h2>OEM and source links</h2><ul>{"<li>" + maker_link + "</li>" if maker_link else ""}<li><a href="{esc(m["source"])}" target="_blank" rel="noopener nofollow">Primary specification/market source ↗</a></li></ul>'
         editorial_additions = ""
         if m["route"] == "boltt-ace-5g":
             editorial_additions = """<section class="review-box" id="daily-use"><h2>What these specifications mean in daily use</h2><ul><li><strong>6.79-inch HD+ display:</strong> The 120 Hz rate should make scrolling and animations feel smoother; 120 Hz does not mean Full HD+ resolution.</li><li><strong>6,000 mAh battery:</strong> This is a high-capacity battery on paper, but real endurance still depends on brightness, 5G signal, gaming and app use.</li><li><strong>233 g weight:</strong> The phone may feel substantial in one-hand use, especially with a case.</li><li><strong>64 MP camera:</strong> Megapixel count alone does not guarantee better photos. Treat it as an everyday camera choice, not proof of flagship-level imaging.</li></ul></section><section class="review-box" id="evidence-limits"><h2>What we could not independently confirm</h2><ul><li>Exact India 5G band list</li><li>Exact charging limit and in-box adapter wattage</li><li>Official IP rating</li><li>NFC availability</li><li>3.5 mm headphone-jack availability</li><li>Seller-specific return, replacement and service experience</li></ul><p class="muted">These are left unconfirmed rather than filled with assumptions. Check the exact seller listing before payment.</p></section><section class="review-box" id="before-you-pay"><h2>Before you pay</h2><ul><li>Confirm the exact RAM and storage variant.</li><li>Check the final payable price, delivery charge and any conditional bank offer.</li><li>Confirm the seller’s return window and warranty route.</li><li>Verify the box contents for the exact pack.</li><li>Check the model name, colour and storage before payment.</li><li>Save the invoice and record the unboxing for any future claim.</li></ul></section><section class="review-box" id="buyer-faq"><h2>Boltt ACE 5G buyer FAQ</h2><details><summary>Is this a battery-first phone?</summary><p>It is a reasonable option for buyers prioritising battery capacity, but capacity alone does not establish a fixed number of hours.</p></details><details><summary>Is it a camera phone?</summary><p>The camera should be judged as an everyday option. The 64 MP label alone is not evidence of advanced low-light or flagship-level results.</p></details><details><summary>Is the charger included?</summary><p>The reviewed box record lists a charger, but confirm the exact seller pack and adapter wattage before paying.</p></details><details><summary>Who should avoid it?</summary><p>Compare alternatives first if you need a lightweight phone, a confirmed IP rating, confirmed NFC or headphone-jack support, or confirmed fast-charging wattage.</p></details><details><summary>Can I use two SIMs and a microSD card together?</summary><p>The reviewed Midnight Black 6 GB / 128 GB India listing describes a hybrid slot: choose either a second nano-SIM or a microSD card in the shared position. Check the tray on other variants before buying. <a href="https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4">Reviewed India variant</a>.</p></details></section>"""
@@ -393,9 +407,13 @@ def publish(destination: Path):
 </ul></section><section class="review-box" id="buyer-faq"><h2>Infinix Note 50X 5G buyer FAQ</h2>
 <details><summary>Does 120 Hz mean Full HD+?</summary><p>No. It can make scrolling smoother, but the screen still has an HD+ resolution of 720 × 1,600 pixels.</p></details>
 <details><summary>Can I use two nano-SIMs and a microSD card together?</summary><p>No. Infinix India lists two nano-SIMs or one nano-SIM plus a microSD card. If you need both SIM slots, plan around the 128 GB internal storage.</p></details>
+<details><summary>Does it have a 3.5 mm headphone jack?</summary><p>Infinix lists USB-C for wired earphones, not a 3.5 mm jack. For wired listening, use compatible USB-C earphones or a compatible adapter. The phone has dual speakers with DTS. <a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India audio specifications</a>.</p></details>
+<details><summary>Is a 45 W charger included in the India box?</summary><p>Yes, for the reviewed Sunset Spice Pink 8 GB / 128 GB X6857B pack. The <a href="https://www.flipkart.com/infinix-note-50x-5g-45w-charger-box-ai-sunset-spice-pink-128-gb/p/itm012aed121baec">exact listing</a> includes the adapter, cable, soft film and TPU case. <a href="https://www.carlcare.in/in/service-policy/infinix/">Carlcare India</a> lists six months for the in-box charger and cable under its limited warranty.</p></details>
 <details><summary>Does 45 W apply when charging another device?</summary><p>No. Infinix lists up to 45 W to charge the phone and up to 10 W for reverse charging. <a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India specifications</a>.</p></details>
 </section>"""
         reference = f'<p><strong>₹{m["price_inr"]:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p>'
+        if m["route"] == "infinix-note-50x-5g":
+            reference = '<section class="review-box" id="india-price-availability"><h2>India price and availability</h2>' + reference + '</section>'
         opening = reference + model_buyer + takeaway if m["route"] in ("boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g", "infinix-note-50x-5g") else takeaway + model_buyer + reference
         detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{opening}<p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}{editorial_additions}{source_links}<p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         if m["route"] == "lava-virat-v1-pro-5g":
