@@ -376,6 +376,31 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
+    def test_virat_v1_pro_shows_unisoc_gpu_in_both_views(self):
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "lava-virat-v1-pro-5g")
+        source = "https://www.unisoc.com/en/product/SmartPhoneUS/T8200"
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        self.assertEqual(model["spec_sources"]["GPU"], source)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            table = (pages / "compare/index.html").read_text()
+            detail = (pages / "lava-virat-v1-pro-5g/index.html").read_text()
+            rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
+                    for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                    if key != "Specification"]
+            self.assertEqual(len(rows), 22)
+            cells = "".join(row[9] for row in rows)
+            self.assertEqual(cells.count(">Evidence"), 22)
+            self.assertNotIn("Not documented in reviewed OEM record", cells)
+            for html in (cells, detail):
+                self.assertIn("Arm Mali-G57 MC2 @ 850 MHz", html)
+                self.assertIn(source, html)
+                self.assertIn("Wi-Fi 5, Bluetooth 5.4", html)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)

@@ -526,7 +526,86 @@
         ]
       }
     },
-    {"name":"Lava Virat V1 Pro 5G","route":"lava-virat-v1-pro-5g","price_inr":14999,"source":"https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html","manufacturer":"https://shop.lavamobiles.com/","launch_date":"24 August 2026","market_status":"Market-listed; verify current stock","evidence":"India launch coverage lists 6 GB RAM and 128 GB storage. The reviewed Flipkart Spiti Frost listing identifies LXX527; present-day checkout and stock remain unconfirmed.","specs":{"Network":"5G","Chipset":"Unisoc T8200","Display":"HD+ LCD, up to 120 Hz (India launch coverage; sources differ on exact pixel count)","Rear camera":"50 MP main camera (India launch coverage)","Front camera":"8 MP output reported at launch; native resolution unconfirmed","Battery":"6,000 mAh (India launch coverage)","Charging":"Up to 18 W via USB-C (India launch coverage)","RAM/storage":"6 GB physical RAM / 128 GB storage, Spiti Frost LXX527 (reviewed India Flipkart listing)","OS":"Android 16 (India launch coverage)","Availability":"Reviewed India retailer SKU LXX527; current stock and payable price unverified"}},
+    {
+      "name": "Lava Virat V1 Pro 5G",
+      "route": "lava-virat-v1-pro-5g",
+      "price_inr": 14999,
+      "source": "https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html",
+      "manufacturer": "https://shop.lavamobiles.com/",
+      "launch_date": "24 August 2026",
+      "market_status": "₹14,999 Flipkart listing checked 12 December 2026; verify checkout for your PIN",
+      "evidence": "India launch coverage lists 6 GB RAM and 128 GB storage. The reviewed Flipkart Spiti Frost listing identifies LXX527; present-day checkout and stock remain unconfirmed.",
+      "specs": {
+        "Network": "5G, 4G LTE/VoLTE, 3G and 2G listed for LXX527. Exact India 5G bands not confirmed.",
+        "Chipset": "UNISOC T8200 (6 nm, octa-core). UNISOC quotes 2.3 GHz for the platform; the retailer’s 2.6 GHz claim conflicts.",
+        "Display": "6.745 inches (17.13 cm), HD+ 720 × 1600 pixels per exact retailer; up to 120 Hz per Lava launch release.",
+        "Rear camera": "50 MP main camera; up to 2K at 30 fps on the reviewed Sikkim Midnight unit.",
+        "Front camera": "8 MP; up to 1080p at 30 fps on the reviewed Sikkim Midnight unit.",
+        "Battery": "6,000 mAh listed; separate rated minimum not stated.",
+        "Charging": "Up to 18 W wired USB-C at launch. An 18 W adapter was seen in the Sikkim Midnight unboxing.",
+        "RAM/storage": "6 GB physical RAM / 128 GB storage. The Sikkim Midnight review identifies LPDDR4X and UFS 2.2. Up to 6 GB virtual RAM uses storage.",
+        "OS": "Android 16 at launch.",
+        "Support": "One Android OS upgrade and two years of security updates announced at launch.",
+        "Box contents": "Spiti Frost listing: handset, USB-C cable, charger, SIM ejector and back cover. Sikkim Midnight review shows an 18 W adapter; verify your pack.",
+        "GPU": "Arm Mali-G57 MC2 @ 850 MHz (UNISOC T8200 platform specification).",
+        "Connectivity": "Wi-Fi 5, Bluetooth 5.4, hotspot, USB tethering and OTG listed for LXX527; USB-C shown in the handset review.",
+        "Durability": "IP64 dust and splash resistance, not intended for immersion.",
+        "Weight": "207 g per the reviewed India listing.",
+        "Audio": "One bottom-firing speaker, 3.5 mm jack, and two microphones on the reviewed Sikkim Midnight unit.",
+        "Availability": "₹14,999 on Flipkart for Spiti Frost 6 GB / 128 GB (LXX527), Truenet Commerce, checked 12 December 2026. PIN stock, final price and delivery not verified.",
+        "Dimensions/weight": "168.29 mm tall × 77.64 mm wide × 8.68 mm thick; 207 g, per the exact India listing.",
+        "Colours": "Spiti Frost and Sikkim Midnight; verify exact colour stock.",
+        "Security/connectivity": "Side fingerprint sensor and face unlock stated at launch; LXX527 listing also names accelerometer, gyro, geomagnetic, light and proximity sensors.",
+        "Connectivity/security": "Dual nano-SIM and up to 1 TB microSD. Launch material calls the tray hybrid; listing fields and hands-on reporting conflict, so exact layout is unconfirmed.",
+        "Warranty": "Reviewed Flipkart listing shows one year on the handset and six months on in-box accessories; terms apply."
+      },
+      "sale_date": "31 August 2026",
+      "spec_sources": {
+        "Network": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Chipset": "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
+        "Display": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Rear camera": "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html",
+        "Front camera": "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html",
+        "Battery": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Charging": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "RAM/storage": "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html",
+        "OS": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "Support": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "Box contents": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "GPU": "https://www.unisoc.com/en/product/SmartPhoneUS/T8200",
+        "Connectivity": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Durability": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "Weight": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Audio": "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html",
+        "Availability": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Dimensions/weight": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+        "Colours": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "Security/connectivity": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "Connectivity/security": "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999",
+        "Warranty": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
+      },
+      "spec_source_extras": {
+        "Display": [
+          "https://www.chennaipatrika.com/post/lava-expands-virat-series-with-the-all-new-pro-at-inr-13999"
+        ],
+        "Chipset": [
+          "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
+        ],
+        "Charging": [
+          "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html"
+        ],
+        "Box contents": [
+          "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html"
+        ],
+        "Security/connectivity": [
+          "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
+        ],
+        "Connectivity/security": [
+          "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
+          "https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html"
+        ]
+      }
+    },
     {
       "name": "Infinix Smart 20 4G",
       "route": "infinix-smart-20-4g",
