@@ -208,6 +208,19 @@ def publish(destination: Path):
         field_sources = m.get("spec_sources", {})
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
+        if m["route"] == "boltt-ace-5g":
+            boltt_labels = {
+                "Security/connectivity": "Biometrics & security",
+                "Connectivity/security": "SIM & sensors",
+                "Dimensions/weight": "Dimensions",
+            }
+            sheet_rows = [
+                dict(row,
+                     label=boltt_labels.get(row["label"], row["label"]),
+                     value=(row["value"].split("; 233 g is listed", 1)[0]
+                            if row["label"] == "Dimensions/weight" else row["value"]))
+                for row in sheet_rows
+            ]
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_spec_completeness_reviews import extra_spec_entries
             verified = source_manifest()["models"]["lava|virat v1 pro 5g"]["fields"]
