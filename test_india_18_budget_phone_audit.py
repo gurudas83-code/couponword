@@ -5,7 +5,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 from python.india_18_budget_phone_audit import (
-    AUDIT_IMAGE, AUDIT_IMAGE_ALT, AUDIT_IMAGE_LABEL, HUB, SITE, bucket,
+    AUDIT_IMAGE, AUDIT_IMAGE_ALT, AUDIT_IMAGE_LABEL, BUYER_FLOW, HUB, SITE, bucket,
     validate_audit, load_audit, _spec_sources, _ensure_visual_asset,
     _availability_text, _listing_note,
 )
@@ -77,7 +77,17 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 self.assertFalse(card["current_stock_verified"])
                 self.assertFalse(card["purchase_eligible"])
                 page = (root / route.strip("/") / "index.html").read_text(encoding="utf-8")
-                self.assertIn("Standout feature", page)
+                priority = route.rstrip("/").rsplit("/", 1)[-1] in BUYER_FLOW
+                if priority:
+                    self.assertNotIn("<strong>Standout feature:</strong>", page)
+                    self.assertIn("Skip or compare first if:", page)
+                    self.assertIn("12-12", page)
+                    self.assertNotIn("<strong>Checked observation:</strong>", page)
+                    self.assertIn('aria-label="Breadcrumb"', page)
+                    self.assertIn("protection <small>", page)
+                    self.assertNotIn("Box contents not verified for this India pack", page)
+                else:
+                    self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
                 self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                 self.assertIn('alt="' + AUDIT_IMAGE_ALT + '" width="128" height="96" loading="eager"', page)
@@ -86,10 +96,11 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 if card["model_key"] == "samsung|galaxy m36 5g":
                     self.assertIn("As an Amazon Associate I earn from qualifying purchases", page)
                 if card["model_key"] in {"samsung|galaxy m35 5g", "realme|p1 5g"}:
-                    self.assertIn("Retailer inventory signal displayed", page)
+                    if not priority:
+                        self.assertIn("Retailer inventory signal displayed", page)
                     self.assertNotRegex(page.lower(), r"limited stock|\b(?:one|[12]) left\b")
                 self.assertIn('href="' + models[card["model_key"]]["manufacturer"].replace("&", "&amp;") + '"', page)
-                self.assertIn("No checkout PIN was verified", page)
+                self.assertIn("were not verified at checkout" if priority else "No checkout PIN was verified", page)
                 self.assertIn("Historical launch price", page)
                 self.assertNotIn('"@type": "Offer"', page)
                 if "noindex,follow" not in page:
