@@ -281,7 +281,8 @@ def publish(destination: Path):
         at = re.search(r'<section\b[^>]*\bid="specifications"[^>]*>', page)
         if route in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/",
                      "/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/",
-                     "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/"):
+                     "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/",
+                     "/phones/under-15000/infinix-note-50x-5g/"):
             at = re.search(r'<section\b[^>]*\bid="before-you-pay"[^>]*>', page) or at
         if not at:
             head = re.search(r'</h1\s*>', page, flags=re.I)
@@ -290,7 +291,7 @@ def publish(destination: Path):
             pos = head.end()
         else:
             pos = at.start()
-        block = _block(cards, note, int(route.startswith("/hi/")), spaced_badge=route in PRIORITY_BOXES)
+        block = _block(cards, note, int(route.startswith("/hi/")), spaced_badge=route in PRIORITY_BOXES or route == "/phones/under-15000/infinix-note-50x-5g/")
         page = page[:pos] + block + page[pos:]
         page = page.replace("</head>", STYLE + "</head>", 1)
         p.write_text(page, encoding="utf-8")
