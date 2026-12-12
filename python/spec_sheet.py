@@ -123,7 +123,7 @@ def _note(group: str, note: str, hi: bool) -> str:
     return note
 
 
-def tiles(entries: list[dict], hi: bool = False) -> str:
+def tiles(entries: list[dict], hi: bool = False, *, extra_tiles=()) -> str:
     size = _find(entries, ["display_inches", "display_size_description"], re.compile(r"display size|स्क्रीन साइज़|डिस्प्ले साइज़", re.I))
     if not size:
         details = _find(entries, ["display_type_description", "display"], re.compile(r"^display( details)?$", re.I))
@@ -166,7 +166,7 @@ def tiles(entries: list[dict], hi: bool = False) -> str:
         if gid == "performance" and main:
             main = re.split(r"[,;]", main)[0].strip()
         filled.append((gid, label, main, note))
-    rows = [r for r in filled if r[2]]
+    rows = [r for r in (*filled, *extra_tiles) if r[2]]
     if len(rows) < 2:
         return ""
     out = []
@@ -175,7 +175,8 @@ def tiles(entries: list[dict], hi: bool = False) -> str:
         separator = '<span class="spec-tile-sep" aria-hidden="true"> · </span>' if note else ""
         out.append(f'<div class="spec-tile"><span class="spec-tile-label">{icon(gid)}{esc(label)}</span>'
                    f'<strong title="{esc(main)}">{esc(_short(main, 24))}</strong>{separator}{small}</div>')
-    return '<div class="spec-tiles">' + "".join(out) + "</div>"
+    grid_class = "spec-tiles spec-tiles-balanced" if extra_tiles else "spec-tiles"
+    return f'<div class="{grid_class}">' + "".join(out) + "</div>"
 
 
 def badges(entries: list[dict], hi: bool = False) -> str:
@@ -219,7 +220,7 @@ def badges(entries: list[dict], hi: bool = False) -> str:
 
 
 def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None = None,
-           sources_note: str = "", show_tiles: bool = True) -> str:
+           sources_note: str = "", show_tiles: bool = True, extra_tiles=(), show_badges: bool = True) -> str:
     """entries: dicts with key, label, value and optional source / source_label."""
     entries = [dict(e, value=str(e["value"])) for e in entries if str(e.get("value") or "").strip()]
     if not entries:
@@ -268,6 +269,6 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
         sections.append('<section class="spec-group spec-group-sources"><h3 class="spec-group-title">' + icon("other")
                         + esc(sources_heading or ("स्रोत" if hi else "Sources")) + '</h3><p class="spec-sheet-sources">'
                         + links + (" " if links and sources_note else "") + sources_note + "</p></section>")
-    head = (tiles(entries, hi) if show_tiles else "") + badges(entries, hi)
+    head = (tiles(entries, hi, extra_tiles=extra_tiles) if show_tiles else "") + (badges(entries, hi) if show_badges else "")
     return f'<div class="cw-spec-sheet">{head}<div class="spec-sheet">{"".join(sections)}</div></div>'
 
