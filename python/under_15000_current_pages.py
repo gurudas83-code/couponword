@@ -212,9 +212,9 @@ def publish(destination: Path):
         detail_evidence = m.get("evidence", "")
         spec_heading = "Documented India specifications"
         model_buyer = ""
-        specs_sheet = render_spec_sheet(sheet_rows)
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
+        specs_sheet = render_spec_sheet(sheet_rows)
         if m["route"] == "boltt-ace-5g":
             model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Quick verdict: who should buy the Boltt ACE 5G?</h2>
 <p><strong>Consider it if you want an affordable 5G phone with a large 6.79-inch HD+ display, a 120 Hz refresh rate, a 6,000 mAh battery and Android 16 at launch.</strong> Boltt advertises three Android OS upgrades and four years of security updates. These are advertised support terms, not a guarantee of service quality in every location.</p>
