@@ -41,7 +41,7 @@
       "error_type": "ValueError"
     }
   ],
-  "refreshed_at_utc": "2026-12-11T04:38:58.753226+00:00",
+  "refreshed_at_utc": "2026-12-12T04:28:25.239315+00:00",
   "offers": [
     {
       "model_key": "poco|x7 pro 5g",
@@ -62,9 +62,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:29.365720+00:00",
-      "observed_at": "2026-12-11T04:37:29.365720+00:00",
-      "last_checked": "2026-12-11T04:37:29.365720+00:00",
+      "checked_at": "2026-12-12T04:27:01.733151+00:00",
+      "observed_at": "2026-12-12T04:27:01.733151+00:00",
+      "last_checked": "2026-12-12T04:27:01.733151+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -73,13 +73,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "b6505477-883f-424a-a2b1-b5b5d75f6706",
+        "provider_request_id": "052e3167-388c-42e4-b978-2f1e063ac15a",
         "provider_query": "POCO X7 Pro 5G",
         "pincode": "110001",
         "ram_gb": 12,
         "storage_gb": 256,
         "color": "Obsidian Black",
-        "evidence_observed_at": "2026-12-11T04:37:29.365720+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:01.733151+00:00"
       }
     },
     {
@@ -101,9 +101,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:32.297092+00:00",
-      "observed_at": "2026-12-11T04:37:32.297092+00:00",
-      "last_checked": "2026-12-11T04:37:32.297092+00:00",
+      "checked_at": "2026-12-12T04:27:04.382822+00:00",
+      "observed_at": "2026-12-12T04:27:04.382822+00:00",
+      "last_checked": "2026-12-12T04:27:04.382822+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -112,13 +112,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "dde3843e-5f76-4eae-9f4a-63fe33329791",
+        "provider_request_id": "c68fe02c-7b01-4869-8752-a14ffc4bb73b",
         "provider_query": "POCO M8 Power 5G",
         "pincode": "110001",
         "ram_gb": 6,
         "storage_gb": 128,
         "color": "Blaze Orange",
-        "evidence_observed_at": "2026-12-11T04:37:32.297092+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:04.382822+00:00"
       }
     },
     {
@@ -130,7 +130,7 @@
       "model": "N6 5G",
       "variant": "6GB/128GB · Fresh Mint",
       "title": "OnePlus N6 5G (Fresh Mint, 128 GB)",
-      "price": 26500.0,
+      "price": 26893.0,
       "mrp": 33999.0,
       "currency": "INR",
       "availability": "in_stock",
@@ -140,9 +140,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:35.635743+00:00",
-      "observed_at": "2026-12-11T04:37:35.635743+00:00",
-      "last_checked": "2026-12-11T04:37:35.635743+00:00",
+      "checked_at": "2026-12-12T04:27:07.500546+00:00",
+      "observed_at": "2026-12-12T04:27:07.500546+00:00",
+      "last_checked": "2026-12-12T04:27:07.500546+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -151,13 +151,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "aae5b1fb-e1bd-4c9d-ac31-c53e8de6f12e",
+        "provider_request_id": "e737094a-638e-4e6c-8531-f7d21e71b0b4",
         "provider_query": "OnePlus N6 5G",
         "pincode": "110001",
         "ram_gb": 6,
         "storage_gb": 128,
         "color": "Fresh Mint",
-        "evidence_observed_at": "2026-12-11T04:37:35.635743+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:07.500546+00:00"
       }
     },
     {
@@ -169,8 +169,8 @@
       "model": "Redmi Note 15 5G",
       "variant": "8GB/128GB · Glacier Blue",
       "title": "REDMI Note 15 5G (Glacier Blue, 128 GB)",
-      "price": 31974.0,
-      "mrp": 32999.0,
+      "price": 31999.0,
+      "mrp": 36999.0,
       "currency": "INR",
       "availability": "in_stock",
       "product_url": "https://www.flipkart.com/-/p/-?pid=MOBHJHPUACM2SDPW",
@@ -179,9 +179,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:38.624066+00:00",
-      "observed_at": "2026-12-11T04:37:38.624066+00:00",
-      "last_checked": "2026-12-11T04:37:38.624066+00:00",
+      "checked_at": "2026-12-12T04:27:10.234287+00:00",
+      "observed_at": "2026-12-12T04:27:10.234287+00:00",
+      "last_checked": "2026-12-12T04:27:10.234287+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -190,13 +190,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "6cf0b940-1192-4a10-a998-91c1f8a73162",
+        "provider_request_id": "6dfe86fd-2eea-45dc-95df-3c6e016e53c4",
         "provider_query": "Redmi Note 15 5G",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 128,
         "color": "Glacier Blue",
-        "evidence_observed_at": "2026-12-11T04:37:38.624066+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:10.234287+00:00"
       }
     },
     {
@@ -218,9 +218,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:41.898181+00:00",
-      "observed_at": "2026-12-11T04:37:41.898181+00:00",
-      "last_checked": "2026-12-11T04:37:41.898181+00:00",
+      "checked_at": "2026-12-12T04:27:13.367465+00:00",
+      "observed_at": "2026-12-12T04:27:13.367465+00:00",
+      "last_checked": "2026-12-12T04:27:13.367465+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -229,13 +229,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "f2d16154-997b-4ff8-a99c-31b295fe7639",
+        "provider_request_id": "8c448651-1568-40d4-8982-799b5bf312eb",
         "provider_query": "Infinix GT 30 Pro",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 256,
         "color": "Dark Flare",
-        "evidence_observed_at": "2026-12-11T04:37:41.898181+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:13.367465+00:00"
       }
     },
     {
@@ -257,9 +257,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:44.176892+00:00",
-      "observed_at": "2026-12-11T04:37:44.176892+00:00",
-      "last_checked": "2026-12-11T04:37:44.176892+00:00",
+      "checked_at": "2026-12-12T04:27:15.439109+00:00",
+      "observed_at": "2026-12-12T04:27:15.439109+00:00",
+      "last_checked": "2026-12-12T04:27:15.439109+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -268,13 +268,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "42e91997-2a60-46bc-8f2b-879e248455e6",
+        "provider_request_id": "1e9a25a7-a8a1-4ec8-963f-52a7c58c7768",
         "provider_query": "Motorola Edge 60 Fusion",
         "pincode": "110001",
         "ram_gb": 12,
         "storage_gb": 256,
         "color": "PANTONE Amazonite",
-        "evidence_observed_at": "2026-12-11T04:37:44.176892+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:15.439109+00:00"
       }
     },
     {
@@ -296,9 +296,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:50.609134+00:00",
-      "observed_at": "2026-12-11T04:37:50.609134+00:00",
-      "last_checked": "2026-12-11T04:37:50.609134+00:00",
+      "checked_at": "2026-12-12T04:27:21.340460+00:00",
+      "observed_at": "2026-12-12T04:27:21.340460+00:00",
+      "last_checked": "2026-12-12T04:27:21.340460+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -307,37 +307,37 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "165dd38a-5429-484a-beb1-3b46411fe874",
+        "provider_request_id": "b968b2cd-183d-4b1f-b0bf-9ce3ac7461b6",
         "provider_query": "Samsung Galaxy A36 5G",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 128,
         "color": "Awesome Lavender",
-        "evidence_observed_at": "2026-12-11T04:37:50.609134+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:21.340460+00:00"
       }
     },
     {
       "model_key": "samsung|galaxy f70 pro 5g",
       "product_id": "samsung|galaxy f70 pro 5g",
       "retailer": "flipkart",
-      "retailer_product_id": "MOBHZ8YSUXXHYGBR",
+      "retailer_product_id": "MOBHZ8YSB7NVXSGY",
       "brand": "Samsung",
       "model": "Galaxy F70 Pro 5G",
-      "variant": "8GB/128GB · Alpha Black",
+      "variant": "6GB/128GB · Alpha Black",
       "title": "Samsung Galaxy F70 Pro 5G (Alpha Black, 128 GB)",
-      "price": 41999.0,
-      "mrp": 49999.0,
+      "price": 37999.0,
+      "mrp": 46999.0,
       "currency": "INR",
       "availability": "in_stock",
-      "product_url": "https://www.flipkart.com/-/p/-?pid=MOBHZ8YSUXXHYGBR",
-      "affiliate_url": "https://www.flipkart.com/-/p/-?pid=MOBHZ8YSUXXHYGBR",
+      "product_url": "https://www.flipkart.com/-/p/-?pid=MOBHZ8YSB7NVXSGY",
+      "affiliate_url": "https://www.flipkart.com/-/p/-?pid=MOBHZ8YSB7NVXSGY",
       "source": "quickcommerce_authorized_api",
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:37:53.853190+00:00",
-      "observed_at": "2026-12-11T04:37:53.853190+00:00",
-      "last_checked": "2026-12-11T04:37:53.853190+00:00",
+      "checked_at": "2026-12-12T04:27:24.405642+00:00",
+      "observed_at": "2026-12-12T04:27:24.405642+00:00",
+      "last_checked": "2026-12-12T04:27:24.405642+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -346,13 +346,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "29edbba6-1296-4a0d-975b-8965f79d79ec",
+        "provider_request_id": "7b531ebf-eb93-4cd9-88c0-f4e6140510e8",
         "provider_query": "Samsung Galaxy F70 Pro 5G",
         "pincode": "110001",
-        "ram_gb": 8,
+        "ram_gb": 6,
         "storage_gb": 128,
         "color": "Alpha Black",
-        "evidence_observed_at": "2026-12-11T04:37:53.853190+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:24.405642+00:00"
       }
     },
     {
@@ -364,7 +364,7 @@
       "model": "Galaxy M17 5G",
       "variant": "4GB/128GB · Sapphire Black",
       "title": "Samsung Galaxy M17 5G (Sapphire Black, 128 GB)",
-      "price": 18760.0,
+      "price": 18499.0,
       "mrp": 20999.0,
       "currency": "INR",
       "availability": "in_stock",
@@ -374,9 +374,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:00.618395+00:00",
-      "observed_at": "2026-12-11T04:38:00.618395+00:00",
-      "last_checked": "2026-12-11T04:38:00.618395+00:00",
+      "checked_at": "2026-12-12T04:27:30.524307+00:00",
+      "observed_at": "2026-12-12T04:27:30.524307+00:00",
+      "last_checked": "2026-12-12T04:27:30.524307+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -385,13 +385,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "4f90aa82-0743-445c-ba46-8ce9df6743f7",
+        "provider_request_id": "3478abac-4b16-4812-b48a-42cefa9e05b0",
         "provider_query": "Samsung Galaxy M17 5G",
         "pincode": "110001",
         "ram_gb": 4,
         "storage_gb": 128,
         "color": "Sapphire Black",
-        "evidence_observed_at": "2026-12-11T04:38:00.618395+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:30.524307+00:00"
       }
     },
     {
@@ -413,9 +413,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:03.830053+00:00",
-      "observed_at": "2026-12-11T04:38:03.830053+00:00",
-      "last_checked": "2026-12-11T04:38:03.830053+00:00",
+      "checked_at": "2026-12-12T04:27:33.732077+00:00",
+      "observed_at": "2026-12-12T04:27:33.732077+00:00",
+      "last_checked": "2026-12-12T04:27:33.732077+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -424,13 +424,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "ace4dbfe-3107-4b9c-9a53-fc06cbd2fc0f",
+        "provider_request_id": "313b76f0-51d8-4e4a-8cc4-b767c00bf589",
         "provider_query": "Samsung Galaxy A27 5G",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 128,
         "color": "Light Green",
-        "evidence_observed_at": "2026-12-11T04:38:03.830053+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:33.732077+00:00"
       }
     },
     {
@@ -452,9 +452,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:07.141171+00:00",
-      "observed_at": "2026-12-11T04:38:07.141171+00:00",
-      "last_checked": "2026-12-11T04:38:07.141171+00:00",
+      "checked_at": "2026-12-12T04:27:36.740574+00:00",
+      "observed_at": "2026-12-12T04:27:36.740574+00:00",
+      "last_checked": "2026-12-12T04:27:36.740574+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -463,13 +463,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "9667ba64-0eba-4b12-8d94-4f546b69afae",
+        "provider_request_id": "deaa7715-a311-40e9-a148-440807bd2014",
         "provider_query": "POCO X8 5G",
         "pincode": "110001",
         "ram_gb": 6,
         "storage_gb": 128,
         "color": "Black",
-        "evidence_observed_at": "2026-12-11T04:38:07.141171+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:36.740574+00:00"
       }
     },
     {
@@ -491,9 +491,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:13.833187+00:00",
-      "observed_at": "2026-12-11T04:38:13.833187+00:00",
-      "last_checked": "2026-12-11T04:38:13.833187+00:00",
+      "checked_at": "2026-12-12T04:27:42.926199+00:00",
+      "observed_at": "2026-12-12T04:27:42.926199+00:00",
+      "last_checked": "2026-12-12T04:27:42.926199+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -502,13 +502,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "8b97e7c2-44ea-490e-819d-b6126d0ea0d9",
+        "provider_request_id": "4aab4717-b818-46c3-a519-460054e7bc16",
         "provider_query": "OPPO A5x",
         "pincode": "110001",
         "ram_gb": 4,
         "storage_gb": 128,
         "color": "Laser White",
-        "evidence_observed_at": "2026-12-11T04:38:13.833187+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:42.926199+00:00"
       }
     },
     {
@@ -530,9 +530,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:17.138576+00:00",
-      "observed_at": "2026-12-11T04:38:17.138576+00:00",
-      "last_checked": "2026-12-11T04:38:17.138576+00:00",
+      "checked_at": "2026-12-12T04:27:45.975553+00:00",
+      "observed_at": "2026-12-12T04:27:45.975553+00:00",
+      "last_checked": "2026-12-12T04:27:45.975553+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -541,13 +541,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "6bbef6a5-c19e-4599-9a00-cc0b6b844c59",
+        "provider_request_id": "69b862dd-2785-4414-bbda-02554c8d429b",
         "provider_query": "POCO M7 Pro",
         "pincode": "110001",
         "ram_gb": 6,
         "storage_gb": 128,
         "color": "Lavender Frost",
-        "evidence_observed_at": "2026-12-11T04:38:17.138576+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:45.975553+00:00"
       }
     },
     {
@@ -569,9 +569,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:20.422345+00:00",
-      "observed_at": "2026-12-11T04:38:20.422345+00:00",
-      "last_checked": "2026-12-11T04:38:20.422345+00:00",
+      "checked_at": "2026-12-12T04:27:49.119668+00:00",
+      "observed_at": "2026-12-12T04:27:49.119668+00:00",
+      "last_checked": "2026-12-12T04:27:49.119668+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -580,13 +580,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "4b175a5c-d763-4cd9-9425-dfe7acd6979a",
+        "provider_request_id": "aa0dcfa3-0173-4099-8904-e4a29149e857",
         "provider_query": "realme P3",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 128,
         "color": "Comet Grey",
-        "evidence_observed_at": "2026-12-11T04:38:20.422345+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:49.119668+00:00"
       }
     },
     {
@@ -608,9 +608,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:23.649554+00:00",
-      "observed_at": "2026-12-11T04:38:23.649554+00:00",
-      "last_checked": "2026-12-11T04:38:23.649554+00:00",
+      "checked_at": "2026-12-12T04:27:52.659562+00:00",
+      "observed_at": "2026-12-12T04:27:52.659562+00:00",
+      "last_checked": "2026-12-12T04:27:52.659562+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -619,13 +619,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "2645e1f0-5d27-456b-bcc4-2a4c69bf3624",
+        "provider_request_id": "bd9a7863-8f78-4f54-807f-b2224fce43a4",
         "provider_query": "OPPO K14x 5G",
         "pincode": "110001",
         "ram_gb": 4,
         "storage_gb": 64,
         "color": "Icy Blue",
-        "evidence_observed_at": "2026-12-11T04:38:23.649554+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:52.659562+00:00"
       }
     },
     {
@@ -647,9 +647,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:26.914985+00:00",
-      "observed_at": "2026-12-11T04:38:26.914985+00:00",
-      "last_checked": "2026-12-11T04:38:26.914985+00:00",
+      "checked_at": "2026-12-12T04:27:55.668074+00:00",
+      "observed_at": "2026-12-12T04:27:55.668074+00:00",
+      "last_checked": "2026-12-12T04:27:55.668074+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -658,13 +658,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "ad9db32d-e3d4-417d-a1b9-b61bb6c392ab",
+        "provider_request_id": "27672630-f7d3-4aeb-b40a-0836f796354c",
         "provider_query": "vivo T5x 5G",
         "pincode": "110001",
         "ram_gb": 6,
         "storage_gb": 128,
         "color": "Satin Silver",
-        "evidence_observed_at": "2026-12-11T04:38:26.914985+00:00"
+        "evidence_observed_at": "2026-12-12T04:27:55.668074+00:00"
       }
     },
     {
@@ -676,7 +676,7 @@
       "model": "Z11x",
       "variant": "6GB/128GB · Titan Black",
       "title": "IQOO Z11x 5G (Titan Black, 128 GB)",
-      "price": 26938.0,
+      "price": 27290.0,
       "mrp": 32999.0,
       "currency": "INR",
       "availability": "in_stock",
@@ -686,9 +686,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:32.684086+00:00",
-      "observed_at": "2026-12-11T04:38:32.684086+00:00",
-      "last_checked": "2026-12-11T04:38:32.684086+00:00",
+      "checked_at": "2026-12-12T04:28:00.794464+00:00",
+      "observed_at": "2026-12-12T04:28:00.794464+00:00",
+      "last_checked": "2026-12-12T04:28:00.794464+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -697,13 +697,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "e76055b1-0a09-4e27-921f-87e450559147",
+        "provider_request_id": "95050883-f780-47cf-bb0e-bf8da50f6ed5",
         "provider_query": "iQOO Z11x",
         "pincode": "110001",
         "ram_gb": 6,
         "storage_gb": 128,
         "color": "Titan Black",
-        "evidence_observed_at": "2026-12-11T04:38:32.684086+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:00.794464+00:00"
       }
     },
     {
@@ -725,9 +725,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:35.477502+00:00",
-      "observed_at": "2026-12-11T04:38:35.477502+00:00",
-      "last_checked": "2026-12-11T04:38:35.477502+00:00",
+      "checked_at": "2026-12-12T04:28:03.398458+00:00",
+      "observed_at": "2026-12-12T04:28:03.398458+00:00",
+      "last_checked": "2026-12-12T04:28:03.398458+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -736,13 +736,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "083d96f5-c3ce-4a66-8e8b-cf0069779a99",
+        "provider_request_id": "702ae842-9b4a-4007-b1a6-483020488871",
         "provider_query": "realme P4 Pro",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 256,
         "color": "Midnight Ivy",
-        "evidence_observed_at": "2026-12-11T04:38:35.477502+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:03.398458+00:00"
       }
     },
     {
@@ -754,19 +754,19 @@
       "model": "P4 Power",
       "variant": "8GB/256GB · TransSilver",
       "title": "realme P4 Power 5G (TransSilver, 256 GB)",
-      "price": 32999.0,
+      "price": null,
       "mrp": 34999.0,
       "currency": "INR",
-      "availability": "in_stock",
+      "availability": "out_of_stock",
       "product_url": "https://www.flipkart.com/-/p/-?pid=MOBHJHSHPRM435M6",
       "affiliate_url": "https://www.flipkart.com/-/p/-?pid=MOBHJHSHPRM435M6",
       "source": "quickcommerce_authorized_api",
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:40.045754+00:00",
-      "observed_at": "2026-12-11T04:38:40.045754+00:00",
-      "last_checked": "2026-12-11T04:38:40.045754+00:00",
+      "checked_at": "2026-12-12T04:28:07.847927+00:00",
+      "observed_at": "2026-12-12T04:28:07.847927+00:00",
+      "last_checked": "2026-12-12T04:28:07.847927+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -775,13 +775,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "dadaae37-1884-4881-9f4e-a58bf26e4322",
+        "provider_request_id": "ec33cff2-3f45-46ee-9e2e-41ff9b399699",
         "provider_query": "realme P4 Power",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 256,
         "color": "TransSilver",
-        "evidence_observed_at": "2026-12-11T04:38:40.045754+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:07.847927+00:00"
       }
     },
     {
@@ -803,9 +803,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:43.154229+00:00",
-      "observed_at": "2026-12-11T04:38:43.154229+00:00",
-      "last_checked": "2026-12-11T04:38:43.154229+00:00",
+      "checked_at": "2026-12-12T04:28:10.712290+00:00",
+      "observed_at": "2026-12-12T04:28:10.712290+00:00",
+      "last_checked": "2026-12-12T04:28:10.712290+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -814,13 +814,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "e19fde7c-e6d3-40d5-a853-76f6afdccb45",
+        "provider_request_id": "e7739b75-ba1e-4b53-8060-649c6dbaf481",
         "provider_query": "Lava Agni 4",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 256,
         "color": "PHANTOM BLACK",
-        "evidence_observed_at": "2026-12-11T04:38:43.154229+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:10.712290+00:00"
       }
     },
     {
@@ -833,7 +833,7 @@
       "variant": "8GB/256GB · Alpine White",
       "title": "IQOO Neo 10 (Alpine White, 256 GB)",
       "price": null,
-      "mrp": 47999.0,
+      "mrp": 45999.0,
       "currency": "INR",
       "availability": "out_of_stock",
       "product_url": "https://www.flipkart.com/-/p/-?pid=MOBHN6VSWBUHVZGY",
@@ -842,9 +842,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:49.221481+00:00",
-      "observed_at": "2026-12-11T04:38:49.221481+00:00",
-      "last_checked": "2026-12-11T04:38:49.221481+00:00",
+      "checked_at": "2026-12-12T04:28:16.417272+00:00",
+      "observed_at": "2026-12-12T04:28:16.417272+00:00",
+      "last_checked": "2026-12-12T04:28:16.417272+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -853,13 +853,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "8a34217e-3d41-4b64-aee5-81e1f36dddbf",
+        "provider_request_id": "3dadbf50-0237-4668-8a21-e96a5bc560fd",
         "provider_query": "iQOO Neo 10",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 256,
         "color": "Alpine White",
-        "evidence_observed_at": "2026-12-11T04:38:49.221481+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:16.417272+00:00"
       }
     },
     {
@@ -871,7 +871,7 @@
       "model": "Nord 6",
       "variant": "8GB/256GB · Pitch Black",
       "title": "OnePlus Nord 6 (Pitch Black, 256 GB)",
-      "price": 47946.0,
+      "price": 47990.0,
       "mrp": 52999.0,
       "currency": "INR",
       "availability": "in_stock",
@@ -881,9 +881,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:52.223071+00:00",
-      "observed_at": "2026-12-11T04:38:52.223071+00:00",
-      "last_checked": "2026-12-11T04:38:52.223071+00:00",
+      "checked_at": "2026-12-12T04:28:19.110464+00:00",
+      "observed_at": "2026-12-12T04:28:19.110464+00:00",
+      "last_checked": "2026-12-12T04:28:19.110464+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -892,13 +892,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "e6dd75e7-7fb2-4ce7-9e01-54ab44b3257c",
+        "provider_request_id": "a97c3f13-1acd-4690-a043-1e5bbedd7a6e",
         "provider_query": "OnePlus Nord 6",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 256,
         "color": "Pitch Black",
-        "evidence_observed_at": "2026-12-11T04:38:52.223071+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:19.110464+00:00"
       }
     },
     {
@@ -910,7 +910,7 @@
       "model": "Galaxy A56 5G",
       "variant": "8GB/128GB · Awesome Olive",
       "title": "Samsung Galaxy A56 5G (Awesome Olive, 128 GB)",
-      "price": 34442.0,
+      "price": 33699.0,
       "mrp": 49999.0,
       "currency": "INR",
       "availability": "in_stock",
@@ -920,9 +920,9 @@
       "source_type": "quickcommerce_authorized_api",
       "verification_status": "VERIFIED",
       "confidence": 0.92,
-      "checked_at": "2026-12-11T04:38:58.753226+00:00",
-      "observed_at": "2026-12-11T04:38:58.753226+00:00",
-      "last_checked": "2026-12-11T04:38:58.753226+00:00",
+      "checked_at": "2026-12-12T04:28:25.239315+00:00",
+      "observed_at": "2026-12-12T04:28:25.239315+00:00",
+      "last_checked": "2026-12-12T04:28:25.239315+00:00",
       "metadata": {
         "source_type": "quickcommerce_authorized_api",
         "publication_authorized": true,
@@ -931,13 +931,13 @@
         "identity_match_method": "strict_model_brand_variant_pid",
         "provider": "QuickCommerce API",
         "provider_platform": "Flipkart",
-        "provider_request_id": "19dca33d-53ce-48e7-9a60-fb426857ddb8",
+        "provider_request_id": "bf461b19-280d-4ce5-9a87-adb619c99409",
         "provider_query": "Samsung Galaxy A56 5G",
         "pincode": "110001",
         "ram_gb": 8,
         "storage_gb": 128,
         "color": "Awesome Olive",
-        "evidence_observed_at": "2026-12-11T04:38:58.753226+00:00"
+        "evidence_observed_at": "2026-12-12T04:28:25.239315+00:00"
       }
     }
   ],
