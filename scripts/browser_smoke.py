@@ -1026,6 +1026,24 @@ def run(root: Path):
                     assert a6x_faq.get_attribute("open") is not None
                     print(f"PASS {width}px OPPO A6x buyer order, six specs and 60 fps FAQ")
 
+                    realme_14x = "phones/under-15000/realme-14x-5g/"
+                    page.goto(url + realme_14x, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + realme_14x
+                    realme_tiles = page.locator(".spec-tiles-balanced")
+                    assert realme_tiles.locator(".spec-tile").count() == 6
+                    assert len(realme_tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    assert page.evaluate("""() => {
+                        const price = document.querySelector('main h1').nextElementSibling;
+                        return price.textContent.includes('₹14,999') && price.nextElementSibling.id === 'buyer-verdict'
+                            && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                    }""")
+                    assert page.locator('#before-you-pay a[href*="itmb45ae2fd70ae9"]').count() == 1
+                    realme_faq = page.locator("#buyer-faq details")
+                    realme_faq.locator("summary").press("Enter")
+                    assert realme_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px realme 14x buyer order, six specs and shared-tray FAQ")
+
                     gaming_route = "answers/gaming-phone-under-30000/"
                     page.goto(url + gaming_route, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
