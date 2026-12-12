@@ -292,8 +292,11 @@ def publish(destination: Path):
 <h3 id="buyer-comparison">Boltt ACE 5G vs Boltt EVO</h3><p>Both appear in the same India brand catalogue, but Boltt lists the EVO as 4G. If you need 5G, match the ACE 5G model name and don't substitute an EVO listing.</p>
 <p><a href="https://boltt.com/products/ace-5g">Boltt India exact variants</a> · <a href="https://boltt.com/pages/compare">Boltt India network and support comparison</a></p></section>"""
         if m["route"] == "redmi-a7-pro-5g":
+            sheet_rows = [entry for entry in sheet_rows if entry["label"] != "Weight"]
+            specs_sheet = render_spec_sheet(sheet_rows)
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Redmi A7 Pro 5G?</h2>
 <p><strong>Consider it for its 6,300 mAh typical battery and long stated support if an HD+ screen suits you.</strong> Xiaomi India lists 15 W charging and 7.5 W wired reverse charging. Reverse charging is for powering a compatible accessory or device; it is not the input charging rating.</p>
+<p><strong>Screen:</strong> 6.9 inches diagonally. Xiaomi India specifies HD+ and 800 nits peak. The <a href="https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157">India retailer specifications</a> give 720 × 1600 pixels (width × height, portrait); the 120 Hz refresh rate does not make it Full HD+.</p>
 <h3>Which India variant?</h3><p>Choose between 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. The 128 GB options offer the same storage; the 6 GB one adds physical RAM. Check that the item name says 5G.</p>
 <h3 id="buyer-comparison">Redmi A7 Pro 5G vs Redmi A7 Pro 4G</h3><p>The 4G namesake also lists 6,300 mAh typical. That common battery spec is not evidence of 5G support. Xiaomi India lists four years of Android updates and six years of security updates for the reviewed 5G model.</p>
 <p><a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India 5G model specifications and update policy</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro/specs/">Xiaomi India 4G namesake specifications</a></p></section>"""
@@ -366,7 +369,9 @@ def publish(destination: Path):
             source = m.get("spec_sources", {}).get(key, m["source"])
             if key == "Weight" and m["route"] in weights:
                 value, source = weights[m["route"]]
-            cells.append(f'<td>{esc(value)} {evidence_link(source, "Evidence")}</td>')
+            additional_sources = m.get("spec_source_extras", {}).get(key, [])
+            extra_links = "".join(" " + evidence_link(url, "Retailer specification") for url in additional_sources)
+            cells.append(f'<td>{esc(value)} {evidence_link(source, "Evidence")}{extra_links}</td>')
         compare_rows.append(f'<tr><th>{esc(key)}</th>{"".join(cells)}</tr>')
     compare_headers=''.join(f'<th id="compare-{m["route"]}"><a href="/phones/under-15000/{m["route"]}/">{esc(m["name"])}</a></th>' for m in models)
     comparebody=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / Compare</p><h1>Compare all {model_count} phones under ₹15,000</h1><p>Side-by-side comparison of {model_count} India research models. Some listed variants cost more than ₹15,000 or are unavailable; the model page explains its exact evidence. Measured performance is not implied by specifications.</p><p><a class="compare-button" href="{hub}">Back to all phone pages ↑</a></p><div class="compare-table"><table><thead><tr><th>Specification</th>{compare_headers}</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div><h2>How to use this comparison</h2><p>First choose the exact RAM/storage variant, then verify current price, seller, stock, warranty and delivery at checkout. A larger battery, higher refresh rate or more megapixels alone does not prove better real-world performance.</p>'''
