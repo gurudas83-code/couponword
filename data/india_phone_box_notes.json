@@ -1,25 +1,4 @@
 {
-  "exact|lava-shark-2-5g": {
-    "source": "https://chennaipatrika.com/post/lava-launches-shark-2-5g-with-6000mah-battery-and-120hz-display-at-rs.-11999",
-    "included": [
-      [
-        "10 W wall adapter",
-        "10 W वॉल अडैप्टर"
-      ],
-      [
-        "USB Type-C cable",
-        "USB Type-C केबल"
-      ],
-      [
-        "Protective cover",
-        "प्रोटेक्टिव कवर"
-      ]
-    ],
-    "fit_note": [
-      "The phone supports up to 18 W. These accessories refer to the India 4 GB / 64 GB launch pack; confirm the exact retailer pack.",
-      "फ़ोन 18 W तक चार्ज होता है। यह 4 GB / 64 GB इंडिया लॉन्च पैक है; अपना रिटेल पैक अलग से जाँचें।"
-    ]
-  },
   "exact|lava-bold-n2-5g": {
     "source": "https://expressnews.asia/2026/06/lava-launches-bold-n2-5g-at-inr-11999-on-amazon/",
     "included": [
@@ -584,12 +563,41 @@
     ]
   },
   "exact|boltt-ace-5g": {
-    "source": "https://boltt.com/pages/compare",
+    "source": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
     "included": [
       [
-        "Charger listed; wattage depends on the exact pack",
-        "चार्जर दर्ज है; सही पैक का वॉटेज विक्रेता से जाँचें"
+        "phone",
+        "फ़ोन"
+      ],
+      [
+        "charger",
+        "चार्जर"
+      ],
+      [
+        "USB cable",
+        "USB केबल"
+      ],
+      [
+        "protective case",
+        "सुरक्षात्मक केस"
+      ],
+      [
+        "SIM ejector",
+        "SIM इजेक्टर"
+      ],
+      [
+        "warranty card",
+        "वारंटी कार्ड"
+      ],
+      [
+        "manual",
+        "मैनुअल"
       ]
+    ],
+    "excluded": [["headset", "हेडसेट"]],
+    "fit_note": [
+      "This list is for the reviewed Midnight Black 6 GB / 128 GB pack; confirm the exact seller bundle before paying.",
+      "यह सूची समीक्षा किए गए Midnight Black 6 GB / 128 GB पैक की है; भुगतान से पहले सही विक्रेता बंडल जाँचें।"
     ]
   },
   "lava|virat v1 pro 5g": {
@@ -1324,3 +1332,4 @@
     ]
   }
 }
+
