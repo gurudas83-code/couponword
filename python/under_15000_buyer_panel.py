@@ -4,32 +4,32 @@ from html import escape
 # Price and listing dates are explicit; these are not checkout or bank-offer promises.
 # The retailer URLs refer to the indicated India options, not generic store searches.
 ROWS = (
-    ("moto-g45-5g", "Moto G45 5G", "8 GB / 128 GB · Brilliant Green", 11999, "2026-12-11",
-     "Listing showed delivery; PIN not set", "More physical RAM for less",
+    ("moto-g45-5g", "Moto G45 5G", "8 GB / 128 GB · Brilliant Green", 11999, "2026-12-12",
+     "Price checked on Flipkart; stock and delivery PIN not verified", "More physical RAM for less",
      "Snapdragon 6s Gen 3", "6.5-inch HD+ IPS LCD · 120 Hz", "Comparable HBM not stated",
      "5,000 mAh · up to 18 W", "Charger included: 20 W adapter and cable listed; case not confirmed",
      "50 MP main + 2 MP macro · 16 MP selfie", "1 Android upgrade + 3 years of security at launch", "IP52",
      "Consider it for 8 GB RAM and stereo speakers. The 120 Hz screen is still HD+, and this Motorola has a shorter published update commitment than many newer models.",
      "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
      "https://www.flipkart.com/motorola-g45-5g-brilliant-green-128-gb/p/itm4f3bbebe58a57"),
-    ("realme-p1-5g", "realme P1 5G", "6 GB / 128 GB · Feather Blue", 13999, "2026-12-11",
-     "Retailer showed a low-stock notice; PIN not set", "AMOLED without using the full budget",
+    ("realme-p1-5g", "realme P1 5G", "6 GB / 128 GB · Feather Blue", 13999, "2026-12-12",
+     "Price checked on Flipkart; stock and delivery PIN not verified", "AMOLED without using the full budget",
      "Dimensity 7050", "6.67-inch FHD+ AMOLED · up to 120 Hz", "2,000 nits local peak (realme); HBM not stated",
      "5,000 mAh typical · 45 W", "Charger included: 45 W adapter, cable, case and screen film listed",
      "50 MP main + 2 MP monochrome · 16 MP selfie", "Android 14 at launch; remaining support not verified here", "IP54",
      "Consider it for sharper small text and the included 45 W charger. It lacks an ultrawide; confirm the remaining software support before buying older stock.",
      "https://www.realme.com/in/realme-p1-5g/specs",
      "https://www.flipkart.com/realme-p1-5g-feather-blue-128-gb/p/itmae4447062b5b5"),
-    ("poco-m7-pro-5g", "POCO M7 Pro 5G", "6 GB / 128 GB · Lunar Dust", 14999, "2026-12-05",
-     "Saved listing; current price and PIN stock not verified", "OIS main camera and an AMOLED screen",
+    ("poco-m7-pro-5g", "POCO M7 Pro 5G", "6 GB / 128 GB · Lunar Dust", 14999, "2026-12-12",
+     "Price checked on Flipkart; stock and delivery PIN not verified", "OIS main camera and an AMOLED screen",
      "Dimensity 7025-Ultra", "6.67-inch FHD+ AMOLED · up to 120 Hz", "1,200 nits HBM; 2,100 peak (POCO global spec)",
      "5,110 mAh · up to 45 W", "Charger included: 45 W adapter, cable and case listed",
      "50 MP main with OIS + 2 MP depth · 20 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP64",
      "Consider it if OIS and an AMOLED screen matter more than keeping money aside. The ₹14,999 reference is only ₹1 below the ceiling, before delivery or accessories; recheck checkout first.",
      "https://www.mi.com/global/product/poco-m7-pro-5g/specs/",
      "https://www.flipkart.com/x/p/itm59a079d57519a"),
-    ("poco-m7-5g", "POCO M7 5G", "6 GB / 128 GB · Satin Black", 12499, "2026-12-05",
-     "Saved listing; current price and PIN stock not verified", "Large screen at a lower reference price",
+    ("poco-m7-5g", "POCO M7 5G", "6 GB / 128 GB · Satin Black", 12499, "2026-12-12",
+     "Price checked on Flipkart; stock and delivery PIN not verified", "Large screen at a lower reference price",
      "Snapdragon 4 Gen 2", "6.88-inch HD+ LCD · up to 120 Hz", "Up to 600 nits listed; HBM not identified",
      "5,160 mAh · up to 18 W", "Charger included: 33 W adapter listed; phone charges at up to 18 W",
      "50 MP main · 8 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP52",
@@ -37,6 +37,14 @@ ROWS = (
      "https://www.youtube.com/watch?v=PeXbxexNcF8",
      "https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f"),
 )
+
+def listing_observation(slug):
+    """Use the same exact-variant retailer observation on the guide and detail."""
+    for row in ROWS:
+        if row[0] == slug:
+            return row[2], row[3], row[4], row[-1]
+    return None
+
 
 def e(value):
     return escape(str(value), quote=True)
@@ -84,7 +92,7 @@ def render():
 </div>
 <fieldset id="u15-estimate-fields" hidden disabled>
 <legend>Build an estimate</legend>
-<label for="u15-preset">Load a dated phone-price example (optional)<select id="u15-preset">{''.join(options)}</select></label>
+<label for="u15-preset">Load a dated Flipkart price (optional)<select id="u15-preset">{''.join(options)}</select></label>
 <div class="cw-u15-cost-inputs">
 <label for="u15-price">Phone price before discounts (₹) · required<input id="u15-price" aria-describedby="u15-price-help" type="number" min="1" max="1000000" step="0.01" inputmode="decimal" required><small id="u15-price-help">Use the exact variant’s price before the discounts you enter below.</small></label>
 <label for="u15-fees">Delivery or other fees (₹) · optional<input id="u15-fees" aria-describedby="u15-fees-help" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"><small id="u15-fees-help">Set your PIN on the store. Copy extra fees from the order summary. Enter 0 if the store shows no fees; leave blank if unknown.</small></label>
@@ -122,7 +130,7 @@ def render():
 <section aria-labelledby="u15-needs"><h2 id="u15-needs">Our four editorial picks — which one suits you?</h2><div class="cw-u15-choices">{''.join(choices)}</div></section>
 <section id="compare-india-variants" aria-labelledby="u15-compare-heading">
 <h2 id="u15-compare-heading">Compare four exact India variants</h2>
-<p>These phone-only prices exclude bank offers and exchange. 11 December figures were rechecked on the listing; 5 December figures are saved references. No PIN checkout was completed. Check delivery and total before paying.</p>
+<p>These phone-only prices exclude bank offers and exchange. All four exact variants were checked directly on Flipkart on 12 December 2026. These are dated listing prices, not live API quotes. No PIN checkout was completed. Check delivery and total before paying.</p>
 <div class="cw-u15-table" role="region" aria-label="India phone comparison, scroll horizontally for all fields" tabindex="0">
 <table><caption>All four support 5G. Storage shown is internal; RAM is physical.</caption><thead><tr>
 <th scope="col">Exact phone and variant</th><th scope="col">Display and brightness</th><th scope="col">Chipset and cameras</th>
