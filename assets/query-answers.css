@@ -39,3 +39,14 @@ main{max-width:1060px;margin:auto;padding:2rem 1.25rem}nav{display:flex;flex-wra
   .student-compare td{display:block;min-width:0;overflow-wrap:anywhere}
   .student-compare td::before{content:attr(data-label);font-weight:600;display:block;font-size:.78em}
 }
+
+
+/* Targeted buyer rail for the Hindi 5G-under-₹30,000 answer. */
+.buyer-decision-rail{margin:1rem 0;padding:1rem;border:1px solid #c8ddd5;border-radius:14px;background:#f5fbf8}
+.buyer-decision-rail h2{margin-top:0}
+.buyer-decision-rail{display:grid;grid-template-columns:1fr;gap:.75rem}
+.buyer-decision-rail h2{grid-column:1/-1}
+.buyer-decision-rail article{padding:.8rem;border:1px solid #d4e5de;border-radius:10px;background:#fff}
+.buyer-decision-rail article h3{margin:.1rem 0 .4rem;font-size:1rem}
+.buyer-decision-rail article p{margin:.2rem 0;line-height:1.5}
+@media(min-width:700px){.buyer-decision-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
