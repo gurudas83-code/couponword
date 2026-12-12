@@ -684,6 +684,18 @@ def fmt(metric, value, hi=False):
         from python.phone_research_pages import specification_value
         key = METRICS[metric][0]
         text = specification_value(key, {"value": value})
+        if key == "display_type":
+            lower = text.casefold()
+            if "curved" in lower or "two curved edges" in lower:
+                return "Curved AMOLED" if "amoled" in lower else "Curved display"
+            if "flexible" in lower or "dt-star" in lower:
+                return "Flexible AMOLED" if "amoled" in lower else "Flexible display"
+            if "lcd" in lower:
+                return "LCD"
+            if "amoled" in lower:
+                return "AMOLED"
+        if key == "chipset":
+            text = re.sub(r"\s+Mobile Platform\b", "", text, flags=re.I).strip()
         if key == "chipset" and re.search(r"ghz", text, re.I) and not re.search(
                 r"snapdragon|exynos|dimensity|helio|bionic|tensor|mediatek|unisoc|\bA\d{2}\b", text, re.I):
             # Some maker pages give only CPU clock speeds; don't present them as a chip name.
