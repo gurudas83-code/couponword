@@ -257,7 +257,8 @@ DETAIL_COMPACT = {
         "chipset": [("chipset", "Processor", "Dimensity 7050")],
         "display": [("display_refresh_max_hz", "Display refresh rate", "Up to 120 Hz")],
         "memory": [("india_variant_pairs", "India RAM and storage options", "6 GB / 128 GB and 8 GB / 256 GB at launch; 8 GB / 128 GB also listed")],
-        "rear_camera_description": [("front_mp", "Front camera", "16 MP")],
+        "rear_camera_description": [("rear_main_mp", "Main camera", "50 MP main + 2 MP monochrome secondary camera"),
+                                    ("front_mp", "Front camera", "16 MP")],
         "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,000 mAh typical")],
         "connectivity": [("network_support", "India 5G SA bands", "n1/n3/n5/n8/n28A/n40/n41/n77/n78"),
                          ("dual_standby", "SIM standby", "Dual standby"),
@@ -343,6 +344,12 @@ def _compact_detail_specs(entries, model):
             value = {"Bluetooth": "Bluetooth 5.3", "Wi-Fi": "Wi-Fi 5 (2.4 GHz and 5 GHz)",
                      "USB OTG": "Supported"}[entry["label"]]
             entry = dict(entry, value=value + " on the reviewed Lunar Dust 6 GB / 128 GB India listing.", source=model["listing"], source_label="Exact Lunar Dust India listing")
+        if slug == "realme-p1-5g":
+            if entry["label"] == "India storage options":
+                # The exact India RAM/storage pairs above already carry both capacities.
+                continue
+            if entry["label"] == "Rear ultrawide":
+                entry = dict(entry, value="No dedicated rear ultrawide on the reviewed India model.")
         if key in LABELS and key in tagged:
             rows.extend(dict(entry, key=k, label=l, value=v) for k, l, v in tagged[key])
         else:
