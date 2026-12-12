@@ -274,7 +274,7 @@ DETAIL_COMPACT = {
                     ("display_protection", "Display protection", "Gorilla Glass 5"),
                     ("display_hdr", "Display video formats", "HDR10+ / Dolby Vision")],
         "memory": [],
-        "rear_camera_description": [],
+        "rear_camera_description": [("rear_main_mp", "Main camera", "50 MP with OIS + 2 MP secondary camera")],
         "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,110 mAh typical"),
                                  ("wired_charge_reference", "Wired charging", "Up to 45 W")],
         "connectivity": [("network_support", "India 5G bands", "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n40/n78"),
@@ -344,6 +344,12 @@ def _compact_detail_specs(entries, model):
             value = {"Bluetooth": "Bluetooth 5.3", "Wi-Fi": "Wi-Fi 5 (2.4 GHz and 5 GHz)",
                      "USB OTG": "Supported"}[entry["label"]]
             entry = dict(entry, value=value + " on the reviewed Lunar Dust 6 GB / 128 GB India listing.", source=model["listing"], source_label="Exact Lunar Dust India listing")
+        if slug == "poco-m7-pro-5g":
+            if entry["label"] in {"Physical RAM", "RAM type", "Storage technology"}:
+                # Exact pairings and both technologies are in Storage configurations.
+                continue
+            if entry["label"] == "Rear ultrawide":
+                entry = dict(entry, value="No dedicated rear ultrawide on the reviewed India model.")
         if slug == "realme-p1-5g":
             if entry["label"] == "India storage options":
                 # The exact India RAM/storage pairs above already carry both capacities.
@@ -354,6 +360,10 @@ def _compact_detail_specs(entries, model):
             rows.extend(dict(entry, key=k, label=l, value=v) for k, l, v in tagged[key])
         else:
             rows.append(entry)
+    if slug == "poco-m7-pro-5g":
+        rows.append({"key": "sim_type", "label": "SIM / microSD tray",
+                     "value": "POCO’s global sheet lists a shared SIM / microSD slot. The Lunar Dust India retailer fields disagree, so simultaneous use of two SIMs and a microSD card is not verified.",
+                     "source": model["manufacturer"], "source_label": "POCO global tray specifications"})
     return rows
 
 
