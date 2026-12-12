@@ -1057,7 +1057,11 @@ def run(root: Path):
                             return price.id === 'india-price-availability' && price.nextElementSibling.id === 'buyer-verdict'
                                 && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
                         }""")
-                        faq = page.locator("#buyer-faqs details")
+                        assert page.locator('#india-price-availability time').get_attribute('datetime') == "2026-12-12"
+                        assert page.locator('#india-phone-evidence-audit').get_by_text("Checked observation:", exact=True).count() == 0
+                        assert page.locator('nav[aria-label="Breadcrumb"] a[href="/phones/under-15000/"]').count() == 1
+                        assert page.locator("#buyer-faqs details").count() >= 3
+                        faq = page.locator("#buyer-faqs details").first
                         faq.locator("summary").press("Enter")
                         assert faq.get_attribute("open") is not None
                         print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
