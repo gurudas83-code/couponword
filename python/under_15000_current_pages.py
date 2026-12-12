@@ -82,6 +82,8 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
         "Karbonn campaign" if model["route"].startswith("karbonn") else (
         "Exact Flipkart SKU" if model["route"].startswith("poco") else "India launch reporting"
     ))
+    if model["route"] == "lava-bold-n2-5g":
+        primary_source = "Lava launch release (published copy)"
     rows = "".join(f'<div><dt>{esc(key)}</dt><dd>{esc(value)} <small>{evidence_link(model["source"], primary_source)}</small></dd></div>'
                    for key, value in model["specs"].items())
     from python.phone_graphics_evidence import display_label, graphics_for, short_gpu
@@ -109,7 +111,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     refs = "".join(f'<li>{link}</li>' for link in dict.fromkeys([
         evidence_link(model.get("manufacturer"), "Manufacturer product page"),
         evidence_link(model["source"], primary_source) if model["source"] != model.get("manufacturer") else "",
-        evidence_link(model.get("launch_source"), "India launch or first-sale evidence"),
+        evidence_link(model.get("launch_source"), "Lava Mobiles official launch video" if model["route"] == "lava-bold-n2-5g" else "India launch or first-sale evidence"),
         evidence_link(model.get("stock_evidence"), "OEM availability record"),
     ]) if link)
     disclosure = "<p>As an Amazon Associate I earn from qualifying purchases.</p>" if any(
