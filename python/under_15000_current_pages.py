@@ -82,7 +82,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
         "Karbonn campaign" if model["route"].startswith("karbonn") else (
         "Exact Flipkart SKU" if model["route"].startswith("poco") else "India launch reporting"
     ))
-    if model["route"] == "lava-bold-n2-5g":
+    if model["route"] in {"lava-bold-n2-5g", "lava-shark-2-5g"}:
         primary_source = "Lava launch release (published copy)"
     rows = "".join(f'<div><dt>{esc(key)}</dt><dd>{esc(value)} <small>{evidence_link(model["source"], primary_source)}</small></dd></div>'
                    for key, value in model["specs"].items())
@@ -111,7 +111,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     refs = "".join(f'<li>{link}</li>' for link in dict.fromkeys([
         evidence_link(model.get("manufacturer"), "Manufacturer product page"),
         evidence_link(model["source"], primary_source) if model["source"] != model.get("manufacturer") else "",
-        evidence_link(model.get("launch_source"), "Lava Mobiles official launch video" if model["route"] == "lava-bold-n2-5g" else "India launch or first-sale evidence"),
+        evidence_link(model.get("launch_source"), "Lava Mobiles official launch video" if model["route"] == "lava-bold-n2-5g" else "India launch or first-sale evidence") if model["route"] != "lava-shark-2-5g" else "",
         evidence_link(model.get("stock_evidence"), "OEM availability record"),
     ]) if link)
     disclosure = "<p>As an Amazon Associate I earn from qualifying purchases.</p>" if any(
@@ -131,7 +131,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <p><a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad">India POCO C85 4/128 listing</a> · <a href="https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm2003fa46382ff">India POCO C85 6/128 listing</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India comparator specifications</a></p></section>"""
     if model["route"] == "lava-shark-2-5g":
         buyer = """<section id="buyer-verdict"><h2>Who should buy the Lava Shark 2 5G?</h2>
-<p><strong>Consider the reviewed India 4 GB + 64 GB Shark 2 5G for calls and basic apps if 64 GB is enough.</strong> The Sonar Gold listing shows a 6,000 mAh battery, Unisoc T8200 and a 13 MP rear camera. These facts are tied to that listing, not every similarly named Shark handset.</p>
+<p><strong>Consider the reviewed India 4 GB + 64 GB Shark 2 5G for calls and basic apps if 64 GB is enough.</strong> Lava’s launch release lists a 6,000 mAh battery, UNISOC T8200 and a 13 MP rear camera for this model, not for every Shark handset.</p>
 <h3>Which India variant?</h3><p>Match the full model name and storage before paying. Avoid confusing this 5G phone with a 4G Shark listing or treating a saved listing price as today's checkout price.</p>
 <h3 id="buyer-comparison">Shark 2 5G vs Virat V1 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-virat-v1-5g/">Virat V1 5G</a> listing gives you 128 GB with 4 GB RAM instead of 64 GB. Both listings show 6,000 mAh. Compare storage and payable price, not runtime inferred from capacity.</p>
 <p><a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a> · <a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed Virat V1 5G 4/128 listing</a></p></section>"""
