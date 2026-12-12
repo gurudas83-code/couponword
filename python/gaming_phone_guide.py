@@ -162,6 +162,9 @@ def body(rows,hi,title,phone_page):
                         "Compare final prices, including fees, before buying near the budget limit.")
     excluded=l("The realme P4x 5G has a Dimensity 7400 Ultra and a 50 MP main camera, but the matched budget listing here is 6 GB / 128 GB. It misses this guide’s 8 GB cutoff. A 144 Hz panel alone doesn’t make the Dimensity 6300 models gaming-first picks.",
                "realme P4x 5G में Dimensity 7400 Ultra और 50 MP मुख्य कैमरा है, लेकिन यहाँ जाँची गई लिस्टिंग 6 GB / 128 GB की है। इसलिए यह 8 GB वाली शॉर्टलिस्ट में नहीं है। सिर्फ़ 144 Hz स्क्रीन से Dimensity 6300 वाले फ़ोन गेमिंग पिक नहीं बन जाते।")
+    p4x_refresh = l("Gadgets 360 found that its P4x review unit stayed at 120 Hz in most uses; check your game’s FPS option instead of assuming 144 FPS.",
+                    "Gadgets 360 की टेस्ट यूनिट ज़्यादातर इस्तेमाल में 120 Hz पर रही। 144 FPS मानने के बजाय अपने गेम का FPS विकल्प देखें।")
+    p4x_review = "https://www.gadgets360.com/mobiles/reviews/realme-p4x-5g-review-9751238"
     faq=[
       (l("Will 120 Hz give me 120 FPS in BGMI?","क्या 120 Hz से BGMI में 120 FPS मिलेगा?"),
        l("No. Check the FPS option for that exact device and game version. Compare the same graphics preset and a 30-minute run, not a short benchmark.","नहीं। उसी फ़ोन और गेम वर्ज़न में FPS विकल्प देखें। एक ही ग्राफ़िक्स प्रीसेट पर 30 मिनट का टेस्ट मिलाएँ, छोटा बेंचमार्क नहीं।")),
@@ -174,7 +177,7 @@ def body(rows,hi,title,phone_page):
             +f'<section id="answer-compare" class="answer-numbers"><h2>{l("Compare the gaming shortlist","गेमिंग शॉर्टलिस्ट की तुलना")}</h2><p>{esc(methods)}</p>{table}</section>'
             +f'<section id="answer-tests"><h2>{l("What independent reviewers tested","स्वतंत्र रिव्यू में क्या टेस्ट हुआ")}</h2><ul>{"".join(evidence)}</ul>'
             +f'<p>{l("These sessions are not directly comparable. Game builds, presets and temperatures can differ. We did not perform these tests.","ये सेशन सीधे तुलना करने लायक नहीं हैं। गेम बिल्ड, प्रीसेट और तापमान अलग हो सकते हैं। ये टेस्ट हमने नहीं किए।")}</p></section>'
-            +f'<section id="answer-checks"><h2>{l("Why some 144 Hz phones aren’t listed","कुछ 144 Hz फ़ोन सूची में क्यों नहीं हैं")}</h2><p>{esc(excluded)} {_link(P4X,l("realme India specs","realme India स्पेक्स"))}</p></section>'
+            +f'<section id="answer-checks"><h2>{l("Why some 144 Hz phones aren’t listed","कुछ 144 Hz फ़ोन सूची में क्यों नहीं हैं")}</h2><p>{esc(excluded)} {_link(P4X,l("realme India specs","realme India स्पेक्स"))} {esc(p4x_refresh)} {_link(p4x_review,l("Original display test","मूल डिस्प्ले टेस्ट"))}</p></section>'
             +f'<section class="answer-faq" id="answer-faq"><h2>{l("Gaming FAQs","गेमिंग के सवाल")}</h2>'
             +"".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)
             +'</section>')
