@@ -1009,6 +1009,23 @@ def run(root: Path):
                     hybrid_faq.locator("summary").press("Enter")
                     assert hybrid_faq.get_attribute("open") is not None
                     print(f"PASS {width}px Boltt buyer order, six specs and hybrid SIM FAQ")
+                    a6x = "phones/under-15000/oppo-a6x-5g/"
+                    page.goto(url + a6x, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x
+                    a6x_tiles = page.locator(".spec-tiles-balanced")
+                    assert a6x_tiles.locator(".spec-tile").count() == 6
+                    assert len(a6x_tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    assert page.evaluate("""() => {
+                        const price = document.querySelector('main h1').nextElementSibling;
+                        return price.textContent.includes('₹12,999') && price.nextElementSibling.id === 'buyer-verdict'
+                            && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                    }""")
+                    a6x_faq = page.locator("#buyer-faq details")
+                    a6x_faq.locator("summary").press("Enter")
+                    assert a6x_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px OPPO A6x buyer order, six specs and 60 fps FAQ")
+
                     gaming_route = "answers/gaming-phone-under-30000/"
                     page.goto(url + gaming_route, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
