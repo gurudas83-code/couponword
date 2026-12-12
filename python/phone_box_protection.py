@@ -120,7 +120,38 @@ def _link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
-def _block(cards, note, lang):
+# Display-only notes on the exact reviewed under-₹15k pages, not the archive.
+def _priority_pack(source, included, caveat, extra=None):
+    note = {"source": source, "included": [(x, x) for x in included],
+            "fit_note": (caveat, caveat)}
+    if extra:
+        note["source_extras"] = [(extra, "Exact India retailer listing", "भारत की सटीक लिस्टिंग")]
+    return note
+
+
+PRIORITY_BOXES = {
+    "/phones/under-15000/moto-g45-5g/": _priority_pack(
+        "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
+        ("Phone", "20 W adapter", "USB cable", "guides", "SIM eject tool"),
+        "Motorola’s India adapter rating is 20 W, while phone input is up to 18 W. The Brilliant Green 8 GB / 128 GB listing names the same adapter; a specific seller bundle or its sealed contents were not inspected.",
+        "https://www.flipkart.com/motorola-g45-5g-brilliant-green-128-gb/p/itm4f3bbebe58a57"),
+    "/phones/under-15000/realme-p1-5g/": _priority_pack(
+        "https://www.realme.com/in/realme-p1-5g/specs",
+        ("Phone", "power adapter", "USB-C cable", "case", "screen film", "SIM eject tool", "guide and warranty information"),
+        "The maker lists up to 45 W phone charging separately and does not specify the bundled adapter wattage in its India packing list. Seller-specific sealed contents were not inspected."),
+    "/phones/under-15000/poco-m7-pro-5g/": _priority_pack(
+        "https://www.flipkart.com/x/p/itm59a079d57519a",
+        ("Phone", "45 W charger", "USB-C cable", "SIM eject tool", "protective case", "quick-start guide", "warranty card"),
+        "Listed for the Lunar Dust 6 GB / 128 GB India SKU. Confirm the exact seller and sealed pack before ordering."),
+    "/phones/under-15000/poco-m7-5g/": _priority_pack(
+        "https://www.poco.in/product-details/M75G",
+        ("Phone", "33 W charger", "USB-C cable", "SIM eject tool", "guide", "warranty card"),
+        "POCO India and the unlocked Satin Black listing both list the 33 W adapter, but POCO specifies up to 18 W phone input. Neither lists a case or screen protector.",
+        "https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f"),
+}
+
+
+def _block(cards, note, lang, *, spaced_badge=False):
     rating, ip_source = _rating(cards)
     pack_facts = {_fact(c, "in_box")["value"]: _fact(c, "in_box")["source_url"]
                   for c in cards if _fact(c, "in_box") and isinstance(_fact(c, "in_box")["value"], str)}
@@ -175,7 +206,7 @@ def _block(cards, note, lang):
     benefits = _benefits(cards, lang)
     benefit_html = (f'<h3>{("What a feature helps with","फ़ीचर का फायदा")[lang]}</h3><ul>' +
                     "".join(f"<li>{escape(p)}</li>" for p in benefits) + "</ul>") if benefits else ""
-    chip = f'<small>{escape(" / ".join(rating))}</small>' if rating else ""
+    chip = ((" " if spaced_badge else "") + f'<small>{escape(" / ".join(rating))}</small>') if rating else ""
     return (f'<details class="cw-phone-box" id="box-and-protection"><summary>{("Box contents &amp; protection","बॉक्स का सामान और सुरक्षा")[lang]}{chip}</summary>'
             f'<h3>{("What comes with the India phone","भारत के फ़ोन बॉक्स में क्या है")[lang]}</h3>{"".join(notes)}'
             f'<h3>{("Dust and water resistance","धूल और पानी से सुरक्षा")[lang]}</h3>{"".join(ip)}{benefit_html}</details>')
@@ -242,7 +273,7 @@ def publish(destination: Path):
             continue
         cards = [item for items in groups.values() for item in items]
         selected = [manifest[k] for k in groups if k in manifest]
-        note = selected[0] if selected and all(x == selected[0] for x in selected) else None
+        note = PRIORITY_BOXES.get(route) or (selected[0] if selected and all(x == selected[0] for x in selected) else None)
         if note and not _source(note["source"]):
             raise ValueError(f"Invalid India box source for {route}")
         # Insert before the first real specifications section. The fallback is
@@ -259,7 +290,7 @@ def publish(destination: Path):
             pos = head.end()
         else:
             pos = at.start()
-        block = _block(cards, note, int(route.startswith("/hi/")))
+        block = _block(cards, note, int(route.startswith("/hi/")), spaced_badge=route in PRIORITY_BOXES)
         page = page[:pos] + block + page[pos:]
         page = page.replace("</head>", STYLE + "</head>", 1)
         p.write_text(page, encoding="utf-8")
