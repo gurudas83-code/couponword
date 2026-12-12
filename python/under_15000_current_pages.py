@@ -208,6 +208,10 @@ def publish(destination: Path):
         row_link = f' <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a>' if model_page else ''
         from python.spec_sheet import render as render_spec_sheet
         field_sources = m.get("spec_sources", {})
+        spec_note = "Unknown fields remain marked; manufacturer claims and launch reporting are not independent performance tests."
+        detail_evidence = m.get("evidence", "")
+        spec_heading = "Documented India specifications"
+        model_buyer = ""
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
         if m["route"] == "boltt-ace-5g":
