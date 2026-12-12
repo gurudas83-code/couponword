@@ -54,3 +54,11 @@ body[data-cw-theme] main.u15:has(.cw-u15-buyer) a.compare-button:hover{text-deco
 
 .cw-u15-cost label.cw-u15-extra-toggle{display:flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer}
 .cw-u15-cost .cw-u15-extra-toggle input[type=checkbox]{display:inline-block;width:1.15rem;min-width:1.15rem;min-height:0;height:1.15rem;margin:0;accent-color:#143e56}
+
+
+/* Hub hierarchy: shopper-facing status, network badges and collapsed audit. */
+.u15-list-card .budget-standout{margin:.35rem 0 .6rem;padding:.62rem .72rem}
+.u15-status-tag{display:inline-flex;align-items:center;min-height:1.8rem;margin:.15rem 0 .55rem;padding:.2rem .55rem;border-radius:999px;background:#eef5f2;color:#21463c;font-size:.82rem;font-weight:750}
+.u15-network-badge{display:inline-block;margin-left:.35rem;padding:.18rem .45rem;border-radius:999px;background:#fff1e8;color:#8a3e12;font-size:.76rem;vertical-align:middle}
+.u15-market-audit{background:#f8faf9}
+.u15-market-audit .u15-list-card{background:#fff}
