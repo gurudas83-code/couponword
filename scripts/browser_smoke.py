@@ -881,7 +881,7 @@ def run(root: Path):
                         return {within,separate,columns:getComputedStyle(el.querySelector(".cw-u15-cost-inputs")).gridTemplateColumns.split(" ").length};
                     }""")
                     assert mobile_layout == {"within": True, "separate": True, "columns": 1 if width < 672 else 2}, (width, mobile_layout)
-                    market_audit = page.locator(".u15-market-audit")
+                    market_audit = page.locator(".u15-market-audit").filter(has=page.locator("a.compare-button"))
                     assert market_audit.get_attribute("open") is None
                     market_audit.locator("summary").click()
                     assert market_audit.get_attribute("open") is not None
