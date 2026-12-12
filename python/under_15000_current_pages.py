@@ -355,6 +355,25 @@ def publish(destination: Path):
                 'India LXX527 variant, display and battery trade-offs, and source-linked specifications for ' + m['name'],
                 route, detail, guide_highlights=True), encoding='utf-8')
             continue
+        if m["route"] == "redmi-a7-pro-5g":
+            store = m["spec_sources"]["Availability"]
+            price_notice = (
+                '<section id="redmi-store-price"><h2>Xiaomi India price and availability</h2>'
+                '<p><strong>₹15,999, above the ₹15,000 budget</strong> for Black 4 GB / 64 GB. '
+                'On 12 Dec 2026 the store screenshot showed Add to cart. PIN delivery, checkout stock and final price were not verified. '
+                + evidence_link(store, "Check the Xiaomi India listing") + '</p></section>'
+            )
+            detail = detail.replace(takeaway + model_buyer, price_notice + takeaway + model_buyer, 1)
+            detail = detail.replace("For larger text and controls with a big rated battery.", "For larger text and controls with a 6,300 mAh typical battery.", 1)
+            detail = detail.replace("This is a research reference, not a guaranteed live checkout price or stock promise.",
+                                    "Older market reference only. Do not use it as today’s price.", 1)
+            detail = detail.replace(
+                ' · <strong>Market status:</strong> ' + esc(m["market_status"]), "", 1)
+            (target/'index.html').write_text(page(
+                'Redmi A7 Pro 5G India: Specs, Box Contents & Price Check',
+                'Check Redmi A7 Pro 5G India specifications, what comes in the box, and the dated Xiaomi listing.',
+                route, detail, guide_highlights=True), encoding="utf-8")
+            continue
         (target/'index.html').write_text(page(m['name']+' under ₹15,000', 'Source-linked specifications, OEM link and dated India price reference for '+m['name'], route, detail, guide_highlights=True),encoding='utf-8')
     compare_rows=[]
     weights = json.loads(COMPARISON_WEIGHTS.read_text(encoding="utf-8"))
