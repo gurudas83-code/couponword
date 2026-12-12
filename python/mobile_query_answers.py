@@ -217,8 +217,31 @@ def display_model_title(card):
         "Galaxy A06 5G Light": "Samsung Galaxy A06 5G",
         "Samsung Galaxy M17 5G Mobile Moonlight": "Samsung Galaxy M17 5G",
         "Galaxy M17 5G Mobile Moonlight": "Samsung Galaxy M17 5G",
+        "realme NARZO 100x 5G Midnight": "realme NARZO 100x 5G",
+        "realme narzo 100 Lite 5G Frost": "realme narzo 100 Lite 5G",
+        "realme narzo 100 Lite 5G Thunder": "realme narzo 100 Lite 5G",
+        "Samsung Galaxy F06 5G Bahama": "Samsung Galaxy F06 5G",
+        "realme P4R 5G Smartphone": "realme P4R 5G",
     }
     return replacements.get(name, name)
+
+
+def clean_target_rows(rows):
+    """Remove duplicate discovery rows after shopper-facing name cleanup."""
+    kept = {}
+    for card in rows:
+        key = display_model_title(card).casefold()
+        current = kept.get(key)
+        if current is None:
+            kept[key] = card
+            continue
+        old_chip = str(metric_value(current, "chip", spec) or "")
+        new_chip = str(metric_value(card, "chip", spec) or "")
+        old_raw = bool(re.search(r"ghz", old_chip, re.I) and not re.search(r"snapdragon|exynos|dimensity|helio|bionic|tensor|mediatek|unisoc", old_chip, re.I))
+        new_raw = bool(re.search(r"ghz", new_chip, re.I) and not re.search(r"snapdragon|exynos|dimensity|helio|bionic|tensor|mediatek|unisoc", new_chip, re.I))
+        if old_raw and not new_raw:
+            kept[key] = card
+    return list(kept.values())
 
 HUB_TOPICS = {
     "use": ("Phones for a person or a use", "किसी व्यक्ति या काम के लिए फोन"),
@@ -629,7 +652,7 @@ def meta_description(title, rows, hi=False):
     else:
         options=[]
         for count in (2,1):
-            names=(" और " if hi else " and ").join(model_title(c) for c in rows[:count])
+            names=(" और " if hi else " and ").join(display_model_title(c) for c in rows[:count])
             if len(rows)<=2:
                 core=f"{head}: {names} दोनों हर ज़रूरी शर्त पूरी करते हैं।" if hi else f"{head}: {names} both meet every must-have."
                 options+=[core+tail,core]
@@ -858,6 +881,7 @@ FULL_COMPARISONS = {
 
 def focused_body(g,rows,cards,hi,focus,title,existing):
     charging=norm(g['query'])=='fast charging phone under 30000'
+    target_query = norm(g["query"]) == TARGET_5G_30000
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
@@ -872,18 +896,19 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         + compare_rail +
         f'<a href="#answer-checks"><strong>{"खरीदने से पहले" if hi else "Before buying"}</strong><span>{"जो अभी जाँचना है" if hi else "What still needs checking"}</span></a>'
         f'</section>')
-    toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a>{compare_toc}<a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a><a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
+    extra_toc = '' if target_query else f'<a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a>'
+    toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a>{compare_toc}{extra_toc}<a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>{rail}{toc}'
           f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
     if guide and rows:
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
-    target_query = norm(g["query"]) == TARGET_5G_30000
     if target_query and rows:
         body += fiveg_30000_decision_guide(rows, hi)
     if rows:
-        notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
+        note_name = display_model_title if target_query else model_title
+        notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi)
         section_id=f' id="{compare_id}"'
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
@@ -945,6 +970,8 @@ def publish_answers(destination):
         if focus:
             rows=sort_rows(rows,focus['sort'],spec,model_title,[x[6:] for x in g['preferred'] if x.startswith('brand_')])
             rows=dedupe_rows(rows,spec,model_title)
+            if norm(g['query']) == TARGET_5G_30000:
+                rows=clean_target_rows(rows)
         from python import gaming_phone_guide as gaming, student_phone_guide as student
         from python import curated_answer_guides as buyer_curated
         buyer_query = norm(g['query'])
