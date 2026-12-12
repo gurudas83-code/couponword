@@ -216,6 +216,10 @@ def publish(destination: Path):
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
         specs_sheet = render_spec_sheet(sheet_rows)
+        if m["route"] == "realme-14x-5g":
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the realme 14x 5G?</h2><p>Consider it if the documented 5,860 mAh minimum battery and 45 W wired charging matter to you.</p><h3>Which India variant?</h3><p>Compare the 6 GB + 128 GB and 8 GB + 128 GB options, and verify whether the listing is the FHD+ AMOLED variant before paying.</p><h3 id="buyer-comparison">realme 14x 5G buying comparison</h3></section>"""
+        if m["route"] == "mivi-one-5g":
+            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Mivi One 5G?</h2><p>Consider it if you want UFS 2.2 storage, USB-PD and 18 W charging in the documented India variant.</p><h3 id="buyer-comparison">Mivi One 5G buying comparison</h3><p>Mivi states two Android OS upgrades. Verify the exact retailer pack and support terms before ordering.</p></section>"""
         if m["route"] == "boltt-ace-5g":
             model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Quick verdict: who should buy the Boltt ACE 5G?</h2>
 <p><strong>Consider it if you want an affordable 5G phone with a large 6.79-inch HD+ display, a 120 Hz refresh rate, a 6,000 mAh battery and Android 16 at launch.</strong> Boltt advertises three Android OS upgrades and four years of security updates. These are advertised support terms, not a guarantee of service quality in every location.</p>
