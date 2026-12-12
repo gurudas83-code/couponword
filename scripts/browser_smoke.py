@@ -1044,6 +1044,24 @@ def run(root: Path):
                     assert realme_faq.get_attribute("open") is not None
                     print(f"PASS {width}px realme 14x buyer order, six specs and shared-tray FAQ")
 
+                    for slug in ("moto-g45-5g", "realme-p1-5g", "poco-m7-pro-5g", "poco-m7-5g"):
+                        detail_route = "phones/under-15000/" + slug + "/"
+                        page.goto(url + detail_route, wait_until="domcontentloaded")
+                        assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
+                        tiles = page.locator(".spec-tiles-balanced")
+                        assert tiles.locator(".spec-tile").count() == 6
+                        assert len(tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                        assert page.evaluate("""() => {
+                            const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
+                            return price.id === 'india-price-availability' && price.nextElementSibling.id === 'buyer-verdict'
+                                && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                        }""")
+                        faq = page.locator("#buyer-faqs details")
+                        faq.locator("summary").press("Enter")
+                        assert faq.get_attribute("open") is not None
+                        print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
+
                     gaming_route = "answers/gaming-phone-under-30000/"
                     page.goto(url + gaming_route, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route

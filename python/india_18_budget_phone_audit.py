@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 from python.product_artwork import GENERIC_CAPTION
 from python.under_15000_buyer_panel import card_spec_summary
 from python.under_15000_standouts import AUDIT_USE, STYLE as STANDOUT_STYLE, standout
-from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, SITE, esc, page
+from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, MODEL_SUMMARY_STYLE, SITE, esc, page
 from scripts.sitemap_canonical_audit import PageMetadata
 
 SOURCE = Path(__file__).resolve().parents[1] / "data" / "india_18_budget_phone_audit.json"
@@ -224,6 +224,23 @@ def _takeaway(model: dict) -> str:
     return standout(short, fit, caveat, _link(url, "Feature evidence"))
 
 
+# Exact editorial opt-ins; do not change the source data, raw rows or photos.
+BUYER_FLOW = {
+    "moto-g45-5g": ("About 183 g", "Can I use a microSD card with two SIMs?",
+        "No. The microSD card uses the second SIM position. Both RAM variants have 128 GB of internal storage.",
+        "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536"),
+    "realme-p1-5g": ("About 188 g", "Does Dynamic RAM add physical RAM?",
+        "No. The 6 GB / 128 GB variant has 6 GB of physical RAM. Dynamic RAM uses some of the phone’s storage.",
+        "https://www.realme.com/in/realme-p1-5g/specs"),
+    "poco-m7-pro-5g": ("190 g", "Does optical stabilization freeze a moving subject?",
+        "No. OIS can reduce blur from hand movement, but it cannot stop motion from the subject.",
+        "https://www.mi.com/global/product/poco-m7-pro-5g/specs/"),
+    "poco-m7-5g": ("About 205.39 g", "Does the supplied 33 W adapter make the phone charge at 33 W?",
+        "No. The reviewed India listing rates the phone at up to 18 W; 33 W is the adapter’s rating.",
+        "https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f"),
+}
+
+
 def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
     has_amazon_listing = any(
         urlsplit(model[key]).hostname in {"amazon.in", "www.amazon.in"}
@@ -255,7 +272,11 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         entries.append({"key": "gpu", "label": "GPU", "value": gpu_short(gpu), "source": gpu["source_url"],
                         "source_label": gpu_label(gpu)})
     entries += extra_spec_entries(card or {})
-    sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    flow = BUYER_FLOW.get(model["slug"])
+    sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources",
+                              extra_tiles=(("software", "OS at launch", "Android 14", ""),
+                                           ("build", "Weight", flow[0], "")) if flow else (),
+                              show_badges=not flow)
     buyer = """<section id="buyer-verdict"><h2>Who should buy the Galaxy M35 5G?</h2>
 <p><strong>Consider it if you want a 120 Hz Super AMOLED screen and a large battery, and do not mind a heavier phone.</strong> Samsung India lists 6,000 mAh typical and 222 g for the reviewed 6 GB / 128 GB India model. Typical capacity is not tested runtime. <a href="https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/">Samsung India M35 specifications</a>.</p>
 <h3>Which India variant?</h3><p>Compare 6 GB / 128 GB, 8 GB / 128 GB and 8 GB / 256 GB. Pay for 256 GB if you often store videos offline, or compare the 128 GB versions if you only need more physical RAM. <a href="https://news.samsung.com/in/samsung-unveils-galaxy-m35-5g-with-segment-leading-monster-features-in-india">Samsung India launch variants</a>.</p>
@@ -365,15 +386,31 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
 <h3>Which India variant?</h3><p>Confirm the selected 128 GB or 64 GB option in the retailer's title. A listing URL may still show a different selected storage option. Check the final seller and condition before comparing a dated price.</p>
 <h3 id="buyer-comparison">Virat V1 5G vs Virat V1 Pro 5G</h3><p>The <a href="/phones/under-15000/lava-virat-v1-pro-5g/">Virat V1 Pro 5G</a> India reference is the Spiti Frost 6 GB + 128 GB model. Compare it for more physical RAM; do not transfer specifications or prices from that model to this 4 GB handset.</p>
 <p><a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed India Arya Blue 4/128 source</a> · <a href="https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e">Reviewed India Virat V1 Pro 6/128 source</a></p></section>"""
-    return (buyer +
+    price = f'<p><strong>Checked observation:</strong> {esc(_reference(model))} · {esc(checked)} IST</p>'
+    availability = (f'<p><strong>Listing variant:</strong> {esc(model["exact_variant"])} · '
+                    f'<strong>Availability evidence:</strong> {esc(_availability_text(model["availability"]))}</p>'
+                    f'<p>{esc(_listing_note(model["listing_notes"]))} No checkout PIN was verified in this audit.</p>')
+    intro = buyer
+    closing = ""
+    if flow:
+        _, question, answer, source = flow
+        intro = ('<section id="india-price-availability"><h2>India price and availability</h2>'
+                 + price + availability + "<p>" + _link(model["listing"], "Check this exact India listing")
+                 + "</p></section>" + buyer)
+        price, availability = "", ""
+        closing = (
+            '<section id="before-you-pay"><h2>Before you pay</h2>'
+            f'<p>Match {esc(model["exact_variant"])} on the listing. Check the selected seller, sealed-box contents, '
+            'warranty, and total after setting your delivery PIN. The price reference above is not a live checkout quote.</p>'
+            f'<p><a href="{HUB}#budget-cost">Calculate your total cost</a></p></section>'
+            f'<section id="buyer-faqs"><h2>Buyer FAQ</h2><details><summary>{esc(question)}</summary>'
+            f'<p>{esc(answer)} {_link(source, "See the source")}.</p></details></section>')
+    return (intro +
         '<section id="india-phone-evidence-audit"><h2>India evidence check</h2>'
         f'<p><strong>Standout feature:</strong> {esc(model["highlight"])} '
         + _link(model["manufacturer"], "Model source") + "</p>" + _takeaway(model)
-        + f'<p><strong>Checked observation:</strong> {esc(_reference(model))} · {esc(checked)} IST</p>'
-        f'<p><strong>Listing variant:</strong> {esc(model["exact_variant"])} · '
-        f'<strong>Availability evidence:</strong> {esc(_availability_text(model["availability"]))}</p>'
-        f'<p>{esc(_listing_note(model["listing_notes"]))} No checkout PIN was verified in this audit.</p>'
-        f'<p><strong>India launch:</strong> {esc(model["launch_date"])} · '
+        + price + availability
+        + f'<p><strong>India launch:</strong> {esc(model["launch_date"])} · '
         f'<strong>First sale:</strong> {esc(model["sale_date"])} · '
         f'<strong>Historical launch price:</strong> {esc(model["historical_launch_price"])}</p>'
         '<p>Technical rows link to the relevant model, launch or exact-SKU evidence. '
@@ -385,6 +422,7 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         + "".join("<li>" + link + "</li>" for link in sources if link) + "</ul>"
         + ("<p>As an Amazon Associate I earn from qualifying purchases.</p>" if has_amazon_listing else "")
         + f'<p><a href="{HUB}#india-eighteen-audit">See the other audited India models ↗</a></p></section>'
+        + closing
     )
 
 
@@ -513,10 +551,13 @@ def publish(output: Path) -> dict:
                 f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
                 f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
             )
-            path.write_text(_add_detail_visual(page(
+            markup = _add_detail_visual(page(
                 model["name"] + " India specifications and listing check",
                 "Manufacturer sources, exact variant listing observations and India specifications for " + model["name"],
-                route, body)), encoding="utf-8")
+                route, body))
+            if slug in BUYER_FLOW:
+                markup = markup.replace("</head>", MODEL_SUMMARY_STYLE + "</head>", 1)
+            path.write_text(markup, encoding="utf-8")
             published.append(route)
         route_by_model[model["model_key"]] = route
         key = bucket(model)
