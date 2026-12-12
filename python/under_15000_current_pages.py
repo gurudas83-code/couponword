@@ -243,6 +243,8 @@ def publish(destination: Path):
 <h3 id="buyer-comparison">Nova 2 5G vs Boltt ACE 5G</h3><p>Both maker pages list the T8200-class chipset and 6,000 mAh. The <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> has a documented 8 GB + 128 GB choice. If you prioritize RAM, check the exact listing rather than relying on the chipset name.</p>
 <p><a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ India specifications and variants</a> · <a href="https://cdn.shopify.com/s/files/1/0713/4553/7202/files/AI_User_Manual-Nova_2.pdf?v=1775708579">Ai+ Nova 2 official manual</a> · <a href="https://boltt.com/products/ace-5g">Boltt India specifications and variants</a></p></section>"""
         if m["route"] == "oppo-a6x-5g":
+            spec_heading = "Source-linked India specifications"
+        if m["route"] == "oppo-a6x-5g":
             model_buyer = """<section id="buyer-verdict"><h2>Who should buy the OPPO A6x 5G?</h2>
 <p id="oppo-a6x-screen"><strong>Screen size:</strong> 6.75 inches (17.15 cm diagonal). <strong>Resolution:</strong> 720 × 1570 pixels, HD+ (width × height in portrait).</p>
 <p id="oppo-a6x-body"><strong>Phone body:</strong> About 166.6 mm tall × 78.5 mm wide × 8.6 mm thick. <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India specifications for CPH2823</a>.</p>
