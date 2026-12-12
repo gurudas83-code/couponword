@@ -206,6 +206,7 @@ def publish(destination: Path):
             continue
         model_page = is_model_page(m.get("manufacturer"))
         row_link = f' <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a>' if model_page else ''
+        maker_link = row_link
         from python.spec_sheet import render as render_spec_sheet
         field_sources = m.get("spec_sources", {})
         spec_note = "Unknown fields remain marked; manufacturer claims and launch reporting are not independent performance tests."
