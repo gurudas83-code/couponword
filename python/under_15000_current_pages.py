@@ -15,6 +15,15 @@ SITE = "https://coupon-world.in"
 DATA = ROOT / "data/under_15000_current_research.json"
 COMPARISON_WEIGHTS = ROOT / "data/under_15000_comparison_weights.json"
 
+# Keep the main hub concise: only active, in-budget research records are shown
+# by default. Other records remain available in the collapsed market audit.
+ACTIVE_CATALOGUE_ROUTES = {
+    "boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g",
+    "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g",
+    "moto-g37-power", "ai-plus-nova-2-5g", "lava-virat-v1-5g",
+}
+
+
 def esc(x): return html.escape(str(x), quote=True)
 
 def page(title, description, canonical, body, *, index=True, reviewed=False, guide_highlights=False):
