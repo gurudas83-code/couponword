@@ -401,6 +401,33 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(source, html)
                 self.assertIn("Wi-Fi 5, Bluetooth 5.4", html)
 
+    def test_bold_n2_uses_lava_launch_pack_and_unisoc_gpu(self):
+        from python.phone_box_protection import DATA as BOX_DATA, _block
+        pack = json.loads(BOX_DATA.read_text())["exact|lava-bold-n2-5g"]
+        self.assertIn("10 W wall adapter", _block([], pack, 0))
+        self.assertIn("up to 18 W", _block([], pack, 0))
+        model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "lava-bold-n2-5g")
+        self.assertEqual(len(model["specs"]), 22)
+        self.assertEqual(model["specs"].keys(), model["spec_sources"].keys())
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            pages = root / "phones/under-15000"
+            detail = (pages / "lava-bold-n2-5g/index.html").read_text()
+            self.assertIn("Lava Mobiles official launch video", detail)
+            self.assertIn("Exact pixel count not stated by Lava", detail)
+            self.assertNotIn("Integrated GPU", detail)
+            table = (pages / "compare/index.html").read_text()
+            cells = [re.findall(r"<td>(.*?)</td>", body, re.S)[11]
+                     for key, body in re.findall(r"<tr><th>([^<]+)</th>(.*?)</tr>", table, re.S)
+                     if key != "Specification"]
+            self.assertEqual(len(cells), 22)
+            for html in (detail, "".join(cells)):
+                self.assertIn("Arm Mali-G57 MC2 @ 850 MHz", html)
+                self.assertIn("10 W", html)
+                self.assertIn("18 W", html)
+
     def test_exact_offer_evidence_is_not_a_purchase_promise(self):
         rows = {row["route"]: row for row in json.loads(DATA.read_text())["models"] if "price_state" in row}
         self.assertEqual(len(rows), 5)
