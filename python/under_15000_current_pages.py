@@ -467,7 +467,8 @@ def publish(destination: Path):
     home=destination/'index.html'; htmltext=home.read_text(encoding='utf-8')
     block=f'<section class="container premium-panel"><h2>Current phones under ₹15,000</h2><p>Compare {model_count} source-linked India models with OEM specifications and retailer checks.</p><p><a href="{hub}">Open the under-₹15,000 phone shortlist →</a></p></section>'
     if 'mobiles-under-15000-current.html' not in htmltext:
-        htmltext=htmltext.replace('</body>',block+'</body>',1)
+        anchor = '</main>' if '</main>' in htmltext else '</body>'
+        htmltext=htmltext.replace(anchor,block+anchor,1)
         home.write_text(htmltext,encoding='utf-8')
     sitemap=destination/'sitemap.xml'
     if sitemap.exists():
