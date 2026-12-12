@@ -183,6 +183,9 @@ def _link(url: str, label: str) -> str:
 
 
 def _spec_sources(model: dict, key: str) -> list[tuple[str, str]]:
+    if model["slug"] == "poco-m7-pro-5g" and key == "connectivity":
+        return [("https://www.poco.in/product-details/M7Pro", "POCO India documented bands"),
+                (model["manufacturer"], SOURCE_LABELS["manufacturer"])]
     labels = SKU_AUDITED.get(model["slug"], {}).get(key, ("manufacturer",))
     # Explicit audit qualifiers take precedence over a broad model page.
     value = model["specifications"].get(key, "")
@@ -277,7 +280,7 @@ DETAIL_COMPACT = {
         "rear_camera_description": [("rear_main_mp", "Main camera", "50 MP with OIS + 2 MP secondary camera")],
         "battery_and_charging": [("battery_mah_typical", "Battery capacity", "5,110 mAh typical"),
                                  ("wired_charge_reference", "Wired charging", "Up to 45 W")],
-        "connectivity": [("network_support", "India 5G bands", "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n40/n78"),
+        "connectivity": [("network_support", "India 5G bands", "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n8/n40/n78"),
                          ("wired_audio", "Headphone jack", "3.5 mm"),
                          ("speaker_system", "Speakers", "Stereo with Dolby Atmos"),
                          ("fingerprint", "Fingerprint sensor", "In-display")],

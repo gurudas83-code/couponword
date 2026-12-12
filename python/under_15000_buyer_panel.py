@@ -24,7 +24,7 @@ ROWS = (
      "Price checked on Flipkart; stock and delivery PIN not verified", "OIS main camera and an AMOLED screen",
      "Dimensity 7025-Ultra", "6.67-inch FHD+ AMOLED · up to 120 Hz", "1,200 nits HBM; 2,100 peak (POCO global spec)",
      "5,110 mAh · up to 45 W", "Charger included: 45 W adapter, cable and case listed",
-     "50 MP main with OIS + 2 MP depth · 20 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP64",
+     "50 MP main with OIS + 2 MP secondary camera · 20 MP selfie", "2 Android upgrades + 4 years of security reported at launch", "IP64",
      "Consider it if OIS and an AMOLED screen matter more than keeping money aside. The ₹14,999 reference is only ₹1 below the ceiling, before delivery or accessories; recheck checkout first.",
      "https://www.mi.com/global/product/poco-m7-pro-5g/specs/",
      "https://www.flipkart.com/x/p/itm59a079d57519a"),
