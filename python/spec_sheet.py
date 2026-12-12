@@ -158,6 +158,11 @@ def tiles(entries: list[dict], hi: bool = False) -> str:
         if not note and note_pat:
             found = re.search(note_pat, pool, re.I)
             note = (found.group(1) if found and found.groups() else found.group(0)) if found else ""
+        if gid == "camera":
+            front = next((e for e in entries if re.search(r"front|selfie", str(e.get("label", "")), re.I)), None)
+            match = re.search(r"\d+(?:\.\d+)?\s*MP", str(front.get("value", "")), re.I) if front else None
+            if match:
+                note = match.group(0)
         if gid == "performance" and main:
             main = re.split(r"[,;]", main)[0].strip()
         filled.append((gid, label, main, note))
@@ -265,3 +270,4 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
                         + links + (" " if links and sources_note else "") + sources_note + "</p></section>")
     head = (tiles(entries, hi) if show_tiles else "") + badges(entries, hi)
     return f'<div class="cw-spec-sheet">{head}<div class="spec-sheet">{"".join(sections)}</div></div>'
+
