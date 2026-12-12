@@ -1,4 +1,25 @@
 {
+  "exact|lava-shark-2-5g": {
+    "source": "https://chennaipatrika.com/post/lava-launches-shark-2-5g-with-6000mah-battery-and-120hz-display-at-rs.-11999",
+    "included": [
+      [
+        "10 W wall adapter",
+        "10 W वॉल अडैप्टर"
+      ],
+      [
+        "USB Type-C cable",
+        "USB Type-C केबल"
+      ],
+      [
+        "Protective cover",
+        "प्रोटेक्टिव कवर"
+      ]
+    ],
+    "fit_note": [
+      "The phone supports up to 18 W. These accessories refer to the India 4 GB / 64 GB launch pack; confirm the exact retailer pack.",
+      "फ़ोन 18 W तक चार्ज होता है। यह 4 GB / 64 GB इंडिया लॉन्च पैक है; अपना रिटेल पैक अलग से जाँचें।"
+    ]
+  },
   "exact|lava-bold-n2-5g": {
     "source": "https://expressnews.asia/2026/06/lava-launches-bold-n2-5g-at-inr-11999-on-amazon/",
     "included": [
