@@ -467,6 +467,7 @@
       "price_inr": 14670,
       "source": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
       "manufacturer": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+      "market_status": "Xiaomi India store, 12 Dec 2026: Black 4 GB / 64 GB listed at ₹15,999 (above ₹15,000), with “Add to cart” visible in the supplied screenshot. PIN delivery, checkout stock and final price were not verified.",
       "evidence": "Xiaomi India is the primary source for this 5G model, including the GPU. The India retailer identifies model 26020RN1AI and lists the pixel count and warranty separately.",
       "specs": {
         "Network": "5G NR: n1/n3/n5/n8/n28/n40/n41/n78. 4G LTE FDD: B1/B3/B5/B8/B28; LTE TDD: B40/B41. 3G WCDMA: B1/B5/B8. 2G GSM: B3/B5/B8.",
@@ -485,7 +486,7 @@
         "Durability": "IP52: limited dust ingress protection and resistance to dripping water when tilted up to 15° in test conditions; not rated for immersion.",
         "Weight": "210 g (Xiaomi India).",
         "Audio": "Mono bottom-firing speaker with Xiaomi’s advertised 200% volume boost, 3.5 mm headphone jack and single microphone. Xiaomi India’s FAQ specifies mono despite the stereo heading on its spec sheet.",
-        "Availability": "India retailer lists model 26020RN1AI. Seller stock, PIN delivery and checkout price are not verified.",
+        "Availability": "Xiaomi India store, 12 Dec 2026: Black 4 GB / 64 GB listed at ₹15,999 (above ₹15,000), with “Add to cart” visible in the supplied screenshot. PIN delivery, checkout stock and final price were not verified. Reviewed retailer model ID: 26020RN1AI.",
         "Dimensions/weight": "171.56 mm tall × 79.47 mm wide × 8.15 mm thick; 210 g (Xiaomi India).",
         "Colours": "Mist Blue, Sunset Orange and Black (Xiaomi India).",
         "Security/connectivity": "Fingerprint scanner and e-compass; ambient light and proximity sensors are virtual.",
@@ -509,7 +510,7 @@
         "Durability": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
         "Weight": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
         "Audio": "https://www.mi.com/in/product/redmi-a7-pro-5g/faq/",
-        "Availability": "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157",
+        "Availability": "https://www.mi.com/in/product/redmi-a7-pro-5g/buy/",
         "Dimensions/weight": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
         "Colours": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
         "Security/connectivity": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
@@ -517,6 +518,9 @@
         "Warranty": "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157"
       },
       "spec_source_extras": {
+        "Availability": [
+          "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157"
+        ],
         "Display": [
           "https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157"
         ]

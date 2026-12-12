@@ -309,6 +309,7 @@ class ReviewedBudgetPages(unittest.TestCase):
         self.assertEqual(model["specs"]["GPU"], "G.P.U G57 950MHz")
         self.assertEqual(model["spec_sources"]["GPU"], model["manufacturer"])
         self.assertIn("flipkart.com", model["spec_sources"]["Warranty"])
+        self.assertEqual(model["spec_sources"]["Availability"], "https://www.mi.com/in/product/redmi-a7-pro-5g/buy/")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "index.html").write_text("<body></body>")
@@ -329,7 +330,9 @@ class ReviewedBudgetPages(unittest.TestCase):
                            "four years of Android updates", "six years of security updates",
                            "2G GSM: B3/B5/B8", "3G WCDMA: B1/B5/B8", "LTE TDD: B40/B41",
                            "n1/n3/n5/n8/n28/n40/n41/n78", "2.4 GHz and 5 GHz Wi-Fi bands",
-                           "Mono bottom-firing speaker", "single microphone", "/redmi-a7-pro-5g/faq/"):
+                           "Mono bottom-firing speaker", "single microphone", "/redmi-a7-pro-5g/faq/",
+                           "12 Dec 2026", "Black 4 GB / 64 GB", "₹15,999 (above ₹15,000)",
+                           "PIN delivery, checkout stock and final price were not verified"):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
