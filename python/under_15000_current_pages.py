@@ -205,6 +205,7 @@ def publish(destination: Path):
                 route, detail, reviewed=True), encoding="utf-8")
             continue
         model_page = is_model_page(m.get("manufacturer"))
+        sku = m.get("source")
         row_link = f' <a href="{esc(m["manufacturer"])}" target="_blank" rel="noopener nofollow">OEM source ↗</a>' if model_page else ''
         maker_link = row_link
         from python.spec_sheet import render as render_spec_sheet
