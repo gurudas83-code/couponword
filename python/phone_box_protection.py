@@ -151,13 +151,15 @@ PRIORITY_BOXES = {
 }
 
 
-def _block(cards, note, lang, *, spaced_badge=False):
+def _block(cards, note, lang, *, spaced_badge=False, include_handset=False, extra_benefits=()):
     rating, ip_source = _rating(cards)
     pack_facts = {_fact(c, "in_box")["value"]: _fact(c, "in_box")["source_url"]
                   for c in cards if _fact(c, "in_box") and isinstance(_fact(c, "in_box")["value"], str)}
     notes = []
     if note:
         items = [pair[lang] for pair in note["included"]]
+        if include_handset:
+            items.insert(0, ("Handset", "फ़ोन")[lang])
         extras = [pair[lang] for pair in note.get("excluded", [])]
         options = " · ".join(_link(url, labels[lang]) for url, *labels in note.get("options", []) if _source(url))
         why = note.get("fit_note", ["", ""])[lang]
@@ -203,7 +205,7 @@ def _block(cards, note, lang, *, spaced_badge=False):
             "<p>No exact IP rating verified here. Don’t assume splash or immersion protection.</p>",
             "<p>इस मॉडल की सटीक IP रेटिंग सत्यापित नहीं है। छींटों या पानी में डूबने से सुरक्षा न मानें।</p>"
         )[lang])
-    benefits = _benefits(cards, lang)
+    benefits = [*_benefits(cards, lang), *extra_benefits]
     benefit_html = (f'<h3>{("What a feature helps with","फ़ीचर का फायदा")[lang]}</h3><ul>' +
                     "".join(f"<li>{escape(p)}</li>" for p in benefits) + "</ul>") if benefits else ""
     chip = ((" " if spaced_badge else "") + f'<small>{escape(" / ".join(rating))}</small>') if rating else ""
@@ -291,7 +293,15 @@ def publish(destination: Path):
             pos = head.end()
         else:
             pos = at.start()
-        block = _block(cards, note, int(route.startswith("/hi/")), spaced_badge=route in PRIORITY_BOXES or route == "/phones/under-15000/infinix-note-50x-5g/")
+        infinix_50x = route == "/phones/under-15000/infinix-note-50x-5g/"
+        block = _block(
+            cards, note, int(route.startswith("/hi/")),
+            spaced_badge=route in PRIORITY_BOXES or infinix_50x,
+            include_handset=infinix_50x,
+            extra_benefits=(
+                "IP64 covers splashes in lab tests, not submersion. Infinix lists USB-C for wired earphones, so check your earphones or adapter before buying.",
+            ) if infinix_50x else (),
+        )
         page = page[:pos] + block + page[pos:]
         page = page.replace("</head>", STYLE + "</head>", 1)
         p.write_text(page, encoding="utf-8")

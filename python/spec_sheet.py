@@ -246,7 +246,8 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
                     sources.append((source, label))
                 mark = (f' <a class="spec-source-mark" href="{esc(source)}" target="_blank" rel="noopener noreferrer" '
                         f'title="{esc(label)}" aria-label="{esc(label + " – " + entry["label"])}">↗</a>')
-            items.append(f'<li><span>{esc(entry["label"])}</span><strong>{esc(entry["value"])}{mark}</strong></li>')
+            anchor = f' id="{esc(entry["anchor"])}"' if entry.get("anchor") else ""
+            items.append(f'<li{anchor}><span>{esc(entry["label"])}</span><strong>{esc(entry["value"])}{mark}</strong></li>')
         sections.append(f'<section class="spec-group spec-group-{gid}"><h3 class="spec-group-title">{icon(gid)}'
                         f'{esc(hindi if hi else en)}</h3><ul class="spec-rows">{"".join(items)}</ul></section>')
     if sources or sources_note:
