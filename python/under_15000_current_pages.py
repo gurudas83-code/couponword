@@ -330,6 +330,24 @@ def publish(destination: Path):
                 ("software", "OS", "Android 16", "At launch · 5G"),
                 ("build", "Weight", "210 g", "Mivi India"),
             ), show_badges=False)
+        elif m["route"] == "ai-plus-nova-2-5g":
+            labels = {
+                "Rear camera": ("rear_main_mp", "Main camera"),
+                "Support": ("software_support", "Software support"),
+                "Dimensions/weight": ("dimensions", "Dimensions and weight"),
+                "Security/connectivity": ("biometric", "Biometrics and sensors"),
+                "Connectivity/security": ("connectivity", "SIM and NFC"),
+            }
+            detail_rows = []
+            for entry in sheet_rows:
+                if entry["label"] in labels:
+                    key, label = labels[entry["label"]]
+                    entry = dict(entry, key=key, label=label)
+                detail_rows.append(entry)
+            specs_sheet = render_spec_sheet(detail_rows, extra_tiles=(
+                ("software", "OS", "Android 16", "At launch · 5G"),
+                ("build", "microSD", "Up to 1 TB", "Dedicated slot"),
+            ), show_badges=False)
         elif m["route"] == "moto-g37-power":
             layout = {
                 "Rear camera": ("rear_main_mp", "Main camera", None),
@@ -373,8 +391,8 @@ def publish(destination: Path):
 <p><a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India 5G model specifications and update policy</a> · <a href="https://www.mi.com/in/product/redmi-a7-pro/specs/">Xiaomi India 4G namesake specifications</a></p></section>"""
         if m["route"] == "ai-plus-nova-2-5g":
             spec_note = "Ai+ India is the primary model source. Independent hands-on reports are identified where they add details outside the India maker sheet."
-            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Ai+ Nova 2 5G?</h2>
-<p><strong>Consider it if you want a 6,000 mAh listed battery and 5G in a basic everyday phone.</strong> The India maker lists Unisoc T8200 and a 6.745-inch (17.13 cm) HD+ screen with 720 × 1600 pixels in portrait. Battery capacity is not a runtime test.</p>
+            model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Who should buy the Ai+ Nova 2 5G?</h2>
+<ul><li><strong>Buy if:</strong> You need two SIMs for work and personal use but still want room for offline videos. Ai+ lists a dedicated microSD slot for cards up to 1 TB.</li><li><strong>Skip or compare first if:</strong> You want Full HD+ for sharper small text or need a published India software update term. The 6.745-inch screen is HD+; the 6,000 mAh battery rating is not measured runtime.</li></ul>
 <p><strong>Charger:</strong> Ai+ lists a 10 W adapter in the box. <a href="https://www.fonearena.com/blog/479640/ai-plus-nova-2-5g-unboxing-first-impressions.html">FoneArena’s India hands-on</a> reports up to 18 W phone input with compatible equipment.</p>
 <h3>Which India variant?</h3><p>The maker documents 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Some retailer pages may list fewer options. Pick 128 GB for more storage, or 6 GB for additional physical RAM at that storage size.</p>
 <h3 id="buyer-comparison">Nova 2 5G vs Boltt ACE 5G</h3><p>Both maker pages list the T8200-class chipset and 6,000 mAh. The <a href="/phones/under-15000/boltt-ace-5g/">Boltt ACE 5G</a> has a documented 8 GB + 128 GB choice. If you prioritize RAM, check the exact listing rather than relying on the chipset name.</p>
@@ -498,10 +516,19 @@ def publish(destination: Path):
 <details><summary>Does the 33 W charger make the phone charge at 33 W?</summary><p>No. <a href="https://www.motorola.com/in/blogs/press-news/moto-g37-buds-2">Motorola India</a> lists a 33 W adapter in the box, up to 30 W into the phone and up to 6 W out when reverse charging by cable. The adapter’s rating is not the phone’s charging limit.</p></details>
 <details><summary>How long will it receive Android and security updates?</summary><p>Motorola announced Android 16 at launch, an Android 17 upgrade and three years of security updates. That is the launch commitment, not proof that a particular phone has received the upgrade or a specific security patch. <a href="https://www.motorola.com/in/blogs/press-news/moto-g37-buds-2">Motorola India launch announcement</a>.</p></details>
 <details><summary>Is the moto g37 power the same as the moto g37?</summary><p>No. Motorola lists 7,000 mAh typical and up to 30 W wired charging for the Power. The <a href="https://www.motorola.in/smartphones-moto-g37/p">standard moto g37</a> lists a 5,200 mAh battery and up to 20 W wired charging. Match “power” on the seller listing if you want the larger battery.</p></details></section>"""
+        if m["route"] == "ai-plus-nova-2-5g":
+            takeaway = """<section class="review-box" id="standout"><h2>Standout: two SIMs plus expandable storage</h2><p><strong>Useful for:</strong> Keep both numbers active while adding a microSD card for photos or offline video. <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ India</a> specifies a dedicated slot up to 1 TB. This is storage, not extra physical RAM.</p></section>"""
+            editorial_additions = """<section id="before-you-pay" class="review-box"><h2>Before you pay</h2>
+<ul><li>Check that the listing says Nova 2 5G, not Power, Pro, Neo or Ultra. The reviewed listing is <a href="https://www.flipkart.com/ai-nova-2-5g-blue-128-gb/p/itm149ae9e602599">Blue 6 GB / 128 GB, AIN268BLU5 on Flipkart</a>. Confirm the seller and delivery PIN there.</li>
+<li>Use the <a href="/phones/under-15000/#budget-cost">budget calculator</a> with your store’s final payable amount. The India box already includes a 10 W adapter.</li></ul></section>
+<section id="buyer-faq" class="review-box"><h2>Ai+ Nova 2 5G buyer FAQ</h2>
+<details><summary>Does the Ai+ Nova 2 5G come with an 18 W charger?</summary><p>No. <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ India</a> lists a 10 W adapter in the box. <a href="https://www.fonearena.com/blog/479640/ai-plus-nova-2-5g-unboxing-first-impressions.html">FoneArena’s India hands-on</a> reports up to 18 W handset input with compatible equipment; that is not the included adapter’s rating.</p></details>
+<details><summary>Can I use two SIMs and a microSD card at the same time?</summary><p>Yes. The <a href="https://aiplusstore.com/products/ai-nova-2-5g">India specification</a> lists dual nano-SIM and a separate microSD slot for cards up to 1 TB.</p></details>
+<details><summary>Is the Ai+ Nova 2 5G waterproof?</summary><p>No. <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ lists IP64</a> for dust and splash protection in lab conditions. It is not an immersion rating.</p></details></section>"""
         reference = f'<p><strong>₹{m["price_inr"]:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p>'
-        if m["route"] in {"infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power"}:
+        if m["route"] in {"infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g"}:
             reference = '<section class="review-box" id="india-price-availability"><h2>India price and availability</h2>' + reference + '</section>'
-        opening = reference + model_buyer + takeaway if m["route"] in ("boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g", "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power") else takeaway + model_buyer + reference
+        opening = reference + model_buyer + takeaway if m["route"] in ("boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g", "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g") else takeaway + model_buyer + reference
         detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{opening}<p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}{editorial_additions}{source_links}<p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, render as render_buyer
