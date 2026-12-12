@@ -248,7 +248,9 @@ def publish(destination: Path):
         # Insert before the first real specifications section. The fallback is
         # near the start of main/after H1; no changes to schema, price or offers.
         at = re.search(r'<section\b[^>]*\bid="specifications"[^>]*>', page)
-        if route in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/"):
+        if route in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/",
+                     "/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/",
+                     "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/"):
             at = re.search(r'<section\b[^>]*\bid="before-you-pay"[^>]*>', page) or at
         if not at:
             head = re.search(r'</h1\s*>', page, flags=re.I)
