@@ -148,7 +148,9 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn("handset clock was not measured", rows["GPU"])
             self.assertIn("Wi‑Fi was used", rows["Connectivity"])
             self.assertIn("B0HMRVGQLQ", rows["Availability"])
-            self.assertIn("https://www.amazon.in/dp/B0HMRVGQLQ", detail)
+            self.assertIn("B0HMRVGQLQ", detail)
+            self.assertIn("use its Amazon India Buy Now link", detail)
+            self.assertNotIn("https://www.amazon.in/dp/B0HMRVGQLQ", detail)
             self.assertIn("18.4 hours", detail)
             self.assertIn("not a runtime or charging guarantee", detail)
 
