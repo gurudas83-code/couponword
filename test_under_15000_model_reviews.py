@@ -32,6 +32,13 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn("233 g", markup)
                 self.assertIn("BGMP5G01", markup)
             self.assertNotIn("https://boltt.com/phones/ace-5g/", detail)
+            for label in ("Dimensions", "Biometrics &amp; security", "SIM &amp; sensors"):
+                self.assertIn(f"<span>{label}</span>", detail)
+            for old in ("Dimensions/weight", "233 g is listed in the Weight row",
+                        "Security/connectivity", "Connectivity/security"):
+                self.assertNotIn(old, detail)
+            self.assertIn("170 × 77.71 × 8.5 mm (H × W × D)", detail)
+            self.assertIn("<span>Weight</span>", detail)
 
     def test_comparison_has_linked_weights_for_every_exact_model(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))

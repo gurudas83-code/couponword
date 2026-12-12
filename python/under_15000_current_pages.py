@@ -216,6 +216,16 @@ def publish(destination: Path):
         model_buyer = ""
         sheet_rows=[{"key":"","label":k,"value":v,"source":field_sources.get(k) or (m["manufacturer"] if model_page else None),
                      "source_label":"Field source" if k in field_sources else "OEM source"} for k,v in m['specs'].items()]
+        if m["route"] == "boltt-ace-5g":
+            detail_labels = {
+                "Dimensions/weight": "Dimensions",
+                "Security/connectivity": "Biometrics & security",
+                "Connectivity/security": "SIM & sensors",
+            }
+            for entry in sheet_rows:
+                if entry["label"] == "Dimensions/weight":
+                    entry["value"] = entry["value"].removesuffix("; 233 g is listed in the Weight row")
+                entry["label"] = detail_labels.get(entry["label"], entry["label"])
         specs_sheet = render_spec_sheet(sheet_rows)
         if m["route"] == "boltt-ace-5g":
             model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Quick verdict: who should buy the Boltt ACE 5G?</h2>
