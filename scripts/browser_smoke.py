@@ -881,6 +881,10 @@ def run(root: Path):
                         return {within,separate,columns:getComputedStyle(el.querySelector(".cw-u15-cost-inputs")).gridTemplateColumns.split(" ").length};
                     }""")
                     assert mobile_layout == {"within": True, "separate": True, "columns": 1 if width < 672 else 2}, (width, mobile_layout)
+                    market_audit = page.locator(".u15-market-audit").filter(has=page.locator("a.compare-button"))
+                    assert market_audit.get_attribute("open") is None
+                    market_audit.locator(":scope > summary").click()
+                    assert market_audit.get_attribute("open") is not None
                     compare_links = page.locator("main.u15 a.compare-button")
                     assert compare_links.count() == 16, width
                     for link in compare_links.all():
@@ -889,6 +893,8 @@ def run(root: Path):
                             return style.color === "rgb(37, 45, 50)" && style.backgroundColor === "rgba(0, 0, 0, 0)"
                                 && el.getBoundingClientRect().height >= 44;
                         }"""), width
+                    market_audit.locator(":scope > summary").click()
+                    assert market_audit.get_attribute("open") is None
                     mode = page.locator("#u15-mode")
                     assert mode.input_value() == "checkout"
                     assert not page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_disabled()
@@ -986,6 +992,23 @@ def run(root: Path):
                         page.goto(url + phone_hub, wait_until="domcontentloaded")
                         assert page.locator(".phone-catalogue-card").count() == 50
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    boltt = "phones/under-15000/boltt-ace-5g/"
+                    page.goto(url + boltt, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + boltt
+                    tile_grid = page.locator(".spec-tiles-balanced")
+                    assert tile_grid.locator(".spec-tile").count() == 6
+                    assert len(tile_grid.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    assert page.evaluate("""() => {
+                        const el = k => document.querySelector(k);
+                        const price = el('main h1').nextElementSibling;
+                        return price.textContent.includes('₹14,999') && price.nextElementSibling.id === 'buyer-verdict'
+                            && el('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                    }""")
+                    hybrid_faq = page.locator("#buyer-faq details").filter(has_text="microSD card together")
+                    hybrid_faq.locator("summary").press("Enter")
+                    assert hybrid_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px Boltt buyer order, six specs and hybrid SIM FAQ")
                     gaming_route = "answers/gaming-phone-under-30000/"
                     page.goto(url + gaming_route, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
