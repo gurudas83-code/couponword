@@ -94,5 +94,29 @@ def clean_sheet(model_key: str, rows: list[dict]) -> list[dict]:
             out = [dict(r, value="6,000 mAh typical") if r["label"] == "Battery capacity" else r for r in out]
         return out
     if model_key == "lava|virat v1 pro 5g":
-        return [r for r in rows if r["label"] not in {"Processor", "Storage", "OS"}]
+        # Keep one canonical row for each fact family. The underlying evidence
+        # remains source-linked; only repeated presentation rows are removed.
+        labels = {r["label"] for r in rows}
+        drop = {"Processor", "Storage", "OS"}
+        if "Dimensions/weight" in labels:
+            drop.update({"Weight", "Dimensions (H × W × D)"})
+        if "Durability" in labels:
+            drop.add("Ingress protection")
+        if "Software / security support" in labels:
+            drop.add("Support")
+        if "GPU" in labels:
+            drop.add("Integrated GPU")
+        if "Connectivity" in labels:
+            drop.update({"Bluetooth", "Wi-Fi", "USB OTG", "SIM and microSD slot", "Connectivity/security"})
+        conflict = ("Up to 1 TB via microSD; launch material calls the second position "
+                    "shared/hybrid, but listing fields and hands-on reporting conflict, "
+                    "so the exact tray layout is unconfirmed.")
+        out = []
+        for r in rows:
+            if r["label"] in drop:
+                continue
+            if r["label"] in {"Expandable storage", "SIM and microSD slot"}:
+                r = dict(r, value=conflict)
+            out.append(r)
+        return out
     return rows
