@@ -324,7 +324,7 @@ FOCUS = {
  "5g mobile under 30000": _f(
   "Nearly every phone at this price says 5G now, so the label alone won't help you choose. What separates them is how long they'll stay supported, so this page sorts by the maker's security-update promise.",
   "इस budget में लगभग हर फोन 5G है, इसलिए सिर्फ़ 5G लिखा देखकर चुनना ठीक नहीं। पहले देखें: कितने साल security updates मिलेंगे, battery कितनी बड़ी है, और आपके इलाके में सही India variant के bands काम करेंगे या नहीं.",
-  ["security", "battery"], ["security", "chip", "battery", "charging"], ["security", "battery"],
+  ["charging", "security", "battery"], ["security", "chip", "battery", "charging", "panel"], ["security", "battery"],
   [("Will 5G work on Jio and Airtel?",
     "Most recent phones support the main Indian 5G bands, but check the exact India model's band list on the maker's page if you travel or use a smaller operator.",
     "क्या 5G Jio और Airtel पर चलेगा?",
@@ -733,14 +733,15 @@ def sort_phrase(sort, hi=False):
     return SORT_PHRASE.get(first, SORT_PHRASE["battery"])[int(hi)]
 
 
-def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15):
-    # Keep the overview narrow enough to read on a phone: at most three metric
-    # columns, and no separate Variant column (the variant is in each spec card).
-    cols = list(cols)[:3]
+def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15, max_cols=3, name_for=None):
+    # Keep the default overview narrow enough to read on a phone. Specialist
+    # pages may opt into a wider, still horizontal comparison table.
+    cols = list(cols)[:max_cols]
+    name_for = name_for or model_title
     head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
     body = []
     for card in rows[:limit]:
-        name = model_title(card)
+        name = name_for(card)
         url = link_for(card)
         cell = f'<a href="{esc(url)}">{esc(name)}</a>' if url else esc(name)
         tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)

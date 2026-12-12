@@ -206,6 +206,20 @@ SOURCE_NOTES = [
  ("Android accessibility — font and display size", "https://support.google.com/accessibility/android/answer/11183305?hl=en-IN"),
 ]
 
+TARGET_5G_30000 = "5g mobile under 30000"
+
+
+def display_model_title(card):
+    """Turn a few raw discovery labels into names a shopper can understand."""
+    name = model_title(card)
+    replacements = {
+        "Samsung Galaxy A06 5G Light": "Samsung Galaxy A06 5G",
+        "Galaxy A06 5G Light": "Samsung Galaxy A06 5G",
+        "Samsung Galaxy M17 5G Mobile Moonlight": "Samsung Galaxy M17 5G",
+        "Galaxy M17 5G Mobile Moonlight": "Samsung Galaxy M17 5G",
+    }
+    return replacements.get(name, name)
+
 HUB_TOPICS = {
     "use": ("Phones for a person or a use", "किसी व्यक्ति या काम के लिए फोन"),
     "camera": ("Camera, battery and charging", "कैमरा, बैटरी और चार्जिंग"),
@@ -678,11 +692,11 @@ def _direct_line(g,rows,focus,hi):
     if g.get('pair') and len(rows)==2:
         diffs=[d for d in diff_notes(rows,focus['cols'],spec,model_title,hi) if 'एक जैसा' not in d and 'the same' not in d]
         k=len(diffs)
-        lead=(f"{model_title(rows[0])} और {model_title(rows[1])} में निर्माता के पेज के हिसाब से {k} {'बात' if k==1 else 'बातों'} में फ़र्क है; बाकी एक जैसा है। " if hi
-              else f"By the makers' own pages, the {model_title(rows[0])} and {model_title(rows[1])} differ in {k} of the specs shown below; the rest match. ")
+        lead=(f"{display_model_title(rows[0])} और {display_model_title(rows[1])} में निर्माता के पेज के हिसाब से {k} {'बात' if k==1 else 'बातों'} में फ़र्क है; बाकी एक जैसा है। " if hi
+              else f"By the makers' own pages, the {display_model_title(rows[0])} and {display_model_title(rows[1])} differ in {k} of the specs shown below; the rest match. ")
         return lead+('कौन बेहतर है, यह इस पर निर्भर है कि वे फ़र्क आपके काम के हैं या नहीं।' if hi else 'Which is better depends on whether those differences matter to you.')
     metric=_first_metric(focus)
-    top=[f"{model_title(c)} ({fmt(metric,metric_value(c,metric,spec),hi)})" for c in rows[:3]]
+    top=[f"{display_model_title(c)} ({fmt(metric,metric_value(c,metric,spec),hi)})" for c in rows[:3]]
     joined=(", ".join(top[:-1])+" और "+top[-1]) if hi and len(top)>1 else (", ".join(top[:-1])+" and "+top[-1]) if len(top)>1 else top[0]
     phrase=sort_phrase(focus['sort'],hi)
     caveat=''
@@ -700,7 +714,7 @@ def _budget_step(g,rows,cards,hi):
     if cap and cap+5000<=100000:
         more=[c for c in candidates(dict(g,cap=cap+5000),cards) if c['model_key'] not in have]
         if more:
-            names=", ".join(model_title(c) for c in more[:4])
+            names=", ".join(display_model_title(c) for c in more[:4])
             out.append(f"₹{cap+5000:,} तक बजट बढ़ाने पर {len(more)} और फोन जुड़ते हैं, जैसे {names}।" if hi
                        else f"Stretching to ₹{cap+5000:,} adds {len(more)} more {'phone' if len(more)==1 else 'phones'}, such as {names}.")
         else:
@@ -785,13 +799,13 @@ def fiveg_30000_decision_guide(rows, hi):
     update = max(rows, key=lambda card: value(card, "security") or -1)
     battery = max(rows, key=lambda card: value(card, "battery") or -1)
     cards = [
-        ("लंबे समय तक रखना है",
-         f"{model_title(update)} से शुरुआत करें। निर्माता रिकॉर्ड में security updates का वादा सबसे लंबा है। "
+        ("किसे लंबे समय तक रखना है",
+         f"{display_model_title(update)} से शुरुआत करें। निर्माता रिकॉर्ड में security updates का वादा सबसे लंबा है। "
          "यह performance test या आज की खरीद की guarantee नहीं है; exact variant और seller फिर से check करें।"),
-        ("बार-बार charger नहीं लगाना",
-         f"{model_title(battery)} की listed battery सबसे बड़ी है: {fmt('battery', value(battery, 'battery'), True)}। "
+        ("किसे बार-बार charger नहीं लगाना",
+         f"{display_model_title(battery)} की listed battery सबसे बड़ी है: {fmt('battery', value(battery, 'battery'), True)}। "
          "mAh से अपने-आप पूरे दिन का runtime साबित नहीं होता; same-condition battery test अलग चीज़ है।"),
-        ("5G सच में आपके काम आएगा?",
+        ("किसे 5G सच में काम आएगा?",
          "5G label के साथ exact India bands, Jio/Airtel compatibility और आपके PIN पर network check करें। "
          "कमज़ोर 5G signal में 4G mode कभी-कभी battery बचाता है।"),
     ]
@@ -857,19 +871,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if guide and rows:
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
-    if norm(g["query"]) == "5g mobile under 30000" and rows:
+    target_query = norm(g["query"]) == TARGET_5G_30000
+    if target_query and rows:
         body += fiveg_30000_decision_guide(rows, hi)
     if rows:
         notes=diff_notes(rows,focus['cols'],spec,model_title,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,model_title,hi)
         section_id=f' id="{compare_id}"'
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
-               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if charging else 15)+'</section>')
+               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title if target_query else None)+'</section>')
     body+=_budget_step(g,rows,cards,hi)
-    body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
-    body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
+    if not target_query:
+        body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
+        body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq_html(focus,hi)}</div>'
-    if rows:
+    if rows and not target_query:
         shown=len(rows) if expanded else (min(len(rows),4) if norm(g["query"]) == "5g mobile under 30000" else min(len(rows),6))
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
