@@ -87,25 +87,25 @@ def render_phone_deals():
                     continue
                 merchant = str(row.get("campaign_name") or "").strip()
                 code = str(row.get("coupon_code") or "").strip()
-                offers[row["id"]] = (title, merchant, code, description, terms, date.fromisoformat(end).isoformat(), url)
+                offers[row["id"]] = (title, merchant, code, terms, date.fromisoformat(end).isoformat(), url)
 
     cards = []
-    for title, merchant, code, description, terms, end, url in list(offers.values())[:6]:
+    for title, merchant, code, terms, end, url in list(offers.values())[:6]:
         cards.append(
             f'<article class="mobile-research-result-card" data-phone-deal-expiry="{escape(end)}">'
             f'<h3>{escape(title)}</h3><p>{escape(merchant)} · Ends {escape(end)} (IST)</p>'
             + (f'<p>Coupon code <strong>{escape(code)}</strong></p>' if code else '')
-            + (f'<p>{escape(description)}</p>' if description and description != title else '')
             + (f'<details><summary>Offer terms</summary><p>{escape(terms)}</p></details>' if terms else '')
             + f'<p><a href="{escape(url)}" rel="sponsored nofollow noopener">View deal ↗</a></p></article>'
         )
     print(f"Cuelinks phone deals published: {len(cards)}")
+    if not cards:
+        return ""
     return (
         '<section id="phoneDeals" class="container mobile-research-new-section" aria-labelledby="phoneDealsTitle">'
         '<div class="section-panel"><h2 id="phoneDealsTitle">Phone Deals &amp; Coupon Codes</h2>'
         '<p>Check the eligible model, payment method and final discount at checkout. Coupon World may earn a commission from qualifying purchases.</p>'
         '<div class="mobile-research-results">' + "".join(cards) + '</div>'
-        '<p id="phoneDealsEmpty"' + (' hidden' if cards else '') + '>No verified phone coupon is listed right now.</p>'
         '</div></section>'
         '<script>(()=>{const section=document.getElementById("phoneDeals");'
         'const day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"});'
@@ -113,5 +113,5 @@ def render_phone_deals():
         'const today=parts.year+"-"+parts.month+"-"+parts.day;'
         'section.querySelectorAll("[data-phone-deal-expiry]").forEach(card=>{'
         'if(card.dataset.phoneDealExpiry<today)card.remove();});'
-        'document.getElementById("phoneDealsEmpty").hidden=!!section.querySelector("article");})();</script>'
+        'section.hidden=!section.querySelector("article");})();</script>'
     )
