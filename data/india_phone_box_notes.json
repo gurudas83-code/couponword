@@ -562,8 +562,598 @@
       ]
     ]
   },
+  "exact|lava-shark-2-5g": {
+    "source": "https://chennaipatrika.com/post/lava-launches-shark-2-5g-with-6000mah-battery-and-120hz-display-at-rs.-11999",
+    "included": [
+      [
+        "10 W wall adapter",
+        "10 W वॉल अडैप्टर"
+      ],
+      [
+        "USB Type-C cable",
+        "USB Type-C केबल"
+      ],
+      [
+        "Protective cover",
+        "प्रोटेक्टिव कवर"
+      ]
+    ],
+    "fit_note": [
+      "The phone supports up to 18 W. These accessories refer to the India 4 GB / 64 GB launch pack; confirm the exact retailer pack.",
+      "फ़ोन 18 W तक चार्ज होता है। यह 4 GB / 64 GB इंडिया लॉन्च पैक है; अपना रिटेल पैक अलग से जाँचें।"
+    ]
+  },
+  "exact|lava-bold-n2-5g": {
+    "source": "https://expressnews.asia/2026/06/lava-launches-bold-n2-5g-at-inr-11999-on-amazon/",
+    "included": [
+      [
+        "10 W wall adapter",
+        "10 W वॉल अडैप्टर"
+      ],
+      [
+        "USB Type-C cable",
+        "USB Type-C केबल"
+      ],
+      [
+        "Protective cover",
+        "प्रोटेक्टिव कवर"
+      ]
+    ],
+    "fit_note": [
+      "Lava lists up to 18 W phone input. These accessories apply to the 4 GB / 64 GB India launch pack; verify later retailer packs separately.",
+      "Lava ने 18 W तक फ़ोन चार्जिंग बताई है। ये सामान 4 GB / 64 GB इंडिया लॉन्च पैक के हैं; नए रिटेल पैक अलग से जाँचें।"
+    ]
+  },
+  "exact|infinix-smart-20-4g": {
+    "source": "https://infinixmobiles.in/collections/smartphones/products/smart-20",
+    "included": [
+      ["10 W adapter confirmed by Infinix India", "Infinix India ने 10 W अडैप्टर की पुष्टि की है"]
+    ],
+    "fit_note": [
+      "The X6840 accepts up to 15 W. Check the exact retail pack for the cable and case.",
+      "X6840 फ़ोन 15 W तक लेता है। केबल और कवर के लिए चुना हुआ रिटेल पैक जाँचें।"
+    ]
+  },
+  "exact|ai-plus-nova-2-5g": {
+    "source": "https://aiplusstore.com/products/ai-nova-2-5g",
+    "included": [
+      [
+        "10 W charger and USB-C cable",
+        "10 W चार्जर और USB-C केबल"
+      ],
+      [
+        "TPU case, screen protector film and SIM ejector",
+        "TPU कवर, स्क्रीन प्रोटेक्टर और SIM पिन"
+      ]
+    ],
+    "fit_note": [
+      "Ai+ India lists a 10 W adapter and no headset. FoneArena reports up to 18 W phone input with compatible equipment.",
+      "Ai+ India के अनुसार 10 W अडैप्टर है, हेडसेट नहीं। FoneArena के अनुसार संगत चार्जर से फ़ोन 18 W तक लेता है।"
+    ]
+  },
+  "exact|moto-g37-power": {
+    "source": "https://www.flipkart.com/motorola-g37-power-pantone-capri-128-gb/p/itm30e95f8678f47",
+    "included": [
+      [
+        "33 W TurboPower charger and USB-C cable",
+        "33 W TurboPower चार्जर और USB-C केबल"
+      ],
+      [
+        "SIM tool and guides",
+        "SIM पिन और गाइड"
+      ]
+    ],
+    "fit_note": [
+      "Checked India Pantone Capri 4 GB / 128 GB pack. The phone accepts up to 30 W; the seller does not list a case.",
+      "भारत का Pantone Capri 4 GB / 128 GB पैक। फ़ोन अधिकतम 30 W लेता है; लिस्टिंग में कवर दर्ज नहीं है।"
+    ]
+  },
+  "exact|iqoo-z10-lite-5g": {
+    "source": "https://www.fonearena.com/blog/457704/iqoo-z10-lite-5g-review-budget-friendly-upgrade.html",
+    "included": [
+      [
+        "15 W power adapter, USB-A to USB-C cable and clear case",
+        "15 W पावर अडैप्टर, USB-A से USB-C केबल और पारदर्शी कवर"
+      ],
+      [
+        "SIM ejector and printed documents",
+        "SIM पिन और छपे हुए दस्तावेज़"
+      ]
+    ],
+    "fit_note": [
+      "iQOO India confirms a 15 W charger. The full list is from the reviewed Titanium Blue 8 GB / 256 GB India pack; check the contents for the seller’s exact variant.",
+      "iQOO India ने 15 W चार्जर की पुष्टि की है। पूरी सूची जाँचे गए Titanium Blue 8 GB / 256 GB इंडिया पैक की है; अपने विक्रेता के पैक की सामग्री जाँचें।"
+    ]
+  },
+  "infinix|note 50x": {
+    "source": "https://www.flipkart.com/infinix-note-50x-5g-45w-charger-box-ai-sunset-spice-pink-128-gb/p/itm012aed121baec",
+    "included": [
+      [
+        "45 W power adapter, USB-C cable, soft film, TPU case and SIM ejector",
+        "45 W पावर अडैप्टर, USB-C केबल, सॉफ्ट फिल्म, TPU कवर और SIM पिन"
+      ],
+      [
+        "Quick-start guide and warranty card",
+        "क्विक-स्टार्ट गाइड और वारंटी कार्ड"
+      ]
+    ],
+    "excluded": [
+      [
+        "Headset (USB-C is the wired audio connection)",
+        "हेडसेट (वायर्ड ऑडियो के लिए USB-C)"
+      ]
+    ],
+    "fit_note": [
+      "This list follows the reviewed Sunset Spice Pink X6857B 8 GB / 128 GB listing. Check the actual seller pack before buying.",
+      "यह सूची Sunset Spice Pink X6857B 8 GB / 128 GB लिस्टिंग की है। खरीदने से पहले अपने विक्रेता का पैक देखें।"
+    ]
+  },
+  "exact|karbonn-rebel-4g": {
+    "source": "https://karbonnr-bel.com/",
+    "included": [
+      [
+        "18 W charger (Karbonn campaign)",
+        "18 W चार्जर (Karbonn की जानकारी)"
+      ]
+    ],
+    "fit_note": [
+      "Karbonn does not give a full packing list. Confirm the cable, case and screen protector with the seller for the exact pack.",
+      "Karbonn ने बॉक्स की पूरी सूची नहीं दी है। अपने पैक की केबल, कवर और स्क्रीन प्रोटेक्टर की जानकारी विक्रेता से लें।"
+    ]
+  },
+  "apple|iphone 16": {
+    "source": "https://support.apple.com/en-in/121029",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 16 plus": {
+    "source": "https://support.apple.com/en-in/121030",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 16 pro": {
+    "source": "https://support.apple.com/en-in/121031",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "apple|iphone 16 pro max": {
+    "source": "https://support.apple.com/en-in/121032",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ],
+      [
+        "Documentation",
+        "दस्तावेज़"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and EarPods",
+        "पावर अडैप्टर और EarPods"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ],
+    "fit_note": [
+      "Already have a compatible USB‑C adapter? You can reuse it.",
+      "संगत USB‑C अडैप्टर पहले से है? वही इस्तेमाल कर सकते हैं।"
+    ]
+  },
+  "samsung|galaxy a56 5g": {
+    "source": "https://www.samsung.com/in/smartphones/galaxy-a56/buy/?modelCode=SM-A566EDBZINS",
+    "included": [
+      [
+        "Data cable",
+        "डेटा केबल"
+      ],
+      [
+        "SIM eject pin",
+        "SIM निकालने की पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "Travel adapter",
+        "पावर अडैप्टर"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.samsung.com/in/business/mobile-accessories/45w-power-adapter-black-ep-t4511xbegin/",
+        "Samsung India 45 W adapter kit with cable",
+        "Samsung India की 45 W अडैप्टर और केबल किट"
+      ]
+    ],
+    "fit_note": [
+      "For the 45 W mode, use a compatible USB Power Delivery PPS adapter with a 5 A cable. A matching adapter you already own can be reused.",
+      "45 W मोड के लिए संगत USB Power Delivery PPS अडैप्टर और 5 A केबल चाहिए। सही अडैप्टर पहले से है तो वही इस्तेमाल करें।"
+    ]
+  },
+  "samsung|galaxy a36 5g": {
+    "source": "https://www.samsung.com/in/smartphones/galaxy-a36/buy/",
+    "included": [
+      [
+        "Data cable",
+        "डेटा केबल"
+      ],
+      [
+        "SIM eject pin",
+        "SIM निकालने की पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "Travel adapter",
+        "पावर अडैप्टर"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.samsung.com/in/business/mobile-accessories/45w-power-adapter-black-ep-t4511xbegin/",
+        "Samsung India 45 W adapter kit with cable",
+        "Samsung India की 45 W अडैप्टर और केबल किट"
+      ]
+    ],
+    "fit_note": [
+      "For the 45 W mode, use a compatible USB Power Delivery PPS adapter with a 5 A cable. A matching adapter you already own can be reused.",
+      "45 W मोड के लिए संगत USB Power Delivery PPS अडैप्टर और 5 A केबल चाहिए। सही अडैप्टर पहले से है तो वही इस्तेमाल करें।"
+    ]
+  },
+  "oneplus|13": {
+    "source": "https://www.oneplus.in/13/specs",
+    "included": [
+      [
+        "SUPERVOOC power adapter",
+        "SUPERVOOC पावर अडैप्टर"
+      ],
+      [
+        "USB‑A to USB‑C cable",
+        "USB‑A से USB‑C केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ]
+    ]
+  },
+  "oneplus|13r": {
+    "source": "https://www.oneplus.in/13r/specs",
+    "included": [
+      [
+        "SUPERVOOC power adapter",
+        "SUPERVOOC पावर अडैप्टर"
+      ],
+      [
+        "USB‑A to USB‑C cable",
+        "USB‑A से USB‑C केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ]
+    ]
+  },
+  "oneplus|nord 4": {
+    "source": "https://www.oneplus.in/nord-4/specs",
+    "included": [
+      [
+        "100 W SUPERVOOC power adapter",
+        "100 W SUPERVOOC पावर अडैप्टर"
+      ],
+      [
+        "USB‑A to USB‑C cable",
+        "USB‑A से USB‑C केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Pre-applied screen protector",
+        "पहले से लगा स्क्रीन प्रोटेक्टर"
+      ]
+    ]
+  },
+  "redmi|13 5g": {
+    "source": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+    "included": [
+      [
+        "33 W adapter",
+        "33 W अडैप्टर"
+      ],
+      [
+        "USB cable",
+        "USB केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide and warranty card",
+        "क्विक गाइड और वारंटी कार्ड"
+      ]
+    ]
+  },
+  "redmi|redmi 13 5g": {
+    "source": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+    "included": [
+      [
+        "33 W adapter",
+        "33 W अडैप्टर"
+      ],
+      [
+        "USB cable",
+        "USB केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide and warranty card",
+        "क्विक गाइड और वारंटी कार्ड"
+      ]
+    ]
+  },
+  "xiaomi redmi|redmi 13 5g": {
+    "source": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+    "included": [
+      [
+        "33 W adapter",
+        "33 W अडैप्टर"
+      ],
+      [
+        "USB cable",
+        "USB केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide and warranty card",
+        "क्विक गाइड और वारंटी कार्ड"
+      ]
+    ]
+  },
+  "oppo|f35 5g": {
+    "source": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
+    "included": [
+      [
+        "Charger",
+        "चार्जर"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick guide",
+        "क्विक गाइड"
+      ]
+    ]
+  },
+  "oppo|f35 pro 5g": {
+    "source": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
+    "included": [
+      [
+        "Charger",
+        "चार्जर"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick guide",
+        "क्विक गाइड"
+      ]
+    ]
+  },
+  "apple|iphone 18 pro": {
+    "source": "https://www.apple.com/in/iphone-18-pro/specs/",
+    "included": [
+      [
+        "1 m USB‑C charge cable",
+        "1 मीटर USB‑C चार्जिंग केबल"
+      ]
+    ],
+    "excluded": [
+      [
+        "Power adapter and MagSafe Charger",
+        "पावर अडैप्टर और MagSafe चार्जर"
+      ]
+    ],
+    "options": [
+      [
+        "https://www.apple.com/in/shop/iphone/accessories/chargers-adapters/power-adapters-usb-c",
+        "Shop Apple India USB‑C power adapters",
+        "Apple India पर USB‑C अडैप्टर देखें"
+      ]
+    ]
+  },
+  "exact|redmi-a7-pro-5g": {
+    "source": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+    "included": [
+      [
+        "15 W adapter",
+        "15 W अडैप्टर"
+      ],
+      [
+        "USB‑C cable",
+        "USB‑C केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide and warranty card",
+        "क्विक गाइड और वारंटी कार्ड"
+      ]
+    ]
+  },
+  "exact|realme-14x-5g": {
+    "source": "https://www.realme.com/in/realme-14x-5g/specs",
+    "included": [
+      [
+        "45 W charging adapter",
+        "45 W चार्जिंग अडैप्टर"
+      ],
+      [
+        "USB cable",
+        "USB केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick guide",
+        "क्विक गाइड"
+      ]
+    ]
+  },
+  "exact|mivi-one-5g": {
+    "source": "https://www.flipkart.com/mivi-one-5g/p/itm596121720eed0",
+    "fit_note": [
+      "Green, 4 GB RAM / 128 GB, MVNOE0428GN (Flipkart India)",
+      "ग्रीन, 4 GB रैम / 128 GB, MVNOE0428GN (Flipkart India)"
+    ],
+    "included": [
+      [
+        "18 W USB-PD power adapter",
+        "18 W USB-PD पावर अडैप्टर"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ]
+    ]
+  },
   "exact|boltt-ace-5g": {
     "source": "https://www.flipkart.com/boltt-ace-5g-midnight-black-128-gb/p/itmc7395bddbb3a4?ov_redirect=true",
+    "source_extras": [
+      [
+        "https://boltt.com/pages/compare",
+        "Boltt India comparison"
+      ]
+    ],
     "included": [
       [
         "phone",
