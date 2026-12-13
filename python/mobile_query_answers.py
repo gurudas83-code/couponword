@@ -904,6 +904,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
     from python import samsung_battery_25k as samsung_battery
     battery_priority = norm(g["query"]) == samsung_battery.QUERY
+    from python import charging_25k_picks
+    charging_25k = norm(g["query"]) == charging_25k_picks.QUERY
     band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
     target_query = norm(g["query"]) == TARGET_5G_30000
@@ -915,6 +917,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
     if battery_priority:
         direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
+    if charging_25k:
+        direct, lead, reviewed = charging_25k_picks.DIRECT[int(hi)], charging_25k_picks.LEAD[int(hi)], "2026-12-13"
     if band:
         direct=(f"{len(rows)} मॉडल दर्ज कीमत के घटते क्रम में हैं। अपने RAM और स्टोरेज वेरिएंट का आज का दाम जाँचें।" if hi else f"{len(rows)} models are listed by reference price, highest first. Check today’s price for the same RAM and storage before buying.")
         lead=("₹18,000 से ₹25,000 से कम की दर्ज कीमत वाले 5G फोन। खरीदने से पहले अपने ऑपरेटर के बैंड और भारतीय वेरिएंट की पुष्टि करें।" if hi else "Compare 5G phones with recorded prices from ₹18,000 to under ₹25,000. Check the Indian variant and your operator’s bands before buying.")
@@ -978,6 +982,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                     phone_url=lambda c: _page_link(c, hi))
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
                  + tables + '</section>')
+    elif charging_25k and rows:
+        history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c,hi),
+                               focus['sort'], hi, limit=15)
+        history = re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", history)
+        history = re.sub(r"<caption>.*?</caption>",
+                         "<caption>सहेजे हुए मॉडल स्पेक्स; नया दाम सत्यापित नहीं।</caption>" if hi else
+                         "<caption>Saved model specifications, not verified current prices.</caption>", history, count=1)
+        body += charging_25k_picks.compare(hi, history[:history.rfind("</div>")+6])
     elif battery_priority and rows:
         archive = glance_table(rows, focus['cols'], spec, model_title,
                                lambda c: samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) or _page_link(c,hi),
@@ -1098,6 +1110,7 @@ def publish_answers(destination):
         from python import curated_answer_guides as buyer_curated
         buyer_query = norm(g['query'])
         from python import samsung_battery_25k as samsung_battery
+        from python import charging_25k_picks
         buyer_focus = bool(focus and buyer_query in buyer_curated.DATA)
         student_focus=bool(focus and norm(g['query'])==student.QUERY)
         gaming_focus=bool(focus and norm(g['query'])==gaming.QUERY)
@@ -1160,6 +1173,8 @@ def publish_answers(destination):
                     latest=buyer_curated.reviewed_on(buyer_query)
                 if buyer_query == samsung_battery.QUERY:
                     search_summary, latest = samsung_battery.META[int(hi)], "2026-12-13"
+                if buyer_query == charging_25k_picks.QUERY:
+                    search_summary, latest = charging_25k_picks.META[int(hi)], "2026-12-13"
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,reviewed=latest))
         ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or gaming_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
         if buyer_focus:
