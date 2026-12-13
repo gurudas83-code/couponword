@@ -930,7 +930,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if charging_25k:
         direct, lead, reviewed = charging_25k_picks.DIRECT[int(hi)], charging_25k_picks.LEAD[int(hi)], "2026-12-13"
     if band:
-        direct=(f"{len(rows)} मॉडल दर्ज कीमत के घटते क्रम में हैं। अपने RAM और स्टोरेज वेरिएंट का आज का दाम जाँचें।" if hi else f"{len(rows)} models are listed by reference price, highest first. Check today’s price for the same RAM and storage before buying.")
+        from python import under25_band_check
+        direct, reviewed = under25_band_check.DIRECT[int(hi)], "2026-12-13"
         lead=("₹18,000 से ₹25,000 से कम की दर्ज कीमत वाले 5G फोन। खरीदने से पहले अपने ऑपरेटर के बैंड और भारतीय वेरिएंट की पुष्टि करें।" if hi else "Compare 5G phones with recorded prices from ₹18,000 to under ₹25,000. Check the Indian variant and your operator’s bands before buying.")
     if target_query:
         direct = ("13 दिसंबर 2026 को Flipkart पर दोबारा जाँचे गए बजट वाले वेरिएंट नीचे कम दाम से शुरू होते हैं। ये फ़ोन के दर्ज दाम हैं, अलग शुल्क और डिलीवरी से पहले। नवंबर की कीमतें अलग हैं; उन्हें आज का दाम न मानें।" if hi else
@@ -1048,6 +1049,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             return f'{display_model_title(c)} · ₹{ref["reference_price_inr"]:,.0f} ({readable_check_date(ref["checked_at"])})'
         table=glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort'],hi,name_for=priced_name)
         table=re.sub(r'<caption>.*?</caption>',f'<caption>{caption}</caption>',table,count=1)
+        table=re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", table)
+        body += under25_band_check.band_check(hi)
         body+=f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>{table}</section>'
     elif rows and not samsung_pair:
         note_name = display_model_title if target_query else model_title
@@ -1202,7 +1205,7 @@ def publish_answers(destination):
                                 if student_focus else meta_description(title,rows,hi))
                 if hi and buyer_query == TARGET_5G_30000:
                     search_summary = ("₹30,000 से कम के 5G फ़ोन: realme NARZO 100x और POCO X7 Pro की बैटरी, स्क्रीन और 13 दिसंबर को दर्ज कीमतें देखें। कम बजट के विकल्प भी तुलना में हैं।")
-                latest=student.REVIEWED if student_focus else ("2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
+                latest=student.REVIEWED if student_focus else ("2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/5g-mobile-under-25000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
                 if gaming_focus:
                     search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi
                                     else "Compare gaming phones under ₹30,000 by chipset, GPU, physical RAM, exact dated prices and sustained gaming tests.")
