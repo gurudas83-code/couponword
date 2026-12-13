@@ -609,7 +609,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_infinix_smart_20_4g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/infinix-smart-20-4g/index.html").read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6840', '5,200 mAh', '10 W', '15 W supported', '4 GB + 128 GB']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6840', '5,200 mAh', '10 W', 'up to 15 W with compatible equipment', '4 GB + 128 GB']:
             self.assertIn(token, page)
 
     def test_poco_c85_5g_buyer_detail_has_india_decision_evidence(self):
