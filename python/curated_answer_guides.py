@@ -474,11 +474,21 @@ def render(query, hi, title, public_root):
             f'<p>{l("BGMI stands for Battlegrounds Mobile India. It is an online multiplayer game from KRAFTON. In its classic mode, you can play alone or as a team; the last player or team still in the match wins.", "BGMI का पूरा नाम Battlegrounds Mobile India है। यह KRAFTON का ऑनलाइन मोबाइल गेम है। इसके क्लासिक मोड में आप अकेले या टीम के साथ खेलते हैं। मैच के अंत तक बचा खिलाड़ी या टीम जीतती है।")}</p>'
             f'<p>{l("If you do not play BGMI, you do not need to buy a phone for it. If you do, higher FPS (frames per second) can make movement look smoother. Check that the game offers the setting on that phone and that it stays smooth after the phone warms up.", "अगर आप BGMI नहीं खेलते, तो फ़ोन चुनते समय इसकी चिंता करने की ज़रूरत नहीं। अगर खेलते हैं, तो ज़्यादा FPS यानी हर सेकंड ज़्यादा फ़्रेम से गेम की हलचल ज़्यादा स्मूद दिख सकती है। उसी फ़ोन में गेम की सेटिंग देखें और जाँचें कि फ़ोन गरम होने के बाद भी गेम स्मूद चलता है या नहीं।")}</p>'
             f'<p>{link("https://www.battlegroundsmobileindia.com/en", l("Official BGMI site", "BGMI की आधिकारिक साइट"))}</p></section>')
+    camera_glossary = ""
+    if query == OIS_CAMERA:
+        camera_glossary = (
+            f'<aside class="quick-answer" id="ois-and-amoled" aria-labelledby="ois-and-amoled-title">'
+            f'<h3 id="ois-and-amoled-title">{l("OIS and AMOLED: what do they mean?", "OIS और AMOLED क्या हैं?")}</h3>'
+            f'<p><strong>OIS (Optical Image Stabilization):</strong> {l("The camera moves a lens or sensor slightly to offset hand shake. It can reduce blur in a handheld photo of a still subject, but it cannot stop a moving subject from blurring.", "कैमरा लेंस या सेंसर को थोड़ा हिलाकर हाथ के कंपन का असर कम करता है। कम रोशनी में किसी स्थिर चीज़ की फ़ोटो कम धुंधली आ सकती है, लेकिन चलते व्यक्ति का धुंधलापन इससे नहीं रुकता।")}</p>'
+            f'<p><strong>AMOLED (Active Matrix Organic Light-Emitting Diode):</strong> {l("Each screen pixel makes its own light and can switch off for deep blacks. That helps contrast when watching a video or viewing photos; it does not improve the camera, and outdoor brightness differs by phone.", "इस स्क्रीन के पिक्सल खुद रोशनी देते हैं और काला दिखाने के लिए बंद हो सकते हैं। इससे वीडियो या फ़ोटो में काला ज़्यादा गहरा दिखता है। इससे कैमरा बेहतर नहीं होता, और धूप में स्क्रीन कितनी साफ़ दिखेगी यह फ़ोन पर निर्भर है।")}</p>'
+            f'<p>{link("https://www.samsung.com/in/smartphones/galaxy-a/ampyourawesome/", l("OIS explained", "OIS का स्रोत"))} · '
+            f'{link("https://www.samsung.com/in/support/mobile-devices/what-is-the-difference-between-amoled-and-super-amoled/", l("AMOLED explained", "AMOLED का स्रोत"))}</p></aside>')
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'{bgmi_intro}'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
             f'<section class="answer-numbers" id="{compare_id}"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
+            f'{camera_glossary}'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
             f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2><ul>{tips}'
