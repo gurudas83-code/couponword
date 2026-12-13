@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    "samsung phone under 25000": ("samsung-phone-under-25000", 3),
     "ois camera phone under 25000": ("ois-camera-phone-under-25000", 3),
     "phone for bgmi under 25000": ("phone-for-bgmi-under-25000", 2),
     "phone with clean ui under 25000": ("phone-with-clean-ui-under-25000", 2),
@@ -66,6 +67,20 @@ class CuratedAnswerTests(unittest.TestCase):
                 if "f16" in expected:
                     self.assertIn("sm-e166pzghins", html)
                     self.assertIn("skuId=19139", html)
+
+    def test_samsung_budget_guide_distinguishes_listed_costs_and_dates(self):
+        for prefix, dates in (("", ("31 Oct 2030", "31 Jan 2032", "31 Dec 2031")),
+                              ("hi/", ("31 अक्टूबर 2030", "31 जनवरी 2032", "31 दिसंबर 2031"))):
+            markup = (PUBLIC / (prefix + "answers/samsung-phone-under-25000/index.html")).read_text()
+            prices = ("₹15,499", "₹18,999", "₹23,998")
+            for variant, price, date in zip(("f16", "f70e", "f36"), prices, dates):
+                row = markup.split(f'<tr id="pick-samsung-{variant}">', 1)[1].split("</tr>", 1)[0]
+                self.assertIn(f'{price} · 2026-12-13', row)
+                self.assertIn(date, row)
+            self.assertIn("₹24,127", markup)
+            self.assertIn("₹873", markup)
+            self.assertIn('id="samsung-over-budget"', markup)
+            self.assertNotIn('data-live-price-check=', markup)
 
     def test_ois_camera_guide_preserves_lens_and_video_distinctions(self):
         for prefix in ("", "hi/"):

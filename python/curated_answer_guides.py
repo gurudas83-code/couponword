@@ -12,10 +12,11 @@ STUDENT = "phone for student under 25000"
 OFFICE25 = "phone for office use under 25000"
 CLEAN_UI = "phone with clean ui under 25000"
 BGMI = "phone for bgmi under 25000"
+SAMSUNG25 = "samsung phone under 25000"
 
 
 def reviewed_on(query):
-    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA} else REVIEWED
+    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA, SAMSUNG25} else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
@@ -50,6 +51,18 @@ ITEMS = {
                  "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itm61c2a75f6c91f",
                  "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
                  "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate"),
+    "samsung-f16": item("Samsung Galaxy F16 5G", 8, 128, "Glam Green", 15499,
+                        "samsung-galaxy-f16-5g-glam-green-128-gb/p/itm05d1354ab28a9",
+                        "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/",
+                        "", 5000, 25, "separate", checked="2026-12-13"),
+    "samsung-f70e": item("Samsung Galaxy F70e 5G", 6, 128, "Spotlight Blue", 18999,
+                         "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itm61c2a75f6c91f",
+                         "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+                         "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate", checked="2026-12-13"),
+    "samsung-f36": item("Samsung Galaxy F36 5G", 6, 128, "Onyx Black", 23998,
+                        "samsung-galaxy-f36-5g-black-128-gb/p/itm195a9802ad40d",
+                        "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-onyx-black-128gb-sm-e366bzkbins/",
+                        "/phones/samsung-galaxy-f36-5g/", 5000, 25, "separate", checked="2026-12-13"),
     "p3pro": item("realme P3 Pro 5G", 8, 128, "Nebula Glow", 20999,
                   "realme-p3-pro-5g-nebula-glow-128-gb/p/itme2d563c696f88",
                   REALME+"realme-p3-pro/specs", "", 6000, 80, "included"),
@@ -57,6 +70,32 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    SAMSUNG25: (
+        25000,
+        ("Start with the Galaxy F16 5G for a sharper AMOLED screen at a lower recorded price. Choose the F70e 5G if a larger battery matters more than screen sharpness, or compare the F36 5G for its steadier main camera. All three checked boxes list a cable, not a wall adapter.",
+         "कम खर्च में ज़्यादा साफ़ AMOLED स्क्रीन चाहिए तो Galaxy F16 5G से शुरू करें। बड़ी बैटरी पहले चाहिए तो F70e 5G देखें। हाथ हिलने से फ़ोटो का धुंधलापन कम करना है तो F36 5G से तुलना करें। तीनों जाँचे गए बॉक्स की सूची में केबल है, वॉल अडैप्टर नहीं।"),
+        (("Display", "स्क्रीन"), ("Samsung’s security support end date", "Samsung की बताई सिक्योरिटी अपडेट की आख़िरी तारीख़")),
+        (
+            ("samsung-f16", "Spend less for an AMOLED screen", "कम खर्च में AMOLED स्क्रीन",
+             "The lowest price of the three checked listings. You get 8 GB physical RAM and a Full HD+ screen, but the screen tops out at 90 Hz and the main camera has no OIS.",
+             "इन तीन लिस्टिंग में सबसे कम दाम। 8 GB असली RAM और Full HD+ स्क्रीन मिलती है, लेकिन रिफ्रेश रेट 90 Hz तक है और मुख्य कैमरे में OIS नहीं है।",
+             "6.7″ Full HD+ Super AMOLED · 90 Hz", "31 Oct 2030", "31 अक्टूबर 2030"),
+            ("samsung-f70e", "Choose the larger battery", "बैटरी बड़ी चाहिए",
+             "This is the 6,000 mAh option. Its 120 Hz screen can scroll more smoothly in supported apps, but the HD+ LCD shows less fine detail than the F16’s Full HD+ screen.",
+             "इसकी बैटरी 6,000 mAh है। 120 Hz पर कुछ ऐप में स्क्रॉलिंग स्मूद हो सकती है, लेकिन HD+ LCD पर बारीक टेक्स्ट F16 की Full HD+ स्क्रीन जितना साफ़ नहीं दिखेगा।",
+             "6.7″ HD+ PLS LCD · 120 Hz", "31 Jan 2032", "31 जनवरी 2032"),
+            ("samsung-f36", "Choose main-camera stabilization", "पीछे के कैमरे में स्टेबिलाइज़ेशन चाहिए",
+             "The 50 MP main camera has OIS, which helps reduce blur from hand shake with still subjects. The listed phone price is near the cap, so check charges and adapter cost before choosing it.",
+             "50 MP मुख्य कैमरे का OIS हाथ हिलने से स्थिर चीज़ों की फ़ोटो में आने वाला धुंधलापन कम कर सकता है। फ़ोन का दाम बजट के पास है, इसलिए अडैप्टर और शुल्क जोड़कर देखें।",
+             "6.7″ Full HD+ Super AMOLED · 120 Hz", "31 Dec 2031", "31 दिसंबर 2031"),
+        ),
+        (("Samsung’s dates apply to the exact India variants above, not to a new support term starting on your purchase date. The stated plan can change.",
+          "ऊपर की तारीख़ें उन्हीं भारतीय वेरिएंट के लिए Samsung ने बताई हैं। खरीद की तारीख़ से नया सपोर्ट शुरू नहीं होता और कंपनी का प्लान बदल सकता है।"),
+         ("Each checked Flipkart listing showed a separate ₹129 Protect Promise fee. If charged, the F36 would be ₹24,127 before delivery or a new adapter, leaving ₹873 to reach ₹25,000. Confirm which charges are applied to your PIN.",
+          "तीनों Flipkart लिस्टिंग में अलग से ₹129 Protect Promise शुल्क दिखा। यह लगा तो F36 डिलीवरी और नए अडैप्टर से पहले ₹24,127 का होगा। ₹25,000 तक सिर्फ़ ₹873 बचेंगे। अपने PIN पर लगने वाले शुल्क जाँचें।"),
+         ("Battery capacity is not a runtime test. A higher refresh rate does not make HD+ as sharp as Full HD+.",
+          "बैटरी क्षमता से चलने के घंटे तय नहीं होते। ज़्यादा रिफ्रेश रेट से HD+ स्क्रीन Full HD+ जितनी साफ़ नहीं हो जाती।")),
+    ),
     OIS_CAMERA: (
         25000,
         ("For indoor photos of still subjects without using the full budget, start with the realme P3 Pro. For wider group shots and higher-frame-rate rear video, compare the POCO X7 Pro. For portraits from farther away, compare the Nothing Phone (3a) and include the cost of an adapter if you need one.",
@@ -257,6 +296,8 @@ DATA = {
 
 CATALOGUE_KEYS = {
     "g45": "motorola|moto g45 5g",
+    "samsung-f16": "samsung|galaxy f16 5g", "samsung-f70e": "samsung|galaxy f70e 5g",
+    "samsung-f36": "samsung|galaxy f36 5g",
     "p3": "realme|p3", "poco": "poco|x7 pro", "nothing": "nothing|phone 3a",
     "f16": "samsung|galaxy f16 5g", "vivo": "vivo|t4x", "f70e": "samsung|galaxy f70e 5g",
 }
@@ -381,7 +422,7 @@ def render(query, hi, title, public_root):
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
-              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA, SAMSUNG25} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -457,6 +498,15 @@ def render(query, hi, title, public_root):
                           + f'<p>{link("https://support.nothing.tech/hc/en-us/articles/33944166911761-How-do-I-uninstall-an-app", l("Nothing app removal help", "ऐप हटाने पर Nothing की मदद"))} · '
                           + f'{link(prefix + "/answers/phone-for-office-use-under-25000/", l("Compare work and security requirements", "ऑफ़िस और सिक्योरिटी की ज़रूरतें मिलाएँ"))} · '
                           + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
+    if query == SAMSUNG25:
+        prefix = "/hi" if hi else ""
+        a36 = "https://www.flipkart.com/samsung-a36-5g-dark-blue-128-gb/p/itm2efbf47502056?param=436466"
+        f70pro = "https://www.flipkart.com/samsung-galaxy-f70-pro-5g-alpha-black-128-gb/p/itm37bbb9ed78024"
+        college_extras = (
+            f'<section id="samsung-over-budget"><h2>{l("Why two older picks are out of this shortlist", "दो पुराने विकल्प अब इस सूची में क्यों नहीं हैं?")}</h2>'
+            f'<p>{l("On 13 Dec 2026, Flipkart listed the exact Galaxy A36 5G 8/128 GB Dark Blue at ₹39,499 and the Galaxy F70 Pro 5G 6/128 GB Alpha Black at ₹37,999 before fees and discounts. Older references do not make those variants current under-budget picks.", "13 दिसंबर 2026 को Flipkart पर Galaxy A36 5G 8/128 GB Dark Blue ₹39,499 और Galaxy F70 Pro 5G 6/128 GB Alpha Black ₹37,999 दिखे। ये शुल्क और छूट से पहले के दाम हैं। पुरानी कीमतों के आधार पर इन्हें अभी बजट में न मानें।")}</p>'
+            f'<p>{link(a36, l("A36 checked variant", "A36 का जाँचा वेरिएंट"), True)} · {link(f70pro, l("F70 Pro checked variant", "F70 Pro का जाँचा वेरिएंट"), True)}</p>'
+            f'<p>{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
     if query == OIS_CAMERA:
         prefix = "/hi" if hi else ""
         college_extras = (
