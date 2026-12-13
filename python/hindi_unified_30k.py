@@ -1,4 +1,5 @@
 """A single Hindi buyer ranking, using dated exact-SKU prices only for eligibility."""
+from datetime import date as calendar_date
 from html import escape as esc
 import re
 from urllib.parse import urlsplit
@@ -125,9 +126,15 @@ def name(card, name_for):
     return NAMES.get(card["model_key"], name_for(card))
 
 
+def display_date(value):
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        value = calendar_date.fromisoformat(value).strftime("%d %b %Y")
+    return value
+
+
 def price_html(observed):
     amount, _, _, _, date, shop, url = observed
-    return link(url, f"₹{amount:,}", retail=True) + f'<small class="cw-dated-store">{esc(shop)}<br>{esc(date)}</small>'
+    return link(url, f"₹{amount:,}", retail=True) + f'<small class="cw-dated-store">{esc(shop)}<br>{esc(display_date(date))}</small>'
 
 
 STYLES = """
@@ -151,6 +158,12 @@ background:#fff;color:#142d38;border:1px solid #7794a0;border-radius:.4rem;curso
 .cw-score-panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cw-score-panel dt small{display:block;color:#42555c}.cw-score-panel::backdrop{background:#0d263330}
 #quality-ranking .cw-recommended-row{background:#eaf6ef}
+#quality-ranking .cw-budget-pick-row{background:#fff4da}
+#quality-ranking .cw-more-phones{margin:.7rem 0;border:1px solid #c1d8cb;border-radius:.55rem}
+#quality-ranking .cw-more-phones>summary{padding:.65rem .8rem;cursor:pointer;font-weight:700;color:#17455a;background:#edf6f1;border-radius:.5rem}
+#quality-ranking .cw-more-phones>summary:focus-visible{outline:3px solid #0b5265;outline-offset:2px}
+#quality-ranking .cw-more-phones:not([open]) .cw-hide-more,
+#quality-ranking .cw-more-phones[open] .cw-show-more{display:none}
 #coupon-world-conclusion{padding:.75rem 1rem;background:#eaf6ef;border-inline-start:.3rem solid #2d6854;border-radius:.45rem}
 @media(max-width:600px){
  #quality-ranking .cw-unified-table th:first-child{width:2rem}
@@ -179,8 +192,11 @@ def ranking_table(ranked, *, name_for, phone_url):
         title = name(card, name_for)
         pid = f"quality-score-{order}"
         endorsed = card["model_key"] == winner_key
-        choice = '<small class="cw-recommended-flag">Coupon World की पसंद</small>' if endorsed else ""
-        row_class = ' class="cw-recommended-row"' if endorsed else ""
+        budget_pick = card["model_key"] == "realme|p3"
+        choice = ('<small class="cw-recommended-flag">Coupon World की पसंद</small>' if endorsed else
+                  '<small class="cw-recommended-flag">कम बजट में बेस्ट</small>' if budget_pick else "")
+        row_class = (' class="cw-recommended-row"' if endorsed else
+                     ' class="cw-budget-pick-row"' if budget_pick else "")
         evidence = "".join(f'<dt>{esc(label)}<small>{esc(reason)}</small></dt><dd>{mark(points)} / {mark(maximum)}</dd>'
                            for label, points, maximum, reason in parts)
         colour_note = f" · {esc(colour)}" if colour else ""
@@ -194,12 +210,24 @@ def ranking_table(ranked, *, name_for, phone_url):
             f'<p><strong>{esc(title)}</strong></p><dl>{evidence}<dt><strong>कुल</strong></dt>'
             f'<dd><strong>{mark(total)} / 10.00</strong></dd></dl></div></td></tr>'
         )
-    return (
-        STYLES + '<div id="quality-ranking"><table class="cw-unified-table">'
-        '<thead><tr><th scope="col">रैंक</th><th scope="col">फ़ोन और वेरिएंट</th>'
-        '<th scope="col">दर्ज दाम</th><th scope="col">कुल अंक</th></tr></thead><tbody>'
-        + "".join(lines) + '</tbody></table></div>'
-    )
+    def table(entries, label):
+        return (
+            f'<table class="cw-unified-table" aria-label="{label}">'
+            '<thead><tr><th scope="col">रैंक</th><th scope="col">फ़ोन और वेरिएंट</th>'
+            '<th scope="col">दर्ज दाम</th><th scope="col">कुल अंक</th></tr></thead><tbody>'
+            + "".join(entries) + '</tbody></table>'
+        )
+
+    limit = 5
+    rest = ""
+    if len(lines) > limit:
+        rest = (
+            '<details id="ranking-more-phones" class="cw-more-phones"><summary>'
+            f'<span class="cw-show-more">बाकी {len(lines) - limit} फ़ोन देखें (रैंक {limit + 1}–{len(lines)})</span>'
+            '<span class="cw-hide-more">बाकी फ़ोन छिपाएँ</span></summary>'
+            + table(lines[limit:], f"रैंक {limit + 1} से {len(lines)}") + '</details>'
+        )
+    return STYLES + '<div id="quality-ranking">' + table(lines[:limit], "पहले पाँच फ़ोन") + rest + '</div>'
 
 
 def above_budget(above, *, name_for, phone_url):
@@ -209,10 +237,18 @@ def above_budget(above, *, name_for, phone_url):
 
 
 def conclusion(ranked, *, name_for, phone_url):
+    def pick(card, observed):
+        amount, _, _, _, date, shop, url = observed
+        model = link(phone_url(card), name(card, name_for))
+        return (f'<strong>{model}</strong> ({link(url, f"₹{amount:,}", retail=True)}'
+                f' · {esc(shop)} · {esc(display_date(date))})')
+
     _, winner, price, _ = recommendation(ranked)
-    winner_link = link(phone_url(winner), name(winner, name_for))
-    reasons = ('तेज़ प्रोसेसर, 1.5K AMOLED और 90 W चार्जिंग के लिए ' if winner["model_key"] == "poco|x7 pro"
-               else "दर्ज स्पेक्स के आधार पर पहले ")
-    return ('<section id="coupon-world-conclusion"><h2>Coupon World की सिफ़ारिश</h2><p>'
-            + reasons + f'<strong>{winner_link}</strong> देखें। '
-            + f'दर्ज दाम: {price_html(price)}। खरीदने से पहले स्टोर पर सही वेरिएंट और कुल रकम मिलाएँ।</p></section>')
+    overall = (f'<p><strong>तेज़ परफॉर्मेंस:</strong> {pick(winner, price)}। '
+               '1.5K AMOLED और 90 W चार्जिंग इसकी खासियत हैं।</p>'
+               if winner["model_key"] == "poco|x7 pro" else f'<p>{pick(winner, price)}।</p>')
+    budget = next((row for row in ranked if row[1]["model_key"] == "realme|p3"), None)
+    value = "" if not budget else (f'<p><strong>कम बजट:</strong> {pick(budget[1], budget[2])}। '
+                                   'कम खर्च में AMOLED स्क्रीन और 6,000 mAh की बैटरी।</p>')
+    return ('<section id="coupon-world-conclusion"><h2>Coupon World की सिफ़ारिश</h2>'
+            + overall + value + '</section>')
