@@ -460,3 +460,87 @@ def realme_14x_detail(model, checked, hub, compare):
 <tr><th scope="row">Camera</th><td>50 MP rear · 8 MP front</td><td>50 MP main + 2 MP monochrome · 16 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>5,000 mAh typical</td><td>5,000 mAh</td></tr></tbody></table></div>
 <p><a href="https://www.realme.com/in/realme-p1-5g/specs">realme India P1 specifications</a> · <a href="https://www.motorola.in/smartphones-moto-g-45-5g/p">Motorola India G45 specifications</a></p></section>"""
+
+
+INFINIX_50X = "infinix-note-50x-5g"
+INFINIX_50X_TITLE = "Infinix Note 50X 5G price in India: 6 GB and 8 GB variants"
+INFINIX_50X_META = (
+    "Compare Infinix Note 50X 5G India variants and its dated price reference. "
+    "Check 4K video, the 45 W charger in the reviewed pack and two alternatives."
+)
+
+
+def infinix_50x_detail(model, checked, hub, compare):
+    """Restructure only this India model page; preserve the evidence rows."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    store = escape(sources["Availability"], quote=True)
+    flipkart = escape(sources["Box contents"], quote=True)
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .n50x-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .n50x-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .n50x-table table{{min-width:33rem}}
+.u15 .n50x-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-box" aria-labelledby="infinix-note-50x-title"><h1 id="infinix-note-50x-title">{name} price in India and variants</h1>
+<p>₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>. It is not a current checkout price or tied to a RAM or colour option. The rear camera records up to 4K at 30 fps, even though the phone screen itself is HD+.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div id="india-price-availability" class="n50x-table" tabindex="0" role="region" aria-label="{name} variant prices">
+<table><caption>India model X6857B: both variants have 128 GB of storage</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td><a href="{flipkart}">Check listing · Sunset Spice Pink</a></td><td>Not verified</td></tr></tbody></table></div>
+<p>The 8 GB version adds physical RAM, not storage. The Flipkart listing details show 8 GB for Sunset Spice Pink. Confirm the selected RAM, colour and delivery PIN before relying on a price. <a href="{maker}">Infinix India variant specifications</a>.</p></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No current base price or instant card discount is verified here. Compare the retailer’s base price and count a discount only if it appears in your order summary.</p>
+<p><a class="compare-button" href="{flipkart}">Check latest price on Flipkart</a> · <a href="{store}">View Infinix India variants</a></p>
+<p id="before-you-pay">Before you pay, match model X6857B and the pack contents. Check the seller, warranty and payable total for your PIN. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You want to record short clips at up to 4K/30 fps on the rear camera. That is a recording mode, not a test of video quality.</li>
+<li>You want 128 GB of storage whichever physical RAM option you choose.</li>
+<li>You want up to 45 W charging and prefer a pack that lists the adapter and case.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>You want a Full HD+ screen for sharper small text. This is a 120 Hz HD+ LCD.</li>
+<li>You use two SIMs and need a microSD card at the same time. The second SIM slot is shared.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>Infinix India X6857B</caption><tbody>
+<tr id="infinix-note-50x-screen"><th scope="row">Display</th><td>{escape(specs["Display"])}</td></tr>
+<tr><th scope="row">Processor</th><td>MediaTek Dimensity 7300 Ultimate.</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main, up to 4K at 30 fps; 8 MP front, up to 2K at 30 fps.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>{escape(specs["Battery"])}. {escape(specs["Charging"])}</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>{escape(specs["Network"])} {escape(specs["OS"])}</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>Flipkart lists a 45 W adapter, cable and case in the reviewed 8/128 GB Sunset Spice Pink pack. Confirm your pack. IP64 is for dust and splashes, not immersion.</td></tr>
+</tbody></table>
+<p id="infinix-note-50x-body"><strong>Dimensions and weight:</strong> {escape(specs["Dimensions/weight"])}</p>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="n50x-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{facts}</tbody></table></div>
+<p>{escape(model["evidence"])} <a href="https://eur-lex.europa.eu/eli/C/2025/214/oj/eng">What IP tests mean</a>.</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Does it have a 3.5 mm headphone jack?</summary><p>Infinix lists USB-C for wired earphones, not a 3.5 mm jack. Use compatible USB-C earphones or a compatible adapter. <a href="{maker}">Infinix India audio specifications</a>.</p></details>
+<details><summary>Can it record 4K on both cameras?</summary><p>No. Infinix lists up to 4K at 30 fps for the rear camera and up to 2K at 30 fps for the front camera. Use the rear camera when you need 4K. <a href="{maker}">Infinix India video specifications</a>.</p></details>
+<details><summary>Is a 45 W charger included in the India box?</summary><p>The <a href="{flipkart}">8/128 GB Sunset Spice Pink listing</a> says yes and also lists a cable, film and case. This is not proof of all seller packs. The phone takes up to 45 W; it supplies up to 10 W when reverse-charging another device.</p></details></div>
+<p id="sources"><a href="{maker}">Infinix India specifications</a> · <a href="{compare}#compare-{INFINIX_50X}">Compare all {len(specs)} specifications</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Compare the OPPO A6x 5G if you want a larger stated battery and a 3.5 mm jack, or the Moto G45 5G if you want stereo speakers and a 3.5 mm jack. The dated records below are not checkout quotes.</p>
+<div class="n50x-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}oppo-a6x-5g/">OPPO A6x 5G</a></th><th scope="col"><a href="{hub}moto-g45-5g/">Moto G45 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td>₹12,999 market reference · 5 Dec 2026</td><td>₹11,999 · Flipkart Brilliant Green 8/128 GB · 12 Dec 2026</td></tr>
+<tr><th scope="row">Processor</th><td>Dimensity 7300 Ultimate</td><td>Dimensity 6300</td><td>Snapdragon 6s Gen 3</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>13 MP main · 5 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>5,500 mAh typical</td><td>6,500 mAh typical</td><td>5,000 mAh</td></tr>
+</tbody></table></div>
+<p><a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India A6x specifications</a> · <a href="https://www.motorola.in/smartphones-moto-g-45-5g/p">Motorola India G45 specifications</a></p></section>"""

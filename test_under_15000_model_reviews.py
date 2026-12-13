@@ -232,6 +232,17 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="infinix-note-50x-screen"', detail)
             self.assertIn('id="infinix-note-50x-body"', detail)
             self.assertNotIn('/phones/under-15000/infinix-note-40-5g/', detail)
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail)[:5],
+                             ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
+            stored = detail.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
+            from html import escape
+            for label, value in m["specs"].items():
+                self.assertIn(f'{escape(value)} <a href="{escape(m["spec_sources"][label], quote=True)}">Evidence</a>', stored)
+            self.assertIn('It is not a current checkout price', detail)
+            self.assertIn('Does it have a 3.5 mm headphone jack?', detail)
+            self.assertIn('Can it record 4K on both cameras?', detail)
+            self.assertNotIn('2026-12-14', detail)
+
 
     def test_iqoo_z10_lite_matrix_matches_exact_india_variant_sources(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block
