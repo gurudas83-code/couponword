@@ -39,11 +39,16 @@ class AuditRoutes(unittest.TestCase):
             s = read(route)
             self.assertIn("₹35,000", s)
             self.assertEqual(s.count("<details><summary>"), 4)
-            table = re.search(r"<table[^>]*data-variant-price-evidence.*?</table>", s, re.S).group()
-            rows = re.findall(r'<tr><th scope="row">.*?</tr>', table, re.S)
-            self.assertEqual(len(rows), 25)
+            comparison = re.search(r'<section class="answer-numbers" id="answer-compare">.*?</section>', s, re.S).group()
+            tables = re.findall(r"<table[^>]*data-variant-price-evidence.*?</table>", comparison, re.S)
+            hi = route.startswith("/hi/")
+            self.assertEqual(len(tables), 2 if hi else 1)
+            read_rows = lambda table: re.findall(r'<tr><th scope="row">.*?</tr>', table, re.S)
+            primary = read_rows(tables[0])
+            rows = [row for table in tables for row in read_rows(table)]
+            self.assertEqual(len(rows), 24 if hi else 25)
             for row in rows:
-                self.assertIn("कंपनी के स्पेक्स" if route.startswith("/hi/") else "Manufacturer specs", row)
+                self.assertIn("कंपनी के स्पेक्स" if hi else "Manufacturer specs", row)
                 self.assertEqual(row.count("<td>"), 6)
                 self.assertRegex(row, r'₹[\d,]+')
                 self.assertRegex(row, r'2026-11-03|13 Dec 2026')
@@ -51,9 +56,27 @@ class AuditRoutes(unittest.TestCase):
             self.assertIn("25 W", f70e)
             self.assertIn("₹18,999", f70e)
             self.assertIn("samsung-india-unveils-galaxy-f70e-5g", f70e)
-            f70pro = next(row for row in rows if "Galaxy F70 Pro 5G" in row)
-            self.assertIn("₹37,999", f70pro)
-            self.assertIn("बजट से ऊपर" if route.startswith("/hi/") else "Above budget", f70pro)
+            if hi:
+                self.assertEqual([int(re.search(r'₹([\d,]+)', row).group(1).replace(",", "")) for row in primary],
+                                 [15499, 16999, 18999, 19900, 23290, 23999, 27699])
+                self.assertTrue(all("13 Dec 2026" in row and "फिर जाँचा" in row for row in primary))
+                archive = read_rows(tables[1])
+                self.assertEqual(len(archive), 17)
+                self.assertIn('<details class="answer-price-archive">', comparison)
+                self.assertTrue(all("2026-11-03" in row for row in archive))
+                reno = next(row for row in archive if "OPPO Reno12" in row)
+                self.assertIn("80 W SUPERVOOC", reno)
+                self.assertIn("oppo-india-launches-reno12-5g-series", reno)
+                self.assertNotIn("Galaxy F70 Pro 5G", comparison)
+                self.assertNotIn("₹37,999", comparison)
+                above = re.search(r'<div id="above-budget">.*?</div>', s, re.S).group()
+                self.assertIn("Galaxy F70 Pro 5G", above)
+                self.assertIn("₹37,999", above)
+                self.assertIn("बजट से ऊपर", above)
+            else:
+                f70pro = next(row for row in rows if "Galaxy F70 Pro 5G" in row)
+                self.assertIn("₹37,999", f70pro)
+                self.assertIn("Above budget", f70pro)
 
     def test_samsung_pair_equal_memory_and_direct_answers(self):
         for route in (ROUTES[6], ROUTES[10]):

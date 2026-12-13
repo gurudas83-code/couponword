@@ -10,6 +10,7 @@ F70E = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight
 F70PRO = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-128gb-sm-e476bzkbins/"
 F16 = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/"
 M17E = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbbins/"
+RENO12_LAUNCH = "https://www.oppo.com/in/newsroom/press/oppo-india-launches-reno12-5g-series/"
 F70E_LAUNCH = "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
 
 # The selected retailer listing body (not the URL slug) matched each variant.
@@ -64,7 +65,7 @@ def price_cell(card, hi):
     return f'{link(url, f"₹{price:,} · {store}", True)}<br><small>{esc(variant)}<br>{esc(date)} · {esc(status)}</small>'
 
 
-def comparison(rows, cols, *, hi, spec, maker_url, name_for, phone_url):
+def comparison(rows, cols, *, hi, spec, maker_url, name_for, phone_url, caption=None):
     heads = [("फ़ोन / स्पेक्स" if hi else "Phone / specs"),
              *[(METRICS[c][2] if hi else METRICS[c][1]) for c in cols],
              ("वेरिएंट की दर्ज कीमत" if hi else "Dated variant price")]
@@ -84,13 +85,41 @@ def comparison(rows, cols, *, hi, spec, maker_url, name_for, phone_url):
         cells = []
         for c in cols:
             value, source = VERIFIED_CELLS.get((key, c), (metric_value(card, c, spec), data.get(METRICS[c][0], {}).get("source_url")))
+            reno12_charging = hi and c == "charging" and key == "oppo|reno12"
+            if reno12_charging:
+                value, source = 80, RENO12_LAUNCH
             if key in MAKER_EXACT and c in {"security", "battery", "panel"} and (key, c) not in VERIFIED_CELLS:
                 source = MAKER_EXACT[key]
             label = fmt(c, value, hi) if value is not None else ("पुष्टि नहीं" if hi else "Not confirmed")
+            if reno12_charging:
+                label += " SUPERVOOC"
             cells.append(link(source, label) if value is not None and maker_url(source) else esc(label))
         cells.append(price_cell(card, hi))
         table_rows.append(f'<tr><th scope="row">{phone}</th>' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
-    caption = ("मॉडल और स्रोत। चार्जिंग वॉट के क्रम में पुराना शोध रिकॉर्ड; यह आज के बजट में उपलब्ध फ़ोनों की रैंकिंग नहीं है।"
+    caption = caption or ("मॉडल और स्रोत। चार्जिंग वॉट के क्रम में पुराना शोध रिकॉर्ड; यह आज के बजट में उपलब्ध फ़ोनों की रैंकिंग नहीं है।"
                if hi else "Models and sources. Saved research in charging-watt order, not a ranking of phones available within budget today.")
     return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{heads[0]}"><table class="answer-glance" data-variant-price-evidence>'
             f'<caption>{esc(caption)}</caption><thead><tr>{table_head}</tr></thead><tbody>{"".join(table_rows)}</tbody></table></div>')
+
+def hindi_price_groups(rows):
+    """Separate rechecked prices from research references, without changing eligibility."""
+    checked, older, above = [], [], []
+    for card in rows:
+        seen = OBSERVED.get(card["model_key"])
+        (older if seen is None else checked if seen[0] < 30000 else above).append(card)
+    return sorted(checked, key=lambda card: OBSERVED[card["model_key"]][0]), older, above
+
+
+def hindi_budget_addendum(above):
+    if not above:
+        return ""
+    out = []
+    for card in above:
+        price, ram, storage, colour, path = OBSERVED[card["model_key"]]
+        offer = link(FLIPKART + path, f"₹{price:,} · Flipkart", True)
+        source = MAKER_EXACT.get(card["model_key"])
+        name = card["model_key"].split("|", 1)[1]
+        label = "Samsung Galaxy F70 Pro 5G" if card["model_key"] == "samsung|galaxy f70 pro 5g" else name
+        model = link(source, label) if source else esc(label)
+        out.append(f"<li>{model} · {ram}/{storage} GB · {esc(colour)}: {offer} (13 दिसंबर 2026)। यह वेरिएंट ₹30,000 से ऊपर था।</li>")
+    return '<div id="above-budget"><h3>बजट से ऊपर की जाँची गई लिस्टिंग</h3><ul>' + "".join(out) + "</ul></div>"
