@@ -179,6 +179,8 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertEqual(len(re.findall(r"<h2>", detail)), 5)
             self.assertIn("No current price, instant card discount or coupon was verified", detail)
             self.assertIn("Karbonn and check the Amazon price", detail)
+            self.assertIn('<section class="review-hero" aria-labelledby="karbonn-title"><div><h1 id="karbonn-title">', detail)
+            self.assertEqual(len(re.findall(r"<h1(?: |>)", detail)), 1)
             self.assertIn('href="/phones/under-15000/infinix-smart-20-4g/"', detail)
             self.assertIn('href="/phones/under-15000/moto-g45-5g/"', detail)
 
