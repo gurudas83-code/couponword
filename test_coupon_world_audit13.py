@@ -41,15 +41,25 @@ class AuditRoutes(unittest.TestCase):
             self.assertIn("₹35,000", page)
             self.assertEqual(page.count("<details><summary>"), 4)
         comparison = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(comparison.count('<table'), 1)
+        self.assertEqual(comparison.count('<table'), 2)
+        first, remaining = comparison.split('<details id="ranking-more-phones" class="cw-more-phones">', 1)
+        self.assertEqual(len(re.findall(r'<tr(?: class="[^"]+")?><td>', first)), 5)
+        self.assertEqual(len(re.findall(r'<tr(?: class="[^"]+")?><td>', remaining)), 19)
+        self.assertIn("बाकी 19 फ़ोन देखें (रैंक 6–24)", remaining)
+        self.assertIn("बाकी फ़ोन छिपाएँ", remaining)
         self.assertNotIn("पुराने कीमत रिकॉर्ड देखें", comparison)
         self.assertNotIn("₹37,999", comparison)
         self.assertNotIn("Galaxy F70 Pro 5G", comparison)
         rows = re.findall(r'<tr(?: class="[^"]+")?><td>.*?</tr>', comparison, re.S)
         self.assertEqual(len(rows), 24)
         self.assertEqual(comparison.count("13 Dec 2026"), 7)
-        self.assertEqual(comparison.count("2026-11-03"), 17)
+        self.assertEqual(comparison.count("03 Nov 2026"), 17)
         self.assertEqual(comparison.count('class="cw-recommended-row"'), 1)
+        self.assertEqual(comparison.count('class="cw-budget-pick-row"'), 1)
+        budget = re.search(r'<tr class="cw-budget-pick-row">.*?</tr>', remaining, re.S).group()
+        self.assertIn("realme P3 5G", budget)
+        self.assertIn("कम बजट में बेस्ट", budget)
+        self.assertNotIn("2026-11-03", comparison)
         for i, row in enumerate(rows, 1):
             self.assertTrue(re.match(fr'<tr(?: class="[^"]+")?><td>{i}</td>', row))
             href = re.search(r'<th scope="row"><a href="([^"]+)"', row).group(1)
@@ -77,6 +87,9 @@ class AuditRoutes(unittest.TestCase):
         self.assertIn('href="/hi/phones/poco-x7-pro/"', conclusion)
         self.assertIn("₹23,999", conclusion)
         self.assertIn("13 Dec 2026", conclusion)
+        self.assertIn('href="/hi/phones/model-specs/realme-p3/"', conclusion)
+        self.assertIn("₹16,999", conclusion)
+        self.assertEqual(conclusion.count("13 Dec 2026"), 2)
         self.assertIn("MOBH7YZ9PPS9ZCNF", conclusion)
         self.assertNotIn('class="buyer-decision-rail"', s)
         related = s.split('id="related-heading"', 1)[1].split("</aside>", 1)[0]
@@ -88,7 +101,7 @@ class AuditRoutes(unittest.TestCase):
     def test_hindi_rating_breakdowns_are_clickable_and_sum_to_the_displayed_total(self):
         from decimal import Decimal
         s = read(ROUTES[3])
-        ranked = s.split('<table class="cw-unified-table">', 1)[1].split("</table>", 1)[0]
+        ranked = s.split('id="quality-ranking"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(ranked.count('class="cw-score-info"'), 24)
         self.assertEqual(ranked.count('class="cw-score-panel"'), 24)
         self.assertIn('<th scope="col">कुल अंक</th></tr>', ranked)
