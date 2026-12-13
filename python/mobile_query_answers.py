@@ -937,8 +937,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct = ("13 दिसंबर 2026 को Flipkart पर दोबारा जाँचे गए बजट वाले वेरिएंट नीचे कम दाम से शुरू होते हैं। ये फ़ोन के दर्ज दाम हैं, अलग शुल्क और डिलीवरी से पहले। नवंबर की कीमतें अलग हैं; उन्हें आज का दाम न मानें।" if hi else
                   "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
         if hi:
-            direct = ("नीचे पहले फ़ोन के कुल अंक और उनका हिसाब देखें। फिर उसी भारतीय वेरिएंट की "
-                      "RAM, स्टोरेज, रंग और दर्ज दाम मिलाएँ।")
+            direct = ("₹30,000 के अंदर दर्ज भारतीय वेरिएंट सबसे ज़्यादा अंक से शुरू होते हैं। "
+                      "हर फ़ोन का दाम, उसकी तारीख़ और स्कोर उसी पंक्ति में हैं।")
     if samsung_pair:
         direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
                   "The A56 adds a 12 MP ultrawide and a Samsung-documented metal frame. The A36 uses an 8 MP ultrawide. Both have 45 W charging and a six-year security commitment. Compare the price of the same RAM and storage before paying more.")
@@ -989,18 +989,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             return comparison(group, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
                               name_for=display_model_title, phone_url=score_phone if hi else lambda c: _page_link(c, hi), caption=caption)
         if hi:
-            checked, older, above = hindi_price_groups(rows)
-            tables = price_table(checked, "₹30,000 से कम के वेरिएंट, 13 दिसंबर 2026 की जाँच; कम दाम पहले।")
-            if older:
-                tables += ('<details class="answer-price-archive"><summary>पुराने कीमत रिकॉर्ड देखें '
-                           f'({len(older)} वेरिएंट)</summary><p>इन दामों को दोबारा नहीं जाँचा गया है। '
-                           'खरीदने से पहले इसी वेरिएंट का नया दाम देखें।</p>'
-                           + price_table(older, "पुराने शोध रिकॉर्ड; आज की कीमत या स्टॉक की पुष्टि नहीं।")
-                           + '</details>')
-            budget_extra = hindi_budget_addendum(above, phone_url=score_phone)
-            scores = quality_ranking(rows, True, name_for=display_model_title, phone_url=score_phone)
-            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
-                     + scores + tables + '</section>')
+            from python import hindi_unified_30k as unified_30k
+            ranked, above = unified_30k.ranking_data(rows, maker_url)
+            budget_extra = unified_30k.above_budget(above, name_for=display_model_title, phone_url=score_phone)
+            ranking_note = ("दाम सिर्फ़ ₹30,000 की सीमा के लिए है, अंक देने के लिए नहीं। पुरानी और नई जाँच साथ हैं; "
+                            "तारीख़ दाम के नीचे है। ⓘ में आठ हिस्सों के अंक और उनका आधार देखें। "
+                            "अपुष्ट स्पेक के अंक नहीं जोड़े हैं; यह फ़ोन टेस्ट का नतीजा नहीं है।")
+            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>₹30,000 से कम: फ़ोनों की रैंकिंग</h2>'
+                     f'<p>{ranking_note}</p>'
+                     + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone)
+                     + '</section>')
         else:
             tables = price_table(rows)
             body += quality_ranking(rows, hi, name_for=display_model_title,
@@ -1099,9 +1097,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
                +''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in sources)+'</ul></section>')
-    if target_query and hi and rows:
-        from python.fiveg_30000_evidence import hindi_conclusion
-        body += hindi_conclusion({c["model_key"]: score_phone(c) for c in rows})
+    if target_query and hi and rows and ranked:
+        body += unified_30k.conclusion(ranked, name_for=display_model_title, phone_url=score_phone)
     if existing:
         body+=f'<p><a href="{("/hi" if hi else "")+existing}">{"इस बजट की पूरी गाइड पढ़ें" if hi else "Read the established budget guide"}</a></p>'
     return body

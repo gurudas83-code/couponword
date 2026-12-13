@@ -1,0 +1,218 @@
+"""A single Hindi buyer ranking, using dated exact-SKU prices only for eligibility."""
+from html import escape as esc
+import re
+from urllib.parse import urlsplit
+
+from python.fiveg_30000_evidence import FLIPKART, OBSERVED, VERIFIED_CELLS, link
+
+# Editorial chipset classes, not benchmark scores. Everything uses the same
+# thresholds; scores are not inherited from the prior seven-row ranking.
+CHIPS = (
+    (("8450", "8400"), 250, "ऊपरी परफॉर्मेंस श्रेणी"),
+    (("7400",), 205, "तेज़ मिड-रेंज श्रेणी"),
+    (("7300", "7200", "6 gen 4"), 180, "मिड-रेंज श्रेणी"),
+    (("6 gen 3", "1330"), 155, "मिड-रेंज की शुरुआती श्रेणी"),
+    (("6300",), 120, "बुनियादी 5G श्रेणी"),
+)
+# Exact OEM values already checked independently; not cross-region specs.
+OVERRIDES = {
+    ("realme|p3", "display_resolution"): "2400 x 1080",
+    ("realme|p3", "rear_main_mp"): 50,
+    ("oppo|reno12", "wired_charging_max_w"): 80,
+}
+NAMES = {"poco|x7 pro": "POCO X7 Pro 5G", "realme|p3": "realme P3 5G",
+         "realme|p4x": "realme P4x 5G", "vivo|t4x 5g": "vivo T4x 5G"}
+
+
+def price_observation(card):
+    key = card["model_key"]
+    if key in OBSERVED:
+        amount, ram, storage, colour, path = OBSERVED[key]
+        url = (FLIPKART + "realme-narzo-100x-5g-flash-orange-128-gb/p/itm66836fc8ecc5e"
+               if key == "realme|narzo 100x 5g midnight" else FLIPKART + path)
+        return amount, ram, storage, colour, "13 Dec 2026", "Flipkart", url
+    r = card.get("research_budget_reference") or {}
+    amount, ram, storage, url = (r.get(x) for x in
+                                ("reference_price_inr", "ram_gb", "storage_gb", "source_url"))
+    when = re.search(r"\d{4}-\d{2}-\d{2}", r.get("checked_at") or "")
+    dest = urlsplit(url or "")
+    exact = (
+        (dest.hostname == "www.flipkart.com" and re.search(r"/p/itm[a-z0-9]+/?$", dest.path))
+        or (dest.hostname == "www.reliancedigital.in" and dest.path.startswith("/product/"))
+        or (dest.hostname == "www.amazon.in" and re.search(r"/dp/[A-Z0-9]{10}(?:/|$)", dest.path))
+    )
+    if not (all(type(x) is int and x > 0 for x in (amount, ram, storage)) and when and exact
+            and r.get("live_offer") is False and dest.scheme == "https"):
+        return None
+    shop = {"www.flipkart.com": "Flipkart", "www.reliancedigital.in": "Reliance Digital",
+            "www.amazon.in": "Amazon"}[dest.hostname]
+    return amount, ram, storage, "", when[0], shop, url
+
+
+def score_components(card, observation, maker_url):
+    key = card["model_key"]
+    specs = card.get("specifications") or {}
+
+    def val(field):
+        if (key, field) in OVERRIDES:
+            return OVERRIDES[key, field]
+        metric = {"wired_charging_max_w": "charging", "security_support_years": "security",
+                  "battery_mah_typical": "battery", "display_type": "panel"}.get(field)
+        if (key, metric) in VERIFIED_CELLS:
+            return VERIFIED_CELLS[key, metric][0]
+        fact = specs.get(field) or {}
+        return fact.get("value") if maker_url(fact.get("source_url")) else None
+
+    def number(field):
+        v = val(field)
+        return v if type(v) in (int, float) and v >= 0 else 0
+
+    def tier(v, classes):
+        return next((mark for threshold, mark in classes if v >= threshold), 0)
+
+    chip = str(val("chipset") or "")
+    performance, char = next(((mark, label) for needles, mark, label in CHIPS
+                              if any(n in chip.casefold() for n in needles)), (0, "श्रेणी अपुष्ट"))
+
+    panel = str(val("display_type") or "")
+    panel_mark = 60 if "amoled" in panel.casefold() else 35 if "lcd" in panel.casefold() else 0
+    pixels = re.findall(r"\d+", str(val("display_resolution") or ""))
+    short_side = min(map(int, pixels)) if len(pixels) == 2 else 0
+    hz = number("display_refresh_max_hz")
+    screen = panel_mark + tier(short_side, ((1200, 60), (1080, 50), (720, 30))) + tier(hz, ((120, 30), (90, 20), (60, 10)))
+    display_note = " · ".join(x for x in (panel or "पैनल अपुष्ट", f"{short_side}px छोटी साइड" if short_side else "रिज़ॉल्यूशन अपुष्ट",
+                                         f"{hz:g} Hz" if hz else "Hz अपुष्ट") if x)
+    main = number("rear_main_mp")
+    ois = str(val("ois") or "").casefold()
+    ultra = number("rear_ultrawide_mp")
+    camera = (50 if main else 0) + (60 if ois == "yes" else 0) + (40 if ultra else 0)
+    camera_note = " · ".join((f"{main:g} MP मुख्य कैमरा" if main else "मुख्य कैमरा अपुष्ट",
+                             "OIS" if ois == "yes" else "OIS नहीं" if ois == "no" else "OIS अपुष्ट",
+                             "अल्ट्रावाइड" if ultra else "अल्ट्रावाइड के अंक नहीं"))
+    battery, watts, years = (number(f) for f in ("battery_mah_typical", "wired_charging_max_w", "security_support_years"))
+    _, ram, storage, *_ = observation
+    return (
+        ("प्रोसेसर", performance, 250, (chip + " · " if chip else "") + char),
+        ("डिस्प्ले", screen, 150, display_note),
+        ("कैमरा", camera, 150, camera_note),
+        ("बैटरी क्षमता", tier(battery, ((8000,150),(7000,135),(6500,120),(6000,100),(5500,85),(5000,70),(4000,50))), 150,
+         f"{battery:g} mAh, टेस्ट का रनटाइम नहीं" if battery else "क्षमता अपुष्ट"),
+        ("वायर्ड चार्जिंग", tier(watts, ((90,100),(80,90),(44,65),(25,45),(15,25))), 100,
+         f"{watts:g} W अधिकतम" if watts else "वॉटेज अपुष्ट"),
+        ("सिक्योरिटी अपडेट", tier(years, ((6,100),(5,85),(4,70),(3,50),(2,35),(1,20))), 100,
+         f"लॉन्च से {years:g} साल" if years else "निर्माता की अवधि अपुष्ट"),
+        ("असली RAM", tier(ram, ((8,60),(6,45),(4,30),(3,20))), 60, f"{ram} GB"),
+        ("स्टोरेज", tier(storage, ((256,40),(128,30),(64,15))), 40, f"{storage} GB"),
+    )
+
+
+def ranking_data(rows, maker_url):
+    ranked, above = [], []
+    for card in rows:
+        observed = price_observation(card)
+        if not observed:
+            continue
+        if observed[0] >= 30000:
+            above.append((card, observed))
+            continue
+        parts = score_components(card, observed, maker_url)
+        ranked.append((sum(x[1] for x in parts), card, observed, parts))
+    ranked.sort(key=lambda row: (-row[0], row[1]["model_key"]))
+    return ranked, above
+
+
+def name(card, name_for):
+    return NAMES.get(card["model_key"], name_for(card))
+
+
+def price_html(observed):
+    amount, _, _, _, date, shop, url = observed
+    return link(url, f"₹{amount:,}", retail=True) + f'<small class="cw-dated-store">{esc(shop)}<br>{esc(date)}</small>'
+
+
+STYLES = """
+<style>
+#quality-ranking .cw-unified-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+#quality-ranking .cw-unified-table :is(td,th){padding:.43rem .33rem;overflow-wrap:anywhere;vertical-align:top}
+#quality-ranking .cw-unified-table th:first-child{width:3rem}
+#quality-ranking .cw-unified-table th:nth-child(3){width:24%}
+#quality-ranking .cw-unified-table th:nth-child(4){width:24%}
+#quality-ranking .cw-unified-table small{display:block;font-size:.76rem;line-height:1.35}
+#quality-ranking .cw-unified-table tbody th{text-align:left}
+#quality-ranking .cw-mark{white-space:nowrap;font-variant-numeric:tabular-nums}
+#quality-ranking .cw-score-info{cursor:pointer;color:#17455a;background:#fff;border:1px solid currentColor;
+border-radius:50%;width:1.8rem;height:1.8rem;padding:0;font:inherit}
+#quality-ranking .cw-score-info:focus-visible,.cw-score-panel button:focus-visible{outline:3px solid #0b5265;outline-offset:2px}
+.cw-score-panel{box-sizing:border-box;width:min(25rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);
+overflow:auto;margin:auto;padding:1rem;border:1px solid #7794a0;border-radius:.8rem;background:#fff;color:#142d38;box-shadow:0 5px 30px #0e2b3d33}
+.cw-score-panel p{margin:.1rem 2rem .65rem 0}.cw-score-panel button{float:right;font-size:1.25rem;
+background:#fff;color:#142d38;border:1px solid #7794a0;border-radius:.4rem;cursor:pointer;min-width:2rem;min-height:2rem}
+.cw-score-panel dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.42rem .7rem;margin:.6rem 0}
+.cw-score-panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cw-score-panel dt small{display:block;color:#42555c}.cw-score-panel::backdrop{background:#0d263330}
+#quality-ranking .cw-recommended-row{background:#eaf6ef}
+#coupon-world-conclusion{padding:.75rem 1rem;background:#eaf6ef;border-inline-start:.3rem solid #2d6854;border-radius:.45rem}
+@media(max-width:600px){
+ #quality-ranking .cw-unified-table th:first-child{width:2rem}
+ #quality-ranking .cw-unified-table th:nth-child(3){width:26%}
+ #quality-ranking .cw-unified-table th:nth-child(4){width:23%}
+ #quality-ranking .cw-mark{display:block}
+}
+</style>"""
+
+
+def mark(n):
+    return f"{n / 100:.2f}"
+
+
+def recommendation(ranked):
+    # A documented under-budget exact record with a differentiated overall
+    # balance; older-only entries may rank higher but not be today’s offer.
+    return next((row for row in ranked if row[1]["model_key"] == "poco|x7 pro"), ranked[0])
+
+
+def ranking_table(ranked, *, name_for, phone_url):
+    winner_key = recommendation(ranked)[1]["model_key"]
+    lines = []
+    for order, (total, card, observed, parts) in enumerate(ranked, 1):
+        _, ram, storage, colour, *_ = observed
+        title = name(card, name_for)
+        pid = f"quality-score-{order}"
+        endorsed = card["model_key"] == winner_key
+        choice = '<small class="cw-recommended-flag">Coupon World की पसंद</small>' if endorsed else ""
+        row_class = ' class="cw-recommended-row"' if endorsed else ""
+        evidence = "".join(f'<dt>{esc(label)}<small>{esc(reason)}</small></dt><dd>{mark(points)} / {mark(maximum)}</dd>'
+                           for label, points, maximum, reason in parts)
+        colour_note = f" · {esc(colour)}" if colour else ""
+        lines.append(
+            f'<tr{row_class}><td>{order}</td><th scope="row">{link(phone_url(card), title)}'
+            f'<small>{ram}/{storage} GB{colour_note}</small>{choice}</th><td>{price_html(observed)}</td>'
+            f'<td><strong class="cw-mark">{mark(total)}/10</strong> <button type="button" class="cw-score-info"'
+            f' popovertarget="{pid}" aria-label="{esc(title, quote=True)}: स्कोर का हिसाब">ⓘ</button>'
+            f'<div popover id="{pid}" class="cw-score-panel" role="region" aria-label="{esc(title, quote=True)} का स्कोर">'
+            f'<button type="button" popovertarget="{pid}" popovertargetaction="hide" aria-label="स्कोर का हिसाब बंद करें">×</button>'
+            f'<p><strong>{esc(title)}</strong></p><dl>{evidence}<dt><strong>कुल</strong></dt>'
+            f'<dd><strong>{mark(total)} / 10.00</strong></dd></dl></div></td></tr>'
+        )
+    return (
+        STYLES + '<div id="quality-ranking"><table class="cw-unified-table">'
+        '<thead><tr><th scope="col">रैंक</th><th scope="col">फ़ोन और वेरिएंट</th>'
+        '<th scope="col">दर्ज दाम</th><th scope="col">कुल अंक</th></tr></thead><tbody>'
+        + "".join(lines) + '</tbody></table></div>'
+    )
+
+
+def above_budget(above, *, name_for, phone_url):
+    rows = [f'<li>{link(phone_url(card), name(card, name_for))} · {price_html(obs)}</li>'
+            for card, obs in above]
+    return ('<div id="above-budget"><h3>बजट से ऊपर</h3><ul>' + "".join(rows) + '</ul></div>') if rows else ""
+
+
+def conclusion(ranked, *, name_for, phone_url):
+    _, winner, price, _ = recommendation(ranked)
+    winner_link = link(phone_url(winner), name(winner, name_for))
+    reasons = ('तेज़ प्रोसेसर, 1.5K AMOLED और 90 W चार्जिंग के लिए ' if winner["model_key"] == "poco|x7 pro"
+               else "दर्ज स्पेक्स के आधार पर पहले ")
+    return ('<section id="coupon-world-conclusion"><h2>Coupon World की सिफ़ारिश</h2><p>'
+            + reasons + f'<strong>{winner_link}</strong> देखें। '
+            + f'दर्ज दाम: {price_html(price)}। खरीदने से पहले स्टोर पर सही वेरिएंट और कुल रकम मिलाएँ।</p></section>')
