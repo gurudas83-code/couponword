@@ -902,6 +902,8 @@ FULL_COMPARISONS = {
 def focused_body(g,rows,cards,hi,focus,title,existing):
     from python import hindi_parents_support as parents_pilot
     parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
+    from python import hindi_compact_40k as compact
+    compact_hi = hi and norm(g["query"]) == compact.QUERY
     from python import samsung_battery_25k as samsung_battery
     battery_priority = norm(g["query"]) == samsung_battery.QUERY
     from python import charging_25k_picks
@@ -915,6 +917,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
+    if compact_hi:
+        direct = compact.DIRECT
     if battery_priority:
         direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
     if charging_25k:
@@ -948,6 +952,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(reviewed)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>{rail}{toc}'
           f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(direct)}</p></section>')
+    if compact_hi:
+        body += compact.width_table()
     if guide and rows:
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
@@ -1004,6 +1010,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                         '<a href="/hi/answers/coverage/">कवरेज पेज</a> पर हैं।</p>' if hi else
                         f'<p>First 15 saved records. See the other {len(rows)-15} in <a href="/answers/coverage/">answer coverage</a>.</p>')
         body += samsung_battery.comparison(hi, archive)
+    elif compact_hi and rows:
+        old = glance_table(rows, focus['cols'], spec, model_title, lambda c: compact.link(c) or _page_link(c, hi),
+                           focus['sort'], hi, limit=15)
+        old = old[:old.rfind("</div>")+6]
+        old = re.sub(r"<caption>.*?</caption>",
+                     "<caption>सहेजे हुए मॉडल स्पेक्स, स्क्रीन साइज़ के क्रम में। यह हाथ में फ़िट होने या आज के दाम की रैंकिंग नहीं है।</caption>",
+                     old, count=1)
+        old = re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>", old)
+        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>पुराने स्क्रीन और बैटरी रिकॉर्ड</h2>'
+                 + old + '<p><a href="/hi/answers/coverage/">बाकी मॉडल की कवरेज देखें</a>।</p>'
+                 + compact.local_specs() + '</section>')
     elif parents_hi and rows:
         body += parents_pilot.comparison(rows, spec, model_title, compare_id)
     elif band and rows:
@@ -1051,7 +1068,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
-                                    (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else None))
+                                    (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
+                                     compact.link(c) if compact_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
