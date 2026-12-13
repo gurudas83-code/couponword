@@ -622,6 +622,11 @@ class ReviewedBudgetPages(unittest.TestCase):
                         self.assertIn("4G only. Skip it if you need 5G.", page)
                         self.assertIn("key specifications", page)
                         self.assertIn("/phones/under-15000/compare/#compare-karbonn-rebel-4g", page)
+                    elif slug == "poco-c85-5g":
+                        self.assertIn("No delivery PIN was verified", page)
+                        self.assertIn("₹16,050 on 13 Dec 2026, above ₹15,000", page)
+                        self.assertEqual(len(re.findall(r"<h2>", page)), 5)
+                        self.assertIn("/phones/under-15000/compare/#compare-poco-c85-5g", page)
                     else:
                         self.assertIn("no delivery PIN was verified", page)
                         self.assertIn("Trade-off", page)
