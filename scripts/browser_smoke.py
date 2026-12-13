@@ -1022,6 +1022,11 @@ def run(root: Path):
                     ], width
                     assert page.locator("#price-first-specs tbody tr").count() == 6, width
                     assert page.locator("#prices tbody tr").count() == 3, width
+                    # Visibility alone can pass for white text on white.
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("h1").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("h1 + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
                     assert page.locator("main h1 + p").is_visible()
                     assert "₹13,999" in page.locator("main h1 + p").inner_text()
                     assert "₹129" in page.locator("#prices").inner_text()
