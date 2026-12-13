@@ -40,6 +40,21 @@ class CuratedAnswerTests(unittest.TestCase):
                     for target in re.findall(r'href="(/(?:hi/)?phones/[^"#?]+)', html):
                         self.assertTrue((PUBLIC / target.strip('/') / 'index.html').exists(),target)
 
+    def test_hindi_college_model_names_open_specs(self):
+        base = "answers/25000-tak-8gb-ram-mobile-college-use/index.html"
+        hi = (PUBLIC / "hi" / base).read_text()
+        en = (PUBLIC / base).read_text()
+        for key, href, label in (
+            ("p3", "https://www.realme.com/in/realme-p3-5g/specs", "realme P3 5G"),
+            ("vivo", "/hi/phones/vivo-t4x-5g/", "vivo T4x 5G"),
+            ("poco", "/hi/phones/poco-x7-pro/", "POCO X7 Pro"),
+        ):
+            self.assertIn(f'<article><h3>', hi)
+            self.assertEqual(hi.count(f'<a href="{href}">{label}</a>'), 2)
+            self.assertIn(f'<a href="#pick-{key}">{label}</a>', en)
+        self.assertIn("4 GB वर्चुअल RAM", hi)
+        self.assertNotRegex(hi, r'<td[^>]*>\s*[-—–]?\s*</td>')
+
     def test_samsung_preferred_battery_bilingual_shortlist(self):
         route = "answers/samsung-preferred-but-battery-more-important-under-25k/"
         for prefix in ("", "hi/"):
