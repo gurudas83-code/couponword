@@ -626,7 +626,7 @@ class ResearchSeoTests(unittest.TestCase):
         page = (PUBLIC / "phones/under-15000/lava-shark-2-5g/index.html").read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '4 GB + 64 GB', '6,000 mAh', 'UNISOC T8200', '13 MP', 'itm79ae91cbd2170',
                       'Arm Mali-G57 MC2 @ 850 MHz', '10 W wall adapter', 'up to 18 W',
-                      'Lava launch release (published copy)', 'rs.-11999">Model rating']:
+                      'Lava launch release (published copy)', 'rs.-11999">Lava launch release']:
             self.assertIn(token, page)
 
     def test_ai_plus_nova_2_5g_buyer_detail_has_india_decision_evidence(self):

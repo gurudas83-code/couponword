@@ -511,7 +511,8 @@ class ReviewedBudgetPages(unittest.TestCase):
             pages = root / "phones/under-15000"
             detail = (pages / "lava-shark-2-5g/index.html").read_text()
             self.assertIn("Lava launch release (published copy)", detail)
-            self.assertIn("Exact pixel count is not stated", detail)
+            self.assertIn("Exact pixel count and panel type are not stated", detail)
+            self.assertIn("Amazon 128 GB listing title says 90 Hz", detail)
             self.assertNotIn("gadgets.beebom.com", detail)
             self.assertNotIn("Integrated GPU", detail)
             table = (pages / "compare/index.html").read_text()
@@ -604,10 +605,16 @@ class ReviewedBudgetPages(unittest.TestCase):
                 with self.subTest(slug=slug):
                     self.assertIn(f'<link rel="canonical" href="https://coupon-world.in/phones/under-15000/{slug}/">', page)
                     self.assertIn("Original generic artwork · NOT an actual model photo", page)
-                    self.assertIn("no delivery PIN was verified", page)
-                    self.assertIn("Trade-off", page)
-                    self.assertIn("Documented India specifications", page)
-                    self.assertIn("/?q=top%203%20phones%20under%2015000#mobileResearchSearch", page)
+                    if slug == "lava-shark-2-5g":
+                        self.assertIn("delivery to your PIN", page)
+                        self.assertIn("Who should buy it, and who should skip it?", page)
+                        self.assertIn("key specifications", page)
+                        self.assertIn("/phones/under-15000/compare/#compare-lava-shark-2-5g", page)
+                    else:
+                        self.assertIn("no delivery PIN was verified", page)
+                        self.assertIn("Trade-off", page)
+                        self.assertIn("Documented India specifications", page)
+                        self.assertIn("/?q=top%203%20phones%20under%2015000#mobileResearchSearch", page)
                     self.assertNotIn('"@type":"Offer"', page)
             self.assertIn("/?q=top%203%20phones%20under%2015000#mobileResearchSearch", (folder / "index.html").read_text())
             c85 = pages["poco-c85-5g"]
@@ -626,10 +633,33 @@ class ReviewedBudgetPages(unittest.TestCase):
             from python.phone_box_protection import DATA as BOX_DATA, _block
             pack = json.loads(BOX_DATA.read_text(encoding="utf-8"))["exact|poco-c85-5g"]
             self.assertIn("33 W power adapter", _block([], pack, 0))
-            self.assertIn("₹14,799 listing · out of stock", pages["lava-shark-2-5g"])
+            self.assertIn("₹14,799 effective online listing, out of stock", pages["lava-shark-2-5g"])
             self.assertIn("₹12,999 listing · out of stock", pages["infinix-smart-20-4g"])
             self.assertIn("No verified current price", pages["karbonn-rebel-4g"])
             self.assertIn("No verified current price", pages["lava-bold-n2-5g"])
+
+    def test_shark_price_first_is_exactly_five_sections_with_honest_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            page = (root / "phones/under-15000/lava-shark-2-5g/index.html").read_text()
+            ids = ("prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+            sections = re.findall(r'<section class="review-box" id="([^"]+)"', page)
+            self.assertEqual(sections, list(ids))
+            self.assertEqual(page.count("<h1>"), 1)
+            self.assertEqual(page.count("<h2>"), 5)
+            self.assertEqual(page.count("Original generic artwork · NOT an actual model photo"), 1)
+            self.assertIn("No current purchase price or instant card discount is confirmed", page)
+            self.assertIn("Check latest price on Flipkart (4/64 GB)", page)
+            self.assertIn("Check latest price on Amazon (4/128 GB)", page)
+            self.assertIn("B0HS7CL63L", page)
+            self.assertIn("₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026", page)
+            for banned in ("Price Today", "NO_ACCEPTED_OBSERVATION", "TECHNICAL_RESEARCH", "0 deals found"):
+                self.assertNotIn(banned, page)
+            spec = re.search(r'<table id="price-first-specs">(.*?)</table>', page, re.S)
+            self.assertIsNotNone(spec)
+            self.assertEqual(len(re.findall(r"<tr(?: |>)", spec.group(1))), 6)
 
 
 if __name__ == "__main__":
