@@ -143,3 +143,78 @@ def karbonn_detail(model, hub, compare, artwork_caption):
 </tbody></table></div>
 <p>Compare: <a href="{hub}infinix-smart-20-4g/">Infinix Smart 20 4G</a> · <a href="{hub}moto-g45-5g/">Moto G45 5G</a></p></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
+
+
+C85 = "poco-c85-5g"
+C85_TITLE = "POCO C85 5G price in India: compare 128 GB variants"
+C85_META = (
+    "Compare India's POCO C85 5G variants, dated prices and the 33 W pack. "
+    "See the 10 W reverse charging limit and two lower-priced alternatives."
+)
+
+
+def c85_detail(model, hub, compare, artwork_caption):
+    """Scoped C85 5G layout; the observed price is not PIN-confirmed checkout."""
+    name = escape(model["name"])
+    maker = "https://www.poco.in/product-details/C85"
+    f4 = "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm1f62dee4df0ad"
+    f6 = "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm2003fa46382ff"
+    f8 = "https://www.flipkart.com/poco-c85-5g-power-black-128-gb/p/itm6d362ee1eec68"
+    reliance = "https://www.reliancedigital.in/product/poco-c85-5g-128-gb-6-gb-ram-black-mobile-phone-mj70to-9690586"
+    return f"""
+<style>
+.u15 .price-first-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .price-first-table table{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .price-first-table table{{min-width:34rem}}
+.u15 .price-first-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 .price-first-actions{{display:flex;flex-wrap:wrap;gap:.55rem}}
+.u15 .price-first-actions a{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 .price-first-legal{{font-size:.88rem}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
+<header class="review-hero"><div><h1>{name} price in India: variant and budget check</h1>
+<p>The Flipkart Power Black 4 GB + 128 GB listing showed ₹16,050 on 13 Dec 2026, above ₹15,000. No delivery PIN was verified; compare your total before buying.</p></div>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></header>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
+<table><caption>Power Black listings and dated price evidence</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 128 GB</th><td>₹16,050 · 13 Dec 2026 · above budget</td><td>No matching listing checked</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td><a href="{f6}">Exact listing</a>; no new price confirmed</td><td>No matching listing checked</td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td><a href="{f8}">Retailer listing</a>; no new price confirmed</td><td>No matching listing checked</td></tr></tbody></table></div>
+<p>Reliance Digital Black 6 GB / 128 GB was listed at ₹17,999 on 12 Dec 2026 before PIN validation. Confirm stock and the final cost at checkout.</p>
+<details><summary>Earlier Flipkart reference</summary><p>Power Black 4 GB / 128 GB: ₹15,880 listing · above budget at the 5 Dec 2026 check. This is not the current observation.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No instant discount or coupon is confirmed for the checked price. Enter your PIN and count a card discount only if it is applied to the exact variant at checkout.</p>
+<div class="price-first-actions"><a class="compare-button" href="{f4}">Check latest price on Flipkart (4/128 GB)</a>
+<a class="compare-button" href="{reliance}">Check latest price on Reliance Digital (6/128 GB)</a></div>
+<p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Everyday 5G use if you want a 6,000 mAh listed battery and can stay within your budget.</li>
+<li>You want to top up a compatible accessory by cable with 10 W wired reverse charging.</li><li>You use wired headphones and want a 3.5 mm jack.</li></ul></article>
+<article><h3>Skip if</h3><ul><li>₹15,000 is a hard limit. The checked 4 GB listing was over it, without a confirmed discount.</li>
+<li>You want sharper Full HD+ text or a dedicated ultrawide camera. This phone is HD+ and no dedicated ultrawide is listed.</li></ul></article></div>
+<p>Both reviewed 4 GB and 6 GB variants have 128 GB storage. Check the SIM and microSD tray for your pack; the Flipkart and Reliance descriptions differ.</p></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>Reviewed India specifications</caption><tbody>
+<tr><th scope="row">Display</th><td>6.9-inch HD+ LCD, 1600 × 720 pixels, up to 120 Hz; 660 nits typical, 810 nits HBM.</td></tr>
+<tr><th scope="row">Processor</th><td>MediaTek Dimensity 6300; Arm Mali-G57 MC2.</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main plus auxiliary, 8 MP front. Rear video up to 1080p at 30 fps. POCO India does not specify optical stabilization.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>6,000 mAh typical; 33 W wired charging input and 10 W wired reverse charging output.</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>India SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n40/n78. HyperOS 2 on Android 15 at launch; two years of OS updates and four years of security updates stated in India launch evidence.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>Reliance Digital Black 6 GB / 128 GB lists a 33 W adapter, USB-C cable, SIM tool, case and manual. Confirm other packs. IP64 covers dust and splashes, not immersion.</td></tr>
+</tbody></table>
+<p>POCO India lists 211 g handset weight. The Reliance listing’s 503 g packing-information figure is not the handset weight. Bluetooth 5.4 is listed on the reviewed 6 GB Flipkart variant.</p>
+<p id="sources"><a href="{maker}">POCO India specifications</a> · <a href="{reliance}">Exact Reliance pack and box evidence</a> · <a href="{compare}#compare-{C85}">Full India specifications and sources</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Two alternatives with dated checks below ₹15,000. These are not promises of today’s checkout price, stock or battery life.</p>
+<div class="price-first-table" tabindex="0" role="region" aria-label="POCO C85 5G compared with two alternatives"><table>
+<caption>POCO C85 5G, Moto G45 5G and iQOO Z10 Lite 5G</caption>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col">Moto G45 5G</th><th scope="col">iQOO Z10 Lite 5G</th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td>₹16,050 on Flipkart · 4/128 GB, Power Black · 13 Dec 2026</td><td>₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026</td><td>₹10,813 market reference · 5 Dec 2026</td></tr>
+<tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main plus auxiliary · 8 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td><td>50 MP main + 2 MP bokeh · 5 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>5,000 mAh</td><td>6,000 mAh typical</td></tr>
+</tbody></table></div>
+<p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
+<footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
