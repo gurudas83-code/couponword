@@ -206,6 +206,7 @@ SOURCE_NOTES = [
  ("Android accessibility — font and display size", "https://support.google.com/accessibility/android/answer/11183305?hl=en-IN"),
 ]
 
+TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
 
 
@@ -224,6 +225,18 @@ def display_model_title(card):
         "realme P4R 5G Smartphone": "realme P4R 5G",
     }
     return replacements.get(name, name)
+
+
+def budget_5g_rows(rows):
+    models={}
+    for c in sorted(clean_target_rows(rows), key=lambda c: -c["research_budget_reference"]["reference_price_inr"]):
+        key=re.sub(r" 5g$", "", display_model_title(c).casefold())
+        # The 13 Dec retailer recheck in the 30k guide supersedes this saved price.
+        ref=c["research_budget_reference"]
+        if key.endswith("galaxy f70 pro") and ref["reference_price_inr"] == 24999:
+            continue
+        models.setdefault(key,c)
+    return list(models.values())
 
 
 def clean_target_rows(rows):
@@ -562,7 +575,7 @@ def phone_page(card,hi=False):
     path=('/hi' if hi else '')+'/phones/'+slug_for(card)+'/'
     return path if (_PUBLIC_ROOT/path.lstrip('/')/'index.html').is_file() else None
 
-def model_card(card,hi=False,focus_cols=()):
+def model_card(card,hi=False,focus_cols=(),band=False):
     ref=card.get("research_budget_reference") or {}
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     base=("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating")
@@ -626,6 +639,16 @@ def model_card(card,hi=False,focus_cols=()):
         sources_note=esc("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है।" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation."))
     page=phone_page(card,hi)
     heading=f'<a href="{page}">{esc(model_title(card))}</a>' if page else esc(model_title(card))
+    if band:
+        name=display_model_title(card)
+        heading=f'<a href="{page}">{esc(name)}</a>' if page else esc(name)
+        memory += (" · दर्ज कीमत " if hi else " · Reference price ") + f'₹{ref["reference_price_inr"]:,.0f}'
+        suffix=model_title(card).removeprefix(name).strip()
+        if suffix in {"Midnight","Frost","Thunder","Light","Bahama","Mobile Moonlight"}:
+            memory += (" · रंग का लेबल " if hi else " · Colour label ") + esc(suffix)
+        label="निर्माता की आधिकारिक जानकारी" if hi else "Official manufacturer specs"
+        sources=" · ".join(f'<a href="{esc(u)}">{label if i==0 else esc(_host(u))} ↗</a>' for i,u in enumerate(source_urls))
+        sheet=f'<div class="table-wrap"><table><tbody>{cells}</tbody></table></div><p class="answer-sources">{sources}</p>'
     more=f'<p><a href="{page}">{"इस फोन की पूरी स्पेसिफिकेशन और स्रोत देखें →" if hi else "See full specifications and sources for this phone →"}</a></p>' if page else ''
     return (f'<article class="answer-model"><h3>{heading}</h3><p>{esc(memory)}</p>'
             f'<p>{"बजट प्रमाण जाँच" if hi else "Budget evidence checked"}: {esc(ref_checked)}. '
@@ -873,6 +896,7 @@ FULL_COMPARISONS = {
 
 
 def focused_body(g,rows,cards,hi,focus,title,existing):
+    band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
     target_query = norm(g["query"]) == TARGET_5G_30000
     samsung_pair = norm(g["query"]) == "samsung galaxy a36 vs galaxy a56" or set(g.get("pair", ())) == {"samsung|galaxy a36 5g", "samsung|galaxy a56 5g"}
@@ -881,6 +905,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     direct = _direct_line(g, rows, focus, hi)
+    if band:
+        direct=(f"{len(rows)} मॉडल दर्ज कीमत के घटते क्रम में हैं। अपने RAM और स्टोरेज वेरिएंट का आज का दाम जाँचें।" if hi else f"{len(rows)} models are listed by reference price, highest first. Check today’s price for the same RAM and storage before buying.")
+        lead=("₹18,000 से ₹25,000 से कम की दर्ज कीमत वाले 5G फोन। खरीदने से पहले अपने ऑपरेटर के बैंड और भारतीय वेरिएंट की पुष्टि करें।" if hi else "Compare 5G phones with recorded prices from ₹18,000 to under ₹25,000. Check the Indian variant and your operator’s bands before buying.")
     if target_query:
         direct = ("13 दिसंबर 2026 को जाँचे गए Flipkart वेरिएंट से शुरुआत करें। दाम फ़ोन के हैं, अलग शुल्क और डिलीवरी से पहले। Galaxy F70 Pro 5G 6/128 GB Alpha Black ₹37,999 पर दिखा, इसलिए इसे ₹30,000 के अंदर की पसंद न मानें।" if hi else
                   "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
@@ -916,6 +943,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
                  + comparison(rows, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
                               name_for=display_model_title, phone_url=lambda c: _page_link(c, hi)) + '</section>')
+    elif band and rows:
+        caption="दर्ज कीमत के घटते क्रम में" if hi else "Dated reference prices, highest first"
+        def priced_name(c):
+            ref=c["research_budget_reference"]
+            return f'{display_model_title(c)} · ₹{ref["reference_price_inr"]:,.0f} ({readable_check_date(ref["checked_at"])})'
+        table=glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort'],hi,name_for=priced_name)
+        table=re.sub(r'<caption>.*?</caption>',f'<caption>{caption}</caption>',table,count=1)
+        body+=f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>{table}</section>'
     elif rows and not samsung_pair:
         note_name = display_model_title if target_query else model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
@@ -941,7 +976,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         section_id=f' id="{section_prefix}-models"' if guide else ''
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
-               +''.join(model_card(c,hi,focus['cols']) for c in rows[:shown])+'</section>')
+               +''.join(model_card(c,hi,focus['cols'],band) for c in rows[:shown])+'</section>')
     body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
     sources=_relevant_sources(g,rows,focus)
     if sources:
@@ -963,6 +998,8 @@ def publish_answers(destination):
     ledger=[]
     seen_evidence=set()
     for g in groups:
+        if norm(g['query']) == TARGET_5G_25000:
+            g=dict(g,lower=18000)
         rows=[] if needs_clarification(g) else candidates(g,cards)
         curated=[c for c in rows if eligible(c)]
         # Only manually recovered/reviewed intent topics with substantial
@@ -985,7 +1022,10 @@ def publish_answers(destination):
         focus=focus_for(norm(g['query'])) if indexed else None
         if focus:
             rows=sort_rows(rows,focus['sort'],spec,model_title,[x[6:] for x in g['preferred'] if x.startswith('brand_')])
-            rows=dedupe_rows(rows,spec,model_title)
+            if norm(g['query']) == TARGET_5G_25000:
+                rows=budget_5g_rows(rows)
+            else:
+                rows=dedupe_rows(rows,spec,model_title)
             if norm(g['query']) == TARGET_5G_30000:
                 rows=clean_target_rows(rows)
         from python import gaming_phone_guide as gaming, student_phone_guide as student
