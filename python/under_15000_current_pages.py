@@ -382,9 +382,19 @@ def publish(destination: Path):
 
         if m["route"] == "redmi-a7-pro-5g":
             sheet_rows = [entry for entry in sheet_rows if entry["label"] != "Weight"]
-            specs_sheet = render_spec_sheet(sheet_rows)
-            model_buyer = """<section id="buyer-verdict"><h2>Who should buy the Redmi A7 Pro 5G?</h2>
-<p><strong>Consider it for its 6,300 mAh typical battery and long stated support if an HD+ screen suits you.</strong> Xiaomi India lists 15 W charging and 7.5 W wired reverse charging. Reverse charging is for powering a compatible accessory or device; it is not the input charging rating.</p>
+            labels = {"Rear camera": ("rear_main_mp", "Main camera"), "Support": ("software_support", "Software support"), "Security/connectivity": ("biometric", "Biometrics and sensors"), "Connectivity/security": ("connectivity", "SIM and microSD"), "Dimensions/weight": ("dimensions", "Dimensions and weight")}
+            detail_rows = []
+            for entry in sheet_rows:
+                if entry["label"] in labels:
+                    key, label = labels[entry["label"]]
+                    entry = dict(entry, key=key, label=label)
+                detail_rows.append(entry)
+            specs_sheet = render_spec_sheet(detail_rows, extra_tiles=(
+                ("software", "OS", "Android 16", "HyperOS 3.0 · at launch"),
+                ("build", "Weight", "210 g", "Xiaomi India"),
+            ), show_badges=False)
+            model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Who should buy the Redmi A7 Pro 5G?</h2>
+<ul><li><strong>Buy if:</strong> You want an entry-level 5G phone with a clearly published update commitment and a large screen.</li><li><strong>Skip or compare first if:</strong> Your budget is strictly ₹15,000 and the exact seller listing is above it, or you need a sharper Full HD+ screen or quicker charging than 15 W.</li></ul>
 <p><strong>Screen:</strong> 6.9 inches diagonally. Xiaomi India specifies HD+ and 800 nits peak. The <a href="https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157">India retailer specifications</a> give 720 × 1600 pixels (width × height, portrait); the 120 Hz refresh rate does not make it Full HD+.</p>
 <h3>Which India variant?</h3><p>Choose between 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. The 128 GB options offer the same storage; the 6 GB one adds physical RAM. Check that the item name says 5G.</p>
 <h3 id="buyer-comparison">Redmi A7 Pro 5G vs Redmi A7 Pro 4G</h3><p>The 4G namesake also lists 6,300 mAh typical. That common battery spec is not evidence of 5G support. Xiaomi India lists four years of Android updates and six years of security updates for the reviewed 5G model.</p>
@@ -525,6 +535,14 @@ def publish(destination: Path):
 <details><summary>Does the Ai+ Nova 2 5G come with an 18 W charger?</summary><p>No. <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ India</a> lists a 10 W adapter in the box. <a href="https://www.fonearena.com/blog/479640/ai-plus-nova-2-5g-unboxing-first-impressions.html">FoneArena’s India hands-on</a> reports up to 18 W handset input with compatible equipment; that is not the included adapter’s rating.</p></details>
 <details><summary>Can I use two SIMs and a microSD card at the same time?</summary><p>Yes. The <a href="https://aiplusstore.com/products/ai-nova-2-5g">India specification</a> lists dual nano-SIM and a separate microSD slot for cards up to 1 TB.</p></details>
 <details><summary>Is the Ai+ Nova 2 5G waterproof?</summary><p>No. <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ lists IP64</a> for dust and splash protection in lab conditions. It is not an immersion rating.</p></details></section>"""
+        if m["route"] == "redmi-a7-pro-5g":
+            takeaway = """<section id="standout" class="review-box"><h2>Standout: a published six-year security commitment</h2><p><strong>Useful for:</strong> Keeping an affordable phone for several years. <a href="https://www.mi.com/in/product/redmi-a7-pro-5g/faq/">Xiaomi India</a> lists Android 16 at launch, four years of Android updates and six years of security updates. It does not give an exact last patch date or a monthly schedule.</p></section>"""
+            editorial_additions = """<section id="before-you-pay" class="review-box"><h2>Before you pay</h2>
+<ul><li>Match the 5G model and the exact RAM, storage and colour. The reviewed retailer identifies model 26020RN1AI. Do not substitute the similar-looking 4G listing.</li><li>Check current seller, PIN delivery and total on the store. Use the <a href="/phones/under-15000/#budget-cost">budget calculator</a> if you are working to a hard spending limit. The India box includes an adapter.</li></ul></section>
+<section id="buyer-faq" class="review-box"><h2>Redmi A7 Pro 5G buyer FAQ</h2>
+<details><summary>How long does the Redmi A7 Pro 5G get updates?</summary><p><a href="https://www.mi.com/in/product/redmi-a7-pro-5g/faq/">Xiaomi India</a> promises four years of Android updates and six years of security updates. That is the announced support period, not a guarantee of when a particular patch will arrive.</p></details>
+<details><summary>Is a 15 W charger included?</summary><p>Yes. The <a href="https://www.mi.com/in/product/redmi-a7-pro-5g/specs/">Xiaomi India spec sheet</a> lists a 15 W adapter and up to 15 W wired input. Up to 7.5 W reverse wired charging is power sent out to a compatible device, not the phone’s charging speed.</p></details>
+<details><summary>Does the 120 Hz display mean Full HD+?</summary><p>No. Xiaomi lists a 6.9-inch HD+ screen. The <a href="https://www.flipkart.com/redmi-a7-pro-5g-black-64-gb/p/itm2b8887bb48157">reviewed India listing</a> gives 720 × 1600 pixels. The refresh rate measures how often the display can update, not how many pixels it has.</p></details></section>"""
         reference = f'<p><strong>₹{m["price_inr"]:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p>'
         if m["route"] in {"infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g"}:
             reference = '<section class="review-box" id="india-price-availability"><h2>India price and availability</h2>' + reference + '</section>'
@@ -556,10 +574,11 @@ def publish(destination: Path):
                 'On 12 Dec 2026 the store screenshot showed Add to cart. PIN delivery, checkout stock and final price were not verified. '
                 + evidence_link(store, "Check the Xiaomi India listing") + '</p></section>'
             )
-            detail = detail.replace(takeaway + model_buyer, price_notice + takeaway + model_buyer, 1)
-            detail = detail.replace("For larger text and controls with a big rated battery.", "For larger text and controls with a 6,300 mAh typical battery.", 1)
-            detail = detail.replace("This is a research reference, not a guaranteed live checkout price or stock promise.",
-                                    "Older market reference only. Do not use it as today’s price.", 1)
+            detail = detail.replace(takeaway + model_buyer + reference, price_notice + model_buyer + takeaway, 1)
+            historical = reference.replace("This is a research reference, not a guaranteed live checkout price or stock promise.",
+                                           "Older market reference only. Do not use it as today’s price.")
+            detail = detail.replace("<h2>OEM and source links</h2>",
+                                    "<details><summary>Historical price reference</summary>" + historical + "</details><h2>OEM and source links</h2>", 1)
             detail = detail.replace(
                 ' · <strong>Market status:</strong> ' + esc(m["market_status"]), "", 1)
             (target/'index.html').write_text(page(
