@@ -56,6 +56,23 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn('name="robots" content="index,follow', body)
             self.assertIn(f'rel="canonical" href="https://coupon-world.in{route}"', body)
 
+    def test_household_durability_keeps_water_drop_and_warranty_separate(self):
+        for prefix in ("", "/hi"):
+            route = f"{prefix}/answers/bachon-wale-ghar-ke-liye-mazboot-phone-under-25000/"
+            body = (PUBLIC / route.strip("/") / "index.html").read_text()
+            self.assertIn(f'rel="canonical" href="https://coupon-world.in{route}"', body)
+            self.assertIn('id="household-protection-check"', body)
+            self.assertIn('id="answer-faq"', body)
+            compare = body.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(compare.count('<tr><th scope="row">'), 4)
+            for value in ("IP66 / IP68 / IP69", "IP64", "₹16,999", "13 Dec 2026", "2026-11-03",
+                          "₹17,420", "₹18,999", "₹24,999", "itm69060f73d27e8"):
+                self.assertIn(value, compare)
+            for href in re.findall(r'href="(/[^"]+)"', compare):
+                self.assertTrue((PUBLIC / href.strip("/") / "index.html").is_file(), href)
+            self.assertNotIn("data-live-price-check=", body)
+            self.assertNotIn("largest first", body)
+
     def test_hindi_college_model_names_open_specs(self):
         base = "answers/25000-tak-8gb-ram-mobile-college-use/index.html"
         hi = (PUBLIC / "hi" / base).read_text()
