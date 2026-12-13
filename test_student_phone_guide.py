@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -52,3 +53,22 @@ class StudentGuideTests(unittest.TestCase):
         self.assertEqual(len(row['matched_model_keys']),4)
         self.assertEqual(row['price_weight'],0)
         self.assertFalse(row['live_offer'])
+
+    def test_hindi_storage_check_and_model_links(self):
+        hi = (PUBLIC / HI.strip("/") / "index.html").read_text()
+        en = (PUBLIC / EN.strip("/") / "index.html").read_text()
+        self.assertNotIn('id="student-storage-check"', en)
+        aid = hi.split('id="student-storage-check"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("Settings → Storage", aid)
+        self.assertIn("https://support.google.com/android/answer/7431795/", aid)
+        cards = re.findall(r'<article><h3>.*?<a href="([^"]+)"', hi)
+        rows = re.findall(r'<tr id="student-[^"]+"><th scope="row"><a href="([^"]+)"', hi)
+        self.assertEqual(cards, rows)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(set(rows)), 4)
+        for href in rows:
+            if href.startswith("/"):
+                card = (PUBLIC / href.strip("/") / "index.html").read_text()
+                self.assertIn('href="https://coupon-world.in' + href + '"', card)
+            else:
+                self.assertTrue(href.startswith("https://news.samsung.com/in/"))
