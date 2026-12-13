@@ -11,6 +11,23 @@ from __future__ import annotations
 
 import html
 import re
+from urllib.parse import urlencode, urlsplit
+
+_MAKER_HOSTS = {
+    "samsung.com", "news.samsung.com", "oneplus.in", "oneplus.com",
+    "mi.com", "po.co", "vivo.com", "vivonewsroom.in", "motorola.in",
+    "motorola.com", "nothing.tech", "in.nothing.tech", "realme.com",
+    "oppo.com", "iqoo.com", "google.com", "store.google.com", "lava.in",
+    "lavamobiles.com", "infinixmobility.com", "tecno-mobile.com",
+}
+
+def _maker_source(url):
+    try:
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").casefold().removeprefix("www.")
+        return parsed.scheme == "https" and any(host == h or host.endswith("." + h) for h in _MAKER_HOSTS)
+    except ValueError:
+        return False
 
 # metric id -> (spec key, English label, Hindi label, kind)
 METRICS = {
@@ -668,7 +685,26 @@ def _flag(value):
 
 def metric_value(card, metric, spec):
     key = METRICS[metric][0]
-    return spec(card, key)
+    value = spec(card, key)
+    if value is not None:
+        return value
+    # Reuse descriptive manufacturer fields only when their source is an
+    # approved maker URL; never infer from an unattributed retailer card.
+    if metric not in {"battery", "screen"}:
+        return None
+    fields = card.get("specifications") or {}
+    keys = ("battery_and_charging", "battery_capacity_description") if metric == "battery" else ("display_size_description",)
+    for fallback_key in keys:
+        item = fields.get(fallback_key) or {}
+        if not _maker_source(item.get("source_url")):
+            continue
+        text = str(item.get("value") or "")
+        match = (re.search(r"(\d{3,5})\s*mAh", text, re.I)
+                 if metric == "battery" else
+                 re.search(r"(\d+(?:\.\d+)?)\s*[- ]?(?:inch|inches|\")", text, re.I))
+        if match:
+            return float(match.group(1))
+    return None
 
 
 def fmt(metric, value, hi=False):
@@ -755,7 +791,8 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
     for card in rows[:limit]:
         name = name_for(card)
         url = link_for(card)
-        cell = f'<a href="{esc(url)}">{esc(name)}</a>' if url else esc(name)
+        cell_url = url or ('/?' + urlencode({'q': name}) + '#mobileResearchSearch')
+        cell = f'<a href="{esc(cell_url)}">{esc(name)}</a>'
         tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
         body.append(f"<tr><th scope=\"row\">{cell}</th>{tds}</tr>")
     more = ""
