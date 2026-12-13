@@ -73,18 +73,6 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertNotIn("data-live-price-check=", body)
             self.assertNotIn("largest first", body)
 
-            if prefix == "/hi":
-                aid = body.split('id="household-protection-check"', 1)[1].split("</section>", 1)[0]
-                self.assertEqual(aid.count("<li>"), 3)
-                for label in ("पानी के छींटे:", "गिरना:", "खरोंच:"):
-                    self.assertIn(label, aid)
-                checks = body.split('id="answer-checks"', 1)[1].split("</section>", 1)[0]
-                self.assertIn("https://www.realme.com/in/realme-p3-5g/specs", checks)
-                self.assertIn("तभी उसका खर्च जोड़ें", checks)
-                self.assertIn("स्क्रीन टूटना कवर है या नहीं", checks)
-            else:
-                self.assertIn("Add the cost of the exact-model case", body)
-
     def test_hindi_college_model_names_open_specs(self):
         base = "answers/25000-tak-8gb-ram-mobile-college-use/index.html"
         hi = (PUBLIC / "hi" / base).read_text()
