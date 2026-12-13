@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    "phone for student under 25000": ("phone-for-student-under-25000", 3),
     '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 3),
     '120hz amoled phone under 25000': ('120hz-amoled-phone-under-25000', 3),
     'phone for office use under 20000': ('phone-for-office-use-under-20000', 4),
@@ -72,3 +73,16 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertNotIn("answer-requirements", html)
             self.assertIn("₹27,999", html)
             self.assertEqual(html.count("<details><summary>"), 3)
+
+    def test_study_first_keeps_class_and_pdf_guidance_separate(self):
+        for prefix in ("", "/hi"):
+            html = (PUBLIC / f"{prefix}/answers/phone-for-student-under-25000".strip("/") / "index.html").read_text()
+            self.assertIn('id="student-study-faq"', html)
+            self.assertNotIn('id="college-faq"', html)
+            self.assertNotIn("answer-requirements", html)
+            self.assertEqual(html.count("<details><summary>"), 3)
+            for slug in ("phone-for-student-under-18000", "25000-tak-8gb-ram-mobile-college-use"):
+                self.assertIn(f'href="{prefix}/answers/{slug}/"', html)
+            self.assertIn("6 GB", html)
+            self.assertIn("PDF", html)
+            self.assertIn("samsung-launches-galaxy-f16", html)

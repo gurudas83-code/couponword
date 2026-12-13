@@ -7,10 +7,11 @@ AMOLED = "120hz amoled phone under 25000"
 OFFICE = "phone for office use under 20000"
 OIS = "phone under 25000 with amoled ois and 8gb ram"
 COLLEGE = "25000 tak 8gb ram mobile college use"
+STUDENT = "phone for student under 25000"
 
 
 def reviewed_on(query):
-    return "2026-12-13" if query == COLLEGE else REVIEWED
+    return "2026-12-13" if query in {COLLEGE, STUDENT} else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
@@ -48,6 +49,30 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    STUDENT: (
+        25000,
+        ("You do not need to spend ₹25,000 for classes and notes. Compare the Galaxy F16 if longer updates matter, the realme P3 if you want AMOLED and an included charger, and the vivo T4x if you want a larger stated battery. For PDFs, check screen clarity before paying for a higher refresh rate.",
+         "क्लास और नोट्स के लिए पूरे ₹25,000 खर्च करना ज़रूरी नहीं। लंबे अपडेट के लिए Galaxy F16, AMOLED और साथ में चार्जर के लिए realme P3, और बड़ी बताई गई बैटरी के लिए vivo T4x देखें। PDF के लिए ज़्यादा रिफ्रेश रेट पर खर्च करने से पहले टेक्स्ट की साफ़-सफ़ाई देखें।"),
+        (("Screen for PDFs and notes", "PDF और नोट्स के लिए स्क्रीन"), ("Study trade-off", "पढ़ाई के लिए ध्यान रखें")),
+        (
+            ("f16", "Keep the phone for longer", "फ़ोन लंबे समय तक चलाना है",
+             "An FHD+ Super AMOLED screen and six years of security updates promised from launch. Set aside money for a compatible adapter if needed.",
+             "FHD+ Super AMOLED स्क्रीन और लॉन्च से छह साल के सिक्योरिटी अपडेट का वादा। ज़रूरत हो तो सही अडैप्टर का खर्च अलग रखें।",
+             "6.7″ FHD+ Super AMOLED", "6 years of security from launch; adapter separate", "लॉन्च से 6 साल सिक्योरिटी; अडैप्टर अलग"),
+            ("p3", "Read and charge without buying an adapter", "पढ़ने के लिए AMOLED और चार्जर साथ",
+             "A flat FHD+ AMOLED screen and a 45 W adapter in the India box. The checked 128 GB variant leaves budget for other study needs.",
+             "फ्लैट FHD+ AMOLED स्क्रीन और भारत के बॉक्स में 45 W अडैप्टर। जाँचा गया 128 GB वेरिएंट पढ़ाई के दूसरे खर्चों के लिए बजट छोड़ता है।",
+             "6.67″ FHD+ AMOLED", "45 W adapter included; reviewed variant has 128 GB", "45 W अडैप्टर साथ; जाँचे गए वेरिएंट में 128 GB"),
+            ("vivo", "Prioritize battery capacity", "बैटरी क्षमता पहले",
+             "The largest stated battery in this shortlist, with an FHD+ LCD. That is not proof of longer video-class runtime.",
+             "इस सूची की सबसे बड़ी बताई गई बैटरी, साथ में FHD+ LCD। इससे वीडियो क्लास का असली रनटाइम साबित नहीं होता।",
+             "6.72″ FHD+ LCD", "6,500 mAh typical; video-call runtime not tested", "6,500 mAh सामान्य; वीडियो कॉल रनटाइम की जाँच नहीं"),
+        ),
+        (("Open a dense PDF at your usual text size and try a video class on the network you use at home. Refresh rate does not measure text sharpness or connection quality.",
+          "जिस टेक्स्ट साइज़ पर पढ़ते हैं, उस पर बारीक टेक्स्ट वाली PDF खोलें और अपने घर के नेटवर्क पर वीडियो क्लास आज़माएँ। रिफ्रेश रेट से टेक्स्ट की साफ़-सफ़ाई या कनेक्शन की क्वालिटी तय नहीं होती।"),
+         ("Check school app requirements and how much room is left after setup. Compare 256 GB only if you regularly keep large classes or video files offline.",
+          "स्कूल के ऐप की ज़रूरतें और सेटअप के बाद बची जगह देखें। अगर बड़े लेक्चर या वीडियो अक्सर ऑफलाइन रखते हैं, तभी 256 GB की तुलना करें।")),
+    ),
     COLLEGE: (
         25000,
         ("Pick 8 GB of physical RAM if you switch between classes, notes, PDFs and the browser. Start with 128 GB unless you save a lot of lectures offline; then compare 256 GB before paying for more RAM.",
@@ -237,7 +262,7 @@ def render(query, hi, title, public_root):
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
-              if query == COLLEGE else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+              if query in {COLLEGE, STUDENT} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -259,6 +284,24 @@ def render(query, hi, title, public_root):
                           + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs)
                           + f'<p>{esc(a36)} {link(prefix + "/phones/under-25000/", l("Budget guide and calculator","बजट गाइड और कैलकुलेटर"))}</p>'
                           + f'<p>{link(prefix + "/answers/phone-for-student-under-25000/", alternatives)}</p></section>')
+    if query == STUDENT:
+        prefix = "/hi" if hi else ""
+        questions = (
+            (l("Do students need 8 GB RAM?", "क्या विद्यार्थियों के लिए 8 GB RAM ज़रूरी है?"),
+             l("Not for every student. A 6 GB physical RAM model can suit streamed lessons and notes if it meets your app requirements. Consider 8 GB if you regularly keep classes, notes and the browser open together.",
+               "हर विद्यार्थी के लिए नहीं। अगर ज़रूरी ऐप ठीक चलें तो ऑनलाइन क्लास और नोट्स के लिए 6 GB असली RAM वाला फ़ोन भी ठीक हो सकता है। अगर क्लास, नोट्स और ब्राउज़र साथ खुले रहते हैं, तो 8 GB देखें।")),
+            (l("Is 120 Hz necessary for reading PDFs?", "क्या PDF पढ़ने के लिए 120 Hz ज़रूरी है?"),
+             l("No. It can make scrolling smoother, but small text depends more on resolution, screen size and how far you zoom.",
+               "नहीं। स्क्रॉलिंग स्मूद हो सकती है, लेकिन छोटा टेक्स्ट पढ़ने में रिज़ॉल्यूशन, स्क्रीन साइज़ और ज़ूम ज़्यादा मायने रखते हैं।")),
+            (l("What should I check before paying for online classes?", "ऑनलाइन क्लास के लिए खरीदने से पहले क्या जाँचूँ?"),
+             l("Check the school app, camera and microphone permissions, and Wi-Fi or mobile coverage at your usual desk. None of these listings is a measured video-call or battery test.",
+               "स्कूल ऐप, कैमरा और माइक्रोफ़ोन की अनुमति, और पढ़ने की जगह पर Wi-Fi या मोबाइल कवरेज देखें। ये लिस्टिंग वीडियो कॉल या बैटरी का टेस्ट नहीं हैं।")),
+        )
+        college_extras = (f'<section id="student-study-faq"><h2>{l("Study buying questions","पढ़ाई के लिए खरीद सवाल")}</h2>'
+                          + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in questions)
+                          + f'<p>{link(prefix + "/answers/phone-for-student-under-18000/", l("Student phones under ₹18,000","₹18,000 से कम में विद्यार्थियों के लिए फ़ोन"))} · '
+                          + f'{link(prefix + "/answers/25000-tak-8gb-ram-mobile-college-use/", l("College phones with 8 GB physical RAM","कॉलेज के लिए 8 GB असली RAM वाले फ़ोन"))} · '
+                          + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator","₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
