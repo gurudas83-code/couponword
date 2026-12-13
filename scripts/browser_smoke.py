@@ -1042,6 +1042,12 @@ def run(root: Path):
                     page.get_by_role("link", name="Full 22 specifications and sources").click()
                     assert page.locator("#compare-boltt-ace-5g").count() == 1
                     print(f"PASS {width}px Boltt five-section order, six specs, hybrid SIM FAQ and comparison")
+                    shark = "phones/under-15000/lava-shark-2-5g/"
+                    page.goto(url + shark, wait_until="domcontentloaded")
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("#shark-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("#shark-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
                     a6x = "phones/under-15000/oppo-a6x-5g/"
                     page.goto(url + a6x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x
