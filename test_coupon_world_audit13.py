@@ -78,6 +78,23 @@ class AuditRoutes(unittest.TestCase):
                 self.assertIn("₹37,999", f70pro)
                 self.assertIn("Above budget", f70pro)
 
+    def test_hindi_30k_picks_link_exact_retail_variants(self):
+        s = read(ROUTES[3])
+        self.assertIn("<h1>₹30,000 से कम के बेस्ट 5G फ़ोन: कीमत और तुलना</h1>", s)
+        quick = s.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("realme NARZO 100x 5G", quick)
+        self.assertIn("POCO X7 Pro 5G", quick)
+        cards = s.split('class="buyer-decision-rail"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("₹709", cards)
+        self.assertIn("13 दिसंबर 2026", cards)
+        self.assertIn("itm66836fc8ecc5e", cards)
+        self.assertIn("pid=MOBH7YZ9PPS9ZCNF", cards)
+        self.assertIn("/hi/seo/phones-under-20000.html", cards)
+        self.assertEqual(cards.count("<article>"), 2)
+        self.assertNotIn("₹27,699", cards)
+        self.assertNotIn("ratingValue", cards)
+        self.assertNotIn("<img", cards)
+
     def test_samsung_pair_equal_memory_and_direct_answers(self):
         for route in (ROUTES[6], ROUTES[10]):
             s = read(route)

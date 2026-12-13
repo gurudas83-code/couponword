@@ -917,6 +917,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if target_query:
         direct = ("13 दिसंबर 2026 को Flipkart पर दोबारा जाँचे गए बजट वाले वेरिएंट नीचे कम दाम से शुरू होते हैं। ये फ़ोन के दर्ज दाम हैं, अलग शुल्क और डिलीवरी से पहले। नवंबर की कीमतें अलग हैं; उन्हें आज का दाम न मानें।" if hi else
                   "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
+        if hi:
+            direct = ("बड़ी बैटरी चाहिए तो realme NARZO 100x 5G देखें। ज़्यादा बारीक AMOLED स्क्रीन और "
+                      "तेज़ चार्जिंग चाहिए तो POCO X7 Pro 5G बेहतर मेल है। दोनों ₹20–30 हज़ार के बीच "
+                      "13 दिसंबर की जाँच में दिखे। नीचे सही स्टोरेज, रंग और दाम साथ में हैं।")
     if samsung_pair:
         direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
                   "The A56 adds a 12 MP ultrawide and a Samsung-documented metal frame. The A36 uses an 8 MP ultrawide. Both have 45 W charging and a six-year security commitment. Compare the price of the same RAM and storage before paying more.")
@@ -940,7 +944,11 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
     if target_query and rows:
-        body += fiveg_30000_decision_guide(rows, hi)
+        if hi:
+            from python.fiveg_30000_evidence import hindi_buyer_picks
+            body += hindi_buyer_picks()
+        else:
+            body += fiveg_30000_decision_guide(rows, hi)
     budget_extra = ""
     if target_query and rows:
         from python.fiveg_30000_evidence import comparison, hindi_budget_addendum, hindi_price_groups
@@ -1066,6 +1074,8 @@ def publish_answers(destination):
         for hi in (False,True):
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
+            if hi and buyer_query == TARGET_5G_30000:
+                title = '₹30,000 से कम के बेस्ट 5G फ़ोन: कीमत और तुलना'
             if buyer_focus:
                 body=buyer_curated.render(buyer_query,hi,title,dest)
             elif student_focus:
@@ -1102,6 +1112,8 @@ def publish_answers(destination):
                 search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
                                  else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
                                 if student_focus else meta_description(title,rows,hi))
+                if hi and buyer_query == TARGET_5G_30000:
+                    search_summary = ("₹30,000 से कम के 5G फ़ोन: realme NARZO 100x और POCO X7 Pro की बैटरी, स्क्रीन और 13 दिसंबर को दर्ज कीमतें देखें। कम बजट के विकल्प भी तुलना में हैं।")
                 latest=student.REVIEWED if student_focus else ("2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
                 if gaming_focus:
                     search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi

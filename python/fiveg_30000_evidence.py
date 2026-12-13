@@ -44,6 +44,36 @@ def link(url, label, retail=False):
     return f'<a href="{esc(url, quote=True)}"{rel}>{esc(label)}</a>'
 
 
+def hindi_buyer_picks():
+    """Compare the exact dated candidates without claiming measured performance."""
+    picks = (
+        ("realme|narzo 100x 5g midnight", "realme NARZO 100x 5G",
+         "https://www.realme.com/in/realme-narzo-100x-5g/specs",
+         "8,000 mAh की बैटरी क्षमता। समझौता: HD+ LCD स्क्रीन और लगभग 224 ग्राम वज़न।"),
+        ("poco|x7 pro", "POCO X7 Pro 5G", "/hi/phones/poco-x7-pro/",
+         "ज़्यादा बारीक 1.5K AMOLED स्क्रीन, Dimensity 8400-Ultra और 90 W तक वायर्ड चार्जिंग।"),
+    )
+    cards = []
+    for key, model, specs, tradeoff in picks:
+        price, ram, storage, colour, path = OBSERVED[key]
+        retailer = (FLIPKART + "realme-narzo-100x-5g-flash-orange-128-gb/p/itm66836fc8ecc5e"
+                    if key == "realme|narzo 100x 5g midnight" else FLIPKART + path)
+        cards.append(f'<article><h3>{link(specs, model)}</h3><p><strong>₹{price:,}</strong> · '
+                     f'{ram}/{storage} GB · {esc(colour)}</p><p>{esc(tradeoff)}</p>'
+                     f'<p>{link(retailer, model + " Flipkart पर देखें", retail=True)}</p></article>')
+    difference = OBSERVED[picks[1][0]][0] - OBSERVED[picks[0][0]][0]
+    return ('<section class="buyer-decision-rail" style="display:block" aria-label="₹20,000 से ₹30,000 के बीच के विकल्प">'
+            f'<h2>इन दो फ़ोनों के दाम में ₹{difference:,} का फ़र्क है</h2>'
+            '<p>13 दिसंबर 2026 को दर्ज Flipkart दाम, अलग शुल्क और डिलीवरी से पहले। '
+            'दोनों के RAM और स्टोरेज अलग हैं। बैटरी क्षमता और चार्जिंग वॉट निर्माता के आँकड़े हैं, हमारे टेस्ट नहीं।</p>'
+            + '<div class="amoled-decisions">' + "".join(cards) + '</div>'
+            + '<p><strong>कम खर्च करना है?</strong> '
+              '<a href="https://www.realme.com/in/realme-p3-5g/specs">realme P3 5G</a> '
+              '8/128 GB Space Silver उसी जाँच में ₹16,999 पर दिखा। '
+              '<a href="#answer-compare">पूरी तुलना देखें</a> या '
+              '<a href="/hi/seo/phones-under-20000.html">₹20,000 से कम के फ़ोन देखें</a>।</p></section>')
+
+
 def price_cell(card, hi):
     match = OBSERVED.get(card["model_key"])
     if match:
