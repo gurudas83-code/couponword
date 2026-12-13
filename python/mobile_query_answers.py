@@ -757,7 +757,7 @@ def _direct_line(g,rows,focus,hi):
         return caveat+f"हमारे रिकॉर्ड में {n} फोन इस सवाल पर खरे उतरते हैं। {phrase} के क्रम में पहले तीन हैं: {joined}। यह किसी स्पेक का क्रम है, हमारा टेस्ट किया हुआ विजेता नहीं।"
     return caveat+f"{n} phones in our records fit this question. Sorted by {phrase}, the first three are {joined}. That's an order by one documented spec, not a winner we tested."
 
-def _budget_step(g,rows,cards,hi):
+def _budget_step(g,rows,cards,hi, *, budget_extra=""):
     out=[]
     have={c['model_key'] for c in rows}
     cap=g.get('cap')
@@ -784,7 +784,7 @@ def _budget_step(g,rows,cards,hi):
         return ''
     head=('बजट और पसंद बदलने पर क्या बदलता है' if hi else 'What changes if you bend the conditions')
     note=('ये गिनतियाँ तारीख़ वाली पुरानी कीमतों पर आधारित हैं, आज के ऑफ़र पर नहीं।' if hi else 'These counts use dated price references, not today\'s offers.')
-    return f'<section class="answer-step"><h2>{head}</h2><ul>'+''.join(f'<li>{esc(x)}</li>' for x in out)+f'</ul><p>{note}</p></section>'
+    return f'<section class="answer-step"><h2>{head}</h2><ul>'+''.join(f'<li>{esc(x)}</li>' for x in out)+f'</ul><p>{note}</p>{budget_extra}</section>'
 
 def amoled_decision_guide(rows, hi):
     """Help readers choose between phones that already meet the screen requirements."""
@@ -909,7 +909,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct=(f"{len(rows)} मॉडल दर्ज कीमत के घटते क्रम में हैं। अपने RAM और स्टोरेज वेरिएंट का आज का दाम जाँचें।" if hi else f"{len(rows)} models are listed by reference price, highest first. Check today’s price for the same RAM and storage before buying.")
         lead=("₹18,000 से ₹25,000 से कम की दर्ज कीमत वाले 5G फोन। खरीदने से पहले अपने ऑपरेटर के बैंड और भारतीय वेरिएंट की पुष्टि करें।" if hi else "Compare 5G phones with recorded prices from ₹18,000 to under ₹25,000. Check the Indian variant and your operator’s bands before buying.")
     if target_query:
-        direct = ("13 दिसंबर 2026 को जाँचे गए Flipkart वेरिएंट से शुरुआत करें। दाम फ़ोन के हैं, अलग शुल्क और डिलीवरी से पहले। Galaxy F70 Pro 5G 6/128 GB Alpha Black ₹37,999 पर दिखा, इसलिए इसे ₹30,000 के अंदर की पसंद न मानें।" if hi else
+        direct = ("13 दिसंबर 2026 को Flipkart पर दोबारा जाँचे गए बजट वाले वेरिएंट नीचे कम दाम से शुरू होते हैं। ये फ़ोन के दर्ज दाम हैं, अलग शुल्क और डिलीवरी से पहले। नवंबर की कीमतें अलग हैं; उन्हें आज का दाम न मानें।" if hi else
                   "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
     if samsung_pair:
         direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
@@ -935,14 +935,29 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=decision_guide(rows,hi)
     if target_query and rows:
         body += fiveg_30000_decision_guide(rows, hi)
+    budget_extra = ""
     if target_query and rows:
-        from python.fiveg_30000_evidence import comparison
+        from python.fiveg_30000_evidence import comparison, hindi_budget_addendum, hindi_price_groups
         heading = "स्पेसिफिकेशन और वेरिएंट की कीमत" if hi else "Specifications and variant prices"
         caveat = ("13 दिसंबर को दोबारा जाँची गई Flipkart लिस्टिंग में फ़ोन के दाम के अलावा शुल्क भी दिखा। पुराने रिकॉर्ड अलग चिह्नित हैं। स्टॉक, बैंक छूट और आपके PIN पर कुल रकम की पुष्टि नहीं हुई है।" if hi else
                   "The Flipkart listings rechecked on 13 Dec displayed a separate fee. Saved records are labelled separately. Stock, bank discounts and the total for your delivery PIN are not confirmed.")
+        def price_table(group, caption=None):
+            return comparison(group, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
+                              name_for=display_model_title, phone_url=lambda c: _page_link(c, hi), caption=caption)
+        if hi:
+            checked, older, above = hindi_price_groups(rows)
+            tables = price_table(checked, "₹30,000 से कम के वेरिएंट, 13 दिसंबर 2026 की जाँच; कम दाम पहले।")
+            if older:
+                tables += ('<details class="answer-price-archive"><summary>पुराने कीमत रिकॉर्ड देखें '
+                           f'({len(older)} वेरिएंट)</summary><p>इन दामों को दोबारा नहीं जाँचा गया है। '
+                           'खरीदने से पहले इसी वेरिएंट का नया दाम देखें।</p>'
+                           + price_table(older, "पुराने शोध रिकॉर्ड; आज की कीमत या स्टॉक की पुष्टि नहीं।")
+                           + '</details>')
+            budget_extra = hindi_budget_addendum(above)
+        else:
+            tables = price_table(rows)
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
-                 + comparison(rows, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
-                              name_for=display_model_title, phone_url=lambda c: _page_link(c, hi)) + '</section>')
+                 + tables + '</section>')
     elif band and rows:
         caption="दर्ज कीमत के घटते क्रम में" if hi else "Dated reference prices, highest first"
         def priced_name(c):
@@ -958,7 +973,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title if target_query else None)+'</section>')
-    body+=_budget_step(g,rows,cards,hi)
+    body+=_budget_step(g,rows,cards,hi,budget_extra=budget_extra)
     if not (target_query or samsung_pair):
         body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
         body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
