@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import html
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 _MAKER_HOSTS = {
     "samsung.com", "news.samsung.com", "oneplus.in", "oneplus.com",
