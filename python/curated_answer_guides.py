@@ -438,8 +438,16 @@ def render(query, hi, title, public_root):
             f'<p>{l("In BGMI, open Graphics & Audio and select Smooth. For 90 FPS, look for the corresponding frame-rate option. For 120 FPS, look for Ultra Extreme. If that option is absent, do not infer support from the phone display or a PUBG Mobile test.", "BGMI में Graphics & Audio खोलें और Smooth चुनें। 90 FPS के लिए फ़्रेम रेट का विकल्प देखें। 120 FPS के लिए Ultra Extreme देखें। विकल्प नहीं दिखता तो स्क्रीन या PUBG Mobile की समीक्षा से समर्थन न मानें।")}</p>'
             f'<p>{link("https://www.battlegroundsmobileindia.com/en/news/10665",l("KRAFTON: 90 FPS","KRAFTON: 90 FPS"))} · '
             f'{link("https://bgmi.helpshift.com/hc/en/6-bgmi/faq/710-guide-on-enabling-120-fps-in-bgmi/",l("KRAFTON: 120 FPS","KRAFTON: 120 FPS"))}</p></section>')
+    bgmi_intro = ""
+    if query == BGMI:
+        bgmi_intro = (
+            f'<section class="amoled-guide" id="what-is-bgmi"><h2>{l("What is BGMI, and why does it matter when buying a phone?", "BGMI क्या है और फ़ोन खरीदते समय इसका क्या मतलब है?")}</h2>'
+            f'<p>{l("BGMI stands for Battlegrounds Mobile India. It is an online multiplayer game from KRAFTON. In its classic mode, you can play alone or as a team; the last player or team still in the match wins.", "BGMI का पूरा नाम Battlegrounds Mobile India है। यह KRAFTON का ऑनलाइन मोबाइल गेम है। इसके क्लासिक मोड में आप अकेले या टीम के साथ खेलते हैं। मैच के अंत तक बचा खिलाड़ी या टीम जीतती है।")}</p>'
+            f'<p>{l("If you do not play BGMI, you do not need to buy a phone for it. If you do, higher FPS (frames per second) can make movement look smoother. Check that the game offers the setting on that phone and that it stays smooth after the phone warms up.", "अगर आप BGMI नहीं खेलते, तो फ़ोन चुनते समय इसकी चिंता करने की ज़रूरत नहीं। अगर खेलते हैं, तो ज़्यादा FPS यानी हर सेकंड ज़्यादा फ़्रेम से गेम की हलचल ज़्यादा स्मूद दिख सकती है। उसी फ़ोन में गेम की सेटिंग देखें और जाँचें कि फ़ोन गरम होने के बाद भी गेम स्मूद चलता है या नहीं।")}</p>'
+            f'<p>{link("https://www.battlegroundsmobileindia.com/en", l("Official BGMI site", "BGMI की आधिकारिक साइट"))}</p></section>')
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
+            f'{bgmi_intro}'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
             f'<section class="answer-numbers" id="{compare_id}"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
