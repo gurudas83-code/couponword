@@ -1063,19 +1063,19 @@ def run(root: Path):
                     a6x = "phones/under-15000/oppo-a6x-5g/"
                     page.goto(url + a6x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x
-                    a6x_tiles = page.locator(".spec-tiles-balanced")
-                    assert a6x_tiles.locator(".spec-tile").count() == 6
-                    assert len(a6x_tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                    assert page.locator("#price-first-specs tbody tr").count() == 6
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     assert page.evaluate("""() => {
                         const price = document.querySelector('main h1').nextElementSibling;
-                        return price.textContent.includes('₹12,999') && price.nextElementSibling.id === 'buyer-verdict'
-                            && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                        return price.textContent.includes('₹17,680') && price.textContent.includes('above ₹15,000')
+                             && Array.from(document.querySelectorAll('main h2'), h => h.parentElement.id).join(',')
+                                === 'prices,bank-offers,buyer-verdict,specs,buyer-comparison';
                     }""")
-                    a6x_faq = page.locator("#buyer-faq details")
+                    a6x_faq = page.locator("#buyer-faq details").first
                     a6x_faq.locator("summary").press("Enter")
                     assert a6x_faq.get_attribute("open") is not None
-                    print(f"PASS {width}px OPPO A6x buyer order, six specs and 60 fps FAQ")
+                    assert "60 fps" in a6x_faq.inner_text()
+                    print(f"PASS {width}px OPPO A6x five sections, six specs and 60 fps FAQ")
 
                     realme_14x = "phones/under-15000/realme-14x-5g/"
                     page.goto(url + realme_14x, wait_until="domcontentloaded")

@@ -93,8 +93,18 @@ class ReviewedBudgetPages(unittest.TestCase):
                     self.assertIn(value, page)
             self.assertLess(detail.index('id="oppo-a6x-screen"'), detail.index("Source-linked India specifications"))
             self.assertIn("₹12,999 dated market reference", detail)
-            self.assertLess(detail.index("₹12,999 dated market reference"), detail.index('id="buyer-verdict"'))
-            self.assertEqual(detail.count('class="spec-tile"'), 6)
+            from html import escape
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail),
+                             ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
+            self.assertLess(detail.index("₹17,680"), detail.index('id="buyer-verdict"'))
+            self.assertIn("08:34 IST", detail)
+            self.assertIn("₹12,999 dated market reference", detail)
+            self.assertIn("above ₹15,000", detail)
+            quick = detail.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+            self.assertEqual(quick.count('<th scope="row">'), 6)
+            for label, value in model["specs"].items():
+                self.assertIn(f'<th scope="row">{escape(label)}</th><td>{escape(value)} ', detail)
+                self.assertIn(escape(model["spec_sources"][label], quote=True), detail)
             self.assertNotIn('class="spec-badges"', detail)
             self.assertIn("Do all RAM versions record rear 1080p video at 60 fps?", detail)
             self.assertIn("OPPO excludes the 4 GB RAM versions from 60 fps", detail)

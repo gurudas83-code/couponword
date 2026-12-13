@@ -296,3 +296,86 @@ def boltt_detail(model, checked, hub, compare, artwork_caption):
 </tbody></table></div>
 <p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
+
+
+OPPO_A6X = "oppo-a6x-5g"
+OPPO_A6X_TITLE = "OPPO A6x 5G price in India: variants and ₹15,000 budget check"
+OPPO_A6X_META = "Check OPPO A6x 5G India variants, dated Amazon prices, the 6,500 mAh battery and which RAM option records 1080p video at 60 fps."
+
+
+def oppo_a6x_detail(model, checked, hub, compare):
+    """Keep the recorded specifications intact and separate price observations from checkout."""
+    name = escape(model["name"])
+    maker = escape(model["manufacturer"], quote=True)
+    watch = "/seo/india-30-phone-price-watch.html#watch-oppo-a6x-5g"
+    ice = "https://www.amazon.in/dp/B0HRPPWP4L?tag=guru07cc-21"
+    olive = "https://www.amazon.in/dp/B0HRQ5FWTF?tag=guru07cc-21"
+    ice6 = "https://www.amazon.in/dp/B0G3XH5M9M?tag=guru07cc-21"
+    croma = escape(model["spec_sources"]["Warranty"], quote=True)
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(model["spec_sources"][label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in model["specs"].items()
+    )
+    return f"""
+<style>
+.u15 .a6x-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .a6x-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .a6x-table table{{min-width:34rem}}
+.u15 .a6x-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
+<section class="review-box" aria-labelledby="oppo-a6x-title"><h1 id="oppo-a6x-title">{name} price in India and variants</h1>
+<p>The Amazon Ice Blue 4 GB + 64 GB listing was recorded at ₹17,680 on 13 Dec 2026 at 08:34 IST, above ₹15,000. That is a dated listing observation, not your checkout total.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div class="a6x-table" tabindex="0" role="region" aria-label="OPPO A6x 5G variant prices">
+<table><caption><a href="{watch}">Price Watch: 13 Dec 2026 · 08:34 IST</a></caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td>No matching price verified</td><td><a href="{ice}">₹17,680 · Ice Blue</a><br><a href="{olive}">₹17,999 · Olive Green</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td>No matching price verified</td><td>No matching price verified</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td>No matching price verified</td><td><a href="{ice6}">₹26,999 · Ice Blue</a></td></tr></tbody></table></div>
+<p>OPPO documents all three RAM/storage pairs for India. At 128 GB you can choose 4 GB or 6 GB of physical RAM; choose the 6 GB version if you need rear 1080p at 60 fps.</p>
+<details><summary>Earlier market reference</summary><p>₹{model["price_inr"]:,} dated market reference · checked {escape(checked)}. It is not a current price for an exact colour and configuration.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No card discount or coupon was verified for these exact listings. Use the listed base price as a reference; count a discount only if it appears in your order summary.</p>
+<p><a class="compare-button" href="{ice}">Check latest price on Amazon (4/64 GB, Ice Blue)</a></p>
+<p><a href="{croma}">Reviewed Croma listing: Ice Blue 6/128 GB</a> · <a href="{hub}#budget-cost">Calculate your checkout total</a></p>
+<p id="before-you-pay">Before you pay, match CPH2823 (the India 5G model), RAM/storage and colour. Check your delivery PIN, delivery charges, seller and warranty. Do not confuse this with the A6x 4G.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You want a larger battery on paper: 6,500 mAh typical, 6,335 mAh rated. That is capacity, not a tested runtime.</li>
+<li>You want a charger and case included in the India pack, with up to 45 W SUPERVOOC supported by the phone.</li>
+<li>You use wired headphones and want a 3.5 mm jack.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>Your limit is ₹15,000, or you want a lighter phone or sharper small text: the checked price is above budget, the phone weighs about 212 g, and the screen is HD+.</li>
+<li>You need a published India software-update commitment. The advertised fluency test is not an update policy.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>India model CPH2823</caption><tbody>
+<tr id="oppo-a6x-screen"><th scope="row">Display</th><td><strong>Screen size:</strong> 6.75 inches (17.15 cm diagonal). LCD, up to 120 Hz. <strong>Resolution:</strong> 720 × 1570 pixels, HD+.</td></tr>
+<tr><th scope="row">Processor</th><td>MediaTek Dimensity 6300, octa-core.</td></tr>
+<tr><th scope="row">Camera</th><td>13 MP rear and 5 MP front. Rear 1080p at 60 fps is excluded on 4 GB RAM versions.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>6,500 mAh typical / 6,335 mAh rated; up to 45 W SUPERVOOC input.</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>India 5G: n1/n3/n5/n8/n28B/n38/n40/n41/n48/n77/n78. ColorOS 15.0.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>OPPO India lists a charger, USB data cable, SIM ejector, case and quick guide with the phone. Check the exact seller pack.</td></tr>
+</tbody></table>
+<p id="oppo-a6x-body"><strong>Phone body:</strong> About 166.6 mm tall × 78.5 mm wide × 8.6 mm thick. <a href="{maker}">OPPO India specifications</a>.</p>
+<details><summary>Source-linked India specifications (all {len(model["specs"])} fields)</summary>
+<div class="a6x-table" tabindex="0" role="region" aria-label="All sourced OPPO A6x 5G specifications"><table><tbody>{facts}</tbody></table></div>
+<p>{escape(model["evidence"])}</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Do all RAM versions record rear 1080p video at 60 fps?</summary><p>No. OPPO excludes the 4 GB RAM versions from 60 fps; those can record rear 1080p at 30 fps. Choose 6 GB if you need 60 fps. <a href="{maker}">OPPO India video specifications</a>.</p></details>
+<details><summary>Is 48-Month Fluency Protection an Android update promise?</summary><p>No. <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/">OPPO India</a> describes a laboratory fluency test for 128 GB and higher storage, not a guaranteed OS or security update period.</p></details></div>
+<p><a href="{compare}#compare-{OPPO_A6X}">Compare all 22 specifications with other phones</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>The alternatives had earlier references under ₹15,000. These are different configurations and dates; check an exact listing before you buy. Megapixels and battery capacity alone do not establish photo quality or battery life.</p>
+<div class="a6x-table" tabindex="0" role="region" aria-label="OPPO A6x 5G compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}realme-14x-5g/">realme 14x 5G</a></th><th scope="col"><a href="{hub}moto-g45-5g/">Moto G45 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>₹17,680 · Amazon Ice Blue 4/64 GB · 13 Dec 2026</td><td>₹14,999 market reference · 5 Dec 2026</td><td>₹11,999 · Flipkart Brilliant Green 8/128 GB · 12 Dec 2026</td></tr>
+<tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Dimensity 6300</td><td>Snapdragon 6s Gen 3</td></tr>
+<tr><th scope="row">Camera</th><td>13 MP rear · 5 MP front</td><td>50 MP rear · 8 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,500 mAh typical</td><td>6,000 mAh typical</td><td>5,000 mAh</td></tr></tbody></table></div>
+<p>Compared with the A6x, the realme 14x 5G weighs about 197 g and also lists 45 W charging. <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a>.</p></section>
+<footer><small>As an Amazon Associate I earn from qualifying purchases.</small></footer>"""

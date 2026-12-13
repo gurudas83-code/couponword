@@ -277,8 +277,13 @@ def publish(destination: Path):
         target.mkdir(parents=True,exist_ok=True)
         from python.under_15000_price_first import (
             BOLTT, BOLTT_META, BOLTT_TITLE, boltt_detail,
+            OPPO_A6X, OPPO_A6X_META, OPPO_A6X_TITLE, oppo_a6x_detail,
             C85, C85_META, C85_TITLE, KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, c85_detail, karbonn_detail, shark_detail,
         )
+        if m["route"] == OPPO_A6X:
+            detail = oppo_a6x_detail(m, payload["checked_on"], hub, compare_route)
+            (target / "index.html").write_text(page(OPPO_A6X_TITLE, OPPO_A6X_META, route, detail, reviewed=True), encoding="utf-8")
+            continue
         if m["route"] == BOLTT:
             detail = boltt_detail(m, payload["checked_on"], hub, compare_route, GENERIC_CAPTION)
             (target / "index.html").write_text(page(BOLTT_TITLE, BOLTT_META, route, detail, reviewed=True), encoding="utf-8")
