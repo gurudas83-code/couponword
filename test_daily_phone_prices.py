@@ -104,7 +104,7 @@ class HomepageSharedWatchTests(unittest.TestCase):
             home = output / 'index.html'
             home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
             render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
-            html = home.read_text()
+            html = home.read_text(encoding="utf-8")
             self.assertIn('₹12,499', html)
             self.assertIn(checked.isoformat(), html)
             self.assertIn('4GB RAM / 128GB', html)
@@ -116,8 +116,8 @@ class HomepageSharedWatchTests(unittest.TestCase):
                 store['checked_at'] = invalid.isoformat()
                 home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
                 render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
-                self.assertNotIn('₹12,499', home.read_text())
-                self.assertIn('No saved in-stock price check', home.read_text())
+                self.assertNotIn('₹12,499', home.read_text(encoding="utf-8"))
+                self.assertIn('No saved in-stock price check', home.read_text(encoding="utf-8"))
 
 class SameVariantPriceGapTests(unittest.TestCase):
     def setUp(self):
@@ -156,7 +156,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
                 retailer="flipkart", retailer_product_id="MOB1234567890123",
                 product_url="https://www.flipkart.com/phone/p/itma1b2c3d4e5f601?pid=MOB1234567890123")
             render_home_watch(path, self.rows, self.cards, {}, self.data, self.now)
-            html = home.read_text()
+            html = home.read_text(encoding="utf-8")
         self.assertIn("₹4,000 observed price gap", html)
         self.assertNotIn("₹18,649", html)
         self.assertIn("Compared with ₹22,999 at Croma", html)
@@ -204,7 +204,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
             home = path / "index.html"
             home.write_text("<!-- HOMEPAGE_PRICE_WATCH -->")
             render_home_watch(path, rows, cards, {}, stores, self.now)
-            html = home.read_text()
+            html = home.read_text(encoding="utf-8")
         self.assertEqual(html.count("<article "), 6)
         self.assertIn("₹31,000", html)
         self.assertIn("₹9,000", html)
