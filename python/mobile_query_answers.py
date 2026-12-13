@@ -576,6 +576,9 @@ def phone_page(card,hi=False):
     return path if (_PUBLIC_ROOT/path.lstrip('/')/'index.html').is_file() else None
 
 def model_card(card,hi=False,focus_cols=(),band=False):
+def research_search_page(card):
+    """Safe internal fallback when a standalone phone page is not published."""
+    return '/?'+urlencode({'q': model_title(card)})+'#mobileResearchSearch'
     ref=card.get("research_budget_reference") or {}
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     base=("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating")
@@ -638,10 +641,10 @@ def model_card(card,hi=False,focus_cols=(),band=False):
         sources_heading=("निर्माता स्रोत" if hi else "Maker sources"),
         sources_note=esc("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है।" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation."))
     page=phone_page(card,hi)
-    heading=f'<a href="{page}">{esc(model_title(card))}</a>' if page else esc(model_title(card))
+    heading=f'<a href="{esc(page or research_search_page(card))}">{esc(model_title(card))}</a>'
     if band:
         name=display_model_title(card)
-        heading=f'<a href="{page}">{esc(name)}</a>' if page else esc(name)
+        heading=f'<a href="{esc(page or research_search_page(card))}">{esc(name)}</a>'
         memory += (" · दर्ज कीमत " if hi else " · Reference price ") + f'₹{ref["reference_price_inr"]:,.0f}'
         suffix=model_title(card).removeprefix(name).strip()
         if suffix in {"Midnight","Frost","Thunder","Light","Bahama","Mobile Moonlight"}:
