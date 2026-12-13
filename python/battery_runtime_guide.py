@@ -21,7 +21,7 @@ BASE = "https://coupon-world.in"
 SLUG = "battery-mah-vs-real-runtime"
 EN_PATH = f"/seo/{SLUG}.html"
 HI_PATH = f"/hi/seo/{SLUG}.html"
-UPDATED = "2026-11-30"
+UPDATED = "2026-12-13"
 VOLT = 3.87  # assumed nominal cell voltage, stated on the page
 
 # The Poco X7 Pro lab unit was the global 6000 mAh version (India: 6550).
@@ -182,7 +182,7 @@ def body(destination: Path, lang: str, guide: dict) -> tuple[str, list[tuple[str
     maxm = max(r["minutes"] for r in rows)
 
     bars = "".join(
-        f'<div class="bat-bar"><span>{esc(r["name"])}<em>{r["mah"]:,} mAh</em></span>'
+        f'<div class="bat-bar"><span>{esc(r["name"])} <em>({r["mah"]:,} mAh)</em></span>'
         f'<i style="width:{round(100 * r["minutes"] / maxm)}%" aria-hidden="true"></i><strong>{hm(r["minutes"], lang)}</strong></div>'
         for r in rows)
 
@@ -219,7 +219,7 @@ def body(destination: Path, lang: str, guide: dict) -> tuple[str, list[tuple[str
          T(lang, "Makers usually advertise the typical capacity. The rated (minimum) capacity is slightly lower. Compare the same kind of figure across phones.",
            "कंपनियाँ आमतौर पर typical क्षमता बताती हैं। Rated (न्यूनतम) क्षमता थोड़ी कम होती है। तुलना करते समय सभी फोन का एक ही तरह का आँकड़ा देखें।")),
     ]
-    reasons_html = "".join(f"<li><strong>{esc(a)}</strong>{esc(b)}</li>" for a, b in reasons)
+    reasons_html = "".join(f"<li><strong>{esc(a)}:</strong> {esc(b)}</li>" for a, b in reasons)
 
     checks = [
         T(lang, "Note the exact India model and its listed battery capacity (typical or rated).", "सटीक भारतीय मॉडल और उसकी बताई गई बैटरी क्षमता (typical या rated) नोट करें।"),
@@ -261,7 +261,7 @@ def body(destination: Path, lang: str, guide: dict) -> tuple[str, list[tuple[str
     amazon = "https://www.amazon.in/s?" + urlencode({"k": "6000mAh battery phone", "tag": "guru07cc-21"})
     other = T(lang, f'<a href="{HI_PATH}" lang="hi">हिंदी में पढ़ें</a>', f'<a href="{EN_PATH}" lang="en">Read in English</a>')
     checked_h = "4 Nov 2026" if checked == "2026-11-04" else checked
-    updated_h = T(lang, "30 Nov 2026", "30 नवंबर 2026")
+    updated_h = T(lang, "13 Dec 2026", "13 दिसंबर 2026")
 
     html_ = f'''{STYLE}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">{T(lang, "Home", "होम")}</a> / <a href="{T(lang, "/guides/phone-budget-guides/", "/hi/guides/phone-budget-guides/")}">{T(lang, "Phone guides", "मोबाइल गाइड")}</a> / {T(lang, "Battery", "बैटरी")}</nav>
 <article style="max-width:860px"><div class="eyebrow">{T(lang, "BATTERY GUIDE · WITH LAB DATA", "हिंदी बैटरी गाइड · लैब डेटा के साथ")}</div>

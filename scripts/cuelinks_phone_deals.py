@@ -91,6 +91,8 @@ def render_phone_deals():
 
     cards = []
     for title, merchant, code, terms, end, url in list(offers.values())[:6]:
+        if "realme c100i" in title.casefold():
+            title = "realme C100i retailer deal"
         cards.append(
             f'<article class="mobile-research-result-card" data-phone-deal-expiry="{escape(end)}">'
             f'<h3>{escape(title)}</h3><p>{escape(merchant)} · Ends {escape(end)} (IST)</p>'

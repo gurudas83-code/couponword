@@ -825,7 +825,7 @@ def dedupe_rows(rows, spec, model_title):
     return kept
 
 
-def number_notes(rows, notes, spec, model_title, hi=False):
+def number_notes(rows, notes, spec, model_title, hi=False, *, remaining=False):
     n = len(rows)
     out = []
     if not rows:
@@ -879,7 +879,10 @@ def number_notes(rows, notes, spec, model_title, hi=False):
             line = (f"{sup}: {model_title(pick[0])} ({val})। इन फोन में दायरा {span}।" if hi
                     else f"{sup}: {model_title(pick[0])} at {val}. Range across these phones: {span}.")
         missing = n - len(nums)
-        if missing:
+        if missing and remaining:
+            line += (f" बाकी {missing} {'फ़ोन' if missing == 1 else 'फ़ोनों'} में यह जानकारी निर्माता पेज पर दर्ज नहीं मिली।" if hi
+                     else f" The remaining {missing} {'phone has' if missing == 1 else 'phones have'} no maker-stated figure.")
+        elif missing:
             line += (f" {missing} फोन में यह जानकारी निर्माता पेज पर नहीं मिली।" if hi
                      else f" {missing} {'phone has' if missing == 1 else 'phones have'} no maker-stated figure.")
         out.append(line)

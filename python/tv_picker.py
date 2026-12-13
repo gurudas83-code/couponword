@@ -400,6 +400,21 @@ def panel_choices(rows, lang):
     return "".join(buttons), "".join(options)
 
 
+def gaming_quick_table(rows):
+    known = {"55C6K", "K-55XR80M2", "OLED55G6PLA"}
+    picks = [row for row in rows if clean(row.get("code")) in known and native_refresh(row) and clean(row.get("official"))]
+    if not picks:
+        return ""
+    lines = "".join(f'<tr><th scope="row"><a href="{esc(model_route(row, "en"))}">{esc(row["brand"])} {esc(row["code"])}</a></th>'
+                    f'<td>{native_refresh(row)} Hz</td><td>{esc(row["hdmi"])}</td>'
+                    f'<td><a href="{esc(row["official"])}">Manufacturer</a></td></tr>' for row in picks)
+    return ('<section aria-labelledby="tv-gaming-quick"><h2 id="tv-gaming-quick">Console gaming: native refresh and HDMI input</h2>'
+            '<p>Native refresh is the panel rate, not a motion or VRR label. For 4K at 120 Hz, verify the matching HDMI port and input mode on the exact India model.</p>'
+            '<div class="table-scroll"><table><thead><tr><th scope="col">India model code</th><th scope="col">Native panel</th>'
+            '<th scope="col">HDMI evidence</th><th scope="col">Source</th></tr></thead>'
+            f'<tbody>{lines}</tbody></table></div></section>')
+
+
 def page(rows, updated, lang="en"):
     hub = localized("/tvs/", lang)
     uses = USES if lang == "hi" else USES_EN
@@ -439,6 +454,7 @@ def page(rows, updated, lang="en"):
 <nav class="actions"><a href="#picker">{T(lang, "Browse by screen size", "स्क्रीन साइज़ से देखें")}</a><a href="#panel-picker">{T(lang, "Browse by panel", "पैनल से देखें")}</a></nav>
 <div class="tv-hero-meta"><span>{count} {T(lang, "models", "मॉडल")}</span><span>32″–100″</span><a href="{calc}">{T(lang, "Size calculator ↗", "साइज़ कैलकुलेटर ↗")}</a></div>
 </div>{TV_ART_HI if lang == "hi" else TV_ART}</section>
+{gaming_quick_table(rows) if lang == "en" else ""}
 <section id="picker" aria-labelledby="catalogue-heading">
 <p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
 <h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>

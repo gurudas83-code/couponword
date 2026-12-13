@@ -366,6 +366,16 @@ TV_VISUAL_CSS = """<style>
 @media(prefers-color-scheme:dark){.cw-tv-visual{background:linear-gradient(145deg,#252c39,#1c2431)}.cw-tv-visual-caption{color:#bdc7d7}}
 </style>"""
 
+def earbud_buyer_questions():
+    from python.coupon_world_audit13 import questions
+    return questions((
+        ("Can I compare ANC dB claims across brands?", "Not directly. An advertised maximum can be measured at a different frequency or fit. Compare independent tests with the same method when possible."),
+        ("Will LDAC or LHDC work on my iPhone?", "Do not buy earbuds for LDAC or LHDC on an iPhone. Check the AAC or SBC fallback and whether the maker offers its companion app on iOS."),
+        ("Does the earbud IP rating cover the case?", "Only if the maker lists a separate case rating. A rating for the buds alone tells you nothing about the charging case."),
+        ("Why does the box quote more battery hours?", "Box totals usually count recharges from the case. For one uninterrupted trip, compare the buds alone with ANC on at similar volume and codec settings."),
+    ), "Earbud buying questions")
+
+
 def card(item):
     route = model_route(item)
     if item["category"] == "accessories":
@@ -393,8 +403,8 @@ data-brand="{esc(item["brand"])}" data-type="{esc(item["product_type"])}" data-s
 {artwork_figure(EARBUD_THUMB_ART, "cw-earbud-card-art")}
 <p class="cw-earbud-feature">{esc(feature)}</p>
 <p class="cw-earbud-caution"><strong>Check before buying:</strong> {esc(caution)}</p>
-<h4>Documented specifications <span>· {len(fields)} facts</span></h4>
-<dl class="cw-full-earbud-facts">{facts or '<div><dt>Specifications</dt><dd>No exact-model specifications established from the sources reviewed.</dd></div>'}</dl>
+<details class="cw-earbud-specs"><summary>Documented specifications · {len(fields)} facts</summary>
+<dl class="cw-full-earbud-facts">{facts or '<div><dt>Specifications</dt><dd>No exact-model specifications established from the sources reviewed.</dd></div>'}</dl></details>
 <div class="cw-store-title"><strong>Retailer links</strong> · Exact listing or store search as labelled</div>
 <ul class="cw-retailer-prices">{accessory_retailer_choices(item)}</ul>{observation_control(item)}
 <div class="cr-card-foot"><a href="{esc(route)}">Open individual model page</a>{source_button}<label class="cr-compare-label"><input type="checkbox" data-compare="{esc(ident)}"> Compare</label></div></article>'''
@@ -539,6 +549,7 @@ def hub(category, items):
 {listing}
 <p id="cr-no-results" hidden>No model in this list of 20 matches your search.</p></section>
 {('<details class="cw-blind-compare"><summary>See how to read earbuds specs (illustration)</summary>' + EARBUD_VIDEO.replace("autoplay muted loop", "controls muted").replace('preload="metadata"', 'preload="none"') + '</details>') if is_earbuds else ""}
+{earbud_buyer_questions() if is_earbuds else ""}
 {compliance_note}'''
     script=f'<script type="application/json" id="cr-payload">{serialized}</script>' \
            '<script defer src="/assets/category-research.js?v=earbud-catalogue-20261205"></script>' + OBSERVATION_ASSETS
