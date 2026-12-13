@@ -51,7 +51,7 @@ def shark_detail(model, checked, hub, compare, artwork_caption):
 <a class="compare-button" rel="sponsored nofollow noopener" href="{amazon}">Check latest price on Amazon (4/128 GB)</a></div>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
-<div class="review-grid"><article><h3>Buy if</h3><ul><li>You want a 5G phone with a listed 6,000 mAh battery for everyday apps.</li>
+<div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Everyday apps on 5G if you want a listed 6,000 mAh battery.</li>
 <li>You like a large 6.75-inch screen for messages and browsing.</li><li>A USB-C cable and a basic charger in the launch pack are enough for you.</li></ul></article>
 <article><h3>Skip if</h3><ul><li>You want a sharper Full HD+ screen. The launch display is HD+.</li>
 <li>You download many files and can find only the 64 GB pack. The 128 GB retailer pack is a separate listing.</li></ul></article></div>
