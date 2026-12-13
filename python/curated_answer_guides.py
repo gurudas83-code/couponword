@@ -396,7 +396,7 @@ def render(query, hi, title, public_root):
              l("No. Update commitments describe software or security support. They do not measure the number of apps or guarantee an ad-free setup.",
                "नहीं। अपडेट का वादा सॉफ़्टवेयर या सिक्योरिटी सपोर्ट बताता है। इससे ऐप की संख्या या विज्ञापन-मुक्त सेटअप की गारंटी नहीं मिलती।")),
         )
-        college_extras = (f'<section id="clean-ui-faq"><h2>{l("Clean software buying questions","साफ़ सॉफ़्टवेयर के खरीद सवाल")}</h2>'
+        college_extras = (f'<section id="clean-ui-faq"><h2>{l("Questions about extra apps and ads","फालतू ऐप्स और विज्ञापनों पर आम सवाल")}</h2>'
                           + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in questions)
                           + f'<p>{link("https://support.nothing.tech/hc/en-us/articles/33944166911761-How-do-I-uninstall-an-app", l("Nothing app removal help", "ऐप हटाने पर Nothing की मदद"))} · '
                           + f'{link(prefix + "/answers/phone-for-office-use-under-25000/", l("Compare work and security requirements", "ऑफ़िस और सिक्योरिटी की ज़रूरतें मिलाएँ"))} · '

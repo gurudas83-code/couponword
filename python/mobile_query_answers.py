@@ -124,7 +124,7 @@ EDITORIAL_TITLES = {
  'ois camera phone under 25000':('Phones with OIS under ₹25,000','₹25,000 से कम OIS कैमरा वाले फोन'),
  'fast charging phone under 20000':('Fast-charging phones under ₹20,000: watts and charger-in-box','₹20,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
  'best processor phone under 25000':('Phones under ₹25,000 by chipset: what the processor tells you','₹25,000 से कम फोन: प्रोसेसर से क्या पता चलता है'),
- 'phone with clean ui under 25000':('Clean-software phones under ₹25,000','₹25,000 से कम साफ़ सॉफ़्टवेयर वाले फोन'),
+ 'phone with clean ui under 25000':('Phones under ₹25,000: fewer extra apps, easier to use','₹25,000 तक के फोन: कम फालतू ऐप्स, आसान इस्तेमाल'),
  'samsung preferred but battery more important under 25k':('Samsung phones under ₹25,000 with battery first','₹25,000 तक Samsung, बैटरी को प्राथमिकता'),
  'best camera phone under 40000':('Camera-focused phones under ₹40,000: sourced specs','₹40,000 से कम कैमरा-केंद्रित फोन: स्रोत आधारित'),
  'best battery phone under 50000':('Battery-focused phones under ₹50,000','₹50,000 से कम बैटरी प्राथमिकता वाले फोन'),
