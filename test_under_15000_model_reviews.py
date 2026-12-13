@@ -278,6 +278,21 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="iqoo-z10-lite-screen"', detail)
             self.assertIn('id="iqoo-z10-lite-body"', detail)
             self.assertIn('href="/phones/oneplus-n6-lite/"', detail)
+            self.assertIn('href="/phones/under-15000/iqoo-z10x-5g/"', detail)
+            self.assertEqual(re.findall(r'<h2>(.*?)</h2>', detail), [
+                "iQOO Z10 Lite 5G price and India variants",
+                "Lowest price with bank offers and coupons",
+                "Who should buy it, and who should skip it?",
+                "iQOO Z10 Lite 5G key specifications",
+                "Top alternatives and comparison",
+            ])
+            evidence = detail.split('id="source-linked-specs"', 1)[1].split('</details>', 1)[0]
+            self.assertEqual(evidence.count(">Evidence</a>"), 22)
+            self.assertIn('href="https://www.amazon.in/dp/B0H1JG89ZB?th=1&amp;psc=1"', detail)
+            self.assertNotIn("B0GCF6LDKF", detail)
+            self.assertIn("6 GB and 8 GB RAM models only", detail)
+            self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', detail)
+            self.assertIn("18 June 2025", detail)
 
     def test_mivi_india_sources_and_variant_pack_are_not_mixed(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block
