@@ -80,6 +80,19 @@ class AuditRoutes(unittest.TestCase):
         self.assertIn("Manufacturer specs", en_comparison)
         self.assertIn("Above budget", en_comparison)
 
+    def test_hindi_30k_quick_answer_and_nav_show_actual_ranked_picks(self):
+        s = read(ROUTES[3])
+        quick = s.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("POCO X7 Pro 5G (8.70/10 · ₹23,999)", quick)
+        self.assertIn("realme P3 5G (6.25/10 · ₹16,999)", quick)
+        self.assertIn('href="#answer-compare">सभी 24 फ़ोनों की रैंकिंग देखें', quick)
+        self.assertIn('href="#answer-compare"><strong>फ़ोनों की रैंकिंग</strong>', s)
+        self.assertIn('href="#answer-compare">रैंकिंग</a>', s)
+        self.assertEqual(s.count('id="answer-compare"'), 1)
+        c = s.split('id="coupon-world-conclusion"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(c.count('<span class="cw-pick-price">('), 2)
+        self.assertEqual(c.count('13 Dec 2026)</span>'), 2)
+
     def test_hindi_30k_conclusion_links_exact_internal_model_page(self):
         s = read(ROUTES[3])
         self.assertIn("<h1>₹30,000 से कम के बेस्ट 5G फ़ोन: कीमत और तुलना</h1>", s)

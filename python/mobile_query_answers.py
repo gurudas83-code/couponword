@@ -940,17 +940,24 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if target_query:
         direct = ("13 दिसंबर 2026 को Flipkart पर दोबारा जाँचे गए बजट वाले वेरिएंट नीचे कम दाम से शुरू होते हैं। ये फ़ोन के दर्ज दाम हैं, अलग शुल्क और डिलीवरी से पहले। नवंबर की कीमतें अलग हैं; उन्हें आज का दाम न मानें।" if hi else
                   "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
-        if hi:
-            direct = ("₹30,000 के अंदर दर्ज भारतीय वेरिएंट सबसे ज़्यादा अंक से शुरू होते हैं। "
-                      "हर फ़ोन का दाम, उसकी तारीख़ और स्कोर उसी पंक्ति में हैं।")
+        if hi and rows:
+            from python import hindi_unified_30k as unified_30k
+            ranked, above = unified_30k.ranking_data(rows, maker_url)
+            direct = unified_30k.quick_answer(ranked, display_model_title) or direct
     if samsung_pair:
         direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
                   "The A56 adds a 12 MP ultrawide and a Samsung-documented metal frame. The A36 uses an 8 MP ultrawide. Both have 45 W charging and a six-year security commitment. Compare the price of the same RAM and storage before paying more.")
     intent_label = "इस पेज पर" if hi else "On this page"
     compare_id = f"{guide[0]}-compare" if guide else "answer-compare"
-    compare_rail = (f'<a href="#{compare_id}"><strong>{"मॉडल तुलना" if hi else "Model comparison"}</strong>'
-                    f'<span>{"दस्तावेज़ित तथ्य साथ देखें" if hi else "See documented facts together"}</span></a>') if rows else ""
-    compare_toc = f'<a href="#{compare_id}">{"तुलना" if hi else "Compare"}</a>' if rows else ""
+    compare_title = "फ़ोनों की रैंकिंग" if target_query and hi else ("मॉडल तुलना" if hi else "Model comparison")
+    compare_label = "रैंकिंग" if target_query and hi else ("तुलना" if hi else "Compare")
+    compare_caption = ("अंक, दाम और तारीख़ साथ देखें" if target_query and hi else
+                       ("दस्तावेज़ित तथ्य साथ देखें" if hi else "See documented facts together"))
+    compare_rail = (f'<a href="#{compare_id}"><strong>{compare_title}</strong>'
+                    f'<span>{compare_caption}</span></a>') if rows else ""
+    compare_toc = f'<a href="#{compare_id}">{compare_label}</a>' if rows else ""
+    quick_action = (f' <a href="#{compare_id}">सभी {len(ranked)} फ़ोनों की रैंकिंग देखें</a>।'
+                    if target_query and hi and rows and ranked else "")
     rail = (
         f'<section class="answer-rail" aria-label="{intent_label}">'
         f'<a href="#answer-quick"><strong>{"सीधा जवाब" if hi else "Quick answer"}</strong><span>{"पहले निष्कर्ष समझें" if hi else "Start with the conclusion"}</span></a>'
@@ -961,7 +968,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a>{compare_toc}{extra_toc}<a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
     body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(reviewed)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>{rail}{toc}'
-          f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(direct)}</p></section>')
+          f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(direct)}{quick_action}</p></section>')
     if compact_hi:
         body += compact.width_table()
     if guide and rows:
@@ -993,8 +1000,6 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             return comparison(group, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
                               name_for=display_model_title, phone_url=score_phone if hi else lambda c: _page_link(c, hi), caption=caption)
         if hi:
-            from python import hindi_unified_30k as unified_30k
-            ranked, above = unified_30k.ranking_data(rows, maker_url)
             budget_extra = unified_30k.above_budget(above, name_for=display_model_title, phone_url=score_phone)
             ranking_note = ("दाम सिर्फ़ ₹30,000 की सीमा के लिए है, अंक देने के लिए नहीं। पुरानी और नई जाँच साथ हैं; "
                             "तारीख़ दाम के नीचे है। ⓘ में आठ हिस्सों के अंक और उनका आधार देखें। "

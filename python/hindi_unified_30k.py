@@ -139,6 +139,7 @@ def price_html(observed):
 
 STYLES = """
 <style>
+#answer-compare:has(#quality-ranking){scroll-margin-top:5rem}
 #quality-ranking .cw-unified-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
 #quality-ranking .cw-unified-table :is(td,th){padding:.43rem .33rem;overflow-wrap:anywhere;vertical-align:top}
 #quality-ranking .cw-unified-table th:first-child{width:3rem}
@@ -146,6 +147,8 @@ STYLES = """
 #quality-ranking .cw-unified-table th:nth-child(4){width:24%}
 #quality-ranking .cw-unified-table small{display:block;font-size:.76rem;line-height:1.35}
 #quality-ranking .cw-unified-table tbody th{text-align:left}
+#quality-ranking .cw-recommended-flag{margin-top:.18rem;font-weight:700}
+#coupon-world-conclusion .cw-pick-price{display:inline-block;white-space:nowrap}
 #quality-ranking .cw-mark{white-space:nowrap;font-variant-numeric:tabular-nums}
 #quality-ranking .cw-score-info{cursor:pointer;color:#17455a;background:#fff;border:1px solid currentColor;
 border-radius:50%;width:1.8rem;height:1.8rem;padding:0;font:inherit}
@@ -202,7 +205,7 @@ def ranking_table(ranked, *, name_for, phone_url):
         colour_note = f" · {esc(colour)}" if colour else ""
         lines.append(
             f'<tr{row_class}><td>{order}</td><th scope="row">{link(phone_url(card), title)}'
-            f'<small>{ram}/{storage} GB{colour_note}</small>{choice}</th><td>{price_html(observed)}</td>'
+            f'<small>{ram}/{storage} GB{colour_note}</small> {choice}</th><td>{price_html(observed)}</td>'
             f'<td><strong class="cw-mark">{mark(total)}/10</strong> <button type="button" class="cw-score-info"'
             f' popovertarget="{pid}" aria-label="{esc(title, quote=True)}: स्कोर का हिसाब">ⓘ</button>'
             f'<div popover id="{pid}" class="cw-score-panel" role="region" aria-label="{esc(title, quote=True)} का स्कोर">'
@@ -236,12 +239,25 @@ def above_budget(above, *, name_for, phone_url):
     return ('<div id="above-budget"><h3>बजट से ऊपर</h3><ul>' + "".join(rows) + '</ul></div>') if rows else ""
 
 
+def quick_answer(ranked, name_for):
+    if not ranked:
+        return ""
+    def brief(row):
+        total, card, observation, _ = row
+        return f'{name(card, name_for)} ({mark(total)}/10 · ₹{observation[0]:,})'
+    budget = next((row for row in ranked if row[1]["model_key"] == "realme|p3"), None)
+    result = f'इस सूची में {brief(ranked[0])} सबसे आगे है।'
+    if budget and budget is not ranked[0]:
+        result += f' कम बजट में हमारी पसंद {brief(budget)} है।'
+    return result
+
+
 def conclusion(ranked, *, name_for, phone_url):
     def pick(card, observed):
         amount, _, _, _, date, shop, url = observed
         model = link(phone_url(card), name(card, name_for))
-        return (f'<strong>{model}</strong> ({link(url, f"₹{amount:,}", retail=True)}'
-                f' · {esc(shop)} · {esc(display_date(date))})')
+        return (f'<strong>{model}</strong> <span class="cw-pick-price">({link(url, f"₹{amount:,}", retail=True)}'
+                f' · {esc(shop)} · {esc(display_date(date))})</span>')
 
     _, winner, price, _ = recommendation(ranked)
     overall = (f'<p><strong>तेज़ परफॉर्मेंस:</strong> {pick(winner, price)}। '
