@@ -67,7 +67,7 @@ def body(rows, hi, title, *, phone_page):
                   '</tr>' for r in table_rows)
     make_box = l(
         "For a tiled floor, look for a case with raised corners and a grip you can hold one-handed. A screen protector is replaceable; neither makes the phone unbreakable.",
-        "टाइल पर फ़ोन गिरता है तो मोटे कोनों और अच्छी पकड़ वाला कवर देखें। स्क्रीन गार्ड बदल सकते हैं, लेकिन कवर या गार्ड से फ़ोन के न टूटने की गारंटी नहीं मिलती।",
+        "टाइल पर अक्सर फ़ोन गिरता है? उभरे कोनों और अच्छी पकड़ वाला कवर देखें। इससे बचाव में मदद मिल सकती है, लेकिन फ़ोन न टूटने की गारंटी नहीं।",
     )
     hero = l(
         "If spills are the main worry, start with the realme P3 5G: the manufacturer lists separate IP66, IP68 and IP69 tests. If drops are the main worry, compare the case and the warranty, not the IP number.",
@@ -75,6 +75,10 @@ def body(rows, hi, title, *, phone_page):
     )
     dated = l("These are dated India listings, not current prices, stock, or checkout totals. Check the same variant, your PIN and any case cost before paying.",
               "ये भारतीय लिस्टिंग में तारीख़ पर दर्ज दाम हैं, आज के दाम या स्टॉक की पुष्टि नहीं। खरीद से पहले वही वेरिएंट, अपना PIN और कवर का खर्च मिलाएँ।")
+    box_check = (
+        '<p>' + link(P3 + "/specs", "realme India की बॉक्स सूची") +
+        ' में P3 5G के साथ कवर और स्क्रीन की प्रोटेक्टिव फ़िल्म दर्ज हैं। अपना पैक मिलाएँ; बेहतर कवर चाहिए या सामान साथ नहीं है, तभी उसका खर्च जोड़ें।</p>'
+    ) if hi else ""
     return (
         f'<h1>{esc(title)}</h1><p class="byline">{l("Coupon World editorial research · Reviewed 14 Dec 2026", "Coupon World संपादकीय रिसर्च · जाँच 14 दिसंबर 2026")}</p>'
         f'<section id="answer-quick" class="quick-answer"><h2>{l("Short answer", "सीधा जवाब")}</h2><p>{esc(hero)}</p>'
@@ -84,9 +88,9 @@ def body(rows, hi, title, *, phone_page):
         + l("IP64 covers splashes under stated conditions, not immersion. IP68 immersion and IP69 jet tests measure different things.",
             "IP64 बताई गई परिस्थितियों में छींटों का टेस्ट है, डुबाने का नहीं। IP68 का डुबाव टेस्ट और IP69 का तेज़ धार वाला टेस्ट अलग हैं।")
         + f'</li><li><strong>{l("Drops:", "गिरना:")}</strong> {esc(make_box)}</li>'
-        f'<li><strong>{l("After damage:", "नुकसान के बाद:")}</strong> '
+        f'<li><strong>{l("After damage:", "खरोंच:")}</strong> '
         + l("An IP rating is not accidental damage cover. Look for liquid and screen-breakage exclusions in writing before buying.",
-            "IP रेटिंग से एक्सीडेंटल डैमेज कवर नहीं मिलता। खरीद से पहले लिखित शर्तों में पानी और स्क्रीन टूटने के अपवाद देखें।")
+            "फ़ोन को चाबी या खिलौनों के साथ एक ही जेब में न रखें। स्क्रीन की फ़िल्म पर खरोंच आए तो उसे बदल सकते हैं; फ़िल्म गिरने पर स्क्रीन को टूटने से बचाने की गारंटी नहीं देती।")
         + '</li></ul></section>'
         f'<section id="answer-compare" class="answer-numbers"><h2>{l("Compare protection and the exact variant", "बचाव और सही वेरिएंट की तुलना")}</h2>'
         f'<p>{esc(dated)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="{esc(columns[0])}">'
@@ -100,5 +104,5 @@ def body(rows, hi, title, *, phone_page):
                  "नहीं। vivo ने तय लैब परिस्थितियों का टेस्ट बताया है। कवर, फ़र्श और फ़ोन किस तरफ़ से गिरा, इनसे नतीजा बदल सकता है।")}</p></details></div>'
         f'<section id="answer-checks"><h2>{l("Before you pay", "पैसे देने से पहले")}</h2>'
         f'<p>{l("Add the cost of the exact-model case to the total. Save the seller invoice and read any protection-plan exclusions and claim limit.",
-                "कुल बजट में उसी मॉडल के कवर का खर्च जोड़ें। बिल रखें और प्रोटेक्शन प्लान में क्या कवर नहीं है व कितनी बार क्लेम कर सकते हैं, पढ़ें।")}</p></section>'
+                "IP रेटिंग से एक्सीडेंटल डैमेज कवर नहीं मिलता। बिल रखें और लिखित शर्तों में देखें कि पानी से नुकसान या स्क्रीन टूटना कवर है या नहीं, और कितनी बार क्लेम कर सकते हैं।")}</p>{box_check}</section>'
     )
