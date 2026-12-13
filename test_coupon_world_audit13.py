@@ -48,14 +48,24 @@ class AuditRoutes(unittest.TestCase):
             rows = [row for table in tables for row in read_rows(table)]
             self.assertEqual(len(rows), 24 if hi else 25)
             for row in rows:
-                self.assertIn("कंपनी के स्पेक्स" if hi else "Manufacturer specs", row)
+                if hi:
+                    href = re.search(r'<th scope="row"><a href="([^"]+)"', row).group(1)
+                    if href.startswith("#"):
+                        self.assertIn(f'id="{href[1:]}"', s)
+                    else:
+                        self.assertTrue(href.startswith(("/hi/phones/", "/phones/")))
+                        self.assertTrue((PUBLIC / href.lstrip("/") / "index.html").is_file())
+                    self.assertNotRegex(row, r'href="https?://')
+                else:
+                    self.assertIn("Manufacturer specs", row)
                 self.assertEqual(row.count("<td>"), 6)
                 self.assertRegex(row, r'₹[\d,]+')
                 self.assertRegex(row, r'2026-11-03|13 Dec 2026')
             f70e = next(row for row in rows if "Galaxy F70e 5G" in row)
             self.assertIn("25 W", f70e)
             self.assertIn("₹18,999", f70e)
-            self.assertIn("samsung-india-unveils-galaxy-f70e-5g", f70e)
+            f70e_evidence = read("/hi/phones/samsung-galaxy-f70e-5g/") if hi else f70e
+            self.assertIn("samsung-india-unveils-galaxy-f70e-5g", f70e_evidence)
             if hi:
                 self.assertEqual([int(re.search(r'₹([\d,]+)', row).group(1).replace(",", "")) for row in primary],
                                  [15499, 16999, 18999, 19900, 23290, 23999, 27699])
@@ -66,7 +76,8 @@ class AuditRoutes(unittest.TestCase):
                 self.assertTrue(all("2026-11-03" in row for row in archive))
                 reno = next(row for row in archive if "OPPO Reno12" in row)
                 self.assertIn("80 W SUPERVOOC", reno)
-                self.assertIn("oppo-india-launches-reno12-5g-series", reno)
+                reno_notes = s.split('id="cw-specs-oppo-reno12"', 1)[1].split("</details>", 1)[0]
+                self.assertIn("oppo-india-launches-reno12-5g-series", reno_notes)
                 self.assertNotIn("Galaxy F70 Pro 5G", comparison)
                 self.assertNotIn("₹37,999", comparison)
                 above = re.search(r'<div id="above-budget">.*?</div>', s, re.S).group()
@@ -78,7 +89,7 @@ class AuditRoutes(unittest.TestCase):
                 self.assertIn("₹37,999", f70pro)
                 self.assertIn("Above budget", f70pro)
 
-    def test_hindi_30k_picks_link_exact_retail_variants(self):
+    def test_hindi_30k_picks_link_coupon_world_specs(self):
         s = read(ROUTES[3])
         self.assertIn("<h1>₹30,000 से कम के बेस्ट 5G फ़ोन: कीमत और तुलना</h1>", s)
         quick = s.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
@@ -87,13 +98,36 @@ class AuditRoutes(unittest.TestCase):
         cards = s.split('class="buyer-decision-rail"', 1)[1].split("</section>", 1)[0]
         self.assertIn("₹709", cards)
         self.assertIn("13 दिसंबर 2026", cards)
-        self.assertIn("itm66836fc8ecc5e", cards)
-        self.assertIn("pid=MOBH7YZ9PPS9ZCNF", cards)
+        self.assertIn('href="#cw-specs-realme-narzo-100x-5g-midnight"', cards)
+        self.assertIn('href="/hi/phones/poco-x7-pro/"', cards)
+        self.assertIn('href="#cw-specs-realme-p3"', cards)
+        self.assertNotRegex(cards, r'href="https?://')
         self.assertIn("/hi/seo/phones-under-20000.html", cards)
         self.assertEqual(cards.count("<article>"), 2)
         self.assertNotIn("₹27,699", cards)
         self.assertNotIn("ratingValue", cards)
         self.assertNotIn("<img", cards)
+
+    def test_hindi_rating_breakdowns_are_clickable_and_sum_to_the_displayed_total(self):
+        from decimal import Decimal
+        s = read(ROUTES[3])
+        compare = s.split('id="answer-compare"', 1)[1]
+        ranked = compare.split('<table class="answer-glance quality-ranking">', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(ranked.count('class="cw-score-info"'), 7)
+        self.assertEqual(ranked.count('class="cw-score-panel"'), 7)
+        self.assertNotIn("Score breakdown", ranked)
+        totals = []
+        for row in re.findall(r"<tr><td>.*?</tr>", ranked, re.S):
+            top = Decimal(re.search(r"<strong>([\d.]+)/10</strong>", row).group(1))
+            parts = re.findall(r"<dt>([^<]+)</dt><dd>([\d.]+) / ([\d.]+)</dd>", row)
+            self.assertEqual(len(parts), 9)
+            self.assertEqual(len({name for name, _, _ in parts}), 9)
+            self.assertEqual(sum(Decimal(score) for _, score, _ in parts), top)
+            self.assertEqual(sum(Decimal(maximum) for _, _, maximum in parts), 10)
+            self.assertTrue(all(0 <= Decimal(score) <= Decimal(maximum) for _, score, maximum in parts))
+            self.assertIn(f"<strong>{top:.2f} / 10.00</strong>", row)
+            totals.append(top)
+        self.assertEqual(totals, list(map(Decimal, ["7.96", "7.15", "6.82", "6.10", "5.95", "5.50", "5.25"])))
 
     def test_samsung_pair_equal_memory_and_direct_answers(self):
         for route in (ROUTES[6], ROUTES[10]):

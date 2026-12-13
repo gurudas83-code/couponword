@@ -959,19 +959,23 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=decision_guide(rows,hi)
     if target_query and rows:
         if hi:
-            from python.fiveg_30000_evidence import hindi_buyer_picks
-            body += hindi_buyer_picks()
+            from python.fiveg_30000_evidence import hindi_buyer_picks, local_specs_id
+            def published_score_phone(card):
+                return _page_link(card, True) or _page_link(card, False)
+            def score_phone(card):
+                return published_score_phone(card) or "#" + local_specs_id(card["model_key"])
+            body += hindi_buyer_picks({c["model_key"]: score_phone(c) for c in rows})
         else:
             body += fiveg_30000_decision_guide(rows, hi)
     budget_extra = ""
     if target_query and rows:
-        from python.fiveg_30000_evidence import comparison, hindi_budget_addendum, hindi_price_groups, quality_ranking
+        from python.fiveg_30000_evidence import comparison, hindi_budget_addendum, hindi_local_specs, hindi_price_groups, quality_ranking
         heading = "स्पेसिफिकेशन और वेरिएंट की कीमत" if hi else "Specifications and variant prices"
         caveat = ("13 दिसंबर को दोबारा जाँची गई Flipkart लिस्टिंग में फ़ोन के दाम के अलावा शुल्क भी दिखा। पुराने रिकॉर्ड अलग चिह्नित हैं। स्टॉक, बैंक छूट और आपके PIN पर कुल रकम की पुष्टि नहीं हुई है।" if hi else
                   "The Flipkart listings rechecked on 13 Dec displayed a separate fee. Saved records are labelled separately. Stock, bank discounts and the total for your delivery PIN are not confirmed.")
         def price_table(group, caption=None):
             return comparison(group, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
-                              name_for=display_model_title, phone_url=lambda c: _page_link(c, hi), caption=caption)
+                              name_for=display_model_title, phone_url=score_phone if hi else lambda c: _page_link(c, hi), caption=caption)
         if hi:
             checked, older, above = hindi_price_groups(rows)
             tables = price_table(checked, "₹30,000 से कम के वेरिएंट, 13 दिसंबर 2026 की जाँच; कम दाम पहले।")
@@ -981,13 +985,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                            'खरीदने से पहले इसी वेरिएंट का नया दाम देखें।</p>'
                            + price_table(older, "पुराने शोध रिकॉर्ड; आज की कीमत या स्टॉक की पुष्टि नहीं।")
                            + '</details>')
-            budget_extra = hindi_budget_addendum(above)
+            budget_extra = hindi_budget_addendum(above, phone_url=score_phone)
+            scores = quality_ranking(rows, True, name_for=display_model_title, phone_url=score_phone)
+            notes = hindi_local_specs(checked + older, focus['cols'], spec=spec, maker_url=maker_url,
+                                      name_for=display_model_title, published_url=published_score_phone)
+            budget_extra += hindi_local_specs(above, focus['cols'], spec=spec, maker_url=maker_url,
+                                              name_for=display_model_title, published_url=published_score_phone)
+            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+                     + scores + tables + notes + '</section>')
         else:
             tables = price_table(rows)
-        body += quality_ranking(rows, hi, name_for=display_model_title,
+            body += quality_ranking(rows, hi, name_for=display_model_title,
                                     phone_url=lambda c: _page_link(c, hi))
-        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
-                 + tables + '</section>')
+            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+                     + tables + '</section>')
     elif charging_25k and rows:
         history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c,hi),
                                focus['sort'], hi, limit=15)
