@@ -1015,20 +1015,28 @@ def run(root: Path):
                     boltt = "phones/under-15000/boltt-ace-5g/"
                     page.goto(url + boltt, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + boltt
-                    tile_grid = page.locator(".spec-tiles-balanced")
-                    assert tile_grid.locator(".spec-tile").count() == 6
-                    assert len(tile_grid.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                    headings = page.locator("main > section.review-box:has(h2)")
+                    assert headings.count() == 5, width
+                    assert headings.evaluate_all("(els) => els.map(el => el.id)") == [
+                        "prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"
+                    ], width
+                    assert page.locator("#price-first-specs tbody tr").count() == 6, width
+                    assert page.locator("#prices tbody tr").count() == 3, width
+                    assert page.locator("main h1 + p").is_visible()
+                    assert "₹13,999" in page.locator("main h1 + p").inner_text()
+                    assert "₹129" in page.locator("#prices").inner_text()
+                    assert "wattage is not confirmed" in page.locator("#box-and-protection").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                    assert page.evaluate("""() => {
-                        const el = k => document.querySelector(k);
-                        const price = el('main h1').nextElementSibling;
-                        return price.textContent.includes('₹14,999') && price.nextElementSibling.id === 'buyer-verdict'
-                            && el('#box-and-protection').nextElementSibling.id === 'before-you-pay';
-                    }""")
-                    hybrid_faq = page.locator("#buyer-faq details").filter(has_text="microSD card together")
+                    comparison = page.locator("#buyer-comparison .price-first-table")
+                    assert comparison.locator("tr").count() == 5
+                    if width <= 390:
+                        assert comparison.evaluate("el => el.scrollWidth > el.clientWidth"), width
+                    hybrid_faq = page.locator("#specs details").filter(has_text="microSD card together")
                     hybrid_faq.locator("summary").press("Enter")
                     assert hybrid_faq.get_attribute("open") is not None
-                    print(f"PASS {width}px Boltt buyer order, six specs and hybrid SIM FAQ")
+                    page.get_by_role("link", name="Full 22 specifications and sources").click()
+                    assert page.locator("#compare-boltt-ace-5g").count() == 1
+                    print(f"PASS {width}px Boltt five-section order, six specs, hybrid SIM FAQ and comparison")
                     a6x = "phones/under-15000/oppo-a6x-5g/"
                     page.goto(url + a6x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x

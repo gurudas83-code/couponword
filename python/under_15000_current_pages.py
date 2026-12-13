@@ -276,8 +276,13 @@ def publish(destination: Path):
         target=destination / 'phones/under-15000' / m['route']
         target.mkdir(parents=True,exist_ok=True)
         from python.under_15000_price_first import (
+            BOLTT, BOLTT_META, BOLTT_TITLE, boltt_detail,
             C85, C85_META, C85_TITLE, KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, c85_detail, karbonn_detail, shark_detail,
         )
+        if m["route"] == BOLTT:
+            detail = boltt_detail(m, payload["checked_on"], hub, compare_route, GENERIC_CAPTION)
+            (target / "index.html").write_text(page(BOLTT_TITLE, BOLTT_META, route, detail, reviewed=True), encoding="utf-8")
+            continue
         if m["route"] == C85:
             detail = c85_detail(m, hub, compare_route, GENERIC_CAPTION)
             (target / "index.html").write_text(page(C85_TITLE, C85_META, route, detail, reviewed=True), encoding="utf-8")

@@ -32,23 +32,21 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn("233 g", markup)
                 self.assertIn("BGMP5G01", markup)
             self.assertNotIn("https://boltt.com/phones/ace-5g/", detail)
-            for label in ("Dimensions", "Biometrics &amp; security", "SIM &amp; sensors"):
-                self.assertIn(f"<span>{label}</span>", detail)
-            for old in ("Dimensions/weight", "233 g is listed in the Weight row",
-                        "Security/connectivity", "Connectivity/security"):
-                self.assertNotIn(old, detail)
-            self.assertIn("170 × 77.71 × 8.5 mm (H × W × D)", detail)
-            self.assertIn("<span>Weight</span>", detail)
-            self.assertEqual(detail.count('class="spec-tile"'), 6)
-            self.assertNotIn('class="spec-badges"', detail)
-            self.assertIn("HI-846 as the front camera’s sensor model", detail)
-            self.assertIn("three Android OS upgrades", detail)
-            self.assertNotIn("updates (upgrades)", detail)
-            self.assertIn("Can I use two SIMs and a microSD card together?", detail)
-            self.assertNotIn("What should I verify before ordering?", detail)
-            self.assertLess(detail.index("</h1>"), detail.index("₹14,999 dated market reference"))
-            self.assertLess(detail.index("₹14,999 dated market reference"), detail.index('id="buyer-verdict"'))
-            self.assertLess(detail.index('id="buyer-verdict"'), detail.index('class="budget-standout"'))
+            sections = re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail)
+            self.assertEqual(sections, ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
+            self.assertEqual(detail.count('<h2>'), 5)
+            self.assertEqual(detail.count("<strong>Useful for:</strong>"), 1)
+            spec_table = detail.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+            self.assertEqual(spec_table.count("<tr"), 6)
+            self.assertIn("/phones/under-15000/compare/#compare-boltt-ace-5g", detail)
+            for item in ("₹13,999 · Lavender Bloom", "₹14,999 · Sky Blue", "₹15,999 · Arctic White",
+                         "₹129 Protect Promise fee", "₹15,128", "not verified", "not confirmed",
+                         "HI-846", "three Android OS upgrades", "EVO as 4G",
+                         "Can I use two SIMs and a microSD card together?", "₹14,999 dated market reference"):
+                self.assertIn(item, detail)
+            for phrase in ("₹12,349", "₹13,299", "₹14,249", "TECHNICAL_RESEARCH", "NO_ACCEPTED_OBSERVATION"):
+                self.assertNotIn(phrase, detail)
+            self.assertIn("170 × 77.71 × 8.5 mm", compare)
 
     def test_comparison_has_linked_weights_for_every_exact_model(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))

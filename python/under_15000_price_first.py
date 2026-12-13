@@ -218,3 +218,81 @@ def c85_detail(model, hub, compare, artwork_caption):
 </tbody></table></div>
 <p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
+
+
+BOLTT = "boltt-ace-5g"
+BOLTT_TITLE = "Boltt ACE 5G price in India: Flipkart variants and box contents"
+BOLTT_META = (
+    "Compare Boltt ACE 5G India variants and dated Flipkart prices. Check the included "
+    "charger, hybrid microSD slot, software support and two alternatives."
+)
+
+
+def boltt_detail(model, checked, hub, compare, artwork_caption):
+    """One exact India page; storefront observations are not checkout quotes."""
+    name = escape(model["name"])
+    maker = escape(model["manufacturer"], quote=True)
+    pack = escape(model["spec_sources"]["Box contents"], quote=True)
+    gpu = escape(model["spec_sources"]["GPU"], quote=True)
+    warranty = escape(model["spec_sources"]["Warranty"], quote=True)
+    f4 = "https://www.flipkart.com/boltt-ace-5g-burgundy-bliss-64-gb/p/itm8eb4d0780889a"
+    f6 = "https://www.flipkart.com/boltt-ace-5g-lavender-bloom-64-gb/p/itm2eb0f483effdd?pageUID=1790841056691"
+    f8 = "https://www.flipkart.com/boltt-ace-5g-burgundy-bliss-128-gb/p/itm46174bc539701"
+    return f"""
+<style>
+.u15 .price-first-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .price-first-table table{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .price-first-table table{{min-width:34rem}}
+.u15 .price-first-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 .price-first-actions{{display:flex;flex-wrap:wrap;gap:.55rem}}
+.u15 .price-first-actions a{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 .price-first-legal{{font-size:.88rem}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
+<header class="review-hero"><div><h1>{name} price in India: Flipkart variants and box contents</h1>
+<p>Flipkart showed ₹13,999 for the Lavender Bloom 4 GB + 64 GB listing on 13 Dec 2026 (IST), before a separately displayed ₹129 fee. The 6 GB + 128 GB listing was ₹14,999 before that fee. Neither is a PIN-verified checkout quote.</p></div>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></header>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
+<table><caption>Base prices shown on Flipkart, 13 Dec 2026 (IST)</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{f4}">₹13,999 · Lavender Bloom</a></td><td>No matching listing verified</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td><a href="{f6}">₹14,999 · Sky Blue</a></td><td>No matching listing verified</td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td><a href="{f8}">₹15,999 · Arctic White</a></td><td>No matching listing verified</td></tr></tbody></table></div>
+<p>Flipkart displayed a separate ₹129 Protect Promise fee on all three listings. If charged, the ₹14,999 listing comes to ₹15,128 before delivery or discounts. Confirm the selected colour, RAM/storage, seller and charges after entering your PIN.</p>
+<details><summary>Earlier price reference</summary><p>₹14,999 dated market reference · checked {escape(checked)}. This was not a guaranteed checkout price.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>Flipkart showed conditional offer previews. The full card or coupon terms and eligibility on the selected listing were not verified, so use the base prices above and count only the discount applied at checkout.</p>
+<div class="price-first-actions"><a class="compare-button" href="{f4}">Check latest price on Flipkart (4/64 GB)</a><a class="compare-button" href="{f6}">Check latest price on Flipkart (6/128 GB)</a></div>
+<p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Larger on-screen controls and smoother scrolling on its 6.79-inch, 120 Hz screen.</li>
+<li>You want 5G and prefer a phone with a listed 6,000 mAh battery. Capacity alone does not tell you how long it will last.</li>
+<li>You value the advertised update term: three Android OS upgrades and four years of security updates, not four years from purchase.</li></ul></article>
+<article><h3>Skip if</h3><ul><li>You want a lighter phone or sharper Full HD+ text. This is an HD+ display, and the phone weighs 233 g.</li>
+<li>You need confirmed NFC, a 3.5 mm jack, fast-charging wattage or a model-specific IP rating. Those were not confirmed in the India evidence reviewed.</li></ul></article></div>
+<p>Boltt lists the EVO as 4G. For 5G, check that the product name on the listing says ACE 5G.</p></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>Reviewed India model; retailer-only details are scoped to the original pack</caption><tbody>
+<tr><th scope="row">Display</th><td>6.79-inch HD+ (1640 × 720), 120 Hz; Boltt states 600 nits peak, not HBM.</td></tr>
+<tr><th scope="row">Processor</th><td>Octa-core UNISOC T8200, up to 2.3 GHz. <a href="{gpu}">Arm Mali-G57 MC2 at 850 MHz</a>.</td></tr>
+<tr><th scope="row">Camera</th><td>64 MP main with autofocus; 8 MP fixed-focus front camera (HI-846 on the reviewed listing). Flipkart lists Full HD rear video without a frame rate.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>6,000 mAh listed; separate rated minimum and exact wired-input wattage not confirmed.</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>5G, 4G LTE and VoLTE are listed; exact India 5G bands not confirmed. Android 16 at launch.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>Reviewed BGMP5G01 Midnight Black 6 GB / 128 GB pack: charger, USB cable, case, SIM tool, warranty card and manual. No headset. The charger wattage is not confirmed; check your exact seller pack.</td></tr>
+</tbody></table>
+<p id="sources"><a href="{maker}">Boltt India product details</a> · <a href="{pack}">Original Midnight Black pack evidence</a> · <a href="{compare}#compare-{BOLTT}">Full 22 specifications and sources</a></p>
+<details><summary>Can I use two SIMs and a microSD card together?</summary><p>The reviewed Midnight Black 6/128 GB listing describes a shared slot: choose the second nano-SIM or a microSD card (up to 1 TB on that listing). Confirm the tray on other packs.</p></details>
+<details><summary>What does the India warranty cover?</summary><p><a href="{warranty}">Boltt’s India warranty terms</a> list 12 months for the phone and built-in battery, and six months for the original charger and cable. Confirm the seller’s return or replacement window separately.</p></details></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Two alternatives with earlier references under ₹15,000. Dates and configurations differ; these figures do not promise current prices, stock or battery life.</p>
+<div class="price-first-table" tabindex="0" role="region" aria-label="Boltt ACE 5G compared with two alternatives"><table>
+<caption>Boltt ACE 5G, Moto G45 5G and iQOO Z10 Lite 5G</caption>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col">Moto G45 5G</th><th scope="col">iQOO Z10 Lite 5G</th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td>₹13,999 before fee · 4/64 GB Lavender Bloom · 13 Dec 2026</td><td>₹11,999 on Flipkart · 8/128 GB Brilliant Green · 12 Dec 2026</td><td>₹10,813 market reference · 5 Dec 2026</td></tr>
+<tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td></tr>
+<tr><th scope="row">Camera</th><td>64 MP rear · 8 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td><td>50 MP main + 2 MP bokeh · 5 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>5,000 mAh</td><td>6,000 mAh typical</td></tr>
+</tbody></table></div>
+<p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
+<footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
