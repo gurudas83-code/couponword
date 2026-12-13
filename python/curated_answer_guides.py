@@ -6,6 +6,7 @@ REVIEWED = "2026-12-10"
 AMOLED = "120hz amoled phone under 25000"
 OFFICE = "phone for office use under 20000"
 OIS = "phone under 25000 with amoled ois and 8gb ram"
+OIS_CAMERA = "ois camera phone under 25000"
 COLLEGE = "25000 tak 8gb ram mobile college use"
 STUDENT = "phone for student under 25000"
 OFFICE25 = "phone for office use under 25000"
@@ -14,7 +15,7 @@ BGMI = "phone for bgmi under 25000"
 
 
 def reviewed_on(query):
-    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI} else REVIEWED
+    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA} else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
@@ -56,6 +57,30 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    OIS_CAMERA: (
+        25000,
+        ("For indoor photos of still subjects without using the full budget, start with the realme P3 Pro. For wider group shots and higher-frame-rate rear video, compare the POCO X7 Pro. For portraits from farther away, compare the Nothing Phone (3a) and include the cost of an adapter if you need one.",
+         "घर के अंदर स्थिर चीज़ों की फ़ोटो के लिए कम खर्च में realme P3 Pro देखें। ग्रुप फ़ोटो के लिए चौड़ा लेंस या ज़्यादा फ़्रेम वाला रियर वीडियो चाहिए तो POCO X7 Pro देखें। दूर से पोर्ट्रेट के लिए Nothing Phone (3a) देखें, लेकिन नया अडैप्टर चाहिए तो उसका दाम भी जोड़ें।"),
+        (("Rear cameras", "पीछे के कैमरे"), ("What matters for shooting", "फ़ोटो और वीडियो में क्या देखें")),
+        (
+            ("p3pro", "Spend less for main-camera OIS", "कम खर्च में मुख्य कैमरे का OIS",
+             "The lowest dated phone price of these three; its main camera has OIS. The maker does not list a dedicated ultrawide lens.",
+             "इन तीनों में सबसे कम दर्ज दाम। मुख्य कैमरे में OIS है, लेकिन कंपनी अलग अल्ट्रावाइड लेंस नहीं बताती।",
+             "50 MP main with OIS + 2 MP secondary", "Rear 4K at 30 fps, including the mode listed with stabilization", "पीछे 4K 30 fps; कंपनी स्टेबिलाइज़ेशन के साथ भी यह मोड बताती है"),
+            ("poco", "For wider framing and rear video", "चौड़ा फ़्रेम और रियर वीडियो",
+             "An ultrawide lens fits more into the frame. Xiaomi lists rear 4K at 60 fps; check whether your chosen video mode lets you use the lens and stabilization together.",
+             "अल्ट्रावाइड से फ़्रेम में ज़्यादा लोग आ सकते हैं। Xiaomi पीछे 4K 60 fps बताता है; अपने वीडियो मोड में लेंस और स्टेबिलाइज़ेशन साथ चलते हैं या नहीं, देखें।",
+             "50 MP main with OIS + 8 MP ultrawide", "Up to 4K at 60 fps from Xiaomi’s spec sheet", "Xiaomi की स्पेक शीट के मुताबिक पीछे 4K 60 fps तक"),
+            ("nothing", "For portraits with a separate zoom lens", "दूर से पोर्ट्रेट के लिए अलग ज़ूम लेंस",
+             "A 2× optical telephoto offers a different view from the main camera. At the dated phone price a new wall adapter can push the total past ₹25,000.",
+             "2× ऑप्टिकल टेलीफ़ोटो मुख्य कैमरे से अलग फ़्रेम देता है। दर्ज दाम पर नया अडैप्टर लेने से कुल खर्च ₹25,000 पार हो सकता है।",
+             "50 MP main with OIS + 50 MP 2× optical telephoto + 8 MP ultrawide", "Main-camera OIS is not a promise of stabilization on every lens", "मुख्य कैमरे का OIS हर लेंस में स्टेबिलाइज़ेशन की गारंटी नहीं"),
+        ),
+        (("OIS physically compensates for small movements of the camera. It can help with a still subject in dim light, but cannot freeze a child or pet in motion. For movement, compare shots in the same light at the shutter speed you can actually use.",
+          "OIS हाथ हिलने से कैमरे पर पड़ने वाला असर कम करता है। कम रोशनी में स्थिर चीज़ की फ़ोटो में मदद मिल सकती है, लेकिन दौड़ते बच्चे या पालतू जानवर को यह स्थिर नहीं कर देता। ऐसे फ़ोटो एक जैसी रोशनी में खींचकर देखें।"),
+         ("For walking video, check sample footage at your intended resolution and frame rate. OIS and electronic stabilization modes can behave differently; more megapixels do not prove better photos.",
+          "चलते हुए वीडियो के लिए उसी रिज़ॉल्यूशन और FPS पर सैंपल देखें जिस पर आप शूट करेंगे। OIS और इलेक्ट्रॉनिक स्टेबिलाइज़ेशन अलग तरह से काम कर सकते हैं; ज़्यादा मेगापिक्सल से बेहतर फ़ोटो साबित नहीं होती।")),
+    ),
     BGMI: (
         25000,
         ("If you specifically want the 90 FPS option, start with the realme P3 Pro: realme India advertises it for BGMI. That is not a measured frame rate on today’s build. If you prefer 256 GB of storage, also compare the POCO X7 Pro, but verify its in-game frame-rate option before buying.",
@@ -356,7 +381,7 @@ def render(query, hi, title, public_root):
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
-              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -432,6 +457,10 @@ def render(query, hi, title, public_root):
                           + f'<p>{link("https://support.nothing.tech/hc/en-us/articles/33944166911761-How-do-I-uninstall-an-app", l("Nothing app removal help", "ऐप हटाने पर Nothing की मदद"))} · '
                           + f'{link(prefix + "/answers/phone-for-office-use-under-25000/", l("Compare work and security requirements", "ऑफ़िस और सिक्योरिटी की ज़रूरतें मिलाएँ"))} · '
                           + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
+    if query == OIS_CAMERA:
+        prefix = "/hi" if hi else ""
+        college_extras = (
+            f'<p id="camera-related">{link(prefix + "/answers/phone-under-25000-with-amoled-ois-and-8gb-ram/", l("Also need AMOLED and 8 GB RAM? See the combined checklist.", "AMOLED और 8 GB RAM भी चाहिए? तीनों शर्तों वाली गाइड देखें।"))}</p>')
     if query == BGMI:
         college_extras = (
             f'<section id="bgmi-game-settings"><h2>{l("How to check 90 or 120 FPS in BGMI","BGMI में 90 या 120 FPS कैसे जाँचें?")}</h2>'

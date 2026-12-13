@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    "ois camera phone under 25000": ("ois-camera-phone-under-25000", 3),
     "phone for bgmi under 25000": ("phone-for-bgmi-under-25000", 2),
     "phone with clean ui under 25000": ("phone-with-clean-ui-under-25000", 2),
     "phone for office use under 25000": ("phone-for-office-use-under-25000", 3),
@@ -65,6 +66,18 @@ class CuratedAnswerTests(unittest.TestCase):
                 if "f16" in expected:
                     self.assertIn("sm-e166pzghins", html)
                     self.assertIn("skuId=19139", html)
+
+    def test_ois_camera_guide_preserves_lens_and_video_distinctions(self):
+        for prefix in ("", "hi/"):
+            html = (PUBLIC / (prefix + "answers/ois-camera-phone-under-25000/index.html")).read_text()
+            self.assertIn("2×", html)
+            self.assertIn("4K", html)
+            self.assertIn("30 fps", html)
+            self.assertIn("60 fps", html)
+            self.assertIn('id="camera-related"', html)
+            self.assertIn(f'href="/{prefix}answers/phone-under-25000-with-amoled-ois-and-8gb-ram/"', html)
+            self.assertIn("दौड़ते बच्चे" if prefix else "cannot freeze a child", html)
+            self.assertNotIn("FAQPage", html)
 
     def test_bgmi_distinguishes_game_settings_from_measured_fps(self):
         for prefix in ("", "hi/"):
