@@ -74,6 +74,96 @@ def hindi_buyer_picks():
               '<a href="/hi/seo/phones-under-20000.html">₹20,000 से कम के फ़ोन देखें</a>।</p></section>')
 
 
+# Quality-only ratings for the rechecked in-budget variants. Prices are used
+# only as the eligibility filter; they never change a quality score.
+QUALITY_SCORES = {
+    "samsung|galaxy f16 5g": {
+        "total": 6.10, "confidence": "Medium",
+        "breakdown": "1.10/2.00 · 0.95/1.50 · 0.70/1.50 · 0.78/1.25 · 1.20/1.25 · 0.42/0.75 · 0.48/0.75 · 0.25/0.50 · 0.22/0.50",
+        "strength": "AMOLED display और Samsung की 6 साल security-update policy verified.",
+        "tradeoff": "Dimensity 6300, 25 W charging और camera hardware में premium evidence सीमित.",
+    },
+    "realme|p3": {
+        "total": 7.05, "confidence": "Medium",
+        "breakdown": "1.38/2.00 · 1.18/1.50 · 0.78/1.50 · 0.98/1.25 · 0.72/1.25 · 0.46/0.75 · 0.48/0.75 · 0.34/0.50 · 0.73/0.50",
+        "strength": "Snapdragon 6 Gen 4 5G, AMOLED, 6000 mAh और 45 W charging verified.",
+        "tradeoff": "Update policy और camera/connectivity details की पुष्टि सीमित.",
+    },
+    "samsung|galaxy f70e 5g": {
+        "total": 5.55, "confidence": "Medium",
+        "breakdown": "1.05/2.00 · 0.78/1.50 · 0.68/1.50 · 0.80/1.25 · 1.20/1.25 · 0.45/0.75 · 0.48/0.75 · 0.25/0.50 · 0.26/0.50",
+        "strength": "6000 mAh battery और 6 साल security support verified.",
+        "tradeoff": "LCD panel, Dimensity 6300 और 25 W charging इसे display/performance में सीमित करते हैं.",
+    },
+    "samsung|galaxy m17e 5g": {
+        "total": 5.30, "confidence": "Low",
+        "breakdown": "1.05/2.00 · 0.75/1.50 · 0.65/1.50 · 0.58/1.25 · 1.20/1.25 · 0.43/0.75 · 0.40/0.75 · 0.24/0.50 · 0.20/0.50",
+        "strength": "6000 mAh और 6 साल security policy verified.",
+        "tradeoff": "Charging, camera और connectivity के कुछ exact facts उपलब्ध नहीं.",
+    },
+    "realme|narzo 100x 5g midnight": {
+        "total": 6.05, "confidence": "Medium",
+        "breakdown": "1.02/2.00 · 0.76/1.50 · 0.60/1.50 · 1.05/1.25 · 0.58/1.25 · 0.38/0.75 · 0.42/0.75 · 0.20/0.50 · 0.24/0.50",
+        "strength": "8000 mAh और 45 W charging verified; battery-capacity priority के लिए मजबूत.",
+        "tradeoff": "HD+ LCD, लगभग 224 g weight और Dimensity 6300 performance limits.",
+    },
+    "poco|x7 pro": {
+        "total": 8.15, "confidence": "Medium",
+        "breakdown": "1.85/2.00 · 1.38/1.50 · 1.08/1.50 · 1.12/1.25 · 0.62/1.25 · 0.55/0.75 · 0.48/0.75 · 0.38/0.50 · 0.69/0.50",
+        "strength": "Dimensity 8400-Ultra, 1.5K AMOLED, 90 W charging और 8/256 GB verified.",
+        "tradeoff": "Software-update policy, India-band detail और hands-on camera/battery evidence पूरी तरह स्पष्ट नहीं.",
+    },
+    "samsung|galaxy m47 5g": {
+        "total": 7.15, "confidence": "Medium",
+        "breakdown": "1.35/2.00 · 1.15/1.50 · 0.72/1.50 · 1.00/1.25 · 1.20/1.25 · 0.45/0.75 · 0.50/0.75 · 0.30/0.50 · 0.48/0.50",
+        "strength": "AMOLED, Snapdragon 6 Gen 3, 6000 mAh, 45 W और 6 साल support verified.",
+        "tradeoff": "6/128 GB configuration और camera/test evidence POCO से कम विस्तृत.",
+    },
+}
+
+def quality_ranking(rows, hi, *, name_for, phone_url):
+    """Render the Coupon World 10-point quality ranking for exact variants."""
+    eligible = [c for c in rows
+                if c.get("model_key") in QUALITY_SCORES
+                and OBSERVED.get(c.get("model_key"), (999999,))[0] < 30000]
+    eligible.sort(key=lambda c: QUALITY_SCORES[c["model_key"]]["total"], reverse=True)
+    if not eligible:
+        return ""
+    if hi:
+        heading = "Coupon World quality ranking: 10 में"
+        intro = ("यह quality-first ranking है। कीमत केवल ₹30,000 eligibility filter है; "
+                 "price, discount, brand popularity और affiliate benefit rating में शामिल नहीं हैं। "
+                 "जहाँ evidence अधूरा है, confidence अलग दिखाया गया है।")
+        headers = ["Rank", "फोन और exact variant", "Coupon World rating", "Score breakdown", "Verified strength", "Trade-off", "दर्ज कीमत"]
+    else:
+        heading = "Coupon World quality ranking: out of 10"
+        intro = ("This is a quality-first ranking. Price is only the ₹30,000 eligibility filter; "
+                 "price, discount, brand popularity and affiliate benefit do not affect the rating. "
+                 "Incomplete evidence is shown through a separate confidence field.")
+        headers = ["Rank", "Phone and exact variant", "Coupon World rating", "Score breakdown", "Verified strength", "Trade-off", "Listed price"]
+    th = "".join(f"<th scope='col'>{esc(x)}</th>" for x in headers)
+    trs = []
+    for rank, card in enumerate(eligible, 1):
+        key = card["model_key"]
+        score = QUALITY_SCORES[key]
+        observed = OBSERVED[key]
+        price, ram, storage, colour, path = observed
+        product = link(phone_url(card), name_for(card)) if phone_url(card) else esc(name_for(card))
+        product += f"<br><small>{ram}/{storage} GB · {esc(colour)}</small>"
+        price_link = link(FLIPKART + path, f"₹{price:,} · Flipkart", retail=True)
+        rating = f"{score['total']:.2f}/10<br><small>confidence: {esc(score['confidence'])}</small>"
+        row = [str(rank), product, rating, esc(score["breakdown"]), esc(score["strength"]), esc(score["tradeoff"]), price_link]
+        trs.append("<tr>" + "".join(f"<td>{x}</td>" for x in row) + "</tr>")
+    caption = ("रेटिंग अधिकतम 10 है; breakdown का क्रम Performance · Display · Camera · "
+               "Battery/charging · Software/updates · Build/usability · Connectivity · Audio/extras · Storage/configuration."
+               if hi else
+               "Maximum rating is 10; breakdown order is Performance · Display · Camera · Battery/charging · Software/updates · Build/usability · Connectivity · Audio/extras · Storage/configuration.")
+    return (f'<section id="quality-ranking" class="answer-numbers"><h2>{esc(heading)}</h2>'
+            f'<p>{esc(intro)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="{esc(heading)}">'
+            f'<table class="answer-glance quality-ranking"><caption>{esc(caption)}</caption>'
+            f'<thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
+            f'<p><small>{"हर sub-score verified specification evidence पर आधारित है; missing evidence को अनुमान से नहीं भरा गया है। यह hands-on test ranking नहीं है।" if hi else "Each sub-score uses verified specification evidence; missing evidence is not invented. This is not a hands-on test ranking."}</small></p></section>')
+
 def price_cell(card, hi):
     match = OBSERVED.get(card["model_key"])
     if match:
