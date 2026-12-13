@@ -955,7 +955,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             body += fiveg_30000_decision_guide(rows, hi)
     budget_extra = ""
     if target_query and rows:
-        from python.fiveg_30000_evidence import comparison, hindi_budget_addendum, hindi_price_groups
+        from python.fiveg_30000_evidence import comparison, hindi_budget_addendum, hindi_price_groups, quality_ranking
         heading = "स्पेसिफिकेशन और वेरिएंट की कीमत" if hi else "Specifications and variant prices"
         caveat = ("13 दिसंबर को दोबारा जाँची गई Flipkart लिस्टिंग में फ़ोन के दाम के अलावा शुल्क भी दिखा। पुराने रिकॉर्ड अलग चिह्नित हैं। स्टॉक, बैंक छूट और आपके PIN पर कुल रकम की पुष्टि नहीं हुई है।" if hi else
                   "The Flipkart listings rechecked on 13 Dec displayed a separate fee. Saved records are labelled separately. Stock, bank discounts and the total for your delivery PIN are not confirmed.")
@@ -974,7 +974,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             budget_extra = hindi_budget_addendum(above)
         else:
             tables = price_table(rows)
-        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+        body += quality_ranking(rows, hi, name_for=display_model_title,
+                                    phone_url=lambda c: _page_link(c, hi))
+            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
                  + tables + '</section>')
     elif battery_priority and rows:
         archive = glance_table(rows, focus['cols'], spec, model_title,
