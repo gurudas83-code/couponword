@@ -634,4 +634,5 @@ def iqoo_z10_lite_detail(model, checked, hub, compare):
 <tr><th scope="row">Camera</th><td>50 MP main + 2 MP bokeh · 5 MP front</td><td>50 MP main + 2 MP bokeh · 8 MP front</td><td>13 MP main · 5 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>6,500 mAh typical</td><td>7,000 mAh typical</td></tr>
 </tbody></table></div>
-<p><a href="https://www.iqoo.com/in/products/param/z10x">iQOO India Z10x specifications</a> · <a href="{oneplus}">OnePlus India N6 Lite specifications</a></p></section>"""
+<p><a href="https://www.iqoo.com/in/products/param/z10x">iQOO India Z10x specifications</a> · <a href="{oneplus}">OnePlus India N6 Lite specifications</a></p></section>
+<footer><small>As an Amazon Associate I earn from qualifying purchases.</small></footer>"""
