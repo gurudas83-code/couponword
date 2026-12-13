@@ -40,6 +40,22 @@ class CuratedAnswerTests(unittest.TestCase):
                     for target in re.findall(r'href="(/(?:hi/)?phones/[^"#?]+)', html):
                         self.assertTrue((PUBLIC / target.strip('/') / 'index.html').exists(),target)
 
+    def test_under25_5g_exact_india_band_example_in_both_languages(self):
+        for prefix in ("", "/hi"):
+            route = f"{prefix}/answers/5g-mobile-under-25000/"
+            body = (PUBLIC / route.strip("/") / "index.html").read_text()
+            region = body.split('id="operator-band-check"', 1)[1].split("</section>", 1)[0]
+            self.assertIn("www.jio.com/help/faq/mobile/jio-true-5g/", region)
+            self.assertEqual(region.count("n28B, n78"), 2)
+            self.assertIn("n28, n78", region)
+            for link in re.findall(r'href="(/[^"]+)"', region):
+                self.assertTrue((PUBLIC / link.strip("/") / "index.html").is_file(), link)
+            compare = body.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+            self.assertNotRegex(compare, r"<td>[—–-]</td>")
+            self.assertIn("3 Nov 2026", compare)
+            self.assertIn('name="robots" content="index,follow', body)
+            self.assertIn(f'rel="canonical" href="https://coupon-world.in{route}"', body)
+
     def test_hindi_college_model_names_open_specs(self):
         base = "answers/25000-tak-8gb-ram-mobile-college-use/index.html"
         hi = (PUBLIC / "hi" / base).read_text()
