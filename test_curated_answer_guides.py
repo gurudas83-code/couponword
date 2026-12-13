@@ -233,6 +233,25 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn("PDF", html)
             self.assertIn("samsung-launches-galaxy-f16", html)
 
+    def test_hindi_office_20k_call_check_and_exact_specs_links(self):
+        slug = "answers/phone-for-office-use-under-20000/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text() for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="office-call-check"'), 1)
+        self.assertNotIn('id="office-call-check"', en)
+        self.assertLess(hi.index('id="office-call-check"'), hi.index('id="answer-compare"'))
+        for phrase in ("Bluetooth", "Wi‑Fi और मोबाइल डेटा", "टेस्ट नहीं किया"):
+            self.assertIn(phrase, hi)
+        for name, route in (
+            ("Samsung Galaxy F16 5G", "model-specs/samsung-galaxy-f16-5g"),
+            ("realme P3 5G", "model-specs/realme-p3"),
+            ("vivo T4x 5G", "vivo-t4x-5g"),
+            ("Samsung Galaxy F70e 5G", "samsung-galaxy-f70e-5g"),
+        ):
+            self.assertEqual(hi.count(f'<a href="/hi/phones/{route}/">{name}</a>'), 2)
+            self.assertTrue((PUBLIC / "hi" / "phones" / route / "index.html").is_file())
+        for price in ("15,499", "16,999", "18,999"):
+            self.assertIn(f"₹{price} · 2026-12-10", hi)
+
     def test_office_25k_has_exact_support_and_company_policy(self):
         for prefix in ("", "/hi"):
             page = PUBLIC / f"{prefix}/answers/phone-for-office-use-under-25000".strip("/") / "index.html"

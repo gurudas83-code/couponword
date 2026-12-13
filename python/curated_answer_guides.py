@@ -391,9 +391,16 @@ def render(query, hi, title, public_root):
         if route and not (public_root / route.strip("/") / "index.html").is_file():
             route=""
         direct_spec = (route or d["maker"]) if query == COLLEGE and hi else None
+        if query == OFFICE and hi:
+            direct_spec = {
+                "f16": "/hi/phones/model-specs/samsung-galaxy-f16-5g/",
+                "p3": "/hi/phones/model-specs/realme-p3/",
+                "vivo": "/hi/phones/vivo-t4x-5g/",
+                "f70e": "/hi/phones/samsung-galaxy-f70e-5g/",
+            }[k]
         cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link(direct_spec or "#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         sources = []
-        if route:
+        if route and not (query == OFFICE and hi and route == direct_spec):
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
         sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
         if query == OFFICE25 and k == "f16":
@@ -534,10 +541,24 @@ def render(query, hi, title, public_root):
             f'<p><strong>AMOLED (Active Matrix Organic Light-Emitting Diode):</strong> {l("Each screen pixel makes its own light and can switch off for deep blacks. That helps contrast when watching a video or viewing photos; it does not improve the camera, and outdoor brightness differs by phone.", "इस स्क्रीन के पिक्सल खुद रोशनी देते हैं और काला दिखाने के लिए बंद हो सकते हैं। इससे वीडियो या फ़ोटो में काला ज़्यादा गहरा दिखता है। इससे कैमरा बेहतर नहीं होता, और धूप में स्क्रीन कितनी साफ़ दिखेगी यह फ़ोन पर निर्भर है।")}</p>'
             f'<p>{link("https://www.samsung.com/in/smartphones/galaxy-a/ampyourawesome/", l("OIS explained", "OIS का स्रोत"))} · '
             f'{link("https://www.samsung.com/in/support/mobile-devices/what-is-the-difference-between-amoled-and-super-amoled/", l("AMOLED explained", "AMOLED का स्रोत"))}</p></aside>')
+    office_call_check = ""
+    if query == OFFICE and hi:
+        office_call_check = (
+            '<section class="quick-answer" id="office-call-check" aria-labelledby="office-call-check-title">'
+            '<h2 id="office-call-check-title">ऑफ़िस की कॉल: दो मिनट में क्या जाँचें?</h2>'
+            '<ol><li>जिस ऐप पर आपकी मीटिंग होती है, उसी में किसी साथी को कॉल करें। '
+            'पहले फ़ोन कान पर लगाकर सुनें और उनसे पूछें कि आपकी आवाज़ साफ़ आ रही है या नहीं।</li>'
+            '<li>उसी कॉल में अपने Bluetooth इयरफ़ोन लगाकर वही बात दोहराएँ। '
+            'अगर आवाज़ सिर्फ़ इयरफ़ोन पर बिगड़े, तो फ़ोन बदलने से पहले इयरफ़ोन और उसकी सेटिंग जाँचें।</li>'
+            '<li>जिस जगह से काम करते हैं, वहाँ Wi‑Fi और मोबाइल डेटा पर अलग-अलग छोटी कॉल करें। '
+            'अगर एक ही नेटवर्क पर आवाज़ कटे, तो पहले कनेक्शन जाँचें।</li></ol>'
+            '<p>ये आपके ऐप, इयरफ़ोन और नेटवर्क की जाँच है। हमने इन फ़ोनों की कॉल क्वालिटी का टेस्ट नहीं किया है।</p></section>'
+        )
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'{bgmi_intro}'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
+            f'{office_call_check}'
             f'<section class="answer-numbers" id="{compare_id}"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
             f'{camera_glossary}'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
