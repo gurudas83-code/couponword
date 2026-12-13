@@ -394,6 +394,13 @@ class ReviewedBudgetPages(unittest.TestCase):
             table = (pages / "compare/index.html").read_text()
             detail = (pages / "infinix-smart-20-4g/index.html").read_text()
             self.assertIn('id="smart20-listing"', detail)
+            for left, right in zip(('id="prices"', 'id="buyer-verdict"', 'id="standout"', 'id="specs"', 'id="before-you-pay"'),
+                                   ('id="buyer-verdict"', 'id="standout"', 'id="specs"', 'id="before-you-pay"', 'id="buyer-faq"')):
+                self.assertLess(detail.index(left), detail.index(right))
+            self.assertEqual(detail.count('id="prices"'), 1)
+            self.assertEqual(detail.count('class="spec-tile"'), 6)
+            self.assertEqual(detail.split('id="buyer-faq"', 1)[1].split("</section>", 1)[0].count("<summary>"), 4)
+            self.assertIn('15 W with compatible equipment', detail)
             self.assertIn('What is UltraLink offline contact?', detail)
             self.assertIn('https://infinixmobiles.in/collections/smartphones/products/smart-20', detail)
             rows = [re.findall(r"<td>(.*?)</td>", body, re.S)
