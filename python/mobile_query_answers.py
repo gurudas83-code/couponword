@@ -821,26 +821,16 @@ def battery_decision_guide(rows, hi):
 
 
 def fiveg_30000_decision_guide(rows, hi):
-    """A compact, shopper-facing choice rail for the reviewed 5G budget answer."""
-    def value(card, key):
-        raw = metric_value(card, key, spec)
-        return number(raw) if raw is not None else None
-
-    update = max(rows, key=lambda card: value(card, "security") or -1)
-    battery = max(rows, key=lambda card: value(card, "battery") or -1)
-    cards = ([("किसे लंबे समय तक रखना है",
-               f"{display_model_title(update)} से शुरुआत करें। निर्माता रिकॉर्ड में security updates का वादा सबसे लंबा है। यह performance test या आज की खरीद की guarantee नहीं है; exact variant और seller फिर से check करें।"),
-              ("किसे बार-बार charger नहीं लगाना",
-               f"{display_model_title(battery)} की listed battery सबसे बड़ी है: {fmt('battery', value(battery, 'battery'), True)}। mAh से अपने-आप पूरे दिन का runtime साबित नहीं होता; same-condition battery test अलग चीज़ है।"),
-              ("किसे 5G सच में काम आएगा?",
-               "5G label के साथ exact India bands, Jio/Airtel compatibility और आपके PIN पर network check करें। कमज़ोर 5G signal में 4G mode कभी-कभी battery बचाता है।")]
-             if hi else
-             [("Keeping the phone for years",
-               f"Start with {display_model_title(update)}: its maker record promises the longest security-update support here. That is not a performance test or today's buying guarantee; recheck the exact variant and seller."),
-              ("Avoiding frequent charging",
-               f"{display_model_title(battery)} lists the largest battery here: {fmt('battery', value(battery, 'battery'), False)}. Capacity alone does not prove all-day runtime; compare same-condition battery tests."),
-              ("Checking whether 5G helps you",
-               "Match the exact India model's bands with Jio/Airtel and check coverage at your PIN. In weak 5G signal, 4G mode can sometimes save battery.")])
+    """Lead with exact dated observations instead of the historical wattage order."""
+    cards = ([
+        ("कम खर्च में AMOLED", "realme P3 5G 8/128 GB Space Silver ₹16,999 पर दिखा। ज़्यादा दाम वाला विकल्प तभी देखें जब कोई ज़रूरी सुविधा मिले।"),
+        ("बड़ी बैटरी", "realme NARZO 100x 5G 6/128 GB Flash Orange ₹23,290 पर दिखा। 8,000 mAh क्षमता है, इस्तेमाल के घंटों का टेस्ट नहीं।"),
+        ("तेज़ वायर्ड चार्जिंग", "POCO X7 Pro 8/256 GB Obsidian Black ₹23,999 पर दिखा। 90 W अधिकतम क्षमता है, पूरे चार्ज का मापा समय नहीं।"),
+    ] if hi else [
+        ("AMOLED for less", "The realme P3 5G 8/128 GB Space Silver was listed at ₹16,999. Spend more only for a feature you need."),
+        ("Higher battery capacity", "The realme NARZO 100x 5G 6/128 GB Flash Orange was listed at ₹23,290. Its 8,000 mAh is a capacity rating, not a measured runtime."),
+        ("Faster wired charging on paper", "The POCO X7 Pro 8/256 GB Obsidian Black was listed at ₹23,999. 90 W is peak input, not a measured full-charge time."),
+    ])
     heading = "अपनी जरूरत के हिसाब से चुनें" if hi else "Choose for your need"
     aria = "खरीदने का आसान तरीका" if hi else "A simple way to choose"
     return f'<section class="buyer-decision-rail" aria-label="{aria}"><h2>{heading}</h2>' + ''.join(
@@ -891,6 +881,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     direct = _direct_line(g, rows, focus, hi)
+    if target_query:
+        direct = ("13 दिसंबर 2026 को जाँचे गए Flipkart वेरिएंट से शुरुआत करें। दाम फ़ोन के हैं, अलग शुल्क और डिलीवरी से पहले। Galaxy F70 Pro 5G 6/128 GB Alpha Black ₹37,999 पर दिखा, इसलिए इसे ₹30,000 के अंदर की पसंद न मानें।" if hi else
+                  "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
     if samsung_pair:
         direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
                   "The A56 adds a 12 MP ultrawide and a Samsung-documented metal frame. The A36 uses an 8 MP ultrawide. Both have 45 W charging and a six-year security commitment. Compare the price of the same RAM and storage before paying more.")
@@ -915,7 +908,15 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=decision_guide(rows,hi)
     if target_query and rows:
         body += fiveg_30000_decision_guide(rows, hi)
-    if rows and not samsung_pair:
+    if target_query and rows:
+        from python.fiveg_30000_evidence import comparison
+        heading = "स्पेसिफिकेशन और वेरिएंट की कीमत" if hi else "Specifications and variant prices"
+        caveat = ("13 दिसंबर को दोबारा जाँची गई Flipkart लिस्टिंग में फ़ोन के दाम के अलावा शुल्क भी दिखा। पुराने रिकॉर्ड अलग चिह्नित हैं। स्टॉक, बैंक छूट और आपके PIN पर कुल रकम की पुष्टि नहीं हुई है।" if hi else
+                  "The Flipkart listings rechecked on 13 Dec displayed a separate fee. Saved records are labelled separately. Stock, bank discounts and the total for your delivery PIN are not confirmed.")
+        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+                 + comparison(rows, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
+                              name_for=display_model_title, phone_url=lambda c: _page_link(c, hi)) + '</section>')
+    elif rows and not samsung_pair:
         note_name = display_model_title if target_query else model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'

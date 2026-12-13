@@ -1,0 +1,96 @@
+"""Display-only source and dated retailer checks for the existing ₹30k 5G answer."""
+from html import escape as esc
+import re
+from urllib.parse import urlsplit
+
+from python.answer_editorial import METRICS, fmt, metric_value
+
+FLIPKART = "https://www.flipkart.com/"
+F70E = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+F70PRO = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-128gb-sm-e476bzkbins/"
+F16 = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/"
+M17E = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbbins/"
+F70E_LAUNCH = "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
+
+# The selected retailer listing body (not the URL slug) matched each variant.
+# All prices are base listing observations before the displayed protection fee.
+OBSERVED = {
+    "poco|x7 pro": (23999, 8, 256, "Obsidian Black", "poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb?pid=MOBH7YZ9PPS9ZCNF"),
+    "realme|p3": (16999, 8, 128, "Space Silver", "realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"),
+    "realme|narzo 100x 5g midnight": (23290, 6, 128, "Flash Orange", "realme-100x-5g-midnight-black-128-gb/p/itmefbadbb2007d5"),
+    "samsung|galaxy f16 5g": (15499, 8, 128, "Glam Green", "samsung-galaxy-f16-5g-glam-green-128-gb/p/itm05d1354ab28a9"),
+    "samsung|galaxy f70e 5g": (18999, 6, 128, "Spotlight Blue", "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itm61c2a75f6c91f"),
+    "samsung|galaxy m17e 5g": (19900, 6, 128, "Blitz Blue", "samsung-galaxy-m17e-5g-blitz-blue-128-gb/p/itm94d52438549d6"),
+    "samsung|galaxy m47 5g": (27699, 6, 128, "Rogue Red", "samsung-m47-5g-rogue-red-128-gb/p/itmab3bf5b70cbf3"),
+    "samsung|galaxy f70 pro 5g": (37999, 6, 128, "Alpha Black", "samsung-galaxy-f70-pro-5g-alpha-black-128-gb/p/itm37bbb9ed78024"),
+}
+MAKER_EXACT = {
+    "samsung|galaxy f16 5g": F16,
+    "samsung|galaxy f70e 5g": F70E,
+    "samsung|galaxy f70 pro 5g": F70PRO,
+    "samsung|galaxy m17e 5g": M17E,
+}
+VERIFIED_CELLS = {
+    ("samsung|galaxy f70e 5g", "security"): (6, F70E_LAUNCH),
+    ("samsung|galaxy f70e 5g", "charging"): (25, F70E_LAUNCH),
+    ("samsung|galaxy f70e 5g", "battery"): (6000, F70E),
+    ("samsung|galaxy f70e 5g", "panel"): ("PLS LCD", F70E),
+}
+
+
+def link(url, label, retail=False):
+    rel = ' rel="sponsored nofollow noreferrer"' if retail else ""
+    return f'<a href="{esc(url, quote=True)}"{rel}>{esc(label)}</a>'
+
+
+def price_cell(card, hi):
+    match = OBSERVED.get(card["model_key"])
+    if match:
+        price, ram, storage, colour, path = match
+        date, store, url = "13 Dec 2026", "Flipkart", FLIPKART + path
+        status = ("फिर जाँचा" if hi else "Rechecked") if price < 30000 else ("इस जाँच में बजट से ऊपर" if hi else "Above budget at check")
+    else:
+        r = card.get("research_budget_reference") or {}
+        price, ram, storage, url, store = (r.get(k) for k in ("reference_price_inr", "ram_gb", "storage_gb", "source_url", "retailer"))
+        parsed = urlsplit(url or "")
+        date_match = re.search(r"\d{4}-\d{2}-\d{2}", r.get("checked_at") or "")
+        if (not all(type(x) is int and x > 0 for x in (price, ram, storage)) or not date_match or
+                r.get("live_offer") is not False or parsed.scheme != "https" or
+                parsed.hostname not in {"www.flipkart.com", "www.reliancedigital.in"} or not store):
+            return "सटीक कीमत की पुष्टि नहीं" if hi else "Exact price not confirmed"
+        date, colour = date_match[0], ""
+        status = "पुराना रिकॉर्ड, दोबारा नहीं जाँचा" if hi else "Saved reference, not rechecked"
+    variant = f"{ram}/{storage} GB" + (f" · {colour}" if colour else "")
+    return f'{link(url, f"₹{price:,} · {store}", True)}<br><small>{esc(variant)}<br>{esc(date)} · {esc(status)}</small>'
+
+
+def comparison(rows, cols, *, hi, spec, maker_url, name_for, phone_url):
+    heads = [("फ़ोन / स्पेक्स" if hi else "Phone / specs"),
+             *[(METRICS[c][2] if hi else METRICS[c][1]) for c in cols],
+             ("वेरिएंट की दर्ज कीमत" if hi else "Dated variant price")]
+    table_head = "".join(f'<th scope="col">{esc(h)}</th>' for h in heads)
+    table_rows = []
+    for card in rows:
+        key = card["model_key"]
+        data = card.get("specifications") or {}
+        model_source = MAKER_EXACT.get(key) or next(
+            (data[METRICS[c][0]]["source_url"] for c in cols
+             if maker_url(data.get(METRICS[c][0], {}).get("source_url"))), None)
+        url = phone_url(card)
+        name = name_for(card)
+        phone = link(url, name) if url else esc(name)
+        if model_source:
+            phone += "<br><small>" + link(model_source, "कंपनी के स्पेक्स" if hi else "Manufacturer specs") + "</small>"
+        cells = []
+        for c in cols:
+            value, source = VERIFIED_CELLS.get((key, c), (metric_value(card, c, spec), data.get(METRICS[c][0], {}).get("source_url")))
+            if key in MAKER_EXACT and c in {"security", "battery", "panel"} and (key, c) not in VERIFIED_CELLS:
+                source = MAKER_EXACT[key]
+            label = fmt(c, value, hi) if value is not None else ("पुष्टि नहीं" if hi else "Not confirmed")
+            cells.append(link(source, label) if value is not None and maker_url(source) else esc(label))
+        cells.append(price_cell(card, hi))
+        table_rows.append(f'<tr><th scope="row">{phone}</th>' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    caption = ("मॉडल और स्रोत। चार्जिंग वॉट के क्रम में पुराना शोध रिकॉर्ड; यह आज के बजट में उपलब्ध फ़ोनों की रैंकिंग नहीं है।"
+               if hi else "Models and sources. Saved research in charging-watt order, not a ranking of phones available within budget today.")
+    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{heads[0]}"><table class="answer-glance" data-variant-price-evidence>'
+            f'<caption>{esc(caption)}</caption><thead><tr>{table_head}</tr></thead><tbody>{"".join(table_rows)}</tbody></table></div>')

@@ -35,11 +35,25 @@ class AuditRoutes(unittest.TestCase):
             self.assertEqual(s.count("<details><summary>"), 3)
 
     def test_budget_faq_and_no_misleading_stretch_examples(self):
-        for route, remaining in ((ROUTES[3], "बाकी 18"), (ROUTES[5], "remaining 18")):
+        for route in (ROUTES[3], ROUTES[5]):
             s = read(route)
-            self.assertIn(remaining, s)
             self.assertIn("₹35,000", s)
             self.assertEqual(s.count("<details><summary>"), 4)
+            table = re.search(r"<table[^>]*data-variant-price-evidence.*?</table>", s, re.S).group()
+            rows = re.findall(r'<tr><th scope="row">.*?</tr>', table, re.S)
+            self.assertEqual(len(rows), 25)
+            for row in rows:
+                self.assertIn("कंपनी के स्पेक्स" if route.startswith("/hi/") else "Manufacturer specs", row)
+                self.assertEqual(row.count("<td>"), 6)
+                self.assertRegex(row, r'₹[\d,]+')
+                self.assertRegex(row, r'2026-11-03|13 Dec 2026')
+            f70e = next(row for row in rows if "Galaxy F70e 5G" in row)
+            self.assertIn("25 W", f70e)
+            self.assertIn("₹18,999", f70e)
+            self.assertIn("samsung-india-unveils-galaxy-f70e-5g", f70e)
+            f70pro = next(row for row in rows if "Galaxy F70 Pro 5G" in row)
+            self.assertIn("₹37,999", f70pro)
+            self.assertIn("बजट से ऊपर" if route.startswith("/hi/") else "Above budget", f70pro)
 
     def test_samsung_pair_equal_memory_and_direct_answers(self):
         for route in (ROUTES[6], ROUTES[10]):
