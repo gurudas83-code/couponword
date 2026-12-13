@@ -902,6 +902,8 @@ FULL_COMPARISONS = {
 def focused_body(g,rows,cards,hi,focus,title,existing):
     from python import hindi_parents_support as parents_pilot
     parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
+    from python import samsung_battery_25k as samsung_battery
+    battery_priority = norm(g["query"]) == samsung_battery.QUERY
     band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
     target_query = norm(g["query"]) == TARGET_5G_30000
@@ -911,6 +913,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
+    if battery_priority:
+        direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
     if band:
         direct=(f"{len(rows)} मॉडल दर्ज कीमत के घटते क्रम में हैं। अपने RAM और स्टोरेज वेरिएंट का आज का दाम जाँचें।" if hi else f"{len(rows)} models are listed by reference price, highest first. Check today’s price for the same RAM and storage before buying.")
         lead=("₹18,000 से ₹25,000 से कम की दर्ज कीमत वाले 5G फोन। खरीदने से पहले अपने ऑपरेटर के बैंड और भारतीय वेरिएंट की पुष्टि करें।" if hi else "Compare 5G phones with recorded prices from ₹18,000 to under ₹25,000. Check the Indian variant and your operator’s bands before buying.")
@@ -972,6 +976,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             tables = price_table(rows)
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
                  + tables + '</section>')
+    elif battery_priority and rows:
+        archive = glance_table(rows, focus['cols'], spec, model_title,
+                               lambda c: samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) or _page_link(c,hi),
+                               focus['sort'], hi, limit=15)
+        archive = re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", archive)
+        archive = re.sub(r"<caption>.*?</caption>",
+                         "<caption>सहेजे हुए मॉडल स्पेक्स; वर्तमान दाम की पुष्टि नहीं।</caption>" if hi else
+                         "<caption>Saved model specifications; not current price evidence.</caption>", archive, count=1)
+        if len(rows) > 15:
+            archive = archive[:archive.rfind("</div>")+6]
+            archive += (f"<p>पहले 15 सहेजे रिकॉर्ड। बाकी {len(rows)-15} रिकॉर्ड "
+                        '<a href="/hi/answers/coverage/">कवरेज पेज</a> पर हैं।</p>' if hi else
+                        f'<p>First 15 saved records. See the other {len(rows)-15} in <a href="/answers/coverage/">answer coverage</a>.</p>')
+        body += samsung_battery.comparison(hi, archive)
     elif parents_hi and rows:
         body += parents_pilot.comparison(rows, spec, model_title, compare_id)
     elif band and rows:
@@ -989,7 +1007,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title if target_query else None)+'</section>')
-    body+=_budget_step(g,rows,cards,hi,budget_extra=budget_extra)
+    if battery_priority:
+        body += samsung_battery.next_step(hi)
+    else:
+        body+=_budget_step(g,rows,cards,hi,budget_extra=budget_extra)
     if not (target_query or samsung_pair):
         body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
         body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
@@ -1001,15 +1022,25 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         faq = faq.replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं।", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है।")
     if target_query:
         faq += fiveg_faq(hi)
+    if battery_priority:
+        faq = samsung_battery.faq(faq, hi)
     body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq}</div>'
     if rows and not (target_query or samsung_pair):
         shown=len(rows) if expanded else (min(len(rows),4) if norm(g["query"]) == "5g mobile under 30000" else min(len(rows),6))
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
+        if battery_priority:
+            heading = "शोध के पुराने मॉडल रिकॉर्ड" if hi else "Saved model research"
         section_id=f' id="{section_prefix}-models"' if guide else ''
+        if battery_priority:
+            body += '<details class="answer-price-archive"><summary>' + esc(heading) + '</summary>'
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
-               +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else None) for c in rows[:shown])+'</section>')
+               +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
+                                    (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else None))
+                        for c in rows[:shown])+'</section>')
+        if battery_priority:
+            body += '</details>'
     body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
     sources=_relevant_sources(g,rows,focus)
     if sources:
@@ -1064,6 +1095,7 @@ def publish_answers(destination):
         from python import gaming_phone_guide as gaming, student_phone_guide as student
         from python import curated_answer_guides as buyer_curated
         buyer_query = norm(g['query'])
+        from python import samsung_battery_25k as samsung_battery
         buyer_focus = bool(focus and buyer_query in buyer_curated.DATA)
         student_focus=bool(focus and norm(g['query'])==student.QUERY)
         gaming_focus=bool(focus and norm(g['query'])==gaming.QUERY)
@@ -1076,6 +1108,8 @@ def publish_answers(destination):
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             if hi and buyer_query == TARGET_5G_30000:
                 title = '₹30,000 से कम के बेस्ट 5G फ़ोन: कीमत और तुलना'
+            if buyer_query == samsung_battery.QUERY and hi:
+                title = samsung_battery.TITLE_HI
             if buyer_focus:
                 body=buyer_curated.render(buyer_query,hi,title,dest)
             elif student_focus:
@@ -1122,6 +1156,8 @@ def publish_answers(destination):
                 if buyer_focus:
                     search_summary=buyer_curated.DATA[buyer_query][1][int(hi)]
                     latest=buyer_curated.reviewed_on(buyer_query)
+                if buyer_query == samsung_battery.QUERY:
+                    search_summary, latest = samsung_battery.META[int(hi)], "2026-12-13"
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,reviewed=latest))
         ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or gaming_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
         if buyer_focus:

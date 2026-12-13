@@ -40,6 +40,28 @@ class CuratedAnswerTests(unittest.TestCase):
                     for target in re.findall(r'href="(/(?:hi/)?phones/[^"#?]+)', html):
                         self.assertTrue((PUBLIC / target.strip('/') / 'index.html').exists(),target)
 
+    def test_samsung_preferred_battery_bilingual_shortlist(self):
+        route = "answers/samsung-preferred-but-battery-more-important-under-25k/"
+        for prefix in ("", "hi/"):
+            with self.subTest(prefix=prefix):
+                html = (PUBLIC / prefix / route / "index.html").read_text()
+                self.assertIn(f'rel="canonical" href="https://coupon-world.in/{prefix}{route}"', html)
+                top = html.split("data-battery-shortlist>", 1)[1].split("</table>", 1)[0]
+                self.assertEqual(top.count('<th scope="row">'), 3)
+                for label in ("₹18,999", "₹16,999", "₹23,290", "itmefbadbb2007d5"):
+                    if label == "itmefbadbb2007d5":
+                        self.assertNotIn(label, top)
+                    else:
+                        self.assertIn(label, top)
+                self.assertIn("itm66836fc8ecc5e", top)
+                self.assertIn("itm61c2a75f6c91f", top)
+                self.assertNotIn("F70 Pro", top)
+                self.assertIn("₹37,999", html)
+                self.assertIn("₹4,291", html)
+                self.assertIn('class="answer-price-archive"', html)
+                self.assertNotIn("data-live-price-check=", top)
+                self.assertNotIn('"@type":"Offer"', html)
+
     def test_ledger_retains_dated_not_live_references(self):
         ledger=json.loads((PUBLIC/'data/mobile_query_answer_coverage.json').read_text())['answers']
         for slug,count in ROUTES.values():
