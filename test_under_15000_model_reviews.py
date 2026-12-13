@@ -1,4 +1,5 @@
 from copy import deepcopy
+from html import escape
 import re
 import json
 from pathlib import Path
@@ -148,6 +149,12 @@ class ReviewedBudgetPages(unittest.TestCase):
                     self.assertIn(value, page)
             self.assertIn('id="realme-14x-screen"', detail)
             self.assertIn('id="realme-14x-body"', detail)
+            self.assertEqual(detail.count("<h2>"), 5)
+            self.assertEqual(detail.count('href="https://www.flipkart.com/realme-14x-5g-crystal-black-128-gb/p/itmb45ae2fd70ae9"'), 4)
+            self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', detail)
+            for label, value in model["specs"].items():
+                expected = f'<th scope="row">{escape(label)}</th><td>{escape(value)} <a href="{escape(model["spec_sources"][label])}">'
+                self.assertIn(expected, detail)
 
     def test_karbonn_rebel_exact_sources_and_unconfirmed_warranty(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block

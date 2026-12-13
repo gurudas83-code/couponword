@@ -278,8 +278,13 @@ def publish(destination: Path):
         from python.under_15000_price_first import (
             BOLTT, BOLTT_META, BOLTT_TITLE, boltt_detail,
             OPPO_A6X, OPPO_A6X_META, OPPO_A6X_TITLE, oppo_a6x_detail,
+            REALME_14X, REALME_14X_META, REALME_14X_TITLE, realme_14x_detail,
             C85, C85_META, C85_TITLE, KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, c85_detail, karbonn_detail, shark_detail,
         )
+        if m["route"] == REALME_14X:
+            detail = realme_14x_detail(m, payload["checked_on"], hub, compare_route)
+            (target / "index.html").write_text(page(REALME_14X_TITLE, REALME_14X_META, route, detail, reviewed=True), encoding="utf-8")
+            continue
         if m["route"] == OPPO_A6X:
             detail = oppo_a6x_detail(m, payload["checked_on"], hub, compare_route)
             (target / "index.html").write_text(page(OPPO_A6X_TITLE, OPPO_A6X_META, route, detail, reviewed=True), encoding="utf-8")
@@ -342,11 +347,6 @@ def publish(destination: Path):
         elif m["route"] == "oppo-a6x-5g":
             specs_sheet = render_spec_sheet(sheet_rows, extra_tiles=(
                 ("software", "OS", m["specs"]["OS"].split(" (", 1)[0], "India CPH2823 · 5G"),
-                ("build", "Weight", m["specs"]["Weight"].split(" (", 1)[0], ""),
-            ), show_badges=False)
-        elif m["route"] == "realme-14x-5g":
-            specs_sheet = render_spec_sheet(sheet_rows, extra_tiles=(
-                ("software", "OS", "Android 14", "realme UI 5.0 at launch · 5G"),
                 ("build", "Weight", m["specs"]["Weight"].split(" (", 1)[0], ""),
             ), show_badges=False)
         elif m["route"] == "infinix-note-50x-5g":
@@ -529,16 +529,6 @@ def publish(destination: Path):
 <section id="buyer-variants"><h2>Match the India variant</h2><p>iQOO announced 4 GB / 128 GB, 6 GB / 128 GB and 8 GB / 256 GB. The India e-store also lists 4 GB / 64 GB, with half the storage of the 4 GB / 128 GB version. The maker’s OS-upgrade footnote names the 6 GB and 8 GB variants, not 4 GB. {evidence_link("https://community.iqoo.com/in/thread/98021", "iQOO India launch variants")} {evidence_link("https://shop.iqoo.com/in/product/2064", "iQOO India e-store options")}</p>
 <p>Need more storage? iQOO lists support for microSD cards up to 2 TB. The reviewed 8 GB / 256 GB India unit used LPDDR4X and UFS 2.2 and recorded up to 1080p at 30 fps on both cameras; the review's measurements apply only to that unit. {evidence_link("https://www.fonearena.com/blog/457704/iqoo-z10-lite-5g-review-budget-friendly-upgrade.html", "India hands-on review")}</p></section>
 '''
-        if m["route"] == "realme-14x-5g":
-            model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Who should buy the realme 14x 5G?</h2>
-<h3>Buy if</h3>
-<p><strong>Consider it if you want a 6,000 mAh typical battery and up to 45 W wired charging, and are fine with an LCD rather than AMOLED.</strong> realme India lists 5,860 mAh minimum and an HD+ screen. The ingress-protection figures come from lab testing, not permission to use it underwater.</p>
-<h3>Compare first if</h3><p>You often read small text, prefer an AMOLED screen, or need two SIMs and a memory card at the same time.</p>
-<p id="realme-14x-screen"><strong>Screen size:</strong> 6.67 inches (16.94 cm diagonal). <strong>Resolution:</strong> 720 × 1604 pixels, HD+ (width × height in portrait).</p>
-<p id="realme-14x-body"><strong>Phone body:</strong> About 165.7 mm tall × 76.22 mm wide × 7.94 mm thick; about 197 g. <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a>.</p>
-<h3>Which India variant?</h3><p>6 GB + 128 GB and 8 GB + 128 GB have equal internal storage. Choose 8 GB if you need additional physical RAM; expanded RAM does not replace that.</p>
-<h3 id="buyer-comparison">realme 14x 5G vs realme P1 5G</h3><p>Choose the <a href="/phones/under-15000/realme-p1-5g/">P1</a> if a sharper FHD+ AMOLED screen matters more. Both list 45 W wired charging; the 14x lists the higher typical capacity. That does not by itself establish better runtime.</p>
-<p><a href="https://www.realme.com/in/realme-14x-5g/specs">realme India 14x specifications</a> · <a href="https://www.realme.com/in/realme-14x-5g">India ingress test conditions</a> · <a href="https://www.realme.com/in/realme-p1-5g/specs">realme India P1 specifications</a></p></section>"""
         if m["route"] == "mivi-one-5g":
             spec_note = "Mivi India specifications, the exact Green 4 GB / 128 GB retailer listing, and India review observations are identified separately. Check the pack for your variant."
             model_buyer = """<section id="buyer-verdict" class="review-box"><h2>Who should buy the Mivi One 5G?</h2>
@@ -558,14 +548,6 @@ def publish(destination: Path):
 <li>Confirm the seller’s warranty route, delivery PIN and final payable price. The dated reference is not a checkout quote.</li>
 </ul></section><section class="review-box" id="buyer-faq"><h2>OPPO A6x 5G buyer FAQ</h2>
 <details><summary>Do all RAM versions record rear 1080p video at 60 fps?</summary><p>No. OPPO excludes the 4 GB RAM versions from 60 fps; those can record rear 1080p at 30 fps. Check for the 6 GB variant if you want rear 1080p at 60 fps. <a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India video specifications</a>.</p></details>
-</section>"""
-        if m["route"] == "realme-14x-5g":
-            editorial_additions = """<section class="review-box" id="before-you-pay"><h2>Before you pay</h2><ul>
-<li>Check that the listing is for the India model RMX3940 and that the selected colour and RAM match what you want. The reviewed listing is <a href="https://www.flipkart.com/realme-14x-5g-crystal-black-128-gb/p/itmb45ae2fd70ae9">Crystal Black, 6 GB / 128 GB</a>.</li>
-<li>The listed India box already includes a 45 W adapter and a case. Don't add those costs unless you need spares.</li>
-<li>Confirm your delivery PIN, seller warranty and payable price. The dated market reference is not a checkout quote.</li>
-</ul></section><section class="review-box" id="buyer-faq"><h2>realme 14x 5G buyer FAQ</h2>
-<details><summary>Can I use two SIMs and a microSD card together?</summary><p>No. The India model has a shared tray: use two nano-SIMs or one nano-SIM and one microSD card. If you use two numbers, plan around the 128 GB of internal storage. <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India SIM and storage specifications</a>.</p></details>
 </section>"""
         if m["route"] == "infinix-note-50x-5g":
             editorial_additions = """<section class="review-box" id="before-you-pay"><h2>Before you pay</h2><ul>
@@ -627,7 +609,7 @@ def publish(destination: Path):
         reference = f'<p><strong>₹{m["price_inr"]:,} dated market reference</strong> · checked {esc(payload["checked_on"])}. This is a research reference, not a guaranteed live checkout price or stock promise.</p>'
         if m["route"] in {"infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g"}:
             reference = '<section class="review-box" id="india-price-availability"><h2>India price and availability</h2>' + reference + '</section>'
-        opening = reference + model_buyer + takeaway if m["route"] in ("boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g", "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g") else takeaway + model_buyer + reference
+        opening = reference + model_buyer + takeaway if m["route"] in ("boltt-ace-5g", "oppo-a6x-5g", "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g") else takeaway + model_buyer + reference
         detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{opening}<p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}{editorial_additions}{source_links}<p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         if m["route"] == "lava-virat-v1-pro-5g":
             from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, VIRAT_PRO_SKU, render as render_buyer

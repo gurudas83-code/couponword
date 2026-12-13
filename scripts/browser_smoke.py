@@ -1080,17 +1080,14 @@ def run(root: Path):
                     realme_14x = "phones/under-15000/realme-14x-5g/"
                     page.goto(url + realme_14x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + realme_14x
-                    realme_tiles = page.locator(".spec-tiles-balanced")
-                    assert realme_tiles.locator(".spec-tile").count() == 6
-                    assert len(realme_tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                    assert page.locator("main > section > h2").count() == 5
+                    assert page.locator("#price-first-specs tbody tr").count() == 6
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                    assert page.evaluate("""() => {
-                        const price = document.querySelector('main h1').nextElementSibling;
-                        return price.textContent.includes('₹14,999') && price.nextElementSibling.id === 'buyer-verdict'
-                            && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
-                    }""")
+                    assert page.locator('main h1').is_visible()
+                    assert '₹14,999' in page.locator('main h1 + p').inner_text()
+                    assert page.locator('main h1 + p time').get_attribute('datetime') == '2026-12-05'
                     assert page.locator('#before-you-pay a[href*="itmb45ae2fd70ae9"]').count() == 1
-                    realme_faq = page.locator("#buyer-faq details")
+                    realme_faq = page.locator("#buyer-faq details").first
                     realme_faq.locator("summary").press("Enter")
                     assert realme_faq.get_attribute("open") is not None
                     print(f"PASS {width}px realme 14x buyer order, six specs and shared-tray FAQ")
