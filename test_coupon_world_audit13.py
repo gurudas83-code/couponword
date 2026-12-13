@@ -75,10 +75,39 @@ class AuditRoutes(unittest.TestCase):
         self.assertIn("80 W SUPERVOOC", reno)
         self.assertIn("oppo-india-launches-reno12-5g-series", reno)
         en_comparison = en.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(en_comparison.count('data-variant-price-evidence'), 1)
-        self.assertEqual(en_comparison.count('<tr><th scope="row">'), 25)
-        self.assertIn("Manufacturer specs", en_comparison)
-        self.assertIn("Above budget", en_comparison)
+        self.assertEqual(en_comparison.count("<table"), 2)
+        self.assertNotIn("₹37,999", en_comparison)
+        self.assertNotIn('data-variant-price-evidence', en_comparison)
+        self.assertIn("Show 19 more phones (ranks 6–24)", en_comparison)
+        self.assertIn("Hide remaining phones", en_comparison)
+        self.assertEqual(en_comparison.count('class="cw-score-info"'), 24)
+        self.assertNotRegex(en_comparison, r"[\u0900-\u097f]")
+        en_rows = re.findall(r'<tr(?: class="[^"]+")?><td>.*?</tr>', en_comparison, re.S)
+        self.assertEqual(len(en_rows), 24)
+        for hi_row, en_row in zip(rows, en_rows):
+            # Same model, same retailer, price and date, same eight factors and points.
+            for pattern in (r'<td>([0-9]+)</td>',
+                            r'<th scope="row"><a href="[^"]+"[^>]*>([^<]+)</a><small>([^<]+)</small>',
+                            r'<td>(<a href="https://.*?</small>)</td>',
+                            r'<strong class="cw-mark">([^<]+)</strong>',
+                            r'<dd>([\d.]+) / ([\d.]+)</dd>'):
+                before, after = re.findall(pattern, hi_row), re.findall(pattern, en_row)
+                self.assertTrue(before, pattern)
+                self.assertEqual(before, after, pattern)
+            dest = re.search(r'<th scope="row"><a href="([^"]+)"', en_row).group(1)
+            self.assertTrue(dest.startswith(("/hi/phones/", "/phones/")))
+            self.assertIn(f'<link rel="canonical" href="https://coupon-world.in{dest}"', read(dest))
+        en_above = re.search(r'<div id="above-budget">.*?</div>', en, re.S).group()
+        self.assertIn("Galaxy F70 Pro 5G", en_above)
+        self.assertIn("₹37,999", en_above)
+        self.assertIn("Above budget", en_above)
+        self.assertIn("POCO X7 Pro 5G (8.70/10 · ₹23,999) leads this ranking.", en)
+        self.assertIn("realme P3 5G (6.25/10 · ₹16,999)", en)
+        self.assertIn('id="coupon-world-conclusion"', en)
+        self.assertNotIn('class="buyer-decision-rail"', en)
+        related = en.split('id="related-heading"', 1)[1].split("</aside>", 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', related),
+                         ["/seo/phones-under-20000.html", "/answers/5g-mobile-under-25000/"])
 
     def test_hindi_30k_quick_answer_and_nav_show_actual_ranked_picks(self):
         s = read(ROUTES[3])

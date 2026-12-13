@@ -1,4 +1,4 @@
-"""A single Hindi buyer ranking, using dated exact-SKU prices only for eligibility."""
+"""A shared bilingual buyer ranking, using dated exact-SKU prices only for eligibility."""
 from datetime import date as calendar_date
 from html import escape as esc
 import re
@@ -50,7 +50,8 @@ def price_observation(card):
     return amount, ram, storage, "", when[0], shop, url
 
 
-def score_components(card, observation, maker_url):
+def score_components(card, observation, maker_url, *, hi=True):
+    t = lambda hindi, english: hindi if hi else english
     key = card["model_key"]
     specs = card.get("specifications") or {}
 
@@ -75,39 +76,44 @@ def score_components(card, observation, maker_url):
     performance, char = next(((mark, label) for needles, mark, label in CHIPS
                               if any(n in chip.casefold() for n in needles)), (0, "श्रेणी अपुष्ट"))
 
+    if not hi:
+        char = {250: "Upper performance tier", 205: "Fast mid-range tier", 180: "Mid-range tier",
+                155: "Entry mid-range tier", 120: "Basic 5G tier"}.get(performance, "Tier unconfirmed")
+
     panel = str(val("display_type") or "")
     panel_mark = 60 if "amoled" in panel.casefold() else 35 if "lcd" in panel.casefold() else 0
     pixels = re.findall(r"\d+", str(val("display_resolution") or ""))
     short_side = min(map(int, pixels)) if len(pixels) == 2 else 0
     hz = number("display_refresh_max_hz")
     screen = panel_mark + tier(short_side, ((1200, 60), (1080, 50), (720, 30))) + tier(hz, ((120, 30), (90, 20), (60, 10)))
-    display_note = " · ".join(x for x in (panel or "पैनल अपुष्ट", f"{short_side}px छोटी साइड" if short_side else "रिज़ॉल्यूशन अपुष्ट",
-                                         f"{hz:g} Hz" if hz else "Hz अपुष्ट") if x)
+    display_note = " · ".join(x for x in (panel or t("पैनल अपुष्ट", "Panel unconfirmed"),
+                                         t(f"{short_side}px छोटी साइड", f"{short_side}px on the short side") if short_side else t("रिज़ॉल्यूशन अपुष्ट", "Resolution unconfirmed"),
+                                         f"{hz:g} Hz" if hz else t("Hz अपुष्ट", "Refresh rate unconfirmed")) if x)
     main = number("rear_main_mp")
     ois = str(val("ois") or "").casefold()
     ultra = number("rear_ultrawide_mp")
     camera = (50 if main else 0) + (60 if ois == "yes" else 0) + (40 if ultra else 0)
-    camera_note = " · ".join((f"{main:g} MP मुख्य कैमरा" if main else "मुख्य कैमरा अपुष्ट",
-                             "OIS" if ois == "yes" else "OIS नहीं" if ois == "no" else "OIS अपुष्ट",
-                             "अल्ट्रावाइड" if ultra else "अल्ट्रावाइड के अंक नहीं"))
+    camera_note = " · ".join((t(f"{main:g} MP मुख्य कैमरा", f"{main:g} MP main camera") if main else t("मुख्य कैमरा अपुष्ट", "Main camera unconfirmed"),
+                             "OIS" if ois == "yes" else t("OIS नहीं", "No OIS") if ois == "no" else t("OIS अपुष्ट", "OIS unconfirmed"),
+                             t("अल्ट्रावाइड", "Ultrawide") if ultra else t("अल्ट्रावाइड के अंक नहीं", "No ultrawide points")))
     battery, watts, years = (number(f) for f in ("battery_mah_typical", "wired_charging_max_w", "security_support_years"))
     _, ram, storage, *_ = observation
     return (
-        ("प्रोसेसर", performance, 250, (chip + " · " if chip else "") + char),
-        ("डिस्प्ले", screen, 150, display_note),
-        ("कैमरा", camera, 150, camera_note),
-        ("बैटरी क्षमता", tier(battery, ((8000,150),(7000,135),(6500,120),(6000,100),(5500,85),(5000,70),(4000,50))), 150,
-         f"{battery:g} mAh, टेस्ट का रनटाइम नहीं" if battery else "क्षमता अपुष्ट"),
-        ("वायर्ड चार्जिंग", tier(watts, ((90,100),(80,90),(44,65),(25,45),(15,25))), 100,
-         f"{watts:g} W अधिकतम" if watts else "वॉटेज अपुष्ट"),
-        ("सिक्योरिटी अपडेट", tier(years, ((6,100),(5,85),(4,70),(3,50),(2,35),(1,20))), 100,
-         f"लॉन्च से {years:g} साल" if years else "निर्माता की अवधि अपुष्ट"),
-        ("असली RAM", tier(ram, ((8,60),(6,45),(4,30),(3,20))), 60, f"{ram} GB"),
-        ("स्टोरेज", tier(storage, ((256,40),(128,30),(64,15))), 40, f"{storage} GB"),
+        (t("प्रोसेसर", "Processor"), performance, 250, (chip + " · " if chip else "") + char),
+        (t("डिस्प्ले", "Display"), screen, 150, display_note),
+        (t("कैमरा", "Camera"), camera, 150, camera_note),
+        (t("बैटरी क्षमता", "Battery capacity"), tier(battery, ((8000,150),(7000,135),(6500,120),(6000,100),(5500,85),(5000,70),(4000,50))), 150,
+         t(f"{battery:g} mAh, टेस्ट का रनटाइम नहीं", f"{battery:g} mAh, not measured runtime") if battery else t("क्षमता अपुष्ट", "Capacity unconfirmed")),
+        (t("वायर्ड चार्जिंग", "Wired charging"), tier(watts, ((90,100),(80,90),(44,65),(25,45),(15,25))), 100,
+         t(f"{watts:g} W अधिकतम", f"{watts:g} W maximum") if watts else t("वॉटेज अपुष्ट", "Wattage unconfirmed")),
+        (t("सिक्योरिटी अपडेट", "Security updates"), tier(years, ((6,100),(5,85),(4,70),(3,50),(2,35),(1,20))), 100,
+         t(f"लॉन्च से {years:g} साल", f"{years:g} year(s) from launch") if years else t("निर्माता की अवधि अपुष्ट", "Manufacturer support period unconfirmed")),
+        (t("असली RAM", "Physical RAM"), tier(ram, ((8,60),(6,45),(4,30),(3,20))), 60, f"{ram} GB"),
+        (t("स्टोरेज", "Storage"), tier(storage, ((256,40),(128,30),(64,15))), 40, f"{storage} GB"),
     )
 
 
-def ranking_data(rows, maker_url):
+def ranking_data(rows, maker_url, *, hi=True):
     ranked, above = [], []
     for card in rows:
         observed = price_observation(card)
@@ -116,7 +122,7 @@ def ranking_data(rows, maker_url):
         if observed[0] >= 30000:
             above.append((card, observed))
             continue
-        parts = score_components(card, observed, maker_url)
+        parts = score_components(card, observed, maker_url, hi=hi)
         ranked.append((sum(x[1] for x in parts), card, observed, parts))
     ranked.sort(key=lambda row: (-row[0], row[1]["model_key"]))
     return ranked, above
@@ -187,7 +193,8 @@ def recommendation(ranked):
     return next((row for row in ranked if row[1]["model_key"] == "poco|x7 pro"), ranked[0])
 
 
-def ranking_table(ranked, *, name_for, phone_url):
+def ranking_table(ranked, *, name_for, phone_url, hi=True):
+    t = lambda hindi, english: hindi if hi else english
     winner_key = recommendation(ranked)[1]["model_key"]
     lines = []
     for order, (total, card, observed, parts) in enumerate(ranked, 1):
@@ -196,8 +203,8 @@ def ranking_table(ranked, *, name_for, phone_url):
         pid = f"quality-score-{order}"
         endorsed = card["model_key"] == winner_key
         budget_pick = card["model_key"] == "realme|p3"
-        choice = ('<small class="cw-recommended-flag">Coupon World की पसंद</small>' if endorsed else
-                  '<small class="cw-recommended-flag">कम बजट में बेस्ट</small>' if budget_pick else "")
+        choice = (f'<small class="cw-recommended-flag">{t("Coupon World की पसंद", "Coupon World pick")}</small>' if endorsed else
+                  f'<small class="cw-recommended-flag">{t("कम बजट में बेस्ट", "Best on a lower budget")}</small>' if budget_pick else "")
         row_class = (' class="cw-recommended-row"' if endorsed else
                      ' class="cw-budget-pick-row"' if budget_pick else "")
         evidence = "".join(f'<dt>{esc(label)}<small>{esc(reason)}</small></dt><dd>{mark(points)} / {mark(maximum)}</dd>'
@@ -207,52 +214,54 @@ def ranking_table(ranked, *, name_for, phone_url):
             f'<tr{row_class}><td>{order}</td><th scope="row">{link(phone_url(card), title)}'
             f'<small>{ram}/{storage} GB{colour_note}</small> {choice}</th><td>{price_html(observed)}</td>'
             f'<td><strong class="cw-mark">{mark(total)}/10</strong> <button type="button" class="cw-score-info"'
-            f' popovertarget="{pid}" aria-label="{esc(title, quote=True)}: स्कोर का हिसाब">ⓘ</button>'
-            f'<div popover id="{pid}" class="cw-score-panel" role="region" aria-label="{esc(title, quote=True)} का स्कोर">'
-            f'<button type="button" popovertarget="{pid}" popovertargetaction="hide" aria-label="स्कोर का हिसाब बंद करें">×</button>'
-            f'<p><strong>{esc(title)}</strong></p><dl>{evidence}<dt><strong>कुल</strong></dt>'
+            f' popovertarget="{pid}" aria-label="{esc(title, quote=True)}: {t("स्कोर का हिसाब", "score breakdown")}">ⓘ</button>'
+            f'<div popover id="{pid}" class="cw-score-panel" role="region" aria-label="{esc(title, quote=True)}{t(" का स्कोर", " score")}">'
+            f'<button type="button" popovertarget="{pid}" popovertargetaction="hide" aria-label="{t("स्कोर का हिसाब बंद करें", "Close score breakdown")}">×</button>'
+            f'<p><strong>{esc(title)}</strong></p><dl>{evidence}<dt><strong>{t("कुल", "Total")}</strong></dt>'
             f'<dd><strong>{mark(total)} / 10.00</strong></dd></dl></div></td></tr>'
         )
     def table(entries, label):
         return (
             f'<table class="cw-unified-table" aria-label="{label}">'
-            '<thead><tr><th scope="col">रैंक</th><th scope="col">फ़ोन और वेरिएंट</th>'
-            '<th scope="col">दर्ज दाम</th><th scope="col">कुल अंक</th></tr></thead><tbody>'
+            f'<thead><tr><th scope="col">{t("रैंक", "Rank")}</th><th scope="col">{t("फ़ोन और वेरिएंट", "Phone and variant")}</th>'
+            f'<th scope="col">{t("दर्ज दाम", "Recorded price")}</th><th scope="col">{t("कुल अंक", "Score")}</th></tr></thead><tbody>'
             + "".join(entries) + '</tbody></table>'
         )
 
     limit = 5
     rest = ""
+    show_more = t(f"बाकी {len(lines)-limit} फ़ोन देखें (रैंक {limit+1}–{len(lines)})",
+                  f"Show {len(lines)-limit} more phones (ranks {limit+1}–{len(lines)})")
     if len(lines) > limit:
         rest = (
             '<details id="ranking-more-phones" class="cw-more-phones"><summary>'
-            f'<span class="cw-show-more">बाकी {len(lines) - limit} फ़ोन देखें (रैंक {limit + 1}–{len(lines)})</span>'
-            '<span class="cw-hide-more">बाकी फ़ोन छिपाएँ</span></summary>'
-            + table(lines[limit:], f"रैंक {limit + 1} से {len(lines)}") + '</details>'
+            f'<span class="cw-show-more">{show_more}</span>'
+            f'<span class="cw-hide-more">{t("बाकी फ़ोन छिपाएँ", "Hide remaining phones")}</span></summary>'
+            + table(lines[limit:], t(f"रैंक {limit + 1} से {len(lines)}", f"Ranks {limit + 1} to {len(lines)}")) + '</details>'
         )
-    return STYLES + '<div id="quality-ranking">' + table(lines[:limit], "पहले पाँच फ़ोन") + rest + '</div>'
+    return STYLES + '<div id="quality-ranking">' + table(lines[:limit], t("पहले पाँच फ़ोन", "First five phones")) + rest + '</div>'
 
 
-def above_budget(above, *, name_for, phone_url):
+def above_budget(above, *, name_for, phone_url, hi=True):
     rows = [f'<li>{link(phone_url(card), name(card, name_for))} · {price_html(obs)}</li>'
             for card, obs in above]
-    return ('<div id="above-budget"><h3>बजट से ऊपर</h3><ul>' + "".join(rows) + '</ul></div>') if rows else ""
+    return (f'<div id="above-budget"><h3>{"बजट से ऊपर" if hi else "Above budget"}</h3><ul>' + "".join(rows) + '</ul></div>') if rows else ""
 
 
-def quick_answer(ranked, name_for):
+def quick_answer(ranked, name_for, *, hi=True):
     if not ranked:
         return ""
     def brief(row):
         total, card, observation, _ = row
         return f'{name(card, name_for)} ({mark(total)}/10 · ₹{observation[0]:,})'
     budget = next((row for row in ranked if row[1]["model_key"] == "realme|p3"), None)
-    result = f'इस सूची में {brief(ranked[0])} सबसे आगे है।'
+    result = f'इस सूची में {brief(ranked[0])} सबसे आगे है।' if hi else f'{brief(ranked[0])} leads this ranking.'
     if budget and budget is not ranked[0]:
-        result += f' कम बजट में हमारी पसंद {brief(budget)} है।'
+        result += f' कम बजट में हमारी पसंद {brief(budget)} है।' if hi else f' Our lower-budget pick is {brief(budget)}.'
     return result
 
 
-def conclusion(ranked, *, name_for, phone_url):
+def conclusion(ranked, *, name_for, phone_url, hi=True):
     def pick(card, observed):
         amount, _, _, _, date, shop, url = observed
         model = link(phone_url(card), name(card, name_for))
@@ -264,6 +273,13 @@ def conclusion(ranked, *, name_for, phone_url):
                '1.5K AMOLED और 90 W चार्जिंग इसकी खासियत हैं।</p>'
                if winner["model_key"] == "poco|x7 pro" else f'<p>{pick(winner, price)}।</p>')
     budget = next((row for row in ranked if row[1]["model_key"] == "realme|p3"), None)
+    if not hi:
+        overall = (f'<p><strong>For faster performance:</strong> {pick(winner, price)}. '
+                   'It also has a 1.5K AMOLED screen and up to 90 W charging.</p>'
+                   if winner["model_key"] == "poco|x7 pro" else f'<p>{pick(winner, price)}.</p>')
+        value = (f'<p><strong>For a lower budget:</strong> {pick(budget[1], budget[2])}. '
+                 'Spend less and still get an AMOLED screen and a 6,000 mAh battery.</p>') if budget else ""
+        return '<section id="coupon-world-conclusion"><h2>Coupon World recommendations</h2>' + overall + value + '</section>'
     value = "" if not budget else (f'<p><strong>कम बजट:</strong> {pick(budget[1], budget[2])}। '
                                    'कम खर्च में AMOLED स्क्रीन और 6,000 mAh की बैटरी।</p>')
     return ('<section id="coupon-world-conclusion"><h2>Coupon World की सिफ़ारिश</h2>'

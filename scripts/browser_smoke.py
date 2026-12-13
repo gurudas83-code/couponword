@@ -1114,6 +1114,28 @@ def run(root: Path):
                         assert faq.get_attribute("open") is not None
                         print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
 
+                    ranking_route = "answers/5g-mobile-under-30000/"
+                    page.goto(url + ranking_route, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + ranking_route
+                    page.locator('#answer-quick a[href="#answer-compare"]').click()
+                    assert page.evaluate("location.hash") == "#answer-compare"
+                    assert page.locator("#quality-ranking tbody tr:visible").count() == 5
+                    more = page.locator("#ranking-more-phones summary")
+                    more.press("Enter")
+                    assert page.locator("#quality-ranking tbody tr:visible").count() == 24
+                    score = page.locator('button.cw-score-info[popovertarget="quality-score-8"]')
+                    score.press("Enter")
+                    panel = page.locator("#quality-score-8:popover-open")
+                    assert panel.locator("dt").count() == 9
+                    assert "6.25 / 10.00" in panel.inner_text()
+                    page.keyboard.press("Escape")
+                    assert panel.count() == 0
+                    more.press("Enter")
+                    assert page.locator("#quality-ranking tbody tr:visible").count() == 5
+                    assert page.locator("#coupon-world-conclusion .cw-pick-price").count() == 2
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    print(f"PASS {width}px English ₹30,000 rankings, hidden rows and score popup")
+
                     gaming_route = "answers/gaming-phone-under-30000/"
                     page.goto(url + gaming_route, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
