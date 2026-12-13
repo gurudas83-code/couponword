@@ -711,6 +711,12 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
              f'<li><a href="/phones/">{"स्रोत-आधारित मोबाइल स्पेसिफिकेशन" if hi else "Source-linked phone specifications"}</a></li>'
              f'<li><a href="/compare/">{"मोबाइल तुलना" if hi else "Phone comparisons"}</a></li>'
              f'<li><a href="/guides/">{"खरीद गाइड" if hi else "Buying guides"}</a></li></ul></aside>')
+    if path == "/hi/answers/5g-mobile-under-30000/":
+        related = ('<aside class="answer-related" aria-labelledby="related-heading">'
+                   '<h2 id="related-heading">आप ये भी देख सकते हैं</h2><ul>'
+                   '<li><a href="/hi/seo/phones-under-20000.html">₹20,000 से कम के फ़ोन</a></li>'
+                   '<li><a href="/hi/answers/5g-mobile-under-25000/">₹25,000 से कम के 5G फ़ोन</a></li>'
+                   '</ul></aside>')
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
 
 def _page_link(card,hi):
@@ -930,9 +936,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct = ("13 दिसंबर 2026 को Flipkart पर दोबारा जाँचे गए बजट वाले वेरिएंट नीचे कम दाम से शुरू होते हैं। ये फ़ोन के दर्ज दाम हैं, अलग शुल्क और डिलीवरी से पहले। नवंबर की कीमतें अलग हैं; उन्हें आज का दाम न मानें।" if hi else
                   "Start with the exact Flipkart variants checked on 13 Dec 2026. Prices are for the phone before separate fees and delivery. The Galaxy F70 Pro 5G 6/128 GB Alpha Black listing showed ₹37,999, so this variant does not go on the under-₹30,000 shortlist.")
         if hi:
-            direct = ("बड़ी बैटरी चाहिए तो realme NARZO 100x 5G देखें। ज़्यादा बारीक AMOLED स्क्रीन और "
-                      "तेज़ चार्जिंग चाहिए तो POCO X7 Pro 5G बेहतर मेल है। दोनों ₹20–30 हज़ार के बीच "
-                      "13 दिसंबर की जाँच में दिखे। नीचे सही स्टोरेज, रंग और दाम साथ में हैं।")
+            direct = ("नीचे पहले फ़ोन के कुल अंक और उनका हिसाब देखें। फिर उसी भारतीय वेरिएंट की "
+                      "RAM, स्टोरेज, रंग और दर्ज दाम मिलाएँ।")
     if samsung_pair:
         direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
                   "The A56 adds a 12 MP ultrawide and a Samsung-documented metal frame. The A36 uses an 8 MP ultrawide. Both have 45 W charging and a six-year security commitment. Compare the price of the same RAM and storage before paying more.")
@@ -959,8 +964,18 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=decision_guide(rows,hi)
     if target_query and rows:
         if hi:
-            from python.fiveg_30000_evidence import hindi_buyer_picks
-            body += hindi_buyer_picks()
+            from python.fiveg_30000_evidence import dedicated_specs_path, hindi_model_detail
+            def score_phone(card):
+                published = _page_link(card, True) or _page_link(card, False)
+                if published:
+                    return published
+                key = card["model_key"]
+                return dedicated_specs_path(key)
+            for card in rows:
+                path = score_phone(card)
+                if path.startswith("/hi/phones/model-specs/"):
+                    save(_PUBLIC_ROOT, path, hindi_model_detail(card, focus['cols'], spec=spec,
+                                                               maker_url=maker_url, name_for=display_model_title))
         else:
             body += fiveg_30000_decision_guide(rows, hi)
     budget_extra = ""
@@ -971,7 +986,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                   "The Flipkart listings rechecked on 13 Dec displayed a separate fee. Saved records are labelled separately. Stock, bank discounts and the total for your delivery PIN are not confirmed.")
         def price_table(group, caption=None):
             return comparison(group, focus['cols'], hi=hi, spec=spec, maker_url=maker_url,
-                              name_for=display_model_title, phone_url=lambda c: _page_link(c, hi), caption=caption)
+                              name_for=display_model_title, phone_url=score_phone if hi else lambda c: _page_link(c, hi), caption=caption)
         if hi:
             checked, older, above = hindi_price_groups(rows)
             tables = price_table(checked, "₹30,000 से कम के वेरिएंट, 13 दिसंबर 2026 की जाँच; कम दाम पहले।")
@@ -981,13 +996,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                            'खरीदने से पहले इसी वेरिएंट का नया दाम देखें।</p>'
                            + price_table(older, "पुराने शोध रिकॉर्ड; आज की कीमत या स्टॉक की पुष्टि नहीं।")
                            + '</details>')
-            budget_extra = hindi_budget_addendum(above)
+            budget_extra = hindi_budget_addendum(above, phone_url=score_phone)
+            scores = quality_ranking(rows, True, name_for=display_model_title, phone_url=score_phone)
+            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+                     + scores + tables + '</section>')
         else:
             tables = price_table(rows)
-        body += quality_ranking(rows, hi, name_for=display_model_title,
+            body += quality_ranking(rows, hi, name_for=display_model_title,
                                     phone_url=lambda c: _page_link(c, hi))
-        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
-                 + tables + '</section>')
+            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+                     + tables + '</section>')
     elif charging_25k and rows:
         history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c,hi),
                                focus['sort'], hi, limit=15)
@@ -1078,6 +1096,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
                +''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in sources)+'</ul></section>')
+    if target_query and hi and rows:
+        from python.fiveg_30000_evidence import hindi_conclusion
+        body += hindi_conclusion({c["model_key"]: score_phone(c) for c in rows})
     if existing:
         body+=f'<p><a href="{("/hi" if hi else "")+existing}">{"इस बजट की पूरी गाइड पढ़ें" if hi else "Read the established budget guide"}</a></p>'
     return body

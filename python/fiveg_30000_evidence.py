@@ -1,4 +1,5 @@
 """Display-only source and dated retailer checks for the existing ₹30k 5G answer."""
+from decimal import Decimal
 from html import escape as esc
 import re
 from urllib.parse import urlsplit
@@ -44,7 +45,7 @@ def link(url, label, retail=False):
     return f'<a href="{esc(url, quote=True)}"{rel}>{esc(label)}</a>'
 
 
-def hindi_buyer_picks():
+def hindi_buyer_picks(model_urls=None):
     """Compare the exact dated candidates without claiming measured performance."""
     picks = (
         ("realme|narzo 100x 5g midnight", "realme NARZO 100x 5G",
@@ -56,11 +57,13 @@ def hindi_buyer_picks():
     cards = []
     for key, model, specs, tradeoff in picks:
         price, ram, storage, colour, path = OBSERVED[key]
+        specs = (model_urls or {}).get(key, specs)
         retailer = (FLIPKART + "realme-narzo-100x-5g-flash-orange-128-gb/p/itm66836fc8ecc5e"
                     if key == "realme|narzo 100x 5g midnight" else FLIPKART + path)
         cards.append(f'<article><h3>{link(specs, model)}</h3><p><strong>₹{price:,}</strong> · '
                      f'{ram}/{storage} GB · {esc(colour)}</p><p>{esc(tradeoff)}</p>'
-                     f'<p>{link(retailer, model + " Flipkart पर देखें", retail=True)}</p></article>')
+                     + ("" if model_urls else f'<p>{link(retailer, model + " Flipkart पर देखें", retail=True)}</p>')
+                     + "</article>")
     difference = OBSERVED[picks[1][0]][0] - OBSERVED[picks[0][0]][0]
     return ('<section class="buyer-decision-rail" style="display:block" aria-label="₹20,000 से ₹30,000 के बीच के विकल्प">'
             f'<h2>इन दो फ़ोनों के दाम में ₹{difference:,} का फ़र्क है</h2>'
@@ -68,7 +71,7 @@ def hindi_buyer_picks():
             'दोनों के exact RAM और स्टोरेज variants अलग हैं—एक की कीमत दूसरे पर लागू न करें। बैटरी क्षमता और चार्जिंग वॉट निर्माता के आँकड़े हैं, हमारे टेस्ट नहीं।</p>'
             + '<div class="amoled-decisions">' + "".join(cards) + '</div>'
             + '<p><strong>कम खर्च करना है?</strong> '
-              '<a href="https://www.realme.com/in/realme-p3-5g/specs">realme P3 5G</a> '
+              + link((model_urls or {}).get("realme|p3", "https://www.realme.com/in/realme-p3-5g/specs"), "realme P3 5G") + " "
               '8/128 GB Space Silver उसी जाँच में ₹16,999 पर दिखा। '
               '<a href="#answer-compare">पूरी तुलना देखें</a> या '
               '<a href="/hi/seo/phones-under-20000.html">₹20,000 से कम के फ़ोन देखें</a>।</p></section>')
@@ -123,6 +126,8 @@ QUALITY_SCORES = {
 
 def quality_ranking(rows, hi, *, name_for, phone_url):
     """Render the Coupon World 10-point quality ranking for exact variants."""
+    if hi:
+        return hindi_quality_ranking(rows, name_for=name_for, phone_url=phone_url)
     eligible = [c for c in rows
                 if c.get("model_key") in QUALITY_SCORES
                 and OBSERVED.get(c.get("model_key"), (999999,))[0] < 30000]
@@ -182,7 +187,9 @@ def price_cell(card, hi):
         date, colour = date_match[0], ""
         status = "पुराना रिकॉर्ड, दोबारा नहीं जाँचा" if hi else "Saved reference, not rechecked"
     variant = f"{ram}/{storage} GB" + (f" · {colour}" if colour else "")
-    return f'{link(url, f"₹{price:,} · {store}", True)}<br><small>{esc(variant)}<br>{esc(date)} · {esc(status)}</small>'
+    price_label = f"₹{price:,} · {store}"
+    price_html = esc(price_label) if hi else link(url, price_label, True)
+    return f'{price_html}<br><small>{esc(variant)}<br>{esc(date)} · {esc(status)}</small>'
 
 
 def comparison(rows, cols, *, hi, spec, maker_url, name_for, phone_url, caption=None):
@@ -200,20 +207,12 @@ def comparison(rows, cols, *, hi, spec, maker_url, name_for, phone_url, caption=
         url = phone_url(card)
         name = name_for(card)
         phone = link(url, name) if url else esc(name)
-        if model_source:
-            phone += "<br><small>" + link(model_source, "कंपनी के स्पेक्स" if hi else "Manufacturer specs") + "</small>"
-        cells = []
-        for c in cols:
-            value, source = VERIFIED_CELLS.get((key, c), (metric_value(card, c, spec), data.get(METRICS[c][0], {}).get("source_url")))
-            reno12_charging = hi and c == "charging" and key == "oppo|reno12"
-            if reno12_charging:
-                value, source = 80, RENO12_LAUNCH
-            if key in MAKER_EXACT and c in {"security", "battery", "panel"} and (key, c) not in VERIFIED_CELLS:
-                source = MAKER_EXACT[key]
-            label = fmt(c, value, hi) if value is not None else ("पुष्टि नहीं" if hi else "Not confirmed")
-            if reno12_charging:
-                label += " SUPERVOOC"
-            cells.append(link(source, label) if value is not None and maker_url(source) else esc(label))
+        if model_source and not hi:
+            phone += "<br><small>" + link(model_source, "Manufacturer specs") + "</small>"
+        cells = [
+            link(source, label) if source and not hi else esc(label)
+            for _, _, label, source in comparison_facts(card, cols, hi, spec, maker_url)
+        ]
         cells.append(price_cell(card, hi))
         table_rows.append(f'<tr><th scope="row">{phone}</th>' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
     caption = caption or ("मॉडल और स्रोत। चार्जिंग वॉट के क्रम में पुराना शोध रिकॉर्ड; यह आज के बजट में उपलब्ध फ़ोनों की रैंकिंग नहीं है।"
@@ -230,7 +229,7 @@ def hindi_price_groups(rows):
     return sorted(checked, key=lambda card: OBSERVED[card["model_key"]][0]), older, above
 
 
-def hindi_budget_addendum(above):
+def hindi_budget_addendum(above, phone_url=None):
     if not above:
         return ""
     out = []
@@ -240,6 +239,157 @@ def hindi_budget_addendum(above):
         source = MAKER_EXACT.get(card["model_key"])
         name = card["model_key"].split("|", 1)[1]
         label = "Samsung Galaxy F70 Pro 5G" if card["model_key"] == "samsung|galaxy f70 pro 5g" else name
-        model = link(source, label) if source else esc(label)
+        if phone_url:
+            model = link(phone_url(card), label)
+            offer = esc(f"₹{price:,} · Flipkart")
+        else:
+            model = link(source, label) if source else esc(label)
         out.append(f"<li>{model} · {ram}/{storage} GB · {esc(colour)}: {offer} (13 दिसंबर 2026)। यह वेरिएंट ₹30,000 से ऊपर था।</li>")
     return '<div id="above-budget"><h3>बजट से ऊपर की जाँची गई लिस्टिंग</h3><ul>' + "".join(out) + "</ul></div>"
+
+
+# Use the same nine quality criteria and ceilings as the existing rubric.
+HI_CRITERIA = (
+    "परफॉर्मेंस", "डिस्प्ले", "कैमरा", "बैटरी और चार्जिंग",
+    "सॉफ़्टवेयर और अपडेट", "बनावट और इस्तेमाल", "कनेक्टिविटी",
+    "ऑडियो और अतिरिक्त फ़ीचर", "RAM और स्टोरेज",
+)
+
+
+def hindi_score_components(score):
+    """Show the existing sub-scores, bounded by their published point limits."""
+    parts = [tuple(map(Decimal, pair.split("/"))) for pair in score["breakdown"].split(" · ")]
+    if len(parts) != len(HI_CRITERIA) or sum(ceiling for _, ceiling in parts) != Decimal(10):
+        raise ValueError("The quality rubric must contain nine criteria worth 10 points")
+    return tuple((name, min(max(raw, Decimal(0)), ceiling), ceiling)
+                 for name, (raw, ceiling) in zip(HI_CRITERIA, parts))
+
+
+def hindi_quality_ranking(rows, *, name_for, phone_url):
+    ranked = []
+    for card in rows:
+        key = card["model_key"]
+        observed, score = OBSERVED.get(key), QUALITY_SCORES.get(key)
+        if observed and score and observed[0] < 30000:
+            parts = hindi_score_components(score)
+            ranked.append((sum(value for _, value, _ in parts), card, observed, score, parts))
+    ranked.sort(key=lambda item: (-item[0], item[1]["model_key"]))
+    if not ranked:
+        return ""
+    items = []
+    for rank, (total, card, (_, ram, storage, colour, _), score, parts) in enumerate(ranked, 1):
+        label = name_for(card)
+        pid = f"quality-score-{rank}"
+        scores = "".join(f"<dt>{esc(name)}</dt><dd>{value:.2f} / {maximum:.2f}</dd>"
+                         for name, value, maximum in parts)
+        confidence = {"Medium": "मध्यम", "Low": "कम"}.get(score["confidence"], score["confidence"])
+        items.append(
+            f'<tr><td>{rank}</td><th scope="row">{link(phone_url(card), label)}'
+            f'<br><small>{ram}/{storage} GB · {esc(colour)}</small></th>'
+            f'<td><strong>{total:.2f}/10</strong> '
+            f'<button type="button" class="cw-score-info" popovertarget="{pid}"'
+            f' aria-label="{esc(label, quote=True)}: स्कोर का हिसाब">ⓘ</button>'
+            f'<div popover id="{pid}" class="cw-score-panel" role="region" aria-label="{esc(label, quote=True)} का स्कोर">'
+            f'<button type="button" popovertarget="{pid}" popovertargetaction="hide" aria-label="स्कोर का हिसाब बंद करें">×</button>'
+            f'<p><strong>{esc(label)}</strong></p><dl>{scores}'
+            f'<dt><strong>कुल</strong></dt><dd><strong>{total:.2f} / 10.00</strong></dd></dl>'
+            f'<small>सबूत पर भरोसा: {esc(confidence)}</small></div></td></tr>'
+        )
+    return (
+        '<div id="quality-ranking" role="region" aria-labelledby="quality-ranking-title">'
+        '<style>'
+        '.cw-score-info{font:inherit;font-weight:700;border:1px solid currentColor;border-radius:50%;'
+        'color:#17455a;background:#fff;min-width:2rem;min-height:2rem;padding:0;cursor:pointer}'
+        '.cw-score-info:focus-visible,.cw-score-panel button:focus-visible{outline:3px solid #0b5265;outline-offset:3px}'
+        '.cw-score-panel{box-sizing:border-box;width:min(24rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);'
+        'overflow:auto;margin:auto;padding:1rem;border:1px solid #7794a0;border-radius:.8rem;'
+        'background:#fff;color:#142d38;box-shadow:0 5px 30px #0e2b3d33}'
+        '.cw-score-panel p{margin:.1rem 2rem .65rem 0}.cw-score-panel button{float:right;font-size:1.25rem;'
+        'background:#fff;color:#142d38;border:1px solid #7794a0;border-radius:.4rem;cursor:pointer;min-width:2rem;min-height:2rem}'
+        '.cw-score-panel dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;margin:.6rem 0}'
+        '.cw-score-panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}'
+        '.cw-score-panel::backdrop{background:#0d263330}'
+        '#quality-ranking .quality-ranking{min-width:0;overflow-wrap:anywhere}'
+        '#quality-ranking .quality-ranking :is(th,td){padding:.45rem}'
+        '</style>'
+        '<h3 id="quality-ranking-title">Coupon World स्कोर: 10 में</h3>'
+        '<p>स्कोर का हिसाब देखने के लिए ⓘ दबाएँ। कुल नौ हिस्सों के अंकों का जोड़ है। '
+        'हर हिस्से के अंक उसकी तय सीमा तक ही गिने गए हैं। दाम से स्कोर नहीं बदलता; यह हमारे फ़ोन टेस्ट का नतीजा नहीं है।</p>'
+        '<div class="table-wrap" tabindex="0" role="region" aria-label="Coupon World स्कोर">'
+        '<table class="answer-glance quality-ranking"><thead><tr>'
+        '<th scope="col">क्रम</th><th scope="col">फ़ोन और वेरिएंट</th><th scope="col">कुल अंक</th>'
+        '</tr></thead><tbody>' + "".join(items) + '</tbody></table></div></div>'
+    )
+
+
+def dedicated_specs_path(key):
+    slug = re.sub(r"[^a-z0-9]+", "-", key.casefold()).strip("-")
+    return f"/hi/phones/model-specs/{slug}/"
+
+
+def comparison_facts(card, cols, hi, spec, maker_url):
+    key = card["model_key"]
+    data = card.get("specifications") or {}
+    for c in cols:
+        value, source = VERIFIED_CELLS.get(
+            (key, c), (metric_value(card, c, spec), data.get(METRICS[c][0], {}).get("source_url")))
+        reno12 = hi and c == "charging" and key == "oppo|reno12"
+        if reno12:
+            value, source = 80, RENO12_LAUNCH
+        if key in MAKER_EXACT and c in {"security", "battery", "panel"} and (key, c) not in VERIFIED_CELLS:
+            source = MAKER_EXACT[key]
+        label = fmt(c, value, hi) if value is not None else ("पुष्टि नहीं" if hi else "Not confirmed")
+        if reno12:
+            label += " SUPERVOOC"
+        yield c, value, label, source if value is not None and maker_url(source) else None
+
+
+def hindi_model_detail(card, cols, *, spec, maker_url, name_for):
+    """Publish just the evidence for this model, not a new buying-guide variant."""
+    key = card["model_key"]
+    title = name_for(card)
+    evidence = {}
+    facts = []
+    for c, _, value, source in comparison_facts(card, cols, True, spec, maker_url):
+        field = METRICS[c][2]
+        facts.append(f'<tr><th scope="row">{esc(field)}</th><td>{esc(value)}</td></tr>')
+        if source:
+            evidence.setdefault(source, []).append(field)
+    maker = MAKER_EXACT.get(key)
+    if maker and maker not in evidence:
+        evidence[maker] = ["मॉडल"]
+    sources = "".join(f'<li>{link(url, " / ".join(fields))}</li>' for url, fields in evidence.items())
+    source_block = f"<h2>स्पेक्स के मूल स्रोत</h2><ul>{sources}</ul>" if sources else ""
+    price = price_cell(card, True)
+    if key in OBSERVED:
+        purchase = FLIPKART + OBSERVED[key][4]
+    else:
+        purchase = (card.get("research_budget_reference") or {}).get("source_url")
+        parsed = urlsplit(purchase or "")
+        if parsed.scheme != "https" or parsed.hostname not in {"www.flipkart.com", "www.reliancedigital.in"}:
+            purchase = None
+    retailer = f'<p>{link(purchase, "विक्रेता का मूल रिकॉर्ड", retail=True)}</p>' if purchase else ""
+    path = dedicated_specs_path(key)
+    return (f'<!doctype html><html lang="hi-IN"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{esc(title)} के स्पेक्स | Coupon World</title>'
+            f'<meta name="description" content="{esc(title, quote=True)} के दर्ज भारतीय स्पेक्स, वेरिएंट और मूल स्रोत।">'
+            '<meta name="robots" content="noindex,follow">'
+            f'<link rel="canonical" href="https://coupon-world.in{path}">'
+            '<link rel="stylesheet" href="/assets/phone-guides.css">'
+            '<link rel="stylesheet" href="/assets/query-answers.css"></head><body>'
+            '<main id="main"><nav aria-label="Breadcrumb"><a href="/">Coupon World</a> / '
+            '<a href="/hi/answers/5g-mobile-under-30000/#answer-compare">₹30,000 से कम के 5G फ़ोन</a></nav>'
+            f'<h1>{esc(title)} के स्पेक्स</h1><div class="table-wrap"><table>'
+            f'<caption>भारतीय मॉडल की दर्ज जानकारी</caption><tbody>{"".join(facts)}</tbody></table></div>'
+            f'<h2>वेरिएंट और दर्ज दाम</h2><p>{price}</p>{retailer}{source_block}</main></body></html>')
+
+
+def hindi_conclusion(model_urls):
+    return ('<section id="coupon-world-conclusion"><h2>Coupon World का निष्कर्ष</h2><p>'
+            'तेज़ परफॉर्मेंस और AMOLED स्क्रीन के लिए '
+            + link(model_urls["poco|x7 pro"], "POCO X7 Pro 5G") + ' देखें। '
+            'बड़ी बैटरी सबसे ज़रूरी है तो '
+            + link(model_urls["realme|narzo 100x 5g midnight"], "realme NARZO 100x 5G") + ' देखें। '
+            'कम खर्च में AMOLED चाहिए तो '
+            + link(model_urls["realme|p3"], "realme P3 5G") + ' देखें।</p></section>')
