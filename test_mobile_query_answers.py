@@ -29,6 +29,33 @@ class AnswersTests(unittest.TestCase):
         cls.report={'answers':[dict(query_ids=g['query_ids']) for g in cls.groups]}
         cls.sitemap={e.text for e in ET.parse(PUBLIC/'sitemap.xml').getroot().iter() if e.tag.endswith('}loc')}
 
+    def test_hindi_parents_battery_guide_has_one_practical_setup_check(self):
+        slug = "simple-phone-with-good-battery-for-parents"
+        hi = (PUBLIC / "hi" / "answers" / slug / "index.html").read_text(encoding="utf-8")
+        en = (PUBLIC / "answers" / slug / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">तीन छोटी जाँचें देखें', hi)
+        self.assertIn("पुष्टि बाकी</td>", hi)
+        self.assertIn("दर्ज बैटरी क्षमता के क्रम में पहले 15 रिकॉर्ड", hi)
+
+        compare = hi.split('id="answer-compare"', 1)[1].split('</section>', 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', compare)
+        self.assertEqual(len(paths), 15)
+        for destination in paths:
+            url = urlsplit(destination)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), destination)
+            spec_page = (PUBLIC / url.path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', spec_page)
+        method = hi.split('id="answer-method"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(method.count("<li>"), 3)
+        self.assertIn("support.google.com/accessibility/answer/11183305", method)
+        self.assertIn("support.google.com/contacts/answer/7280886", method)
+        self.assertIn("support.google.com/android/answer/9319337", method)
+        self.assertIn("/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/", method)
+        self.assertNotIn("9319337", en)
+        self.assertIn('rel="canonical" href="' + SITE + "/hi/answers/" + slug + '/"', hi)
+
     def test_all_historical_wordings_and_benchmarks_accounted_for(self):
         old=historical_groups()
         ids=[q for g in old for q in g['query_ids']]
