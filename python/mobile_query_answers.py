@@ -1101,7 +1101,9 @@ def publish_answers(destination):
         ET.SubElement(node,'{'+ns+'}lastmod').text=REVIEWED
     tree.write(dest/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     report={'reviewed_on':REVIEWED,'historical_groups':334,'historical_wordings':1000,'answer_groups':len(ledger),'indexable_groups':sum(x['indexable'] for x in ledger),'noindex_groups':sum(not x['indexable'] for x in ledger),'ranking_price_weight':0,'live_offers_admitted':0,'answers':ledger}
-    (dest/'data/mobile_query_answer_coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (dest/'data/mobile_query_answer_coverage.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+    )
     link_answers_from_phone_pages(dest,cards,ledger)
     homepage=dest/'index.html';text=homepage.read_text(encoding='utf-8');text=text.replace('</main>','<section class="container"><h2><a href="/answers/">Phone buying questions, answered with evidence</a></h2><p>Exact requirements, documented alternatives and clearly explained evidence gaps.</p></section></main>');homepage.write_text(text, encoding='utf-8')
     print(f'Question answers: {len(ledger)} EN/HI groups; {report["indexable_groups"]} indexable, {report["noindex_groups"]} held noindex')

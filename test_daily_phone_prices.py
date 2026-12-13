@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 import unittest
 
-from scripts.daily_phone_prices import IST, collect, planned_calls, render_store, worklist
+from scripts.daily_phone_prices import IST, collect, planned_calls, render_store, render_upcoming_card, render_upcoming_page, worklist
 
 
 class EmptyProvider:
@@ -70,6 +70,19 @@ class DailyPhonePriceTests(unittest.TestCase):
                               "retailer_product_id": "B987654321", "variant": "8GB / 128GB",
                               "product_url": "https://www.amazon.in/dp/B987654321"}]}
         self.assertNotIn("₹", render_store({}, "Amazon", record, self.now, "Example Phone"))
+
+    def test_upcoming_dates_render_without_posix_day_flag(self):
+        model = {
+            "model_key": "example|phone", "name": "Example Phone",
+            "launch_date": "2026-12-13", "launch_label": "December 2026",
+            "segment": "mid-range", "summary": "Example", "confirmed": [],
+            "pending": "Price pending", "sources": [],
+        }
+        upcoming = {"reviewed_on": "2026-12-13", "models": [model]}
+        page, _ = render_upcoming_page(upcoming, [], datetime(2026, 12, 1, tzinfo=IST))
+        card = render_upcoming_card(model, True)
+        self.assertIn("13 Dec 2026", page)
+        self.assertIn("Launched · 13 Dec 2026", card)
 
 class HomepageSharedWatchTests(unittest.TestCase):
     def test_homepage_uses_same_fresh_exact_listing_and_keeps_original_check_date(self):
