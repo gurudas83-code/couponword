@@ -65,7 +65,7 @@ def hindi_buyer_picks():
     return ('<section class="buyer-decision-rail" style="display:block" aria-label="₹20,000 से ₹30,000 के बीच के विकल्प">'
             f'<h2>इन दो फ़ोनों के दाम में ₹{difference:,} का फ़र्क है</h2>'
             '<p>13 दिसंबर 2026 को दर्ज Flipkart दाम, अलग शुल्क और डिलीवरी से पहले। '
-            'दोनों के RAM और स्टोरेज अलग हैं। बैटरी क्षमता और चार्जिंग वॉट निर्माता के आँकड़े हैं, हमारे टेस्ट नहीं।</p>'
+            'दोनों के exact RAM और स्टोरेज variants अलग हैं—एक की कीमत दूसरे पर लागू न करें। बैटरी क्षमता और चार्जिंग वॉट निर्माता के आँकड़े हैं, हमारे टेस्ट नहीं।</p>'
             + '<div class="amoled-decisions">' + "".join(cards) + '</div>'
             + '<p><strong>कम खर्च करना है?</strong> '
               '<a href="https://www.realme.com/in/realme-p3-5g/specs">realme P3 5G</a> '
