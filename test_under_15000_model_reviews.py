@@ -433,6 +433,35 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(source, html)
                 self.assertIn("Wi-Fi 5, Bluetooth 5.4", html)
 
+    def test_virat_pro_dated_listing_and_exact_retailer_buyer_flow(self):
+        from python.phone_buyer_rollout import VIRAT_PRO_SKU
+        from python.phone_box_protection import FEEDS, publish as apply_boxes
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "index.html").write_text("<body></body>")
+            publish(root)
+            data = root / "data"
+            data.mkdir(exist_ok=True)
+            (data / "phone_directory.json").write_text('{"phones": {}}')
+            for feed in FEEDS:
+                (data / feed).write_text('{"model_cards": []}')
+            row = {"model_key": "lava|virat v1 pro 5g", "brand": "Lava", "model": "Virat V1 Pro 5G"}
+            (data / FEEDS[0]).write_text(json.dumps({"model_cards": [row]}))
+            apply_boxes(root)
+            page = (root / "phones/under-15000/lava-virat-v1-pro-5g/index.html").read_text()
+            order = ("<h1>", 'id="india-price-availability"', 'id="buyer-verdict"',
+                     'id="standout"', 'id="specifications"', 'id="box-and-protection"',
+                     'id="before-you-pay"', 'id="buyer-faq"')
+            self.assertEqual([page.index(mark) for mark in order],
+                             sorted(page.index(mark) for mark in order))
+            cta = re.search(r'<section id="buyer-retailers">.*?</section>', page, re.S).group()
+            self.assertIn(VIRAT_PRO_SKU, cta)
+            self.assertNotIn("fonearena.com", cta)
+            self.assertIn("12 December 2026", page.split('id="buyer-verdict"', 1)[0])
+            self.assertEqual(page.count('id="standout"'), 1)
+            self.assertEqual(page.count('class="spec-tile"'), 6)
+            self.assertIn("Does the Lava Virat V1 Pro 5G include a charger?", page)
+
     def test_bold_n2_uses_lava_launch_pack_and_unisoc_gpu(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block
         pack = json.loads(BOX_DATA.read_text())["exact|lava-bold-n2-5g"]

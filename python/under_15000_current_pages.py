@@ -549,14 +549,37 @@ def publish(destination: Path):
         opening = reference + model_buyer + takeaway if m["route"] in ("boltt-ace-5g", "oppo-a6x-5g", "realme-14x-5g", "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power", "ai-plus-nova-2-5g") else takeaway + model_buyer + reference
         detail=f'''<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m['name'])}</p><h1>{esc(m['name'])} — specifications and price check</h1>{opening}<p><a class="compare-button" href="{compare_route}#compare-{m['route']}">Compare with all {model_count} phones ↔</a></p><p><strong>Launch date:</strong> {esc(m.get("launch_date", "Not independently confirmed"))} · <strong>Market status:</strong> {esc(m.get("market_status", "Current stock requires seller verification"))}</p><p>{esc(detail_evidence)}</p><h2>{spec_heading}</h2><p class="muted">{spec_note}</p>{specs_sheet}{editorial_additions}{source_links}<p class="muted">Retailer prices and stock change by seller and pincode. Before buying, match the exact RAM/storage variant, seller, warranty, delivery pincode and payable price on the retailer.</p>'''
         if m["route"] == "lava-virat-v1-pro-5g":
-            from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, render as render_buyer
+            from python.phone_buyer_rollout import REGIONAL_BUYER_NOTES, VIRAT_PRO_SKU, render as render_buyer
             from python.phone_page_polish import launch_note
             key = "lava|virat v1 pro 5g"
-            exact_link = evidence_link(sku, "Check the reviewed Flipkart variant")
+            exact_link = evidence_link(VIRAT_PRO_SKU, "Check price and available offers at Flipkart")
+            detail_rows = [
+                dict(row, value=row["value"].removeprefix("Android 16 at launch; "))
+                if row["label"] == "Support" else row for row in sheet_rows
+            ]
+            specs_sheet = render_spec_sheet(detail_rows, extra_tiles=(
+                ("software", "OS", "Android 16", "At launch · 5G"),
+                ("build", "Weight", "207 g", "Reviewed India listing"),
+            ), show_badges=False)
             guide = render_buyer(REGIONAL_BUYER_NOTES[key], m["name"], [exact_link], specs_sheet, "", model_key=key)
+            buying = f"""<ul>
+<li><strong>Buy if:</strong> You want 6 GB of physical RAM and 128 GB of storage with a 6,000 mAh battery.</li>
+<li><strong>Skip or compare first if:</strong> You want a sharper screen or a longer Android upgrade commitment. The 120 Hz screen is still HD+, and launch materials list one major Android upgrade.</li></ul>
+<section id="standout" class="review-box"><h3>Standout: 6,000 mAh battery, with a charger in the reviewed box</h3>
+<p><strong>Useful for:</strong> Buying for battery capacity without automatically adding the cost of a separate adapter. The <a href="{VIRAT_PRO_SKU}">reviewed India listing</a> lists the battery capacity and included charger. Neither the capacity nor the 18 W phone rating tells you the runtime or full-charge time.</p></section>"""
+            guide = guide.replace('<p><a href="#buyer-variants">', buying + '<p><a href="#buyer-variants">', 1)
+            checkout = f"""<section id="before-you-pay" class="review-box"><h2>Before you pay</h2><ul>
+<li>Match <a href="{VIRAT_PRO_SKU}">LXX527, Spiti Frost, 6 GB / 128 GB</a>. The standard Virat V1 5G is not this model.</li>
+<li>Enter your PIN and check your seller, warranty and final payable amount. Use the <a href="/phones/under-15000/#budget-cost">budget calculator</a> with that total. Only budget for a spare charger or case if you need one.</li></ul></section>"""
+            charger_faq = f"""<details><summary>Does the Lava Virat V1 Pro 5G include a charger?</summary>
+<p>The <a href="{VIRAT_PRO_SKU}">exact Spiti Frost listing</a> includes a charger, USB-C cable and case, but does not specify the adapter rating in its box list. An <a href="https://www.fonearena.com/blog/492333/lava-virat-v1-pro-5g-unboxing-and-first-impressions.html">India unboxing of Sikkim Midnight</a> observed an 18 W adapter. Check your selected pack if the adapter rating matters.</p></details>"""
+            guide = guide.replace('<section><h2>Buyer FAQ</h2>',
+                                  checkout + '<section id="buyer-faq"><h2>Buyer FAQ</h2>' + charger_faq, 1)
+            dated = (f'<section id="india-price-availability" class="review-box"><h2>India price and availability</h2>'
+                     f'<p>{esc(m["specs"]["Availability"])} {exact_link}</p></section>')
             detail = (
                 f'<p><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {esc(m["name"])}</p>'
-                f'<h1>{esc(m["name"])} India buying guide</h1>' + launch_note(key) + guide
+                f'<h1>{esc(m["name"])} India buying guide</h1>' + dated + guide + launch_note(key)
                 + f'<p><a href="{compare_route}#compare-{m["route"]}">Compare with all {model_count} phones in the guide</a></p>'
                 + f'<section><h2>How we checked this model</h2><p>{spec_note} Coupon World did not lab-test it. '
                 + f'Being in this guide does not confirm it currently costs under ₹15,000.</p><p>{detail_evidence}</p></section>'
