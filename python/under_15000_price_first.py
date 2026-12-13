@@ -35,9 +35,9 @@ def shark_detail(model, checked, hub, compare, artwork_caption):
 .u15 .price-first-legal{{font-size:.88rem}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
-<header class="review-hero"><div><h1>{name} price in India: Flipkart and Amazon listings</h1>
+<section class="review-hero" aria-labelledby="shark-title"><div><h1 id="shark-title">{name} price in India: Flipkart and Amazon listings</h1>
 <p>No current purchase price or instant card discount is confirmed for the exact India variants reviewed. Match the storage before you compare: the listings below are 4 GB / 64 GB and 4 GB / 128 GB.</p></div>
-<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></header>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
 <table><caption>Retailer listing price check</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
