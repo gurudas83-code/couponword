@@ -173,9 +173,9 @@ def c85_detail(model, hub, compare, artwork_caption):
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
-<header class="review-hero"><div><h1>{name} price in India: variant and budget check</h1>
+<section class="review-hero" aria-labelledby="c85-title"><div><h1 id="c85-title">{name} price in India: variant and budget check</h1>
 <p>The Flipkart Power Black 4 GB + 128 GB listing showed ₹16,050 on 13 Dec 2026, above ₹15,000. No delivery PIN was verified; compare your total before buying.</p></div>
-<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></header>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
 <table><caption>Power Black listings and dated price evidence</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>

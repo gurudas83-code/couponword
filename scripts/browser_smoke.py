@@ -1054,6 +1054,12 @@ def run(root: Path):
                     assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
                     assert hero.locator("#karbonn-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
                     assert hero.locator("#karbonn-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    c85 = "phones/under-15000/poco-c85-5g/"
+                    page.goto(url + c85, wait_until="domcontentloaded")
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("#c85-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("#c85-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
                     a6x = "phones/under-15000/oppo-a6x-5g/"
                     page.goto(url + a6x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x

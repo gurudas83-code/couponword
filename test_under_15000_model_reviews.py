@@ -635,6 +635,8 @@ class ReviewedBudgetPages(unittest.TestCase):
                     self.assertNotIn('"@type":"Offer"', page)
             self.assertIn("/?q=top%203%20phones%20under%2015000#mobileResearchSearch", (folder / "index.html").read_text())
             c85 = pages["poco-c85-5g"]
+            self.assertIn('<section class="review-hero" aria-labelledby="c85-title"><div><h1 id="c85-title">', c85)
+            self.assertEqual(len(re.findall(r"<h1(?: |>)", c85)), 1)
             self.assertIn("Dimensity 6300", c85)
             self.assertIn("1600 × 720 pixels", c85)
             self.assertIn("POCO India does not specify optical stabilization", c85)
