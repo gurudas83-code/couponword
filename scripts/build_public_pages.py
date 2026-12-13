@@ -834,6 +834,8 @@ def build(output: Path) -> Path:
     # public page.
     from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
     publish_x500_iphone_comparison(output)
+    from python.coupon_world_audit13 import add_hub_links
+    add_hub_links(output)
 
     from python.phone_box_protection import publish as publish_phone_buyer_extras
     buyer_extras = publish_phone_buyer_extras(output)

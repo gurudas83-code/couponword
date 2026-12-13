@@ -221,8 +221,8 @@ def publish(destination: Path) -> None:
         if not target.is_file():
             continue
         markup = target.read_text(encoding="utf-8")
-        link = ('<section><h2>New flagship comparison</h2><p><a href="/compare/vivo-x500-pro-vs-iphone-18-pro/">'
-                'vivo X500 Pro vs iPhone 18 Pro: price, camera and battery comparison ↗</a></p></section>')
+        link = ('<section><h2>Flagship comparison</h2><p><a href="/compare/vivo-x500-pro-vs-iphone-18-pro/">'
+                'vivo X500 Pro vs iPhone 18 Pro: documented camera and battery differences ↗</a></p></section>')
         if "vivo-x500-pro-vs-iphone-18-pro" not in markup:
             target.write_text(markup.replace("</main>", link + "</main>", 1), encoding="utf-8")
     sitemap = destination / "sitemap.xml"

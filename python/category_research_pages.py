@@ -188,6 +188,17 @@ data-search="{esc(searchable.lower())}">
 <a class="cr-source-button" href="{esc(item["source_url"])}" target="_blank" rel="noopener noreferrer">Open official source ↗</a>
 </article>'''
 
+def power_comparison():
+    return """<section class="cr-guidance" aria-labelledby="accessory-quick-compare">
+<h2 id="accessory-quick-compare">Quick comparison: chargers and a power bank</h2>
+<p>Match the charging mode to your phone. A power bank is for travel; a wall adapter does not store energy.</p>
+<div class="cr-scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">Output and compatibility</th><th scope="col">Cable</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/accessories/apple-20w-usb-c-adapter/">Apple 20 W USB-C adapter</a></th><td>20 W USB-C wall adapter; Apple documents fast charging for iPhone 8 and later.</td><td>Sold separately</td></tr>
+<tr><th scope="row"><a href="/accessories/samsung-ep-t2510-25w/">Samsung EP-T2510</a></th><td>25 W USB PD 3.0 PPS wall adapter</td><td>Not included for this model</td></tr>
+<tr><th scope="row"><a href="/accessories/xiaomi-power-bank-4i-20000-33w/">Xiaomi 4i PB2030IN</a></th><td>Up to 33 W; 20,000 mAh / 74 Wh. Confirm the mode and port for your phone.</td><td>Check the retailer’s box list</td></tr>
+</tbody></table></div></section>"""
+
+
 def hub_html(category: str, meta: dict, items: list[dict]) -> str:
     title = meta["title"]
     route = "/" + category + "/"
@@ -294,6 +305,7 @@ def hub_html(category: str, meta: dict, items: list[dict]) -> str:
 {hub_link}
 <a href="/guides/about-coupon-world/">How our evidence works</a></div></div>{hero_art}</section>
 {accessory_guide}
+{power_comparison() if category == "accessories" else ""}
 <section aria-labelledby="cr-explore-title"><h2 id="cr-explore-title">Explore the source-reviewed catalogue</h2>
 <p class="cr-section-intro">Use search and filters to narrow the list. Each card shows a small preview; open the full page for every documented fact, its maker link, compatibility caution and what remains unknown.</p>
 <p>Filter by manufacturer or product type, then compare up to three <strong>same-type</strong> models side by side. Start with the facts relevant to your phone, laptop, console or listening habits and follow the linked source before buying.</p>

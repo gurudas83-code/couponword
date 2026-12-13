@@ -738,7 +738,7 @@ def _budget_step(g,rows,cards,hi):
     out=[]
     have={c['model_key'] for c in rows}
     cap=g.get('cap')
-    if cap and cap+5000<=100000:
+    if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
         more=[c for c in candidates(dict(g,cap=cap+5000),cards) if c['model_key'] not in have]
         if more:
             names=", ".join(display_model_title(c) for c in more[:4])
@@ -748,6 +748,9 @@ def _budget_step(g,rows,cards,hi):
             out.append(f"₹{cap+5000:,} तक बढ़ाने पर भी हमारे रिकॉर्ड में कोई नया मेल नहीं जुड़ता, इसलिए बजट बढ़ाने का यहाँ खास फ़ायदा नहीं दिखता।" if hi
                        else f"Going up to ₹{cap+5000:,} adds no new match in our records, so stretching the budget doesn't buy you more choice here.")
     avoided=[x for x in g.get('avoid',[]) if x.startswith('brand_')]
+    if norm(g['query']) == TARGET_5G_30000:
+        out.append("₹35,000 तक तभी बढ़ाएँ जब उससे किसी अलग भारतीय वेरिएंट में आपकी ज़रूरी सुविधा मिले। पहले उसी वेरिएंट की बिना शर्त कीमत मिलाएँ।" if hi
+                   else "Stretch to ₹35,000 only if a different India variant adds a feature you need. Check its unconditional price before stretching.")
     if avoided:
         full=candidates(dict(g,avoid=[x for x in g['avoid'] if not x.startswith('brand_')]),cards)
         lost=len(full)-len(rows)
@@ -882,9 +885,15 @@ FULL_COMPARISONS = {
 def focused_body(g,rows,cards,hi,focus,title,existing):
     charging=norm(g['query'])=='fast charging phone under 30000'
     target_query = norm(g["query"]) == TARGET_5G_30000
+    samsung_pair = norm(g["query"]) == "samsung galaxy a36 vs galaxy a56" or set(g.get("pair", ())) == {"samsung|galaxy a36 5g", "samsung|galaxy a56 5g"}
+    reviewed = "2026-12-13" if target_query or samsung_pair else REVIEWED
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
+    direct = _direct_line(g, rows, focus, hi)
+    if samsung_pair:
+        direct = ("A56 में 12 MP अल्ट्रावाइड और Samsung का दर्ज मेटल फ्रेम मिलता है। A36 में 8 MP अल्ट्रावाइड है। दोनों में 45 W चार्जिंग और छह साल के सुरक्षा अपडेट का वादा है। दाम तभी मिलाएँ जब RAM और स्टोरेज एक जैसे हों।" if hi else
+                  "The A56 adds a 12 MP ultrawide and a Samsung-documented metal frame. The A36 uses an 8 MP ultrawide. Both have 45 W charging and a six-year security commitment. Compare the price of the same RAM and storage before paying more.")
     intent_label = "इस पेज पर" if hi else "On this page"
     compare_id = f"{guide[0]}-compare" if guide else "answer-compare"
     compare_rail = (f'<a href="#{compare_id}"><strong>{"मॉडल तुलना" if hi else "Model comparison"}</strong>'
@@ -896,29 +905,35 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         + compare_rail +
         f'<a href="#answer-checks"><strong>{"खरीदने से पहले" if hi else "Before buying"}</strong><span>{"जो अभी जाँचना है" if hi else "What still needs checking"}</span></a>'
         f'</section>')
-    extra_toc = '' if target_query else f'<a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a>'
+    extra_toc = '' if (target_query or samsung_pair) else f'<a href="#answer-requirements">{"शर्तें" if hi else "Requirements"}</a><a href="#answer-method">{"तरीका" if hi else "Method"}</a>'
     toc = f'<nav class="answer-toc" aria-label="{intent_label}"><strong>{intent_label}</strong><a href="#answer-quick">{"जवाब" if hi else "Answer"}</a>{compare_toc}{extra_toc}<a href="#answer-faq">{"सवाल-जवाब" if hi else "FAQs"}</a></nav>'
-    body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p>'
+    body=(f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(reviewed)}</p>'
           f'<p class="answer-lead">{esc(lead)}</p>{rail}{toc}'
-          f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(_direct_line(g,rows,focus,hi))}</p></section>')
+          f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(direct)}</p></section>')
     if guide and rows:
         section_prefix, decision_guide = guide
         body+=decision_guide(rows,hi)
     if target_query and rows:
         body += fiveg_30000_decision_guide(rows, hi)
-    if rows:
+    if rows and not samsung_pair:
         note_name = display_model_title if target_query else model_title
-        notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi)
+        notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title if target_query else None)+'</section>')
     body+=_budget_step(g,rows,cards,hi)
-    if not target_query:
+    if not (target_query or samsung_pair):
         body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
         body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
-    body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq_html(focus,hi)}</div>'
-    if rows and not target_query:
+    from python.coupon_world_audit13 import samsung_content, samsung_faq, fiveg_faq
+    if samsung_pair:
+        body += samsung_content(hi)
+    faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if target_query:
+        faq += fiveg_faq(hi)
+    body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq}</div>'
+    if rows and not (target_query or samsung_pair):
         shown=len(rows) if expanded else (min(len(rows),4) if norm(g["query"]) == "5g mobile under 30000" else min(len(rows),6))
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
@@ -1021,7 +1036,7 @@ def publish_answers(destination):
                 search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
                                  else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
                                 if student_focus else meta_description(title,rows,hi))
-                latest=student.REVIEWED if student_focus else REVIEWED
+                latest=student.REVIEWED if student_focus else ("2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
                 if gaming_focus:
                     search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi
                                     else "Compare gaming phones under ₹30,000 by chipset, GPU, physical RAM, exact dated prices and sustained gaming tests.")
@@ -1055,6 +1070,13 @@ def publish_answers(destination):
             intro=(f'<p>Start with a concrete buying question. {count} questions are answered here; each answer keeps mandatory conditions, preferences, dated references and unknowns visible. '
                    'They do not claim live prices, a tested best phone or measured search volume.</p>'
                    f'<p>Reviewed {readable_check_date(REVIEWED)} · <a href="/phones/">Source-linked models</a> · <a href="/compare/">Model comparisons</a></p>')
+            if "Comparisons" in sections:
+                sections = sections.replace("<h2>Comparisons</h2>", "<h2>Model comparisons</h2>", 1)
+            intro += ('<form id="cw-answer-search" role="search" hidden><label for="cw-answer-query">Find a buying question</label> '
+                      '<input type="search" id="cw-answer-query" placeholder="Try battery, gaming or 5G" autocomplete="off"> '
+                      '<span id="cw-answer-count" role="status"></span></form>'
+                      '<script defer src="/assets/cw-answer-filter.js"></script>')
+            sections = '<div id="cw-answer-links">' + sections + '</div>'
             method=('<h2>How these answers are built</h2><p>A question becomes an answer page only when at least two phones meet every mandatory condition from manufacturer documents. '
                     'A question whose evidence would duplicate another answer does not get its own page. Prices appear only with the retailer and the date they were seen.</p>')
         body=f'<h1>{title}</h1>{intro}{sections}{method}<p><a href="{HI if hi else EN}coverage/">{"सवालों की कवरेज और प्रमाण की कमियाँ" if hi else "Question coverage and evidence gaps"}</a></p>'
