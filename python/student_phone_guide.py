@@ -156,6 +156,28 @@ def _fields(card,hi, model_title):
     return name,net,panel,battery,wired,term,maker
 
 
+def hindi_storage_check():
+    return (
+        '<section id="student-storage-check"><h2>128 GB आपके काम के लिए काफ़ी है?</h2>'
+        '<ol><li>अपने मौजूदा फ़ोन में <strong>Settings → Storage</strong> खोलें। '
+        'ऐप्स, क्लास की रिकॉर्डिंग और डाउनलोड कितना स्टोरेज ले रहे हैं, देखें।</li>'
+        '<li>सोचें कि अगली परीक्षा तक कौन-सी रिकॉर्डिंग, PDF और वीडियो फ़ोन में ही रखने हैं। '
+        'अगर आप पुराने डाउनलोड हटाते रहते हैं तो 128 GB से शुरू करें। अगर काफ़ी जगह पहले से भर जाती है और '
+        'वीडियो हटाने नहीं हैं, तो ज़्यादा स्टोरेज वाला वेरिएंट भी देखें।</li></ol>'
+        '<p>128 GB का पूरा हिस्सा फ़ाइलों के लिए खाली नहीं मिलता। '
+        '<a href="https://support.google.com/android/answer/7431795/">Android में स्टोरेज देखने की मदद</a>।</p></section>'
+    )
+
+
+def hindi_specs_destination(card, phone_page):
+    key = card["model_key"]
+    if key == "realme|p3":
+        return "/hi/phones/model-specs/realme-p3/"
+    if key == "cmf|phone 1":
+        return "/phones/under-15000/cmf-phone-1/"
+    return phone_page(card, True) or phone_page(card, False) or ROWS[key][-1]
+
+
 def body(rows, hi, title, model_title, phone_page):
     h=int(hi)
     def l(en,hn):return (en,hn)[h]
@@ -177,7 +199,8 @@ def body(rows, hi, title, model_title, phone_page):
     decision=""
     for k,label,reason in picks:
         if k not in lookup:continue
-        decision+=f'<article><h3>{esc(label)}</h3><p><a href="#{_slug(k)}">{esc(ROWS[k][0])}</a></p><p>{esc(reason)}</p></article>'
+        destination = hindi_specs_destination(lookup[k], phone_page) if hi else "#" + _slug(k)
+        decision+=f'<article><h3>{esc(label)}</h3><p><a href="{esc(destination, quote=True)}">{esc(ROWS[k][0])}</a></p><p>{esc(reason)}</p></article>'
     head=[l("Phone","फ़ोन"),l("Network","नेटवर्क"),l("Physical RAM / storage","असली RAM / स्टोरेज"),l("Display","डिस्प्ले"),
           l("Battery / wired charging","बैटरी / वायर्ड चार्जिंग"),l("Security support at launch","लॉन्च से सिक्योरिटी सपोर्ट"),l("Exact retailer listing","सही स्टोर लिस्टिंग")]
     trs=[]
@@ -195,6 +218,10 @@ def body(rows, hi, title, model_title, phone_page):
             sources = f'<br><small><a href="{esc(route)}">{l("Full India specs","भारत के पूरे स्पेक्स")}</a></small>'
         else:
             sources = f'<br><small>{_link(maker,l("Manufacturer specs","कंपनी के स्पेक्स"))}</small>' if maker else ""
+        if hi:
+            destination = hindi_specs_destination(c, phone_page)
+            model = f'<a href="{esc(destination, quote=True)}">{esc(n)}</a>'
+            sources = ""
         exact=_link(url,store+" ↗",True) if url else l("No exact listing verified","सटीक लिस्टिंग सत्यापित नहीं")
         ref=f'₹{price:,} · {day}' if price else l("Price not verified for this SKU","इस वेरिएंट का दाम सत्यापित नहीं")
         if price and day < REVIEWED:
@@ -215,7 +242,7 @@ def body(rows, hi, title, model_title, phone_page):
              "दाम बताई गई तारीख़ की स्टोर लिस्टिंग से हैं, आज की चेकआउट कीमत नहीं। आपके PIN पर स्टॉक और डिलीवरी सत्यापित नहीं हैं। ₹18,000 के बजट में बैंक या एक्सचेंज छूट अलग रखें। पेमेंट से पहले रंग और RAM/स्टोरेज मिलाएँ।")
     detail=l("More storage helps more than virtual RAM for downloads and recordings. FHD+ is typically sharper for small text; 120 Hz describes scrolling, not sharpness. Update years start at the model’s launch, not the date you buy. A higher wattage does not tell you the measured charging time or what is in the box.",
              "डाउनलोड और रिकॉर्डिंग के लिए ज़्यादा स्टोरेज वर्चुअल RAM से ज़्यादा काम का है। छोटे अक्षर FHD+ पर आम तौर पर साफ़ दिखते हैं; 120 Hz स्क्रॉलिंग है, शार्पनेस नहीं। अपडेट की अवधि लॉन्च से गिनें, खरीद से नहीं। वॉटेज से चार्जिंग का असली समय या बॉक्स में मिला चार्जर तय नहीं होता।")
-    return (header+f'<section class="amoled-guide"><h2>{l("What to check first, by student need","अपनी ज़रूरत के हिसाब से पहले क्या देखें")}</h2>'
+    return (header+(hindi_storage_check() if hi else '')+f'<section class="amoled-guide"><h2>{l("What to check first, by student need","अपनी ज़रूरत के हिसाब से पहले क्या देखें")}</h2>'
             f'<div class="amoled-decisions">{decision}</div></section><section class="answer-numbers" id="answer-compare"><h2>{l("Compare the India variants","भारत के वेरिएंट की तुलना")}</h2>'
             f'<p>{esc(legend)}</p>{table}</section><section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2><p>{esc(detail)}</p>'
             f'<p>{l("We did not hands-on test these phones. Compare the exact variant and the total with any charger you need.","हमने इन फ़ोन का हाथ से टेस्ट नहीं किया। सही वेरिएंट और ज़रूरत हो तो चार्जर जोड़कर कुल कीमत मिलाएँ।")}</p></section>')
