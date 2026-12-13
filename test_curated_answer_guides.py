@@ -77,6 +77,23 @@ class CuratedAnswerTests(unittest.TestCase):
                 self.assertNotIn("data-live-price-check=", top)
                 self.assertNotIn('"@type":"Offer"', html)
 
+    def test_fast_charging_25k_has_dated_exact_box_pairs(self):
+        for pref in ("", "hi/"):
+            route = pref + "answers/fast-charging-phone-under-25000/index.html"
+            s = (PUBLIC / route).read_text()
+            short = s.split("data-charging-25k>", 1)[1].split("</table>", 1)[0]
+            self.assertEqual(short.count('<th scope="row">'), 3)
+            for fact in ("₹20,999", "₹23,999", "₹16,999", "80 W SUPERVOOC", "90 W HyperCharge", "6,550 mAh"):
+                self.assertIn(fact, short)
+            self.assertIn("MOBH7YZ9PPS9ZCNF", short)
+            self.assertIn("itme2d563c696f88", short)
+            self.assertIn("itm69060f73d27e8", short)
+            self.assertNotIn("Lava Agni 4", short)
+            self.assertNotIn("data-live-price-check=", short)
+            self.assertIn('class="answer-price-archive"', s)
+            self.assertIn("20%", s)
+            self.assertIn("80%", s)
+
     def test_ledger_retains_dated_not_live_references(self):
         ledger=json.loads((PUBLIC/'data/mobile_query_answer_coverage.json').read_text())['answers']
         for slug,count in ROUTES.values():
