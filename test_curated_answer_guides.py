@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    "phone for office use under 25000": ("phone-for-office-use-under-25000", 3),
     "phone for student under 25000": ("phone-for-student-under-25000", 3),
     '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 3),
     '120hz amoled phone under 25000': ('120hz-amoled-phone-under-25000', 3),
@@ -86,3 +87,14 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn("6 GB", html)
             self.assertIn("PDF", html)
             self.assertIn("samsung-launches-galaxy-f16", html)
+
+    def test_office_25k_has_exact_support_and_company_policy(self):
+        for prefix in ("", "/hi"):
+            page = PUBLIC / f"{prefix}/answers/phone-for-office-use-under-25000".strip("/") / "index.html"
+            html = page.read_text()
+            self.assertIn('id="office-25k-faq"', html)
+            self.assertIn("sm-e166pzghins", html)
+            self.assertIn("2030", html)
+            self.assertIn("support.google.com/work/android/answer/6191949", html)
+            self.assertIn(f'href="{prefix}/answers/phone-for-office-use-under-20000/"', html)
+            self.assertEqual(html.count("<details><summary>"), 3)

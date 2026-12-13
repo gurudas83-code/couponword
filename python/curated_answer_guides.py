@@ -8,10 +8,11 @@ OFFICE = "phone for office use under 20000"
 OIS = "phone under 25000 with amoled ois and 8gb ram"
 COLLEGE = "25000 tak 8gb ram mobile college use"
 STUDENT = "phone for student under 25000"
+OFFICE25 = "phone for office use under 25000"
 
 
 def reviewed_on(query):
-    return "2026-12-13" if query in {COLLEGE, STUDENT} else REVIEWED
+    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25} else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
@@ -49,6 +50,30 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    OFFICE25: (
+        25000,
+        ("If this is for a managed work account, check your employer’s device rules first. For routine mail, calls and documents, the Galaxy F16 is the lowest dated price here. Compare the vivo T4x for two physical numbers and a larger listed battery, or the POCO X7 Pro if you need 256 GB for offline files.",
+         "अगर फ़ोन पर कंपनी का मैनेज किया हुआ अकाउंट चलाना है, तो पहले IT की डिवाइस शर्तें पूछें। ईमेल, कॉल और दस्तावेज़ों के लिए दर्ज कीमतों में Galaxy F16 सबसे कम खर्च वाला है। दो नंबर और बड़ी बताई गई बैटरी के लिए vivo T4x, या ऑफलाइन फ़ाइलों के लिए 256 GB वाला POCO X7 Pro देखें।"),
+        (("Why choose it for work?", "ऑफ़िस के काम में फ़ायदा"), ("What to check", "क्या जाँचें")),
+        (
+            ("f16", "Lower cost and a dated security window", "कम खर्च और सिक्योरिटी की तारीख़",
+             "Samsung India lists security updates until 31 October 2030 for this variant. Check the required patch level with IT and add an adapter if needed.",
+             "इस वेरिएंट के लिए Samsung India 31 अक्टूबर 2030 तक सिक्योरिटी अपडेट सूचीबद्ध करता है। IT से ज़रूरी पैच पूछें और ज़रूरत हो तो अडैप्टर जोड़ें।",
+             "FHD+ Super AMOLED; Samsung lists security through October 2030", "SIM 2 and microSD share one slot", "SIM 2 और microSD का स्लॉट साझा है"),
+            ("vivo", "Two numbers on the go", "काम और निजी नंबर साथ रखें",
+             "vivo lists two physical nano-SIMs, Wi-Fi 6 and a 6,500 mAh typical battery. Specs don’t establish how long calls last or how well either network works at your desk.",
+             "vivo दो नैनो SIM, Wi-Fi 6 और 6,500 mAh सामान्य बैटरी क्षमता बताता है। इससे कॉल का समय या आपके डेस्क पर नेटवर्क की क्वालिटी तय नहीं होती।",
+             "Two nano-SIMs; Wi-Fi 6", "128 GB in reviewed variant; no microSD expansion", "जाँचे गए वेरिएंट में 128 GB; microSD से नहीं बढ़ेगा"),
+            ("poco", "More space for offline files", "ऑफलाइन फ़ाइलों के लिए ज़्यादा जगह",
+             "The checked India variant includes 256 GB. Pay the difference only if you keep large files locally; check whether your employer allows local downloads.",
+             "जाँचे गए भारतीय वेरिएंट में 256 GB है। बहुत-सी बड़ी फ़ाइलें फ़ोन पर रखते हैं तभी ज़्यादा खर्च करें; IT से पूछें कि डाउनलोड की अनुमति है या नहीं।",
+             "256 GB UFS 4.0; 2712 × 1220 AMOLED", "Check work enrollment and current patch on the actual handset", "उसी फ़ोन पर वर्क प्रोफ़ाइल और मौजूदा पैच जाँचें"),
+        ),
+        (("A longer support window does not prove that a unit already has the patch your IT team requires. Confirm the Android version and security patch after setup.",
+          "लंबी सपोर्ट अवधि का मतलब यह नहीं कि IT का माँगा हुआ पैच फ़ोन में अभी लगा है। सेटअप के बाद Android वर्ज़न और सिक्योरिटी पैच जाँचें।"),
+         ("Try a normal call with your headset, Wi-Fi and work SIM where you use them. We did not measure microphone quality, signal or video-meeting battery life.",
+          "अपने हेडसेट, Wi-Fi और काम की SIM के साथ वहीं कॉल आज़माएँ जहाँ इस्तेमाल करेंगे। माइक, सिग्नल या वीडियो मीटिंग की बैटरी का हमने परीक्षण नहीं किया।")),
+    ),
     STUDENT: (
         25000,
         ("You do not need to spend ₹25,000 for classes and notes. Compare the Galaxy F16 if longer updates matter, the realme P3 if you want AMOLED and an included charger, and the vivo T4x if you want a larger stated battery. For PDFs, check screen clarity before paying for a higher refresh rate.",
@@ -238,6 +263,9 @@ def render(query, hi, title, public_root):
         if route:
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
         sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
+        if query == OFFICE25 and k == "f16":
+            sources.append(link("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/",
+                                l("Exact SKU and support date", "सही वेरिएंट और सपोर्ट की तारीख़")))
         if k in SUPPORT and (query == OFFICE or k in {"poco", "nothing"}):
             u, se, sh = SUPPORT[k]
             sources.append(link(u,l(se,sh)))
@@ -262,7 +290,7 @@ def render(query, hi, title, public_root):
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
-              if query in {COLLEGE, STUDENT} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+              if query in {COLLEGE, STUDENT, OFFICE25} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -302,6 +330,24 @@ def render(query, hi, title, public_root):
                           + f'<p>{link(prefix + "/answers/phone-for-student-under-18000/", l("Student phones under ₹18,000","₹18,000 से कम में विद्यार्थियों के लिए फ़ोन"))} · '
                           + f'{link(prefix + "/answers/25000-tak-8gb-ram-mobile-college-use/", l("College phones with 8 GB physical RAM","कॉलेज के लिए 8 GB असली RAM वाले फ़ोन"))} · '
                           + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator","₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
+    if query == OFFICE25:
+        prefix = "/hi" if hi else ""
+        questions = (
+            (l("Will Teams or Outlook enroll on these phones?", "क्या इन फ़ोनों पर Teams या Outlook का वर्क अकाउंट चलेगा?"),
+             l("Only your employer can confirm enrollment. A managed Work Profile separates work and personal apps, but the organisation can require specific models, Android versions or patches.",
+               "एनरोलमेंट की पुष्टि IT टीम ही कर सकती है। वर्क प्रोफ़ाइल काम और निजी ऐप अलग रखती है, लेकिन कंपनी कुछ मॉडल, Android वर्ज़न या पैच अनिवार्य कर सकती है।")),
+            (l("Can I keep two numbers and a memory card?", "क्या दो नंबर और मेमोरी कार्ड साथ रख सकता हूँ?"),
+             l("On the F16, the memory card uses the second SIM slot. vivo lists two nano-SIM slots and no memory expansion on the T4x. Consider built-in storage first if you need both numbers.",
+               "F16 में मेमोरी कार्ड दूसरे SIM स्लॉट में लगता है। vivo T4x में दो नैनो SIM हैं, लेकिन मेमोरी बढ़ाने का विकल्प नहीं है। दो नंबर चाहिए तो पहले फ़ोन की अपनी स्टोरेज देखें।")),
+            (l("Do I need to spend the full ₹25,000?", "क्या पूरे ₹25,000 खर्च करना ज़रूरी है?"),
+             l("Not for basic mail, calls and documents if an approved, less expensive model meets your needs. Compare the actual price with any adapter and delivery cost.",
+               "ज़रूरी नहीं, अगर कम कीमत वाला IT से स्वीकृत मॉडल ईमेल, कॉल और दस्तावेज़ की ज़रूरत पूरी करता हो। अडैप्टर और डिलीवरी समेत कुल दाम मिलाएँ।")),
+        )
+        college_extras = (f'<section id="office-25k-faq"><h2>{l("Office phone buying questions","ऑफ़िस के फ़ोन की खरीद के सवाल")}</h2>'
+                          + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in questions)
+                          + f'<p>{link("https://support.google.com/work/android/answer/6191949", l("Google’s Work Profile guide", "Google की वर्क प्रोफ़ाइल गाइड"))} · '
+                          + f'{link(prefix + "/answers/phone-for-office-use-under-20000/", l("Office phones under ₹20,000", "₹20,000 से कम के ऑफ़िस फ़ोन"))} · '
+                          + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
