@@ -104,9 +104,9 @@ def karbonn_detail(model, hub, compare, artwork_caption):
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
-<header class="review-hero"><div><h1>{name} price in India: variant and where to check</h1>
+<section class="review-hero" aria-labelledby="karbonn-title"><div><h1 id="karbonn-title">{name} price in India: variant and where to check</h1>
 <p>No verified current price for the India Rebel 4G. The reviewed handset had 4 GB RAM and 128 GB storage. This is the 4G-only Rebel, not the Rebel Pro.</p></div>
-<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></header>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
 <table><caption>Where to check the reviewed configuration</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
