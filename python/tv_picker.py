@@ -405,13 +405,12 @@ def gaming_quick_table(rows):
     picks = [row for row in rows if clean(row.get("code")) in known and native_refresh(row) and clean(row.get("official"))]
     if not picks:
         return ""
-    lines = "".join(f'<tr><th scope="row"><a href="{esc(model_route(row, "en"))}">{esc(row["brand"])} {esc(row["code"])}</a></th>'
-                    f'<td>{native_refresh(row)} Hz</td><td>{esc(row["hdmi"])}</td>'
-                    f'<td><a href="{esc(row["official"])}">Manufacturer</a></td></tr>' for row in picks)
+    lines = "".join(f'<tr><th scope="row"><a href="{esc(row["official"])}">{esc(row["brand"])} {esc(row["code"])}</a></th>'
+                    f'<td>{native_refresh(row)} Hz</td><td>{esc(row["hdmi"])}</td></tr>' for row in picks)
     return ('<section aria-labelledby="tv-gaming-quick"><h2 id="tv-gaming-quick">Console gaming: native refresh and HDMI input</h2>'
-            '<p>Native refresh is the panel rate, not a motion or VRR label. For 4K at 120 Hz, verify the matching HDMI port and input mode on the exact India model.</p>'
-            '<div class="table-scroll"><table><thead><tr><th scope="col">India model code</th><th scope="col">Native panel</th>'
-            '<th scope="col">HDMI evidence</th><th scope="col">Source</th></tr></thead>'
+            '<p>Check the exact HDMI port for 4K at 120 Hz. Motion labels are not native refresh rates.</p>'
+            '<div class="table-scroll"><table><thead><tr><th scope="col">India model (maker source)</th><th scope="col">Native panel</th>'
+            '<th scope="col">HDMI evidence</th></tr></thead>'
             f'<tbody>{lines}</tbody></table></div></section>')
 
 
