@@ -575,10 +575,11 @@ def phone_page(card,hi=False):
     path=('/hi' if hi else '')+'/phones/'+slug_for(card)+'/'
     return path if (_PUBLIC_ROOT/path.lstrip('/')/'index.html').is_file() else None
 
-def model_card(card,hi=False,focus_cols=(),band=False):
 def research_search_page(card):
     """Safe internal fallback when a standalone phone page is not published."""
     return '/?'+urlencode({'q': model_title(card)})+'#mobileResearchSearch'
+
+def model_card(card,hi=False,focus_cols=(),band=False):
     ref=card.get("research_budget_reference") or {}
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     base=("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating")
