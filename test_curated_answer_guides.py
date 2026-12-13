@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    "phone for bgmi under 25000": ("phone-for-bgmi-under-25000", 2),
     "phone with clean ui under 25000": ("phone-with-clean-ui-under-25000", 2),
     "phone for office use under 25000": ("phone-for-office-use-under-25000", 3),
     "phone for student under 25000": ("phone-for-student-under-25000", 3),
@@ -53,16 +54,29 @@ class CuratedAnswerTests(unittest.TestCase):
                 expected = {
                     "120hz amoled phone under 25000": ["p3", "poco"],
                     "phone for office use under 20000": ["f16", "vivo"],
+                    "phone for bgmi under 25000": ["p3pro", "poco"],
                     "phone with clean ui under 25000": ["nothing", "g45"],
                 }.get(query, [])
                 self.assertEqual(ids, expected)
-                if "poco" in expected:
+                if query == "120hz amoled phone under 25000":
                     self.assertIn("poco-x7-and-x7-pro-review-7494414", html)
                     self.assertIn("32978953822609", html)
                     self.assertIn("अपने सॉफ़्टवेयर" if prefix else "your build", html)
                 if "f16" in expected:
                     self.assertIn("sm-e166pzghins", html)
                     self.assertIn("skuId=19139", html)
+
+    def test_bgmi_distinguishes_game_settings_from_measured_fps(self):
+        for prefix in ("", "hi/"):
+            html = (PUBLIC / (prefix + "answers/phone-for-bgmi-under-25000/index.html")).read_text()
+            self.assertIn('id="bgmi-game-settings"', html)
+            self.assertIn("www.battlegroundsmobileindia.com/en/news/10665", html)
+            self.assertIn("Ultra Extreme", html)
+            self.assertIn("BGMI", html)
+            self.assertIn("90 FPS", html)
+            self.assertIn("6,550 mAh", html)
+            self.assertLess(html.index('id="pick-p3pro"'), html.index('id="pick-poco"'))
+            self.assertNotIn('FAQPage', html)
 
     def test_college_choices_only_use_8gb_physical_and_show_dates(self):
         from python.curated_answer_guides import COLLEGE
