@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    "phone with clean ui under 25000": ("phone-with-clean-ui-under-25000", 2),
     "phone for office use under 25000": ("phone-for-office-use-under-25000", 3),
     "phone for student under 25000": ("phone-for-student-under-25000", 3),
     '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 3),
@@ -32,7 +33,7 @@ class CuratedAnswerTests(unittest.TestCase):
                     for key,*_ in DATA[query][3]:
                         d=ITEMS[key]
                         self.assertIn(d['url'],html)
-                        self.assertIn(f'₹{d["price"]:,} · 2026-12-10',html)
+                        self.assertIn(f'₹{d["price"]:,} · {d["checked"]}',html)
                     for target in re.findall(r'href="(/(?:hi/)?phones/[^"#?]+)', html):
                         self.assertTrue((PUBLIC / target.strip('/') / 'index.html').exists(),target)
 
@@ -52,6 +53,7 @@ class CuratedAnswerTests(unittest.TestCase):
                 expected = {
                     "120hz amoled phone under 25000": ["p3", "poco"],
                     "phone for office use under 20000": ["f16", "vivo"],
+                    "phone with clean ui under 25000": ["nothing", "g45"],
                 }.get(query, [])
                 self.assertEqual(ids, expected)
                 if "poco" in expected:
@@ -98,3 +100,19 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn("support.google.com/work/android/answer/6191949", html)
             self.assertIn(f'href="{prefix}/answers/phone-for-office-use-under-20000/"', html)
             self.assertEqual(html.count("<details><summary>"), 3)
+
+    def test_clean_ui_distinguishes_setup_from_update_support(self):
+        for prefix in ("", "/hi"):
+            page = PUBLIC / f"{prefix}/answers/phone-with-clean-ui-under-25000".strip("/") / "index.html"
+            html = page.read_text()
+            self.assertIn('id="clean-ui-faq"', html)
+            self.assertIn("nothing.community/d/45348/8", html)
+            self.assertIn("moto-g45-review-6645112", html)
+            self.assertIn("₹11,999 · 2026-12-12", html)
+            self.assertIn("₹24,999 · 2026-12-10", html)
+            self.assertEqual(html.count("<details><summary>"), 3)
+            self.assertNotIn("answer-requirements", html)
+        ledger=json.loads((PUBLIC/'data/mobile_query_answer_coverage.json').read_text())['answers']
+        row=next(x for x in ledger if x['route']=='/answers/phone-with-clean-ui-under-25000/')
+        checked={r['key']:r['checked_at'] for r in row['editorial_variant_references']}
+        self.assertEqual(checked, {"nothing": "2026-12-10", "g45": "2026-12-12"})

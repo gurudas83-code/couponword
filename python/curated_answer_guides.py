@@ -9,23 +9,28 @@ OIS = "phone under 25000 with amoled ois and 8gb ram"
 COLLEGE = "25000 tak 8gb ram mobile college use"
 STUDENT = "phone for student under 25000"
 OFFICE25 = "phone for office use under 25000"
+CLEAN_UI = "phone with clean ui under 25000"
 
 
 def reviewed_on(query):
-    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25} else REVIEWED
+    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI} else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
 NOTHING = "https://in.nothing.tech/products/phone-3a"
 
 
-def item(name, ram, storage, colour, price, retailer, maker, route, battery, charge, packed):
+def item(name, ram, storage, colour, price, retailer, maker, route, battery, charge, packed, checked=REVIEWED):
     return dict(name=name, ram=ram, storage=storage, variant=colour, price=price,
                 url=FLIP+retailer, maker=maker, route=route, battery=battery,
-                charge=charge, packed=packed)
+                charge=charge, packed=packed, checked=checked)
 
 
 ITEMS = {
+    "g45": item("Moto G45 5G", 8, 128, "Brilliant Green", 11999,
+                 "motorola-g45-5g-brilliant-green-128-gb/p/itm4f3bbebe58a57",
+                 "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=448",
+                 "/phones/under-15000/moto-g45-5g/", 5000, 18, "included", checked="2026-12-12"),
     "p3": item("realme P3 5G", 8, 128, "Space Silver", 16999,
                "realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8", REALME+"realme-p3-5g/specs", "", 6000, 45, "included"),
     "poco": item("POCO X7 Pro", 8, 256, "Obsidian Black", 23999,
@@ -50,6 +55,26 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    CLEAN_UI: (
+        25000,
+        ("Compare what the phone shows during setup, not just how long it gets updates. Nothing Phone (3a) has its own interface and the maker says app suggestions can appear. Moto G45 costs less in the dated checks, but an India review saw promotional folders. Neither is verified ad-free on today’s software.",
+         "फ़ोन चुनते समय सिर्फ़ अपडेट के साल नहीं, सेटअप में क्या दिखता है यह भी देखें। Nothing Phone (3a) का अपना इंटरफ़ेस है और कंपनी कहती है कि ऐप सुझाव दिख सकते हैं। दर्ज कीमतों में Moto G45 कम दाम का है, लेकिन एक भारतीय समीक्षा में प्रमोशनल फ़ोल्डर दिखे। मौजूदा सॉफ़्टवेयर पर किसी को भी विज्ञापन-मुक्त नहीं माना गया है।"),
+        (("Software at launch", "लॉन्च के समय सॉफ़्टवेयर"), ("What to check on your phone", "अपने फ़ोन पर क्या देखें")),
+        (
+            ("nothing", "If you prefer Nothing’s interface", "अगर Nothing का इंटरफ़ेस पसंद है",
+             "Nothing describes settings to dismiss or disable app suggestions. At the dated price, a separately needed adapter can take the total over ₹25,000.",
+             "Nothing ऐप सुझाव हटाने या बंद करने का तरीका बताता है। दर्ज कीमत पर अलग अडैप्टर की ज़रूरत हुई तो कुल खर्च ₹25,000 पार कर सकता है।",
+             "Nothing OS 3.1 on Android 15", "Check setup suggestions after updating", "अपडेट के बाद सेटअप के सुझाव देखें"),
+            ("g45", "Spend less if you can adjust setup", "कम खर्च, अगर सेटअप की सेटिंग बदल सकते हैं",
+             "Motorola lists My UX and Moto tools. A launch-period review saw shopping, entertainment and gaming folders that could be disabled; that does not establish what a current build includes.",
+             "Motorola My UX और अपने Moto टूल बताता है। लॉन्च के समय एक समीक्षा में खरीदारी, मनोरंजन और गेम के फ़ोल्डर दिखे, जिन्हें बंद किया जा सकता था। मौजूदा वर्ज़न में क्या मिलेगा, इससे तय नहीं होता।",
+             "My UX on Android 14", "Inspect suggested folders and notifications", "सुझाए गए फ़ोल्डर और नोटिफ़िकेशन देखें"),
+        ),
+        (("Check the same Indian model and software version: can you skip recommended downloads during setup, disable lock-screen recommendations and silence promotional notifications afterwards?",
+          "उसी भारतीय मॉडल और सॉफ़्टवेयर वर्ज़न पर देखें: क्या सेटअप में सुझाए गए डाउनलोड छोड़ सकते हैं, लॉक स्क्रीन के सुझाव बंद कर सकते हैं और बाद में प्रमोशनल नोटिफ़िकेशन रोक सकते हैं?"),
+         ("If you are buying for someone else, check text size and make calls and messages easy to find. A simple home screen does not guarantee fewer bundled apps.",
+          "किसी और के लिए खरीद रहे हैं तो टेक्स्ट का आकार देखें और कॉल व मैसेज आसानी से मिलने वाली जगह रखें। सादी होम स्क्रीन से कम प्री-इंस्टॉल ऐप की गारंटी नहीं मिलती।")),
+    ),
     OFFICE25: (
         25000,
         ("If this is for a managed work account, check your employer’s device rules first. For routine mail, calls and documents, the Galaxy F16 is the lowest dated price here. Compare the vivo T4x for two physical numbers and a larger listed battery, or the POCO X7 Pro if you need 256 GB for offline files.",
@@ -185,6 +210,7 @@ DATA = {
 }
 
 CATALOGUE_KEYS = {
+    "g45": "motorola|moto g45 5g",
     "p3": "realme|p3", "poco": "poco|x7 pro", "nothing": "nothing|phone 3a",
     "f16": "samsung|galaxy f16 5g", "vivo": "vivo|t4x", "f70e": "samsung|galaxy f70e 5g",
 }
@@ -198,7 +224,7 @@ def published_evidence(query, catalogue_keys):
         "editorial_variant_references": [
             dict(key=k, name=ITEMS[k]["name"], storage_gb=ITEMS[k]["storage"],
                  ram_gb=ITEMS[k]["ram"], price_inr=ITEMS[k]["price"],
-                 checked_at=REVIEWED, url=ITEMS[k]["url"], live_offer=False)
+                 checked_at=ITEMS[k]["checked"], url=ITEMS[k]["url"], live_offer=False)
             for k in picks],
     }
 
@@ -214,6 +240,15 @@ SUPPORT = {
 
 # Buyer implications not already explained by the comparison table.
 BUYER_LIMITS = {
+    CLEAN_UI: (
+        ("nothing", "Nothing said suggestions may reappear after certain updates. Its OS 5 page also notes a phased rollout; check the actual unit instead of assuming every box ships on the same build.",
+         "Nothing के मुताबिक कुछ अपडेट के बाद सुझाव फिर दिख सकते हैं। OS 5 भी चरणों में जारी होता है; हर बॉक्स में एक ही वर्ज़न मानने के बजाय फ़ोन पर जाँचें।",
+         (("https://nothing.community/d/45348/8", "Nothing’s app recommendations update", "Nothing का ऐप सुझाव अपडेट"),
+          ("https://in.nothing.tech/nothing-os", "Nothing OS rollout", "Nothing OS रोलआउट"))),
+        ("g45", "The quoted software experience comes from one India review around launch, not our own hands-on check or a test of today’s build.",
+         "सॉफ़्टवेयर का यह अनुभव लॉन्च के आसपास की एक भारतीय समीक्षा का है। यह हमारा परीक्षण या मौजूदा वर्ज़न की जाँच नहीं है।",
+         (("https://www.gadgets360.com/mobiles/reviews/moto-g45-review-6645112", "Gadgets 360 India handset review", "Gadgets 360 की भारतीय फ़ोन समीक्षा"),)),
+    ),
     AMOLED: (
         ("p3", "No ultrawide lens: for group photos indoors, you may need to step back.",
          "अल्ट्रावाइड लेंस नहीं है। कमरे में ग्रुप फ़ोटो के लिए पीछे हटना पड़ सकता है।",
@@ -274,7 +309,7 @@ def render(query, hi, title, public_root):
                "separate":l("Power adapter not in box","पावर अडैप्टर बॉक्स में नहीं")}[d["packed"]]
         variant = f'{d["ram"]} GB / {d["storage"]} GB · {d["variant"]}'
         row_head = esc(d["name"]) + '<br><small>' + esc(variant) + '<br>' + ' · '.join(sources) + '</small>'
-        retail = link(d["url"],"Flipkart ↗",True) + f'<br><small>₹{d["price"]:,} · {REVIEWED}</small>'
+        retail = link(d["url"],"Flipkart ↗",True) + f'<br><small>₹{d["price"]:,} · {d["checked"]}</small>'
         cells = (esc(display),esc(l(spec,spec_hi)),f'{d["battery"]:,} mAh · {d["charge"]} W<br><small>{esc(box)}</small>',retail)
         rows.append(f'<tr id="{anchor}"><th scope="row">{row_head}</th>'+''.join(f'<td data-label="{esc(label, quote=True)}">{val}</td>' for label,val in zip(labels[1:],cells))+'</tr>')
     footer = l("These are dated phone-only listings, before bank or exchange discounts. Stock, checkout and delivery to your PIN are not confirmed. Add the cost of an adapter if you need one.",
@@ -290,7 +325,7 @@ def render(query, hi, title, public_root):
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
-              if query in {COLLEGE, STUDENT, OFFICE25} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -347,6 +382,24 @@ def render(query, hi, title, public_root):
                           + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in questions)
                           + f'<p>{link("https://support.google.com/work/android/answer/6191949", l("Google’s Work Profile guide", "Google की वर्क प्रोफ़ाइल गाइड"))} · '
                           + f'{link(prefix + "/answers/phone-for-office-use-under-20000/", l("Office phones under ₹20,000", "₹20,000 से कम के ऑफ़िस फ़ोन"))} · '
+                          + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
+    if query == CLEAN_UI:
+        prefix = "/hi" if hi else ""
+        questions = (
+            (l("Does a clean interface mean no pre-installed apps?", "क्या साफ़ इंटरफ़ेस का मतलब है कि कोई ऐप पहले से नहीं होगा?"),
+             l("No. The interface, built-in apps and optional recommendations are separate. Try the setup on the exact model and current software version before you decide.",
+               "नहीं। इंटरफ़ेस, फ़ोन के साथ आने वाले ऐप और वैकल्पिक सुझाव अलग-अलग हैं। फ़ैसला करने से पहले उसी मॉडल और मौजूदा सॉफ़्टवेयर में सेटअप देखें।")),
+            (l("Can I uninstall every pre-installed app?", "क्या पहले से इंस्टॉल सारे ऐप हटा सकते हैं?"),
+             l("No. Some system apps cannot be removed. Check whether the app can be uninstalled or disabled, or whether only its notifications can be silenced. Leave security and update services enabled.",
+               "नहीं। कुछ सिस्टम ऐप नहीं हटते। देखें कि ऐप हट या बंद हो सकता है, या सिर्फ़ उसके नोटिफ़िकेशन बंद कर सकते हैं। सिक्योरिटी और अपडेट सेवाएँ चालू रखें।")),
+            (l("Do longer updates prove fewer recommendations?", "क्या लंबे अपडेट का मतलब कम ऐप सुझाव है?"),
+             l("No. Update commitments describe software or security support. They do not measure the number of apps or guarantee an ad-free setup.",
+               "नहीं। अपडेट का वादा सॉफ़्टवेयर या सिक्योरिटी सपोर्ट बताता है। इससे ऐप की संख्या या विज्ञापन-मुक्त सेटअप की गारंटी नहीं मिलती।")),
+        )
+        college_extras = (f'<section id="clean-ui-faq"><h2>{l("Clean software buying questions","साफ़ सॉफ़्टवेयर के खरीद सवाल")}</h2>'
+                          + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in questions)
+                          + f'<p>{link("https://support.nothing.tech/hc/en-us/articles/33944166911761-How-do-I-uninstall-an-app", l("Nothing app removal help", "ऐप हटाने पर Nothing की मदद"))} · '
+                          + f'{link(prefix + "/answers/phone-for-office-use-under-25000/", l("Compare work and security requirements", "ऑफ़िस और सिक्योरिटी की ज़रूरतें मिलाएँ"))} · '
                           + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
