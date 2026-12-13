@@ -562,6 +562,10 @@ def phone_page(card,hi=False):
     path=('/hi' if hi else '')+'/phones/'+slug_for(card)+'/'
     return path if (_PUBLIC_ROOT/path.lstrip('/')/'index.html').is_file() else None
 
+def research_search_page(card):
+    """Safe internal fallback when a standalone phone page is not published."""
+    return '/?'+urlencode({'q': model_title(card)})+'#mobileResearchSearch'
+
 def model_card(card,hi=False,focus_cols=()):
     ref=card.get("research_budget_reference") or {}
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
@@ -625,7 +629,7 @@ def model_card(card,hi=False,focus_cols=()):
         sources_heading=("निर्माता स्रोत" if hi else "Maker sources"),
         sources_note=esc("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है।" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation."))
     page=phone_page(card,hi)
-    heading=f'<a href="{page}">{esc(model_title(card))}</a>' if page else esc(model_title(card))
+    heading=f'<a href="{esc(page or research_search_page(card))}">{esc(model_title(card))}</a>'
     more=f'<p><a href="{page}">{"इस फोन की पूरी स्पेसिफिकेशन और स्रोत देखें →" if hi else "See full specifications and sources for this phone →"}</a></p>' if page else ''
     return (f'<article class="answer-model"><h3>{heading}</h3><p>{esc(memory)}</p>'
             f'<p>{"बजट प्रमाण जाँच" if hi else "Budget evidence checked"}: {esc(ref_checked)}. '

@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
-from python.mobile_query_answers import historical_groups, load_groups, candidates, parsed_group, description, maker_url, brand_key
+from python.mobile_query_answers import historical_groups, load_groups, candidates, parsed_group, description, maker_url, brand_key, model_card, research_search_page
+from python.answer_editorial import metric_value
 
 ROOT=Path(__file__).resolve().parent
 PUBLIC=ROOT/'public'
@@ -98,6 +99,20 @@ class AnswersTests(unittest.TestCase):
         self.assertEqual({c['model_key'] for c in candidates(g,self.cards)},set(g['pair']))
         exact=parsed_group('Galaxy A36 8GB 256GB','T')
         self.assertEqual(exact['target'],'galaxy a36 5g')
+
+    def test_answer_rows_link_every_phone_and_reuse_sourced_descriptive_facts(self):
+        card = {
+            'brand': 'Lava', 'model': 'Bold N2',
+            'specifications': {
+                'battery_and_charging': {'value': '5000mAh battery with Type-C port and 10W charging.', 'source_url': 'https://www.lavamobiles.com/smartphones/bold-n2'},
+                'display_size_description': {'value': '17.13cm (6.75-inch) HD+ display.', 'source_url': 'https://www.lavamobiles.com/smartphones/bold-n2'},
+            },
+        }
+        self.assertEqual(metric_value(card, 'battery', lambda c, k: None), 5000.0)
+        self.assertEqual(metric_value(card, 'screen', lambda c, k: None), 6.75)
+        self.assertEqual(research_search_page(card), '/?q=Lava+Bold+N2#mobileResearchSearch')
+        rendered = model_card(card, hi=True)
+        self.assertIn('href="/?q=Lava+Bold+N2#mobileResearchSearch"', rendered)
 
     def test_literal_ois_and_regional_alias_do_not_leak_into_matches(self):
         g=parsed_group('phone under 25000 with AMOLED OIS and 8GB RAM','T')
