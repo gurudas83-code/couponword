@@ -725,7 +725,14 @@ def run(root: Path):
                         page.locator('.cw-earbud-index a[href="#eb20"]').click()
                         assert page.evaluate("location.hash") == "#eb20"
                         assert page.locator("#eb20").is_visible()
-                        assert "5.4" in page.locator("#eb20").inner_text()
+                        specs = page.locator("#eb20 details.cw-earbud-specs")
+                        assert specs.get_attribute("open") is None
+                        assert not specs.locator("dl").is_visible()
+                        specs.locator("summary").click()
+                        assert specs.locator("dl").is_visible()
+                        assert "5.4" in specs.locator("dl").inner_text()
+                        specs.locator("summary").click()
+                        assert not specs.locator("dl").is_visible()
                         page.locator('.cw-blind-compare summary').first.click()
                         assert page.locator(".cw-earbud-table tbody tr").count() == 20
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
@@ -734,6 +741,19 @@ def run(root: Path):
                         page.locator("#cr-grid input[data-compare]").nth(1).check()
                         assert page.locator("#cr-comparison-table table tbody tr").count() >= 3
                         assert page.locator(".purchase-cta, .shop-button").count() == 0
+                    page.goto(url + "answers/", wait_until="domcontentloaded", timeout=30000)
+                    find_question = page.locator("#cw-answer-query")
+                    find_question.wait_for(state="visible", timeout=8000)
+                    shown_questions = page.locator("#cw-answer-links li:visible")
+                    assert shown_questions.count() == 48, width
+                    find_question.fill("battery")
+                    assert 0 < shown_questions.count() < 48, width
+                    find_question.fill("no-such-mobile-question")
+                    assert shown_questions.count() == 0
+                    assert "No matches" in page.locator("#cw-answer-count").inner_text()
+                    find_question.fill("")
+                    assert shown_questions.count() == 48
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     # One indexable editorial page lists the 15 added official sources,
                     # rather than manufacturing thin product SEO pages.
                     page.goto(url + "phones/new-india-mobiles/", wait_until="domcontentloaded", timeout=30000)
