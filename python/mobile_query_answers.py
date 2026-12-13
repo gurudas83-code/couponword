@@ -906,6 +906,10 @@ FULL_COMPARISONS = {
 
 
 def focused_body(g,rows,cards,hi,focus,title,existing):
+    from python import under25_household_durability
+    if norm(g["query"]) == under25_household_durability.QUERY and rows:
+        return under25_household_durability.body(rows, hi, title, phone_page=phone_page)
+
     from python import hindi_parents_support as parents_pilot
     parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
     from python import hindi_compact_40k as compact
@@ -1214,6 +1218,11 @@ def publish_answers(destination):
                     search_summary, latest = samsung_battery.META[int(hi)], "2026-12-13"
                 if buyer_query == charging_25k_picks.QUERY:
                     search_summary, latest = charging_25k_picks.META[int(hi)], "2026-12-13"
+                from python import under25_household_durability
+                if buyer_query == under25_household_durability.QUERY:
+                    latest = under25_household_durability.REVIEWED
+                    search_summary = ("₹25,000 तक बच्चों वाले घर के लिए फ़ोन: IP रेटिंग, गिरने से बचाव, कवर और तारीख़ वाले भारतीय दाम अलग-अलग देखें।" if hi else
+                                      "Compare India phones under ₹25,000 for a home with children: IP ratings, drop-test limits, cases, warranty and dated variant prices.")
                 save(dest,route(g,hi),document(title,body,route(g,hi),hi,True,description=search_summary,reviewed=latest))
         ledger.append(dict(group_id=g['id'],question=g['query'],aliases=g.get('aliases',[]),query_ids=g['query_ids'],route=route(g),hindi_route=route(g,True),indexable=indexed,matched_model_keys=[c['model_key'] for c in rows],mandatory=g['must'],preferred=g['preferred'],price_weight=0,live_offer=False,status='INDEXABLE_RESEARCH_ANSWER' if indexed else 'NOINDEX_EVIDENCE_OR_DUPLICATE_HOLD',existing_intent_page=existing,shown_model_keys=[c['model_key'] for c in (rows if student_focus or gaming_focus or norm(g['query']) in FULL_COMPARISONS else rows[:6])],cap=cap,title_en=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[0],title_hi=(EDITORIAL_TITLES.get(g['query'].lower()) or [None,None])[1]))
         if buyer_focus:
