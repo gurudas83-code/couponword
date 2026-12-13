@@ -113,7 +113,7 @@ def karbonn_detail(model, hub, compare, artwork_caption):
 <tbody><tr><th scope="row">4 GB + 128 GB</th><td>No matching listing checked</td><td>Check the retailer through Karbonn; exact Amazon variant and current price not confirmed</td></tr></tbody></table></div>
 <p>₹11,999 was reported around launch for 4 GB / 128 GB; it is not today's price. Karbonn advertises up to 6 GB + 128 GB, but a 6 GB retail variant was not verified.</p></section>
 <section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current price, instant card discount or coupon was verified. Confirm your variant, seller warranty and delivery PIN before paying. On the campaign page, use its Amazon India Buy Now link (ASIN B0HMRVGQLQ).</p>
+<p>No current price, instant card discount or coupon was verified, and no delivery PIN was verified. Confirm your variant, seller warranty and delivery PIN before paying. On the campaign page, use its Amazon India Buy Now link (ASIN B0HMRVGQLQ).</p>
 <p class="price-first-actions"><a class="compare-button" href="{campaign}">Open Karbonn and check the Amazon price</a></p>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
