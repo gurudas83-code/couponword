@@ -280,8 +280,13 @@ def publish(destination: Path):
             OPPO_A6X, OPPO_A6X_META, OPPO_A6X_TITLE, oppo_a6x_detail,
             REALME_14X, REALME_14X_META, REALME_14X_TITLE, realme_14x_detail,
             INFINIX_50X, INFINIX_50X_META, INFINIX_50X_TITLE, infinix_50x_detail,
+            IQOO_Z10_LITE, IQOO_Z10_LITE_META, IQOO_Z10_LITE_TITLE, iqoo_z10_lite_detail,
             C85, C85_META, C85_TITLE, KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, c85_detail, karbonn_detail, shark_detail,
         )
+        if m["route"] == IQOO_Z10_LITE:
+            detail = iqoo_z10_lite_detail(m, payload["checked_on"], hub, compare_route)
+            (target / "index.html").write_text(page(IQOO_Z10_LITE_TITLE, IQOO_Z10_LITE_META, route, detail, reviewed=True), encoding="utf-8")
+            continue
         if m["route"] == INFINIX_50X:
             detail = infinix_50x_detail(m, payload["checked_on"], hub, compare_route)
             (target / "index.html").write_text(page(INFINIX_50X_TITLE, INFINIX_50X_META, route, detail, reviewed=True), encoding="utf-8")

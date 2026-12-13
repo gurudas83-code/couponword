@@ -544,3 +544,94 @@ def infinix_50x_detail(model, checked, hub, compare):
 <tr><th scope="row">Battery</th><td>5,500 mAh typical</td><td>6,500 mAh typical</td><td>5,000 mAh</td></tr>
 </tbody></table></div>
 <p><a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India A6x specifications</a> · <a href="https://www.motorola.in/smartphones-moto-g-45-5g/p">Motorola India G45 specifications</a></p></section>"""
+
+
+IQOO_Z10_LITE = "iqoo-z10-lite-5g"
+IQOO_Z10_LITE_TITLE = "iQOO Z10 Lite 5G price in India: variants and 15 W box charger"
+IQOO_Z10_LITE_META = (
+    "Compare four iQOO Z10 Lite 5G India variants, the included 15 W charger, "
+    "the 4 GB update caveat and differences from the iQOO Z10x."
+)
+
+
+def iqoo_z10_lite_detail(model, checked, hub, compare):
+    """Apply the buyer format to this one route, without changing its evidence."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    store = escape(sources["Availability"], quote=True)
+    features = escape(sources["Support"], quote=True)
+    review = escape(sources["Box contents"], quote=True)
+    amazon = "https://www.amazon.in/dp/B0H1JG89ZB?th=1&amp;psc=1"
+    z10x = "https://www.iqoo.com/in/product/productDetails?id=63"
+    oneplus = "https://www.oneplus.in/n6-lite/specs"
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .z10lite-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .z10lite-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .z10lite-table table{{min-width:33rem}}
+.u15 .z10lite-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-box" aria-labelledby="iqoo-z10-lite-title"><h1 id="iqoo-z10-lite-title">{name} price in India and variants</h1>
+<p>₹{model["price_inr"]:,} was the dated market reference on <time datetime="{checked_date}">{market_day}</time>, not a current checkout price or a quote for a specific variant. The main reason to pick the Lite is its 6,000 mAh typical battery, with a 15 W charger included. If you often charge in short breaks, compare the Z10x first.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div id="india-price-availability" class="z10lite-table" tabindex="0" role="region" aria-label="{name} variant prices">
+<table><caption>India model I2409: check RAM and storage before comparing listings</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td>Not verified</td><td><a href="{amazon}">Check listing · Titanium Blue 2026</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">8 GB + 256 GB</th><td>Not verified</td><td>Not verified</td></tr></tbody></table></div>
+<p id="buyer-variants">The 4 GB / 64 GB option has half the storage of 4 GB / 128 GB. iQOO announced <a href="https://community.iqoo.com/in/thread/98021">three launch combinations</a>; the <a href="{store}">India store also lists 4 GB / 64 GB</a>. Expanded RAM uses storage and does not change the physical RAM in the table.</p><p>India launch: {escape(model["launch_date"])}. Check current stock with the seller.</p></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No current checkout price or instant card discount is verified here. Start with the seller’s base price and count a discount only if it appears in your order summary.</p>
+<p><a class="compare-button" href="{amazon}">Check latest price on Amazon</a> · <a href="{store}">View iQOO India variants</a></p>
+<p id="before-you-pay">Before you pay, make sure the listing still shows Z10 Lite 5G, not Z10x. Confirm RAM, storage, colour, seller pack and delivery for your PIN. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You want a big battery in a 5G phone and can usually leave it plugged in long enough for 15 W charging. Capacity does not tell you how many hours it will last.</li>
+<li>You want a basic 5G phone with a charger in the standard India box.</li>
+<li>You want to pick 128 GB or 256 GB now or add a microSD card later. iQOO lists support up to 2 TB.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>You frequently need quick top-ups. The Z10x supports up to 44 W; the Lite supports 15 W.</li>
+<li>You want a Full HD+ screen for small text. This model has a 90 Hz HD+ LCD.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>India model I2409</caption><tbody>
+<tr id="iqoo-z10-lite-screen"><th scope="row">Display</th><td>{escape(specs["Display"])}</td></tr>
+<tr><th scope="row">Processor</th><td>{escape(specs["Chipset"])}</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main + 2 MP bokeh; 5 MP front.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>{escape(specs["Battery"])} {escape(specs["Charging"])}</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>{escape(specs["Network"])} {escape(specs["OS"])}</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td><a href="{features}">iQOO lists an included 15 W charger</a>. A <a href="{review}">reviewed Titanium Blue 8/256 GB pack</a> also had a cable, case, SIM ejector and papers. Confirm the pack you select. IP64 covers dust and splashes, not immersion.</td></tr>
+</tbody></table>
+<p id="iqoo-z10-lite-body"><strong>Dimensions and weight:</strong> {escape(specs["Dimensions/weight"])}</p>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="z10lite-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{facts}</tbody></table></div>
+<p>{escape(model["evidence"])} <a href="{review}">The reviewed 8/256 GB India unit</a> used LPDDR4X and UFS 2.2 and recorded up to 1080p at 30 fps on both cameras. The review does not establish that for every pack. <a href="https://eur-lex.europa.eu/eli/C/2025/214/oj/eng">What IP tests mean</a>.</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Does the iQOO Z10 Lite 5G come with a charger?</summary><p>Yes. <a href="{features}">iQOO India lists a 15 W charger in the standard box</a>, and the phone supports up to 15 W wired charging. Check the seller’s pack for other accessories.</p></details>
+<details><summary>Does the 4 GB version get the same Android updates?</summary><p><a href="{features}">iQOO advertises two years of OS upgrades and three years of security updates</a>. Its OS-upgrade footnote names the 6 GB and 8 GB RAM models only. The 4 GB Android-upgrade term and the exact security patch end date are not confirmed.</p></details>
+<details><summary>Is the Z10 Lite the same as the Z10x?</summary><p>No. The Lite has a 6,000 mAh typical battery and 15 W charging. <a href="{z10x}">iQOO lists 6,500 mAh typical and 44 W for the Z10x</a>.</p></details>
+<details><summary>Can I take it underwater?</summary><p>No. iQOO’s IP64 rating covers dust and splashes, not immersion, and liquid ingress is excluded from its warranty.</p></details></div>
+<p id="sources"><a href="{maker}">iQOO India exact model specifications</a> · <a href="{compare}#compare-{IQOO_Z10_LITE}">Compare all {len(specs)} specifications</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Check the Z10x if faster charging matters. The OnePlus N6 Lite is a 4G alternative with a larger stated battery, not a tested runtime winner. Check the exact price before switching.</p>
+<div class="z10lite-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="/phones/under-15000/iqoo-z10x-5g/">iQOO Z10x 5G</a></th><th scope="col"><a href="/phones/oneplus-n6-lite/">OnePlus N6 Lite</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td><a href="https://shop.iqoo.com/in/product/2062">Check India store</a></td><td>Check exact listing</td></tr>
+<tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Dimensity 7300</td><td>UNISOC T7250</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main + 2 MP bokeh · 5 MP front</td><td>50 MP main + 2 MP bokeh · 8 MP front</td><td>13 MP main · 5 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>6,500 mAh typical</td><td>7,000 mAh typical</td></tr>
+</tbody></table></div>
+<p><a href="https://www.iqoo.com/in/products/param/z10x">iQOO India Z10x specifications</a> · <a href="{oneplus}">OnePlus India N6 Lite specifications</a></p></section>"""
