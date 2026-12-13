@@ -10,10 +10,11 @@ COLLEGE = "25000 tak 8gb ram mobile college use"
 STUDENT = "phone for student under 25000"
 OFFICE25 = "phone for office use under 25000"
 CLEAN_UI = "phone with clean ui under 25000"
+BGMI = "phone for bgmi under 25000"
 
 
 def reviewed_on(query):
-    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI} else REVIEWED
+    return "2026-12-13" if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI} else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
@@ -55,6 +56,26 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    BGMI: (
+        25000,
+        ("If you specifically want the 90 FPS option, start with the realme P3 Pro: realme India advertises it for BGMI. That is not a measured frame rate on today’s build. If you prefer 256 GB of storage, also compare the POCO X7 Pro, but verify its in-game frame-rate option before buying.",
+         "BGMI में 90 FPS का विकल्प चाहिए तो पहले realme P3 Pro देखें: realme India इसे BGMI के लिए बताता है। आज के गेम वर्ज़न पर हमने FPS नहीं मापा है। 256 GB स्टोरेज चाहिए तो POCO X7 Pro भी देखें, लेकिन खरीदने से पहले गेम में FPS का विकल्प जाँचें।"),
+        (("Chipset", "प्रोसेसर"), ("BGMI evidence", "BGMI के लिए क्या पक्का है")),
+        (
+            ("p3pro", "For a maker-listed 90 FPS mode", "90 FPS का विकल्प चाहिए",
+             "realme lists BGMI 90 FPS. Check Smooth graphics on the exact phone and play a full match before judging heat or frame drops.",
+             "realme BGMI में 90 FPS बताता है। उसी फ़ोन पर Smooth ग्राफ़िक्स का विकल्प देखें और गर्मी या FPS गिरने का अंदाज़ा पूरा मैच खेलकर लगाएँ।",
+             "Snapdragon 7s Gen 3", "90 FPS advertised by realme; not a sustained FPS measurement", "realme का 90 FPS दावा; लंबे मैच का मापा हुआ FPS नहीं"),
+            ("poco", "For more room for games and downloads", "गेम और डाउनलोड के लिए ज़्यादा जगह",
+             "The checked variant has 256 GB. The chipset is not proof of a 90 or 120 FPS setting in BGMI.",
+             "देखे गए वेरिएंट में 256 GB है। प्रोसेसर से BGMI में 90 या 120 FPS का विकल्प साबित नहीं होता।",
+             "Dimensity 8400-Ultra", "Current high-FPS BGMI mode not verified here", "मौजूदा BGMI वर्ज़न पर ऊँचे FPS की पुष्टि नहीं"),
+        ),
+        (("Check the option on the exact Indian phone with the current game and phone software. A 120 Hz screen, a selectable FPS setting and sustained FPS through a match are three different things.",
+          "उसी भारतीय फ़ोन में गेम और फ़ोन के मौजूदा वर्ज़न पर विकल्प देखें। 120 Hz स्क्रीन, गेम में चुना गया FPS और पूरे मैच में बना रहने वाला FPS अलग चीज़ें हैं।"),
+         ("Compare on the same graphics preset and after the phone has warmed up. Note frame drops, heat and battery used, rather than judging by the first few minutes.",
+          "एक ही ग्राफ़िक्स सेटिंग पर तुलना करें। फ़ोन गरम होने के बाद देखें कि FPS गिर रहा है या नहीं और बैटरी कितनी खर्च हुई। सिर्फ़ पहले कुछ मिनट देखकर फ़ैसला न करें।")),
+    ),
     CLEAN_UI: (
         25000,
         ("Compare what the phone shows during setup, not just how long it gets updates. Nothing Phone (3a) has its own interface and the maker says app suggestions can appear. Moto G45 costs less in the dated checks, but an India review saw promotional folders. Neither is verified ad-free on today’s software.",
@@ -240,6 +261,16 @@ SUPPORT = {
 
 # Buyer implications not already explained by the comparison table.
 BUYER_LIMITS = {
+    BGMI: (
+        ("p3pro", "The maker lists 90 FPS; an India review reported a 90 FPS mode around launch. Neither establishes sustained performance on today’s build.",
+         "कंपनी 90 FPS बताती है। लॉन्च के आसपास की भारतीय समीक्षा में भी 90 FPS मोड मिला था। इससे आज के वर्ज़न पर लगातार 90 FPS साबित नहीं होता।",
+         ((REALME+"realme-p3-pro", "realme India BGMI claim", "realme India का BGMI दावा"),
+          ("https://www.digit.in/reviews/mobile-phones/realme-p3-pro-review-gaming-champ-but-what-else.html", "Digit’s original gameplay review", "Digit की गेमप्ले समीक्षा"))),
+        ("poco", "An India review reported a peak but did not capture average BGMI FPS. Xiaomi’s FAQ describes BGMI separately from PUBG Mobile; do not carry over results from the other game.",
+         "एक भारतीय समीक्षा में सबसे ऊँचा FPS बताया गया, औसत नहीं। Xiaomi की FAQ में BGMI और PUBG Mobile अलग हैं; एक गेम का नतीजा दूसरे पर लागू मत मानें।",
+         (("https://www.91mobiles.com/reviews/poco-x7-pro-review/", "91mobiles’ original BGMI test", "91mobiles का BGMI परीक्षण"),
+          ("https://www.mi.com/global/support/faq/details/KA-522489/", "Xiaomi’s game-mode FAQ", "Xiaomi की गेम मोड FAQ"))),
+    ),
     CLEAN_UI: (
         ("nothing", "Nothing said suggestions may reappear after certain updates. Its OS 5 page also notes a phased rollout; check the actual unit instead of assuming every box ships on the same build.",
          "Nothing के मुताबिक कुछ अपडेट के बाद सुझाव फिर दिख सकते हैं। OS 5 भी चरणों में जारी होता है; हर बॉक्स में एक ही वर्ज़न मानने के बजाय फ़ोन पर जाँचें।",
@@ -325,7 +356,7 @@ def render(query, hi, title, public_root):
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
-              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+              if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -401,6 +432,12 @@ def render(query, hi, title, public_root):
                           + f'<p>{link("https://support.nothing.tech/hc/en-us/articles/33944166911761-How-do-I-uninstall-an-app", l("Nothing app removal help", "ऐप हटाने पर Nothing की मदद"))} · '
                           + f'{link(prefix + "/answers/phone-for-office-use-under-25000/", l("Compare work and security requirements", "ऑफ़िस और सिक्योरिटी की ज़रूरतें मिलाएँ"))} · '
                           + f'{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
+    if query == BGMI:
+        college_extras = (
+            f'<section id="bgmi-game-settings"><h2>{l("How to check 90 or 120 FPS in BGMI","BGMI में 90 या 120 FPS कैसे जाँचें?")}</h2>'
+            f'<p>{l("In BGMI, open Graphics & Audio and select Smooth. For 90 FPS, look for the corresponding frame-rate option. For 120 FPS, look for Ultra Extreme. If that option is absent, do not infer support from the phone display or a PUBG Mobile test.", "BGMI में Graphics & Audio खोलें और Smooth चुनें। 90 FPS के लिए फ़्रेम रेट का विकल्प देखें। 120 FPS के लिए Ultra Extreme देखें। विकल्प नहीं दिखता तो स्क्रीन या PUBG Mobile की समीक्षा से समर्थन न मानें।")}</p>'
+            f'<p>{link("https://www.battlegroundsmobileindia.com/en/news/10665",l("KRAFTON: 90 FPS","KRAFTON: 90 FPS"))} · '
+            f'{link("https://bgmi.helpshift.com/hc/en/6-bgmi/faq/710-guide-on-enabling-120-fps-in-bgmi/",l("KRAFTON: 120 FPS","KRAFTON: 120 FPS"))}</p></section>')
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
