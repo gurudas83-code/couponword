@@ -579,7 +579,7 @@ def research_search_page(card):
     """Safe internal fallback when a standalone phone page is not published."""
     return '/?'+urlencode({'q': model_title(card)})+'#mobileResearchSearch'
 
-def model_card(card,hi=False,focus_cols=(),band=False):
+def model_card(card,hi=False,focus_cols=(),band=False,*,spec_destination=None):
     ref=card.get("research_budget_reference") or {}
     fields=[(k,v) for k,v in display_specs(accepted_specs(card)) if maker_url(v.get("source_url"))]
     base=("chipset","display_type","display_inches","display_refresh_max_hz","rear_main_mp","ois","battery_mah_typical","wired_charging_max_w","os_upgrade_generations","security_support_years","network_support","ip_rating")
@@ -642,7 +642,7 @@ def model_card(card,hi=False,focus_cols=(),band=False):
         sources_heading=("निर्माता स्रोत" if hi else "Maker sources"),
         sources_note=esc("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है।" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation."))
     page=phone_page(card,hi)
-    heading=f'<a href="{esc(page or research_search_page(card))}">{esc(model_title(card))}</a>'
+    heading=f'<a href="{esc(spec_destination or page or research_search_page(card))}">{esc(model_title(card))}</a>'
     if band:
         name=display_model_title(card)
         heading=f'<a href="{esc(page or research_search_page(card))}">{esc(name)}</a>'
@@ -900,6 +900,8 @@ FULL_COMPARISONS = {
 
 
 def focused_body(g,rows,cards,hi,focus,title,existing):
+    from python import hindi_parents_support as parents_pilot
+    parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
     band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
     target_query = norm(g["query"]) == TARGET_5G_30000
@@ -908,7 +910,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
-    direct = _direct_line(g, rows, focus, hi)
+    direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
     if band:
         direct=(f"{len(rows)} मॉडल दर्ज कीमत के घटते क्रम में हैं। अपने RAM और स्टोरेज वेरिएंट का आज का दाम जाँचें।" if hi else f"{len(rows)} models are listed by reference price, highest first. Check today’s price for the same RAM and storage before buying.")
         lead=("₹18,000 से ₹25,000 से कम की दर्ज कीमत वाले 5G फोन। खरीदने से पहले अपने ऑपरेटर के बैंड और भारतीय वेरिएंट की पुष्टि करें।" if hi else "Compare 5G phones with recorded prices from ₹18,000 to under ₹25,000. Check the Indian variant and your operator’s bands before buying.")
@@ -962,6 +964,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             tables = price_table(rows)
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
                  + tables + '</section>')
+    elif parents_hi and rows:
+        body += parents_pilot.comparison(rows, spec, model_title, compare_id)
     elif band and rows:
         caption="दर्ज कीमत के घटते क्रम में" if hi else "Dated reference prices, highest first"
         def priced_name(c):
@@ -985,6 +989,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if parents_hi:
+        faq = faq.replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं।", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है।")
     if target_query:
         faq += fiveg_faq(hi)
     body+=f'<div id="answer-faq" class="answer-faq-wrap">{faq}</div>'
@@ -995,7 +1001,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         section_id=f' id="{section_prefix}-models"' if guide else ''
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
-               +''.join(model_card(c,hi,focus['cols'],band) for c in rows[:shown])+'</section>')
+               +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else None) for c in rows[:shown])+'</section>')
     body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
     sources=_relevant_sources(g,rows,focus)
     if sources:
