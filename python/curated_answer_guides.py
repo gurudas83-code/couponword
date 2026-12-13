@@ -385,12 +385,13 @@ def render(query, hi, title, public_root):
         assert urlsplit(d['url']).hostname == "www.flipkart.com" and "/p/itm" in d['url']
         assert not any(key.lower().startswith("utm_") for u in (d['url'],d['maker']) for key in parse_qs(urlsplit(u).query))
         anchor = f"pick-{k}"
-        cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link("#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         route = d["route"]
         if route and hi and (public_root / ("hi"+route).strip("/") / "index.html").is_file():
             route="/hi"+route
         if route and not (public_root / route.strip("/") / "index.html").is_file():
             route=""
+        direct_spec = (route or d["maker"]) if query == COLLEGE and hi else None
+        cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link(direct_spec or "#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         sources = []
         if route:
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
@@ -405,7 +406,7 @@ def render(query, hi, title, public_root):
                "listed":l("Flipkart lists adapter in box","Flipkart के अनुसार अडैप्टर बॉक्स में"),
                "separate":l("Power adapter not in box","पावर अडैप्टर बॉक्स में नहीं")}[d["packed"]]
         variant = f'{d["ram"]} GB / {d["storage"]} GB · {d["variant"]}'
-        row_head = esc(d["name"]) + '<br><small>' + esc(variant) + '<br>' + ' · '.join(sources) + '</small>'
+        row_head = (link(direct_spec, d["name"]) if direct_spec else esc(d["name"])) + '<br><small>' + esc(variant) + '<br>' + ' · '.join(sources) + '</small>'
         retail = link(d["url"],"Flipkart ↗",True) + f'<br><small>₹{d["price"]:,} · {d["checked"]}</small>'
         cells = (esc(display),esc(l(spec,spec_hi)),f'{d["battery"]:,} mAh · {d["charge"]} W<br><small>{esc(box)}</small>',retail)
         rows.append(f'<tr id="{anchor}"><th scope="row">{row_head}</th>'+''.join(f'<td data-label="{esc(label, quote=True)}">{val}</td>' for label,val in zip(labels[1:],cells))+'</tr>')
