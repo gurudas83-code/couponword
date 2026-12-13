@@ -902,6 +902,27 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
     from python import hindi_compact_40k as compact
     compact_hi = hi and norm(g["query"]) == compact.QUERY
+    simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
+
+    def simple_parents_link(card):
+        # Link the published spec record directly; no search links for the
+        # 15 visible models in this guide. Keep exact aliases separate.
+        title = model_title(card)
+        named_pages = {
+            "realme NARZO 100x 5G Midnight": "/hi/phones/model-specs/realme-narzo-100x-5g-midnight/",
+            "realme P4R 5G": "/hi/phones/model-specs/realme-p4r-5g/",
+        }
+        archive = {
+            "realme P4 Power": "realme-p4-power", "OnePlus Nord 6": "oneplus-nord-6",
+            "POCO X8 Pro Max": "poco-x8-pro-max", "realme P4s 5G": "realme-p4s-5g",
+            "Tecno Pova Curve 2": "tecno-pova-curve-2", "Tecno Pova 8 5G": "tecno-pova-8-5g",
+            "OnePlus N6 5G": "oneplus-n6-5g", "OnePlus Nord CE 6 5G": "oneplus-nord-ce-6-5g",
+            "Redmi Note 17 5G": "redmi-note-17-5g", "Redmi 17 5G": "redmi-17-5g",
+            "iQOO 15R": "iqoo-15r", "Redmi Turbo 5": "redmi-turbo-5",
+        }
+        fragment = archive.get(title)
+        return _page_link(card, hi) or named_pages.get(title) or (f"/phones/all/#{fragment}" if fragment else None)
+
     from python import samsung_battery_25k as samsung_battery
     battery_priority = norm(g["query"]) == samsung_battery.QUERY
     from python import charging_25k_picks
@@ -917,6 +938,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
     if compact_hi:
         direct = compact.DIRECT
+    if simple_parents_hi:
+        reviewed = "2026-12-14"
+        lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
+        direct = ("नीचे की तुलना से बड़ी बैटरी वाले फोन छाँटें। फिर माँ-पापा को फोन हाथ में देकर "
+                  "एक मैसेज पढ़वाएँ और अपने नंबर पर कॉल लगवाएँ। बैटरी के mAh निर्माता के आँकड़े हैं, "
+                  "एक चार्ज पर चलने के घंटे नहीं।")
     if battery_priority:
         direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
     if charging_25k:
@@ -948,6 +975,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if target_query and rows and ranked:
         quick_action = (f' <a href="#{compare_id}">सभी {len(ranked)} फ़ोनों की रैंकिंग देखें</a>।' if hi else
                         f' <a href="#{compare_id}">See the rankings for all {len(ranked)} phones</a>.')
+    if simple_parents_hi:
+        quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
         f'<section class="answer-rail" aria-label="{intent_label}">'
         f'<a href="#answer-quick"><strong>{"सीधा जवाब" if hi else "Quick answer"}</strong><span>{"पहले निष्कर्ष समझें" if hi else "Start with the conclusion"}</span></a>'
@@ -1037,6 +1066,19 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         table=re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", table)
         body += under25_band_check.band_check(hi)
         body+=f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>{table}</section>'
+    elif simple_parents_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, simple_parents_link, focus['sort'], hi)
+        overview = re.sub(r'<caption>.*?</caption>',
+                          '<caption>दर्ज बैटरी क्षमता के क्रम में पहले 15 रिकॉर्ड। जहाँ जानकारी नहीं मिली, वहाँ पुष्टि बाकी है।</caption>',
+                          overview, count=1)
+        overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        overview = re.sub(r'<p>\d+ और फोन भी शर्तें पूरी करते हैं; पूरी सूची सवालों की कवरेज पेज पर है।</p>',
+                          '<p>बाकी रिकॉर्ड की गिनती <a href="/hi/answers/coverage/">कवरेज पेज</a> पर देखें।</p>',
+                          overview, count=1)
+        notes = number_notes(rows, focus['notes'], spec, model_title, hi)
+        stats = ('<details><summary>सभी दर्ज मॉडल के आँकड़े</summary><ul>'
+                 + ''.join(f'<li>{esc(item)}</li>' for item in notes) + '</ul></details>') if notes else ''
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>बैटरी और स्क्रीन की तुलना</h2>{overview}{stats}</section>'
     elif rows and not samsung_pair:
         note_name = display_model_title if target_query else model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
@@ -1050,7 +1092,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=_budget_step(g,rows,cards,hi,budget_extra=budget_extra)
     if not (target_query or samsung_pair):
         body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
-        body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
+        if simple_parents_hi:
+            body += (
+                '<section id="answer-method"><h2>माँ-पापा के साथ फोन की तीन छोटी जाँचें</h2><ol>'
+                '<li><strong>मैसेज पढ़वाएँ।</strong> <a href="https://support.google.com/accessibility/answer/11183305?hl=en-IN">अक्षर या स्क्रीन पर चीज़ों का आकार</a> बढ़ाकर उनका अपना WhatsApp खोलें। कुछ ऐप में असर अलग हो सकता है।</li>'
+                '<li><strong>अपना नंबर मिलवाएँ।</strong> स्पीड डायल मिले तो अपना नंबर वहाँ रखें। नहीं तो <a href="https://support.google.com/contacts/answer/7280886?co=GENIE.Platform%3DAndroid&amp;hl=en">Google Contacts में पसंदीदा संपर्क</a> बनाकर देखें। कॉल की आवाज़ और एक हाथ की पकड़ भी पूछ लें।</li>'
+                '<li><strong>लॉक स्क्रीन से घर का नंबर ढूँढें।</strong> अगर फोन में विकल्प मिले, उनकी सहमति से <a href="https://support.google.com/android/answer/9319337?hl=en-IN">आपातकालीन संपर्क</a> जोड़ें। फोन लॉक कर केवल देखें कि नंबर मिल रहा है; टेस्ट के लिए आपातकालीन सेवा को कॉल न करें।</li>'
+                '</ol><p>मेनू फोन और Android वर्ज़न के हिसाब से बदल सकते हैं। लंबी सिक्योरिटी सपोर्ट ज़्यादा ज़रूरी है तो <a href="/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/">₹18,000 तक लंबे अपडेट वाले फोन</a> अलग से देखें।</p></section>'
+            )
+        else:
+            body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     from python.coupon_world_audit13 import samsung_content, samsung_faq, fiveg_faq
     if samsung_pair:
         body += samsung_content(hi)
@@ -1075,7 +1126,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
                                     (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
-                                     compact.link(c) if compact_hi else None))
+                                     compact.link(c) if compact_hi else
+                                     simple_parents_link(c) if simple_parents_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
