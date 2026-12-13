@@ -976,7 +976,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             tables = price_table(rows)
         body += quality_ranking(rows, hi, name_for=display_model_title,
                                     phone_url=lambda c: _page_link(c, hi))
-            body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
+        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2><p>{caveat}</p>'
                  + tables + '</section>')
     elif battery_priority and rows:
         archive = glance_table(rows, focus['cols'], spec, model_title,
