@@ -275,7 +275,14 @@ def publish(destination: Path):
         (cards if m["route"] in ACTIVE_CATALOGUE_ROUTES else catalogue_audit_cards).append(card_html)
         target=destination / 'phones/under-15000' / m['route']
         target.mkdir(parents=True,exist_ok=True)
-        from python.under_15000_price_first import SHARK, SHARK_META, SHARK_TITLE, shark_detail
+        from python.under_15000_price_first import (
+            KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, karbonn_detail, shark_detail,
+        )
+        if m["route"] == KARBONN:
+            detail = karbonn_detail(m, hub, compare_route, GENERIC_CAPTION)
+            (target / "index.html").write_text(page(KARBONN_TITLE, KARBONN_META, route, detail, reviewed=True),
+                                                encoding="utf-8")
+            continue
         if m["route"] == SHARK:
             detail = shark_detail(m, payload["checked_on"], hub, compare_route, GENERIC_CAPTION)
             (target / "index.html").write_text(page(SHARK_TITLE, SHARK_META, route, detail, reviewed=True),

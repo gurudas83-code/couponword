@@ -176,6 +176,13 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertNotIn("https://www.amazon.in/dp/B0HMRVGQLQ", detail)
             self.assertIn("18.4 hours", detail)
             self.assertIn("not a runtime or charging guarantee", detail)
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"', detail),
+                             ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
+            self.assertEqual(len(re.findall(r"<h2>", detail)), 5)
+            self.assertIn("No current price, instant card discount or coupon was verified", detail)
+            self.assertIn("Karbonn and check the Amazon price", detail)
+            self.assertIn('href="/phones/under-15000/infinix-smart-20-4g/"', detail)
+            self.assertIn('href="/phones/under-15000/moto-g45-5g/"', detail)
 
     def test_infinix_note_50x_x6857b_exact_india_comparison(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block
@@ -610,6 +617,11 @@ class ReviewedBudgetPages(unittest.TestCase):
                         self.assertIn("Who should buy it, and who should skip it?", page)
                         self.assertIn("key specifications", page)
                         self.assertIn("/phones/under-15000/compare/#compare-lava-shark-2-5g", page)
+                    elif slug == "karbonn-rebel-4g":
+                        self.assertIn("no delivery PIN was verified", page)
+                        self.assertIn("4G only. Skip it if you need 5G.", page)
+                        self.assertIn("key specifications", page)
+                        self.assertIn("/phones/under-15000/compare/#compare-karbonn-rebel-4g", page)
                     else:
                         self.assertIn("no delivery PIN was verified", page)
                         self.assertIn("Trade-off", page)
