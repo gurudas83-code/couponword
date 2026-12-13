@@ -6,6 +6,11 @@ REVIEWED = "2026-12-10"
 AMOLED = "120hz amoled phone under 25000"
 OFFICE = "phone for office use under 20000"
 OIS = "phone under 25000 with amoled ois and 8gb ram"
+COLLEGE = "25000 tak 8gb ram mobile college use"
+
+
+def reviewed_on(query):
+    return "2026-12-13" if query == COLLEGE else REVIEWED
 FLIP = "https://www.flipkart.com/"
 SAMSUNG = "https://news.samsung.com/in/"
 REALME = "https://www.realme.com/in/"
@@ -43,6 +48,30 @@ ITEMS = {
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
 DATA = {
+    COLLEGE: (
+        25000,
+        ("Pick 8 GB of physical RAM if you switch between classes, notes, PDFs and the browser. Start with 128 GB unless you save a lot of lectures offline; then compare 256 GB before paying for more RAM.",
+         "क्लास, नोट्स, PDF और ब्राउज़र के बीच स्विच करते हैं तो 8 GB असली RAM देखें। 128 GB से शुरू करें। अगर बहुत सारे लेक्चर ऑफलाइन रखते हैं, तो ज़्यादा RAM पर खर्च करने से पहले 256 GB स्टोरेज देखें।"),
+        (("Screen for reading", "पढ़ने के लिए स्क्रीन"), ("Physical RAM / storage", "असली RAM / स्टोरेज")),
+        (
+            ("p3", "Spend less for reading and notes", "पढ़ाई और नोट्स के लिए कम खर्च",
+             "A flat FHD+ AMOLED screen for text and a 45 W adapter included. The checked 128 GB version leaves more room in the budget.",
+             "टेक्स्ट के लिए फ्लैट FHD+ AMOLED स्क्रीन और 45 W अडैप्टर साथ। जाँचा गया 128 GB वेरिएंट बजट में ज़्यादा गुंजाइश छोड़ता है।",
+             "6.67″ FHD+ AMOLED", "8 GB physical / 128 GB", "8 GB असली / 128 GB"),
+            ("vivo", "Larger listed battery on 128 GB", "128 GB के साथ बड़ी बताई गई बैटरी",
+             "A 6,500 mAh typical battery and 6.72-inch FHD+ LCD. Capacity alone does not establish how long video calls will last.",
+             "6,500 mAh सामान्य क्षमता और 6.72 इंच FHD+ LCD। बैटरी क्षमता से वीडियो कॉल का असली समय तय नहीं होता।",
+             "6.72″ FHD+ LCD", "8 GB physical / 128 GB", "8 GB असली / 128 GB"),
+            ("poco", "More room for offline lectures", "ऑफलाइन लेक्चर के लिए ज़्यादा जगह",
+             "Choose 256 GB if you download courses or record a lot of video. At the dated price it leaves less room for accessories and delivery.",
+             "कोर्स डाउनलोड करते हैं या अक्सर वीडियो रिकॉर्ड करते हैं तो 256 GB देखें। दर्ज कीमत पर एक्सेसरी और डिलीवरी के लिए बजट में कम गुंजाइश है।",
+             "6.67″ 2712 × 1220 AMOLED", "8 GB physical / 256 GB", "8 GB असली / 256 GB"),
+        ),
+        (("Read the actual RAM/storage pair on the exact listing. 4 GB + 4 GB virtual is still 4 GB physical; 8 GB + 8 GB virtual is still 8 GB physical.",
+          "उसी लिस्टिंग में असली RAM और स्टोरेज देखें। 4 GB + 4 GB वर्चुअल का मतलब 4 GB असली RAM है; 8 GB + 8 GB वर्चुअल का मतलब 8 GB असली RAM है।"),
+         ("Check your college apps, Wi-Fi at your usual study spot and the actual delivered cost. We did not test whether these phones keep every app open.",
+          "अपने कॉलेज वाले ऐप, पढ़ने की जगह का Wi-Fi और डिलीवरी समेत कुल दाम जाँचें। हर ऐप खुला रहेगा, इसका हमने परीक्षण नहीं किया।")),
+    ),
     AMOLED: (
         25000,
         ("Start with the realme P3 for 120 Hz AMOLED without using the whole budget. Pick POCO for the sharpest screen in this shortlist, or Nothing for the largest screen and 2× optical zoom.",
@@ -170,7 +199,7 @@ def render(query, hi, title, public_root):
     cards, rows = [], []
     for k, label, label_hi, reason, reason_hi, display, spec, spec_hi in entries:
         d = ITEMS[k]
-        assert 0 < d['price'] < cap and d['storage'] >= 128 and (query != OIS or d['ram'] >= 8)
+        assert 0 < d['price'] < cap and d['storage'] >= 128 and (query != OIS or d['ram'] >= 8) and (query != COLLEGE or d['ram'] == 8)
         assert urlsplit(d['url']).hostname == "www.flipkart.com" and "/p/itm" in d['url']
         assert not any(key.lower().startswith("utm_") for u in (d['url'],d['maker']) for key in parse_qs(urlsplit(u).query))
         anchor = f"pick-{k}"
@@ -207,11 +236,34 @@ def render(query, hi, title, public_root):
         buyer_tips.append(f'<li data-buyer-note="{k}"><strong>{esc(ITEMS[k]["name"])}</strong>: {esc(l(en, hn))} <small>{sources}</small></li>')
     tips += "".join(buyer_tips)
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
-    return (f'<h1>{esc(title)}</h1><p class="byline">{l("Coupon World editorial research · 10 December 2026","Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026")}</p>'
+    byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
+              if query == COLLEGE else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+    college_extras = ""
+    if query == COLLEGE:
+        prefix = "/hi" if hi else ""
+        alternatives = l("Want a study-first guide without a strict 8 GB rule?", "8 GB की शर्त के बिना पढ़ाई वाले फ़ोन देखना चाहते हैं?")
+        a36 = l("The main budget guide checked Galaxy A36 8 GB / 128 GB at ₹27,999 on 10 Dec. That listing did not fit ₹25,000.",
+                "मुख्य बजट गाइड में 10 दिसंबर को Galaxy A36 8 GB / 128 GB की लिस्टिंग ₹27,999 थी। वह लिस्टिंग ₹25,000 के अंदर नहीं थी।")
+        faqs = (
+            (l("Is 4 GB plus 4 GB virtual RAM equal to 8 GB physical?", "क्या 4 GB और 4 GB वर्चुअल RAM मिलकर 8 GB असली RAM बनती है?"),
+             l("No. Virtual RAM borrows internal storage. Look for 8 GB as the physical RAM figure on the exact listing.",
+               "नहीं। वर्चुअल RAM फ़ोन की स्टोरेज इस्तेमाल करती है। उसी लिस्टिंग में असली RAM 8 GB होनी चाहिए।")),
+            (l("Is 128 GB enough for college?", "क्या कॉलेज के लिए 128 GB पर्याप्त है?"),
+             l("Start with 128 GB for notes, PDFs and streamed classes. Choose 256 GB if you download many lectures or record a lot of video.",
+               "नोट्स, PDF और ऑनलाइन क्लास के लिए 128 GB से शुरू करें। बहुत से लेक्चर डाउनलोड करते हैं या अक्सर वीडियो रिकॉर्ड करते हैं तो 256 GB देखें।")),
+            (l("Can I compare just the phone price?", "क्या सिर्फ़ फ़ोन की कीमत मिलाना पर्याप्त है?"),
+             l("Compare the final seller total for your PIN. Add a charger only if you need one and it is not included; do not count conditional discounts until checkout applies them.",
+               "अपने PIN का अंतिम विक्रेता दाम मिलाएँ। चार्जर का खर्च तभी जोड़ें जब ज़रूरत हो और बॉक्स में न हो। शर्त वाली छूट तभी गिनें जब चेकआउट पर लगे।")),
+        )
+        college_extras = (f'<section id="college-faq"><h2>{l("College buying questions","कॉलेज के लिए खरीद सवाल")}</h2>'
+                          + "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faqs)
+                          + f'<p>{esc(a36)} {link(prefix + "/phones/under-25000/", l("Budget guide and calculator","बजट गाइड और कैलकुलेटर"))}</p>'
+                          + f'<p>{link(prefix + "/answers/phone-for-student-under-25000/", alternatives)}</p></section>')
+    return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
             f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
             f'<section class="answer-numbers" id="{compare_id}"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
             f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2><ul>{tips}'
-            f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>')
+            f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>' + college_extras)

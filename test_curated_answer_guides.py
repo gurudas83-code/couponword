@@ -7,6 +7,7 @@ from python.curated_answer_guides import DATA, ITEMS
 
 PUBLIC = Path(__file__).parent / 'public'
 ROUTES = {
+    '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 3),
     '120hz amoled phone under 25000': ('120hz-amoled-phone-under-25000', 3),
     'phone for office use under 20000': ('phone-for-office-use-under-20000', 4),
     'phone under 25000 with amoled ois and 8gb ram': ('phone-under-25000-with-amoled-ois-and-8gb-ram', 3),
@@ -58,3 +59,16 @@ class CuratedAnswerTests(unittest.TestCase):
                 if "f16" in expected:
                     self.assertIn("sm-e166pzghins", html)
                     self.assertIn("skuId=19139", html)
+
+    def test_college_choices_only_use_8gb_physical_and_show_dates(self):
+        from python.curated_answer_guides import COLLEGE
+        for key, *_ in DATA[COLLEGE][3]:
+            self.assertEqual(ITEMS[key]["ram"], 8)
+        for prefix in ("", "/hi"):
+            p = PUBLIC / f"{prefix}/answers/25000-tak-8gb-ram-mobile-college-use".strip("/") / "index.html"
+            html = p.read_text()
+            self.assertIn('id="college-faq"', html)
+            self.assertIn(f'href="{prefix}/answers/phone-for-student-under-25000/"', html)
+            self.assertNotIn("answer-requirements", html)
+            self.assertIn("₹27,999", html)
+            self.assertEqual(html.count("<details><summary>"), 3)
