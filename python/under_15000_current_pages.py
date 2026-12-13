@@ -28,7 +28,7 @@ def esc(x): return html.escape(str(x), quote=True)
 
 def page(title, description, canonical, body, *, index=True, reviewed=False, guide_highlights=False):
     robots = "index,follow" if index else "noindex,follow"
-    return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{SITE}{canonical}"><link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207"><style>.u15{{max-width:1100px;margin:2rem auto;padding:1rem}}.u15 table{{border-collapse:collapse;width:100%}}.u15 td,.u15 th{{padding:.65rem;border-bottom:1px solid #d8dfd6;text-align:left;vertical-align:top}}.u15 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}}.u15 article{{padding:1rem;border:1px solid #d8dfd6;border-radius:14px;background:#fff}}.u15 small,.muted{{color:#59665f}}.u15 a{{overflow-wrap:anywhere}}.u15-list-card{{display:grid;gap:.48rem;align-content:start;min-width:0}}.u15-list-card :is(h2,h4,p){{margin:.15rem 0}}.u15-list-card h2,.u15-list-card h4{{font-size:1.13rem}}.u15-highlight{{padding:.44rem .6rem;border-radius:8px;background:#edf7f3;color:#20483d;font-weight:650}}.u15-price-state{{color:#284a5a;font-size:.85rem}}.u15-actions{{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}}.u15-actions a{{font-size:.87rem;display:inline-flex;align-items:center;min-height:44px;font-weight:750}}.u15-list-card summary{{font-size:.85rem;min-height:44px;cursor:pointer;font-weight:650;padding-top:.45rem;border-top:1px solid #e2ebe7}}.compare-button{{display:inline-block;padding:.55rem .8rem;border-radius:8px;background:#123b63;color:#fff;text-decoration:none;font-weight:700}}.compare-table{{overflow-x:auto;border:1px solid #d8dfd6;border-radius:12px;background:#fff}}.compare-table table{{min-width:1500px}}.compare-table th:first-child{{position:sticky;left:0;background:#f7fafc;z-index:1}}</style>{REVIEW_STYLE if reviewed else ""}{STANDOUT_STYLE if reviewed or guide_highlights else ""}{MODEL_SUMMARY_STYLE if canonical in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/", "/phones/under-15000/infinix-note-50x-5g/", "/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/") else ""}</head><body data-cw-theme="navy-mint"><main class="u15">{body}</main></body></html>'''
+    return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{SITE}{canonical}"><link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207"><style>.u15{{max-width:1100px;margin:2rem auto;padding:1rem}}.u15 table{{border-collapse:collapse;width:100%}}.u15 td,.u15 th{{padding:.65rem;border-bottom:1px solid #d8dfd6;text-align:left;vertical-align:top}}.u15 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem}}.u15 article{{padding:1rem;border:1px solid #d8dfd6;border-radius:14px;background:#fff}}.u15 small,.muted{{color:#59665f}}.u15 a{{overflow-wrap:anywhere}}.u15-list-card{{display:grid;gap:.48rem;align-content:start;min-width:0}}.u15-list-card :is(h2,h4,p){{margin:.15rem 0}}.u15-list-card h2,.u15-list-card h4{{font-size:1.13rem}}.u15-highlight{{padding:.44rem .6rem;border-radius:8px;background:#edf7f3;color:#20483d;font-weight:650}}.u15-price-state{{color:#284a5a;font-size:.85rem}}.u15-actions{{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}}.u15-actions a{{font-size:.87rem;display:inline-flex;align-items:center;min-height:44px;font-weight:750}}.u15-list-card summary{{font-size:.85rem;min-height:44px;cursor:pointer;font-weight:650;padding-top:.45rem;border-top:1px solid #e2ebe7}}.compare-button{{display:inline-block;padding:.55rem .8rem;border-radius:8px;background:#123b63;color:#fff;text-decoration:none;font-weight:700}}.compare-table{{overflow-x:auto;border:1px solid #d8dfd6;border-radius:12px;background:#fff}}.compare-table table{{min-width:1500px}}.compare-table th:first-child{{position:sticky;left:0;background:#f7fafc;z-index:1}}</style>{REVIEW_STYLE if reviewed else ""}{STANDOUT_STYLE if reviewed or guide_highlights else ""}{MODEL_SUMMARY_STYLE if canonical in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/", "/phones/under-15000/infinix-note-50x-5g/", "/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/", "/phones/under-15000/lava-bold-n2-5g/") else ""}</head><body data-cw-theme="navy-mint"><main class="u15">{body}</main></body></html>'''
 
 
 def is_model_page(url):
@@ -121,10 +121,17 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
                         "source_label": display_label(gpu)})
     sheet = render_spec_sheet(entries + (extra_spec_entries(exact_audit_card or {}) if not field_sources else []))
     smart20 = model["route"] == "infinix-smart-20-4g"
+    bold5g = model["route"] == "lava-bold-n2-5g"
+    polished_review = smart20 or bold5g
     if smart20:
         sheet = render_spec_sheet(entries, extra_tiles=(
             ("software", "OS", "Android 16", "XOS 16 · at launch"),
             ("build", "Body thickness", "7.7 mm", "Infinix India · X6840"),
+        ), show_badges=False)
+    if bold5g:
+        sheet = render_spec_sheet(entries, extra_tiles=(
+            ("software", "OS", "Android 16", "At launch"),
+            ("performance", "Launch variant", "4 GB / 64 GB", "Physical RAM / storage"),
         ), show_badges=False)
     offers = "".join(f'<li><strong>{esc(store)} · {esc(variant)}</strong><br>'
                      + (f'₹{price:,} observed listing' if price else 'Current price unverified')
@@ -156,11 +163,12 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <h3>Which India variant?</h3><p>Match the full model name and storage before paying. Avoid confusing this 5G phone with a 4G Shark listing or treating a saved listing price as today's checkout price.</p>
 <h3 id="buyer-comparison">Shark 2 5G vs Virat V1 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-virat-v1-5g/">Virat V1 5G</a> listing gives you 128 GB with 4 GB RAM instead of 64 GB. Both listings show 6,000 mAh. Compare storage and payable price, not runtime inferred from capacity.</p>
 <p><a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a> · <a href="https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&amp;param=22213">Reviewed Virat V1 5G 4/128 listing</a></p></section>"""
-    if model["route"] == "lava-bold-n2-5g":
+    if bold5g:
         buyer = """<section id="buyer-verdict"><h2>Who should buy the Lava Bold N2 5G?</h2>
-<p><strong>Consider the India Bold N2 5G if you want a large 120 Hz screen and a 6,000 mAh listed battery for everyday use.</strong> The reviewed 64 GB listing specifies a 6.75-inch HD+ screen. A high refresh rate does not make it Full HD+.</p>
-<h3>Which India variant?</h3><p>The reviewed Billionaire Blue listing is 4 GB physical RAM + 64 GB storage. An advertised 4 GB of virtual memory is not extra physical RAM. Confirm any 128 GB listing and its box contents separately before paying.</p>
-<h3 id="buyer-comparison">Bold N2 5G vs Lava Shark 2 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-shark-2-5g/">Shark 2 5G</a> pack also lists 4 GB + 64 GB and 6,000 mAh. Compare actual seller warranty, delivered price and the included adapter. Do not transfer specifications from Bold N2 4G or Bold N2 Lite.</p>
+<ul><li><strong>Buy if:</strong> You want 5G and a large 6.75-inch HD+ screen for everyday apps, and 64 GB is enough for your photos and downloads.</li>
+<li><strong>Skip or compare first if:</strong> You need Full HD+ for sharper text, more built-in storage or a published Android upgrade promise. The reviewed launch release does not give an upgrade term.</li></ul>
+<h3>Which India variant?</h3><p>The reviewed Billionaire Blue listing is 4 GB physical RAM + 64 GB storage. The additional 4 GB advertised at launch uses storage and is not physical RAM. Verify any 128 GB listing and its box separately.</p>
+<h3 id="buyer-comparison">Bold N2 5G vs Lava Shark 2 5G</h3><p>The reviewed <a href="/phones/under-15000/lava-shark-2-5g/">Shark 2 5G</a> pack also lists 4 GB + 64 GB and 6,000 mAh. Compare the delivered price, seller warranty and included adapter.</p>
 <p><a href="https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e">Reviewed Bold N2 5G India 4/64 listing</a> · <a href="https://1.www.flipkart.com/lava-shark2-5g-sonar-gold-64-gb/p/itm79ae91cbd2170?ov_redirect=true">Reviewed Shark 2 5G India 4/64 listing</a></p></section>"""
     if model["route"] == "karbonn-rebel-4g":
         buyer = """<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel 4G?</h2>
@@ -192,13 +200,26 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
         post_specs += f'''<details class="review-box"><summary>Other dated listings and launch history</summary>
 <p>{esc(model["stock_note"])}</p><ul>{other_links}</ul><p><strong>Launch:</strong> {esc(model["launch_date"])} · <strong>First sale:</strong> {esc(first_sale)}</p>
 <p><strong>Historical:</strong> {esc(model["launch_price"])}</p>{disclosure}</details>'''
+    if bold5g:
+        top = f'''<section class="review-box" id="prices"><h2>India price and availability</h2>
+<p><strong>{esc(price_text(model))}</strong> · previous review {esc(checked)} (IST). A listing is not a checkout result; no delivery PIN was verified.</p>
+<ul class="review-offers">{offers}</ul>{disclosure}</section>'''
+        post_specs = f'''<section class="review-box" id="before-you-pay"><h2>Before you pay</h2>
+<ul><li>Match the full model name, physical RAM, storage and colour. Do not use a Bold N2 4G or Bold N2 Lite listing as the price for this phone.</li><li>Enter your PIN and check seller, warranty and total. Use the <a href="{hub}#budget-cost">budget calculator</a> for a compatible adapter only if you need one and it is not already in the total.</li></ul></section>
+<section class="review-box" id="buyer-faq"><h2>Lava Bold N2 5G buyer FAQ</h2>
+<details><summary>Does the Lava Bold N2 5G include an 18 W charger?</summary><p>The <a href="{esc(model["source"])}">published India launch release</a> lists a 10 W wall adapter in the 4 GB / 64 GB launch pack. The phone supports up to 18 W input with compatible equipment. Check later seller packs separately.</p></details>
+<details><summary>Is the Bold N2 5G the same as the Bold N2 or Bold N2 Lite?</summary><p>No. <a href="{esc(model["launch_source"])}">Lava’s announcement</a> names this model Bold N2 5G. Check for that full name and the exact seller variant before comparing prices.</p></details>
+<details><summary>Does 120 Hz make the 6.75-inch screen Full HD+?</summary><p>No. The <a href="{esc(model["source"])}">launch specifications</a> list an HD+ screen. The refresh rate affects scrolling, not resolution or guaranteed game frame rates.</p></details></section>
+<details class="review-box"><summary>Launch pricing and earlier tracker notes</summary><p>{esc(model["stock_note"])}</p>
+<p><strong>Launch:</strong> {esc(model["launch_date"])} · <strong>First sale:</strong> {esc(first_sale)}</p>
+<p><strong>Historical:</strong> {esc(model["launch_price"])}</p></details>'''
     detail = f'''<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">₹15,000 phone research</a> / {name}</nav>
 <section class="review-hero"><div><p class="review-kicker">India model guide · {esc(checked)} IST</p>
-<h1>{name}</h1>{"" if smart20 else f'<p>{esc(model["highlight"])}</p>'}</div>
+<h1>{name}</h1>{"" if polished_review else f'<p>{esc(model["highlight"])}</p>'}</div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"><figcaption>{GENERIC_CAPTION}</figcaption></figure></section>
 {top}<nav class="review-nav" aria-label="On this page"><a href="#prices">Price &amp; stock</a><a href="#specs">Specifications</a><a href="#sources">Sources</a><a href="{compare}">Compare models</a><a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check Top 3</a></nav>
-{buyer if smart20 else ""}<section class="review-box"{' id="standout"' if smart20 else ""}><h2>What stands out, and what to check</h2><div class="review-grid">
-<article><h3>Standout feature</h3><p>{esc(model["highlight"])}</p><p><strong>Useful for:</strong> {esc(profile)}</p></article><article><h3>Trade-off</h3><p>{esc(model["tradeoff"])}</p></article></div><p>{esc(model["evidence"])}</p></section>
+{buyer if polished_review else ""}<section class="review-box"{' id="standout"' if polished_review else ""}><h2>What stands out, and what to check</h2><div class="review-grid">
+<article><h3>Standout feature</h3><p>{esc(model["highlight"])}</p><p><strong>Useful for:</strong> {esc("For buyers who want 5G and a large listed battery capacity." if bold5g else profile)}</p></article><article><h3>Trade-off</h3><p>{esc(model["tradeoff"])}</p></article></div><p>{esc(model["evidence"])}</p></section>
 <!-- reviewed price start -->{buyer}<section class="review-box" id="prices"><h2>India price and availability</h2>
 <p><strong>{esc(price_text(model))}</strong> · checked {esc(checked)} IST. A listing is not a checkout result; no delivery PIN was verified.</p>
 <p>{esc(model["stock_note"])}</p>{f'<ul class="review-offers">{offers}</ul>' if offers else ''}
@@ -210,7 +231,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <section class="review-box" id="sources"><h2>Manufacturer and evidence</h2><p>{esc(model["make_note"])}</p>
 <ul>{refs}</ul><p>Retail references and any conditional offer are separate from launch pricing.</p></section>'''
     a, b = "<!-- reviewed price start -->", "<!-- reviewed price end -->"
-    if smart20:
+    if polished_review:
         before, _, rest = detail.partition(a)
         _, _, after = rest.partition(b)
         return before + after.lstrip("\r\n")

@@ -639,6 +639,19 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '6.75-inch HD+', '4 GB physical RAM + 64 GB', 'Bold N2 4G', 'itm8645d1f65952e']:
             self.assertIn(token, page)
 
+    def test_bold_n2_5g_puts_price_and_decision_before_details(self):
+        page = (PUBLIC / "phones/under-15000/lava-bold-n2-5g/index.html").read_text(encoding="utf-8")
+        ids = ("prices", "buyer-verdict", "standout", "specs", "box-and-protection", "before-you-pay", "buyer-faq")
+        positions = []
+        for item in ids:
+            self.assertEqual(page.count(f'id="{item}"'), 1)
+            positions.append(page.index(f'id="{item}"'))
+        self.assertEqual(positions, sorted(positions))
+        for token in ("No verified current price", "10 W wall adapter", "18 W input", "4 GB / 128 GB",
+                      "Skip or compare first if", "spec-tiles-balanced", "#budget-cost"):
+            self.assertIn(token, page)
+        self.assertNotIn("rated 6,000 mAh", page)
+
     def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
         page = (PUBLIC / "phones/under-15000/karbonn-rebel-4g/index.html").read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '7,000 mAh', '18 W charging', '6.75-inch', 'up to 6 GB + 128 GB', '5,200 mAh']:
