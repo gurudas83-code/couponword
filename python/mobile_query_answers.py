@@ -988,6 +988,22 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         anchor = archive.get(name)
         return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
 
+    camera_zoom_hi = hi and norm(g["query"]) == "best camera phone under 40000"
+
+    def camera_zoom_link(card):
+        archive = {
+            "Redmi Note 15 5G": "redmi-note-15-5g", "Google Pixel 7a": "google-pixel-7a",
+            "OPPO Reno12": "oppo-reno12", "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g",
+            "iQOO Z11x": "iqoo-z11x", "Lava Agni 4": "lava-agni-4",
+            "Nothing Phone (2a)": "nothing-phone-2a", "OnePlus 12R": "oneplus-12r",
+        }
+        name = model_title(card)
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (
+            "/phones/under-15000/cmf-phone-1/" if name == "CMF Phone 1" else
+            f"/phones/all/#{anchor}" if anchor else None
+        )
+
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
 
     def simple_parents_link(card):
@@ -1047,6 +1063,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         reviewed = "2026-12-14"
         direct = ("बैटरी आपकी पहली ज़रूरत है तो बड़ी क्षमता वाले दो फ़ोन चुनें। फिर दोनों से वही फ़ोटो लें जो आप अक्सर लेते हैं। "
                   "अगर बड़े बैटरी वाले फ़ोन की फ़ोटो आपके काम की है, तो सिर्फ़ ज़्यादा MP के लिए उसे छोड़ने की ज़रूरत नहीं।")
+    if camera_zoom_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹40,000 से कम में कैमरा फ़ोन चुन रहे हैं? दूर से स्टेज या पोर्ट्रेट लेते हैं तो ज़ूम वाला कैमरा देखें। "
+                "अगर अक्सर तंग कमरे में ग्रुप फ़ोटो लेते हैं, तो चौड़ा फ़्रेम ज़्यादा काम आएगा।")
+        direct = ("फ़ोन अपनी सबसे आम फ़ोटो के हिसाब से चुनें। नीचे मुख्य कैमरे के MP का क्रम है, फ़ोटो की क्वालिटी की रैंकिंग नहीं। "
+                  "बजट के रिकॉर्ड पुराने हैं; खरीदने से पहले उसी वेरिएंट का आज का दाम मिलाएँ।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -1092,6 +1114,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">बॉक्स के दो उदाहरण देखें</a>।'
     if battery_camera_hi:
         quick_action = ' <a href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें</a>।'
+    if camera_zoom_hi:
+        quick_action = ' <a href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?</a>'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1234,9 +1258,18 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
+        link = camera_zoom_link if camera_zoom_hi else lambda c: _page_link(c, hi)
+        overview = glance_table(
+            rows, focus['cols'], spec, model_title, link,
+            focus['sort'] + (['diff'] if 'diff' in focus['notes'] else []), hi,
+            limit=len(rows) if (charging or target_query) else 15,
+            max_cols=5 if target_query else 3, name_for=display_model_title,
+        )
+        if camera_zoom_hi:
+            overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
-               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title)+'</section>')
+               +overview+'</section>')
     if battery_priority:
         body += samsung_battery.next_step(hi)
     else:
@@ -1265,6 +1298,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif camera_zoom_hi:
+            body += (
+                '<section id="answer-method"><h2>ज़ूम चाहिए या चौड़ा फ़्रेम?</h2>'
+                '<ul><li><strong>स्टेज या दूर से पोर्ट्रेट:</strong> जहाँ से आप सच में फ़ोटो लेंगे, वहीं खड़े होकर 2× पर चेहरा या लिखावट देखें। '
+                'स्पेक में अलग 2× टेलीफ़ोटो कैमरा खोजें; स्क्रीन पर 2× बटन होना अपने आप में अलग लेंस का प्रमाण नहीं है।</li>'
+                '<li><strong>कमरे में ग्रुप फ़ोटो:</strong> पीछे हटने की जगह नहीं है तो अल्ट्रावाइड आज़माएँ। '
+                'देखें कि दोनों किनारों पर खड़े लोगों के चेहरे कैसे दिखते हैं।</li></ul>'
+                '<p>इसी सूची में <a href="/hi/phones/nothing-phone-3a/">Nothing Phone (3a)</a> एक उदाहरण है। '
+                '<a href="https://in.nothing.tech/products/phone-3a">Nothing India</a> अलग 2× ऑप्टिकल ज़ूम वाला टेलीफ़ोटो '
+                'और 8 MP अल्ट्रावाइड दर्ज करता है। यह लेंस का प्रमाण है, हमारे कैमरा टेस्ट का नतीजा नहीं।</p></section>'
             )
         elif battery_camera_hi:
             body += (
