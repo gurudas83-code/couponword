@@ -171,6 +171,26 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_hindi_ois_30k_has_walking_video_check_and_direct_spec_links(self):
+        path = "answers/ois-camera-phone-under-30000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">चलते हुए वीडियो की छोटी जाँच देखें', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("15 सेकंड", "पिछला 1× कैमरा", "4K/30 FPS", "फ़्रेम कुछ कट सकता है",
+                       "reno12/specs/", "sm-a366ezkjins/", "रिकॉर्डिंग नहीं मापी"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("15 सेकंड", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(set(paths)), 6)
+        self.assertIn("/hi/phones/model-specs/oppo-reno12/", paths)
+        for dest in paths:
+            self.assertTrue(dest.startswith("/hi/phones/"), dest)
+            self.assertTrue((PUBLIC / dest.lstrip("/") / "index.html").is_file(), dest)
+            self.assertIn(f'<h3><a href="{dest}">', hi)
+        self.assertNotIn("कम रोशनी और चलती चीज़ों के लिए आमतौर पर हाँ", hi)
+
     def test_hindi_battery_50k_checks_service_without_implying_stock(self):
         slug = "answers/best-battery-phone-under-50000/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
