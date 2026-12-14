@@ -902,6 +902,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     parents_hi = hi and norm(g["query"]) == parents_pilot.PILOT_QUERY
     from python import hindi_compact_40k as compact
     compact_hi = hi and norm(g["query"]) == compact.QUERY
+    camera_test_hi = hi and norm(g["query"]) == "camera sabse acha under 30k"
+
+    def camera_test_link(card):
+        pages = {
+            "CMF Phone 1": "/phones/under-15000/cmf-phone-1/",
+        }
+        archive = {
+            "OPPO Reno12": "oppo-reno12", "Redmi Note 15 5G": "redmi-note-15-5g",
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "iQOO Z11x": "iqoo-z11x",
+            "Lava Agni 4": "lava-agni-4", "Nothing Phone (2a)": "nothing-phone-2a",
+            "OPPO A5 5G": "oppo-a5-5g", "OPPO K13 Turbo": "oppo-k13-turbo",
+        }
+        name = model_title(card)
+        anchor = archive.get(name)
+        return _page_link(card, hi) or pages.get(name) or (f"/phones/all/#{anchor}" if anchor else None)
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
 
     def simple_parents_link(card):
@@ -975,6 +990,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if target_query and rows and ranked:
         quick_action = (f' <a href="#{compare_id}">सभी {len(ranked)} फ़ोनों की रैंकिंग देखें</a>।' if hi else
                         f' <a href="#{compare_id}">See the rankings for all {len(ranked)} phones</a>.')
+    if camera_test_hi:
+        quick_action = ' <a href="#answer-method">कम रोशनी में दो फ़ोटो लेकर मिलाएँ</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1054,6 +1071,19 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>पुराने स्क्रीन और बैटरी रिकॉर्ड</h2>'
                  + old + '<p><a href="/hi/answers/coverage/">बाकी मॉडल की कवरेज देखें</a>।</p>'
                  + compact.local_specs() + '</section>')
+    elif camera_test_hi and rows:
+        notes = number_notes(rows, focus['notes'], spec, model_title, hi)
+        shots = glance_table(rows, focus['cols'], spec, model_title, camera_test_link, focus['sort'], hi)
+        shots = re.sub(r"<caption>.*?</caption>",
+                       "<caption>पहले 15 दर्ज मॉडल, मुख्य कैमरे में OIS वाले पहले। ये निर्माता के दर्ज स्पेक्स हैं, फ़ोटो की रैंकिंग नहीं।</caption>",
+                       shots, count=1)
+        shots = re.sub(r">(—|–|-)</td>", ">पुष्टि बाकी</td>", shots)
+        if len(rows) > 15:
+            shots = shots[:shots.rfind("</div>")+6] + (
+                f'<p>बाकी {len(rows)-15} रिकॉर्ड की गिनती <a href="/hi/answers/coverage/">कवरेज पेज</a> पर देखें।</p>')
+        body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
+                 + ('<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in notes) + '</ul>' if notes else '')
+                 + shots + '</section>')
     elif parents_hi and rows:
         body += parents_pilot.comparison(rows, spec, model_title, compare_id)
     elif band and rows:
@@ -1100,12 +1130,30 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<li><strong>लॉक स्क्रीन से घर का नंबर ढूँढें।</strong> अगर फोन में विकल्प मिले, उनकी सहमति से <a href="https://support.google.com/android/answer/9319337?hl=en-IN">आपातकालीन संपर्क</a> जोड़ें। फोन लॉक कर केवल देखें कि नंबर मिल रहा है; टेस्ट के लिए आपातकालीन सेवा को कॉल न करें।</li>'
                 '</ol><p>मेनू फोन और Android वर्ज़न के हिसाब से बदल सकते हैं। लंबी सिक्योरिटी सपोर्ट ज़्यादा ज़रूरी है तो <a href="/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/">₹18,000 तक लंबे अपडेट वाले फोन</a> अलग से देखें।</p></section>'
             )
+        elif camera_test_hi:
+            body += (
+                '<section id="answer-method"><h2>कम रोशनी में दो फ़ोटो लेकर मिलाएँ</h2>'
+                '<p>दोनों फ़ोन में 1× वाला मुख्य कैमरा रखें। रोशनी और दूरी एक जैसी हों। फ्लैश और फ़िल्टर बंद रखें।</p><ol>'
+                '<li><strong>पहली फ़ोटो: कोई स्थिर चीज़।</strong> किताब का कवर या कोई बारीक लिखावट लें। '
+                'अगर अक्सर नाइट मोड इस्तेमाल करते हैं, तो यह फ़ोटो दोनों फ़ोन पर नाइट मोड से भी लें। '
+                'ज़ूम करके देखें कि अक्षर साफ़ हैं या नहीं।</li>'
+                '<li><strong>दूसरी फ़ोटो: कोई चलता हुआ व्यक्ति।</strong> किसी जान-पहचान वाले की इजाज़त लेकर, '
+                'उन्हें उसी रोशनी में सामान्य रफ़्तार से चलने को कहें। दोनों फ़ोन के सामान्य फ़ोटो मोड में दो-तीन बार लें। '
+                'जिसमें चेहरा बार-बार साफ़ आए, वह आपके लिए बेहतर विकल्प है।</li></ol>'
+                '<p>OIS हाथ हिलने का असर कम करता है, सामने वाले की चाल नहीं रोकता। '
+                '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
+                '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
+                '</section>'
+            )
         else:
             body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     from python.coupon_world_audit13 import samsung_content, samsung_faq, fiveg_faq
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if camera_test_hi:
+        faq = faq.replace("ट्यूबलाइट में अंदर की एक फोटो, किसी चलते बच्चे या पालतू की एक फोटो, और चलते हुए छोटा वीडियो लें। उन्हें उसी फोन और अपने अभी के फोन पर मिलाएँ।",
+                          'फ़ोटो के लिए <a href="#answer-method">ऊपर वाली दो-फ़ोटो जाँच</a> करें। वीडियो ज़रूरी है तो चलते हुए छोटी क्लिप भी लें और चेहरा, फ्रेम का हिलना और आवाज़ देखें।')
     if parents_hi:
         faq = faq.replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं।", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है।")
     if target_query:
@@ -1127,7 +1175,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
                                     (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
                                      compact.link(c) if compact_hi else
-                                     simple_parents_link(c) if simple_parents_hi else None))
+                                     simple_parents_link(c) if simple_parents_hi else
+                                     camera_test_link(c) if camera_test_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
