@@ -1018,6 +1018,15 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     battery_carry_hi = hi and norm(g["query"]) == "7000mah battery phone under 30000"
 
+    ois_walk_hi = hi and norm(g["query"]) == "ois camera phone under 30000"
+
+    def ois_walk_link(card):
+        if model_title(card) == "OPPO Reno12":
+            path = "/hi/phones/model-specs/oppo-reno12/"
+            if _PUBLIC_ROOT is not None and (_PUBLIC_ROOT / path.lstrip("/") / "index.html").is_file():
+                return path
+        return _page_link(card, hi)
+
     def battery_workload_link(card):
         # Exact catalogue records, not the Flash Orange retailer example
         # shown on the separately generated budget comparison detail.
@@ -1206,6 +1215,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
     if battery_carry_hi:
         quick_action = ' <a href="#answer-method">जेब में रखने की छोटी जाँच देखें</a>।'
+    if ois_walk_hi:
+        quick_action = ' <a href="#answer-method">चलते हुए वीडियो की छोटी जाँच देखें</a>।'
     if battery_total_hi:
         quick_action = ' <a href="#answer-method">चार्जर जोड़कर बजट मिलाएँ</a>।'
     if simple_parents_hi:
@@ -1352,6 +1363,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         section_id=f' id="{compare_id}"'
         link = (camera_zoom_link if camera_zoom_hi else
                 battery_carry_link if battery_carry_hi else
+                ois_walk_link if ois_walk_hi else
                 battery_workload_link if (battery_workload_hi or battery_service_hi or battery_total_hi) else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
@@ -1395,6 +1407,22 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif ois_walk_hi:
+            body += (
+                '<section id="answer-method"><h2>चलते हुए वीडियो बनाते हैं? 15 सेकंड की जाँच करें</h2>'
+                '<ol><li><strong>सेटिंग एक जैसी रखें।</strong> दोनों फ़ोन पर पिछला 1× कैमरा और सामान्य वीडियो मोड खोलें। '
+                'जिस रिज़ॉल्यूशन और फ़्रेम रेट पर आप रिकॉर्ड करेंगे, वही सेट करें। दोनों पर वही सेटिंग न मिले तो '
+                'बराबरी की जाँच के लिए दोनों में मिलने वाला विकल्प चुनें।</li>'
+                '<li><strong>वही रास्ता, वही चाल।</strong> दुकान में डेमो मिले तो दो बार उसी जगह से गुज़रें। '
+                'वीडियो में दरवाज़े की सीधी लाइन देखें: हर कदम पर फ़्रेम कितना उछलता है? '
+                'अलग स्थिर वीडियो मोड हो तो उसे भी आज़माएँ। इलेक्ट्रॉनिक स्थिरीकरण (EIS) से फ़्रेम कुछ कट सकता है। '
+                'अगर साथ चल रहे व्यक्ति का चेहरा धुंधला है, तो सिर्फ़ OIS उसे साफ़ नहीं कर देगा।</li></ol>'
+                '<p><strong>स्पेक कैसे पढ़ें:</strong> <a href="https://www.oppo.com/in/smartphones/series-reno/reno12/specs/">OPPO India</a> '
+                'Reno12 पर पिछले कैमरे की 4K/30 FPS रिकॉर्डिंग के साथ EIS/OIS दर्ज करता है। '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/">Samsung India</a> '
+                'Galaxy A36 5G पर पिछले कैमरे का OIS और 4K/30 FPS अलग-अलग दर्ज करता है; '
+                'इससे किसी अलग स्थिर वीडियो मोड की पुष्टि नहीं होती। हमने चलकर दोनों फ़ोनों की रिकॉर्डिंग नहीं मापी है।</p></section>'
             )
         elif battery_carry_hi:
             body += (
@@ -1510,6 +1538,11 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if camera_test_hi:
         faq = faq.replace("ट्यूबलाइट में अंदर की एक फोटो, किसी चलते बच्चे या पालतू की एक फोटो, और चलते हुए छोटा वीडियो लें। उन्हें उसी फोन और अपने अभी के फोन पर मिलाएँ।",
                           'फ़ोटो के लिए <a href="#answer-method">ऊपर वाली दो-फ़ोटो जाँच</a> करें। वीडियो ज़रूरी है तो चलते हुए छोटी क्लिप भी लें और चेहरा, फ्रेम का हिलना और आवाज़ देखें।')
+    if ois_walk_hi:
+        faq = faq.replace(
+            "कम रोशनी और चलती चीज़ों के लिए आमतौर पर हाँ। OIS हाथ हिलने से आने वाला धुंधलापन कम करता है; ज़्यादा मेगापिक्सल से ज़्यादातर फाइल बड़ी होती है। दोनों दिखाए गए हैं ताकि आप तौल सकें।",
+            "कम रोशनी में स्थिर चीज़ की फ़ोटो लेते समय OIS हाथ हिलने का असर कम कर सकता है। दौड़ते बच्चे की फ़ोटो में यह बच्चे की चाल नहीं रोकता। ज़्यादा मेगापिक्सल अपने आप बेहतर फ़ोटो की गारंटी नहीं हैं।",
+        ).replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं;", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है;")
     if parents_hi:
         faq = faq.replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं।", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है।")
     if target_query:
@@ -1534,7 +1567,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                      simple_parents_link(c) if simple_parents_hi else
                                      camera_test_link(c) if camera_test_hi else
                                      camera_video_link(c) if camera_video_hi else
-                                     battery_carry_link(c) if battery_carry_hi else None))
+                                     battery_carry_link(c) if battery_carry_hi else
+                                     ois_walk_link(c) if ois_walk_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
