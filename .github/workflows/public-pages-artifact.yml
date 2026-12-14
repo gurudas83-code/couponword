@@ -315,9 +315,11 @@ jobs:
           # historical retirement list is not authoritative for these pages.
           coverage = json.loads(Path("public/data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
           reviewed_answers = {"/answers/", "/hi/answers/"}
+          from python.crawl_focus import NOINDEX_ROUTES  # duplicates held noindex after the answers build
           for row in coverage["answers"]:
               if row["indexable"]:
                   reviewed_answers.update((row["route"], row["hindi_route"]))
+          reviewed_answers -= set(NOINDEX_ROUTES)
           sitemap_urls = {
               element.text
               for element in ET.parse("public/sitemap.xml").getroot().iter()
