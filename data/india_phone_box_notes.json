@@ -2258,6 +2258,34 @@
       "Standard India N6 Lite 4G, not N6 5G or Nord CE6 Lite. The OEM box list does not state adapter wattage.",
       "सामान्य भारतीय N6 Lite 4G, N6 5G या Nord CE6 Lite नहीं। कंपनी बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं बताती।"
     ]
+  },
+  "poco|x8 pro max": {
+    "source": "https://www.flipkart.com/poco-x8-pro-max-black-256-gb/p/itm0dc50d67926fb",
+    "included": [
+      [
+        "Black 12 GB / 256 GB (MZB0N0PIN): phone and power adapter (retailer does not give the adapter wattage)",
+        "Black 12 GB / 256 GB (MZB0N0PIN): फ़ोन और पावर अडैप्टर (लिस्टिंग में अडैप्टर के वॉट नहीं दिए गए)"
+      ],
+      [
+        "USB Type-C cable",
+        "USB Type-C केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "Quick-start guide and warranty card",
+        "क्विक-स्टार्ट गाइड और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "These are the contents listed for this exact India retailer pack. The phone’s advertised 100 W charging support does not establish the included adapter’s wattage.",
+      "ये इसी भारतीय रिटेलर पैक में दर्ज चीज़ें हैं। फ़ोन की बताई गई 100 W चार्जिंग से बॉक्स के अडैप्टर के वॉट तय नहीं होते।"
+    ]
   }
 }
-
