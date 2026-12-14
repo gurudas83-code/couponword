@@ -398,9 +398,15 @@ def render(query, hi, title, public_root):
                 "vivo": "/hi/phones/vivo-t4x-5g/",
                 "f70e": "/hi/phones/samsung-galaxy-f70e-5g/",
             }[k]
+        if query == STUDENT and hi:
+            direct_spec = {
+                "f16": "/hi/phones/model-specs/samsung-galaxy-f16-5g/",
+                "p3": "/hi/phones/model-specs/realme-p3/",
+                "vivo": "/hi/phones/vivo-t4x-5g/",
+            }[k]
         cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link(direct_spec or "#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         sources = []
-        if route and not (query == OFFICE and hi and route == direct_spec):
+        if route and not (query in {OFFICE, STUDENT} and hi and route == direct_spec):
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
         sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
         if query == OFFICE25 and k == "f16":
@@ -437,6 +443,21 @@ def render(query, hi, title, public_root):
             '<p>' + link("https://support.google.com/work/android/answer/7502354?hl=en", "Google: कंपनी की डिवाइस शर्तें")
             + ' · ' + link("https://support.microsoft.com/en-gb/authenticator/restore-account-credentials-from-microsoft-authenticator",
                             "Microsoft: नए फ़ोन पर Authenticator") + '</p></div>'
+        )
+    student_charge = ""
+    if hi and query == STUDENT:
+        quick_jump += ' · ' + link("#study-charging-check", "क्लास के बीच चार्जिंग की जाँच")
+        student_charge = (
+            '<div id="study-charging-check"><h3>क्लास के बीच चार्ज करना है? पहले ये देखें</h3><ol>'
+            '<li><strong>घर से बाहर कहाँ चार्ज करेंगे?</strong> अगर कॉलेज या हॉस्टल में थोड़ी देर ही सॉकेट मिलता है, '
+            'तो देखें कि वहाँ अपना अडैप्टर और केबल ले जा सकते हैं या किसी दूसरे चार्जर पर निर्भर रहेंगे।</li>'
+            '<li><strong>बॉक्स के हिसाब से बजट रखें:</strong> Galaxy F16 की देखी गई लिस्टिंग में अडैप्टर नहीं है। '
+            'पहले से सही चार्जर है तो नया लेने की ज़रूरत नहीं। '
+            + link(ITEMS["p3"]["maker"], "realme P3 5G") + ' में 45 W अडैप्टर साथ है। '
+            + link(ITEMS["vivo"]["maker"], "vivo T4x 5G") + ' भी अडैप्टर के साथ आता है; vivo अपने चार्जर से 44 W तक बताता है।</li>'
+            '<li><strong>उधार के चार्जर पर वही स्पीड न मानें:</strong> USB‑C लग जाने से पूरी स्पीड तय नहीं होती। '
+            'जिस अडैप्टर और केबल का इस्तेमाल करेंगे, सेटअप के बाद उसी से थोड़ी देर चार्ज करके देखें। '
+            'W से यह तय नहीं होता कि अगली क्लास तक कितनी बैटरी मिलेगी।</li></ol></div>'
         )
     tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
     buyer_tips = []
@@ -579,5 +600,5 @@ def render(query, hi, title, public_root):
             f'{camera_glossary}'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
-            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}<ul>{tips}'
+            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}{student_charge}<ul>{tips}'
             f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>' + college_extras)
