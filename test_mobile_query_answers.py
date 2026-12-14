@@ -217,6 +217,31 @@ class AnswersTests(unittest.TestCase):
                 self.assertIn(f'id="{path.fragment}"', target.read_text(encoding="utf-8"))
         self.assertNotRegex(table, r'>(—|–|-)</td>')
 
+    def test_hindi_charging_30k_compares_the_same_topup_window(self):
+        from urllib.parse import urlsplit
+        path = "answers/fast-charging-phone-under-30000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">एक जैसे 20% से 80%', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for value in ("15 मिनट का ब्रेक", "20% से 80%", "कमरे का तापमान", "KA-528016", "ग्लोबल POCO X7 Pro",
+                      "6,550 mAh", "7,000 mAh", "हमने चार्जिंग समय नहीं मापा"):
+            self.assertIn(value, method)
+        self.assertNotIn("KA-528016", en)
+        table = hi.split('id="charging-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
+        self.assertNotIn("mobileResearchSearch", table)
+        self.assertNotRegex(table, r'>(—|–|-)</td>')
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertGreaterEqual(len(set(paths)), 30)
+        for dest in paths:
+            target = urlsplit(dest)
+            self.assertTrue(target.path.startswith(("/hi/phones/", "/phones/")), dest)
+            local = PUBLIC / target.path.lstrip("/") / "index.html"
+            self.assertTrue(local.is_file(), dest)
+            if target.fragment:
+                self.assertIn(f'id="{target.fragment}"', local.read_text(encoding="utf-8"))
+
     def test_hindi_ois_30k_has_walking_video_check_and_direct_spec_links(self):
         path = "answers/ois-camera-phone-under-30000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
