@@ -153,6 +153,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('poco|x8 power 5g', 'display_protection'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/10.webp',
+    ('poco|x8 power 5g', 'build_material'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/8.webp',
+    ('poco|x8 power 5g', 'rear_video'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/23.webp',
+    ('poco|x8 power 5g', 'bypass_charging'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/6.webp',
     ('oneplus|nord ce4', 'comparison_software'): 'https://www.oneplus.in/nord-ce4-5g/specs',
     ('oneplus|nord 6', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-6',
     ('oneplus|nord 5', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-5?sku=5011113179',

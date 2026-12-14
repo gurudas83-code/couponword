@@ -1,4 +1,33 @@
 {
+  "poco|x8 power 5g": {
+    "source": "https://www.flipkart.com/poco-x8-power-5g-black-128-gb/p/itmfa3bb120ffe34",
+    "included": [
+      [
+        "Black 8 GB / 128 GB (MZB0Q26IN): phone and power adapter (listing gives no adapter wattage)",
+        "Black 8 GB / 128 GB (MZB0Q26IN): फ़ोन और अडैप्टर (लिस्टिंग में अडैप्टर की वाट रेटिंग नहीं है)"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव केस"
+      ],
+      [
+        "Quick-start guide and warranty card",
+        "क्विक-स्टार्ट गाइड और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "Flipkart lists the adapter in this exact pack without its wattage. POCO’s 100 W handset charging claim is separate.",
+      "Flipkart इस पैक में अडैप्टर बताता है, लेकिन उसकी वाट रेटिंग नहीं। POCO का 100 W दावा फ़ोन की चार्जिंग क्षमता का है।"
+    ]
+  },
   "exact|poco-c85-5g": {
     "source": "https://www.reliancedigital.in/product/poco-c85-5g-128-gb-6-gb-ram-black-mobile-phone-mj70to-9690586",
     "included": [
