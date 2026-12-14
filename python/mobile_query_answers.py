@@ -917,6 +917,23 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         name = model_title(card)
         anchor = archive.get(name)
         return _page_link(card, hi) or pages.get(name) or (f"/phones/all/#{anchor}" if anchor else None)
+    camera_video_hi = hi and norm(g["query"]) == "camera mast hona chahiye 20k tak"
+
+    def camera_video_link(card):
+        name = model_title(card)
+        archive = {
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "OPPO K14x 5G": "oppo-k14x-5g", "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+            "Samsung Galaxy F06 5G Bahama": "samsung-galaxy-f06-5g-bahama",
+            "realme narzo 100 Lite 5G Frost": "realme-narzo-100-lite-5g-frost",
+            "Lava Bold N2": "lava-bold-n2", "Lava Virat V1": "lava-virat-v1",
+        }
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (
+            "/phones/under-15000/cmf-phone-1/" if name == "CMF Phone 1" else
+            f"/phones/all/#{anchor}" if anchor else None
+        )
+
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
 
     def simple_parents_link(card):
@@ -953,6 +970,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
     if compact_hi:
         direct = compact.DIRECT
+    if camera_video_hi:
+        reviewed = "2026-12-14"
+        lead = "₹20,000 के अंदर कैमरा देख रहे हैं? ग्रुप वीडियो के लिए चौड़ा फ़्रेम, और बच्चों के वीडियो के लिए सही फ़्रेम रेट पहले जाँचें। सिर्फ़ 50 MP देखकर फैसला न करें।"
+        if rows:
+            ois_count = sum(str(spec(c, "ois")).casefold() in {"yes", "true", "supported"} for c in rows)
+            context = (f"इन {len(rows)} सहेजे रिकॉर्ड में किसी के मुख्य कैमरे का OIS सत्यापित नहीं है। "
+                       if not ois_count else f"इन {len(rows)} सहेजे रिकॉर्ड में {ois_count} में मुख्य कैमरे का OIS दर्ज है। ")
+            direct = context + "इससे कैमरे की क्वालिटी या आज की कीमत तय नहीं होती। वीडियो के लिए वही लेंस और मोड देखें जिसका आप इस्तेमाल करेंगे।"
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -992,6 +1017,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                         f' <a href="#{compare_id}">See the rankings for all {len(ranked)} phones</a>.')
     if camera_test_hi:
         quick_action = ' <a href="#answer-method">कम रोशनी में दो फ़ोटो लेकर मिलाएँ</a>।'
+    if camera_video_hi:
+        quick_action = ' <a href="#answer-method">वीडियो मोड की छोटी जाँच देखें</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1084,6 +1111,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                  + ('<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in notes) + '</ul>' if notes else '')
                  + shots + '</section>')
+    elif camera_video_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, camera_video_link, focus['sort'], hi)
+        overview = re.sub(r"<caption>.*?</caption>",
+                          "<caption>पहले 15 सहेजे रिकॉर्ड। ये दर्ज कैमरा स्पेक्स हैं, फोटो या वीडियो की रैंकिंग नहीं।</caption>",
+                          overview, count=1)
+        overview = re.sub(r">(—|–|-)</td>", ">पुष्टि बाकी</td>", overview)
+        if len(rows) > 15:
+            overview = overview[:overview.rfind("</div>")+6] + (
+                f'<p>बाकी {len(rows)-15} रिकॉर्ड की गिनती <a href="/hi/answers/coverage/">कवरेज पेज</a> पर देखें।</p>')
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>कैमरा स्पेक्स की तुलना</h2>{overview}</section>'
     elif parents_hi and rows:
         body += parents_pilot.comparison(rows, spec, model_title, compare_id)
     elif band and rows:
@@ -1145,6 +1182,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
             )
+        elif camera_video_hi:
+            body += (
+                '<section id="answer-method"><h2>ग्रुप वीडियो चाहिए? पहले लेंस, फिर वीडियो सेटिंग देखें</h2><ol>'
+                '<li><strong>वीडियो मोड में 1× खोलें।</strong> कमरे में पीछे हटने की जगह नहीं है तो देखें कि अलग अल्ट्रावाइड विकल्प मिलता है या नहीं। '
+                'सिर्फ़ दूसरा कैमरा दिखने से अल्ट्रावाइड न मानें।</li>'
+                '<li><strong>अब उसी लेंस पर रिज़ॉल्यूशन और फ़्रेम रेट मिलाएँ।</strong> 1080p या 4K और 30 या 60 FPS जो चाहिए, चुनें। '
+                'अगर लेंस बदलने पर कोई विकल्प गायब हो जाए तो जिस मोड में वीडियो बनाना है, उसी का नतीजा मानें।</li></ol>'
+                '<p><strong>इसी सूची से मिसाल:</strong> '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">Samsung India</a> '
+                'Galaxy A06 5G (4/64 GB) के लिए 1080p/30 FPS दर्ज करता है। '
+                '<a href="https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/">OPPO India</a> A5 5G के पिछले कैमरे में '
+                '1080p/30 और 60 FPS बताता है। उसका दूसरा कैमरा मोनोक्रोम है, अलग अल्ट्रावाइड नहीं। '
+                'ये कंपनियों के बताए मोड हैं, हमारी वीडियो क्वालिटी की रैंकिंग नहीं।</p></section>'
+            )
         else:
             body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     from python.coupon_world_audit13 import samsung_content, samsung_faq, fiveg_faq
@@ -1176,7 +1227,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                     (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
                                      compact.link(c) if compact_hi else
                                      simple_parents_link(c) if simple_parents_hi else
-                                     camera_test_link(c) if camera_test_hi else None))
+                                     camera_test_link(c) if camera_test_hi else
+                                     camera_video_link(c) if camera_video_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
