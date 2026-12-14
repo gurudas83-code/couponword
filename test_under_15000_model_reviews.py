@@ -360,6 +360,15 @@ class ReviewedBudgetPages(unittest.TestCase):
                     self.assertIn(marker, output)
             self.assertIn('id="moto-g37-screen"', detail)
             self.assertIn("19 May 2026", detail)
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail),
+                             ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
+            self.assertEqual(detail.count(">Evidence</a>"), 22)
+            self.assertIn('datetime="2026-12-05">5 Dec 2026</time>', detail)
+            self.assertIn("₹14,499 was the market reference", detail)
+            self.assertIn('href="/phones/under-15000/redmi-15-5g/"', detail)
+            self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', detail)
+            self.assertIn("itm30e95f8678f47", detail)
+            self.assertNotIn("₹21,999", detail)  # Live listing was not the approved price source.
 
     def test_ai_nova_2_distinguishes_source_scope_and_box_charger(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block

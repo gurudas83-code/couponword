@@ -282,8 +282,13 @@ def publish(destination: Path):
             INFINIX_50X, INFINIX_50X_META, INFINIX_50X_TITLE, infinix_50x_detail,
             IQOO_Z10_LITE, IQOO_Z10_LITE_META, IQOO_Z10_LITE_TITLE, iqoo_z10_lite_detail,
             MIVI_ONE, MIVI_ONE_META, MIVI_ONE_TITLE, mivi_one_detail,
+            MOTO_G37_POWER, MOTO_G37_POWER_META, MOTO_G37_POWER_TITLE, moto_g37_power_detail,
             C85, C85_META, C85_TITLE, KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, c85_detail, karbonn_detail, shark_detail,
         )
+        if m["route"] == MOTO_G37_POWER:
+            detail = moto_g37_power_detail(m, payload["checked_on"], hub, compare_route)
+            (target / "index.html").write_text(page(MOTO_G37_POWER_TITLE, MOTO_G37_POWER_META, route, detail, reviewed=True), encoding="utf-8")
+            continue
         if m["route"] == MIVI_ONE:
             detail = mivi_one_detail(m, payload["checked_on"], hub, compare_route)
             (target / "index.html").write_text(page(MIVI_ONE_TITLE, MIVI_ONE_META, route, detail, reviewed=True), encoding="utf-8")
