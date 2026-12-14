@@ -1006,6 +1006,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     battery_workload_hi = hi and norm(g["query"]) == "best battery phone under 35000"
 
+    battery_service_hi = hi and norm(g["query"]) == "best battery phone under 50000"
+
     def battery_workload_link(card):
         # Exact catalogue records, not the Flash Orange retailer example
         # shown on the separately generated budget comparison detail.
@@ -1024,6 +1026,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             "realme|narzo 100 lite 5g thunder": "realme-narzo-100-lite-5g-thunder",
             "oppo|k14x 5g": "oppo-k14x-5g",
             "iqoo|z11 lite 5g": "iqoo-z11-lite-5g",
+            "realme|p4s 5g": "realme-p4s-5g",
+            "vivo|s2 5g": "vivo-s2-5g",
+            "vivo|t5 5g": "vivo-t5-5g",
+            "oppo|f33 pro 5g": "oppo-f33-pro-5g",
         }
         anchor = archive.get(card["model_key"])
         return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
@@ -1100,6 +1106,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड हैं। बड़ी बैटरी से शुरुआत करें, "
                   "लेकिन रोज़ मैप चलाते हैं या लैपटॉप को हॉटस्पॉट देते हैं तो उसी काम में बैटरी कितनी गिरती है, यह देखें। "
                   "यह सूची आज के दाम या बैटरी टेस्ट की रैंकिंग नहीं है।")
+    if battery_service_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹50,000 तक का फ़ोन कई साल चलाना है? बड़ी बैटरी के साथ यह भी देखें कि "
+                "ज़रूरत पड़ने पर आपके शहर में बैटरी कहाँ और कितने में बदलेगी।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड क्षमता के क्रम में हैं। "
+                  "पसंद के दो फ़ोन चुनें और उनके सही मॉडल की बैटरी की उपलब्धता और लगाने का कुल खर्च पूछें। "
+                  "बड़े mAh से न चलने के घंटे तय होते हैं, न बाद में बैटरी मिलने की गारंटी।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -1149,6 +1162,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?</a>'
     if battery_workload_hi:
         quick_action = ' <a href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें</a>।'
+    if battery_service_hi:
+        quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1292,16 +1307,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
         link = (camera_zoom_link if camera_zoom_hi else
-                battery_workload_link if battery_workload_hi else lambda c: _page_link(c, hi))
+                battery_workload_link if (battery_workload_hi or battery_service_hi) else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
             focus['sort'] + (['diff'] if 'diff' in focus['notes'] else []), hi,
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
-        if camera_zoom_hi or battery_workload_hi:
+        if camera_zoom_hi or battery_workload_hi or battery_service_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        if battery_workload_hi:
+        if battery_workload_hi or battery_service_hi:
             notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
                      for item in notes]
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
@@ -1335,6 +1350,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif battery_service_hi:
+            body += (
+                '<section id="answer-method"><h2>फ़ोन कई साल रखना है? बैटरी बदलवाने का पूरा खर्च पूछें</h2>'
+                '<p>जिन दो फ़ोनों पर बात अटकी है, उनका पूरा मॉडल नाम या मॉडल नंबर पास रखें। '
+                '<a href="https://www.vivo.com/in/support/accessory">vivo India के पार्ट्स</a> और '
+                '<a href="https://www.realme.com/in/support/spare-parts-price">realme India के पार्ट्स</a> '
+                'से शुरुआत करें। दोनों के पन्ने पार्ट और सर्विस के खर्च को अलग समझने में मदद करते हैं।</p><ol>'
+                '<li><strong>पहले अपने शहर में पूछें:</strong> इस मॉडल की असली बैटरी अभी मिल सकती है या मँगवानी पड़ेगी? '
+                'स्टॉक नहीं है तो कितना इंतज़ार बताया जा रहा है?</li>'
+                '<li><strong>फिर पूरा बिल पूछें:</strong> वारंटी के बाहर बैटरी, लगाने का शुल्क और टैक्स मिलाकर कितना पड़ेगा? '
+                'नई बैटरी पर अलग वारंटी है या नहीं, यह भी पूछें।</li></ol>'
+                '<p>वेबसाइट पर पार्ट का दाम दिखना, आपके शहर में उसका स्टॉक या भविष्य की उपलब्धता पक्की होना नहीं है। '
+                'दोनों फ़ोन आज आपके काम के हों तो सर्विस और पूरे खर्च के जवाब से फैसला करें।</p></section>'
             )
         elif battery_workload_hi:
             body += (
