@@ -422,6 +422,22 @@ def render(query, hi, title, public_root):
     caplabel=l("Compare exact India variants","भारत के सही वेरिएंट की तुलना")
     compare_id = "amoled-compare" if query == AMOLED else "answer-compare"
     jump = link("#"+compare_id,l("Compare the shortlist","शॉर्टलिस्ट की तुलना करें"))
+    office_setup = ""
+    quick_jump = jump
+    if hi and query == OFFICE25:
+        quick_jump += ' · ' + link("#office-login-check", "फ़ोन बदलने से पहले लॉगिन जाँचें")
+        office_setup = (
+            '<div id="office-login-check"><h3>फ़ोन बदल रहे हैं? पहले ऑफ़िस का लॉगिन पक्का करें</h3><ol>'
+            '<li><strong>पैसे देने से पहले IT से पूछें:</strong> क्या यही मॉडल और Android वर्ज़न मंज़ूर हैं? '
+            'कम से कम कौन-सा सिक्योरिटी पैच चाहिए? क्या कंपनी निजी फ़ोन पर वर्क प्रोफ़ाइल सेट करने देती है?</li>'
+            '<li><strong>नए फ़ोन पर पहले ज़रूरी ऐप खोलें:</strong> कंपनी के बताए तरीके से ईमेल या Teams में साइन इन करें। '
+            'वर्क प्रोफ़ाइल और OTP या ऐप पर आने वाली मंज़ूरी, जो आपका ऑफ़िस इस्तेमाल करता है, उसे जाँचें।</li>'
+            '<li><strong>तब तक पुराना फ़ोन अपने पास रखें:</strong> Microsoft Authenticator का बैकअप वर्क अकाउंट के लिए सिर्फ़ खाता नाम लौटा सकता है। '
+            'नए फ़ोन पर खाता फिर से दर्ज करें और लॉगिन चलने के बाद ही पुराने फ़ोन को रीसेट करें या एक्सचेंज में दें।</li></ol>'
+            '<p>' + link("https://support.google.com/work/android/answer/7502354?hl=en", "Google: कंपनी की डिवाइस शर्तें")
+            + ' · ' + link("https://support.microsoft.com/en-gb/authenticator/restore-account-credentials-from-microsoft-authenticator",
+                            "Microsoft: नए फ़ोन पर Authenticator") + '</p></div>'
+        )
     tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
     buyer_tips = []
     for k, en, hn, refs in BUYER_LIMITS.get(query, ()):
@@ -555,7 +571,7 @@ def render(query, hi, title, public_root):
             '<p>ये आपके ऐप, इयरफ़ोन और नेटवर्क की जाँच है। हमने इन फ़ोनों की कॉल क्वालिटी का टेस्ट नहीं किया है।</p></section>'
         )
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
-            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{jump}</p></section>'
+            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{quick_jump}</p></section>'
             f'{bgmi_intro}'
             f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
             f'{office_call_check}'
@@ -563,5 +579,5 @@ def render(query, hi, title, public_root):
             f'{camera_glossary}'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
-            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2><ul>{tips}'
+            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}<ul>{tips}'
             f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>' + college_extras)
