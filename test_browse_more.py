@@ -38,5 +38,30 @@ class BrowseMoreTests(unittest.TestCase):
             self.assertEqual(browse_more.apply(root), 0)
 
 
+    def test_guides_and_same_budget_answers_link_each_other(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def flat(route, h1, robots="index,follow"):
+                path = root / route.lstrip("/")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(f'<html><head><meta name="robots" content="{robots}"></head><body><main>'
+                                f'<h1>{h1}</h1></main></body></html>', encoding="utf-8")
+                return path
+            g1 = flat("/seo/a-guide.html", "A guide")
+            flat("/seo/b-guide.html", "B guide")
+            flat("/seo/c-guide.html", "C guide", "noindex,follow")
+            q1 = page(root, "/answers/battery-phone-under-20000/", "Battery under 20k")
+            page(root, "/answers/camera-20k-tak/", "Camera under 20k")
+            page(root, "/answers/gaming-phone-under-30000/", "Gaming under 30k")
+            browse_more.apply_guides(root)
+            guide = g1.read_text(encoding="utf-8")
+            self.assertIn('href="/seo/b-guide.html"', guide)
+            self.assertNotIn("c-guide", guide)
+            answer = q1.read_text(encoding="utf-8")
+            self.assertIn('href="/answers/camera-20k-tak/"', answer)
+            self.assertNotIn("under-30000", answer)
+            self.assertEqual(browse_more.apply_guides(root), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
