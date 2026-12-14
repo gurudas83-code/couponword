@@ -64,6 +64,18 @@ class HindiSEOContracts(unittest.TestCase):
         cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
 
+    def test_hindi_budget_gaming_explains_hz_without_reindexing(self):
+        route = "/hi/answers/gaming-phone-under-20k/"
+        body = get(route)
+        self.assertIn('<meta name="robots" content="noindex,follow">', body)
+        self.assertNotIn(SITE + route, self.sitemap)
+        self.assertIn("चिपसेट, गेम सेटिंग, फिर Hz", body)
+        self.assertIn("Smooth पर 60 FPS", body)
+        self.assertIn("हमने इन फ़ोनों का FPS नहीं मापा", body)
+        self.assertIn("/hi/phones/model-specs/realme-p3/", body)
+        self.assertNotIn("सबसे स्मूद स्क्रीन पहले", body)
+        self.assertNotIn("चिपसेट, गेम सेटिंग, फिर Hz", get("/answers/gaming-phone-under-20k/"))
+
     def test_01_exact_twenty_english_topic_mirrors(self):
         self.assertEqual(len(self.guides),20)
         self.assertEqual(set(GUIDE_COPY),{p["slug"] for p in self.guides})
