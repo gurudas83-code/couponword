@@ -38,7 +38,14 @@ def compare(hi, history):
     rows = []
     for name, variant, price, max_input, capacity, adapter, maker, listing in ROWS:
         adapter_link = link(listing,adapter,True) if name.startswith("POCO") else link(maker,adapter)
-        rows.append(f'<tr><th scope="row">{link(maker,name)}<br><small>{esc(variant)}</small></th>'
+        buyer_specs = {
+            "realme P3 Pro 5G": "/hi/phones/under-25000/#u25-p3pro",
+            "POCO X7 Pro 5G": "/hi/phones/poco-x7-pro/",
+            "realme P3 5G": "/hi/phones/model-specs/realme-p3/",
+        }
+        phone = (link(buyer_specs[name],name) + f' · <small>{link(maker,"निर्माता स्रोत")}</small>'
+                 if hi else link(maker,name))
+        rows.append(f'<tr><th scope="row">{phone}<br><small>{esc(variant)}</small></th>'
                     f'<td>{esc(max_input)}</td><td>{adapter_link}</td><td>{esc(capacity)}</td>'
                     f'<td>{link(listing,f"₹{price:,} · Flipkart",True)}</td></tr>')
     title = l("Phone rating and the charger you actually get","फ़ोन कितने वॉट लेता है, बॉक्स में क्या मिलता है?")

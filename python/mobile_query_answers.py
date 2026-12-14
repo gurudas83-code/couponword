@@ -1117,6 +1117,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     battery_priority = norm(g["query"]) == samsung_battery.QUERY
     from python import charging_25k_picks
     charging_25k = norm(g["query"]) == charging_25k_picks.QUERY
+    charger_fit_hi = charging_25k and hi
+
+    def charger_fit_link(card):
+        key = card["model_key"]
+        return (same_capacity_link(card) or battery_carry_link(card) or
+                ("/hi/phones/model-specs/nothing-phone-2a/" if key == "nothing|phone 2a" else
+                 "/phones/all/#lava-agni-4" if key == "lava|agni 4" else None))
     band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
     target_query = norm(g["query"]) == TARGET_5G_30000
@@ -1237,6 +1244,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
     if battery_carry_hi:
         quick_action = ' <a href="#answer-method">जेब में रखने की छोटी जाँच देखें</a>।'
+    if charger_fit_hi:
+        quick_action = ' <a href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें</a>।'
     if same_capacity_hi:
         quick_action = ' <a href="#answer-method">दो 5,000 mAh फ़ोन कैसे मिलाएँ?</a>'
     if ois_walk_hi:
@@ -1290,7 +1299,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
                  + '</section>')
     elif charging_25k and rows:
-        history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c,hi),
+        history = glance_table(rows, focus['cols'], spec, model_title,
+                               charger_fit_link if charger_fit_hi else lambda c: _page_link(c,hi),
                                focus['sort'], hi, limit=15)
         history = re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", history)
         history = re.sub(r"<caption>.*?</caption>",
@@ -1432,6 +1442,23 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif charger_fit_hi:
+            body += (
+                '<section id="answer-method"><h2>घर का USB-C चार्जर है? नया लेने से पहले ये मिलाएँ</h2>'
+                '<ol><li><strong>पहले चार्जर का लेबल देखें।</strong> वॉट के साथ PD, PPS, SUPERVOOC या HyperCharge '
+                'जैसा नाम ढूँढें। फ़ोन की स्पेक शीट से मिलाएँ। पुराने लैपटॉप चार्जर पर 65 W लिखा हो, '
+                'तो वह फ़ोन की पूरी स्पीड का प्रमाण नहीं है।</li>'
+                '<li><strong>अडैप्टर और केबल को साथ में जाँचें।</strong> उसी वेरिएंट के बॉक्स में दोनों दर्ज हों तो '
+                'सिर्फ़ ज़्यादा वॉट देखकर नया चार्जर न लें। घर का चार्जर इस्तेमाल करना है तो अपनी केबल से '
+                'उस फ़ोन पर ढंग की स्पीड मिलने की पुष्टि करें। अगर फ़ोन चार्ज हो रहा है पर धीमा है, तो देख लें कि '
+                'रात भर की चार्जिंग के लिए वह आपके काम का है या नहीं।</li></ol>'
+                '<p><strong>इसी सूची से दो मिसालें:</strong> <a href="https://www.mi.com/global/support/faq/details/KA-528013/">Xiaomi की POCO X7 Pro सहायता</a> '
+                'में 90 W HyperCharge के लिए Xiaomi का अपना चार्जिंग तरीका और अलग से USB PD संगतता दर्ज है। '
+                'इससे किसी भी PD चार्जर पर 90 W की पुष्टि नहीं होती। '
+                '<a href="https://www.realme.com/in/realme-p3-pro/specs">realme India</a> P3 Pro के लिए 80 W SUPERVOOC '
+                'और सामान्य बॉक्स में 80 W अडैप्टर व USB-C केबल दर्ज करता है। '
+                'ये कंपनियों की जानकारी है; हमने घर के अलग-अलग चार्जरों की स्पीड नहीं मापी है।</p></section>'
             )
         elif same_capacity_hi:
             body += (
@@ -1610,7 +1637,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                      camera_video_link(c) if camera_video_hi else
                                      battery_carry_link(c) if battery_carry_hi else
                                      ois_walk_link(c) if ois_walk_hi else
-                                     same_capacity_link(c) if same_capacity_hi else None))
+                                     same_capacity_link(c) if same_capacity_hi else
+                                     charger_fit_link(c) if charger_fit_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
