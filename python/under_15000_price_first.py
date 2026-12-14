@@ -722,3 +722,87 @@ def mivi_one_detail(model, checked, hub, compare):
 <tr><th scope="row">Battery</th><td>6,000 mAh</td><td>6,000 mAh</td><td>6,000 mAh</td></tr>
 </tbody></table></div>
 <p><a href="https://boltt.com/products/ace-5g">Boltt India specifications</a> · <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ India specifications</a></p></section>"""
+
+
+MOTO_G37_POWER = "moto-g37-power"
+MOTO_G37_POWER_TITLE = "moto g37 power price in India: 7,000 mAh battery and variants"
+MOTO_G37_POWER_META = (
+    "Compare India moto g37 power variants, the dated price reference, 7,000 mAh battery, "
+    "30 W charging and the included 33 W adapter."
+)
+
+
+def moto_g37_power_detail(model, checked, hub, compare):
+    """Keep the existing India specifications and dated price separate from retailer links."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    pack = escape(sources["Box contents"], quote=True)
+    launch = escape(sources["Support"], quote=True)
+    amazon = "https://www.amazon.in/Motorola-Impenetrable-Dimensity-Processor-Expandable/dp/B0H2X3K2BP"
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .moto-power-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .moto-power-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .moto-power-table table{{min-width:33rem}}
+.u15 .moto-power-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-box" aria-labelledby="moto-g37-title"><h1 id="moto-g37-title">{name} price in India and variants</h1>
+<p>₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>, not today's price. The Power model's reason to buy is its 7,000 mAh typical battery. If ₹15,000 is your limit, check the exact variant's current price before you count it in.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div id="india-price-availability" class="moto-power-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
+<caption>Match the RAM, storage and colour on the retailer listing</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td>Choose this variant on Flipkart</td><td>Not verified</td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td><a href="{pack}">Check price · Pantone Capri</a></td><td>Not verified</td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td>Choose this variant on Flipkart</td><td><a href="{amazon}">Check price · Pantone Impenetrable</a></td></tr></tbody></table></div>
+<p id="buyer-variants">The 128 GB launch variants use UFS 2.2. Don't assume the 64 GB option uses the same storage type. RAM Boost uses storage; it does not increase the phone's physical RAM. <a href="https://www.motorola.in/smartphones/moto-g-family">Motorola India variant listings</a>.</p></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No instant card discount or coupon is confirmed here for these exact listings. Compare the base price first and subtract a discount only if it is applied to your order.</p>
+<p><a class="compare-button" href="{pack}">Check latest price on Flipkart (4/128 GB)</a> · <a href="{amazon}">Check latest price on Amazon (8/128 GB)</a></p>
+<p id="before-you-pay">Before you pay, confirm the Power model, RAM, storage, seller, warranty and delivery PIN. Only budget for a second charger if you need a spare. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You spend much of the day away from a socket and would rather carry a higher-capacity battery than a lighter phone.</li>
+<li>You listen through wired headphones or want stereo speakers without using a headset.</li>
+<li>You want a matching wall adapter in the box and wired reverse charging for an occasional accessory top-up.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>You want a lighter phone or a sharper Full HD+ screen. This one weighs 215 g and has an HD+ LCD.</li>
+<li>You want more than the announced Android 17 upgrade.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>Motorola India model specifications</caption><tbody>
+<tr id="moto-g37-screen"><th scope="row">Display</th><td>{escape(specs["Display"])}</td></tr>
+<tr><th scope="row">Processor</th><td>{escape(specs["Chipset"])}</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main · 8 MP front. The other rear module is a light/flicker sensor, not a second camera.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>{escape(specs["Battery"])} {escape(specs["Charging"])}</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>12 India NR bands listed: n1/n2/n3/n5/n8/n28/n38/n40/n41/n48/n77/n78. {escape(specs["OS"])}</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>The <a href="{pack}">Pantone Capri 4 GB / 128 GB listing</a> lists a TurboPower 33 W charger, USB-C cable, SIM tool and guides with the handset. It does not list a case. IP64 is for dust and splashes, not immersion.</td></tr></tbody></table>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="moto-power-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{facts}</tbody></table></div>
+<p>India launch: {escape(model["launch_date"])}. {escape(model["evidence"])}</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Does the 33 W charger make the phone charge at 33 W?</summary><p>No. The <a href="{maker}">Motorola India specifications</a> separate the 33 W included adapter from the phone's 30 W charging limit. The 6 W reverse rating is power the phone sends to another compatible device.</p></details>
+<details><summary>Will the moto g37 power get Android 17?</summary><p>The <a href="{launch}">India launch announcement</a> promises Android 17 and three years of security updates from the Android 16 launch. That is not proof that a particular device has received the upgrade or that Motorola has named a final patch date.</p></details>
+<details><summary>Is it the same as the standard moto g37?</summary><p>No. The <a href="https://www.motorola.in/smartphones-moto-g37/p">standard moto g37</a> lists a 5,200 mAh battery and up to 20 W wired charging. Check that the retailer listing says “power” if you want the larger battery.</p></details></div>
+<p id="sources"><a href="{maker}">Motorola India specifications</a> · <a href="{compare}#compare-{MOTO_G37_POWER}">Compare all {len(specs)} specifications</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Compare Redmi 15 5G if you want the same listed battery capacity with a sharper screen. The iQOO Z10 Lite 5G is lighter at 202 g, with a smaller battery. Check exact checkout prices rather than treating any of these as a current under-₹15,000 deal.</p>
+<div class="moto-power-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}redmi-15-5g/">Redmi 15 5G</a></th><th scope="col"><a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>See dated reference above</td><td>Check exact variant price on the buyer page</td><td>See dated reference on the buyer page</td></tr>
+<tr><th scope="row">Processor</th><td>Dimensity 6400</td><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main + 2 MP bokeh · 5 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>7,000 mAh typical</td><td>7,000 mAh typical</td><td>6,000 mAh typical</td></tr></tbody></table></div>
+<p><a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Xiaomi India specifications</a> · <a href="https://www.iqoo.com/in/products/param/z10-lite">iQOO India specifications</a></p></section>
+<footer class="price-first-legal"><p>As an Amazon Associate I earn from qualifying purchases.</p></footer>"""
