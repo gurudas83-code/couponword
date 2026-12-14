@@ -710,6 +710,13 @@ def metric_value(card, metric, spec):
     value = spec(card, key)
     if value is not None:
         return value
+    # Cells already checked against the maker's own India page or launch
+    # release (fiveg_30000_evidence.VERIFIED_CELLS), so one phone shows the
+    # same fact on every answer page.
+    from python.fiveg_30000_evidence import VERIFIED_CELLS
+    verified = VERIFIED_CELLS.get((card.get("model_key"), metric))
+    if verified and metric != "panel":
+        return verified[0]
     # Reuse descriptive manufacturer fields only when their source is an
     # approved maker URL; never infer from an unattributed retailer card.
     if metric == "refresh":
@@ -828,6 +835,9 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
         url = link_for(card)
         cell_url = url or ('/?' + urlencode({'q': name}) + '#mobileResearchSearch')
         cell = f'<a href="{esc(cell_url)}">{esc(name)}</a>'
+        if card.get("_above_cap"):
+            cell += (f'<br><small>13 दिसंबर को ₹{card["_above_cap"]:,}: इस बजट से ऊपर</small>' if hi
+                     else f'<br><small>₹{card["_above_cap"]:,} on 13 Dec: above this budget</small>')
         tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
         body.append(f"<tr><th scope=\"row\">{cell}</th>{tds}</tr>")
     more = ""
