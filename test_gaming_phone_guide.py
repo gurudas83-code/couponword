@@ -49,6 +49,12 @@ class GamingGuideTests(unittest.TestCase):
                      "90 W charger listed in box", "45 W adapter included",
                      "Adapter listed in box", "vivo charger included", "₹6,000 more"):
             self.assertIn(item, en)
+        for item in ("दो फ़ोन बराबरी से कैसे मिलाएँ?", "30 मिनट बाद", "60 मिनट",
+                     "12 GB / 256 GB वाली टेस्ट यूनिट", "71 FPS तक", "औसत नहीं दिया गया",
+                     "/hi/phones/model-specs/oppo-k13-turbo/",
+                     "/hi/phones/model-specs/realme-p3/", "/phones/all/#lava-agni-4"):
+            self.assertIn(item, hi)
+        self.assertNotIn("दो फ़ोन बराबरी से कैसे मिलाएँ?", en)
         d=json.loads((PUBLIC / 'data/mobile_query_answer_coverage.json').read_text())
         row=next(r for r in d['answers'] if r['route']==EN)
         self.assertEqual(len(row['matched_model_keys']),5)
