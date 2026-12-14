@@ -873,6 +873,8 @@ def build(output: Path) -> Path:
 
     from python.budget_answers_front import publish as publish_budget_answers
     print("Research shortlist coverage:", publish_budget_answers(output))
+    from python import price_consistency
+    print("Budget cards pointing to a newer check on the same page:", price_consistency.apply(output))
     _write_discovery_release_manifest(output)
 
     # Homepage entry block: source-checked phones by budget and TVs by size.
