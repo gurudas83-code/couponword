@@ -37,6 +37,8 @@ VERIFIED_CELLS = {
     ("samsung|galaxy f70e 5g", "charging"): (25, F70E_LAUNCH),
     ("samsung|galaxy f70e 5g", "battery"): (6000, F70E),
     ("samsung|galaxy f70e 5g", "panel"): ("PLS LCD", F70E),
+    # OPPO India launch release spec table: "3 years of OS updates and 4 years of security updates".
+    ("oppo|reno12", "security"): (4, RENO12_LAUNCH),
 }
 
 
