@@ -809,7 +809,9 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
     # Keep the default overview narrow enough to read on a phone. Specialist
     # pages may opt into a wider, still horizontal comparison table.
     cols = list(cols)[:max_cols]
-    name_for = name_for or model_title
+    from python.phone_research_pages import clean_title
+    raw_name_for = name_for or model_title
+    name_for = lambda card: clean_title(raw_name_for(card))
     head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
     # Memory variants of one phone share these maker specs, so the table
     # shows each phone once (the first in sort order) instead of twin rows.

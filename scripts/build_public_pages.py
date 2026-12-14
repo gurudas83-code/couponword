@@ -851,6 +851,8 @@ def build(output: Path) -> Path:
     # before reconcile drops them from the sitemap; then hold /hi/ leaves.
     from python import india_sales_rank
     print("India sales rank notes:", len(india_sales_rank.apply(output)))
+    from python import browse_more
+    print("Keep-browsing blocks on phone pages:", browse_more.apply(output))
     from python import crawl_focus
     focused = crawl_focus.apply_noindex(output)
     print("Crawl focus: noindex,follow on", len(focused), "duplicate/thin routes")

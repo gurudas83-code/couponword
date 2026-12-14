@@ -104,7 +104,7 @@ BRAND_DISPLAY = {"lava": "Lava", "samsung": "Samsung"}
 
 # Retail discovery rows sometimes carry the colour in the model name
 # ("Galaxy F06 5G Bahama"). Shoppers search the model, not the colour, so the
-# shopper-facing name drops it everywhere. Keys are casefolded full titles.
+# shopper-facing name drops it (clean_title). Keys are casefolded full titles.
 COLOUR_SUFFIX_TITLES = {
     "samsung galaxy a06 5g light": "Samsung Galaxy A06 5G",
     "samsung galaxy f06 5g bahama": "Samsung Galaxy F06 5G",
@@ -121,10 +121,8 @@ def clean_title(title: str) -> str:
 
 
 def model_title(card: dict) -> str:
-    return clean_title(_raw_model_title(card))
-
-
-def _raw_model_title(card: dict) -> str:
+    # Raw title: many lookups and page anchors are keyed by it. Use
+    # clean_title() where a name is only shown to shoppers.
     brand = str(card.get("brand") or "").strip()
     brand = BRAND_DISPLAY.get(brand, brand)
     model = str(card["model"]).strip()

@@ -6,10 +6,13 @@ from python.phone_research_pages import clean_title, model_title
 
 class ShopperNameTests(unittest.TestCase):
     def test_colour_suffixes_are_dropped_from_shopper_names(self):
-        self.assertEqual(model_title({"brand": "Samsung", "model": "Galaxy F06 5G Bahama"}), "Samsung Galaxy F06 5G")
-        self.assertEqual(model_title({"brand": "Samsung", "model": "Galaxy A06 5G Light"}), "Samsung Galaxy A06 5G")
-        self.assertEqual(model_title({"brand": "realme", "model": "narzo 100 Lite 5G Frost"}), "realme narzo 100 Lite 5G")
+        self.assertEqual(clean_title(model_title({"brand": "Samsung", "model": "Galaxy F06 5G Bahama"})), "Samsung Galaxy F06 5G")
+        self.assertEqual(clean_title("Samsung Galaxy A06 5G Light"), "Samsung Galaxy A06 5G")
+        self.assertEqual(clean_title("realme narzo 100 Lite 5G Frost"), "realme narzo 100 Lite 5G")
         self.assertEqual(clean_title("realme NARZO 100x 5G Midnight"), "realme NARZO 100x 5G")
+
+    def test_raw_title_keeps_lookup_keys_and_anchors_stable(self):
+        self.assertEqual(model_title({"brand": "realme", "model": "narzo 100 Lite 5G Frost"}), "realme narzo 100 Lite 5G Frost")
 
     def test_real_model_names_are_untouched(self):
         self.assertEqual(model_title({"brand": "Samsung", "model": "Galaxy A06 5G"}), "Samsung Galaxy A06 5G")

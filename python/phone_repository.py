@@ -43,9 +43,8 @@ def brand_name(card: dict) -> str:
 def phone_name(card: dict) -> str:
     if card.get("audit_display_name"):
         return str(card["audit_display_name"])
-    from python.phone_research_pages import clean_title
     brand, model = brand_name(card), str(card.get("model") or "")
-    return clean_title(model if model.casefold().startswith(brand.casefold() + " ") else f"{brand} {model}".strip())
+    return model if model.casefold().startswith(brand.casefold() + " ") else f"{brand} {model}".strip()
 
 
 def _value(card: dict, *keys) -> str:
