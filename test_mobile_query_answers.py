@@ -56,6 +56,29 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("9319337", en)
         self.assertIn('rel="canonical" href="' + SITE + "/hi/answers/" + slug + '/"', hi)
 
+    def test_hindi_camera_30k_has_same_light_photo_check_and_exact_links(self):
+        slug = "answers/camera-sabse-acha-under-30k/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">कम रोशनी में दो फ़ोटो', hi)
+        self.assertNotIn("ART174642", en)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(method.count("<li>"), 2)
+        for phrase in ("1×", "रोशनी और दूरी एक जैसी", "स्थिर चीज़", "चलता हुआ व्यक्ति", "ART174642", "9708795"):
+            self.assertIn(phrase, method)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertIn("पुष्टि बाकी</td>", table)
+        self.assertNotIn("–</td>", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = (PUBLIC / url.path.lstrip("/") / "index.html")
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
     def test_all_historical_wordings_and_benchmarks_accounted_for(self):
         old=historical_groups()
         ids=[q for g in old for q in g['query_ids']]
