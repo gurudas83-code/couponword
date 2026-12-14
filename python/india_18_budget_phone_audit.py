@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.galaxy_m36_price_first import supports as _galaxy_m36_price_first_supported
 from python.product_artwork import GENERIC_CAPTION
 from python.redmi_15_price_first import supports as _redmi_15_price_first_supported
 from python.under_15000_buyer_panel import card_spec_summary, listing_observation
@@ -412,6 +413,10 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
     else:
         sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    if model["slug"] == "samsung-galaxy-m36-5g" and _galaxy_m36_price_first_supported(model, checked):
+        from python.galaxy_m36_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "redmi-15-5g" and _redmi_15_price_first_supported(model, checked):
         from python.redmi_15_price_first import detail
         return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
@@ -748,6 +753,9 @@ def publish(output: Path) -> dict:
             body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
             if slug == "redmi-15-5g" and _redmi_15_price_first_supported(model, checked):
                 from python.redmi_15_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "samsung-galaxy-m36-5g" and _galaxy_m36_price_first_supported(model, checked):
+                from python.galaxy_m36_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "redmi-15c-5g":
                 from python.redmi_15c_price_first import META, TITLE
