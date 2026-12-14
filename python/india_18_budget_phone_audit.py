@@ -411,6 +411,10 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
     else:
         sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    if model["slug"] == "samsung-galaxy-m35-5g":
+        from python.galaxy_m35_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "cmf-phone-1":
         from python.cmf_phone_1_price_first import detail
         return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
@@ -725,7 +729,10 @@ def publish(output: Path) -> dict:
             else:
                 crumb = f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
             body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
-            if slug == "cmf-phone-1":
+            if slug == "samsung-galaxy-m35-5g":
+                from python.galaxy_m35_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "cmf-phone-1":
                 from python.cmf_phone_1_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "poco-m7-pro-5g":

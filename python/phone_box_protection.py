@@ -284,6 +284,7 @@ def publish(destination: Path):
         if route in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/",
                      "/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/",
                      "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/", "/phones/under-15000/cmf-phone-1/",
+                     "/phones/under-15000/samsung-galaxy-m35-5g/",
                      "/phones/under-15000/infinix-note-50x-5g/", "/phones/under-15000/iqoo-z10-lite-5g/",
                      "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/", "/phones/under-15000/ai-plus-nova-2-5g/",
                      "/phones/under-15000/redmi-a7-pro-5g/", "/phones/under-15000/lava-virat-v1-pro-5g/", "/phones/under-15000/infinix-smart-20-4g/", "/phones/under-15000/lava-bold-n2-5g/"):
