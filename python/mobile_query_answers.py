@@ -491,6 +491,12 @@ def candidates(g, cards):
             price=ref.get("reference_price_inr")
             if not isinstance(price,(int,float)) or not ref.get("checked_at") or ref.get("live_offer") is not False or ref.get("ranking_weight")!=0:continue
             if not price < g["cap"] or (g["lower"] is not None and price<g["lower"]):continue
+            # A newer exact-variant recheck (13 Dec) may sit above this budget;
+            # keep the saved row but say so next to the phone's name.
+            from python.fiveg_30000_evidence import OBSERVED
+            seen=OBSERVED.get(c.get("model_key"))
+            if seen and (seen[1],seen[2])==(ref.get("ram_gb"),ref.get("storage_gb")) and seen[0]>=g["cap"]:
+                c=dict(c,_above_cap=seen[0])
         if not all(supported(c,ref,f) for f in g["must"]):
             if g['cap'] is not None:continue
             # A no-budget exact-variant question may use an already frozen

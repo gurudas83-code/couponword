@@ -28,5 +28,13 @@ class ShopperNameTests(unittest.TestCase):
         self.assertEqual(html.count('<th scope="row">'), 2)
 
 
+    def test_maker_verified_cells_fill_answer_tables(self):
+        from python.answer_editorial import metric_value
+        card = {"model_key": "samsung|galaxy f70e 5g"}
+        self.assertEqual(metric_value(card, "security", lambda c, k: None), 6)
+        self.assertEqual(metric_value(card, "battery", lambda c, k: None), 6000)
+        self.assertEqual(metric_value({"model_key": "x"}, "security", lambda c, k: None), None)
+
+
 if __name__ == "__main__":
     unittest.main()
