@@ -35,6 +35,25 @@ NOINDEX_ROUTES = (
     "/guides/smartwatch-buying-guide/",  # no smartwatch research pages remain
     "/guides/wireless-audio-buying-guide/",  # overlaps /guides/earbuds-buying-guide/
 )
+# Spam-risk review 14 Dec 2026 (all 11 were "Discovered - never crawled" in GSC):
+# ₹20k answers whose phone table is 80-100% the same list as a kept page
+# (/answers/5000mah-battery-phone-under-20000/, /answers/6000mah-battery-phone-under-20000/,
+# /answers/5g-mobile-under-20000/), two TV stubs whose 20 siblings are already noindex,
+# and the ₹15k compare page whose full table already sits on /phones/under-15000/.
+SPAM_RISK_ROUTES = (
+    "/answers/gaming-phone-under-20k/",
+    "/answers/redmi-nahi-chahiye-20k-ke-andar/",
+    "/answers/fast-charging-phone-under-20000/",
+    "/answers/120hz-display-phone-under-20000/",
+    "/hi/answers/gaming-phone-under-20k/",
+    "/hi/answers/redmi-nahi-chahiye-20k-ke-andar/",
+    "/hi/answers/fast-charging-phone-under-20000/",
+    "/hi/answers/120hz-display-phone-under-20000/",
+    "/tvs/india-20/tv21/",
+    "/tvs/india-20/tv22/",
+    "/phones/under-15000/compare/",
+)
+NOINDEX_ROUTES = NOINDEX_ROUTES + SPAM_RISK_ROUTES
 NOINDEX_PATTERNS = (re.compile(r"^/accessories/earbuds-20/eb\d+/$"),)
 
 HOLD_HINDI_FROM_SITEMAP = False  # off: site contracts keep /hi/ in the sitemap
