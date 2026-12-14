@@ -86,12 +86,18 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn('aria-label="Breadcrumb"', page)
                     self.assertIn("protection <small>", page)
                     self.assertNotIn("Box contents not verified for this India pack", page)
+                elif card["model_key"] == "iqoo|z10x 5g":
+                    self.assertEqual(page.count('id="standout"'), 1)
+                    self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
+                    self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
+                    self.assertIn(AUDIT_IMAGE_LABEL + "</p>", page)
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
+                if card["model_key"] != "iqoo|z10x 5g":
+                    self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
+                    self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
                 self.assertIn('alt="' + AUDIT_IMAGE_ALT + '" width="128" height="96" loading="eager"', page)
-                self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
                 self.assertNotIn('"image": "' + SITE + AUDIT_IMAGE + '"', page)
                 if card["model_key"] == "samsung|galaxy m36 5g":
                     self.assertIn("As an Amazon Associate I earn from qualifying purchases", page)

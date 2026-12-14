@@ -144,6 +144,21 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('manufacturer-rated capacity', page)
 
+    def test_iqoo_z10x_price_first_preserves_dated_offer_scope(self):
+        page = (PUBLIC / "phones/under-15000/iqoo-z10x-5g/index.html").read_text(encoding="utf-8")
+        sections = ("prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        compact = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(compact.count("<tr"), 6)
+        self.assertIn("not a confirmed adapter rating", compact)
+        self.assertIn("n28B", compact)
+        for item in ("₹14,000 · Titanium", "out of stock when checked", "₹16,999", "2026-12-05",
+                     "skuId=8367", "skuId=8370", "skuId=8372", "No current instant bank discount",
+                     'id="india-phone-evidence-audit"', "iQOO Z10 Lite 5G"):
+            self.assertIn(item, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_infinix_note_50x_buyer_labels_india_battery_and_display(self):
         page = (PUBLIC / "phones/under-15000/infinix-note-50x-5g/index.html").read_text(encoding="utf-8")
         for item in ('id="buyer-comparison"', '5,500 mAh typical; rated minimum not stated',
