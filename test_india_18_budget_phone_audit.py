@@ -94,10 +94,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                if card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g"}:
+                if card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                     self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
-                elif card["model_key"] == "poco|m7 5g":
+                elif card["model_key"] in {"poco|m7 5g", "poco|m7 pro"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
