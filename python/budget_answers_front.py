@@ -10,6 +10,8 @@ import shutil
 import subprocess
 from urllib.parse import quote, urlsplit
 
+from python.phone_research_pages import clean_title
+
 ROOT = Path(__file__).resolve().parents[1]
 HUB = "/guides/phone-budget-guides/"
 BANDS = ((10000, 15000), (15000, 20000), (20000, 25000),
@@ -108,7 +110,7 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
         if pick.get("expires"):
             observed += f' · {"मान्य सीमा" if hindi else "Eligibility expires"} {h(pick["expires"])} IST'
         cards.append(f'<li data-rank="{rank}" data-reference-price="{price:g}" data-model-key="{h(pick["model_key"])}">'
-                     f'<{card_heading}>#{rank} {h(pick["name"])}</{card_heading}>'
+                     f'<{card_heading}>#{rank} {h(clean_title(pick["name"]))}</{card_heading}>'
                      f'<p><strong>{pick["ram"]} GB RAM / {pick["storage"]} GB</strong> · {observed}</p>'
                      f'<p><strong>{"यह क्रम क्यों" if hindi else "Why here"}:</strong> {h(reason)}</p>'
                      + (f'<p>{specs}</p>' if specs else '') + '</li>')

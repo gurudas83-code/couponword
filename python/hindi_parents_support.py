@@ -38,8 +38,6 @@ CUTOFFS = {
     "samsung|galaxy f70e 5g": ("31 जनवरी 2032", F70E),
 }
 NAMES = {
-    "samsung|galaxy a06 5g light": "Samsung Galaxy A06 5G (Light Gray)",
-    "samsung|galaxy f06 5g bahama": "Samsung Galaxy F06 5G (Bahama Blue)",
     "realme|p3": "realme P3 5G",
     "lava|bold n2": "Lava Bold N2 (4G)",
     "lava|virat v1": "Lava Virat V1 (4G)",
@@ -57,9 +55,13 @@ def named_url(url, text):
 
 
 def comparison(rows, spec, model_title, compare_id):
-    body, small_specs = [], []
+    body, small_specs, shown = [], [], set()
     for card in rows:
         key = card["model_key"]
+        # Colour listings of one phone carry the same maker facts: one row each.
+        if model_title(card).casefold() in shown:
+            continue
+        shown.add(model_title(card).casefold())
         name = NAMES.get(key, model_title(card))
         url = link(card)
         heading = named_url(url, name) if url else esc(name) + ' <small>सीधा स्पेक लिंक पुष्टि नहीं</small>'

@@ -112,7 +112,7 @@ jobs:
           CW_OUTSIDE_TOP30_SNAPSHOT: ${{ runner.temp }}/outside-top30-prices.json
         run: python scripts/build_public_pages.py --output public
       - name: Verify curated consumer-tech catalogue and legacy-page retirement
-        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus
+        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus test_shopper_names
       - name: Validate nineteen model illustrations, full specification routes and API-price gates
         run: python -m unittest -q test_new_mobile_media_prices
       - name: Verify new India mobiles, official sources and searchable hub

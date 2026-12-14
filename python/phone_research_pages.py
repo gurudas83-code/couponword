@@ -102,7 +102,29 @@ def slug_for(card: dict) -> str:
 BRAND_DISPLAY = {"lava": "Lava", "samsung": "Samsung"}
 
 
+# Retail discovery rows sometimes carry the colour in the model name
+# ("Galaxy F06 5G Bahama"). Shoppers search the model, not the colour, so the
+# shopper-facing name drops it everywhere. Keys are casefolded full titles.
+COLOUR_SUFFIX_TITLES = {
+    "samsung galaxy a06 5g light": "Samsung Galaxy A06 5G",
+    "samsung galaxy f06 5g bahama": "Samsung Galaxy F06 5G",
+    "samsung galaxy m17 5g mobile moonlight": "Samsung Galaxy M17 5G",
+    "realme narzo 100x 5g midnight": "realme NARZO 100x 5G",
+    "realme narzo 100 lite 5g frost": "realme narzo 100 Lite 5G",
+    "realme narzo 100 lite 5g thunder": "realme narzo 100 Lite 5G",
+    "realme p4r 5g smartphone": "realme P4R 5G",
+}
+
+
+def clean_title(title: str) -> str:
+    return COLOUR_SUFFIX_TITLES.get(str(title).strip().casefold(), str(title).strip())
+
+
 def model_title(card: dict) -> str:
+    return clean_title(_raw_model_title(card))
+
+
+def _raw_model_title(card: dict) -> str:
     brand = str(card.get("brand") or "").strip()
     brand = BRAND_DISPLAY.get(brand, brand)
     model = str(card["model"]).strip()

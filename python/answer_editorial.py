@@ -811,6 +811,15 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
     cols = list(cols)[:max_cols]
     name_for = name_for or model_title
     head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
+    # Memory variants of one phone share these maker specs, so the table
+    # shows each phone once (the first in sort order) instead of twin rows.
+    seen, unique = set(), []
+    for card in rows:
+        shown = name_for(card).casefold()
+        if shown not in seen:
+            seen.add(shown)
+            unique.append(card)
+    rows = unique
     body = []
     for card in rows[:limit]:
         name = name_for(card)
