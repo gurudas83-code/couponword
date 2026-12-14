@@ -1,6 +1,7 @@
 """One Hindi guide: India support cutoffs and verifiable model destinations."""
 from html import escape as esc
 from python.answer_editorial import fmt, metric_value
+from python.phone_research_pages import clean_title
 
 PILOT_QUERY = "long software updates phone under 18000 parents ke liye"
 F16 = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/"
@@ -38,8 +39,6 @@ CUTOFFS = {
     "samsung|galaxy f70e 5g": ("31 जनवरी 2032", F70E),
 }
 NAMES = {
-    "samsung|galaxy a06 5g light": "Samsung Galaxy A06 5G (Light Gray)",
-    "samsung|galaxy f06 5g bahama": "Samsung Galaxy F06 5G (Bahama Blue)",
     "realme|p3": "realme P3 5G",
     "lava|bold n2": "Lava Bold N2 (4G)",
     "lava|virat v1": "Lava Virat V1 (4G)",
@@ -56,11 +55,17 @@ def named_url(url, text):
     return f'<a href="{esc(url, quote=True)}">{esc(text)}</a>'
 
 
+
 def comparison(rows, spec, model_title, compare_id):
-    body, small_specs = [], []
+    body, small_specs, shown = [], [], set()
     for card in rows:
         key = card["model_key"]
-        name = NAMES.get(key, model_title(card))
+        # Colour listings of one phone carry the same maker facts: one row each.
+        shown_name = clean_title(model_title(card)).casefold()
+        if shown_name in shown:
+            continue
+        shown.add(shown_name)
+        name = NAMES.get(key, clean_title(model_title(card)))
         url = link(card)
         heading = named_url(url, name) if url else esc(name) + ' <small>सीधा स्पेक लिंक पुष्टि नहीं</small>'
         values = {}
