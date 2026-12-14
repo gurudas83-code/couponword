@@ -232,4 +232,11 @@ def inject(output: Path) -> None:
                    "Open a model to see its specifications and sources.") if count else "Browse the linked phone research collections."
     markup = markup.replace(RECENT_MARKER, cards, 1).replace(
         RECENT_DEFAULT, f'<p id="mobileResearchNewCount">{count_label}</p>', 1)
+    # Answer routes are generated after early publication-policy validation.
+    # Keep this shortcut in the rendered homepage, only when the target exists.
+    hindi_5g_guide = "/hi/answers/5g-mobile-under-30000/"
+    budget_group = '<div class="cw-budget-extra" aria-label="More phone budget answers">'
+    if (output / hindi_5g_guide.strip("/") / "index.html").is_file() and hindi_5g_guide not in markup:
+        shortcut = f'<a href="{hindi_5g_guide}" lang="hi">₹30,000 से कम के 5G फ़ोन · हिंदी →</a>'
+        markup = markup.replace(budget_group, budget_group + "\n            " + shortcut, 1)
     index.write_text(markup.replace(MARKER, block(output) + MARKER, 1), encoding="utf-8")
