@@ -404,9 +404,11 @@ def render(query, hi, title, public_root):
                 "p3": "/hi/phones/model-specs/realme-p3/",
                 "vivo": "/hi/phones/vivo-t4x-5g/",
             }[k]
+        if query == OIS_CAMERA and hi:
+            direct_spec = route or None
         cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link(direct_spec or "#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         sources = []
-        if route and not (query in {OFFICE, STUDENT} and hi and route == direct_spec):
+        if route and not (query in {OFFICE, STUDENT, OIS_CAMERA} and hi and route == direct_spec):
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
         sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
         if query == OFFICE25 and k == "f16":
@@ -459,7 +461,16 @@ def render(query, hi, title, public_root):
             'जिस अडैप्टर और केबल का इस्तेमाल करेंगे, सेटअप के बाद उसी से थोड़ी देर चार्ज करके देखें। '
             'W से यह तय नहीं होता कि अगली क्लास तक कितनी बैटरी मिलेगी।</li></ol></div>'
         )
-    tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
+    if query == OIS_CAMERA and hi:
+        tips = (
+            '<li id="ois-lens-check"><strong>किस लेंस में OIS है?</strong> '
+            'तीनों कंपनियाँ मुख्य कैमरे में OIS बताती हैं। POCO के अल्ट्रावाइड और Nothing के 2× टेलीफ़ोटो या '
+            'अल्ट्रावाइड के लिए कंपनियाँ OIS नहीं बतातीं। ग्रुप फ़ोटो या दूर के पोर्ट्रेट के लिए खरीद रहे हैं? '
+            'उसी लेंस में स्टेबिलाइज़ेशन देखें, सिर्फ़ फ़ोन पर लिखा OIS नहीं।</li>'
+            + f'<li>{esc(notes[1][h])}</li>'
+        )
+    else:
+        tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
     buyer_tips = []
     for k, en, hn, refs in BUYER_LIMITS.get(query, ()):
         sources = " · ".join(link(url, l(label_en, label_hi)) for url, label_en, label_hi in refs)
@@ -574,7 +585,7 @@ def render(query, hi, title, public_root):
         camera_glossary = (
             f'<aside class="quick-answer" id="ois-and-amoled" aria-labelledby="ois-and-amoled-title">'
             f'<h3 id="ois-and-amoled-title">{l("OIS and AMOLED: what do they mean?", "OIS और AMOLED क्या हैं?")}</h3>'
-            f'<p><strong>OIS (Optical Image Stabilization):</strong> {l("The camera moves a lens or sensor slightly to offset hand shake. It can reduce blur in a handheld photo of a still subject, but it cannot stop a moving subject from blurring.", "कैमरा लेंस या सेंसर को थोड़ा हिलाकर हाथ के कंपन का असर कम करता है। कम रोशनी में किसी स्थिर चीज़ की फ़ोटो कम धुंधली आ सकती है, लेकिन चलते व्यक्ति का धुंधलापन इससे नहीं रुकता।")}</p>'
+            f'<p><strong>OIS (Optical Image Stabilization):</strong> {l("The camera moves a lens or sensor slightly to offset hand shake. It can reduce blur in a handheld photo of a still subject, but it cannot stop a moving subject from blurring.", "कैमरा लेंस या सेंसर को थोड़ा हिलाकर हाथ के कंपन का असर कम करता है। कम रोशनी में स्थिर चीज़ की फ़ोटो कम धुंधली आ सकती है, लेकिन इससे दौड़ते बच्चे या पालतू जानवर का धुंधलापन नहीं रुकता।")}</p>'
             f'<p><strong>AMOLED (Active Matrix Organic Light-Emitting Diode):</strong> {l("Each screen pixel makes its own light and can switch off for deep blacks. That helps contrast when watching a video or viewing photos; it does not improve the camera, and outdoor brightness differs by phone.", "इस स्क्रीन के पिक्सल खुद रोशनी देते हैं और काला दिखाने के लिए बंद हो सकते हैं। इससे वीडियो या फ़ोटो में काला ज़्यादा गहरा दिखता है। इससे कैमरा बेहतर नहीं होता, और धूप में स्क्रीन कितनी साफ़ दिखेगी यह फ़ोन पर निर्भर है।")}</p>'
             f'<p>{link("https://www.samsung.com/in/smartphones/galaxy-a/ampyourawesome/", l("OIS explained", "OIS का स्रोत"))} · '
             f'{link("https://www.samsung.com/in/support/mobile-devices/what-is-the-difference-between-amoled-and-super-amoled/", l("AMOLED explained", "AMOLED का स्रोत"))}</p></aside>')
