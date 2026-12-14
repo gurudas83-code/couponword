@@ -324,6 +324,12 @@ class ReviewedBudgetPages(unittest.TestCase):
                     self.assertIn(marker, output)
             self.assertIn('href="/phones/under-15000/boltt-ace-5g/"', detail)
             self.assertIn("those extras come with the retailer variant", detail)
+            self.assertEqual(len(re.findall(r"<h2>.*?</h2>", detail)), 5)
+            evidence = detail.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
+            self.assertEqual(evidence.count(">Evidence</a>"), 22)
+            self.assertIn('href="/phones/under-15000/ai-plus-nova-2-5g/"', detail)
+            self.assertIn('href="https://www.flipkart.com/mivi-one-5g/p/itm596121720eed0"', detail)
+            self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', detail)
 
     def test_moto_g37_power_distinguishes_charger_phone_and_reverse_watts(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block

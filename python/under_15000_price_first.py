@@ -636,3 +636,89 @@ def iqoo_z10_lite_detail(model, checked, hub, compare):
 </tbody></table></div>
 <p><a href="https://www.iqoo.com/in/products/param/z10x">iQOO India Z10x specifications</a> · <a href="{oneplus}">OnePlus India N6 Lite specifications</a></p></section>
 <footer><small>As an Amazon Associate I earn from qualifying purchases.</small></footer>"""
+
+
+MIVI_ONE = "mivi-one-5g"
+MIVI_ONE_TITLE = "Mivi One 5G price in India: 128 GB variants and 18 W charger"
+MIVI_ONE_META = (
+    "Compare Mivi One 5G India variants with 128 GB UFS 2.2, the exact Flipkart pack, "
+    "Android updates, 18 W charging and the shared SIM tray."
+)
+
+
+def mivi_one_detail(model, checked, hub, compare):
+    """Present the stored Mivi evidence without treating a dated price as fresh."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    pack = escape(sources["Box contents"], quote=True)
+    review = escape(sources["Audio"], quote=True)
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .mivi-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .mivi-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .mivi-table table{{min-width:33rem}}
+.u15 .mivi-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-box" aria-labelledby="mivi-one-title"><h1 id="mivi-one-title">{name} price in India and variants</h1>
+<p>₹{model["price_inr"]:,} was the dated market reference on <time datetime="{checked_date}">{market_day}</time>, not a checkout quote. Even the 4 GB version has 128 GB of UFS 2.2 storage. Pay for more RAM if you need it, not because you expect more storage.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div id="india-price-availability" class="mivi-table" tabindex="0" role="region" aria-label="{name} variant prices">
+<table><caption>Each India variant has 128 GB of internal storage</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 128 GB</th><td><a href="{pack}">Check listing · Green</a></td><td>Not verified</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr></tbody></table></div>
+<p id="buyer-variants">4 GB, 6 GB and 8 GB are physical LPDDR4X RAM options, not figures that include virtual RAM. The <a href="{pack}">checked Green 4 GB / 128 GB pack</a> is model MVNOE0428GN. Confirm the selected RAM and colour before buying.</p></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No current checkout price or instant card offer is verified here. Compare the store’s base price first. Count a card discount only if it appears in the order summary.</p>
+<p><a class="compare-button" href="{pack}">Check latest price on Flipkart</a> · <a href="{maker}">View Mivi India specifications</a></p>
+<p id="before-you-pay">Before you pay, match the RAM, model number, seller and delivery PIN. The selected pack already lists a charger; only add a spare if you need it. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You want 128 GB of UFS 2.2 storage without buying a higher-RAM variant.</li>
+<li>You want Android 16 at launch and Mivi’s stated path through Android 18.</li>
+<li>You want a compatible USB-PD adapter in the box and can plan around 18 W charging.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>You need two SIMs and a microSD card at once. The tray shares the second SIM position.</li>
+<li>You want a sharper Full HD+ screen or faster top-ups. This is a 120 Hz HD+ LCD with up to 18 W wired charging.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>India model specifications</caption><tbody>
+<tr id="mivi-one-screen"><th scope="row">Display</th><td>{escape(specs["Display"])}</td></tr>
+<tr><th scope="row">Processor</th><td>{escape(specs["Chipset"])}</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP Samsung ISOCELL main and auxiliary camera · 8 MP front.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>{escape(specs["Battery"])} {escape(specs["Charging"])}</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>{escape(specs["Network"])} {escape(specs["OS"])}</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>The <a href="{pack}">Green 4/128 GB Flipkart pack</a> lists a handset, 18 W USB-PD adapter and USB-C cable. It does not confirm a case or SIM tool. IP64 covers dust and splashes, not immersion.</td></tr>
+</tbody></table>
+<p id="mivi-one-body"><strong>Dimensions and weight:</strong> {escape(specs["Dimensions/weight"])} Listed weight: {escape(specs["Weight"])}.</p>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="mivi-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{facts}</tbody></table></div>
+<p>{escape(model["evidence"])} <a href="https://eur-lex.europa.eu/eli/C/2025/214/oj/eng">What IP tests mean</a>.</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Does the Mivi One 5G come with an 18 W charger?</summary><p>Yes. <a href="{maker}">Mivi lists 18 W USB Power Delivery and an included charger</a>. The <a href="{pack}">exact Green 4/128 GB listing</a> confirms the adapter and cable. A higher-rated charger does not raise the phone’s limit.</p></details>
+<details><summary>Will the Mivi One 5G get Android 18?</summary><p><a href="{maker}">Mivi lists two Android OS upgrades through Android 18</a>, starting from Android 16. It does not state the rollout date or how long security patches will be provided.</p></details>
+<details><summary>Can I use two SIMs and a microSD card at the same time?</summary><p>No. The <a href="{maker}">India specification</a> lists a hybrid tray: two SIMs, or one SIM and a microSD card.</p></details>
+<details><summary>Are a case and SIM tool included?</summary><p>An <a href="{review}">India hands-on review</a> found both in its own test pack. The checked Green listing does not say those extras come with the retailer variant. Confirm the pack before ordering accessories.</p></details></div>
+<p id="sources"><a href="{maker}">Mivi India model specifications</a> · <a href="{compare}#compare-{MIVI_ONE}">Compare all {len(specs)} specifications</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Compare the Boltt ACE 5G if a stated security-update term matters: Boltt advertises three OS upgrades and four years of security support. Compare the Ai+ Nova 2 5G if you need two SIMs and a microSD card at once; it lists a dedicated slot. Confirm the exact variant and checkout price before switching.</p>
+<div class="mivi-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}boltt-ace-5g/">Boltt ACE 5G</a></th><th scope="col"><a href="{hub}ai-plus-nova-2-5g/">Ai+ Nova 2 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td>See dated variant quotes on the buyer page</td><td>See dated reference on the buyer page</td></tr>
+<tr><th scope="row">Processor</th><td>Snapdragon 4 Gen 2</td><td>UNISOC T8200</td><td>UNISOC T8200</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>64 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,000 mAh</td><td>6,000 mAh</td><td>6,000 mAh</td></tr>
+</tbody></table></div>
+<p><a href="https://boltt.com/products/ace-5g">Boltt India specifications</a> · <a href="https://aiplusstore.com/products/ai-nova-2-5g">Ai+ India specifications</a></p></section>"""
