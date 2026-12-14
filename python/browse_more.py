@@ -163,3 +163,86 @@ def apply(root: Path) -> int:
             path.write_text(page[:anchor] + section + page[anchor:], encoding="utf-8")
             changed += 1
     return changed
+
+
+# --- Guides and answers ---------------------------------------------------
+
+def _title(page: str) -> str | None:
+    match = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+    if not match:
+        return None
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", match.group(1)))).strip() or None
+
+
+def _listing(root: Path, routes) -> list[tuple[str, str]]:
+    out = []
+    for route in routes:
+        if not _indexable(root, route):
+            continue
+        title = _title(_file(root, route).read_text(encoding="utf-8", errors="ignore"))
+        if title:
+            out.append((route, title))
+    return out
+
+
+def _rotated(items, route, count):
+    at = next((i for i, item in enumerate(items) if item[0] == route), -1)
+    return [item for item in items[at + 1:] + items[:max(at, 0)] if item[0] != route][:count]
+
+
+def _insert(path: Path, section: str) -> bool:
+    page = path.read_text(encoding="utf-8")
+    if MARK in page:
+        return False
+    anchor = page.find('<section class="page-feedback"')
+    if anchor < 0:
+        anchor = page.rfind("</main>")
+    if anchor < 0:
+        return False
+    path.write_text(page[:anchor] + section + page[anchor:], encoding="utf-8")
+    return True
+
+
+def _section(hindi: bool, groups) -> str:
+    heading = "और पढ़ें" if hindi else "Keep reading"
+    parts = [f'<section class="browse-more" {MARK} aria-labelledby="browse-more-title">'
+             f'<h2 id="browse-more-title">{heading}</h2>']
+    for title, items in groups:
+        if items:
+            parts.append(f"<h3>{html.escape(title)}</h3><ul>"
+                         + "".join(f'<li><a href="{html.escape(r, quote=True)}">{html.escape(n)}</a></li>' for r, n in items)
+                         + "</ul>")
+    return "".join(parts) + "</section>"
+
+
+def _budget(route: str) -> int | None:
+    match = re.search(r"(\d{2})k\b|(\d{5})", route)
+    if not match:
+        return None
+    return int(match.group(1)) * 1000 if match.group(1) else int(match.group(2))
+
+
+def apply_guides(root: Path) -> int:
+    """Guide pages link to other guides; answers link to same-budget answers."""
+    root = Path(root)
+    changed = 0
+    for hindi in (False, True):
+        prefix = "/hi" if hindi else ""
+        guides = _listing(root, sorted(f"{prefix}/seo/{p.name}" for p in (root / prefix.lstrip("/") / "seo").glob("*.html")))
+        for route, _ in guides:
+            groups = [("और गाइड" if hindi else "More buying guides", _rotated(guides, route, 6))]
+            changed += _insert(_file(root, route), _section(hindi, groups))
+        answers = _listing(root, sorted(f"{prefix}/answers/{p.parent.name}/"
+                                        for p in (root / prefix.lstrip("/") / "answers").glob("*/index.html")
+                                        if p.parent.name not in {"coverage"}))
+        for route, _ in answers:
+            budget = _budget(route)
+            if not budget:
+                continue
+            same = [a for a in answers if _budget(a[0]) == budget]
+            nearby = _rotated(same, route, 6)
+            if not nearby:
+                continue
+            title = (f"₹{budget:,} तक के और सवाल" if hindi else f"More questions under ₹{budget:,}")
+            changed += _insert(_file(root, route), _section(hindi, [(title, nearby)]))
+    return changed

@@ -853,6 +853,7 @@ def build(output: Path) -> Path:
     print("India sales rank notes:", len(india_sales_rank.apply(output)))
     from python import browse_more
     print("Keep-browsing blocks on phone pages:", browse_more.apply(output))
+    print("Keep-reading blocks on guides and answers:", browse_more.apply_guides(output))
     from python import crawl_focus
     focused = crawl_focus.apply_noindex(output)
     print("Crawl focus: noindex,follow on", len(focused), "duplicate/thin routes")
