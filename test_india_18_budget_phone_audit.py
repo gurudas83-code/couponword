@@ -10,9 +10,33 @@ from python.india_18_budget_phone_audit import (
     _availability_text, _listing_note,
 )
 from scripts.sitemap_canonical_audit import inspect_url
+from python.redmi_15_price_first import supports as redmi_15_price_first_supported
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_redmi_15_stays_over_budget_and_separates_power_directions(self):
+        page = (Path(__file__).parent / "public/phones/under-15000/redmi-15-5g/index.html").read_text(encoding="utf-8")
+        audit = load_audit()
+        model = next(m for m in audit["models"] if m["slug"] == "redmi-15-5g")
+        if not redmi_15_price_first_supported(model, audit["date_ist"]):
+            self.assertNotIn('id="price-first-specs"', page)
+            return
+        for text in ('₹21,995', '₹26,441', '₹14,999', '2026-12-05', '33 W in-box charger',
+                     '18 W refers to reverse charging', '8 GB / 128 GB was reported at launch'):
+            self.assertIn(text, page)
+        self.assertEqual(page.count('id="box-and-protection"'), 1)
+
+    def test_redmi_15_revised_retail_record_falls_back_without_breaking_build(self):
+        from copy import deepcopy
+        from python.india_18_budget_phone_audit import _detail
+        model = deepcopy(next(m for m in load_audit()["models"] if m["slug"] == "redmi-15-5g"))
+        for variant, stamp in (("8/256 Midnight Black", "2026-12-05"),
+                               (model["exact_variant"], "2026-12-14")):
+            with self.subTest(variant=variant, date=stamp):
+                model["exact_variant"] = variant
+                self.assertFalse(redmi_15_price_first_supported(model, stamp))
+                self.assertNotIn('id="price-first-specs"', _detail(model, stamp))
+
     def test_redmi_15c_price_first_does_not_relabel_recorded_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/redmi-15c-5g/index.html").read_text(encoding="utf-8")
         self.assertIn("₹17,263", page)
@@ -134,6 +158,8 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 self.assertFalse(card["purchase_eligible"])
                 page = (root / route.strip("/") / "index.html").read_text(encoding="utf-8")
                 priority = route.rstrip("/").rsplit("/", 1)[-1] in BUYER_FLOW
+                redmi_15_price_first = card["model_key"] == "redmi|15 5g" and redmi_15_price_first_supported(
+                    models[card["model_key"]], audit["date_ist"])
                 if priority:
                     self.assertNotIn("<strong>Standout feature:</strong>", page)
                     self.assertRegex(page, r"Skip or compare first if(?::|</h3>)")
@@ -142,7 +168,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn('aria-label="Breadcrumb"', page)
                     self.assertIn("protection <small>", page)
                     self.assertNotIn("Box contents not verified for this India pack", page)
-                elif card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
+                elif redmi_15_price_first or card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
                     self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
@@ -150,7 +176,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                if card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
+                if not redmi_15_price_first and card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                     self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
                 elif card["model_key"] in {"poco|m7 5g", "poco|m7 pro"}:
