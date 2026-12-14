@@ -270,6 +270,18 @@ class CuratedAnswerTests(unittest.TestCase):
             html = page.read_text()
             self.assertIn('id="office-25k-faq"', html)
             self.assertIn("sm-e166pzghins", html)
+            if prefix == "/hi":
+                self.assertEqual(html.count('id="office-login-check"'), 1)
+                self.assertIn('href="#office-login-check"', html)
+                aid = html.split('id="office-login-check"', 1)[1].split("</div>", 1)[0]
+                self.assertEqual(aid.count("<li>"), 3)
+                self.assertIn("OTP", aid)
+                self.assertIn("तब तक पुराना फ़ोन अपने पास रखें", aid)
+                self.assertIn("support.google.com/work/android/answer/7502354", aid)
+                self.assertIn("support.microsoft.com/en-gb/authenticator/restore-account-credentials-from-microsoft-authenticator", aid)
+                self.assertNotIn('id="office-call-check"', html)
+            else:
+                self.assertNotIn('id="office-login-check"', html)
             self.assertIn("2030", html)
             self.assertIn("support.google.com/work/android/answer/6191949", html)
             self.assertIn(f'href="{prefix}/answers/phone-for-office-use-under-20000/"', html)
