@@ -1004,6 +1004,30 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             f"/phones/all/#{anchor}" if anchor else None
         )
 
+    battery_workload_hi = hi and norm(g["query"]) == "best battery phone under 35000"
+
+    def battery_workload_link(card):
+        # Exact catalogue records, not the Flash Orange retailer example
+        # shown on the separately generated budget comparison detail.
+        archive = {
+            "realme|narzo 100x 5g midnight": "realme-narzo-100x-5g-midnight",
+            "realme|p4r 5g": "realme-p4r-5g",
+            "realme|p4r 5g smartphone": "realme-p4r-5g-smartphone",
+            "tecno|pova curve 2": "tecno-pova-curve-2",
+            "iqoo|z11x": "iqoo-z11x",
+            "oppo|a6 pro": "oppo-a6-pro",
+            "oppo|k13 turbo": "oppo-k13-turbo",
+            "oppo|k13 turbo 5g": "oppo-k13-turbo-5g",
+            "realme|16x 5g": "realme-16x-5g",
+            "realme|p4x": "realme-p4x",
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+            "realme|narzo 100 lite 5g thunder": "realme-narzo-100-lite-5g-thunder",
+            "oppo|k14x 5g": "oppo-k14x-5g",
+            "iqoo|z11 lite 5g": "iqoo-z11-lite-5g",
+        }
+        anchor = archive.get(card["model_key"])
+        return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
+
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
 
     def simple_parents_link(card):
@@ -1069,6 +1093,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 "अगर अक्सर तंग कमरे में ग्रुप फ़ोटो लेते हैं, तो चौड़ा फ़्रेम ज़्यादा काम आएगा।")
         direct = ("फ़ोन अपनी सबसे आम फ़ोटो के हिसाब से चुनें। नीचे मुख्य कैमरे के MP का क्रम है, फ़ोटो की क्वालिटी की रैंकिंग नहीं। "
                   "बजट के रिकॉर्ड पुराने हैं; खरीदने से पहले उसी वेरिएंट का आज का दाम मिलाएँ।")
+    if battery_workload_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹35,000 से कम में बैटरी वाला फ़ोन चाहिए? नीचे क्षमता के हिसाब से फ़ोन देखें, "
+                "फिर अपने रोज़ के काम पर मापा रनटाइम मिलाएँ। चार्जिंग के वॉट फ़ोन की क्षमता बताते हैं, चार्ज होने का समय नहीं।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड हैं। बड़ी बैटरी से शुरुआत करें, "
+                  "लेकिन रोज़ मैप चलाते हैं या लैपटॉप को हॉटस्पॉट देते हैं तो उसी काम में बैटरी कितनी गिरती है, यह देखें। "
+                  "यह सूची आज के दाम या बैटरी टेस्ट की रैंकिंग नहीं है।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -1116,6 +1147,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें</a>।'
     if camera_zoom_hi:
         quick_action = ' <a href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?</a>'
+    if battery_workload_hi:
+        quick_action = ' <a href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1258,15 +1291,19 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
-        link = camera_zoom_link if camera_zoom_hi else lambda c: _page_link(c, hi)
+        link = (camera_zoom_link if camera_zoom_hi else
+                battery_workload_link if battery_workload_hi else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
             focus['sort'] + (['diff'] if 'diff' in focus['notes'] else []), hi,
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
-        if camera_zoom_hi:
+        if camera_zoom_hi or battery_workload_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        if battery_workload_hi:
+            notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
+                     for item in notes]
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +overview+'</section>')
@@ -1298,6 +1335,18 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif battery_workload_hi:
+            body += (
+                '<section id="answer-method"><h2>अपने दिन का सबसे भारी काम चुनें</h2>'
+                '<ul><li><strong>रोज़ रास्ते में मैप चलाते हैं?</strong> दोनों फ़ोन पर एक जैसा रास्ता, '
+                'नेटवर्क और लगभग बराबर स्क्रीन चमक रखें। उतनी ही देर मैप चलाकर देखें कि बैटरी कितने प्रतिशत अंक गिरी।</li>'
+                '<li><strong>लैपटॉप के लिए हॉटस्पॉट चाहिए?</strong> दोनों पर एक ही जगह, उसी नेटवर्क और उसी लैपटॉप से '
+                'उतनी ही देर एक जैसा काम करें। फ़ोन की स्क्रीन बंद रखें, ताकि स्क्रीन का खर्च अलग रहे।</li></ul>'
+                '<p>दोनों की जाँच लगभग एक जैसे शुरुआती चार्ज से करें। दुकान में जाँच नहीं कर सकते तो '
+                'अपने काम जैसा स्वतंत्र टेस्ट ढूँढें। छोटी जाँच से पूरे दिन के घंटे न निकालें। '
+                '<a href="https://support.google.com/pixelphone/answer/6090612?hl=en-in">Google की बैटरी सहायता</a> '
+                'स्क्रीन की चमक और हॉटस्पॉट को बैटरी खर्च से जोड़ती है।</p></section>'
             )
         elif camera_zoom_hi:
             body += (
