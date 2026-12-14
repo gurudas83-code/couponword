@@ -34,7 +34,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <tbody><tr><th scope="row">4 GB / 128 GB</th><td>₹{amount:,} · Dusk Purple<br><a href="{listing}">Check RAM and colour on Flipkart</a></td><td>No exact price verified</td></tr>
 <tr><th scope="row">6 GB / 128 GB</th><td>₹20,185 · Black<br>₹20,334 · Blue</td><td>No exact price verified</td></tr>
 <tr><th scope="row">8 GB / 128 GB</th><td>No exact price verified</td><td>No exact price verified</td></tr></tbody></table></div>
-<p id="buyer-variants">All three have 128 GB internal storage; extra physical RAM does not increase storage. Flipkart may select a different option from the URL. No current sub-₹15,000 price was verified. No checkout PIN was verified.</p>
+<p id="buyer-variants">The 4 GB, 6 GB and 8 GB physical RAM options all have 128 GB of internal storage; extra RAM does not increase storage. Flipkart may select a different option from the URL. No current sub-₹15,000 price was verified. No checkout PIN was verified.</p>
 <details><summary>Historical launch prices</summary><p><a href="{e(model["launch_source"])}">India launch {e(model["launch_date"])}</a> · first sale {e(model["sale_date"])}. {e(model["historical_launch_price"])} These are launch references.</p></details></section>
 <section id="bank-offers"><h2>Bank offers and coupons</h2><p>No current instant bank discount or coupon was verified. Check your delivery PIN and the store's final payable amount for the exact variant.</p>
 <p><a class="compare-button" href="{listing}">Check the Flipkart listing</a></p></section>
@@ -64,7 +64,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <details><summary>Does the 8 GB version also have more storage?</summary><p>No. It has more physical RAM, but all three configurations list 128 GB. Memory extension uses storage and is not physical RAM.</p></details>
 </div></section>
 <section id="buyer-comparison"><h2>Top alternatives and comparison</h2>
-<p>The <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">17C</a> starts with Android 16, but tops out at 6 GB physical RAM. It shares the 6,000 mAh battery rating, 33 W adapter and 10 W reverse charging. The <a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Redmi 15 5G</a> has a sharper Full HD+ display and a larger listed battery. Check prices for the exact India variants.</p>
+<p>The <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">17C</a> starts on Android 16 versus Android 15 for the 15C, but tops out at 6 GB physical RAM. Both list 6,000 mAh typical capacity, a 33 W in-box charger and 10 W wired reverse charging. The <a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Redmi 15 5G</a> has a sharper Full HD+ display and a larger listed battery. Check prices for the exact India variants.</p>
 <div class="r15c-table" role="region" aria-label="{n} compared with two alternatives" tabindex="0"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{n}</th><th scope="col"><a href="/phones/new-india-mobiles/redmi-17c-5g/">Redmi 17C 5G</a></th><th scope="col"><a href="{hub}redmi-15-5g/">Redmi 15 5G</a></th></tr></thead>
 <tbody><tr><th scope="row">Price</th><td>See dated references above</td><td>Check its listing</td><td>See dated references on its page</td></tr>
