@@ -13,6 +13,22 @@ from scripts.sitemap_canonical_audit import inspect_url
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_z9x_price_first_keeps_variants_and_manufacturer_pack_separate(self):
+        from re import findall
+        path = Path(__file__).parent / "public/phones/under-15000/iqoo-z9x-5g/index.html"
+        page = path.read_text(encoding="utf-8")
+        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
+            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
+        ])
+        self.assertIn("Storm Grey 4/128 GB", page)
+        self.assertIn('<time datetime="2026-12-05">', page)
+        self.assertIn("out of stock in the dated check", page)
+        self.assertIn("All three India RAM options come with 128 GB", page)
+        self.assertIn("vivo standard charger supporting up to 44 W", page)
+        self.assertIn("not a checked pack from a specific seller", page)
+        self.assertIn("Full India evidence and specifications", page)
+        self.assertLess(page.index('id="box-and-protection"'), page.index('id="before-you-pay"'))
+
     def test_m35_price_first_keeps_price_and_pack_provenance(self):
         from re import findall
         path = Path(__file__).parent / "public/phones/under-15000/samsung-galaxy-m35-5g/index.html"
@@ -102,7 +118,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn('aria-label="Breadcrumb"', page)
                     self.assertIn("protection <small>", page)
                     self.assertNotIn("Box contents not verified for this India pack", page)
-                elif card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g"}:
+                elif card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g"}:
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
                     self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
@@ -110,7 +126,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                if card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g"}:
+                if card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                     self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
                 elif card["model_key"] in {"poco|m7 5g", "poco|m7 pro"}:
