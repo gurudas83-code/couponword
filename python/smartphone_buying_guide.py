@@ -370,6 +370,63 @@ def video_block(hi: bool) -> str:
             f'<source src="{mp4}" type="video/mp4"></video><figcaption>{esc(caption)}</figcaption></figure>')
 
 
+def budget_example(hi: bool = False) -> str:
+    """Worked ₹21,000 example: two exact India variants from the ₹25k guide's dated records."""
+    from python.curated_answer_guides import ITEMS, REVIEWED, link
+
+    def T(en: str, hin: str) -> str:
+        return hin if hi else en
+
+    p3, pro = ITEMS["p3"], ITEMS["p3pro"]
+    for x in (p3, pro):
+        assert x["checked"] == REVIEWED and x["price"] <= 21000 and x["battery"] == 6000
+    gap = pro["price"] - p3["price"]
+
+    def cell(x: dict) -> str:
+        return (link(x["maker"], esc(x["name"]))
+                + f'<span>{x["ram"]} GB / {x["storage"]} GB · {esc(x["variant"])}</span>')
+
+    def price(x: dict) -> str:
+        return (link(x["url"], f'₹{x["price"]:,}', retail=True) + ' · Flipkart · '
+                f'<time datetime="{REVIEWED}">{esc(x["checked"])}</time>')
+
+    rows = [
+        (T("Exact India variant", "सही भारतीय वेरिएंट"), cell(p3), cell(pro)),
+        (T("Price seen (dated, not today&#39;s)", "देखी गई कीमत (तारीख़ वाली, आज की नहीं)"), price(p3), price(pro)),
+        (T("Main-camera OIS", "मुख्य कैमरे पर OIS"), T("Not listed by realme", "realme ने नहीं बताया"), T("Yes (50 MP Sony IMX896 OIS)", "हाँ (50 MP Sony IMX896 OIS)")),
+        (T("Screen", "स्क्रीन"), T("6.67″ · 2400 × 1080 · 120 Hz AMOLED", "6.67″ · 2400 × 1080 · 120 Hz AMOLED"),
+         T("6.83″ · 2800 × 1272 · 120 Hz, quad-curved", "6.83″ · 2800 × 1272 · 120 Hz, चारों तरफ़ कर्व्ड")),
+        (T("Battery · charging", "बैटरी · चार्जिंग"), f'{p3["battery"]:,} mAh · {p3["charge"]} W', f'{pro["battery"]:,} mAh · {pro["charge"]} W'),
+        (T("Ultrawide lens", "अल्ट्रावाइड लेंस"), T("None listed", "नहीं"), T("None listed (second lens is 2 MP)", "नहीं (दूसरा लेंस 2 MP का)")),
+    ]
+    body = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
+    lead = T("Budget up to ₹21,000. Main use: photos, mostly of family at home. Must-haves: AMOLED screen, 120 Hz, 5,000 mAh or more. "
+             "These two realme phones fit, and they differ mainly on one camera feature.",
+             "बजट ₹21,000 तक। मुख्य इस्तेमाल: फ़ोटो, ज़्यादातर घर में परिवार की। ज़रूरी: AMOLED स्क्रीन, 120 Hz, 5,000 mAh या ज़्यादा। "
+             "ये दो realme फ़ोन फ़िट होते हैं, और इनमें मुख्य फ़र्क़ एक कैमरा फ़ीचर का है।")
+    decide = T(f"<strong>What the ₹{gap:,} buys:</strong> the Pro adds OIS on the main camera, a sharper curved screen and 80 W charging. "
+               "OIS reduces blur from your own hand shake, which helps most indoors and in video. It does not freeze a moving subject: "
+               "a running child can still come out blurred on either phone. If steadier handheld shots matter to you, consider the Pro; "
+               "if not, the P3 gives the same 6,000 mAh battery and a 120 Hz AMOLED screen for less. Neither lists an ultrawide, so "
+               "group shots in tight rooms are limited on both.",
+               f"<strong>₹{gap:,} ज़्यादा में क्या मिलता है:</strong> Pro में मुख्य कैमरे पर OIS, ज़्यादा शार्प कर्व्ड स्क्रीन और 80 W चार्जिंग है। "
+               "OIS आपके हाथ हिलने से होने वाला धुंधलापन घटाता है, जो घर के अंदर और वीडियो में सबसे ज़्यादा काम आता है। यह चलती चीज़ को नहीं रोकता: "
+               "दौड़ते बच्चे की फ़ोटो दोनों फ़ोन पर धुंधली आ सकती है। हाथ में पकड़कर स्थिर फ़ोटो आपके लिए ज़रूरी है तो Pro देखें; "
+               "नहीं तो P3 उसी 6,000 mAh बैटरी और 120 Hz AMOLED स्क्रीन के साथ कम दाम में है। दोनों में अल्ट्रावाइड नहीं है, "
+               "इसलिए कम जगह में ग्रुप फ़ोटो दोनों पर सीमित रहेगी।")
+    note = T("Specs from realme India&#39;s spec pages. Prices are the exact Flipkart listings checked on the date shown; confirm the "
+             "variant and final price on the store page before paying. This is an example of using the checks, not a ranking.",
+             "स्पेक्स realme India के स्पेक पेज से। कीमतें दिखाई गई तारीख़ पर जाँची गई सही Flipkart लिस्टिंग की हैं; पैसे देने से पहले "
+             "स्टोर पेज पर वेरिएंट और अंतिम कीमत देखें। यह चेक इस्तेमाल करने का उदाहरण है, रैंकिंग नहीं।")
+    title = T("₹21,000 budget: P3 or P3 Pro, which to choose?", "₹21,000 का बजट: P3 और P3 Pro में किसे चुनें?")
+    head = T("Check", "जाँच")
+    return (f'<section id="budget-example" class="bg-example" aria-labelledby="budget-example-title">'
+            f'<h2 id="budget-example-title">{title}</h2><p>{lead}</p>'
+            f'<div class="bg-table-wrap"><table class="bg-table"><thead><tr><th scope="col">{head}</th>'
+            f'<th scope="col">{esc(p3["name"])}</th><th scope="col">{esc(pro["name"])}</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div><p>{decide}</p><p class="bg-muted">{note}</p></section>')
+
+
 def page(phones: list[dict], destination: Path, hi: bool = False) -> str:
     T = (lambda en, h: h) if hi else (lambda en, h: en)
     route = HI_ROUTE if hi else ROUTE
@@ -438,6 +495,7 @@ def page(phones: list[dict], destination: Path, hi: bool = False) -> str:
 <nav class="bg-jump" aria-label="{T("On this page", "इस पेज पर")}"><a href="#steps">{T("5 steps", "5 स्टेप")}</a><a href="#chooser">{T("Phone checker", "फोन चेकर")}</a><a href="#specs">{T("What each spec means", "हर स्पेसिफिकेशन का मतलब")}</a><a href="#see-the-difference">{T("See the difference", "फ़र्क़ देखें")}</a><a href="#uses">{T("By use", "इस्तेमाल के हिसाब से")}</a><a href="#before-you-pay">{T("Before you pay", "पैसे देने से पहले")}</a><a href="#examples">{T("Examples", "उदाहरण")}</a><a href="#faq">{T("FAQ", "सवाल-जवाब")}</a></nav>
 <section id="steps" class="bg-steps"><h2>{T("The 5 steps", "5 स्टेप")}</h2><ol>{steps}</ol></section>
 {chooser}
+{budget_example(hi)}
 <section id="specs"><h2>{T("What each spec means, and how much is enough", "हर स्पेसिफिकेशन का मतलब, और कितना काफ़ी है")}</h2>
 <p class="bg-muted">{T('"Good for most people" is our editorial guide, not a test result. Always confirm the exact figure on the maker&#39;s page.', '"ज़्यादातर लोगों के लिए काफ़ी" हमारी संपादकीय सलाह है, टेस्ट का नतीजा नहीं। सही आँकड़ा हमेशा कंपनी के पेज पर मिलाएँ।')}</p>
 <div class="bg-table-wrap"><table class="bg-table bg-spec-table"><thead><tr>{"".join(f'<th scope="col">{esc(h)}</th>' for h in spec_heads)}</tr></thead><tbody>{spec_rows}</tbody></table></div></section>
