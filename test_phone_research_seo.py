@@ -623,6 +623,21 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '120 Hz AMOLED', 'removable battery', '6 GB + 128 GB', '8 GB + 128 GB', 'end of major software support', '/p/308336', '/nothing-os']:
             self.assertIn(token, page)
 
+    def test_cmf_phone_1_price_first_does_not_link_conflicting_flipkart_as_exact(self):
+        page = (PUBLIC / "phones/under-15000/cmf-phone-1/index.html").read_text(encoding="utf-8")
+        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
+        offer = page.split('id="bank-offers"', 1)[1].split("</section>", 1)[0]
+        for token in ("/p/308336", "/p/308344"):
+            self.assertIn(token, offer)
+        self.assertNotIn("itm56c65493e8ef9", offer)
+        for token in ("₹17,999", "2026-12-05", "older reference, above budget",
+                      "not a buy link", "end of major software support", 'id="box-and-protection"'):
+            self.assertIn(token, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_infinix_note_40_5g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/infinix-note-40-5g/index.html").read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6852', '33 W wired', '15 W wireless', '8 GB physical RAM and 256 GB', 'X6838', '/pages/note-40-5g-specs']:
