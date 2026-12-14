@@ -1008,6 +1008,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     battery_service_hi = hi and norm(g["query"]) == "best battery phone under 50000"
 
+    battery_total_hi = hi and norm(g["query"]) == "6000mah battery phone under 20000"
+
     def battery_workload_link(card):
         # Exact catalogue records, not the Flash Orange retailer example
         # shown on the separately generated budget comparison detail.
@@ -1030,6 +1032,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             "vivo|s2 5g": "vivo-s2-5g",
             "vivo|t5 5g": "vivo-t5-5g",
             "oppo|f33 pro 5g": "oppo-f33-pro-5g",
+            "oppo|a5 5g": "oppo-a5-5g",
+            "realme|p3": "realme-p3",
         }
         anchor = archive.get(card["model_key"])
         return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
@@ -1113,6 +1117,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड क्षमता के क्रम में हैं। "
                   "पसंद के दो फ़ोन चुनें और उनके सही मॉडल की बैटरी की उपलब्धता और लगाने का कुल खर्च पूछें। "
                   "बड़े mAh से न चलने के घंटे तय होते हैं, न बाद में बैटरी मिलने की गारंटी।")
+    if battery_total_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹20,000 से कम में बड़ी बैटरी चाहिए? फ़ोन का दाम देखकर बजट तय न करें। "
+                "अगर चार्जर अलग से खरीदना पड़ेगा, तो उसका खर्च भी जोड़ें।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड हैं, आज के ऑफ़र नहीं। "
+                  "पहले उसी वेरिएंट का चेकआउट वाला दाम देखें। बॉक्स में काम का चार्जर मिले या घर का चार्जर काम करे, तो नया मत जोड़ें। "
+                  "बैटरी के mAh क्षमता बताते हैं, चलने के घंटे नहीं।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -1164,6 +1175,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें</a>।'
     if battery_service_hi:
         quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
+    if battery_total_hi:
+        quick_action = ' <a href="#answer-method">चार्जर जोड़कर बजट मिलाएँ</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1307,16 +1320,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
         link = (camera_zoom_link if camera_zoom_hi else
-                battery_workload_link if (battery_workload_hi or battery_service_hi) else lambda c: _page_link(c, hi))
+                battery_workload_link if (battery_workload_hi or battery_service_hi or battery_total_hi) else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
             focus['sort'] + (['diff'] if 'diff' in focus['notes'] else []), hi,
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
-        if camera_zoom_hi or battery_workload_hi or battery_service_hi:
+        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        if battery_workload_hi or battery_service_hi:
+        if battery_workload_hi or battery_service_hi or battery_total_hi:
             notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
                      for item in notes]
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
@@ -1349,6 +1362,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<p>OIS हाथ हिलने का असर कम करता है, सामने वाले की चाल नहीं रोकता। '
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
+                '</section>'
+            )
+        elif battery_total_hi:
+            body += (
+                '<section id="answer-method"><h2>चार्जर जोड़ने के बाद भी ₹20,000 से कम?</h2>'
+                '<p><strong>हिसाब:</strong> अपना PIN डालकर फ़ोन का चेकआउट वाला कुल दाम देखें। '
+                'डिलीवरी पहले से जुड़ी है तो दोबारा न जोड़ें। '
+                'बॉक्स में सही अडैप्टर मिले या आपके पास काम करने वाला अडैप्टर है, तो चार्जर का खर्च ₹0 रखें। '
+                'वरना जिस अडैप्टर को खरीदना है, उसका असली दाम जोड़ें।</p>'
+                '<p><strong>सिर्फ़ हिसाब की मिसाल:</strong> ₹19,500 का चेकआउट और ₹600 का नया चार्जर = ₹20,100। '
+                '₹19,900 का फ़ोन, जिसके साथ सही चार्जर है, तब ₹200 सस्ता पड़ता है। '
+                'पहले फ़ोन के लिए घर का चार्जर काम करे तो वही ₹19,500 वाला सस्ता है। ये किसी फ़ोन के ऑफ़र नहीं हैं।</p>'
+                '<p><strong>इसी सूची से:</strong> <a href="https://www.realme.com/in/realme-p3-5g/specs">realme India</a> '
+                'P3 5G के सामान्य बॉक्स में 45 W अडैप्टर दर्ज करता है। '
+                'फ़ोन की चार्जिंग के वॉट देखकर बॉक्स का अंदाज़ा न लगाएँ; जिस विक्रेता से ले रहे हैं उसका पैक देखें।</p>'
                 '</section>'
             )
         elif battery_service_hi:
