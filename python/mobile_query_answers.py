@@ -1010,6 +1010,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     battery_total_hi = hi and norm(g["query"]) == "6000mah battery phone under 20000"
 
+    battery_carry_hi = hi and norm(g["query"]) == "7000mah battery phone under 30000"
+
     def battery_workload_link(card):
         # Exact catalogue records, not the Flash Orange retailer example
         # shown on the separately generated budget comparison detail.
@@ -1039,6 +1041,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
 
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
+
+    def battery_carry_link(card):
+        key = card["model_key"]
+        detail = {
+            "realme|narzo 100x 5g midnight": "realme-narzo-100x-5g-midnight",
+            "realme|p4r 5g": "realme-p4r-5g",
+            "iqoo|z11x": "iqoo-z11x",
+            "oppo|k13 turbo": "oppo-k13-turbo",
+            "realme|p4x": "realme-p4x",
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+        }.get(key)
+        path = f"/hi/phones/model-specs/{detail}/" if detail else None
+        if path and _PUBLIC_ROOT is not None and (_PUBLIC_ROOT / path.lstrip("/") / "index.html").is_file():
+            return path
+        return battery_workload_link(card)
 
     def simple_parents_link(card):
         # Link the published spec record directly; no search links for the
@@ -1117,6 +1134,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड क्षमता के क्रम में हैं। "
                   "पसंद के दो फ़ोन चुनें और उनके सही मॉडल की बैटरी की उपलब्धता और लगाने का कुल खर्च पूछें। "
                   "बड़े mAh से न चलने के घंटे तय होते हैं, न बाद में बैटरी मिलने की गारंटी।")
+    if battery_carry_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹30,000 के अंदर बड़ी बैटरी चाहिए? mAh के साथ फ़ोन का वज़न और मोटाई भी देखें, "
+                "ख़ासकर अगर फ़ोन दिन भर जेब में रहता है।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के दर्ज बजट रिकॉर्ड हैं, आज के दाम नहीं। "
+                  "पसंद के दो फ़ोन चुनें और देखें कि केस के साथ कौन-सा रोज़ साथ रखना आसान लगेगा।")
     if battery_total_hi:
         reviewed = "2026-12-14"
         lead = ("₹20,000 से कम में बड़ी बैटरी चाहिए? फ़ोन का दाम देखकर बजट तय न करें। "
@@ -1175,6 +1198,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें</a>।'
     if battery_service_hi:
         quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
+    if battery_carry_hi:
+        quick_action = ' <a href="#answer-method">जेब में रखने की छोटी जाँच देखें</a>।'
     if battery_total_hi:
         quick_action = ' <a href="#answer-method">चार्जर जोड़कर बजट मिलाएँ</a>।'
     if simple_parents_hi:
@@ -1320,6 +1345,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
         link = (camera_zoom_link if camera_zoom_hi else
+                battery_carry_link if battery_carry_hi else
                 battery_workload_link if (battery_workload_hi or battery_service_hi or battery_total_hi) else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
@@ -1327,9 +1353,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
-        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi:
+        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        if battery_workload_hi or battery_service_hi or battery_total_hi:
+        if battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
             notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
                      for item in notes]
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
@@ -1363,6 +1389,19 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif battery_carry_hi:
+            body += (
+                '<section id="answer-method"><h2>बड़ी बैटरी वाला फ़ोन जेब में कैसा लगेगा?</h2>'
+                '<p>इसी सूची में <a href="https://www.realme.com/in/realme-p4x-5g/specs">realme P4x 5G</a> की '
+                '7,000 mAh बैटरी है। फ़ोन करीब 208 ग्राम और 8.39 mm मोटा है। '
+                '<a href="https://www.realme.com/in/realme-narzo-100x-5g/specs">realme NARZO 100x 5G</a> में '
+                '8,000 mAh है; फ़ोन करीब 224 ग्राम और 8.8 mm मोटा है। '
+                'ये निर्माता के आँकड़े हैं: बैटरी की सामान्य क्षमता और बिना केस का वज़न व आकार।</p>'
+                '<p>दुकान में दोनों मिलें तो अपनी तरह का केस लगाकर उसी जेब में रखें जिसमें रोज़ फ़ोन रखते हैं। '
+                'बैठकर देखें कि किनारा चुभता तो नहीं, और एक हाथ से निकालकर देखें। '
+                'बड़ी बैटरी के लिए करीब 16 ग्राम ज़्यादा उठाना आपको ठीक लगे, तभी उसे प्राथमिकता दें। '
+                '1,000 mAh ज़्यादा होना, चलने के घंटे तय नहीं करता।</p></section>'
             )
         elif battery_total_hi:
             body += (
@@ -1488,7 +1527,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                      compact.link(c) if compact_hi else
                                      simple_parents_link(c) if simple_parents_hi else
                                      camera_test_link(c) if camera_test_hi else
-                                     camera_video_link(c) if camera_video_hi else None))
+                                     camera_video_link(c) if camera_video_hi else
+                                     battery_carry_link(c) if battery_carry_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
