@@ -477,12 +477,17 @@ class ReviewedBudgetPages(unittest.TestCase):
             table = (pages / "compare/index.html").read_text()
             detail = (pages / "infinix-smart-20-4g/index.html").read_text()
             self.assertIn('id="smart20-listing"', detail)
-            for left, right in zip(('id="prices"', 'id="buyer-verdict"', 'id="standout"', 'id="specs"', 'id="before-you-pay"'),
-                                   ('id="buyer-verdict"', 'id="standout"', 'id="specs"', 'id="before-you-pay"', 'id="buyer-faq"')):
-                self.assertLess(detail.index(left), detail.index(right))
+            order = ('id="prices"', 'id="bank-offers"', 'id="before-you-pay"', 'id="buyer-verdict"',
+                     'id="standout"', 'id="specs"', 'id="buyer-faq"', 'id="buyer-comparison"')
+            self.assertEqual([detail.index(mark) for mark in order],
+                             sorted(detail.index(mark) for mark in order))
             self.assertEqual(detail.count('id="prices"'), 1)
-            self.assertEqual(detail.count('class="spec-tile"'), 6)
-            self.assertEqual(detail.split('id="buyer-faq"', 1)[1].split("</section>", 1)[0].count("<summary>"), 4)
+            self.assertEqual(len(re.findall(r"<h2[ >]", detail)), 5)
+            self.assertEqual(detail.split('id="price-first-specs"', 1)[1].split('</table>', 1)[0].count('<tr'), 6)
+            self.assertEqual(detail.split('id="source-linked-specs"', 1)[1].split('</details>', 1)[0].count('<tr>'), 22)
+            self.assertEqual(detail.split('id="buyer-faq"', 1)[1].split("</div>", 1)[0].count("<summary>"), 4)
+            self.assertIn("Notify me", detail)
+            self.assertNotIn("data-live-price-check=", detail)
             self.assertIn('15 W with compatible equipment', detail)
             self.assertIn('What is UltraLink offline contact?', detail)
             self.assertIn('https://infinixmobiles.in/collections/smartphones/products/smart-20', detail)
@@ -707,6 +712,12 @@ class ReviewedBudgetPages(unittest.TestCase):
                         self.assertIn("₹16,050 on 13 Dec 2026, above ₹15,000", page)
                         self.assertEqual(len(re.findall(r"<h2>", page)), 5)
                         self.assertIn("/phones/under-15000/compare/#compare-poco-c85-5g", page)
+                    elif slug == "infinix-smart-20-4g":
+                        self.assertIn("No retailer checkout or delivery PIN was verified", page)
+                        self.assertIn("Who should buy it, and who should skip it?", page)
+                        self.assertIn("key specifications", page)
+                        self.assertIn("MOBHNMEEHHA6JFGF", page)
+                        self.assertIn("/phones/under-15000/compare/#compare-infinix-smart-20-4g", page)
                     else:
                         self.assertIn("no delivery PIN was verified", page)
                         self.assertIn("Trade-off", page)
