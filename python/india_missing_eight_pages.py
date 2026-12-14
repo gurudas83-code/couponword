@@ -23,6 +23,8 @@ SOURCE_Q2 = ROOT / "data" / "india_q2_2026_reported_top5_sales_models.json"
 SOURCE_Q3 = ROOT / "data" / "india_q3_2026_sales_priority_models.json"
 SOURCE_CORE = ROOT / "data" / "mobile_research_catalogue.json"
 HUB = "/phones/india-sales-coverage-2026/"
+# Source-reviewed against vivo India on 14 Dec 2026; Counterpoint Q3 2026 India top-5 sellers.
+INDEXABLE_KEYS = frozenset({"vivo|y11 5g", "vivo|y21 5g", "vivo|y31 5g"})
 MODE = "EIGHT_SOURCE_REVIEWED_MARKET_ADDITIONS_NO_LIVE_OFFERS"
 Q2_KEYS = ("oppo|a6x 5g", "vivo|y31 5g")
 Q3_KEYS = (
@@ -257,6 +259,8 @@ No performance ranking, price or stock has been inferred from market sales or sh
     document = doc(name + " — India research and retailer searches",
        "Manufacturer-linked information and dated India market research for " + name + "; retailer search only.",
        route, body, schema(name, route, "phones"))
+    if card["model_key"] in INDEXABLE_KEYS:
+        return document
     # Noindex until model/variant publication evidence is strengthened.
     return document.replace('name="robots" content="index,follow"',
                             'name="robots" content="noindex,follow"', 1)
@@ -319,8 +323,9 @@ def publish_eight(destination: Path) -> dict:
     url = SITE + HUB
     if url in {loc.text for loc in outer.findall(f"{{{ns}}}url/{{{ns}}}loc")}:
         raise ValueError("Market additions duplicated in sitemap")
-    child = ET.SubElement(outer, f"{{{ns}}}url")
-    ET.SubElement(child, f"{{{ns}}}loc").text = url
+    for page_url in [url] + [SITE + _route(k) for k in sorted(INDEXABLE_KEYS)]:
+        child = ET.SubElement(outer, f"{{{ns}}}url")
+        ET.SubElement(child, f"{{{ns}}}loc").text = page_url
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print("8 market research models added; frozen original 232, scoring and offers unchanged")
     return payload

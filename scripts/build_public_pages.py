@@ -849,6 +849,8 @@ def build(output: Path) -> Path:
     _prune_unverified_product_sitemap_entries(output)
     # GSC "Discovered - not indexed" focus: noindex duplicate/thin routes
     # before reconcile drops them from the sitemap; then hold /hi/ leaves.
+    from python import india_sales_rank
+    print("India sales rank notes:", len(india_sales_rank.apply(output)))
     from python import crawl_focus
     focused = crawl_focus.apply_noindex(output)
     print("Crawl focus: noindex,follow on", len(focused), "duplicate/thin routes")

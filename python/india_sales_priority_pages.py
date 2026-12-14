@@ -169,8 +169,14 @@ def _detail(row):
       route,body,schema(title,route,"phones"))
     # Non-indexable until certified editorial status/variant review. The
     # substantive category hub stays indexable with the original market source.
-    return content.replace('name="robots" content="index,follow"',
+    content = content.replace('name="robots" content="index,follow"',
       'name="robots" content="noindex,follow"',1)
+    from python.india_missing_eight_pages import INDEXABLE_KEYS, _route as coverage_route
+    if row["repository_model_key"] in INDEXABLE_KEYS:
+        # One indexable page per phone: the sales-coverage page is canonical.
+        content = content.replace(f'rel="canonical" href="https://coupon-world.in{route}"',
+            f'rel="canonical" href="https://coupon-world.in{coverage_route(row["repository_model_key"])}"', 1)
+    return content
 
 def _hub(data):
     rows=data["models"]

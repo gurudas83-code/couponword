@@ -1077,12 +1077,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 9 + len(expected_under25),  # includes the approved Motorola Signature 27 detail
+            len(self.selected) + 12 + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
         self.assertIn(SITE + "/phones/new-india-mobiles/", self.sitemap)
-        self.assertFalse(any(url.startswith(SITE + "/phones/india-sales-coverage-2026/") and url != SITE + "/phones/india-sales-coverage-2026/" for url in self.sitemap))
+        from python.india_missing_eight_pages import INDEXABLE_KEYS, _route as coverage_route
+        allowed = {SITE + "/phones/india-sales-coverage-2026/"} | {SITE + coverage_route(k) for k in INDEXABLE_KEYS}
+        self.assertFalse(any(url.startswith(SITE + "/phones/india-sales-coverage-2026/") and url not in allowed for url in self.sitemap))
 
     def test_outdated_thin_mobile_page_consolidates_into_real_guide(self):
         old_url = SITE + "/seo/best-mobile-under-15000.html"
