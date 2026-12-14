@@ -80,6 +80,10 @@ def valid_link(url):
         return False
 
 
+HINDI_FACT_LABELS = {"Battery capacity": "बैटरी", "Display technology": "डिस्प्ले", "Chipset": "चिपसेट",
+                     "Main camera": "मुख्य कैमरा", "Refresh rate": "रिफ्रेश रेट", "Wired charging": "चार्जिंग"}
+
+
 def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=""):
     label = band_label(lo, hi, hindi)
     name = ("दस्तावेज़ों के आधार पर पहले विकल्प" if hindi else "Research shortlist") + " · " + label
@@ -91,7 +95,8 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
             raise ValueError("The existing ranker returned a price outside its requested band")
         spec_items = []
         for fact in pick["facts"]:
-            spec = h(f'{fact["label"]}: {fact["value"]}')
+            label = HINDI_FACT_LABELS.get(fact["label"], fact["label"]) if hindi else fact["label"]
+            spec = h(f'{label}: {fact["value"]}')
             if valid_link(fact["source"]):
                 spec = f'<a href="{h(fact["source"])}">{spec}</a>'
             spec_items.append(spec)
