@@ -125,6 +125,30 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_hindi_battery_50k_checks_service_without_implying_stock(self):
+        slug = "answers/best-battery-phone-under-50000/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">सर्विस सेंटर से क्या पूछें?', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("vivo.com/in/support/accessory", "realme.com/in/support/spare-parts-price",
+                       "लगाने का शुल्क", "टैक्स", "भविष्य की उपलब्धता पक्की होना नहीं"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("spare-parts-price", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertIn("/phones/all/#realme-narzo-100x-5g-midnight", paths)
+        self.assertIn("9020 mAh", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = PUBLIC / url.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
     def test_hindi_battery_35k_uses_workload_and_preserves_exact_records(self):
         slug = "answers/best-battery-phone-under-35000/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
