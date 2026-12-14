@@ -648,8 +648,11 @@ class ResearchSeoTests(unittest.TestCase):
             positions.append(page.index(f'id="{item}"'))
         self.assertEqual(positions, sorted(positions))
         for token in ("No verified current price", "10 W wall adapter", "18 W input", "4 GB / 128 GB",
-                      "Skip or compare first if", "spec-tiles-balanced", "#budget-cost"):
+                      "Skip or compare first if", 'id="price-first-specs"', "#budget-cost"):
             self.assertIn(token, page)
+        summary = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(summary.count("<tr"), 6)
+        self.assertLess(page.index('id="bank-offers"'), page.index('id="buyer-verdict"'))
         self.assertNotIn("rated 6,000 mAh", page)
 
     def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
