@@ -1018,6 +1018,28 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     battery_carry_hi = hi and norm(g["query"]) == "7000mah battery phone under 30000"
 
+    same_capacity_hi = hi and norm(g["query"]) == "5000mah battery phone under 20000"
+
+    def same_capacity_link(card):
+        key = card["model_key"]
+        detail = {
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+            "oppo|k14x 5g": "oppo-k14x-5g",
+            "iqoo|z11 lite 5g": "iqoo-z11-lite-5g",
+            "oppo|a5 5g": "oppo-a5-5g",
+            "realme|p3": "realme-p3",
+            "samsung|galaxy f06 5g bahama": "samsung-galaxy-f06-5g-bahama",
+            "samsung|galaxy f16 5g": "samsung-galaxy-f16-5g",
+        }.get(key)
+        path = f"/hi/phones/model-specs/{detail}/" if detail else (
+            "/phones/under-15000/cmf-phone-1/" if key == "cmf|phone 1" else None
+        )
+        if path and _PUBLIC_ROOT is not None and (_PUBLIC_ROOT / path.lstrip("/") / "index.html").is_file():
+            return path
+        if key == "samsung|galaxy a06 5g light":
+            return "/phones/all/#samsung-galaxy-a06-5g-light"
+        return _page_link(card, hi)
+
     ois_walk_hi = hi and norm(g["query"]) == "ois camera phone under 30000"
 
     def ois_walk_link(card):
@@ -1215,6 +1237,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
     if battery_carry_hi:
         quick_action = ' <a href="#answer-method">जेब में रखने की छोटी जाँच देखें</a>।'
+    if same_capacity_hi:
+        quick_action = ' <a href="#answer-method">दो 5,000 mAh फ़ोन कैसे मिलाएँ?</a>'
     if ois_walk_hi:
         quick_action = ' <a href="#answer-method">चलते हुए वीडियो की छोटी जाँच देखें</a>।'
     if battery_total_hi:
@@ -1364,6 +1388,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         link = (camera_zoom_link if camera_zoom_hi else
                 battery_carry_link if battery_carry_hi else
                 ois_walk_link if ois_walk_hi else
+                same_capacity_link if same_capacity_hi else
                 battery_workload_link if (battery_workload_hi or battery_service_hi or battery_total_hi) else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
@@ -1371,7 +1396,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
-        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
+        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
             notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
@@ -1407,6 +1432,22 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif same_capacity_hi:
+            body += (
+                '<section id="answer-method"><h2>दोनों में 5,000 mAh है? स्क्रीन और अपना काम देखें</h2>'
+                '<p>इसी सूची में <a href="https://in.nothing.tech/products/cmf-phone-1">CMF Phone 1</a> और '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/">Galaxy A06 5G</a> '
+                'दोनों 5,000 mAh के हैं। CMF में 120 Hz AMOLED और Dimensity 7300 है; Samsung में 90 Hz LCD और Dimensity 6300। '
+                'ये कंपनी के स्पेक हैं, ज़्यादा चलने वाले फ़ोन का फैसला नहीं।</p>'
+                '<ol><li><strong>वीडियो और पढ़ना ज़्यादा है?</strong> समान रोशनी में वही वीडियो, वही वीडियो क्वालिटी '
+                'और लगभग बराबर स्क्रीन चमक रखें। 120 Hz सिर्फ़ अधिकतम रेट है; हर वीडियो उस रेट पर नहीं चलता। '
+                '<a href="https://support.google.com/pixelphone/answer/6090612?hl=en-IN">Google भी अपनी बैटरी गाइड में</a> '
+                'ज़्यादा रिफ्रेश रेट घटाने का सुझाव देता है।</li>'
+                '<li><strong>गेम ज़्यादा खेलते हैं?</strong> उसी गेम और उसके उसी ग्राफ़िक्स व FPS विकल्प पर दोनों के '
+                'लंबे सेशन का बैटरी खर्च देखें। एक फ़ोन पर अलग FPS या सेटिंग हो, तो चिप का नाम देखकर निष्कर्ष न निकालें।</li></ol>'
+                '<p>अपनी आदत से मिलता-जुलता, एक जैसी सेटिंग वाला स्वतंत्र टेस्ट देखें। '
+                'सिर्फ़ AMOLED या चिप देखकर बैटरी के घंटे नहीं बता सकते। हमने इन दोनों का रनटाइम नहीं मापा है।</p></section>'
             )
         elif ois_walk_hi:
             body += (
@@ -1568,7 +1609,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                      camera_test_link(c) if camera_test_hi else
                                      camera_video_link(c) if camera_video_hi else
                                      battery_carry_link(c) if battery_carry_hi else
-                                     ois_walk_link(c) if ois_walk_hi else None))
+                                     ois_walk_link(c) if ois_walk_hi else
+                                     same_capacity_link(c) if same_capacity_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'

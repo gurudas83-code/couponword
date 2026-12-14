@@ -171,6 +171,30 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_hindi_5000mah_guide_compares_equal_capacity_and_links_models(self):
+        path = "answers/5000mah-battery-phone-under-20000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertIn('href="#answer-method">दो 5,000 mAh फ़ोन कैसे मिलाएँ?', hi)
+        self.assertNotIn("Dimensity 7300 है;", en)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("120 Hz AMOLED", "90 Hz LCD", "Dimensity 7300", "Dimensity 6300",
+                       "रनटाइम नहीं मापा", "in.nothing.tech/products/cmf-phone-1", "sm-a066bzadins"):
+            self.assertIn(phrase, method)
+        table = hi.split('id="battery-compare"', 1)[1].split("</section>", 1)[0]
+        cards = hi.split('id="battery-models"', 1)[1].split('id="answer-checks"', 1)[0]
+        table_links = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        card_links = re.findall(r'<article class="answer-model"><h3><a href="([^"]+)">', cards)
+        self.assertEqual(len(set(table_links)), 14)
+        self.assertEqual(len(set(card_links)), 15)
+        for dest in table_links + card_links:
+            path = urlsplit(dest)
+            self.assertTrue(path.path.startswith(("/hi/phones/", "/phones/")), dest)
+            target = PUBLIC / path.path.lstrip("/") / "index.html"
+            self.assertTrue(target.is_file(), dest)
+            if path.fragment:
+                self.assertIn(f'id="{path.fragment}"', target.read_text(encoding="utf-8"))
+        self.assertNotRegex(table, r'>(—|–|-)</td>')
+
     def test_hindi_ois_30k_has_walking_video_check_and_direct_spec_links(self):
         path = "answers/ois-camera-phone-under-30000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
