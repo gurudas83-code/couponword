@@ -8,6 +8,9 @@ lines only restate maker-sourced values already in the catalogue, and the
 hand-written copy stays general (how to decide), never phone-specific claims.
 """
 from __future__ import annotations
+import functools
+import json
+from pathlib import Path
 
 import html
 import re
@@ -683,6 +686,25 @@ def _flag(value):
     return str(value or "").strip().casefold() in {"yes", "true", "supported"}
 
 
+@functools.lru_cache(maxsize=1)
+def _completeness_reviews():
+    path = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_reviews.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("models", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _maker_refresh(card):
+    """Refresh rate from a maker page already reviewed for this exact model."""
+    entry = _completeness_reviews().get(card.get("model_key") or "") or {}
+    if entry.get("source_kind") != "phone_manufacturer" or not _maker_source(entry.get("source_url")):
+        return None
+    item = (entry.get("fields") or {}).get("comparison_refresh_note") or {}
+    match = re.search(r"(\d{2,3})\s*Hz", str(item.get("value") or ""), re.I)
+    return float(match.group(1)) if match else None
+
+
 def metric_value(card, metric, spec):
     key = METRICS[metric][0]
     value = spec(card, key)
@@ -690,6 +712,8 @@ def metric_value(card, metric, spec):
         return value
     # Reuse descriptive manufacturer fields only when their source is an
     # approved maker URL; never infer from an unattributed retailer card.
+    if metric == "refresh":
+        return _maker_refresh(card)
     if metric not in {"battery", "screen"}:
         return None
     fields = card.get("specifications") or {}

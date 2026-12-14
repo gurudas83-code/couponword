@@ -208,6 +208,7 @@ SOURCE_NOTES = [
 
 TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
+TARGET_5G_20000 = "5g mobile under 20000"
 
 
 def display_model_title(card):
@@ -235,8 +236,20 @@ def budget_5g_rows(rows):
         ref=c["research_budget_reference"]
         if key.endswith("galaxy f70 pro") and ref["reference_price_inr"] == 24999:
             continue
-        models.setdefault(key,c)
-    return list(models.values())
+        models.setdefault(key,_latest_observation(c))
+    return sorted(models.values(), key=lambda c: -c["research_budget_reference"]["reference_price_inr"])
+
+
+def _latest_observation(card):
+    """Use the 13 Dec exact-variant recheck so one phone shows one price site-wide."""
+    from python.fiveg_30000_evidence import FLIPKART, OBSERVED
+    ref = card.get("research_budget_reference") or {}
+    seen = OBSERVED.get(card.get("model_key"))
+    if not seen or (seen[1], seen[2]) != (ref.get("ram_gb"), ref.get("storage_gb")):
+        return card
+    newer = dict(ref, reference_price_inr=seen[0], checked_at="IST 2026-12-13 00:00:00",
+                 retailer="Flipkart", source_url=FLIPKART + seen[4])
+    return dict(card, research_budget_reference=newer)
 
 
 def clean_target_rows(rows):
@@ -642,7 +655,10 @@ def model_card(card,hi=False,focus_cols=(),band=False,*,spec_destination=None):
         sources_heading=("निर्माता स्रोत" if hi else "Maker sources"),
         sources_note=esc("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है।" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation."))
     page=phone_page(card,hi)
-    heading=f'<a href="{esc(spec_destination or page or research_search_page(card))}">{esc(model_title(card))}</a>'
+    heading=f'<a href="{esc(spec_destination or page or research_search_page(card))}">{esc(display_model_title(card))}</a>'
+    colour=model_title(card).removeprefix(display_model_title(card)).strip()
+    if not band and colour in {"Midnight","Frost","Thunder","Light","Bahama","Mobile Moonlight"}:
+        memory += (" · रंग का लेबल " if hi else " · Colour label ") + esc(colour)
     if band:
         name=display_model_title(card)
         heading=f'<a href="{esc(page or research_search_page(card))}">{esc(name)}</a>'
@@ -778,7 +794,9 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
     have={c['model_key'] for c in rows}
     cap=g.get('cap')
     if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
-        more=[c for c in candidates(dict(g,cap=cap+5000),cards) if c['model_key'] not in have]
+        shown={display_model_title(c).casefold() for c in rows}
+        more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
+              if c['model_key'] not in have and display_model_title(c).casefold() not in shown]
         if more:
             names=", ".join(display_model_title(c) for c in more[:4])
             out.append(f"₹{cap+5000:,} तक बजट बढ़ाने पर {len(more)} और फोन जुड़ते हैं, जैसे {names}।" if hi
@@ -821,7 +839,7 @@ def amoled_decision_guide(rows, hi):
         known = [(value, row) for value, row in values if value is not None]
         if known:
             maximum = max(value for value, _ in known)
-            names = ", ".join(model_title(row) for value, row in known if value == maximum)
+            names = ", ".join(display_model_title(row) for value, row in known if value == maximum)
             leads.append(f'<li><strong>{hindi if hi else en}</strong> {esc(names)} · {esc(fmt(metric, maximum, hi))}</li>')
     title = "अपने इस्तेमाल से चुनें" if hi else "Choose for the way you use your phone"
     compare = "मॉडल की तुलना" if hi else "Compare models"
@@ -1188,12 +1206,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  + ''.join(f'<li>{esc(item)}</li>' for item in notes) + '</ul></details>') if notes else ''
         body += f'<section class="answer-numbers" id="{compare_id}"><h2>बैटरी और स्क्रीन की तुलना</h2>{overview}{stats}</section>'
     elif rows and not samsung_pair:
-        note_name = display_model_title if target_query else model_title
+        note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
-               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title if target_query else None)+'</section>')
+               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title)+'</section>')
     if battery_priority:
         body += samsung_battery.next_step(hi)
     else:
@@ -1336,7 +1354,7 @@ def publish_answers(destination):
                 rows=budget_5g_rows(rows)
             else:
                 rows=dedupe_rows(rows,spec,model_title)
-            if norm(g['query']) == TARGET_5G_30000:
+            if norm(g['query']) in (TARGET_5G_30000, TARGET_5G_20000):
                 rows=clean_target_rows(rows)
         from python import gaming_phone_guide as gaming, student_phone_guide as student
         from python import curated_answer_guides as buyer_curated
