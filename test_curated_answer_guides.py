@@ -40,6 +40,23 @@ class CuratedAnswerTests(unittest.TestCase):
                     for target in re.findall(r'href="(/(?:hi/)?phones/[^"#?]+)', html):
                         self.assertTrue((PUBLIC / target.strip('/') / 'index.html').exists(),target)
 
+    def test_hindi_three_spec_guide_checks_the_exact_variant(self):
+        slug = "answers/phone-under-25000-with-amoled-ois-and-8gb-ram/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text() for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="three-spec-checks"'), 1)
+        self.assertIn('href="#three-spec-checks"', hi)
+        self.assertNotIn('id="three-spec-checks"', en)
+        aid = hi.split('id="three-spec-checks"', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(aid.count("<li>"), 3)
+        for phrase in ("AMOLED", "स्क्रीन LCD", "मुख्य रियर कैमरे", "EIS", "4 GB असली + 4 GB वर्चुअल"):
+            self.assertIn(phrase, aid)
+        for path in ("/hi/phones/poco-x7-pro/", "/hi/phones/nothing-phone-3a/"):
+            self.assertEqual(hi.count(f'href="{path}"'), 2)
+        self.assertIn('href="#pick-p3pro">realme P3 Pro 5G</a>', hi)
+        p3 = hi.split('id="pick-p3pro"', 1)[1].split("</tr>", 1)[0]
+        self.assertIn(ITEMS["p3pro"]["maker"], p3)
+        self.assertEqual(hi.count("· 2026-12-10"), 3)
+
     def test_under25_5g_exact_india_band_example_in_both_languages(self):
         for prefix in ("", "/hi"):
             route = f"{prefix}/answers/5g-mobile-under-25000/"
