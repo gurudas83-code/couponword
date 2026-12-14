@@ -245,6 +245,20 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn("PDF", html)
             self.assertIn("samsung-launches-galaxy-f16", html)
 
+    def test_hindi_student_25k_has_charging_check_and_exact_specs_links(self):
+        slug = "answers/phone-for-student-under-25000/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text() for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="study-charging-check"'), 1)
+        self.assertIn('href="#study-charging-check"', hi)
+        self.assertNotIn('id="study-charging-check"', en)
+        aid = hi.split('id="study-charging-check"', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(aid.count("<li>"), 3)
+        for phrase in ("45 W अडैप्टर साथ", "44 W तक", "USB‑C लग जाने से", "अगली क्लास", "लिस्टिंग में अडैप्टर नहीं"):
+            self.assertIn(phrase, aid)
+        for route in ("model-specs/samsung-galaxy-f16-5g", "model-specs/realme-p3", "vivo-t4x-5g"):
+            self.assertEqual(hi.count(f'href="/hi/phones/{route}/"'), 2)
+            self.assertTrue((PUBLIC / "hi" / "phones" / route / "index.html").is_file())
+
     def test_hindi_office_20k_call_check_and_exact_specs_links(self):
         slug = "answers/phone-for-office-use-under-20000/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text() for prefix in ("hi", ""))
