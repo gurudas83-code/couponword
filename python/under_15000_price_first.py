@@ -1070,3 +1070,88 @@ def virat_pro_detail(model, hub, compare):
 <tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>UNISOC T8200</td><td>UNISOC T8200</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>13 MP main · 5 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh listed</td><td>6,000 mAh listed</td></tr></tbody></table></div></section>"""
+
+
+def smart20_detail(model, hub, compare, artwork_caption):
+    """India X6840 only: distinguish the manufacturer listing from checkout and the box adapter from input."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    by_variant = {url.rsplit("=", 1)[-1]: (price, escape(url, quote=True)) for _, _, price, _, url in model["offers"]}
+    orange64, orange64_url = by_variant["52573777232148"]
+    orange128, orange128_url = by_variant["52573777264916"]
+    black64, black64_url = by_variant["52573777297684"]
+    flip = "https://www.flipkart.com/infinix-smart-20-polaris-titanium-128-gb/p/itmf761cd49f9162"
+    flip64 = "https://www.flipkart.com/infinix-smart-20-sunlike-orange-64-gb/p/itmf761cd49f9162?pid=MOBHNMEEHHA6JFGF"
+    facts = []
+    for label, raw in specs.items():
+        value = escape(raw)
+        if label == "Availability":
+            value = '<a href="#smart20-listing">See the dated Infinix India listing above</a>. No checkout total confirmed.'
+        elif label == "Front camera":
+            value += f' The <a href="{flip}">Polaris Titanium 4/128 retailer listing</a> says fixed focus, so front autofocus on that retailer pack is not confirmed.'
+        if label == "Box contents":
+            value += f' The <a href="{maker}">maker lists the 10 W adapter</a> independently of that review.'
+        facts.append(f'<tr><th scope="row">{escape(label)}</th><td>{value} <a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>')
+    return f"""
+<style>
+.u15 .smart20-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .smart20-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .smart20-table table{{min-width:33rem}}
+.u15 .smart20-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+.u15 .review-hero h1{{color:#fff}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.4rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-hero"><div><h1>{name} price in India and variants</h1>
+<p id="smart20-listing"><strong>₹{orange64:,} listing · out of stock</strong> on Infinix India for Sunlike Orange 4 GB / 64 GB on <time datetime="2026-12-12">12 Dec 2026</time>. The store showed <strong>Notify me</strong>, not a checkout price. This is the 4G X6840, with a 6.78-inch 120 Hz screen in a 7.7 mm body.</p></div>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div class="smart20-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
+<caption>Same 4 GB physical RAM; choose from 64 GB and 128 GB</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flip64}">Check listing · Sunlike Orange</a></td><td>Exact listing not verified</td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td><a href="{flip}">Check listing · Polaris Titanium</a></td><td>Exact listing not verified</td></tr></tbody></table></div>
+<p id="buyer-variants">The 128 GB version gives you room for more downloads, not more physical RAM. Both use eMMC. Infinix lists a dedicated microSD slot for up to 2 TB. Match model X6840 rather than the similarly named Smart 20 HD.</p>
+<details><summary>Infinix India listing references and launch date</summary>
+<p>12 Dec 2026 store records, not available to order: <a href="{orange64_url}">Sunlike Orange 4/64 · ₹{orange64:,}</a>, <a href="{black64_url}">Shadow Black 4/64 · ₹{black64:,}</a> and <a href="{orange128_url}">Sunlike Orange 4/128 · ₹{orange128:,}</a>. No retailer checkout or delivery PIN was verified.</p>
+<p><a href="{escape(model["launch_source"], quote=True)}">India launch coverage</a>: {escape(model["launch_date"])}; first sale {escape(model["sale_date"])}. {escape(model["launch_price"])}</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No instant card discount or coupon is confirmed for either exact option. A no-cost EMI offer is not an instant discount; compare the final total and any financing fees before paying.</p>
+<p><a class="compare-button" href="{flip64}">Check latest price on Flipkart (4/64 GB)</a> · <a href="{flip}">Flipkart 4/128 GB listing</a> · <a href="{orange64_url}">Infinix India 4/64 listing</a></p>
+<p id="before-you-pay">Verify the colour and memory on the product page, then enter your PIN and check stock, seller, warranty and the payable total. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li id="standout"><strong>Useful for:</strong> You want a large 6.78-inch screen with up to 120 Hz for scrolling, but a body only 7.7 mm thick.</li>
+<li>You use calls, messaging and browsing on 4G and do not need a 5G connection.</li>
+<li>You want room for a memory card without giving up either nano-SIM slot.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul><li>You want 5G or sharper Full HD+ text; this model is 4G only with an HD+ screen.</li>
+<li>You want rapid top-ups from the supplied adapter or a published Android update commitment. The box adapter is 10 W; Infinix India does not state a model-specific update term.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>Infinix India model X6840</caption><tbody>
+<tr><th scope="row">Display</th><td>6.78-inch HD+ IPS LCD, 720 × 1576, up to 120 Hz and 700 nits HBM.</td></tr>
+<tr><th scope="row">Processor</th><td>MediaTek Helio G81 Ultimate · Mali-G52.</td></tr>
+<tr><th scope="row">Camera</th><td>8 MP rear with autofocus · 8 MP front.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>5,200 mAh typical; up to 15 W wired input and up to 5 W reverse wired charging.</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>None: 4G/3G/2G mobile only. Android 16 with XOS 16.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td><a href="{maker}">Infinix India</a> confirms the 10 W charger. An India review listed a case and USB-A to USB-C cable in its unit; verify your exact pack. IP64 covers lab splash and dust tests, not immersion.</td></tr>
+</tbody></table>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="smart20-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{"".join(facts)}</tbody></table></div><p>{escape(model["evidence"])}</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Does the Infinix Smart 20 include a charger?</summary><p>Yes. The included adapter is 10 W. The phone can take up to 15 W with compatible equipment. The 5 W reverse figure describes charging an accessory from the phone.</p></details>
+<details><summary>Does the Smart 20 support 5G?</summary><p>No. The X6840 India spec sheet lists 4G/3G/2G. A router’s 5 GHz Wi-Fi band is separate from mobile 5G.</p></details>
+<details><summary>Does 120 Hz mean Full HD+?</summary><p>No. The display is 720 × 1576 (HD+). Refresh rate can make scrolling look smoother but does not increase resolution or promise a particular game frame rate.</p></details>
+<details><summary>What is UltraLink offline contact?</summary><p>Infinix advertises up to 1 km for the feature. That is a maker maximum, not a guaranteed range or a replacement for calls on your mobile network.</p></details></div>
+<p id="sources"><a href="{maker}">Infinix India X6840 specifications</a> · <a href="{escape(model["stock_evidence"], quote=True)}">Infinix India variant record</a> · <a href="{compare}#compare-infinix-smart-20-4g">Compare all {len(specs)} specifications</a>.</p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Check Karbonn Rebel 4G for a larger listed battery, or Infinix Note 50X 5G for mobile 5G and a higher listed charging limit. Battery capacity alone does not establish runtime.</p>
+<div class="smart20-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}karbonn-rebel-4g/">Karbonn Rebel 4G</a></th><th scope="col"><a href="{hub}infinix-note-50x-5g/">Infinix Note 50X 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>See dated refs above</td><td>See dated refs on its buyer page</td><td>See dated refs on its buyer page</td></tr>
+<tr><th scope="row">Processor</th><td>Helio G81 Ultimate</td><td>Helio G81</td><td>Dimensity 7300 Ultimate</td></tr>
+<tr><th scope="row">Camera</th><td>8 MP rear · 8 MP front</td><td>50 MP main · 5 MP front</td><td>50 MP main · 8 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>5,200 mAh typical</td><td>7,000 mAh listed</td><td>5,500 mAh typical</td></tr></tbody></table></div></section>
+<p class="muted">{escape(artwork_caption)} Coupon World did not lab-test the phone.</p>"""
