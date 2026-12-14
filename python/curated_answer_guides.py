@@ -406,9 +406,13 @@ def render(query, hi, title, public_root):
             }[k]
         if query == OIS_CAMERA and hi:
             direct_spec = route or None
+        if query == OIS and hi:
+            # The P3 Pro has no exact public Coupon World spec route; its
+            # quick card opens the exact comparison row with the India OEM link.
+            direct_spec = route or None
         cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link(direct_spec or "#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         sources = []
-        if route and not (query in {OFFICE, STUDENT, OIS_CAMERA} and hi and route == direct_spec):
+        if route and not (query in {OFFICE, STUDENT, OIS_CAMERA, OIS} and hi and route == direct_spec):
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
         sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
         if query == OFFICE25 and k == "f16":
@@ -446,6 +450,20 @@ def render(query, hi, title, public_root):
             + ' · ' + link("https://support.microsoft.com/en-gb/authenticator/restore-account-credentials-from-microsoft-authenticator",
                             "Microsoft: नए फ़ोन पर Authenticator") + '</p></div>'
         )
+    three_checks = ""
+    if query == OIS and hi:
+        quick_jump += ' · ' + link("#three-spec-checks", "तीनों शर्तें कैसे मिलाएँ?")
+        three_checks = (
+            '<div id="three-spec-checks"><h3>एक ही वेरिएंट में ये तीन चीज़ें मिलाएँ</h3><ol>'
+            '<li><strong>स्क्रीन:</strong> डिस्प्ले के प्रकार में AMOLED लिखा होना चाहिए। '
+            '120 Hz लिखा हो तो भी स्क्रीन LCD हो सकती है।</li>'
+            '<li><strong>कैमरा:</strong> कंपनी के स्पेक्स में मुख्य रियर कैमरे के सामने OIS ढूँढें। '
+            'सिर्फ़ EIS या वीडियो स्टेबिलाइज़ेशन लिखा है तो उसे OIS मत मानिए।</li>'
+            '<li><strong>RAM:</strong> चुने हुए वेरिएंट की असली RAM कम से कम 8 GB हो। '
+            '4 GB असली + 4 GB वर्चुअल को 8 GB असली मत गिनिए।</li></ol>'
+            '<p>दुकान पर RAM/स्टोरेज बदलें तो नाम और दाम फिर मिलाएँ। किसी भी शर्त का साफ़ जवाब न मिले '
+            'तो उस फ़ोन को तब तक सूची में न रखें।</p></div>'
+        )
     student_charge = ""
     if hi and query == STUDENT:
         quick_jump += ' · ' + link("#study-charging-check", "क्लास के बीच चार्जिंग की जाँच")
@@ -479,6 +497,8 @@ def render(query, hi, title, public_root):
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
               if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA, SAMSUNG25} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+    if query == OIS and hi:
+        byline = "Coupon World संपादकीय रिसर्च · समीक्षा 14 दिसंबर 2026"
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -611,5 +631,5 @@ def render(query, hi, title, public_root):
             f'{camera_glossary}'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
-            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}{student_charge}<ul>{tips}'
+            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}{student_charge}{three_checks}<ul>{tips}'
             f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>' + college_extras)
