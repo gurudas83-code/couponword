@@ -171,6 +171,28 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_hindi_25k_charging_checks_existing_charger_and_links_exact_records(self):
+        path = "answers/fast-charging-phone-under-25000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertIn('href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें', hi)
+        self.assertNotIn("निर्माता स्रोत</a> ·", en)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("KA-528013", "USB PD संगतता", "realme-p3-pro/specs", "80 W अडैप्टर", "स्पीड नहीं मापी"):
+            self.assertIn(phrase, method)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        cards = re.findall(r'<article class="answer-model"><h3><a href="([^"]+)">', hi)
+        self.assertEqual(len(paths), 18)
+        self.assertEqual(len(cards), 6)
+        self.assertIn("/hi/phones/under-25000/#u25-p3pro", paths)
+        for path in paths + cards:
+            target = urlsplit(path)
+            self.assertTrue(target.path.startswith(("/hi/phones/", "/phones/")), path)
+            page = PUBLIC / target.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), path)
+            if target.fragment:
+                self.assertIn(f'id="{target.fragment}"', page.read_text(encoding="utf-8"))
+
     def test_hindi_5000mah_guide_compares_equal_capacity_and_links_models(self):
         path = "answers/5000mah-battery-phone-under-20000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
