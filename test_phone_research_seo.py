@@ -1004,7 +1004,10 @@ class ResearchSeoTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+                if slug.endswith("lava-virat-v1-pro-5g"):
+                    self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
+                else:
+                    self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
                 self.assertIn(marker, page)
                 self.assertIn(cue, page)
                 self.assertNotIn('"@type": "Offer"', page)

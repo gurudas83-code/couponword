@@ -539,18 +539,22 @@ class ReviewedBudgetPages(unittest.TestCase):
             (data / FEEDS[0]).write_text(json.dumps({"model_cards": [row]}))
             apply_boxes(root)
             page = (root / "phones/under-15000/lava-virat-v1-pro-5g/index.html").read_text()
-            order = ("<h1>", 'id="india-price-availability"', 'id="buyer-verdict"',
-                     'id="standout"', 'id="specifications"', 'id="box-and-protection"',
-                     'id="before-you-pay"', 'id="buyer-faq"')
+            order = ('id="virat-pro-title"', 'id="india-price-availability"', 'id="buyer-retailers"',
+                     'id="buyer-verdict"', 'id="standout"', 'id="specifications"',
+                     'id="box-and-protection"', 'id="buyer-faq"', 'id="buyer-comparison"')
             self.assertEqual([page.index(mark) for mark in order],
                              sorted(page.index(mark) for mark in order))
-            cta = re.search(r'<section id="buyer-retailers">.*?</section>', page, re.S).group()
+            cta = re.search(r'<section[^>]+id="buyer-retailers">.*?</section>', page, re.S).group()
             self.assertIn(VIRAT_PRO_SKU, cta)
             self.assertNotIn("fonearena.com", cta)
             self.assertIn("12 December 2026", page.split('id="buyer-verdict"', 1)[0])
             self.assertEqual(page.count('id="standout"'), 1)
-            self.assertEqual(page.count('class="spec-tile"'), 6)
+            self.assertEqual(len(re.findall(r"<h2[ >]", page)), 5)
+            evidence = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
+            self.assertEqual(evidence.count('<tr>'), 22)
             self.assertIn("Does the Lava Virat V1 Pro 5G include a charger?", page)
+            self.assertIn("both hybrid and dedicated", page)
+            self.assertNotIn('data-live-price-check=', page)
 
     def test_bold_n2_uses_lava_launch_pack_and_unisoc_gpu(self):
         from python.phone_box_protection import DATA as BOX_DATA, _block
