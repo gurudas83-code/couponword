@@ -38,7 +38,7 @@ def note(route: str) -> str:
 
 
 def apply(root: Path) -> list[str]:
-    """Insert the rank line right after each page's single h1."""
+    """Insert the rank line after the first paragraph under each page's single h1."""
     done = []
     for route in RANKS:
         page = root / route.strip("/") / "index.html"
@@ -47,6 +47,11 @@ def apply(root: Path) -> list[str]:
         html = page.read_text(encoding="utf-8")
         if 'id="india-sales-rank"' in html or html.count("</h1>") != 1:
             continue
-        page.write_text(html.replace("</h1>", "</h1>" + note(route), 1), encoding="utf-8")
+        # After the first paragraph under the h1, so the lead/price line stays first.
+        cut = html.find("</p>", html.index("</h1>"))
+        if cut < 0:
+            continue
+        cut += len("</p>")
+        page.write_text(html[:cut] + note(route) + html[cut:], encoding="utf-8")
         done.append(route)
     return done
