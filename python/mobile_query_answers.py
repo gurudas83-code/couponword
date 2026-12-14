@@ -1126,6 +1126,28 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  "/phones/all/#lava-agni-4" if key == "lava|agni 4" else None))
     band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
+    timed_topup_hi = hi and charging
+
+    def timed_topup_link(card):
+        detail = {
+            "OPPO K13 Turbo": "oppo-k13-turbo", "realme NARZO 100x 5G": "realme-narzo-100x-5g-midnight",
+            "realme P4R 5G": "realme-p4r-5g", "realme 16x 5G": "realme-16x-5g",
+            "realme P4x": "realme-p4x", "OPPO K14x 5G": "oppo-k14x-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "realme P3": "realme-p3", "Redmi Note 15 5G": "redmi-redmi-note-15-5g",
+            "Nothing Phone (2a)": "nothing-phone-2a", "iQOO Z11x": "iqoo-z11x",
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "Samsung Galaxy F06 5G": "samsung-galaxy-f06-5g-bahama",
+            "Samsung Galaxy F16 5G": "samsung-galaxy-f16-5g",
+            "realme narzo 100 Lite 5G": "realme-narzo-100-lite-5g-frost", "OPPO Reno12": "oppo-reno12",
+        }.get(display_model_title(card))
+        paths = {
+            "Lava Agni 4": "/phones/all/#lava-agni-4",
+            "CMF Phone 1": "/phones/under-15000/cmf-phone-1/",
+            "Lava Virat V1 5G": "/phones/under-15000/lava-virat-v1-5g/",
+            "Lava Bold N2": "/phones/all/#lava-bold-n2",
+            "Lava Virat V1": "/phones/all/#lava-virat-v1",
+        }
+        return _page_link(card, hi) or (f"/hi/phones/model-specs/{detail}/" if detail else paths.get(display_model_title(card)))
+
     target_query = norm(g["query"]) == TARGET_5G_30000
     samsung_pair = norm(g["query"]) == "samsung galaxy a36 vs galaxy a56" or set(g.get("pair", ())) == {"samsung|galaxy a36 5g", "samsung|galaxy a56 5g"}
     reviewed = "2026-12-13" if target_query or samsung_pair else REVIEWED
@@ -1133,6 +1155,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
+    if timed_topup_hi and rows:
+        direct = direct.replace(
+            f"हमारे रिकॉर्ड में {len(rows)} फोन इस सवाल पर खरे उतरते हैं।",
+            "ये पुराने बजट रिकॉर्ड हैं, आज ₹30,000 के अंदर मिलने की पुष्टि नहीं।", 1)
     if compact_hi:
         direct = compact.DIRECT
     if camera_video_hi:
@@ -1246,6 +1272,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">जेब में रखने की छोटी जाँच देखें</a>।'
     if charger_fit_hi:
         quick_action = ' <a href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें</a>।'
+    if timed_topup_hi:
+        quick_action = ' <a href="#answer-method">एक जैसे 20% से 80% वाले टेस्ट कैसे पहचानें?</a>'
     if same_capacity_hi:
         quick_action = ' <a href="#answer-method">दो 5,000 mAh फ़ोन कैसे मिलाएँ?</a>'
     if ois_walk_hi:
@@ -1399,6 +1427,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 battery_carry_link if battery_carry_hi else
                 ois_walk_link if ois_walk_hi else
                 same_capacity_link if same_capacity_hi else
+                timed_topup_link if timed_topup_hi else
                 battery_workload_link if (battery_workload_hi or battery_service_hi or battery_total_hi) else lambda c: _page_link(c, hi))
         overview = glance_table(
             rows, focus['cols'], spec, model_title, link,
@@ -1408,7 +1437,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         )
         if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        if battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
+        if timed_topup_hi:
+            overview = re.sub(r'<caption>.*?</caption>',
+                              '<caption>पुराने बजट रिकॉर्ड वाले मॉडल, निर्माता के बताए अधिकतम वॉट के क्रम में। '
+                              'ये मापे हुए चार्जिंग समय या आज के दाम नहीं हैं।</caption>', overview, count=1)
+            overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि नहीं हुई</td>', overview)
+        if timed_topup_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
             notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
                      for item in notes]
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
@@ -1442,6 +1476,22 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif timed_topup_hi:
+            body += (
+                '<section id="answer-method"><h2>15 मिनट का ब्रेक मिलता है? ऐसे मिलाएँ चार्जिंग टेस्ट</h2>'
+                '<ol><li><strong>शुरुआत एक जैसी हो।</strong> दोनों भारतीय मॉडलों के टेस्ट में 20% से 80% तक '
+                'के मिनट देखें। सिर्फ़ 15 मिनट मिलते हैं तो देखें, 20% से शुरू करके दोनों में 15 मिनट बाद '
+                'कितने प्रतिशत अंक बढ़े। 0% से 100% का समय इससे सीधे मत मिलाएँ।</li>'
+                '<li><strong>चार्जर और हालात भी मिलाएँ।</strong> दोनों अपने बताए तेज़ चार्जर और केबल पर हों, '
+                'कमरे का तापमान करीब-करीब एक हो और स्क्रीन बंद हो। एक फ़ोन गेम के बाद गर्म था और दूसरा '
+                'ठंडा, तो उस टेस्ट से बराबरी का फैसला न करें।</li></ol>'
+                '<p><strong>इसी पेज की मिसाल:</strong> <a href="https://www.mi.com/global/support/faq/details/KA-528016/">'
+                'Xiaomi का 42 मिनट वाला 0%–100% दावा</a> ग्लोबल POCO X7 Pro के लिए है, भारतीय 6,550 mAh '
+                'मॉडल का 20%–80% नतीजा नहीं। <a href="https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/">'
+                'OPPO India की K13 Turbo स्पेक शीट</a> अधिकतम 80 W और 7,000 mAh बताती है। '
+                'इन दोनों स्रोतों से यह तय नहीं होता कि छोटे ब्रेक में कौन ज़्यादा चार्ज होगा। '
+                'हमने चार्जिंग समय नहीं मापा है।</p></section>'
             )
         elif charger_fit_hi:
             body += (
@@ -1638,7 +1688,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                      battery_carry_link(c) if battery_carry_hi else
                                      ois_walk_link(c) if ois_walk_hi else
                                      same_capacity_link(c) if same_capacity_hi else
-                                     charger_fit_link(c) if charger_fit_hi else None))
+                                     charger_fit_link(c) if charger_fit_hi else
+                                     timed_topup_link(c) if timed_topup_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
