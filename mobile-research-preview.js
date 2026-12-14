@@ -13,8 +13,6 @@
   var researchResults = document.getElementById("mobileResearchResults");
   var researchResultsMore = document.getElementById("mobileResearchResultsMore");
   var researchSearchStatus = document.getElementById("mobileResearchSearchStatus");
-  var researchNewSection = document.getElementById("mobileResearchNew");
-  var researchNewGrid = document.getElementById("mobileResearchNewGrid");
   var detailSection = document.getElementById("mobileResearchDetail");
   var detailContent = document.getElementById("mobileResearchDetailContent");
   var detailTitle = document.getElementById("mobileResearchDetailTitle");
@@ -402,7 +400,7 @@
     var matchingVariants = filtered.reduce(function (count, card) { return count + inventoryRowsForCard(card).length; }, 0);
     var isUnfiltered = !(inventoryQuery && inventoryQuery.value) && !(inventoryBrand && inventoryBrand.value) && !(inventoryRam && inventoryRam.value) && !(inventoryStorage && inventoryStorage.value) && !(inventoryStatus && inventoryStatus.value);
     if (inventoryCount) {
-      inventoryCount.textContent = isUnfiltered ? inventoryCards.length + " phone research entries" :
+      inventoryCount.textContent = isUnfiltered ? inventoryCards.length + " filterable phone records" :
         filtered.length + " matching phone entries · " + matchingVariants + " documented variants";
     }
     var visible = inventoryExpanded ? filtered : filtered.slice(0, INVENTORY_PAGE_SIZE);
@@ -445,17 +443,17 @@
         if (!response.ok) throw new Error("research catalogue unavailable");
         return response.json();
       });
-    var marketFetch = fetch("/data/india_sales_eight_research.json?v=audit-exact-india-161-170-v2", { credentials: "same-origin" })
+    var marketFetch = fetch("/data/india_sales_eight_research.json?v=audit-india-software-101-110-v1", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("market intake unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=audit-exact-india-161-170-v2", { credentials: "same-origin" })
+    var recentFetch = fetch("/data/india_recent_manufacturer_research.json?v=audit-india-software-101-110-v1", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("recent phone research unavailable");
         return response.json();
       }).catch(function () { return null; });
-    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=audit-exact-india-161-170-v2", { credentials: "same-origin" })
+    var auditFetch = fetch("/data/india_18_budget_phone_research.json?v=audit-india-software-101-110-v1", { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error("audited India research unavailable");
         return response.json();
@@ -480,7 +478,6 @@
       inventoryCards = Array.isArray(payload.model_cards) ? payload.model_cards : [];
       refreshInventoryControls();
       restoreShortlist();
-      renderNewNoteworthy();
       handleResearchHash();
       runInitialQueryOnce();
     }).catch(function () { /* Promise.all below renders the canonical fallback. */ });
@@ -615,7 +612,6 @@
         }
         refreshInventoryControls();
         restoreShortlist();
-        renderNewNoteworthy();
         handleResearchHash();
         if (lastSearchQuery) searchResearch(lastSearchQuery);
         else runInitialQueryOnce();
@@ -624,8 +620,8 @@
         inventoryLoadFailed = true;
         if (researchSearchStatus) researchSearchStatus.textContent = "Saved smartphone research is temporarily unavailable. Use the Standard Buying Guide below.";
         if (researchResults) { researchResults.hidden = false; researchResults.innerHTML = researchGuideFallback(); }
-        if (inventoryCount) inventoryCount.textContent = "Research catalogue unavailable";
-        inventoryGrid.innerHTML = "<p>Existing research records are currently unavailable.</p>" + researchGuideFallback();
+        if (inventoryCount) inventoryCount.textContent = "Interactive filters are temporarily unavailable";
+        if (inventoryGrid) inventoryGrid.innerHTML = '<p><a href="/phones/all/">Browse the phone repository by brand →</a></p>' + researchGuideFallback();
       });
   }
 
@@ -1938,42 +1934,6 @@
     if (hash.indexOf("#mobileResearchDetail/") === 0) showDetail(decodeURIComponent(hash.slice("#mobileResearchDetail/".length)));
   }
 
-  function renderNewNoteworthy() {
-    if (!researchNewSection || !researchNewGrid) return;
-    // Keep this section genuinely recent without requiring a commerce claim.
-    // Market-intake research remains visible even when its launch date is not
-    // recorded; dated India launch evidence is limited to the last 365 days.
-    var recentLaunchCutoff = Date.now() - 365 * 24 * 60 * 60 * 1000;
-    var recent = inventoryCards.filter(function (card) {
-      if (card.market_intake !== true || !((card.source_urls || []).length > 0)) return false;
-      if (!card.india_launch_date) return true;
-      if (!card.india_launch_date) return true;
-      var launchTime = Date.parse(String(card.india_launch_date) + "T00:00:00Z");
-      return Number.isFinite(launchTime) && launchTime >= recentLaunchCutoff;
-    }).sort(function (a, b) {
-      return Number(Boolean(b.recent_source_intake)) - Number(Boolean(a.recent_source_intake)) ||
-        String(b.research_checked_at || "").localeCompare(String(a.research_checked_at || "")) ||
-        String(a.model_key).localeCompare(String(b.model_key));
-    });
-    researchNewSection.hidden = recent.length === 0;
-    var counter = document.getElementById("mobileResearchNewCount");
-    if (counter) counter.textContent = recent.length + " recently added phones in the searchable catalogue";
-    if (!recent.length) {
-      researchNewGrid.innerHTML = "";
-      return;
-    }
-    var first = recent.slice(0, 6).map(function (card) {
-      return renderRecentPhoneCard(card, inventoryRowsForCard(card));
-    }).join("");
-    var rest = recent.slice(6).map(function (card) {
-      return renderRecentPhoneCard(card, inventoryRowsForCard(card));
-    }).join("");
-    researchNewGrid.innerHTML = first + (rest ?
-      '<details class="recent-mobile-more"><summary>Show all ' + recent.length +
-      ' newly added phones (' + (recent.length - 6) + ' more)</summary>' +
-      '<div class="mobile-research-results">' + rest + '</div></details>' : '');
-  }
-
   fetch("/data/mobile_research_preview.json", { credentials: "omit" })
     .then(function (response) {
       if (!response.ok) throw new Error("research preview unavailable");
@@ -1983,14 +1943,11 @@
       var products = Array.isArray(payload.products) ? payload.products : [];
       verifiedRows = products;
       verifiedById = new Map(products.map(function (row) { return [row.canonical_product_id, row]; }));
-      grid.innerHTML = products.length ? products.map(renderProduct).join("") : "<p>Verified mobile research is currently unavailable.</p>";
+      if (products.length) grid.innerHTML = products.map(renderProduct).join("");
       refreshInventoryControls();
-      renderNewNoteworthy();
       handleResearchHash();
     })
-    .catch(function () {
-      grid.innerHTML = "<p>Verified mobile research is currently unavailable.</p>";
-    });
+    .catch(function () { /* Leave the working static comparison link in place. */ });
 
   if (catalogueGrid) {
     fetch("/coupons.json", { credentials: "omit" })

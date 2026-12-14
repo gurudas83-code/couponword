@@ -38,6 +38,10 @@ _FIELD_NAMES = {"chipset": "Chipset", "display_type_description": "Display", "di
 
 
 
+# Explicitly approved, source-backed detail pages. Other recent phones stay noindex.
+INDEXABLE_MODELS = frozenset({"motorola|signature 27"})
+
+
 LEGACY_ROUTES = {
     "/phones/new-india-mobiles/redmi-redmi-17c-5g/": "/phones/new-india-mobiles/redmi-redmi-17c-5g/",
     "/phones/motorola-signature-27/": "/phones/new-india-mobiles/motorola-signature-27/",
@@ -350,6 +354,7 @@ def _redmi_a5_editorial(card):
     checked = _human_date(card["research_checked_at"])
     source = escape(card["manufacturer_page"], quote=True)
     status = f"""
+<section id="buyer-verdict"><h2>Who should buy the Redmi A5?</h2><p>Consider it for calls, messages and video if you do not need 5G. The 3 GB + 64 GB variant is for basic use; choose 4 GB + 128 GB if you need more space for apps and downloads.</p></section>
 <section aria-labelledby="a5-status"><h2 id="a5-status">Redmi A5 — India Research Status</h2>
 <dl class="cr-detail-facts">
 <div><dt>India variants</dt><dd>3 GB RAM + 64 GB or 4 GB RAM + 128 GB</dd></div>
@@ -369,7 +374,7 @@ def _redmi_a5_editorial(card):
 <section><h2>What is not confirmed</h2><p>Checkout price, delivery stock, seller warranty and hands-on performance remain unverified. Xiaomi India describes the CPU speed and core count without naming the chipset on its specification sheet.</p></section>
 <section><h2>Pros based on specifications</h2><ul><li>The 6.88-inch screen gives messages and videos more room. Supported apps can use up to 120 Hz.</li><li>microSD support can add room for media. The 3.5 mm jack supports wired headphones without an adapter.</li></ul></section>
 <section><h2>Limitations</h2><p>The phone supports up to 4G, and the 1650 × 720 display has HD+ resolution. The base model has 3 GB of physical RAM. IP52 covers limited dust and drip protection. Actual battery life and camera quality require testing.</p></section>
-<section><h2>Redmi A5 vs Redmi A4 5G</h2><p>Both have 6.88-inch HD+ screens with up to 120 Hz. The A5 has a 5,200 mAh typical battery, 15 W charging and dual 4G. The A4 5G has a 5,160 mAh typical battery, supports 18 W charging and adds standalone 5G on listed bands. Choose based on your carrier's 5G support and the price of the exact variant.</p><p><a href="https://www.mi.com/in/product/redmi-a4-5g/specs/">Xiaomi India Redmi A4 5G specifications</a></p></section>
+<section id="buyer-comparison"><h2>Redmi A5 vs Redmi A4 5G</h2><p>Both have 6.88-inch HD+ screens with up to 120 Hz. The A5 has a 5,200 mAh typical battery, 15 W charging and dual 4G. The A4 5G has a 5,160 mAh typical battery, supports 18 W charging and adds standalone 5G on listed bands. Choose based on your carrier's 5G support and the price of the exact variant.</p><p><a href="https://www.mi.com/in/product/redmi-a4-5g/specs/">Xiaomi India Redmi A4 5G specifications</a></p><p>For a 4G alternative, the Infinix Smart 20 also lists a 5,200 mAh typical battery and 15 W charging support. Redmi lists a 15 W adapter in the box; Infinix lists a 10 W adapter in the box. The Smart 20 starts on Android 16. The A5 started on Android 15, and Xiaomi states two major upgrades and four years of security patches. <a href="https://infinixmobiles.in/products/smart-20">Infinix India Smart 20 specs and box contents</a></p></section>
 <section><h2>FAQ</h2>
 <details><summary>Does the Redmi A5 support 5G?</summary><p>It supports 4G, 3G and 2G.</p></details>
 <details><summary>Does the Redmi A5 come with a charger?</summary><p>Xiaomi India lists a 15 W adapter and a USB Type-C cable in the box.</p></details>
@@ -425,8 +430,97 @@ def _manufacturer_editorial(card, name):
     return status, notes
 
 
+_REBEL_REVIEW = "https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/"
+_REBEL_LAUNCH = "https://www.91mobiles.com/hub/karbonn-rebel-pro-launched-india-price-specifications/"
+
+
+_REBEL_AMAZON = "https://www.amazon.in/dp/B0HMRVGQLQ"
+_REBEL_PRO_AMAZON = "https://www.amazon.in/dp/B0HMRW4MT9"
+_REBEL_VARIANT = (
+    "Amazon India lists Champagne with 4 GB physical RAM and 128 GB storage. "
+    "The independent India review tested that memory configuration. "
+    "Karbonn’s campaign mentions up to 6 GB; a 6 GB retail listing is not confirmed."
+)
+
+
+def _rebel_comparison():
+    rows = (
+        ("Mobile network", "4G LTE, no 5G", "4G LTE, no 5G"),
+        ("Display", "6.75-inch HD+, up to 90 Hz", "6.7-inch HD+, up to 120 Hz"),
+        ("Listed battery", "7,000 mAh", "6,000 mAh"),
+        ("Wired charging", "Up to 18 W; charger included", "Up to 20 W; charger included"),
+        ("Main / front camera", "50 MP / 5 MP", "64 MP / 16 MP"),
+        ("India variant checked", "Champagne: 4 GB / 128 GB", "Ice Blue: 4 GB / 128 GB"),
+        ("Reported India launch price", "₹11,999", "₹12,499"),
+    )
+    rendered_rows = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(base)}</td><td>{escape(pro)}</td></tr>'
+        for label, base, pro in rows
+    )
+    return (
+        '<section aria-labelledby="buyer-comparison"><h2 id="buyer-comparison">Karbonn Rebel 4G vs Rebel Pro 4G</h2>'
+        '<div class="cr-scroll" role="region" aria-labelledby="buyer-comparison" tabindex="0">'
+        '<table class="cr-compare-table"><thead><tr><th scope="col">Feature</th>'
+        '<th scope="col">Rebel 4G</th><th scope="col">Rebel Pro 4G</th></tr></thead>'
+        f'<tbody>{rendered_rows}</tbody></table></div>'
+        '<p>Pick the Rebel for the larger listed battery, or the Pro for its 120 Hz screen and higher wired charging rating. '
+        'Neither supports 5G. Battery capacity and charger ratings do not establish runtime or charging time.</p>'
+        f'<p>Sources: <a href="{_REBEL_REVIEW}">Rebel handset review</a> · '
+        f'<a href="{_REBEL_AMAZON}">Rebel India listing</a> · '
+        f'<a href="{_REBEL_PRO_AMAZON}">Rebel Pro India listing</a> · '
+        f'<a href="{_REBEL_LAUNCH}">India launch report</a>. Launch prices are not checkout prices.</p>'
+        '<p><a href="/phones/new-india-mobiles/karbonn-rebel-pro/">See the full Rebel Pro page</a></p></section>'
+    )
+
+
+def _rebel_detail_rows(base_rows, extra_rows):
+    """Select one public row per fact without deleting catalogue evidence."""
+    extras = {
+        "Ingress protection": "ip_rating", "Bluetooth": "bluetooth",
+        "Biometrics": "biometrics", "Wired audio": "wired_audio",
+        "Wired charging": "charging_description",
+        "Software / security support": "operating_system",
+        "Display refresh rate": "display_refresh_rate",
+    }
+    replaces = {"durability", "audio", "wireless_connectivity", "security",
+                "in_box", "charging_description", "operating_system"}
+    rows = []
+    for row in base_rows:
+        key = row["key"]
+        if key in replaces:
+            continue
+        if key == "chipset":
+            row = dict(row, value="MediaTek Helio G81 (octa-core, 4G; reviewed India unit)",
+                       source=_REBEL_REVIEW, source_label="Independent hands-on review")
+        elif key == "display_type_description":
+            row = dict(row, value="6.75-inch display")
+        elif key == "memory_storage_description":
+            row = dict(row, value="4 GB physical RAM / 128 GB storage (Champagne listing)",
+                       source=_REBEL_AMAZON, source_label="Exact Amazon India variant")
+        rows.append(row)
+    for row in extra_rows:
+        label = row["label"]
+        if label == "Display refresh rate":
+            row = dict(row, value="Up to 90 Hz (reviewed India unit)",
+                       source=_REBEL_REVIEW, source_label="Independent hands-on review")
+        rows.append(dict(row, key=extras.get(label, row["key"])))
+    rows.append({"key": "front_camera_system", "label": "Front camera",
+                 "value": "5 MP (reviewed India unit)", "source": _REBEL_REVIEW,
+                 "source_label": "Independent hands-on review"})
+    for key, label, value, source in (
+        ("cellular_network", "Mobile network", "4G LTE only; no 5G. Dual SIM.", _REBEL_AMAZON),
+        ("display_glass", "Display protection", "Panda Glass (Champagne India listing)", _REBEL_AMAZON),
+        ("memory_storage_type", "RAM / storage type",
+         "LPDDR4X / eMMC 5.1 (reviewed 4 GB / 128 GB India unit)", _REBEL_REVIEW),
+        ("included_case", "Case", "Case listed in the box with the Champagne variant", _REBEL_AMAZON),
+    ):
+        rows.append({"key": key, "label": label, "value": value, "source": source,
+                     "source_label": "Independent hands-on review" if source == _REBEL_REVIEW else "Exact Amazon India variant"})
+    return rows
+
+
 def _detail_page(card: dict) -> str:
-    """Model identity and documented facts; not thin indexable SEO or a priced offer."""
+    """Render documented model facts without implying a verified offer."""
     name = _name(card)
     fold6 = card["model_key"] == "vivo|x fold6"
     route = detail_route(card["model_key"])
@@ -441,10 +535,15 @@ def _detail_page(card: dict) -> str:
     )
     from python.spec_sheet import render as render_spec_sheet
     from python.phone_spec_completeness_reviews import extra_spec_entries
-    sheet = render_spec_sheet([{"key": key, "label": _field_name(key),
-                                "value": _unit_style(short_gpu(field) if key == 'gpu' else field["value"]),
-                                "source": field["source_url"], "source_label": display_label(field) if key == 'gpu' else 'Maker source'}
-                               for key, field in card["specifications"].items()] + extra_spec_entries(card))
+    base_rows = [{"key": key, "label": _field_name(key),
+                  "value": _unit_style(short_gpu(field) if key == 'gpu' else field["value"]),
+                  "source": field["source_url"],
+                  "source_label": display_label(field) if key == 'gpu' else 'Maker source'}
+                 for key, field in card["specifications"].items()]
+    added_rows = extra_spec_entries(card)
+    rebel = card["model_key"] == "karbonn|rebel"
+    sheet = render_spec_sheet(_rebel_detail_rows(base_rows, added_rows) if rebel
+                              else base_rows + added_rows)
     links = "".join(
         '<li><a href="' + escape(x["url"], quote=True) +
         '" target="_blank" rel="noopener noreferrer nofollow' +
@@ -505,6 +604,46 @@ def _detail_page(card: dict) -> str:
             '<time datetime="2026-11-29">29 November 2026</time>. '
             'Check the variant and delivery PIN on Flipkart.</p>'
         )
+    if rebel:
+        intro = intro.replace("Reviewed against the linked India manufacturer source.",
+                              "Karbonn campaign plus independent India handset evidence where labelled.")
+        editorial = editorial.replace("The specification table links each listed value to its India manufacturer source.",
+                                      "Each specification links to its source, including independent handset testing where the campaign does not give a number.")
+        missing_variant = "Exact RAM and storage pairings require confirmation with the manufacturer."
+        intro = intro.replace(missing_variant, "Champagne: 4 GB physical RAM / 128 GB, checked on Amazon India.")
+        editorial = editorial.replace(
+            "Exact RAM and storage pairings require confirmation with the manufacturer",
+            "The checked Champagne listing has 4 GB physical RAM and 128 GB storage"
+        ).replace(
+            "Exact network bands and the full retail variant list are not confirmed.",
+            "Exact India LTE bands, the full retail variant list, full pixel dimensions and optical stabilization are not confirmed."
+        )
+        comparison_start = editorial.index("<section><h2>Karbonn Rebel vs Karbonn Rebel Pro</h2>")
+        comparison_end = editorial.index("</section>", comparison_start) + len("</section>")
+        editorial = editorial[:comparison_start] + _rebel_comparison() + editorial[comparison_end:]
+        intro = f"""<section id="buyer-verdict"><p><strong>4G only · No 5G</strong></p>
+<h2>Who should buy the Karbonn Rebel?</h2>
+<p>Consider it as a second phone or for calls, messaging and video if the listed 7,000 mAh battery matters most. Skip it if you need 5G or play demanding games.</p>
+<h3 id="buyer-variants">Which India version?</h3><p>{_REBEL_VARIANT} <a href="{_REBEL_AMAZON}">Check the exact listing</a>.</p>
+<p><a href="#buyer-comparison">Compare Rebel and Rebel Pro on this page</a></p></section>""" + intro
+        amazon_search = next(x["url"] for x in card["retailer_search_links"] if x["retailer"] == "amazon")
+        links = links.replace(escape(amazon_search, quote=True), _REBEL_AMAZON + "?tag=guru07cc-21").replace(
+            "Search Amazon for this model", "Check Amazon price for Champagne (4 GB / 128 GB)"
+        )
+        price_note = (
+            '<p><strong>Reported India launch price: ₹11,999</strong> on '
+            '<time datetime="2026-11-02">2 November 2026</time>, before bank discounts. '
+            f'<a href="{_REBEL_LAUNCH}" rel="noopener noreferrer">India launch report</a>.</p>'
+            '<p><strong>Current price unavailable:</strong> the exact Amazon listing was checked on '
+            '<time datetime="2026-12-10">10 December 2026</time>, but its buy box did not show a standalone price. '
+            'A bundle-page price is not a checkout quote. Current bank offers and delivery to your PIN are not confirmed.</p>'
+        )
+    if card["model_key"] == 'karbonn|rebel pro':
+        intro = '<section id="buyer-verdict"><h2>Who should buy the Karbonn Rebel Pro?</h2><p><strong>Choose the Rebel Pro over the standard Rebel if you prefer the 120 Hz screen and the 20 W charging support.</strong> The display is still HD+, and the Pro’s listed battery capacity is smaller.</p><h3 id="buyer-variants">Which India version?</h3><p>The campaign lists expandable storage up to 1 TB, but does not reconcile the RAM pairings in launch coverage. Confirm the seller’s physical RAM and internal capacity; a microSD card does not add RAM.</p><h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/new-india-mobiles/karbonn-rebel/">standard Rebel</a> lists 7,000 mAh versus the Pro’s 6,000 mAh. Choose the standard model if the larger listed battery matters more than the Pro’s screen refresh rate.</p><details><summary>Is the Pro handset weight confirmed?</summary><p>Not in the exact India sources checked. Use a confirmed handset-only figure, not a seller’s packed shipping weight.</p></details><p><a href="https://karbonnr-bel.com/rebel-pro">Karbonn India Rebel Pro campaign</a> · <a href="https://karbonnr-bel.com/">Karbonn India Rebel campaign</a>.</p></section>' + intro
+    if card["model_key"] == 'motorola|signature 27':
+        intro = '<section id="buyer-verdict"><h2>Who should buy the Motorola Signature 27?</h2><p><strong>Consider it for a flagship slab with a dedicated stabilized telephoto and fast wired charging.</strong> Motorola’s release quotes 7,000 mAh typical and 6,790 mAh rated. The two figures measure different things, not different versions.</p><h3 id="buyer-variants">Which India version?</h3><p>The India listing names 12 GB + 256 GB and 16 GB + 512 GB. Choose 512 GB if you keep large recordings on the phone; RAM Boost is not additional physical RAM.</p><h3 id="buyer-comparison">What else should you compare?</h3><p>Choose the <a href="/phones/new-india-mobiles/vivo-x-fold6/">vivo X Fold6</a> if the larger fold-open screen matters more for documents or two apps. Consider the Motorola if you want a fixed display and its dedicated 200 MP periscope.</p><details><summary>Is the 90 W adapter always included?</summary><p>Check the exact India pack. Motorola’s India listing has shown a 90 W charger under box contents, while the release footnote describes the required charger as sold separately. Neither is a reason to assume every seller bundle includes it.</p></details><p><a href="https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780">Motorola India exact product listing</a> · <a href="https://www.motorola.com/in/blogs/articles/motorola-signature-27">Motorola India release and capacity footnotes</a> · <a href="https://www.vivo.com/in/products/param/x-fold6">vivo India Fold6 parameters</a>.</p></section>' + intro
+    if card["model_key"] == 'realme|p4s lite':
+        intro = '<section id="buyer-verdict"><h2>Is the realme P4s Lite a good fit?</h2>\n<p>Consider it if battery capacity matters more than 5G or fast top-ups. realme India lists 7,000 mAh typical, 6,820 mAh rated and 15 W maximum input. This is a 4G model, not the P4s 5G.</p>\n<h3 id="buyer-variants">Which India variant?</h3><p>Both India capacities come with 4 GB physical RAM: choose 64 GB for basic use or 128 GB if you save videos and downloads. Both use UFS 2.2, so 128 GB is a capacity upgrade, not a different storage technology.</p>\n<h3 id="buyer-comparison">What else should you compare?</h3><p>The <a href="/phones/under-15000/infinix-smart-20-4g/">Infinix Smart 20 4G</a> lists 5,200 mAh and up to 15 W input but a 10 W adapter in the box. Those specifications do not establish runtime on either phone. The Redmi A5 comparison below covers another 4G option.</p>\n<details><summary>Does the P4s Lite support 5G?</summary><p>No. Check the exact model name on the listing: realme sells the P4s 5G and P4 Lite 5G under different names.</p></details>\n<p><a href="https://www.realme.com/in/realme-p4s-lite/specs">India manufacturer specifications</a> · <a href="https://infinixmobiles.in/products/smart-20">Comparison source</a>.</p></section>' + intro
     if card["model_key"] == "vivo|x500 pro max":
         price_note += (
             '<p>India launch prices announced by vivo on 3 December 2026: '
@@ -512,6 +651,59 @@ def _detail_page(card: dict) -> str:
             '<a href="https://vivonewsroom.in/press-release/vivo-x500-series-with-advanced-motion-imaging-capabilities-and-originos-7-now-on-sale-with-no-cost-emi-and-exchange-offers/">vivo India sale announcement</a>. '
             '<a href="https://shop.vivo.com/in/product/10384?from=X500+Pro+Max">Check vivo Store</a>.</p>'
         )
+    if card["model_key"] == "samsung|galaxy f70 5g":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the Galaxy F70 5G?</h2>
+<p><strong>Consider the base F70 5G if you specifically want a 50 MP main camera with optical image stabilization.</strong> Samsung calls that feature No Shake Cam. It is not a promise of blur-free results. The reviewed SM-E176E lists 5,000 mAh and up to 25 W charging.</p>
+<h3>Which India variant?</h3><p>The two reviewed Samsung India options are 4 GB + 128 GB and 6 GB + 128 GB. Choose 6 GB to get more physical RAM without changing storage. Check the exact model code and box contents before paying; a listing does not establish stock.</p>
+<h3 id="buyer-comparison">Galaxy F70 5G vs Galaxy F70 Pro 5G</h3><p>The <a href="/phones/samsung-galaxy-f70-pro-5g/">F70 Pro</a> lists 6,000 mAh and 45 W, and has a reviewed 8 GB + 256 GB model. Compare for battery capacity or storage, not because the base F70 shares its name.</p>
+<details><summary>Does the base F70 include a 25 W charger?</summary><p>Samsung describes the compatible 25 W charger as sold separately. Compare the exact package, not just the maximum rate.</p></details>
+<p><a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/">Samsung India 4/128 source</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/">Samsung India 6/128 source</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-256gb-sm-e476bzkgins/">Samsung India Pro comparison source</a></p></section>""" + intro
+    if card["model_key"] == "vivo|x500 pro max":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the vivo X500 Pro Max?</h2>
+<p><strong>Consider it if you want a larger 6.85-inch display and a built-in stabilized 200 MP telephoto without buying a foldable.</strong> vivo lists 7,800 mAh typical and 7,605 mAh rated. That does not tell you how many hours it will last.</p>
+<h3>Which India variant?</h3><p>Both 256 GB and 512 GB configurations have 12 GB of physical RAM. Choose 512 GB if you routinely keep large video files on the phone.</p>
+<h3 id="buyer-comparison">Should you choose the smaller X500 Pro?</h3><p>The India X500 Pro has a 6.36-inch display and a dedicated 64 MP stabilized telephoto; its listed configuration is 12 GB + 256 GB. The Pro Max adds the larger screen, 512 GB option and a different telephoto. Compare practical framing and screen size rather than megapixels alone.</p>
+<details><summary>Is the 200 MP telephoto an accessory?</summary><p>No. It is part of the phone. The compatible telephoto extender is separate from the built-in lens and is not in the standard phone box.</p></details>
+<p><a href="https://www.vivo.com/in/products/param/x500-pro-max">vivo India Pro Max specifications</a> · <a href="https://www.vivo.com/in/products/param/x500-pro">vivo India X500 Pro specifications</a></p></section>""" + intro
+    if card["model_key"] == "vivo|x fold6":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the vivo X Fold6?</h2>
+<p><strong>Consider it if you regularly need the 8.02-inch inner screen for documents or two apps side by side.</strong> The 6.51-inch cover screen handles quicker tasks without unfolding. The India phone has 6,900 mAh typical and 6,670 mAh rated capacity.</p>
+<h3>Which India variant?</h3><p>vivo India lists 12 GB + 512 GB in Prism Black and Nebula Teal. Both colour choices have the same storage and RAM in the reviewed India configuration.</p>
+<h3 id="buyer-comparison">Do you need the fold-out screen?</h3><p>If not, the <a href="/phones/new-india-mobiles/vivo-x500-pro-max/">X500 Pro Max</a> has a single 6.85-inch screen, a larger 7,800 mAh typical battery and a dedicated 200 MP telephoto. On X Fold6, 200 MP refers to the main camera; the separate stabilized telephoto is 50 MP. Compare how you shoot rather than treating resolution as an image-quality score.</p>
+<p><a href="https://www.vivo.com/in/products/param/x-fold6">vivo India X Fold6 specifications</a> · <a href="https://shop.vivo.com/in/product/10372">vivo India variants</a> · <a href="https://www.vivo.com/in/products/param/x500-pro-max">vivo India X500 Pro Max specifications</a></p></section>""" + intro
+    if card["model_key"] == "oppo|find x10 pro max":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the OPPO Find X10 Pro Max?</h2>
+<p><strong>Consider the India Pro Max if you often use the ultrawide or prefer the larger 6.78-inch screen.</strong> Its stated 200 MP ultrawide differs from the standard X10's 50 MP ultrawide. Both have a 200 MP main and dedicated 200 MP telephoto, so do not choose by the headline megapixel count alone.</p>
+<h3>Which India variant?</h3><p>OPPO lists CPH2913 in 12 GB + 512 GB. If you only need 256 GB, the <a href="/phones/new-india-mobiles/oppo-find-x10/">standard India Find X10</a> gives you that option at the same physical RAM.</p>
+<h3 id="buyer-comparison">Does Pro Max have a larger typical battery?</h3><p>No. They both list 8,000 mAh typical and up to 80 W wired and 50 W wireless charging. The Pro Max's other optical difference is the stated 3× versus 2.8× telephoto zoom. Those specifications do not guarantee better photos or longer runtime.</p>
+<p><a href="https://www.oppo.com/in/articles/find-x10-series/find-x10-pro-max-details/">OPPO India Pro Max variant and comparison evidence</a></p></section>""" + intro
+    if card["model_key"] == "oppo|find x10":
+        intro = """<section id="buyer-verdict"><h2>Who should buy the OPPO Find X10?</h2>
+<p><strong>Choose the India Find X10 if you want the 200 MP main and dedicated 200 MP telephoto without the larger Pro Max display.</strong> The India model code is CPH2911. Its 50 MP ultrawide is the main camera-system trade-off versus the Pro Max's 200 MP ultrawide.</p>
+<h3>Which India variant?</h3><p>Both variants have 12 GB of physical RAM. Pick 256 GB if you primarily stream and back up photos; pick 512 GB if you save large videos locally.</p>
+<h3 id="buyer-comparison">Find X10 or Find X10 Pro Max?</h3><p>Both India models list 8,000 mAh typical, up to 80 W wired charging and up to 50 W wireless charging. Compare the <a href="/phones/new-india-mobiles/oppo-find-x10-pro-max/">Pro Max</a> if you specifically want a bigger screen, the higher-resolution ultrawide or the stated 3× instead of 2.8× optical zoom. Those figures do not measure photo quality or battery runtime.</p>
+<p><a href="https://www.oppo.com/in/articles/find-x10-series/find-x10-details/">OPPO India Find X10 and Pro Max evidence</a></p></section>""" + intro
+    if card["model_key"] == "redmi|17c 5g":
+        intro += """<section id="buyer-verdict"><h2>Who should buy the Redmi 17C 5G?</h2>
+<p><strong>Consider it for everyday 5G use if you want a newer starting software version.</strong> Xiaomi India lists HyperOS 3 based on Android 16, a 6,000 mAh typical battery, a 33 W charger in the box and up to 10 W reverse charging. Its 6.9-inch display is HD+ (1600 × 720), not Full HD+; choose a sharper screen if you read a lot of small text.</p>
+<h3>Which India variant?</h3><p>Both options have 128 GB storage. Choose 6 GB of physical RAM over 4 GB if you often switch between several apps. Xiaomi's advertised extended memory uses storage and is not extra physical RAM. A microSD card can add up to 1 TB of storage.</p>
+<h3 id="buyer-comparison">Redmi 17C 5G vs Redmi 15C 5G</h3><p>Both India models list a Dimensity 6300, 6,000 mAh typical battery, and a 33 W charger in the box. The 17C starts on Android 16, versus Android 15 on the 15C. If your priority is more physical memory, the 15C is also listed in an 8 GB + 128 GB configuration, compared with up to 6 GB physical RAM on the 17C. Xiaomi advertises two years of OS updates and four years of security updates for each; this is the stated policy, not an independent check of either phone's current software.</p>
+<p>Sources: <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">Xiaomi India 17C specs</a> · <a href="https://www.mi.com/in/product/redmi-17c-5g/">17C software policy</a> · <a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">15C specs</a> · <a href="https://www.mi.com/in/product/redmi-15c-5g/">15C software policy</a>.</p></section>"""
+    if card["model_key"] == "vivo|v80":
+        intro += """<section id="buyer-verdict"><h2>Who should buy the vivo V80?</h2>
+<p><strong>Consider it for portraits and travel video.</strong> The India model has a dedicated 50 MP stabilized telephoto alongside its 50 MP main camera. The telephoto gives you a tighter frame without moving closer. The 8 MP ultrawide has fixed focus, so don't choose this phone for close-up work with that lens.</p>
+<h3>Which India variant?</h3><p>All three India configurations have 8 GB of RAM: 128 GB is the starting option, 256 GB is useful for regular video, and 512 GB is the largest option if you keep footage on the phone. There is no microSD expansion.</p>
+<h3 id="buyer-comparison">vivo V80 vs vivo V60</h3><p>Both list a 50 MP OIS telephoto and 90 W wired charging. The V80 has a 7,200 mAh typical battery (7,015 mAh rated minimum) and weighs 203 g without its display film; the V60 lists 6,500 mAh typical and weighs 192–201 g depending on colour. Choose the V80 for the larger listed battery and UFS 3.1 storage; the V60 is the lighter option and retains a dedicated stabilized telephoto. Battery capacities are not measured runtimes.</p>
+<p>Sources: <a href="https://www.vivo.com/in/products/param/v80">vivo India V80 specifications</a> · <a href="https://vivonewsroom.in/press-release/vivo-v80-with-4k-cinematic-video1-zeiss-co-engineered-imaging5-and-ai-creativity15-now-on-sale/">vivo India variant announcement</a> · <a href="https://www.vivo.com/in/products/param/v60">vivo India V60 specifications</a>.</p></section>"""
+    if card["model_key"] == "vivo|s2 fe":
+        vivo_s2_specs = "https://www.vivo.com/in/products/param/s2-fe"
+        vivo_t5_specs = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        intro += f"""<section id="buyer-verdict"><h2>Who should choose the vivo S2 FE?</h2>
+<p>Choose it if your first priority is battery capacity and you want an AMOLED screen. Vivo India lists 10,000 mAh typical and 9,800 mAh rated. It supports up to 44 W charging, not the faster charging of some smaller-battery alternatives. Battery capacity alone does not establish runtime. <a href="{vivo_s2_specs}" rel="noopener nofollow">vivo India specifications</a>.</p></section>
+<section id="buyer-comparison"><h2>S2 FE or T5 Pro 5G?</h2>
+<p>Consider the <a href="/phones/vivo-t5-pro-5g/">vivo T5 Pro 5G</a> if charging speed is the priority. Its India specification lists 9,020 mAh and up to 90 W, versus the S2 FE's 10,000 mAh typical and up to 44 W. These are manufacturer specifications, not measured charging times. <a href="{vivo_t5_specs}" rel="noopener nofollow">T5 Pro India specifications</a>.</p></section>
+<section id="buyer-variants"><h2>Choose an India variant</h2><ul><li><strong>6 GB + 128 GB</strong>: Consider it if you do not need simultaneous video from the front and back cameras.</li><li><strong>8 GB + 128 GB</strong>: Same storage and more physical RAM; the maker lists Dual View video for this variant only.</li></ul><p><a href="{vivo_s2_specs}" rel="noopener nofollow">India variant and mode footnotes</a>.</p></section>
+<section id="buyer-faq"><h2>Buyer FAQ</h2><details><summary>Why are there two battery figures?</summary><p>10,000 mAh is typical and 9,800 mAh is rated for the S2 FE. They describe the same India phone under different capacity definitions. <a href="{vivo_s2_specs}" rel="noopener nofollow">Manufacturer battery source</a>.</p></details></section>"""
     body = (
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB +
         '">New India mobiles</a> / ' + escape(name) + '</p>'
@@ -551,11 +743,17 @@ def _detail_page(card: dict) -> str:
             + '">India manufacturer source</a>. Coupon World did not lab-test this phone. '
             + 'Retailer links open searches, not verified offers. As an Amazon Associate I earn from qualifying purchases.</p></section></article>'
         )
+    description = (
+        "Karbonn Rebel 4G India specifications, manufacturer and hands-on sources, "
+        "reported launch price and how it differs from the Rebel Pro."
+        if rebel else name + " specifications for India, each linked to the maker's own India page, "
+        "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
+                                        else ". No price is shown until one is verified.")
+    )
     html = doc(name + (" India: Buying Advice, Variants & Specs" if key in {"oppo|f35 5g", "oppo|f35 pro 5g"} else " — manufacturer-source India specifications"),
-               name + " specifications for India, each linked to the maker's own India page, "
-               "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
-                       else ". No price is shown until one is verified."),
-               route, body, schema(name, route, "phones"))
+               description, route, body, schema(name, route, "phones"))
+    if key in INDEXABLE_MODELS:
+        return html
     return html.replace('name="robots" content="index,follow"',
                         'name="robots" content="noindex,follow"', 1)
 
@@ -601,10 +799,18 @@ def publish_recent(destination: Path) -> dict:
     sitemap = destination / "sitemap.xml"
     tree = ET.parse(sitemap)
     root = tree.getroot()
-    if SITE + HUB in {loc.text for loc in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}:
-        raise ValueError("Recent manufacturer hub duplicated in sitemap")
-    item = ET.SubElement(root, f"{{{ns}}}url")
-    ET.SubElement(item, f"{{{ns}}}loc").text = SITE + HUB
+    existing = {loc.text for loc in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
+    approved_routes = [HUB] + [
+        detail_route(card["model_key"]) for card in payload["model_cards"]
+        if card["model_key"] in INDEXABLE_MODELS
+    ]
+    for route in approved_routes:
+        url = SITE + route
+        if url in existing:
+            raise ValueError("Recent manufacturer URL duplicated in sitemap: " + route)
+        item = ET.SubElement(root, f"{{{ns}}}url")
+        ET.SubElement(item, f"{{{ns}}}loc").text = url
+        existing.add(url)
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print(len(payload["model_cards"]), "recent manufacturer-sourced India phone models available in research")
     return payload

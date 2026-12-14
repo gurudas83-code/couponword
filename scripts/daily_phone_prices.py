@@ -502,6 +502,11 @@ def _anchor(key):
     return re.sub(r"[^a-z0-9]+", "-", key).strip("-")
 
 
+def _day_label(value):
+    """Format a calendar day portably on Windows and POSIX hosts."""
+    return f"{value.day} {value.strftime('%b %Y')}"
+
+
 def _source_rows(model):
     rows = []
     for label, url in model["sources"]:
@@ -518,7 +523,7 @@ def render_upcoming_card(model, launched):
     anchor = _anchor(key)
     day = _launch_day(model)
     if launched:
-        badge = f'<span class="uc-badge is-launched">Launched · {esc(day.strftime("%-d %b %Y"))}</span>'
+        badge = f'<span class="uc-badge is-launched">Launched · {esc(_day_label(day))}</span>'
     else:
         badge = f'<span class="uc-badge">Upcoming · {esc(model["launch_label"])}</span>'
     segment = f'<span class="uc-chip">{esc(model["segment"])}</span>' if model.get("segment") else ""
@@ -575,9 +580,9 @@ def render_upcoming_page(upcoming, reviewed, now):
     # Dated launches first, soonest first; undated ones keep the reviewed order in the data file.
     waiting = sorted((m for m in models if m not in launched),
                      key=lambda m: (_launch_day(m) is None, _launch_day(m) or today, models.index(m)))
-    reviewed_on = datetime.fromisoformat(upcoming["reviewed_on"]).strftime("%-d %b %Y")
+    reviewed_on = _day_label(datetime.fromisoformat(upcoming["reviewed_on"]))
     dated = [m for m in waiting if _launch_day(m)]
-    next_up = (f'<strong>{esc(dated[0]["name"])}</strong><span>{esc(_launch_day(dated[0]).strftime("%-d %b %Y"))}</span>'
+    next_up = (f'<strong>{esc(dated[0]["name"])}</strong><span>{esc(_day_label(_launch_day(dated[0])))}</span>'
                if dated else '<strong>No date announced</strong><span>Watching for dates</span>')
     page = (
         '<header class="uc-hero"><p class="uc-kicker">India · launch tracker</p>'

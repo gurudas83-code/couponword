@@ -1,5 +1,6 @@
 """Regression checks for thirteen new India manufacturer-linked research models."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,6 +57,14 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 Path(folder) / "sitemap.xml", encoding="utf-8"
             )
             payload = publish_recent(Path(folder))
+            sitemap = ET.parse(Path(folder) / "sitemap.xml")
+            canonical = "https://coupon-world.in/phones/new-india-mobiles/motorola-signature-27/"
+            self.assertEqual({node.text for node in sitemap.findall(f".//{{{ns}}}loc")}, {
+                "https://coupon-world.in/phones/new-india-mobiles/", canonical,
+            })
+            legacy = (Path(folder) / "phones/motorola-signature-27/index.html").read_text()
+            self.assertIn('name="robots" content="noindex,follow"', legacy)
+            self.assertIn(f'rel="canonical" href="{canonical}"', legacy)
             output = Path(folder) / "data/india_recent_manufacturer_research.json"
             self.assertEqual(json.loads(output.read_text(encoding="utf-8")), payload)
             page = Path(folder) / "phones/new-india-mobiles/index.html"
@@ -120,6 +129,33 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     if card["model_key"] != "motorola|signature 27":
                         self.assertIn("AI-generated illustration · NOT an actual model photo", content)
                     self.assertIn("Current price unavailable", content)
+                if card["model_key"] == "karbonn|rebel":
+                    rows = re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', content)
+                    for value in ("650 nits", "Android 16", "Bluetooth 5.0", "3.5 mm", "IP64",
+                                  "fingerprint unlock", "90 Hz", "5 MP (reviewed India unit)"):
+                        self.assertEqual(sum(value in row for _, row in rows), 1, value)
+                    self.assertNotIn("supported network bands, refresh rate", content)
+                    self.assertIn("90 Hz figure comes from an independent review", content)
+                    self.assertIn("Reported India launch price: ₹11,999", content)
+                    self.assertIn("before bank discounts", content)
+                    self.assertIn("https://karbonnr-bel.com/", content)
+                    self.assertNotIn('"@type": "Offer"', content)
+                    self.assertIn("4G only · No 5G", content.split("<h2>Specifications</h2>")[0])
+                    for fact in ("Champagne with 4 GB physical RAM and 128 GB storage",
+                                 "Panda Glass", "LPDDR4X / eMMC 5.1", "Dual SIM",
+                                 "B0HMRVGQLQ?tag=guru07cc-21", "Current bank offers"):
+                        self.assertIn(fact, content)
+                    self.assertNotIn("₹10,999", content)
+                    comparison = content.split('<h2 id="buyer-comparison">', 1)[1].split("</section>", 1)[0]
+                    self.assertIn("<table", comparison)
+                    self.assertEqual(comparison.count('<th scope="row">'), 7)
+                    for pair in (("90 Hz", "120 Hz"), ("7,000 mAh", "6,000 mAh"),
+                                 ("18 W", "20 W"), ("50 MP / 5 MP", "64 MP / 16 MP"),
+                                 ("₹11,999", "₹12,499")):
+                        self.assertRegex(comparison, re.escape(pair[0]) + r".*?</td><td>[^<]*" + re.escape(pair[1]))
+                    self.assertEqual(content.count('id="buyer-comparison"'), 1)
+                    self.assertIn("B0HMRW4MT9", comparison)
+                    self.assertNotIn("215 g", comparison)
                 if card.get("detail_review"):
                     for marker in ("India Research Status", "Key specifications", "What is confirmed",
                                    "What is not confirmed", "Pros based on specifications", "Limitations",
@@ -128,7 +164,12 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertEqual(len(card["detail_review"]["highlights"]), 4)
                 self.assertGreaterEqual(content.count('<ul class="spec-rows"><li>'), 1)
                 self.assertGreaterEqual(content.count('class="spec-source-mark"'), 2)
-                self.assertIn('name="robots" content="noindex,follow"', content)
+                if card["model_key"] == "motorola|signature 27":
+                    self.assertIn('name="robots" content="index,follow"', content)
+                    self.assertNotIn("noindex", content)
+                    self.assertIn(f'rel="canonical" href="{canonical}"', content)
+                else:
+                    self.assertIn('name="robots" content="noindex,follow"', content)
                 self.assertIn('Maker source', content)
 
 

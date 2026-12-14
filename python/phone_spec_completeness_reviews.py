@@ -12,9 +12,9 @@ from python.phone_graphics_evidence import _device_source
 DATA = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_reviews.json"
 ALLOWED = frozenset("""
 storage_options storage_gb cpu_layout neural_engine display_brightness dimensions weight rear_video build_material
-battery_endurance wireless_charging wifi bluetooth positioning sim_type nfc charging_port
+battery_endurance wireless_charging wireless_charge_max_reference wifi bluetooth positioning sim_type nfc charging_port
 speaker_system phone_sensors wired_charge_reference audio_jack usb_otg manufacturer_update_policy display_protection connector_data_version security_update_end
-storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging gaming_coprocessor secondary_display microphones
+storage_expansion uwb ram_capacity ram_type storage_type security_hardware battery_rated_mah battery_mah storage_chip reverse_charging bypass_charging camera_flash gaming_coprocessor secondary_display microphones
 ois comparison_software rear_ultrawide_note ip_rating security_cadence comparison_refresh_note display_resolution
 chipset gpu display_type rear_camera_system battery_capacity_description front_camera_detail
 """.split())
@@ -209,6 +209,53 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('oneplus|nord ce4', 'comparison_software'): 'https://www.oneplus.in/nord-ce4-5g/specs',
+    ('oneplus|nord 6', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-6',
+    ('oneplus|nord 5', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-5?sku=5011113179',
+    ('oneplus|nord 4', 'comparison_software'): 'https://www.oneplus.in/nord-4/specs',
+    ('oneplus|12r', 'comparison_software'): 'https://www.oneplus.in/12r/specs',
+    ('motorola|signature', "comparison_software"): 'https://www.motorola.com/in/blogs/press-news/signature-dxomark',
+    ('nothing|phone 2a plus', "comparison_software"): 'https://in.nothing.tech/pages/beta-program',
+    ('nothing|phone 3a', "comparison_software"): 'https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here',
+    ('nothing|phone 3a pro', "comparison_software"): 'https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here',
+    ('nothing|phone 4a pro', "comparison_software"): 'https://in.nothing.tech/products/phone-4a-pro',
+    ('nothing|phone 4b', "comparison_software"): 'https://nothing.community/d/59495/6',
+    ('motorola|edge 50 fusion', 'comparison_software'): 'https://www.theweek.in/wire-updates/business/2024/05/16/dcm21-motorola.html',
+    ('motorola|edge 50 ultra', 'comparison_software'): 'https://www.theweek.in/wire-updates/business/2024/06/18/dcm30-motorola.html',
+    ('motorola|edge 60 fusion', 'comparison_software'): 'https://www.businesswireindia.com/motorola-launches-edge-60-fusion-true-upgrade-over-edge-50-fusion-with-1-5k-curved-display-true-colour-sony-lytia-700c-camera-segments-ai-experience-with-moto-ai-durability-starting-at-just-rs-20999-94232.html',
+    ('motorola|edge 60 pro', 'comparison_software'): 'https://www.businesswireindia.com/motorola-launches-edge-60-pro-in-india-with-true-flagship-grade-ai-experience-segment-s-only-50mp-50mp-50x-ai-camera-system-worlds-most-immersive-1-5k-true-colour-quad-curved-display-6000mah-battery-94628.html',
+    ('motorola|edge 70', 'comparison_software'): 'https://itnewsonline.com/BusinessWire/motorola-edge-70--No-Compromise-Ultra-Slim-Smartphone-with-Triple-50MP-AI-cameras-Snapdragon-7-Gen-4-and-Military-Grade-durability-Goes-on-Sale-today--At-just-Rs.-28999/36755',
+    ('iqoo|neo 10', 'bypass_charging'): 'https://www.iqoo.com/in/products/neo10',
+    ('iqoo|z10r', 'comparison_software'): 'https://www.iqoo.com/in/products/z10r-5g',
+    ('iqoo|z10x 5g', 'comparison_software'): 'https://www.iqoo.com/in/products/z10x',
+    ('iqoo|z11 5g', 'comparison_software'): 'https://community.iqoo.com/in/thread/167582',
+    ('iqoo|z11x', 'comparison_software'): 'https://www.iqoo.com/in/products/z11x',
+    ('iqoo|z11x', 'bypass_charging'): 'https://www.iqoo.com/in/products/z11x',
+    ('iqoo|z11x', 'reverse_charging'): 'https://www.iqoo.com/in/products/z11x',
+    ('infinix|note 60 pro 5g', 'bypass_charging'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('infinix|note 60 pro 5g', 'battery_endurance'): 'https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580',
+    ('iqoo|13', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo13',
+    ('iqoo|15', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo15',
+    ('iqoo|15r', 'bypass_charging'): 'https://www.iqoo.com/in/products/iqoo15r?id=70',
+    ('iqoo|15r', 'reverse_charging'): 'https://www.iqoo.com/in/products/iqoo15r?id=70',
+    ('iqoo|15r', 'comparison_software'): 'https://www.iqoo.com/in/products/iqoo15r?id=70',
+    ('google|pixel 10', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 10a', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 11', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('google|pixel 11 pro', 'comparison_software'): 'https://support.google.com/pixelphone/answer/4457705?hl=en-IN',
+    ('infinix|gt 30 pro', 'reverse_charging'): 'https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564',
+    ('infinix|gt 30 pro', 'bypass_charging'): 'https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564',
+    ('infinix|hot 30i', 'usb_otg'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 30i', 'audio_jack'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 30i', 'rear_video'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 30i', 'camera_flash'): 'https://infinixmobiles.in/products/hot-30i',
+    ('infinix|hot 70 pro 5g', 'reverse_charging'): 'https://infinixmobiles.in/products/hot-70-pro',
+    ('infinix|hot 70 pro 5g', 'bypass_charging'): 'https://infinixmobiles.in/products/hot-70-pro',
+    ('infinix|hot 70 pro 5g', 'comparison_software'): 'https://infinixmobiles.in/products/hot-70-pro',
+    ('tecno|pova 8 5g', "dimensions"): 'https://pova.me/products/pova-8-5g',
+    ('tecno|pova 8 pro 5g', "dimensions"): 'https://pova.me/products/pova-8-pro-5g',
+    ('tecno|pova curve 2', "dimensions"): 'https://pova.me/products/pova-curve-2-5g',
+    ('tecno|pova curve 5g', "dimensions"): 'https://pova.me/products/pova-curve',
     ('poco|x7 pro', 'battery_rated_mah'): 'https://www.mi.com/global/support/faq/details/KA-522489/',
     ('poco|x7 pro 5g', 'battery_rated_mah'): 'https://www.mi.com/global/support/faq/details/KA-522489/',
     ('realme|12 pro plus', 'rear_video'): 'https://www.realme.com/in/realme-12-pro-plus/specs',
@@ -1843,7 +1890,9 @@ EXACT_MANUFACTURER_DOCUMENT = {
     ('vivo|t5 pro 5g', 'ois'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
     ('vivo|t5 pro 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/designed-for-power-and-endurance-vivo-launches-the-vivo-t5-pro-with-its-biggest-ever-9020-mah-battery/',
     ('vivo|v60', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/',
+    ('vivo|v60', 'rear_video'): 'https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/',
     ('vivo|v70 elite', 'comparison_software'): 'https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/',
+    ('vivo|v70 elite', 'rear_video'): 'https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/',
     ('vivo|t4x', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
     ('vivo|t4x 5g', 'comparison_software'): 'https://vivonewsroom.in/press-release/power-that-lasts-performance-that-thrills-vivo-t4x-5g-is-here/',
     ('realme|c61 6gb ram', 'storage_options'): 'https://c.realme.com/in/post-details/1806593358823456768',
@@ -1878,6 +1927,9 @@ CHIP_SOURCE = {
     ("infinix|hot 11", "gpu"): "https://www.mediatek.com/products/smartphones/mediatek-helio-g70",
 }
 EXACT_REVIEW = {
+    ('oneplus|nord ce 6 lite 5g', 'comparison_software'): 'https://www.91mobiles.com/reviews/oneplus-nord-ce6-lite-review/',
+    ('oneplus|15r', 'comparison_software'): 'https://www.fonearena.com/blog/471375/oneplus-15r-review.html',
+    ('lava|shark 2 5g', 'comparison_software'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('apple|iphone 16', 'ram_type'): 'https://www.techinsights.com/ja/node/58611',
     ('lava|shark 2 5g', 'ram_capacity'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
     ('lava|shark 2 5g', 'ram_type'): 'https://www.91mobiles.com/reviews/lava-shark-2-5g-review/',
@@ -1990,6 +2042,11 @@ EXACT_INDIA_WEIGHT_LISTING = {
 }
 
 EXACT_DEVICE_VARIANT_FIELD = {
+    ('nothing|phone 2a', 'comparison_software'): 'https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932',
+    ('tecno|spark 50 5g', "dimensions"): 'https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6',
+    ('samsung|galaxy f22', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d',
+    ('samsung|galaxy m04', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1',
+    ('samsung|galaxy m04 128gb', 'dimensions'): 'https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077',
     ('poco|x6 neo 5g', 'bluetooth'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
     ('poco|x6 neo 5g', 'wifi'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
     ('poco|x6 neo 5g', 'storage_expansion'): 'https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4',
@@ -2113,6 +2170,14 @@ EXACT_DEVICE_VARIANT_FIELD = {
 }
 
 EXACT_LAUNCH_ADDENDUM = {
+    ('oneplus|n6 5g', 'comparison_software'): 'https://www.gadgets360.com/mobiles/news/oneplus-n6-price-in-india-launch-sale-date-specifications-features-11706012',
+    ('oneplus|13r', 'comparison_software'): 'https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659',
+    ('oneplus|13', 'comparison_software'): 'https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659',
+    ('lava|virat v1 pro 5g', 'comparison_software'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
+    ('lava|virat v1 pro 5g', 'display_brightness'): 'https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html',
+    ('lava|virat v1 pro 5g', 'storage_expansion'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
+    ('lava|virat v1 pro 5g', 'sim_type'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
+    ('lava|virat v1 pro 5g', 'front_camera_detail'): 'https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999',
     ('oneplus|15r 16gb 512gb', 'ram_capacity'): 'https://www.gadgets360.com/mobiles/news/oneplus-15r-price-in-india-launch-16gb-ram-variant-specifications-features-11649643',
     ('motorola|edge 70 max', 'ram_capacity'): 'https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993',
     ('motorola|edge 70 max', 'ram_type'): 'https://www.ptinews.com/press-release/motorola-edge-70-max-the-complete-performance-powerhouse-featuring-flagship-snapdragon-8-gen-5-processor-the-segment-s-only-quad-hd-2k-extreme-amoled-display-segment-s-only-25w-qi2-2-magnetic-wireless-charging-with-massive-7100mah-battery-goes-on-sale-starting-at-just-rs-49-999-/3878993',
@@ -2209,6 +2274,8 @@ def _field_source(key, field, fact, default):
         return field == "comparison_refresh_note" and url == INDEPENDENT_REFRESH.get(key)
     kind = fact.get("source_kind")
     if kind == "manufacturer_interview":
+        if (key, field) == ('oneplus|12', 'comparison_software'):
+            return url == 'https://www.tomsguide.com/phones/oneplus-phones/exclusive-oneplus-12-software-updates-oneplus-president-explains-why-you-get-5-years-not-7'
         return field == "ram_capacity" and key in ('apple|iphone 16 plus', 'apple|iphone 16 pro') and url == 'https://www.youtube.com/watch?v=NmsNxBkemp0&t=133s'
     if (key, field) in EXACT_UNRESOLVED_SOURCE and url == EXACT_UNRESOLVED_SOURCE[key, field]:
         return kind == "unresolved_evidence" and fact.get("status") in ("not_disclosed", "conflicting")

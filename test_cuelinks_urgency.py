@@ -1,6 +1,9 @@
+import io
+import json
 import unittest
+from unittest.mock import patch
 
-from scripts.cuelinks_phone_deals import URGENCY, strip_urgency
+from scripts.cuelinks_phone_deals import URGENCY, render_phone_deals, strip_urgency
 
 
 class CuelinksUrgencyTests(unittest.TestCase):
@@ -19,6 +22,28 @@ class CuelinksUrgencyTests(unittest.TestCase):
     def test_pattern_matches_common_pressure_phrases(self):
         for phrase in ("Hurry!", "Ends soon", "Only 3 left", "Don't miss this", "limited time offer", "Selling fast"):
             self.assertRegex(phrase, URGENCY)
+
+
+    def test_deal_omits_raw_description_but_keeps_terms_and_expiry(self):
+        payload = {"data": [{
+            "id": 1, "title": "realme C100i smartphone", "campaign_name": "realme",
+            "description": "Purchase for Rs. 15,999.This offer is time-sensitive!",
+            "terms": "Select cards only.", "coupon_code": "EXAMPLE",
+            "status": "live", "start_date": "2020-01-01", "end_date": "2099-12-31",
+            "tracking_url": "https://clnk.in/example",
+        }]}
+        with patch.dict("os.environ", {"CUELINKS_API_KEY": "fixture"}), patch(
+            "scripts.cuelinks_phone_deals.urlopen",
+            side_effect=lambda *args, **kwargs: io.BytesIO(json.dumps(payload).encode()),
+        ):
+            result = render_phone_deals()
+        self.assertNotIn("time-sensitive", result)
+        for item in ("View deal", "Select cards only.", "2099-12-31", "EXAMPLE", "sponsored nofollow"):
+            self.assertIn(item, result)
+
+    def test_deal_section_absent_without_verified_cards(self):
+        with patch.dict("os.environ", {"CUELINKS_API_KEY": ""}):
+            self.assertEqual(render_phone_deals(), "")
 
 
 if __name__ == "__main__":

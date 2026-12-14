@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 import unittest
 
-from scripts.daily_phone_prices import IST, collect, planned_calls, render_store, worklist
+from scripts.daily_phone_prices import IST, collect, planned_calls, render_store, render_upcoming_card, render_upcoming_page, worklist
 
 
 class EmptyProvider:
@@ -71,6 +71,19 @@ class DailyPhonePriceTests(unittest.TestCase):
                               "product_url": "https://www.amazon.in/dp/B987654321"}]}
         self.assertNotIn("₹", render_store({}, "Amazon", record, self.now, "Example Phone"))
 
+    def test_upcoming_dates_render_without_posix_day_flag(self):
+        model = {
+            "model_key": "example|phone", "name": "Example Phone",
+            "launch_date": "2026-12-13", "launch_label": "December 2026",
+            "segment": "mid-range", "summary": "Example", "confirmed": [],
+            "pending": "Price pending", "sources": [],
+        }
+        upcoming = {"reviewed_on": "2026-12-13", "models": [model]}
+        page, _ = render_upcoming_page(upcoming, [], datetime(2026, 12, 1, tzinfo=IST))
+        card = render_upcoming_card(model, True)
+        self.assertIn("13 Dec 2026", page)
+        self.assertIn("Launched · 13 Dec 2026", card)
+
 class HomepageSharedWatchTests(unittest.TestCase):
     def test_homepage_uses_same_fresh_exact_listing_and_keeps_original_check_date(self):
         import tempfile
@@ -91,7 +104,7 @@ class HomepageSharedWatchTests(unittest.TestCase):
             home = output / 'index.html'
             home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
             render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
-            html = home.read_text()
+            html = home.read_text(encoding="utf-8")
             self.assertIn('₹12,499', html)
             self.assertIn(checked.isoformat(), html)
             self.assertIn('4GB RAM / 128GB', html)
@@ -103,8 +116,8 @@ class HomepageSharedWatchTests(unittest.TestCase):
                 store['checked_at'] = invalid.isoformat()
                 home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
                 render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
-                self.assertNotIn('₹12,499', home.read_text())
-                self.assertIn('No saved in-stock price check', home.read_text())
+                self.assertNotIn('₹12,499', home.read_text(encoding="utf-8"))
+                self.assertIn('No saved in-stock price check', home.read_text(encoding="utf-8"))
 
 class SameVariantPriceGapTests(unittest.TestCase):
     def setUp(self):
@@ -143,7 +156,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
                 retailer="flipkart", retailer_product_id="MOB1234567890123",
                 product_url="https://www.flipkart.com/phone/p/itma1b2c3d4e5f601?pid=MOB1234567890123")
             render_home_watch(path, self.rows, self.cards, {}, self.data, self.now)
-            html = home.read_text()
+            html = home.read_text(encoding="utf-8")
         self.assertIn("₹4,000 observed price gap", html)
         self.assertNotIn("₹18,649", html)
         self.assertIn("Compared with ₹22,999 at Croma", html)
@@ -191,7 +204,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
             home = path / "index.html"
             home.write_text("<!-- HOMEPAGE_PRICE_WATCH -->")
             render_home_watch(path, rows, cards, {}, stores, self.now)
-            html = home.read_text()
+            html = home.read_text(encoding="utf-8")
         self.assertEqual(html.count("<article "), 6)
         self.assertIn("₹31,000", html)
         self.assertIn("₹9,000", html)

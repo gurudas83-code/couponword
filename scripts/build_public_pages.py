@@ -266,7 +266,7 @@ def _render_recent_phone_sources(destination: Path) -> None:
     from python.india_recent_eight_import import APPROVED, detail_route
 
     data = json.loads((ROOT / "data/india_recent_phone_sources.json").read_text(encoding="utf-8"))
-    checked = date.fromisoformat(data["checked_on"])
+    date.fromisoformat(data["checked_on"])  # Validate the source snapshot.
     if data["market"] != "India":
         raise ValueError("recent phone sources must be scoped to India")
 
@@ -276,7 +276,8 @@ def _render_recent_phone_sources(destination: Path) -> None:
             raise ValueError(f"invalid phone source: {url}")
         return f'<a class="mobile-research-link" href="{escape(url)}">{escape(label)} ↗</a>'
 
-    cards = []
+    # Keep checking the India source data and routes, but don't render their
+    # full cards again on the homepage. Dedicated phone pages retain sources.
     names = set()
     for model in data["models"]:
         name = model["name"]
@@ -287,18 +288,11 @@ def _render_recent_phone_sources(destination: Path) -> None:
         route = detail_route(f"{brand}|{model_id}")
         if not (destination / route.lstrip("/") / "index.html").is_file():
             raise ValueError(f"Missing exact detail page for {name}: {route}")
-        links = [source_link(model["source"], "Manufacturer page")]
+        source_link(model["source"], "Manufacturer page")
         if model.get("store"):
-            links.append(source_link(model["store"], "Official store listing"))
+            source_link(model["store"], "Official store listing")
         if model.get("context"):
-            links.append(source_link(model["context"], "Brand announcement"))
-        facts = " · ".join(model.get("facts", []))
-        cards.append(
-            '<article class="mobile-research-result-card">'
-            f'<h3><a href="{escape(route)}">{escape(name)}</a></h3><p>{escape(model["evidence"])}</p>'
-            + (f'<p>{escape(facts)}</p>' if facts else "")
-            + f'<p>{" · ".join(links)}</p></article>'
-        )
+            source_link(model["context"], "Brand announcement")
 
     answers = []
     for answer in data["answers"]:
@@ -319,12 +313,11 @@ def _render_recent_phone_sources(destination: Path) -> None:
         '<section id="indiaPhoneSources" class="container mobile-research-new-section" '
         'aria-labelledby="indiaPhoneSourcesTitle"><div class="section-panel premium-panel">'
         '<div class="section-heading"><div><span class="section-kicker">INDIA PRODUCT SOURCES</span>'
-        '<h2 id="indiaPhoneSourcesTitle">Recent phones in India</h2>'
-        f'<p>Source check: <time datetime="{checked.isoformat()}">{checked:%d %B %Y}</time>. '
-        'Open the manufacturer or store to see product photos and check current price and delivery.</p>'
-        '<p><a href="/seo/india-30-phone-price-watch.html">India phone price watch · 30 models</a></p>'
-        '</div></div><div class="mobile-research-results">'
-        + "".join(cards) + '</div>'
+        '<h2 id="indiaPhoneSourcesTitle">Phone specifications and sources</h2>'
+        '<p>Find the full specifications and manufacturer links on each model page.</p>'
+        '<p><a class="btn btn-ghost" href="/phones/">Browse the full phone catalogue</a> '
+        '<a href="/seo/india-30-phone-price-watch.html">India phone price watch · 30 models</a></p>'
+        '</div></div>'
         + ('<h3>Source-checked phone answers</h3><div class="mobile-research-results">'
            + "".join(answers) + "</div>" if answers else "")
         + "</div></section>"
@@ -841,14 +834,29 @@ def build(output: Path) -> Path:
     # public page.
     from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
     publish_x500_iphone_comparison(output)
+    from python.coupon_world_audit13 import add_hub_links
+    add_hub_links(output)
+
+    from python.phone_box_protection import publish as publish_phone_buyer_extras
+    buyer_extras = publish_phone_buyer_extras(output)
+    print("Phone buyer extras:", len(buyer_extras["pages"]), "detail pages;",
+          len(buyer_extras["box_pages"]), "with sourced box notes;",
+          len(buyer_extras["rated_pages"]), "with source-backed IP ratings;",
+          len(buyer_extras["archive_entries"]), "catalogue-only cards with evidence")
 
     # The source sitemap still lists historical catalogue URLs. Keep those
     # pages online, but do not encourage indexing without current offer proof.
     _prune_unverified_product_sitemap_entries(output)
+    # GSC "Discovered - not indexed" focus: noindex duplicate/thin routes
+    # before reconcile drops them from the sitemap; then hold /hi/ leaves.
+    from python import crawl_focus
+    focused = crawl_focus.apply_noindex(output)
+    print("Crawl focus: noindex,follow on", len(focused), "duplicate/thin routes")
     # The checked-in source sitemap is historical. Remove only nonindexable,
     # redirecting, alternate-canonical or missing URLs in the built artifact.
     from scripts.sitemap_canonical_audit import reconcile
     sitemap_report = reconcile(output)
+    print("Crawl focus: held", crawl_focus.trim_sitemap(output), "/hi/ pages out of the sitemap")
     report_path = output / "data/sitemap_integrity_report.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(sitemap_report, indent=2) + "\n", encoding="utf-8")

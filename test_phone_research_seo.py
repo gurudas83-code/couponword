@@ -53,6 +53,207 @@ class ResearchSeoTests(unittest.TestCase):
         cls.sitemap = {node.text for node in ET.parse(PUBLIC / "sitemap.xml").getroot().iter()
                        if node.tag.endswith("}loc")}
 
+    def test_vivo_x500_pro_max_guide_separates_telephoto_from_accessory(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-x500-pro-max/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6.85-inch display', '7,800 mAh typical', '7,605 mAh rated',
+                      '256 GB and 512 GB', 'built-in stabilized 200 MP telephoto', '64 MP stabilized telephoto',
+                      'not in the standard phone box'):
+            self.assertIn(value, page)
+
+    def test_vivo_x_fold6_guide_distinguishes_main_and_telephoto(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-x-fold6/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '8.02-inch inner screen', '6.51-inch cover screen',
+                      '6,900 mAh typical', '6,670 mAh rated', '12 GB + 512 GB', 'Prism Black and Nebula Teal',
+                      '200 MP refers to the main camera', 'separate stabilized telephoto is 50 MP'):
+            self.assertIn(value, page)
+
+    def test_oppo_find_x10_pro_max_guidance_keeps_pro_max_india_variant(self):
+        root = PUBLIC / "phones/new-india-mobiles"
+        page = (root / "oppo-find-x10-pro-max/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', 'CPH2913', '200 MP ultrawide', '6.78-inch screen',
+                  '12 GB + 512 GB', '8,000 mAh typical', '3× versus 2.8×',
+                  'href="/phones/new-india-mobiles/oppo-find-x10/"'):
+            self.assertIn(x, page)
+        std_page = (root / "oppo-find-x10/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('Who should buy the OPPO Find X10 Pro Max?</h2>', std_page)
+
+    def test_oppo_find_x10_buyer_uses_exact_india_models_and_options(self):
+        root = PUBLIC / "phones/new-india-mobiles"
+        page = (root / "oppo-find-x10/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', 'CPH2911', '200 MP telephoto', '50 MP ultrawide',
+                  '256 GB', '512 GB', '12 GB of physical RAM', '8,000 mAh typical',
+                  'href="/phones/new-india-mobiles/oppo-find-x10-pro-max/"'):
+            self.assertIn(x, page)
+        max_page = (root / "oppo-find-x10-pro-max/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('Who should buy the OPPO Find X10?</h2>', max_page)
+
+    def test_vivo_x200_pro_uses_india_zoom_and_exact_battery_labels(self):
+        page = (PUBLIC / "phones/vivo-x200-pro/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '200 MP stabilized telephoto', '3.7× optical', '5,865 mAh rated',
+                      '223 g', '228 g', '16 GB + 512 GB', '30 W Wireless FlashCharge', '64 MP OIS telephoto',
+                      'href="https://www.vivo.com/in/products/param/x500-pro"'):
+            self.assertIn(value, page)
+
+    def test_galaxy_s25_fe_guide_explains_india_charger_and_size_tradeoff(self):
+        page = (PUBLIC / "phones/samsung-galaxy-s25-fe/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '4,755 mAh rated', '4,900 mAh typical', '190 g', '167 g',
+                      '8 GB + 128 GB', '8 GB + 256 GB', '8 GB + 512 GB', '45 W power adapter is sold separately',
+                      'href="/phones/samsung-galaxy-s24/"'):
+            self.assertIn(value, page)
+
+    def test_galaxy_m47_preserves_india_variants_and_battery_labels(self):
+        page = (PUBLIC / "phones/samsung-galaxy-m47-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,000 mAh typical', '5,882 mAh', '206 g', '197 g',
+                      '6 GB + 128 GB', '8 GB + 128 GB', '8 GB + 256 GB', 'SM-M476BZRBINS',
+                      'SM-M476BZRGINS', 'href="/phones/under-15000/samsung-galaxy-m36-5g/"'):
+            self.assertIn(value, page)
+
+    def test_vivo_v60_buyer_guide_uses_india_variants_and_weights(self):
+        page = (PUBLIC / "phones/vivo-v60/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,500 mAh typical', '7,200 mAh typical', '192 g',
+                      '200 g', '201 g', '8 GB + 128 GB', '8 GB + 256 GB', '12 GB + 256 GB',
+                      '16 GB + 512 GB', 'UFS 2.2', 'UFS 3.1', 'href="/phones/new-india-mobiles/vivo-v80/"'):
+            self.assertIn(value, page)
+
+    def test_vivo_t5x_uses_india_lcd_and_44w_not_t5_pro_specs(self):
+        page = (PUBLIC / "phones/vivo-t5x-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', "7,200 mAh", "44 W", "219 g", "Full HD+ LCD", "6 GB + 128 GB",
+                      "8 GB + 128 GB", "8 GB + 256 GB", 'href="/phones/vivo-t5-pro-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_vivo_t5_pro_buyer_guide_keeps_india_variants_and_rival_separate(self):
+        page = (PUBLIC / "phones/vivo-t5-pro-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '9,020 mAh', 'up to 144 Hz', '213 g', '8 GB + 128 GB',
+                      '8 GB + 256 GB', '12 GB + 256 GB', 'href="/phones/vivo-t5x-5g/"', 't5-pro-5g?id=829'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+
+    def test_oppo_a6x_guide_preserves_india_variants_and_fluency_scope(self):
+        page = (PUBLIC / "phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
+        for item in ('id="buyer-comparison"', 'CPH2823', '6,500 mAh typical', '6,335 mAh rated',
+                     '4 GB + 64 GB', '6 GB + 128 GB', 'laboratory fluency test',
+                     'href="/phones/under-15000/realme-14x-5g/"'):
+            self.assertIn(item, page)
+
+    def test_iqoo_z10x_buyer_uses_typical_capacity_and_india_variants(self):
+        page = (PUBLIC / "phones/under-15000/iqoo-z10x-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,500 mAh typical', '6,000 mAh typical', '8 GB + 256 GB',
+                      '204 g', '199 g', 'https://shop.iqoo.com/in/product/2062?skuId=8370'):
+            self.assertIn(value, page)
+        self.assertNotIn('manufacturer-rated capacity', page)
+
+    def test_infinix_note_50x_buyer_labels_india_battery_and_display(self):
+        page = (PUBLIC / "phones/under-15000/infinix-note-50x-5g/index.html").read_text(encoding="utf-8")
+        for item in ('id="buyer-comparison"', '5,500 mAh typical; rated minimum not stated',
+                     '45 W wired', '720 × 1600 px (width × height, portrait)',
+                     '6 GB + 128 GB', '8 GB + 128 GB',
+                     'href="/phones/under-15000/oppo-a6x-5g/"',
+                     'https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/'):
+            self.assertIn(item, page)
+        self.assertNotIn('5,500 mAh rated', page)
+        self.assertNotIn('href="/phones/under-15000/infinix-note-40-5g/"', page)
+
+    def test_redmi_15c_buyer_distinguishes_india_ram_and_17c(self):
+        page = (PUBLIC / "phones/under-15000/redmi-15c-5g/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', '6,000 mAh typical', '4 GB, 6 GB and 8 GB',
+                  '33 W in-box charger', '10 W wired reverse', 'Android 16 versus Android 15',
+                  'href="/phones/new-india-mobiles/redmi-17c-5g/"'):
+            self.assertIn(x, page)
+
+    def test_redmi_15_buyer_distinguishes_reverse_charging_from_in_box(self):
+        page = (PUBLIC / "phones/under-15000/redmi-15-5g/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', '7,000 mAh typical', '6,000 mAh typical', '6 GB + 128 GB',
+                  '8 GB + 256 GB', '33 W in-box charger', '18 W refers to reverse charging',
+                  'href="/phones/under-15000/redmi-15c-5g/"'):
+            self.assertIn(x, page)
+
+    def test_moto_g45_buyer_uses_hd_plus_and_physical_india_ram(self):
+        page = (PUBLIC / "phones/under-15000/moto-g45-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Snapdragon 6s Gen 3', '1600 × 720', '3.5 mm jack',
+                      '4 GB + 128 GB', '8 GB + 128 GB', 'second SIM position', 'Snapdragon 695'):
+            self.assertIn(value, page)
+
+    def test_moto_g34_buyer_keeps_exact_india_memory_and_hd_plus(self):
+        page = (PUBLIC / "phones/under-15000/moto-g34-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Snapdragon 695', '1600 × 720', '4 GB + 128 GB',
+                      '8 GB + 128 GB', 'RAM Boost', 'href="/phones/under-15000/moto-g45-5g/"'):
+            self.assertIn(value, page)
+
+    def test_galaxy_m36_buyer_uses_exact_india_capacity_and_slimmer_tradeoff(self):
+        page = (PUBLIC / "phones/under-15000/samsung-galaxy-m36-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '5,000 mAh typical', '4,905 mAh rated', '6,000 mAh typical',
+                      '197 g', '222 g', '8 GB + 256 GB', 'matching wall adapter separately',
+                      'href="/phones/under-15000/samsung-galaxy-m35-5g/"'):
+            self.assertIn(value, page)
+
+    def test_realme_p1_buyer_differentiates_india_amoled_and_physical_ram(self):
+        page = (PUBLIC / "phones/under-15000/realme-p1-5g/index.html").read_text(encoding="utf-8")
+        for x in ('id="buyer-comparison"', 'FHD+ 120 Hz AMOLED', '4,880 mAh rated',
+                  '6 GB + 128 GB', '8 GB + 128 GB', '8 GB + 256 GB', 'Dynamic RAM uses storage',
+                  'href="/phones/under-15000/realme-14x-5g/"'):
+            self.assertIn(x, page)
+
+    def test_moto_g37_power_typical_and_rated_not_conflated(self):
+        root = PUBLIC / "phones/under-15000"
+        detail = (root / "moto-g37-power/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '7,000 mAh typical', '6,790 mAh rated',
+                      '4 GB + 64 GB', '8 GB + 128 GB', 'https://www.mi.com/in/product/redmi-15-5g/specs/'):
+            self.assertIn(value, detail)
+        for route in ("index.html", "compare/index.html", "moto-g37-power/index.html"):
+            page = (root / route).read_text(encoding="utf-8")
+            self.assertNotIn("7,000 mAh rated capacity", page)
+            self.assertNotIn("7,000 mAh rated 6,790 mAh", page)
+            self.assertIn("6,790 mAh rated", page)
+
+    def test_vivo_y11_sales_page_uses_india_charging_and_ram_variants(self):
+        page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y11-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,500 mAh typical', '15 W wired charging', '44 W charging',
+                      '4 GB + 64 GB', '4 GB + 128 GB', '1600 × 720'):
+            self.assertIn(value, page)
+
+    def test_vivo_y31_sales_page_compares_ingress_and_indian_variants(self):
+        page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y31-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'IP68 and IP69', 'IP65 for the Y21', '1608 × 720',
+                      '6 GB + 128 GB', '8 GB + 128 GB option not listed for the Y31', 'eMMC 5.1', 'second nano-SIM'):
+            self.assertIn(value, page)
+
+    def test_vivo_y21_sales_page_displays_exact_india_buying_comparison(self):
+        page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y21-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '44 W charging', '15 W for Y11', '6,500 mAh typical',
+                      '8 MP front camera versus 5 MP', '8 GB of physical RAM', '1600 × 720',
+                      'microSD support up to 2 TB', 'charger in the box'):
+            self.assertIn(value, page)
+        duplicate = (PUBLIC / "phones/india-market-demand-q3-2026/vivo-y21-5g/index.html").read_text(encoding="utf-8")
+        self.assertNotIn('id="buyer-comparison"', duplicate)
+
+    def test_redmi_a5_buyer_distinguishes_in_box_chargers_from_maximum(self):
+        page = (PUBLIC / "phones/new-india-mobiles/redmi-a5/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '5,200 mAh typical', '15 W adapter in the box',
+                      '10 W adapter in the box', '3 GB + 64 GB', '4 GB + 128 GB', 'four years of security patches'):
+            self.assertIn(value, page)
+
+    def test_redmi_17c_buyer_compares_launch_os_and_physical_ram(self):
+        page = (PUBLIC / "phones/new-india-mobiles/redmi-17c-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Android 16', 'Android 15', '6 GB of physical RAM', '8 GB + 128 GB',
+                      '33 W charger in the box', '10 W reverse charging', '1600 × 720'):
+            self.assertIn(value, page)
+
+    def test_v80_buyer_uses_exact_indian_variants_and_comparable_battery(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-v80/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '7,200 mAh typical', '7,015 mAh rated minimum', '6,500 mAh typical',
+                      '8 GB of RAM', '512 GB', '50 MP OIS telephoto', 'https://www.vivo.com/in/products/param/v60'):
+            self.assertIn(value, page)
+
+    def test_s2_fe_buyer_matches_vivo_india_capacity_and_variant_mode(self):
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-s2-fe/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '10,000 mAh typical', '9,800 mAh rated', '44 W', '90 W',
+                      '6 GB + 128 GB', '8 GB + 128 GB', 'variant only', 'href="/phones/vivo-t5-pro-5g/"',
+                      'name="robots" content="noindex,follow"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_editorial_curation_and_source_quality(self):
         self.assertEqual(len(self.cards), 232)
         self.assertEqual(len(EDITORIAL_MODEL_KEYS), 50)
@@ -220,7 +421,7 @@ class ResearchSeoTests(unittest.TestCase):
             page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
             self.assertLess(page.index('id="buyer-verdict"'), page.index('id="specifications"'))
             self.assertEqual(page.count('id="buyer-variants"'), 1)
-            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10", "oneplus-13r"}:
+            if slug in {"samsung-galaxy-a36-5g", "iqoo-neo-10", "oneplus-13r", "nothing-phone-3a"}:
                 self.assertIn("confirm current price, stock and seller warranty", page)
             else:
                 self.assertIn("No verified current price is shown", page)
@@ -307,6 +508,460 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('href="/phones/apple-iphone-17-pro/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_nothing_3a_keeps_standard_model_source_and_compares_zoom(self):
+        page = (PUBLIC / "phones/nothing-phone-3a/index.html").read_text(encoding="utf-8")
+        part = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
+        for v in ("2× optical", "4× setting", "3× optical", "phone-3a-pro",
+                  "/phones/samsung-galaxy-a36-5g/"):
+            self.assertIn(v, part)
+        self.assertNotIn('href="/phones/nothing-phone-3a-pro/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_n6_lite_buyer_guide_does_not_label_virtual_ram_or_4g_as_an_upgrade(self):
+        page = (PUBLIC / "phones/oneplus-n6-lite/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "It does not support 5G", "4 GB physical RAM",
+                  "4 GB + 64 GB", "7,000 mAh typical", "up to 5 W wired reverse charging"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_z10_lite_under_15000_uses_exact_oem_source_without_changing_price_status(self):
+        page = (PUBLIC / "phones/under-15000/iqoo-z10-lite-5g/index.html").read_text(encoding="utf-8")
+        for marker in ('id="buyer-verdict"', 'id="buyer-comparison"', 'id="buyer-variants"',
+                       'id="buyer-faq"', "6,000 mAh typical", "iQOO India exact model specifications",
+                       "not an immersion rating", "dated market reference"):
+            self.assertIn(marker, page)
+        self.assertIn('href="/phones/oneplus-n6-lite/"', page)
+        self.assertNotIn("This record holds only the maker", page)
+
+    def test_galaxy_a55_guide_explains_shared_slot_and_india_variants(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a55-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "microSD", "1 TB", "213 g", "8 GB + 128 GB",
+                  "8 GB or 12 GB + 256 GB", "hybrid slot"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-a56-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_pova_curve_buyer_keeps_curved_panel_and_exact_india_variants(self):
+        page = (PUBLIC / "phones/under-15000/tecno-pova-curve-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-verdict"', 'id="buyer-comparison"', '144 Hz AMOLED', '177 g', '7.45 mm', '6 GB / 128 GB', '8 GB / 256 GB', 'POVA Curve 2'):
+            self.assertIn(value, page)
+
+    def test_iqoo_z9x_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/iqoo-z9x-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh typical', '5,870 mAh minimum', '44 W', '128 GB internal storage']:
+            self.assertIn(token, page)
+
+    def test_poco_m7_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/poco-m7-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.88-inch HD+', 'Airtel prepaid-locked', '8 GB physical', '128 GB storage']:
+            self.assertIn(token, page)
+
+    def test_poco_m7_pro_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/poco-m7-pro-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main camera', '120 Hz AMOLED', '8 GB + 256 GB', '1080p at 30 fps']:
+            self.assertIn(token, page)
+
+    def test_poco_x6_neo_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/poco-x6-neo-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '175 g handset', '33 W charger', '12 GB + 256 GB', 'hybrid slot']:
+            self.assertIn(token, page)
+
+    def test_samsung_galaxy_a16_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/samsung-galaxy-a16-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'six generations of OS upgrades', '8 GB + 256 GB', '25 W wall charger', 'M35 5G']:
+            self.assertIn(token, page)
+
+    def test_infinix_note_40x_5g_buyer_detail_uses_exact_india_scope(self):
+        page = (PUBLIC / 'phones/under-15000/infinix-note-40x-5g/index.html').read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6838', 'UFS 2.2', '18 W USB-C', '15 W wireless charging']:
+            self.assertIn(token, page)
+
+    def test_cmf_phone_1_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/cmf-phone-1/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '120 Hz AMOLED', 'removable battery', '6 GB + 128 GB', '8 GB + 128 GB', 'end of major software support', '/p/308336', '/nothing-os']:
+            self.assertIn(token, page)
+
+    def test_infinix_note_40_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/infinix-note-40-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6852', '33 W wired', '15 W wireless', '8 GB physical RAM and 256 GB', 'X6838', '/pages/note-40-5g-specs']:
+            self.assertIn(token, page)
+
+    def test_realme_14x_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/realme-14x-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '5,860 mAh minimum', '45 W wired', '6 GB + 128 GB', '8 GB + 128 GB', 'FHD+ AMOLED']:
+            self.assertIn(token, page)
+
+    def test_mivi_one_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/mivi-one-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'UFS 2.2', 'USB-PD', '18 W charging', 'two Android OS upgrades']:
+            self.assertIn(token, page)
+
+    def test_boltt_ace_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/boltt-ace-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.79-inch', 'three Android OS upgrades', '6 GB + 128 GB', '8 GB + 128 GB', 'EVO as 4G']:
+            self.assertIn(token, page)
+
+    def test_redmi_a7_pro_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/redmi-a7-pro-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,300 mAh typical', '7.5 W wired reverse charging', '6 GB + 128 GB', 'six years of security updates']:
+            self.assertIn(token, page)
+
+    def test_infinix_smart_20_4g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/infinix-smart-20-4g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'X6840', '5,200 mAh', '10 W', 'up to 15 W with compatible equipment', '4 GB + 128 GB']:
+            self.assertIn(token, page)
+
+    def test_poco_c85_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/poco-c85-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '33 W wired charging', '10 W wired reverse charging', '4 GB + 128 GB', '6 GB + 128 GB']:
+            self.assertIn(token, page)
+
+    def test_lava_virat_v1_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/lava-virat-v1-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '198 g', '4 GB + 128 GB', '6 GB + 128 GB', 'itm11c9a497c9644']:
+            self.assertIn(token, page)
+
+    def test_lava_shark_2_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/lava-shark-2-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '4 GB + 64 GB', '6,000 mAh', 'UNISOC T8200', '13 MP', 'itm79ae91cbd2170',
+                      'Arm Mali-G57 MC2 @ 850 MHz', '10 W wall adapter', 'up to 18 W',
+                      'Lava launch release (published copy)', 'rs.-11999">Lava launch release']:
+            self.assertIn(token, page)
+
+    def test_ai_plus_nova_2_5g_buyer_detail_has_india_decision_evidence(self):
+        page = (PUBLIC / "phones/under-15000/ai-plus-nova-2-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '720 × 1600', '4 GB + 64 GB', '6 GB + 128 GB', '8 GB + 128 GB', 'https://aiplusstore.com/products/ai-nova-2-5g', '10 W', '18 W']:
+            self.assertIn(token, page)
+
+    def test_lava_bold_n2_5g_buyer_detail_has_exact_india_evidence(self):
+        page = (PUBLIC / "phones/under-15000/lava-bold-n2-5g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '6.75-inch HD+', '4 GB physical RAM + 64 GB', 'Bold N2 4G', 'itm8645d1f65952e']:
+            self.assertIn(token, page)
+
+    def test_bold_n2_5g_puts_price_and_decision_before_details(self):
+        page = (PUBLIC / "phones/under-15000/lava-bold-n2-5g/index.html").read_text(encoding="utf-8")
+        ids = ("prices", "buyer-verdict", "standout", "specs", "box-and-protection", "before-you-pay", "buyer-faq")
+        positions = []
+        for item in ids:
+            self.assertEqual(page.count(f'id="{item}"'), 1)
+            positions.append(page.index(f'id="{item}"'))
+        self.assertEqual(positions, sorted(positions))
+        for token in ("No verified current price", "10 W wall adapter", "18 W input", "4 GB / 128 GB",
+                      "Skip or compare first if", "spec-tiles-balanced", "#budget-cost"):
+            self.assertIn(token, page)
+        self.assertNotIn("rated 6,000 mAh", page)
+
+    def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
+        page = (PUBLIC / "phones/under-15000/karbonn-rebel-4g/index.html").read_text(encoding="utf-8")
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '7,000 mAh', '18 W charging', '6.75-inch', 'up to 6 GB + 128 GB', '5,200 mAh']:
+            self.assertIn(token, page)
+
+    def test_samsung_galaxy_a06_5g_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/samsung-galaxy-a06-5g/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '90 Hz', '4 GB + 64 GB', '6 GB + 128 GB', 'IP54']:
+                self.assertIn(token, page)
+
+    def test_redmi_13_5g_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/redmi-13-5g/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '33 W', '5,030 mAh', '108 MP', '6 GB + 128 GB', '8 GB + 128 GB']:
+                self.assertIn(token, page)
+
+    def test_redmi_a3x_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/redmi-a3x/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '5,000 mAh', '10 W', '4 GB + 128 GB', '90 Hz']:
+                self.assertIn(token, page)
+
+    def test_samsung_galaxy_f05_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/samsung-galaxy-f05/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP', '4 GB + 64 GB', '25 W', '1 TB']:
+                self.assertIn(token, page)
+
+    def test_redmi_note_13_5g_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/redmi-note-13-5g/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '120 Hz AMOLED', '8 MP', '256 GB', 'UFS 2.2']:
+                self.assertIn(token, page)
+
+    def test_redmi_note_13_pro_5g_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/redmi-note-13-pro-5g/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '200 MP', '67 W', '8 GB + 128 GB', '12 GB + 256 GB']:
+                self.assertIn(token, page)
+
+    def test_samsung_galaxy_s24_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/samsung-galaxy-s24/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '167 g', '4,000 mAh', 'SM-S921B', 'SM-S921EZKIINS', '8 GB + 128 GB']:
+                self.assertIn(token, page)
+
+    def test_samsung_galaxy_s26_ultra_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/samsung-galaxy-s26-ultra/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', 'Privacy Display', '214 g', '12 GB + 256 GB', '16 GB + 1 TB', '167 g']:
+                self.assertIn(token, page)
+
+    def test_xiaomi_14_ultra_buyer_block_keeps_india_language_parity(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/xiaomi-14-ultra/index.html").read_text(encoding="utf-8")
+            for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '75 mm', '120 mm', '16 GB + 512 GB', '90 W', '80 W', '120×']:
+                self.assertIn(token, page)
+
+    def test_f70_base_buyer_detail_does_not_confuse_the_pro(self):
+        page = (PUBLIC / "phones/new-india-mobiles/samsung-galaxy-f70-5g/index.html").read_text(encoding="utf-8")
+        for token in ('id="buyer-verdict"', 'id="buyer-comparison"', 'SM-E176E', '4 GB + 128 GB', '6 GB + 128 GB', 'compatible 25 W charger as sold separately', 'F70 Pro</a> lists 6,000 mAh and 45 W'):
+            self.assertIn(token, page)
+
+    def test_market_redmi_redmi_a7_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/redmi-redmi-a7/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '5,200 mAh typical', '7.5 W wired reverse', '3 GB + 64 GB', 'Redmi A7 4G']:
+            self.assertIn(value, page)
+
+    def test_market_samsung_galaxy_a07_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/samsung-galaxy-a07-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,000 mAh typical', '120 Hz', '6 GB + 128 GB', 'SM-A076B']:
+            self.assertIn(value, page)
+
+    def test_market_samsung_galaxy_a17_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/samsung-galaxy-a17-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '50 MP main camera', '90 Hz', '8 GB + 256 GB', '5 MP ultrawide']:
+            self.assertIn(value, page)
+
+    def test_market_samsung_galaxy_a27_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/samsung-galaxy-a27-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '120 Hz Super AMOLED', '5 MP ultrawide', '8 GB + 256 GB']:
+            self.assertIn(value, page)
+
+    def test_market_vivo_y11_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/vivo-y11-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,500 mAh typical', '15 W charging', '4 GB + 128 GB', '44 W']:
+            self.assertIn(value, page)
+
+    def test_market_vivo_y21_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/vivo-y21-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', '/phones/india-sales-coverage-2026/vivo-y21-5g/#buyer-comparison', 'noindex,follow', '6,500 mAh typical', '44 W', '1600 × 720', '4 GB + 64 GB']:
+            self.assertIn(value, page)
+
+    def test_sales_redmi_redmi_15a_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-sales-coverage-2026/redmi-redmi-15a-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,300 mAh typical', '6 GB + 128 GB', '15 W in-box charger', '3 GB + 64 GB']:
+            self.assertIn(value, page)
+
+    def test_sales_redmi_redmi_a7_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-sales-coverage-2026/redmi-redmi-a7/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '3 GB of physical RAM', '120 Hz', '15 W in-box charger', '4 GB + 128 GB']:
+            self.assertIn(value, page)
+
+    def test_sales_samsung_galaxy_a07_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-sales-coverage-2026/samsung-galaxy-a07-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,000 mAh typical', 'HD+ LCD', '4 GB + 128 GB', '6 GB + 128 GB']:
+            self.assertIn(value, page)
+
+    def test_sales_samsung_galaxy_a17_5g_adds_scoped_buyer_help(self):
+        page = (PUBLIC / 'phones/india-sales-coverage-2026/samsung-galaxy-a17-5g/index.html').read_text(encoding="utf-8")
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', 'optical stabilization on the main camera', '90 Hz', '6 GB + 128 GB', '8 GB + 256 GB']:
+            self.assertIn(value, page)
+
+    def test_market_poco_x8_5g_makes_variant_scope_clear(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/poco-x8-5g/index.html').read_text(encoding="utf-8")
+        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '9,000 mAh', '8,340 mAh', '6 GB + 128 GB', '8 GB + 256 GB', '6,550 mAh']:
+            self.assertIn(value, page)
+
+    def test_recent_karbonn_rebel_makes_variant_scope_clear(self):
+        page = (PUBLIC / 'phones/new-india-mobiles/karbonn-rebel/index.html').read_text(encoding="utf-8")
+        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '7,000 mAh', '18 W charging', '6,000 mAh', '120 Hz']:
+            self.assertIn(value, page)
+
+    def test_recent_karbonn_rebel_pro_makes_variant_scope_clear(self):
+        page = (PUBLIC / 'phones/new-india-mobiles/karbonn-rebel-pro/index.html').read_text(encoding="utf-8")
+        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '120 Hz screen', '20 W charging', '6,000 mAh', 'handset weight confirmed']:
+            self.assertIn(value, page)
+
+    def test_recent_motorola_signature_27_makes_variant_scope_clear(self):
+        page = (PUBLIC / 'phones/new-india-mobiles/motorola-signature-27/index.html').read_text(encoding="utf-8")
+        for value in ['buyer-verdict', 'buyer-comparison', 'index,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter']:
+            self.assertIn(value, page)
+
+    def test_remaining_market_apple_iphone_17(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/apple-iphone-17/index.html').read_text(encoding="utf-8")
+        for value in ('up to 120 Hz', 'noindex,follow', 'id="buyer-comparison"', 'https://support.apple.com/en-in/125089', 'https://support.apple.com/en-in/125090'):
+            self.assertIn(value, page)
+
+    def test_remaining_market_redmi_redmi_15a_5g(self):
+        page = (PUBLIC / 'phones/india-market-demand-q3-2026/redmi-redmi-15a-5g/index.html').read_text(encoding="utf-8")
+        for value in ('six years of security updates', 'noindex,follow', 'id="buyer-comparison"', 'https://www.mi.com/in/product/redmi-15a-5g/specs/', 'https://www.vivo.com/in/products/param/y21-5g'):
+            self.assertIn(value, page)
+
+    def test_remaining_sales_oppo_a6x_5g(self):
+        page = (PUBLIC / 'phones/india-sales-coverage-2026/oppo-a6x-5g/index.html').read_text(encoding="utf-8")
+        for value in ('6,335 mAh rated', 'noindex,follow', 'id="buyer-comparison"', 'https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/', 'https://www.vivo.com/in/products/param/y21-5g'):
+            self.assertIn(value, page)
+
+    def test_remaining_recent_realme_p4s_lite(self):
+        page = (PUBLIC / 'phones/new-india-mobiles/realme-p4s-lite/index.html').read_text(encoding="utf-8")
+        for value in ('6,820 mAh rated', 'noindex,follow', 'id="buyer-comparison"', 'https://www.realme.com/in/realme-p4s-lite/specs', 'https://infinixmobiles.in/products/smart-20'):
+            self.assertIn(value, page)
+
+    def test_oneplus_12_buying_guide_keeps_india_zooms_and_variants_distinct(self):
+        for prefix in ("", "hi/"):
+            page = (PUBLIC / f"{prefix}phones/oneplus-12/index.html").read_text(encoding="utf-8")
+            for item in ('id="buyer-verdict"', 'id="buyer-comparison"', "3×", "6×", "220 g", "206 g", "16 GB + 512 GB",
+                         "https://www.oneplus.in/12/specs", "https://www.oneplus.in/13r/specs", "https://www.oneplus.in/13/specs",
+                         f'/{prefix}phones/oneplus-13r/', f'/{prefix}phones/oneplus-13/'):
+                self.assertIn(item, page)
+            self.assertEqual(page.count('id="buyer-verdict"'), 1)
+            self.assertEqual(page.count('id="buyer-comparison"'), 1)
+
+    def test_redmi_note_14_buyer_guide_uses_exact_india_oem_sources(self):
+        page = (PUBLIC / "phones/redmi-note-14-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "Sony LYT-600", "2× in-sensor zoom", "IP64", "IP68",
+                  "8 GB + 128 GB", "8 GB + 256 GB", "mi.com/in/product/redmi-note-14-pro-5g/specs/"):
+            self.assertIn(v, page)
+        self.assertNotIn('href="/phones/redmi-note-14-pro-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_f36_guide_does_not_confuse_charging_or_main_camera(self):
+        page = (PUBLIC / "phones/samsung-galaxy-f36-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "50 MP", "6 GB or 8 GB + 128 GB", "8 GB + 256 GB",
+                  "25 W", "45 W", "120 Hz Super AMOLED", "six years of security updates"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-a36-5g/"', page)
+        self.assertIn('href="/phones/samsung-galaxy-f70e-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_f70e_guide_explains_ip54_and_two_ram_options(self):
+        page = (PUBLIC / "phones/samsung-galaxy-f70e-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "6,000 mAh typical", "4 GB + 128 GB",
+                  "6 GB + 128 GB", "IP54", "not immersion"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-f36-5g/"', page)
+        self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_vivo_t4x_guide_keeps_rated_and_typical_distinct(self):
+        page = (PUBLIC / "phones/vivo-t4x-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "6,500 mAh typical", "6,360 mAh rated", "44 W",
+                  "4K recording at 30 fps", "LCD, not AMOLED", "8 GB + 256 GB"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/redmi-note-14-5g/"', page)
+        self.assertIn('href="/phones/under-15000/iqoo-z10-lite-5g/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_poco_x7_pro_buyer_guide_distinguishes_india_and_global_capacity(self):
+        page = (PUBLIC / "phones/poco-x7-pro/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "6,550 mAh typical", "6,410 mAh rated", "6,000 mAh typical",
+                  "8 GB + 256 GB", "12 GB + 256 GB", "itm8fdd9bc638443"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/iqoo-neo-10/"', page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_f70_pro_keeps_camera_resolutions_and_ip_uncertainty_separate(self):
+        page = (PUBLIC / "phones/samsung-galaxy-f70-pro-5g/index.html").read_text(encoding="utf-8")
+        for v in ('id="buyer-comparison"', "50 MP + 5 MP + 2 MP", "5,830 mAh rated",
+                  "6,000 mAh typical", "45 W", "8 GB + 256 GB", "do not assign an IP rating"):
+            self.assertIn(v, page)
+        self.assertIn('href="/phones/samsung-galaxy-f70e-5g/"', page)
+        self.assertNotIn("✓ IP54 rated", page)
+        self.assertNotIn("✓ IP64 rated", page)
+        self.assertIn("neither is confirmed for this variant", page)
+        hi = (PUBLIC / "hi/phones/samsung-galaxy-f70-pro-5g/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("✓ IP54 रेटिंग", hi)
+        self.assertNotIn("✓ IP64 रेटिंग", hi)
+        verified = (PUBLIC / "phones/samsung-galaxy-f70e-5g/index.html").read_text(encoding="utf-8")
+        self.assertIn("✓ IP54 rated", verified)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_m17_buying_guide_distinguishes_m17e_and_hybrid_slot(self):
+        page = (PUBLIC / "phones/samsung-galaxy-m17-5g/index.html").read_text(encoding="utf-8")
+        for text in ('id="buyer-comparison"', "5 MP (f/2.2)", "Six generations of OS upgrades",
+                     "30 September 2031", "4 GB + 128 GB", "8 GB + 128 GB",
+                     "A memory card takes the second SIM slot.",
+                     'href="/phones/samsung-galaxy-m17e-5g/"'):
+            self.assertIn(text, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_m17e_buyer_guide_separates_refresh_panel_and_ois(self):
+        page = (PUBLIC / "phones/samsung-galaxy-m17e-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '6,000 mAh typical', '120 Hz', 'HD+ PLS LCD',
+                      'no optical stabilisation', 'a depth camera', 'six generations of OS upgrades',
+                      '4 GB + 128 GB', '6 GB + 128 GB', 'href="/phones/samsung-galaxy-m17-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_a35_buyer_guide_sets_hybrid_slot_and_software_tradeoffs(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a35-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'MicroSD up to 1 TB', '8 MP ultrawide',
+                      '8 GB + 256 GB', 'sold separately', 'not from the day you buy it',
+                      'href="/phones/samsung-galaxy-a36-5g/"', 'href="/phones/samsung-galaxy-a55-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_a27_guide_preserves_exact_variants_and_rated_battery(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a27-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'MicroSD up to 2 TB', '4,860 mAh rated minimum',
+                      'initial global launch', '6 GB + 128 GB', '8 GB + 256 GB',
+                      'href="/phones/samsung-galaxy-a36-5g/"', 'href="/phones/samsung-galaxy-a35-5g/"',
+                      'Samsung+Galaxy+A27+5G+8GB+RAM+256GB+storage', 'creativecommons.org/licenses/by/4.0'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_a37_has_confirmed_chip_and_preserves_india_sources(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a37-5g/index.html").read_text(encoding="utf-8")
+        hindi = (PUBLIC / "hi/phones/samsung-galaxy-a37-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', 'Samsung Exynos 1480', 'CPU clock', '8 GB + 256 GB',
+                      '12 GB + 256 GB', 'Interim_Report.pdf#page=174', 'creativecommons.org/licenses/by/4.0',
+                      'href="/phones/samsung-galaxy-a36-5g/"'):
+            self.assertIn(value, page)
+        self.assertIn('Samsung Exynos 1480', hindi)
+        self.assertNotIn('chip name not confirmed', page)
+        self.assertNotIn('चिपसेट का नाम पक्का नहीं', hindi)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_galaxy_a57_buyer_guide_keeps_india_configuration_links_and_photo(self):
+        page = (PUBLIC / "phones/samsung-galaxy-a57-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '179 g', '12 MP ultrawide', '8 GB + 256 GB',
+                      '12 GB + 256 GB', 'href="/phones/samsung-galaxy-a37-5g/"',
+                      'Samsung+Galaxy+A57+5G+12GB+RAM+256GB+storage', 'creativecommons.org/licenses/by/4.0'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_realme_p4_lite_5g_guide_uses_exact_india_model(self):
+        page = (PUBLIC / "phones/realme-p4-lite-5g/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '7,000 mAh typical', '6,820 mAh rated',
+                      'up to 144 Hz', 'eMMC 5.1', '4 GB + 64 GB', '6 GB + 128 GB',
+                      'href="/phones/under-15000/iqoo-z10-lite-5g/"',
+                      'https://www.realme.com/in/realme-p4-lite-5g/specs'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_iqoo_13_buyer_guide_uses_india_capacity_and_separates_refresh_from_frame_rate(self):
+        page = (PUBLIC / "phones/iqoo-13/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '3168 × 1440', 'dedicated 2×', '6,000 mAh',
+                      '213 g', '7,000 mAh typical India battery', 'frame interpolation separately', '16 GB + 512 GB',
+                      'href="/phones/iqoo-neo-10/"', 'https://shop.iqoo.com/in/product/2052'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_motorola_edge_60_fusion_buyer_guide_keeps_india_storage_distinction(self):
+        page = (PUBLIC / "phones/motorola-edge-60-fusion/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '2712 × 1220', '5,500 mAh', 'no NFC',
+                      'RAM Boost', 'portable storage for media files', '12 GB + 256 GB',
+                      'href="/phones/samsung-galaxy-a36-5g/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
+    def test_motorola_signature_guide_stays_distinct_from_signature_27(self):
+        page = (PUBLIC / "phones/motorola-signature/index.html").read_text(encoding="utf-8")
+        for value in ('id="buyer-comparison"', '3× optical', '100× zoom number is not optical',
+                      '90 W wired', '50 W wireless', '186 g', '16 GB + 1 TB',
+                      'href="/phones/new-india-mobiles/motorola-signature-27/"'):
+            self.assertIn(value, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
@@ -349,7 +1004,10 @@ class ResearchSeoTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+                if slug.endswith("lava-virat-v1-pro-5g"):
+                    self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
+                else:
+                    self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
                 self.assertIn(marker, page)
                 self.assertIn(cue, page)
                 self.assertNotIn('"@type": "Offer"', page)
@@ -401,7 +1059,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 8 + len(expected_under25),  # +1: /phones/all/ repository
+            len(self.selected) + 9 + len(expected_under25),  # includes the approved Motorola Signature 27 detail
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)

@@ -11,6 +11,23 @@ from __future__ import annotations
 
 import html
 import re
+from urllib.parse import urlencode, urlsplit
+
+_MAKER_HOSTS = {
+    "samsung.com", "news.samsung.com", "oneplus.in", "oneplus.com",
+    "mi.com", "po.co", "vivo.com", "vivonewsroom.in", "motorola.in",
+    "motorola.com", "nothing.tech", "in.nothing.tech", "realme.com",
+    "oppo.com", "iqoo.com", "google.com", "store.google.com", "lava.in",
+    "lavamobiles.com", "infinixmobility.com", "tecno-mobile.com",
+}
+
+def _maker_source(url):
+    try:
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").casefold().removeprefix("www.")
+        return parsed.scheme == "https" and any(host == h or host.endswith("." + h) for h in _MAKER_HOSTS)
+    except ValueError:
+        return False
 
 # metric id -> (spec key, English label, Hindi label, kind)
 METRICS = {
@@ -323,12 +340,12 @@ FOCUS = {
     "क्योंकि आपने कहा बैटरी ज़्यादा ज़रूरी है। ये Samsung के बाद दिखाए गए हैं ताकि आप देख सकें कि बैटरी का फ़ायदा ब्रांड बदलने लायक है या नहीं।")]),
  "5g mobile under 30000": _f(
   "Nearly every phone at this price says 5G now, so the label alone won't help you choose. What separates them is how long they'll stay supported, so this page sorts by the maker's security-update promise.",
-  "इस दाम पर लगभग हर फोन 5G कहता है, इसलिए सिर्फ़ यह लेबल चुनने में मदद नहीं करता। फ़र्क इस बात से पड़ता है कि वे कितने साल सपोर्ट में रहेंगे, इसलिए यह पेज निर्माता के सिक्योरिटी अपडेट वादे से क्रम बनाता है।",
-  ["security", "battery"], ["security", "chip", "battery", "charging"], ["security", "battery"],
+  "इस budget में लगभग हर फोन 5G है, इसलिए सिर्फ़ 5G लिखा देखकर चुनना ठीक नहीं। पहले देखें: कितने साल security updates मिलेंगे, battery कितनी बड़ी है, और आपके इलाके में सही India variant के bands काम करेंगे या नहीं.",
+  ["charging", "security", "battery"], ["security", "chip", "battery", "charging", "panel"], ["security", "battery"],
   [("Will 5G work on Jio and Airtel?",
     "Most recent phones support the main Indian 5G bands, but check the exact India model's band list on the maker's page if you travel or use a smaller operator.",
     "क्या 5G Jio और Airtel पर चलेगा?",
-    "ज़्यादातर नए फोन भारत के मुख्य 5G बैंड लेते हैं, पर अगर सफ़र करते हैं या छोटा ऑपरेटर है तो निर्माता पेज पर सटीक India मॉडल के बैंड देखें।"),
+    "Jio और Airtel पर चलना सिर्फ़ 5G label से तय नहीं होता। अपने exact India model के bands को operator की list से मिलाएँ; छोटा operator या अलग शहर हो तो यह check और ज़रूरी है।"),
    ("Does 5G drain the battery faster?",
     "It can, especially in weak-signal areas. You can switch to 4G in settings when you don't need the speed.",
     "क्या 5G से बैटरी जल्दी ख़त्म होती है?",
@@ -668,7 +685,26 @@ def _flag(value):
 
 def metric_value(card, metric, spec):
     key = METRICS[metric][0]
-    return spec(card, key)
+    value = spec(card, key)
+    if value is not None:
+        return value
+    # Reuse descriptive manufacturer fields only when their source is an
+    # approved maker URL; never infer from an unattributed retailer card.
+    if metric not in {"battery", "screen"}:
+        return None
+    fields = card.get("specifications") or {}
+    keys = ("battery_and_charging", "battery_capacity_description") if metric == "battery" else ("display_size_description",)
+    for fallback_key in keys:
+        item = fields.get(fallback_key) or {}
+        if not _maker_source(item.get("source_url")):
+            continue
+        text = str(item.get("value") or "")
+        match = (re.search(r"(\d{3,5})\s*mAh", text, re.I)
+                 if metric == "battery" else
+                 re.search(r"(\d+(?:\.\d+)?)\s*[- ]?(?:inch|inches|\")", text, re.I))
+        if match:
+            return float(match.group(1))
+    return None
 
 
 def fmt(metric, value, hi=False):
@@ -684,6 +720,18 @@ def fmt(metric, value, hi=False):
         from python.phone_research_pages import specification_value
         key = METRICS[metric][0]
         text = specification_value(key, {"value": value})
+        if key == "display_type":
+            lower = text.casefold()
+            if "curved" in lower or "two curved edges" in lower:
+                return "Curved AMOLED" if "amoled" in lower else "Curved display"
+            if "flexible" in lower or "dt-star" in lower:
+                return "Flexible AMOLED" if "amoled" in lower else "Flexible display"
+            if "lcd" in lower:
+                return "LCD"
+            if "amoled" in lower:
+                return "AMOLED"
+        if key == "chipset":
+            text = re.sub(r"\s+Mobile Platform\b", "", text, flags=re.I).strip()
         if key == "chipset" and re.search(r"ghz", text, re.I) and not re.search(
                 r"snapdragon|exynos|dimensity|helio|bionic|tensor|mediatek|unisoc|\bA\d{2}\b", text, re.I):
             # Some maker pages give only CPU clock speeds; don't present them as a chip name.
@@ -733,16 +781,18 @@ def sort_phrase(sort, hi=False):
     return SORT_PHRASE.get(first, SORT_PHRASE["battery"])[int(hi)]
 
 
-def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15):
-    # Keep the overview narrow enough to read on a phone: at most three metric
-    # columns, and no separate Variant column (the variant is in each spec card).
-    cols = list(cols)[:3]
+def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15, max_cols=3, name_for=None):
+    # Keep the default overview narrow enough to read on a phone. Specialist
+    # pages may opt into a wider, still horizontal comparison table.
+    cols = list(cols)[:max_cols]
+    name_for = name_for or model_title
     head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
     body = []
     for card in rows[:limit]:
-        name = model_title(card)
+        name = name_for(card)
         url = link_for(card)
-        cell = f'<a href="{esc(url)}">{esc(name)}</a>' if url else esc(name)
+        cell_url = url or ('/?' + urlencode({'q': name}) + '#mobileResearchSearch')
+        cell = f'<a href="{esc(cell_url)}">{esc(name)}</a>'
         tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
         body.append(f"<tr><th scope=\"row\">{cell}</th>{tds}</tr>")
     more = ""
@@ -812,7 +862,7 @@ def dedupe_rows(rows, spec, model_title):
     return kept
 
 
-def number_notes(rows, notes, spec, model_title, hi=False):
+def number_notes(rows, notes, spec, model_title, hi=False, *, remaining=False):
     n = len(rows)
     out = []
     if not rows:
@@ -866,7 +916,10 @@ def number_notes(rows, notes, spec, model_title, hi=False):
             line = (f"{sup}: {model_title(pick[0])} ({val})। इन फोन में दायरा {span}।" if hi
                     else f"{sup}: {model_title(pick[0])} at {val}. Range across these phones: {span}.")
         missing = n - len(nums)
-        if missing:
+        if missing and remaining:
+            line += (f" बाकी {missing} {'फ़ोन' if missing == 1 else 'फ़ोनों'} में यह जानकारी निर्माता पेज पर दर्ज नहीं मिली।" if hi
+                     else f" The remaining {missing} {'phone has' if missing == 1 else 'phones have'} no maker-stated figure.")
+        elif missing:
             line += (f" {missing} फोन में यह जानकारी निर्माता पेज पर नहीं मिली।" if hi
                      else f" {missing} {'phone has' if missing == 1 else 'phones have'} no maker-stated figure.")
         out.append(line)

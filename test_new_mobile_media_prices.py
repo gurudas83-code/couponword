@@ -48,7 +48,8 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 self.assertIn("NOT AN ACTUAL PRODUCT PHOTO", artwork)
                 self.assertNotIn("<image", artwork)
                 html = (target / row["detail_url"].lstrip("/") / "index.html").read_text("utf-8")
-                self.assertIn('name="robots" content="noindex,follow"', html)
+                robots = "index,follow" if row["model_key"] == "motorola|signature 27" else "noindex,follow"
+                self.assertIn(f'name="robots" content="{robots}"', html)
                 self.assertIn(row["research_art_url"], html)
                 if row["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
                     self.assertIn("confirm current price, stock and seller warranty at the store", html)
@@ -56,7 +57,11 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                     self.assertNotIn("Dated budget reference:", html)
                 else:
                     self.assertIn("Current price unavailable", html)
-                amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] in {"vivo|x fold6", "redmi|a5"} else "Search Amazon")
+                if row["model_key"] == "karbonn|rebel":
+                    amazon_cta = "Check Amazon price for Champagne (4 GB / 128 GB)"
+                    self.assertIn('href="https://www.amazon.in/dp/B0HMRVGQLQ?tag=guru07cc-21"', html)
+                else:
+                    amazon_cta = ("Check Latest Price on Amazon" if row["model_key"] in {"vivo|x fold6", "redmi|a5"} else "Search Amazon")
                 self.assertIn(amazon_cta, html)
                 self.assertIn("Search Flipkart", html)
                 self.assertIn("Search Croma", html)

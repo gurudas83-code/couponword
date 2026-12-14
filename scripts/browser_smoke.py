@@ -53,6 +53,32 @@ def run(root: Path):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
             try:
+                static_home = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
+                static_home.goto(url, wait_until="domcontentloaded", timeout=30000)
+                assert static_home.locator("#mobileResearchNew").is_visible()
+                recent_links = static_home.locator("#mobileResearchNewGrid h3 a")
+                assert recent_links.count() == 6
+                assert len(set(recent_links.evaluate_all("links => links.map(a => a.getAttribute('href'))"))) == 6
+                assert static_home.locator('a[href="/phones/all/"]').count() > 0
+                assert "India phone repository: all" not in static_home.content()
+                for status in ("Loading recently added phones", "Loading verified mobile research",
+                               "Loading phone catalogue", "Loading existing mobile research"):
+                    assert status not in static_home.content(), status
+                more_gaming_tvs = static_home.locator(".cw-pick-more-tvs")
+                assert more_gaming_tvs.get_attribute("open") is None
+                assert more_gaming_tvs.locator("article:visible").count() == 0
+                more_gaming_tvs.locator("summary").click()
+                assert more_gaming_tvs.locator("article:visible").count() > 0
+                assert static_home.evaluate("document.documentElement.scrollWidth") <= 398
+                static_home.close()
+
+                offline_feeds = browser.new_page(viewport={"width": 390, "height": 844})
+                offline_feeds.route("**/data/*research*.json*", lambda route: route.abort())
+                offline_feeds.goto(url, wait_until="domcontentloaded", timeout=30000)
+                assert offline_feeds.locator("#mobileResearchNewGrid h3 a:visible").count() == 6
+                assert offline_feeds.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').is_visible()
+                offline_feeds.close()
+
                 for width in (390, 768, 1440):
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     page_errors = []
@@ -206,7 +232,7 @@ def run(root: Path):
                         "document.querySelector('#mobileResearchNewCount').textContent.includes('23 recently added phones')",
                         timeout=20000,
                     )
-                    assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 23, width
+                    assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 6, width
                     assert page.locator(".hero-stats strong").all_text_contents() == expected_stats, width
                     page.wait_for_function(
                         "() => window.CouponWorldMobileResearch.search('POCO X6 Neo 5G').some("
@@ -217,7 +243,8 @@ def run(root: Path):
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy M36 5G').filter("
                         "x => x.card.model_key === 'samsung|galaxy m36 5g').length === 1"
                     ), width
-                    assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 23, width
+                    assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 6, width
+                    assert "23 recently added phones" in page.locator("#mobileResearchNewCount").inner_text(), width
                     if width == 390:
                         for name, key, slug in (
                             ("Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"),
@@ -233,28 +260,13 @@ def run(root: Path):
                             page.evaluate("(name) => { window.CouponWorldMobileResearch.submit('top 3 ' + name + ' under 15000'); }", name)
                             if key not in newly_reviewed_refs:
                                 assert page.locator("#mobileResearchResults .research-top3-result").count() == 0, name
-                    more_phones = page.locator("#mobileResearchNewGrid details.recent-mobile-more")
-                    more_phones.evaluate("details => { details.open = true; }")
-                    new_cards = page.locator("#mobileResearchNewGrid [data-mobile-model-card]")
-                    for card in new_cards.all():
-                        image = card.locator(
-                            "img[src^='/assets/phone-photos/'], "
-                            "img[src^='/assets/phone-illustrations/'], "
-                            "img[src^='/assets/new-mobile-art/']"
-                        )
-                        assert image.count() == 1, width
-                        assert image.evaluate("img => img.getBoundingClientRect().height") >= 180, width
-                        assert card.locator("h3").evaluate(
-                            "heading => parseFloat(getComputedStyle(heading).fontSize)"
-                        ) >= 20, width
-                        src = image.get_attribute("src") or ""
-                        text = card.text_content() or ""
-                        if src.startswith("/assets/phone-photos/"):
-                            assert "Model photo:" in text, width
-                        elif src.startswith("/assets/phone-illustrations/"):
-                            assert "AI illustration" in text, width
-                    more_phones.evaluate("details => { details.open = false; }")
-                    assert "Price unavailable" in page.locator("#mobileResearchNewGrid").text_content(), width
+                    recent_preview = page.locator("#mobileResearchNewGrid")
+                    assert recent_preview.locator("article.cw-home-recent-brief").count() == 6, width
+                    assert recent_preview.locator("img, details, button").count() == 0, width
+                    assert page.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').count() == 1, width
+                    assert page.locator('#indiaPhoneSources a[href="/phones/"]').count() == 1, width
+                    assert page.locator('#indiaPhoneSources h3 a').count() == 0, width
+                    assert "current prices not verified here" in page.locator("#mobileResearchNew").inner_text().lower(), width
                     assert page.evaluate(
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy F70 5G').some("
                         "item => item.card.model_key === 'samsung|galaxy f70 5g' && item.card.market_intake === true)"
@@ -713,7 +725,14 @@ def run(root: Path):
                         page.locator('.cw-earbud-index a[href="#eb20"]').click()
                         assert page.evaluate("location.hash") == "#eb20"
                         assert page.locator("#eb20").is_visible()
-                        assert "5.4" in page.locator("#eb20").inner_text()
+                        specs = page.locator("#eb20 details.cw-earbud-specs")
+                        assert specs.get_attribute("open") is None
+                        assert not specs.locator("dl").is_visible()
+                        specs.locator("summary").click()
+                        assert specs.locator("dl").is_visible()
+                        assert "5.4" in specs.locator("dl").inner_text()
+                        specs.locator("summary").click()
+                        assert not specs.locator("dl").is_visible()
                         page.locator('.cw-blind-compare summary').first.click()
                         assert page.locator(".cw-earbud-table tbody tr").count() == 20
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
@@ -722,6 +741,19 @@ def run(root: Path):
                         page.locator("#cr-grid input[data-compare]").nth(1).check()
                         assert page.locator("#cr-comparison-table table tbody tr").count() >= 3
                         assert page.locator(".purchase-cta, .shop-button").count() == 0
+                    page.goto(url + "answers/", wait_until="domcontentloaded", timeout=30000)
+                    find_question = page.locator("#cw-answer-query")
+                    find_question.wait_for(state="visible", timeout=8000)
+                    shown_questions = page.locator("#cw-answer-links li:visible")
+                    assert shown_questions.count() == 48, width
+                    find_question.fill("battery")
+                    assert 0 < shown_questions.count() < 48, width
+                    find_question.fill("no-such-mobile-question")
+                    assert shown_questions.count() == 0
+                    assert "No matches" in page.locator("#cw-answer-count").inner_text()
+                    find_question.fill("")
+                    assert shown_questions.count() == 48
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     # One indexable editorial page lists the 15 added official sources,
                     # rather than manufacturing thin product SEO pages.
                     page.goto(url + "phones/new-india-mobiles/", wait_until="domcontentloaded", timeout=30000)
@@ -772,8 +804,9 @@ def run(root: Path):
                         assert response.status == 404, removed
                     page.goto(url, wait_until="domcontentloaded")
                     recent_links = page.locator("#indiaPhoneSources article h3 a[href^='/phones/new-india-mobiles/']")
-                    assert recent_links.count() == 15, width
-                    assert len(set(recent_links.evaluate_all("links => links.map(link => link.href)"))) == 15
+                    assert recent_links.count() == 0, width
+                    assert page.locator("#indiaPhoneSources").get_by_role("link", name="Browse the full phone catalogue").is_visible(), width
+                    assert "Source-checked phone answers" in page.locator("#indiaPhoneSources").inner_text(), width
                     watch_link = page.locator("#indiaPhoneSources a[href='/seo/india-30-phone-price-watch.html']")
                     assert watch_link.is_visible(), width
                     hero_phone = page.locator(".hero-copy h1 img[src$='phone-in-magnifier.webp']")
@@ -847,18 +880,117 @@ def run(root: Path):
                         }""")
                         assert dimensions["body"] >= dimensions["available"] - 2, (width, dimensions)
                         assert dimensions["body"] > 180, (width, dimensions)
-                    # Each audit card uses the same disclosed generic thumbnail.
+                    # The buyer comparison remains visible above the collapsed market audit.
                     page.goto(url + "phones/under-15000/#india-eighteen-audit", wait_until="domcontentloaded")
-                    audit_cards = page.locator("#india-eighteen-audit article[data-audit-state]")
+                    assert page.locator("#compare-india-variants tbody tr").count() == 4
+                    assert page.locator("#u15-buyer-guide").is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
+                    table_region = page.locator(".cw-u15-table")
+                    if width < 900:
+                        assert table_region.evaluate("el => el.scrollWidth > el.clientWidth"), width
+                    assert page.locator(".cw-u15-research-order").get_attribute("open") is None
+                    mobile_layout = page.locator(".cw-u15-cost").evaluate("""el => {
+                        const inputs = [...el.querySelectorAll("input:not([type=checkbox]),select")].filter(n => n.getClientRects().length);
+                        const rect = n => n.getBoundingClientRect();
+                        const within = inputs.every(n => rect(n).right <= rect(el).right
+                            && rect(n).right <= rect(n.closest("label")).right + 1 && rect(n).height >= 44);
+                        const separate = inputs.every((n,i) => inputs.slice(i+1).every(m => {
+                            const a = rect(n), b = rect(m);
+                            return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+                        }));
+                        return {within,separate,columns:getComputedStyle(el.querySelector(".cw-u15-cost-inputs")).gridTemplateColumns.split(" ").length};
+                    }""")
+                    assert mobile_layout == {"within": True, "separate": True, "columns": 1 if width < 672 else 2}, (width, mobile_layout)
+                    market_audit = page.locator(".u15-market-audit").filter(has=page.locator("a.compare-button"))
+                    assert market_audit.get_attribute("open") is None
+                    market_audit.locator(":scope > summary").click()
+                    assert market_audit.get_attribute("open") is not None
+                    compare_links = page.locator("main.u15 a.compare-button")
+                    assert compare_links.count() == 16, width
+                    for link in compare_links.all():
+                        assert link.evaluate("""el => {
+                            const style = getComputedStyle(el);
+                            return style.color === "rgb(37, 45, 50)" && style.backgroundColor === "rgba(0, 0, 0, 0)"
+                                && el.getBoundingClientRect().height >= 44;
+                        }"""), width
+                    market_audit.locator(":scope > summary").click()
+                    assert market_audit.get_attribute("open") is None
+                    mode = page.locator("#u15-mode")
+                    assert mode.input_value() == "checkout"
+                    assert not page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_disabled()
+                    page.locator("#u15-checkout").fill("14999")
+                    extras = page.locator("#u15-add-extras")
+                    assert not page.locator("#u15-adapter").is_visible() and page.locator("#u15-adapter").is_disabled()
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "14,999" in page.locator("#u15-cost-result").inner_text()
+                    charger_estimate = page.get_by_role("button", name="Add ₹1,200 charger estimate")
+                    charger_estimate.click()
+                    assert extras.is_checked() and page.locator("#u15-adapter").input_value() == "1200"
+                    assert "16,199" in page.locator("#u15-cost-result").inner_text()
+                    charger_estimate.click()
+                    assert "16,199" in page.locator("#u15-cost-result").inner_text()  # no double add
+                    extras.uncheck()
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "14,999" in page.locator("#u15-cost-result").inner_text()
+                    extras.check()
+                    page.locator("#u15-adapter").fill("0.50")
+                    page.locator("#u15-accessories").fill("0.50")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "Exactly ₹15,000" in answer and "store amount" in answer, answer
+                    page.get_by_role("button", name="Reset", exact=True).last.click()
+                    assert not extras.is_checked() and not page.locator("#u15-adapter").is_visible()
+                    mode.select_option("estimate")
+                    extras.check()
+                    assert not page.locator("#u15-checkout").is_visible()
+                    assert page.locator("#u15-fees").is_visible() and page.locator("#u15-fees").is_enabled()
+                    page.locator("#u15-preset").select_option("14999")
+                    page.locator("#u15-adapter").fill("100")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "dated phone price" in answer and "15,099" in answer and "over ₹15,000" in answer and "Unknown store fees" in answer, answer
+                    page.locator("#u15-price").fill("14000")
+                    page.locator("#u15-adapter").fill("1299")
+                    page.locator("#u15-fees").fill("100")
+                    page.locator("#u15-bank").fill("800")
+                    page.locator("#u15-exchange").fill("1000")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "13,599" in answer and "1,401" in answer and "Unknown store fees" not in answer, answer
+                    mode.select_option("checkout")
+                    page.locator("#u15-checkout").fill("14000")
+                    page.get_by_role("button", name="Calculate total").click()
+                    answer = page.locator("#u15-cost-result").inner_text()
+                    assert "15,299" in answer and "over ₹15,000" in answer, answer
+                    extras.uncheck()
+                    page.get_by_role("button", name="Calculate total").click()
+                    assert "14,000" in page.locator("#u15-cost-result").inner_text()
+                    page.get_by_role("button", name="Reset", exact=True).last.click()
+                    assert not page.locator("#u15-cost-result").inner_text()
+                    assert mode.input_value() == "checkout" and not page.locator("#u15-fees").is_visible()
+                    audit = page.locator("#india-eighteen-audit")
+                    audit_cards = audit.locator("article[data-audit-state]")
                     assert audit_cards.count() == 18, width
+                    assert audit.get_attribute("open") is None and not audit_cards.first.is_visible()
+                    assert audit.locator("img").count() == 0
+                    audit.locator(":scope > summary").click()
+                    assert audit_cards.first.is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     more = audit_cards.first.locator("details")
                     assert more.get_attribute("open") is None
                     more.locator("summary").click()
-                    thumbnail = audit_cards.first.locator(".audit-phone-name-row img")
-                    thumbnail.scroll_into_view_if_needed()
-                    assert thumbnail.evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
+                    assert audit_cards.first.locator(".cw-u15-card-facts").is_visible()
+                    if width == 390:
+                        no_js = browser.new_page(java_script_enabled=False, viewport={"width": width, "height": 844})
+                        try:
+                            no_js.goto(url + "phones/under-15000/", wait_until="domcontentloaded")
+                            native_audit = no_js.locator("#india-eighteen-audit")
+                            assert native_audit.get_attribute("open") is None
+                            native_audit.locator(":scope > summary").press("Enter")
+                            assert native_audit.get_by_role("heading", name="Samsung Galaxy M35 5G").is_visible()
+                        finally:
+                            no_js.close()
                     label = "Original generic artwork · NOT an actual model photo"
-                    assert " ".join(audit_cards.first.locator(".audit-phone-illustration figcaption").inner_text().split()) == label, width
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width
@@ -880,6 +1012,144 @@ def run(root: Path):
                         page.goto(url + phone_hub, wait_until="domcontentloaded")
                         assert page.locator(".phone-catalogue-card").count() == 50
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    boltt = "phones/under-15000/boltt-ace-5g/"
+                    page.goto(url + boltt, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + boltt
+                    headings = page.locator("main > section.review-box:has(h2)")
+                    assert headings.count() == 5, width
+                    assert headings.evaluate_all("(els) => els.map(el => el.id)") == [
+                        "prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"
+                    ], width
+                    assert page.locator("#price-first-specs tbody tr").count() == 6, width
+                    assert page.locator("#prices tbody tr").count() == 3, width
+                    # Visibility alone can pass for white text on white.
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("h1").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("h1 + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert page.locator("main h1 + p").is_visible()
+                    assert "₹13,999" in page.locator("main h1 + p").inner_text()
+                    assert "₹129" in page.locator("#prices").inner_text()
+                    assert "wattage is not confirmed" in page.locator("#box-and-protection").inner_text()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    comparison = page.locator("#buyer-comparison .price-first-table")
+                    assert comparison.locator("tr").count() == 5
+                    if width <= 390:
+                        assert comparison.evaluate("el => el.scrollWidth > el.clientWidth"), width
+                    hybrid_faq = page.locator("#specs details").filter(has_text="microSD card together")
+                    hybrid_faq.locator("summary").press("Enter")
+                    assert hybrid_faq.get_attribute("open") is not None
+                    page.get_by_role("link", name="Full 22 specifications and sources").click()
+                    assert page.locator("#compare-boltt-ace-5g").count() == 1
+                    print(f"PASS {width}px Boltt five-section order, six specs, hybrid SIM FAQ and comparison")
+                    shark = "phones/under-15000/lava-shark-2-5g/"
+                    page.goto(url + shark, wait_until="domcontentloaded")
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("#shark-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("#shark-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    karbonn = "phones/under-15000/karbonn-rebel-4g/"
+                    page.goto(url + karbonn, wait_until="domcontentloaded")
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("#karbonn-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("#karbonn-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    c85 = "phones/under-15000/poco-c85-5g/"
+                    page.goto(url + c85, wait_until="domcontentloaded")
+                    hero = page.locator("main .review-hero")
+                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
+                    assert hero.locator("#c85-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    assert hero.locator("#c85-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    a6x = "phones/under-15000/oppo-a6x-5g/"
+                    page.goto(url + a6x, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x
+                    assert page.locator("#price-first-specs tbody tr").count() == 6
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    assert page.evaluate("""() => {
+                        const price = document.querySelector('main h1').nextElementSibling;
+                        return price.textContent.includes('₹17,680') && price.textContent.includes('above ₹15,000')
+                             && Array.from(document.querySelectorAll('main h2'), h => h.parentElement.id).join(',')
+                                === 'prices,bank-offers,buyer-verdict,specs,buyer-comparison';
+                    }""")
+                    a6x_faq = page.locator("#buyer-faq details").first
+                    a6x_faq.locator("summary").press("Enter")
+                    assert a6x_faq.get_attribute("open") is not None
+                    assert "60 fps" in a6x_faq.inner_text()
+                    print(f"PASS {width}px OPPO A6x five sections, six specs and 60 fps FAQ")
+
+                    realme_14x = "phones/under-15000/realme-14x-5g/"
+                    page.goto(url + realme_14x, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + realme_14x
+                    assert page.locator("main > section > h2").count() == 5
+                    assert page.locator("#price-first-specs tbody tr").count() == 6
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    assert page.locator('main h1').is_visible()
+                    assert '₹14,999' in page.locator('main h1 + p').inner_text()
+                    assert page.locator('main h1 + p time').get_attribute('datetime') == '2026-12-05'
+                    assert page.locator('#before-you-pay a[href*="itmb45ae2fd70ae9"]').count() == 1
+                    realme_faq = page.locator("#buyer-faq details").first
+                    realme_faq.locator("summary").press("Enter")
+                    assert realme_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px realme 14x buyer order, six specs and shared-tray FAQ")
+
+                    for slug in ("moto-g45-5g", "realme-p1-5g", "poco-m7-pro-5g", "poco-m7-5g"):
+                        detail_route = "phones/under-15000/" + slug + "/"
+                        page.goto(url + detail_route, wait_until="domcontentloaded")
+                        assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
+                        tiles = page.locator(".spec-tiles-balanced")
+                        assert tiles.locator(".spec-tile").count() == 6
+                        assert len(tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                        assert page.evaluate("""() => {
+                            const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
+                            return price.id === 'india-price-availability' && price.nextElementSibling.id === 'buyer-verdict'
+                                && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                        }""")
+                        assert page.locator('#india-price-availability time').get_attribute('datetime') == "2026-12-12"
+                        assert page.locator('#india-phone-evidence-audit').get_by_text("Checked observation:", exact=True).count() == 0
+                        assert page.locator('nav[aria-label="Breadcrumb"] a[href="/phones/under-15000/"]').count() == 1
+                        assert page.locator("#buyer-faqs details").count() >= 3
+                        faq = page.locator("#buyer-faqs details").first
+                        faq.locator("summary").press("Enter")
+                        assert faq.get_attribute("open") is not None
+                        print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
+
+                    ranking_route = "answers/5g-mobile-under-30000/"
+                    page.goto(url + ranking_route, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + ranking_route
+                    page.locator('#answer-quick a[href="#answer-compare"]').click()
+                    assert page.evaluate("location.hash") == "#answer-compare"
+                    assert page.locator("#quality-ranking tbody tr:visible").count() == 5
+                    more = page.locator("#ranking-more-phones summary")
+                    more.press("Enter")
+                    assert page.locator("#quality-ranking tbody tr:visible").count() == 24
+                    score = page.locator('button.cw-score-info[popovertarget="quality-score-8"]')
+                    score.press("Enter")
+                    panel = page.locator("#quality-score-8:popover-open")
+                    assert panel.locator("dt").count() == 9
+                    assert "6.25 / 10.00" in panel.inner_text()
+                    page.keyboard.press("Escape")
+                    assert panel.count() == 0
+                    more.press("Enter")
+                    assert page.locator("#quality-ranking tbody tr:visible").count() == 5
+                    assert page.locator("#coupon-world-conclusion .cw-pick-price").count() == 2
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    print(f"PASS {width}px English ₹30,000 rankings, hidden rows and score popup")
+
+                    gaming_route = "answers/gaming-phone-under-30000/"
+                    page.goto(url + gaming_route, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
+                    assert page.locator(".gaming-compare tbody tr").count() == 5
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    page.locator('.amoled-decisions a[href="#gaming-poco-x7-pro"]').click()
+                    assert page.url.endswith("#gaming-poco-x7-pro")
+                    assert page.locator("#gaming-poco-x7-pro").is_visible()
+                    assert page.locator("#gaming-poco-x7-pro").get_by_text("90 W charger listed in box", exact=True).is_visible()
+                    first_faq = page.locator("#answer-faq details").first
+                    first_faq.locator("summary").press("Enter")
+                    assert first_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px gaming guide, comparison anchor and keyboard FAQ")
+
                     page.goto(url + "tvs/", wait_until="domcontentloaded")
                     tv_cards = page.locator("#grid .tv50-card")
                     tv_visible = page.locator("#grid .tv50-card:visible")

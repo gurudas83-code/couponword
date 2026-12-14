@@ -16,7 +16,7 @@ from python.phone_guides import budget_band_cards, budget_band_preview, budget_e
 from python.phone_spec_completeness_reviews import extra_spec_entries, render_extra_specs
 from python.spec_sheet import render as render_spec_sheet
 from python.phone_research_pages import (
-    EDITORIAL_MODEL_KEYS, accepted_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
+    EDITORIAL_MODEL_KEYS, phone_detail_specs, eligible, model_title, slug_for, specification_label, specification_value, hindi_specification_value, model_decision_lens,
     display_specs, missing_labels, render_catalogue_card,
 )
 
@@ -34,27 +34,28 @@ GUIDE_COPY = {
   ("रोज़मर्रा की ज़रूरत", "कॉल, संदेश, डिजिटल भुगतान, पढ़ाई और नेविगेशन के लिए फोन लेते समय पहले अपनी ज़रूरी ऐप्स की सूची बनाएं। कम कीमत वाला फोन तभी उपयोगी है जब आवश्यक ऐप्स ठीक से चलें, स्क्रीन पढ़ने योग्य हो और पर्याप्त वास्तविक स्टोरेज उपलब्ध हो।"),
   ("सही मेमोरी समझें", "विक्रेता के विज्ञापन में लिखी कुल RAM वास्तविक भौतिक RAM और वर्चुअल RAM का जोड़ हो सकती है। निर्माता के भारत वाले मॉडल की RAM, स्टोरेज, 4G/5G नेटवर्क, चार्जर और वारंटी को वास्तविक लिस्टिंग से मिलाएं।"),
   ("बजट की वास्तविक सीमा", "हमारा शॉर्टकट ₹10,000 से कम के सभी दस्तावेज़ित पुराने मूल्य-संदर्भ शामिल करता है। इसे आज की बिक्री कीमत न मानें। किसी फोन का परिणाम न दिखना उसकी बाजार में अनुपलब्धता का प्रमाण नहीं है।")]),
- "phones-under-15000": ("₹15,000 तक फोन चुनने की जाँच-सूची", [
-  ("कौन-सी समस्या हल करनी है", "फोन बार-बार चार्ज करना पड़ता है, ऐप बदलते समय धीमा होता है या स्टोरेज जल्दी भर जाती है—पहले अपनी सबसे बड़ी समस्या पहचानें। केवल बड़ी बैटरी या अधिक मेगापिक्सल बेहतर उपयोग-अनुभव की गारंटी नहीं हैं।"),
-  ("एक ही वेरिएंट की तुलना", "हर दुकान पर समान RAM और स्टोरेज वाला मॉडल देखें। बैंक कार्ड, एक्सचेंज और सदस्यता से मिलने वाली छूट को आधार कीमत के समान न मानें। इन शर्तों का लाभ न मिलने पर वास्तविक भुगतान अलग होगा।"),
-  ("पुराने मूल्य का सावधानी से उपयोग", "संबंधित अंग्रेज़ी गाइड ₹10,000 से ₹15,000 से कम के संदर्भ-बैंड से जुड़ी है। पुराने संदर्भ केवल खोज को सीमित करने के लिए हैं; उपलब्धता, आज की कीमत और डिलीवरी विक्रेता से जाँचें।")]),
- "phones-under-20000": ("₹20,000 तक संतुलित स्मार्टफोन", [
-  ("प्राथमिकता से खोजें", "एक ही फोन कैमरा, गेमिंग और बैटरी में सर्वोत्तम हो, यह आवश्यक नहीं। फोटो और वीडियो के लिए वास्तविक नमूने, गेमिंग के लिए टिकाऊ फ्रेम रेट तथा दैनिक काम के लिए स्टोरेज और सॉफ़्टवेयर सहायता की जाँच करें।"),
-  ("मॉडल के नाम में अंतर", "समान नाम वाले 4G, 5G, Pro और सामान्य संस्करण अलग हो सकते हैं। सही मॉडल नंबर, प्रोसेसर तथा भारत में बेचे जाने वाले RAM/स्टोरेज संयोजन को निर्माता की वेबसाइट से मिलाएं।"),
-  ("संदर्भ, निश्चित प्रस्ताव नहीं", "पुराने रिसर्च संदर्भ ₹15,000 से ₹20,000 से कम के बैंड के लिए हैं। बैंक छूट या सेल कीमत बदल सकती है; इस पेज से किसी आज के ऑफर का दावा नहीं किया जा रहा।")]),
- "phones-under-30000": ("₹30,000 तक फोन: सही प्राथमिकता", [
-  ("कैमरा, बैटरी या गेमिंग", "खरीदने से पहले तय करें कि आपकी पहली प्राथमिकता क्या है। कैमरा-केंद्रित और गेमिंग-केंद्रित शॉर्टलिस्ट अलग हो सकती हैं। केवल किसी फीचर के मौजूद होने से उसे स्वतंत्र परीक्षण में विजेता नहीं कहा जा सकता।"),
-  ("डिवाइस के प्रमाण", "कैमरा के लिए कम रोशनी, चलती वस्तु और वीडियो के परीक्षण देखें। गेमिंग के लिए तापमान तथा लंबे समय का फ्रेम रेट देखें। बैटरी के लिए समान परीक्षण-पद्धति पर वास्तविक रनटाइम उपयोगी है।"),
-  ("तय बजट में सही संस्करण", "₹30,000 से कम के सभी दस्तावेज़ित फोन पुराने कीमत-संदर्भ पर आधारित खोज में शामिल हैं। पास की मूल्य-सीमा के लिए अलग फ़िल्टर चुनें। सटीक भारतीय वेरिएंट और विक्रेता की अंतिम भुगतान राशि अलग से देखें।")]),
+ "phones-under-15000": ("₹15,000 के अंदर Best Phones in India (2026): Camera, Battery और 5G Picks", [
+  ("Problem पहले समझो", "Phone बार-बार charge करना पड़ता है, apps switch करते समय slow लगता है या storage जल्दी भर जाती है? पहले अपनी सबसे बड़ी need तय करो। सिर्फ़ बड़ी battery या ज्यादा megapixels का मतलब बेहतर real-world experience नहीं होता।"),
+  ("Same variant compare करो", "हर seller पर एक ही RAM और storage वाला exact variant compare करो। Bank offer, exchange और membership discount को normal price मत मानो—इनसे final payment बदल सकता है।"),
+  ("Old price को live price मत समझो", "यहाँ दिखाई गई पुरानी price सिर्फ़ research reference है। आज का price, stock, delivery और warranty checkout से पहले seller page पर verify करो।")]),
+ "phones-under-20000": ("Best Phones Under ₹20,000 in India (2026): Camera, Battery, Gaming और 5G", [
+  ("अपनी priority पहले तय करो", "एक ही phone camera, gaming और battery में हर user के लिए best नहीं होगा। पहले तय करो कि आपकी priority camera, performance, battery, display या software updates में क्या है।"),
+  ("Exact model और variant check करो", "4G, 5G, Pro और normal version अलग phones हो सकते हैं। Model number, processor और India में मिलने वाला exact RAM/storage variant seller और manufacturer page पर match करो।"),
+  ("Price snapshot को live offer मत समझो", "यहाँ दिखाई गई पुरानी prices research reference हैं, आज का guaranteed deal नहीं। Bank discount, sale price, stock, delivery और warranty checkout से पहले verify करो।")]),
+ "phones-under-30000": ("₹30,000 के अंदर Best Phones in India (2026): Camera, Battery, Gaming और 5G", [
+  ("अपनी priority पहले तय करो", "₹30,000 budget में camera, gaming और battery के लिए अलग-अलग strong options मिल सकते हैं। पहले अपनी primary need चुनो, फिर उसी हिसाब से shortlist बनाओ।"),
+  ("Real tests और exact variant check करो", "Camera के लिए low-light photos और video samples, gaming के लिए long-session heat/FPS और battery के लिए comparable runtime test देखो। साथ में India वाला exact RAM/storage variant verify करो।"),
+  ("Price snapshot को live offer मत समझो", "यहाँ दी गई पुरानी prices research reference हैं, guaranteed checkout price नहीं। Sale, bank discount, exchange, stock, delivery और warranty payment से पहले seller page पर check करो।")]),
  "phones-under-50000": ("₹50,000 तक प्रीमियम फोन के सवाल", [
   ("बड़ी कीमत, बड़ी अपेक्षा", "इस स्तर पर डिस्प्ले, कैमरा स्थिरीकरण, अपडेट नीति, नेटवर्क संगतता और दीर्घकालिक विश्वसनीयता के प्रमाण तलाशें। बड़े ब्रांड या ऊँची कीमत को अपने आप बेहतर प्रदर्शन का प्रमाण न मानें।"),
   ("परीक्षण के तरीके की तुलना", "अलग-अलग वेबसाइटों के बैटरी या कैमरा स्कोर बिना एक जैसी परीक्षण-पद्धति के सीधे तुलनीय नहीं होते। परीक्षण की तारीख, सॉफ़्टवेयर संस्करण और उपयोग की गई डिवाइस भी पढ़ें।"),
   ("खरीदने से पहले", "अंग्रेज़ी शॉर्टकट का संदर्भ ₹45,000 से ₹50,000 से कम है। मौजूदा कीमत, एक्सचेंज, वारंटी, अधिकृत विक्रेता और स्टॉक को भुगतान से पहले स्वतंत्र रूप से जाँचें।")]),
- "camera-phone-buying-guide": ("अच्छे कैमरा फोन के प्रमाण", [
-  ("सिर्फ मेगापिक्सल पर्याप्त नहीं", "सेंसर, लेंस, इमेज प्रोसेसिंग और स्थिरीकरण तस्वीर की गुणवत्ता प्रभावित करते हैं। 200MP लिखा होने से फोटो स्वतः बेहतर नहीं होती। मूल आकार के दिन और रात के नमूने तुलना में मदद करते हैं।"),
-  ("फोटो और वीडियो अलग जाँचें", "त्वचा के रंग, गतिमान विषय, पोर्ट्रेट, अल्ट्रावाइड और वीडियो स्थिरता जैसे उपयोगों को अलग देखें। किसी एक पद्धति के स्कोर को सभी प्रकार की फोटोग्राफी का अंतिम निर्णय न मानें।"),
-  ("प्रमाण का स्रोत", "मॉडल की तकनीकी जानकारी के लिए निर्माता और प्रदर्शन के लिए एक समान विधि वाले स्वतंत्र परीक्षण देखना बेहतर है। जहाँ तुलना योग्य परीक्षण नहीं है, वहाँ कैमरा रैंकिंग लंबित रखना अधिक विश्वसनीय है।")]),
- "battery-phone-buying-guide": ("बैटरी फोन में वास्तविक बैकअप", [
+ "camera-phone-buying-guide": ("भारत में Best Camera Phones (2026): अपने लिए सही phone कैसे चुनें", [
+  ("पहले तय करें phone से क्या काम लेना है", "आपको family photos लेनी हैं, बच्चों की moving photos, रात में photos, portrait, landscape, selfie या video बनानी है—यह पहले तय करें। आपका main use पता होगा तो सही phones shortlist करना आसान रहेगा।"),
+  ("Main camera, OIS और video को अलग-अलग देखें", "सिर्फ 50MP या 200MP देखकर phone को best मत मानिए। Sensor, lens, image processing, OIS (Optical Image Stabilization), ultrawide और telephoto भी देखिए। Video के लिए 4K, stabilization और moving subjects का actual result check करें।"),
+  ("Camera specs को असली samples के साथ समझें", "Daylight, low-light, skin tones, portrait edges और zoom के original-size samples देखिए। Samples same conditions में compare करें। Manufacturer specs आपको hardware बताते हैं, लेकिन photo quality समझने के लिए independent camera tests भी ज़रूरी हैं।"),
+  ("Source और exact India variant check करें", "Phone का India model, RAM/storage variant और official camera setup पहले verify करें। अगर किसी phone का comparable independent test available नहीं है, तो हम उसे बिना proof के rank नहीं करेंगे। वहाँ साफ़ लिखा रहेगा: evidence pending।")]),
+"battery-phone-buying-guide": ("बैटरी फोन में वास्तविक बैकअप", [
   ("mAh और चलने का समय अलग हैं", "बैटरी क्षमता केवल ऊर्जा-संग्रह का संकेत देती है। स्क्रीन, नेटवर्क, चिपसेट, तापमान और ऐप्स के उपयोग से वास्तविक बैकअप बदलता है। अधिक mAh हमेशा अधिक घंटों की गारंटी नहीं है।"),
   ("तुलनीय रनटाइम खोजें", "एक जैसी ब्राइटनेस, नेटवर्क परिस्थिति और उपयोग-पैटर्न में हुए स्वतंत्र परीक्षणों की तुलना करें। स्टैंडबाय समय और सक्रिय स्क्रीन उपयोग को एक ही आँकड़ा न मानें।"),
   ("चार्जिंग का दूसरा पहलू", "निर्माता द्वारा बताए गए वॉट, वास्तविक चार्ज समय, संगत चार्जर तथा बैटरी की दीर्घकालिक देखभाल को अलग-अलग जाँचें। बिना मापे हुए रनटाइम को सर्वश्रेष्ठ कहना उचित नहीं है।")]),
@@ -113,6 +114,7 @@ GUIDE_COPY = {
 }
 
 SPEC_LABELS = {
+    "cpu_clock": "CPU क्लॉक",
  "chipset": "चिपसेट", "gpu": "ग्राफ़िक्स प्रोसेसर", "display_type": "स्क्रीन का प्रकार",
  "display_inches": "स्क्रीन का आकार", "display_resolution": "स्क्रीन रेज़ोल्यूशन",
  "display_refresh_max_hz": "अधिकतम रिफ्रेश रेट", "battery_mah_typical": "सामान्य बैटरी क्षमता",
@@ -183,7 +185,7 @@ def esc(value: object) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
 def doc(title: str, desc: str, path: str, en_path: str, main: str,
-        *, indexed: bool = True, schema_type: str = "WebPage") -> str:
+        *, indexed: bool = True, schema_type: str = "WebPage", faq_schema: list[dict] | None = None) -> str:
     canonical = SITE + path
     en_url = SITE + en_path
     graph = {"@context": "https://schema.org", "@type": schema_type,
@@ -192,6 +194,11 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
                "name": "Coupon World", "url": SITE + "/"}}
     robots = "index,follow,max-image-preview:large" if indexed else "noindex,follow"
     jsonld = json.dumps(graph, ensure_ascii=False).replace("<", "\\u003c")
+    faq_jsonld = ""
+    if faq_schema:
+        faq_graph = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_schema}
+        faq_json = json.dumps(faq_graph, ensure_ascii=False).replace("<", "\\u003c")
+        faq_jsonld = f'<script type="application/ld+json">{faq_json}</script>'
     alts = (f'<link rel="alternate" hreflang="en-IN" href="{esc(en_url)}">'
             f'<link rel="alternate" hreflang="hi-IN" href="{esc(canonical)}">'
             f'<link rel="alternate" hreflang="x-default" href="{esc(en_url)}">') if en_path else ""
@@ -205,7 +212,7 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <meta property="og:description" content="{esc(desc)}">
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
-<script type="application/ld+json">{jsonld}</script></head>
+<script type="application/ld+json">{jsonld}</script>{faq_jsonld}</head>
 <body><a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header><nav aria-label="मुख्य नेविगेशन"><a class="brand" href="/">Coupon World</a>
 <a href="{HUB}">मोबाइल गाइड</a><a href="{PHONE_HUB}">फोन स्पेसिफिकेशन</a>
@@ -241,6 +248,89 @@ def append_sitemap(destination: Path, urls: list[str], updated: str) -> None:
         existing.add(url)
     tree.write(target, encoding="utf-8", xml_declaration=True)
 
+def budget_30000_editorial(destination: Path) -> tuple[str, list[dict]]:
+    """Single Hindi comparison table sourced from exact dated observations."""
+    from python.phone_guides import _observed_phone_rows, readable_check_date
+    floor, cap = 20000, 30000
+    preferences = {
+        "oppo|k13 turbo": ("Gaming पर ध्यान है", "Long-session heat और FPS देखें"),
+        "vivo|t5x 5g": ("बड़ी battery चाहिए", "LCD है; AMOLED नहीं"),
+        "redmi|redmi note 15 5g": ("Display और everyday use", "Gaming के लिए sustained FPS देखें"),
+        "samsung|galaxy a36 5g": ("Samsung software और updates", "बॉक्स में charger और नया price जाँचें"),
+        "iqoo|z11x": ("Performance की तुलना", "Exact RAM/storage match करें"),
+        "poco|x8 5g": ("Performance की तुलना", "Heating और FPS reviews देखें"),
+        "oneplus|n6 5g": ("Software experience की तुलना", "Camera और charging जाँचें"),
+        "tecno|pova 8 5g": ("₹30,000 से कम का विकल्प", "Update policy जाँचें"),
+        "poco|m8 power 5g": ("कम बजट का विकल्प", "Exact storage और seller check करें"),
+    }
+    # Never publish undated amounts or silently swap an exact variant.
+    selected = {}
+    obs = sorted(_observed_phone_rows(destination),
+                 key=lambda item: (str(item[1].get("observed_at") or ""), -item[0]), reverse=True)
+    for price, offer, variant, card, source in obs:
+        key = card.get("model_key")
+        observed_at = str(offer.get("observed_at") or "")
+        if key not in preferences or key in selected or not (floor <= price < cap) or not observed_at:
+            continue
+        ram, storage = variant.get("ram_gb"), variant.get("storage_gb")
+        if not ram or not storage:
+            continue
+        selected[key] = (price, offer, variant, card, source)
+    records = []
+    for key, (best, watch) in preferences.items():
+        if key not in selected:
+            continue
+        price, offer, variant, card, source = selected[key]
+        memory = f"{variant['ram_gb']} GB RAM / {variant['storage_gb']} GB"
+        variant_label = str(variant.get("variant") or "")
+        seller = str(offer.get("retailer") or "").capitalize()
+        checked = readable_check_date(str(offer["observed_at"])[:10])
+        spec_values = []
+        for field_key in ("display_type", "chipset", "battery_mah_typical"):
+            field = (card.get("specifications") or {}).get(field_key) or {}
+            value = field.get("value") if isinstance(field, dict) else None
+            if value:
+                spec_values.append(str(value))
+        key_specs = " · ".join(spec_values[:3]) or "Official spec page से verify करें"
+        records.append(
+            f'<tr data-budget-price="{price:g}"><th scope="row">{esc(model_title(card))}</th><td>{esc(variant_label or memory)}'
+            + f'</td><td>{esc(key_specs)}</td><td><a href="{esc(source)}" rel="sponsored nofollow noopener">₹{price:,.0f}</a> · {esc(seller)}'
+              f'<br><small>देखा गया {esc(checked)}</small></td><td>{esc(best)}</td><td>{esc(watch)}</td></tr>'
+        )
+    cells = "".join(records) or '<tr><td colspan="5">इस बैंड में किसी सटीक वेरिएंट का दर्ज मूल्य नहीं मिला।</td></tr>'
+    faqs = [
+        ("₹30,000 में AMOLED या LCD में क्या चुनना चाहिए?",
+         "AMOLED बेहतर contrast और generally richer viewing experience दे सकता है। LCD भी ठीक है, खासकर जब बड़ी battery और लंबा runtime आपकी priority हो।"),
+        ("क्या 6GB RAM पर्याप्त है या 8GB लेना चाहिए?",
+         "Basic daily use और normal multitasking के लिए 6GB चल सकता है। Long-term use, heavy games और ज्यादा apps के लिए 8GB ज्यादा practical हो सकता है।"),
+        ("क्या ज्यादा megapixels का मतलब better camera है?",
+         "नहीं। Sensor, image processing, stabilisation, lens quality और real camera samples ज्यादा important हैं।"),
+        ("क्या ₹30,000 के अंदर gaming phone ही लेना चाहिए?",
+         "अगर gaming आपकी main priority है तो processor, long-session heat और stable FPS देखें। Balanced use के लिए display, camera, battery और software support को भी साथ compare करें।"),
+        ("क्या ये prices live हैं?",
+         "नहीं। ये dated research snapshots हैं। Checkout से पहले exact variant, seller, stock, colour, warranty, return policy और final price verify करें।"),
+    ]
+    faq_schema = [
+        {"@type": "Question", "name": q,
+         "acceptedAnswer": {"@type": "Answer", "text": answer}}
+        for q, answer in faqs
+    ]
+    html = (
+        '<section class="budget-lanes" id="budget-band" data-budget-floor="20000" data-budget-cap="30000"><h2>₹20,000 से ₹30,000 से कम: दर्ज वेरिएंट</h2>'
+        '<div class="table-wrap"><table><caption>दर्ज कीमत, वेरिएंट और खरीद से पहले क्या जाँचें</caption><thead><tr>'
+        '<th scope="col">Phone</th><th scope="col">Variant</th><th scope="col">Key specs</th><th scope="col">Price snapshot</th>'
+        '<th scope="col">किस काम के लिए देखें</th><th scope="col">क्या जाँचें</th></tr></thead><tbody>' + cells +
+        '</tbody></table></div></section>'
+        '<section><h2 id="hi-budget-30-category">Category verdicts</h2>'
+        '<h3>Gaming और Performance</h3><p><strong>OPPO K13 Turbo</strong> और <strong>vivo T5x 5G</strong> को performance shortlist में देखें। vivo में LCD display है, इसलिए display preference को अलग से weigh करें। Final decision से पहले long-session heat और FPS reviews check करें।</p>'
+        '<h3>Display और Balanced Use</h3><p><strong>Redmi Note 15 5G</strong> और <strong>Samsung Galaxy A36 5G</strong> को AMOLED/display और brand-software preference के लिए compare करें। कोई universal #1 घोषित नहीं किया जा रहा।</p>'
+        '<h3>Budget बचाने के लिए</h3><p><strong>POCO M8 Power 5G</strong> ₹25,000 से कम वाला budget-saver alternative है। इसे ₹28,000–₹30,000 phones के specs और support के साथ compare करें।</p></section>'
+        '<section><h2>FAQ</h2>' +
+        "".join("<details><summary>" + esc(q) + "</summary><p>" + esc(answer) + "</p></details>" for q, answer in faqs) +
+        '</section>'
+    )
+    return html, faq_schema
+
 def build(destination: Path) -> dict:
     guides = json.loads((ROOT / "data/phone-guides.json").read_text(encoding="utf-8"))
     source_pages = guides["pages"]
@@ -263,19 +353,24 @@ def build(destination: Path) -> dict:
             f'<section><h2>{esc(h)}</h2><p>{esc(paragraph)}</p></section>'
             for h, paragraph in sections)
         check = f'<p><a href="/?{esc(urlencode({"q": p["query"]}))}#mobileResearchSearch">मौजूदा मोबाइल रिसर्च टूल में खोजें</a></p>'
+        lead = ("अगर आपका budget ₹30,000 तक है, तो आपको AMOLED display, fast processor और बड़ी battery वाले strong 5G options मिल सकते हैं। लेकिन एक ही phone हर काम में best नहीं होता—पहले तय करें कि आपकी priority gaming/performance है, बड़ी battery, या clean software। नीचे दिए गए prices dated snapshots हैं; checkout से पहले exact variant और final price seller page पर जरूर check करें।"
+                if slug == "phones-under-30000" else
+                "रात की फोटो, portraits या video? अपने काम के हिसाब से main camera, OIS और lens देखें। नीचे उन्हीं विकल्पों की दर्ज कीमतें हैं जिनमें OIS का स्रोत मिलता है।"
+                if slug == "camera-phone-buying-guide" else heading + ": सटीक मॉडल, विश्वसनीय प्रमाण और खरीद से पहले की जाँच।")
+        custom_content, faq_schema = budget_30000_editorial(destination) if slug == "phones-under-30000" else ("", None)
         body = (f'<article><div class="eyebrow">भारत के मोबाइल खरीदारों के लिए</div>'
-                f'<h1>{esc(heading)}</h1><p class="lead">{esc(heading)}: सटीक मॉडल, विश्वसनीय प्रमाण और खरीद से पहले की जाँच।</p>'
+                f'<h1>{esc(heading)}</h1><p class="lead">{esc(lead)}</p>'
                 f'<p class="byline">Coupon World संपादकीय शोध · मूल अंग्रेज़ी रिकॉर्ड: {esc(guides["updated"])}</p>'
                 f'<aside class="note"><strong>महत्वपूर्ण सीमा:</strong><p>यह उपयोगी खरीद मार्गदर्शिका है,'
                 ' लाइव कीमत का दावा, स्वतंत्र प्रयोगशाला परीक्षण या प्रमाणित Top-3 रैंकिंग नहीं।</p></aside>'
-                + budget_band_preview(destination, p, hindi=True) + sections_html + budget_examples(destination, p, hindi=True) +
+                + (custom_content if custom_content else budget_band_preview(destination, p, hindi=True) + sections_html + budget_examples(destination, p, hindi=True)) +
                 '<section><h2>खरीद से पहले तीन चरण</h2><p>पहले मॉडल और भौतिक RAM/स्टोरेज पहचानें; '
                 'फिर निर्माता का मूल दस्तावेज़ और उपलब्ध स्वतंत्र परीक्षण देखें; अंत में खुद विक्रेता पर '
                 'वास्तविक कीमत, स्टॉक, शर्तें और वारंटी जाँचें।</p>' + check +
                 '<p><a href="/hi/phones/">मूल निर्माता स्रोतों वाले फोन देखें</a> · '
                 '<a href="/hi/budgets/">बजट और प्रमाणित रैंकिंग की स्थिति</a></p></section></article>')
         save(destination, route, doc(heading, f"{heading} — सटीक वेरिएंट और प्रमाण की जाँच के साथ हिंदी खरीद गाइड।",
-                                     route, english, body, schema_type="Article"))
+                                     route, english, body, schema_type="Article", faq_schema=faq_schema))
         routes.append(route)
         guide_cards.append(f'<a class="guide-card" href="{route}"><h3>{esc(heading)}</h3>'
                            '<p>साक्ष्य, तुलना और खरीद से पहले जाँच</p><span>हिंदी में पढ़ें →</span></a>')
@@ -303,7 +398,7 @@ def build(destination: Path) -> dict:
         eng = "/phones/" + slug + "/"
         rows = []
         sheet_entries = []
-        specs = accepted_specs(card)
+        specs = phone_detail_specs(card)
         for key, item in display_specs(specs):
             label = SPEC_LABELS.get(key, str(item.get("label") or key.replace("_", " ")))
             corrected_label = specification_label(key, item, hindi=True)

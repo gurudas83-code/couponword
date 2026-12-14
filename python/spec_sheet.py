@@ -123,7 +123,7 @@ def _note(group: str, note: str, hi: bool) -> str:
     return note
 
 
-def tiles(entries: list[dict], hi: bool = False) -> str:
+def tiles(entries: list[dict], hi: bool = False, *, extra_tiles=()) -> str:
     size = _find(entries, ["display_inches", "display_size_description"], re.compile(r"display size|स्क्रीन साइज़|डिस्प्ले साइज़", re.I))
     if not size:
         details = _find(entries, ["display_type_description", "display"], re.compile(r"^display( details)?$", re.I))
@@ -158,18 +158,25 @@ def tiles(entries: list[dict], hi: bool = False) -> str:
         if not note and note_pat:
             found = re.search(note_pat, pool, re.I)
             note = (found.group(1) if found and found.groups() else found.group(0)) if found else ""
+        if gid == "camera":
+            front = next((e for e in entries if re.search(r"front|selfie", str(e.get("label", "")), re.I)), None)
+            match = re.search(r"\d+(?:\.\d+)?\s*MP", str(front.get("value", "")), re.I) if front else None
+            if match:
+                note = match.group(0)
         if gid == "performance" and main:
             main = re.split(r"[,;]", main)[0].strip()
         filled.append((gid, label, main, note))
-    rows = [r for r in filled if r[2]]
+    rows = [r for r in (*filled, *extra_tiles) if r[2]]
     if len(rows) < 2:
         return ""
     out = []
     for gid, label, main, note in rows:
         small = f'<small title="{esc(note)}">{esc(_note(gid, _short(note, 30), hi))}</small>' if note else ""
+        separator = '<span class="spec-tile-sep" aria-hidden="true"> · </span>' if note else ""
         out.append(f'<div class="spec-tile"><span class="spec-tile-label">{icon(gid)}{esc(label)}</span>'
-                   f'<strong title="{esc(main)}">{esc(_short(main, 24))}</strong>{small}</div>')
-    return '<div class="spec-tiles">' + "".join(out) + "</div>"
+                   f'<strong title="{esc(main)}">{esc(_short(main, 24))}</strong>{separator}{small}</div>')
+    grid_class = "spec-tiles spec-tiles-balanced" if extra_tiles else "spec-tiles"
+    return f'<div class="{grid_class}">' + "".join(out) + "</div>"
 
 
 def badges(entries: list[dict], hi: bool = False) -> str:
@@ -183,7 +190,13 @@ def badges(entries: list[dict], hi: bool = False) -> str:
         found.append(("yes", "5G"))
     elif network and (re.search(r"not 5G|no 5G", network, re.I) or not re.search(r"5G", text, re.I)):
         found.append(("no", "5G नहीं" if hi else "No 5G"))
-    ip = re.search(r"\bIP(?:X)?\d{2}\b", text)
+    # An evidence row may name competing ratings precisely to explain why
+    # neither is confirmed. Keep the full note visible without asserting a badge.
+    ip_evidence = " | ".join(
+        f'{entry["label"]} {entry["value"]}' for entry in entries
+        if "neither is confirmed for this variant" not in str(entry["value"]).casefold()
+    )
+    ip = re.search(r"\bIP(?:X)?\d{2}\b", ip_evidence)
     if ip:
         found.append(("yes", ip.group(0) + (" रेटिंग" if hi else " rated")))
     security = _find(entries, ["security_support_years"], re.compile(r"security|सिक्योरिटी", re.I))
@@ -207,7 +220,7 @@ def badges(entries: list[dict], hi: bool = False) -> str:
 
 
 def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None = None,
-           sources_note: str = "", show_tiles: bool = True) -> str:
+           sources_note: str = "", show_tiles: bool = True, extra_tiles=(), show_badges: bool = True) -> str:
     """entries: dicts with key, label, value and optional source / source_label."""
     entries = [dict(e, value=str(e["value"])) for e in entries if str(e.get("value") or "").strip()]
     if not entries:
@@ -233,17 +246,30 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
                     sources.append((source, label))
                 mark = (f' <a class="spec-source-mark" href="{esc(source)}" target="_blank" rel="noopener noreferrer" '
                         f'title="{esc(label)}" aria-label="{esc(label + " – " + entry["label"])}">↗</a>')
-            items.append(f'<li><span>{esc(entry["label"])}</span><strong>{esc(entry["value"])}{mark}</strong></li>')
+            anchor = f' id="{esc(entry["anchor"])}"' if entry.get("anchor") else ""
+            items.append(f'<li{anchor}><span>{esc(entry["label"])}</span><strong>{esc(entry["value"])}{mark}</strong></li>')
         sections.append(f'<section class="spec-group spec-group-{gid}"><h3 class="spec-group-title">{icon(gid)}'
                         f'{esc(hindi if hi else en)}</h3><ul class="spec-rows">{"".join(items)}</ul></section>')
     if sources or sources_note:
         def host(url):
             name = urlsplit(url).hostname or url
             return name[4:] if name.startswith("www.") else name
-        links = " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer" title="{esc(l)}">{esc(host(u))} ↗</a>'
-                           for u, l in sources)
+        # Keep the footer compact when several fields cite different pages
+        # on the same publisher; inline row links retain the exact URLs.
+        footer_sources = []
+        seen_hosts = set()
+        for u, l in sources:
+            h = host(u)
+            if h in seen_hosts:
+                continue
+            seen_hosts.add(h)
+            footer_sources.append((u, l, h))
+        links = " · ".join(f'<a href="{esc(u)}" target="_blank" rel="noopener noreferrer" '
+                           f'title="{esc(l)}">{esc(h)} ↗</a>'
+                           for u, l, h in footer_sources)
         sections.append('<section class="spec-group spec-group-sources"><h3 class="spec-group-title">' + icon("other")
                         + esc(sources_heading or ("स्रोत" if hi else "Sources")) + '</h3><p class="spec-sheet-sources">'
                         + links + (" " if links and sources_note else "") + sources_note + "</p></section>")
-    head = (tiles(entries, hi) if show_tiles else "") + badges(entries, hi)
+    head = (tiles(entries, hi, extra_tiles=extra_tiles) if show_tiles else "") + (badges(entries, hi) if show_badges else "")
     return f'<div class="cw-spec-sheet">{head}<div class="spec-sheet">{"".join(sections)}</div></div>'
+

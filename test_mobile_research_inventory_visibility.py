@@ -45,7 +45,12 @@ class MobileResearchInventoryVisibilityTests(unittest.TestCase):
         self.assertIn('id="mobileResearchPreview"', html)
         self.assertIn('id="mobileResearchCatalogue"', html)
         self.assertIn("Explore the phone catalogue", html)
-        self.assertIn("Loading phone catalogue", html)
+        self.assertNotIn("Loading phone catalogue", html)
+        inventory = html.split('id="mobileResearchCatalogue"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="/phones/"', inventory)
+        preview_section = html.split('id="mobileResearchPreview"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="/compare/"', preview_section)
+        self.assertIn("filterable phone records", script)
         self.assertIn("/data/mobile_research_catalogue.json", script)
         self.assertIn("no price", script.lower())
 

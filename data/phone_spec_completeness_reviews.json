@@ -5,6 +5,12 @@
       "source_url": "https://support.apple.com/en-in/111865",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "64 GB / 128 GB / 256 GB"
@@ -111,6 +117,12 @@
       "source_url": "https://support.apple.com/en-in/111872",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "128 GB / 256 GB / 512 GB"
@@ -219,6 +231,12 @@
       "source_url": "https://support.apple.com/en-in/111831",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "128 GB / 256 GB / 512 GB"
@@ -336,6 +354,12 @@
       "source_url": "https://support.apple.com/en-in/111831",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "128 GB / 256 GB / 512 GB"
@@ -451,6 +475,12 @@
       "source_url": "https://support.apple.com/en-in/111831",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "128 GB / 256 GB / 512 GB"
@@ -629,6 +659,30 @@
           "value": "Up to 1 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS L1, GLONASS G1, BeiDou B1I/B1C and Galileo E1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Dual speakers, Dolby Atmos and Hi-Res support.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front video recording",
+          "value": "Up to 1080p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Virtual proximity, ambient light, accelerometer, compass, IR blaster and gyroscope.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple",
@@ -767,7 +821,21 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "1200 nits (HBM)"
+          "value": "Up to 1,200 nits in High Brightness Mode (HBM).",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -902,7 +970,21 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "1200 nits (HBM)"
+          "value": "Up to 1,200 nits in High Brightness Mode (HBM).",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/online-store/products/t5x",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -1144,6 +1226,12 @@
       "source_url": "https://support.apple.com/en-in/111830",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "128 GB / 256 GB / 512 GB"
@@ -1269,6 +1357,12 @@
       "source_url": "https://support.apple.com/en-in/111830",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "128 GB / 256 GB / 512 GB"
@@ -1404,6 +1498,12 @@
       "source_url": "https://support.apple.com/en-in/121029",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "cpu_layout": {
           "label": "CPU layout",
           "value": "6 cores (2 performance + 4 efficiency)"
@@ -1528,6 +1628,12 @@
       "source_url": "https://support.apple.com/en-in/121030",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "cpu_layout": {
           "label": "CPU layout",
           "value": "6 cores (2 performance + 4 efficiency)"
@@ -1641,6 +1747,12 @@
       "source_url": "https://support.apple.com/en-in/121031",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
+        },
         "cpu_layout": {
           "label": "CPU layout",
           "value": "6 cores (2 performance + 4 efficiency)"
@@ -1838,6 +1950,12 @@
           "label": "Battery capacity (rated)",
           "value": "4685 mAh rated in Apple’s product information sheet for model A3296.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3296_V1%2FA3296%2FA3296_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -1949,6 +2067,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2064,6 +2188,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2162,6 +2292,12 @@
           "label": "Battery capacity (rated)",
           "value": "3692 mAh rated in Apple’s product information sheet for model A3520.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3520_V1%2FA3520%2FA3520_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2260,6 +2396,12 @@
           "label": "Battery capacity (rated)",
           "value": "3988 mAh rated in Apple’s product information sheet for model A3523.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3523_V1%2FA3523%2FA3523_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2358,6 +2500,12 @@
           "label": "Battery capacity (rated)",
           "value": "4823 mAh rated in Apple’s product information sheet for model A3526.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels%2FA3526_V1%2FA3526%2FA3526_Product_Information_Sheet_EN_EU.pdf"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2470,6 +2618,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2586,6 +2740,12 @@
           "label": "Ultra Wideband hardware",
           "value": "Not supported. Apple expressly excludes iPhone 16e and 17e from the Ultra Wideband-capable lineup.",
           "source_url": "https://support.apple.com/en-in/109512"
+        },
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists this iPhone as compatible with iOS 27 (checked 10 December 2026). The Apple India compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/128058",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2677,6 +2837,12 @@
           "label": "Battery capacity (rated)",
           "value": "4056 mAh rated in Apple’s product information sheet for model A3714.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3714_V1/A3714/A3714_PIS_LotX_EU_English.pdf"
+        },
+        "wireless_charge_max_reference": {
+          "label": "Wireless charging maximum",
+          "value": "Up to 25 W with compatible MagSafe or Qi2 equipment. This is the listed wireless input ceiling, not the adapter rating used in Apple’s charge-time test.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2768,6 +2934,12 @@
           "label": "Battery capacity (rated)",
           "value": "5391 mAh rated in Apple’s product information sheet for model A3717.",
           "source_url": "https://regulatoryinfo.apple.com/cwt/api/ext/file?fileId=energyLabels/A3717_V1/A3717/A3717_PIS_LotX_EU_English.pdf"
+        },
+        "wireless_charge_max_reference": {
+          "label": "Wireless charging maximum",
+          "value": "Up to 25 W with compatible MagSafe or Qi2 equipment. This is the listed wireless input ceiling, not the adapter rating used in Apple’s charge-time test.",
+          "source_url": "https://www.apple.com/in/iphone-18-pro/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -2872,6 +3044,12 @@
       "source_kind": "phone_manufacturer",
       "source_url": "https://support.apple.com/en-in/111866",
       "fields": {
+        "manufacturer_update_policy": {
+          "label": "iOS compatibility in India",
+          "value": "Apple lists the iPhone SE (3rd generation) as compatible with iOS 27 (checked 10 December 2026). The compatibility list does not give a minimum future OS or security-support term.",
+          "source_url": "https://support.apple.com/en-in/guide/iphone/iphe3fa5df43/27/ios/27",
+          "checked_on": "2026-12-10"
+        },
         "cpu_layout": {
           "label": "CPU layout",
           "value": "6 cores (2 performance + 4 efficiency)"
@@ -3261,8 +3439,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "wifi": {
           "label": "Wi-Fi (India)",
@@ -3381,8 +3559,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3499,8 +3677,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3617,8 +3795,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3745,8 +3923,8 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "7 years of OS, security and Pixel Drop updates from first US Google Store availability",
-          "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=en"
+          "value": "7 years of OS and security updates from first US Google Store availability; Pixel Drops may add features.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -3924,6 +4102,12 @@
           "label": "On-device AI accelerator",
           "value": "Google Tensor G5 includes a Tensor Processing Unit (TPU) for AI processing on the handset.",
           "source_url": "https://blog.google/intl/en-in/products/hardware/5-reasons-why-google-tensor-g5-is-a-game-changer-for-pixel/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4035,6 +4219,12 @@
           "label": "Biometrics and sensors",
           "value": "Face and fingerprint unlock; proximity and ambient light sensors, accelerometer, gyroscope, magnetometer and barometer.",
           "source_url": "https://store.google.com/in/product/pixel_10a_specs?hl=en-IN"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4156,6 +4346,12 @@
           "label": "On-device AI accelerator",
           "value": "Google Tensor G6 includes a TPU for on-device AI workloads.",
           "source_url": "https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4270,6 +4466,12 @@
           "label": "On-device AI accelerator",
           "value": "Google Tensor G6 includes a TPU for on-device AI workloads.",
           "source_url": "https://blog.google/intl/en-in/products/hardware/the-pixel-11-series-your-most-personal-pixel-yet/"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Seven years of OS and security updates from first US Google Store availability; additional Pixel Drop features may be included.",
+          "source_url": "https://support.google.com/pixelphone/answer/4457705?hl=en-IN",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4369,6 +4571,18 @@
           "label": "USB / connector",
           "value": "USB-C with OTG; USB speed not published in this sheet.",
           "source_url": "https://infinixmobiles.in/pages/gt-30-pro-5g"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "Up to 10 W wired output.",
+          "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564",
+          "checked_on": "2026-12-10"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Smart bypass charging is supported while gaming.",
+          "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -4613,6 +4827,30 @@
           "label": "Handset dimensions",
           "value": "164 × 75.75 × 8.4 mm (height × width × depth).",
           "source_url": "https://infinixmobiles.in/products/hot-30i"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported on the India X669C.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
+        },
+        "audio_jack": {
+          "label": "Headphone jack",
+          "value": "Audio jack listed; connector diameter not specified in the India maker sheet.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "HD recording supported; frame rate not specified in the India maker sheet.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
+        },
+        "camera_flash": {
+          "label": "Camera flash",
+          "value": "Dual-LED flash on both the front and rear cameras.",
+          "source_url": "https://infinixmobiles.in/products/hot-30i",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -4731,7 +4969,9 @@
         },
         "comparison_software": {
           "label": "Software support",
-          "value": "India listing advertises five years of updates including three major OS upgrades"
+          "value": "Infinix lists three years of OS updates and five years of security patches.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+          "checked_on": "2026-12-10"
         },
         "rear_video": {
           "label": "Rear video recording",
@@ -4806,6 +5046,18 @@
           "label": "Audio technologies",
           "value": "Infinix India lists DTS and Hi-Res Audio for the Dimensity 7100 5G model; this does not establish the speaker count.",
           "source_url": "https://infinixmobiles.in/products/hot-70-pro"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 10 W output; distinct from the phone’s charging input.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+          "checked_on": "2026-12-10"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Infinix lists a bypass charging mode.",
+          "source_url": "https://infinixmobiles.in/products/hot-70-pro",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -5317,6 +5569,18 @@
           "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52768411844884",
           "checked_on": "2026-12-09"
         },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Infinix lists All-time Adaptive Bypass Charging.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580",
+          "checked_on": "2026-12-10"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer-rated runtime",
+          "value": "Infinix advertises up to 34 hours of video playback or up to 22 hours of outdoor navigation. These are separate manufacturer ratings, not independent test results.",
+          "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.37 × 77.17 × 7.45 mm (H × W × D)"
@@ -5698,6 +5962,12 @@
           "source_url": "https://www.iqoo.com/in/products/iqoo13",
           "checked_on": "2026-12-09"
         },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO lists bypass charging in supported game scenarios.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo13",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.37 × 76.71 × 8.13 mm (H × W × D)"
@@ -5793,6 +6063,12 @@
           "value": "6,830 mAh rated; 7,000 mAh typical.",
           "source_url": "https://www.iqoo.com/in/products/iqoo15",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO lists bypass charging for gaming while connected to power.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15",
+          "checked_on": "2026-12-10"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -5891,6 +6167,24 @@
           "value": "iQOO Supercomputing Chip Q2, separate from the Snapdragon GPU.",
           "source_url": "https://shop.iqoo.com/in/product/2068?skuId=8419",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO lists Global Bypass Charging 2.0.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
+          "checked_on": "2026-12-10"
+        },
+        "reverse_charging": {
+          "label": "Reverse charging",
+          "value": "Up to 7.5 W output; separate from 100 W charging input.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
+          "checked_on": "2026-12-10"
+        },
+        "comparison_software": {
+          "label": "Software support",
+          "value": "Four generations of Android version upgrades and six years of security updates, as stated by iQOO India.",
+          "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -6098,6 +6392,11 @@
           "value": "Supported.",
           "source_url": "https://www.iqoo.com/in/products/param/neo10",
           "checked_on": "2026-12-09"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "Supports bypass charging in game mode; iQOO says the charger prioritises powering the phone directly when enabled.",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -6406,6 +6705,11 @@
           "source_url": "https://shop.iqoo.com/in/product/2065?skuId=8394",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Funtouch OS 15 based on Android 15 at launch; iQOO India promises two years of OS upgrades and up to three years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z10r-5g"
+        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 1800 nits (local peak)",
@@ -6445,7 +6749,8 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Funtouch OS 15 based on Android 15 at launch"
+          "value": "Funtouch OS 15 based on Android 15 at launch; iQOO India lists two years of Android upgrades and three years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -6591,6 +6896,11 @@
           "value": "Supported.",
           "source_url": "https://www.iqoo.com/in/products/param/z11",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OriginOS 6 based on Android 16; iQOO’s India launch announcement lists three generations of Android upgrades and five years of security patches.",
+          "source_url": "https://community.iqoo.com/in/thread/167582"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -6787,6 +7097,21 @@
           "value": "UFS 3.1 is specifically advertised for the India 256 GB configuration.",
           "source_url": "https://www.iqoo.com/in/products/z11x",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "OriginOS 6 based on Android 16 at launch; iQOO India lists four years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "bypass_charging": {
+          "label": "Bypass charging",
+          "value": "iQOO India lists bypass charging on this model.",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "Up to 7.5 W output (5 V / 1.5 A) to compatible devices; separate from the phone’s 44 W charging input.",
+          "source_url": "https://www.iqoo.com/in/products/z11x"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -7588,6 +7913,12 @@
           "source_url": "https://www.bajajfinserv.in/bmall/lava-shark-2-5g-64-gb-storage-arya-blue-4-gb-ram-smartphone/p/29185",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "An India hands-on review reports one major Android upgrade and two years of security patches for the Shark 2 5G.",
+          "source_url": "https://www.91mobiles.com/reviews/lava-shark-2-5g-review/",
+          "source_kind": "independent_model_review"
         }
       }
     },
@@ -7835,10 +8166,10 @@
           "source_kind": "exact_india_listing"
         },
         "front_camera_detail": {
-          "label": "Front camera",
-          "value": "8 MP",
-          "source_kind": "exact_launch_report",
-          "source_url": "https://www.gadgets360.com/mobiles/news/lava-virat-v1-pro-5g-price-in-india-launch-specifications-features-11950514"
+          "label": "Selfie camera",
+          "value": "8 MP output is listed; the India launch specification marks it as software-interpolated. Native sensor resolution was not confirmed.",
+          "source_url": "https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999",
+          "source_kind": "exact_launch_report"
         },
         "ip_rating": {
           "label": "Ingress protection",
@@ -7853,8 +8184,9 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Android 16 at launch",
-          "source_kind": "exact_india_listing"
+          "value": "Android 16 at launch; the India launch announcement specifies one major Android upgrade and two years of security updates.",
+          "source_url": "https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
         },
         "storage_gb": {
           "label": "Storage",
@@ -7925,6 +8257,24 @@
           "source_url": "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 550 nits in High Brightness Mode, as reported at the India launch.",
+          "source_url": "https://www.fonearena.com/blog/490280/lava-virat-v1-pro-5g-price-specifications.html",
+          "source_kind": "exact_launch_report"
+        },
+        "storage_expansion": {
+          "label": "Expandable storage",
+          "value": "Up to 1 TB via microSD, using the shared second SIM position.",
+          "source_url": "https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999",
+          "source_kind": "exact_launch_report"
+        },
+        "sim_type": {
+          "label": "SIM and microSD slot",
+          "value": "Hybrid tray: two nano-SIMs, or one nano-SIM plus microSD, as listed for the India launch pack.",
+          "source_url": "https://chennaipatrika.com/post/lava-virat-v1-pro-5g-goes-live-on-flipkart-at-inr-13999",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -8176,6 +8526,12 @@
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187366/~/specifications---motorola-edge-50-fusion",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at India launch; three OS upgrades and four years of security maintenance promised",
+          "source_url": "https://www.theweek.in/wire-updates/business/2024/05/16/dcm21-motorola.html",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP",
@@ -8372,6 +8728,12 @@
           "source_url": "https://en-in.support.motorola.com/app/answers/detail/a_id/187312/~/specifications---motorola-edge-50-ultra",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 14 at India launch; three OS upgrades and four years of security maintenance promised",
+          "source_url": "https://www.theweek.in/wire-updates/business/2024/06/18/dcm30-motorola.html",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "50 MP (f/1.9, auto focus)",
@@ -8402,8 +8764,9 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Android 15 at launch; three OS upgrades and four years of security maintenance listed",
-          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=623"
+          "value": "Android 15 at India launch; three OS upgrades and four years of security maintenance through 2029",
+          "source_url": "https://www.businesswireindia.com/motorola-launches-edge-60-fusion-true-upgrade-over-edge-50-fusion-with-1-5k-curved-display-true-colour-sony-lytia-700c-camera-segments-ai-experience-with-moto-ai-durability-starting-at-just-rs-20999-94232.html",
+          "checked_on": "2026-12-10"
         },
         "rear_video": {
           "label": "Rear video",
@@ -8513,8 +8876,9 @@
         },
         "comparison_software": {
           "label": "Software / security support",
-          "value": "Three OS upgrades and four years of security maintenance listed",
-          "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=525"
+          "value": "Android 15 at India launch; three years of OS upgrades and four years of security updates promised",
+          "source_url": "https://www.businesswireindia.com/motorola-launches-edge-60-pro-in-india-with-true-flagship-grade-ai-experience-segment-s-only-50mp-50mp-50x-ai-camera-system-worlds-most-immersive-1-5k-true-colour-quad-curved-display-6000mah-battery-94628.html",
+          "checked_on": "2026-12-10"
         },
         "weight": {
           "label": "Weight",
@@ -9139,6 +9503,12 @@
           "source_url": "https://www.motorola.in/smartphones-motorola-signature/p?skuId=613",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at India launch; seven OS upgrades promised",
+          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "50 MP (Sony LYTIA 500)",
@@ -9292,6 +9662,13 @@
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "India Blue 8 GB / 128 GB listing: Android 14 as shipped, three years of Android updates and four years of security updates",
+          "source_url": "https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932",
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.74 × 76.32 × 8.55 mm (H × W × D)"
@@ -9384,6 +9761,12 @@
           "value": "Stereo speakers.",
           "source_url": "https://in.nothing.tech/pages/beta-program",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three years of Android OS updates",
+          "source_url": "https://in.nothing.tech/pages/beta-program",
+          "checked_on": "2026-12-10"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -9565,6 +9948,12 @@
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three years of Android updates, counted from first availability in the manufacturer announcement",
+          "source_url": "https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here",
+          "checked_on": "2026-12-10"
+        },
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "8 GB + 128 GB / 8 GB + 256 GB"
@@ -9627,6 +10016,12 @@
           "source_url": "https://in.nothing.tech/products/phone-3a-pro",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Three years of Android updates and six years of security updates, counted from first availability",
+          "source_url": "https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here",
+          "checked_on": "2026-12-10"
+        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 3000 nits (peak)",
@@ -9680,6 +10075,12 @@
           "value": "UFS 3.1, according to Nothing India.",
           "source_url": "https://in.nothing.tech/products/phone-4a-pro",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16; three years of OS updates",
+          "source_url": "https://in.nothing.tech/products/phone-4a-pro",
+          "checked_on": "2026-12-10"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -9793,6 +10194,12 @@
           "value": "164.4 × 78.2 × 8.6 mm in Nothing’s model support data.",
           "source_url": "https://support.nothing.tech/hc/en-us/categories/43042083804945-Nothing-Phone-4b",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Nothing OS 4.1 (Android 16) at launch; three years of Android updates and six years of security patches",
+          "source_url": "https://nothing.community/d/59495/6",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -9885,6 +10292,13 @@
           "value": "5,260 mAh equivalent at 3.91 V (2,630 mAh at 7.82 V); 20.57 Wh rated.",
           "source_url": "https://www.oneplus.in/12/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four years of Android OS updates and five years of security patches, as stated by OnePlus in a launch-period interview",
+          "source_url": "https://www.tomsguide.com/phones/oneplus-phones/exclusive-oneplus-12-software-updates-oneplus-president-explains-why-you-get-5-years-not-7",
+          "checked_on": "2026-12-11",
+          "source_kind": "manufacturer_interview"
         }
       }
     },
@@ -9973,6 +10387,12 @@
           "value": "5,360 mAh equivalent at 3.91 V (2,680 mAh at 7.82 V); 20.96 Wh rated.",
           "source_url": "https://www.oneplus.in/12r/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least three generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/12r/specs",
+          "checked_on": "2026-12-11"
         }
       }
     },
@@ -10045,6 +10465,13 @@
           "value": "5,840 mAh equivalent from a 2,920 mAh series dual-cell pack; 22.31 Wh rated.",
           "source_url": "https://www.oneplus.in/13/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android OS upgrades after Android 15 and six years of security updates, as announced by OnePlus India",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659",
+          "checked_on": "2026-12-11",
+          "source_kind": "exact_launch_report"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10145,6 +10572,13 @@
           "value": "5,860 mAh rated (23.03 Wh); 6,000 mAh typical.",
           "source_url": "https://www.oneplus.in/13r/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android OS upgrades after Android 15 and six years of security updates, as announced by OnePlus India",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659",
+          "checked_on": "2026-12-11",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -10455,6 +10889,13 @@
           "source_url": "https://www.oneplus.in/oneplus-15r?sku=5011118355",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Four Android OS upgrades and six years of security updates, as reported in the India hands-on review",
+          "source_url": "https://www.fonearena.com/blog/471375/oneplus-15r-review.html",
+          "checked_on": "2026-12-11",
+          "source_kind": "independent_model_review"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "163.4 × 77.0 × 8.3 mm (H × W × D)",
@@ -10576,6 +11017,13 @@
           "value": "Up to 5 W reverse output, as listed by OnePlus India.",
           "source_url": "https://www.oneplus.in/n6",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Two major Android OS upgrades and three years of security updates, as reported at the India launch",
+          "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-n6-price-in-india-launch-sale-date-specifications-features-11706012",
+          "checked_on": "2026-12-11",
+          "source_kind": "exact_launch_report"
         }
       }
     },
@@ -10792,6 +11240,12 @@
           "source_url": "https://www.oneplus.in/nord-4/specs",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least four generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/nord-4/specs",
+          "checked_on": "2026-12-11"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.6 × 75.0 × 8.0 mm (H × W × D)",
@@ -10871,6 +11325,12 @@
           "value": "Up to 5 W wired reverse charging.",
           "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113182",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least four generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113179",
+          "checked_on": "2026-12-11"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -10957,6 +11417,12 @@
           "source_url": "https://www.oneplus.in/oneplus-nord-6",
           "checked_on": "2026-12-09"
         },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least four generations of Android OS upgrades from launch",
+          "source_url": "https://www.oneplus.in/oneplus-nord-6",
+          "checked_on": "2026-12-11"
+        },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C",
@@ -11025,6 +11491,12 @@
           "value": "Dual stereo speakers.",
           "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "At least two generations of Android OS upgrades and three years of security updates from launch",
+          "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
+          "checked_on": "2026-12-11"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -11198,6 +11670,13 @@
           "value": "Up to 10 W wired reverse charging.",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6-lite?sku=5011121834",
           "checked_on": "2026-12-09"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Two years of Android OS updates and four years of security patches, reported in the India hands-on review",
+          "source_url": "https://www.91mobiles.com/reviews/oneplus-nord-ce6-lite-review/",
+          "checked_on": "2026-12-11",
+          "source_kind": "independent_model_review"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -17202,6 +17681,30 @@
           "value": "UFS 3.1.",
           "source_url": "https://www.realme.com/in/realme-p4x-5g/specs"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,830 mAh rated (26.78 Wh).",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax).",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "Single-band BeiDou, GPS, GLONASS, Galileo and QZSS; A-GPS and A-GNSS.",
+          "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "165.85 × 75.95 × 8.39 mm (H × W × D)"
@@ -17213,14 +17716,6 @@
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 6 (802.11ax)"
         },
         "sim_type": {
           "label": "SIM",
@@ -17298,17 +17793,33 @@
           "value": "Xiaomi India lists 2 major Android upgrades and 4 years of security updates.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11a/b/g/n/ac), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual 5G SIM support as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS (L1), GLONASS, BeiDou and Galileo (E1).",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "168.6 × 76.28 × 8.3 mm (H × W × D)"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "802.11 a/b/g/n/ac (2.4 GHz / 5 GHz)"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual 5G SIM (hybrid SIM slot; microSD up to 1 TB)"
         }
       }
     },
@@ -17389,6 +17900,12 @@
           "label": "Build materials",
           "value": "Plastic back with metal camera trim.",
           "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "Up to 18 W wired reverse charging on the India model.",
+          "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "battery_capacity_description": {
           "label": "Battery capacity",
@@ -17488,6 +18005,30 @@
           "value": "Dedicated microSD with dual SIM; up to 1 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/"
         },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "10 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus microSD.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, Galileo and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6000 mAh (typical)"
@@ -17495,10 +18036,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "171.56 × 79.47 × 7.99 mm (H × W × D)"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM + microSD"
         }
       }
     },
@@ -17546,6 +18083,30 @@
           "label": "Headphone jack",
           "value": "3.5 mm jack.",
           "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "10 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus microSD.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, Galileo and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -17613,17 +18174,29 @@
           "value": "Glass back on Midnight Black and Lake Blue; PU leather-texture back on Olive Green.",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "168.3 × 76.3 × 8.32 mm (H × W × D)"
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
         },
         "bluetooth": {
           "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
+          "value": "Bluetooth 5.4.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
         },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz / 5 GHz"
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, A-GPS, GLONASS, BeiDou and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.3 × 76.3 × 8.32 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
+          "checked_on": "2026-12-09"
         },
         "sim_type": {
           "label": "SIM",
@@ -17706,17 +18279,33 @@
           "value": "Xiaomi India lists 2 major Android updates and 3 years of security patches.",
           "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/"
         },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4, as listed on the India specification page.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
-          "value": "168.4 × 76.3 × 8.3 mm (H × W × D)"
+          "value": "168.4 × 76.3 × 8.3 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
           "value": "500 nits"
-        },
-        "bluetooth": {
-          "label": "Bluetooth",
-          "value": "Bluetooth 5.4"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -17767,6 +18356,36 @@
           "label": "OS and security updates",
           "value": "Xiaomi India lists 2 major Android updates and 4 years of security patches.",
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB Type-C.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus microSD; dual 4G supported.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS, GLONASS and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
+          "checked_on": "2026-12-09"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -17836,6 +18455,30 @@
           "value": "Corning Gorilla Glass 5.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/"
         },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11a/b/g/n/ac), 2.4 GHz and 5 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Hybrid SIM slot, with dual 5G SIM support.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "usb_otg": {
+          "label": "USB OTG",
+          "value": "Supported.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS and GLONASS.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.11 × 74.95 × 7.6 mm (H × W × D)"
@@ -17843,14 +18486,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "1000 nits"
-        },
-        "wifi": {
-          "label": "Wi-Fi",
-          "value": "802.11 a/b/g/n/ac (2.4 GHz / 5 GHz)"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual 5G SIM (hybrid SIM card slot)"
         },
         "charging_port": {
           "label": "USB port",
@@ -17931,13 +18566,39 @@
           "value": "Xiaomi India lists 3 major Android updates and 4 years of security patches.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
         },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB Type-C.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS, BeiDou and GLONASS.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers; Dolby Atmos support.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 4K at 30 fps; 1080p at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "161.15 × 74.24 × 7.98 mm (H × W × D)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
         },
         "nfc": {
           "label": "NFC",
@@ -18007,17 +18668,45 @@
           "value": "Corning Gorilla Glass Victus.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/"
         },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 4K at 24 or 30 fps; 1080p at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front video recording",
+          "value": "1080p at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM, dual standby.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS L1, BeiDou B1I, GLONASS G1, Galileo E1 and QZSS L1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Dual stereo speakers, Dolby Atmos and Hi-Res Audio.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.4 × 74.2 × 8.9 mm (H × W × D) (Fusion Purple 9 mm thick)"
+          "value": "161.4 × 74.2 × 8.9 mm; Fusion Purple is 9 mm thick.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (dual standby)"
         }
       }
     },
@@ -18069,6 +18758,36 @@
           "value": "Corning Gorilla Glass; grade not stated in this sheet.",
           "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
         },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "Up to 1080p at 30 fps, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Dual stereo speakers and Dolby Atmos; two microphones.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM support; the microSD slot is shared.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.4 × 75.7 × 7.99 mm (H × W × D)"
@@ -18076,10 +18795,6 @@
         "storage_options": {
           "label": "Maker-listed storage options",
           "value": "8 GB + 128 GB / 8 GB + 256 GB"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (hybrid SIM/microSD slot)"
         }
       }
     },
@@ -18151,6 +18866,30 @@
           "label": "Display protection",
           "value": "Corning Gorilla Glass 3.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "cpu_layout": {
+          "label": "CPU layout and clocks",
+          "value": "Two Cortex-A78 cores at 2.3 GHz and six Cortex-A55 cores at 2.0 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "1080p or 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Bottom-firing loudspeaker and one microphone.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Ambient light sensor, electronic compass, accelerometer, IR blaster and side fingerprint reader.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -18238,17 +18977,39 @@
           "value": "microSD up to 2 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
         },
+        "cpu_layout": {
+          "label": "CPU layout and clocks",
+          "value": "Two Cortex-A78 cores at 2.2 GHz and six Cortex-A55 cores at 2.0 GHz.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "7.5 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS/A-GPS, GLONASS and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual 5G SIM supported; a microSD slot is documented. The India spec does not identify slot sharing.",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
-          "value": "171.56 × 79.47 × 8.15 mm"
+          "value": "171.56 × 79.47 × 8.15 mm (H × W × D).",
+          "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
           "value": "USB Type-C"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual 5G SIM (plus microSD slot, up to 2 TB)"
         }
       }
     },
@@ -18321,17 +19082,45 @@
           "value": "Dedicated microSD up to 2 TB.",
           "source_url": "https://www.mi.com/in/product/redmi-a7/specs/"
         },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS and Galileo.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Single speaker and single microphone.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone jack.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "reverse_charging": {
+          "label": "Wired reverse charging",
+          "value": "7.5 W wired reverse charging.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "Connector",
+          "value": "USB Type-C.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM layout",
+          "value": "Dual SIM plus a dedicated microSD slot.",
+          "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
+          "checked_on": "2026-12-09"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "171.79 × 79.77 × 8.26 mm"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
-        },
-        "sim_type": {
-          "label": "SIM",
-          "value": "Dual SIM (plus dedicated microSD slot, up to 2 TB)"
         }
       }
     },
@@ -18387,6 +19176,30 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 March 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on the reviewed India SKU SM-A066BZKGINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone connector.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Samsung lists no stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -18451,6 +19264,30 @@
           "label": "USB data version",
           "value": "USB 2.0.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on the reviewed India SKU SM-A066BZADINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone connector.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Samsung lists no stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -18541,6 +19378,30 @@
           "label": "Security updates through",
           "value": "Samsung India lists 31 January 2032 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+        },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on the reviewed India SKU SM-A076BZKBINS.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "3.5 mm headphone connector.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
+        },
+        "speaker_system": {
+          "label": "Speakers and audio",
+          "value": "Samsung lists no stereo speaker support.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
+          "checked_on": "2026-12-09"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -18648,10 +19509,35 @@
           "value": "Samsung India lists 30 September 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
         },
+        "positioning": {
+          "label": "Satellite positioning",
+          "value": "GPS, GLONASS, BeiDou, Galileo and QZSS on India SKU SM-A166PZKIINS.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11a/b/g/n/ac), 2.4 and 5 GHz; Wi-Fi Direct.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "audio_jack": {
+          "label": "Headphone connector",
+          "value": "USB Type-C headset connection.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
+        },
         "front_camera_detail": {
-          "label": "Front camera",
-          "value": "13 MP (F2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
+          "label": "Front camera detail",
+          "value": "13 MP, f/2.0; front autofocus and optical stabilisation are not supported on the reviewed India SKU.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-09"
         },
         "battery_capacity_description": {
           "label": "Battery capacity",
@@ -18764,7 +19650,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.5 mm (H × W × D)"
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -18865,7 +19765,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.4 × 78.2 × 7.8 mm (H × W × D)"
+          "value": "162.4 × 78.2 × 7.8 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 23 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -18957,7 +19871,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.7 × 78.0 × 8.2 mm (H × W × D)"
+          "value": "161.7 × 78.0 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 26 hours of wireless video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -19044,8 +19972,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.9 × 78.2 × 7.4 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
+          "value": "162.9 × 78.2 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -19142,8 +20083,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.9 × 78.2 × 7.4 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+          "value": "162.9 × 78.2 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -19232,7 +20186,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.1 × 77.4 × 8.2 mm (H × W × D)"
+          "value": "161.1 × 77.4 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 28 hours of wireless video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -19306,8 +20274,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.2 × 77.5 × 7.4 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
+          "value": "162.2 × 77.5 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -19400,8 +20381,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.5 × 76.8 × 6.9 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
+          "value": "161.5 × 76.8 × 6.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -19499,7 +20493,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "168.8 × 78.2 × 8.8 mm (H × W × D)"
+          "value": "168.8 × 78.2 × 8.8 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,900 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -19596,7 +20598,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.0 mm (H × W × D)"
+          "value": "167.4 × 77.4 × 8.0 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -19686,7 +20696,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.0 mm (H × W × D)"
+          "value": "167.4 × 77.4 × 8.0 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -19795,8 +20813,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.9 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzggins/"
+          "value": "164.4 × 77.9 × 7.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -19868,13 +20893,16 @@
           "value": "Up to 25 hours video playback and 24 hours internet use, as stated at India launch.",
           "source_url": "https://news.samsung.com/in/samsung-india-launches-fullonblockbuster-galaxy-f22-with-samoled-90hz-display"
         },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160 × 74 × 9.4 mm (H × W × D; retailer-rounded).",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6000 mAh"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "159.9 × 74.0 × 9.3 mm"
         },
         "charging_port": {
           "label": "USB port",
@@ -19967,7 +20995,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.7 mm (H × W × D)"
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -20048,7 +21090,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.7 mm (H × W × D)"
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -20113,8 +21169,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.5 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/"
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-09"
         }
       }
     },
@@ -20201,7 +21270,21 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.4 × 78.2 × 8.1 mm (H × W × D)"
+          "value": "162.4 × 78.2 × 8.1 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,830 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_endurance": {
+          "label": "Manufacturer video playback rating",
+          "value": "Up to 28 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -20281,7 +21364,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.2 mm (H × W × D)"
+          "value": "167.4 × 77.4 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,830 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -20358,6 +21449,13 @@
           "label": "CPU speed",
           "value": "MediaTek Helio P35, clocked up to 2.3 GHz per Samsung India.",
           "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 76 × 9 mm (H × W × D; retailer-rounded).",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -20426,6 +21524,13 @@
           "label": "CPU speed",
           "value": "MediaTek Helio P35, clocked up to 2.3 GHz per Samsung India.",
           "source_url": "https://news.samsung.com/in/samsung-launches-most-affordable-m-series-smartphone-galaxy-m04-announced-with-up-to-8gb-ram-with-ram-plus-for-super-fast-performance"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 76 × 9 mm (H × W × D; retailer-rounded).",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077",
+          "checked_on": "2026-12-09",
+          "source_kind": "exact_india_listing"
         }
       }
     },
@@ -20530,14 +21635,21 @@
           "value": "Samsung India lists 31 March 2030 for this SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
         },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.0 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+          "checked_on": "2026-12-09"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "5000 mAh (typical)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.0 mm (H × W × D)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
         },
         "charging_port": {
@@ -20741,7 +21853,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.9 mm (H × W × D)"
+          "value": "164.4 × 77.9 × 7.9 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -20822,8 +21942,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.5 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkbins/"
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -20911,8 +22038,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.5 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -21000,7 +22134,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.5 mm (H × W × D)"
+          "value": "164.4 × 77.9 × 7.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,860 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -21085,7 +22227,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.2 mm (H × W × D)"
+          "value": "167.4 × 77.4 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,830 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -21199,6 +22349,12 @@
           "value": "Accelerometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Light Sensor, virtual proximity sensing.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
         },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.3 × 78.6 × 9.1 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/",
+          "checked_on": "2026-12-09"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "13 MP (F2.2)"
@@ -21206,10 +22362,6 @@
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6000 mAh (typical)"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "162.3 × 78.6 × 9.1 mm (H × W × D)"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -21308,8 +22460,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.7 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -21441,7 +22600,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.7 mm (H × W × D)"
+          "value": "164.4 × 77.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,905 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -21527,8 +22694,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.4 × 78.2 × 8.1 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-blaze-blue-128gb-sm-m476blbbins/"
+          "value": "162.4 × 78.2 × 8.1 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,882 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -21631,7 +22805,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "147.0 × 70.6 × 7.6 mm (H × W × D)"
+          "value": "147.0 × 70.6 × 7.6 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,880 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -21726,7 +22908,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "147.0 × 70.6 × 7.6 mm (H × W × D)"
+          "value": "147.0 × 70.6 × 7.6 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,880 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
+          "checked_on": "2026-12-09"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -21853,14 +23043,21 @@
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
         },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.5 × 75.9 × 7.7 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
+          "checked_on": "2026-12-09"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "12 MP (F2.2, autofocus)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "158.5 × 75.9 × 7.7 mm (H × W × D)",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
         },
         "display_brightness": {
@@ -21969,13 +23166,21 @@
           "value": "Accelerometer, Barometer, Fingerprint Sensor, Gyro Sensor, Geomagnetic Sensor, Hall Sensor, Light Sensor, Proximity Sensor.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
         },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.3 × 79.0 × 8.6 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
+          "checked_on": "2026-12-09"
+        },
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "5000 mAh (typical)"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "162.3 × 79.0 × 8.6 mm (H × W × D)"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -22070,7 +23275,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "146.9 × 70.5 × 7.2 mm (H × W × D)"
+          "value": "146.9 × 70.5 × 7.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,885 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -22175,7 +23388,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "158.2 × 75.6 × 5.8 mm (H × W × D)"
+          "value": "158.2 × 75.6 × 5.8 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "3,786 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -22251,8 +23472,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.3 × 76.6 × 7.4 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-jetblack-128gb-sm-s731bzkbins/"
+          "value": "161.3 × 76.6 × 7.4 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -22362,8 +23590,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "158.4 × 75.8 × 7.3 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bzscins/"
+          "value": "158.4 × 75.8 × 7.3 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -22464,8 +23699,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.8 × 77.6 × 8.2 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzbcins/"
+          "value": "162.8 × 77.6 × 8.2 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+          "checked_on": "2026-12-09"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+          "checked_on": "2026-12-09"
         },
         "charging_port": {
           "label": "USB port",
@@ -22601,6 +23843,12 @@
           "value": "12 MP with autofocus.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,175 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-sky-blue-256gb-sm-s942blbcins/",
+          "checked_on": "2026-12-10"
+        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 2600 nits (peak)",
@@ -22723,6 +23971,12 @@
           "value": "Samsung India advertises up to seven OS upgrades and seven years of security updates; timing may vary by market and carrier.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,755 mAh rated (minimum).",
+          "source_url": "https://news.samsung.com/in/samsung-galaxy-s26-fe-delivering-the-latest-flagship-experience-focused-on-what-matters-most",
+          "checked_on": "2026-12-10"
+        },
         "charging_port": {
           "label": "USB port",
           "value": "USB 2.0",
@@ -22828,6 +24082,12 @@
           "label": "Front camera",
           "value": "12 MP with autofocus.",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,855 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/explore/brand/samsung-galaxy-s26-ultra-full-features/",
+          "checked_on": "2026-12-10"
         },
         "comparison_software": {
           "label": "Software / updates",
@@ -22970,10 +24230,17 @@
           "value": "10 MP on the inner display and 10 MP on the cover display, as listed by Samsung India.",
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,660 mAh rated (minimum).",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
-          "value": "Folded 123.9 × 81.9 × 9.7 mm; unfolded 123.9 × 161.4 × 4.5 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
+          "value": "Folded: 123.9 × 81.9 × 9.7 mm; unfolded: 123.9 × 161.4 × 4.5 mm (H × W × D).",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+          "checked_on": "2026-12-10"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -23034,6 +24301,12 @@
           "label": "Wired charging",
           "value": "45 W fast charging, as listed by TECNO India.",
           "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "7.75 mm body thickness listed by TECNO India; height and width not confirmed for the India variant.",
+          "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/",
+          "checked_on": "2026-12-10"
         },
         "sim_type": {
           "label": "SIM",
@@ -23105,9 +24378,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "165.66 × 78.46 × 8.8 mm (H × W × D)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc"
+          "value": "165.66 × 78.46 × 8.80 mm (H × W × D).",
+          "source_url": "https://pova.me/products/pova-8-5g",
+          "checked_on": "2026-12-10"
         },
         "storage_options": {
           "label": "Storage options on retailer listing",
@@ -23155,9 +24428,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.48 × 77.27 × 7.39 mm (H × W × D)",
-          "source_kind": "exact_india_listing",
-          "source_url": "https://www.flipkart.com/pova-8-pro-5g/p/itmdbdaacf8daef1"
+          "value": "162.48 × 77.27 × 7.39 mm (H × W × D).",
+          "source_url": "https://pova.me/products/pova-8-pro-5g",
+          "checked_on": "2026-12-10"
         },
         "storage_options": {
           "label": "Storage options on retailer listing",
@@ -23242,6 +24515,12 @@
           "value": "8,000 mAh on the reviewed India Melting Silver 128 GB listing.",
           "source_url": "https://www.flipkart.com/tecno-Pova-Curve-2-5G-Melting-Silver-128-GB/p/itm55bac6e44a4fe?pid=MOBHK67S4B7QR4ZG",
           "source_kind": "exact_india_listing"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.68 × 77.15 × 7.42 mm (H × W × D); thickness excludes the camera module.",
+          "source_url": "https://pova.me/products/pova-curve-2-5g",
+          "checked_on": "2026-12-10"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23355,6 +24634,12 @@
           "value": "1,300 nits peak per TECNO India, not a sustained whole-screen brightness figure.",
           "source_url": "https://www.tecno.in/products/mobile/pova-curve-5g/"
         },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.3 × 74.6 × 7.45 mm (H × W × D).",
+          "source_url": "https://pova.me/products/pova-curve",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "13 MP",
@@ -23422,6 +24707,13 @@
           "label": "Wired charging",
           "value": "45 W fast charging, as listed by TECNO India for SPARK 50 5G.",
           "source_url": "https://www.tecno.in/products/mobile/spark-50-5g/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "79.3 mm wide × 8.18 mm deep on the reviewed India 6 GB / 128 GB listing; handset height not reliably specified.",
+          "source_url": "https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6",
+          "checked_on": "2026-12-10",
+          "source_kind": "exact_india_listing"
         },
         "storage_options": {
           "label": "Storage options on retailer listing",
@@ -23576,6 +24868,12 @@
           "label": "Fingerprint reader",
           "value": "In-display optical fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, GLONASS, Galileo, QZSS and BeiDou.",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23695,9 +24993,23 @@
           "value": "In-display optical fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/s2-fe"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "9,800 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-10"
+        },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 2000 nits (HBM)"
+          "value": "2,000 nits HBM, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -23818,6 +25130,18 @@
           "label": "Fingerprint reader",
           "value": "Side-mounted fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,360 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -23947,6 +25271,18 @@
           "value": "Side-mounted fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,360 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-10"
+        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 1050 nits (HBM)"
@@ -24075,10 +25411,35 @@
           "value": "In-display optical fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,850 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Up to 4K at 30 fps on front and rear cameras; vivo specifies OIS and EIS on the main camera and EIS on the front.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 3000 nits (local peak); 2000 nits HBM",
-          "source_url": "https://www.vivo.com/in/products/t5-5g"
+          "value": "2,000 nits HBM and 3,000 nits local peak; not sustained full-screen brightness.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "speaker_system": {
+          "label": "Speakers",
+          "value": "Dual stereo speakers, as listed by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-5g?id=837",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS (L1), BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24202,6 +25563,18 @@
           "label": "Fingerprint reader",
           "value": "In-display optical, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "8,820 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Up to 4K at 30 fps on front and rear cameras, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24325,6 +25698,18 @@
           "label": "Fingerprint reader",
           "value": "In-display optical, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "8,820 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "Up to 4K at 30 fps on front and rear cameras, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/t5-pro-5g",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24415,6 +25800,24 @@
           "label": "Local peak brightness",
           "value": "2800 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "4,895 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/v30-pro",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, Galileo, GLONASS, QZSS, NavIC and GNSS.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+          "checked_on": "2026-12-10"
+        },
+        "phone_sensors": {
+          "label": "Sensors",
+          "value": "Accelerometer, ambient light, proximity, electronic compass and gyroscope.",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24494,6 +25897,18 @@
           "label": "Local peak brightness",
           "value": "4,500 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,380 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/v40-pro",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -24597,6 +26012,18 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v60"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/v60",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "4K video recording on both the front and rear cameras, as stated by vivo India.",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -24703,6 +26130,24 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,320 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/v70-elite",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Video recording",
+          "value": "4K at 60 fps on both the front and rear cameras, as stated by vivo India.",
+          "source_url": "https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -24826,6 +26271,12 @@
           "label": "Internal storage options",
           "value": "128 GB, 256 GB and 512 GB options announced by vivo India.",
           "source_url": "https://vivonewsroom.in/press-release/vivo-v80-with-4k-cinematic-video1-zeiss-co-engineered-imaging5-and-ai-creativity15-now-on-sale/"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/v80",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -24940,6 +26391,12 @@
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "150.83 × 71.76 × 7.99 mm (H × W × D)",
@@ -25049,6 +26506,18 @@
           "label": "Local peak brightness",
           "value": "4,500 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro",
+          "checked_on": "2026-12-10"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "5,865 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/activity/x200-series-launch",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -25169,6 +26638,12 @@
           "value": "4,500 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "162.98 × 76.81 × 8.19 mm (Eclipse Black; 8.49 mm Victory Green)"
@@ -25283,6 +26758,12 @@
           "label": "Local peak brightness",
           "value": "5,000 nits local peak; not sustained full-screen brightness.",
           "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -25394,6 +26875,12 @@
           "label": "Fingerprint reader",
           "value": "Side-mounted capacitive fingerprint sensor, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning, Wi-Fi positioning and geofencing.",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6",
+          "checked_on": "2026-12-10"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -25519,6 +27006,18 @@
           "value": "5 MP, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
         },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,355 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "167.4 × 77.1 × 8.39 mm",
@@ -25640,6 +27139,18 @@
           "label": "Front camera",
           "value": "5 MP, as listed by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+        },
+        "battery_rated_mah": {
+          "label": "Rated battery capacity",
+          "value": "6,355 mAh rated, as stated by vivo India.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+          "checked_on": "2026-12-10"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -25775,6 +27286,12 @@
           "value": "6,355 mAh rated (distinct from 6,500 mAh typical).",
           "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767",
+          "checked_on": "2026-12-10"
+        },
         "dimensions": {
           "label": "Dimensions",
           "value": "166.14 × 77.01 × 8.39 mm (H × W × D)",
@@ -25885,6 +27402,18 @@
           "label": "Software update policy",
           "value": "Two major Android updates and four years of security updates, as stated by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS with A-GPS (L1), GLONASS, BeiDou and Galileo (E1).",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "1080p or 720p at 30 fps, as listed by Xiaomi India.",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-10"
         }
       }
     },
@@ -25971,9 +27500,17 @@
           "value": "Bluetooth 5.1, as listed by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
         },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, GLONASS, Galileo and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "825 nits (HBM)"
+          "value": "825 nits in High Brightness Mode (HBM).",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+          "checked_on": "2026-12-10"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -26048,13 +27585,27 @@
           "value": "Dual speakers.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple"
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS L1, GLONASS G1, BeiDou B1I and B1C, and Galileo E1.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-10"
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 3200 nits (peak); 800 nits (typ)"
+          "value": "800 nits typical and up to 3,200 nits peak.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 4K, 1080p or 720p at 30 fps. Front: 1080p or 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -26135,13 +27686,21 @@
           "value": "microSD support, as listed by Xiaomi India.",
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
         },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1,800 nits multi-scenario peak.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 1080p or 720p at 30 fps; separate 720p slow motion at 120 fps. Front: 1080p or 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "8 MP (f/2.0)"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 1800 nits (peak)"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -26224,13 +27783,27 @@
           "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
         },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3,500 nits peak at 25% average picture level.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Rear video recording",
+          "value": "4K or 1080p at 30 or 60 fps; 720p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS L1/L5, Galileo E1/E5a, GLONASS G1, BeiDou B1I/B1C/B2a, QZSS L1/L5 and NavIC L5.",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "20 MP (f/2.2)"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 3500 nits (peak, 25% APL)"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -26324,7 +27897,21 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 3000 nits (peak); HBM 1000 nits (typ)"
+          "value": "1,000 nits HBM (typical) and up to 3,000 nits peak.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 8K at 24 fps or 4K at up to 60 fps; Dolby Vision up to 4K at 60 fps. Front: Up to 4K at 60 fps; front Dolby Vision up to 1080p at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS L1/L5, Galileo E1/E5a, GLONASS G1, BeiDou and NavIC L5, with A-GPS.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-10"
         },
         "sim_type": {
           "label": "SIM",
@@ -26402,13 +27989,27 @@
           "value": "NFC support is listed by Xiaomi India for this model.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
         },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3,000 nits peak.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: Up to 4K at 60 fps; rear HDR video up to 4K at 30 fps. Front: 4K at 30 fps or 1080p at up to 60 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-10"
+        },
+        "positioning": {
+          "label": "Positioning",
+          "value": "GPS, Galileo, GLONASS and BeiDou.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-10"
+        },
         "front_camera_detail": {
           "label": "Front camera",
           "value": "32 MP primary (f/2.0) + 32 MP ultra-wide (f/2.4)"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 3000 nits (peak)"
         },
         "sim_type": {
           "label": "SIM",
@@ -26517,6 +28118,12 @@
           "value": "Two physical nano-SIMs.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 8K at 30 fps or 4K at up to 120 fps; Dolby Vision up to 4K at 60 fps. Front: Up to 4K at 60 fps; front Dolby Vision up to 4K at 30 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
+          "checked_on": "2026-12-10"
+        },
         "charging_port": {
           "label": "USB port",
           "value": "USB-C 3.2 Gen 2"
@@ -26608,6 +28215,12 @@
           "value": "Xiaomi India lists support for Galileo, GLONASS, BeiDou, QZSS and NavIC.",
           "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
         },
+        "rear_video": {
+          "label": "Front and rear video recording",
+          "value": "Rear: 8K at 30 fps; 4K Dolby Vision or Log at up to 120 fps. Front: 4K Dolby Vision at 30 or 60 fps.",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+          "checked_on": "2026-12-10"
+        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual SIM (eSIM supported)"
@@ -26660,6 +28273,12 @@
           "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-bronze-green-256-gb/p/itmc5fb119ade9e5",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "comparison_software": {
+          "label": "Software / security support",
+          "value": "Android 16 at India launch; three OS upgrades and four years of security updates promised",
+          "source_url": "https://itnewsonline.com/BusinessWire/motorola-edge-70--No-Compromise-Ultra-Slim-Smartphone-with-Triple-50MP-AI-cameras-Snapdragon-7-Gen-4-and-Military-Grade-durability-Goes-on-Sale-today--At-just-Rs.-28999/36755",
+          "checked_on": "2026-12-10"
         },
         "battery_capacity_description": {
           "label": "Battery capacity",

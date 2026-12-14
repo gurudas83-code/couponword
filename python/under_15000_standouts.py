@@ -4,7 +4,7 @@ from html import escape
 # Takeaways are editorial use cases, not performance-test or exclusivity claims.
 # Audit rows resolve their relevant existing field-level evidence separately.
 AUDIT_USE = {
-    "iqoo-z10x-5g": ("6,500 mAh + 44 W wired", "For buyers who value rated capacity and quicker top-ups.",
+    "iqoo-z10x-5g": ("6,500 mAh typical + 44 W wired", "For buyers who want a large battery and quicker top-ups.",
                     "The audited 6/128 OEM listing was above ₹15,000.", "battery_and_charging"),
     "poco-m7-5g": ("6.88-inch, up-to-120 Hz screen", "For reading, scrolling and a larger touch area.",
                    "The display is HD+, not FHD+, and the audit is for the unlocked India 5G edition.", "display"),
@@ -47,7 +47,7 @@ AUDIT_USE = {
 GUIDE_USE = {
     "boltt-ace-5g": ("6.79-inch, 120 Hz screen", "For buyers who want larger controls and smoother supported scrolling.",
                     "This is an HD+ screen, per India launch reporting."),
-    "oppo-a6x-5g": ("6,500 mAh + 45 W SUPERVOOC", "For buyers who value a larger rated battery and wired top-ups.",
+    "oppo-a6x-5g": ("6,500 mAh typical + 45 W SUPERVOOC", "For buyers who want a large battery and wired top-ups.",
                    "It is an HD+ LCD; rated charging depends on compatible equipment."),
     "realme-14x-5g": ("IP69 rating listed by realme", "For buyers who want a stated ingress-resistance rating.",
                      "Controlled test ratings do not mean waterproof or that liquid damage is covered."),
@@ -57,9 +57,9 @@ GUIDE_USE = {
                         "The manufacturer lists 15 W charging. Confirm the exact memory configuration."),
     "mivi-one-5g": ("Android 16 with 128 GB storage listed", "For buyers who want the brand’s clean Android setup.",
                     "Confirm the RAM tier and software support terms on the selected SKU."),
-    "moto-g37-power": ("7,000 mAh rated capacity", "For buyers who put capacity ahead of minimum weight.",
+    "moto-g37-power": ("7,000 mAh typical / 6,790 mAh rated", "For buyers who put capacity ahead of minimum weight.",
                       "Capacity does not guarantee runtime; Motorola lists 30 W charging and an HD+ screen."),
-    "ai-plus-nova-2-5g": ("6,000 mAh + IP64 on Nova 2 5G", "For buyers who value rated capacity and a stated splash-resistance rating.",
+    "ai-plus-nova-2-5g": ("6,000 mAh + IP64 on Nova 2 5G", "For buyers who value a large listed battery and a stated splash-resistance rating.",
                         "IP64 is not submersion protection; verify charger and storage for the SKU."),
     "redmi-a7-pro-5g": ("6.9-inch display + 6,300 mAh", "For larger text and controls with a big rated battery.",
                        "The panel is HD+ and the listed adapter is 15 W."),

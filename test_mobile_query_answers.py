@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
-from python.mobile_query_answers import historical_groups, load_groups, candidates, parsed_group, description, maker_url, brand_key
+from python.mobile_query_answers import historical_groups, load_groups, candidates, parsed_group, description, maker_url, brand_key, model_card, research_search_page
+from python.answer_editorial import metric_value
 
 ROOT=Path(__file__).resolve().parent
 PUBLIC=ROOT/'public'
@@ -27,6 +28,56 @@ class AnswersTests(unittest.TestCase):
         cls.groups=load_groups()
         cls.report={'answers':[dict(query_ids=g['query_ids']) for g in cls.groups]}
         cls.sitemap={e.text for e in ET.parse(PUBLIC/'sitemap.xml').getroot().iter() if e.tag.endswith('}loc')}
+
+    def test_hindi_parents_battery_guide_has_one_practical_setup_check(self):
+        slug = "simple-phone-with-good-battery-for-parents"
+        hi = (PUBLIC / "hi" / "answers" / slug / "index.html").read_text(encoding="utf-8")
+        en = (PUBLIC / "answers" / slug / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">तीन छोटी जाँचें देखें', hi)
+        self.assertIn("पुष्टि बाकी</td>", hi)
+        self.assertIn("दर्ज बैटरी क्षमता के क्रम में पहले 15 रिकॉर्ड", hi)
+
+        compare = hi.split('id="answer-compare"', 1)[1].split('</section>', 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', compare)
+        self.assertEqual(len(paths), 15)
+        for destination in paths:
+            url = urlsplit(destination)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), destination)
+            spec_page = (PUBLIC / url.path.lstrip("/") / "index.html").read_text(encoding="utf-8")
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', spec_page)
+        method = hi.split('id="answer-method"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(method.count("<li>"), 3)
+        self.assertIn("support.google.com/accessibility/answer/11183305", method)
+        self.assertIn("support.google.com/contacts/answer/7280886", method)
+        self.assertIn("support.google.com/android/answer/9319337", method)
+        self.assertIn("/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/", method)
+        self.assertNotIn("9319337", en)
+        self.assertIn('rel="canonical" href="' + SITE + "/hi/answers/" + slug + '/"', hi)
+
+    def test_hindi_camera_30k_has_same_light_photo_check_and_exact_links(self):
+        slug = "answers/camera-sabse-acha-under-30k/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">कम रोशनी में दो फ़ोटो', hi)
+        self.assertNotIn("ART174642", en)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(method.count("<li>"), 2)
+        for phrase in ("1×", "रोशनी और दूरी एक जैसी", "स्थिर चीज़", "चलता हुआ व्यक्ति", "ART174642", "9708795"):
+            self.assertIn(phrase, method)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertIn("पुष्टि बाकी</td>", table)
+        self.assertNotIn("–</td>", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = (PUBLIC / url.path.lstrip("/") / "index.html")
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
     def test_all_historical_wordings_and_benchmarks_accounted_for(self):
         old=historical_groups()
@@ -98,6 +149,20 @@ class AnswersTests(unittest.TestCase):
         self.assertEqual({c['model_key'] for c in candidates(g,self.cards)},set(g['pair']))
         exact=parsed_group('Galaxy A36 8GB 256GB','T')
         self.assertEqual(exact['target'],'galaxy a36 5g')
+
+    def test_answer_rows_link_every_phone_and_reuse_sourced_descriptive_facts(self):
+        card = {
+            'brand': 'Lava', 'model': 'Bold N2',
+            'specifications': {
+                'battery_and_charging': {'value': '5000mAh battery with Type-C port and 10W charging.', 'source_url': 'https://www.lavamobiles.com/smartphones/bold-n2'},
+                'display_size_description': {'value': '17.13cm (6.75-inch) HD+ display.', 'source_url': 'https://www.lavamobiles.com/smartphones/bold-n2'},
+            },
+        }
+        self.assertEqual(metric_value(card, 'battery', lambda c, k: None), 5000.0)
+        self.assertEqual(metric_value(card, 'screen', lambda c, k: None), 6.75)
+        self.assertEqual(research_search_page(card), '/?q=Lava+Bold+N2#mobileResearchSearch')
+        rendered = model_card(card, hi=True)
+        self.assertIn('href="/?q=Lava+Bold+N2#mobileResearchSearch"', rendered)
 
     def test_literal_ois_and_regional_alias_do_not_leak_into_matches(self):
         g=parsed_group('phone under 25000 with AMOLED OIS and 8GB RAM','T')

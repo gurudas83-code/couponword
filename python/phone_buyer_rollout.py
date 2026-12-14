@@ -11,6 +11,7 @@ ONEPLUS = "https://www.oneplus.in/13r/specs"
 SAMSUNG = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-white-128gb-sm-a366ezajins/"
 SAMSUNG_VARIANTS = "https://www.samsung.com/in/smartphones/galaxy-a36/buy/"
 NOTHING = "https://nothing.community/d/27793/5"
+NOTHING_3A_PRO = "https://in.nothing.tech/products/phone-3a-pro"
 NOTHING_SPECS = "https://in.nothing.tech/products/phone-3a"
 IQOO = "https://www.iqoo.com/in/product/productDetails?id=64"
 IQOO_PARAMS = "https://www.iqoo.com/in/products/param/neo10"
@@ -26,7 +27,344 @@ IPHONE_17_PRO_MAX = "https://support.apple.com/en-in/125091"
 IPHONE_17_PRO = "https://support.apple.com/en-in/125090"
 IPHONE_17 = "https://www.apple.com/in/iphone-17/"
 
+N6_LITE = "https://www.oneplus.in/n6-lite/specs"
+N6_LITE_FEATURES = "https://www.oneplus.in/n6-lite"
+IQOO_Z10_LITE = "https://www.iqoo.com/in/products/param/z10-lite"
+
+SAMSUNG_A55 = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+SAMSUNG_A55_12 = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-lilac-256gb-sm-a556elvhins/"
+SAMSUNG_A55_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
+SAMSUNG_A56 = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
+
+REDMI_NOTE14 = "https://www.mi.com/in/product/redmi-note-14-5g/specs/"
+REDMI_NOTE14_PRO = "https://www.mi.com/in/product/redmi-note-14-pro-5g/specs/"
+
+SAMSUNG_F36 = "https://news.samsung.com/in/samsung-launches-galaxy-f36-5g-with-premium-leather-finish-segment-leading-camera-and-ai-innovations-in-india"
+SAMSUNG_F36_SPEC = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-onyx-black-128gb-sm-e366bzkbins/"
+SAMSUNG_F70E = "https://www.samsung.com/in/multistore/in_plus_store/feature.SM-E076BLGBINS/"
+
+SAMSUNG_F70E_LAUNCH = "https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g-with-showstopper-camera-ultra-smooth-display-premium-leather-finish"
+
+VIVO_T4X = "https://www.vivo.com/in/products/param/t4x-5g"
+VIVO_T4X_FEATURES = "https://www.vivo.com/in/products/t4x-5g"
+
+POCO_X7_PRO = "https://www.mi.com/global/support/faq/details/KA-522489/"
+POCO_X7_PRO_BATTERY = "https://www.mi.com/global/support/faq/details/KA-528010/"
+POCO_X7_PRO_8 = "https://www.flipkart.com/poco-x7-pro-5g/p/itm83a82908d7dbb"
+POCO_X7_PRO_12 = "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443"
+
+SAMSUNG_F70PRO = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-128gb-sm-e476bzkbins/"
+SAMSUNG_F70PRO_8 = "https://www.samsung.com/in/multistore/in_family/feature.SM-E476BZKDINS/"
+SAMSUNG_F70PRO_256 = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-alpha-black-256gb-sm-e476bzkgins/"
+
+M17_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india"
+M17_SPEC = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsbins/"
+M17E_INDIA = "https://news.samsung.com/in/samsung-launches-galaxy-m17e-5g-redefining-the-smartphone-experience-for-indias-young-on-the-go-generation"
+
+M17E_SPEC = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbbins/"
+
+A35_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-128gb-sm-a356ezkjins/"
+A35_LAUNCH = "https://news.samsung.com/in/samsung-launches-galaxy-a55-5g-and-galaxy-a35-5g-with-flagship-like-camera-innovations-and-samsung-knox-vault-protection"
+A36_INDIA_LAUNCH = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
+
+A27_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-light-green-128gb-sm-a276blggins/"
+A27_LAUNCH = "https://news.samsung.com/in/samsung-galaxy-a27-5g-launches-in-india-at-inr-28999-with-cashback-and-zero-down-payment-emi-schemes"
+A27_SUPPORT = "https://news.samsung.com/in/samsung-galaxy-a27-5g-brings-an-immersive-display-and-awesome-intelligence-to-more-users"
+
+A37_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+A37_INDIA = "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-users-ai-tools-for-photo-editing-productivity-and-social-media"
+
+A57_SPEC = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbgins/"
+A57_8GB = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-lilac-256gb-sm-a576bzvfins/"
+
+REALME_P4_LITE_5G = "https://www.realme.com/in/realme-p4-lite-5g/specs"
+
+IQOO13_SPEC = "https://www.iqoo.com/in/products/param/iqoo13"
+IQOO13_FEATURES = "https://www.iqoo.com/in/product/productDetails?id=56"
+IQOO13_INDIA_SKUS = "https://shop.iqoo.com/in/product/2052"
+
+MOTO60_INDIA = "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=500"
+MOTO60_SUPPORT = "https://en-in.support.motorola.com/app/answers/detail/a_id/187360"
+MOTO60_CARD = "https://en-in.support.motorola.com/app/answers/detail/a_id/184827"
+
+MOTOSIG_SUPPORT = "https://en-in.support.motorola.com/app/answers/detail/a_id/191001"
+MOTOSIG_INDIA = "https://www.motorola.in/smartphones/"
+MOTOSIG27_INDIA = "https://www.motorola.in/smartphones-motorola-signature-27/p"
+
+VIVO_T5_PRO_INDIA = "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+VIVO_T5X_INDIA = "https://www.vivo.com/in/products/param/t5x?id=819"
+
+VIVO_V60_INDIA = "https://www.vivo.com/in/products/param/v60"
+VIVO_V80_INDIA = "https://www.vivo.com/in/products/param/v80"
+
+M47_IN = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrdins/"
+M47_IN_6 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+M47_IN_256 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-256gb-sm-m476bzrgins/"
+M36_IN = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+
+S25_FE_IN = "https://news.samsung.com/in/meet-samsung-galaxy-s25-fe-the-gateway-to-the-galaxy-ai-and-flagship-essentials"
+S25_FE_SKUS = "https://news.samsung.com/in/samsung-launches-galaxy-s25-fe-with-special-storage-upgrade-offer-in-india"
+S24_IN_HANDSET = "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzycins/"
+
+X200_PRO_IN = "https://www.vivo.com/in/products/param/x200-pro"
+X200_PRO_LAUNCH_IN = "https://www.vivo.com/in/activity/x200-series-launch"
+X500_PRO_IN = "https://www.vivo.com/in/products/param/x500-pro"
+
 BUYER_NOTES = {
+    "vivo|x200 pro": {
+        "fit": "Consider the vivo X200 Pro for a dedicated 200 MP stabilized telephoto with 3.7× optical zoom, which gives you a tighter view of distant subjects.",
+        "tradeoff": "The 6.78-inch display comes on a phone weighing 223 g in Cosmos Black or 228 g in Titanium Gray, without protective films. Compare the compact X500 Pro if size matters.",
+        "source": X200_PRO_IN, "variants_source": X200_PRO_IN,
+        "variants": (("16 GB + 512 GB", "The India pairing listed by vivo. Check colour, seller and local stock before buying."),),
+        "facts": (("x200_pro_battery_typical_rated", "Typical and rated battery", "6,000 mAh typical and 5,865 mAh rated on the India X200 Pro.", X200_PRO_LAUNCH_IN),),
+        "faq": ("Does the vivo X200 Pro support wireless charging?", "Yes. vivo India lists up to 30 W Wireless FlashCharge and up to 90 W wired charging. Supported power is not a recharge-time estimate.", X200_PRO_IN),
+    },
+    "samsung|galaxy s25 fe": {
+        "fit": "Consider the Galaxy S25 FE for the 6.7-inch AMOLED screen, the stabilized 3× telephoto and Samsung's stated seven generations of OS upgrades and seven years of security updates from global launch.",
+        "tradeoff": "At 190 g, the S25 FE is heavier than the 167 g S24 listed by Samsung India. The 45 W adapter is sold separately.",
+        "source": S25_FE_IN, "variants_source": S25_FE_SKUS,
+        "variants": (("8 GB + 128 GB", "Choose this if you mostly stream and keep few large games."),
+                     ("8 GB + 256 GB", "Double the 128 GB model’s storage while physical RAM remains at 8 GB."),
+                     ("8 GB + 512 GB", "The largest India launch storage option; current stock is not implied.")),
+        "facts": (),
+        "faq": ("Does Samsung include the 45 W power adapter?", "No. Samsung's specifications state that the 45 W power adapter is sold separately.", S25_FE_IN),
+    },
+    "samsung|galaxy m47 5g": {
+        "fit": "Consider the Galaxy M47 5G for a 6,000 mAh typical battery, up to 45 W charging and a stabilized 50 MP main camera.",
+        "tradeoff": "Its 206 g weight is higher than the 197 g Samsung lists for the reviewed Galaxy M36 5G. If you carry the phone all day, compare the difference before buying.",
+        "source": M47_IN, "variants_source": M47_IN,
+        "variants": (("6 GB + 128 GB", "The India entry configuration if 128 GB meets your storage needs. A microSD card can replace the second SIM, not run alongside it."),
+                     ("8 GB + 128 GB", "More physical RAM with the same amount of storage."),
+                     ("8 GB + 256 GB", "More internal space for offline media and apps.")),
+        "facts": (("m47_india_6_128", "India 6 GB / 128 GB variant", "Rogue Red, model SM-M476BZRBINS.", M47_IN_6),
+                  ("m47_india_8_256", "India 8 GB / 256 GB variant", "Rogue Red, model SM-M476BZRGINS.", M47_IN_256)),
+        "faq": ("Is the battery 6,000 mAh or 5,882 mAh?", "6,000 mAh is typical and 5,882 mAh is Samsung's rated minimum on the reviewed India model. Neither is a runtime measurement.", M47_IN),
+    },
+    "vivo|v60": {
+        "fit": "Consider the vivo V60 if you want a dedicated 50 MP stabilized telephoto for tighter framing, 90 W charging and a 6,500 mAh typical battery.",
+        "tradeoff": "The V80 lists UFS 3.1 and a larger battery. The V60 lists UFS 2.2 and no microSD expansion.",
+        "source": VIVO_V60_INDIA, "variants_source": VIVO_V60_INDIA,
+        "variants": (("8 GB + 128 GB", "The entry option if you mostly stream."),
+                     ("8 GB + 256 GB", "More local photo and video storage at the same RAM."),
+                     ("12 GB + 256 GB", "The same storage with more physical RAM for switching between apps."),
+                     ("16 GB + 512 GB", "The largest maker-listed pairing; not a current stock claim.")),
+        "facts": (),
+        "faq": ("How much does the vivo V60 weigh?", "vivo lists Mist Gray at 192 g, Auspicious Gold at 200 g and Moonlit Blue at 201 g.", VIVO_V60_INDIA),
+    },
+    "vivo|t5x 5g": {
+        "fit": "Choose the vivo T5x 5G if you want a large 7,200 mAh battery and fast UFS 3.1 storage without needing an AMOLED screen.",
+        "tradeoff": "At 219 g it is a substantial phone to carry. Its 120 Hz display is LCD, and the India specifications list no storage expansion.",
+        "source": VIVO_T5X_INDIA, "variants_source": VIVO_T5X_INDIA,
+        "variants": (
+            ("6 GB + 128 GB", "The entry configuration if you stream most of your media."),
+            ("8 GB + 128 GB", "The same storage, with more physical RAM for switching apps."),
+            ("8 GB + 256 GB", "More room for offline video and games; you cannot add microSD later."),
+        ),
+        "facts": (("t5x_display_type", "Display type", "Full HD+ LCD with refresh up to 120 Hz, not an AMOLED panel.", VIVO_T5X_INDIA),),
+        "faq": ("Does the T5x charge at the same speed as the T5 Pro?", "No. Vivo lists 44 W for the T5x and 90 W for the T5 Pro; these are supported charging figures, not time-to-full estimates.", VIVO_T5X_INDIA),
+    },
+    "vivo|t5 pro 5g": {
+        "fit": "Choose the vivo T5 Pro 5G if battery capacity and charging matter more than camera versatility. Its 9,020 mAh battery and 90 W charging are the clearest reasons to consider it.",
+        "tradeoff": "It weighs 213 g, has no microSD expansion, and vivo lists a 50 MP main camera and a 2 MP bokeh camera rather than a dedicated ultrawide.",
+        "source": VIVO_T5_PRO_INDIA, "variants_source": VIVO_T5_PRO_INDIA,
+        "variants": (
+            ("8 GB + 128 GB", "Start here if you mostly stream and keep few large offline files."),
+            ("8 GB + 256 GB", "Double the space for downloads and video, with the same amount of physical RAM."),
+            ("12 GB + 256 GB", "Choose this if you want more physical RAM for multitasking; storage is unchanged."),
+        ),
+        "facts": (("display_refresh_t5pro", "Display refresh rate", "The AMOLED panel supports up to 144 Hz; this is not a promise of 144 fps in games.", VIVO_T5_PRO_INDIA),),
+        "faq": ("Can I add storage later with microSD?", "No. Pick the 256 GB version if you expect to keep large games or offline video on the phone.", VIVO_T5_PRO_INDIA),
+    },
+    "motorola|signature": {
+        "fit": "Consider the Motorola Signature if you want a dedicated 3× optical periscope camera and 50 W wireless charging in a phone Motorola lists at 186 g.",
+        "tradeoff": "The 100× zoom number is not optical. To reach the listed 50 W wireless charging rate, use compatible Motorola TurboPower equipment.",
+        "source": MOTOSIG_SUPPORT, "variants_source": MOTOSIG_INDIA,
+        "variants": (("12 GB + 256 GB", "Choose this if your apps and video library fit within 256 GB."),
+                     ("16 GB + 512 GB", "More physical RAM and storage for larger games or regular high-resolution video."),
+                     ("16 GB + 1 TB", "The largest built-in storage option listed in Motorola India’s catalog; check the exact listing separately.")),
+        "facts": (),
+        "faq": ("Is 100× the optical zoom range?", "No. Motorola lists a 3× optical periscope camera and calls 100× its Super Zoom Pro mode.", MOTOSIG_SUPPORT),
+    },
+    "motorola|edge 60 fusion": {
+        "fit": "Choose the India Edge 60 Fusion if you want a 2712 × 1220 curved pOLED screen, a microSD card for offline media and 68 W wired charging.",
+        "tradeoff": "The India model does not support NFC, and UFS 2.2 is slower than newer storage standards. It launched with Android 15; Motorola lists three OS upgrades and four years of security updates, so buyers prioritising the longest remaining support window should compare newer releases. Consider another phone if you prefer a flat display.",
+        "source": MOTO60_SUPPORT, "variants_source": MOTO60_INDIA,
+        "variants": (("8 GB + 256 GB", "The standard RAM tier with 256 GB of internal storage. Motorola calls virtual memory RAM Boost; it does not increase physical RAM."),
+                     ("12 GB + 256 GB", "Choose the explicitly labelled 12/256 retail variant if you need more physical RAM, not more storage.")),
+        "facts": (),
+        "faq": ("Can I install apps on the microSD card?", "Motorola describes it as portable storage for media files, not a destination for installing apps. It lists up to 1 TB.", MOTO60_CARD),
+    },
+    "iqoo|13": {
+        "fit": "Consider the iQOO 13 if you want a 3168 × 1440 AMOLED display and a dedicated 2× telephoto camera for portraits.",
+        "tradeoff": "It weighs 213 g in the India specification, and the optical telephoto is 2×. The display’s 144 Hz maximum does not mean that every game renders at 144 frames per second.",
+        "source": IQOO13_SPEC, "variants_source": IQOO13_INDIA_SKUS,
+        "variants": (("12 GB + 256 GB", "Choose it if 256 GB is enough for your apps and offline files."),
+                     ("16 GB + 512 GB", "Choose it for more room for large game installs or offline videos; it also comes with 16 GB physical RAM.")),
+        "facts": (),
+        "faq": ("Is the India battery the same as the overseas specification?", "Use iQOO India’s 6,000 mAh typical figure for this page. The brand’s overseas specification explicitly excludes India.", IQOO13_SPEC),
+    },
+    "realme|p4 lite 5g": {
+        "fit": "Consider the realme P4 Lite 5G if you want 5G, a 7,000 mAh typical battery and an HD+ screen rated up to 144 Hz.",
+        "tradeoff": "Charging is 15 W. It uses eMMC 5.1 storage and has a single 13 MP rear camera, so compare alternatives if camera flexibility is more important.",
+        "source": REALME_P4_LITE_5G, "variants_source": REALME_P4_LITE_5G,
+        "variants": (("4 GB + 64 GB", "For lighter app use and fewer local downloads."),
+                     ("4 GB + 128 GB", "Double the built-in storage without changing physical RAM."),
+                     ("6 GB + 128 GB", "The highest listed physical RAM option. Storage capacity is the same as the 4 GB + 128 GB version.")),
+        "facts": (),
+        "faq": ("Is 7,000 mAh the rated battery capacity?", "No. It is the typical capacity. realme lists 6,820 mAh rated for the India 5G model.", REALME_P4_LITE_5G),
+    },
+    "samsung|galaxy a57 5g": {
+        "fit": "Consider the Galaxy A57 5G if you want a 179 g phone with a 12 MP ultrawide and a 120 Hz Super AMOLED Plus screen.",
+        "tradeoff": "There is no dedicated telephoto lens. Both confirmed India variants have 256 GB of storage, so paying for more RAM does not buy more space.",
+        "source": A57_SPEC, "variants_source": A37_INDIA,
+        "variants": (("8 GB + 256 GB", "Choose it if the standard physical RAM tier is enough. It has the same storage and camera configuration as the 12 GB tier."),
+                     ("12 GB + 256 GB", "Choose it if you routinely keep more large apps open. Internal storage is still 256 GB.")),
+        "facts": (),
+        "faq": ("Does the higher India RAM option have more storage?", "No. Samsung India lists 256 GB for both the 8 GB and 12 GB configurations reviewed here.", A37_INDIA),
+    },
+    "samsung|galaxy a37 5g": {
+        "fit": "Choose the Galaxy A37 5G if you want its IP68-rated build, a 50 MP optically stabilised main camera and 45 W wired charging.",
+        "tradeoff": "The rear ultrawide is 8 MP and there is no dedicated telephoto, so compare camera samples if reach is the priority.",
+        "source": A37_SPEC, "variants_source": A37_INDIA,
+        "variants": (("8 GB + 128 GB", "For the same 8 GB of RAM with less internal storage."),
+                     ("8 GB + 256 GB", "For more room for offline videos and large apps without paying for more RAM."),
+                     ("12 GB + 256 GB", "For more physical RAM at the same storage capacity.")),
+        "facts": (),
+        "faq": ("Is the IP68 rating a reason to take it swimming?", "No. Samsung’s rating is for controlled freshwater test conditions, not routine swimming or beach use.", A37_SPEC),
+    },
+    "samsung|galaxy a27 5g": {
+        "fit": "Consider the Galaxy A27 5G if you want a 120 Hz Full HD+ AMOLED screen, a memory card for offline media, and long software support.",
+        "tradeoff": "The 5 MP ultrawide has lower resolution than the A36’s 8 MP ultrawide. IP64 is for dust and splashes, not immersion.",
+        "source": A27_SPEC, "variants_source": A27_LAUNCH,
+        "variants": (("6 GB + 128 GB", "The base India launch variant; pick it for lighter app use."),
+                     ("8 GB + 128 GB", "More physical RAM with the same internal storage."),
+                     ("8 GB + 256 GB", "More internal storage with the same 8 GB RAM; useful if you want both SIM slots for SIMs.")),
+        "facts": (
+            ("a27_hybrid_expansion", "Expandable storage", "MicroSD up to 2 TB, sharing the second SIM slot.", A27_SPEC),
+            ("a27_os_upgrade", "Software support", "Up to six Android OS upgrades and up to six years of security updates from the initial global launch.", A27_SUPPORT),
+            ("a27_battery_minimum", "Rated battery capacity", "4,860 mAh rated minimum; Samsung lists 5,000 mAh typical.", A27_SPEC),
+        ),
+        "faq": ("Can I use a microSD and two SIMs?", "No. Samsung lists a hybrid second slot; choose a second nano-SIM or a memory card.", A27_SPEC),
+    },
+    "samsung|galaxy a35 5g": {
+        "fit": "Consider the Galaxy A35 5G if you want expandable storage for offline media alongside a 50 MP optically stabilised main camera.",
+        "tradeoff": "Charging is up to 25 W and the compatible wall adapter is sold separately. Samsung promised up to four Android upgrades and five years of security updates from launch, not from the day you buy it.",
+        "source": A35_SPEC, "variants_source": A35_LAUNCH,
+        "variants": (("8 GB + 128 GB", "Same RAM as the 256 GB version; use microSD if most of what you add is media."),
+                     ("8 GB + 256 GB", "Choose this for more internal space for large apps and offline files without needing a card.")),
+        "facts": (("a35_hybrid_expansion", "Expandable storage", "MicroSD up to 1 TB. The second SIM position is shared with the card.", A35_SPEC),),
+        "faq": ("Can I use two SIMs and a microSD at once?", "No. The hybrid slot takes a second SIM or a microSD card.", A35_SPEC),
+    },
+    "samsung|galaxy m17e 5g": {
+        "fit": "Consider the Galaxy M17e 5G if you want a 6,000 mAh typical battery and 120 Hz scrolling.",
+        "tradeoff": "It uses an HD+ PLS LCD rather than Full HD+ AMOLED. Samsung lists no optical stabilisation for its rear camera.",
+        "source": M17E_SPEC, "variants_source": M17E_INDIA,
+        "variants": (("4 GB + 128 GB", "The base launch configuration for calls, messaging and light app use."),
+                     ("6 GB + 128 GB", "More physical RAM for switching apps, with the same storage.")),
+        "facts": (("rear_camera_ois_m17e", "Rear camera stabilisation", "No optical image stabilisation, per Samsung India.", M17E_SPEC),),
+        "faq": ("Does 120 Hz mean this is an AMOLED screen?", "No. 120 Hz is the maximum refresh rate; the panel is an HD+ PLS LCD.", M17E_SPEC),
+    },
+    "samsung|galaxy m17 5g": {
+        "fit": "Choose the Galaxy M17 5G if you want optical stabilisation on the 50 MP main camera and a Full HD+ Super AMOLED screen.",
+        "tradeoff": "The display tops out at 90 Hz, and Samsung lists no stereo support. Consider the M17e if 120 Hz scrolling matters more than the camera setup.",
+        "source": M17_SPEC, "variants_source": M17_INDIA,
+        "variants": (
+            ("4 GB + 128 GB", "For basic calling, messaging and browsing."),
+            ("6 GB + 128 GB", "More room for apps to stay open, with the same internal storage."),
+            ("8 GB + 128 GB", "The higher physical RAM option at launch, not an increase in internal storage."),
+        ),
+        "facts": (
+            ("os_upgrade_generations", "OS upgrades", "Six generations of OS upgrades from launch, per Samsung India.", M17_INDIA),
+            ("rear_ultrawide_mp", "Ultra-wide camera", "5 MP (f/2.2); the 2 MP macro is separate.", M17_SPEC),
+            ("storage_expansion_hybrid_m17", "Expandable storage", "MicroSD up to 2 TB. A memory card takes the second SIM slot.", M17_SPEC),
+        ),
+        "faq": ("Does Samsung give a security support end date?", "Yes. Its India specification for the 6 GB + 128 GB model lists 30 September 2031.", M17_SPEC),
+    },
+    "samsung|galaxy f70 pro 5g": {
+        "fit": "Consider the Galaxy F70 Pro 5G if you want Samsung’s 6,000 mAh typical battery and 45 W wired charging in the same phone.",
+        "tradeoff": "Samsung’s reviewed India SKU lists a 50 MP + 5 MP + 2 MP rear array; the 50 MP figure does not apply to every camera. We do not assign an IP rating without stronger India model evidence.",
+        "source": SAMSUNG_F70PRO, "variants_source": SAMSUNG_F70PRO,
+        "variants": (
+            ("6 GB or 8 GB + 128 GB", "Samsung India documents both RAM choices; the 8 GB listing is linked below."),
+            ("8 GB + 256 GB", "Choose more storage for offline media. Samsung India lists this capacity, but that does not establish current stock."),
+        ),
+        "facts": (("rated_battery_f70pro_buyer", "Rated battery capacity", "5,830 mAh rated (minimum), separately from Samsung’s 6,000 mAh typical figure.", SAMSUNG_F70PRO),),
+        "faq": ("Is the 5 MP camera also 50 MP?", "No. Samsung’s India SKU gives the rear camera resolutions separately: 50 MP, 5 MP and 2 MP.", SAMSUNG_F70PRO),
+    },
+    "poco|x7 pro": {
+        "fit": "Consider the India POCO X7 Pro if you want a Dimensity 8400-Ultra, a 6,550 mAh typical battery and 90 W wired charging.",
+        "tradeoff": "Check the region before buying. Xiaomi lists a different battery for the global version. The India specification is also not a measured battery-life or gaming result.",
+        "source": POCO_X7_PRO, "variants_source": POCO_X7_PRO_8, "source_label": "Exact India retail listing",
+        "variants": (
+            ("8 GB + 256 GB", "The reviewed Obsidian Black India Flipkart listing. No stock or checkout price is assumed."),
+            ("12 GB + 256 GB", "The reviewed Nebula Green adds physical RAM, not more storage. Its exact listing is linked in the FAQ."),
+        ),
+        "facts": (),
+        "faq": ("Does the India phone have a 6,000 mAh battery?", "Xiaomi lists 6,550 mAh typical and 6,410 mAh rated for India. The 6,000 mAh typical figure is for the global variant.", POCO_X7_PRO_BATTERY),
+    },
+    "vivo|t4x 5g": {
+        "fit": "Consider the vivo T4x 5G if you want a 6,500 mAh typical battery, 44 W charging and support for rear 4K recording at 30 fps.",
+        "tradeoff": "The screen is LCD, not AMOLED. The 50 MP main camera is paired with a 2 MP bokeh camera, not an ultrawide or a telephoto.",
+        "source": VIVO_T4X, "variants_source": VIVO_T4X,
+        "variants": (
+            ("6 GB or 8 GB + 128 GB", "Two physical RAM choices with the same storage. Check the retailer’s exact model listing."),
+            ("8 GB + 256 GB", "Choose more space if you regularly keep 4K video clips on the phone."),
+        ),
+        "facts": (("india_battery_typical_rated_t4x", "Typical and rated capacity", "6,500 mAh typical and 6,360 mAh rated; vivo India documents both.", VIVO_T4X),),
+        "faq": ("Which India versions can record in 4K?", "vivo lists rear 4K at 30 fps for the 6 GB and 8 GB RAM editions.", VIVO_T4X_FEATURES),
+    },
+    "samsung|galaxy f70e 5g": {
+        "fit": "Consider the Galaxy F70e 5G if you want Samsung’s 6,000 mAh typical battery figure and a display that goes up to 120 Hz.",
+        "tradeoff": "Samsung lists IP54 splash protection, not immersion. If you need a stabilised main camera, compare the Galaxy F36 5G’s documented OIS.",
+        "source": SAMSUNG_F70E, "variants_source": SAMSUNG_F70E_LAUNCH,
+        "variants": (
+            ("4 GB + 128 GB", "A starting point if you mainly browse, call or stream."),
+            ("6 GB + 128 GB", "More physical RAM, not more storage. Check current availability before paying."),
+        ),
+        "facts": (("ip54_f70e_buyer", "Dust and water resistance", "IP54 under Samsung’s specified test conditions; not protection for underwater use.", SAMSUNG_F70E),),
+        "faq": ("Does the 6 GB version add storage?", "No. Samsung’s India launch lists 128 GB on both; the RAM changes from 4 GB to 6 GB.", SAMSUNG_F70E_LAUNCH),
+    },
+    "samsung|galaxy f36 5g": {
+        "fit": "Consider the Galaxy F36 5G if you want a stabilised 50 MP main camera and a 120 Hz Super AMOLED display.",
+        "tradeoff": "It supports 25 W wired charging. Compare the Galaxy A36 5G if you want 45 W; charging specifications do not give a full charge-time comparison.",
+        "source": SAMSUNG_F36, "variants_source": SAMSUNG_F36,
+        "variants": (
+            ("6 GB or 8 GB + 128 GB", "Samsung lists two RAM choices at 128 GB; pick the one that fits how many apps you keep open."),
+            ("8 GB + 256 GB", "Choose more internal space if you keep large video clips or offline files. Launch options do not confirm current retailer stock."),
+        ),
+        "facts": (("rear_ois_f36_buyer", "Main camera stabilisation", "The 50 MP main camera has optical image stabilisation. The 8 MP ultrawide and 2 MP camera are separate.", SAMSUNG_F36_SPEC),),
+        "faq": ("Which rear camera has OIS?", "Samsung highlights OIS on the 50 MP main camera; do not assume it applies to the ultrawide.", SAMSUNG_F36),
+    },
+    "redmi|note 14 5g": {
+        "fit": "Consider the Redmi Note 14 5G if you want a 120 Hz AMOLED display and a 50 MP Sony LYT-600 main camera with optical stabilisation.",
+        "tradeoff": "Its 2× framing uses the main sensor; there is no separate telephoto lens. The IP64 rating covers splashes, not immersion.",
+        "source": REDMI_NOTE14, "variants_source": REDMI_NOTE14,
+        "variants": (
+            ("8 GB + 128 GB", "One configuration on the Xiaomi India specification page; useful if you mainly stream or regularly back up photos."),
+            ("8 GB + 256 GB", "Another Xiaomi-listed configuration. Choose more internal space if you keep large games or offline video."),
+        ),
+        "facts": (("main_camera_crop_note14", "Main camera zoom", "The 2× mode uses in-sensor zoom from the 50 MP Sony LYT-600 main camera, not a dedicated telephoto lens.", REDMI_NOTE14),),
+        "faq": ("Is there a separate 2× camera?", "No. Xiaomi lists 2× in-sensor zoom on the main camera. The other rear cameras are ultrawide and macro.", REDMI_NOTE14),
+    },
+    "samsung|galaxy a55 5g": {
+        "fit": "Choose the Galaxy A55 5G if you want removable storage. Samsung India lists a microSD card slot for cards up to 1 TB.",
+        "tradeoff": "The second physical slot is shared: choose a second nano-SIM or a microSD card. At 213 g, compare it in hand before buying if you prefer a lighter phone.",
+        "source": SAMSUNG_A55, "variants_source": SAMSUNG_A55_INDIA,
+        "variants": (
+            ("8 GB + 128 GB", "A starting point if you keep fewer large apps on the phone."),
+            ("8 GB or 12 GB + 256 GB", "Choose 256 GB if you keep many large apps internally. Samsung lists separate 8 GB and 12 GB RAM options for this storage capacity."),
+        ),
+        "facts": (("hybrid_sim_micro_sd_a55", "Hybrid second slot", "The second physical slot takes a SIM or microSD card, not both at once. Samsung lists microSD support up to 1 TB.", SAMSUNG_A55),),
+        "faq": ("Can I use two physical SIMs plus a microSD card?", "No. The second physical slot is shared by SIM and microSD. The reviewed India SKU also lists eSIM; confirm your carrier and plan.", SAMSUNG_A55),
+    },
+    "oneplus|n6 lite": {
+        "fit": "Consider the N6 Lite if you want a 7,000 mAh typical battery and expandable storage and are happy to use 4G.",
+        "tradeoff": "It does not support 5G. It has 4 GB physical RAM and 64 GB internal storage; the advertised virtual RAM does not add physical memory.",
+        "source": N6_LITE, "variants_source": N6_LITE,
+        "variants": (("4 GB + 64 GB", "OnePlus India lists 64 GB of UFS 2.2 storage. It lists microSD expansion up to 2 TB for media; additional card storage is not additional RAM."),),
+        "facts": (("wired_reverse_charging_n6_lite", "Wired reverse charging", "Up to 5 W (5 V / 1 A typical) to a compatible device over USB-C; OnePlus specifies enabling OTG.", N6_LITE_FEATURES),),
+        "faq": ("Does the N6 Lite support 5G?", "No. OnePlus specifies 4G for this N6 Lite. Check the full model name so you do not confuse it with other Nord or N-series phones.", N6_LITE),
+    },
     "apple|iphone 17 pro max": {
         "fit": "Choose the iPhone 17 Pro Max for the 6.9-inch display or if you specifically need the 2 TB storage option.",
         "tradeoff": "It weighs 233 g. The 206 g iPhone 17 Pro has the same dedicated 4× telephoto if you prefer a smaller phone.",
@@ -113,7 +451,7 @@ BUYER_NOTES = {
         "faq": ("Does 7,025 mAh tell me how long the battery lasts?", "No. It is OPPO’s typical capacity figure. Battery runtime depends on use and needs independent testing.", "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/"),
     },
     "nothing|phone 3a": {
-        "fit": "Consider it if you want a dedicated 2× portrait camera and the Glyph lights.",
+        "fit": "Consider it for a dedicated 50 MP 2× optical lens for portraits and the Glyph lights. You get a separate zoom camera rather than relying only on the main sensor.",
         "tradeoff": "Skip it if wireless charging matters. Charging is wired, up to 50 W.",
         "source": NOTHING_SPECS, "variants_source": NOTHING,
         "variants": (
@@ -160,7 +498,7 @@ BUYER_NOTES = {
         "faq": ("Is its battery 6,800 or 7,000 mAh?", "Both are manufacturer figures: 6,800 mAh rated and 7,000 mAh typical, expressed at the equivalent single-cell voltage.", IQOO),
     },
     "oneplus|12": {
-        "fit": "Consider it if you want a dedicated 3× optical zoom camera and wireless charging.",
+        "fit": "Consider it for a stabilized 3× optical periscope and 50 W AIRVOOC wireless charging with compatible equipment.",
         "tradeoff": "If you mainly carry your phone one-handed, compare it with a lighter option first: OnePlus lists 220 g.",
         "source": "https://www.oneplus.in/12/specs", "variants_source": "https://www.oneplus.in/12/specs",
         "variants": (
@@ -168,7 +506,7 @@ BUYER_NOTES = {
             ("16 GB + 512 GB", "The extra storage is useful for long video clips and large games."),
         ),
         "facts": (("telephoto_optical_zoom", "Telephoto optical zoom", "3× on the dedicated 64 MP lens.", "https://www.oneplus.in/12/specs"),),
-        "faq": ("Does it charge wirelessly?", "OnePlus lists up to 50 W AIRVOOC wireless charging with compatible equipment.", "https://www.oneplus.in/12/specs"),
+        "faq": ("Does the 6× setting use a separate lens?", "No. OnePlus lists a dedicated 64 MP 3× periscope with OIS and 6× in-sensor zoom from that camera.", "https://www.oneplus.in/12/specs"),
     },
     "oneplus|13": {
         "fit": "Consider it for Snapdragon 8 Elite performance and fast wired and wireless charging.",
@@ -209,6 +547,118 @@ GALAXY_A_CAMERAS = "https://news.samsung.com/in/samsung-marks-a-step-forward-wit
 
 # Each comparison is editorial, not a ranking. All links are to existing reviewed routes.
 TRUST_COMPARISONS = {
+    "oneplus|12": (
+        ("OnePlus 12", "", "Choose it for the 3× optical periscope with OIS or the 6.82-inch QHD+ screen. Its 6× option is in-sensor zoom, not another lens.", OP12_SPEC),
+        ("OnePlus 13R", "/phones/oneplus-13r/", "Compare if a 206 g phone and a 6,000 mAh listed battery suit you better than the 220 g OnePlus 12. The 13R has 2× optical reach, rather than 3×. Capacity alone does not predict runtime.", ONEPLUS),
+        ("OnePlus 13", "/phones/oneplus-13/", "Compare if you need the 1 TB India variant or Snapdragon 8 Elite. OnePlus lists 100 W SUPERVOOC, 50 W AIRVOOC and a separate OIS 3× camera on the 13 too.", OP13_SPEC),
+    ),
+    "vivo|x200 pro": (
+        ("vivo X200 Pro", "", "Consider it for the 3.7× optical telephoto and 6.78-inch display if you do not mind the extra weight.", X200_PRO_IN),
+        ("vivo X500 Pro", "", "Compare if you prefer a 6.36-inch screen. The India X500 Pro lists a 64 MP OIS telephoto; do not mistake it for the Pro Max's 200 MP unit.", X500_PRO_IN),
+    ),
+    "samsung|galaxy s25 fe": (
+        ("Galaxy S25 FE", "", "Choose it for a 6.7-inch screen and 4,900 mAh typical capacity (4,755 mAh rated) if you prefer a larger phone.", S25_FE_IN),
+        ("Galaxy S24", "/phones/samsung-galaxy-s24/", "Compare for one-handed use: the reviewed India S24 is 6.2 inches and 167 g, with a 4,000 mAh typical battery.", S24_IN_HANDSET),
+    ),
+    "samsung|galaxy m47 5g": (
+        ("Galaxy M47 5G", "", "Choose it if the 6,000 mAh typical battery and up to 45 W charging matter more than a lighter phone.", M47_IN),
+        ("Galaxy M36 5G", "/phones/under-15000/samsung-galaxy-m36-5g/", "Compare if you want a lighter device. Samsung lists 197 g, 5,000 mAh typical and 25 W charging for the reviewed India version.", M36_IN),
+    ),
+    "vivo|v60": (
+        ("vivo V60", "", "Consider it for the 192 g Mist Gray finish and larger physical RAM options. Both models have a 50 MP dedicated stabilized telephoto.", VIVO_V60_INDIA),
+        ("vivo V80", "/phones/new-india-mobiles/vivo-v80/", "Compare for 7,200 mAh typical versus 6,500 mAh and UFS 3.1 versus UFS 2.2; both list 90 W wired charging.", VIVO_V80_INDIA),
+    ),
+    "vivo|t5x 5g": (
+        ("vivo T5x 5G", "", "Pick it if 7,200 mAh capacity, 44 W charging and a 120 Hz LCD fit your use.", VIVO_T5X_INDIA),
+        ("vivo T5 Pro 5G", "/phones/vivo-t5-pro-5g/", "Compare if you want 90 W charging, higher listed battery capacity or AMOLED. Battery capacity alone does not prove runtime.", VIVO_T5_PRO_INDIA),
+    ),
+    "vivo|t5 pro 5g": (
+        ("vivo T5 Pro 5G", "", "Choose it for the larger 9,020 mAh battery, 90 W charging and an AMOLED display up to 144 Hz.", VIVO_T5_PRO_INDIA),
+        ("vivo T5x 5G", "/phones/vivo-t5x-5g/", "Compare if 7,200 mAh, 44 W charging and a 120 Hz LCD meet your needs. Capacity is not measured battery life.", VIVO_T5X_INDIA),
+    ),
+    "motorola|signature": (
+        ("Motorola Signature", "", "Consider it for the 186 g design, 3× optical camera and the 1 TB option in the India catalog.", MOTOSIG_SUPPORT),
+        ("Motorola Signature 27", "/phones/new-india-mobiles/motorola-signature-27/", "Compare if you need the newer model’s larger manufacturer-listed battery. Do not treat a larger capacity as a measured runtime result.", MOTOSIG27_INDIA),
+    ),
+    "motorola|edge 60 fusion": (
+        ("Motorola Edge 60 Fusion", "", "Choose it for a curved 1.5K display and 68 W wired charging. Motorola India documents a 5,500 mAh battery and Dimensity 7400.", MOTO60_SUPPORT),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if Samsung’s six-generation software promise matters more than the Edge 60 Fusion’s 68 W charging. Samsung lists 45 W for the A36.", A36_INDIA_LAUNCH),
+    ),
+    "iqoo|13": (
+        ("iQOO 13", "", "Choose it for Snapdragon 8 Elite, the 3168 × 1440 display or its dedicated 2× camera.", IQOO13_SPEC),
+        ("iQOO Neo 10", "/phones/iqoo-neo-10/", "Compare if the dedicated telephoto is not a priority. Both models list 120 W charging; the Neo 10 has a 7,000 mAh typical India battery versus 6,000 mAh on the iQOO 13.", IQOO_PARAMS),
+    ),
+    "realme|p4 lite 5g": (
+        ("realme P4 Lite 5G", "", "Choose it if the 7,000 mAh typical battery or the up-to-144 Hz refresh rate is the deciding factor.", REALME_P4_LITE_5G),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you want a 50 MP main camera. iQOO lists 6,000 mAh typical and 15 W charging; the camera numbers alone do not establish image quality.", IQOO_Z10_LITE),
+    ),
+    "samsung|galaxy a57 5g": (
+        ("Galaxy A57 5G", "", "Choose it if the 179 g design and 12 MP ultrawide matter.", A57_SPEC),
+        ("Galaxy A37 5G", "/phones/samsung-galaxy-a37-5g/", "Compare if an 8 MP ultrawide is enough or if you prefer a 128 GB configuration. Samsung India lists 45 W charging and an optically stabilised 50 MP main camera for both models.", A37_INDIA),
+    ),
+    "samsung|galaxy a37 5g": (
+        ("Galaxy A37 5G", "", "Choose it for the IP68 rating and the 12 GB RAM India option.", A37_INDIA),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if it costs less and IP67 is enough. Samsung lists 45 W charging for both.", A36_INDIA_LAUNCH),
+    ),
+    "samsung|galaxy a27 5g": (
+        ("Galaxy A27 5G", "", "Choose it for up to 2 TB microSD support or for its software update promise; confirm the exact India variant.", A27_SPEC),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Consider it if 45 W wired charging and an 8 MP ultrawide matter more than the A27’s memory card option.", SAMSUNG),
+        ("Galaxy A35 5G", "/phones/samsung-galaxy-a35-5g/", "Consider it if you value its documented IP67 rating and up to 1 TB microSD support; it launched with a shorter update promise.", A35_SPEC),
+    ),
+    "samsung|galaxy a35 5g": (
+        ("Galaxy A35 5G", "", "Choose it if the microSD slot matters and the 8 MP ultrawide is enough.", A35_SPEC),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if you want 45 W charging or Samsung’s longer six-generation OS upgrade promise.", A36_INDIA_LAUNCH),
+        ("Galaxy A55 5G", "/phones/samsung-galaxy-a55-5g/", "Compare if you want a 12 MP ultrawide or the 12 GB physical RAM option listed at launch.", A35_LAUNCH),
+    ),
+    "samsung|galaxy m17e 5g": (
+        ("Galaxy M17e 5G", "", "Choose it for the 120 Hz option and the larger stated battery capacity. Capacity alone does not establish battery life.", M17E_SPEC),
+        ("Galaxy M17 5G", "/phones/samsung-galaxy-m17-5g/", "Choose the M17 if you want a sharper Full HD+ Super AMOLED display, optical stabilisation and a separate ultrawide.", M17_SPEC),
+    ),
+    "samsung|galaxy m17 5g": (
+        ("Galaxy M17 5G", "", "Choose it for the stabilised main camera, a separate ultrawide, and a Full HD+ Super AMOLED display.", M17_SPEC),
+        ("Galaxy M17e 5G", "/phones/samsung-galaxy-m17e-5g/", "Compare if a 120 Hz display and 6,000 mAh listed battery capacity matter more. Its rear setup is a main camera and a depth camera; capacity alone does not measure runtime.", M17E_INDIA),
+    ),
+    "samsung|galaxy f70 pro 5g": (
+        ("Galaxy F70 Pro 5G", "", "Choose it if the combination of 6,000 mAh typical and 45 W charging suits you. These numbers are not a battery-runtime test.", SAMSUNG_F70PRO),
+        ("Galaxy F70e 5G", "/phones/samsung-galaxy-f70e-5g/", "Compare if the shared 6,000 mAh typical capacity matters more than getting the Pro model’s other features.", SAMSUNG_F70E),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if 45 W charging is your priority. Samsung lists 45 W on both, but the A36 has a 5,000 mAh typical battery.", SAMSUNG_A56),
+    ),
+    "poco|x7 pro": (
+        ("POCO X7 Pro", "", "The India version combines 6,550 mAh typical capacity and 90 W charging. Use Xiaomi’s India-specific note, not the global marketing capacity.", POCO_X7_PRO),
+        ("iQOO Neo 10", "/phones/iqoo-neo-10/", "Compare for 120 W wired charging and a 7,000 mAh typical battery. Those figures do not by themselves establish real-world runtime or charging time.", IQOO_PARAMS),
+    ),
+    "vivo|t4x 5g": (
+        ("vivo T4x 5G", "", "The 6,500 mAh typical capacity, 44 W charging and rear 4K recording are the reasons to consider it. Its display is LCD.", VIVO_T4X),
+        ("Redmi Note 14 5G", "/phones/redmi-note-14-5g/", "Compare if an AMOLED display, ultrawide camera or stabilised main camera matters more to you.", REDMI_NOTE14),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you need 5G but not the vivo’s chipset or video features. iQOO lists 6,000 mAh typical, not measured runtime.", IQOO_Z10_LITE),
+    ),
+    "samsung|galaxy f70e 5g": (
+        ("Galaxy F70e 5G", "", "Choose it if its 6,000 mAh typical battery is a priority. Listed capacity is not measured battery life.", SAMSUNG_F70E),
+        ("Galaxy F36 5G", "/phones/samsung-galaxy-f36-5g/", "Compare if you want an optically stabilised 50 MP main camera and Super AMOLED. Samsung lists 5,000 mAh for this model.", SAMSUNG_F36),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Compare if you want another 6,000 mAh typical 5G phone. iQOO lists IP64 on that model, not an immersion rating.", "https://www.iqoo.com/in/products/z10-lite"),
+    ),
+    "samsung|galaxy f36 5g": (
+        ("Galaxy F36 5G", "", "Choose it for 50 MP OIS and a 120 Hz Super AMOLED display. Samsung’s launch promise is six Android upgrades and six years of security updates.", SAMSUNG_F36),
+        ("Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if you value 45 W wired charging; the F36 lists 25 W.", SAMSUNG_A56),
+        ("Galaxy F70e 5G", "/phones/samsung-galaxy-f70e-5g/", "Consider it if the maker-listed 6,000 mAh typical capacity matters more to you. Capacity alone does not establish longer runtime.", SAMSUNG_F70E),
+    ),
+    "redmi|note 14 5g": (
+        ("Redmi Note 14 5G", "", "Choose it for 120 Hz AMOLED and the stabilised 50 MP main camera if IP64 splash protection suits you.", REDMI_NOTE14),
+        ("Redmi Note 14 Pro 5G", "", "Compare for the IP68 rating and the 5,500 mAh typical battery on the India specification sheet. Capacity alone does not establish longer runtime.", REDMI_NOTE14_PRO),
+    ),
+    "samsung|galaxy a55 5g": (
+        ("Galaxy A55 5G", "", "Consider it for microSD expansion and a 120 Hz Super AMOLED display. A memory card uses the hybrid slot.", SAMSUNG_A55),
+        ("Galaxy A56 5G", "/phones/samsung-galaxy-a56-5g/", "Compare if you value the newer model’s 45 W wired charging or Samsung’s promise of six OS generations and six years of security updates.", SAMSUNG_A56),
+    ),
+    "oneplus|n6 lite": (
+        ("OnePlus N6 Lite", "", "Choose it if 4G is enough and the 7,000 mAh typical battery or expandable storage is a priority.", N6_LITE),
+        ("iQOO Z10 Lite 5G", "/phones/under-15000/iqoo-z10-lite-5g/", "Consider it if you need 5G. iQOO lists a 6,000 mAh typical battery. Capacity alone does not compare battery life.", IQOO_Z10_LITE),
+    ),
+    "nothing|phone 3a": (
+        ("Nothing Phone (3a)", "", "Choose it for the dedicated 2× optical portrait camera. Nothing lists the 4× setting separately as lossless zoom, not a second lens.", NOTHING_SPECS),
+        ("Nothing Phone (3a) Pro", "", "Compare if you want more optical reach: the Pro uses a dedicated 3× optical camera with a different sensor.", NOTHING_3A_PRO),
+        ("Samsung Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/", "Compare if Samsung’s six years of security updates matter more than a dedicated telephoto. The A36 uses main, ultrawide and macro rear cameras.", SAMSUNG),
+    ),
     "apple|iphone 17 pro max": (
         ("iPhone 17 Pro Max", "", "Choose it for a 6.9-inch display or for 2 TB storage. It weighs 233 g.", IPHONE_17_PRO_MAX),
         ("iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Choose the 206 g phone if 6.3 inches is enough. It has the same dedicated 4× telephoto, with storage up to 1 TB.", IPHONE_17_PRO),
@@ -293,6 +743,75 @@ TRUST_COMPARISONS = {
     ),
 }
 EXTRA_FAQS = {
+    "motorola|signature": (
+        ("Is the 50 W rating for wired or wireless charging?", "It is the listed maximum for TurboPower wireless charging. Motorola separately lists 90 W wired charging.", MOTOSIG_SUPPORT),
+    ),
+    "motorola|edge 60 fusion": (
+        ("Is this the same battery as overseas listings?", "Use the Motorola India value, 5,500 mAh. Motorola notes that some specifications vary by market.", MOTO60_SUPPORT),
+    ),
+    "iqoo|13": (
+        ("Does the 144 Hz display guarantee native 144 fps gaming?", "No. iQOO describes display refresh and game frame interpolation separately. Native performance varies by title and settings.", IQOO13_FEATURES),
+    ),
+    "realme|p4 lite 5g": (
+        ("Is every realme P4 Lite a 5G phone?", "No. realme lists P4 Lite and P4 Lite 5G separately; match the full name on the box or retailer listing.", REALME_P4_LITE_5G),
+    ),
+    "samsung|galaxy a57 5g": (
+        ("Is the 12 MP rear camera a zoom lens?", "No. It is the ultrawide; Samsung lists a 50 MP main and 5 MP macro as the other rear cameras.", A57_8GB),
+    ),
+    "samsung|galaxy a37 5g": (
+        ("Is 12 GB a different storage tier?", "No. Samsung India lists both 8 GB and 12 GB RAM versions with 256 GB of storage.", A37_INDIA),
+    ),
+    "samsung|galaxy a27 5g": (
+        ("Does it have optical zoom?", "Samsung lists digital zoom, not a separate optical zoom camera. OIS applies to the main camera.", A27_SPEC),
+        ("Do the security updates start when I buy it?", "No. Samsung measures the support term from the model’s initial global launch.", A27_SUPPORT),
+    ),
+    "samsung|galaxy a35 5g": (
+        ("Is the ultrawide 12 MP like the Galaxy A55?", "No. Samsung lists an 8 MP ultrawide on the A35 and a 12 MP ultrawide on the A55.", A35_LAUNCH),
+        ("Is a 25 W charger included?", "No. Samsung says the compatible wall charger is sold separately.", A35_SPEC),
+    ),
+    "samsung|galaxy m17e 5g": (
+        ("Is the 2 MP camera an ultrawide?", "No. Samsung describes it as a depth camera paired with the 50 MP main camera.", M17E_INDIA),
+        ("How long is the update promise?", "Samsung India promises six generations of OS upgrades and six years of security updates from launch.", M17E_INDIA),
+    ),
+    "samsung|galaxy m17 5g": (
+        ("Does the phone take two SIMs and a microSD card at once?", "No. The second slot is shared, so choose a second nano-SIM or a memory card.", M17_SPEC),
+    ),
+    "samsung|galaxy f70 pro 5g": (
+        ("Where can I check the 8 GB + 128 GB specification?", "The linked Samsung India SKU lists 8 GB memory and 128 GB storage.", SAMSUNG_F70PRO_8),
+        ("Did Samsung list a 256 GB option?", "Yes, Samsung India documents an 8 GB + 256 GB configuration; check stock separately.", SAMSUNG_F70PRO_256),
+    ),
+    "poco|x7 pro": (
+        ("Where was the 12 GB + 256 GB India variant checked?", "The linked India retailer listing is Nebula Green. Availability needs a fresh seller check.", POCO_X7_PRO_12),
+        ("Does 90 W mean it draws that power throughout a charge?", "No. Xiaomi lists 90 W HyperCharge as supported charging power, not a constant rate.", POCO_X7_PRO_BATTERY),
+    ),
+    "vivo|t4x 5g": (
+        ("Is the battery 6,500 mAh or 6,360 mAh?", "Both are from vivo India: 6,500 mAh is typical, and 6,360 mAh is rated.", VIVO_T4X),
+        ("Does it have an ultrawide camera?", "No. vivo lists a 50 MP main camera and a 2 MP bokeh camera on the back.", VIVO_T4X),
+    ),
+    "samsung|galaxy f70e 5g": (
+        ("Can IP54 be used under water?", "No. IP54 describes dust and splash protection, not immersion.", SAMSUNG_F70E),
+        ("Is 6,000 mAh a battery life figure?", "No. It is Samsung’s typical capacity, not a number of hours.", SAMSUNG_F70E),
+    ),
+    "samsung|galaxy f36 5g": (
+        ("Does it use the same charging power as the A36?", "No. Samsung lists 25 W for the F36 and 45 W for the A36.", SAMSUNG_F36),
+        ("How many updates did Samsung promise?", "Samsung’s India launch announcement lists six generations of Android upgrades and six years of security updates. This is a launch commitment, not six years remaining today.", SAMSUNG_F36),
+    ),
+    "redmi|note 14 5g": (
+        ("How much charging power does Xiaomi list?", "Xiaomi India lists 45 W charging for this India model; actual charging rates vary.", REDMI_NOTE14),
+        ("Does IP64 cover submersion?", "No. Xiaomi describes the protection as splash resistance for this model, not an immersion rating.", REDMI_NOTE14),
+    ),
+    "samsung|galaxy a55 5g": (
+        ("Is the 12 GB + 256 GB version documented for India?", "Yes. Samsung India lists a 12 GB + 256 GB Awesome Lilac variant. This does not confirm current seller stock.", SAMSUNG_A55_12),
+        ("Is a microSD card the same as internal storage?", "No. It adds removable file storage, not RAM or additional built-in capacity.", SAMSUNG_A55),
+    ),
+    "oneplus|n6 lite": (
+        ("Does RAM Boost give the phone 12 GB of physical RAM?", "No. OnePlus lists 4 GB physical RAM and up to 8 GB virtual RAM from storage.", N6_LITE_FEATURES),
+        ("Can it share power with another USB-C device?", "OnePlus lists up to 5 W wired reverse charging with OTG enabled and compatible equipment; performance can vary.", N6_LITE_FEATURES),
+    ),
+    "nothing|phone 3a": (
+        ("Is 4× a separate optical lens?", "No. Nothing lists 2× optical zoom and a separate 4× lossless mode.", NOTHING_SPECS),
+        ("Which storage should I choose?", "The reviewed launch configurations have 8 GB RAM. Choose 256 GB if you keep many large videos or apps offline; check current availability separately.", NOTHING),
+    ),
     "apple|iphone 17 pro max": (
         ("Can I get 2 TB on the smaller 17 Pro?", "No. Apple lists up to 1 TB on the 17 Pro; 2 TB is an option on the 17 Pro Max.", IPHONE_17_PRO),
         ("Is 8× a separate optical lens?", "No. Apple lists 4× as the dedicated telephoto and 8× as an optical-quality mode from that camera.", IPHONE_17_PRO_MAX),
@@ -435,6 +954,8 @@ def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, pho
     retailer_heading = ("Retailer search links" if neutral_retail else "Check today’s price and stock") if retail_links else "Before you buy"
     if model_key == "oppo|find x9 5g":
         retailer_note = "This page shows no prices or stock claims. Retailer searches may list other models; match the exact RAM and storage configuration before deciding."
+    elif model_key == "motorola|edge 60 fusion":
+        retailer_note = "No verified current price is shown here. Compare the current street price—not only the launch MRP—with newer Edge-series models, and match the exact 8 GB + 256 GB or 12 GB + 256 GB listing before buying."
     elif scoped:
         retailer_note = "Match the exact RAM and storage and confirm current price, stock and seller warranty at the store."
     else:

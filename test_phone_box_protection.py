@@ -1,0 +1,60 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from python.phone_box_protection import _block, _rating, publish, FEEDS
+import json
+
+
+def card(key, rating=None, *, label=None, status=None, url="https://www.samsung.com/in/model/"):
+    result = {"model_key": key, "model": label or "Galaxy A56 5G", "brand": "samsung"}
+    if rating:
+        result["specifications"] = {"ip_rating": {"value": rating, "source_url": url, "status": status}}
+    return result
+
+
+class BuyerExtrasTests(unittest.TestCase):
+    def test_ip_types_are_different_tests(self):
+        for token, text in (("IP65", "water-jet tests, not immersion"),
+                            ("IP67", "temporary immersion in a lab test"),
+                            ("IP68", "maker’s stated limits"),
+                            ("IP69", "high-pressure, high-temperature")):
+            with self.subTest(token=token):
+                html = _block([card("test", token)], None, 0)
+                self.assertIn(text, html)
+                self.assertIn("not a waterproof guarantee", html)
+                self.assertIn("An immersion rating alone does not prove jet resistance", html)
+
+    def test_conflicts_and_unresolved_fail_closed(self):
+        for cards in ([card("x", "IP64", status="conflicting")],
+                      [card("x", "IP54 or IP64; not confirmed")],
+                      [card("x", "IP64", url="http://samsung.example")],
+                      [card("x", "IP54"), card("y", "IP64")]):
+            self.assertEqual(_rating(cards), ((), None))
+            self.assertIn("No exact IP rating verified", _block(cards, None, 0))
+
+    def test_scoped_build_works_in_both_languages_without_new_routes(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            data = root / "data"
+            data.mkdir()
+            row = card("samsung|galaxy a56 5g", "IP67")
+            (data / FEEDS[0]).write_text(json.dumps({"model_cards": [row]}))
+            for feed in FEEDS[1:]:
+                (data / feed).write_text(json.dumps({"model_cards": []}))
+            route = "/phones/samsung-galaxy-a56-5g/"
+            (data / "phone_directory.json").write_text(json.dumps({"phones": {row["model_key"]: {"url": route}}}))
+            pages = [route, "/hi" + route, "/phones/unrelated/"]
+            originals = {}
+            for path in pages:
+                p = root / path.strip("/") / "index.html"
+                p.parent.mkdir(parents=True)
+                originals[path] = f'<head><link rel="canonical" href="https://coupon-world.in{path}"></head><body><h1>Phone</h1><section id="specifications">Specs</section></body>'
+                p.write_text(originals[path])
+            out = publish(root)
+            self.assertEqual(len(out["pages"]), 2)
+            self.assertEqual(len(out["box_pages"]), 2)
+            self.assertIn("Sold separately", (root / route.strip("/") / "index.html").read_text())
+            self.assertIn("अलग से लेना होगा", (root / ("hi" + route) / "index.html").read_text())
+            self.assertEqual((root / "phones/unrelated/index.html").read_text(), originals[pages[-1]])
+            self.assertEqual(publish(root)["pages"], [])

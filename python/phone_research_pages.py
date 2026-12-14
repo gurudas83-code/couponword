@@ -343,6 +343,24 @@ def accepted_specs(card: dict) -> list[tuple[str, dict]]:
     return sorted(result, key=lambda row: str(row[1].get("label") or row[0]).casefold())
 
 
+
+def phone_detail_specs(card: dict) -> list[tuple[str, dict]]:
+    """Reconcile an exact-model manufacturer report with the prior India clock row."""
+    specs = accepted_specs(card)
+    if card.get("model_key") != "samsung|galaxy a37 5g":
+        return specs
+    result = []
+    for key, item in specs:
+        if key != "chipset" or "chip name not confirmed" not in specification_label(key, item):
+            result.append((key, item))
+            continue
+        result.append(("chipset", {"label": "Chipset", "value": "Samsung Exynos 1480",
+                                   "source_url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf#page=174",
+                                   "checked_at": "2026-12-09"}))
+        result.append(("cpu_clock", {**item, "label": "CPU clock"}))
+    return result
+
+
 def eligible(card: dict) -> bool:
     # Existing 20 publisher-approved records preserve the original evidence
     # status contract. Additional models require a separately reviewed
@@ -623,6 +641,63 @@ def quick_compare_table(cards: list[dict]) -> str:
             '<th scope="col">Model</th><th scope="col">Key specs</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></div>')
 
 
+_SCOPED_BUYER_NOTES = {
+    "oneplus|12": ("", '<section class="cw-decision-lens" id="buyer-verdict"><h2>OnePlus 12 किसके लिए है?</h2><p><strong>अगर अलग 3× ऑप्टिकल पेरिस्कोप, OIS और 50 W AIRVOOC वायरलेस चार्जिंग चाहिए, तो यह देखें।</strong> OnePlus India इस फ़ोन का वजन 220 g बताता है। वायरलेस स्पीड के लिए उपयुक्त चार्जर चाहिए।</p><h3>कौन-सा भारतीय वेरिएंट लें?</h3><p>12 GB + 256 GB और 16 GB + 512 GB दोनों में UFS 4.0 है। बहुत से बड़े गेम या वीडियो रखते हैं तो 512 GB देखें।</p><h3 id="buyer-comparison">OnePlus 12, 13R या 13?</h3><p><a href="/hi/phones/oneplus-13r/">OnePlus 13R</a> 206 g का है और उसमें 6,000 mAh की घोषित बैटरी और 2× ऑप्टिकल कैमरा है। <a href="/hi/phones/oneplus-13/">OnePlus 13</a> में 3× ऑप्टिकल कैमरा, 50 W AIRVOOC और 1 TB का विकल्प भी है। सिर्फ क्षमता से बैटरी का वास्तविक समय तय नहीं होता।</p><details><summary>क्या 6× के लिए अलग लेंस है?</summary><p>नहीं। OnePlus 64 MP वाले 3× पेरिस्कोप से 6× इन-सेंसर ज़ूम बताता है।</p></details><p><a href="https://www.oneplus.in/12/specs">OnePlus 12 का मूल स्रोत</a> · <a href="https://www.oneplus.in/13r/specs">13R का मूल स्रोत</a> · <a href="https://www.oneplus.in/13/specs">13 का मूल स्रोत</a></p></section>'),
+    'xiaomi|14 ultra': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Xiaomi 14 Ultra?</h2><p><strong>Consider it if you want two separately stabilized telephoto lenses for different framing: 75 mm equivalent for closer portraits and 120 mm equivalent for a tighter view of distant subjects. Camera specs alone do not prove better photos.</strong></p><h3>Which India variant?</h3><p>Xiaomi India lists 16 GB + 512 GB with LPDDR5X and UFS 4.0. Its India battery is 5,000 mAh typical, with 90 W wired and 80 W wireless charging; maximum modes may require compatible accessories.</p><h3 id="buyer-comparison">Xiaomi 14 Ultra vs Galaxy S26 Ultra</h3><p>Compare Galaxy S26 Ultra if the built-in S Pen and Privacy Display matter more to you than the Xiaomi camera setup. Match phone condition and warranty when comparing an older flagship. <a href="/phones/samsung-galaxy-s26-ultra/">Galaxy S26 Ultra</a></p><details><summary>Is the stated 120× zoom an optical lens?</summary><p>No. Xiaomi lists 120× as digital zoom. Its longer periscope lens is 120 mm equivalent and is specified as 5× telephoto.</p></details><p><a href="https://www.mi.com/in/product/xiaomi-14-ultra/specs/">India manufacturer specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">Rival manufacturer specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Xiaomi 14 Ultra किसके लिए है?</h2><p><strong>अगर अलग-अलग फ्रेमिंग के लिए दो स्टेबलाइज़्ड टेलीफोटो चाहिए तो देखें: पोर्ट्रेट के लिए 75 mm के बराबर और दूर के विषय के लिए 120 mm के बराबर। केवल स्पेक से फोटो की गुणवत्ता तय नहीं होती।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>Xiaomi India 16 GB + 512 GB, LPDDR5X और UFS 4.0 बताता है। भारत की 5,000 mAh टिपिकल बैटरी में 90 W वायर्ड और 80 W वायरलेस चार्जिंग दर्ज है। उपयुक्त चार्जर ज़रूरी हो सकता है।</p><h3 id="buyer-comparison">Xiaomi 14 Ultra या Galaxy S26 Ultra?</h3><p>S Pen और Privacy Display ज़्यादा काम आते हैं तो Galaxy S26 Ultra से तुलना करें। पुराने फ़्लैगशिप में फ़ोन की हालत और वारंटी का फ़र्क भी देखें। <a href="/hi/phones/samsung-galaxy-s26-ultra/">Galaxy S26 Ultra</a></p><details><summary>क्या 120× ज़ूम ऑप्टिकल है?</summary><p>नहीं। Xiaomi 120× को डिजिटल ज़ूम बताता है। अलग पेरिस्कोप 120 mm के बराबर है और 5× टेलीफोटो के तौर पर दर्ज है।</p></details><p><a href="https://www.mi.com/in/product/xiaomi-14-ultra/specs/">भारत का मूल स्रोत</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">दूसरे फ़ोन का मूल स्रोत</a></p></section>""",
+    ),
+    'samsung|galaxy s26 ultra': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy S26 Ultra?</h2><p><strong>Consider it if you will use the built-in S Pen or its Privacy Display setting. Samsung describes Privacy Display as limiting side viewing angles when enabled. The reviewed India phone weighs 214 g.</strong></p><h3>Which India variant?</h3><p>Samsung lists 12 GB + 256 GB, 12 GB + 512 GB and 16 GB + 1 TB. Pick 512 GB for extra offline storage or 1 TB only if local files or the extra physical RAM justify it.</p><h3 id="buyer-comparison">Galaxy S26 Ultra vs Galaxy S24</h3><p>Compare S24 if compact handling matters more than S Pen or the larger display. Samsung lists 167 g on the reviewed S24 India model, while the S26 Ultra is 214 g. <a href="/phones/samsung-galaxy-s24/">Galaxy S24</a></p><details><summary>Does Privacy Display block every view?</summary><p>No. It reduces side visibility in supported situations when enabled. It is not a substitute for covering sensitive information. The reviewed India pack does not include a travel adapter.</p></details><p><a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">India manufacturer specifications</a> · <a href="https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzkqins/">Rival manufacturer specifications</a> · <a href="https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-silver-shadow-1tb-sm-s948bzsqins/">India 1 TB weight and box source</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy S26 Ultra किसके लिए है?</h2><p><strong>अगर S Pen इस्तेमाल करेंगे या Privacy Display चाहिए, तो इसे देखें। Samsung के मुताबिक यह सेटिंग चालू होने पर किनारे से स्क्रीन का दिखना कम करती है। जाँचे गए भारतीय फ़ोन का वजन 214 g है।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>Samsung 12 GB + 256 GB, 12 GB + 512 GB और 16 GB + 1 TB देता है। बहुत सारी फ़ाइलें ऑफलाइन रखते हैं तो 512 GB या 1 TB देखें।</p><h3 id="buyer-comparison">Galaxy S26 Ultra या Galaxy S24?</h3><p>कॉम्पैक्ट फ़ोन चाहिए तो S24 देखें। जाँचे गए भारत वाले S24 का वजन 167 g है, जबकि S26 Ultra का 214 g है। <a href="/hi/phones/samsung-galaxy-s24/">Galaxy S24</a></p><details><summary>क्या Privacy Display हर कोण से स्क्रीन छिपाता है?</summary><p>नहीं। चालू करने पर कुछ स्थितियों में किनारे से दिखना घटता है। जाँचे गए भारत वाले पैक में ट्रैवल चार्जर नहीं है।</p></details><p><a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">भारत का मूल स्रोत</a> · <a href="https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzkqins/">दूसरे फ़ोन का मूल स्रोत</a> · <a href="https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-silver-shadow-1tb-sm-s948bzsqins/">India 1 TB पैक का स्रोत</a></p></section>""",
+    ),
+    'samsung|galaxy s24': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy S24?</h2><p><strong>Consider the reviewed 167 g India Galaxy S24 if you want a 6.2-inch Samsung with a separate 3× telephoto. The listed 4,000 mAh typical battery is not a runtime measurement.</strong></p><h3>Which India variant?</h3><p>Look at the model code as well as RAM and storage. The Samsung listing here is SM-S921B; the reviewed Flipkart 8 GB + 128 GB Snapdragon 8 Gen 3 listing is SM-S921EZKIINS. Do not treat the chipset as identical.</p><h3 id="buyer-comparison">Galaxy S24 vs Galaxy S26 Ultra</h3><p>Compare S26 Ultra if you prefer a bigger screen or S Pen and do not mind the additional weight. Otherwise the smaller S24 is easier to compare on size and exact model condition. <a href="/phones/samsung-galaxy-s26-ultra/">Galaxy S26 Ultra</a></p><details><summary>Is the travel adapter included?</summary><p>Samsung India says the reviewed SM-S921B pack does not include a travel adapter. Check the box contents for the exact seller SKU.</p></details><p><a href="https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzkqins/">India manufacturer specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">Rival manufacturer specifications</a> · <a href="https://www.flipkart.com/samsung-galaxy-s24-5g-snapdragon-onyx-black-128-gb/p/itm3469a7107606f">Reviewed India 8/128 Snapdragon listing</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy S24 किसके लिए है?</h2><p><strong>अगर 6.2 इंच की स्क्रीन और अलग 3× टेलीफोटो कम वजन में चाहिए, तो यहाँ जाँचा गया 167 g का Galaxy S24 देखें। 4,000 mAh टिपिकल क्षमता से चलने का समय तय नहीं होता।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>RAM और स्टोरेज के साथ मॉडल कोड मिलाएँ। Samsung की यहाँ दी गई लिस्टिंग SM-S921B है; Flipkart पर जाँचा गया 8 GB + 128 GB Snapdragon 8 Gen 3 वेरिएंट SM-S921EZKIINS है। दोनों को एक ही चिप वाला न मानें।</p><h3 id="buyer-comparison">Galaxy S24 या Galaxy S26 Ultra?</h3><p>बड़ा डिस्प्ले या S Pen चाहिए और वजन से दिक्कत नहीं है तो S26 Ultra देखें। छोटा फ़ोन चाहिए तो S24 का आकार और यूनिट की हालत देखें। <a href="/hi/phones/samsung-galaxy-s26-ultra/">Galaxy S26 Ultra</a></p><details><summary>क्या ट्रैवल चार्जर बॉक्स में है?</summary><p>Samsung India के जाँचे गए SM-S921B पैक में ट्रैवल चार्जर नहीं है। सटीक लिस्टिंग में बॉक्स का सामान मिलाएँ।</p></details><p><a href="https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-sm-s921bzkqins/">भारत का मूल स्रोत</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-s26-ultra/">दूसरे फ़ोन का मूल स्रोत</a> · <a href="https://www.flipkart.com/samsung-galaxy-s24-5g-snapdragon-onyx-black-128-gb/p/itm3469a7107606f">जाँची गई India Snapdragon लिस्टिंग</a></p></section>""",
+    ),
+    'redmi|note 13 pro 5g': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Redmi Note 13 Pro 5G?</h2><p><strong>Consider it if you want the 200 MP main camera with optical stabilization and the included 67 W adapter. OIS is a useful hardware difference, but high megapixels alone do not prove better photos.</strong></p><h3>Which India variant?</h3><p>India choices are 8 GB + 128 GB, 8 GB + 256 GB or 12 GB + 256 GB. Choose 256 GB for offline video; select 12 GB only if you also need more physical RAM.</p><h3 id="buyer-comparison">Redmi Note 13 Pro 5G vs Redmi Note 13 5G</h3><p>The standard Note 13 5G has a 120 Hz AMOLED screen and an ultrawide camera. Compare it if you do not need the Pro model’s main-camera OIS or 67 W charging. <a href="/phones/redmi-note-13-5g/">Redmi Note 13 5G</a></p><details><summary>Does the ultrawide get OIS too?</summary><p>Xiaomi lists OIS with the main sensor, not the 8 MP ultrawide.</p></details><p><a href="https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/">India manufacturer specifications</a> · <a href="https://www.mi.com/in/product/redmi-note-13-5g/specs/">Rival manufacturer specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Redmi Note 13 Pro 5G किसके लिए है?</h2><p><strong>200 MP मुख्य कैमरे में ऑप्टिकल स्टेबलाइज़ेशन और बॉक्स में 67 W चार्जर चाहिए, तो इसे देखें। ज़्यादा MP से बेहतर फोटो की गारंटी नहीं है।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>भारत में 8 GB + 128 GB, 8 GB + 256 GB और 12 GB + 256 GB हैं। ज़्यादा वीडियो सेव करते हैं तो 256 GB लें; 12 GB तभी लें जब ज़्यादा असली RAM भी चाहिए।</p><h3 id="buyer-comparison">Redmi Note 13 Pro 5G या Redmi Note 13 5G?</h3><p>बेस Note 13 5G में 120 Hz AMOLED और अल्ट्रावाइड है। अगर मुख्य कैमरे का OIS या 67 W चार्जिंग ज़रूरी नहीं है तो बेस मॉडल भी देखें। <a href="/hi/phones/redmi-note-13-5g/">Redmi Note 13 5G</a></p><details><summary>क्या अल्ट्रावाइड में भी OIS है?</summary><p>Xiaomi ने OIS मुख्य सेंसर के साथ दर्ज किया है, 8 MP अल्ट्रावाइड के साथ नहीं।</p></details><p><a href="https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/">भारत का मूल स्रोत</a> · <a href="https://www.mi.com/in/product/redmi-note-13-5g/specs/">दूसरे फ़ोन का मूल स्रोत</a></p></section>""",
+    ),
+    'redmi|note 13 5g': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Redmi Note 13 5G?</h2><p><strong>Consider it for a 120 Hz AMOLED panel and an 8 MP ultrawide camera. The display rate does not say how fast a game will run.</strong></p><h3>Which India variant?</h3><p>The India specs distinguish 6 GB, 8 GB and 12 GB physical RAM, with up to 256 GB UFS 2.2 storage. Match the storage paired with the RAM in the listing rather than adding virtual RAM to the physical figure.</p><h3 id="buyer-comparison">Redmi Note 13 5G vs Redmi Note 13 Pro 5G</h3><p>Compare the Pro 5G if optical stabilization on the main camera matters. The smaller model’s advertised 3× in-sensor zoom is not a separate 3× optical lens. <a href="/phones/redmi-note-13-pro-5g/">Redmi Note 13 Pro 5G</a></p><details><summary>Is 3× in-sensor zoom a telephoto lens?</summary><p>No. Xiaomi describes a crop from the main sensor, not a separately documented telephoto camera.</p></details><p><a href="https://www.mi.com/in/product/redmi-note-13-5g/specs/">India manufacturer specifications</a> · <a href="https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/">Rival manufacturer specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Redmi Note 13 5G किसके लिए है?</h2><p><strong>120 Hz AMOLED स्क्रीन और 8 MP अल्ट्रावाइड कैमरा चाहिए, तो इसे देखें। स्क्रीन रिफ्रेश रेट से गेम के FPS तय नहीं होते।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>भारत की स्पेक शीट में 6 GB, 8 GB और 12 GB असली RAM और 256 GB तक UFS 2.2 स्टोरेज दर्ज है। ऑर्डर से पहले RAM और स्टोरेज की जोड़ी मिलाएँ; वर्चुअल RAM अलग है।</p><h3 id="buyer-comparison">Redmi Note 13 5G या Redmi Note 13 Pro 5G?</h3><p>मुख्य कैमरे में ऑप्टिकल स्टेबलाइज़ेशन चाहिए तो Pro 5G देखें। बेस मॉडल का 3× इन-सेंसर ज़ूम अलग 3× ऑप्टिकल लेंस नहीं है। <a href="/hi/phones/redmi-note-13-pro-5g/">Redmi Note 13 Pro 5G</a></p><details><summary>क्या 3× इन-सेंसर ज़ूम एक टेलीफोटो लेंस है?</summary><p>नहीं। यह मुख्य सेंसर से क्रॉप लेता है; अलग टेलीफोटो कैमरा दर्ज नहीं है।</p></details><p><a href="https://www.mi.com/in/product/redmi-note-13-5g/specs/">भारत का मूल स्रोत</a> · <a href="https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/">दूसरे फ़ोन का मूल स्रोत</a></p></section>""",
+    ),
+    'samsung|galaxy f05': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy F05?</h2><p><strong>Consider it for calls and everyday 4G use if you want a 50 MP main camera and a 6.7-inch HD+ display.</strong></p><h3>Which India variant?</h3><p>Samsung documents 4 GB + 64 GB in India. The additional 4 GB advertised as RAM Plus is virtual memory, not extra physical RAM. Samsung lists microSD expansion up to 1 TB.</p><h3 id="buyer-comparison">Galaxy F05 vs Galaxy A06 5G</h3><p>Compare the A06 5G if you need 5G. The F05 is 4G, even if a store groups it with newer Galaxy phones. <a href="/phones/samsung-galaxy-a06-5g/">Galaxy A06 5G</a></p><details><summary>Is the 25 W charger in the box?</summary><p>No. Samsung says the compatible 25 W charger is sold separately. Confirm the exact pack and total cost.</p></details><p><a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/">India manufacturer specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">Rival manufacturer specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy F05 किसके लिए है?</h2><p><strong>कॉल और सामान्य 4G उपयोग के लिए देखें, अगर 50 MP का मुख्य कैमरा और 6.7 इंच की HD+ स्क्रीन चाहिए।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>भारत में 4 GB + 64 GB दर्ज है। RAM Plus की अतिरिक्त 4 GB वर्चुअल मेमोरी है, असली RAM नहीं। Samsung 1 TB तक microSD सपोर्ट बताता है।</p><h3 id="buyer-comparison">Galaxy F05 या Galaxy A06 5G?</h3><p>5G चाहिए तो A06 5G देखें। किसी स्टोर पर साथ दिखने से F05 का नेटवर्क नहीं बदलता, यह 4G है। <a href="/hi/phones/samsung-galaxy-a06-5g/">Galaxy A06 5G</a></p><details><summary>क्या 25 W चार्जर बॉक्स में है?</summary><p>नहीं। Samsung के मुताबिक 25 W का उपयुक्त चार्जर अलग मिलता है। कुल कीमत और बॉक्स का सामान जाँचें।</p></details><p><a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/">भारत का मूल स्रोत</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">दूसरे फ़ोन का मूल स्रोत</a></p></section>""",
+    ),
+    'redmi|a3x': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Redmi A3x?</h2><p><strong>Consider it for basic 4G use if a 6.71-inch screen and 5,000 mAh typical capacity matter more than charging speed. Xiaomi India lists 10 W charging.</strong></p><h3>Which India variant?</h3><p>3 GB + 64 GB is the smaller configuration; 4 GB + 128 GB gives you twice as much storage and additional physical RAM.</p><h3 id="buyer-comparison">Redmi A3x vs Galaxy F05</h3><p>The F05 is also 4G but Samsung lists up to 25 W charging with the compatible adapter sold separately. Compare the exact payable total with the adapter if you need one. <a href="/phones/samsung-galaxy-f05/">Galaxy F05</a></p><details><summary>Does 90 Hz apply to every app?</summary><p>No. Xiaomi describes up to 90 Hz in supported apps; the panel resolution is 1650 × 720.</p></details><p><a href="https://www.mi.com/in/product/redmi-a3x/specs/">India manufacturer specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/">Rival manufacturer specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Redmi A3x किसके लिए है?</h2><p><strong>कॉल, मैसेज और सामान्य 4G के लिए देखें। 6.71 इंच स्क्रीन और 5,000 mAh टिपिकल बैटरी है, लेकिन चार्जिंग 10 W तक है।</strong></p><h3>कौन-सा वेरिएंट लें?</h3><p>3 GB + 64 GB छोटा वेरिएंट है। 4 GB + 128 GB में दोगुना स्टोरेज और ज़्यादा असली RAM मिलती है।</p><h3 id="buyer-comparison">Redmi A3x या Galaxy F05?</h3><p>F05 भी 4G है, लेकिन Samsung 25 W तक चार्जिंग बताता है। उसका चार्जर अलग मिलता है, तो कुल कीमत की तुलना करें। <a href="/hi/phones/samsung-galaxy-f05/">Galaxy F05</a></p><details><summary>क्या हर ऐप 90 Hz पर चलता है?</summary><p>नहीं। Xiaomi समर्थित ऐप में 90 Hz तक बताता है। स्क्रीन का रिज़ॉल्यूशन 1650 × 720 है।</p></details><p><a href="https://www.mi.com/in/product/redmi-a3x/specs/">भारत का मूल स्रोत</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/">दूसरे फ़ोन का मूल स्रोत</a></p></section>""",
+    ),
+    'redmi|13 5g': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Redmi 13 5G?</h2><p><strong>Consider it if you want 128 GB of UFS 2.2 storage and an included 33 W charger.</strong> Xiaomi India lists a 5,030 mAh typical battery and a 108 MP main camera. Megapixels alone do not predict better night shots or video.</p>
+<h3>Which India variant?</h3><p>Choose 6 GB + 128 GB or 8 GB + 128 GB; both have the same local storage. A microSD card shares the second SIM position in the hybrid slot.</p>
+<h3 id="buyer-comparison">Redmi 13 5G vs Redmi Note 14 5G</h3><p>Compare the <a href="/phones/redmi-note-14-5g/">Note 14 5G</a> if you want a main camera with documented optical stabilization. The 108 MP label on the Redmi 13 is not a reason to judge low-light quality without comparable samples.</p>
+<details><summary>What rear-video mode does Xiaomi list?</summary><p>Xiaomi India lists 1080p at 30 fps, not 4K.</p></details>
+<p><a href="https://www.mi.com/in/product/redmi-13-5g/specs/">Xiaomi India Redmi 13 specifications and box</a> · <a href="https://www.mi.com/in/product/redmi-note-14-5g/specs/">Xiaomi India Redmi Note 14 camera specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Redmi 13 5G किसके लिए है?</h2><p><strong>128 GB UFS 2.2 स्टोरेज और बॉक्स में 33 W चार्जर चाहिए, तो इसे देखें।</strong> Xiaomi India की सूची में 5,030 mAh टिपिकल बैटरी और 108 MP मुख्य कैमरा है। ज़्यादा मेगापिक्सल से रात की फोटो या वीडियो बेहतर होना तय नहीं है।</p>
+<h3>कौन-सा वेरिएंट लें?</h3><p>6 GB + 128 GB और 8 GB + 128 GB में स्टोरेज एक जैसा है। हाइब्रिड स्लॉट में microSD लगाने पर दूसरी SIM की जगह इस्तेमाल होती है।</p>
+<h3 id="buyer-comparison">Redmi 13 5G या Redmi Note 14 5G?</h3><p>अगर मुख्य कैमरे में ऑप्टिकल स्टेबलाइज़ेशन चाहिए, तो <a href="/hi/phones/redmi-note-14-5g/">Note 14 5G</a> देखें। कम रोशनी में फैसला करने के लिए समान परिस्थितियों के नमूने देखें।</p>
+<details><summary>पीछे के कैमरे की वीडियो सीमा क्या है?</summary><p>Xiaomi India 30 fps पर 1080p बताता है, 4K नहीं।</p></details>
+<p><a href="https://www.mi.com/in/product/redmi-13-5g/specs/">Xiaomi India: Redmi 13 स्पेसिफिकेशन और बॉक्स</a> · <a href="https://www.mi.com/in/product/redmi-note-14-5g/specs/">Redmi Note 14 कैमरा स्पेसिफिकेशन</a></p></section>""",
+    ),
+    'samsung|galaxy a06 5g': (
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy A06 5G?</h2><p><strong>Consider it if you want 5G and a defined software-support policy and are comfortable with an LCD.</strong> The reviewed India model has a 90 Hz HD+ LCD. Samsung promised four generations of OS upgrades and four years of security updates at launch, not four years from your purchase.</p>
+<h3>Which India variant?</h3><p>Samsung launched 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Pick the second option for more storage or the last one for more physical RAM while keeping 128 GB.</p>
+<h3 id="buyer-comparison">Galaxy A06 5G vs Galaxy A16 5G</h3><p>Consider the <a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G</a> if the Full HD+ Super AMOLED screen and longer stated support justify the price difference. Match 5G in the seller’s title: A06 LTE is a different model.</p>
+<details><summary>Does IP54 mean you can submerge it?</summary><p>No. Samsung lists dust and splash resistance under test conditions, not protection when immersed.</p></details>
+<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India launch and variants</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">India A06 5G specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">India A16 5G specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy A06 5G किसके लिए है?</h2><p><strong>कम बजट में 5G और तय सॉफ्टवेयर सपोर्ट चाहिए, तो इसे देखें।</strong> भारत के मॉडल में 90 Hz वाला HD+ LCD है। चार Android वर्ज़न और चार साल के सुरक्षा अपडेट की घोषणा लॉन्च पर हुई थी, खरीद की तारीख से नहीं।</p>
+<h3>कौन-सा वेरिएंट लें?</h3><p>भारत में 4 GB + 64 GB, 4 GB + 128 GB और 6 GB + 128 GB लॉन्च हुए। ज़्यादा फ़ाइलें रखते हैं तो 128 GB चुनें; ज़्यादा ऐप साथ चलाने के लिए 6 GB RAM देखें।</p>
+<h3 id="buyer-comparison">Galaxy A06 5G या Galaxy A16 5G?</h3><p><a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G (अंग्रेज़ी गाइड)</a> का Full HD+ Super AMOLED पैनल और लंबा घोषित सपोर्ट देखें। A06 LTE को A06 5G समझकर न खरीदें।</p>
+<details><summary>क्या IP54 का मतलब फ़ोन पानी में डुबो सकते हैं?</summary><p>नहीं। यह धूल और छींटों से बचाव की रेटिंग है, डुबाने की नहीं।</p></details>
+<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India: लॉन्च और वेरिएंट</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">A06 5G स्पेसिफिकेशन</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">A16 5G स्पेसिफिकेशन</a></p></section>""",
+    ),
+}
+
+
 def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) -> str:
     """Explain one *documented* comparison question without inventing winners.
 
@@ -631,7 +706,9 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     Vary the lens among documented topics to avoid duplicating the same boilerplate
     under every model.
     """
-    facts = dict(accepted_specs(card))
+    narrow = _SCOPED_BUYER_NOTES.get(card.get("model_key")) if not compact else None
+    buyer = narrow[int(hindi)] if narrow else ""
+    facts = dict(accepted_specs(card) if compact else phone_detail_specs(card))
     topics = (
         (("rear_main_mp", "ois"), "Camera evidence", "कैमरा प्रमाण",
          "A sensor resolution and an OIS claim do not establish better photographs. Compare similar original low-light and video samples before deciding.",
@@ -651,7 +728,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     )
     matched = [topic for topic in topics if all(k in facts for k in topic[0])]
     if not matched:
-        return ""
+        return buyer
     # All choices require two admissible source-backed fields. Rotation only
     # selects which equally valid evidence question to explain on each page.
     topic = matched[sum(ord(char) for char in str(card.get("model_key") or "")) % len(matched)]
@@ -670,7 +747,7 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     question = hi_question if hindi else en_question
     if compact:
         return '<div class="cw-decision-lens"><strong>' + esc(heading) + ':</strong><ul>' + "".join(evidence) + '</ul><p>' + esc(question) + '</p></div>'
-    return ('<section class="cw-decision-lens"><h2>' +
+    return (buyer + '<section class="cw-decision-lens"><h2>' +
             ("खरीद से पहले इस मॉडल में क्या जाँचें?" if hindi else "What to check on this model") +
             '</h2><h3>' + esc(heading) + '</h3><ul>' +
             "".join(evidence) + '</ul><p>' + esc(question) + '</p></section>')
@@ -865,7 +942,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     title = model_title(card)
     path = HUB + slug_for(card) + "/"
     canonical = SITE + path
-    specs = accepted_specs(card)
+    specs = phone_detail_specs(card)
     nord4 = card["model_key"] == "oneplus|nord 4"
     from python import phone_buyer_rollout
     buyer_note = phone_buyer_rollout.BUYER_NOTES.get(card["model_key"])
@@ -924,13 +1001,17 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
             if key not in keys:
                 sheet_entries.append({"key": key, "label": label, "value": value,
                                       "source": url, "source_label": "Manufacturer India source"})
-    spec_sheet_html = render_spec_sheet(sheet_entries + extra_entries,
+    from python.phone_page_polish import clean_sheet, covered_unknowns, launch_note
+    model_key = card["model_key"]
+    historical_price = launch_note(model_key)
+    spec_sheet_html = render_spec_sheet(clean_sheet(model_key, sheet_entries + extra_entries),
                                         sources_note="Specs from the maker, not a hands-on review.")
     missing = missing_labels(card, specs)
     if guide:
         # Topics the buyer guide answers from the maker's page are no longer "unknown".
         resolved = {str(x).casefold() for x in guide.get("resolved_unknowns") or []}
         missing = [label for label in missing if label.casefold() not in resolved]
+    missing = [label for label in missing if label.casefold() not in covered_unknowns(model_key)]
     # Mid-sentence list: lowercase plain words, keep acronyms (GPU, OIS, OS).
     incomplete = ", ".join(label if label[:2].isupper() else label[:1].lower() + label[1:] for label in missing)
     missing_para = (f"<p>We haven’t confirmed these from the maker yet: {esc(incomplete)}.</p>"
@@ -1032,10 +1113,12 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     else:
         guide_top = f'<p class="lead">{esc(description)}</p>\n'
         guide_mid = guide_end = ""
+    budget_guide = (link("/seo/phones-under-10000.html", "Browse the under-₹10k buying guide")
+                    if model_key == "redmi|a3x" else link("/phones/under-25000/", "Browse the under-₹25k guide"))
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA SMARTPHONE RESEARCH / MANUFACTURER SOURCES</div>
 <h1>{esc(headline)}</h1>
-{guide_top}<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
+{guide_top}{historical_price}<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
 {date_label}
 {checked_sources}
 {photo_html}
@@ -1049,24 +1132,29 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 {guide_mid}{iphone_compare}<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
-<p>{link("/compare/", "Open the phone comparison workspace")} · {link("/phones/under-25000/", "Browse the under-₹25k guide")} · {link(search, "Open this model in the phone research tool")}</p></section>
+<p>{link("/compare/", "Open the phone comparison workspace")} · {budget_guide} · {link(search, "Open this model in the phone research tool")}</p></section>
 <section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
 {guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if buyer_note:
         description = f"{title} India buying guide: who it suits, which storage to pick, trade-offs and source-linked specifications."
         seo_title = f"{title} India: Buying Advice, Variants & Specs"
-        # Keep a credited model photo, but don't lead with generic artwork.
+        # Keep a credited model photo. Only the explicitly reviewed F70 Pro
+        # uses a labelled, compact generic illustration below the comparison.
         exact_variants = (
             '<h3>Exact configurations and sources</h3><ul>' + "".join(variant_entries) + '</ul>'
             if variant_entries else ""
         )
         model_key = card["model_key"]
+        buyer_photo = photo_html if photo else ""
+        if not buyer_photo and model_key == "samsung|galaxy f70 pro 5g":
+            from python.product_artwork import artwork_figure
+            buyer_photo = artwork_figure(PHONE_ART, "mobile-fact-media", size=144)
         buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
-                                                  photo_html if photo else "", exact_variants, model_key)
+                                                  buyer_photo, exact_variants, model_key)
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
-{buyer_content}
+{historical_price}{buyer_content}
 {iphone_compare}<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
 <details><summary>Unknowns and purchasing limitations</summary><p>Buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
