@@ -1155,3 +1155,87 @@ def smart20_detail(model, hub, compare, artwork_caption):
 <tr><th scope="row">Camera</th><td>8 MP rear · 8 MP front</td><td>50 MP main · 5 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,200 mAh typical</td><td>7,000 mAh listed</td><td>5,500 mAh typical</td></tr></tbody></table></div></section>
 <p class="muted">{escape(artwork_caption)} Coupon World did not lab-test the phone.</p>"""
+
+
+def bold_n2_5g_detail(model, checked, hub, compare, artwork_caption):
+    """Keep the original India evidence; never present a listing as a checked price."""
+    from python.phone_box_protection import DATA as box_path
+    import json
+
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    launch = escape(model["source"], quote=True)
+    launch_video = escape(model["launch_source"], quote=True)
+    sale = "https://techarcinsights.com/industry-updates/lava-bold-n2-5g-goes-live-on-amazon-on-june-9-at-inr-11999/"
+    pack = json.loads(box_path.read_text(encoding="utf-8"))["exact|lava-bold-n2-5g"]
+    pack_source = escape(pack["source"], quote=True)
+    flip = "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e"
+    amazon = escape(next(row[4] for row in model["offers"] if row[0].startswith("Amazon India") and row[1] == "4 GB / 128 GB"), quote=True)
+    amazon64 = "https://www.amazon.in/dp/B0GZQDHYMD"
+    rows = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .bold-n2-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .bold-n2-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .bold-n2-table table{{min-width:32rem}}
+.u15 .bold-n2-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.4rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-hero"><div><h1>{name} price in India and variants</h1>
+<p><strong>No verified current price.</strong> Check the exact 4 GB / 64 GB or 4 GB / 128 GB listing below. The India launch record lists a 6,000 mAh battery. This is the 5G model, not the Bold N2 4G or Bold N2 Lite.</p></div>
+<figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div class="bold-n2-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
+<caption>Billionaire Blue · retailer listings, not checkout quotes</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flip}">Check exact listing</a></td><td><a href="{amazon64}" rel="sponsored nofollow">Check 64 GB listing</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td>Exact listing not verified in this check</td><td><a href="{amazon}" rel="sponsored nofollow">Check 128 GB listing</a></td></tr></tbody></table></div>
+<p id="buyer-variants">64 GB is the documented launch pack. The 128 GB Amazon reference is a separate retailer variant with the same 4 GB of physical RAM. Confirm the selected storage and pack before ordering.</p>
+<details><summary>Recorded launch prices and retailer notes</summary><p>{escape(model["stock_note"])}</p>
+<p><a href="{launch_video}">Lava Mobiles official launch video</a>: {escape(model["launch_date"])}. First sale: {escape(model["sale_date"])}. {escape(model["launch_price"])}</p>
+<p>Previous review: <time datetime="{escape(checked)}">{escape(checked)}</time> IST. No price, stock or delivery PIN was verified at checkout.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No instant card discount or coupon is confirmed for either exact variant. Check the base price and final payable total before counting any discount.</p>
+<p><a class="compare-button" href="{flip}">Check latest price on Flipkart (4/64 GB)</a> · <a href="{amazon}" rel="sponsored nofollow">Check Amazon (4/128 GB)</a></p>
+<p>As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/#privacy">About, affiliate disclosure and privacy</a>.</p>
+</section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li id="standout"><strong>Useful for:</strong> You want 5G with a listed 6,000 mAh battery for everyday use.</li>
+<li>You want a large 6.75-inch screen with up to 120 Hz for scrolling.</li>
+<li>You want to choose between the original 64 GB pack and a separately listed 128 GB variant. Both are listed with 4 GB of physical RAM.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul><li>You want sharper Full HD+ text; this display is HD+.</li>
+<li>You need quick top-ups from the supplied adapter or a documented Android upgrade promise. The launch box has 10 W, and the upgrade term was not stated.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>Reviewed India model; short list</caption><tbody>
+<tr><th scope="row">Display</th><td>6.75-inch HD+ notch display, up to 120 Hz. Exact pixel count not stated by Lava in the reviewed release.</td></tr>
+<tr><th scope="row">Processor</th><td>UNISOC T8200 · Arm Mali-G57 MC2 @ 850 MHz (<a href="{UNISOC}">chipmaker specification</a>).</td></tr>
+<tr><th scope="row">Camera</th><td>13 MP rear · 5 MP front.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>6,000 mAh listed; up to 18 W wired input.</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>Mobile 5G and Android 16 at launch. Exact India band list not verified from the release.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>The <a href="{pack_source}">published India launch note</a> lists a 10 W wall adapter, USB-C cable and protective cover for the 4/64 GB pack. The 4/128 GB seller box was not verified. IP64 is for dust and splash tests, not immersion.</td></tr>
+</tbody></table>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="bold-n2-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{rows}</tbody></table></div><p>{escape(model["evidence"])}</p></details>
+<p id="before-you-pay">Match “Bold N2 5G”, storage and colour, then check the seller, warranty and delivery to your PIN. <a href="{hub}#budget-cost">Check your checkout total</a>.</p>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Does the Lava Bold N2 5G include an 18 W charger?</summary><p>No for the documented 4/64 GB launch pack: it lists a 10 W adapter. The 18 W input is the phone’s wired limit. Do not assume the 128 GB seller pack is identical.</p></details>
+<details><summary>Is this the same as the Bold N2 or Bold N2 Lite?</summary><p>No. Match the full “Bold N2 5G” name and storage at checkout.</p></details>
+<details><summary>Does 120 Hz mean Full HD+?</summary><p>No. Refresh rate affects scrolling; the reviewed display is HD+, and 120 Hz does not establish a game frame rate.</p></details></div>
+<p id="sources"><a href="{launch}">Lava launch release (published copy)</a> · <a href="{sale}">India sale coverage</a> · <a href="{compare}#compare-lava-bold-n2-5g">Compare all {len(specs)} fields</a> · <a href="/?q=top%203%20phones%20under%2015000#mobileResearchSearch">Check Top 3</a>.</p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Compare Shark 2 5G for another documented 4/64 GB pack, or Virat V1 5G for a reviewed 4/128 GB option. The battery capacities are not runtime measurements.</p>
+<div class="bold-n2-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}lava-shark-2-5g/">Lava Shark 2 5G</a></th><th scope="col"><a href="{hub}lava-virat-v1-5g/">Lava Virat V1 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>Check the exact listing above</td><td>See dated references on its page</td><td>See dated references on its page</td></tr>
+<tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>UNISOC T8200</td><td>UNISOC T8200</td></tr>
+<tr><th scope="row">Camera</th><td>13 MP rear · 5 MP front</td><td>13 MP rear · 5 MP front</td><td>13 MP main · 5 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh listed</td><td>6,000 mAh listed</td></tr></tbody></table></div></section>
+<p class="muted">{escape(artwork_caption)} Coupon World did not lab-test this phone.</p>"""

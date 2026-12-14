@@ -90,6 +90,9 @@ def price_text(model):
 
 
 def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
+    if model["route"] == "lava-bold-n2-5g":
+        from python.under_15000_price_first import bold_n2_5g_detail
+        return bold_n2_5g_detail(model, checked, hub, compare_route, GENERIC_CAPTION)
     if model["route"] == "infinix-smart-20-4g":
         from python.under_15000_price_first import smart20_detail
         return smart20_detail(model, hub, compare_route, GENERIC_CAPTION)
