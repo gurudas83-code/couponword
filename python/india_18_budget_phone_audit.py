@@ -411,6 +411,10 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
     else:
         sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    if model["slug"] == "lava-virat-v1-5g":
+        from python.lava_virat_v1_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "iqoo-z9x-5g":
         from python.iqoo_z9x_price_first import detail
         return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
@@ -733,7 +737,10 @@ def publish(output: Path) -> dict:
             else:
                 crumb = f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
             body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
-            if slug == "iqoo-z9x-5g":
+            if slug == "lava-virat-v1-5g":
+                from python.lava_virat_v1_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "iqoo-z9x-5g":
                 from python.iqoo_z9x_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "samsung-galaxy-m35-5g":
