@@ -31,6 +31,9 @@ NOINDEX_ROUTES = (
     "/seo/mobile-under-10000-to-15000-5g.html",
     "/seo/best-5g-phone-under-15000-8gb-ram-256gb-rom.html",
     "/seo/mobiles-under-15000-reliance-digital.html",
+    # GSC crawled-not-indexed: thin guides with no supporting pages
+    "/guides/smartwatch-buying-guide/",  # no smartwatch research pages remain
+    "/guides/wireless-audio-buying-guide/",  # overlaps /guides/earbuds-buying-guide/
 )
 NOINDEX_PATTERNS = (re.compile(r"^/accessories/earbuds-20/eb\d+/$"),)
 
