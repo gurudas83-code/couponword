@@ -973,6 +973,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             f"/phones/all/#{anchor}" if anchor else None
         )
 
+    battery_camera_hi = hi and norm(g["query"]) == "phone under 20k camera achha but battery more important"
+
+    def battery_camera_link(card):
+        name = model_title(card)
+        archive = {
+            "realme narzo 100 Lite 5G Frost": "realme-narzo-100-lite-5g-frost",
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "OPPO K14x 5G": "oppo-k14x-5g",
+            "Lava Virat V1 5G": "lava-virat-v1-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "realme P3": "realme-p3", "CMF Phone 1": "cmf-phone-1",
+            "Lava Bold N2": "lava-bold-n2", "Lava Virat V1": "lava-virat-v1",
+            "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+        }
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
+
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
 
     def simple_parents_link(card):
@@ -1028,6 +1043,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             shared = sum(w == top for w in verified_watts)
             direct = (f"नीचे के पुराने बजट रिकॉर्ड में सबसे ज़्यादा दर्ज क्षमता {top:g} W है ({shared} फ़ोन)। "
                       "ये घोषित वॉट हैं, चार्ज होने के समय का टेस्ट नहीं। बॉक्स के अडैप्टर की रेटिंग भी अलग से देखें।")
+    if battery_camera_hi:
+        reviewed = "2026-12-14"
+        direct = ("बैटरी आपकी पहली ज़रूरत है तो बड़ी क्षमता वाले दो फ़ोन चुनें। फिर दोनों से वही फ़ोटो लें जो आप अक्सर लेते हैं। "
+                  "अगर बड़े बैटरी वाले फ़ोन की फ़ोटो आपके काम की है, तो सिर्फ़ ज़्यादा MP के लिए उसे छोड़ने की ज़रूरत नहीं।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -1071,6 +1090,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">वीडियो मोड की छोटी जाँच देखें</a>।'
     if charger_box_hi:
         quick_action = ' <a href="#answer-method">बॉक्स के दो उदाहरण देखें</a>।'
+    if battery_camera_hi:
+        quick_action = ' <a href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1192,6 +1213,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                           overview, count=1)
         overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         body += f'<section class="answer-numbers" id="{compare_id}"><h2>फ़ोन की चार्जिंग क्षमता की तुलना</h2>{overview}</section>'
+    elif battery_camera_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link, focus['sort'], hi, name_for=display_model_title)
+        overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>बैटरी और मुख्य कैमरे की तुलना</h2>{overview}</section>'
     elif simple_parents_hi and rows:
         overview = glance_table(rows, focus['cols'], spec, model_title, simple_parents_link, focus['sort'], hi)
         overview = re.sub(r'<caption>.*?</caption>',
@@ -1240,6 +1265,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif battery_camera_hi:
+            body += (
+                '<section id="answer-method"><h2>बैटरी पहले, लेकिन एक ज़रूरी फ़ोटो से फैसला करें</h2>'
+                '<p>रसीद, क्लास के नोट्स या घर की फ़ोटो: जो सबसे ज़्यादा लेते हैं, वही एक चीज़ दोनों फ़ोन से खींचें। '
+                'एक ही दूरी और रोशनी में सामान्य 1× कैमरा इस्तेमाल करें। फिर फ़ोटो में लिखावट या चेहरा ज़ूम करके देखें। '
+                'अगर दोनों आपके काम के हैं, तो समान इस्तेमाल में मापी गई बैटरी लाइफ़ को प्राथमिकता दें। '
+                'अगर एक फ़ोन आपकी रोज़ की फ़ोटो ठीक से नहीं लेता, तो सिर्फ़ बड़े mAh के लिए उसे न चुनें।</p>'
+                '<p><strong>इसी सूची से मिसाल:</strong> '
+                '<a href="https://www.realme.com/in/realme-narzo-100-lite-5g/specs">realme NARZO 100 Lite 5G</a> '
+                'में 7,000 mAh और 13 MP मुख्य कैमरा दर्ज है। '
+                '<a href="https://www.vivo.com/in/products/param/t4x-5g">vivo T4x 5G</a> '
+                'में 6,500 mAh और 50 MP मुख्य कैमरा दर्ज है। यह 500 mAh की क्षमता का फ़र्क है, चलने के घंटों का नहीं। '
+                'MP से भी यह तय नहीं होता कि आपकी फ़ोटो किसमें साफ़ आएगी।</p></section>'
             )
         elif charger_box_hi:
             body += (

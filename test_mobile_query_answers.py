@@ -79,6 +79,29 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_hindi_battery_first_uses_a_camera_acceptance_check_and_direct_links(self):
+        slug = "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("सामान्य 1× कैमरा", "500 mAh", "घंटों का नहीं",
+                       "realme-narzo-100-lite-5g/specs", "products/param/t4x-5g"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("एक ज़रूरी फ़ोटो", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertNotIn("–</td>", table)
+        self.assertIn("पुष्टि बाकी</td>", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = (PUBLIC / url.path.lstrip("/") / "index.html")
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
     def test_all_historical_wordings_and_benchmarks_accounted_for(self):
         old=historical_groups()
         ids=[q for g in old for q in g['query_ids']]
