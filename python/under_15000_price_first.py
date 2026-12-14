@@ -891,3 +891,91 @@ def ai_nova_2_detail(model, checked, hub, compare):
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh typical</td><td>6,000 mAh listed</td></tr></tbody></table></div>
 <p><a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a> · <a href="https://www.mivi.in/mivi-one">Mivi India specifications</a></p></section>"""
+
+
+REDMI_A7_PRO = "redmi-a7-pro-5g"
+REDMI_A7_PRO_TITLE = "Redmi A7 Pro 5G price in India: variants and six years of security"
+REDMI_A7_PRO_META = (
+    "Compare Redmi A7 Pro 5G India variants, the dated Xiaomi and retailer references, "
+    "six years of security updates and the included 15 W charger."
+)
+
+
+def redmi_a7_pro_detail(model, checked, hub, compare):
+    """Keep the Xiaomi screenshot and market research as separate dated evidence."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    faq = escape(sources["Audio"], quote=True)
+    store = escape(sources["Availability"], quote=True)
+    flipkart = "https://www.flipkart.com/redmi-a7-pro-5g-sunset-orange-64-gb/p/itm2b8887bb48157"
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
+    extras = model.get("spec_source_extras", {})
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a>'
+        + "".join(f' · <a href="{escape(url, quote=True)}">Retailer specification</a>' for url in extras.get(label, ()))
+        + '</td></tr>' for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .redmi-a7-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .redmi-a7-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .redmi-a7-table table{{min-width:33rem}}
+.u15 .redmi-a7-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-box" aria-labelledby="redmi-a7-title"><h1 id="redmi-a7-title">{name} price in India and variants</h1>
+<p id="redmi-store-price">Xiaomi India's Black 4 GB / 64 GB listing showed ₹15,999, above the ₹15,000 budget, on <time datetime="2026-12-12">12 Dec 2026</time>. That was a store listing, not a checkout quote. The reason to consider this phone is Xiaomi's published six years of security updates.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div id="india-price-availability" class="redmi-a7-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
+<caption>India memory pairs; check the current price for the same colour and storage</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flipkart}">Check price · Sunset Orange</a></td><td>Not verified</td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td>Exact listing not verified here</td><td>Not verified</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td>Exact listing not verified here</td><td>Not verified</td></tr></tbody></table></div>
+<p id="buyer-variants">Both 128 GB versions have the same storage; the 6 GB one adds physical RAM. Xiaomi lists LPDDR4X and UFS 2.2. Virtual RAM uses storage. The reviewed Flipkart listing identifies model 26020RN1AI. Match the colour and memory on the actual store page.</p>
+<details><summary>Older market reference</summary><p>₹{model["price_inr"]:,} on <time datetime="{checked_date}">{market_day}</time>. Older market reference only. It is not a quote for a specific store or variant today.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No instant card discount or coupon is confirmed for the checked listings. Compare the base price, then count a discount only when it appears in the store's order summary.</p>
+<p><a class="compare-button" href="{flipkart}">Check latest price on Flipkart (4/64 GB)</a> · <a href="{store}">Check the Xiaomi India listing</a></p>
+<p id="before-you-pay">Confirm seller, warranty, stock, delivery PIN and final amount. Make sure the name says 5G: the <a href="https://www.mi.com/in/product/redmi-a7-pro/specs/">4G namesake</a> also lists 6,300 mAh typical, so the battery figure alone cannot distinguish them. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You want a budget 5G model with a published update commitment. Xiaomi lists four years of Android updates and six years of security updates.</li>
+<li>You like a large screen for messaging and browsing.</li>
+<li>You want to keep wired earphones and have a charger included.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>₹15,000 is a hard limit and your exact checkout price goes over it.</li>
+<li>You prefer a sharper Full HD+ screen or quicker top-ups. This is HD+ and charges at up to 15 W.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>India 5G model specifications</caption><tbody>
+<tr id="redmi-a7-screen"><th scope="row">Display</th><td>6.9-inch HD+, up to 120 Hz and 800 nits peak per Xiaomi India. The <a href="{flipkart}">checked retailer specification</a> gives 720 × 1600 pixels; 120 Hz does not make it Full HD+.</td></tr>
+<tr><th scope="row">Processor</th><td>{escape(specs["Chipset"])} {escape(specs["GPU"])}</td></tr>
+<tr><th scope="row">Camera</th><td>32 MP main · 8 MP front.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>{escape(specs["Battery"])} {escape(specs["Charging"])}</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>Eight listed NR bands: n1/n3/n5/n8/n28/n40/n41/n78. Android 16 with HyperOS 3.0 at launch.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>{escape(specs["Box contents"])} {escape(specs["Durability"])}</td></tr>
+</tbody></table>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="redmi-a7-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{facts}</tbody></table></div>
+<p>{escape(model["evidence"])}</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>How long does the Redmi A7 Pro 5G get updates?</summary><p><a href="{faq}">Xiaomi India</a> lists four years of Android updates and six years of security updates. It does not give an exact final patch date or patch schedule for this model.</p></details>
+<details><summary>Is the charger included, and what does 7.5 W mean?</summary><p><a href="{maker}">Xiaomi India</a> lists a 15 W adapter in the box and a 15 W phone charging limit. Up to 7.5 W wired reverse charging is power the phone sends to a compatible device, not its own charging speed.</p></details>
+<details><summary>Can I use two SIMs and a microSD card at once?</summary><p>The <a href="{maker}">India spec sheet</a> lists dual 5G SIM support and microSD expansion up to 2 TB, but does not specify the tray layout. If you need all three at once, ask to see the exact tray before buying.</p></details>
+<details><summary>Does it have stereo speakers?</summary><p>The <a href="{faq}">India FAQ</a> says the speaker is mono. Use that model-specific answer rather than the stereo heading in the spec table.</p></details></div>
+<p id="sources"><a href="{maker}">Xiaomi India specifications</a> · <a href="{compare}#compare-{REDMI_A7_PRO}">Compare all {len(specs)} specifications</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>Compare OPPO A6x 5G for faster listed wired charging, or Boltt ACE 5G if you want another model with a published security commitment. Match the variant and check what you would pay today.</p>
+<div class="redmi-a7-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}oppo-a6x-5g/">OPPO A6x 5G</a></th><th scope="col"><a href="{hub}boltt-ace-5g/">Boltt ACE 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>See dated Xiaomi listing above</td><td>See dated variant prices on its buyer page</td><td>See dated variant prices on its buyer page</td></tr>
+<tr><th scope="row">Processor</th><td>UNISOC T8300 5G</td><td>Dimensity 6300</td><td>UNISOC T8200</td></tr>
+<tr><th scope="row">Camera</th><td>32 MP main · 8 MP front</td><td>13 MP main · 5 MP front</td><td>64 MP main · 8 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,300 mAh typical</td><td>6,500 mAh typical</td><td>6,000 mAh listed</td></tr></tbody></table></div>
+<p><a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/">OPPO India specifications</a> · <a href="https://boltt.com/products/ace-5g">Boltt India specifications</a></p></section>"""

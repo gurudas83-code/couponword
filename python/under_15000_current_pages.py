@@ -284,8 +284,13 @@ def publish(destination: Path):
             MIVI_ONE, MIVI_ONE_META, MIVI_ONE_TITLE, mivi_one_detail,
             MOTO_G37_POWER, MOTO_G37_POWER_META, MOTO_G37_POWER_TITLE, moto_g37_power_detail,
             AI_NOVA_2, AI_NOVA_2_META, AI_NOVA_2_TITLE, ai_nova_2_detail,
+            REDMI_A7_PRO, REDMI_A7_PRO_META, REDMI_A7_PRO_TITLE, redmi_a7_pro_detail,
             C85, C85_META, C85_TITLE, KARBONN, KARBONN_META, KARBONN_TITLE, SHARK, SHARK_META, SHARK_TITLE, c85_detail, karbonn_detail, shark_detail,
         )
+        if m["route"] == REDMI_A7_PRO:
+            detail = redmi_a7_pro_detail(m, payload["checked_on"], hub, compare_route)
+            (target / "index.html").write_text(page(REDMI_A7_PRO_TITLE, REDMI_A7_PRO_META, route, detail, reviewed=True), encoding="utf-8")
+            continue
         if m["route"] == AI_NOVA_2:
             detail = ai_nova_2_detail(m, payload["checked_on"], hub, compare_route)
             (target / "index.html").write_text(page(AI_NOVA_2_TITLE, AI_NOVA_2_META, route, detail, reviewed=True), encoding="utf-8")
