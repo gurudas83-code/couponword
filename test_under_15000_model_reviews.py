@@ -397,6 +397,17 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail),
+                             ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
+            self.assertEqual(detail.count(">Evidence</a>"), 22)
+            self.assertIn('datetime="2026-12-05">5 Dec 2026</time>', detail)
+            self.assertIn("₹13,199 was the market reference", detail)
+            for token in ("itm20a7387042b2c", "itmb8204f6c4e198", "itm149ae9e602599"):
+                self.assertIn(token, detail)
+            self.assertIn("dedicated microSD slot", detail)
+            self.assertIn('href="/phones/under-15000/realme-14x-5g/"', detail)
+            self.assertIn('href="/phones/under-15000/mivi-one-5g/"', detail)
+
     def test_redmi_a7_pro_5g_uses_india_variant_sources(self):
         model = next(r for r in json.loads(DATA.read_text())["models"] if r["route"] == "redmi-a7-pro-5g")
         self.assertEqual(len(model["specs"]), 22)

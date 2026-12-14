@@ -806,3 +806,88 @@ def moto_g37_power_detail(model, checked, hub, compare):
 <tr><th scope="row">Battery</th><td>7,000 mAh typical</td><td>7,000 mAh typical</td><td>6,000 mAh typical</td></tr></tbody></table></div>
 <p><a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Xiaomi India specifications</a> · <a href="https://www.iqoo.com/in/products/param/z10-lite">iQOO India specifications</a></p></section>
 <footer class="price-first-legal"><p>As an Amazon Associate I earn from qualifying purchases.</p></footer>"""
+
+
+AI_NOVA_2 = "ai-plus-nova-2-5g"
+AI_NOVA_2_TITLE = "Ai+ Nova 2 5G price in India: variants and dedicated microSD"
+AI_NOVA_2_META = (
+    "Check exact Ai+ Nova 2 5G India listings, the dedicated microSD slot, 6,000 mAh "
+    "battery and the box charger. Compare two alternatives."
+)
+
+
+def ai_nova_2_detail(model, checked, hub, compare):
+    """Expose the existing India evidence without relabeling the price or the charger."""
+    name = escape(model["name"])
+    specs, sources = model["specs"], model["spec_sources"]
+    maker = escape(model["manufacturer"], quote=True)
+    exact = escape(sources["Availability"], quote=True)
+    hands_on = escape(sources["Charging"], quote=True)
+    f64 = "https://www.flipkart.com/ai-nova-2-5g-blue-64-gb/p/itm20a7387042b2c"
+    f128 = "https://www.flipkart.com/ai-nova-2-5g-blue-128-gb/p/itmb8204f6c4e198"
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
+    facts = "".join(
+        f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)} '
+        f'<a href="{escape(sources[label], quote=True)}">Evidence</a></td></tr>'
+        for label, value in specs.items()
+    )
+    return f"""
+<style>
+.u15 .nova2-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
+.u15 .nova2-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
+.u15 #buyer-comparison .nova2-table table{{min-width:33rem}}
+.u15 .nova2-table caption{{text-align:left;padding:.6rem;font-weight:700}}
+.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
+@media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
+</style>
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
+<section class="review-box" aria-labelledby="nova2-title"><h1 id="nova2-title">{name} price in India and variants</h1>
+<p>₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>, not today's checkout price. The reason to pick the Nova 2 5G: you can keep two SIMs in the phone and still add a microSD card.</p></section>
+<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<div id="india-price-availability" class="nova2-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
+<caption>Three India memory pairs; these Flipkart links open the Blue versions</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{f64}">Check price · Blue</a></td><td>Not verified</td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td><a href="{f128}">Check price · Blue</a></td><td>Not verified</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td><a href="{exact}">Check price · Blue</a></td><td>Not verified</td></tr></tbody></table></div>
+<p id="buyer-variants">Match the physical RAM and internal storage in the listing. The reviewed Blue 6 GB / 128 GB pack is AIN268BLU5. Dynamic RAM uses storage; it does not give the phone more physical RAM.</p></section>
+<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<p>No instant card offer or coupon is verified here. Compare the store's base price and count a discount only if it appears in the order summary for your card and variant.</p>
+<p><a class="compare-button" href="{exact}">Check latest price on Flipkart (6/128 GB)</a> · <a href="{maker}">View Ai+ India specifications</a></p>
+<p id="before-you-pay">Match “Nova 2 5G”, not Power, Pro, Neo or Ultra. Confirm your PIN, seller and final price. The checked box already lists a charger; only add another if you need it. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
+<section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
+<div class="review-grid"><article><h3>Buy if</h3><ul>
+<li><strong>Useful for:</strong> You want both your personal and work SIMs in the phone while keeping photos or offline video on a separate microSD card. Ai+ lists up to 1 TB.</li>
+<li>You use wired earphones and want a 3.5 mm jack.</li>
+<li>You want a charger, case and screen-protector film listed in the reviewed pack.</li></ul></article>
+<article><h3>Skip or compare first if</h3><ul>
+<li>You want a sharper Full HD+ screen for small text. The Nova 2 5G has an HD+ display.</li>
+<li>You want faster plug-in top-ups with the included charger or a longer update schedule confirmed by the maker. The adapter is rated 10 W, and Ai+ did not specify a model-specific update period in the sources checked.</li></ul></article></div></section>
+<section class="review-box" id="specs"><h2>{name} key specifications</h2>
+<table id="price-first-specs"><caption>India model specifications with source notes</caption><tbody>
+<tr id="nova2-screen"><th scope="row">Display</th><td>{escape(specs["Display"])}</td></tr>
+<tr><th scope="row">Processor</th><td>{escape(specs["Chipset"])}</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main · 8 MP front. Ai+ lists Full HD rear video; a <a href="{hands_on}">hands-on report</a> describes 4K on its own unit.</td></tr>
+<tr><th scope="row">Battery and charging</th><td>{escape(specs["Battery"])} {escape(specs["Charging"])}</td></tr>
+<tr><th scope="row">5G bands and OS</th><td>{escape(specs["Network"])} {escape(specs["OS"])}</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td>The <a href="{exact}">Blue 6/128 GB pack</a> lists the 10 W adapter, USB-C cable, case, protector film and SIM tool with the handset. IP64 covers dust and splashes, not immersion.</td></tr>
+</tbody></table>
+<details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
+<div class="nova2-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{facts}</tbody></table></div>
+<p>India launch: {escape(model["launch_date"])}. {escape(model["evidence"])} <a href="{escape(model["source"], quote=True)}">Ai+ India product community page</a>.</p></details>
+<div id="buyer-faq"><h3>Buyer FAQ</h3>
+<details><summary>Can I use two SIMs and a microSD card together?</summary><p>Yes. <a href="{maker}">Ai+ India</a> lists dual nano-SIM and a dedicated microSD slot for cards up to 1 TB. The microSD card adds file storage, not physical RAM.</p></details>
+<details><summary>Does the Ai+ Nova 2 5G include an 18 W charger?</summary><p>No. The <a href="{exact}">checked Flipkart pack</a> lists a 10 W charger. <a href="{hands_on}">FoneArena's India hands-on</a> reports up to 18 W input with compatible equipment.</p></details>
+<details><summary>How long do Android and security updates last?</summary><p>It launched on Android 16. <a href="{escape(sources["Support"], quote=True)}">91mobiles</a> reports one year of OS updates and two years of security updates. Ai+ did not give a model-specific term or cutoff in the sources checked.</p></details></div>
+<p id="sources"><a href="{maker}">Ai+ India model specifications</a> · <a href="{compare}#compare-{AI_NOVA_2}">Compare all {len(specs)} specifications</a></p></section>
+<section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
+<p>If you need 8 GB + 128 GB (physical RAM and internal storage), compare the realme 14x 5G for faster listed wired charging or the Mivi One 5G for its stated Android upgrade path. Check the tray separately if keeping both SIMs with a microSD card is a must.</p>
+<div class="nova2-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}realme-14x-5g/">realme 14x 5G</a></th><th scope="col"><a href="{hub}mivi-one-5g/">Mivi One 5G</a></th></tr></thead>
+<tbody><tr><th scope="row">Price</th><td>See dated reference above</td><td>Check the exact variant on its buyer page</td><td>See dated reference on its buyer page</td></tr>
+<tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>Dimensity 6300</td><td>Snapdragon 4 Gen 2</td></tr>
+<tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
+<tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh typical</td><td>6,000 mAh listed</td></tr></tbody></table></div>
+<p><a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a> · <a href="https://www.mivi.in/mivi-one">Mivi India specifications</a></p></section>"""
