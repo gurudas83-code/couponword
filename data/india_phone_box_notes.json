@@ -1949,6 +1949,286 @@
       "Check the India charging specifications before choosing a separate adapter.",
       "अलग अडैप्टर लेने से पहले भारत की चार्जिंग स्पेसिफिकेशन देखें।"
     ]
+  },
+  "oneplus|12": {
+    "source": "https://www.oneplus.in/12/specs",
+    "included": [
+      [
+        "100 W SUPERVOOC adapter",
+        "100 W SUPERVOOC अडैप्टर"
+      ],
+      [
+        "USB-A to USB-C cable",
+        "USB-A से USB-C केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ],
+      [
+        "Safety and warranty information",
+        "सुरक्षा और वारंटी की जानकारी"
+      ],
+      [
+        "Welcome letter and logo sticker",
+        "वेलकम लेटर और लोगो स्टिकर"
+      ],
+      [
+        "Phone-hole seal sticker",
+        "फ़ोन होल सील स्टिकर"
+      ]
+    ],
+    "excluded": [],
+    "options": [
+      [
+        "https://www.oneplus.in/product/oneplus-supervooc-80w-power-adapter",
+        "Optional OnePlus 80 W replacement adapter",
+        "वैकल्पिक OnePlus 80 W अडैप्टर"
+      ]
+    ],
+    "fit_note": [
+      "Standard OnePlus India pack; no AIRVOOC wireless pad listed. OnePlus lists the optional 80 W adapter as compatible. It is not the included 100 W adapter.",
+      "OnePlus का सामान्य भारतीय पैक; AIRVOOC वायरलेस पैड सूची में नहीं है। वैकल्पिक 80 W अडैप्टर संगत है, पर यह बॉक्स के 100 W अडैप्टर से अलग है।"
+    ]
+  },
+  "oneplus|12r": {
+    "source": "https://www.oneplus.in/12r/specs",
+    "included": [
+      [
+        "100 W SUPERVOOC adapter",
+        "100 W SUPERVOOC अडैप्टर"
+      ],
+      [
+        "USB-A to USB-C cable",
+        "USB-A से USB-C केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ],
+      [
+        "Safety and warranty information",
+        "सुरक्षा और वारंटी की जानकारी"
+      ],
+      [
+        "Welcome letter and logo sticker",
+        "वेलकम लेटर और लोगो स्टिकर"
+      ],
+      [
+        "Pre-applied screen protector",
+        "पहले से लगी स्क्रीन फ़िल्म"
+      ]
+    ],
+    "excluded": [],
+    "options": [
+      [
+        "https://www.oneplus.in/product/oneplus-supervooc-80w-power-adapter",
+        "Optional OnePlus 80 W replacement adapter",
+        "वैकल्पिक OnePlus 80 W अडैप्टर"
+      ]
+    ],
+    "fit_note": [
+      "Standard India OnePlus 12R pack, not Genshin Impact Edition. The optional compatible 80 W adapter is not the included 100 W adapter.",
+      "सामान्य भारतीय OnePlus 12R पैक, Genshin Impact Edition नहीं। वैकल्पिक संगत 80 W अडैप्टर बॉक्स के 100 W अडैप्टर से अलग है।"
+    ]
+  },
+  "oneplus|13s": {
+    "source": "https://www.oneplus.in/13s/specs",
+    "included": [
+      [
+        "SUPERVOOC adapter (box list does not give its wattage)",
+        "SUPERVOOC अडैप्टर (बॉक्स सूची में वॉट रेटिंग नहीं दी गई)"
+      ],
+      [
+        "USB-A to USB-C cable",
+        "USB-A से USB-C केबल"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Standard OnePlus India 13s pack. The handset supports up to 80 W SUPERVOOC; the OEM box list does not give the adapter rating.",
+      "OnePlus का सामान्य भारतीय 13s पैक। फ़ोन 80 W तक SUPERVOOC सपोर्ट करता है; कंपनी की बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं है।"
+    ]
+  },
+  "oneplus|15": {
+    "source": "https://www.oneplus.in/15/specs",
+    "included": [
+      [
+        "Charger (adapter wattage not specified in the box list)",
+        "चार्जर (बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं दी गई)"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Standard OnePlus India 15 box. The phone supports up to 120 W wired; the OEM box list does not give the adapter wattage. No wireless pad is listed.",
+      "OnePlus 15 का सामान्य भारतीय बॉक्स। फ़ोन 120 W तक वायर्ड चार्जिंग सपोर्ट करता है; कंपनी की बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं है। वायरलेस पैड सूची में नहीं है।"
+    ]
+  },
+  "oneplus|15r": {
+    "source": "https://www.oneplus.in/15r/specs",
+    "included": [
+      [
+        "Charger (adapter wattage not specified in the box list)",
+        "चार्जर (बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं दी गई)"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Standard OnePlus India 15R pack. OEM lists a charger without wattage; the phone’s charging rating is up to 80 W. See the separate 16 GB / 512 GB retailer record for that pack.",
+      "OnePlus 15R का सामान्य भारतीय पैक। कंपनी चार्जर बताती है, लेकिन उसकी वॉट रेटिंग नहीं; फ़ोन 80 W तक चार्ज होता है। 16 GB / 512 GB पैक की रिटेलर सूची अलग देखें।"
+    ]
+  },
+  "oneplus|15r 16gb 512gb": {
+    "source": "https://www.reliancedigital.in/product/oneplus-15r-5g-512-gb-16-gb-ram-mint-breeze-mobile-phone-mqjdtq-10197596",
+    "included": [
+      [
+        "80 W SUPERVOOC adapter · Reliance Digital Mint Breeze 16 GB / 512 GB pack",
+        "80 W SUPERVOOC अडैप्टर · Reliance Digital का Mint Breeze 16 GB / 512 GB पैक"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Reliance Digital lists these contents for Mint Breeze 16 GB / 512 GB. The title and technical RAM field say 16 GB, although a generic bullet says 12 GB; no pack claim for other colours or seller bundles.",
+      "ये सामान Reliance Digital की Mint Breeze 16 GB / 512 GB लिस्टिंग के लिए है। शीर्षक और RAM फ़ील्ड 16 GB बताते हैं, एक सामान्य बुलेट में 12 GB है। इसे दूसरे रंग या विक्रेता के बंडल पर लागू न मानें।"
+    ]
+  },
+  "oneplus|n6 5g": {
+    "source": "https://www.oneplus.in/n6/specs",
+    "included": [
+      [
+        "Charger (adapter wattage not specified in the box list)",
+        "चार्जर (बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं दी गई)"
+      ],
+      [
+        "USB data cable",
+        "USB डेटा केबल"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Standard India N6 5G pack, not Nord 6 or N6 Lite. The phone supports up to 45 W, but the OEM box list does not state adapter wattage.",
+      "सामान्य भारतीय N6 5G पैक, Nord 6 या N6 Lite नहीं। फ़ोन 45 W तक सपोर्ट करता है, पर कंपनी बॉक्स में अडैप्टर की वॉट रेटिंग नहीं बताती।"
+    ]
+  },
+  "oneplus|n6 lite": {
+    "source": "https://www.oneplus.in/n6-lite/specs",
+    "included": [
+      [
+        "Charger (adapter wattage not specified in the box list)",
+        "चार्जर (बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं दी गई)"
+      ],
+      [
+        "USB-A to USB-C cable",
+        "USB-A से USB-C केबल"
+      ],
+      [
+        "Quick start guide",
+        "क्विक स्टार्ट गाइड"
+      ],
+      [
+        "Protective case",
+        "प्रोटेक्टिव कवर"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने की पिन"
+      ]
+    ],
+    "excluded": [],
+    "options": [],
+    "fit_note": [
+      "Standard India N6 Lite 4G, not N6 5G or Nord CE6 Lite. The OEM box list does not state adapter wattage.",
+      "सामान्य भारतीय N6 Lite 4G, N6 5G या Nord CE6 Lite नहीं। कंपनी बॉक्स सूची में अडैप्टर की वॉट रेटिंग नहीं बताती।"
+    ]
   }
 }
 
