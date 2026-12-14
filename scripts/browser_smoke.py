@@ -994,7 +994,7 @@ def run(root: Path):
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width
-                    if page.url.endswith(("/phones/under-15000/poco-m7-5g/", "/phones/under-15000/poco-m7-pro-5g/")):
+                    if page.url.endswith(("/phones/under-15000/poco-m7-5g/", "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/cmf-phone-1/")):
                         # This reviewed detail puts the single artwork disclosure
                         # after the buying guide rather than inside the hero.
                         caption = page.locator("main > p.muted").filter(has_text=label)
@@ -1147,6 +1147,26 @@ def run(root: Path):
                         faq.locator("summary").press("Enter")
                         assert faq.get_attribute("open") is not None
                         print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
+
+                    cmf_route = "phones/under-15000/cmf-phone-1/"
+                    page.goto(url + cmf_route, wait_until="domcontentloaded")
+                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + cmf_route
+                    assert page.locator("main > section > h2").count() == 5
+                    assert page.locator("#price-first-specs tbody tr").count() == 6
+                    assert page.locator('#india-price-availability time').count() == 0
+                    assert page.locator('main h1 + p time').get_attribute("datetime") == "2026-12-05"
+                    assert page.locator('#bank-offers a[href$="/p/308344"]').is_visible()
+                    assert page.locator('#bank-offers a[href$="/p/308336"]').is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    assert page.locator('#box-and-protection').evaluate("(e) => e.nextElementSibling.id") == "before-you-pay"
+                    cmf_audit = page.locator("#india-phone-evidence-audit")
+                    assert cmf_audit.get_attribute("open") is None
+                    cmf_audit.locator(":scope > summary").press("Enter")
+                    assert cmf_audit.locator(".cw-spec-sheet").is_visible()
+                    cmf_faq = page.locator("#buyer-faqs details").first
+                    cmf_faq.locator("summary").press("Enter")
+                    assert cmf_faq.get_attribute("open") is not None
+                    print(f"PASS {width}px CMF Phone 1 dated variant, box and full specification access")
 
                     ranking_route = "answers/5g-mobile-under-30000/"
                     page.goto(url + ranking_route, wait_until="domcontentloaded")
