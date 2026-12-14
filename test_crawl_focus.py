@@ -32,5 +32,16 @@ class CrawlFocusTests(unittest.TestCase):
         self.assertIn(crawl_focus.SITE + "/accessories/earbuds-20/<", self.sitemap)
 
 
+    def test_spam_risk_routes_noindex_and_kept_pages_indexed(self):
+        for route in crawl_focus.SPAM_RISK_ROUTES:
+            page = PUBLIC / route.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), route)  # no deletion, no redirect
+            self.assertIn('content="noindex,follow"', page.read_text(encoding="utf-8"), route)
+            self.assertNotIn(crawl_focus.SITE + route + "<", self.sitemap, route)
+        for kept in ("/answers/5000mah-battery-phone-under-20000/", "/answers/6000mah-battery-phone-under-20000/",
+                     "/answers/5g-mobile-under-20000/", "/phones/under-15000/", "/hi/answers/5000mah-battery-phone-under-20000/"):
+            self.assertIn(crawl_focus.SITE + kept + "<", self.sitemap, kept)
+
+
 if __name__ == "__main__":
     unittest.main()

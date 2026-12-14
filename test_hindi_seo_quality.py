@@ -56,7 +56,9 @@ class HindiSEOContracts(unittest.TestCase):
         cls.routes+=["/hi/guides/phone-budget-guides/","/hi/phones/","/hi/budgets/"]
         cls.routes+=["/hi/seo/top-30-phone-research-india.html", "/hi/guides/smartphone-buying-guide/"]
         coverage=json.loads((PUBLIC/"data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
-        cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"] if x["indexable"]]
+        from python.crawl_focus import NOINDEX_ROUTES  # spam-risk duplicates are noindex after the answers build
+        cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"]
+                                            if x["indexable"] and x["hindi_route"] not in NOINDEX_ROUTES]
         cls.routes+=cls.answer_routes
         # Hindi TV section: hub, size guides and calculator (English twins live at the same path without /hi).
         cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]

@@ -221,8 +221,11 @@ class AnswersTests(unittest.TestCase):
         self.assertTrue((PUBLIC/'answers').exists())
         self.assertTrue((PUBLIC/'hi/answers').exists())
         answer_urls={u for u in self.sitemap if '/answers/' in u and not u.endswith('/coverage/')}
-        # 48 reviewed groups x EN/HI + both hubs (2026-12-01 third batch: +13, fourth batch: +5).
-        self.assertEqual(len(answer_urls),98)
+        # 48 reviewed groups x EN/HI + both hubs (2026-12-01 third batch: +13, fourth batch: +5),
+        # minus 4 duplicate ₹20k groups x EN/HI held noindex by crawl_focus (14 Dec 2026 spam-risk review).
+        from python.crawl_focus import NOINDEX_ROUTES
+        self.assertEqual(len(answer_urls),98-sum(1 for r in NOINDEX_ROUTES if '/answers/' in r))
+        self.assertEqual(len(answer_urls),90)
         self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),53)
         self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),53)
 

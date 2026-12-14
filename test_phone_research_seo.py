@@ -1111,7 +1111,7 @@ class ResearchSeoTests(unittest.TestCase):
         shortlist = json.loads((ROOT / "data/under_15000_current_research.json").read_text(encoding="utf-8"))
         audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
         under15 = SITE + "/phones/under-15000/"
-        expected_under15 = {under15, under15 + "compare/"}
+        expected_under15 = {under15}  # /compare/ is noindex: its table already sits on the hub (crawl_focus)
         expected_under15.update(f"{under15}{model['route']}/" for model in shortlist["models"])
         expected_under15.update(SITE + model["detail_url"] for model in audited["model_cards"]
                                 if model["detail_url"].startswith("/phones/under-15000/"))
