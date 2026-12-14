@@ -140,6 +140,33 @@ def collect(destination: Path) -> list[dict]:
     return out
 
 
+# Publication is permissioned per asset, not by OEM domain. This image is
+# listed in Google's Image Library, whose publication condition is its credit.
+PRESS_PHOTOS = {
+    "google|pixel 8a": {
+        "asset": "/assets/phone-photos/google-pixel-8a-oem.webp",
+        "alt": "Angled front view of the Google Pixel 8a in Obsidian",
+        "source": "https://blog.google/image-library/",
+        "credit": "Source: Google.",
+        "size": 600,
+    },
+}
+
+
+def _press_photo(model_key: str) -> str:
+    photo = PRESS_PHOTOS.get(model_key)
+    if not photo:
+        return ""
+    return (
+        f'<figure class="repo-press-photo" style="margin:.25rem 0">'
+        f'<img src="{esc(photo["asset"])}" alt="{esc(photo["alt"])}" '
+        f'width="{photo["size"]}" height="{photo["size"]}" loading="lazy" decoding="async" '
+        f'style="display:block;width:min(100%,10rem);height:auto">'
+        f'<figcaption>Official product image. <a href="{esc(photo["source"])}">'
+        f'{esc(photo["credit"])}</a></figcaption></figure>'
+    )
+
+
 def page(phones: list[dict]) -> str:
     brands: dict[str, list[dict]] = {}
     for phone in phones:
@@ -157,7 +184,7 @@ def page(phones: list[dict]) -> str:
             more = (f'<a class="repo-open" href="{esc(p["url"])}">Full specifications →</a>' if p["url"] else
                     f'<a class="repo-open" href="/?q={esc(re.sub(" ", "+", p["name"]))}#mobileResearchSearch">Open in phone search →</a>')
             rows.append(f'<article class="repo-phone" id="{esc(p["anchor"])}" data-name="{esc(p["name"].casefold())}">'
-                        f'<h3>{title}</h3><ul class="repo-facts">{facts}</ul>{price}{more}</article>')
+                        f'<h3>{title}</h3>{_press_photo(p["model_key"])}<ul class="repo-facts">{facts}</ul>{price}{more}</article>')
         sections.append(f'<section class="repo-brand" id="brand-{slug(brand)}"><h2>{esc(brand)} '
                         f'<small>{len(items)} phones</small></h2><div class="repo-grid">{"".join(rows)}</div></section>')
     with_page = sum(1 for p in phones if p["url"])
