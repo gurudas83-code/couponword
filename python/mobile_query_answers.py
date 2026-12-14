@@ -934,6 +934,27 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             f"/phones/all/#{anchor}" if anchor else None
         )
 
+    charger_box_hi = hi and norm(g["query"]) == "fast charging phone under 20000"
+
+    def charger_box_link(card):
+        name = model_title(card)
+        archive = {
+            "OPPO K14x 5G": "oppo-k14x-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "realme P3": "realme-p3", "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g",
+            "vivo T4x 5G": "vivo-t4x-5g", "CMF Phone 1": "cmf-phone-1",
+            "Samsung Galaxy A06 5G": "samsung-galaxy-a06-5g",
+            "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+            "Samsung Galaxy F05": "samsung-galaxy-f05", "Samsung Galaxy F06 5G Bahama": "samsung-galaxy-f06-5g-bahama",
+            "Samsung Galaxy F16 5G": "samsung-galaxy-f16-5g", "OnePlus N6 Lite": "oneplus-n6-lite",
+            "realme narzo 100 Lite 5G Frost": "realme-narzo-100-lite-5g-frost",
+            "Lava Virat V1 5G": "lava-virat-v1-5g", "Samsung Galaxy F70e 5G": "samsung-galaxy-f70e-5g",
+        }
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (
+            "/phones/under-15000/cmf-phone-1/" if name == "CMF Phone 1" else
+            f"/phones/all/#{anchor}" if anchor else None
+        )
+
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
 
     def simple_parents_link(card):
@@ -978,6 +999,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             context = (f"इन {len(rows)} सहेजे रिकॉर्ड में किसी के मुख्य कैमरे का OIS सत्यापित नहीं है। "
                        if not ois_count else f"इन {len(rows)} सहेजे रिकॉर्ड में {ois_count} में मुख्य कैमरे का OIS दर्ज है। ")
             direct = context + "इससे कैमरे की क्वालिटी या आज की कीमत तय नहीं होती। वीडियो के लिए वही लेंस और मोड देखें जिसका आप इस्तेमाल करेंगे।"
+    if charger_box_hi:
+        reviewed = "2026-12-14"
+        lead = "स्पेक में लिखे वॉट बताते हैं कि फ़ोन कितनी पावर ले सकता है। डिब्बे में उतने वॉट का चार्जर मिलेगा या नहीं, यह अलग से देखें।"
+        watts = [number(metric_value(row, "charging", spec)) for row in rows]
+        verified_watts = [w for w in watts if w is not None]
+        direct = "खरीदने से पहले फ़ोन की चार्जिंग क्षमता और बॉक्स के अडैप्टर की रेटिंग अलग-अलग मिलाएँ।"
+        if verified_watts:
+            top = max(verified_watts)
+            shared = sum(w == top for w in verified_watts)
+            direct = (f"नीचे के पुराने बजट रिकॉर्ड में सबसे ज़्यादा दर्ज क्षमता {top:g} W है ({shared} फ़ोन)। "
+                      "ये घोषित वॉट हैं, चार्ज होने के समय का टेस्ट नहीं। बॉक्स के अडैप्टर की रेटिंग भी अलग से देखें।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -1019,6 +1051,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">कम रोशनी में दो फ़ोटो लेकर मिलाएँ</a>।'
     if camera_video_hi:
         quick_action = ' <a href="#answer-method">वीडियो मोड की छोटी जाँच देखें</a>।'
+    if charger_box_hi:
+        quick_action = ' <a href="#answer-method">बॉक्स के दो उदाहरण देखें</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1133,6 +1167,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         table=re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", table)
         body += under25_band_check.band_check(hi)
         body+=f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>{table}</section>'
+    elif charger_box_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, charger_box_link, focus['sort'], hi)
+        overview = re.sub(r'<caption>.*?</caption>',
+                          '<caption>निर्माता के बताए वायर्ड वॉट के क्रम में। जहाँ जानकारी नहीं मिली, वहाँ पुष्टि बाकी है।</caption>',
+                          overview, count=1)
+        overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>फ़ोन की चार्जिंग क्षमता की तुलना</h2>{overview}</section>'
     elif simple_parents_hi and rows:
         overview = glance_table(rows, focus['cols'], spec, model_title, simple_parents_link, focus['sort'], hi)
         overview = re.sub(r'<caption>.*?</caption>',
@@ -1181,6 +1222,18 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif charger_box_hi:
+            body += (
+                '<section id="answer-method"><h2>फ़ोन के वॉट और बॉक्स के चार्जर का मिलान</h2>'
+                '<p>पहले स्पेक में फ़ोन की अधिकतम वायर्ड चार्जिंग देखें। फिर उसी भारतीय पैक की बॉक्स सूची में अडैप्टर और उसकी रेटिंग देखें। '
+                'सिर्फ़ केबल मिलना और पावर अडैप्टर मिलना अलग बातें हैं।</p><ul>'
+                '<li><strong>realme P3 5G:</strong> <a href="https://www.realme.com/in/realme-p3-5g/specs">realme India</a> '
+                'फ़ोन के लिए 45 W और बॉक्स में 45 W अडैप्टर, दोनों लिखता है।</li>'
+                '<li><strong>vivo T4x 5G:</strong> <a href="https://www.vivo.com/in/products/param/t4x-5g">vivo India</a> '
+                'फ़ोन की चार्जिंग 44 W बताता है और बॉक्स में चार्जर सूचीबद्ध करता है। उसी बॉक्स सूची में चार्जर के वॉट अलग से नहीं लिखे हैं।</li>'
+                '</ul><p>ये निर्माता की सामान्य पैक सूचियाँ हैं। जिस विक्रेता से ले रहे हैं, उसके पैक की “In the Box” जानकारी मिलाएँ। '
+                'वॉट न लिखे हों तो बॉक्स या अडैप्टर का लेबल देखकर ही मानें।</p></section>'
             )
         elif camera_video_hi:
             body += (
