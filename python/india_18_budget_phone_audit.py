@@ -411,6 +411,13 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
     else:
         sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    if model["slug"] == "poco-m7-pro-5g":
+        from python.poco_m7_pro_price_first import detail
+        observation = listing_observation("poco-m7-pro-5g")
+        if not observation:
+            raise RuntimeError("Missing reviewed POCO M7 Pro India listing observation")
+        return detail(model, checked, HUB, sheet, sources, observation=observation,
+                      image=AUDIT_IMAGE, alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "poco-m7-5g":
         from python.poco_m7_price_first import detail
         observation = listing_observation("poco-m7-5g")
@@ -714,7 +721,10 @@ def publish(output: Path) -> dict:
             else:
                 crumb = f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
             body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
-            if slug == "poco-m7-5g":
+            if slug == "poco-m7-pro-5g":
+                from python.poco_m7_pro_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "poco-m7-5g":
                 from python.poco_m7_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "iqoo-z10x-5g":

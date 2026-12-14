@@ -591,6 +591,18 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main camera', '120 Hz AMOLED', '8 GB + 256 GB', '1080p at 30 fps']:
             self.assertIn(token, page)
 
+    def test_poco_m7_pro_5g_price_first_keeps_documented_limits_and_sources(self):
+        page = (PUBLIC / "phones/under-15000/poco-m7-pro-5g/index.html").read_text(encoding="utf-8")
+        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
+        for token in ("₹14,999", "2026-12-12", "₹16,999", "2026-12-05", "itm59a079d57519a",
+                      "itmf2e9e7e09f237", "variant selector reference; above budget", "1080p at 30 fps",
+                      "fields in the", "id=\"box-and-protection\"", "global POCO sheet"):
+            self.assertIn(token, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_poco_x6_neo_5g_buyer_detail_uses_exact_india_scope(self):
         page = (PUBLIC / 'phones/under-15000/poco-x6-neo-5g/index.html').read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '175 g handset', '33 W charger', '12 GB + 256 GB', 'hybrid slot']:

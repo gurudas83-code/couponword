@@ -994,7 +994,7 @@ def run(root: Path):
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width
-                    if page.url.endswith("/phones/under-15000/poco-m7-5g/"):
+                    if page.url.endswith(("/phones/under-15000/poco-m7-5g/", "/phones/under-15000/poco-m7-pro-5g/")):
                         # This reviewed detail puts the single artwork disclosure
                         # after the buying guide rather than inside the hero.
                         caption = page.locator("main > p.muted").filter(has_text=label)
@@ -1104,7 +1104,7 @@ def run(root: Path):
                         detail_route = "phones/under-15000/" + slug + "/"
                         page.goto(url + detail_route, wait_until="domcontentloaded")
                         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
-                        if slug == "poco-m7-5g":
+                        if slug in {"poco-m7-5g", "poco-m7-pro-5g"}:
                             # The reviewed five-section route keeps the original
                             # full specs and tiles collapsed until requested.
                             audit = page.locator("#india-phone-evidence-audit")
@@ -1115,7 +1115,7 @@ def run(root: Path):
                         assert tiles.locator(".spec-tile").count() == 6
                         assert len(tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                        if slug == "poco-m7-5g":
+                        if slug in {"poco-m7-5g", "poco-m7-pro-5g"}:
                             assert page.locator("main > section > h2").count() == 5
                             assert page.locator("#price-first-specs tbody tr").count() == 6
                             assert page.locator("#india-price-availability tbody tr").count() == 2
@@ -1128,7 +1128,11 @@ def run(root: Path):
                                     && price.nextElementSibling.nextElementSibling.id === 'buyer-verdict'
                                     && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
                             }""")
-                            assert page.locator('#before-you-pay a[href*="itm413f09c80c1c9"]').is_visible()
+                            if slug == "poco-m7-5g":
+                                assert page.locator('#before-you-pay a[href*="itm413f09c80c1c9"]').is_visible()
+                            else:
+                                assert page.locator('#india-price-availability a[href*="itmf2e9e7e09f237"]').is_visible()
+                                assert "1080p at 30 fps" in page.locator('#buyer-faqs details').first.text_content()
                         else:
                             assert page.evaluate("""() => {
                                 const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
