@@ -572,6 +572,20 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.88-inch HD+', 'Airtel prepaid-locked', '8 GB physical', '128 GB storage']:
             self.assertIn(token, page)
 
+    def test_poco_m7_5g_price_first_preserves_pack_and_dated_variant(self):
+        page = (PUBLIC / "phones/under-15000/poco-m7-5g/index.html").read_text(encoding="utf-8")
+        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        spec = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(spec.count("<tr"), 6)
+        for token in ("33 W charger", "18 W input limit"):
+            self.assertIn(token, spec)
+        for token in ("2026-12-12", "2026-12-05", "₹12,499", "₹13,499", "Airtel prepaid-locked",
+                      "dedicated microSD slot", "itm413f09c80c1c9", 'id="box-and-protection"'):
+            self.assertIn(token, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_poco_m7_pro_5g_buyer_detail_uses_exact_india_scope(self):
         page = (PUBLIC / 'phones/under-15000/poco-m7-pro-5g/index.html').read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main camera', '120 Hz AMOLED', '8 GB + 256 GB', '1080p at 30 fps']:

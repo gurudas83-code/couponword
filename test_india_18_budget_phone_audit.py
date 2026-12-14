@@ -80,7 +80,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 priority = route.rstrip("/").rsplit("/", 1)[-1] in BUYER_FLOW
                 if priority:
                     self.assertNotIn("<strong>Standout feature:</strong>", page)
-                    self.assertIn("Skip or compare first if:", page)
+                    self.assertRegex(page, r"Skip or compare first if(?::|</h3>)")
                     self.assertIn("12-12", page)
                     self.assertNotIn("<strong>Checked observation:</strong>", page)
                     self.assertIn('aria-label="Breadcrumb"', page)
@@ -94,9 +94,14 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                if card["model_key"] != "iqoo|z10x 5g":
+                if card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                     self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
+                elif card["model_key"] == "poco|m7 5g":
+                    self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
+                    self.assertEqual(page.count('id="standout"'), 1)
+                    self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
+                    self.assertIn(AUDIT_IMAGE_LABEL + "</p>", page)
                 self.assertIn('alt="' + AUDIT_IMAGE_ALT + '" width="128" height="96" loading="eager"', page)
                 self.assertNotIn('"image": "' + SITE + AUDIT_IMAGE + '"', page)
                 if card["model_key"] == "samsung|galaxy m36 5g":

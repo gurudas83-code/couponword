@@ -994,7 +994,15 @@ def run(root: Path):
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width
-                    assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
+                    if page.url.endswith("/phones/under-15000/poco-m7-5g/"):
+                        # This reviewed detail puts the single artwork disclosure
+                        # after the buying guide rather than inside the hero.
+                        caption = page.locator("main > p.muted").filter(has_text=label)
+                        assert caption.count() == 1 and caption.is_visible(), width
+                        assert caption.inner_text() == label, width
+                        assert detail_visual.locator("figcaption").count() == 0, width
+                    else:
+                        assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
                     assert detail_visual.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
                     assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
                     if width == 390:
@@ -1096,16 +1104,38 @@ def run(root: Path):
                         detail_route = "phones/under-15000/" + slug + "/"
                         page.goto(url + detail_route, wait_until="domcontentloaded")
                         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
+                        if slug == "poco-m7-5g":
+                            # The reviewed five-section route keeps the original
+                            # full specs and tiles collapsed until requested.
+                            audit = page.locator("#india-phone-evidence-audit")
+                            assert audit.get_attribute("open") is None
+                            audit.locator(":scope > summary").press("Enter")
+                            assert audit.locator(".spec-tiles-balanced").is_visible()
                         tiles = page.locator(".spec-tiles-balanced")
                         assert tiles.locator(".spec-tile").count() == 6
                         assert len(tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                        assert page.evaluate("""() => {
-                            const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
-                            return price.id === 'india-price-availability' && price.nextElementSibling.id === 'buyer-verdict'
-                                && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
-                        }""")
-                        assert page.locator('#india-price-availability time').get_attribute('datetime') == "2026-12-12"
+                        if slug == "poco-m7-5g":
+                            assert page.locator("main > section > h2").count() == 5
+                            assert page.locator("#price-first-specs tbody tr").count() == 6
+                            assert page.locator("#india-price-availability tbody tr").count() == 2
+                            assert page.locator("#india-price-availability time").evaluate_all(
+                                "(nodes) => nodes.map(n => n.dateTime)"
+                            ) == ["2026-12-12", "2026-12-05"]
+                            assert page.evaluate("""() => {
+                                const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
+                                return price.id === 'india-price-availability' && price.nextElementSibling.id === 'bank-offers'
+                                    && price.nextElementSibling.nextElementSibling.id === 'buyer-verdict'
+                                    && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                            }""")
+                            assert page.locator('#before-you-pay a[href*="itm413f09c80c1c9"]').is_visible()
+                        else:
+                            assert page.evaluate("""() => {
+                                const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
+                                return price.id === 'india-price-availability' && price.nextElementSibling.id === 'buyer-verdict'
+                                    && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
+                            }""")
+                            assert page.locator('#india-price-availability time').get_attribute('datetime') == "2026-12-12"
                         assert page.locator('#india-phone-evidence-audit').get_by_text("Checked observation:", exact=True).count() == 0
                         assert page.locator('nav[aria-label="Breadcrumb"] a[href="/phones/under-15000/"]').count() == 1
                         assert page.locator("#buyer-faqs details").count() >= 3
