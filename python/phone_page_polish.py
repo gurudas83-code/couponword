@@ -44,7 +44,8 @@ def launch_note(model_key: str) -> str:
     return (
         f'<p class="mobile-fact-note" id="india-launch-price"><strong>{label}:</strong> {value}. '
         f'<a href="{url}" rel="noopener noreferrer">{source}</a>. '
-        'Historical reference only; current price and stock are not confirmed here.</p>'
+        + ('Historical reference only.</p>' if model_key == 'samsung|galaxy a06 5g' else
+           'Historical reference only; current price and stock are not confirmed here.</p>')
     )
 
 

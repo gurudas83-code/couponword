@@ -220,7 +220,7 @@ def badges(entries: list[dict], hi: bool = False) -> str:
 
 
 def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None = None,
-           sources_note: str = "", show_tiles: bool = True, extra_tiles=(), show_badges: bool = True) -> str:
+           sources_note: str = "", show_tiles: bool = True, extra_tiles=(), show_badges: bool = True, explain_terms: bool = False) -> str:
     """entries: dicts with key, label, value and optional source / source_label."""
     entries = [dict(e, value=str(e["value"])) for e in entries if str(e.get("value") or "").strip()]
     if not entries:
@@ -247,7 +247,11 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
                 mark = (f' <a class="spec-source-mark" href="{esc(source)}" target="_blank" rel="noopener noreferrer" '
                         f'title="{esc(label)}" aria-label="{esc(label + " – " + entry["label"])}">↗</a>')
             anchor = f' id="{esc(entry["anchor"])}"' if entry.get("anchor") else ""
-            items.append(f'<li{anchor}><span>{esc(entry["label"])}</span><strong>{esc(entry["value"])}{mark}</strong></li>')
+            glossary_link = ""
+            if explain_terms:
+                from python.phone_spec_glossary import row_hint
+                glossary_link = row_hint(entry["key"], entry["label"], hi)
+            items.append(f'<li{anchor}><span>{esc(entry["label"])}{glossary_link}</span><strong>{esc(entry["value"])}{mark}</strong></li>')
         sections.append(f'<section class="spec-group spec-group-{gid}"><h3 class="spec-group-title">{icon(gid)}'
                         f'{esc(hindi if hi else en)}</h3><ul class="spec-rows">{"".join(items)}</ul></section>')
     if sources or sources_note:
@@ -271,5 +275,12 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
                         + esc(sources_heading or ("स्रोत" if hi else "Sources")) + '</h3><p class="spec-sheet-sources">'
                         + links + (" " if links and sources_note else "") + sources_note + "</p></section>")
     head = (tiles(entries, hi, extra_tiles=extra_tiles) if show_tiles else "") + (badges(entries, hi) if show_badges else "")
+    if explain_terms and show_badges:
+        from python.phone_spec_glossary import hint
+        for old in ("✓ IP54 rated", "✓ IP54 रेटिंग", "✓ IP54 रेटेड", "✓ IP54"):
+            if f">{old}</span>" in head:
+                title = "धूल और छींटों से बचाव" if hi else "Dust and splash resistance"
+                head = head.replace(f">{old}</span>", f">{hint('ip', hi)} <span>{title}</span></span>", 1)
+                break
     return f'<div class="cw-spec-sheet">{head}<div class="spec-sheet">{"".join(sections)}</div></div>'
 

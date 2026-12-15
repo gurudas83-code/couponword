@@ -11,7 +11,7 @@ def read(slug):
 
 
 def specs(html):
-    return re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', html)
+    return re.findall(r'<li><span>([^<]+)(?:<a class="cw-term-hint"[^>]*>[^<]*</a>)?</span><strong>(.*?)</strong></li>', html)
 
 
 class IndiaLaunchAndBuyerPolishTests(unittest.TestCase):
@@ -27,7 +27,11 @@ class IndiaLaunchAndBuyerPolishTests(unittest.TestCase):
                 price = html.split('id="india-launch-price">', 1)[1].split("</p>", 1)[0]
                 for label in labels:
                     self.assertIn(label, price)
-                self.assertIn("Historical reference only; current price and stock are not confirmed", price)
+                if slug == "samsung-galaxy-a06-5g":
+                    self.assertIn("Historical reference only.", price)
+                    self.assertNotIn("current price and stock", price)
+                else:
+                    self.assertIn("Historical reference only; current price and stock are not confirmed", price)
                 self.assertNotIn('"@type": "Offer"', html)
                 self.assertIn('rel="canonical" href="https://coupon-world.in/phones/' + slug + '/"', html)
                 self.assertIn('id="buyer-comparison"', html)
