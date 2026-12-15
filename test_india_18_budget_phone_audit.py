@@ -11,11 +11,35 @@ from python.india_18_budget_phone_audit import (
 )
 from scripts.sitemap_canonical_audit import inspect_url
 from python.tecno_pova_curve_price_first import supports as tecno_pova_curve_price_first_supported
+from python.galaxy_a16_price_first import supports as galaxy_a16_price_first_supported
 from python.galaxy_m36_price_first import supports as galaxy_m36_price_first_supported
 from python.redmi_15_price_first import supports as redmi_15_price_first_supported
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_a16_dated_oos_record_and_india_sku_specific_updates(self):
+        from re import findall
+        from python.india_18_budget_phone_audit import _detail
+        audit = load_audit()
+        model = next(m for m in audit["models"] if m["slug"] == "samsung-galaxy-a16-5g")
+        page = (Path(__file__).parent / "public/phones/under-15000/samsung-galaxy-a16-5g/index.html").read_text()
+        if not galaxy_a16_price_first_supported(model, audit["date_ist"]):
+            self.assertNotIn('id="price-first-specs"', page)
+            return
+        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
+            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
+        ])
+        for text in ("₹13,047", "2026-12-05", "out of stock", "31 October 2030", "30 September 2030",
+                     "the 25 W wall charger is sold separately", "No checkout PIN was verified"):
+            self.assertIn(text, page)
+        for variant in ("sm-a166plgbins/", "sm-a166plghins/"):
+            self.assertIn(variant, page)
+        self.assertNotIn('"@type": "Offer"', page)
+        for delta in ({"availability": "In stock"}, {"observed_inr": 12999}, {"exact_variant": "8/128 Light Green"}):
+            changed = dict(model, **delta)
+            self.assertFalse(galaxy_a16_price_first_supported(changed, audit["date_ist"]))
+            self.assertNotIn('id="price-first-specs"', _detail(changed, audit["date_ist"]))
+
     def test_pova_curve_buyer_order_and_selector_caveat(self):
         from re import findall
         audit = load_audit()
@@ -222,6 +246,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 galaxy_m36_price_first = card["model_key"] == "samsung|galaxy m36 5g" and galaxy_m36_price_first_supported(
                     models[card["model_key"]], audit["date_ist"])
                 tecno_pova_price_first = tecno_pova_curve_price_first_supported(models[card["model_key"]], audit["date_ist"])
+                galaxy_a16_price_first = galaxy_a16_price_first_supported(models[card["model_key"]], audit["date_ist"])
                 if priority:
                     self.assertNotIn("<strong>Standout feature:</strong>", page)
                     self.assertRegex(page, r"Skip or compare first if(?::|</h3>)")
@@ -230,7 +255,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn('aria-label="Breadcrumb"', page)
                     self.assertIn("protection <small>", page)
                     self.assertNotIn("Box contents not verified for this India pack", page)
-                elif tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first or card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
+                elif galaxy_a16_price_first or tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first or card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
                     self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
@@ -238,7 +263,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                if not (tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first) and card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
+                if not (galaxy_a16_price_first or tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first) and card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                     self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
                 elif card["model_key"] in {"poco|m7 5g", "poco|m7 pro"}:
