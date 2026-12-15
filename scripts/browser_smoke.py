@@ -1104,7 +1104,9 @@ def run(root: Path):
                         detail_route = "phones/under-15000/" + slug + "/"
                         page.goto(url + detail_route, wait_until="domcontentloaded")
                         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
-                        five_section = slug in {"moto-g45-5g", "poco-m7-5g", "poco-m7-pro-5g"}
+                        five_section = slug in {"moto-g45-5g", "poco-m7-5g", "poco-m7-pro-5g"} or (
+                            slug == "realme-p1-5g" and page.locator("#price-first-specs").count() == 1
+                        )
                         if five_section:
                             # The reviewed five-section route keeps the original
                             # full specs and tiles collapsed until requested.
@@ -1119,10 +1121,10 @@ def run(root: Path):
                         if five_section:
                             assert page.locator("main > section > h2").count() == 5
                             assert page.locator("#price-first-specs tbody tr").count() == 6
-                            assert page.locator("#india-price-availability tbody tr").count() == 2
+                            assert page.locator("#india-price-availability tbody tr").count() == (3 if slug == "realme-p1-5g" else 2)
                             assert page.locator("#india-price-availability time").evaluate_all(
                                 "(nodes) => nodes.map(n => n.dateTime)"
-                            ) == ([] if slug == "moto-g45-5g" else ["2026-12-12", "2026-12-05"])
+                            ) == ([] if slug in {"moto-g45-5g", "realme-p1-5g"} else ["2026-12-12", "2026-12-05"])
                             assert page.evaluate("""() => {
                                 const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
                                 return price.id === 'india-price-availability' && price.nextElementSibling.id === 'bank-offers'
@@ -1132,6 +1134,10 @@ def run(root: Path):
                             if slug == "moto-g45-5g":
                                 assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
                                 assert page.locator('#bank-offers a[href*="itm4f3bbebe58a57"]').is_visible()
+                            elif slug == "realme-p1-5g":
+                                assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
+                                assert page.locator('#bank-offers a[href*="itmae4447062b5b5"]').is_visible()
+                                assert "wattage" in page.locator("#price-first-specs tbody tr").last.inner_text()
                             elif slug == "poco-m7-5g":
                                 assert page.locator('#before-you-pay a[href*="itm413f09c80c1c9"]').is_visible()
                             else:
