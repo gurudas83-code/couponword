@@ -128,3 +128,11 @@
 
 .phone-watch-history{margin:.5rem 0 0;padding:.45rem .6rem;border-radius:8px;background:#f1f6ff;color:#1d3557;font-size:.85rem;line-height:1.4}
 @media (prefers-color-scheme:dark){.phone-watch-history{background:#1c2a3d;color:#dbe7ff}}
+.phone-watch-allspecs{margin:.6rem 0;border:1px solid #cfe3d8;border-radius:8px;padding:.35rem .6rem}
+.phone-watch-allspecs summary{cursor:pointer;font-weight:600;color:#0b6e4f}
+.phone-watch-allspecs dl{margin:.5rem 0 0;font-size:.85rem}
+.phone-watch-allspecs dl div{padding:.3rem 0;border-top:1px solid #eef3ef}
+.phone-watch-allspecs dt{font-weight:600}
+.phone-watch-allspecs dd{margin:0}
+.phone-watch-allspecs dd a{font-size:.75rem;color:#5b6b63}
+@media (prefers-color-scheme:dark){.phone-watch-allspecs{border-color:#2d4a3c}.phone-watch-allspecs summary{color:#7fd4ae}.phone-watch-allspecs dl div{border-color:#223229}.phone-watch-allspecs dd a{color:#9fb3a8}}
