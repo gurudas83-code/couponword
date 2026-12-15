@@ -703,16 +703,16 @@ _SCOPED_BUYER_NOTES = {
 <p><a href="https://www.mi.com/in/product/redmi-13-5g/specs/">Xiaomi India: Redmi 13 स्पेसिफिकेशन और बॉक्स</a> · <a href="https://www.mi.com/in/product/redmi-note-14-5g/specs/">Redmi Note 14 कैमरा स्पेसिफिकेशन</a></p></section>""",
     ),
     'samsung|galaxy a06 5g': (
-        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy A06 5G?</h2><p><strong>Consider it if you want 5G and a defined software-support policy and are comfortable with an LCD.</strong> The reviewed India model has a 90 Hz HD+ LCD. Samsung promised four generations of OS upgrades and four years of security updates at launch, not four years from your purchase.</p>
-<h3>Which India variant?</h3><p>Samsung launched 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Pick the second option for more storage or the last one for more physical RAM while keeping 128 GB.</p>
-<h3 id="buyer-comparison">Galaxy A06 5G vs Galaxy A16 5G</h3><p>Consider the <a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G</a> if the Full HD+ Super AMOLED screen and longer stated support justify the price difference. Match 5G in the seller’s title: A06 LTE is a different model.</p>
-<details><summary>Does IP54 mean you can submerge it?</summary><p>No. Samsung lists dust and splash resistance under test conditions, not protection when immersed.</p></details>
-<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India launch and variants</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">India A06 5G specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">India A16 5G specifications</a></p></section>""",
-        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy A06 5G किसके लिए है?</h2><p><strong>कम बजट में 5G और तय सॉफ्टवेयर सपोर्ट चाहिए, तो इसे देखें।</strong> भारत के मॉडल में 90 Hz वाला HD+ LCD है। चार Android वर्ज़न और चार साल के सुरक्षा अपडेट की घोषणा लॉन्च पर हुई थी, खरीद की तारीख से नहीं।</p>
-<h3>कौन-सा वेरिएंट लें?</h3><p>भारत में 4 GB + 64 GB, 4 GB + 128 GB और 6 GB + 128 GB लॉन्च हुए। ज़्यादा फ़ाइलें रखते हैं तो 128 GB चुनें; ज़्यादा ऐप साथ चलाने के लिए 6 GB RAM देखें।</p>
-<h3 id="buyer-comparison">Galaxy A06 5G या Galaxy A16 5G?</h3><p><a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G (अंग्रेज़ी गाइड)</a> का Full HD+ Super AMOLED पैनल और लंबा घोषित सपोर्ट देखें। A06 LTE को A06 5G समझकर न खरीदें।</p>
-<details><summary>क्या IP54 का मतलब फ़ोन पानी में डुबो सकते हैं?</summary><p>नहीं। यह धूल और छींटों से बचाव की रेटिंग है, डुबाने की नहीं।</p></details>
-<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India: लॉन्च और वेरिएंट</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">A06 5G स्पेसिफिकेशन</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">A16 5G स्पेसिफिकेशन</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Who should buy the Galaxy A06 5G?</h2><p><strong>Consider it if you want 5G and a defined software-support policy and are comfortable with an LCD.</strong> The reviewed India model has a 90 Hz HD+ LCD. Samsung promised four generations of Android upgrades and four years of security updates at launch (India announcement: <time datetime="2025-02-19">19 Feb 2025</time>), not four years from your purchase.</p>
+<h3>Which India variant?</h3><p>Samsung launched three RAM + storage options: 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB.</p><p class="mobile-fact-note"><strong>Coupon World’s pick: 4 GB RAM + 128 GB storage.</strong> It gives you more space for apps and photos than 4 GB + 64 GB. Choose 6 GB + 128 GB if you often switch between apps and the extra cost makes sense. It adds physical RAM, not storage.</p>
+<h3 id="buyer-comparison">Galaxy A06 5G vs Galaxy A16 5G</h3><p>Consider the <a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G</a> if the Full HD+ Super AMOLED screen and longer stated support justify the price difference.</p>
+<p><strong>Also note:</strong> Galaxy A06 LTE (4G) is a different model. Look for Galaxy A06 5G in the seller’s title.</p>
+<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India launch and variants</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">Original source: India A06 5G specifications</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">India A16 5G specifications</a></p></section>""",
+        """<section class="cw-decision-lens" id="buyer-verdict"><h2>Galaxy A06 5G किसके लिए है?</h2><p><strong>कम बजट में 5G और तय सॉफ्टवेयर सपोर्ट चाहिए, तो इसे देखें।</strong> भारत के मॉडल में 90 Hz वाला HD+ LCD है। Samsung ने लॉन्च की भारतीय घोषणा (<time datetime="2025-02-19">19 फ़रवरी 2025</time>) में चार Android अपग्रेड और चार साल के सुरक्षा अपडेट का वादा किया था। खरीद की तारीख़ से चार नए साल नहीं मिलते।</p>
+<h3>कौन-सा वेरिएंट लें?</h3><p>भारत में RAM + स्टोरेज के तीन विकल्प आए थे: 4 GB + 64 GB, 4 GB + 128 GB और 6 GB + 128 GB।</p><p class="mobile-fact-note"><strong>Coupon World की पसंद: 4 GB RAM + 128 GB स्टोरेज।</strong> 64 GB के मुकाबले ऐप, फ़ोटो और डाउनलोड के लिए ज़्यादा जगह मिलेगी। कई ऐप के बीच बार-बार जाते हैं और दाम का फ़र्क़ ठीक लगता है, तो 6 GB + 128 GB देखें। उसमें RAM ज़्यादा है, स्टोरेज उतना ही है।</p>
+<h3 id="buyer-comparison">Galaxy A06 5G या Galaxy A16 5G?</h3><p><a href="/phones/under-15000/samsung-galaxy-a16-5g/">A16 5G (अंग्रेज़ी गाइड)</a> का Full HD+ Super AMOLED पैनल और लंबा घोषित सपोर्ट देखें।</p>
+<p><strong>यह भी ध्यान रखें:</strong> Galaxy A06 LTE (4G) अलग फ़ोन है। दुकान की लिस्टिंग में पूरा नाम Galaxy A06 5G देखें।</p>
+<p><a href="https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price">Samsung India: लॉन्च और वेरिएंट</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">मूल स्रोत: A06 5G स्पेसिफिकेशन</a> · <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkhins/">A16 5G स्पेसिफिकेशन</a></p></section>""",
     ),
 }
 
@@ -727,6 +727,8 @@ def model_decision_lens(card: dict, hindi: bool = False, compact: bool = False) 
     """
     narrow = _SCOPED_BUYER_NOTES.get(card.get("model_key")) if not compact else None
     buyer = narrow[int(hindi)] if narrow else ""
+    if narrow and card.get("model_key") == "samsung|galaxy a06 5g":
+        return buyer
     facts = dict(accepted_specs(card) if compact else phone_detail_specs(card))
     topics = (
         (("rear_main_mp", "ois"), "Camera evidence", "कैमरा प्रमाण",
@@ -1023,8 +1025,17 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     from python.phone_page_polish import clean_sheet, covered_unknowns, launch_note
     model_key = card["model_key"]
     historical_price = launch_note(model_key)
+    a06 = model_key == "samsung|galaxy a06 5g"
+    glossary_intro = glossary_hint_ui = ""
+    if a06:
+        from python.phone_spec_glossary import hint_ui, prompt_link
+        glossary_intro, glossary_hint_ui = prompt_link(), hint_ui()
+        if published_check:
+            date_label = (f'<p class="mobile-fact-small">Samsung India specs checked: '
+                          f'<time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>.</p>')
+        checked_sources = ""
     spec_sheet_html = render_spec_sheet(clean_sheet(model_key, sheet_entries + extra_entries),
-                                        sources_note="")
+                                        sources_note="", explain_terms=a06)
     missing = missing_labels(card, specs)
     if guide:
         # Topics the buyer guide answers from the maker's page are no longer "unknown".
@@ -1142,10 +1153,10 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 {photo_html}
 {variant_html}
 {model_decision_lens(card)}
-<section><h2>Key documented facts</h2><ul>{facts}</ul></section>
+{f'<section><h2>Key documented facts</h2><ul>{facts}</ul></section>' if not a06 else ""}
 <section id="specifications"><h2>Specifications and original sources</h2>
 <p>{len(display_specs(specs))} specs, each with a link to where we found it. If the phone comes in more than one RAM/storage version, check the one you want on the maker’s India page.</p>
-{spec_sheet_html}</section>
+{glossary_intro}{spec_sheet_html}</section>{glossary_hint_ui}
 {guide_mid}{iphone_compare}<section><h2>Unknowns</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
 <section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side.</p>

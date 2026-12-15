@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from python.phone_chooser import publish_chooser_data
+from python.phone_spec_glossary import guide_markup
 
 SITE = "https://coupon-world.in"
 ROUTE = "/guides/smartphone-buying-guide/"
@@ -59,8 +60,8 @@ SPEC_TABLE = [
      "5G with bands n28 and n78", "Check your operator's bands on the maker's page", "5G phone without n78"),
     ("Software updates", "How long the maker promises Android and security updates. Longer means safer for longer.",
      "4 years of security updates", "Keeping the phone 4–5+ years: 6–7 years", "No published update promise"),
-    ("Water and dust (IP)", "IP54 = splashes; IP67/IP68 = can survive being dropped in water (per the maker's test).",
-     "IP54 or better", "Outdoor work or monsoon: IP67/IP68", "No IP rating at all on a costly phone"),
+    ("Water and dust (IP)", "IP54 covers splashes; IP67/IP68 describe immersion under specific test conditions.",
+     "IP54 or better", "If immersion matters, check the maker’s exact test conditions", "No IP rating at all on a costly phone"),
 ]
 USES = [
     ("Everyday use (calls, UPI, WhatsApp, YouTube)", "Battery, 6 GB RAM, 128 GB storage, updates", "everyday"),
@@ -132,8 +133,8 @@ HI_SPEC_TABLE = [
      "5G, बैंड n28 और n78 के साथ", "अपने ऑपरेटर के बैंड कंपनी के पेज पर मिलाएँ", "5G फोन जिसमें n78 न हो"),
     ("सॉफ़्टवेयर अपडेट", "कंपनी कितने साल Android और सिक्योरिटी अपडेट देने का वादा करती है। ज़्यादा साल = ज़्यादा समय तक सुरक्षित।",
      "4 साल के सिक्योरिटी अपडेट", "फोन 4–5+ साल चलाना है: 6–7 साल", "अपडेट का कोई लिखित वादा नहीं"),
-    ("पानी और धूल (IP)", "IP54 = छींटों से बचाव; IP67/IP68 = पानी में गिरने पर भी बच सकता है (कंपनी के टेस्ट के अनुसार)।",
-     "IP54 या बेहतर", "बाहर का काम या बारिश: IP67/IP68", "महँगे फोन में कोई IP रेटिंग नहीं"),
+    ("पानी और धूल (IP)", "IP54 छींटों की जाँच है; IP67/IP68 डुबोने की तय टेस्ट शर्तों से जुड़े हैं।",
+     "IP54 या बेहतर", "डुबोने का जोखिम हो तो कंपनी की सटीक टेस्ट शर्तें देखें", "महँगे फोन में कोई IP रेटिंग नहीं"),
 ]
 HI_USES = [
     ("रोज़ का इस्तेमाल (कॉल, UPI, WhatsApp, YouTube)", "बैटरी, 6 GB RAM, 128 GB स्टोरेज, अपडेट", "everyday"),
@@ -345,19 +346,19 @@ def visuals(hi: bool) -> str:
            '<rect x="128" y="8" width="104" height="70" rx="10" fill="#0f1f2e"/><circle cx="180" cy="42" r="10" fill="#ffd35c"/>'
            f'<text x="60" y="90" font-size="10" text-anchor="middle" fill="#4b5b6b">{T("No OIS", "OIS नहीं")}</text>'
            f'<text x="180" y="90" font-size="10" text-anchor="middle" fill="#4b5b6b">OIS</text></svg>')
-    ip = (f'<svg viewBox="0 0 240 92" role="img" aria-label="{T("IP54 handles splashes and rain; IP67 or IP68 survives being dropped in water", "IP54 छींटे और बारिश झेलता है; IP67/IP68 पानी में गिरने पर भी बचता है")}">'
+    ip = (f'<svg viewBox="0 0 240 92" role="img" aria-label="{T("IP54 covers splashes; immersion is a different test", "IP54 छींटों की जाँच है; डुबोने की जाँच अलग है")}">'
           '<rect x="44" y="20" width="26" height="46" rx="5" fill="#123b63"/>'
           '<path d="M24 14q4 8 0 12q-4-4 0-12zM88 26q4 8 0 12q-4-4 0-12zM30 44q4 8 0 12q-4-4 0-12z" fill="#4aa3df"/>'
           '<rect x="128" y="30" width="104" height="48" rx="8" fill="#cfe8f7"/><rect x="167" y="40" width="26" height="30" rx="5" fill="#123b63"/>'
           '<path d="M128 34q13-6 26 0t26 0t26 0t26 0" stroke="#4aa3df" stroke-width="3" fill="none"/>'
           f'<text x="57" y="88" font-size="10" text-anchor="middle" fill="#4b5b6b">IP54: {T("splashes", "छींटे")}</text>'
-          f'<text x="180" y="88" font-size="10" text-anchor="middle" fill="#4b5b6b">IP67/68: {T("dropped in water", "पानी में गिरना")}</text></svg>')
+          f'<text x="180" y="88" font-size="10" text-anchor="middle" fill="#4b5b6b">IP67/68: {T("immersion test", "डुबोने की जाँच")}</text></svg>')
     items = ((T("Refresh rate: 60 Hz vs 120 Hz", "रिफ्रेश रेट: 60 Hz बनाम 120 Hz"), hz,
               T("In the same moment, a 120 Hz screen draws twice as many frames, so scrolling looks smoother.", "उतने ही समय में 120 Hz स्क्रीन दोगुने फ़्रेम दिखाती है, इसलिए स्क्रॉल स्मूद लगता है।")),
-             ("OIS", ois, T("OIS moves the lens to cancel hand shake, so night photos and walking videos stay steadier.", "OIS लेंस को हिलाकर हाथ की कंपन रोकता है, इसलिए रात की फोटो और चलते हुए वीडियो स्थिर रहते हैं।")),
+             ("OIS", ois, T("OIS moves the lens or sensor to offset small hand movements. It can reduce blur in a handheld photo of a still subject.", "OIS लेंस या सेंसर को थोड़ा हिलाकर हाथ की कंपन की भरपाई करता है। इससे स्थिर चीज़ की फ़ोटो में धुंधलापन घट सकता है।")),
              (T("Water and dust: IP54 vs IP67/IP68", "पानी और धूल: IP54 बनाम IP67/IP68"), ip,
-              T("IP54 is for splashes and rain. IP67/IP68 is tested for being dropped in water (per the maker's test). Liquid damage is often excluded from warranty, so check the maker's terms.",
-                "IP54 छींटों और बारिश के लिए है। IP67/IP68 पानी में गिरने के लिए टेस्ट होता है (कंपनी के टेस्ट के अनुसार)। पानी से नुक़सान अक्सर वारंटी में शामिल नहीं होता, कंपनी की शर्तें देखें।")))
+              T("IP54 covers splashes under test conditions. IP67 and IP68 specify immersion tests; check the exact maker conditions. Liquid damage is often excluded from warranty, so check the maker's terms.",
+                "IP54 छींटों की जाँच है। IP67 और IP68 में डुबोने की जाँच होती है; अपने मॉडल की टेस्ट शर्तें देखें। पानी से नुक़सान अक्सर वारंटी में शामिल नहीं होता, कंपनी की शर्तें देखें।")))
     cards = "".join(f'<figure class="bg-vis">{svg}<figcaption><strong>{esc(h)}</strong> {esc(c)}</figcaption></figure>' for h, svg, c in items)
     return f'<section id="see-the-difference"><h2>{T("See the difference", "फ़र्क़ देखें")}</h2><div class="bg-vis-grid">{cards}</div></section>'
 
@@ -440,7 +441,7 @@ def page(phones: list[dict], destination: Path, hi: bool = False) -> str:
 {chooser}
 <section id="specs"><h2>{T("What each spec means, and how much is enough", "हर स्पेसिफिकेशन का मतलब, और कितना काफ़ी है")}</h2>
 <p class="bg-muted">{T('"Good for most people" is our editorial guide, not a test result. Always confirm the exact figure on the maker&#39;s page.', '"ज़्यादातर लोगों के लिए काफ़ी" हमारी संपादकीय सलाह है, टेस्ट का नतीजा नहीं। सही आँकड़ा हमेशा कंपनी के पेज पर मिलाएँ।')}</p>
-<div class="bg-table-wrap"><table class="bg-table bg-spec-table"><thead><tr>{"".join(f'<th scope="col">{esc(h)}</th>' for h in spec_heads)}</tr></thead><tbody>{spec_rows}</tbody></table></div></section>
+<div class="bg-table-wrap"><table class="bg-table bg-spec-table"><thead><tr>{"".join(f'<th scope="col">{esc(h)}</th>' for h in spec_heads)}</tr></thead><tbody>{spec_rows}</tbody></table></div>{guide_markup(hi)}</section>
 {visuals(hi)}
 <section id="uses"><h2>{T("Match the phone to your use", "इस्तेमाल के हिसाब से फोन चुनें")}</h2><div class="bg-table-wrap"><table class="bg-table bg-use-table"><thead><tr><th scope="col">{T("If you mainly want", "अगर आपको मुख्य रूप से चाहिए")}</th><th scope="col">{T("Focus on", "इन पर ध्यान दें")}</th><th scope="col"></th></tr></thead><tbody>{use_rows}</tbody></table></div></section>
 <section id="before-you-pay" class="bg-before"><h2>{T("Before you pay: 10-point checklist", "पैसे देने से पहले: 10 बातों की चेकलिस्ट")}</h2><p class="bg-muted">{T("Tick each item on the store page. Print this page or keep it open while you shop.", "स्टोर पेज पर हर बात टिक करें। यह पेज प्रिंट कर लें या ख़रीदते समय खुला रखें।")}</p><ol class="bg-checklist" data-store="cw-bg-checklist-{T("en", "hi")}">{checklist}</ol><p class="bg-muted bg-saved" hidden>{T("Your ticks are saved on this device.", "आपके टिक इसी डिवाइस पर सेव हैं।")} <button type="button" class="bg-clear">{T("Clear", "हटाएँ")}</button></p></section>

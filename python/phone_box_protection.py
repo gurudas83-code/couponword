@@ -159,7 +159,7 @@ PRIORITY_BOXES = {
 }
 
 
-def _block(cards, note, lang, *, spaced_badge=False, include_handset=False, extra_benefits=()):
+def _block(cards, note, lang, *, spaced_badge=False, include_handset=False, extra_benefits=(), explain_ip=False):
     rating, ip_source = _rating(cards)
     pack_facts = {_fact(c, "in_box")["value"]: _fact(c, "in_box")["source_url"]
                   for c in cards if _fact(c, "in_box") and isinstance(_fact(c, "in_box")["value"], str)}
@@ -198,7 +198,13 @@ def _block(cards, note, lang, *, spaced_badge=False, include_handset=False, extr
         dust = ("Dust-tight" if all(x[2] == "6" for x in rating) else "Dust-protected") if not lang else (
             "धूल अंदर नहीं जाने की लैब जाँच" if all(x[2] == "6" for x in rating) else "धूल से सीमित सुरक्षा")
         water = "; ".join(f"{x}: {WATER[x[-1]][lang]}" for x in rating)
-        ip.append(f"<p>{escape(dust)}. {escape(water)}.</p>")
+        if explain_ip and rating == ("IP54",):
+            from python.phone_spec_glossary import hint
+            label = ("Dust and splash resistance under test conditions. Do not submerge it.",
+                     "जाँच की शर्तों में धूल और छींटों से सुरक्षा। फ़ोन को पानी में न डुबोएँ।")[lang]
+            ip.append(f"<p>{hint('ip', bool(lang))} · {label}</p>")
+        else:
+            ip.append(f"<p>{escape(dust)}. {escape(water)}.</p>")
         ip.append(f'<p class="cw-box-source">{_link(ip_source, ("Model rating","इस मॉडल की रेटिंग")[lang])} · {_link(IP_SOURCE, ("What IP tests mean","IP जाँच का मतलब")[lang])}</p>')
     else:
         ip.append((
@@ -298,9 +304,10 @@ def publish(destination: Path):
         else:
             pos = at.start()
         infinix_50x = route == "/phones/under-15000/infinix-note-50x-5g/"
+        a06 = route in {"/phones/samsung-galaxy-a06-5g/", "/hi/phones/samsung-galaxy-a06-5g/"}
         block = _block(
-            cards, note, int(route.startswith("/hi/")),
-            spaced_badge=route in PRIORITY_BOXES or route in {"/phones/under-15000/infinix-smart-20-4g/", "/phones/under-15000/lava-bold-n2-5g/"} or infinix_50x or route in {"/phones/under-15000/lava-virat-v1-pro-5g/", "/phones/under-15000/redmi-a7-pro-5g/", "/phones/under-15000/ai-plus-nova-2-5g/", "/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/", "/phones/under-15000/cmf-phone-1/"},
+            cards, note, int(route.startswith("/hi/")), explain_ip=a06,
+            spaced_badge=a06 or route in PRIORITY_BOXES or route in {"/phones/under-15000/infinix-smart-20-4g/", "/phones/under-15000/lava-bold-n2-5g/"} or infinix_50x or route in {"/phones/under-15000/lava-virat-v1-pro-5g/", "/phones/under-15000/redmi-a7-pro-5g/", "/phones/under-15000/ai-plus-nova-2-5g/", "/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/", "/phones/under-15000/cmf-phone-1/"},
             include_handset=infinix_50x or route in {"/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/"},
             extra_benefits=(
                 "IP64 covers splashes in lab tests, not submersion. Infinix lists USB-C for wired earphones, so check your earphones or adapter before buying.",
