@@ -13,6 +13,7 @@ from scripts.sitemap_canonical_audit import inspect_url
 from python.tecno_pova_curve_price_first import supports as tecno_pova_curve_price_first_supported
 from python.moto_g45_price_first import supports as moto_g45_price_first_supported
 from python.realme_p1_price_first import supports as realme_p1_price_first_supported
+from python.poco_x6_neo_price_first import supports as poco_x6_neo_price_first_supported
 from python.infinix_note_40x_price_first import supports as note_40x_price_first_supported
 from python.infinix_note_40_price_first import supports as note_40_price_first_supported
 from python.under_15000_buyer_panel import listing_observation
@@ -22,6 +23,29 @@ from python.redmi_15_price_first import supports as redmi_15_price_first_support
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_poco_x6_neo_price_first_retains_only_exact_old_astral_black_observation(self):
+        import re
+        from python.india_18_budget_phone_audit import _detail
+        audit = load_audit()
+        model = next(m for m in audit["models"] if m["slug"] == "poco-x6-neo-5g")
+        self.assertTrue(poco_x6_neo_price_first_supported(model, audit["date_ist"]))
+        page = (Path(__file__).parent / "public/phones/under-15000/poco-x6-neo-5g/index.html").read_text()
+        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2>', page), [
+            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
+        ])
+        for wanted in ("2312FRAFDI", "₹13,880", "2026-12-05", "out of stock at that check",
+                       "175 g handset", "33 W charger", "1080p at 30 fps", "12 GB + 256 GB",
+                       'id="india-phone-evidence-audit"', '/p/itm92b6e8a77371b'):
+            self.assertIn(wanted, page)
+        self.assertNotIn("Box contents not verified for this India pack", page)
+        self.assertNotIn('"@type": "Offer"', page)
+        self.assertFalse(poco_x6_neo_price_first_supported(model, "2026-12-15"))
+        for wrong in (dict(model, exact_variant="8/128 Horizon Blue (2312FRAFDI)"),
+                      dict(model, listing=model["listing"]+"?other-variant"),
+                      dict(model, observed_inr=24999)):
+            self.assertFalse(poco_x6_neo_price_first_supported(wrong, audit["date_ist"]))
+            self.assertNotIn('id="price-first-specs"', _detail(wrong, audit["date_ist"]))
+
     def test_realme_p1_price_first_only_uses_exact_dated_feather_blue(self):
         import re
         from python.india_18_budget_phone_audit import _detail
@@ -342,6 +366,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 note_40_price_first = note_40_price_first_supported(models[card["model_key"]], audit["date_ist"])
                 note_40x_price_first = note_40x_price_first_supported(models[card["model_key"]], audit["date_ist"])
                 realme_p1_price_first = realme_p1_price_first_supported(models[card["model_key"]], listing_observation("realme-p1-5g"))
+                poco_x6_neo_price_first = poco_x6_neo_price_first_supported(models[card["model_key"]], audit["date_ist"])
                 if priority and not (moto_g45_price_first or realme_p1_price_first):
                     self.assertNotIn("<strong>Standout feature:</strong>", page)
                     self.assertRegex(page, r"Skip or compare first if(?::|</h3>)")
@@ -350,7 +375,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn('aria-label="Breadcrumb"', page)
                     self.assertIn("protection <small>", page)
                     self.assertNotIn("Box contents not verified for this India pack", page)
-                elif realme_p1_price_first or note_40_price_first or note_40x_price_first or moto_g45_price_first or galaxy_a16_price_first or tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first or card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
+                elif poco_x6_neo_price_first or realme_p1_price_first or note_40_price_first or note_40x_price_first or moto_g45_price_first or galaxy_a16_price_first or tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first or card["model_key"] in {"iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail">', page)
                     self.assertEqual(page.count(AUDIT_IMAGE_LABEL), 1)
@@ -358,7 +383,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 else:
                     self.assertIn("Standout feature", page)
                 self.assertEqual(page.count('src="' + AUDIT_IMAGE + '"'), 1)
-                if not (realme_p1_price_first or note_40_price_first or note_40x_price_first or moto_g45_price_first or galaxy_a16_price_first or tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first) and card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
+                if not (poco_x6_neo_price_first or realme_p1_price_first or note_40_price_first or note_40x_price_first or moto_g45_price_first or galaxy_a16_price_first or tecno_pova_price_first or galaxy_m36_price_first or redmi_15_price_first) and card["model_key"] not in {"iqoo|z10x 5g", "poco|m7 5g", "poco|m7 pro", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g", "lava|virat v1 5g", "redmi|15c 5g"}:
                     self.assertIn('class="audit-phone-name-row audit-phone-name-detail"><h1>', page)
                     self.assertIn(">" + AUDIT_IMAGE_LABEL + "</figcaption>", page)
                 elif card["model_key"] in {"poco|m7 5g", "poco|m7 pro"}:
