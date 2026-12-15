@@ -176,8 +176,7 @@ def hindi_summary(card: dict, model: str) -> str:
     if not parts:
         return ""
     listed = ", ".join(parts[:-1]) + (" और " if len(parts) > 1 else "") + parts[-1]
-    return (f'<p class="cw-summary"><strong>सीधा जवाब:</strong> निर्माता के स्रोतों के अनुसार {esc(model)} में {esc(listed)} दर्ज है। '
-            'ये आँकड़े हार्डवेयर बताते हैं, असली प्रदर्शन नहीं; खरीदने से पहले भारत का सटीक मॉडल, RAM/स्टोरेज और आज की कीमत विक्रेता पर जाँचें।</p>')
+    return (f'<p class="cw-summary"><strong>सीधा जवाब:</strong> निर्माता के स्रोतों के अनुसार {esc(model)} में {esc(listed)} दर्ज है।</p>')
 
 STATUS_HI = {"OFFICIAL_VERIFIED": "निर्माता स्रोत से जाँचा गया", "PARTIALLY_VERIFIED": "आंशिक रूप से जाँचा गया"}
 
@@ -219,9 +218,10 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <a href="{BUDGET_HUB}">बजट</a>{f'<a hreflang="en" href="{esc(en_path)}">English</a>' if en_path else ""}</nav></header>
 <main id="main"><p class="crumbs"><a href="/">होम</a> / <a href="{HUB}">हिंदी गाइड</a></p>
 {main}</main><footer><a href="{HUB}">सभी हिंदी गाइड</a> · <a href="/guides/phone-budget-guides/">English में गाइड</a>
-<p>यह शोध-आधारित जानकारी है, स्वयं फोन इस्तेमाल करके किया गया परीक्षण नहीं।
-पुराने मूल्य का अर्थ आज की कीमत या स्टॉक की पुष्टि नहीं है।
-कुछ विक्रेता खोज लिंक संबद्ध (affiliate) हो सकते हैं; योग्य खरीद पर हमें कमीशन मिल सकता है।</p>
+<p><strong>अस्वीकरण:</strong> स्पेसिफिकेशन कंपनी के आधिकारिक पेज से लिए गए हैं (कंपनी चुप हो तो उसी मॉडल की रिटेलर लिस्टिंग से); हमने फोन खुद नहीं परखा।
+पुराने दर्ज मूल्य आज की कीमत या स्टॉक की पुष्टि नहीं हैं; खरीदने से पहले सटीक मॉडल, RAM/स्टोरेज, वारंटी और विक्रेता जाँचें।
+IP रेटिंग लैब जाँच है, वॉटरप्रूफ होने की गारंटी नहीं। विक्रेता लिंक खोज लिंक हैं, सत्यापित ऑफर नहीं।
+कुछ विक्रेता लिंक संबद्ध (affiliate) हो सकते हैं; योग्य खरीद पर हमें कमीशन मिल सकता है।</p>
 <p>As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/">एफ़िलिएट जानकारी</a></p></footer></body></html>'''
 
 def save(destination: Path, route: str, text: str) -> None:
@@ -451,32 +451,23 @@ def build(destination: Path) -> dict:
                 f'<p class="lead">{esc(model)} के {len(rows)} स्रोत-जुड़े तकनीकी विवरण, '
                 'अपूर्ण जानकारी और खरीदने से पहले सटीक वेरिएंट की जाँच।</p>'
                 + hindi_summary(card, model) +
-                '<aside class="note"><strong>यह शोध है, खरीद की रैंकिंग नहीं।</strong>'
-                '<p>कंपनी के स्पेसिफिकेशन पेज से यह पक्का नहीं होता कि भारत में कौन-से RAM/स्टोरेज वेरिएंट मिलते हैं, कैमरा कितना अच्छा है, बैटरी कितनी चलेगी, गेम में कितने FPS आएँगे, या आज कीमत और स्टॉक क्या है।</p></aside>'
                 f'<p class="byline">स्रोतों की रिसर्च जाँच: {esc(card.get("research_checked_at") or "तिथि उपलब्ध नहीं")}</p>'
                 + model_decision_lens(card, hindi=True) +
                 '<section><h2>निर्माता से दर्ज स्पेसिफिकेशन</h2>'
                 + render_spec_sheet(sheet_entries + extra_spec_entries(card, hindi=True), True,
-                                    sources_note="कंपनी के स्पेसिफिकेशन, हाथ से की गई जाँच नहीं।") +
-                '<p>स्पेसिफिकेशन कंपनी के पेज से जैसे के तैसे लिए गए हैं; मॉडल और फीचर के नाम अंग्रेज़ी में रखे हैं'
-                ' ताकि पहचानने में गलती न हो।</p></section>'
-                '<section><h2>अपूर्ण जानकारी और सावधानियाँ</h2>'
+                                    sources_note="") + '</section>'
+                '<section><h2>अपूर्ण जानकारी</h2>'
                 f'<p>{("ये बातें अभी कंपनी के पेज से पक्की नहीं हुईं: " + esc(missing_text) + "।") if missing_text else "मुख्य स्पेसिफिकेशन हमारे पास हैं, फिर भी खरीदने से पहले अपना वेरिएंट ज़रूर जाँचें।"}</p>'
-                + ('<p>पुरानी कीमत से बस अंदाज़ा मिलता है कि फोन आपके बजट के आसपास है या नहीं। '
-                   'परफॉर्मेंस में कीमत नहीं गिनी जाती। किसी पुरानी कीमत को आज का ऑफर न मानें।</p>'
-                   if card.get("research_budget_reference") else
+                + ('' if card.get("research_budget_reference") else
                    '<p>इस फोन की तारीख़ वाली दुकान-कीमत हमारे पास नहीं है, इसलिए इसे किसी बजट रेंज में नहीं रखा गया।</p>') +
-                hindi_variant_line(card) +
-                '<p>खरीदने से पहले भौतिक RAM, स्टोरेज, भारत का मॉडल नंबर, वारंटी, विक्रेता और '
-                'डिलीवरी की स्वतंत्र पुष्टि करें।</p></section>'
+                hindi_variant_line(card) + '</section>'
                 '<section><h2>इस मॉडल की तुलना करें</h2>'
                 f'<p><a href="/?{esc(urlencode({"q": model}))}#mobileResearchSearch">रिसर्च टूल में {esc(model)} खोजें</a></p>'
-                '<p>एक जैसी शर्तों वाले स्वतंत्र टेस्ट के बिना हम कैमरा, बैटरी या गेमिंग में किसी फोन को विजेता नहीं बताते।</p></section>'
-                '<section><h2>विक्रेता खोज (सत्यापित ऑफर नहीं)</h2>'
-                '<p>ये खोज लिंक हैं, इस विशेष वेरिएंट की वर्तमान उपलब्धता के प्रमाण नहीं।</p>'
+                '</section>'
+                '<section><h2>विक्रेता पर देखें</h2>'
                 '<p>' + (" · ".join(retailer_search) if retailer_search else "इस रिकॉर्ड में सत्यापित विक्रेता लिंक नहीं है।") + '</p></section>'
                 '<section><h2>प्रमाण की पद्धति</h2><p><a href="/hi/seo/phone-research-evidence-method.html">'
-                'हम डेटा की विश्वसनीयता कैसे आँकते हैं</a>। इस पेज पर स्वयं डिवाइस टेस्ट करने का दावा नहीं है।</p></section></article>')
+                'हम डेटा की विश्वसनीयता कैसे आँकते हैं</a>।</p></section></article>')
         save(destination, route, doc(f"{model} के स्पेसिफिकेशन",
              f"{model} — निर्माता स्रोतों वाले {len(rows)} तकनीकी विवरण और अपूर्ण जानकारी हिंदी में।",
              route, eng, main))

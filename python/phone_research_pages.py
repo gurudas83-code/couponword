@@ -456,7 +456,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
     footer_note = (
         "This catalogue shows specifications, not live prices or stock. As an Amazon Associate I earn from qualifying purchases."
         if path == HUB else
-        "Editorial research only. No physical hands-on testing, current retailer price, stock or purchase eligibility is asserted. As an Amazon Associate I earn from qualifying purchases. Retailer searches may contain affiliate links; verify exact variants and prices on the retailer."
+        "Disclaimer: specifications come from each maker's official pages (or the exact model's retailer listing where the maker is silent); we have not hands-on tested these phones. Saved prices are not live prices or stock; confirm the exact model, RAM/storage, warranty and seller before buying. IP ratings are lab ratings, not a waterproof guarantee. Retailer links are searches, not verified offers, and some are affiliate links. As an Amazon Associate I earn from qualifying purchases."
     )
     return f'''<!doctype html><html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1025,7 +1025,7 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     model_key = card["model_key"]
     historical_price = launch_note(model_key)
     spec_sheet_html = render_spec_sheet(clean_sheet(model_key, sheet_entries + extra_entries),
-                                        sources_note="Specs from the maker, not a hands-on review.")
+                                        sources_note="")
     missing = missing_labels(card, specs)
     if guide:
         # Topics the buyer guide answers from the maker's page are no longer "unknown".
@@ -1138,23 +1138,21 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA SMARTPHONE RESEARCH / MANUFACTURER SOURCES</div>
 <h1>{esc(headline)}</h1>
-{guide_top}{historical_price}<p class="mobile-fact-small">Every spec below links to the maker’s own page. Check today’s price and stock for your RAM/storage version at the store.</p>
-{date_label}
+{guide_top}{historical_price}{date_label}
 {checked_sources}
 {photo_html}
 {variant_html}
 {model_decision_lens(card)}
-<section><h2>Key documented facts</h2><ul>{facts}</ul>
-<p>Use the exact source links in the table; a headline battery capacity or megapixel count does not establish real-world battery or camera quality.</p></section>
+<section><h2>Key documented facts</h2><ul>{facts}</ul></section>
 <section id="specifications"><h2>Specifications and original sources</h2>
 <p>{len(display_specs(specs))} specs, each with a link to where we found it. If the phone comes in more than one RAM/storage version, check the one you want on the maker’s India page.</p>
 {spec_sheet_html}</section>
-{guide_mid}{iphone_compare}<section><h2>Unknowns and purchasing limitations</h2>{missing_para}
+{guide_mid}{iphone_compare}<section><h2>Unknowns</h2>{missing_para}
 <p>{esc(budget_text)}</p><p>{esc(variant_note if variant_note.startswith("Check ") else "RAM/storage versions listed: " + variant_note if variant_note else "Confirm the exact RAM/storage version at the store before buying.")}</p></section>
-<section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side. Compare specification sources and test conditions, not raw camera megapixels or battery capacity alone.</p>
+<section><h2>Compare this phone with others</h2><p>Use Coupon World's existing research filter and compare up to three documented phones side by side.</p>
 <p>{link("/compare/", "Open the phone comparison workspace")} · {budget_guide} · {link(search, "Open this model in the phone research tool")}</p></section>
-<section><h2>Check retailer listings independently</h2><p>These are retailer searches, not verified exact-product offers. A store search can also list other models; confirm model, memory configuration, price, seller, stock, warranty and delivery there.</p><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
-{guide_end}<section><h2>How we made this page</h2><p>We collect specs from the maker’s own pages and link each one. We haven’t owned or lab-tested this phone. If we find a correction, we update the page. {link("/seo/phone-research-evidence-method.html", "Review our evidence limitations")}.</p></section>
+<section><h2>Check retailer listings</h2><p class="mobile-fact-links">{" · ".join(retail)}</p></section>
+{guide_end}
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if buyer_note:
         description = f"{title} India buying guide: who it suits, which storage to pick, trade-offs and source-linked specifications."
@@ -1176,7 +1174,6 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
 {historical_price}{buyer_content}
 {iphone_compare}<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
-<details><summary>Unknowns and purchasing limitations</summary><p>Buying advice uses manufacturer specifications, not testing by Coupon World. {link("/seo/phone-research-evidence-method.html", "Read our evidence methodology")}.</p></details>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if nord4:
         # Editorial layout for this exact page only. Keep the shared source-backed

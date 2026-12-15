@@ -22,8 +22,8 @@ class BuyerExtrasTests(unittest.TestCase):
             with self.subTest(token=token):
                 html = _block([card("test", token)], None, 0)
                 self.assertIn(text, html)
-                self.assertIn("not a waterproof guarantee", html)
-                self.assertIn("An immersion rating alone does not prove jet resistance", html)
+                # The IP caveat now lives once in the page footer disclaimer.
+                self.assertNotIn("not a waterproof guarantee", html)
 
     def test_conflicts_and_unresolved_fail_closed(self):
         for cards in ([card("x", "IP64", status="conflicting")],

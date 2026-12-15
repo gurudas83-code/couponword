@@ -193,20 +193,12 @@ def _block(cards, note, lang, *, spaced_badge=False, include_handset=False, extr
             "<p>Box contents not verified for this India pack. Check the exact listing for the charger, cable, case and screen protector before you order.</p>",
             "<p>इस भारतीय पैक का सामान सत्यापित नहीं है। ऑर्डर से पहले उसी लिस्टिंग में चार्जर, केबल, केस और स्क्रीन प्रोटेक्टर देखें।</p>"
         )[lang])
-    notes.append((
-        "<p>Retailer bundles are separate from the original sealed box. Before buying a spare case or screen protector, match the exact model name.</p>",
-        "<p>स्टोर का बंडल सीलबंद कंपनी बॉक्स से अलग हो सकता है। केस या स्क्रीन प्रोटेक्टर अलग लेते समय पूरा मॉडल नाम मिलाएँ।</p>"
-    )[lang])
     ip = []
     if rating:
         dust = ("Dust-tight" if all(x[2] == "6" for x in rating) else "Dust-protected") if not lang else (
             "धूल अंदर नहीं जाने की लैब जाँच" if all(x[2] == "6" for x in rating) else "धूल से सीमित सुरक्षा")
         water = "; ".join(f"{x}: {WATER[x[-1]][lang]}" for x in rating)
         ip.append(f"<p>{escape(dust)}. {escape(water)}.</p>")
-        ip.append((
-            "<p>These are lab ratings, not a waterproof guarantee. An immersion rating alone does not prove jet resistance. Avoid deliberate immersion, seawater and showers.</p>",
-            "<p>यह लैब रेटिंग है, वॉटरप्रूफ होने की गारंटी नहीं। डुबोने की रेटिंग से पानी की धार की सुरक्षा साबित नहीं होती। जानबूझकर पानी, समुद्र या शॉवर में इस्तेमाल न करें।</p>"
-        )[lang])
         ip.append(f'<p class="cw-box-source">{_link(ip_source, ("Model rating","इस मॉडल की रेटिंग")[lang])} · {_link(IP_SOURCE, ("What IP tests mean","IP जाँच का मतलब")[lang])}</p>')
     else:
         ip.append((

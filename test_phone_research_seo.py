@@ -362,8 +362,9 @@ class ResearchSeoTests(unittest.TestCase):
                 if key == "gpu":
                     self.assertIn(spec["source_url"], html, name)
             self.assertGreater(len(" ".join(page.text_bits).split()), 170)
-            self.assertIn("Unknowns and purchasing limitations", html)
-            self.assertIn("No physical hands-on testing", html)
+            self.assertIn("Disclaimer:", html)
+            self.assertIn("we have not hands-on tested these phones", html)
+            self.assertEqual(html.count("not a waterproof guarantee"), 1)
             self.assertEqual(html.count("/assets/pilot-analytics.js?v=site-20261206"), 1)
             self.assertNotIn("/assets/discovery-analytics.js", html)
             self.assertNotIn("googletagmanager.com/gtag/", html)
