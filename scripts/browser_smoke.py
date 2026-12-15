@@ -1036,7 +1036,8 @@ def run(root: Path):
                     assert hero.locator("h1").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
                     assert hero.locator("h1 + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
                     assert page.locator("main h1 + p").is_visible()
-                    assert "₹13,999" in page.locator("main h1 + p").inner_text()
+                    assert "₹13,999" in page.locator("#prices tbody").inner_text()
+                    assert "₹13,999" not in page.locator("main h1 + p").inner_text()
                     assert "₹129" in page.locator("#prices").inner_text()
                     assert "wattage is not confirmed" in page.locator("#box-and-protection").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8

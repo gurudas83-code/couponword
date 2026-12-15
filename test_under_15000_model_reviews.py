@@ -48,6 +48,16 @@ class ReviewedBudgetPages(unittest.TestCase):
             for phrase in ("₹12,349", "₹13,299", "₹14,249", "TECHNICAL_RESEARCH", "NO_ACCEPTED_OBSERVATION"):
                 self.assertNotIn(phrase, detail)
             self.assertIn("170 × 77.71 × 8.5 mm", compare)
+            price = detail.split('id="prices"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(price.count('<tr><th scope="row">'), 3)
+            self.assertIn("Search on Amazon", price)
+            self.assertIn('class="boltt-history"', price)
+            self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', price)
+            self.assertNotIn("No matching listing verified", price)
+            self.assertNotIn("Flipkart showed ₹13,999", detail)
+            for href in ("#prices", "/phones/under-15000/moto-g45-5g/#india-price-availability",
+                         "/phones/under-15000/iqoo-z10-lite-5g/#prices"):
+                self.assertIn(f'href="{href}"', detail.split('id="buyer-comparison"', 1)[1])
 
     def test_comparison_has_linked_weights_for_every_exact_model(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))

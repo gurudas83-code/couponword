@@ -239,6 +239,9 @@ def boltt_detail(model, checked, hub, compare, artwork_caption):
     f4 = "https://www.flipkart.com/boltt-ace-5g-burgundy-bliss-64-gb/p/itm8eb4d0780889a"
     f6 = "https://www.flipkart.com/boltt-ace-5g-lavender-bloom-64-gb/p/itm2eb0f483effdd?pageUID=1790841056691"
     f8 = "https://www.flipkart.com/boltt-ace-5g-burgundy-bliss-128-gb/p/itm46174bc539701"
+    amazon = "https://www.amazon.in/s?k=Boltt+ACE+5G"
+    checked_date = date.fromisoformat(checked)
+    market_day = f"{checked_date.day} {checked_date:%b %Y}"
     return f"""
 <style>
 .u15 .price-first-table{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
@@ -248,23 +251,27 @@ def boltt_detail(model, checked, hub, compare, artwork_caption):
 .u15 .price-first-actions{{display:flex;flex-wrap:wrap;gap:.55rem}}
 .u15 .price-first-actions a{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
 .u15 .price-first-legal{{font-size:.88rem}}
+.u15 #prices .price-first-actions{{padding:.4rem .55rem .65rem}}
+.u15 .boltt-history summary{{display:inline-flex;align-items:center;gap:.25rem;min-height:44px;cursor:pointer}}
+.u15 .boltt-history-star{{font-size:1.2rem;font-weight:700}}
+@media print{{.u15 .price-first-table{{overflow:visible}}.u15 #buyer-comparison .price-first-table table{{min-width:0}}}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
 <section class="review-hero" aria-labelledby="boltt-title"><div><h1 id="boltt-title">{name} price in India: Flipkart variants and box contents</h1>
-<p>Flipkart showed ₹13,999 for the Lavender Bloom 4 GB + 64 GB listing on 13 Dec 2026 (IST), before a separately displayed ₹129 fee. The 6 GB + 128 GB listing was ₹14,999 before that fee. Neither is a PIN-verified checkout quote.</p></div>
+<p>See what changes between the 64 GB and 128 GB versions before you compare retailer listings.</p></div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
-<div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
-<table><caption>Base prices shown on Flipkart, 13 Dec 2026 (IST)</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{f4}">₹13,999 · Lavender Bloom</a></td><td>No matching listing verified</td></tr>
-<tr><th scope="row">6 GB + 128 GB</th><td><a href="{f6}">₹14,999 · Sky Blue</a></td><td>No matching listing verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td><a href="{f8}">₹15,999 · Arctic White</a></td><td>No matching listing verified</td></tr></tbody></table></div>
-<p>Flipkart displayed a separate ₹129 Protect Promise fee on all three listings. If charged, the ₹14,999 listing comes to ₹15,128 before delivery or discounts. Confirm the selected colour, RAM/storage, seller and charges after entering your PIN.</p>
-<details><summary>Earlier price reference</summary><p>₹14,999 dated market reference · checked {escape(checked)}. This was not a guaranteed checkout price.</p></details></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>Flipkart showed conditional offer previews. The full card or coupon terms and eligibility on the selected listing were not verified, so use the base prices above and count only the discount applied at checkout.</p>
-<div class="price-first-actions"><a class="compare-button" href="{f4}">Check latest price on Flipkart (4/64 GB)</a><a class="compare-button" href="{f6}">Check latest price on Flipkart (6/128 GB)</a></div>
+<div class="price-first-table" tabindex="0" role="region" aria-label="Dated Flipkart variant prices and retailer links">
+<table><caption>Base prices shown on Flipkart, 13 Dec 2026 (IST)</caption><thead><tr><th scope="col">Variant</th><th scope="col">Recorded Flipkart price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{f4}">₹13,999 · Lavender Bloom</a></td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td><a href="{f6}">₹14,999 · Sky Blue</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td><a href="{f8}">₹15,999 · Arctic White</a></td></tr></tbody></table>
+<div class="price-first-actions"><a class="compare-button" href="{amazon}">Search on Amazon</a></div></div>
+<p>Flipkart displayed a separate ₹129 Protect Promise fee on all three listings. If charged, the ₹14,999 listing comes to ₹15,128 before delivery or discounts. Check the colour and RAM/storage shown after opening the listing. Enter your delivery PIN to see the seller, charges and checkout total.</p>
+<details class="boltt-history"><summary><span>₹14,999 dated market reference · <time datetime="{checked_date}">{market_day}</time></span><span class="boltt-history-star" aria-label="price note">*</span></summary><p>This earlier reference is not today’s checkout price. Use the variant links above to check Flipkart.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Flipkart showed conditional offers. Eligibility was not verified, so count only the discounts in your order summary.</p>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Larger on-screen controls and smoother scrolling on its 6.79-inch, 120 Hz screen.</li>
@@ -289,13 +296,12 @@ def boltt_detail(model, checked, hub, compare, artwork_caption):
 <p>Two alternatives with earlier references under ₹15,000. Dates and configurations differ; these figures do not promise current prices, stock or battery life.</p>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Boltt ACE 5G compared with two alternatives"><table>
 <caption>Boltt ACE 5G, Moto G45 5G and iQOO Z10 Lite 5G</caption>
-<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col">Moto G45 5G</th><th scope="col">iQOO Z10 Lite 5G</th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td>₹13,999 before fee · 4/64 GB Lavender Bloom · 13 Dec 2026</td><td>₹11,999 on Flipkart · 8/128 GB Brilliant Green · 12 Dec 2026</td><td>₹10,813 market reference · 5 Dec 2026</td></tr>
+<thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}moto-g45-5g/">Moto G45 5G</a></th><th scope="col"><a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td>₹13,999 before fee · 4/64 GB Lavender Bloom · 13 Dec 2026<br><a href="#prices">Check today’s price</a></td><td>₹11,999 on Flipkart · 8/128 GB Brilliant Green · 12 Dec 2026<br><a href="{hub}moto-g45-5g/#india-price-availability">Check today’s price</a></td><td>₹10,813 market reference · 5 Dec 2026<br><a href="{hub}iqoo-z10-lite-5g/#prices">Check today’s price</a></td></tr>
 <tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td></tr>
 <tr><th scope="row">Camera</th><td>64 MP rear · 8 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td><td>50 MP main + 2 MP bokeh · 5 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>5,000 mAh</td><td>6,000 mAh typical</td></tr>
-</tbody></table></div>
-<p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
+</tbody></table></div></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
 
 
