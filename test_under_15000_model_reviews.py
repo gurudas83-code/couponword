@@ -232,13 +232,20 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('id="infinix-note-50x-screen"', detail)
             self.assertIn('id="infinix-note-50x-body"', detail)
             self.assertNotIn('/phones/under-15000/infinix-note-40-5g/', detail)
-            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail)[:5],
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2(?: [^>]*)?>', detail)[:5],
                              ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
             stored = detail.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
             from html import escape
             for label, value in m["specs"].items():
                 self.assertIn(f'{escape(value)} <a href="{escape(m["spec_sources"][label], quote=True)}">Evidence</a>', stored)
             self.assertIn('It is not a current checkout price', detail)
+            self.assertLess(detail.index('id="india-price-availability"'), detail.index("₹11,499"))
+            self.assertIn("Check price on Flipkart", detail)
+            self.assertIn("Search on Amazon", detail)
+            self.assertIn("Earlier market reference:", detail)
+            self.assertEqual(detail.count("Check today’s price at retailers"), 3)
+            self.assertIn("oppo-a6x-5g/#prices", detail)
+            self.assertIn("moto-g45-5g/#india-price-availability", detail)
             self.assertIn('Does it have a 3.5 mm headphone jack?', detail)
             self.assertIn('Can it record 4K on both cameras?', detail)
             self.assertNotIn('2026-12-14', detail)

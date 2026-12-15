@@ -477,6 +477,7 @@ def infinix_50x_detail(model, checked, hub, compare):
     maker = escape(model["manufacturer"], quote=True)
     store = escape(sources["Availability"], quote=True)
     flipkart = escape(sources["Box contents"], quote=True)
+    amazon = "https://www.amazon.in/s?k=Infinix+Note+50X+5G+X6857B+128GB"
     checked_date = date.fromisoformat(checked)
     market_day = f"{checked_date.day} {checked_date:%b %Y}"
     facts = "".join(
@@ -490,23 +491,44 @@ def infinix_50x_detail(model, checked, hub, compare):
 .u15 .n50x-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .n50x-table table{{min-width:33rem}}
 .u15 .n50x-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+#prices .u15-actions{{padding:.3rem .6rem .65rem}}
+#prices .compare-button{{color:#fff}}
+#prices .n50x-heading{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.n50x-history summary{{min-height:44px;display:inline-flex;align-items:center;gap:.25rem;cursor:pointer}}
+.n50x-history-star{{font-size:1.2rem;font-weight:700}}
+.n50x-print-note{{display:none}}
+#source-linked-specs tbody th{{width:27%;padding-right:1rem;overflow-wrap:normal}}
+#source-linked-specs tbody td{{overflow-wrap:anywhere}}
+@media(max-width:430px){{
+  #source-linked-specs tbody tr{{display:grid;row-gap:.2rem;border-bottom:1px solid #d8dfd6}}
+  #source-linked-specs tbody :is(th,td){{width:auto;border:0;padding:.25rem .55rem}}
+}}
+@media print{{
+  .u15 .n50x-table{{overflow:visible!important}}
+  .u15 #buyer-comparison .n50x-table table{{min-width:0}}
+  .n50x-history{{display:none}}
+  .n50x-print-note{{display:block}}
+  #source-linked-specs tr{{break-inside:avoid}}
+}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
-<section class="review-box" aria-labelledby="infinix-note-50x-title"><h1 id="infinix-note-50x-title">{name} price in India and variants</h1>
-<p>₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>. It is not a current checkout price or tied to a RAM or colour option. The rear camera records up to 4K at 30 fps, even though the phone screen itself is HD+.</p></section>
-<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<section class="review-box" aria-labelledby="infinix-note-50x-title"><h1 id="infinix-note-50x-title">{name} price in India and variants</h1></section>
+<section class="review-box" id="prices"><h2 class="n50x-heading">Variant prices</h2>
 <div id="india-price-availability" class="n50x-table" tabindex="0" role="region" aria-label="{name} variant prices">
 <table><caption>India model X6857B: both variants have 128 GB of storage</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td><a href="{flipkart}">Check listing · Sunset Spice Pink</a></td><td>Not verified</td></tr></tbody></table></div>
-<p>The 8 GB version adds physical RAM, not storage. The Flipkart listing details show 8 GB for Sunset Spice Pink. Confirm the selected RAM, colour and delivery PIN before relying on a price. <a href="{maker}">Infinix India variant specifications</a>.</p></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current base price or instant card discount is verified here. Compare the retailer’s base price and count a discount only if it appears in your order summary.</p>
-<p><a class="compare-button" href="{flipkart}">Check latest price on Flipkart</a> · <a href="{store}">View Infinix India variants</a></p>
+<thead><tr><th scope="col">India variant</th><th scope="col">Where to check</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB</th><td><a href="{store}">View Infinix India variants</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td>Reviewed Flipkart variant: Sunset Spice Pink</td></tr></tbody></table>
+<div class="u15-actions"><a class="compare-button" href="{flipkart}">Check price on Flipkart</a><a class="compare-button" href="{amazon}">Search on Amazon</a></div></div>
+<p>The 8 GB version adds physical RAM, not storage. The Flipkart listing details show 8 GB for Sunset Spice Pink. Confirm the selected RAM, colour and delivery PIN before relying on a price. <a href="{maker}">Infinix India variant specifications</a>.</p>
+<details class="n50x-history"><summary><span>Earlier market reference: ₹{model["price_inr"]:,} · {market_day}</span><span class="n50x-history-star" aria-label="price note">*</span></summary>
+<p>* It is not a current checkout price or tied to a specific RAM or colour option. <a href="{flipkart}">Check today’s price on Flipkart.</a></p></details>
+<p class="n50x-print-note">Earlier market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>*<br>* It is not a current checkout price or tied to a specific RAM or colour option. <a href="{flipkart}">Check today’s price on Flipkart.</a></p>
+</section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>For instant bank discounts or coupons, check the retailer’s listing or the <a href="{store}">official Infinix India store</a>. Count a discount only if it appears in your order summary.</p>
 <p id="before-you-pay">Before you pay, match model X6857B and the pack contents. Check the seller, warranty and payable total for your PIN. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -535,10 +557,10 @@ def infinix_50x_detail(model, checked, hub, compare):
 <details><summary>Is a 45 W charger included in the India box?</summary><p>The <a href="{flipkart}">8/128 GB Sunset Spice Pink listing</a> says yes and also lists a cable, film and case. This is not proof of all seller packs. The phone takes up to 45 W; it supplies up to 10 W when reverse-charging another device.</p></details></div>
 <p id="sources"><a href="{maker}">Infinix India specifications</a> · <a href="{compare}#compare-{INFINIX_50X}">Compare all {len(specs)} specifications</a></p></section>
 <section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
-<p>Compare the OPPO A6x 5G if you want a larger stated battery and a 3.5 mm jack, or the Moto G45 5G if you want stereo speakers and a 3.5 mm jack. The dated records below are not checkout quotes.</p>
+<p>Compare the OPPO A6x 5G if you want a larger stated battery and a 3.5 mm jack, or the Moto G45 5G if you want stereo speakers and a 3.5 mm jack. Check the same RAM and storage at the retailer before deciding.</p>
 <div class="n50x-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}oppo-a6x-5g/">OPPO A6x 5G</a></th><th scope="col"><a href="{hub}moto-g45-5g/">Moto G45 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td>₹12,999 market reference · 5 Dec 2026</td><td>₹11,999 · Flipkart Brilliant Green 8/128 GB · 12 Dec 2026</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="{flipkart}">Check today’s price at retailers</a></td><td><a href="{hub}oppo-a6x-5g/#prices">Check today’s price at retailers</a></td><td><a href="{hub}moto-g45-5g/#india-price-availability">Check today’s price at retailers</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 7300 Ultimate</td><td>Dimensity 6300</td><td>Snapdragon 6s Gen 3</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>13 MP main · 5 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,500 mAh typical</td><td>6,500 mAh typical</td><td>5,000 mAh</td></tr>
