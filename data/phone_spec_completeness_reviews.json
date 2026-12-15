@@ -3258,21 +3258,6 @@
           "label": "Display type",
           "value": "Super AMOLED (LTPS)",
           "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
-        },
-        "comparison_refresh_note": {
-          "label": "Display refresh rate",
-          "value": "Up to 120 Hz (adaptive)",
-          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
-        },
-        "rear_camera_system": {
-          "label": "Rear cameras",
-          "value": "50 MP Sony main + portrait sensor",
-          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
-        },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "16 MP",
-          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
         }
       }
     },
@@ -5774,7 +5759,7 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "500 nits (peak)"
+          "value": "500 nits (typical)"
         }
       }
     },
@@ -5970,7 +5955,7 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "163.37 × 76.71 × 8.13 mm (H × W × D)"
+          "value": "163.37 × 76.71 × 8.13 mm"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
@@ -6190,11 +6175,6 @@
           "label": "Dimensions",
           "value": "157.61 × 74.42 × 7.90 mm (Dark Knight) / 8.10 mm thick (Triumph Silver)",
           "source_url": "https://shop.iqoo.com/in/product/2068"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0",
-          "source_url": "https://shop.iqoo.com/in/product/2068"
         }
       }
     },
@@ -6400,7 +6380,7 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "163.72 × 75.88 × 8.09 mm (H × W × D)"
+          "value": "163.72 × 75.88 × 8.09 mm"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -6586,31 +6566,6 @@
           "label": "Display resolution",
           "value": "2408 × 1080",
           "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
-        },
-        "rear_camera_system": {
-          "label": "Rear cameras",
-          "value": "50 MP (f/1.8) + 2 MP (f/2.4)",
-          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
-        },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "8 MP (f/2.05)",
-          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "6000 mAh (typical)",
-          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
-        },
-        "wired_charge_reference": {
-          "label": "Wired charging",
-          "value": "44 W FlashCharge",
-          "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
-        },
-        "comparison_software": {
-          "label": "Software / updates",
-          "value": "Funtouch OS 14 based on Android 14",
-          "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -7514,7 +7469,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM (hybrid slot)",
+          "value": "Dual SIM (hybrid slot)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true"
         }
@@ -7699,7 +7654,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM (hybrid slot)",
+          "value": "Dual SIM (hybrid slot)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e"
         }
@@ -9218,7 +9173,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
         }
@@ -9438,7 +9393,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/motorola-g86-power-5g-pantone-golden-cypress-128-gb/p/itm57837c5866aaa"
         }
@@ -9508,21 +9463,6 @@
           "value": "Android 16 at India launch; seven OS upgrades promised",
           "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark",
           "checked_on": "2026-12-10"
-        },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "50 MP (Sony LYTIA 500)",
-          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "12 GB + 256 GB / 16 GB + 512 GB / 16 GB + 1 TB",
-          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark"
-        },
-        "display_brightness": {
-          "label": "Display brightness",
-          "value": "Up to 6200 nits (peak)",
-          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark"
         }
       }
     },
@@ -13733,7 +13673,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM"
+          "value": "Nano-SIM"
         }
       }
     },
@@ -13822,7 +13762,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM"
+          "value": "Nano-SIM"
         }
       }
     },
@@ -14126,7 +14066,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual nano-SIM"
+          "value": "Nano-SIM"
         }
       }
     },
@@ -15021,7 +14961,7 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C",
+          "value": "USB Type-C",
           "source_url": "https://www.po.co/global/product/poco-x6-pro/specs/"
         }
       }
@@ -15184,7 +15124,7 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/global/product/poco-x7-pro/specs/"
         },
         "dimensions": {
@@ -15288,7 +15228,7 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C (PD3.0 / PD2.0)",
+          "value": "USB Type-C (PD3.0 / PD2.0)",
           "source_url": "https://www.mi.com/global/product/poco-x8/specs/"
         }
       }
@@ -17941,7 +17881,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual SIM",
+          "value": "Dual SIM (hybrid slot)",
           "source_kind": "exact_india_listing",
           "source_url": "https://www.flipkart.com/redmi-15-5g-sandy-purple-128-gb/p/itmd7bced8727891"
         }
@@ -18410,10 +18350,6 @@
           "value": "3.5 mm headphone jack.",
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
           "checked_on": "2026-12-09"
-        },
-        "storage_options": {
-          "label": "Maker-listed storage options",
-          "value": "3 GB + 64 GB / 4 GB + 128 GB"
         }
       }
     },
@@ -18925,7 +18861,7 @@
         },
         "sim_type": {
           "label": "SIM",
-          "value": "Dual 5G SIM (hybrid SIM slot; microSD up to 1 TB)"
+          "value": "Dual 5G SIM (hybrid SIM slot; expandable storage up to 1 TB)"
         }
       }
     },
@@ -19229,10 +19165,6 @@
           "label": "Dimensions",
           "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "nfc": {
           "label": "NFC",
           "value": "Not supported",
@@ -19316,10 +19248,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         },
         "nfc": {
           "label": "NFC",
@@ -19434,10 +19362,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 800 nits (HBM peak); 650 nits typical"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19573,11 +19497,6 @@
           "value": "164.4 × 77.9 × 7.9 mm (H × W × D)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
@@ -19690,10 +19609,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "nfc": {
           "label": "NFC",
           "value": "NFC supported",
@@ -19805,10 +19720,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
@@ -19915,10 +19826,6 @@
           "label": "Display brightness",
           "value": "Up to 1000 nits (HBM)"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
@@ -20015,11 +19922,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 1200 nits (HBM)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
         },
         "nfc": {
@@ -20122,11 +20024,6 @@
           "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
         }
       }
     },
@@ -20229,10 +20126,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 1000 nits (HBM)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -20316,12 +20209,7 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 1200 nits (HBM)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
+          "value": "Up to 1200 nits (Vision Booster)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
         },
         "nfc": {
@@ -20420,11 +20308,6 @@
           "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -20527,10 +20410,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM"
@@ -20632,10 +20511,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "800 nits",
@@ -20729,10 +20604,6 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -20846,11 +20717,6 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzggins/"
         }
       }
     },
@@ -20927,10 +20793,6 @@
         "battery_capacity_description": {
           "label": "Battery capacity",
           "value": "6000 mAh"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -21035,10 +20897,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "nfc": {
           "label": "NFC",
           "value": "NFC supported",
@@ -21129,10 +20987,6 @@
           "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -21309,10 +21163,6 @@
           "value": "Up to 28 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -21401,10 +21251,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 800 nits (HBM peak); 650 nits typical"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -21671,16 +21517,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
           "checked_on": "2026-12-09"
         },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "5000 mAh (typical)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (hybrid: SIM 2 shared with microSD)",
@@ -21887,10 +21723,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (hybrid: SIM 2 shared with microSD)"
@@ -21975,11 +21807,6 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkbins/"
         },
         "sim_type": {
           "label": "SIM",
@@ -22072,11 +21899,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
@@ -22168,10 +21990,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
@@ -22260,10 +22078,6 @@
           "value": "5,830 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         },
         "sim_type": {
           "label": "SIM",
@@ -22389,11 +22203,7 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 1000 nits (high brightness mode)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
+          "value": "Up to 1000 nits"
         },
         "sim_type": {
           "label": "SIM",
@@ -22494,11 +22304,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
@@ -22507,36 +22312,6 @@
         "display_type": {
           "label": "Display type",
           "value": "Super AMOLED",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
-        },
-        "comparison_refresh_note": {
-          "label": "Display refresh rate",
-          "value": "120 Hz",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
-        },
-        "rear_camera_system": {
-          "label": "Rear cameras",
-          "value": "50 MP + 8 MP + 2 MP",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
-        },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "13 MP",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
-        },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "5000 mAh (typical)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
-        },
-        "wired_charge_reference": {
-          "label": "Wired charging",
-          "value": "25 W",
-          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m36-5g-in-india-introduces-advanced-ai-innovations-in-mid-segment-smartphones"
-        },
-        "comparison_software": {
-          "label": "Software / updates",
-          "value": "Android; 6 generations of OS upgrades; security updates until 31 December 2031",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
         }
       }
@@ -22634,10 +22409,6 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
           "checked_on": "2026-12-09"
         },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
-        },
         "sim_type": {
           "label": "SIM",
           "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
@@ -22727,11 +22498,6 @@
           "value": "5,882 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-blaze-blue-128gb-sm-m476blbbins/"
         },
         "sim_type": {
           "label": "SIM",
@@ -22841,11 +22607,8 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 2600 nits (peak)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)"
+          "value": "Up to 2600 nits (peak)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-128gb-sm-s921ezkiins/"
         }
       }
     },
@@ -22944,11 +22707,8 @@
         },
         "display_brightness": {
           "label": "Display brightness",
-          "value": "Up to 2600 nits (peak)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)"
+          "value": "Up to 2600 nits (peak)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-128gb-sm-s921ezkiins/"
         }
       }
     },
@@ -23088,11 +22848,6 @@
           "label": "Display brightness",
           "value": "Up to 2600 nits (peak)",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
         }
       }
     },
@@ -23202,17 +22957,9 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
           "checked_on": "2026-12-09"
         },
-        "battery_capacity_description": {
-          "label": "Battery capacity",
-          "value": "5000 mAh (typical)"
-        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 2600 nits (peak)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -23308,10 +23055,6 @@
           "value": "3,885 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -23421,10 +23164,6 @@
           "value": "3,786 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -23505,11 +23244,6 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-jetblack-128gb-sm-s731bzkbins/"
         }
       }
     },
@@ -23623,11 +23357,6 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bzscins/"
         }
       }
     },
@@ -23732,11 +23461,6 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
           "checked_on": "2026-12-09"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzbcins/"
         }
       }
     },
@@ -23877,11 +23601,6 @@
           "label": "Display brightness",
           "value": "Up to 2600 nits (peak)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
         }
       }
     },
@@ -24000,11 +23719,6 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://news.samsung.com/in/samsung-galaxy-s26-fe-delivering-the-latest-flagship-experience-focused-on-what-matters-most",
           "checked_on": "2026-12-10"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
         }
       }
     },
@@ -24115,18 +23829,13 @@
         },
         "comparison_software": {
           "label": "Software / updates",
-          "value": "Android (One UI 8.5); security updates until 28 February 2033",
+          "value": "One UI 8.5",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/"
         },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 2600 nits (peak)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
         }
       }
     },
@@ -24270,11 +23979,6 @@
           "label": "Display brightness",
           "value": "Up to 3000 nits (both screens)",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-z-fold8/"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 3.2 Gen 1)",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
         }
       }
     },
@@ -25170,10 +24874,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 1050 nits (HBM)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0"
         }
       }
     },
@@ -25310,10 +25010,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 1050 nits (HBM)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0"
         }
       }
     },
@@ -26052,10 +25748,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "163.53 × 76.96 × 7.53 mm (Mist Gray; 7.65 mm Auspicious Gold, 7.75 mm Moonlit Blue)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0"
         }
       }
     },
@@ -26176,10 +25868,6 @@
         "dimensions": {
           "label": "Dimensions",
           "value": "157.52 × 74.33 × 7.40 mm (H × W × D; 7.59 mm Passion Red/Sand Beige)"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0"
         }
       }
     },
@@ -26906,14 +26594,6 @@
           "source_url": "https://www.vivo.com/in/products/param/x-fold6",
           "checked_on": "2026-12-10"
         },
-        "front_camera_detail": {
-          "label": "Front camera",
-          "value": "20 MP (front and front secondary)"
-        },
-        "dimensions": {
-          "label": "Dimensions",
-          "value": "Folded 157.16 × 74.26 × 9.40 mm; unfolded 157.16 × 145.66 × 4.40 mm"
-        },
         "display_brightness": {
           "label": "Display brightness",
           "value": "Up to 5000 nits (local peak)"
@@ -27051,11 +26731,6 @@
           "label": "Display brightness",
           "value": "Up to 1200 nits",
           "source_url": "https://www.vivo.com/in/products/y11-5g"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB 2.0",
-          "source_url": "https://www.vivo.com/in/products/param/y11-5g"
         }
       }
     },
@@ -27184,10 +26859,6 @@
           "label": "Display brightness",
           "value": "Up to 1200 nits",
           "source_url": "https://www.vivo.com/in/products/y21-5g"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -27324,11 +26995,6 @@
         "display_brightness": {
           "label": "Display brightness",
           "value": "1000 nits (HBM)",
-          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB Type-C (USB 2.0)",
           "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         }
       }
@@ -28147,10 +27813,6 @@
           "value": "Rear: 8K at 30 fps or 4K at up to 120 fps; Dolby Vision up to 4K at 60 fps. Front: Up to 4K at 60 fps; front Dolby Vision up to 4K at 30 fps.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
           "checked_on": "2026-12-10"
-        },
-        "charging_port": {
-          "label": "USB port",
-          "value": "USB-C 3.2 Gen 2"
         }
       }
     },
