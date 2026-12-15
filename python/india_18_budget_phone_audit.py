@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 
 from python.tecno_pova_curve_price_first import supports as _tecno_pova_curve_price_first_supported
 from python.moto_g45_price_first import supports as _moto_g45_price_first_supported
+from python.infinix_note_40x_price_first import supports as _note_40x_price_first_supported
 from python.galaxy_a16_price_first import supports as _galaxy_a16_price_first_supported
 from python.galaxy_m36_price_first import supports as _galaxy_m36_price_first_supported
 from python.product_artwork import GENERIC_CAPTION
@@ -416,6 +417,10 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
     else:
         sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    if model["slug"] == "infinix-note-40x-5g" and _note_40x_price_first_supported(model, checked):
+        from python.infinix_note_40x_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "moto-g45-5g":
         observation = listing_observation("moto-g45-5g")
         if _moto_g45_price_first_supported(model, observation):
@@ -770,6 +775,9 @@ def publish(output: Path) -> dict:
             body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
             if slug == "redmi-15-5g" and _redmi_15_price_first_supported(model, checked):
                 from python.redmi_15_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "infinix-note-40x-5g" and _note_40x_price_first_supported(model, checked):
+                from python.infinix_note_40x_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "moto-g45-5g" and _moto_g45_price_first_supported(model, listing_observation(slug)):
                 from python.moto_g45_price_first import META, TITLE
