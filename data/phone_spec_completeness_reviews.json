@@ -685,8 +685,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple",
-          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
+          "value": "164 × 75.42 × 7.35 mm (Black, Glacier Blue) / 164 × 75.42 × 7.40 mm (Mist Purple)",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -760,9 +761,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -909,9 +911,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -14363,7 +14366,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "222 g"
+          "value": "222 g",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
         },
         "battery_capacity_description": {
           "label": "Battery capacity",
@@ -14371,7 +14377,7 @@
         },
         "wired_charge_reference": {
           "label": "Wired charging",
-          "value": "90 W Turbo Charging; up to 22.5 W wired reverse charging"
+          "value": "90 W Turbo Charging"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -14404,9 +14410,9 @@
         },
         "reverse_charging": {
           "label": "Reverse charging",
-          "value": "Up to 22.5 W reverse output on the reviewed Phantom Black India 12 GB / 256 GB listing.",
+          "value": "22.5 W",
           "source_url": "https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "charging_port": {
@@ -14485,11 +14491,17 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 205 g"
+          "value": "205.39 g",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
         },
         "storage_options": {
           "label": "Storage configurations",
@@ -14575,7 +14587,7 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C"
         },
         "weight": {
           "label": "Weight",
@@ -14602,9 +14614,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Olive Twilight 6 GB / 128 GB India listing.",
+          "value": "Supported (Olive Twilight 6 GB / 128 GB)",
           "source_url": "https://www.flipkart.com/poco-m7-pro-5g-olive-twilight-128-gb/p/itm39b8c2a99ab7d",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "bluetooth": {
@@ -14628,7 +14640,7 @@
         },
         "display_resolution": {
           "label": "Display resolution",
-          "value": "2400 × 1080",
+          "value": "2400 × 1080 pixels",
           "source_url": "https://www.mi.com/global/product/poco-m7-pro-5g/specs/"
         }
       }
@@ -14708,9 +14720,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "225 g (Black, 6 GB / 128 GB India listing)",
+          "value": "225 g (Black, 6 GB / 128 GB)",
           "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -14732,9 +14745,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Black 6 GB / 128 GB India MZB0NB3IN listing.",
+          "value": "Supported (Black 6 GB / 128 GB, MZB0NB3IN)",
           "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "bluetooth": {
@@ -14820,8 +14833,9 @@
         "weight": {
           "label": "Weight",
           "value": "175 g",
-          "source_kind": "exact_launch_report",
-          "source_url": "https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html"
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -14910,9 +14924,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "190 g (Yellow, 8 GB / 256 GB India listing)",
+          "value": "190 g (Yellow, 8 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x6-pro-5g-yellow-512-gb/p/itm46a0b51f57a68",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15000,9 +15015,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "195 g (Nebula Green, 12 GB / 256 GB; India 6,550 mAh listing)",
+          "value": "195 g (Nebula Green, 12 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15097,9 +15113,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "195 g (Nebula Green, 12 GB / 256 GB; India 6,550 mAh listing)",
+          "value": "195 g (Nebula Green, 12 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15196,9 +15213,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "226 g (Indian 9,000 mAh model, selected India listings)",
+          "value": "226 g (Black, 8 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x8-5g-black-256-gb/p/itm54d793f4001d7?ov_redirect=true",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_type": {
           "label": "RAM type",
@@ -15214,9 +15232,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Fiery Orange 6 GB / 128 GB India listing (MZB0Q1BIN).",
+          "value": "Supported (Fiery Orange 6 GB / 128 GB, MZB0Q1BIN)",
           "source_url": "https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "sim_type": {
@@ -15364,9 +15382,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Black 8 GB / 128 GB India listing (MZB0Q26IN).",
+          "value": "Supported (Black 8 GB / 128 GB, MZB0Q26IN)",
           "source_url": "https://www.flipkart.com/poco-x8-power-black-128-gb/p/itm351aa5817ed35",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "sim_type": {
@@ -15389,12 +15407,6 @@
         "front_camera_detail": {
           "label": "Front camera",
           "value": "20 MP"
-        },
-        "weight": {
-          "label": "Weight",
-          "value": "218 g (India reviewed handset)",
-          "source_url": "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
-          "source_kind": "independent_model_review"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15481,7 +15493,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -15489,7 +15502,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 196 g"
+          "value": "≈196 g",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15503,8 +15517,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "4880 mAh minimum; the typical rating is 5000 mAh.",
-          "source_url": "https://www.realme.com/in/realme-12-pro-plus/specs"
+          "value": "4880 mAh (minimum) / 5000 mAh (typical)",
+          "source_url": "https://www.realme.com/in/realme-12-pro-plus/specs",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Video recording",
@@ -15520,11 +15535,13 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.47 × 74.02 × ≈8.75 mm (H × W × D)"
+          "value": "161.47 × 74.02 × ≈8.75 mm",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB"
+          "value": "128 GB / 256 GB",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15559,7 +15576,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -15567,7 +15585,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 185.5 g leather or 190 g glass"
+          "value": "≈185.5 g (leather) / ≈190 g (glass)",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15586,8 +15605,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5050 mAh minimum; the typical rating is 5200 mAh.",
-          "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs"
+          "value": "5050 mAh (minimum) / 5200 mAh (typical)",
+          "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Video recording",
@@ -15603,11 +15623,13 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.34 × 73.91 × ≈8.41 mm (leather) / ≈8.23 mm (glass) (H × W × D)"
+          "value": "161.34 × 73.91 × ≈8.41 mm (leather) / 161.34 × 73.91 × ≈8.23 mm (glass)",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB / 512 GB"
+          "value": "128 GB / 256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15648,7 +15670,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 217 g"
+          "value": "≈217 g",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -15656,11 +15679,13 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "India: 4/128 GB, 6/128 GB and 6/256 GB; LPDDR4X and UFS 2.2"
+          "value": "4 GB + 128 GB / 6 GB + 128 GB / 6 GB + 256 GB",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -15698,9 +15723,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.46 Wh) on the India realme 16x 5G.",
+          "value": "6820 mAh (rated, 26.46 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-16x-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -15728,7 +15753,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "About 166.5 × 78.2 × 8.8 mm (H × W × D)"
+          "value": "≈166.5 × 78.2 × 8.8 mm",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -15766,12 +15792,14 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
-          "value": "Approx. 187 g",
-          "source_url": "https://www.realme.com/in/realme-c61-in/specs"
+          "value": "≈187 g",
+          "source_url": "https://www.realme.com/in/realme-c61-in/specs",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15780,9 +15808,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "4,880 mAh rated on the India realme C61; 5,000 mAh is typical.",
+          "value": "4880 mAh (rated) / 5000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-c61-in/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -15792,7 +15820,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.26 × 76.67 × ≈7.84 mm (H × W × D)"
+          "value": "167.26 × 76.67 × ≈7.84 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15853,7 +15882,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 212 g"
+          "value": "≈212 g",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15867,8 +15897,9 @@
         },
         "storage_options": {
           "label": "India storage options",
-          "value": "64 GB or 128 GB; up to 6 GB RAM / 128 GB storage.",
-          "source_url": "https://www.realme.com/in/realme-c83/specs"
+          "value": "64 GB / 128 GB",
+          "source_url": "https://www.realme.com/in/realme-c83/specs",
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Navigation",
@@ -15899,7 +15930,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "166.3 × 78.1 × 8.4 mm (H × W × D)"
+          "value": "166.3 × 78.1 × 8.4 mm",
+          "checked_on": "2026-12-15"
         },
         "charging_port": {
           "label": "USB port",
@@ -15929,7 +15961,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 199 g"
+          "value": "≈199 g",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -15937,7 +15970,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -15945,7 +15979,8 @@
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "India options: 8/256 GB, 12/256 GB and 16/512 GB; LPDDR5X and UFS 4.0"
+          "value": "256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15969,13 +16004,14 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
+          "value": "5360 mAh (minimum, 2 × 2680 mAh) / 5500 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-6/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162 × 75.1 × ≈8.65 mm (H × W × D)"
+          "value": "162 × 75.1 × ≈8.65 mm",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -16018,7 +16054,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 191 g"
+          "value": "≈191 g",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -16026,7 +16063,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -16034,7 +16072,8 @@
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "8 or 12 GB RAM; 128 GB uses UFS 3.1, higher storage tiers use UFS 4.0"
+          "value": "128 GB / 256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16058,13 +16097,14 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
+          "value": "5360 mAh (minimum, 2 × 2680 mAh) / 5500 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-6t/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162 × 75.1 × 8.65 mm (L × W × D)"
+          "value": "162 × 75.1 × ≈8.65 mm",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -16122,11 +16162,13 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 206 g; Dream Edition approximately 211 g"
+          "value": "≈206 g (standard) / ≈211 g (Dream Edition)",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -16139,8 +16181,9 @@
         },
         "storage_options": {
           "label": "India storage options",
-          "value": "Standard editions list 256 GB or 512 GB; Dream Edition is 16 GB RAM / 512 GB.",
-          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs"
+          "value": "256 GB / 512 GB (standard) / 512 GB (Dream Edition)",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Navigation",
@@ -16159,13 +16202,14 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "6,850 mAh minimum; 7,000 mAh is typical on the India realme GT 7.",
+          "value": "6850 mAh (minimum) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.42 × 76.13 × 8.30 mm (L × W × D; Dream Edition 8.73 mm)"
+          "value": "162.42 × 76.13 × 8.30 mm (standard) / 162.42 × 76.13 × 8.73 mm (Dream Edition)",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -16199,7 +16243,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 220.2 g"
+          "value": "≈220.2 g",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -16215,11 +16260,13 @@
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "India: 12 GB + 256 GB or 16 GB + 512 GB storage"
+          "value": "256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16243,9 +16290,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,640 mAh minimum; 5,800 mAh is typical on the India realme GT 7 Pro.",
+          "value": "5640 mAh (minimum) / 5800 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -16273,7 +16320,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.45 × 76.89 × 8.55 mm (L × W × D)"
+          "value": "162.45 × 76.89 × ≈8.55 mm",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -16316,7 +16364,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16340,9 +16389,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "6,235 mAh minimum; 6,300 mAh is typical on the India narzo 80 Lite 4G.",
+          "value": "6235 mAh (minimum) / 6300 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16356,7 +16405,8 @@
         },
         "storage_options": {
           "label": "Maker-listed storage options",
-          "value": "RAM 4 GB / 6 GB; storage 64 GB / 128 GB"
+          "value": "64 GB / 128 GB",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -16401,7 +16451,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -16435,9 +16486,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.47 Wh); 7,000 mAh typical on the India narzo 100 Lite 5G.",
+          "value": "6820 mAh (rated, 26.47 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16506,7 +16557,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -16540,9 +16592,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.47 Wh); 7,000 mAh typical on the India narzo 100 Lite 5G.",
+          "value": "6820 mAh (rated, 26.47 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16608,7 +16660,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -16651,9 +16704,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "7,780 mAh rated (30.50 Wh), single-cell; 8,000 mAh typical on the India narzo 100x 5G.",
+          "value": "7780 mAh (rated, 30.50 Wh, single cell) / 8000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16719,7 +16772,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16799,7 +16853,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
@@ -16817,9 +16872,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,860 mAh minimum on the India realme P3 5G.",
+          "value": "5860 mAh (minimum) / 6000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p3-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16872,7 +16927,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
@@ -16900,9 +16956,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "5,860 mAh rated.",
+          "value": "5860 mAh (rated) / 6000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p3-ultra/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16962,7 +17018,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
@@ -17010,9 +17067,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.47 Wh).",
+          "value": "6820 mAh (rated, 26.47 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -17059,7 +17116,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -17098,9 +17156,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "9,750 mAh rated (36.27 Wh).",
+          "value": "9750 mAh (rated, 36.27 Wh) / 10001 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -17161,7 +17219,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -17185,9 +17244,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "6,830 mAh minimum.",
+          "value": "6830 mAh (minimum) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -17243,7 +17302,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "display_resolution": {
           "label": "Display resolution",
@@ -17340,7 +17400,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "display_resolution": {
           "label": "Display resolution",
@@ -17486,7 +17547,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.6 × 77.6 × 8.6 mm (H × W × D) (about 16.26 × 7.76 × 0.86 cm)"
+          "value": "≈162.6 × 77.6 × 8.6 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -17538,7 +17600,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "comparison_software": {
           "label": "Software / security support",
@@ -17671,7 +17734,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "165.85 × 75.95 × 8.39 mm (H × W × D)"
+          "value": "≈165.85 × 75.95 × 8.39 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -17720,7 +17784,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -17877,7 +17942,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "168.48 × 80.45 × 8.40 mm (H × W × D)"
+          "value": "168.48 × 80.45 × 8.40 mm",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM",
@@ -17999,7 +18065,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "171.56 × 79.47 × 7.99 mm (H × W × D)"
+          "value": "171.56 × 79.47 × 7.99 mm",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -18071,6 +18138,12 @@
           "value": "GPS, GLONASS, Galileo and BeiDou.",
           "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "211 g",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -18106,7 +18179,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -18200,7 +18274,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -18322,10 +18397,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
         },
         "charging_port": {
-          "label": "Connector",
-          "value": "USB Type-C.",
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM layout",
@@ -18381,9 +18456,9 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "174.5 g (reviewed India handset)",
-          "source_url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-13-5G-Smartphone-Review-120-Hz-AMOLED-and-capable-108-MP-shooter-for-less-than-20-000-EUR200.833499.0.html",
-          "source_kind": "independent_model_review"
+          "value": "173.5 g",
+          "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -18441,7 +18516,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.11 × 74.95 × 7.6 mm (H × W × D)"
+          "value": "161.11 × 74.95 × 7.6 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -18527,10 +18603,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
         },
         "charging_port": {
-          "label": "Connector",
-          "value": "USB Type-C.",
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Satellite positioning",
@@ -18660,9 +18736,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.4 × 74.2 × 8.9 mm; Fusion Purple is 9 mm thick.",
+          "value": "161.4 × 74.2 × 8.9 mm (standard) / 161.4 × 74.2 × 9 mm (Fusion Purple)",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "charging_port": {
           "label": "USB port",
@@ -18696,7 +18772,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C with OTG"
+          "value": "USB Type-C (OTG)",
+          "checked_on": "2026-12-15"
         },
         "ram_type": {
           "label": "RAM type",
@@ -18795,7 +18872,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -18963,9 +19041,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "171.56 × 79.47 × 8.15 mm (H × W × D).",
+          "value": "171.56 × 79.47 × 8.15 mm",
           "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "charging_port": {
           "label": "USB port",
@@ -19067,10 +19145,10 @@
           "checked_on": "2026-12-09"
         },
         "charging_port": {
-          "label": "Connector",
-          "value": "USB Type-C.",
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM layout",
@@ -19128,9 +19206,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-15"
         },
         "security_update_end": {
           "label": "Security updates through",
@@ -19163,7 +19242,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
+          "value": "167.3 × 77.3 × 8.0 mm",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -19217,9 +19297,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Satellite positioning",
@@ -19247,7 +19328,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
+          "value": "167.3 × 77.3 × 8.0 mm",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -19322,9 +19404,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "security_update_end": {
           "label": "Security updates through",
@@ -19357,7 +19440,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.2 mm (H × W × D)"
+          "value": "167.4 × 77.4 × 8.2 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -19443,9 +19527,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -19494,8 +19579,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.9 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
+          "value": "164.4 × 77.9 × 7.9 mm",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM",
@@ -19562,9 +19648,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19668,9 +19755,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19775,9 +19863,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19872,9 +19961,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19978,9 +20068,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20076,9 +20167,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20165,9 +20257,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20262,9 +20355,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20369,9 +20463,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20470,9 +20565,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20564,9 +20660,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20672,9 +20769,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20785,9 +20883,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "160 × 74 × 9.4 mm (H × W × D; retailer-rounded).",
+          "value": "160 × 74 × 9.4 mm (rounded)",
           "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "battery_capacity_description": {
@@ -20855,9 +20953,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20946,9 +21045,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21062,6 +21162,12 @@
           "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
           "checked_on": "2026-12-09"
+        },
+        "connector_data_version": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -21117,9 +21223,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21207,9 +21314,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21322,9 +21430,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164 × 76 × 9 mm (H × W × D; retailer-rounded).",
+          "value": "164 × 76 × 9 mm (rounded)",
           "source_url": "https://www.flipkart.com/samsung-galaxy-m04-dark-blue-64-gb/p/itm588bf37c1ede1",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         }
       }
@@ -21397,9 +21505,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164 × 76 × 9 mm (H × W × D; retailer-rounded).",
+          "value": "164 × 76 × 9 mm (rounded)",
           "source_url": "https://www.flipkart.com/samsung-galaxy-m04-light-green-128-gb/p/itm6ca17d1326077",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         }
       }
@@ -21471,9 +21579,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21542,9 +21651,10 @@
         },
         "display_resolution": {
           "label": "Display resolution",
-          "value": "2400 × 1080 pixels",
-          "source_url": "https://www.fonearena.com/blog/418666/samsung-galaxy-m14-4g-price-india-specifications.html",
-          "source_kind": "exact_launch_report"
+          "value": "1080 × 2400 pixels",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-m14-sapphire-blue-64-gb/p/itmf0b3183d78466",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing"
         },
         "comparison_refresh_note": {
           "label": "Display refresh rate",
@@ -21677,9 +21787,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21772,9 +21883,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21858,9 +21970,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21949,9 +22062,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22038,9 +22152,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22158,9 +22273,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22263,9 +22379,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22368,9 +22485,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22458,9 +22576,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22542,7 +22661,9 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "167 g"
+          "value": "167 g (Sub6)",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -22595,15 +22716,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "147.0 × 70.6 × 7.6 mm (H × W × D).",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
-          "checked_on": "2026-12-09"
+          "value": "147 × 70.6 × 7.6 mm",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+          "checked_on": "2026-12-15"
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "3,880 mAh rated (minimum).",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
-          "checked_on": "2026-12-09"
+          "value": "3880 mAh (rated minimum)",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -22642,7 +22763,9 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "167 g"
+          "value": "167 g (Sub6)",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -22695,15 +22818,15 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "147.0 × 70.6 × 7.6 mm (H × W × D).",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
-          "checked_on": "2026-12-09"
+          "value": "147 × 70.6 × 7.6 mm",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+          "checked_on": "2026-12-15"
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "3,880 mAh rated (minimum).",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
-          "checked_on": "2026-12-09"
+          "value": "3880 mAh (rated minimum)",
+          "source_url": "https://news.samsung.com/in/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -22793,9 +22916,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22911,9 +23035,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23010,9 +23135,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23114,9 +23240,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23204,9 +23331,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23307,9 +23435,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23411,9 +23540,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23532,9 +23662,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23650,9 +23781,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23757,9 +23889,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23904,9 +24037,10 @@
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -24009,12 +24143,6 @@
           "source_url": "https://www.91mobiles.com/reviews/tecno-camon-50-ultra-review/",
           "source_kind": "independent_model_review"
         },
-        "weight": {
-          "label": "Weight",
-          "value": "Approx. 190 g (India launch coverage, 8 GB / 256 GB handset)",
-          "source_url": "https://www.moneycontrol.com/technology/tecno-camon-50-ultra-with-144hz-oled-display-mediatek-dimensity-7400-soc-launched-in-india-article-13977274.html",
-          "source_kind": "exact_launch_report"
-        },
         "display_type": {
           "label": "Display panel",
           "value": "Curved AMOLED with ProXDR, as listed by TECNO India.",
@@ -24032,9 +24160,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "7.75 mm body thickness listed by TECNO India; height and width not confirmed for the India variant.",
+          "value": "7.75 mm (thickness)",
           "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/",
-          "checked_on": "2026-12-10"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM",
@@ -24106,9 +24234,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "165.66 × 78.46 × 8.80 mm (H × W × D).",
-          "source_url": "https://pova.me/products/pova-8-5g",
-          "checked_on": "2026-12-10"
+          "value": "165.6 × 78.4 × 8.8 mm",
+          "source_url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/pova-8-5g/",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Storage options on retailer listing",
@@ -24156,9 +24284,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.48 × 77.27 × 7.39 mm (H × W × D).",
+          "value": "162.48 × 77.27 × 7.39 mm",
           "source_url": "https://pova.me/products/pova-8-pro-5g",
-          "checked_on": "2026-12-10"
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Storage options on retailer listing",
@@ -24246,9 +24374,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.68 × 77.15 × 7.42 mm (H × W × D); thickness excludes the camera module.",
-          "source_url": "https://pova.me/products/pova-curve-2-5g",
-          "checked_on": "2026-12-10"
+          "value": "162.7 × 77.2 × 7.42 mm",
+          "source_url": "https://www.tecno-mobile.com/phones/tech-specs/techspecs/pova-curve-2-5g/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -24364,9 +24492,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.3 × 74.6 × 7.45 mm (H × W × D).",
+          "value": "164.3 × 74.6 × 7.45 mm",
           "source_url": "https://pova.me/products/pova-curve",
-          "checked_on": "2026-12-10"
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -24438,9 +24566,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "79.3 mm wide × 8.18 mm deep on the reviewed India 6 GB / 128 GB listing; handset height not reliably specified.",
+          "value": "79.3 mm (width) × 8.18 mm (depth)",
           "source_url": "https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6",
-          "checked_on": "2026-12-10",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "storage_options": {
@@ -24527,15 +24655,11 @@
           "value": "Not supported, as stated by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
         },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
-        },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -24662,9 +24786,10 @@
           "source_url": "https://www.vivo.com/in/products/param/s2-fe"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -24738,6 +24863,12 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/products/param/s2-fe",
           "checked_on": "2026-12-10"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "225 g (Zen White) / 224 g (Titan Black, Stellar Green)",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -24801,8 +24932,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -24937,8 +25069,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25076,15 +25209,11 @@
           "value": "Not supported, as stated by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
         },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
-        },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25225,9 +25354,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25360,9 +25490,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25482,9 +25613,10 @@
           "source_url": "https://www.vivo.com/in/products/param/v30-pro"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25589,9 +25721,10 @@
           "source_url": "https://www.vivo.com/in/products/param/v40-pro"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25695,8 +25828,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v60"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/v60",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25809,8 +25943,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25920,14 +26055,10 @@
           "source_url": "https://www.vivo.com/in/products/param/v80"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v80"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v80"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/v80",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26054,14 +26185,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26170,14 +26297,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26296,14 +26419,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
-          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2)",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26417,14 +26536,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
-          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2)",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26544,14 +26659,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x-fold6"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
-          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2)",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26672,8 +26783,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -26805,9 +26917,10 @@
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -26947,9 +27060,10 @@
           "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -27049,9 +27163,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "audio_jack": {
           "label": "Wired audio",
@@ -27171,9 +27286,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "audio_jack": {
           "label": "Wired audio",
@@ -27295,7 +27411,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple"
+          "value": "164 × 75.42 × 7.35 mm (Black, Glacier Blue) / 164 × 75.42 × 7.40 mm (Mist Purple)",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -27352,9 +27469,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -27449,9 +27567,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -27541,9 +27660,10 @@
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -27568,11 +27688,6 @@
         "wifi": {
           "label": "Wi-Fi",
           "value": "Wi-Fi 7 capable per Xiaomi India; use depends on network and local availability.",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         },
         "wireless_charging": {
@@ -27656,8 +27771,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "157.20 × 72.77 × 7.45 mm (Shadow Black and Cruise Blue); 157.20 × 72.77 × 7.75 mm (Matcha Green) (H × W × D).",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/"
+          "value": "157.20 × 72.77 × 7.45 mm (Shadow Black and Cruise Blue) / 157.20 × 72.77 × 7.75 mm (Matcha Green)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -27799,9 +27915,10 @@
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 2 over USB-C.",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 2)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -27853,8 +27970,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.90 × 77.60 × 8.29 mm (H × W × D).",
-          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/"
+          "value": "162.9 × 77.6 × 8.29 mm",
+          "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+          "checked_on": "2026-12-15"
         },
         "display_protection": {
           "label": "Display protection",
