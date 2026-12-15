@@ -404,11 +404,21 @@ class ReviewedBudgetPages(unittest.TestCase):
                 self.assertIn(marker, cells)
                 self.assertIn(marker, detail)
 
-            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail),
+            self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2(?: [^>]+)?>', detail),
                              ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
             self.assertEqual(detail.count(">Evidence</a>"), 22)
             self.assertIn('datetime="2026-12-05">5 Dec 2026</time>', detail)
-            self.assertIn("₹13,199 was the market reference", detail)
+            price_section = detail.split('id="prices"', 1)[1].split("</section>", 1)[0]
+            self.assertIn('class="nova2-history"', price_section)
+            self.assertIn('class="nova2-print-note"', price_section)
+            self.assertIn("Earlier market reference: ₹13,199", price_section)
+            self.assertIn("This is not today’s checkout price", price_section)
+            self.assertIn("Search on Amazon", price_section)
+            self.assertNotIn("₹13,199", price_section.split("</table>", 1)[0])
+            self.assertNotIn("was the market reference", detail)
+            self.assertEqual(detail.count("Check today’s price at retailers"), 3)
+            self.assertIn('href="/phones/under-15000/realme-14x-5g/#prices"', detail)
+            self.assertIn('href="/phones/under-15000/mivi-one-5g/#prices"', detail)
             for token in ("itm20a7387042b2c", "itmb8204f6c4e198", "itm149ae9e602599"):
                 self.assertIn(token, detail)
             self.assertIn("dedicated microSD slot", detail)
