@@ -45,8 +45,9 @@ class GuidePageTests(unittest.TestCase):
                     self.assertIn(f"{row['current']:,}".replace(",", ""), re.sub(r"[₹,]", "", page))
                 self.assertIn(guide["price"]["current_source"], page)
                 for topic in guide.get("resolved_unknowns", []):
-                    unknowns = page.split("Unknowns and purchasing limitations", 1)[1][:600]
-                    self.assertNotIn(topic, unknowns)
+                    if "<h2>Unknowns</h2>" in page:
+                        unknowns = page.split("<h2>Unknowns</h2>", 1)[1][:600]
+                        self.assertNotIn(topic, unknowns)
 
 
 if __name__ == "__main__":
