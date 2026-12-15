@@ -207,9 +207,14 @@ def render_history(history, variant):
     high = max(value[0] for value in days.values())
     first = datetime.fromisoformat(min(days)).strftime("%d %b")
     low_label = datetime.fromisoformat(low_day).strftime("%d %b %Y")
+    latest = days[max(days)][0]
+    drop = ""
+    if high > latest:
+        drop = (f' · <strong class="phone-watch-drop">latest ₹{latest:,.0f} is '
+                f'{(high - latest) / high * 100:.0f}% below the highest</strong>')
     return (f'<p class="phone-watch-history"><strong>Price history</strong> · {esc(variant)}: '
             f'lowest ₹{low:,.0f} on {esc(low_store)} ({esc(low_label)}), highest ₹{high:,.0f} · '
-            f'{len(days)} days checked since {esc(first)}</p>')
+            f'{len(days)} days checked since {esc(first)}{drop}</p>')
 
 
 def amazon_search_url(name):
@@ -363,7 +368,15 @@ def _tidy_mp(text):
     return re.sub(r"\b(\d+)\.0(?=\s?MP\b)", r"\1", text)
 
 
-def render_spec_dialog(dialog_id, name, card, reviewed, graphics_card=None):
+# Audited extra fields that repeat a label already shown from the catalogue.
+_EXTRA_SAME_AS = {
+    "display_resolution": "Display resolution", "comparison_refresh_note": "Refresh rate",
+    "wired_charge_reference": "Charging", "rear_ultrawide_note": "Ultrawide camera",
+}
+
+
+def spec_fields(card, reviewed, graphics_card=None):
+    """Every sourced specification we hold for the phone: label -> (value, source)."""
     fields = {label: (_tidy_mp(str(value)), reviewed["source"]) for label, value in reviewed.get("fields", {}).items()}
     from python.phone_graphics_evidence import graphics_for, short_gpu
     gpu = graphics_for(graphics_card or card)
@@ -379,11 +392,29 @@ def render_spec_dialog(dialog_id, name, card, reviewed, graphics_card=None):
         if label == "Battery" and str(entry["value"]).isdigit():
             unit = " mAh"
         fields[label] = (_tidy_mp(str(entry["value"])) + unit, entry["source_url"])
-    specs = "".join(
+    from python.phone_spec_completeness_reviews import enrich
+    extra = enrich({"model_key": card.get("model_key"), "specifications": card.get("specifications") or {}})
+    for key, fact in (extra.get("audit_extra_specifications") or {}).items():
+        label = fact.get("label")
+        if not label or not fact.get("value") or not fact.get("source_url"):
+            continue
+        if label in fields or _EXTRA_SAME_AS.get(key) in fields or (
+                key == "wired_charge_reference" and "Battery and charging" in fields):
+            continue
+        fields[label] = (_tidy_mp(str(fact["value"])), fact["source_url"])
+    return fields
+
+
+def render_spec_list(fields):
+    return "".join(
         f'<div><dt>{esc(label)}</dt><dd>{esc(value)} '
         f'<a href="{esc(source)}" aria-label="{esc(label)} source">{esc(urlsplit(source).netloc.removeprefix("www."))}</a></dd></div>'
         for label, (value, source) in fields.items()
     )
+
+
+def render_spec_dialog(dialog_id, name, card, reviewed, graphics_card=None):
+    specs = render_spec_list(spec_fields(card, reviewed, graphics_card))
     return (
         f'<dialog id="{dialog_id}" class="phone-watch-dialog" aria-labelledby="{dialog_id}-title">'
         '<form method="dialog"><button type="submit" autofocus>Close</button></form>'
@@ -881,10 +912,12 @@ def publish(output, snapshot_path=None):
             model_details = f'<p class="phone-watch-specs">{esc(summary) if summary else "Manufacturer specifications are available in the dialog."}</p>'
         phone_slug = slug_for(card)
         phone_page = output / "phones" / phone_slug / "index.html"
+        all_specs = spec_fields(card, spec_reviews.get(key, {}), graphics_card=media.get(key))
         internal_link = (
-            f'<p class="phone-watch-internal-link"><a href="/phones/{esc(phone_slug)}/">Full specs &amp; analysis →</a></p>'
-            if phone_page.is_file() else
-            f'<p class="phone-watch-internal-link"><a href="/?q={quote_plus(name)}#mobileResearchSearch">Search this model in phone research →</a></p>'
+            f'<details class="phone-watch-allspecs"><summary>All specifications ({len(all_specs)})</summary>'
+            f'<dl>{render_spec_list(all_specs)}</dl></details>'
+            + (f'<p class="phone-watch-internal-link"><a href="/phones/{esc(phone_slug)}/">Full specs &amp; analysis page →</a></p>'
+               if phone_page.is_file() else "")
         )
         shop_links = "".join(
             render_store(
@@ -979,7 +1012,7 @@ def publish(output, snapshot_path=None):
     target = output / ROUTE.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, render_watch_schema(rows, cards))
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=price-history-v1"><script defer src="/assets/phone-watch-dialog.js?v=brand-fallback"></script>\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=allspecs-v1"><script defer src="/assets/phone-watch-dialog.js?v=brand-fallback"></script>\n</head>'), encoding="utf-8")
     target = output / SNAPSHOT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
