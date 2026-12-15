@@ -29,6 +29,23 @@ class AnswersTests(unittest.TestCase):
         cls.report={'answers':[dict(query_ids=g['query_ids']) for g in cls.groups]}
         cls.sitemap={e.text for e in ET.parse(PUBLIC/'sitemap.xml').getroot().iter() if e.tag.endswith('}loc')}
 
+    def test_hindi_samsung_under_30000_explains_exact_series_without_reordering(self):
+        slug = "samsung-only-phone-under-30000"
+        page = (PUBLIC / f"hi/answers/{slug}/index.html").read_text()
+        method = page.split('<section id="answer-method">', 1)[1].split("</section>", 1)[0]
+        for token in ("M17 या M17e?", "FHD+ Super AMOLED", "HD+ LCD", "चार साल",
+                      "/hi/phones/samsung-galaxy-m17-5g/", "/hi/phones/samsung-galaxy-m17e-5g/"):
+            self.assertIn(token, method)
+        table = page.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
+        for token in ('/hi/phones/model-specs/samsung-galaxy-f16-5g/',
+                      '/hi/phones/model-specs/samsung-galaxy-f06-5g-bahama/'):
+            self.assertIn(token, table)
+        self.assertIn("₹37,999: इस बजट से ऊपर", table)
+        self.assertNotIn('mobileResearchSearch', table)
+        self.assertIn('/phones/all/#samsung-galaxy-a06-5g-light', page)
+        self.assertNotIn("M17 या M17e?", (PUBLIC / f"answers/{slug}/index.html").read_text())
+
+
     def test_hindi_parents_battery_guide_has_one_practical_setup_check(self):
         slug = "simple-phone-with-good-battery-for-parents"
         hi = (PUBLIC / "hi" / "answers" / slug / "index.html").read_text(encoding="utf-8")

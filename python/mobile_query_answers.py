@@ -1132,6 +1132,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     gaming_upgrade_hi = hi and norm(g["query"]) == "gaming phone under 40000"
     bgmi_hz_hi = hi and norm(g["query"]) == "phone for bgmi under 30000"
 
+    samsung_series_hi = hi and norm(g["query"]) == "samsung only phone under 30000"
+
+    def samsung_series_link(card):
+        exact = {
+            "samsung|galaxy f16 5g": "/hi/phones/model-specs/samsung-galaxy-f16-5g/",
+            "samsung|galaxy f06 5g": "/phones/all/#samsung-galaxy-f06-5g",
+            "samsung|galaxy f06 5g bahama": "/hi/phones/model-specs/samsung-galaxy-f06-5g-bahama/",
+            "samsung|galaxy a06 5g light": "/phones/all/#samsung-galaxy-a06-5g-light",
+        }.get(card["model_key"])
+        return exact or _page_link(card, hi) or _page_link(card, False)
+
     def gaming_budget_link(card):
         slug = {
             "realme|p3": "realme-p3",
@@ -1353,6 +1364,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">चार्जर जोड़कर बजट मिलाएँ</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
+    if samsung_series_hi:
+        quick_action = ' <a href="#answer-method">M17 और M17e में असली फर्क देखें</a>।'
     rail = (
         f'<section class="answer-rail" aria-label="{intent_label}">'
         f'<a href="#answer-quick"><strong>{"सीधा जवाब" if hi else "Quick answer"}</strong><span>{"पहले निष्कर्ष समझें" if hi else "Start with the conclusion"}</span></a>'
@@ -1494,7 +1507,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
-        link = (bgmi_hz_link if bgmi_hz_hi else
+        link = (samsung_series_link if samsung_series_hi else
+                bgmi_hz_link if bgmi_hz_hi else
                 gaming_upgrade_link if gaming_upgrade_hi else
                 gaming_budget_link if gaming_budget_hi else
                 camera_zoom_link if camera_zoom_hi else
@@ -1509,7 +1523,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
-        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
+        if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
             overview = re.sub(r"<caption>.*?</caption>",
@@ -1687,6 +1701,27 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 'बड़ी बैटरी के लिए करीब 16 ग्राम ज़्यादा उठाना आपको ठीक लगे, तभी उसे प्राथमिकता दें। '
                 '1,000 mAh ज़्यादा होना, चलने के घंटे तय नहीं करता।</p></section>'
             )
+        elif samsung_series_hi:
+            body += (
+                '<section id="answer-method"><h2>M17 या M17e? नाम मिलता है, स्क्रीन और कैमरा नहीं</h2>'
+                '<p>अगर दुकानदार कहे कि दोनों में 50 MP कैमरा और छह साल के सिक्योरिटी अपडेट हैं, तो एक बार पूरा नाम देख लें। '
+                'नाम के आखिर का छोटा सा <strong>e</strong> यहाँ मायने रखता है।</p><ul>'
+                '<li><strong>घर के अंदर फ़ोटो ज़्यादा लेते हैं?</strong> '
+                '<a href="/hi/phones/samsung-galaxy-m17-5g/">Galaxy M17 5G</a> में FHD+ Super AMOLED और मुख्य कैमरे में OIS है। '
+                'OIS हाथ हिलने का असर कम कर सकता है, लेकिन चलते बच्चे को साफ़ दिखाने की गारंटी नहीं। '
+                '<a href="https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india">Samsung India का M17 स्रोत</a>।</li>'
+                '<li><strong>मुख्य काम कॉल और मैसेज है?</strong> '
+                '<a href="/hi/phones/samsung-galaxy-m17e-5g/">Galaxy M17e 5G</a> में HD+ LCD है और Samsung की स्पेक शीट के मुताबिक पीछे के कैमरे में OIS नहीं है। '
+                'अगर खरीदते समय यह सस्ता पड़े और आपको AMOLED या OIS की ज़रूरत न हो, तभी इसे प्राथमिकता दें। '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbbins/">Samsung India का M17e स्रोत</a>।</li>'
+                '<li><strong>बजट और कम करना है?</strong> '
+                '<a href="/phones/all/#samsung-galaxy-f06-5g">Galaxy F06 5G</a> देखते समय जान लें कि '
+                'Samsung ने चार साल के सिक्योरिटी अपडेट घोषित किए हैं, छह नहीं। '
+                '<a href="https://news.samsung.com/in/samsung-launches-galaxy-f06-5g-its-most-affordable-5g-smartphone-in-india">Samsung India का F06 स्रोत</a>।</li></ul>'
+                '<p>दुकान में दोनों M17 मिलें तो एक ही फोटो और उसी बारीक लिखावट को दोनों स्क्रीन पर देखें। '
+                'ऑनलाइन ले रहे हैं तो पैसे देने से पहले लिस्टिंग और ऑर्डर में पूरा मॉडल नाम मिलाएँ। '
+                'अपडेट की अवधि खरीद की तारीख से नए सिरे से शुरू नहीं होती।</p></section>'
+            )
         elif battery_total_hi:
             body += (
                 '<section id="answer-method"><h2>चार्जर जोड़ने के बाद भी ₹20,000 से कम?</h2>'
@@ -1818,7 +1853,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
-                                    (bgmi_hz_link(c) if bgmi_hz_hi else
+                                    (samsung_series_link(c) if samsung_series_hi else
+                                     bgmi_hz_link(c) if bgmi_hz_hi else
                                      gaming_upgrade_link(c) if gaming_upgrade_hi else
                                      gaming_budget_link(c) if gaming_budget_hi else
                                      samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
