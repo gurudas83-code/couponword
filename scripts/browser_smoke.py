@@ -1104,7 +1104,8 @@ def run(root: Path):
                         detail_route = "phones/under-15000/" + slug + "/"
                         page.goto(url + detail_route, wait_until="domcontentloaded")
                         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
-                        if slug in {"poco-m7-5g", "poco-m7-pro-5g"}:
+                        five_section = slug in {"moto-g45-5g", "poco-m7-5g", "poco-m7-pro-5g"}
+                        if five_section:
                             # The reviewed five-section route keeps the original
                             # full specs and tiles collapsed until requested.
                             audit = page.locator("#india-phone-evidence-audit")
@@ -1115,20 +1116,23 @@ def run(root: Path):
                         assert tiles.locator(".spec-tile").count() == 6
                         assert len(tiles.evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ')")) == (2 if width <= 560 else 3)
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                        if slug in {"poco-m7-5g", "poco-m7-pro-5g"}:
+                        if five_section:
                             assert page.locator("main > section > h2").count() == 5
                             assert page.locator("#price-first-specs tbody tr").count() == 6
                             assert page.locator("#india-price-availability tbody tr").count() == 2
                             assert page.locator("#india-price-availability time").evaluate_all(
                                 "(nodes) => nodes.map(n => n.dateTime)"
-                            ) == ["2026-12-12", "2026-12-05"]
+                            ) == ([] if slug == "moto-g45-5g" else ["2026-12-12", "2026-12-05"])
                             assert page.evaluate("""() => {
                                 const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
                                 return price.id === 'india-price-availability' && price.nextElementSibling.id === 'bank-offers'
                                     && price.nextElementSibling.nextElementSibling.id === 'buyer-verdict'
                                     && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
                             }""")
-                            if slug == "poco-m7-5g":
+                            if slug == "moto-g45-5g":
+                                assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
+                                assert page.locator('#bank-offers a[href*="itm4f3bbebe58a57"]').is_visible()
+                            elif slug == "poco-m7-5g":
                                 assert page.locator('#before-you-pay a[href*="itm413f09c80c1c9"]').is_visible()
                             else:
                                 assert page.locator('#india-price-availability a[href*="itmf2e9e7e09f237"]').is_visible()
@@ -1146,6 +1150,8 @@ def run(root: Path):
                         faq = page.locator("#buyer-faqs details").first
                         faq.locator("summary").press("Enter")
                         assert faq.get_attribute("open") is not None
+                        if slug == "moto-g45-5g":
+                            assert "8 GB only" in faq.inner_text()
                         print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
 
                     cmf_route = "phones/under-15000/cmf-phone-1/"
