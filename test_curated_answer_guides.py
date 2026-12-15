@@ -212,6 +212,22 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn('id="samsung-over-budget"', markup)
             self.assertNotIn('data-live-price-check=', markup)
 
+    def test_samsung_hindi_budget_check_connects_remaining_support_and_delivered_cost(self):
+        route = "hi/answers/samsung-phone-under-25000/index.html"
+        html = (PUBLIC / route).read_text()
+        starts = html.split('id="samsung-support-and-total"', 1)[1].split("</li>", 1)[0]
+        for expected in ("दिसंबर 2031", "₹24,127", "₹873", "₹25,027",
+                         "दर्ज दाम नहीं", "PD/PPS", "/hi/phones/under-25000/#u25-cost"):
+            self.assertIn(expected, starts)
+        for route in ("/hi/phones/model-specs/samsung-galaxy-f16-5g/",
+                      "/hi/phones/samsung-galaxy-f70e-5g/", "/hi/phones/samsung-galaxy-f36-5g/"):
+            self.assertIn(f'href="{route}"', html)
+            self.assertTrue((PUBLIC / route.strip("/") / "index.html").is_file())
+        for path in ("answers/samsung-phone-under-25000/index.html",
+                     "hi/answers/samsung-only-phone-under-30000/index.html",
+                     "hi/answers/phone-for-bgmi-under-25000/index.html"):
+            self.assertNotIn('id="samsung-support-and-total"', (PUBLIC / path).read_text())
+
     def test_ois_camera_guide_preserves_lens_and_video_distinctions(self):
         for prefix in ("", "hi/"):
             html = (PUBLIC / (prefix + "answers/ois-camera-phone-under-25000/index.html")).read_text()
