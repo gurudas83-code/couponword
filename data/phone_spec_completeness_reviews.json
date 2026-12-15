@@ -19128,9 +19128,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
+          "checked_on": "2026-12-15"
         },
         "security_update_end": {
           "label": "Security updates through",
@@ -19163,7 +19164,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
+          "value": "167.3 × 77.3 × 8.0 mm",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -19217,9 +19219,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Satellite positioning",
@@ -19247,7 +19250,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
+          "value": "167.3 × 77.3 × 8.0 mm",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -19322,9 +19326,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "security_update_end": {
           "label": "Security updates through",
@@ -19357,7 +19362,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.4 × 77.4 × 8.2 mm (H × W × D)"
+          "value": "167.4 × 77.4 × 8.2 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -19443,9 +19449,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -19494,8 +19501,9 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "164.4 × 77.9 × 7.9 mm (H × W × D)",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
+          "value": "164.4 × 77.9 × 7.9 mm",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM",
@@ -19562,9 +19570,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19668,9 +19677,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19775,9 +19785,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19872,9 +19883,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -19978,9 +19990,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20076,9 +20089,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
