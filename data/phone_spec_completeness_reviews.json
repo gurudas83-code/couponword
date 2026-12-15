@@ -20165,9 +20165,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-256gb-sm-a566ezagins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20262,9 +20263,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20369,9 +20371,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20470,9 +20473,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20564,9 +20568,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20672,9 +20677,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20855,9 +20861,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -20946,9 +20953,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21117,9 +21125,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21207,9 +21216,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
