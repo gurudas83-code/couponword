@@ -24527,15 +24527,11 @@
           "value": "Not supported, as stated by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
         },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
-        },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/s2?id=835"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/s2?id=835",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25076,15 +25072,11 @@
           "value": "Not supported, as stated by vivo India.",
           "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
         },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
-        },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/t5-5g?id=837",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25920,14 +25912,10 @@
           "source_url": "https://www.vivo.com/in/products/param/v80"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v80"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v80"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/v80",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26054,14 +26042,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe?sku=V2429",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26170,14 +26154,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x200-pro"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.vivo.com/in/products/param/x200-pro"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-pro",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26296,14 +26276,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
-          "source_url": "https://www.vivo.com/in/products/param/x300-ultra"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2)",
+          "source_url": "https://www.vivo.com/in/products/param/x300-ultra",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26417,14 +26393,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
-          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2)",
+          "source_url": "https://www.vivo.com/in/products/param/x500-pro-max",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26544,14 +26516,10 @@
           "source_url": "https://www.vivo.com/in/products/param/x-fold6"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 over USB-C; vivo India does not specify the generation here.",
-          "source_url": "https://www.vivo.com/in/products/param/x-fold6"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2)",
+          "source_url": "https://www.vivo.com/in/products/param/x-fold6",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -27541,9 +27509,10 @@
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -27568,11 +27537,6 @@
         "wifi": {
           "label": "Wi-Fi",
           "value": "Wi-Fi 7 capable per Xiaomi India; use depends on network and local availability.",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
-        },
-        "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/"
         },
         "wireless_charging": {
