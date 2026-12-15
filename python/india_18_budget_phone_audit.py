@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 from python.tecno_pova_curve_price_first import supports as _tecno_pova_curve_price_first_supported
 from python.moto_g45_price_first import supports as _moto_g45_price_first_supported
 from python.realme_p1_price_first import supports as _realme_p1_price_first_supported
+from python.poco_x6_neo_price_first import supports as _poco_x6_neo_price_first_supported
 from python.infinix_note_40x_price_first import supports as _note_40x_price_first_supported
 from python.infinix_note_40_price_first import supports as _note_40_price_first_supported
 from python.galaxy_a16_price_first import supports as _galaxy_a16_price_first_supported
@@ -427,6 +428,10 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         from python.infinix_note_40x_price_first import detail
         return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
                       alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "poco-x6-neo-5g" and _poco_x6_neo_price_first_supported(model, checked):
+        from python.poco_x6_neo_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "realme-p1-5g":
         observation = listing_observation("realme-p1-5g")
         if _realme_p1_price_first_supported(model, observation):
@@ -793,6 +798,9 @@ def publish(output: Path) -> dict:
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "infinix-note-40x-5g" and _note_40x_price_first_supported(model, checked):
                 from python.infinix_note_40x_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "poco-x6-neo-5g" and _poco_x6_neo_price_first_supported(model, checked):
+                from python.poco_x6_neo_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "realme-p1-5g" and _realme_p1_price_first_supported(model, listing_observation(slug)):
                 from python.realme_p1_price_first import META, TITLE
