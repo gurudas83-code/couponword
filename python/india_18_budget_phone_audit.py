@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from python.tecno_pova_curve_price_first import supports as _tecno_pova_curve_price_first_supported
+from python.galaxy_a16_price_first import supports as _galaxy_a16_price_first_supported
 from python.galaxy_m36_price_first import supports as _galaxy_m36_price_first_supported
 from python.product_artwork import GENERIC_CAPTION
 from python.redmi_15_price_first import supports as _redmi_15_price_first_supported
@@ -418,6 +419,10 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         from python.tecno_pova_curve_price_first import detail
         return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
                       alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "samsung-galaxy-a16-5g" and _galaxy_a16_price_first_supported(model, checked):
+        from python.galaxy_a16_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     if model["slug"] == "samsung-galaxy-m36-5g" and _galaxy_m36_price_first_supported(model, checked):
         from python.galaxy_m36_price_first import detail
         return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
@@ -761,6 +766,9 @@ def publish(output: Path) -> dict:
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "tecno-pova-curve-5g" and _tecno_pova_curve_price_first_supported(model, checked):
                 from python.tecno_pova_curve_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "samsung-galaxy-a16-5g" and _galaxy_a16_price_first_supported(model, checked):
+                from python.galaxy_a16_price_first import META, TITLE
                 markup = _with_visual_styles(page(TITLE, META, route, detail))
             elif slug == "samsung-galaxy-m36-5g" and _galaxy_m36_price_first_supported(model, checked):
                 from python.galaxy_m36_price_first import META, TITLE
