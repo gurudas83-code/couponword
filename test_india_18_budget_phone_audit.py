@@ -107,13 +107,20 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not note_40x_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2>', page), [
+        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2(?: [^>]*)?>', page), [
             "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
         ])
         for expected in ("₹12,999", "₹13,749", "2026-12-05", "X6838", "X6852",
-                         "15 W wireless charging", "adapter without a wattage",
+                         "15 W wireless charging", "adapter without a wattage", "Check price on Flipkart",
+                         "Search on Amazon", "not live offers", "These are not current prices.",
+                         'datetime="2024-08-05"', 'datetime="2024-08-09"',
                          "The Starlit Black 8/256 GB pack is not confirmed", "OIS not verified"):
             self.assertIn(expected, page)
+        self.assertLess(page.index('id="india-price-availability"'), page.index("₹12,999"))
+        self.assertEqual(page.count("₹12,999"), 1)
+        self.assertEqual(page.count("₹13,749"), 1)
+        self.assertEqual(page.count("Check today’s price at retailers"), 3)
+        self.assertNotIn("See dated records above", page)
         self.assertNotIn('"@type": "Offer"', page)
         for override in ({"observed_inr": 15999}, {"exact_variant": "8/256 Blue"},
                          {"availability": "In stock"}, {"checkout_pin_verified": True}, {"listing": ""}):
@@ -412,6 +419,9 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 if note_40_price_first:
                     self.assertIn("Recorded prices, not live offers", page)
                     self.assertIn("Check the PIN-specific total", page)
+                elif note_40x_price_first:
+                    self.assertIn("not live offers", page)
+                    self.assertIn("Check final price and availability for your PIN", page)
                 else:
                     self.assertIn("were not verified at checkout" if priority else "No checkout PIN was verified", page)
                 self.assertIn("Historical launch price", page)
