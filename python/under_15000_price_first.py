@@ -529,9 +529,9 @@ def infinix_50x_detail(model, checked, hub, compare):
 <tr><th scope="row">8 GB + 128 GB</th><td>Reviewed Flipkart variant: Sunset Spice Pink</td></tr></tbody></table>
 <div class="u15-actions"><a class="compare-button" href="{flipkart}">Check price on Flipkart</a><a class="compare-button" href="{amazon}">Search on Amazon</a></div></div>
 <p>The 8 GB version adds physical RAM, not storage. The Flipkart listing details show 8 GB for Sunset Spice Pink. Confirm the selected RAM, colour and delivery PIN before relying on a price. <a href="{maker}">Infinix India variant specifications</a>.</p>
-<details class="n50x-history"><summary><span>Earlier dated market reference: ₹{model["price_inr"]:,} · {market_day}</span><span class="n50x-history-star" aria-label="price note">*</span></summary>
+<details class="n50x-history"><summary><span>Earlier market reference: ₹{model["price_inr"]:,} · {market_day}</span><span class="n50x-history-star" aria-label="price note">*</span></summary>
 <p>* It is not a current checkout price or tied to a specific RAM or colour option. <a href="{flipkart}">Check today’s price on Flipkart.</a></p></details>
-<p class="n50x-print-note">Earlier dated market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>*<br>* It is not a current checkout price or tied to a specific RAM or colour option. <a href="{flipkart}">Check today’s price on Flipkart.</a></p>
+<p class="n50x-print-note">Earlier market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>*<br>* It is not a current checkout price or tied to a specific RAM or colour option. <a href="{flipkart}">Check today’s price on Flipkart.</a></p>
 </section>
 <section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>For instant bank discounts or coupons, check the retailer’s listing or the <a href="{store}">official Infinix India store</a>. Count a discount only if it appears in your order summary.</p>
@@ -904,9 +904,9 @@ def ai_nova_2_detail(model, checked, hub, compare):
 <tr><th scope="row">6 GB + 128 GB</th><td><a href="{exact}">Check price on Flipkart · 6/128 GB</a></td></tr></tbody></table>
 <div class="u15-actions"><a class="compare-button" href="{amazon}">Search on Amazon</a><a href="{maker}">View Ai+ India specifications</a></div></div>
 <p id="buyer-variants">Match the physical RAM and internal storage in the listing. The reviewed Blue 6 GB / 128 GB pack is AIN268BLU5. Dynamic RAM uses storage; it does not give the phone more physical RAM.</p>
-<details class="nova2-history"><summary><span>Earlier dated market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time></span><span class="nova2-history-star" aria-label="price note">*</span></summary>
+<details class="nova2-history"><summary><span>Earlier market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time></span><span class="nova2-history-star" aria-label="price note">*</span></summary>
 <p>* This is not today’s checkout price. Check the exact variant on Flipkart for today’s price.</p></details>
-<p class="nova2-print-note">Earlier dated market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>*<br>* This is not today’s checkout price. Check the exact variant on Flipkart for today’s price.</p>
+<p class="nova2-print-note">Earlier market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>*<br>* This is not today’s checkout price. Check the exact variant on Flipkart for today’s price.</p>
 </section>
 <section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>Check the retailer listing for bank offers or coupons. Count a discount only if it appears in the order summary for your card and variant.</p>
