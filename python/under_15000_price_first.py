@@ -847,6 +847,7 @@ def ai_nova_2_detail(model, checked, hub, compare):
     hands_on = escape(sources["Charging"], quote=True)
     f64 = "https://www.flipkart.com/ai-nova-2-5g-blue-64-gb/p/itm20a7387042b2c"
     f128 = "https://www.flipkart.com/ai-nova-2-5g-blue-128-gb/p/itmb8204f6c4e198"
+    amazon = "https://www.amazon.in/s?k=Ai%2B+Nova+2+5G"
     checked_date = date.fromisoformat(checked)
     market_day = f"{checked_date.day} {checked_date:%b %Y}"
     facts = "".join(
@@ -860,24 +861,45 @@ def ai_nova_2_detail(model, checked, hub, compare):
 .u15 .nova2-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .nova2-table table{{min-width:33rem}}
 .u15 .nova2-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .u15-actions{{padding:.3rem .6rem .65rem}}
+.u15 #prices .compare-button{{color:#fff}}
+.u15 .nova2-prices-heading{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.nova2-history summary{{min-height:44px;display:inline-flex;align-items:center;gap:.25rem;cursor:pointer}}
+.nova2-history-star{{font-size:1.2rem;font-weight:700}}
+.nova2-print-note{{display:none}}
+#source-linked-specs tbody th{{width:27%;padding-right:1rem;overflow-wrap:normal}}
+#source-linked-specs tbody td{{overflow-wrap:anywhere}}
+@media(max-width:430px){{
+  #source-linked-specs tbody tr{{display:grid;row-gap:.2rem;border-bottom:1px solid #d8dfd6}}
+  #source-linked-specs tbody :is(th,td){{width:auto;border:0;padding:.25rem .55rem}}
+}}
+@media print{{
+  .u15 .nova2-table{{overflow:visible!important}}
+  .u15 #buyer-comparison .nova2-table table{{min-width:0}}
+  .nova2-history{{display:none}}
+  .nova2-print-note{{display:block}}
+  #source-linked-specs tr{{break-inside:avoid}}
+}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
-<section class="review-box" aria-labelledby="nova2-title"><h1 id="nova2-title">{name} price in India and variants</h1>
-<p>₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>, not today's checkout price. The reason to pick the Nova 2 5G: you can keep two SIMs in the phone and still add a microSD card.</p></section>
-<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
+<section class="review-box" aria-labelledby="nova2-title"><h1 id="nova2-title">{name} price in India and variants</h1></section>
+<section class="review-box" id="prices"><h2 class="nova2-prices-heading">Variant prices</h2>
 <div id="india-price-availability" class="nova2-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>Three India memory pairs; these Flipkart links open the Blue versions</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{f64}">Check price · Blue</a></td><td>Not verified</td></tr>
-<tr><th scope="row">4 GB + 128 GB</th><td><a href="{f128}">Check price · Blue</a></td><td>Not verified</td></tr>
-<tr><th scope="row">6 GB + 128 GB</th><td><a href="{exact}">Check price · Blue</a></td><td>Not verified</td></tr></tbody></table></div>
-<p id="buyer-variants">Match the physical RAM and internal storage in the listing. The reviewed Blue 6 GB / 128 GB pack is AIN268BLU5. Dynamic RAM uses storage; it does not give the phone more physical RAM.</p></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No instant card offer or coupon is verified here. Compare the store's base price and count a discount only if it appears in the order summary for your card and variant.</p>
-<p><a class="compare-button" href="{exact}">Check latest price on Flipkart (6/128 GB)</a> · <a href="{maker}">View Ai+ India specifications</a></p>
+<caption>India variants: the Flipkart links open the Blue listings</caption>
+<thead><tr><th scope="col">RAM + storage</th><th scope="col">Flipkart listing</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{f64}">Check price on Flipkart · 4/64 GB</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td><a href="{f128}">Check price on Flipkart · 4/128 GB</a></td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td><a href="{exact}">Check price on Flipkart · 6/128 GB</a></td></tr></tbody></table>
+<div class="u15-actions"><a class="compare-button" href="{amazon}">Search on Amazon</a><a href="{maker}">View Ai+ India specifications</a></div></div>
+<p id="buyer-variants">Match the physical RAM and internal storage in the listing. The reviewed Blue 6 GB / 128 GB pack is AIN268BLU5. Dynamic RAM uses storage; it does not give the phone more physical RAM.</p>
+<details class="nova2-history"><summary><span>Earlier market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time></span><span class="nova2-history-star" aria-label="price note">*</span></summary>
+<p>* This is not today’s checkout price. Check the exact variant on Flipkart for today’s price.</p></details>
+<p class="nova2-print-note">Earlier market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>*<br>* This is not today’s checkout price. Check the exact variant on Flipkart for today’s price.</p>
+</section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Check the retailer listing for bank offers or coupons. Count a discount only if it appears in the order summary for your card and variant.</p>
 <p id="before-you-pay">Match “Nova 2 5G”, not Power, Pro, Neo or Ultra. Confirm your PIN, seller and final price. The checked box already lists a charger; only add another if you need it. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -908,7 +930,7 @@ def ai_nova_2_detail(model, checked, hub, compare):
 <p>If you need 8 GB + 128 GB (physical RAM and internal storage), compare the realme 14x 5G for faster listed wired charging or the Mivi One 5G for its stated Android upgrade path. Check the tray separately if keeping both SIMs with a microSD card is a must.</p>
 <div class="nova2-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}realme-14x-5g/">realme 14x 5G</a></th><th scope="col"><a href="{hub}mivi-one-5g/">Mivi One 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated reference above</td><td>Check the exact variant on its buyer page</td><td>See dated reference on its buyer page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#prices">Check today’s price at retailers</a></td><td><a href="{hub}realme-14x-5g/#prices">Check today’s price at retailers</a></td><td><a href="{hub}mivi-one-5g/#prices">Check today’s price at retailers</a></td></tr>
 <tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>Dimensity 6300</td><td>Snapdragon 4 Gen 2</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh typical</td><td>6,000 mAh listed</td></tr></tbody></table></div>
