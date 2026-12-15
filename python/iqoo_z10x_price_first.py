@@ -47,7 +47,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <details class="z10x-history"><summary>★ Historical India launch prices: {escape(model["historical_launch_price"])}</summary>
 <p>These are launch prices, not today’s offers. India launch: <time datetime="{escape(model["launch_date"])}">11 Apr 2025</time> · first sale: <time datetime="{escape(model["sale_date"])}">22 Apr 2025</time>. <a href="#india-price-availability">Check retailer listings</a>.</p></details></section>
 <section id="bank-offers"><h2>Bank offers and coupons</h2>
-<p>No current card discount, coupon or checkout total for a delivery PIN was verified. Count a discount only if it appears in your order summary. Exchange is separate.</p></section>
+<p>No current card discount or coupon was verified. No checkout PIN was verified. Count bank discounts and exchange separately in the order summary.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="z10x-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want a 6,500 mAh typical battery and a Full HD+ LCD for reading or watching videos. Capacity isn't measured runtime.</li>
