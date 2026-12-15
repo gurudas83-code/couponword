@@ -64,6 +64,22 @@ class HindiSEOContracts(unittest.TestCase):
         cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
 
+    def test_hindi_bgmi_under_30k_does_not_treat_display_hz_as_game_fps(self):
+        route = "/hi/answers/phone-for-bgmi-under-30000/"
+        html = get(route)
+        self.assertIn(SITE + route, self.sitemap)
+        self.assertIn("BGMI के लिए दो सबूत: मेनू और असली मैच", html)
+        self.assertIn("अगर वीडियो में गेम का मापा FPS नहीं दिखता", html)
+        self.assertIn("/faq/709-guide-on-enabling-90-fps/", html)
+        self.assertIn("/faq/626-why-am-i-experiencing-frame-drop/", html)
+        self.assertIn("https://www.realme.com/in/realme-16x-5g/specs", html)
+        self.assertNotIn("हर ज़रूरी शर्त पूरी करते हैं", html)
+        table = html.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(table.count("<tr>"), 16)
+        self.assertNotIn("mobileResearchSearch", table)
+        self.assertNotIn("BGMI के लिए दो सबूत", get("/answers/phone-for-bgmi-under-30000/"))
+        self.assertNotIn("BGMI के लिए दो सबूत", get("/hi/answers/phone-for-bgmi-under-25000/"))
+
     def test_hindi_40k_gaming_explains_when_extra_budget_helps(self):
         route = "/hi/answers/gaming-phone-under-40000/"
         html = get(route)

@@ -1130,6 +1130,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     gaming_budget_hi = hi and norm(g["query"]) == "gaming phone under 20k"
     gaming_upgrade_hi = hi and norm(g["query"]) == "gaming phone under 40000"
+    bgmi_hz_hi = hi and norm(g["query"]) == "phone for bgmi under 30000"
 
     def gaming_budget_link(card):
         slug = {
@@ -1162,6 +1163,15 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             "OnePlus 12R": "oneplus-12r",
         }.get(display_model_title(card))
         return gaming_budget_link(card) or (f"/phones/all/#{fragment}" if fragment else None)
+
+    def bgmi_hz_link(card):
+        name = display_model_title(card)
+        archive = {
+            "CMF Phone 1": "cmf-phone-1",
+            "OPPO K13 Turbo": "oppo-k13-turbo",
+        }
+        return (_page_link(card, hi) or _page_link(card, False)
+                or (f"/phones/all/#{archive[name]}" if name in archive else gaming_upgrade_link(card)))
 
     def timed_topup_link(card):
         detail = {
@@ -1203,6 +1213,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         direct = ("₹30,000 के अंदर कोई फ़ोन आपकी पसंद की सेटिंग पर पूरा मैच ठीक चला देता है, तो सिर्फ़ 144 Hz के लिए "
                   "बजट बढ़ाने की ज़रूरत नहीं। नीचे स्क्रीन के Hz का क्रम है, गेमिंग की रैंकिंग नहीं। "
                   "बजट का आधार पुराने दाम हैं।")
+    if bgmi_hz_hi:
+        reviewed = "2026-12-15"
+        lead = ("BGMI के लिए ₹30,000 तक खर्च कर रहे हैं? स्क्रीन का Hz देखकर फ़ोन मत चुनें। "
+                "पहले उसी मॉडल पर देखें कि आप जिस ग्राफ़िक्स सेटिंग पर खेलते हैं, उस पर कौन-सा FPS मिलता है।")
+        direct = ("अगर आपको Smooth पर 90 FPS चाहिए, तो पहले BGMI में 90 FPS का विकल्प देखें। "
+                  "फिर उसी सेटिंग पर मैच के आख़िरी हिस्से का टेस्ट देखें। नीचे की सूची स्क्रीन के Hz के क्रम में है, "
+                  "BGMI की रैंकिंग नहीं। बजट के रिकॉर्ड पुराने हैं।")
     if timed_topup_hi and rows:
         direct = direct.replace(
             f"हमारे रिकॉर्ड में {len(rows)} फोन इस सवाल पर खरे उतरते हैं।",
@@ -1324,6 +1341,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">चिपसेट, गेम सेटिंग और Hz का फर्क देखें</a>।'
     if gaming_upgrade_hi:
         quick_action = ' <a href="#answer-method">ज़्यादा पैसे देने से पहले दो जाँचें</a>।'
+    if bgmi_hz_hi:
+        quick_action = ' <a href="#answer-method">खरीदने से पहले ये दो सबूत देखें</a>।'
     if timed_topup_hi:
         quick_action = ' <a href="#answer-method">एक जैसे 20% से 80% वाले टेस्ट कैसे पहचानें?</a>'
     if same_capacity_hi:
@@ -1475,7 +1494,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
-        link = (gaming_upgrade_link if gaming_upgrade_hi else
+        link = (bgmi_hz_link if bgmi_hz_hi else
+                gaming_upgrade_link if gaming_upgrade_hi else
                 gaming_budget_link if gaming_budget_hi else
                 camera_zoom_link if camera_zoom_hi else
                 battery_carry_link if battery_carry_hi else
@@ -1491,7 +1511,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         )
         if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        if gaming_budget_hi or gaming_upgrade_hi:
+        if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
             overview = re.sub(r"<caption>.*?</caption>",
                               "<caption>पुराने बजट रिकॉर्ड, स्क्रीन के दर्ज Hz के क्रम में। "
                               "यह गेमिंग रैंकिंग या आज के दामों की सूची नहीं है।</caption>", overview, count=1)
@@ -1540,6 +1560,23 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif bgmi_hz_hi:
+            body += (
+                '<section id="answer-method"><h2>BGMI के लिए दो सबूत: मेनू और असली मैच</h2>'
+                '<ol><li><strong>पहली जाँच: गेम का ग्राफ़िक्स मेनू।</strong> '
+                'दुकान में डेमो मिले या किसी का टेस्ट देखें, तो पहले मॉडल और BGMI वर्ज़न मिलाएँ। '
+                'अगर Smooth पर 90 FPS चाहिए, तो उसी सेटिंग पर 90 FPS का विकल्प देखें। '
+                '<a href="https://bgmi.helpshift.com/hc/en/6-bgmi/faq/709-guide-on-enabling-90-fps/">'
+                'BGMI की 90 FPS सहायता</a> के मुताबिक विकल्प दिखना ज़रूरी है। वह पूरे मैच का नतीजा नहीं है।</li>'
+                '<li><strong>दूसरी जाँच: मैच के आख़िरी हिस्से का FPS।</strong> उसी फ़ोन और सेटिंग का '
+                '20–30 मिनट का टेस्ट देखें, खासकर जब फ़ोन गरम हो चुका हो। '
+                'अगर वीडियो में गेम का मापा FPS नहीं दिखता, तो उसे 90 FPS का सबूत न मानें। '
+                '<a href="https://bgmi.helpshift.com/hc/en/6-bgmi/faq/626-why-am-i-experiencing-frame-drop/">'
+                'BGMI की मदद: गर्मी में फ्रेम क्यों गिरते हैं</a>।</li></ol>'
+                '<p>मिसाल के लिए, <a href="https://www.realme.com/in/realme-16x-5g/specs">realme India</a> '
+                'ने 16x 5G की स्क्रीन के लिए अधिकतम 144 Hz लिखा है। इससे BGMI में 90 FPS या 120 FPS साबित नहीं होता। '
+                'हमने इन फ़ोनों का BGMI FPS नहीं मापा है।</p></section>'
             )
         elif gaming_upgrade_hi:
             body += (
@@ -1748,6 +1785,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if bgmi_hz_hi:
+        focus = dict(focus, faq=[
+            (*focus["faq"][0][:3], "पहले जिस ग्राफ़िक्स सेटिंग पर खेलते हैं, वही चुनें। फिर वहाँ दिए FPS विकल्प देखें; दूसरी ग्राफ़िक्स सेटिंग पर सूची अलग हो सकती है।"),
+            (*focus["faq"][1][:3], "हाँ, फ़ोन गरम हो सकता है। गर्मी के साथ फ्रेम गिर भी सकते हैं; सिर्फ़ स्क्रीन का Hz देखकर इसका पता नहीं चलता।"),
+        ])
+        faq = faq_html(focus, hi)
     if camera_test_hi:
         faq = faq.replace("ट्यूबलाइट में अंदर की एक फोटो, किसी चलते बच्चे या पालतू की एक फोटो, और चलते हुए छोटा वीडियो लें। उन्हें उसी फोन और अपने अभी के फोन पर मिलाएँ।",
                           'फ़ोटो के लिए <a href="#answer-method">ऊपर वाली दो-फ़ोटो जाँच</a> करें। वीडियो ज़रूरी है तो चलते हुए छोटी क्लिप भी लें और चेहरा, फ्रेम का हिलना और आवाज़ देखें।')
@@ -1775,7 +1818,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
-                                    (gaming_upgrade_link(c) if gaming_upgrade_hi else
+                                    (bgmi_hz_link(c) if bgmi_hz_hi else
+                                     gaming_upgrade_link(c) if gaming_upgrade_hi else
                                      gaming_budget_link(c) if gaming_budget_hi else
                                      samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
                                      compact.link(c) if compact_hi else
@@ -1898,6 +1942,8 @@ def publish_answers(destination):
                 search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
                                  else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
                                 if student_focus else meta_description(title,rows,hi))
+                if hi and buyer_query == "phone for bgmi under 30000":
+                    search_summary = "₹30,000 तक BGMI फ़ोन चुनें: स्क्रीन के Hz, गेम में 90 FPS का विकल्प और लंबे मैच में मापा FPS अलग-अलग जाँचें।"
                 if hi and buyer_query == TARGET_5G_30000:
                     search_summary = ("₹30,000 से कम के 5G फ़ोन: realme NARZO 100x और POCO X7 Pro की बैटरी, स्क्रीन और 13 दिसंबर को दर्ज कीमतें देखें। कम बजट के विकल्प भी तुलना में हैं।")
                 if not hi and buyer_query == TARGET_5G_30000:
