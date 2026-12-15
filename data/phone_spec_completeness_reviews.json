@@ -14363,7 +14363,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "222 g"
+          "value": "222 g",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
         },
         "battery_capacity_description": {
           "label": "Battery capacity",
@@ -14371,7 +14374,7 @@
         },
         "wired_charge_reference": {
           "label": "Wired charging",
-          "value": "90 W Turbo Charging; up to 22.5 W wired reverse charging"
+          "value": "90 W Turbo Charging"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -14404,9 +14407,9 @@
         },
         "reverse_charging": {
           "label": "Reverse charging",
-          "value": "Up to 22.5 W reverse output on the reviewed Phantom Black India 12 GB / 256 GB listing.",
+          "value": "22.5 W",
           "source_url": "https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "charging_port": {
@@ -14485,11 +14488,17 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 205 g"
+          "value": "205.39 g",
+          "checked_on": "2026-12-15",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
         },
         "storage_options": {
           "label": "Storage configurations",
@@ -14575,7 +14584,7 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C"
         },
         "weight": {
           "label": "Weight",
@@ -14602,9 +14611,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Olive Twilight 6 GB / 128 GB India listing.",
+          "value": "Supported (Olive Twilight 6 GB / 128 GB)",
           "source_url": "https://www.flipkart.com/poco-m7-pro-5g-olive-twilight-128-gb/p/itm39b8c2a99ab7d",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "bluetooth": {
@@ -14628,7 +14637,7 @@
         },
         "display_resolution": {
           "label": "Display resolution",
-          "value": "2400 × 1080",
+          "value": "2400 × 1080 pixels",
           "source_url": "https://www.mi.com/global/product/poco-m7-pro-5g/specs/"
         }
       }
@@ -14708,9 +14717,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "225 g (Black, 6 GB / 128 GB India listing)",
+          "value": "225 g (Black, 6 GB / 128 GB)",
           "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -14732,9 +14742,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Black 6 GB / 128 GB India MZB0NB3IN listing.",
+          "value": "Supported (Black 6 GB / 128 GB, MZB0NB3IN)",
           "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "bluetooth": {
@@ -14820,8 +14830,9 @@
         "weight": {
           "label": "Weight",
           "value": "175 g",
-          "source_kind": "exact_launch_report",
-          "source_url": "https://www.fonearena.com/blog/419075/poco-x6-neo-price-india-specifications.html"
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x6-neo-5g-astral-black-128-gb/p/itm62ea93415afb4",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -14910,9 +14921,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "190 g (Yellow, 8 GB / 256 GB India listing)",
+          "value": "190 g (Yellow, 8 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x6-pro-5g-yellow-512-gb/p/itm46a0b51f57a68",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15000,9 +15012,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "195 g (Nebula Green, 12 GB / 256 GB; India 6,550 mAh listing)",
+          "value": "195 g (Nebula Green, 12 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15097,9 +15110,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "195 g (Nebula Green, 12 GB / 256 GB; India 6,550 mAh listing)",
+          "value": "195 g (Nebula Green, 12 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x7-pro-5g/p/itm8fdd9bc638443",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15196,9 +15210,10 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "226 g (Indian 9,000 mAh model, selected India listings)",
+          "value": "226 g (Black, 8 GB / 256 GB)",
           "source_url": "https://www.flipkart.com/poco-x8-5g-black-256-gb/p/itm54d793f4001d7?ov_redirect=true",
-          "source_kind": "exact_india_listing"
+          "source_kind": "exact_india_listing",
+          "checked_on": "2026-12-15"
         },
         "ram_type": {
           "label": "RAM type",
@@ -15214,9 +15229,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Fiery Orange 6 GB / 128 GB India listing (MZB0Q1BIN).",
+          "value": "Supported (Fiery Orange 6 GB / 128 GB, MZB0Q1BIN)",
           "source_url": "https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "sim_type": {
@@ -15364,9 +15379,9 @@
         },
         "usb_otg": {
           "label": "USB OTG",
-          "value": "Supported on the reviewed Black 8 GB / 128 GB India listing (MZB0Q26IN).",
+          "value": "Supported (Black 8 GB / 128 GB, MZB0Q26IN)",
           "source_url": "https://www.flipkart.com/poco-x8-power-black-128-gb/p/itm351aa5817ed35",
-          "checked_on": "2026-12-09",
+          "checked_on": "2026-12-15",
           "source_kind": "exact_india_listing"
         },
         "sim_type": {
