@@ -17243,7 +17243,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "display_resolution": {
           "label": "Display resolution",
@@ -17340,7 +17341,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "display_resolution": {
           "label": "Display resolution",
@@ -17538,7 +17540,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "comparison_software": {
           "label": "Software / security support",
@@ -17720,7 +17723,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -18106,7 +18110,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -18200,7 +18205,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -18322,10 +18328,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/"
         },
         "charging_port": {
-          "label": "Connector",
-          "value": "USB Type-C.",
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM layout",
@@ -18527,10 +18533,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/"
         },
         "charging_port": {
-          "label": "Connector",
-          "value": "USB Type-C.",
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Satellite positioning",
@@ -18696,7 +18702,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C with OTG"
+          "value": "USB Type-C (OTG)",
+          "checked_on": "2026-12-15"
         },
         "ram_type": {
           "label": "RAM type",
@@ -18795,7 +18802,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -19067,10 +19075,10 @@
           "checked_on": "2026-12-09"
         },
         "charging_port": {
-          "label": "Connector",
-          "value": "USB Type-C.",
+          "label": "USB port",
+          "value": "USB Type-C",
           "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM layout",
