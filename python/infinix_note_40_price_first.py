@@ -1,4 +1,5 @@
 """Price and wireless-charging guidance for the existing India X6852 detail."""
+from datetime import date
 from html import escape
 
 TITLE = "Infinix Note 40 5G price in India: 8/256 GB and wireless charging"
@@ -8,6 +9,9 @@ BLACK = OEM + "?variant=50170650165524"
 GOLD = OEM + "?variant=50170650231060"
 SPECS = "https://infinixmobiles.in/pages/note-40-5g-specs"
 FLIPKART = "https://www.flipkart.com/infinix-note-40-5g/p/itm72c4c7b7d8834"
+AMAZON_SEARCH = "https://www.amazon.in/s?k=Infinix+Note+40+5G+X6852+8GB+256GB"
+LAUNCH_ANNOUNCEMENT = "https://www.youtube.com/watch?v=w-2EcY76qBA"
+NOTE_50X_RETAIL = "https://www.flipkart.com/infinix-note-50x-5g-45w-charger-box-ai-sunset-spice-pink-128-gb/p/itm012aed121baec"
 GOLD_BOX = "https://www.flipkart.com/hi/infinix-note-40-5g/p/itm72c4c7b7d8834"
 NOTE_40X = "https://infinixmobiles.in/pages/note-40x-5g-specs"
 
@@ -24,8 +28,16 @@ def supports(model, checked):
 
 def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
     name = escape(model["name"])
+    def dated(value):
+        day = date.fromisoformat(value)
+        return f'<time datetime="{day.isoformat()}">{day.day} {day:%b %Y}</time>'
+
+    launch_price = escape(model["historical_launch_price"].rstrip("."))
+    price_cta = "Check today’s price at retailers"
     rows = (
-        ("Price", "See dated records above", "See dated price on its page", "See dated price on its page"),
+        ("Price", f'<a href="{FLIPKART}">{price_cta}</a>',
+         f'<a href="{hub}infinix-note-40x-5g/#india-price-availability">{price_cta}</a>',
+         f'<a href="{NOTE_50X_RETAIL}">{price_cta}</a>'),
         ("Processor", "Dimensity 7020", "Dimensity 6300", "Dimensity 7300 Ultimate"),
         ("Camera", "108 MP main · 32 MP front", "108 MP main · 8 MP front", "50 MP main · 8 MP front"),
         ("Battery", "5,000 mAh typical", "5,000 mAh", "5,500 mAh typical"),
@@ -38,26 +50,50 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 .u15 .x6852-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .x6852-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+#india-price-availability .u15-actions{{padding:.3rem .6rem .65rem}}
+#india-price-availability .compare-button{{color:#fff}}
+#india-price-availability .x6852-heading{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.x6852-launch-note{{margin:.4rem 0 .7rem}}
+.x6852-launch-note summary{{min-height:44px;display:inline-flex;align-items:center;gap:.2rem;cursor:pointer}}
+.x6852-launch-star{{font-size:1.2rem;font-weight:700}}
+.x6852-print-note{{display:none}}
+#india-phone-evidence-audit .spec-tile strong{{white-space:normal}}
+#india-phone-evidence-audit .spec-rows li{{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:1.1rem}}
+#india-phone-evidence-audit .spec-rows strong{{text-align:left}}
+#india-phone-evidence-audit :is(.spec-tile-label,.spec-rows li>span)::after{{content:":"}}
+@media(max-width:430px){{
+  #india-phone-evidence-audit .spec-rows li{{grid-template-columns:1fr;row-gap:.2rem}}
+}}
+@media print{{
+  .x6852-scroll{{overflow:visible!important}}
+  .u15 #buyer-comparison table{{min-width:0}}
+  .x6852-launch-note{{display:none}}
+  .x6852-print-note{{display:block}}
+  #india-phone-evidence-audit .spec-tile strong,#india-phone-evidence-audit .spec-tile small{{white-space:normal}}
+  #india-phone-evidence-audit .spec-rows li{{display:grid;column-gap:.75rem}}
+  #india-phone-evidence-audit .spec-badge{{display:inline-block;margin-right:.4rem}}
+}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .x6852-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
-<div><h1>{name} price in India and variants</h1>
-<p>Infinix India showed <strong>₹17,999</strong> for <strong>8 GB / 256 GB · Obsidian Black (X6852)</strong> on <time datetime="{checked}">5 Dec 2026 IST</time>, with “Notify me”. That is an older record. This audit did not verify a checkout price under ₹15,000.</p></div>
+<div><h1>{name} price in India and variants</h1></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
-<section id="india-price-availability"><h2>{name} price and India variants</h2>
+<section id="india-price-availability"><h2 class="x6852-heading">Variant prices</h2>
 <div class="x6852-scroll" tabindex="0" role="region" aria-label="{name} variant price records"><table>
-<caption>India 8/256 GB listing evidence, not current offers</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead><tbody>
-<tr><th scope="row">8 GB + 256 GB · Obsidian Black or Titan Gold</th><td><a href="{FLIPKART}">₹19,999</a> · Flashstar Commerce, 5 Dec 2026 IST. The saved price record does not specify colour.</td><td>No exact price verified</td></tr>
-</tbody></table></div>
-<p>The <a href="{BLACK}">₹17,999 “Notify me” reference</a> was for Obsidian Black on the Infinix India store, not Flipkart. Infinix lists <a href="{GOLD}">Titan Gold</a> with the same 8 GB physical RAM and 256 GB storage. No checkout PIN was verified. Both recorded prices were above ₹15,000.</p>
-<details><summary>Historical launch price</summary><p><a href="{escape(model['launch_source'])}">India launch {escape(model['launch_date'])}</a> · first sale {escape(model['sale_date'])}. {escape(model['historical_launch_price'])} The launch price is not a current offer.</p></details></section>
-<section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current instant bank discount or coupon was verified for this exact model. If wireless charging is your reason to buy, compare the delivered phone price and any separate pad cost before counting a discount.</p>
-<p><a class="compare-button" href="{FLIPKART}">Check latest price on Flipkart</a></p></section>
+<caption>Recorded prices, not live offers</caption><thead><tr><th scope="col">India variant</th><th scope="col">Flipkart recorded price</th></tr></thead><tbody>
+<tr><th scope="row">8 GB physical RAM and 256 GB storage (X6852)<br>Obsidian Black / Titan Gold</th><td><a href="{FLIPKART}">₹19,999</a> · {dated(checked)} (IST)<br><small>Colour not recorded.</small></td></tr>
+</tbody></table>
+<div class="u15-actions"><a class="compare-button" href="{FLIPKART}">Check price on Flipkart</a><a class="compare-button" href="{AMAZON_SEARCH}">Search on Amazon</a></div></div>
+<p><strong>Infinix India:</strong> ₹17,999 · <a href="{BLACK}">Obsidian Black</a> · {dated(checked)} (IST) · “Notify me”. <a href="{GOLD}">View Titan Gold</a> (8/256 GB).</p>
+<details class="x6852-launch-note"><summary><span>Historical launch price: {launch_price}</span> <span class="x6852-launch-star" aria-label="price note">*</span></summary>
+<p><a href="{LAUNCH_ANNOUNCEMENT}">India launch: {dated(model["launch_date"])}</a> · <a href="{escape(model["launch_source"])}">First sale: {dated(model["sale_date"])}</a>.<br>* This is not the current price. <a href="{FLIPKART}">Check today’s price on Flipkart.</a></p></details>
+<p class="x6852-print-note">Historical launch price: {launch_price}* · India launch: {dated(model["launch_date"])} · First sale: {dated(model["sale_date"])}.<br>* This is not the current price. <a href="{FLIPKART}">Check today’s price on Flipkart.</a></p>
+</section>
+<section id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>For instant bank discounts or coupons, check the retailer’s listing or the <a href="{OEM}">official Infinix India store</a>. If wireless charging is your reason to buy, compare the delivered phone price and any separate pad cost before counting a discount.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="x6852-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want to put the phone down to charge at your desk. <a href="{SPECS}">Infinix India</a> lists up to 15 W wireless charging for X6852 with compatible equipment.</li>

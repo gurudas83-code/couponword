@@ -78,13 +78,19 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not note_40_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2>', page), [
+        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2(?: [^>]*)?>', page), [
             "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
         ])
         for expected in ("₹17,999", "₹19,999", "2026-12-05", "Notify me", "X6852", "X6838",
-                         "15 W wireless", "33 W wired", "The saved price record does not specify colour",
+                         "15 W wireless", "33 W wired", "Colour not recorded.",
+                         "Check price on Flipkart", "Search on Amazon", 'datetime="2024-06-21"',
+                         'datetime="2024-06-26"', "This is not the current price.",
                          "Adapter wattage is not listed", "a wireless charging pad is not listed"):
             self.assertIn(expected, page)
+        self.assertLess(page.index('id="india-price-availability"'), page.index("₹17,999"))
+        self.assertEqual(page.count("₹17,999"), 1)
+        self.assertEqual(page.count("Check today’s price at retailers"), 3)
+        self.assertNotIn("See dated records above", page)
         self.assertNotIn('"@type": "Offer"', page)
         for changes in ({"observed_inr": 14999}, {"exact_variant": "8/256 Titan Gold"},
                         {"checkout_pin_verified": True}, {"listing_notes": ""}, {"secondary_listing": ""}):
@@ -403,7 +409,11 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                         self.assertIn("Retailer inventory signal displayed", page)
                     self.assertNotRegex(page.lower(), r"limited stock|\b(?:one|[12]) left\b")
                 self.assertIn('href="' + models[card["model_key"]]["manufacturer"].replace("&", "&amp;") + '"', page)
-                self.assertIn("were not verified at checkout" if priority else "No checkout PIN was verified", page)
+                if note_40_price_first:
+                    self.assertIn("Recorded prices, not live offers", page)
+                    self.assertIn("Check the PIN-specific total", page)
+                else:
+                    self.assertIn("were not verified at checkout" if priority else "No checkout PIN was verified", page)
                 self.assertIn("Historical launch price", page)
                 self.assertNotIn('"@type": "Offer"', page)
                 if "noindex,follow" not in page:
