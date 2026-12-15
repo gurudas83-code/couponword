@@ -16316,7 +16316,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16340,9 +16341,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "6,235 mAh minimum; 6,300 mAh is typical on the India narzo 80 Lite 4G.",
+          "value": "6235 mAh (minimum) / 6300 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16356,7 +16357,8 @@
         },
         "storage_options": {
           "label": "Maker-listed storage options",
-          "value": "RAM 4 GB / 6 GB; storage 64 GB / 128 GB"
+          "value": "64 GB / 128 GB",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -16401,7 +16403,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -16435,9 +16438,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.47 Wh); 7,000 mAh typical on the India narzo 100 Lite 5G.",
+          "value": "6820 mAh (rated, 26.47 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16506,7 +16509,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -16540,9 +16544,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.47 Wh); 7,000 mAh typical on the India narzo 100 Lite 5G.",
+          "value": "6820 mAh (rated, 26.47 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16608,7 +16612,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "nfc": {
           "label": "NFC",
@@ -16651,9 +16656,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "7,780 mAh rated (30.50 Wh), single-cell; 8,000 mAh typical on the India narzo 100x 5G.",
+          "value": "7780 mAh (rated, 30.50 Wh, single cell) / 8000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16719,7 +16724,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16799,7 +16805,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
@@ -16817,9 +16824,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,860 mAh minimum on the India realme P3 5G.",
+          "value": "5860 mAh (minimum) / 6000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p3-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16872,7 +16879,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
@@ -16900,9 +16908,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "5,860 mAh rated.",
+          "value": "5860 mAh (rated) / 6000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p3-ultra/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -16962,7 +16970,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "wired_charge_reference": {
           "label": "Wired charging",
@@ -17010,9 +17019,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.47 Wh).",
+          "value": "6820 mAh (rated, 26.47 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -17059,7 +17068,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
@@ -17098,9 +17108,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "9,750 mAh rated (36.27 Wh).",
+          "value": "9750 mAh (rated, 36.27 Wh) / 10001 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -17161,7 +17171,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -17185,9 +17196,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "6,830 mAh minimum.",
+          "value": "6830 mAh (minimum) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
