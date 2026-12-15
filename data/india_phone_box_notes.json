@@ -1,4 +1,305 @@
 {
+  "google|pixel 10": {
+    "source": "https://store.google.com/in/product/pixel_10_specs?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "45 W USB-C wall charger is sold separately",
+        "45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "Google Store India 45 W USB-C charger",
+        "Google Store India का 45 W USB-C चार्जर"
+      ]
+    ],
+    "fit_note": [
+      "This is an optional compatible charger, not the phone’s tested charging speed or a box item.",
+      "यह अलग से मिलने वाला संगत चार्जर है, फ़ोन की जाँची हुई चार्जिंग स्पीड या बॉक्स का सामान नहीं।"
+    ]
+  },
+  "google|pixel 10a": {
+    "source": "https://store.google.com/in/product/pixel_10a?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "45 W USB-C wall charger is sold separately",
+        "45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "Google Store India 45 W USB-C charger",
+        "Google Store India का 45 W USB-C चार्जर"
+      ]
+    ],
+    "fit_note": [
+      "This is an optional compatible charger, not the phone’s tested charging speed or a box item.",
+      "यह अलग से मिलने वाला संगत चार्जर है, फ़ोन की जाँची हुई चार्जिंग स्पीड या बॉक्स का सामान नहीं।"
+    ]
+  },
+  "google|pixel 11": {
+    "source": "https://store.google.com/in/product/pixel_11?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "45 W USB-C wall charger is sold separately",
+        "45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "Google Store India 45 W USB-C charger",
+        "Google Store India का 45 W USB-C चार्जर"
+      ]
+    ],
+    "fit_note": [
+      "This is an optional compatible charger, not the phone’s tested charging speed or a box item.",
+      "यह अलग से मिलने वाला संगत चार्जर है, फ़ोन की जाँची हुई चार्जिंग स्पीड या बॉक्स का सामान नहीं।"
+    ]
+  },
+  "google|pixel 11 pro": {
+    "source": "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN",
+    "included": [
+      [
+        "1 m USB-C to USB-C cable (USB 2.0)",
+        "1 मीटर USB-C से USB-C केबल (USB 2.0)"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ]
+    ],
+    "excluded": [
+      [
+        "45 W USB-C wall charger is sold separately",
+        "45 W USB-C वॉल चार्जर अलग से मिलता है"
+      ]
+    ],
+    "options": [
+      [
+        "https://store.google.com/in/product/google_usb_c_45w_charger?hl=en-IN",
+        "Google Store India 45 W USB-C charger",
+        "Google Store India का 45 W USB-C चार्जर"
+      ]
+    ],
+    "fit_note": [
+      "This is an optional compatible charger, not the phone’s tested charging speed or a box item.",
+      "यह अलग से मिलने वाला संगत चार्जर है, फ़ोन की जाँची हुई चार्जिंग स्पीड या बॉक्स का सामान नहीं।"
+    ]
+  },
+  "infinix|gt 30 pro": {
+    "source": "https://www.flipkart.com/infinix-gt-30-pro-5g-dark-flare-256-gb/p/itmd4bc1852572b9",
+    "included": [
+      [
+        "Dark Flare 8 GB / 256 GB (X6873) reviewed Flipkart pack: handset",
+        "Dark Flare 8 GB / 256 GB (X6873) के जाँचे गए Flipkart पैक: फ़ोन"
+      ],
+      [
+        "45 W in-box adapter, as listed by Flipkart",
+        "Flipkart की सूची में 45 W अडैप्टर"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "Protective film",
+        "स्क्रीन की प्रोटेक्टिव फ़िल्म"
+      ],
+      [
+        "TPU protective case",
+        "TPU प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick-start and warranty cards",
+        "क्विक-स्टार्ट और वारंटी कार्ड"
+      ],
+      [
+        "GT Verse card",
+        "GT Verse कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "This is the listed standard pack for the exact variant. A separate wireless pad or gaming kit is not confirmed.",
+      "यह इसी वेरिएंट की सामान्य बॉक्स सूची है। वायरलेस पैड या गेमिंग किट की पुष्टि नहीं है।"
+    ]
+  },
+  "infinix|hot 11": {
+    "source": "https://www.flipkart.com/infinix-hot-11-7-purple-64-gb/p/itmd3fa090280783",
+    "included": [
+      [
+        "Silver Wave 4 GB / 64 GB (X662) reviewed Flipkart pack: handset",
+        "Silver Wave 4 GB / 64 GB (X662) के जाँचे गए Flipkart पैक: फ़ोन"
+      ],
+      [
+        "Power adapter (the listing does not state adapter wattage)",
+        "पावर अडैप्टर (लिस्टिंग में अडैप्टर की वॉट रेटिंग नहीं है)"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "TPU protective case",
+        "TPU प्रोटेक्टिव केस"
+      ],
+      [
+        "Protective screen guard",
+        "स्क्रीन गार्ड"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick-start and warranty cards",
+        "क्विक-स्टार्ट और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "The selected listing body identifies Silver Wave X662 even when the link text differs. This is not Hot 11 2022.",
+      "लिंक में दूसरा रंग हो सकता है, लेकिन चुनी गई लिस्टिंग Silver Wave X662 की है। यह Hot 11 2022 नहीं है।"
+    ]
+  },
+  "infinix|hot 30i": {
+    "source": "https://www.flipkart.com/infinix-hot-30i/p/itm8b42a43b35895",
+    "included": [
+      [
+        "Diamond White 8 GB / 128 GB (X669C) reviewed Flipkart pack: handset",
+        "Diamond White 8 GB / 128 GB (X669C) के जाँचे गए Flipkart पैक: फ़ोन"
+      ],
+      [
+        "Power adapter (the listing does not state adapter wattage)",
+        "पावर अडैप्टर (लिस्टिंग में अडैप्टर की वॉट रेटिंग नहीं है)"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "TPU protective case",
+        "TPU प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick-start and warranty cards",
+        "क्विक-स्टार्ट और वारंटी कार्ड"
+      ],
+      [
+        "Xclub card",
+        "Xclub कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "The India retailer’s box list names an adapter without an output rating. Check the selected pack.",
+      "भारतीय लिस्टिंग बॉक्स में अडैप्टर बताती है, उसकी वॉट रेटिंग नहीं। अपना चुना पैक जाँचें।"
+    ]
+  },
+  "infinix|hot 50 5g": {
+    "source": "https://www.flipkart.com/infinix-hot-50-5g-dreamy-purple-128-gb/p/itm61d8bc127842c",
+    "included": [
+      [
+        "Vibrant Blue 8 GB / 128 GB (X6720) reviewed Flipkart pack: handset",
+        "Vibrant Blue 8 GB / 128 GB (X6720) के जाँचे गए Flipkart पैक: फ़ोन"
+      ],
+      [
+        "Power adapter (the listing does not state adapter wattage)",
+        "पावर अडैप्टर (लिस्टिंग में अडैप्टर की वॉट रेटिंग नहीं है)"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "TPU protective case",
+        "TPU प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick-start and warranty cards",
+        "क्विक-स्टार्ट और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "Use the selected variant, not the URL colour. Charging specifications alone do not verify the box adapter rating.",
+      "URL में लिखे रंग के बजाय चुना वेरिएंट मिलाएँ। फ़ोन की चार्जिंग से बॉक्स के अडैप्टर की रेटिंग तय नहीं होती।"
+    ]
+  },
+  "infinix|hot 70 pro 5g": {
+    "source": "https://www.flipkart.com/infinix-hot-70-pro-5g-thermo-orange-128-gb/p/itmc910721eaed88?BU=Mixed&pageUID=1788520561721",
+    "included": [
+      [
+        "Silk Glow Purple 6 GB / 128 GB (X6896) reviewed Flipkart pack: handset",
+        "Silk Glow Purple 6 GB / 128 GB (X6896) के जाँचे गए Flipkart पैक: फ़ोन"
+      ],
+      [
+        "Power adapter (the listing does not state adapter wattage)",
+        "पावर अडैप्टर (लिस्टिंग में अडैप्टर की वॉट रेटिंग नहीं है)"
+      ],
+      [
+        "USB-C cable",
+        "USB-C केबल"
+      ],
+      [
+        "TPU protective case",
+        "TPU प्रोटेक्टिव केस"
+      ],
+      [
+        "SIM eject tool",
+        "SIM निकालने का पिन"
+      ],
+      [
+        "Quick-start and warranty cards",
+        "क्विक-स्टार्ट और वारंटी कार्ड"
+      ]
+    ],
+    "fit_note": [
+      "Flipkart selects Silk Glow Purple in the reviewed pack; the URL says Thermo Orange. The 45 W phone charging claim is separate.",
+      "जाँची गई लिस्टिंग Silk Glow Purple चुनती है, भले URL में Thermo Orange हो। 45 W फ़ोन की चार्जिंग क्षमता है।"
+    ]
+  },
   "poco|x8 power 5g": {
     "source": "https://www.flipkart.com/poco-x8-power-5g-black-128-gb/p/itmfa3bb120ffe34",
     "included": [
