@@ -125,3 +125,6 @@
 /* A model with no cleared photo gets a full-width text card. */
 .phone-watch-card.phone-watch-card-text {grid-template-columns:minmax(0,1fr)}
 .phone-watch-brand-reference{margin-top:1rem;padding:.7rem .85rem;border:1px solid #dce5da;border-radius:10px;background:#f7faf6;color:#395243;font-size:.85rem}
+
+.phone-watch-history{margin:.5rem 0 0;padding:.45rem .6rem;border-radius:8px;background:#f1f6ff;color:#1d3557;font-size:.85rem;line-height:1.4}
+@media (prefers-color-scheme:dark){.phone-watch-history{background:#1c2a3d;color:#dbe7ff}}

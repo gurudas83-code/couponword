@@ -168,6 +168,50 @@ def collect(previous, rows, cards, client, now, pause=time.sleep):
     return previous
 
 
+HISTORY_DAYS = 180
+
+
+def record_history(snapshot):
+    """Keep one dated lowest in-stock price per phone variant (append-only, pruned)."""
+    history = snapshot.setdefault("history", {})
+    for key, stores in (snapshot.get("stores") or {}).items():
+        for platform, observed in (stores or {}).items():
+            if platform not in PLATFORMS or observed.get("last_attempt") != "checked":
+                continue
+            try:
+                day = str(datetime.fromisoformat(observed["checked_at"]).astimezone(IST).date())
+            except (KeyError, TypeError, ValueError):
+                continue
+            for offer in observed.get("offers", []):
+                price, variant = offer.get("price"), offer.get("variant")
+                if (type(price) not in (int, float) or price <= 0 or not variant
+                        or offer.get("availability") != "in_stock" or offer.get("conditional_price")):
+                    continue
+                days = history.setdefault(key, {}).setdefault(variant, {})
+                if day not in days or price < days[day][0]:
+                    days[day] = [price, platform]
+    cutoff = str(datetime.now(IST).date() - timedelta(days=HISTORY_DAYS))
+    for variants in history.values():
+        for variant, days in list(variants.items()):
+            variants[variant] = {d: v for d, v in sorted(days.items()) if d >= cutoff}
+            if not variants[variant]:
+                del variants[variant]
+    return snapshot
+
+
+def render_history(history, variant):
+    days = (history or {}).get(variant) or {}
+    if len(days) < 2:
+        return ""
+    low_day, (low, low_store) = min(days.items(), key=lambda item: (item[1][0], item[0]))
+    high = max(value[0] for value in days.values())
+    first = datetime.fromisoformat(min(days)).strftime("%d %b")
+    low_label = datetime.fromisoformat(low_day).strftime("%d %b %Y")
+    return (f'<p class="phone-watch-history"><strong>Price history</strong> · {esc(variant)}: '
+            f'lowest ₹{low:,.0f} on {esc(low_store)} ({esc(low_label)}), highest ₹{high:,.0f} · '
+            f'{len(days)} days checked since {esc(first)}</p>')
+
+
 def amazon_search_url(name):
     return "https://www.amazon.in/s?k=" + quote_plus(name) + "&tag=guru07cc-21"
 
@@ -815,8 +859,9 @@ def publish(output, snapshot_path=None):
         for store in PLATFORMS:
             _, prices = displayable_prices(store, observations.get(store, {}), now)
             if prices:
-                price_candidates.append((prices[0][0], store))
+                price_candidates.append((prices[0][0], store, prices[0][2]))
         cheapest_store = min(price_candidates)[1] if price_candidates else None
+        history_note = render_history(data.get("history", {}).get(key), min(price_candidates)[2]) if price_candidates else ""
         in_stock_count += bool(price_candidates)
         model_research = research["models"].get(key, {})
         brand_row = brand_reviews.get(key)
@@ -857,7 +902,7 @@ def publish(output, snapshot_path=None):
         groups[group].append(
             f'<article class="phone-watch-card" id="watch-{re.sub(r"[^a-z0-9]+", "-", key).strip("-")}">' + model_image +
             f'<div class="phone-watch-details">{badge}<h2><button type="button" data-phone-dialog="{dialog_id}" aria-haspopup="dialog">{esc(name)}</button></h2><p>{source}</p>'
-            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul>{brand_note}</div>' +
+            f'{model_details}{internal_link}<ul aria-label="{esc(name)} retailer options">{shop_links}</ul>{history_note}{brand_note}</div>' +
             render_spec_dialog(dialog_id, name, card, spec_reviews.get(key, {}), graphics_card=media.get(key)) + '</article>'
         )
     render_home_watch(output, rows, cards, media, stores, now)
@@ -934,7 +979,7 @@ def publish(output, snapshot_path=None):
     target = output / ROUTE.lstrip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     html = doc("India Top 30 Phones · Price Watch", "Dated Amazon, Flipkart and Croma price observations for selected India phones.", ROUTE, page, render_watch_schema(rows, cards))
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=source-priority-v3"><script defer src="/assets/phone-watch-dialog.js?v=brand-fallback"></script>\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/phone-watch-grid.css?v=price-history-v1"><script defer src="/assets/phone-watch-dialog.js?v=brand-fallback"></script>\n</head>'), encoding="utf-8")
     target = output / SNAPSHOT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -995,6 +1040,7 @@ def main():
         else:
             previous["run_status"] = "missing_provider_secret"
         print(json.dumps({key: previous.get(key) for key in ("attempted_on", "calls_attempted", "run_status")}))
+    record_history(previous)
     args.output.write_text(json.dumps(previous, ensure_ascii=False), encoding="utf-8")
 
 
