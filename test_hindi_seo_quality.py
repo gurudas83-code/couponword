@@ -64,6 +64,17 @@ class HindiSEOContracts(unittest.TestCase):
         cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
 
+    def test_hindi_40k_gaming_explains_when_extra_budget_helps(self):
+        route = "/hi/answers/gaming-phone-under-40000/"
+        html = get(route)
+        self.assertIn(SITE + route, self.sitemap)
+        self.assertIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", html)
+        self.assertIn("आख़िरी दस मिनट", html)
+        self.assertIn("https://www.oneplus.in/12r/specs", html)
+        self.assertIn("https://www.vivo.com/in/products/param/t5-5g", html)
+        self.assertIn("/phones/all/#oneplus-12r", html)
+        self.assertNotIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", get("/answers/gaming-phone-under-40000/"))
+
     def test_hindi_budget_gaming_explains_hz_without_reindexing(self):
         route = "/hi/answers/gaming-phone-under-20k/"
         body = get(route)

@@ -1129,6 +1129,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     timed_topup_hi = hi and charging
 
     gaming_budget_hi = hi and norm(g["query"]) == "gaming phone under 20k"
+    gaming_upgrade_hi = hi and norm(g["query"]) == "gaming phone under 40000"
 
     def gaming_budget_link(card):
         slug = {
@@ -1146,6 +1147,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         if card["model_key"] == "realme|p3":
             return "/hi/phones/model-specs/realme-p3/"
         return _page_link(card, hi) or _page_link(card, False) or (f"/phones/all/#{slug}" if slug else None)
+
+    def gaming_upgrade_link(card):
+        fragment = {
+            "realme 16x 5G": "realme-16x-5g",
+            "realme NARZO 100x 5G": "realme-narzo-100x-5g-midnight",
+            "realme P4R 5G": "realme-p4r-5g",
+            "realme P4x": "realme-p4x",
+            "Tecno Pova Curve 2": "tecno-pova-curve-2",
+            "vivo T5 5G": "vivo-t5-5g",
+            "iQOO Z11x": "iqoo-z11x",
+            "Lava Agni 4": "lava-agni-4",
+            "Nothing Phone (2a)": "nothing-phone-2a",
+            "OnePlus 12R": "oneplus-12r",
+        }.get(display_model_title(card))
+        return gaming_budget_link(card) or (f"/phones/all/#{fragment}" if fragment else None)
 
     def timed_topup_link(card):
         detail = {
@@ -1180,6 +1196,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 "स्क्रीन का 120 या 144 Hz उसके बाद देखें।")
         direct = ("नीचे के बजट रिकॉर्ड पुराने हैं। टेबल ज़्यादा Hz से शुरू होती है ताकि स्क्रीन मिलाना आसान हो; "
                   "पहली पंक्ति का फ़ोन सबसे तेज़ गेमिंग फ़ोन साबित नहीं होता।")
+    if gaming_upgrade_hi:
+        reviewed = "2026-12-15"
+        lead = ("गेमिंग के लिए ₹40,000 तक खर्च करने से पहले तय करें कि ज़्यादा पैसे में क्या चाहिए: "
+                "मैच के आख़िर तक कम अटकना या उतने ही FPS पर बेहतर ग्राफ़िक्स।")
+        direct = ("₹30,000 के अंदर कोई फ़ोन आपकी पसंद की सेटिंग पर पूरा मैच ठीक चला देता है, तो सिर्फ़ 144 Hz के लिए "
+                  "बजट बढ़ाने की ज़रूरत नहीं। नीचे स्क्रीन के Hz का क्रम है, गेमिंग की रैंकिंग नहीं। "
+                  "बजट का आधार पुराने दाम हैं।")
     if timed_topup_hi and rows:
         direct = direct.replace(
             f"हमारे रिकॉर्ड में {len(rows)} फोन इस सवाल पर खरे उतरते हैं।",
@@ -1299,6 +1322,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें</a>।'
     if gaming_budget_hi:
         quick_action = ' <a href="#answer-method">चिपसेट, गेम सेटिंग और Hz का फर्क देखें</a>।'
+    if gaming_upgrade_hi:
+        quick_action = ' <a href="#answer-method">ज़्यादा पैसे देने से पहले दो जाँचें</a>।'
     if timed_topup_hi:
         quick_action = ' <a href="#answer-method">एक जैसे 20% से 80% वाले टेस्ट कैसे पहचानें?</a>'
     if same_capacity_hi:
@@ -1450,7 +1475,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
-        link = (gaming_budget_link if gaming_budget_hi else
+        link = (gaming_upgrade_link if gaming_upgrade_hi else
+                gaming_budget_link if gaming_budget_hi else
                 camera_zoom_link if camera_zoom_hi else
                 battery_carry_link if battery_carry_hi else
                 ois_walk_link if ois_walk_hi else
@@ -1465,7 +1491,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         )
         if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        if gaming_budget_hi:
+        if gaming_budget_hi or gaming_upgrade_hi:
             overview = re.sub(r"<caption>.*?</caption>",
                               "<caption>पुराने बजट रिकॉर्ड, स्क्रीन के दर्ज Hz के क्रम में। "
                               "यह गेमिंग रैंकिंग या आज के दामों की सूची नहीं है।</caption>", overview, count=1)
@@ -1514,6 +1540,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.usa.canon.com/kb/s/article/ART174642">Canon: हिलते विषय की सीमा</a> · '
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
+            )
+        elif gaming_upgrade_hi:
+            body += (
+                '<section id="answer-method"><h2>₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?</h2>'
+                '<ol><li><strong>मैच के आख़िर में कम अटकना चाहिए।</strong> अगर आपका लक्ष्य 60 FPS है, '
+                'तो दोनों फ़ोन पर वही गेम, वही ग्राफ़िक्स और 60 FPS की सेटिंग मिलाएँ। समीक्षा में सिर्फ़ औसत नहीं, '
+                'आख़िरी दस मिनट में बार-बार आने वाली रुकावटें भी देखें। लगातार स्मूद खेले तो कम दाम वाला फ़ोन रख सकते हैं।</li>'
+                '<li><strong>उतने ही FPS पर बेहतर ग्राफ़िक्स चाहिए।</strong> अगर दोनों Smooth पर ठीक चलते हैं, '
+                'तो ज़्यादा पैसे देने का कारण तभी है जब महँगा फ़ोन आपकी पसंद के बेहतर ग्राफ़िक्स पर भी उतना स्मूद चले। '
+                'फ़ोन का अलग गेम में टेस्ट या सिर्फ़ बेंचमार्क स्कोर इस बात का जवाब नहीं देगा।</li></ol>'
+                '<p><strong>इसी सूची की मिसाल:</strong> <a href="https://www.vivo.com/in/products/param/t5-5g">vivo T5 5G</a> '
+                'में 144 Hz और Dimensity 7500 Turbo है। <a href="https://www.oneplus.in/12r/specs">OnePlus 12R</a> '
+                'में 120 Hz और Snapdragon 8 Gen 2 है। ये निर्माता के स्पेक्स हैं; इनसे किसी का आज का दाम '
+                'या एक जैसे गेम में कौन बेहतर चलेगा, तय नहीं होता। '
+                '<a href="/hi/answers/gaming-phone-under-30000/">₹30,000 से कम के गेमिंग विकल्प पहले देखें</a>।</p></section>'
             )
         elif gaming_budget_hi:
             body += (
@@ -1734,7 +1775,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
-                                    (gaming_budget_link(c) if gaming_budget_hi else
+                                    (gaming_upgrade_link(c) if gaming_upgrade_hi else
+                                     gaming_budget_link(c) if gaming_budget_hi else
                                      samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
                                      compact.link(c) if compact_hi else
                                      simple_parents_link(c) if simple_parents_hi else
