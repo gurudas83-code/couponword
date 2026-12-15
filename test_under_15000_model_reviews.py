@@ -504,6 +504,18 @@ class ReviewedBudgetPages(unittest.TestCase):
             table = (pages / "compare/index.html").read_text()
             detail = (pages / "infinix-smart-20-4g/index.html").read_text()
             self.assertIn('id="smart20-listing"', detail)
+            section = detail.split('id="prices"', 1)[1].split('</section>', 1)[0]
+            variants, records = section.split('id="smart20-listing"', 1)
+            for value in ("MOBHNMEEHHA6JFGF", "Check 4/64 GB on Flipkart", "Check 4/128 GB on Flipkart"):
+                self.assertIn(value, variants)
+            self.assertNotIn("₹12,999", variants)
+            self.assertEqual(records.count('datetime="2026-12-12"'), 1)
+            self.assertEqual(records.count("₹12,999"), 2)
+            self.assertIn("₹14,499", records)
+            self.assertIn("out of stock (Notify me)", records)
+            self.assertIn("Historical launch price (not a current offer)", records)
+            self.assertIn('/karbonn-rebel-4g/#prices', detail)
+            self.assertIn('/infinix-note-50x-5g/#india-price-availability', detail)
             order = ('id="prices"', 'id="bank-offers"', 'id="before-you-pay"', 'id="buyer-verdict"',
                      'id="standout"', 'id="specs"', 'id="buyer-faq"', 'id="buyer-comparison"')
             self.assertEqual([detail.index(mark) for mark in order],
@@ -782,7 +794,8 @@ class ReviewedBudgetPages(unittest.TestCase):
             pack = json.loads(BOX_DATA.read_text(encoding="utf-8"))["exact|poco-c85-5g"]
             self.assertIn("33 W power adapter", _block([], pack, 0))
             self.assertIn("₹14,799 effective online listing, out of stock", pages["lava-shark-2-5g"])
-            self.assertIn("₹12,999 listing · out of stock", pages["infinix-smart-20-4g"])
+            self.assertIn("Sunlike Orange 4/64 · ₹12,999", pages["infinix-smart-20-4g"])
+            self.assertIn("out of stock (Notify me)", pages["infinix-smart-20-4g"])
             self.assertIn("No verified current price", pages["karbonn-rebel-4g"])
             self.assertIn("No verified current price", pages["lava-bold-n2-5g"])
 

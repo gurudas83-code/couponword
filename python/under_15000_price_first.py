@@ -1149,28 +1149,34 @@ def smart20_detail(model, hub, compare, artwork_caption):
 .u15 .smart20-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .smart20-table table{{min-width:33rem}}
 .u15 .smart20-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .compare-button{{white-space:normal;padding:.2rem .6rem}}
+.u15 .smart20-launch > summary{{cursor:pointer;padding:.4rem 0}}
+.u15 .smart20-launch > summary::marker{{font-size:0}}
+@media print{{.u15 .smart20-table{{overflow:visible}}.u15 #buyer-comparison .smart20-table table{{min-width:0}}.u15 .smart20-launch::details-content{{content-visibility:visible}}}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 .u15 .review-hero h1{{color:#fff}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-hero"><div><h1>{name} price in India and variants</h1>
-<p id="smart20-listing"><strong>₹{orange64:,} listing · out of stock</strong> on Infinix India for Sunlike Orange 4 GB / 64 GB on <time datetime="2026-12-12">12 Dec 2026</time>. The store showed <strong>Notify me</strong>, not a checkout price. This is the 4G X6840, with a 6.78-inch 120 Hz screen in a 7.7 mm body.</p></div>
+<p>India model X6840: 4G only, with a 6.78-inch 120 Hz screen in a 7.7 mm body.</p></div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div class="smart20-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>Same 4 GB physical RAM; choose from 64 GB and 128 GB</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flip64}">Check listing · Sunlike Orange</a></td><td>Exact listing not verified</td></tr>
-<tr><th scope="row">4 GB + 128 GB</th><td><a href="{flip}">Check listing · Polaris Titanium</a></td><td>Exact listing not verified</td></tr></tbody></table></div>
-<p id="buyer-variants">The 128 GB version gives you room for more downloads, not more physical RAM. Both use eMMC. Infinix lists a dedicated microSD slot for up to 2 TB. Match model X6840 rather than the similarly named Smart 20 HD.</p>
-<details><summary>Infinix India listing references and launch date</summary>
-<p>12 Dec 2026 store records, not available to order: <a href="{orange64_url}">Sunlike Orange 4/64 · ₹{orange64:,}</a>, <a href="{black64_url}">Shadow Black 4/64 · ₹{black64:,}</a> and <a href="{orange128_url}">Sunlike Orange 4/128 · ₹{orange128:,}</a>. No retailer checkout or delivery PIN was verified.</p>
+<caption>India variants and retailer links</caption>
+<thead><tr><th scope="col">RAM and storage</th><th scope="col">Retailer listing</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB · Sunlike Orange</th><td><a class="compare-button" href="{flip64}">Check 4/64 GB on Flipkart</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB · Polaris Titanium</th><td><a class="compare-button" href="{flip}">Check 4/128 GB on Flipkart</a></td></tr></tbody></table></div>
+<p id="buyer-variants">Both have 4 GB physical RAM. Choose 128 GB if you need more space for downloads. Both use eMMC and have a dedicated microSD slot for up to 2 TB. Match X6840, not Smart 20 HD.</p>
+<div id="smart20-listing">
+<p><strong>Infinix India records · <time datetime="2026-12-12">12 Dec 2026 IST</time> · out of stock (Notify me)</strong></p>
+<ul><li><a href="{orange64_url}">Sunlike Orange 4/64 · ₹{orange64:,}</a></li><li><a href="{black64_url}">Shadow Black 4/64 · ₹{black64:,}</a></li><li><a href="{orange128_url}">Sunlike Orange 4/128 · ₹{orange128:,}</a></li></ul>
+<p>No retailer checkout or delivery PIN was verified.</p></div>
+<details class="smart20-launch"><summary>★ Historical launch price (not a current offer)</summary>
 <p><a href="{escape(model["launch_source"], quote=True)}">India launch coverage</a>: {escape(model["launch_date"])}; first sale {escape(model["sale_date"])}. {escape(model["launch_price"])}</p></details></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No instant card discount or coupon is confirmed for either exact option. A no-cost EMI offer is not an instant discount; compare the final total and any financing fees before paying.</p>
-<p><a class="compare-button" href="{flip64}">Check latest price on Flipkart (4/64 GB)</a> · <a href="{flip}">Flipkart 4/128 GB listing</a> · <a href="{orange64_url}">Infinix India 4/64 listing</a></p>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Check your exact listing for an eligible card discount or coupon. A no-cost EMI offer is not an instant discount; compare the final total and fees.</p>
 <p id="before-you-pay">Verify the colour and memory on the product page, then enter your PIN and check stock, seller, warranty and the payable total. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -1200,7 +1206,7 @@ def smart20_detail(model, hub, compare, artwork_caption):
 <p>Check Karbonn Rebel 4G for a larger listed battery, or Infinix Note 50X 5G for mobile 5G and a higher listed charging limit. Battery capacity alone does not establish runtime.</p>
 <div class="smart20-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}karbonn-rebel-4g/">Karbonn Rebel 4G</a></th><th scope="col"><a href="{hub}infinix-note-50x-5g/">Infinix Note 50X 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated refs above</td><td>See dated refs on its buyer page</td><td>See dated refs on its buyer page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#prices">Check retailer options</a></td><td><a href="{hub}karbonn-rebel-4g/#prices">Check retailer options</a></td><td><a href="{hub}infinix-note-50x-5g/#india-price-availability">Check retailer options</a></td></tr>
 <tr><th scope="row">Processor</th><td>Helio G81 Ultimate</td><td>Helio G81</td><td>Dimensity 7300 Ultimate</td></tr>
 <tr><th scope="row">Camera</th><td>8 MP rear · 8 MP front</td><td>50 MP main · 5 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,200 mAh typical</td><td>7,000 mAh listed</td><td>5,500 mAh typical</td></tr></tbody></table></div></section>
