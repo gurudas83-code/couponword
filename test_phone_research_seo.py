@@ -158,7 +158,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn("Amazon price</th>", prices)
         for item in ("₹14,000 · Titanium", "out of stock when checked", "₹16,999 · Ultramarine (MRP ₹17,499)",
                      "skuId=8367", "skuId=8370", "skuId=8372", "No current card discount",
-                     "★ Historical India launch prices", "11 Apr 2025", "22 Apr 2025",
+                     "★ Historical launch prices", "11 Apr 2025", "22 Apr 2025",
                      "/iqoo-z9x-5g/#india-price-availability", "/iqoo-z10-lite-5g/#india-price-availability",
                      'id="india-phone-evidence-audit"', "iQOO Z10 Lite 5G"):
             self.assertIn(item, page)

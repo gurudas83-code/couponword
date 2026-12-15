@@ -44,7 +44,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <tr><th scope="row">8 GB + 128 GB</th><td><div class="z10x-actions"><a href="{mapping}8370">Check iQOO Store · Titanium</a></div></td></tr>
 <tr><th scope="row">8 GB + 256 GB</th><td><div class="z10x-actions"><a href="{mapping}8372">Check iQOO Store · Titanium</a></div></td></tr></tbody></table></div>
 <p id="buyer-variants">No dated price was verified for either 8 GB variant, and no exact Amazon price was verified. The iQOO Store’s exchange notice does not confirm stock.</p>
-<details class="z10x-history"><summary>★ Historical India launch prices: {escape(model["historical_launch_price"])}</summary>
+<details class="z10x-history"><summary>★ Historical launch prices: {escape(model["historical_launch_price"])}</summary>
 <p>These are launch prices, not today’s offers. India launch: <time datetime="{escape(model["launch_date"])}">11 Apr 2025</time> · first sale: <time datetime="{escape(model["sale_date"])}">22 Apr 2025</time>. <a href="#india-price-availability">Check retailer listings</a>.</p></details></section>
 <section id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>No current card discount or coupon was verified. No checkout PIN was verified. Count bank discounts and exchange separately in the order summary.</p></section>
