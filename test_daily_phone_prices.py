@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 import unittest
 
-from scripts.daily_phone_prices import IST, collect, planned_calls, render_store, render_upcoming_card, render_upcoming_page, worklist
+from scripts.daily_phone_prices import IST, collect, record_history, render_history, planned_calls, render_store, render_upcoming_card, render_upcoming_page, worklist
 
 
 class EmptyProvider:
@@ -83,6 +83,41 @@ class DailyPhonePriceTests(unittest.TestCase):
         card = render_upcoming_card(model, True)
         self.assertIn("13 Dec 2026", page)
         self.assertIn("Launched · 13 Dec 2026", card)
+
+class PriceHistoryTests(unittest.TestCase):
+    @staticmethod
+    def snapshot(day, price, platform="Flipkart", **extra):
+        offer = {"price": price, "variant": "8GB/128GB", "availability": "in_stock", **extra}
+        return {"stores": {"vivo|y31 5g": {platform: {
+            "last_attempt": "checked", "checked_at": f"{day}T17:05:00+05:30", "offers": [offer]}}}}
+
+    def test_history_keeps_one_lowest_price_per_day_and_variant(self):
+        today = datetime.now(IST).date()
+        data = {}
+        for offset, price in ((2, 15999), (1, 14999), (0, 15499)):
+            day = str(today - timedelta(days=offset))
+            data = record_history({**self.snapshot(day, price), "history": data.get("history", {})})
+            data = record_history({**self.snapshot(day, price + 500, "Amazon"), "history": data["history"]})
+        days = data["history"]["vivo|y31 5g"]["8GB/128GB"]
+        self.assertEqual(len(days), 3)
+        self.assertEqual(days[str(today - timedelta(days=1))], [14999, "Flipkart"])
+        note = render_history(data["history"]["vivo|y31 5g"], "8GB/128GB")
+        self.assertIn("lowest ₹14,999 on Flipkart", note)
+        self.assertIn("highest ₹15,999", note)
+        self.assertIn("3 days checked", note)
+
+    def test_history_skips_out_of_stock_conditional_and_old_days(self):
+        today = datetime.now(IST).date()
+        data = record_history(self.snapshot(today, 9999, availability="out_of_stock"))
+        data = record_history({**self.snapshot(today, 8999, conditional_price=True), "history": data["history"]})
+        self.assertEqual(data["history"], {})
+        old = record_history(self.snapshot(today - timedelta(days=400), 9999))
+        self.assertEqual(old["history"]["vivo|y31 5g"], {})
+
+    def test_single_day_shows_no_history_line(self):
+        data = record_history(self.snapshot(datetime.now(IST).date(), 9999))
+        self.assertEqual(render_history(data["history"]["vivo|y31 5g"], "8GB/128GB"), "")
+
 
 class HomepageSharedWatchTests(unittest.TestCase):
     def test_homepage_uses_same_fresh_exact_listing_and_keeps_original_check_date(self):
