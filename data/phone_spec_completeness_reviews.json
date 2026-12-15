@@ -15390,12 +15390,6 @@
           "label": "Front camera",
           "value": "20 MP"
         },
-        "weight": {
-          "label": "Weight",
-          "value": "218 g (India reviewed handset)",
-          "source_url": "https://indianexpress.com/article/technology/tech-reviews/poco-x8-pro-max-review-10636310/",
-          "source_kind": "independent_model_review"
-        },
         "ram_capacity": {
           "label": "Physical RAM",
           "value": "12 GB physical.",
@@ -15481,7 +15475,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -15489,7 +15484,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 196 g"
+          "value": "≈196 g",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15503,8 +15499,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "4880 mAh minimum; the typical rating is 5000 mAh.",
-          "source_url": "https://www.realme.com/in/realme-12-pro-plus/specs"
+          "value": "4880 mAh (minimum) / 5000 mAh (typical)",
+          "source_url": "https://www.realme.com/in/realme-12-pro-plus/specs",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Video recording",
@@ -15520,11 +15517,13 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.47 × 74.02 × ≈8.75 mm (H × W × D)"
+          "value": "161.47 × 74.02 × ≈8.75 mm",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB"
+          "value": "128 GB / 256 GB",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15559,7 +15558,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -15567,7 +15567,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 185.5 g leather or 190 g glass"
+          "value": "≈185.5 g (leather) / ≈190 g (glass)",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15586,8 +15587,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5050 mAh minimum; the typical rating is 5200 mAh.",
-          "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs"
+          "value": "5050 mAh (minimum) / 5200 mAh (typical)",
+          "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Video recording",
@@ -15603,11 +15605,13 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "161.34 × 73.91 × ≈8.41 mm (leather) / ≈8.23 mm (glass) (H × W × D)"
+          "value": "161.34 × 73.91 × ≈8.41 mm (leather) / 161.34 × 73.91 × ≈8.23 mm (glass)",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Maker-listed storage options",
-          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB / 512 GB"
+          "value": "128 GB / 256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15648,7 +15652,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 217 g"
+          "value": "≈217 g",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -15656,11 +15661,13 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "India: 4/128 GB, 6/128 GB and 6/256 GB; LPDDR4X and UFS 2.2"
+          "value": "4 GB + 128 GB / 6 GB + 128 GB / 6 GB + 256 GB",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -15698,9 +15705,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "6,820 mAh rated (26.46 Wh) on the India realme 16x 5G.",
+          "value": "6820 mAh (rated, 26.46 Wh) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-16x-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -15728,7 +15735,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "About 166.5 × 78.2 × 8.8 mm (H × W × D)"
+          "value": "≈166.5 × 78.2 × 8.8 mm",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -15766,12 +15774,14 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
-          "value": "Approx. 187 g",
-          "source_url": "https://www.realme.com/in/realme-c61-in/specs"
+          "value": "≈187 g",
+          "source_url": "https://www.realme.com/in/realme-c61-in/specs",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15780,9 +15790,9 @@
         },
         "battery_rated_mah": {
           "label": "Rated battery capacity",
-          "value": "4,880 mAh rated on the India realme C61; 5,000 mAh is typical.",
+          "value": "4880 mAh (rated) / 5000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-c61-in/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM type",
@@ -15792,7 +15802,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "167.26 × 76.67 × ≈7.84 mm (H × W × D)"
+          "value": "167.26 × 76.67 × ≈7.84 mm",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -15853,7 +15864,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 212 g"
+          "value": "≈212 g",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15867,8 +15879,9 @@
         },
         "storage_options": {
           "label": "India storage options",
-          "value": "64 GB or 128 GB; up to 6 GB RAM / 128 GB storage.",
-          "source_url": "https://www.realme.com/in/realme-c83/specs"
+          "value": "64 GB / 128 GB",
+          "source_url": "https://www.realme.com/in/realme-c83/specs",
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Navigation",
@@ -15899,7 +15912,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "166.3 × 78.1 × 8.4 mm (H × W × D)"
+          "value": "166.3 × 78.1 × 8.4 mm",
+          "checked_on": "2026-12-15"
         },
         "charging_port": {
           "label": "USB port",
@@ -15929,7 +15943,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 199 g"
+          "value": "≈199 g",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -15937,7 +15952,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -15945,7 +15961,8 @@
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "India options: 8/256 GB, 12/256 GB and 16/512 GB; LPDDR5X and UFS 4.0"
+          "value": "256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -15969,13 +15986,14 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
+          "value": "5360 mAh (minimum, 2 × 2680 mAh) / 5500 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-6/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162 × 75.1 × ≈8.65 mm (H × W × D)"
+          "value": "162 × 75.1 × ≈8.65 mm",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -16018,7 +16036,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 191 g"
+          "value": "≈191 g",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -16026,7 +16045,8 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "rear_video": {
           "label": "Rear video",
@@ -16034,7 +16054,8 @@
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "8 or 12 GB RAM; 128 GB uses UFS 3.1, higher storage tiers use UFS 4.0"
+          "value": "128 GB / 256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16058,13 +16079,14 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
+          "value": "5360 mAh (minimum, 2 × 2680 mAh) / 5500 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-6t/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162 × 75.1 × 8.65 mm (L × W × D)"
+          "value": "162 × 75.1 × ≈8.65 mm",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -16122,11 +16144,13 @@
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 206 g; Dream Edition approximately 211 g"
+          "value": "≈206 g (standard) / ≈211 g (Dream Edition)",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -16139,8 +16163,9 @@
         },
         "storage_options": {
           "label": "India storage options",
-          "value": "Standard editions list 256 GB or 512 GB; Dream Edition is 16 GB RAM / 512 GB.",
-          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs"
+          "value": "256 GB / 512 GB (standard) / 512 GB (Dream Edition)",
+          "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
+          "checked_on": "2026-12-15"
         },
         "positioning": {
           "label": "Navigation",
@@ -16159,13 +16184,14 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "6,850 mAh minimum; 7,000 mAh is typical on the India realme GT 7.",
+          "value": "6850 mAh (minimum) / 7000 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.42 × 76.13 × 8.30 mm (L × W × D; Dream Edition 8.73 mm)"
+          "value": "162.42 × 76.13 × 8.30 mm (standard) / 162.42 × 76.13 × 8.73 mm (Dream Edition)",
+          "checked_on": "2026-12-15"
         },
         "display_brightness": {
           "label": "Display brightness",
@@ -16199,7 +16225,8 @@
         },
         "weight": {
           "label": "Weight",
-          "value": "Approximately 220.2 g"
+          "value": "≈220.2 g",
+          "checked_on": "2026-12-15"
         },
         "front_camera_detail": {
           "label": "Front camera",
@@ -16215,11 +16242,13 @@
         },
         "storage_options": {
           "label": "Storage configurations",
-          "value": "India: 12 GB + 256 GB or 16 GB + 512 GB storage"
+          "value": "256 GB / 512 GB",
+          "checked_on": "2026-12-15"
         },
         "charging_port": {
           "label": "USB port",
-          "value": "USB-C"
+          "value": "USB Type-C",
+          "checked_on": "2026-12-15"
         },
         "ram_capacity": {
           "label": "Physical RAM",
@@ -16243,9 +16272,9 @@
         },
         "battery_rated_mah": {
           "label": "Minimum battery capacity",
-          "value": "5,640 mAh minimum; 5,800 mAh is typical on the India realme GT 7 Pro.",
+          "value": "5640 mAh (minimum) / 5800 mAh (typical)",
           "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
-          "checked_on": "2026-12-09"
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -16273,7 +16302,8 @@
         },
         "dimensions": {
           "label": "Dimensions",
-          "value": "162.45 × 76.89 × 8.55 mm (L × W × D)"
+          "value": "162.45 × 76.89 × ≈8.55 mm",
+          "checked_on": "2026-12-15"
         }
       }
     },
