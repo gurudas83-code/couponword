@@ -18071,6 +18071,12 @@
           "value": "GPS, GLONASS, Galileo and BeiDou.",
           "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "211 g",
+          "source_url": "https://www.mi.com/in/product/redmi-17c-5g/specs/",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -21062,6 +21068,12 @@
           "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
           "checked_on": "2026-12-09"
+        },
+        "connector_data_version": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -24662,9 +24674,10 @@
           "source_url": "https://www.vivo.com/in/products/param/s2-fe"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/s2-fe"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -24738,6 +24751,12 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/products/param/s2-fe",
           "checked_on": "2026-12-10"
+        },
+        "weight": {
+          "label": "Weight",
+          "value": "225 g (Zen White) / 224 g (Titan Black, Stellar Green)",
+          "source_url": "https://www.vivo.com/in/products/param/s2-fe",
+          "checked_on": "2026-12-15"
         }
       }
     },
@@ -24801,8 +24820,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -24937,8 +24957,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t4x-5g"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25695,8 +25716,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v60"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/v60",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25809,8 +25831,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v70-elite?id=804"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/v70-elite",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -26672,8 +26695,9 @@
         },
         "connector_data_version": {
           "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/y11-5g/"
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -26805,9 +26829,10 @@
           "source_url": "https://www.vivo.com/in/products/param/y21-5g"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/y21-5g"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/y21-5g",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -26947,9 +26972,10 @@
           "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767",
+          "checked_on": "2026-12-15"
         },
         "bluetooth": {
           "label": "Bluetooth",
@@ -27799,9 +27825,10 @@
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 2 over USB-C.",
-          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 2)",
+          "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
