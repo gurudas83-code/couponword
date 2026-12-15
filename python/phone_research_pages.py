@@ -34,6 +34,7 @@ def _tidy_memory_note(note: str) -> str:
     return note
 
 
+from python.footer_disclaimer import EN as DISCLAIMER_EN
 SITE = "https://coupon-world.in"
 HUB = "/phones/"
 # Editorial selection from the existing official-evidence registry. Curated
@@ -454,9 +455,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
     hub_assets = ('<link rel="stylesheet" href="/assets/phone-catalogue-hub.css?v=20261206-r2">'
                   '<script defer src="/assets/phone-catalogue-filter.js?v=20261206-r2"></script>') if path == HUB else ""
     footer_note = (
-        "This catalogue shows specifications, not live prices or stock. As an Amazon Associate I earn from qualifying purchases."
-        if path == HUB else
-        "Disclaimer: specifications come from each maker's official pages (or the exact model's retailer listing where the maker is silent); we have not hands-on tested these phones. Saved prices are not live prices or stock; confirm the exact model, RAM/storage, warranty and seller before buying. IP ratings are lab ratings, not a waterproof guarantee. Retailer links are searches, not verified offers, and some are affiliate links. As an Amazon Associate I earn from qualifying purchases."
+        ""
     )
     return f'''<!doctype html><html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -510,7 +509,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <main id="content" class="page-shell">{body}{feedback_markup("phone_specification")}</main>
 <script defer src="/assets/page-feedback.js?v=20261112"></script>
 <footer class="page-shell"><p>{link("/", "Home")} · {link(HUB, "Phone specification hub")} · {link("/seo/phone-research-evidence-method.html", "Evidence methodology")}</p>
-<p class="mobile-fact-small">{footer_note}</p></footer></body></html>'''
+{f'<p class="mobile-fact-small">{footer_note}</p>' if footer_note else DISCLAIMER_EN}</footer></body></html>'''
 
 
 def summary_fields(card: dict, maximum: int = 3, hindi: bool = False) -> list[tuple[str, str]]:
