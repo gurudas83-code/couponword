@@ -606,25 +606,29 @@ def iqoo_z10_lite_detail(model, checked, hub, compare):
 .u15 .z10lite-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .z10lite-table table{{min-width:33rem}}
 .u15 .z10lite-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .compare-button{{white-space:normal;padding:.2rem .6rem}}
+.u15 .z10lite-market > summary{{cursor:pointer;padding:.5rem 0}}
+.u15 .z10lite-market > summary::marker{{font-size:0}}
+@media print{{.u15 .z10lite-table{{overflow:visible}}.u15 #buyer-comparison .z10lite-table table{{min-width:0}}.u15 .z10lite-market::details-content{{content-visibility:visible}}}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-box" aria-labelledby="iqoo-z10-lite-title"><h1 id="iqoo-z10-lite-title">{name} price in India and variants</h1>
-<p>₹{model["price_inr"]:,} was the dated market reference on <time datetime="{checked_date}">{market_day}</time>, not a current checkout price or a quote for a specific variant. The main reason to pick the Lite is its 6,000 mAh typical battery, with a 15 W charger included. If you often charge in short breaks, compare the Z10x first.</p></section>
+<p>The Lite has a 6,000 mAh typical battery and a 15 W charger in the standard India box. If you often charge in short breaks, compare the Z10x first.</p></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div id="india-price-availability" class="z10lite-table" tabindex="0" role="region" aria-label="{name} variant prices">
 <table><caption>India model I2409: check RAM and storage before comparing listings</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td>Not verified</td><td><a href="{amazon}">Check listing · Titanium Blue 2026</a></td></tr>
-<tr><th scope="row">4 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
-<tr><th scope="row">6 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
-<tr><th scope="row">8 GB + 256 GB</th><td>Not verified</td><td>Not verified</td></tr></tbody></table></div>
-<p id="buyer-variants">The 4 GB / 64 GB option has half the storage of 4 GB / 128 GB. iQOO announced <a href="https://community.iqoo.com/in/thread/98021">three launch combinations</a>; the <a href="{store}">India store also lists 4 GB / 64 GB</a>. Expanded RAM uses storage and does not change the physical RAM in the table.</p><p>India launch: {escape(model["launch_date"])}. Check current stock with the seller.</p></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current checkout price or instant card discount is verified here. Start with the seller’s base price and count a discount only if it appears in your order summary.</p>
-<p><a class="compare-button" href="{amazon}">Check latest price on Amazon</a> · <a href="{store}">View iQOO India variants</a></p>
+<thead><tr><th scope="col">RAM and storage</th><th scope="col">Variant listing</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB · Titanium Blue 2026</th><td><a class="compare-button" href="{amazon}">Check 4/64 GB on Amazon</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB</th><td rowspan="3"><a href="{store}">View iQOO India variants</a><br>No exact retailer prices verified.</td></tr>
+<tr><th scope="row">6 GB + 128 GB</th></tr>
+<tr><th scope="row">8 GB + 256 GB</th></tr></tbody></table></div>
+<p id="buyer-variants">The 4 GB / 64 GB option has half the storage of 4 GB / 128 GB. iQOO announced <a href="https://community.iqoo.com/in/thread/98021">three launch combinations</a>; the <a href="{store}">India store also lists 4 GB / 64 GB</a>. Expanded RAM uses storage and does not change the physical RAM in the table.</p>
+<details class="z10lite-market"><summary>★ Earlier dated market reference: ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day} IST</time></summary><p>Not a current checkout price or a quote for a specific variant. India launch: {escape(model["launch_date"])}.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>No current checkout price or instant card discount is verified here. Count a discount only if it appears in your order summary.</p>
 <p id="before-you-pay">Before you pay, make sure the listing still shows Z10 Lite 5G, not Z10x. Confirm RAM, storage, colour, seller pack and delivery for your PIN. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -657,7 +661,7 @@ def iqoo_z10_lite_detail(model, checked, hub, compare):
 <p>Check the Z10x if faster charging matters. The OnePlus N6 Lite is a 4G alternative with a larger stated battery, not a tested runtime winner. Check the exact price before switching.</p>
 <div class="z10lite-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="/phones/under-15000/iqoo-z10x-5g/">iQOO Z10x 5G</a></th><th scope="col"><a href="/phones/oneplus-n6-lite/">OnePlus N6 Lite</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td><a href="https://shop.iqoo.com/in/product/2062">Check India store</a></td><td>Check exact listing</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check retailer options</a></td><td><a href="https://shop.iqoo.com/in/product/2062">Check India store</a></td><td><a href="/phones/oneplus-n6-lite/#buyer-retailers">Check retailer options</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Dimensity 7300</td><td>UNISOC T7250</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main + 2 MP bokeh · 5 MP front</td><td>50 MP main + 2 MP bokeh · 8 MP front</td><td>13 MP main · 5 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>6,500 mAh typical</td><td>7,000 mAh typical</td></tr>
