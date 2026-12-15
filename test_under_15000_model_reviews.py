@@ -298,7 +298,7 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('href="/phones/under-15000/iqoo-z10x-5g/"', detail)
             self.assertEqual(re.findall(r'<h2>(.*?)</h2>', detail), [
                 "iQOO Z10 Lite 5G price and India variants",
-                "Lowest price with bank offers and coupons",
+                "Bank offers and coupons",
                 "Who should buy it, and who should skip it?",
                 "iQOO Z10 Lite 5G key specifications",
                 "Top alternatives and comparison",
@@ -308,7 +308,16 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn('href="https://www.amazon.in/dp/B0H1JG89ZB?th=1&amp;psc=1"', detail)
             self.assertNotIn("B0GCF6LDKF", detail)
             self.assertIn("6 GB and 8 GB RAM models only", detail)
-            self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', detail)
+            price = detail.split('id="prices"', 1)[1].split("</section>", 1)[0]
+            variants, history = price.split('class="z10lite-market"', 1)
+            self.assertEqual(variants.count("<th scope=\"row\">"), 4)
+            self.assertEqual(variants.count("B0H1JG89ZB"), 1)
+            self.assertIn("Check 4/64 GB on Amazon", variants)
+            self.assertIn("No exact retailer prices verified.", variants)
+            self.assertNotIn("dated market reference", variants)
+            self.assertIn('<time datetime="2026-12-05">5 Dec 2026 IST</time>', history)
+            self.assertIn("not a current checkout price", history.lower())
+            self.assertIn('/phones/oneplus-n6-lite/#buyer-retailers', detail)
             self.assertIn("18 June 2025", detail)
 
     def test_mivi_india_sources_and_variant_pack_are_not_mixed(self):
