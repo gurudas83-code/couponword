@@ -444,17 +444,21 @@ def build(destination: Path) -> dict:
             shown = {"amazon": "Amazon", "flipkart": "Flipkart", "croma": "Croma"}.get(retailer_key, retailer)
             label = f"{shown} पर जाएँ" if retailer_key in direct_by_retailer else f"{shown} पर खोज"
             retailer_search.append(f'<a href="{esc(u)}" rel="sponsored nofollow noopener noreferrer" target="_blank">{esc(label)}</a>')
+        from python.samsung_a_series_buyer import MODELS as SAMSUNG_REVIEW_MODELS, checked_line, hindi_buyer
         a06 = card["model_key"] == "samsung|galaxy a06 5g"
+        samsung_review = SAMSUNG_REVIEW_MODELS.get(card["model_key"])
         glossary_intro = glossary_hint_ui = ""
         check_date = f'<p class="byline">स्रोतों की रिसर्च जाँच: {esc(card.get("research_checked_at") or "तिथि उपलब्ध नहीं")}</p>'
         specs_id = ""
-        if a06:
+        if a06 or samsung_review:
             from python.phone_spec_glossary import hint_ui, prompt_link
             from python.phone_research_pages import REVIEWED_ADDITIONS
             from python.phone_guides import readable_check_date
-            checked = REVIEWED_ADDITIONS[card["model_key"]]["review_date"]
-            date_label = readable_check_date(checked).replace("Nov", "नवंबर")
-            check_date = f'<p class="byline">Samsung India के स्पेक जाँचे: <time datetime="{esc(checked)}">{esc(date_label)}</time>।</p>'
+            checked = (REVIEWED_ADDITIONS[card["model_key"]]["review_date"] if a06
+                       else str(card.get("research_checked_at") or "")[:10])
+            date_label = readable_check_date(checked).replace("Nov", "नवंबर") if checked else ""
+            check_date = (f'<p class="byline">Samsung India के स्पेक जाँचे: <time datetime="{esc(checked)}">{esc(date_label)}</time>।</p>'
+                          if a06 else checked_line(checked, date_label, True))
             glossary_intro, glossary_hint_ui = prompt_link(True), hint_ui(True)
             specs_id = ' id="specifications"'
         main = (f'<article><div class="eyebrow">स्रोत-सहित तकनीकी जानकारी / भारत</div>'
@@ -462,15 +466,15 @@ def build(destination: Path) -> dict:
                 f'<p class="lead">{esc(model)} के {len(rows)} स्रोत-जुड़े तकनीकी विवरण, '
                 'अपूर्ण जानकारी और खरीदने से पहले सटीक वेरिएंट की जाँच।</p>'
                 + hindi_summary(card, model) +
-                check_date + model_decision_lens(card, hindi=True) +
+                check_date + (hindi_buyer(samsung_review) if samsung_review else model_decision_lens(card, hindi=True)) +
                 f'<section{specs_id}><h2>निर्माता से दर्ज स्पेसिफिकेशन</h2>' + glossary_intro
                 + render_spec_sheet(sheet_entries + extra_spec_entries(card, hindi=True), True,
-                                    sources_note="", explain_terms=a06) + '</section>' + glossary_hint_ui
+                                    sources_note="", explain_terms=a06 or bool(samsung_review)) + '</section>' + glossary_hint_ui
                 + '<section><h2>अपूर्ण जानकारी</h2>'
                 f'<p>{("ये बातें अभी कंपनी के पेज से पक्की नहीं हुईं: " + esc(missing_text) + "।") if missing_text else "मुख्य स्पेसिफिकेशन हमारे पास हैं, फिर भी खरीदने से पहले अपना वेरिएंट ज़रूर जाँचें।"}</p>'
                 + ('' if card.get("research_budget_reference") else
                    '<p>इस फोन की तारीख़ वाली दुकान-कीमत हमारे पास नहीं है, इसलिए इसे किसी बजट रेंज में नहीं रखा गया।</p>') +
-                hindi_variant_line(card) + '</section>'
+                ('' if samsung_review else hindi_variant_line(card)) + '</section>'
                 '<section><h2>इस मॉडल की तुलना करें</h2>'
                 f'<p><a href="/?{esc(urlencode({"q": model}))}#mobileResearchSearch">रिसर्च टूल में {esc(model)} खोजें</a></p>'
                 '</section>'

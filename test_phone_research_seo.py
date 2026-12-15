@@ -723,6 +723,30 @@ class ResearchSeoTests(unittest.TestCase):
             for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '90 Hz', '4 GB + 64 GB', '6 GB + 128 GB', 'IP54']:
                 self.assertIn(token, page)
 
+    def test_a06_format_rollout_only_applies_to_named_samsung_models(self):
+        picks = {
+            "samsung-galaxy-a27-5g": ("2026-06-30", "IP64"),
+            "samsung-galaxy-a35-5g": ("2024-03-14", "IP67"),
+            "samsung-galaxy-a36-5g": ("2025-03-03", "IP67"),
+        }
+        for slug, (announcement, protection) in picks.items():
+            for lang in ("", "hi/"):
+                with self.subTest(slug=slug, language=lang):
+                    page = (PUBLIC / f"{lang}phones/{slug}/index.html").read_text()
+                    self.assertEqual(page.count('id="cw-spec-guide"'), 1)
+                    self.assertEqual(page.count('class="cw-spec-guide-link"'), 1)
+                    self.assertEqual(page.count('id="box-and-protection"'), 1)
+                    self.assertIn(f'href="/{lang}guides/smartphone-buying-guide/#spec-glossary"', page)
+                    self.assertIn(f'datetime="{announcement}"', page)
+                    self.assertIn("Coupon World की पसंद: 8 GB + 128 GB" if lang
+                                  else "Coupon World’s pick: 8 GB + 128 GB", page)
+                    self.assertIn(f'>{protection}</a>', page)
+                    self.assertIn('href="#cw-spec-guide"', page)
+                    self.assertNotIn('id="spec-glossary"', page)
+                    self.assertNotIn('id="cw-term-dialog"', page)
+        unrelated = (PUBLIC / "phones/samsung-galaxy-a55-5g/index.html").read_text()
+        self.assertNotIn('id="cw-spec-guide"', unrelated)
+
     def test_redmi_13_5g_buyer_block_keeps_india_language_parity(self):
         for prefix in ("", "hi/"):
             page = (PUBLIC / f"{prefix}phones/redmi-13-5g/index.html").read_text(encoding="utf-8")
