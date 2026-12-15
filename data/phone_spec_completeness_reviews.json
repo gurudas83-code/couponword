@@ -22793,9 +22793,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22911,9 +22912,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23010,9 +23012,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23114,9 +23117,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23204,9 +23208,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23307,9 +23312,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23411,9 +23417,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23532,9 +23539,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-256gb-sm-s942bzkcins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23650,9 +23658,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-blueberry-256gb-sm-s741bzvcins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23757,9 +23766,10 @@
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -23904,9 +23914,10 @@
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
         },
         "connector_data_version": {
-          "label": "USB connector and data",
-          "value": "USB 3.2 Gen 1 over USB-C.",
-          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
