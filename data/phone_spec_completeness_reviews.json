@@ -760,9 +760,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -909,9 +910,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5x?id=819",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25225,9 +25227,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25360,9 +25363,10 @@
           "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/t5-pro-5g?id=829",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25482,9 +25486,10 @@
           "source_url": "https://www.vivo.com/in/products/param/v30-pro"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v30-pro"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/v30-pro",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -25589,9 +25594,10 @@
           "source_url": "https://www.vivo.com/in/products/param/v40-pro"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by vivo India.",
-          "source_url": "https://www.vivo.com/in/products/param/v40-pro"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.vivo.com/in/products/param/v40-pro",
+          "checked_on": "2026-12-15"
         },
         "sim_type": {
           "label": "SIM slots",
@@ -27049,9 +27055,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "audio_jack": {
           "label": "Wired audio",
@@ -27171,9 +27178,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "audio_jack": {
           "label": "Wired audio",
@@ -27352,9 +27360,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
@@ -27449,9 +27458,10 @@
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
         },
         "charging_port": {
-          "label": "Charging connector",
-          "value": "USB-C, as listed by Xiaomi India.",
-          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/"
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+          "checked_on": "2026-12-15"
         },
         "dimensions": {
           "label": "Dimensions",
