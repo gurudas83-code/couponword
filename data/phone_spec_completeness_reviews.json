@@ -682,6 +682,11 @@
           "value": "Virtual proximity, ambient light, accelerometer, compass, IR blaster and gyroscope.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple",
+          "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/"
         }
       }
     },
@@ -1087,6 +1092,16 @@
           "value": "6,830 mAh rated (26.78 Wh) on the India K13 Turbo 5G CPH2761.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.8 × 77.2 × 8.3 mm (H × W × D)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
     },
@@ -1194,6 +1209,16 @@
           "value": "6,830 mAh rated (26.78 Wh) on the India K13 Turbo 5G CPH2761.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.8 × 77.2 × 8.3 mm (H × W × D)",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
         }
       }
     },
@@ -3228,6 +3253,26 @@
           "value": "LPDDR4X on the selected Blue 8 GB / 128 GB India listing; other variants were not certified by this listing.",
           "source_url": "https://www.flipkart.com/cmf-nothing-phone-1-5g-blue-128-gb/p/itm56c65493e8ef9",
           "source_kind": "exact_india_listing"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "Super AMOLED (LTPS)",
+          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "Up to 120 Hz (adaptive)",
+          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP Sony main + portrait sensor",
+          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP",
+          "source_url": "https://checkout-eu.nothing.tech/pages/cmf-phone-1"
         }
       }
     },
@@ -4538,6 +4583,10 @@
           "value": "Smart bypass charging is supported while gaming.",
           "source_url": "https://infinixmobiles.in/products/gt-30-pro-5g?variant=51354096140564",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.7 × 75.8 × 7.99 mm"
         }
       }
     },
@@ -4690,6 +4739,24 @@
           "value": "USB-C with OTG.",
           "source_url": "https://www.gadgets360.com/mobiles/news/infinix-hot-11-11s-price-in-india-rs-8999-10999-launch-sale-date-september-21-specifications-mediatek-helio-g70-g88-soc-2544115",
           "source_kind": "independent_model_review"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.7 × 76.2 × 8.9 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "802.11 a/b/g/n",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/infinix-hot-11-silver-wave-64-gb/p/itmd3fa090280783"
         }
       }
     },
@@ -4991,6 +5058,10 @@
           "value": "Infinix lists a bypass charging mode.",
           "source_url": "https://infinixmobiles.in/products/hot-70-pro",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.85 × 79.54 × 7.85 mm (H × W × D)"
         }
       }
     },
@@ -5127,6 +5198,11 @@
           "label": "Typical battery capacity",
           "value": "5,000 mAh typical, as listed in Infinix India’s Note 40 5G specification.",
           "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.51 × 75.93 × 7.91 mm",
+          "source_url": "https://infinixmobiles.in/pages/note-40-5g-specs"
         }
       }
     },
@@ -5242,6 +5318,31 @@
           "source_url": "https://www.flipkart.com/infinix-note-40x-5g-lime-green-256-gb/p/itm9c39960257804",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh (typical)",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.94 × 76.49 × 8.26 mm",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1300 nits (listed as peak brightness, '1300nit typ.')",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_url": "https://infinixmobiles.in/pages/note-40x-5g-specs"
         }
       }
     },
@@ -5352,6 +5453,10 @@
           "value": "Supported.",
           "source_url": "https://infinixmobiles.in/pages/note-50x-5g-specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.42 × 76.41 × 7.98 mm (Titanium Grey, Enchanted Purple) / 165.42 × 76.41 × 8.18 mm (Sea Breeze Green, Sunset Spice Pink)"
         }
       }
     },
@@ -5475,6 +5580,10 @@
           "value": "Infinix advertises up to 34 hours of video playback or up to 22 hours of outdoor navigation. These are separate manufacturer ratings, not independent test results.",
           "source_url": "https://infinixmobiles.in/products/launch-note-60-pro?variant=52325912674580",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.37 × 77.17 × 7.45 mm (H × W × D)"
         }
       }
     },
@@ -5553,6 +5662,18 @@
           "value": "Fingerprint reader, accelerometer, e-compass, ambient light and proximity sensors. Gyroscope is software-based.",
           "source_url": "https://infinixmobiles.in/pages/smart-8-specs",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "500 nits (typical)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -5646,6 +5767,14 @@
           "value": "DTS audio processing; Infinix does not state the speaker count here.",
           "source_url": "https://infinixmobiles.in/pages/smart-8-hd-specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.60 × 75.60 × 8.5 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "500 nits (peak)"
         }
       }
     },
@@ -5838,6 +5967,14 @@
           "value": "iQOO lists bypass charging in supported game scenarios.",
           "source_url": "https://www.iqoo.com/in/products/iqoo13",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.37 × 76.71 × 8.13 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "RAM 12 GB | 16 GB; storage 256 GB | 512 GB"
         }
       }
     },
@@ -5932,6 +6069,11 @@
           "value": "iQOO lists bypass charging for gaming while connected to power.",
           "source_url": "https://www.iqoo.com/in/products/iqoo15",
           "checked_on": "2026-12-10"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "12 GB + 256 GB / 16 GB + 512 GB",
+          "source_url": "https://shop.iqoo.com/in/product/2067"
         }
       }
     },
@@ -6043,6 +6185,16 @@
           "value": "Four generations of Android version upgrades and six years of security updates, as stated by iQOO India.",
           "source_url": "https://www.iqoo.com/in/products/iqoo15r?id=70",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "157.61 × 74.42 × 7.90 mm (Dark Knight) / 8.10 mm thick (Triumph Silver)",
+          "source_url": "https://shop.iqoo.com/in/product/2068"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0",
+          "source_url": "https://shop.iqoo.com/in/product/2068"
         }
       }
     },
@@ -6121,6 +6273,19 @@
           "value": "iQOO Supercomputing Chip Q1, separate from the Snapdragon GPU.",
           "source_url": "https://www.iqoo.com/in/products/neo9pro",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3000 nits (local peak); 1400 nits (global excitation)",
+          "source_url": "https://www.iqoo.com/in/products/neo9pro"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.53 × 75.68 × 7.99 mm (Conqueror Black) / 8.34 mm thick (Fiery Red)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "8 GB + 256 GB / 12 GB + 256 GB"
         }
       }
     },
@@ -6232,6 +6397,15 @@
           "label": "Bypass charging",
           "value": "Supports bypass charging in game mode; iQOO says the charger prioritises powering the phone directly when enabled.",
           "source_url": "https://www.iqoo.com/in/products/neo10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.72 × 75.88 × 8.09 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 5500 nits (local peak, 25% window); 2000 nits (High Brightness Mode)",
+          "source_url": "https://www.iqoo.com/in/products/neo10"
         }
       }
     },
@@ -6315,6 +6489,11 @@
           "value": "16 MP, f/2.0.",
           "source_url": "https://www.iqoo.com/in/product/productSpecification?id=42",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1800 nits (local peak)",
+          "source_url": "https://www.iqoo.com/in/products/z9_5g"
         }
       }
     },
@@ -6397,6 +6576,46 @@
           "value": "Dual stereo speakers, per the India store.",
           "source_url": "https://shop.iqoo.com/in/product/2045/",
           "checked_on": "2026-12-09"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "LCD",
+          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2408 × 1080",
+          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP (f/1.8) + 2 MP (f/2.4)",
+          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP (f/2.05)",
+          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6000 mAh (typical)",
+          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "44 W FlashCharge",
+          "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Funtouch OS 14 based on Android 14",
+          "source_url": "https://shop.iqoo.com/in/product/2045?skuId=8271"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits (HBM)",
+          "source_url": "https://www.iqoo.com/en/products/param/z9x-5g"
         }
       }
     },
@@ -6489,6 +6708,11 @@
         "comparison_software": {
           "label": "Software / security support",
           "value": "Funtouch OS 15 based on Android 15 at launch; iQOO India promises two years of OS upgrades and up to three years of security updates.",
+          "source_url": "https://www.iqoo.com/in/products/z10r-5g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1800 nits (local peak)",
           "source_url": "https://www.iqoo.com/in/products/z10r-5g"
         }
       }
@@ -6588,6 +6812,16 @@
           "value": "8 MP, f/2.05.",
           "source_url": "https://www.iqoo.com/in/products/param/z10x",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6500 mAh (typical); 6360 mAh (rated)",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1050 nits (High Brightness Mode)",
+          "source_url": "https://www.iqoo.com/in/products/z10x"
         }
       }
     },
@@ -6667,6 +6901,11 @@
           "label": "Software / security support",
           "value": "OriginOS 6 based on Android 16; iQOO’s India launch announcement lists three generations of Android upgrades and five years of security patches.",
           "source_url": "https://community.iqoo.com/in/thread/167582"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "6 GB + 128 GB / 8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB",
+          "source_url": "https://shop.iqoo.com/in/product/2078"
         }
       }
     },
@@ -6756,6 +6995,16 @@
           "value": "6,355 mAh rated; 6,500 mAh typical.",
           "source_url": "https://www.iqoo.com/in/products/z11-Lite-44w",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.40 × 77.10 × 8.39 mm (H × W × D)",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "RAM 4 GB | 6 GB; storage 128 GB | 256 GB",
+          "source_url": "https://www.iqoo.com/in/products/param/z11-Lite-44w"
         }
       }
     },
@@ -6863,6 +7112,11 @@
           "label": "Wired reverse charging",
           "value": "Up to 7.5 W output (5 V / 1.5 A) to compatible devices; separate from the phone’s 44 W charging input.",
           "source_url": "https://www.iqoo.com/in/products/z11x"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "6 GB + 128 GB / 8 GB + 128 GB / 8 GB + 256 GB",
+          "source_url": "https://shop.iqoo.com/in/product/2069"
         }
       }
     },
@@ -7136,6 +7390,12 @@
           "value": "Lava advertises three OS upgrades and four years of security updates.",
           "source_url": "https://shop.lavamobiles.com/products/lava-agni-4",
           "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-agni-4-5g-lunar-mist-256-gb/p/itm7260ce75eee29"
         }
       }
     },
@@ -7239,6 +7499,24 @@
           "value": "Stereo speakers, as shown in Lava’s India launch materials.",
           "source_url": "https://www.youtube.com/watch?v=B7sKQtlZVm0",
           "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-blaze-duo-3-moonlight-black-128-gb/p/itm4fa1bac60d2a9?ov_redirect=true"
         }
       }
     },
@@ -7304,6 +7582,18 @@
           "source_url": "https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-siachen-white-64-gb/p/itm525af7ffb8e2c"
         }
       }
     },
@@ -7400,6 +7690,18 @@
           "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-5g-billionaire-blue-64-gb/p/itm8645d1f65952e"
         }
       }
     },
@@ -7513,6 +7815,18 @@
           "source_url": "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-lite-kolar-gold-64-gb/p/itmf13defc3865da"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (dedicated microSD slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/lava-bold-n2-lite-kolar-gold-64-gb/p/itmf13defc3865da"
         }
       }
     },
@@ -8217,6 +8531,12 @@
           "value": "Android 14 at India launch; three OS upgrades and four years of security maintenance promised",
           "source_url": "https://www.theweek.in/wire-updates/business/2024/05/16/dcm21-motorola.html",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-50-fusion-marshmallow-blue-256-gb/p/itmdcb7e2baaaa91"
         }
       }
     },
@@ -8287,6 +8607,18 @@
           "value": "Up to 50 W with compatible charging hardware, as listed on the India product page.",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-50-pro/p?skuId=440",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.23 × 72.4 × 8.19 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-50-pro-5g-luxe-lavender-256-gb/p/itm11d08450e6a11"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits (peak)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-50-pro-5g-luxe-lavender-256-gb/p/itm11d08450e6a11"
         }
       }
     },
@@ -8401,6 +8733,24 @@
           "value": "Android 14 at India launch; three OS upgrades and four years of security maintenance promised",
           "source_url": "https://www.theweek.in/wire-updates/business/2024/06/18/dcm30-motorola.html",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP (f/1.9, auto focus)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-50-ultra-5g-nordic-wood-512-gb/p/itm2505749d54461"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 7 (802.11 a/b/g/n/ac/ax; 2.4/5/6 GHz)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-50-ultra-5g-nordic-wood-512-gb/p/itm2505749d54461"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM + eSIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-50-ultra-5g-nordic-wood-512-gb/p/itm2505749d54461"
         }
       }
     },
@@ -8495,6 +8845,18 @@
           "value": "Two microphones on the reviewed India SKU.",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-fusion/p?skuId=495",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1400 nits (HBM); up to 4500 nits (HDR peak)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-60-fusion-5g-pantone-zephyr-256-gb/p/itmc9dbbd784b6bc"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-60-fusion-5g-pantone-zephyr-256-gb/p/itmc9dbbd784b6bc"
         }
       }
     },
@@ -8571,6 +8933,18 @@
           "value": "Two microphones.",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-60-pro/p?skuId=525",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160.69 × 73.06 × 8.24 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-60-pro-pantone-shadow-256-gb/p/itm3823c3f8f3cc9"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 4500 nits (peak); 1400 nits (HBM)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-60-pro-pantone-shadow-256-gb/p/itm3823c3f8f3cc9"
         }
       }
     },
@@ -8699,6 +9073,18 @@
           "value": "Two microphones on the reviewed India SKU.",
           "source_url": "https://www.motorola.in/smartphones-motorola-edge-70-max/p?skuId=697",
           "checked_on": "2026-12-09"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-max-pantone-dark-shadow-256-gb/p/itm88a700b84927e"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-max-pantone-dark-shadow-256-gb/p/itm88a700b84927e"
         }
       }
     },
@@ -8799,6 +9185,42 @@
           "value": "Motorola India lists vegan leather and 3D acrylic (PMMA) finishes.",
           "source_url": "https://www.businesswireindia.com/motorola-launches-moto-g34-5gsegment-s-fastest-5g-phone-with-snapdragon-695-5g-processor-premium-vegan-leather-design-88201.html",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.7 × 74.6 × 8 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "500 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g34-5g-charcoal-black-128-gb/p/itm357c0dba433c3"
         }
       }
     },
@@ -9007,6 +9429,18 @@
           "value": "In-display fingerprint, proximity, ambient light, accelerometer, gyroscope, SAR sensor and e-compass.",
           "source_url": "https://www.motorola.in/smartphones-moto-g-86-power/p?skuId=563",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 4500 nits (HDR peak)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g86-power-5g-pantone-golden-cypress-128-gb/p/itm57837c5866aaa"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-g86-power-5g-pantone-golden-cypress-128-gb/p/itm57837c5866aaa"
         }
       }
     },
@@ -9074,6 +9508,21 @@
           "value": "Android 16 at India launch; seven OS upgrades promised",
           "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "50 MP (Sony LYTIA 500)",
+          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "12 GB + 256 GB / 16 GB + 512 GB / 16 GB + 1 TB",
+          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 6200 nits (peak)",
+          "source_url": "https://www.motorola.com/in/blogs/press-news/signature-dxomark"
         }
       }
     },
@@ -9168,6 +9617,16 @@
           "value": "LPDDR5X; listed physical RAM 12 GB or 16 GB. RAM Boost is separate.",
           "source_url": "https://www.motorola.in/smartphones-motorola-signature-27/p",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 12,000 nits (peak)",
+          "source_url": "https://www.motorola.com/in/blogs/articles/motorola-signature-27"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 8 compatible",
+          "source_url": "https://www.motorola.com/in/blogs/articles/motorola-signature-27"
         }
       }
     },
@@ -9209,6 +9668,35 @@
           "source_url": "https://www.flipkart.com/nothing-phne-2a-5g-blue-128-gb/p/itm47d58c90f2932",
           "source_kind": "exact_india_listing",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.74 × 76.32 × 8.55 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "8 GB + 128 GB / 12 GB + 256 GB",
+          "source_url": "https://intl.nothing.tech/products/phone-2a"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.3"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax), 2.4 GHz / 5 GHz dual-band"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -9279,6 +9767,21 @@
           "value": "Three years of Android OS updates",
           "source_url": "https://in.nothing.tech/pages/beta-program",
           "checked_on": "2026-12-10"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "12 GB + 256 GB",
+          "source_url": "https://ie.nothing.tech/pages/beta-program"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1300 nits (peak)",
+          "source_url": "https://ie.nothing.tech/pages/beta-program"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (no eSIM)",
+          "source_url": "https://ie.nothing.tech/pages/beta-program"
         }
       }
     },
@@ -9360,6 +9863,41 @@
           "value": "Supported by the India product page.",
           "source_url": "https://in.nothing.tech/products/phone-3?Capacity=12%2B256GB&Colour=White",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160.6 × 75.5 × 8.9 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "12 GB + 256 GB / 16 GB + 512 GB",
+          "source_url": "https://in.nothing.tech/products/phone-3?Colour=White&Capacity=12%2B256GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "4500 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (nano-SIM + eSIM)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-3-5g-12gb-ram-256gb-black-/p/316736"
         }
       }
     },
@@ -9415,6 +9953,15 @@
           "value": "Three years of Android updates, counted from first availability in the manufacturer announcement",
           "source_url": "https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here",
           "checked_on": "2026-12-10"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "8 GB + 128 GB / 8 GB + 256 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3000 nits (peak)",
+          "source_url": "https://checkout-eu.nothing.tech/pages/phone-3a"
         }
       }
     },
@@ -9474,6 +10021,11 @@
           "value": "Three years of Android updates and six years of security updates, counted from first availability",
           "source_url": "https://nothing.community/d/27793-phone-3a-and-3a-pro-are-here",
           "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3000 nits (peak)",
+          "source_url": "https://checkout-eu.nothing.tech/pages/phone-3a-pro"
         }
       }
     },
@@ -9529,6 +10081,52 @@
           "value": "Android 16; three years of OS updates",
           "source_url": "https://in.nothing.tech/products/phone-4a-pro",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "8 GB + 128 GB / 8 GB + 256 GB / 12 GB + 256 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "5000 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi (IEEE 802.11 a/b/g/n/ac/ax)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/nothing-phone-4a-pro-5g-8gb-ram-256gb-black-/p/322005"
         }
       }
     },
@@ -9874,6 +10472,24 @@
           "source_url": "https://www.gadgets360.com/mobiles/news/oneplus-13-13r-update-policy-android-7862659",
           "checked_on": "2026-12-11",
           "source_kind": "exact_launch_report"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.9 × 76.5 × 8.5 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-13-5g-12gb-ram-256gb-black-eclipse-/p/312541"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "4500 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-13-5g-12gb-ram-256gb-black-eclipse-/p/312541"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (dual standby)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-13-5g-12gb-ram-256gb-black-eclipse-/p/312541"
         }
       }
     },
@@ -10050,6 +10666,24 @@
           "value": "5,700 mAh rated (22.35 Wh); 5,850 mAh typical.",
           "source_url": "https://www.oneplus.in/oneplus-13s?sku=5011122874",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "150.8 × 71.7 × 8.2 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-13s-5g-12gb-ram-256gb-black-velvet-/p/315927"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-13s-5g-12gb-ram-256gb-black-velvet-/p/315927"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (nano-SIM + eSIM)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-13s-5g-12gb-ram-256gb-black-velvet-/p/315927"
         }
       }
     },
@@ -10160,6 +10794,18 @@
           "value": "7,150 mAh equivalent from a 3,575 mAh series dual-cell pack; 27.03 Wh rated.",
           "source_url": "https://www.oneplus.in/oneplus-15?sku=5011116579",
           "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-15-5g-12gb-ram-256gb-infinite-black-/p/319449"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.4 × 76.7 × 8.2 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-15-5g-12gb-ram-256gb-infinite-black-/p/319449"
         }
       }
     },
@@ -10249,6 +10895,12 @@
           "source_url": "https://www.fonearena.com/blog/471375/oneplus-15r-review.html",
           "checked_on": "2026-12-11",
           "source_kind": "independent_model_review"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.4 × 77.0 × 8.3 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-15r-5g-12gb-ram-256gb-charcoal-black-/p/319655"
         }
       }
     },
@@ -10593,6 +11245,18 @@
           "value": "At least four generations of Android OS upgrades from launch",
           "source_url": "https://www.oneplus.in/nord-4/specs",
           "checked_on": "2026-12-11"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.6 × 75.0 × 8.0 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "2150 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-4-5g-8gb-ram-128gb-oasis-green-/p/308678"
         }
       }
     },
@@ -10667,6 +11331,24 @@
           "value": "At least four generations of Android OS upgrades from launch",
           "source_url": "https://www.oneplus.in/oneplus-nord-5?sku=5011113179",
           "checked_on": "2026-12-11"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.4 × 77.0 × 8.1 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470"
         }
       }
     },
@@ -10740,6 +11422,12 @@
           "value": "At least four generations of Android OS upgrades from launch",
           "source_url": "https://www.oneplus.in/oneplus-nord-6",
           "checked_on": "2026-12-11"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-6-5g-8gb-ram-256gb-pitch-black-/p/322988"
         }
       }
     },
@@ -10809,6 +11497,30 @@
           "value": "At least two generations of Android OS upgrades and three years of security updates from launch",
           "source_url": "https://www.oneplus.in/nord-ce4-5g/specs",
           "checked_on": "2026-12-11"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.5 × 75.3 × 8.4 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1100 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce4-5g-8gb-ram-128gb-marble-/p/305870"
         }
       }
     },
@@ -10886,6 +11598,12 @@
           "value": "Up to 27 W wired reverse charging.",
           "source_url": "https://www.oneplus.in/oneplus-nord-ce6",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.5 × 77.5 × 8.5 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce6-5g-8gb-ram-128gb-pitch-black-/p/323007"
         }
       }
     },
@@ -10959,6 +11677,30 @@
           "source_url": "https://www.91mobiles.com/reviews/oneplus-nord-ce6-lite-review/",
           "checked_on": "2026-12-11",
           "source_kind": "independent_model_review"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.9 × 76.0 × 8.5 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/oneplus-nord-ce6-lite-5g-8gb-ram-128gb-hyper-black-/p/322994"
         }
       }
     },
@@ -11036,6 +11778,14 @@
           "source_url": "https://www.flipkart.com/oppo-a3x-ocean-blue-64-gb/p/itmb6580550fdab9",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1000 nits (max brightness under sunlight)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11117,6 +11867,18 @@
           "value": "Supported on the India CPH2751.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.7 × 76.2 × 7.9 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac); 2.4 GHz and 5 GHz"
         }
       }
     },
@@ -11204,6 +11966,18 @@
           "value": "Supported on the India CPH2725.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a5x/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.7 × 76.2 × 8.0 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11309,6 +12083,14 @@
           "value": "6,830 mAh rated (26.78 Wh) on the India CPH2827.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6-pro-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.6 × 78.5 × 8.6 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11410,6 +12192,14 @@
           "value": "6,820 mAh rated (26.47 Wh) on the India CPH2895.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6c/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.5 × 78.2 × 9.0 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11517,6 +12307,18 @@
           "value": "6,335 mAh rated (24.58 Wh) on the India CPH2823.",
           "source_url": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "5 MP (f/2.2)"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.6 × 78.5 × 8.6 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11783,6 +12585,14 @@
           "value": "AGC DT-Star D+ cover glass.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.2 × 75.0 × 8.0 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11866,6 +12676,14 @@
           "value": "6,820 mAh rated (26.74 Wh) on the India F31 Pro+ 5G.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f31-pro-plus-5g/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.1 × 77.6 × 7.7 mm (Gemstone Blue) / 163.1 × 77.6 × 7.9 mm (Himalayan White, Festival Pink) (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -11967,6 +12785,14 @@
           "value": "AGC DT-Star D+ cover glass.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f33-pro-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.4 × 75.2 × 8.3 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (eSIM not supported)"
         }
       }
     },
@@ -12068,6 +12894,10 @@
           "value": "Crystal Guard cover glass.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (eSIM not supported)"
         }
       }
     },
@@ -12168,6 +12998,10 @@
           "value": "AGC DT-Star D+ cover glass.",
           "source_url": "https://www.oppo.com/in/smartphones/series-f/f35-pro-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (eSIM not supported)"
         }
       }
     },
@@ -12276,6 +13110,14 @@
           "value": "6,840 mAh rated (25.65 Wh) on the India CPH2797.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "157.0 × 73.9 × 8.0 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM; eSIM supported"
         }
       }
     },
@@ -12382,6 +13224,14 @@
           "value": "7,770 mAh rated on the India Find X10.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10/?frmapp=yes",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "156.5 × 74.3 × 8.4 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM; eSIM supported"
         }
       }
     },
@@ -12475,6 +13325,10 @@
           "value": "7,790 mAh rated (28.98 Wh) on the India CPH2913.",
           "source_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x10-pro-max/specs/",
           "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM + eSIM supported"
         }
       }
     },
@@ -12571,6 +13425,14 @@
           "value": "4,970 mAh rated (19.44 Wh) on the India CPH2667.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k12x-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.7 × 76.0 × 7.7 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -12664,6 +13526,14 @@
           "value": "6,820 mAh rated on the India CPH2729.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.2 × 76.1 × 8.5 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -12752,6 +13622,14 @@
           "value": "6,335 mAh rated (24.58 Wh) on the India CPH2871.",
           "source_url": "https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.6 × 78.5 × 8.6 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -12844,6 +13722,18 @@
           "value": "4,880 mAh rated (19.09 Wh) on the India CPH2625.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.4 × 74.1 × 7.6 mm (H × W × D)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -12925,6 +13815,14 @@
           "value": "5,840 mAh rated (22.90 Wh) on the India CPH2737.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno14/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "157.9 × 74.7 × 7.4 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -13020,6 +13918,14 @@
           "value": "6,490 mAh rated (24.15 Wh) on the India CPH2865.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "151.2 × 72.4 × 8.2 mm (Twilight Violet, Stellar Purple) / 8.4 mm (Starry White) (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (eSIM not supported)"
         }
       }
     },
@@ -13119,6 +14025,14 @@
           "value": "6,850 mAh rated (26.86 Wh) on the India CPH2859.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno16-c/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "158.2 × 74.9 × 8.4 mm (Twilight Violet, Stellar Purple) / 8.6 mm (Starry White) (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (eSIM not supported)"
         }
       }
     },
@@ -13205,6 +14119,14 @@
           "value": "4,440 mAh rated (17.36 Wh) on the India CPH2607.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno11-pro/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.4 × 74.1 × 7.6 mm (Rock Grey) / 7.7 mm (Pearl White) (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -13293,6 +14215,18 @@
           "value": "4,880 mAh rated (19.09 Wh) on the India CPH2629.",
           "source_url": "https://www.oppo.com/in/smartphones/series-reno/reno12-pro/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.4 × 74.8 × 7.4 mm (H × W × D; Space Brown & Sunset Gold)"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -13439,6 +14373,11 @@
           "source_url": "https://www.flipkart.com/poco-f6-5g-black-512-gb/p/itm4b341425e7e8a?ov_redirect=true",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/global/product/poco-f6/specs/"
         }
       }
     },
@@ -13529,6 +14468,29 @@
           "source_url": "https://www.flipkart.com/poco-f7-5g-phantom-black-256-gb/p/itm632bdcafce49a",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/global/product/poco-f7/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.105 × 77.93 × 7.98 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (no hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-f7-5g/p/itm632bdcafce49a"
         }
       }
     },
@@ -13628,6 +14590,18 @@
           "source_url": "https://www.flipkart.com/poco-m7-5g-satin-black-128-gb/p/itm6bd5e3075275f",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "171.88 × 77.8 × 8.22 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m7-5g/p/itmf030852464eef"
         }
       }
     },
@@ -13706,6 +14680,16 @@
           "source_url": "https://www.flipkart.com/poco-m7-pro-5g-olive-twilight-128-gb/p/itm39b8c2a99ab7d",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "AMOLED",
+          "source_url": "https://www.mi.com/global/product/poco-m7-pro-5g/specs/"
+        },
+        "display_resolution": {
+          "label": "Display resolution",
+          "value": "2400 × 1080",
+          "source_url": "https://www.mi.com/global/product/poco-m7-pro-5g/specs/"
         }
       }
     },
@@ -13819,6 +14803,12 @@
           "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-m8-power-5g-black-128-gb/p/itm3a60b0817a5c5"
         }
       }
     },
@@ -14028,6 +15018,11 @@
           "source_url": "https://www.flipkart.com/poco-x6-pro-5g-yellow-256-gb/p/itm46a0b51f57a68",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C",
+          "source_url": "https://www.po.co/global/product/poco-x6-pro/specs/"
         }
       }
     },
@@ -14089,6 +15084,42 @@
           "value": "6,410 mAh minimum for India; Xiaomi separately specifies 6,550 mAh typical.",
           "source_url": "https://www.mi.com/global/support/faq/details/KA-522489/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160.95 × 74.24 × 8.3 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi dual band (2.4 GHz and 5 GHz)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"
         }
       }
     },
@@ -14150,6 +15181,41 @@
           "value": "6,410 mAh minimum for India; Xiaomi separately specifies 6,550 mAh typical.",
           "source_url": "https://www.mi.com/global/support/faq/details/KA-522489/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C",
+          "source_url": "https://www.mi.com/global/product/poco-x7-pro/specs/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "160.95 × 74.24 × 8.3 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm94b2adca01f05"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm94b2adca01f05"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi (2.4 GHz and 5 GHz dual band)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm94b2adca01f05"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm94b2adca01f05"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm94b2adca01f05"
         }
       }
     },
@@ -14219,6 +15285,11 @@
           "source_url": "https://www.flipkart.com/poco-x8/p/itmf2e6bc9e517e0",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C (PD3.0 / PD2.0)",
+          "source_url": "https://www.mi.com/global/product/poco-x8/specs/"
         }
       }
     },
@@ -14432,6 +15503,16 @@
           "source_url": "https://www.flipkart.com/poco-x8-pro-max-black-512-gb/p/itmd4046d994145a",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3500 nits (peak, 25% area); 2000 nits (HBM); 800 nits (typ)",
+          "source_url": "https://www.mi.com/global/product/poco-x8-pro-max/specs/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_url": "https://www.mi.com/global/product/poco-x8-pro-max/specs/"
         }
       }
     },
@@ -14496,6 +15577,20 @@
           "value": "Two nano-SIM slots.",
           "source_url": "https://www.realme.com/in/realme-12-pro-plus/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.47 × 74.02 × ≈8.75 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "950 nits",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/realme-12-pro-plus-5g-12gb-ram-256gb-explorer-red-/p/304496"
         }
       }
     },
@@ -14565,6 +15660,18 @@
           "value": "Two nano-SIM slots.",
           "source_url": "https://www.realme.com/in/realme-13-pro-plus-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.34 × 73.91 × ≈8.41 mm (leather) / ≈8.23 mm (glass) (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "RAM 8 GB / 12 GB; storage 128 GB / 256 GB / 512 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits (local peak); 1200 nits (global max); 600 nits (typical)"
         }
       }
     },
@@ -14678,6 +15785,10 @@
           "value": "Nano-SIM or nano-USIM; eSIM is not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-16x-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.5 × 78.2 × 8.8 mm (H × W × D)"
         }
       }
     },
@@ -14738,6 +15849,28 @@
           "value": "Two nano-SIM slots plus a separate microSD slot.",
           "source_url": "https://www.realme.com/in/realme-c61-in/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.26 × 76.67 × ≈7.84 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "560 nits (HBM); 450 nits (typ)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4/5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/realme-c61-marble-black-128-gb/p/itmd6ddbcefce040"
         }
       }
     },
@@ -14819,6 +15952,18 @@
           "value": "Rear video up to 1080p at 30 fps; front video up to 1080p at 30 fps with Retouch turned on.",
           "source_url": "https://www.realme.com/in/realme-c83/specs",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7000 mAh (typical)"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.3 × 78.1 × 8.4 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
         }
       }
     },
@@ -14887,6 +16032,26 @@
           "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
           "source_url": "https://www.realme.com/in/realme-gt-6/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162 × 75.1 × ≈8.65 mm (H × W × D)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4 (Dual-Bluetooth)"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 802.11 a/b/g/n/ac/ax, 2.4/5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported (card mode, reader mode)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (2 nano card slots)"
         }
       }
     },
@@ -14956,6 +16121,26 @@
           "value": "5,360 mAh equivalent minimum (two 2,680 mAh minimum cells); 5,500 mAh equivalent typical.",
           "source_url": "https://www.realme.com/in/realme-gt-6t/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162 × 75.1 × 8.65 mm (L × W × D)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11ax), 2.4 GHz / 5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported (card and reader mode)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -15037,6 +16222,18 @@
           "value": "6,850 mAh minimum; 7,000 mAh is typical on the India realme GT 7.",
           "source_url": "https://www.realme.com/in/realme-gt-7-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.42 × 76.13 × 8.30 mm (L × W × D; Dream Edition 8.73 mm)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 6000 nits (peak)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -15133,6 +16330,10 @@
           "value": "Two nano-SIM slots.",
           "source_url": "https://www.realme.com/in/realme-gt-7-pro/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.45 × 76.89 × 8.55 mm (L × W × D)"
         }
       }
     },
@@ -15208,6 +16409,14 @@
           "value": "Hybrid layout: two nano-SIMs, or one nano-SIM plus a microSD card.",
           "source_url": "https://www.realme.com/in/realme-narzo-80-lite/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.20 × 76.60 × 7.94 mm (L × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "RAM 4 GB / 6 GB; storage 64 GB / 128 GB"
         }
       }
     },
@@ -15301,6 +16510,18 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.3 × 78.1 × 8.4 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits (typical); 900 nits (HBM)"
         }
       }
     },
@@ -15394,6 +16615,18 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-narzo-100-lite-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.3 × 78.1 × 8.4 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits (typical); 900 nits (HBM)"
         }
       }
     },
@@ -15487,6 +16720,18 @@
           "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-narzo-100x-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.4 × 78.2 × 8.8 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "4 GB + 64 GB / 4 GB + 128 GB / 6 GB + 128 GB / 6 GB + 256 GB"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "975 nits (typical); 1200 nits (HBM)"
         }
       }
     },
@@ -15556,6 +16801,19 @@
           "value": "Two nano-SIM slots.",
           "source_url": "https://www.realme.com/in/realme-p1-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "16 MP"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.95 × 75.45 × 7.97 mm (L × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2000 nits (local peak)",
+          "source_url": "https://www.realme.com/in/realme-p1-5g"
         }
       }
     },
@@ -15628,6 +16886,24 @@
           "value": "Hybrid layout: two nano-SIMs or one nano-SIM plus a microSD card.",
           "source_url": "https://www.realme.com/in/realme-p3-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.15 × 75.65 × 7.97 mm (L × W × D)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.2"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, 2.4/5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"
         }
       }
     },
@@ -15693,6 +16969,24 @@
           "value": "Two nano-SIM slots.",
           "source_url": "https://www.realme.com/in/realme-p3-ultra/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.10 × 76.90 × 7.47 mm (Glowing Lunar White 7.38 mm)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6 (802.11 a/b/g/n/ac/ax), 2.4/5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/realme-p3-ultra-5g-orion-red-256-gb/p/itm50171223b4a05"
         }
       }
     },
@@ -15791,6 +17085,14 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-p4-lite-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.3 × 78.1 × 8.4 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "700 nits (typical); 900 nits (HBM)"
         }
       }
     },
@@ -15871,6 +17173,14 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-p4-power-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 162.26 × 76.15 × 9.08 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1800 nits (HBM); 600 nits normal (1000 nits via settings)"
         }
       }
     },
@@ -15944,6 +17254,24 @@
           "value": "Two nano-SIM slots.",
           "source_url": "https://www.realme.com/in/realme-p4-pro-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.27 × 76.16 × 7.68 mm (L × W × D)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 6, 2.4/5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/realme-p4-pro-5g-birch-wood-128-gb/p/itme41a54752cc21"
         }
       }
     },
@@ -16033,6 +17361,14 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.4 × 78.2 × 8.8 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "975 nits (typical); 1200 nits (HBM)"
         }
       }
     },
@@ -16122,6 +17458,14 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-p4r-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "About 166.4 × 78.2 × 8.8 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "975 nits (typical); 1200 nits (HBM)"
         }
       }
     },
@@ -16199,6 +17543,26 @@
           "value": "Not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-p4s-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.6 × 77.6 × 8.6 mm (H × W × D) (about 16.26 × 7.76 × 0.86 cm)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1400 nits (HBM, typical); 1000 nits normal (typical)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac)"
         }
       }
     },
@@ -16282,6 +17646,10 @@
           "value": "Nano-SIM or nano-USIM. eSIM is not supported on the India variant.",
           "source_url": "https://www.realme.com/in/realme-p4s-lite/specs",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 900 nits (HBM, typical); 700 nits normal (typical)"
         }
       }
     },
@@ -16360,6 +17728,22 @@
           "value": "Single-band BeiDou, GPS, GLONASS, Galileo and QZSS; A-GPS and A-GNSS.",
           "source_url": "https://www.realme.com/in/realme-p4x-5g/specs",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "165.85 × 75.95 × 8.39 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1000 nits (peak / HBM); 800 nits normal (typical)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Nano-SIM card slots"
         }
       }
     },
@@ -16456,6 +17840,10 @@
           "value": "3.5 mm headphone jack.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.6 × 76.28 × 8.3 mm (H × W × D)"
         }
       }
     },
@@ -16542,6 +17930,20 @@
           "value": "Up to 18 W wired reverse charging on the India model.",
           "source_url": "https://www.mi.com/in/product/redmi-15-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "7000 mAh (typical)"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.48 × 80.45 × 8.40 mm (H × W × D)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/redmi-15-5g-sandy-purple-128-gb/p/itmd7bced8727891"
         }
       }
     },
@@ -16650,6 +18052,14 @@
           "value": "3.5 mm headphone jack.",
           "source_url": "https://www.mi.com/in/product/redmi-15c-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6000 mAh (typical)"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "171.56 × 79.47 × 7.99 mm (H × W × D)"
         }
       }
     },
@@ -16811,6 +18221,10 @@
           "value": "168.3 × 76.3 × 8.32 mm (H × W × D).",
           "source_url": "https://www.mi.com/in/product/redmi-a3/specs/",
           "checked_on": "2026-12-09"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM"
         }
       }
     },
@@ -16912,6 +18326,19 @@
           "value": "168.4 × 76.3 × 8.3 mm (H × W × D).",
           "source_url": "https://www.mi.com/in/product/redmi-a3x/specs/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "500 nits"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz Wi-Fi (802.11 b/g/n/ax)",
+          "source_url": "https://www.mi.com/global/support/faq/details/KA-171041/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM + microSD (dual 4G)"
         }
       }
     },
@@ -16983,6 +18410,10 @@
           "value": "3.5 mm headphone jack.",
           "source_url": "https://www.mi.com/in/product/redmi-a5/specs/",
           "checked_on": "2026-12-09"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "3 GB + 64 GB / 4 GB + 128 GB"
         }
       }
     },
@@ -17071,6 +18502,20 @@
           "value": "GPS/A-GPS and GLONASS.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.11 × 74.95 × 7.6 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/redmi-note-13-5g-6gb-ram-128gb-stealth-black-/p/303493"
         }
       }
     },
@@ -17174,6 +18619,22 @@
           "value": "Up to 4K at 30 fps; 1080p at 30 or 60 fps.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "161.15 × 74.24 × 7.98 mm (H × W × D)"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/redmi-note-13-pro-5g-arctic-white-256-gb/p/itm43c8866e23d2b"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (non-hybrid)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/redmi-note-13-pro-5g-arctic-white-256-gb/p/itm43c8866e23d2b"
         }
       }
     },
@@ -17266,6 +18727,10 @@
           "value": "161.4 × 74.2 × 8.9 mm; Fusion Purple is 9 mm thick.",
           "source_url": "https://www.mi.com/in/product/redmi-note-13-pro-plus-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
         }
       }
     },
@@ -17346,6 +18811,14 @@
           "value": "Dual SIM support; the microSD slot is shared.",
           "source_url": "https://www.mi.com/in/product/redmi-note-14-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.4 × 75.7 × 7.99 mm (H × W × D)"
+        },
+        "storage_options": {
+          "label": "Maker-listed storage options",
+          "value": "8 GB + 128 GB / 8 GB + 256 GB"
         }
       }
     },
@@ -17441,6 +18914,18 @@
           "value": "Ambient light sensor, electronic compass, accelerometer, IR blaster and side fingerprint reader.",
           "source_url": "https://www.mi.com/in/product/redmi-13-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.6 × 76.28 × 8.3 mm (H × W × D)"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "802.11 a/b/g/n/ac (2.4 GHz / 5 GHz)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual 5G SIM (hybrid SIM slot; microSD up to 1 TB)"
         }
       }
     },
@@ -17545,6 +19030,10 @@
           "value": "171.56 × 79.47 × 8.15 mm (H × W × D).",
           "source_url": "https://www.mi.com/in/product/redmi-15a-5g/specs/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
         }
       }
     },
@@ -17652,6 +19141,10 @@
           "value": "Dual SIM plus a dedicated microSD slot.",
           "source_url": "https://www.mi.com/in/product/redmi-a7/specs/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "171.79 × 79.77 × 8.26 mm"
         }
       }
     },
@@ -17731,6 +19224,20 @@
           "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-128gb-sm-a066bzkgins/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-a06-5g-black-128-gb/p/itm2bf1cd87d2bf7"
         }
       }
     },
@@ -17805,6 +19312,20 @@
           "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.3 × 77.3 × 8.0 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-a06-5g-light-gray-128-gb/p/itm96b00d665631f"
         }
       }
     },
@@ -17905,6 +19426,26 @@
           "value": "Accelerometer, fingerprint, gyro, geomagnetic, light and proximity sensors.",
           "source_url": "https://www.samsung.com/in/multistore/in_storeplus_service/feature.SM-A076BZKBINS/",
           "checked_on": "2026-12-09"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.4 × 8.2 mm (H × W × D)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 800 nits (HBM peak); 650 nits typical"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "802.11 a/b/g/n/ac (2.4 GHz + 5 GHz)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -18021,6 +19562,26 @@
           "value": "13 MP, f/2.0; front autofocus and optical stabilisation are not supported on the reviewed India SKU.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-256gb-sm-a166pzkiins/",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh (typical)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.4 × 77.9 × 7.9 mm (H × W × D)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a16-5g-blue-black-128gb-sm-a166pzkbins/"
         }
       }
     },
@@ -18128,6 +19689,20 @@
           "value": "Up to 18 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-a17-5g-blue-128-gb/p/itm14e4e5394d6c7"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -18229,6 +19804,14 @@
           "value": "Up to 23 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -18327,6 +19910,18 @@
           "value": "Up to 26 hours of wireless video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a35-5g-awesome-navy-256gb-sm-a356ezkkins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1000 nits (HBM)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -18416,6 +20011,22 @@
           "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1200 nits (HBM)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-256gb-sm-a366ezkkins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-a36-5g-awesome-black-256-gb/p/itm5722b4a15349d"
         }
       }
     },
@@ -18511,6 +20122,11 @@
           "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376ezagins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
         }
       }
     },
@@ -18609,6 +20225,14 @@
           "value": "Up to 28 hours of wireless video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a55-5g-awesome-iceblue-256gb-sm-a556elbgins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1000 nits (HBM)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -18689,6 +20313,22 @@
           "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-lightgray-128gb-sm-a566ezazins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1200 nits (HBM)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-graphite-128gb-sm-a566ezkzins/"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-graphite-256-gb/p/itmfc74a277c6fb4"
         }
       }
     },
@@ -18780,6 +20420,16 @@
           "value": "Up to 29 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-256gb-sm-a576bdbfins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a57-5g-awesome-icyblue-256gb-sm-a576blbfins/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1900 nits (peak)",
+          "source_url": "https://news.samsung.com/in/galaxy-a57-5g-and-a37-5g-give-young-users-ai-tools-for-photo-editing-productivity-and-social-media"
         }
       }
     },
@@ -18876,6 +20526,20 @@
           "value": "4,900 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/x/p/itm84a914081ab93"
         }
       }
     },
@@ -18967,6 +20631,21 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-blue-128gb-sm-e066bzbgins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f06-5g-its-most-affordable-5g-smartphone-in-india"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f06-5g-bahama-blue-128-gb/p/itm9acd4c5748761"
         }
       }
     },
@@ -19050,6 +20729,21 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f06-bahama-blue-64gb-sm-e066bzbdins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "800 nits",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-f06-5g-its-most-affordable-5g-smartphone-in-india"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f06-5g-bahama-blue-128-gb/p/itm9acd4c5748761"
         }
       }
     },
@@ -19152,6 +20846,11 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-blue-128gb-sm-e166pzbgins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzggins/"
         }
       }
     },
@@ -19224,6 +20923,32 @@
           "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d",
           "checked_on": "2026-12-09",
           "source_kind": "exact_india_listing"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6000 mAh"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.0",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (non-hybrid)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f22-denim-blue-64-gb/p/itmce0a6baf0d54d"
         }
       }
     },
@@ -19309,6 +21034,16 @@
           "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-red-128gb-sm-e366bzrdins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "NFC supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/samsung-galaxy-f36-5g-black-128-gb/p/itm195a9802ad40d"
         }
       }
     },
@@ -19394,6 +21129,10 @@
           "value": "Up to 17 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-luxe-violet-128gb-sm-e366bzvbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -19570,6 +21309,10 @@
           "value": "Up to 28 hours of video playback in Samsung’s specification; not a general runtime guarantee.",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-pro-5g-aura-green-128gb-sm-e476bzgbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -19654,6 +21397,14 @@
           "value": "5,830 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 800 nits (HBM peak); 650 nits typical"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
         }
       }
     },
@@ -19919,6 +21670,21 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh (typical)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid: SIM 2 shared with microSD)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkhins/"
         }
       }
     },
@@ -19988,6 +21754,30 @@
           "label": "Reviewed India configuration",
           "value": "4 GB RAM / 64 GB, as listed by Samsung India for SM-M145FZBD.",
           "source_url": "https://images.samsung.com/is/content/samsung/assets/in/tnc/pre-reserve-paradigm-tnc.pdf#page=11"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "168.0 × 77.8 × 8.8 mm (H × W × D)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.1"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac), 2.4 GHz + 5 GHz"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM + dedicated microSD slot"
         }
       }
     },
@@ -20096,6 +21886,14 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid: SIM 2 shared with microSD)"
         }
       }
     },
@@ -20177,6 +21975,16 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkbins/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid: SIM 2 shared with microSD)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkbins/"
         }
       }
     },
@@ -20263,6 +22071,16 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
         }
       }
     },
@@ -20349,6 +22167,14 @@
           "value": "4,860 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -20434,6 +22260,14 @@
           "value": "5,830 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -20544,6 +22378,26 @@
           "value": "162.3 × 78.6 × 9.1 mm (H × W × D).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/",
           "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "13 MP (F2.2)"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "6000 mAh (typical)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1000 nits (high brightness mode)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -20639,6 +22493,51 @@
           "value": "4,905 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "display_type": {
+          "label": "Display type",
+          "value": "Super AMOLED",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "comparison_refresh_note": {
+          "label": "Display refresh rate",
+          "value": "120 Hz",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "rear_camera_system": {
+          "label": "Rear cameras",
+          "value": "50 MP + 8 MP + 2 MP",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "13 MP",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh (typical)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+        },
+        "wired_charge_reference": {
+          "label": "Wired charging",
+          "value": "25 W",
+          "source_url": "https://news.samsung.com/in/samsung-launches-galaxy-m36-5g-in-india-introduces-advanced-ai-innovations-in-mid-segment-smartphones"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Android; 6 generations of OS upgrades; security updates until 31 December 2031",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
         }
       }
     },
@@ -20734,6 +22633,14 @@
           "value": "4,905 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)"
         }
       }
     },
@@ -20820,6 +22727,16 @@
           "value": "5,882 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-blaze-blue-128gb-sm-m476blbbins/"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (SIM 1 + hybrid SIM/microSD)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-blaze-blue-128gb-sm-m476blbbins/"
         }
       }
     },
@@ -20921,6 +22838,14 @@
           "value": "3,880 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2600 nits (peak)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -21016,6 +22941,14 @@
           "value": "3,880 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s24-onyx-black-256gb-sm-s921ezkwins/",
           "checked_on": "2026-12-09"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2600 nits (peak)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -21145,6 +23078,21 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzabins/",
           "checked_on": "2026-12-09"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "12 MP (F2.2, autofocus)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2600 nits (peak)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/"
         }
       }
     },
@@ -21253,6 +23201,18 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-ultra-sm-s928bztqins/",
           "checked_on": "2026-12-09"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh (typical)"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2600 nits (peak)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -21348,6 +23308,10 @@
           "value": "3,885 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-icyblue-256gb-sm-s931blbcins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -21457,6 +23421,10 @@
           "value": "3,786 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)"
         }
       }
     },
@@ -21537,6 +23505,11 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-navy-128gb-sm-s731bdbbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s25-fe-jetblack-128gb-sm-s731bzkbins/"
         }
       }
     },
@@ -21650,6 +23623,11 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bdbbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-plus-sm-s936bzscins/"
         }
       }
     },
@@ -21754,6 +23732,11 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzkbins/",
           "checked_on": "2026-12-09"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-ultra-sm-s938bzbcins/"
         }
       }
     },
@@ -21889,6 +23872,16 @@
           "value": "4,175 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-sky-blue-256gb-sm-s942blbcins/",
           "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2600 nits (peak)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-sm-s942bzvqins/"
         }
       }
     },
@@ -22007,6 +24000,11 @@
           "value": "4,755 mAh rated (minimum).",
           "source_url": "https://news.samsung.com/in/samsung-galaxy-s26-fe-delivering-the-latest-flagship-experience-focused-on-what-matters-most",
           "checked_on": "2026-12-10"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s/galaxy-s26-fe-pistachio-256gb-sm-s741blgcins/"
         }
       }
     },
@@ -22114,6 +24112,21 @@
           "value": "4,855 mAh rated (minimum).",
           "source_url": "https://www.samsung.com/in/explore/brand/samsung-galaxy-s26-ultra-full-features/",
           "checked_on": "2026-12-10"
+        },
+        "comparison_software": {
+          "label": "Software / updates",
+          "value": "Android (One UI 8.5); security updates until 28 February 2033",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 2600 nits (peak)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-s26-ultra/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-256gb-sm-s948bzvbins/"
         }
       }
     },
@@ -22252,6 +24265,16 @@
           "value": "Folded: 123.9 × 81.9 × 9.7 mm; unfolded: 123.9 × 161.4 × 4.5 mm (H × W × D).",
           "source_url": "https://www.samsung.com/in/multistore/in_corporate/feature.SM-F971BZKDINS/",
           "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 3000 nits (both screens)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-z-fold8/"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 3.2 Gen 1)",
+          "source_url": "https://www.samsung.com/in/business/smartphones/galaxy-z/galaxy-z-fold8-sm-f971bzkgins/"
         }
       }
     },
@@ -22308,6 +24331,12 @@
           "value": "7.75 mm body thickness listed by TECNO India; height and width not confirmed for the India variant.",
           "source_url": "https://www.tecno.in/products/mobile/camon-50-ultra-5g/",
           "checked_on": "2026-12-10"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-camon-50-ultra-5g-nebula-titanium-256-gb/p/itm89fba76dcabdd"
         }
       }
     },
@@ -22376,6 +24405,18 @@
           "value": "165.66 × 78.46 × 8.80 mm (H × W × D).",
           "source_url": "https://pova.me/products/pova-8-5g",
           "checked_on": "2026-12-10"
+        },
+        "storage_options": {
+          "label": "Storage options on retailer listing",
+          "value": "6 GB + 128 GB / 8 GB + 128 GB",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM (hybrid slot)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-8-5g-terminal-green-128-gb/p/itm575d24d0ce5fc"
         }
       }
     },
@@ -22414,6 +24455,18 @@
           "value": "162.48 × 77.27 × 7.39 mm (H × W × D).",
           "source_url": "https://pova.me/products/pova-8-pro-5g",
           "checked_on": "2026-12-10"
+        },
+        "storage_options": {
+          "label": "Storage options on retailer listing",
+          "value": "8 GB + 256 GB / 12 GB + 512 GB",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/pova-8-pro-5g/p/itmdbdaacf8daef1"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/pova-8-pro-5g/p/itmdbdaacf8daef1"
         }
       }
     },
@@ -22492,6 +24545,24 @@
           "value": "162.68 × 77.15 × 7.42 mm (H × W × D); thickness excludes the camera module.",
           "source_url": "https://pova.me/products/pova-curve-2-5g",
           "checked_on": "2026-12-10"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 5 (802.11 a/b/g/n/ac)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-2-5g-melting-silver-128-gb/p/itm1160d6853298d"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-2-5g-melting-silver-128-gb/p/itm1160d6853298d"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-2-5g-melting-silver-128-gb/p/itm1160d6853298d"
         }
       }
     },
@@ -22592,6 +24663,24 @@
           "value": "164.3 × 74.6 × 7.45 mm (H × W × D).",
           "source_url": "https://pova.me/products/pova-curve",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "13 MP",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-pova-curve-5g-geek-black-128-gb/p/itma403c7d655267"
         }
       }
     },
@@ -22649,6 +24738,24 @@
           "source_url": "https://www.flipkart.com/tecno-spark-50-5g-ink-black-128-gb/p/itmb3923bf4ff9a6",
           "checked_on": "2026-12-10",
           "source_kind": "exact_india_listing"
+        },
+        "storage_options": {
+          "label": "Storage options on retailer listing",
+          "value": "4 GB + 128 GB / 6 GB + 128 GB",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-spark-50-5g-mint-green-128-gb/p/itmb3923bf4ff9a6"
+        },
+        "nfc": {
+          "label": "NFC",
+          "value": "Not supported",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-spark-50-5g-mint-green-128-gb/p/itmb3923bf4ff9a6"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/tecno-spark-50-5g-mint-green-128-gb/p/itmb3923bf4ff9a6"
         }
       }
     },
@@ -23059,6 +25166,14 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
           "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1050 nits (HBM)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0"
         }
       }
     },
@@ -23191,6 +25306,14 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/products/param/t4x-5g",
           "checked_on": "2026-12-10"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1050 nits (HBM)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0"
         }
       }
     },
@@ -23810,6 +25933,10 @@
           "value": "GPS, BeiDou, GLONASS, Galileo, QZSS and NavIC.",
           "source_url": "https://www.vivo.com/in/products/param/v40-pro",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164.36 × 75.10 × 7.58 mm (H × W × D)"
         }
       }
     },
@@ -23921,6 +26048,14 @@
           "value": "4K video recording on both the front and rear cameras, as stated by vivo India.",
           "source_url": "https://vivonewsroom.in/press-release/vivo-v60-boldly-blends-zeiss-optics-iconic-design-and-superior-performance-starting-inr-36999/",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "163.53 × 76.96 × 7.53 mm (Mist Gray; 7.65 mm Auspicious Gold, 7.75 mm Moonlit Blue)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0"
         }
       }
     },
@@ -24037,6 +26172,14 @@
           "value": "4K at 60 fps on both the front and rear cameras, as stated by vivo India.",
           "source_url": "https://vivonewsroom.in/press-release/vivo-unveils-v70-v70-elite-featuring-elevated-design-flagship-performance-50mp-zeiss-telephoto-camera-and-ai-imaging-starting-inr-45999/",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "157.52 × 74.33 × 7.40 mm (H × W × D; 7.59 mm Passion Red/Sand Beige)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0"
         }
       }
     },
@@ -24277,6 +26420,11 @@
           "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
           "source_url": "https://www.vivo.com/in/products/param/x200-fe",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "150.83 × 71.76 × 7.99 mm (H × W × D)",
+          "source_url": "https://www.vivo.com/in/products/param/x200-fe"
         }
       }
     },
@@ -24394,6 +26542,10 @@
           "value": "5,865 mAh rated, as stated by vivo India.",
           "source_url": "https://www.vivo.com/in/activity/x200-series-launch",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.36 × 75.95 × 8.49 mm (Titanium Gray; 8.20 mm Cosmos Black)"
         }
       }
     },
@@ -24515,6 +26667,10 @@
           "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning and Wi-Fi positioning.",
           "source_url": "https://www.vivo.com/in/products/param/x300-ultra",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "162.98 × 76.81 × 8.19 mm (Eclipse Black; 8.49 mm Victory Green)"
         }
       }
     },
@@ -24749,6 +26905,18 @@
           "value": "GPS, BeiDou, GLONASS, Galileo, QZSS, NavIC, A-GPS, cellular positioning, Wi-Fi positioning and geofencing.",
           "source_url": "https://www.vivo.com/in/products/param/x-fold6",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP (front and front secondary)"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "Folded 157.16 × 74.26 × 9.40 mm; unfolded 157.16 × 145.66 × 4.40 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 5000 nits (local peak)"
         }
       }
     },
@@ -24873,6 +27041,21 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/product/productSpecification?id=825",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.1 × 8.39 mm",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1200 nits",
+          "source_url": "https://www.vivo.com/in/products/y11-5g"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB 2.0",
+          "source_url": "https://www.vivo.com/in/products/param/y11-5g"
         }
       }
     },
@@ -24992,6 +27175,25 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/products/param/y21-5g",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "167.4 × 77.1 × 8.39 mm"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 1200 nits",
+          "source_url": "https://www.vivo.com/in/products/y21-5g"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "Wi-Fi 2.4 GHz, 5 GHz",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/vivo-y21-5g-8gb-ram-128gb-midnight-blue-/p/322049"
         }
       }
     },
@@ -25113,6 +27315,21 @@
           "value": "GPS, BeiDou, GLONASS, Galileo and QZSS.",
           "source_url": "https://www.vivo.com/in/products/param/y31-5g?id=767",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "166.14 × 77.01 × 8.39 mm (H × W × D)",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "1000 nits (HBM)",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.vivo.com/in/products/param/y31-5g"
         }
       }
     },
@@ -25318,6 +27535,10 @@
           "value": "825 nits in High Brightness Mode (HBM).",
           "source_url": "https://www.mi.com/in/product/redmi-17-5g/specs/",
           "checked_on": "2026-12-10"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "2.4 GHz | 5 GHz"
         }
       }
     },
@@ -25405,6 +27626,14 @@
           "value": "Rear: 4K, 1080p or 720p at 30 fps. Front: 1080p or 720p at 30 fps.",
           "source_url": "https://www.mi.com/in/product/redmi-note-15-5g/specs/",
           "checked_on": "2026-12-10"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "164 × 75.42 × 7.35 mm (H × W × D); 7.40 mm thick for Mist Purple"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "802.11 a/b/g/n/ac (2.4 GHz / 5 GHz)"
         }
       }
     },
@@ -25492,6 +27721,18 @@
           "value": "Rear: 1080p or 720p at 30 fps; separate 720p slow motion at 120 fps. Front: 1080p or 720p at 30 fps.",
           "source_url": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "8 MP (f/2.0)"
+        },
+        "wifi": {
+          "label": "Wi-Fi",
+          "value": "802.11 a/b/g/n/ac (2.4 GHz / 5 GHz)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "SIM + microSD"
         }
       }
     },
@@ -25583,6 +27824,18 @@
           "value": "GPS L1/L5, Galileo E1/E5a, GLONASS G1, BeiDou B1I/B1C/B2a, QZSS L1/L5 and NavIC L5.",
           "source_url": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "20 MP (f/2.2)"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 6.0"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual nano-SIM"
         }
       }
     },
@@ -25683,6 +27936,10 @@
           "value": "GPS L1/L5, Galileo E1/E5a, GLONASS G1, BeiDou and NavIC L5, with A-GPS.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14/specs/",
           "checked_on": "2026-12-10"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (nano SIM + nano SIM or nano SIM + eSIM)"
         }
       }
     },
@@ -25773,6 +28030,20 @@
           "value": "GPS, Galileo, GLONASS and BeiDou.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
           "checked_on": "2026-12-10"
+        },
+        "front_camera_detail": {
+          "label": "Front camera",
+          "value": "32 MP primary (f/2.0) + 32 MP ultra-wide (f/2.4)"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (nano SIM + nano SIM)"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.croma.com/xiaomi-14-civi-5g-8gb-ram-256gb-matcha-green-/p/307339"
         }
       }
     },
@@ -25876,6 +28147,10 @@
           "value": "Rear: 8K at 30 fps or 4K at up to 120 fps; Dolby Vision up to 4K at 60 fps. Front: Up to 4K at 60 fps; front Dolby Vision up to 4K at 30 fps.",
           "source_url": "https://www.mi.com/in/product/xiaomi-14-ultra/specs/",
           "checked_on": "2026-12-10"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB-C 3.2 Gen 2"
         }
       }
     },
@@ -25969,6 +28244,10 @@
           "value": "Rear: 8K at 30 fps; 4K Dolby Vision or Log at up to 120 fps. Front: 4K Dolby Vision at 30 or 60 fps.",
           "source_url": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
           "checked_on": "2026-12-10"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM (eSIM supported)"
         }
       }
     },
@@ -26024,6 +28303,42 @@
           "value": "Android 16 at India launch; three OS upgrades and four years of security updates promised",
           "source_url": "https://itnewsonline.com/BusinessWire/motorola-edge-70--No-Compromise-Ultra-Slim-Smartphone-with-Triple-50MP-AI-cameras-Snapdragon-7-Gen-4-and-Military-Grade-durability-Goes-on-Sale-today--At-just-Rs.-28999/36755",
           "checked_on": "2026-12-10"
+        },
+        "battery_capacity_description": {
+          "label": "Battery capacity",
+          "value": "5000 mAh",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-gadget-gray-256-gb/p/itmbaf287a226a0f"
+        },
+        "dimensions": {
+          "label": "Dimensions",
+          "value": "159.9 × 74.3 × 5.9 mm (H × W × D)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-gadget-gray-256-gb/p/itmbaf287a226a0f"
+        },
+        "display_brightness": {
+          "label": "Display brightness",
+          "value": "Up to 4500 nits (peak)",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-gadget-gray-256-gb/p/itmbaf287a226a0f"
+        },
+        "charging_port": {
+          "label": "USB port",
+          "value": "USB Type-C",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-gadget-gray-256-gb/p/itmbaf287a226a0f"
+        },
+        "bluetooth": {
+          "label": "Bluetooth",
+          "value": "Bluetooth 5.4",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-gadget-gray-256-gb/p/itmbaf287a226a0f"
+        },
+        "sim_type": {
+          "label": "SIM",
+          "value": "Dual SIM",
+          "source_kind": "exact_india_listing",
+          "source_url": "https://www.flipkart.com/motorola-edge-70-pantone-gadget-gray-256-gb/p/itmbaf287a226a0f"
         }
       }
     }
