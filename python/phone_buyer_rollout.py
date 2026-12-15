@@ -938,8 +938,20 @@ def _source(url: str, label: str) -> str:
     return f'<a href="{escape(url)}" rel="noopener noreferrer">{escape(label)}</a>'
 
 
-def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, photo: str, exact_variants: str = "", model_key: str = "") -> str:
+def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, photo: str, exact_variants: str = "", model_key: str = "", *, check_date: str = "", guide_intro: str = "", align_samsung: bool = False) -> str:
     """Insert a purchase-first layout before the existing sources and related navigation."""
+    from python.samsung_a_series_buyer import MODELS, launch_line, pick_line
+    samsung_review = MODELS.get(model_key) if align_samsung else None
+    opening = (f'<p><strong>{escape(samsung_review["what"][0])}</strong> {_source(samsung_review["spec"], "Original source")}.</p>'
+               + launch_line(samsung_review)) if samsung_review else (
+                   f'<p><strong>{escape(note["fit"])}</strong> {escape(note["tradeoff"])} {_source(note["source"], "Original source")}.</p>')
+    pick = pick_line(samsung_review) if samsung_review else ""
+    if samsung_review:
+        # The full sourced configuration list follows; do not reprint the same
+        # model/RAM pairs as three more cards.
+        short_variants = f'<p>India RAM + storage: {escape(samsung_review["variants"])}.</p>' if not exact_variants else ""
+    else:
+        short_variants = ""
     cards = "".join(
         f'<div class="mobile-fact-card"><h3>{escape(label)}</h3><p>{escape(detail)}</p></div>'
         for label, detail in note["variants"]
@@ -960,19 +972,21 @@ def render(note: dict, title: str, retail_links: list[str], spec_sheet: str, pho
         retailer_note = "Match the exact RAM and storage and confirm current price, stock and seller warranty at the store."
     else:
         retailer_note = "No verified current price is shown here. Match the RAM and storage on the retailer’s page."
+    if samsung_review:
+        retailer_heading = "Check retailer listings" if retail_links else "Before you buy"
     retailers = f'<p class="mobile-fact-links">{" · ".join(retail_links)}</p>' if retail_links else ""
     faq_html = "".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)} {_source(u, "Original source")}.</p></details>'
                        for q, a, u in (note["faq"], *EXTRA_FAQS.get(model_key, ())))
-    return f'''<section class="cw-decision-lens" aria-labelledby="buyer-verdict"><div class="mobile-fact-note">
+    return f'''{check_date}{photo if samsung_review else ''}<section class="cw-decision-lens" aria-labelledby="buyer-verdict"><div class="mobile-fact-note">
 <h2 id="buyer-verdict">Who should buy the {escape(title)}?</h2>
-<p><strong>{escape(note["fit"])}</strong> {escape(note["tradeoff"])} {_source(note["source"], "Original source")}.</p>
+{opening}
 <p><a href="#buyer-variants">Choose a variant</a> · {retailer_link}{comparison_link} · <a href="#specifications">See full specs</a></p>
 </div></section>
-{comparison}{photo}
-<section id="buyer-variants"><h2>Choose an India variant</h2><div class="mobile-fact-grid">{cards}</div>
+{comparison}{"" if samsung_review else photo}
+<section id="buyer-variants"><h2>Choose an India variant</h2>{pick}{short_variants}{f'<div class="mobile-fact-grid">{cards}</div>' if not samsung_review else ""}
 <p class="mobile-fact-small">{_source(note["variants_source"], variant_source_label)}.</p>{exact_variants}</section>
 <section id="buyer-retailers"><h2>{retailer_heading}</h2>
 <p>{retailer_note}</p>
 {retailers}</section>
-<section id="specifications"><h2>Specifications and original sources</h2>{spec_sheet}</section>
+<section id="specifications"><h2>Specifications and original sources</h2>{guide_intro}{spec_sheet}</section>
 <section><h2>Buyer FAQ</h2>{faq_html}</section>'''

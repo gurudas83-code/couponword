@@ -277,10 +277,14 @@ def render(entries: list[dict], hi: bool = False, *, sources_heading: str | None
     head = (tiles(entries, hi, extra_tiles=extra_tiles) if show_tiles else "") + (badges(entries, hi) if show_badges else "")
     if explain_terms and show_badges:
         from python.phone_spec_glossary import hint
-        for old in ("✓ IP54 rated", "✓ IP54 रेटिंग", "✓ IP54 रेटेड", "✓ IP54"):
-            if f">{old}</span>" in head:
-                title = "धूल और छींटों से बचाव" if hi else "Dust and splash resistance"
-                head = head.replace(f">{old}</span>", f">{hint('ip', hi)} <span>{title}</span></span>", 1)
+        for rating in ("IP54", "IP64", "IP67"):
+            candidates = (f"✓ {rating} rated", f"✓ {rating} रेटिंग", f"✓ {rating} रेटेड", f"✓ {rating}")
+            old = next((text for text in candidates if f">{text}</span>" in head), "")
+            if old:
+                title = "धूल और पानी से बचाव की रेटिंग" if hi else "Dust and water resistance rating"
+                if rating == "IP54":
+                    title = "धूल और छींटों से बचाव" if hi else "Dust and splash resistance"
+                head = head.replace(f">{old}</span>", f">{hint('ip', hi, rating)} <span>{title}</span></span>", 1)
                 break
     return f'<div class="cw-spec-sheet">{head}<div class="spec-sheet">{"".join(sections)}</div></div>'
 

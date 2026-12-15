@@ -90,9 +90,9 @@ LABELS = {
 def guide_link(key, hi=False):
     return ("/hi" if hi else "") + GUIDE + ("#term-" + key if key else "#spec-glossary")
 
-def hint(key, hi=False):
+def hint(key, hi=False, rating="IP54"):
     title = TERMS[key][int(hi)]
-    text = "IP54" if key == "ip" else "ⓘ"
+    text = escape(rating) if key == "ip" else "ⓘ"
     label = f"{title}: मतलब देखें" if hi else f"{title}: see what it means"
     return f' <a class="cw-term-hint" data-cw-term="{key}" href="#cw-spec-guide" aria-label="{escape(label)}">{text}</a>'
 

@@ -1025,17 +1025,19 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
     from python.phone_page_polish import clean_sheet, covered_unknowns, launch_note
     model_key = card["model_key"]
     historical_price = launch_note(model_key)
+    from python.samsung_a_series_buyer import MODELS as SAMSUNG_REVIEW_MODELS, checked_line
     a06 = model_key == "samsung|galaxy a06 5g"
+    samsung_review = model_key in SAMSUNG_REVIEW_MODELS
     glossary_intro = glossary_hint_ui = ""
-    if a06:
+    if a06 or samsung_review:
         from python.phone_spec_glossary import hint_ui, prompt_link
         glossary_intro, glossary_hint_ui = prompt_link(), hint_ui()
-        if published_check:
+        if a06 and published_check:
             date_label = (f'<p class="mobile-fact-small">Samsung India specs checked: '
                           f'<time datetime="{esc(published_check)}">{esc(readable_check_date(published_check))}</time>.</p>')
         checked_sources = ""
     spec_sheet_html = render_spec_sheet(clean_sheet(model_key, sheet_entries + extra_entries),
-                                        sources_note="", explain_terms=a06)
+                                        sources_note="", explain_terms=a06 or samsung_review)
     missing = missing_labels(card, specs)
     if guide:
         # Topics the buyer guide answers from the maker's page are no longer "unknown".
@@ -1122,8 +1124,10 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         for item in variants:
             ram, storage = item["ram_gb"], item["storage_gb"]
             variant_query = urlencode({"q": f"{title} {ram}GB RAM {storage}GB storage"})
+            variant_label = (f"{ram} GB + {storage_label(storage)}" if samsung_review else
+                             f"{ram} GB RAM / {storage_label(storage)} storage")
             variant_entries.append(
-                f'<li id="variant-{ram}-{storage}"><strong>{ram} GB RAM / {storage_label(storage)} storage</strong> · '
+                f'<li id="variant-{ram}-{storage}"><strong>{variant_label}</strong> · '
                 f'{link(item["source_url"], "Manufacturer India source")} · '
                 f'{link("/?" + variant_query + "#mobileResearchSearch", "Open in comparison tool")}</li>'
             )
@@ -1170,7 +1174,8 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         # Keep a credited model photo. Only the explicitly reviewed F70 Pro
         # uses a labelled, compact generic illustration below the comparison.
         exact_variants = (
-            '<h3>Exact configurations and sources</h3><ul>' + "".join(variant_entries) + '</ul>'
+            (('<h3>Exact RAM + storage options and sources</h3><ul>' if samsung_review else
+              '<h3>Exact configurations and sources</h3><ul>') + "".join(variant_entries) + '</ul>')
             if variant_entries else ""
         )
         model_key = card["model_key"]
@@ -1178,12 +1183,16 @@ def render_model(card: dict, related: list[dict], iphone_models: list[dict] | No
         if not buyer_photo and model_key == "samsung|galaxy f70 pro 5g":
             from python.product_artwork import artwork_figure
             buyer_photo = artwork_figure(PHONE_ART, "mobile-fact-media", size=144)
-        buyer_content = phone_buyer_rollout.render(buyer_note, title, retail, spec_sheet_html,
-                                                  buyer_photo, exact_variants, model_key)
+        buyer_content = phone_buyer_rollout.render(
+            buyer_note, title, retail, spec_sheet_html, buyer_photo, exact_variants, model_key,
+            check_date=(checked_line(published_check, readable_check_date(published_check))
+                        if samsung_review and published_check else ""),
+            guide_intro=glossary_intro if samsung_review else "", align_samsung=samsung_review,
+        )
         body = f'''<nav class="crumbs" aria-label="Breadcrumb">{link("/", "Home")} / {link(HUB, "Phone specifications")} / {esc(title)}</nav>
 <article><div class="eyebrow">INDIA BUYING GUIDE</div><h1>{esc(headline)}</h1>
-{historical_price}{buyer_content}
-{iphone_compare}<section><h2>Compare before buying</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
+{historical_price}{buyer_content}{glossary_hint_ui if samsung_review else ""}
+{iphone_compare}<section><h2>{"Comparison tools" if samsung_review else "Compare before buying"}</h2><p>{link("/compare/", "Open the phone comparison workspace")} · {link(search, "Find this phone in the catalogue")}</p></section>
 </article><section><h2>Related documented phone research</h2><div class="mobile-fact-grid">{similar}</div></section>'''
     if nord4:
         # Editorial layout for this exact page only. Keep the shared source-backed
