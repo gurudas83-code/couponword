@@ -78,7 +78,7 @@ class SearchTrustHygiene(unittest.TestCase):
         under15 = ORIGIN + "/phones/under-15000/"
         shortlist = json.loads((ROOT / "data/under_15000_current_research.json").read_text(encoding="utf-8"))
         audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
-        expected_under15 = {under15, under15 + "compare/"}
+        expected_under15 = {under15}  # /compare/ is noindex: its table already sits on the hub (crawl_focus)
         expected_under15.update(under15 + model["route"] + "/" for model in shortlist["models"])
         expected_under15.update(ORIGIN + card["detail_url"] for card in audited["model_cards"]
                                 if card["detail_url"].startswith("/phones/under-15000/"))
@@ -86,7 +86,7 @@ class SearchTrustHygiene(unittest.TestCase):
         self.assertEqual(
             len([url for url in self.urls if url.startswith(ORIGIN + "/phones/")
                  and not url.startswith((ORIGIN + UNDER25_EN, under15))]),
-            59,  # curated model routes, market hubs, upcoming India phones and the /phones/all/ repository
+            62,  # curated model routes, market hubs, upcoming India phones, /phones/all/ and 3 vivo Y best-seller pages
         )
         self.assertIn(ORIGIN + "/phones/under-15000/", self.urls)
         self.assertIn(ORIGIN + "/phones/india-market-demand-q3-2026/", self.urls)

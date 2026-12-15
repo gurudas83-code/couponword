@@ -56,11 +56,52 @@ class HindiSEOContracts(unittest.TestCase):
         cls.routes+=["/hi/guides/phone-budget-guides/","/hi/phones/","/hi/budgets/"]
         cls.routes+=["/hi/seo/top-30-phone-research-india.html", "/hi/guides/smartphone-buying-guide/"]
         coverage=json.loads((PUBLIC/"data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
-        cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"] if x["indexable"]]
+        from python.crawl_focus import NOINDEX_ROUTES  # spam-risk duplicates are noindex after the answers build
+        cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"]
+                                            if x["indexable"] and x["hindi_route"] not in NOINDEX_ROUTES]
         cls.routes+=cls.answer_routes
         # Hindi TV section: hub, size guides and calculator (English twins live at the same path without /hi).
         cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
+
+    def test_hindi_bgmi_under_30k_does_not_treat_display_hz_as_game_fps(self):
+        route = "/hi/answers/phone-for-bgmi-under-30000/"
+        html = get(route)
+        self.assertIn(SITE + route, self.sitemap)
+        self.assertIn("BGMI के लिए दो सबूत: मेनू और असली मैच", html)
+        self.assertIn("अगर वीडियो में गेम का मापा FPS नहीं दिखता", html)
+        self.assertIn("/faq/709-guide-on-enabling-90-fps/", html)
+        self.assertIn("/faq/626-why-am-i-experiencing-frame-drop/", html)
+        self.assertIn("https://www.realme.com/in/realme-16x-5g/specs", html)
+        self.assertNotIn("हर ज़रूरी शर्त पूरी करते हैं", html)
+        table = html.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(table.count("<tr>"), 16)
+        self.assertNotIn("mobileResearchSearch", table)
+        self.assertNotIn("BGMI के लिए दो सबूत", get("/answers/phone-for-bgmi-under-30000/"))
+        self.assertNotIn("BGMI के लिए दो सबूत", get("/hi/answers/phone-for-bgmi-under-25000/"))
+
+    def test_hindi_40k_gaming_explains_when_extra_budget_helps(self):
+        route = "/hi/answers/gaming-phone-under-40000/"
+        html = get(route)
+        self.assertIn(SITE + route, self.sitemap)
+        self.assertIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", html)
+        self.assertIn("आख़िरी दस मिनट", html)
+        self.assertIn("https://www.oneplus.in/12r/specs", html)
+        self.assertIn("https://www.vivo.com/in/products/param/t5-5g", html)
+        self.assertIn("/phones/all/#oneplus-12r", html)
+        self.assertNotIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", get("/answers/gaming-phone-under-40000/"))
+
+    def test_hindi_budget_gaming_explains_hz_without_reindexing(self):
+        route = "/hi/answers/gaming-phone-under-20k/"
+        body = get(route)
+        self.assertIn('<meta name="robots" content="noindex,follow">', body)
+        self.assertNotIn(SITE + route, self.sitemap)
+        self.assertIn("चिपसेट, गेम सेटिंग, फिर Hz", body)
+        self.assertIn("Smooth पर 60 FPS", body)
+        self.assertIn("हमने इन फ़ोनों का FPS नहीं मापा", body)
+        self.assertIn("/hi/phones/model-specs/realme-p3/", body)
+        self.assertNotIn("सबसे स्मूद स्क्रीन पहले", body)
+        self.assertNotIn("चिपसेट, गेम सेटिंग, फिर Hz", get("/answers/gaming-phone-under-20k/"))
 
     def test_01_exact_twenty_english_topic_mirrors(self):
         self.assertEqual(len(self.guides),20)

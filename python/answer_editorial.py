@@ -8,6 +8,9 @@ lines only restate maker-sourced values already in the catalogue, and the
 hand-written copy stays general (how to decide), never phone-specific claims.
 """
 from __future__ import annotations
+import functools
+import json
+from pathlib import Path
 
 import html
 import re
@@ -339,8 +342,8 @@ FOCUS = {
     "Samsung के अलावा फोन क्यों दिख रहे हैं?",
     "क्योंकि आपने कहा बैटरी ज़्यादा ज़रूरी है। ये Samsung के बाद दिखाए गए हैं ताकि आप देख सकें कि बैटरी का फ़ायदा ब्रांड बदलने लायक है या नहीं।")]),
  "5g mobile under 30000": _f(
-  "Nearly every phone at this price says 5G now, so the label alone won't help you choose. What separates them is how long they'll stay supported, so this page sorts by the maker's security-update promise.",
-  "इस budget में लगभग हर फोन 5G है, इसलिए सिर्फ़ 5G लिखा देखकर चुनना ठीक नहीं। पहले देखें: कितने साल security updates मिलेंगे, battery कितनी बड़ी है, और आपके इलाके में सही India variant के bands काम करेंगे या नहीं.",
+  "Nearly every phone at this price says 5G now, so the label alone won't help you choose. This page ranks them on eight checked specs, including how many years the maker promises security updates. A promise we could not confirm on the maker's own page scores zero.",
+  "इस budget में लगभग हर फोन 5G है, इसलिए सिर्फ़ 5G लिखा देखकर चुनना ठीक नहीं। यह पेज आठ जाँचे गए specs पर रैंक करता है, जिनमें कंपनी के security updates के साल भी हैं। जो वादा कंपनी के अपने पेज पर पुष्ट नहीं हुआ, उसे शून्य अंक मिलते हैं।",
   ["charging", "security", "battery"], ["security", "chip", "battery", "charging", "panel"], ["security", "battery"],
   [("Will 5G work on Jio and Airtel?",
     "Most recent phones support the main Indian 5G bands, but check the exact India model's band list on the maker's page if you travel or use a smaller operator.",
@@ -683,13 +686,41 @@ def _flag(value):
     return str(value or "").strip().casefold() in {"yes", "true", "supported"}
 
 
+@functools.lru_cache(maxsize=1)
+def _completeness_reviews():
+    path = Path(__file__).resolve().parents[1] / "data" / "phone_spec_completeness_reviews.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("models", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _maker_refresh(card):
+    """Refresh rate from a maker page already reviewed for this exact model."""
+    entry = _completeness_reviews().get(card.get("model_key") or "") or {}
+    if entry.get("source_kind") != "phone_manufacturer" or not _maker_source(entry.get("source_url")):
+        return None
+    item = (entry.get("fields") or {}).get("comparison_refresh_note") or {}
+    match = re.search(r"(\d{2,3})\s*Hz", str(item.get("value") or ""), re.I)
+    return float(match.group(1)) if match else None
+
+
 def metric_value(card, metric, spec):
     key = METRICS[metric][0]
     value = spec(card, key)
     if value is not None:
         return value
+    # Cells already checked against the maker's own India page or launch
+    # release (fiveg_30000_evidence.VERIFIED_CELLS), so one phone shows the
+    # same fact on every answer page.
+    from python.fiveg_30000_evidence import VERIFIED_CELLS
+    verified = VERIFIED_CELLS.get((card.get("model_key"), metric))
+    if verified and metric != "panel":
+        return verified[0]
     # Reuse descriptive manufacturer fields only when their source is an
     # approved maker URL; never infer from an unattributed retailer card.
+    if metric == "refresh":
+        return _maker_refresh(card)
     if metric not in {"battery", "screen"}:
         return None
     fields = card.get("specifications") or {}
@@ -785,14 +816,28 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
     # Keep the default overview narrow enough to read on a phone. Specialist
     # pages may opt into a wider, still horizontal comparison table.
     cols = list(cols)[:max_cols]
-    name_for = name_for or model_title
+    from python.phone_research_pages import clean_title
+    raw_name_for = name_for or model_title
+    name_for = lambda card: clean_title(raw_name_for(card))
     head = "".join(f"<th scope=\"col\">{esc(METRICS[c][2] if hi else METRICS[c][1])}</th>" for c in cols)
+    # Memory variants of one phone share these maker specs, so the table
+    # shows each phone once (the first in sort order) instead of twin rows.
+    seen, unique = set(), []
+    for card in rows:
+        shown = name_for(card).casefold()
+        if shown not in seen:
+            seen.add(shown)
+            unique.append(card)
+    rows = unique
     body = []
     for card in rows[:limit]:
         name = name_for(card)
         url = link_for(card)
         cell_url = url or ('/?' + urlencode({'q': name}) + '#mobileResearchSearch')
         cell = f'<a href="{esc(cell_url)}">{esc(name)}</a>'
+        if card.get("_above_cap"):
+            cell += (f'<br><small>13 दिसंबर को ₹{card["_above_cap"]:,}: इस बजट से ऊपर</small>' if hi
+                     else f'<br><small>₹{card["_above_cap"]:,} on 13 Dec: above this budget</small>')
         tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
         body.append(f"<tr><th scope=\"row\">{cell}</th>{tds}</tr>")
     more = ""

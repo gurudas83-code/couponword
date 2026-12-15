@@ -48,7 +48,10 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 self.assertIn("NOT AN ACTUAL PRODUCT PHOTO", artwork)
                 self.assertNotIn("<image", artwork)
                 html = (target / row["detail_url"].lstrip("/") / "index.html").read_text("utf-8")
-                robots = "index,follow" if row["model_key"] == "motorola|signature 27" else "noindex,follow"
+                from python.india_missing_eight_pages import INDEXABLE_KEYS
+                indexable = row["model_key"] == "motorola|signature 27" or (
+                    row["model_key"] in INDEXABLE_KEYS and "/india-sales-coverage-2026/" in row["detail_url"])
+                robots = "index,follow" if indexable else "noindex,follow"
                 self.assertIn(f'name="robots" content="{robots}"', html)
                 self.assertIn(row["research_art_url"], html)
                 if row["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:

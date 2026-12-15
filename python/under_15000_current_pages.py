@@ -90,6 +90,12 @@ def price_text(model):
 
 
 def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
+    if model["route"] == "lava-bold-n2-5g":
+        from python.under_15000_price_first import bold_n2_5g_detail
+        return bold_n2_5g_detail(model, checked, hub, compare_route, GENERIC_CAPTION)
+    if model["route"] == "infinix-smart-20-4g":
+        from python.under_15000_price_first import smart20_detail
+        return smart20_detail(model, hub, compare_route, GENERIC_CAPTION)
     name = esc(model["name"])
     compare = compare_route + "#compare-" + model["route"]
     first_sale = model.get("sale_date", "Not confirmed")
@@ -120,14 +126,8 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
         entries.append({"key": "gpu", "label": "GPU", "value": short_gpu(gpu), "source": gpu["source_url"],
                         "source_label": display_label(gpu)})
     sheet = render_spec_sheet(entries + (extra_spec_entries(exact_audit_card or {}) if not field_sources else []))
-    smart20 = model["route"] == "infinix-smart-20-4g"
     bold5g = model["route"] == "lava-bold-n2-5g"
-    polished_review = smart20 or bold5g
-    if smart20:
-        sheet = render_spec_sheet(entries, extra_tiles=(
-            ("software", "OS", "Android 16", "XOS 16 · at launch"),
-            ("build", "Body thickness", "7.7 mm", "Infinix India · X6840"),
-        ), show_badges=False)
+    polished_review = bold5g
     if bold5g:
         sheet = render_spec_sheet(entries, extra_tiles=(
             ("software", "OS", "Android 16", "At launch"),
@@ -145,12 +145,7 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
     ]) if link)
     disclosure = "<p>As an Amazon Associate I earn from qualifying purchases.</p>" if any(
         line[4].startswith("https://www.amazon.in/") for line in model["offers"]) else ""
-    buyer = """<section id="buyer-verdict"><h2>Who should buy the Infinix Smart 20 4G?</h2>
-<ul><li><strong>Buy if:</strong> You want a 6.78-inch screen for messaging and browsing and are happy with 4G for mobile data.</li>
-<li><strong>Skip or compare first if:</strong> You need mobile 5G or sharper Full HD+ text. The 120 Hz figure is refresh rate; the resolution is HD+.</li></ul>
-<h3>Which India variant?</h3><p>The documented 4 GB + 64 GB and 4 GB + 128 GB options have the same physical RAM. Choose 128 GB if you save more photos, messages or offline videos. Match X6840 rather than assuming a similarly named Smart 20 HD listing is identical.</p>
-<h3 id="buyer-comparison">Infinix Smart 20 4G vs Infinix Note 50x 5G+</h3><p>Buy this 4G model only if 5G is unnecessary. The <a href="/phones/under-15000/infinix-note-50x-5g/">Note 50x 5G+</a> supports 5G and lists 45 W wired charging. Compare the price of the exact model rather than relying on an older market reference.</p>
-<p><a href="https://infinixmobiles.in/collections/smartphones/products/smart-20">Infinix India X6840 specifications and charger</a> · <a href="https://infinixmobiles.in/pages/note-50x-5g-specs">Infinix India Note 50x specifications</a></p></section>""" if model["route"] == "infinix-smart-20-4g" else ""
+    buyer = ""
     if model["route"] == "poco-c85-5g":
         buyer = """<section id="buyer-verdict"><h2>Who should buy the POCO C85 5G?</h2>
 <p><strong>Consider it if you want 5G and the option to power a compatible accessory from the phone.</strong> The reviewed India listing shows a 6,000 mAh battery, 33 W wired charging and 10 W wired reverse charging. Reverse and input rates are different; check your exact pack for the bundled adapter.</p>
@@ -178,28 +173,8 @@ def reviewed_detail(model, checked, hub, compare_route, exact_audit_card=None):
 <p><strong>What one India review measured:</strong> 18.4 hours in the PCMark battery test (100% to 20%) and more than two hours to charge from 20% to 100%. That is one <a href="https://www.91mobiles.com/reviews/karbonn-rebel-4g-review/">91mobiles test</a>, not a runtime or charging guarantee.</p>
 <h3 id="buyer-comparison">Karbonn Rebel 4G vs Infinix Smart 20 4G</h3><p>The <a href="/phones/under-15000/infinix-smart-20-4g/">Infinix Smart 20 4G</a> maker lists 5,200 mAh and 4 GB physical RAM with a documented 64 GB or 128 GB choice. Compare published capacity and exact storage; either is a different purchase from the Rebel Pro.</p>
 <p><a href="https://karbonnr-bel.com/">Karbonn India feature and box claims</a> · <a href="https://infinixmobiles.in/products/smart-20">Infinix India X6840 specifications</a></p></section>"""
-    smart_offer = "https://infinixmobiles.in/products/smart-20?variant=52573777232148"
-    smart_oem = "https://infinixmobiles.in/collections/smartphones/products/smart-20"
     top = ""
     post_specs = ""
-    if smart20:
-        top = f'''<section class="review-box" id="prices"><h2>India price and availability</h2>
-<p id="smart20-listing"><strong>₹12,999 listing · out of stock</strong> on Infinix India for X6840 Sunlike Orange, 4 GB / 64 GB, checked 12 Dec 2026 (IST). The listing showed <strong>Notify me</strong>; no delivery PIN was verified and checkout was not tested. <a href="{smart_offer}">Check this exact Infinix India listing</a>.</p></section>'''
-        post_specs = f'''<section class="review-box" id="before-you-pay"><h2>Before you pay</h2>
-<ul><li>Match X6840, 4 GB of physical RAM and your chosen storage and colour. Do not substitute a similarly named Smart 20 HD.</li><li>Enter your delivery PIN and check seller, warranty, stock and the payable total. Use the <a href="{hub}#budget-cost">budget calculator</a> if you need to add a compatible adapter or another cost not in that total.</li></ul></section>
-<section class="review-box" id="buyer-faq"><h2>Infinix Smart 20 4G buyer FAQ</h2>
-<details><summary>Does the Infinix Smart 20 include a charger?</summary><p>Yes. <a href="{smart_oem}">Infinix India</a> lists a 10 W adapter in the box. The phone can accept up to 15 W with compatible equipment; that is not the bundled adapter’s rating.</p></details>
-<details><summary>Does the Smart 20 support 5G?</summary><p>No. The <a href="{smart_oem}">India X6840 specifications</a> list 4G/3G/2G mobile service. Wi-Fi on the 5 GHz band is separate from mobile 5G.</p></details>
-<details><summary>Does 120 Hz mean Full HD+?</summary><p>No. <a href="{smart_oem}">Infinix lists 720 × 1576 pixels</a> on the 6.78-inch HD+ screen. Refresh rate affects motion, not how sharp text is or what frame rate a game will run at.</p></details>
-<details><summary>What is UltraLink offline contact?</summary><p><a href="{smart_oem}">Infinix advertises up to 1 km</a>. That is a maker maximum, not an expected range or a replacement for calls on your mobile network.</p></details></section>'''
-        other_offers = model["offers"][:2]
-        other_links = "".join(
-            f'<li>{esc(store)} · {esc(variant)} · ₹{amount:,} · {esc(state)} · {evidence_link(url, "Exact listing")}</li>'
-            for store, variant, amount, state, url in other_offers
-        )
-        post_specs += f'''<details class="review-box"><summary>Other dated listings and launch history</summary>
-<p>{esc(model["stock_note"])}</p><ul>{other_links}</ul><p><strong>Launch:</strong> {esc(model["launch_date"])} · <strong>First sale:</strong> {esc(first_sale)}</p>
-<p><strong>Historical:</strong> {esc(model["launch_price"])}</p>{disclosure}</details>'''
     if bold5g:
         top = f'''<section class="review-box" id="prices"><h2>India price and availability</h2>
 <p><strong>{esc(price_text(model))}</strong> · previous review {esc(checked)} (IST). A listing is not a checkout result; no delivery PIN was verified.</p>

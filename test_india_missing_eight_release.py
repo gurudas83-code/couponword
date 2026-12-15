@@ -62,7 +62,11 @@ class EightMarketAdditionsTests(unittest.TestCase):
             self.assertIn("https://coupon-world.in" + HUB, sitemap)
             for card in payload["model_cards"]:
                 page = (destination / _route(card["model_key"]).lstrip("/") / "index.html").read_text(encoding="utf-8")
-                self.assertIn('name="robots" content="noindex,follow"', page)
+                from python.india_missing_eight_pages import INDEXABLE_KEYS
+                robots = "index,follow" if card["model_key"] in INDEXABLE_KEYS else "noindex,follow"
+                self.assertIn(f'name="robots" content="{robots}"', page)
+                if card["model_key"] in INDEXABLE_KEYS:
+                    self.assertIn("https://coupon-world.in" + _route(card["model_key"]), sitemap)
                 self.assertIn("Generic smartphone illustration", page)
                 for site in ("Amazon", "Flipkart", "Croma"):
                     self.assertIn("Search " + site + " for this model", page)

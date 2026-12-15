@@ -112,7 +112,7 @@ jobs:
           CW_OUTSIDE_TOP30_SNAPSHOT: ${{ runner.temp }}/outside-top30-prices.json
         run: python scripts/build_public_pages.py --output public
       - name: Verify curated consumer-tech catalogue and legacy-page retirement
-        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus
+        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus test_shopper_names test_browse_more test_price_consistency
       - name: Validate nineteen model illustrations, full specification routes and API-price gates
         run: python -m unittest -q test_new_mobile_media_prices
       - name: Verify new India mobiles, official sources and searchable hub
@@ -315,9 +315,11 @@ jobs:
           # historical retirement list is not authoritative for these pages.
           coverage = json.loads(Path("public/data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
           reviewed_answers = {"/answers/", "/hi/answers/"}
+          from python.crawl_focus import NOINDEX_ROUTES  # duplicates held noindex after the answers build
           for row in coverage["answers"]:
               if row["indexable"]:
                   reviewed_answers.update((row["route"], row["hindi_route"]))
+          reviewed_answers -= set(NOINDEX_ROUTES)
           sitemap_urls = {
               element.text
               for element in ET.parse("public/sitemap.xml").getroot().iter()

@@ -79,6 +79,237 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_hindi_battery_first_uses_a_camera_acceptance_check_and_direct_links(self):
+        slug = "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("सामान्य 1× कैमरा", "500 mAh", "घंटों का नहीं",
+                       "realme-narzo-100-lite-5g/specs", "products/param/t4x-5g"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("एक ज़रूरी फ़ोटो", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertNotIn("–</td>", table)
+        self.assertIn("पुष्टि बाकी</td>", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = (PUBLIC / url.path.lstrip("/") / "index.html")
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
+    def test_hindi_camera_40k_adds_zoom_decision_without_an_english_change(self):
+        slug = "answers/best-camera-phone-under-40000/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("2× ऑप्टिकल ज़ूम", "8 MP अल्ट्रावाइड", "हमारे कैमरा टेस्ट का नतीजा नहीं",
+                       "https://in.nothing.tech/products/phone-3a"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("ज़ूम या चौड़ा फ़्रेम", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertNotIn("–</td>", table)
+        self.assertIn("पुष्टि बाकी</td>", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = PUBLIC / url.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
+    def test_hindi_battery_20k_uses_full_checkout_cost(self):
+        path = "answers/6000mah-battery-phone-under-20000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">चार्जर जोड़कर बजट मिलाएँ', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("डिलीवरी पहले से जुड़ी है तो दोबारा न जोड़ें", "₹19,500", "₹600", "₹20,100",
+                       "₹19,900", "₹200 सस्ता", "ये किसी फ़ोन के ऑफ़र नहीं", "realme.com/in/realme-p3-5g/specs"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("₹20,100", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 9)
+        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
+        self.assertIn("पुष्टि बाकी", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = PUBLIC / url.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
+    def test_hindi_battery_30k_compares_pocket_fit_and_links_exact_models(self):
+        path = "answers/7000mah-battery-phone-under-30000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">जेब में रखने की छोटी जाँच', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("208 ग्राम", "224 ग्राम", "8.39 mm", "8.8 mm", "16 ग्राम",
+                       "realme.com/in/realme-p4x-5g/specs", "realme.com/in/realme-narzo-100x-5g/specs"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("224 ग्राम", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 9)
+        self.assertIn("/hi/phones/model-specs/realme-narzo-100x-5g-midnight/", paths)
+        self.assertIn("/hi/phones/model-specs/realme-narzo-100-lite-5g-frost/", paths)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = PUBLIC / url.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
+    def test_hindi_25k_charging_checks_existing_charger_and_links_exact_records(self):
+        path = "answers/fast-charging-phone-under-25000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertIn('href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें', hi)
+        self.assertNotIn("निर्माता स्रोत</a> ·", en)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("KA-528013", "USB PD संगतता", "realme-p3-pro/specs", "80 W अडैप्टर", "स्पीड नहीं मापी"):
+            self.assertIn(phrase, method)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        cards = re.findall(r'<article class="answer-model"><h3><a href="([^"]+)">', hi)
+        self.assertEqual(len(paths), 18)
+        self.assertEqual(len(cards), 6)
+        self.assertIn("/hi/phones/under-25000/#u25-p3pro", paths)
+        for path in paths + cards:
+            target = urlsplit(path)
+            self.assertTrue(target.path.startswith(("/hi/phones/", "/phones/")), path)
+            page = PUBLIC / target.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), path)
+            if target.fragment:
+                self.assertIn(f'id="{target.fragment}"', page.read_text(encoding="utf-8"))
+
+    def test_hindi_5000mah_guide_compares_equal_capacity_and_links_models(self):
+        path = "answers/5000mah-battery-phone-under-20000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertIn('href="#answer-method">दो 5,000 mAh फ़ोन कैसे मिलाएँ?', hi)
+        self.assertNotIn("Dimensity 7300 है;", en)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("120 Hz AMOLED", "90 Hz LCD", "Dimensity 7300", "Dimensity 6300",
+                       "रनटाइम नहीं मापा", "in.nothing.tech/products/cmf-phone-1", "sm-a066bzadins"):
+            self.assertIn(phrase, method)
+        table = hi.split('id="battery-compare"', 1)[1].split("</section>", 1)[0]
+        cards = hi.split('id="battery-models"', 1)[1].split('id="answer-checks"', 1)[0]
+        table_links = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        card_links = re.findall(r'<article class="answer-model"><h3><a href="([^"]+)">', cards)
+        self.assertEqual(len(set(table_links)), 14)
+        self.assertEqual(len(set(card_links)), 15)
+        for dest in table_links + card_links:
+            path = urlsplit(dest)
+            self.assertTrue(path.path.startswith(("/hi/phones/", "/phones/")), dest)
+            target = PUBLIC / path.path.lstrip("/") / "index.html"
+            self.assertTrue(target.is_file(), dest)
+            if path.fragment:
+                self.assertIn(f'id="{path.fragment}"', target.read_text(encoding="utf-8"))
+        self.assertNotRegex(table, r'>(—|–|-)</td>')
+
+    def test_hindi_charging_30k_compares_the_same_topup_window(self):
+        from urllib.parse import urlsplit
+        path = "answers/fast-charging-phone-under-30000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">एक जैसे 20% से 80%', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for value in ("15 मिनट का ब्रेक", "20% से 80%", "कमरे का तापमान", "KA-528016", "ग्लोबल POCO X7 Pro",
+                      "6,550 mAh", "7,000 mAh", "हमने चार्जिंग समय नहीं मापा"):
+            self.assertIn(value, method)
+        self.assertNotIn("KA-528016", en)
+        table = hi.split('id="charging-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
+        self.assertNotIn("mobileResearchSearch", table)
+        self.assertNotRegex(table, r'>(—|–|-)</td>')
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertGreaterEqual(len(set(paths)), 30)
+        for dest in paths:
+            target = urlsplit(dest)
+            self.assertTrue(target.path.startswith(("/hi/phones/", "/phones/")), dest)
+            local = PUBLIC / target.path.lstrip("/") / "index.html"
+            self.assertTrue(local.is_file(), dest)
+            if target.fragment:
+                self.assertIn(f'id="{target.fragment}"', local.read_text(encoding="utf-8"))
+
+    def test_hindi_ois_30k_has_walking_video_check_and_direct_spec_links(self):
+        path = "answers/ois-camera-phone-under-30000/index.html"
+        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">चलते हुए वीडियो की छोटी जाँच देखें', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("15 सेकंड", "पिछला 1× कैमरा", "4K/30 FPS", "फ़्रेम कुछ कट सकता है",
+                       "reno12/specs/", "sm-a366ezkjins/", "रिकॉर्डिंग नहीं मापी"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("15 सेकंड", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(set(paths)), 6)
+        self.assertIn("/hi/phones/model-specs/oppo-reno12/", paths)
+        for dest in paths:
+            self.assertTrue(dest.startswith("/hi/phones/"), dest)
+            self.assertTrue((PUBLIC / dest.lstrip("/") / "index.html").is_file(), dest)
+            self.assertIn(f'<h3><a href="{dest}">', hi)
+        self.assertNotIn("कम रोशनी और चलती चीज़ों के लिए आमतौर पर हाँ", hi)
+
+    def test_hindi_battery_50k_checks_service_without_implying_stock(self):
+        slug = "answers/best-battery-phone-under-50000/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">सर्विस सेंटर से क्या पूछें?', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("vivo.com/in/support/accessory", "realme.com/in/support/spare-parts-price",
+                       "लगाने का शुल्क", "टैक्स", "भविष्य की उपलब्धता पक्की होना नहीं"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("spare-parts-price", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertIn("/phones/all/#realme-narzo-100x-5g-midnight", paths)
+        self.assertIn("9020 mAh", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = PUBLIC / url.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
+    def test_hindi_battery_35k_uses_workload_and_preserves_exact_records(self):
+        slug = "answers/best-battery-phone-under-35000/index.html"
+        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
+        self.assertEqual(hi.count('id="answer-method"'), 1)
+        self.assertIn('href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें', hi)
+        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        for phrase in ("स्क्रीन चमक", "उसी लैपटॉप", "स्क्रीन बंद", "शुरुआती चार्ज",
+                       "छोटी जाँच से पूरे दिन के घंटे न निकालें", "answer/6090612"):
+            self.assertIn(phrase, method)
+        self.assertNotIn("अपने दिन का सबसे भारी काम", en)
+        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
+        self.assertEqual(len(paths), 15)
+        self.assertIn("/phones/all/#realme-narzo-100x-5g-midnight", paths)
+        self.assertIn("8000 mAh", table)
+        for dest in paths:
+            url = urlsplit(dest)
+            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
+            page = PUBLIC / url.path.lstrip("/") / "index.html"
+            self.assertTrue(page.is_file(), dest)
+            if url.fragment:
+                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
+
     def test_all_historical_wordings_and_benchmarks_accounted_for(self):
         old=historical_groups()
         ids=[q for g in old for q in g['query_ids']]
@@ -104,8 +335,11 @@ class AnswersTests(unittest.TestCase):
         self.assertTrue((PUBLIC/'answers').exists())
         self.assertTrue((PUBLIC/'hi/answers').exists())
         answer_urls={u for u in self.sitemap if '/answers/' in u and not u.endswith('/coverage/')}
-        # 48 reviewed groups x EN/HI + both hubs (2026-12-01 third batch: +13, fourth batch: +5).
-        self.assertEqual(len(answer_urls),98)
+        # 48 reviewed groups x EN/HI + both hubs (2026-12-01 third batch: +13, fourth batch: +5),
+        # minus 4 duplicate ₹20k groups x EN/HI held noindex by crawl_focus (14 Dec 2026 spam-risk review).
+        from python.crawl_focus import NOINDEX_ROUTES
+        self.assertEqual(len(answer_urls),98-sum(1 for r in NOINDEX_ROUTES if '/answers/' in r))
+        self.assertEqual(len(answer_urls),90)
         self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),53)
         self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),53)
 

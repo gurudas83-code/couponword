@@ -849,6 +849,11 @@ def build(output: Path) -> Path:
     _prune_unverified_product_sitemap_entries(output)
     # GSC "Discovered - not indexed" focus: noindex duplicate/thin routes
     # before reconcile drops them from the sitemap; then hold /hi/ leaves.
+    from python import india_sales_rank
+    print("India sales rank notes:", len(india_sales_rank.apply(output)))
+    from python import browse_more
+    print("Keep-browsing blocks on phone pages:", browse_more.apply(output))
+    print("Keep-reading blocks on guides and answers:", browse_more.apply_guides(output))
     from python import crawl_focus
     focused = crawl_focus.apply_noindex(output)
     print("Crawl focus: noindex,follow on", len(focused), "duplicate/thin routes")
@@ -868,6 +873,8 @@ def build(output: Path) -> Path:
 
     from python.budget_answers_front import publish as publish_budget_answers
     print("Research shortlist coverage:", publish_budget_answers(output))
+    from python import price_consistency
+    print("Budget cards pointing to a newer check on the same page:", price_consistency.apply(output))
     _write_discovery_release_manifest(output)
 
     # Homepage entry block: source-checked phones by budget and TVs by size.

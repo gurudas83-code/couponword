@@ -404,11 +404,20 @@ def render(query, hi, title, public_root):
                 "p3": "/hi/phones/model-specs/realme-p3/",
                 "vivo": "/hi/phones/vivo-t4x-5g/",
             }[k]
+        if query == SAMSUNG25 and hi:
+            # The F16 India sheet is emitted by the answers build later.
+            if k == "samsung-f16":
+                route = "/hi/phones/model-specs/samsung-galaxy-f16-5g/"
+            direct_spec = route or None
         if query == OIS_CAMERA and hi:
+            direct_spec = route or None
+        if query == OIS and hi:
+            # The P3 Pro has no exact public Coupon World spec route; its
+            # quick card opens the exact comparison row with the India OEM link.
             direct_spec = route or None
         cards.append(f'<article><h3>{esc(l(label,label_hi))}</h3><p>{link(direct_spec or "#"+anchor,d["name"])}</p><p>{esc(l(reason,reason_hi))}</p></article>')
         sources = []
-        if route and not (query in {OFFICE, STUDENT, OIS_CAMERA} and hi and route == direct_spec):
+        if route and not (query in {OFFICE, STUDENT, OIS_CAMERA, OIS, SAMSUNG25} and hi and route == direct_spec):
             sources.append(link(route,l("Full India specs","भारत के पूरे स्पेक्स")))
         sources.append(link(d["maker"],l("Manufacturer specs","कंपनी के स्पेक्स")))
         if query == OFFICE25 and k == "f16":
@@ -446,6 +455,20 @@ def render(query, hi, title, public_root):
             + ' · ' + link("https://support.microsoft.com/en-gb/authenticator/restore-account-credentials-from-microsoft-authenticator",
                             "Microsoft: नए फ़ोन पर Authenticator") + '</p></div>'
         )
+    three_checks = ""
+    if query == OIS and hi:
+        quick_jump += ' · ' + link("#three-spec-checks", "तीनों शर्तें कैसे मिलाएँ?")
+        three_checks = (
+            '<div id="three-spec-checks"><h3>एक ही वेरिएंट में ये तीन चीज़ें मिलाएँ</h3><ol>'
+            '<li><strong>स्क्रीन:</strong> डिस्प्ले के प्रकार में AMOLED लिखा होना चाहिए। '
+            '120 Hz लिखा हो तो भी स्क्रीन LCD हो सकती है।</li>'
+            '<li><strong>कैमरा:</strong> कंपनी के स्पेक्स में मुख्य रियर कैमरे के सामने OIS ढूँढें। '
+            'सिर्फ़ EIS या वीडियो स्टेबिलाइज़ेशन लिखा है तो उसे OIS मत मानिए।</li>'
+            '<li><strong>RAM:</strong> चुने हुए वेरिएंट की असली RAM कम से कम 8 GB हो। '
+            '4 GB असली + 4 GB वर्चुअल को 8 GB असली मत गिनिए।</li></ol>'
+            '<p>दुकान पर RAM/स्टोरेज बदलें तो नाम और दाम फिर मिलाएँ। किसी भी शर्त का साफ़ जवाब न मिले '
+            'तो उस फ़ोन को तब तक सूची में न रखें।</p></div>'
+        )
     student_charge = ""
     if hi and query == STUDENT:
         quick_jump += ' · ' + link("#study-charging-check", "क्लास के बीच चार्जिंग की जाँच")
@@ -471,6 +494,40 @@ def render(query, hi, title, public_root):
         )
     else:
         tips=''.join(f'<li>{esc(pair[h])}</li>' for pair in notes)
+    if query == SAMSUNG25 and hi:
+        f36 = ITEMS["samsung-f36"]
+        # This fee was displayed with the saved Flipkart observation, not a
+        # permanent retailer rule. A replacement record must not inherit it.
+        saved_f36 = (f36["price"], f36["checked"], f36["url"]) == (
+            23998, "2026-12-13",
+            "https://www.flipkart.com/samsung-galaxy-f36-5g-black-128-gb/p/itm195a9802ad40d",
+        )
+        fit_example = ""
+        if saved_f36:
+            shown_fee = 129
+            base_with_fee = f36["price"] + shown_fee
+            room = cap - base_with_fee
+            example_extra = 900
+            fit_example = (
+                f'13 दिसंबर की F36 लिस्टिंग में ₹{shown_fee:,} का Protect Promise शुल्क अलग दिखा था। '
+                f'अगर वही शुल्क लगे, तो ₹{f36["price"]:,} + ₹{shown_fee:,} = ₹{base_with_fee:,}। '
+                f'अडैप्टर और डिलीवरी के लिए मिलाकर ₹{room:,} बचेंगे। '
+                f'मिसाल के लिए, दोनों पर ₹{example_extra:,} लगें तो कुल ₹{base_with_fee + example_extra:,} होगा, बजट से बाहर। '
+                '₹900 सिर्फ़ हिसाब समझाने के लिए है, अडैप्टर का दर्ज दाम नहीं। '
+            )
+        tips = (
+            '<li id="samsung-support-and-total"><h3>फ़ोन कितने साल रखना है, और पूरा खर्च कितना होगा?</h3>'
+            '<p>अगर दिसंबर 2031 के आख़िर तक सिक्योरिटी अपडेट चाहिए, तो ऊपर की तारीख़ों के हिसाब से F16 उस समय तक नहीं पहुँचता; '
+            'F36 और F70e पहुँचते हैं, अगर Samsung का बताया प्लान वही रहे। अपनी ज़रूरत की तारीख़ ऊपर उसी भारतीय वेरिएंट से मिलाएँ। '
+            'खरीदने पर अपडेट की अवधि नए सिरे से शुरू नहीं होती।</p>'
+            f'<p>{fit_example}घर में सही अडैप्टर है तो नया दाम मत जोड़ें। '
+            'Samsung की 25 W Super Fast Charging चाहिए तो पुराने USB‑C अडैप्टर की PD/PPS सपोर्ट जाँचें। '
+            'PIN वाला कुल दाम पहले ही शुल्क शामिल करता है तो वही शुल्क फिर न जोड़ें।</p>'
+            '<p>' + link("https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/",
+                         "Samsung: 25 W चार्जिंग की शर्तें") + ' · '
+            + link("/hi/phones/under-25000/#u25-cost", "अपना कुल खर्च निकालें")
+            + '</p></li>' + f'<li>{esc(notes[2][h])}</li>'
+        )
     buyer_tips = []
     for k, en, hn, refs in BUYER_LIMITS.get(query, ()):
         sources = " · ".join(link(url, l(label_en, label_hi)) for url, label_en, label_hi in refs)
@@ -479,6 +536,10 @@ def render(query, hi, title, public_root):
     heads_html=''.join(f'<th scope="col">{esc(label)}</th>' for label in labels)
     byline = (l("Coupon World editorial research · 13 December 2026", "Coupon World संपादकीय रिसर्च · 13 दिसंबर 2026")
               if query in {COLLEGE, STUDENT, OFFICE25, CLEAN_UI, BGMI, OIS_CAMERA, SAMSUNG25} else l("Coupon World editorial research · 10 December 2026", "Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026"))
+    if query == OIS and hi:
+        byline = "Coupon World संपादकीय रिसर्च · समीक्षा 14 दिसंबर 2026"
+    if query == SAMSUNG25 and hi:
+        byline = "Coupon World संपादकीय रिसर्च · समीक्षा 15 दिसंबर 2026"
     college_extras = ""
     if query == COLLEGE:
         prefix = "/hi" if hi else ""
@@ -611,5 +672,5 @@ def render(query, hi, title, public_root):
             f'{camera_glossary}'
             f'<div class="table-wrap" tabindex="0" role="region" aria-label="{caplabel}"><table class="answer-glance student-compare curated-compare"><caption>{caplabel}</caption>'
             f'<thead><tr>{heads_html}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>'
-            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}{student_charge}<ul>{tips}'
+            f'<section id="answer-checks"><h2>{l("Before you pay","पैसे देने से पहले")}</h2>{office_setup}{student_charge}{three_checks}<ul>{tips}'
             f'<li>{l("Compare the exact RAM and storage, seller warranty and total delivered cost. The shortlist is research-based, not a hands-on ranking.","सही RAM और स्टोरेज, विक्रेता की वारंटी और डिलीवरी समेत कुल दाम मिलाएँ। यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")}</li></ul><p>{jump}</p></section>' + college_extras)

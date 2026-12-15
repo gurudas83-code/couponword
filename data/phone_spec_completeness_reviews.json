@@ -15297,6 +15297,30 @@
       "source_url": "https://www.poco.in/product-details/X8Power",
       "source_kind": "phone_manufacturer",
       "fields": {
+        "display_protection": {
+          "label": "Display protection",
+          "value": "Corning Gorilla Glass Victus 2, advertised by POCO India.",
+          "source_url": "https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/10.webp",
+          "checked_on": "2026-12-13"
+        },
+        "build_material": {
+          "label": "Back finish",
+          "value": "POCO India shows a leather-textured back finish; back material and frame composition are not specified in the graphic.",
+          "source_url": "https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/8.webp",
+          "checked_on": "2026-12-13"
+        },
+        "rear_video": {
+          "label": "Rear video",
+          "value": "POCO India advertises 4K Night Video; this source does not specify the frame rate.",
+          "source_url": "https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/23.webp",
+          "checked_on": "2026-12-13"
+        },
+        "bypass_charging": {
+          "label": "Bypass and PPS charging",
+          "value": "POCO India advertises bypass charging and charging up to 50 W with compatible third-party PPS adapters.",
+          "source_url": "https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/6.webp",
+          "checked_on": "2026-12-13"
+        },
         "chipset": {
           "label": "Chipset",
           "value": "Qualcomm Snapdragon 6 Gen 5"
@@ -26906,7 +26930,7 @@
         },
         "rear_ultrawide_note": {
           "label": "Rear ultrawide",
-          "value": "Not equipped; OEM lists a 13 MP rear main and auxiliary sensor only"
+          "value": "Not equipped; vivo lists a main camera and a 0.08 MP auxiliary sensor only"
         },
         "ois": {
           "label": "Optical stabilization",

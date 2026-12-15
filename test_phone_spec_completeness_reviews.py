@@ -354,7 +354,7 @@ class PhoneCompletenessTests(unittest.TestCase):
         self.assertIn("2504 × 2312", extra("vivo|x fold6")["display_resolution"]["value"])
         self.assertEqual(extra("xiaomi redmi|redmi note 17 5g")["ip_rating"]["value"], "IP65")
         self.assertEqual(extra("xiaomi|14 civi")["ip_rating"]["status"], "conflicting")
-        self.assertIn("13 MP", extra("vivo|y11 5g")["rear_ultrawide_note"]["value"])
+        self.assertIn("0.08 MP auxiliary", extra("vivo|y11 5g")["rear_ultrawide_note"]["value"])  # main MP conflicts on vivo page
         self.assertIn("50 MP", extra("vivo|y21 5g")["rear_ultrawide_note"]["value"])
 
     def test_remaining_exact_phone_notes_do_not_invent_missing_hardware(self):

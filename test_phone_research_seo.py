@@ -144,6 +144,21 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('manufacturer-rated capacity', page)
 
+    def test_iqoo_z10x_price_first_preserves_dated_offer_scope(self):
+        page = (PUBLIC / "phones/under-15000/iqoo-z10x-5g/index.html").read_text(encoding="utf-8")
+        sections = ("prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        compact = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(compact.count("<tr"), 6)
+        self.assertIn("not a confirmed adapter rating", compact)
+        self.assertIn("n28B", compact)
+        for item in ("₹14,000 · Titanium", "out of stock when checked", "₹16,999", "2026-12-05",
+                     "skuId=8367", "skuId=8370", "skuId=8372", "No current instant bank discount",
+                     'id="india-phone-evidence-audit"', "iQOO Z10 Lite 5G"):
+            self.assertIn(item, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_infinix_note_50x_buyer_labels_india_battery_and_display(self):
         page = (PUBLIC / "phones/under-15000/infinix-note-50x-5g/index.html").read_text(encoding="utf-8")
         for item in ('id="buyer-comparison"', '5,500 mAh typical; rated minimum not stated',
@@ -557,10 +572,36 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.88-inch HD+', 'Airtel prepaid-locked', '8 GB physical', '128 GB storage']:
             self.assertIn(token, page)
 
+    def test_poco_m7_5g_price_first_preserves_pack_and_dated_variant(self):
+        page = (PUBLIC / "phones/under-15000/poco-m7-5g/index.html").read_text(encoding="utf-8")
+        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        spec = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(spec.count("<tr"), 6)
+        for token in ("33 W charger", "18 W input limit"):
+            self.assertIn(token, spec)
+        for token in ("2026-12-12", "2026-12-05", "₹12,499", "₹13,499", "Airtel prepaid-locked",
+                      "dedicated microSD slot", "itm413f09c80c1c9", 'id="box-and-protection"'):
+            self.assertIn(token, page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_poco_m7_pro_5g_buyer_detail_uses_exact_india_scope(self):
         page = (PUBLIC / 'phones/under-15000/poco-m7-pro-5g/index.html').read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main camera', '120 Hz AMOLED', '8 GB + 256 GB', '1080p at 30 fps']:
             self.assertIn(token, page)
+
+    def test_poco_m7_pro_5g_price_first_keeps_documented_limits_and_sources(self):
+        page = (PUBLIC / "phones/under-15000/poco-m7-pro-5g/index.html").read_text(encoding="utf-8")
+        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
+        for token in ("₹14,999", "2026-12-12", "₹16,999", "2026-12-05", "itm59a079d57519a",
+                      "itmf2e9e7e09f237", "variant selector reference; above budget", "1080p at 30 fps",
+                      "fields in the", "id=\"box-and-protection\"", "global POCO sheet"):
+            self.assertIn(token, page)
+        self.assertNotIn('"@type": "Offer"', page)
 
     def test_poco_x6_neo_5g_buyer_detail_uses_exact_india_scope(self):
         page = (PUBLIC / 'phones/under-15000/poco-x6-neo-5g/index.html').read_text(encoding="utf-8")
@@ -581,6 +622,21 @@ class ResearchSeoTests(unittest.TestCase):
         page = (PUBLIC / "phones/under-15000/cmf-phone-1/index.html").read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '120 Hz AMOLED', 'removable battery', '6 GB + 128 GB', '8 GB + 128 GB', 'end of major software support', '/p/308336', '/nothing-os']:
             self.assertIn(token, page)
+
+    def test_cmf_phone_1_price_first_does_not_link_conflicting_flipkart_as_exact(self):
+        page = (PUBLIC / "phones/under-15000/cmf-phone-1/index.html").read_text(encoding="utf-8")
+        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
+        self.assertEqual(page.count("<h2>"), len(sections))
+        self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
+        offer = page.split('id="bank-offers"', 1)[1].split("</section>", 1)[0]
+        for token in ("/p/308336", "/p/308344"):
+            self.assertIn(token, offer)
+        self.assertNotIn("itm56c65493e8ef9", offer)
+        for token in ("₹17,999", "2026-12-05", "older reference, above budget",
+                      "not a buy link", "end of major software support", 'id="box-and-protection"'):
+            self.assertIn(token, page)
+        self.assertNotIn('"@type": "Offer"', page)
 
     def test_infinix_note_40_5g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/infinix-note-40-5g/index.html").read_text(encoding="utf-8")
@@ -648,8 +704,11 @@ class ResearchSeoTests(unittest.TestCase):
             positions.append(page.index(f'id="{item}"'))
         self.assertEqual(positions, sorted(positions))
         for token in ("No verified current price", "10 W wall adapter", "18 W input", "4 GB / 128 GB",
-                      "Skip or compare first if", "spec-tiles-balanced", "#budget-cost"):
+                      "Skip or compare first if", 'id="price-first-specs"', "#budget-cost"):
             self.assertIn(token, page)
+        summary = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(summary.count("<tr"), 6)
+        self.assertLess(page.index('id="bank-offers"'), page.index('id="buyer-verdict"'))
         self.assertNotIn("rated 6,000 mAh", page)
 
     def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
@@ -1052,19 +1111,21 @@ class ResearchSeoTests(unittest.TestCase):
         shortlist = json.loads((ROOT / "data/under_15000_current_research.json").read_text(encoding="utf-8"))
         audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
         under15 = SITE + "/phones/under-15000/"
-        expected_under15 = {under15, under15 + "compare/"}
+        expected_under15 = {under15}  # /compare/ is noindex: its table already sits on the hub (crawl_focus)
         expected_under15.update(f"{under15}{model['route']}/" for model in shortlist["models"])
         expected_under15.update(SITE + model["detail_url"] for model in audited["model_cards"]
                                 if model["detail_url"].startswith("/phones/under-15000/"))
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 9 + len(expected_under25),  # includes the approved Motorola Signature 27 detail
+            len(self.selected) + 12 + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
         self.assertIn(SITE + "/phones/new-india-mobiles/", self.sitemap)
-        self.assertFalse(any(url.startswith(SITE + "/phones/india-sales-coverage-2026/") and url != SITE + "/phones/india-sales-coverage-2026/" for url in self.sitemap))
+        from python.india_missing_eight_pages import INDEXABLE_KEYS, _route as coverage_route
+        allowed = {SITE + "/phones/india-sales-coverage-2026/"} | {SITE + coverage_route(k) for k in INDEXABLE_KEYS}
+        self.assertFalse(any(url.startswith(SITE + "/phones/india-sales-coverage-2026/") and url not in allowed for url in self.sitemap))
 
     def test_outdated_thin_mobile_page_consolidates_into_real_guide(self):
         old_url = SITE + "/seo/best-mobile-under-15000.html"

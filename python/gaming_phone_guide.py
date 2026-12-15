@@ -32,17 +32,22 @@ LIVE_CHECKS={
  "realme|p3":(8,128,16999,REVIEWED,"Flipkart",P3_STORE),
  "vivo|t4x 5g":(8,128,18999,REVIEWED,"Flipkart","https://www.flipkart.com/b/p/itm017656bdd097b"),
 }
+HI_SPEC_LINKS={
+ "oppo|k13 turbo":"/hi/phones/model-specs/oppo-k13-turbo/",
+ "lava|agni 4":"/phones/all/#lava-agni-4",
+ "realme|p3":"/hi/phones/model-specs/realme-p3/",
+}
 ALIASES={"poco|x7 pro 5g":"poco|x7 pro", "vivo|t4x":"vivo|t4x 5g"}
 REVIEWS={
  "oppo|k13 turbo":("https://www.91mobiles.com/reviews/oppo-k13-turbo-5g-review/",
     "The reviewer reported an average of about 115 FPS over an hour of BGMI on the build they tested. It’s a useful long-session datapoint, not a guaranteed setting today.",
-    "रिव्यूअर ने अपने टेस्ट बिल्ड पर एक घंटे के BGMI में लगभग 115 FPS औसत बताया। आज के गेम वर्ज़न पर वही विकल्प मिलने की गारंटी नहीं है।"),
+    "BGMI · 60 मिनट। रिव्यूअर का औसत लगभग 115 FPS था; ग्राफ़िक्स प्रीसेट नहीं बताया गया। आज के गेम वर्ज़न में वही विकल्प मिले, यह तय नहीं है।"),
  "poco|x7 pro":("https://www.91mobiles.com/reviews/poco-x7-pro-review/",
     "The review used the 12 GB / 256 GB unit, not the 8 GB variant listed above. It reported a 71 FPS peak in BGMI at Ultra HDR with Wild Boost on, but no average. A separate CPU stress test showed reduced sustained performance. Neither result can be compared directly with the OPPO’s one-hour BGMI average.",
-    "रिव्यू में BGMI, COD Mobile और Real Racing 3 के अलग 30 मिनट के सेशन थे। अलग CPU स्ट्रेस टेस्ट में लंबे भारी लोड पर प्रदर्शन घटा; इसे OPPO के FPS से सीधे न मिलाएँ।"),
+    "BGMI, COD Mobile और Real Racing 3 · अलग-अलग 30 मिनट के सेशन। 12 GB / 256 GB वाली टेस्ट यूनिट में BGMI पर Ultra HDR, Ultra फ़्रेम रेट और Wild Boost के साथ 71 FPS तक पहुँचा; औसत नहीं दिया गया। ऊपर दर्ज दाम 8 GB / 256 GB का है। अलग CPU स्ट्रेस टेस्ट में लंबे भारी लोड पर प्रदर्शन घटा।"),
  "lava|agni 4":("https://www.91mobiles.com/reviews/lava-agni-4-review/",
     "The India review reports stable performance and modest temperature rise in its 30-minute BGMI and COD Mobile sessions. The review’s settings and workload differ from the OPPO test.",
-    "भारत के रिव्यू में 30 मिनट के BGMI और COD Mobile सेशन में प्रदर्शन स्थिर और तापमान कम बढ़ा। सेटिंग और वर्कलोड OPPO के टेस्ट से अलग थे।")
+    "BGMI और COD Mobile · 30 मिनट के सेशन। रिव्यू में फ़्रेम रेट स्थिर रहा और तापमान कम बढ़ा। इन दो गेम के ग्राफ़िक्स प्रीसेट रिव्यू में नहीं बताए गए।")
 }
 
 
@@ -121,6 +126,8 @@ def body(rows,hi,title,phone_page):
         k,ram,rom,p,day,store,url=_observation(c)
         tier,name,chip,gpu,screen,batt,watts,oem,colour,_=PICKS[k]
         route=phone_page(c,hi) or phone_page(c,False)
+        if hi and not route:
+            route=HI_SPEC_LINKS.get(k)
         title_cell=f'<a href="{esc(route)}">{esc(name)}</a>' if route else esc(name)
         maker=_link(oem,l("Maker specs","निर्माता स्पेक्स"))
         if k=="poco|x7 pro":maker+=" · "+_link(POCO_INDIA_BATTERY,l("India battery","भारत की बैटरी"))
@@ -150,6 +157,12 @@ def body(rows,hi,title,phone_page):
         if k not in REVIEWS:continue
         source,en,hn=REVIEWS[k]
         evidence.append(f'<li><strong>{esc(PICKS[k][1])}:</strong> {esc((en,hn)[h])} {_link(source,l("Original test","मूल टेस्ट"))}</li>')
+    test_check = (
+        '<p><strong>दो फ़ोन बराबरी से कैसे मिलाएँ?</strong> अपना गेम और उसका वर्ज़न, '
+        'ग्राफ़िक्स सेटिंग और FPS की सीमा एक जैसी रखें। फिर देखें कि 30 मिनट बाद '
+        'खेल उतना ही स्मूद है या बीच-बीच में अटकता है। किसी टेस्ट में बस सबसे ऊँचा FPS दिया है, '
+        'तो उसे दूसरे फ़ोन के औसत FPS से मत मिलाएँ।</p>'
+    ) if hi else ""
     methods=l("This editorial shortlist requires a selected gaming-capable platform, at least 8 GB physical RAM, 128 GB internal storage and an exact listing observed below ₹30,000. The 8 GB cutoff is a buying filter, not a game requirement. It puts stronger hardware first; within a tier, fresher dated evidence appears first. No mixed AnTuTu rankings. Prices are not checkout quotes; no stock or delivery PIN is confirmed.",
               "इस शॉर्टलिस्ट के लिए गेमिंग के अनुकूल चुना गया चिपसेट, कम से कम 8 GB असली RAM, 128 GB स्टोरेज और ₹30,000 से कम का तारीख़ वाला सटीक दाम चाहिए। 8 GB हमारी खरीद फ़िल्टर सीमा है, गेम की अनिवार्य शर्त नहीं। पहले मज़बूत हार्डवेयर है; एक श्रेणी में नई कीमत-जाँच पहले है। अलग-अलग AnTuTu टेस्ट मिलाकर रैंक नहीं दिए। आज का दाम, स्टॉक और PIN डिलीवरी सत्यापित नहीं हैं।")
     if not hi:
@@ -175,7 +188,7 @@ def body(rows,hi,title,phone_page):
     ]
     return (head+f'<section class="amoled-guide"><h2>{l("Choose by gaming need","गेमिंग की ज़रूरत के हिसाब से चुनें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
             +f'<section id="answer-compare" class="answer-numbers"><h2>{l("Compare the gaming shortlist","गेमिंग शॉर्टलिस्ट की तुलना")}</h2><p>{esc(methods)}</p>{table}</section>'
-            +f'<section id="answer-tests"><h2>{l("What independent reviewers tested","स्वतंत्र रिव्यू में क्या टेस्ट हुआ")}</h2><ul>{"".join(evidence)}</ul>'
+            +f'<section id="answer-tests"><h2>{l("What independent reviewers tested","स्वतंत्र रिव्यू में क्या टेस्ट हुआ")}</h2><ul>{"".join(evidence)}</ul>{test_check}'
             +f'<p>{l("These sessions are not directly comparable. Game builds, presets and temperatures can differ. We did not perform these tests.","ये सेशन सीधे तुलना करने लायक नहीं हैं। गेम बिल्ड, प्रीसेट और तापमान अलग हो सकते हैं। ये टेस्ट हमने नहीं किए।")}</p></section>'
             +f'<section id="answer-checks"><h2>{l("Why some 144 Hz phones aren’t listed","कुछ 144 Hz फ़ोन सूची में क्यों नहीं हैं")}</h2><p>{esc(excluded)} {_link(P4X,l("realme India specs","realme India स्पेक्स"))} {esc(p4x_refresh)} {_link(p4x_review,l("Original display test","मूल डिस्प्ले टेस्ट"))}</p></section>'
             +f'<section class="answer-faq" id="answer-faq"><h2>{l("Gaming FAQs","गेमिंग के सवाल")}</h2>'

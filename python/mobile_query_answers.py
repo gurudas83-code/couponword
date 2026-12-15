@@ -208,6 +208,7 @@ SOURCE_NOTES = [
 
 TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
+TARGET_5G_20000 = "5g mobile under 20000"
 
 
 def display_model_title(card):
@@ -235,8 +236,20 @@ def budget_5g_rows(rows):
         ref=c["research_budget_reference"]
         if key.endswith("galaxy f70 pro") and ref["reference_price_inr"] == 24999:
             continue
-        models.setdefault(key,c)
-    return list(models.values())
+        models.setdefault(key,_latest_observation(c))
+    return sorted(models.values(), key=lambda c: -c["research_budget_reference"]["reference_price_inr"])
+
+
+def _latest_observation(card):
+    """Use the 13 Dec exact-variant recheck so one phone shows one price site-wide."""
+    from python.fiveg_30000_evidence import FLIPKART, OBSERVED
+    ref = card.get("research_budget_reference") or {}
+    seen = OBSERVED.get(card.get("model_key"))
+    if not seen or (seen[1], seen[2]) != (ref.get("ram_gb"), ref.get("storage_gb")):
+        return card
+    newer = dict(ref, reference_price_inr=seen[0], checked_at="IST 2026-12-13 00:00:00",
+                 retailer="Flipkart", source_url=FLIPKART + seen[4])
+    return dict(card, research_budget_reference=newer)
 
 
 def clean_target_rows(rows):
@@ -478,6 +491,12 @@ def candidates(g, cards):
             price=ref.get("reference_price_inr")
             if not isinstance(price,(int,float)) or not ref.get("checked_at") or ref.get("live_offer") is not False or ref.get("ranking_weight")!=0:continue
             if not price < g["cap"] or (g["lower"] is not None and price<g["lower"]):continue
+            # A newer exact-variant recheck (13 Dec) may sit above this budget;
+            # keep the saved row but say so next to the phone's name.
+            from python.fiveg_30000_evidence import OBSERVED
+            seen=OBSERVED.get(c.get("model_key"))
+            if seen and (seen[1],seen[2])==(ref.get("ram_gb"),ref.get("storage_gb")) and seen[0]>=g["cap"]:
+                c=dict(c,_above_cap=seen[0])
         if not all(supported(c,ref,f) for f in g["must"]):
             if g['cap'] is not None:continue
             # A no-budget exact-variant question may use an already frozen
@@ -642,7 +661,10 @@ def model_card(card,hi=False,focus_cols=(),band=False,*,spec_destination=None):
         sources_heading=("निर्माता स्रोत" if hi else "Maker sources"),
         sources_note=esc("निर्माता स्रोत से जुड़े मॉडल तथ्य; भारत का सटीक वेरिएंट अभी पक्का करना है।" if hi else "Manufacturer-linked model facts; exact India SKU still requires confirmation."))
     page=phone_page(card,hi)
-    heading=f'<a href="{esc(spec_destination or page or research_search_page(card))}">{esc(model_title(card))}</a>'
+    heading=f'<a href="{esc(spec_destination or page or research_search_page(card))}">{esc(display_model_title(card))}</a>'
+    colour=model_title(card).removeprefix(display_model_title(card)).strip()
+    if not band and colour in {"Midnight","Frost","Thunder","Light","Bahama","Mobile Moonlight"}:
+        memory += (" · रंग का लेबल " if hi else " · Colour label ") + esc(colour)
     if band:
         name=display_model_title(card)
         heading=f'<a href="{esc(page or research_search_page(card))}">{esc(name)}</a>'
@@ -778,7 +800,9 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
     have={c['model_key'] for c in rows}
     cap=g.get('cap')
     if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
-        more=[c for c in candidates(dict(g,cap=cap+5000),cards) if c['model_key'] not in have]
+        shown={display_model_title(c).casefold() for c in rows}
+        more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
+              if c['model_key'] not in have and display_model_title(c).casefold() not in shown]
         if more:
             names=", ".join(display_model_title(c) for c in more[:4])
             out.append(f"₹{cap+5000:,} तक बजट बढ़ाने पर {len(more)} और फोन जुड़ते हैं, जैसे {names}।" if hi
@@ -821,7 +845,7 @@ def amoled_decision_guide(rows, hi):
         known = [(value, row) for value, row in values if value is not None]
         if known:
             maximum = max(value for value, _ in known)
-            names = ", ".join(model_title(row) for value, row in known if value == maximum)
+            names = ", ".join(display_model_title(row) for value, row in known if value == maximum)
             leads.append(f'<li><strong>{hindi if hi else en}</strong> {esc(names)} · {esc(fmt(metric, maximum, hi))}</li>')
     title = "अपने इस्तेमाल से चुनें" if hi else "Choose for the way you use your phone"
     compare = "मॉडल की तुलना" if hi else "Compare models"
@@ -917,7 +941,158 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         name = model_title(card)
         anchor = archive.get(name)
         return _page_link(card, hi) or pages.get(name) or (f"/phones/all/#{anchor}" if anchor else None)
+    camera_video_hi = hi and norm(g["query"]) == "camera mast hona chahiye 20k tak"
+
+    def camera_video_link(card):
+        name = model_title(card)
+        archive = {
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "OPPO K14x 5G": "oppo-k14x-5g", "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+            "Samsung Galaxy F06 5G Bahama": "samsung-galaxy-f06-5g-bahama",
+            "realme narzo 100 Lite 5G Frost": "realme-narzo-100-lite-5g-frost",
+            "Lava Bold N2": "lava-bold-n2", "Lava Virat V1": "lava-virat-v1",
+        }
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (
+            "/phones/under-15000/cmf-phone-1/" if name == "CMF Phone 1" else
+            f"/phones/all/#{anchor}" if anchor else None
+        )
+
+    charger_box_hi = hi and norm(g["query"]) == "fast charging phone under 20000"
+
+    def charger_box_link(card):
+        name = model_title(card)
+        archive = {
+            "OPPO K14x 5G": "oppo-k14x-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "realme P3": "realme-p3", "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g",
+            "vivo T4x 5G": "vivo-t4x-5g", "CMF Phone 1": "cmf-phone-1",
+            "Samsung Galaxy A06 5G": "samsung-galaxy-a06-5g",
+            "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+            "Samsung Galaxy F05": "samsung-galaxy-f05", "Samsung Galaxy F06 5G Bahama": "samsung-galaxy-f06-5g-bahama",
+            "Samsung Galaxy F16 5G": "samsung-galaxy-f16-5g", "OnePlus N6 Lite": "oneplus-n6-lite",
+            "realme narzo 100 Lite 5G Frost": "realme-narzo-100-lite-5g-frost",
+            "Lava Virat V1 5G": "lava-virat-v1-5g", "Samsung Galaxy F70e 5G": "samsung-galaxy-f70e-5g",
+        }
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (
+            "/phones/under-15000/cmf-phone-1/" if name == "CMF Phone 1" else
+            f"/phones/all/#{anchor}" if anchor else None
+        )
+
+    battery_camera_hi = hi and norm(g["query"]) == "phone under 20k camera achha but battery more important"
+
+    def battery_camera_link(card):
+        name = model_title(card)
+        archive = {
+            "realme narzo 100 Lite 5G Frost": "realme-narzo-100-lite-5g-frost",
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "OPPO K14x 5G": "oppo-k14x-5g",
+            "Lava Virat V1 5G": "lava-virat-v1-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "realme P3": "realme-p3", "CMF Phone 1": "cmf-phone-1",
+            "Lava Bold N2": "lava-bold-n2", "Lava Virat V1": "lava-virat-v1",
+            "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+        }
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
+
+    camera_zoom_hi = hi and norm(g["query"]) == "best camera phone under 40000"
+
+    def camera_zoom_link(card):
+        archive = {
+            "Redmi Note 15 5G": "redmi-note-15-5g", "Google Pixel 7a": "google-pixel-7a",
+            "OPPO Reno12": "oppo-reno12", "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g",
+            "iQOO Z11x": "iqoo-z11x", "Lava Agni 4": "lava-agni-4",
+            "Nothing Phone (2a)": "nothing-phone-2a", "OnePlus 12R": "oneplus-12r",
+        }
+        name = model_title(card)
+        anchor = archive.get(name)
+        return _page_link(card, hi) or (
+            "/phones/under-15000/cmf-phone-1/" if name == "CMF Phone 1" else
+            f"/phones/all/#{anchor}" if anchor else None
+        )
+
+    battery_workload_hi = hi and norm(g["query"]) == "best battery phone under 35000"
+
+    battery_service_hi = hi and norm(g["query"]) == "best battery phone under 50000"
+
+    battery_total_hi = hi and norm(g["query"]) == "6000mah battery phone under 20000"
+
+    battery_carry_hi = hi and norm(g["query"]) == "7000mah battery phone under 30000"
+
+    same_capacity_hi = hi and norm(g["query"]) == "5000mah battery phone under 20000"
+
+    def same_capacity_link(card):
+        key = card["model_key"]
+        detail = {
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+            "oppo|k14x 5g": "oppo-k14x-5g",
+            "iqoo|z11 lite 5g": "iqoo-z11-lite-5g",
+            "oppo|a5 5g": "oppo-a5-5g",
+            "realme|p3": "realme-p3",
+            "samsung|galaxy f06 5g bahama": "samsung-galaxy-f06-5g-bahama",
+            "samsung|galaxy f16 5g": "samsung-galaxy-f16-5g",
+        }.get(key)
+        path = f"/hi/phones/model-specs/{detail}/" if detail else (
+            "/phones/under-15000/cmf-phone-1/" if key == "cmf|phone 1" else None
+        )
+        if path and _PUBLIC_ROOT is not None and (_PUBLIC_ROOT / path.lstrip("/") / "index.html").is_file():
+            return path
+        if key == "samsung|galaxy a06 5g light":
+            return "/phones/all/#samsung-galaxy-a06-5g-light"
+        return _page_link(card, hi)
+
+    ois_walk_hi = hi and norm(g["query"]) == "ois camera phone under 30000"
+
+    def ois_walk_link(card):
+        if model_title(card) == "OPPO Reno12":
+            path = "/hi/phones/model-specs/oppo-reno12/"
+            if _PUBLIC_ROOT is not None and (_PUBLIC_ROOT / path.lstrip("/") / "index.html").is_file():
+                return path
+        return _page_link(card, hi)
+
+    def battery_workload_link(card):
+        # Exact catalogue records, not the Flash Orange retailer example
+        # shown on the separately generated budget comparison detail.
+        archive = {
+            "realme|narzo 100x 5g midnight": "realme-narzo-100x-5g-midnight",
+            "realme|p4r 5g": "realme-p4r-5g",
+            "realme|p4r 5g smartphone": "realme-p4r-5g-smartphone",
+            "tecno|pova curve 2": "tecno-pova-curve-2",
+            "iqoo|z11x": "iqoo-z11x",
+            "oppo|a6 pro": "oppo-a6-pro",
+            "oppo|k13 turbo": "oppo-k13-turbo",
+            "oppo|k13 turbo 5g": "oppo-k13-turbo-5g",
+            "realme|16x 5g": "realme-16x-5g",
+            "realme|p4x": "realme-p4x",
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+            "realme|narzo 100 lite 5g thunder": "realme-narzo-100-lite-5g-thunder",
+            "oppo|k14x 5g": "oppo-k14x-5g",
+            "iqoo|z11 lite 5g": "iqoo-z11-lite-5g",
+            "realme|p4s 5g": "realme-p4s-5g",
+            "vivo|s2 5g": "vivo-s2-5g",
+            "vivo|t5 5g": "vivo-t5-5g",
+            "oppo|f33 pro 5g": "oppo-f33-pro-5g",
+            "oppo|a5 5g": "oppo-a5-5g",
+            "realme|p3": "realme-p3",
+        }
+        anchor = archive.get(card["model_key"])
+        return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
+
     simple_parents_hi = hi and norm(g["query"]) == "simple phone with good battery for parents"
+
+    def battery_carry_link(card):
+        key = card["model_key"]
+        detail = {
+            "realme|narzo 100x 5g midnight": "realme-narzo-100x-5g-midnight",
+            "realme|p4r 5g": "realme-p4r-5g",
+            "iqoo|z11x": "iqoo-z11x",
+            "oppo|k13 turbo": "oppo-k13-turbo",
+            "realme|p4x": "realme-p4x",
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+        }.get(key)
+        path = f"/hi/phones/model-specs/{detail}/" if detail else None
+        if path and _PUBLIC_ROOT is not None and (_PUBLIC_ROOT / path.lstrip("/") / "index.html").is_file():
+            return path
+        return battery_workload_link(card)
 
     def simple_parents_link(card):
         # Link the published spec record directly; no search links for the
@@ -942,8 +1117,82 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     battery_priority = norm(g["query"]) == samsung_battery.QUERY
     from python import charging_25k_picks
     charging_25k = norm(g["query"]) == charging_25k_picks.QUERY
+    charger_fit_hi = charging_25k and hi
+
+    def charger_fit_link(card):
+        key = card["model_key"]
+        return (same_capacity_link(card) or battery_carry_link(card) or
+                ("/hi/phones/model-specs/nothing-phone-2a/" if key == "nothing|phone 2a" else
+                 "/phones/all/#lava-agni-4" if key == "lava|agni 4" else None))
     band=norm(g['query']) == TARGET_5G_25000
     charging=norm(g['query'])=='fast charging phone under 30000'
+    timed_topup_hi = hi and charging
+
+    gaming_budget_hi = hi and norm(g["query"]) == "gaming phone under 20k"
+    gaming_upgrade_hi = hi and norm(g["query"]) == "gaming phone under 40000"
+    bgmi_hz_hi = hi and norm(g["query"]) == "phone for bgmi under 30000"
+
+    def gaming_budget_link(card):
+        slug = {
+            "realme|p3": "realme-p3",
+            "realme|narzo 100 lite 5g frost": "realme-narzo-100-lite-5g-frost",
+            "iqoo|z11 lite 5g": "iqoo-z11-lite-5g",
+            "oppo|k14x 5g": "oppo-k14x-5g",
+            "oppo|a5 5g": "oppo-a5-5g",
+            "samsung|galaxy f06 5g bahama": "samsung-galaxy-f06-5g-bahama",
+            "samsung|galaxy f06 5g": "samsung-galaxy-f06-5g",
+            "samsung|galaxy f16 5g": "samsung-galaxy-f16-5g",
+            "lava|virat v1 5g": "lava-virat-v1-5g",
+            "cmf|phone 1": "cmf-phone-1",
+        }.get(card["model_key"])
+        if card["model_key"] == "realme|p3":
+            return "/hi/phones/model-specs/realme-p3/"
+        return _page_link(card, hi) or _page_link(card, False) or (f"/phones/all/#{slug}" if slug else None)
+
+    def gaming_upgrade_link(card):
+        fragment = {
+            "realme 16x 5G": "realme-16x-5g",
+            "realme NARZO 100x 5G": "realme-narzo-100x-5g-midnight",
+            "realme P4R 5G": "realme-p4r-5g",
+            "realme P4x": "realme-p4x",
+            "Tecno Pova Curve 2": "tecno-pova-curve-2",
+            "vivo T5 5G": "vivo-t5-5g",
+            "iQOO Z11x": "iqoo-z11x",
+            "Lava Agni 4": "lava-agni-4",
+            "Nothing Phone (2a)": "nothing-phone-2a",
+            "OnePlus 12R": "oneplus-12r",
+        }.get(display_model_title(card))
+        return gaming_budget_link(card) or (f"/phones/all/#{fragment}" if fragment else None)
+
+    def bgmi_hz_link(card):
+        name = display_model_title(card)
+        archive = {
+            "CMF Phone 1": "cmf-phone-1",
+            "OPPO K13 Turbo": "oppo-k13-turbo",
+        }
+        return (_page_link(card, hi) or _page_link(card, False)
+                or (f"/phones/all/#{archive[name]}" if name in archive else gaming_upgrade_link(card)))
+
+    def timed_topup_link(card):
+        detail = {
+            "OPPO K13 Turbo": "oppo-k13-turbo", "realme NARZO 100x 5G": "realme-narzo-100x-5g-midnight",
+            "realme P4R 5G": "realme-p4r-5g", "realme 16x 5G": "realme-16x-5g",
+            "realme P4x": "realme-p4x", "OPPO K14x 5G": "oppo-k14x-5g", "OPPO A5 5G": "oppo-a5-5g",
+            "realme P3": "realme-p3", "Redmi Note 15 5G": "redmi-redmi-note-15-5g",
+            "Nothing Phone (2a)": "nothing-phone-2a", "iQOO Z11x": "iqoo-z11x",
+            "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "Samsung Galaxy F06 5G": "samsung-galaxy-f06-5g-bahama",
+            "Samsung Galaxy F16 5G": "samsung-galaxy-f16-5g",
+            "realme narzo 100 Lite 5G": "realme-narzo-100-lite-5g-frost", "OPPO Reno12": "oppo-reno12",
+        }.get(display_model_title(card))
+        paths = {
+            "Lava Agni 4": "/phones/all/#lava-agni-4",
+            "CMF Phone 1": "/phones/under-15000/cmf-phone-1/",
+            "Lava Virat V1 5G": "/phones/under-15000/lava-virat-v1-5g/",
+            "Lava Bold N2": "/phones/all/#lava-bold-n2",
+            "Lava Virat V1": "/phones/all/#lava-virat-v1",
+        }
+        return _page_link(card, hi) or (f"/hi/phones/model-specs/{detail}/" if detail else paths.get(display_model_title(card)))
+
     target_query = norm(g["query"]) == TARGET_5G_30000
     samsung_pair = norm(g["query"]) == "samsung galaxy a36 vs galaxy a56" or set(g.get("pair", ())) == {"samsung|galaxy a36 5g", "samsung|galaxy a56 5g"}
     reviewed = "2026-12-13" if target_query or samsung_pair else REVIEWED
@@ -951,8 +1200,88 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
+    if gaming_budget_hi:
+        reviewed = "2026-12-15"
+        lead = ("₹20,000 से कम में गेमिंग फ़ोन चाहिए? पहले चिपसेट देखें, फिर अपने गेम में मिलने वाली सेटिंग। "
+                "स्क्रीन का 120 या 144 Hz उसके बाद देखें।")
+        direct = ("नीचे के बजट रिकॉर्ड पुराने हैं। टेबल ज़्यादा Hz से शुरू होती है ताकि स्क्रीन मिलाना आसान हो; "
+                  "पहली पंक्ति का फ़ोन सबसे तेज़ गेमिंग फ़ोन साबित नहीं होता।")
+    if gaming_upgrade_hi:
+        reviewed = "2026-12-15"
+        lead = ("गेमिंग के लिए ₹40,000 तक खर्च करने से पहले तय करें कि ज़्यादा पैसे में क्या चाहिए: "
+                "मैच के आख़िर तक कम अटकना या उतने ही FPS पर बेहतर ग्राफ़िक्स।")
+        direct = ("₹30,000 के अंदर कोई फ़ोन आपकी पसंद की सेटिंग पर पूरा मैच ठीक चला देता है, तो सिर्फ़ 144 Hz के लिए "
+                  "बजट बढ़ाने की ज़रूरत नहीं। नीचे स्क्रीन के Hz का क्रम है, गेमिंग की रैंकिंग नहीं। "
+                  "बजट का आधार पुराने दाम हैं।")
+    if bgmi_hz_hi:
+        reviewed = "2026-12-15"
+        lead = ("BGMI के लिए ₹30,000 तक खर्च कर रहे हैं? स्क्रीन का Hz देखकर फ़ोन मत चुनें। "
+                "पहले उसी मॉडल पर देखें कि आप जिस ग्राफ़िक्स सेटिंग पर खेलते हैं, उस पर कौन-सा FPS मिलता है।")
+        direct = ("अगर आपको Smooth पर 90 FPS चाहिए, तो पहले BGMI में 90 FPS का विकल्प देखें। "
+                  "फिर उसी सेटिंग पर मैच के आख़िरी हिस्से का टेस्ट देखें। नीचे की सूची स्क्रीन के Hz के क्रम में है, "
+                  "BGMI की रैंकिंग नहीं। बजट के रिकॉर्ड पुराने हैं।")
+    if timed_topup_hi and rows:
+        direct = direct.replace(
+            f"हमारे रिकॉर्ड में {len(rows)} फोन इस सवाल पर खरे उतरते हैं।",
+            "ये पुराने बजट रिकॉर्ड हैं, आज ₹30,000 के अंदर मिलने की पुष्टि नहीं।", 1)
     if compact_hi:
         direct = compact.DIRECT
+    if camera_video_hi:
+        reviewed = "2026-12-14"
+        lead = "₹20,000 के अंदर कैमरा देख रहे हैं? ग्रुप वीडियो के लिए चौड़ा फ़्रेम, और बच्चों के वीडियो के लिए सही फ़्रेम रेट पहले जाँचें। सिर्फ़ 50 MP देखकर फैसला न करें।"
+        if rows:
+            ois_count = sum(str(spec(c, "ois")).casefold() in {"yes", "true", "supported"} for c in rows)
+            context = (f"इन {len(rows)} सहेजे रिकॉर्ड में किसी के मुख्य कैमरे का OIS सत्यापित नहीं है। "
+                       if not ois_count else f"इन {len(rows)} सहेजे रिकॉर्ड में {ois_count} में मुख्य कैमरे का OIS दर्ज है। ")
+            direct = context + "इससे कैमरे की क्वालिटी या आज की कीमत तय नहीं होती। वीडियो के लिए वही लेंस और मोड देखें जिसका आप इस्तेमाल करेंगे।"
+    if charger_box_hi:
+        reviewed = "2026-12-14"
+        lead = "स्पेक में लिखे वॉट बताते हैं कि फ़ोन कितनी पावर ले सकता है। डिब्बे में उतने वॉट का चार्जर मिलेगा या नहीं, यह अलग से देखें।"
+        watts = [number(metric_value(row, "charging", spec)) for row in rows]
+        verified_watts = [w for w in watts if w is not None]
+        direct = "खरीदने से पहले फ़ोन की चार्जिंग क्षमता और बॉक्स के अडैप्टर की रेटिंग अलग-अलग मिलाएँ।"
+        if verified_watts:
+            top = max(verified_watts)
+            shared = sum(w == top for w in verified_watts)
+            direct = (f"नीचे के पुराने बजट रिकॉर्ड में सबसे ज़्यादा दर्ज क्षमता {top:g} W है ({shared} फ़ोन)। "
+                      "ये घोषित वॉट हैं, चार्ज होने के समय का टेस्ट नहीं। बॉक्स के अडैप्टर की रेटिंग भी अलग से देखें।")
+    if battery_camera_hi:
+        reviewed = "2026-12-14"
+        direct = ("बैटरी आपकी पहली ज़रूरत है तो बड़ी क्षमता वाले दो फ़ोन चुनें। फिर दोनों से वही फ़ोटो लें जो आप अक्सर लेते हैं। "
+                  "अगर बड़े बैटरी वाले फ़ोन की फ़ोटो आपके काम की है, तो सिर्फ़ ज़्यादा MP के लिए उसे छोड़ने की ज़रूरत नहीं।")
+    if camera_zoom_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹40,000 से कम में कैमरा फ़ोन चुन रहे हैं? दूर से स्टेज या पोर्ट्रेट लेते हैं तो ज़ूम वाला कैमरा देखें। "
+                "अगर अक्सर तंग कमरे में ग्रुप फ़ोटो लेते हैं, तो चौड़ा फ़्रेम ज़्यादा काम आएगा।")
+        direct = ("फ़ोन अपनी सबसे आम फ़ोटो के हिसाब से चुनें। नीचे मुख्य कैमरे के MP का क्रम है, फ़ोटो की क्वालिटी की रैंकिंग नहीं। "
+                  "बजट के रिकॉर्ड पुराने हैं; खरीदने से पहले उसी वेरिएंट का आज का दाम मिलाएँ।")
+    if battery_workload_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹35,000 से कम में बैटरी वाला फ़ोन चाहिए? नीचे क्षमता के हिसाब से फ़ोन देखें, "
+                "फिर अपने रोज़ के काम पर मापा रनटाइम मिलाएँ। चार्जिंग के वॉट फ़ोन की क्षमता बताते हैं, चार्ज होने का समय नहीं।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड हैं। बड़ी बैटरी से शुरुआत करें, "
+                  "लेकिन रोज़ मैप चलाते हैं या लैपटॉप को हॉटस्पॉट देते हैं तो उसी काम में बैटरी कितनी गिरती है, यह देखें। "
+                  "यह सूची आज के दाम या बैटरी टेस्ट की रैंकिंग नहीं है।")
+    if battery_service_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹50,000 तक का फ़ोन कई साल चलाना है? बड़ी बैटरी के साथ यह भी देखें कि "
+                "ज़रूरत पड़ने पर आपके शहर में बैटरी कहाँ और कितने में बदलेगी।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड क्षमता के क्रम में हैं। "
+                  "पसंद के दो फ़ोन चुनें और उनके सही मॉडल की बैटरी की उपलब्धता और लगाने का कुल खर्च पूछें। "
+                  "बड़े mAh से न चलने के घंटे तय होते हैं, न बाद में बैटरी मिलने की गारंटी।")
+    if battery_carry_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹30,000 के अंदर बड़ी बैटरी चाहिए? mAh के साथ फ़ोन का वज़न और मोटाई भी देखें, "
+                "ख़ासकर अगर फ़ोन दिन भर जेब में रहता है।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के दर्ज बजट रिकॉर्ड हैं, आज के दाम नहीं। "
+                  "पसंद के दो फ़ोन चुनें और देखें कि केस के साथ कौन-सा रोज़ साथ रखना आसान लगेगा।")
+    if battery_total_hi:
+        reviewed = "2026-12-14"
+        lead = ("₹20,000 से कम में बड़ी बैटरी चाहिए? फ़ोन का दाम देखकर बजट तय न करें। "
+                "अगर चार्जर अलग से खरीदना पड़ेगा, तो उसका खर्च भी जोड़ें।")
+        direct = (f"नीचे {len(rows)} फ़ोनों के पुराने बजट रिकॉर्ड हैं, आज के ऑफ़र नहीं। "
+                  "पहले उसी वेरिएंट का चेकआउट वाला दाम देखें। बॉक्स में काम का चार्जर मिले या घर का चार्जर काम करे, तो नया मत जोड़ें। "
+                  "बैटरी के mAh क्षमता बताते हैं, चलने के घंटे नहीं।")
     if simple_parents_hi:
         reviewed = "2026-12-14"
         lead = "माँ-पापा के लिए फोन ले रहे हैं? पहले देखें कि वे खुद मैसेज पढ़ सकें और ज़रूरत पड़ने पर आसानी से कॉल लगा सकें।"
@@ -992,6 +1321,36 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                         f' <a href="#{compare_id}">See the rankings for all {len(ranked)} phones</a>.')
     if camera_test_hi:
         quick_action = ' <a href="#answer-method">कम रोशनी में दो फ़ोटो लेकर मिलाएँ</a>।'
+    if camera_video_hi:
+        quick_action = ' <a href="#answer-method">वीडियो मोड की छोटी जाँच देखें</a>।'
+    if charger_box_hi:
+        quick_action = ' <a href="#answer-method">बॉक्स के दो उदाहरण देखें</a>।'
+    if battery_camera_hi:
+        quick_action = ' <a href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें</a>।'
+    if camera_zoom_hi:
+        quick_action = ' <a href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?</a>'
+    if battery_workload_hi:
+        quick_action = ' <a href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें</a>।'
+    if battery_service_hi:
+        quick_action = ' <a href="#answer-method">सर्विस सेंटर से क्या पूछें?</a>'
+    if battery_carry_hi:
+        quick_action = ' <a href="#answer-method">जेब में रखने की छोटी जाँच देखें</a>।'
+    if charger_fit_hi:
+        quick_action = ' <a href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें</a>।'
+    if gaming_budget_hi:
+        quick_action = ' <a href="#answer-method">चिपसेट, गेम सेटिंग और Hz का फर्क देखें</a>।'
+    if gaming_upgrade_hi:
+        quick_action = ' <a href="#answer-method">ज़्यादा पैसे देने से पहले दो जाँचें</a>।'
+    if bgmi_hz_hi:
+        quick_action = ' <a href="#answer-method">खरीदने से पहले ये दो सबूत देखें</a>।'
+    if timed_topup_hi:
+        quick_action = ' <a href="#answer-method">एक जैसे 20% से 80% वाले टेस्ट कैसे पहचानें?</a>'
+    if same_capacity_hi:
+        quick_action = ' <a href="#answer-method">दो 5,000 mAh फ़ोन कैसे मिलाएँ?</a>'
+    if ois_walk_hi:
+        quick_action = ' <a href="#answer-method">चलते हुए वीडियो की छोटी जाँच देखें</a>।'
+    if battery_total_hi:
+        quick_action = ' <a href="#answer-method">चार्जर जोड़कर बजट मिलाएँ</a>।'
     if simple_parents_hi:
         quick_action = ' <a href="#answer-method">तीन छोटी जाँचें देखें</a>।'
     rail = (
@@ -1039,7 +1398,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
                  + '</section>')
     elif charging_25k and rows:
-        history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c,hi),
+        history = glance_table(rows, focus['cols'], spec, model_title,
+                               charger_fit_link if charger_fit_hi else lambda c: _page_link(c,hi),
                                focus['sort'], hi, limit=15)
         history = re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", history)
         history = re.sub(r"<caption>.*?</caption>",
@@ -1084,6 +1444,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                  + ('<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in notes) + '</ul>' if notes else '')
                  + shots + '</section>')
+    elif camera_video_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, camera_video_link, focus['sort'], hi)
+        overview = re.sub(r"<caption>.*?</caption>",
+                          "<caption>पहले 15 सहेजे रिकॉर्ड। ये दर्ज कैमरा स्पेक्स हैं, फोटो या वीडियो की रैंकिंग नहीं।</caption>",
+                          overview, count=1)
+        overview = re.sub(r">(—|–|-)</td>", ">पुष्टि बाकी</td>", overview)
+        if len(rows) > 15:
+            overview = overview[:overview.rfind("</div>")+6] + (
+                f'<p>बाकी {len(rows)-15} रिकॉर्ड की गिनती <a href="/hi/answers/coverage/">कवरेज पेज</a> पर देखें।</p>')
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>कैमरा स्पेक्स की तुलना</h2>{overview}</section>'
     elif parents_hi and rows:
         body += parents_pilot.comparison(rows, spec, model_title, compare_id)
     elif band and rows:
@@ -1096,6 +1466,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         table=re.sub(r">(—|–|-)</td>", ">पुष्टि नहीं हुई</td>" if hi else ">Not confirmed</td>", table)
         body += under25_band_check.band_check(hi)
         body+=f'<section class="answer-numbers" id="{compare_id}"><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>{table}</section>'
+    elif charger_box_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, charger_box_link, focus['sort'], hi)
+        overview = re.sub(r'<caption>.*?</caption>',
+                          '<caption>निर्माता के बताए वायर्ड वॉट के क्रम में। जहाँ जानकारी नहीं मिली, वहाँ पुष्टि बाकी है।</caption>',
+                          overview, count=1)
+        overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>फ़ोन की चार्जिंग क्षमता की तुलना</h2>{overview}</section>'
+    elif battery_camera_hi and rows:
+        overview = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link, focus['sort'], hi, name_for=display_model_title)
+        overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        body += f'<section class="answer-numbers" id="{compare_id}"><h2>बैटरी और मुख्य कैमरे की तुलना</h2>{overview}</section>'
     elif simple_parents_hi and rows:
         overview = glance_table(rows, focus['cols'], spec, model_title, simple_parents_link, focus['sort'], hi)
         overview = re.sub(r'<caption>.*?</caption>',
@@ -1110,12 +1491,47 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  + ''.join(f'<li>{esc(item)}</li>' for item in notes) + '</ul></details>') if notes else ''
         body += f'<section class="answer-numbers" id="{compare_id}"><h2>बैटरी और स्क्रीन की तुलना</h2>{overview}{stats}</section>'
     elif rows and not samsung_pair:
-        note_name = display_model_title if target_query else model_title
+        note_name = display_model_title
         notes=diff_notes(rows,focus['cols'],spec,note_name,hi) if 'diff' in focus['notes'] else number_notes(rows,focus['notes'],spec,note_name,hi,remaining=target_query)
         section_id=f' id="{compare_id}"'
+        link = (bgmi_hz_link if bgmi_hz_hi else
+                gaming_upgrade_link if gaming_upgrade_hi else
+                gaming_budget_link if gaming_budget_hi else
+                camera_zoom_link if camera_zoom_hi else
+                battery_carry_link if battery_carry_hi else
+                ois_walk_link if ois_walk_hi else
+                same_capacity_link if same_capacity_hi else
+                timed_topup_link if timed_topup_hi else
+                battery_workload_link if (battery_workload_hi or battery_service_hi or battery_total_hi) else lambda c: _page_link(c, hi))
+        overview = glance_table(
+            rows, focus['cols'], spec, model_title, link,
+            focus['sort'] + (['diff'] if 'diff' in focus['notes'] else []), hi,
+            limit=len(rows) if (charging or target_query) else 15,
+            max_cols=5 if target_query else 3, name_for=display_model_title,
+        )
+        if camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
+            overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
+        if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
+            overview = re.sub(r"<caption>.*?</caption>",
+                              "<caption>पुराने बजट रिकॉर्ड, स्क्रीन के दर्ज Hz के क्रम में। "
+                              "यह गेमिंग रैंकिंग या आज के दामों की सूची नहीं है।</caption>", overview, count=1)
+            overview = re.sub(r">(—|–|-)</td>", ">पुष्टि बाकी</td>", overview)
+            overview = re.sub(r"<p>\d+ और फोन भी शर्तें पूरी करते हैं; पूरी सूची सवालों की कवरेज पेज पर है।</p>",
+                              '<p>बाकी रिकॉर्ड की गिनती <a href="/hi/answers/coverage/">कवरेज पेज</a> पर देखें।</p>',
+                              overview, count=1)
+            notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
+                     for item in notes]
+        if timed_topup_hi:
+            overview = re.sub(r'<caption>.*?</caption>',
+                              '<caption>पुराने बजट रिकॉर्ड वाले मॉडल, निर्माता के बताए अधिकतम वॉट के क्रम में। '
+                              'ये मापे हुए चार्जिंग समय या आज के दाम नहीं हैं।</caption>', overview, count=1)
+            overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि नहीं हुई</td>', overview)
+        if timed_topup_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi:
+            notes = [item.replace("सबसे तेज़ वायर्ड चार्जिंग", "सबसे ज़्यादा दर्ज वायर्ड चार्जिंग वॉट")
+                     for item in notes]
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
-               +glance_table(rows,focus['cols'],spec,model_title,lambda c:_page_link(c,hi),focus['sort']+(['diff'] if 'diff' in focus['notes'] else []),hi,limit=len(rows) if (charging or target_query) else 15,max_cols=5 if target_query else 3,name_for=display_model_title if target_query else None)+'</section>')
+               +overview+'</section>')
     if battery_priority:
         body += samsung_battery.next_step(hi)
     else:
@@ -1145,15 +1561,244 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.google.com/pixelcamera/answer/9708795?hl=en">Google: नाइट मोड में फ़ोन स्थिर रखें</a>।</p>'
                 '</section>'
             )
+        elif bgmi_hz_hi:
+            body += (
+                '<section id="answer-method"><h2>BGMI के लिए दो सबूत: मेनू और असली मैच</h2>'
+                '<ol><li><strong>पहली जाँच: गेम का ग्राफ़िक्स मेनू।</strong> '
+                'दुकान में डेमो मिले या किसी का टेस्ट देखें, तो पहले मॉडल और BGMI वर्ज़न मिलाएँ। '
+                'अगर Smooth पर 90 FPS चाहिए, तो उसी सेटिंग पर 90 FPS का विकल्प देखें। '
+                '<a href="https://bgmi.helpshift.com/hc/en/6-bgmi/faq/709-guide-on-enabling-90-fps/">'
+                'BGMI की 90 FPS सहायता</a> के मुताबिक विकल्प दिखना ज़रूरी है। वह पूरे मैच का नतीजा नहीं है।</li>'
+                '<li><strong>दूसरी जाँच: मैच के आख़िरी हिस्से का FPS।</strong> उसी फ़ोन और सेटिंग का '
+                '20–30 मिनट का टेस्ट देखें, खासकर जब फ़ोन गरम हो चुका हो। '
+                'अगर वीडियो में गेम का मापा FPS नहीं दिखता, तो उसे 90 FPS का सबूत न मानें। '
+                '<a href="https://bgmi.helpshift.com/hc/en/6-bgmi/faq/626-why-am-i-experiencing-frame-drop/">'
+                'BGMI की मदद: गर्मी में फ्रेम क्यों गिरते हैं</a>।</li></ol>'
+                '<p>मिसाल के लिए, <a href="https://www.realme.com/in/realme-16x-5g/specs">realme India</a> '
+                'ने 16x 5G की स्क्रीन के लिए अधिकतम 144 Hz लिखा है। इससे BGMI में 90 FPS या 120 FPS साबित नहीं होता। '
+                'हमने इन फ़ोनों का BGMI FPS नहीं मापा है।</p></section>'
+            )
+        elif gaming_upgrade_hi:
+            body += (
+                '<section id="answer-method"><h2>₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?</h2>'
+                '<ol><li><strong>मैच के आख़िर में कम अटकना चाहिए।</strong> अगर आपका लक्ष्य 60 FPS है, '
+                'तो दोनों फ़ोन पर वही गेम, वही ग्राफ़िक्स और 60 FPS की सेटिंग मिलाएँ। समीक्षा में सिर्फ़ औसत नहीं, '
+                'आख़िरी दस मिनट में बार-बार आने वाली रुकावटें भी देखें। लगातार स्मूद खेले तो कम दाम वाला फ़ोन रख सकते हैं।</li>'
+                '<li><strong>उतने ही FPS पर बेहतर ग्राफ़िक्स चाहिए।</strong> अगर दोनों Smooth पर ठीक चलते हैं, '
+                'तो ज़्यादा पैसे देने का कारण तभी है जब महँगा फ़ोन आपकी पसंद के बेहतर ग्राफ़िक्स पर भी उतना स्मूद चले। '
+                'फ़ोन का अलग गेम में टेस्ट या सिर्फ़ बेंचमार्क स्कोर इस बात का जवाब नहीं देगा।</li></ol>'
+                '<p><strong>इसी सूची की मिसाल:</strong> <a href="https://www.vivo.com/in/products/param/t5-5g">vivo T5 5G</a> '
+                'में 144 Hz और Dimensity 7500 Turbo है। <a href="https://www.oneplus.in/12r/specs">OnePlus 12R</a> '
+                'में 120 Hz और Snapdragon 8 Gen 2 है। ये निर्माता के स्पेक्स हैं; इनसे किसी का आज का दाम '
+                'या एक जैसे गेम में कौन बेहतर चलेगा, तय नहीं होता। '
+                '<a href="/hi/answers/gaming-phone-under-30000/">₹30,000 से कम के गेमिंग विकल्प पहले देखें</a>।</p></section>'
+            )
+        elif gaming_budget_hi:
+            body += (
+                '<section id="answer-method"><h2>गेमिंग फ़ोन चुनने का क्रम: चिपसेट, गेम सेटिंग, फिर Hz</h2>'
+                '<ol><li><strong>चिपसेट से शुरू करें।</strong> '
+                '<a href="https://www.realme.com/in/realme-narzo-100-lite-5g/specs">realme India की स्पेक शीट</a> '
+                'में NARZO 100 Lite 5G का 144 Hz डिस्प्ले और Dimensity 6300 है। '
+                '<a href="https://www.realme.com/in/realme-p3-5g/specs">realme P3 5G</a> में 120 Hz और Snapdragon 6 Gen 4 है। '
+                'पहले फ़ोन में ज़्यादा Hz है, पर इससे उसके गेम का प्रदर्शन तय नहीं होता।</li>'
+                '<li><strong>अपने गेम में देखें।</strong> अगर BGMI में आपको Smooth पर 60 FPS चाहिए, तो उसी फ़ोन '
+                'और मौजूदा गेम वर्ज़न का Graphics मेनू देखें। सिर्फ़ Game Mode या 60 FPS वाला विकल्प दिखने से '
+                'पूरा मैच 60 FPS पर चलना साबित नहीं होता।</li>'
+                '<li><strong>फिर स्क्रीन चुनें।</strong> अगर दोनों फ़ोन आपकी गेम सेटिंग ठीक से चला पाते हैं, '
+                'तो स्क्रीन की चमक, हाथ में पकड़ और सही वेरिएंट का दाम देखकर चुनें। '
+                'सिर्फ़ 144 Hz के लिए बजट न बढ़ाएँ।</li></ol>'
+                '<p>ऊपर दोनों चिपसेट और स्क्रीन के आँकड़े निर्माता के हैं; हमने इन फ़ोनों का FPS नहीं मापा।</p></section>'
+            )
+        elif timed_topup_hi:
+            body += (
+                '<section id="answer-method"><h2>15 मिनट का ब्रेक मिलता है? ऐसे मिलाएँ चार्जिंग टेस्ट</h2>'
+                '<ol><li><strong>शुरुआत एक जैसी हो।</strong> दोनों भारतीय मॉडलों के टेस्ट में 20% से 80% तक '
+                'के मिनट देखें। सिर्फ़ 15 मिनट मिलते हैं तो देखें, 20% से शुरू करके दोनों में 15 मिनट बाद '
+                'कितने प्रतिशत अंक बढ़े। 0% से 100% का समय इससे सीधे मत मिलाएँ।</li>'
+                '<li><strong>चार्जर और हालात भी मिलाएँ।</strong> दोनों अपने बताए तेज़ चार्जर और केबल पर हों, '
+                'कमरे का तापमान करीब-करीब एक हो और स्क्रीन बंद हो। एक फ़ोन गेम के बाद गर्म था और दूसरा '
+                'ठंडा, तो उस टेस्ट से बराबरी का फैसला न करें।</li></ol>'
+                '<p><strong>इसी पेज की मिसाल:</strong> <a href="https://www.mi.com/global/support/faq/details/KA-528016/">'
+                'Xiaomi का 42 मिनट वाला 0%–100% दावा</a> ग्लोबल POCO X7 Pro के लिए है, भारतीय 6,550 mAh '
+                'मॉडल का 20%–80% नतीजा नहीं। <a href="https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/">'
+                'OPPO India की K13 Turbo स्पेक शीट</a> अधिकतम 80 W और 7,000 mAh बताती है। '
+                'इन दोनों स्रोतों से यह तय नहीं होता कि छोटे ब्रेक में कौन ज़्यादा चार्ज होगा। '
+                'हमने चार्जिंग समय नहीं मापा है।</p></section>'
+            )
+        elif charger_fit_hi:
+            body += (
+                '<section id="answer-method"><h2>घर का USB-C चार्जर है? नया लेने से पहले ये मिलाएँ</h2>'
+                '<ol><li><strong>पहले चार्जर का लेबल देखें।</strong> वॉट के साथ PD, PPS, SUPERVOOC या HyperCharge '
+                'जैसा नाम ढूँढें। फ़ोन की स्पेक शीट से मिलाएँ। पुराने लैपटॉप चार्जर पर 65 W लिखा हो, '
+                'तो वह फ़ोन की पूरी स्पीड का प्रमाण नहीं है।</li>'
+                '<li><strong>अडैप्टर और केबल को साथ में जाँचें।</strong> उसी वेरिएंट के बॉक्स में दोनों दर्ज हों तो '
+                'सिर्फ़ ज़्यादा वॉट देखकर नया चार्जर न लें। घर का चार्जर इस्तेमाल करना है तो अपनी केबल से '
+                'उस फ़ोन पर ढंग की स्पीड मिलने की पुष्टि करें। अगर फ़ोन चार्ज हो रहा है पर धीमा है, तो देख लें कि '
+                'रात भर की चार्जिंग के लिए वह आपके काम का है या नहीं।</li></ol>'
+                '<p><strong>इसी सूची से दो मिसालें:</strong> <a href="https://www.mi.com/global/support/faq/details/KA-528013/">Xiaomi की POCO X7 Pro सहायता</a> '
+                'में 90 W HyperCharge के लिए Xiaomi का अपना चार्जिंग तरीका और अलग से USB PD संगतता दर्ज है। '
+                'इससे किसी भी PD चार्जर पर 90 W की पुष्टि नहीं होती। '
+                '<a href="https://www.realme.com/in/realme-p3-pro/specs">realme India</a> P3 Pro के लिए 80 W SUPERVOOC '
+                'और सामान्य बॉक्स में 80 W अडैप्टर व USB-C केबल दर्ज करता है। '
+                'ये कंपनियों की जानकारी है; हमने घर के अलग-अलग चार्जरों की स्पीड नहीं मापी है।</p></section>'
+            )
+        elif same_capacity_hi:
+            body += (
+                '<section id="answer-method"><h2>दोनों में 5,000 mAh है? स्क्रीन और अपना काम देखें</h2>'
+                '<p>इसी सूची में <a href="https://in.nothing.tech/products/cmf-phone-1">CMF Phone 1</a> और '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/">Galaxy A06 5G</a> '
+                'दोनों 5,000 mAh के हैं। CMF में 120 Hz AMOLED और Dimensity 7300 है; Samsung में 90 Hz LCD और Dimensity 6300। '
+                'ये कंपनी के स्पेक हैं, ज़्यादा चलने वाले फ़ोन का फैसला नहीं।</p>'
+                '<ol><li><strong>वीडियो और पढ़ना ज़्यादा है?</strong> समान रोशनी में वही वीडियो, वही वीडियो क्वालिटी '
+                'और लगभग बराबर स्क्रीन चमक रखें। 120 Hz सिर्फ़ अधिकतम रेट है; हर वीडियो उस रेट पर नहीं चलता। '
+                '<a href="https://support.google.com/pixelphone/answer/6090612?hl=en-IN">Google भी अपनी बैटरी गाइड में</a> '
+                'ज़्यादा रिफ्रेश रेट घटाने का सुझाव देता है।</li>'
+                '<li><strong>गेम ज़्यादा खेलते हैं?</strong> उसी गेम और उसके उसी ग्राफ़िक्स व FPS विकल्प पर दोनों के '
+                'लंबे सेशन का बैटरी खर्च देखें। एक फ़ोन पर अलग FPS या सेटिंग हो, तो चिप का नाम देखकर निष्कर्ष न निकालें।</li></ol>'
+                '<p>अपनी आदत से मिलता-जुलता, एक जैसी सेटिंग वाला स्वतंत्र टेस्ट देखें। '
+                'सिर्फ़ AMOLED या चिप देखकर बैटरी के घंटे नहीं बता सकते। हमने इन दोनों का रनटाइम नहीं मापा है।</p></section>'
+            )
+        elif ois_walk_hi:
+            body += (
+                '<section id="answer-method"><h2>चलते हुए वीडियो बनाते हैं? 15 सेकंड की जाँच करें</h2>'
+                '<ol><li><strong>सेटिंग एक जैसी रखें।</strong> दोनों फ़ोन पर पिछला 1× कैमरा और सामान्य वीडियो मोड खोलें। '
+                'जिस रिज़ॉल्यूशन और फ़्रेम रेट पर आप रिकॉर्ड करेंगे, वही सेट करें। दोनों पर वही सेटिंग न मिले तो '
+                'बराबरी की जाँच के लिए दोनों में मिलने वाला विकल्प चुनें।</li>'
+                '<li><strong>वही रास्ता, वही चाल।</strong> दुकान में डेमो मिले तो दो बार उसी जगह से गुज़रें। '
+                'वीडियो में दरवाज़े की सीधी लाइन देखें: हर कदम पर फ़्रेम कितना उछलता है? '
+                'अलग स्थिर वीडियो मोड हो तो उसे भी आज़माएँ। इलेक्ट्रॉनिक स्थिरीकरण (EIS) से फ़्रेम कुछ कट सकता है। '
+                'अगर साथ चल रहे व्यक्ति का चेहरा धुंधला है, तो सिर्फ़ OIS उसे साफ़ नहीं कर देगा।</li></ol>'
+                '<p><strong>स्पेक कैसे पढ़ें:</strong> <a href="https://www.oppo.com/in/smartphones/series-reno/reno12/specs/">OPPO India</a> '
+                'Reno12 पर पिछले कैमरे की 4K/30 FPS रिकॉर्डिंग के साथ EIS/OIS दर्ज करता है। '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/">Samsung India</a> '
+                'Galaxy A36 5G पर पिछले कैमरे का OIS और 4K/30 FPS अलग-अलग दर्ज करता है; '
+                'इससे किसी अलग स्थिर वीडियो मोड की पुष्टि नहीं होती। हमने चलकर दोनों फ़ोनों की रिकॉर्डिंग नहीं मापी है।</p></section>'
+            )
+        elif battery_carry_hi:
+            body += (
+                '<section id="answer-method"><h2>बड़ी बैटरी वाला फ़ोन जेब में कैसा लगेगा?</h2>'
+                '<p>इसी सूची में <a href="https://www.realme.com/in/realme-p4x-5g/specs">realme P4x 5G</a> की '
+                '7,000 mAh बैटरी है। फ़ोन करीब 208 ग्राम और 8.39 mm मोटा है। '
+                '<a href="https://www.realme.com/in/realme-narzo-100x-5g/specs">realme NARZO 100x 5G</a> में '
+                '8,000 mAh है; फ़ोन करीब 224 ग्राम और 8.8 mm मोटा है। '
+                'ये निर्माता के आँकड़े हैं: बैटरी की सामान्य क्षमता और बिना केस का वज़न व आकार।</p>'
+                '<p>दुकान में दोनों मिलें तो अपनी तरह का केस लगाकर उसी जेब में रखें जिसमें रोज़ फ़ोन रखते हैं। '
+                'बैठकर देखें कि किनारा चुभता तो नहीं, और एक हाथ से निकालकर देखें। '
+                'बड़ी बैटरी के लिए करीब 16 ग्राम ज़्यादा उठाना आपको ठीक लगे, तभी उसे प्राथमिकता दें। '
+                '1,000 mAh ज़्यादा होना, चलने के घंटे तय नहीं करता।</p></section>'
+            )
+        elif battery_total_hi:
+            body += (
+                '<section id="answer-method"><h2>चार्जर जोड़ने के बाद भी ₹20,000 से कम?</h2>'
+                '<p><strong>हिसाब:</strong> अपना PIN डालकर फ़ोन का चेकआउट वाला कुल दाम देखें। '
+                'डिलीवरी पहले से जुड़ी है तो दोबारा न जोड़ें। '
+                'बॉक्स में सही अडैप्टर मिले या आपके पास काम करने वाला अडैप्टर है, तो चार्जर का खर्च ₹0 रखें। '
+                'वरना जिस अडैप्टर को खरीदना है, उसका असली दाम जोड़ें।</p>'
+                '<p><strong>सिर्फ़ हिसाब की मिसाल:</strong> ₹19,500 का चेकआउट और ₹600 का नया चार्जर = ₹20,100। '
+                '₹19,900 का फ़ोन, जिसके साथ सही चार्जर है, तब ₹200 सस्ता पड़ता है। '
+                'पहले फ़ोन के लिए घर का चार्जर काम करे तो वही ₹19,500 वाला सस्ता है। ये किसी फ़ोन के ऑफ़र नहीं हैं।</p>'
+                '<p><strong>इसी सूची से:</strong> <a href="https://www.realme.com/in/realme-p3-5g/specs">realme India</a> '
+                'P3 5G के सामान्य बॉक्स में 45 W अडैप्टर दर्ज करता है। '
+                'फ़ोन की चार्जिंग के वॉट देखकर बॉक्स का अंदाज़ा न लगाएँ; जिस विक्रेता से ले रहे हैं उसका पैक देखें।</p>'
+                '</section>'
+            )
+        elif battery_service_hi:
+            body += (
+                '<section id="answer-method"><h2>फ़ोन कई साल रखना है? बैटरी बदलवाने का पूरा खर्च पूछें</h2>'
+                '<p>जिन दो फ़ोनों पर बात अटकी है, उनका पूरा मॉडल नाम या मॉडल नंबर पास रखें। '
+                '<a href="https://www.vivo.com/in/support/accessory">vivo India के पार्ट्स</a> और '
+                '<a href="https://www.realme.com/in/support/spare-parts-price">realme India के पार्ट्स</a> '
+                'से शुरुआत करें। दोनों के पन्ने पार्ट और सर्विस के खर्च को अलग समझने में मदद करते हैं।</p><ol>'
+                '<li><strong>पहले अपने शहर में पूछें:</strong> इस मॉडल की असली बैटरी अभी मिल सकती है या मँगवानी पड़ेगी? '
+                'स्टॉक नहीं है तो कितना इंतज़ार बताया जा रहा है?</li>'
+                '<li><strong>फिर पूरा बिल पूछें:</strong> वारंटी के बाहर बैटरी, लगाने का शुल्क और टैक्स मिलाकर कितना पड़ेगा? '
+                'नई बैटरी पर अलग वारंटी है या नहीं, यह भी पूछें।</li></ol>'
+                '<p>वेबसाइट पर पार्ट का दाम दिखना, आपके शहर में उसका स्टॉक या भविष्य की उपलब्धता पक्की होना नहीं है। '
+                'दोनों फ़ोन आज आपके काम के हों तो सर्विस और पूरे खर्च के जवाब से फैसला करें।</p></section>'
+            )
+        elif battery_workload_hi:
+            body += (
+                '<section id="answer-method"><h2>अपने दिन का सबसे भारी काम चुनें</h2>'
+                '<ul><li><strong>रोज़ रास्ते में मैप चलाते हैं?</strong> दोनों फ़ोन पर एक जैसा रास्ता, '
+                'नेटवर्क और लगभग बराबर स्क्रीन चमक रखें। उतनी ही देर मैप चलाकर देखें कि बैटरी कितने प्रतिशत अंक गिरी।</li>'
+                '<li><strong>लैपटॉप के लिए हॉटस्पॉट चाहिए?</strong> दोनों पर एक ही जगह, उसी नेटवर्क और उसी लैपटॉप से '
+                'उतनी ही देर एक जैसा काम करें। फ़ोन की स्क्रीन बंद रखें, ताकि स्क्रीन का खर्च अलग रहे।</li></ul>'
+                '<p>दोनों की जाँच लगभग एक जैसे शुरुआती चार्ज से करें। दुकान में जाँच नहीं कर सकते तो '
+                'अपने काम जैसा स्वतंत्र टेस्ट ढूँढें। छोटी जाँच से पूरे दिन के घंटे न निकालें। '
+                '<a href="https://support.google.com/pixelphone/answer/6090612?hl=en-in">Google की बैटरी सहायता</a> '
+                'स्क्रीन की चमक और हॉटस्पॉट को बैटरी खर्च से जोड़ती है।</p></section>'
+            )
+        elif camera_zoom_hi:
+            body += (
+                '<section id="answer-method"><h2>ज़ूम चाहिए या चौड़ा फ़्रेम?</h2>'
+                '<ul><li><strong>स्टेज या दूर से पोर्ट्रेट:</strong> जहाँ से आप सच में फ़ोटो लेंगे, वहीं खड़े होकर 2× पर चेहरा या लिखावट देखें। '
+                'स्पेक में अलग 2× टेलीफ़ोटो कैमरा खोजें; स्क्रीन पर 2× बटन होना अपने आप में अलग लेंस का प्रमाण नहीं है।</li>'
+                '<li><strong>कमरे में ग्रुप फ़ोटो:</strong> पीछे हटने की जगह नहीं है तो अल्ट्रावाइड आज़माएँ। '
+                'देखें कि दोनों किनारों पर खड़े लोगों के चेहरे कैसे दिखते हैं।</li></ul>'
+                '<p>इसी सूची में <a href="/hi/phones/nothing-phone-3a/">Nothing Phone (3a)</a> एक उदाहरण है। '
+                '<a href="https://in.nothing.tech/products/phone-3a">Nothing India</a> अलग 2× ऑप्टिकल ज़ूम वाला टेलीफ़ोटो '
+                'और 8 MP अल्ट्रावाइड दर्ज करता है। यह लेंस का प्रमाण है, हमारे कैमरा टेस्ट का नतीजा नहीं।</p></section>'
+            )
+        elif battery_camera_hi:
+            body += (
+                '<section id="answer-method"><h2>बैटरी पहले, लेकिन एक ज़रूरी फ़ोटो से फैसला करें</h2>'
+                '<p>रसीद, क्लास के नोट्स या घर की फ़ोटो: जो सबसे ज़्यादा लेते हैं, वही एक चीज़ दोनों फ़ोन से खींचें। '
+                'एक ही दूरी और रोशनी में सामान्य 1× कैमरा इस्तेमाल करें। फिर फ़ोटो में लिखावट या चेहरा ज़ूम करके देखें। '
+                'अगर दोनों आपके काम के हैं, तो समान इस्तेमाल में मापी गई बैटरी लाइफ़ को प्राथमिकता दें। '
+                'अगर एक फ़ोन आपकी रोज़ की फ़ोटो ठीक से नहीं लेता, तो सिर्फ़ बड़े mAh के लिए उसे न चुनें।</p>'
+                '<p><strong>इसी सूची से मिसाल:</strong> '
+                '<a href="https://www.realme.com/in/realme-narzo-100-lite-5g/specs">realme NARZO 100 Lite 5G</a> '
+                'में 7,000 mAh और 13 MP मुख्य कैमरा दर्ज है। '
+                '<a href="https://www.vivo.com/in/products/param/t4x-5g">vivo T4x 5G</a> '
+                'में 6,500 mAh और 50 MP मुख्य कैमरा दर्ज है। यह 500 mAh की क्षमता का फ़र्क है, चलने के घंटों का नहीं। '
+                'MP से भी यह तय नहीं होता कि आपकी फ़ोटो किसमें साफ़ आएगी।</p></section>'
+            )
+        elif charger_box_hi:
+            body += (
+                '<section id="answer-method"><h2>फ़ोन के वॉट और बॉक्स के चार्जर का मिलान</h2>'
+                '<p>पहले स्पेक में फ़ोन की अधिकतम वायर्ड चार्जिंग देखें। फिर उसी भारतीय पैक की बॉक्स सूची में अडैप्टर और उसकी रेटिंग देखें। '
+                'सिर्फ़ केबल मिलना और पावर अडैप्टर मिलना अलग बातें हैं।</p><ul>'
+                '<li><strong>realme P3 5G:</strong> <a href="https://www.realme.com/in/realme-p3-5g/specs">realme India</a> '
+                'फ़ोन के लिए 45 W और बॉक्स में 45 W अडैप्टर, दोनों लिखता है।</li>'
+                '<li><strong>vivo T4x 5G:</strong> <a href="https://www.vivo.com/in/products/param/t4x-5g">vivo India</a> '
+                'फ़ोन की चार्जिंग 44 W बताता है और बॉक्स में चार्जर सूचीबद्ध करता है। उसी बॉक्स सूची में चार्जर के वॉट अलग से नहीं लिखे हैं।</li>'
+                '</ul><p>ये निर्माता की सामान्य पैक सूचियाँ हैं। जिस विक्रेता से ले रहे हैं, उसके पैक की “In the Box” जानकारी मिलाएँ। '
+                'वॉट न लिखे हों तो बॉक्स या अडैप्टर का लेबल देखकर ही मानें।</p></section>'
+            )
+        elif camera_video_hi:
+            body += (
+                '<section id="answer-method"><h2>ग्रुप वीडियो चाहिए? पहले लेंस, फिर वीडियो सेटिंग देखें</h2><ol>'
+                '<li><strong>वीडियो मोड में 1× खोलें।</strong> कमरे में पीछे हटने की जगह नहीं है तो देखें कि अलग अल्ट्रावाइड विकल्प मिलता है या नहीं। '
+                'सिर्फ़ दूसरा कैमरा दिखने से अल्ट्रावाइड न मानें।</li>'
+                '<li><strong>अब उसी लेंस पर रिज़ॉल्यूशन और फ़्रेम रेट मिलाएँ।</strong> 1080p या 4K और 30 या 60 FPS जो चाहिए, चुनें। '
+                'अगर लेंस बदलने पर कोई विकल्प गायब हो जाए तो जिस मोड में वीडियो बनाना है, उसी का नतीजा मानें।</li></ol>'
+                '<p><strong>इसी सूची से मिसाल:</strong> '
+                '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-64gb-sm-a066blgdins/">Samsung India</a> '
+                'Galaxy A06 5G (4/64 GB) के लिए 1080p/30 FPS दर्ज करता है। '
+                '<a href="https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/">OPPO India</a> A5 5G के पिछले कैमरे में '
+                '1080p/30 और 60 FPS बताता है। उसका दूसरा कैमरा मोनोक्रोम है, अलग अल्ट्रावाइड नहीं। '
+                'ये कंपनियों के बताए मोड हैं, हमारी वीडियो क्वालिटी की रैंकिंग नहीं।</p></section>'
+            )
         else:
             body+=f'<section id="answer-method"><h2>{"फ़ैसला कैसे करें" if hi else "How to decide"}</h2><p>{esc(ADVICE[topic(g)][int(hi)])}</p></section>'
     from python.coupon_world_audit13 import samsung_content, samsung_faq, fiveg_faq
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if bgmi_hz_hi:
+        focus = dict(focus, faq=[
+            (*focus["faq"][0][:3], "पहले जिस ग्राफ़िक्स सेटिंग पर खेलते हैं, वही चुनें। फिर वहाँ दिए FPS विकल्प देखें; दूसरी ग्राफ़िक्स सेटिंग पर सूची अलग हो सकती है।"),
+            (*focus["faq"][1][:3], "हाँ, फ़ोन गरम हो सकता है। गर्मी के साथ फ्रेम गिर भी सकते हैं; सिर्फ़ स्क्रीन का Hz देखकर इसका पता नहीं चलता।"),
+        ])
+        faq = faq_html(focus, hi)
     if camera_test_hi:
         faq = faq.replace("ट्यूबलाइट में अंदर की एक फोटो, किसी चलते बच्चे या पालतू की एक फोटो, और चलते हुए छोटा वीडियो लें। उन्हें उसी फोन और अपने अभी के फोन पर मिलाएँ।",
                           'फ़ोटो के लिए <a href="#answer-method">ऊपर वाली दो-फ़ोटो जाँच</a> करें। वीडियो ज़रूरी है तो चलते हुए छोटी क्लिप भी लें और चेहरा, फ्रेम का हिलना और आवाज़ देखें।')
+    if ois_walk_hi:
+        faq = faq.replace(
+            "कम रोशनी और चलती चीज़ों के लिए आमतौर पर हाँ। OIS हाथ हिलने से आने वाला धुंधलापन कम करता है; ज़्यादा मेगापिक्सल से ज़्यादातर फाइल बड़ी होती है। दोनों दिखाए गए हैं ताकि आप तौल सकें।",
+            "कम रोशनी में स्थिर चीज़ की फ़ोटो लेते समय OIS हाथ हिलने का असर कम कर सकता है। दौड़ते बच्चे की फ़ोटो में यह बच्चे की चाल नहीं रोकता। ज़्यादा मेगापिक्सल अपने आप बेहतर फ़ोटो की गारंटी नहीं हैं।",
+        ).replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं;", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है;")
     if parents_hi:
         faq = faq.replace("हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं।", "जहाँ पुष्टि नहीं हुई, हमने वही लिखा है।")
     if target_query:
@@ -1173,10 +1818,19 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section{section_id}><h2>{esc(heading)}</h2>'
                +f'<p>{"ऊपर वाले क्रम में। हर लाइन निर्माता के पेज से जुड़ी है। स्टोर लिंक खोज के लिए हैं, पक्के ऑफ़र नहीं; ख़रीदने से पहले मेमोरी, कीमत, स्टॉक और डिलीवरी विक्रेता पर जाँचें।" if hi else "In the order above. Every row links to the maker page. Store links are searches, not verified offers; confirm memory, price, stock and delivery at the retailer."}</p>'
                +''.join(model_card(c,hi,focus['cols'],band,spec_destination=parents_pilot.link(c) if parents_hi else
-                                    (samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
+                                    (bgmi_hz_link(c) if bgmi_hz_hi else
+                                     gaming_upgrade_link(c) if gaming_upgrade_hi else
+                                     gaming_budget_link(c) if gaming_budget_hi else
+                                     samsung_battery.ARCHIVE_SPECS.get(c["model_key"]) if battery_priority else
                                      compact.link(c) if compact_hi else
                                      simple_parents_link(c) if simple_parents_hi else
-                                     camera_test_link(c) if camera_test_hi else None))
+                                     camera_test_link(c) if camera_test_hi else
+                                     camera_video_link(c) if camera_video_hi else
+                                     battery_carry_link(c) if battery_carry_hi else
+                                     ois_walk_link(c) if ois_walk_hi else
+                                     same_capacity_link(c) if same_capacity_hi else
+                                     charger_fit_link(c) if charger_fit_hi else
+                                     timed_topup_link(c) if timed_topup_hi else None))
                         for c in rows[:shown])+'</section>')
         if battery_priority:
             body += '</details>'
@@ -1231,7 +1885,7 @@ def publish_answers(destination):
                 rows=budget_5g_rows(rows)
             else:
                 rows=dedupe_rows(rows,spec,model_title)
-            if norm(g['query']) == TARGET_5G_30000:
+            if norm(g['query']) in (TARGET_5G_30000, TARGET_5G_20000):
                 rows=clean_target_rows(rows)
         from python import gaming_phone_guide as gaming, student_phone_guide as student
         from python import curated_answer_guides as buyer_curated
@@ -1288,6 +1942,8 @@ def publish_answers(destination):
                 search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
                                  else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
                                 if student_focus else meta_description(title,rows,hi))
+                if hi and buyer_query == "phone for bgmi under 30000":
+                    search_summary = "₹30,000 तक BGMI फ़ोन चुनें: स्क्रीन के Hz, गेम में 90 FPS का विकल्प और लंबे मैच में मापा FPS अलग-अलग जाँचें।"
                 if hi and buyer_query == TARGET_5G_30000:
                     search_summary = ("₹30,000 से कम के 5G फ़ोन: realme NARZO 100x और POCO X7 Pro की बैटरी, स्क्रीन और 13 दिसंबर को दर्ज कीमतें देखें। कम बजट के विकल्प भी तुलना में हैं।")
                 if not hi and buyer_query == TARGET_5G_30000:

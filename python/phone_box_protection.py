@@ -130,6 +130,14 @@ def _priority_pack(source, included, caveat, extra=None):
 
 
 PRIORITY_BOXES = {
+    "/phones/under-15000/lava-virat-v1-5g/": _priority_pack(
+        "https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&param=22213",
+        ("Phone", "charger", "USB-C cable", "SIM eject tool", "back cover"),
+        "This is the reviewed LXX528 Arya Blue 4 GB / 128 GB listing. The listing does not state the adapter wattage. Do not assume another seller or a different storage pack is identical."),
+    "/phones/under-15000/iqoo-z9x-5g/": _priority_pack(
+        "https://www.iqoo.com/in/product/productSpecification?id=45",
+        ("vivo standard charger supporting up to 44 W",),
+        "This is iQOO's standard India box information, not a checked pack from a specific seller. Other items, including a case or screen film, were not verified."),
     "/phones/under-15000/moto-g45-5g/": _priority_pack(
         "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
         ("Phone", "20 W adapter", "USB cable", "guides", "SIM eject tool"),
@@ -283,7 +291,9 @@ def publish(destination: Path):
         at = re.search(r'<section\b[^>]*\bid="specifications"[^>]*>', page)
         if route in ("/phones/under-15000/boltt-ace-5g/", "/phones/under-15000/oppo-a6x-5g/", "/phones/under-15000/realme-14x-5g/",
                      "/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/",
-                     "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/",
+                     "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/poco-m7-5g/", "/phones/under-15000/cmf-phone-1/",
+                     "/phones/under-15000/samsung-galaxy-m35-5g/", "/phones/under-15000/iqoo-z9x-5g/",
+                     "/phones/under-15000/lava-virat-v1-5g/",
                      "/phones/under-15000/infinix-note-50x-5g/", "/phones/under-15000/iqoo-z10-lite-5g/",
                      "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/", "/phones/under-15000/ai-plus-nova-2-5g/",
                      "/phones/under-15000/redmi-a7-pro-5g/", "/phones/under-15000/lava-virat-v1-pro-5g/", "/phones/under-15000/infinix-smart-20-4g/", "/phones/under-15000/lava-bold-n2-5g/"):
@@ -298,7 +308,7 @@ def publish(destination: Path):
         infinix_50x = route == "/phones/under-15000/infinix-note-50x-5g/"
         block = _block(
             cards, note, int(route.startswith("/hi/")),
-            spaced_badge=route in PRIORITY_BOXES or route in {"/phones/under-15000/infinix-smart-20-4g/", "/phones/under-15000/lava-bold-n2-5g/"} or infinix_50x or route in {"/phones/under-15000/lava-virat-v1-pro-5g/", "/phones/under-15000/redmi-a7-pro-5g/", "/phones/under-15000/ai-plus-nova-2-5g/", "/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/"},
+            spaced_badge=route in PRIORITY_BOXES or route in {"/phones/under-15000/infinix-smart-20-4g/", "/phones/under-15000/lava-bold-n2-5g/"} or infinix_50x or route in {"/phones/under-15000/lava-virat-v1-pro-5g/", "/phones/under-15000/redmi-a7-pro-5g/", "/phones/under-15000/ai-plus-nova-2-5g/", "/phones/under-15000/iqoo-z10-lite-5g/", "/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/", "/phones/under-15000/cmf-phone-1/"},
             include_handset=infinix_50x or route in {"/phones/under-15000/mivi-one-5g/", "/phones/under-15000/moto-g37-power/"},
             extra_benefits=(
                 "IP64 covers splashes in lab tests, not submersion. Infinix lists USB-C for wired earphones, so check your earphones or adapter before buying.",

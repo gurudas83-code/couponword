@@ -92,6 +92,14 @@ class IndiaMarketCoverageTests(unittest.TestCase):
                     self.assertIn(value, rated_html)
                     self.assertIn(f'class="spec-source-mark" href="{exact_url}"', rated_html)
                 if is_x8:
+                    battery_section = page.split("Manufacturer-sourced technical facts", 1)[1].split("India variant:", 1)[0]
+                    self.assertIn("9,000 mAh", battery_section)
+                    self.assertIn("POCO India", battery_section)
+                    self.assertNotIn("8340 mAh", battery_section)
+                    self.assertIn("Why do some lists quote 8,340 mAh?", page)
+                    self.assertIn("Box contents (Black, 6 GB + 128 GB)", page)
+                    self.assertIn("itm10ec9973956cf", page)
+                    self.assertIn("does not give the adapter wattage", page)
                     self.assertIn("India variant: Fiery Orange 6 GB / 128 GB", page)
                     self.assertIn("USB OTG", page)
                     self.assertIn("Dual nano-SIM on the reviewed Fiery Orange", page)

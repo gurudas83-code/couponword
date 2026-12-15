@@ -10,6 +10,8 @@ import shutil
 import subprocess
 from urllib.parse import quote, urlsplit
 
+from python.phone_research_pages import clean_title
+
 ROOT = Path(__file__).resolve().parents[1]
 HUB = "/guides/phone-budget-guides/"
 BANDS = ((10000, 15000), (15000, 20000), (20000, 25000),
@@ -78,6 +80,10 @@ def valid_link(url):
         return False
 
 
+HINDI_FACT_LABELS = {"Battery capacity": "बैटरी", "Display technology": "डिस्प्ले", "Chipset": "चिपसेट",
+                     "Main camera": "मुख्य कैमरा", "Refresh rate": "रिफ्रेश रेट", "Wired charging": "चार्जिंग"}
+
+
 def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=""):
     label = band_label(lo, hi, hindi)
     name = ("दस्तावेज़ों के आधार पर पहले विकल्प" if hindi else "Research shortlist") + " · " + label
@@ -89,7 +95,8 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
             raise ValueError("The existing ranker returned a price outside its requested band")
         spec_items = []
         for fact in pick["facts"]:
-            spec = h(f'{fact["label"]}: {fact["value"]}')
+            label = HINDI_FACT_LABELS.get(fact["label"], fact["label"]) if hindi else fact["label"]
+            spec = h(f'{label}: {fact["value"]}')
             if valid_link(fact["source"]):
                 spec = f'<a href="{h(fact["source"])}">{spec}</a>'
             spec_items.append(spec)
@@ -108,7 +115,7 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
         if pick.get("expires"):
             observed += f' · {"मान्य सीमा" if hindi else "Eligibility expires"} {h(pick["expires"])} IST'
         cards.append(f'<li data-rank="{rank}" data-reference-price="{price:g}" data-model-key="{h(pick["model_key"])}">'
-                     f'<{card_heading}>#{rank} {h(pick["name"])}</{card_heading}>'
+                     f'<{card_heading}>#{rank} {h(clean_title(pick["name"]))}</{card_heading}>'
                      f'<p><strong>{pick["ram"]} GB RAM / {pick["storage"]} GB</strong> · {observed}</p>'
                      f'<p><strong>{"यह क्रम क्यों" if hindi else "Why here"}:</strong> {h(reason)}</p>'
                      + (f'<p>{specs}</p>' if specs else '') + '</li>')
@@ -127,6 +134,33 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
             f'<p><a href="{h(search_link(query or q(lo,hi)))}">{"नए दस्तावेज़ित विकल्प और तुलना" if hindi else "Compare these picks and check retailer options"} →</a></p></section>')
 
 
+def archive_copy(answer, hindi=False):
+    """₹25k hub only: show the older saved-price shortlist as dated records.
+
+    The four reviewed picks above are the buying guidance, so this archive drops
+    the #rank labels and the shopping link. Picks, prices, dates and sources stay.
+    """
+    out = re.sub(r'<p><a href="/#mobileResearchSearch\?q=[^"]*">[^<]*</a></p>(?=</section>)', '', answer, count=1)
+    out = re.sub(r'(<h[34]>)#\d+ ', r'\1', out)
+    out = re.sub(r' data-rank="\d+"', '', out)
+    out = out.replace('<ol class="cw-rank-grid">', '<ul class="cw-rank-grid">', 1).replace('</ol>', '</ul>', 1)
+    if hindi:
+        out = re.sub(r'(<h[23] id="[^"]+-title">)[^<]*·', r'\1पुराने दर्ज मूल्य ·', out, count=1)
+        out = re.sub(r'(</h[23]><p>)[^<]*(</p>)',
+                     r'\1पुरानी सूची: हर फोन के आगे लिखी तारीख़ पर दर्ज मूल्य। यह रैंकिंग या ख़रीद की सलाह नहीं है; आज का मूल्य और स्टॉक जाँचा नहीं गया। मौजूदा विकल्पों के लिए ऊपर की तुलना देखें।\2', out, count=1)
+        out = out.replace('<strong>यह क्रम क्यों:</strong>', '<strong>स्रोत:</strong>')
+        out = out.replace('<summary>क्रम कैसे तय हुआ</summary>', '<summary>ये रिकॉर्ड कैसे चुने गए</summary>', 1)
+    else:
+        out = re.sub(r'(<h[23] id="[^"]+-title">)[^<]*·', r'\1Earlier saved-price records ·', out, count=1)
+        out = re.sub(r'(</h[23]><p>)[^<]*(</p>)',
+                     r'\1Archive: prices saved on the date shown beside each phone. This is not a ranking or buying advice; current price and stock are unverified. For current picks, use the comparison above.\2', out, count=1)
+        out = out.replace('<strong>Why here:</strong>', '<strong>Sources:</strong>')
+        out = out.replace('<summary>How this order was decided</summary>', '<summary>How these records were selected</summary>', 1)
+    if '#mobileResearchSearch' in out or re.search(r'<h[34]>#\d', out):
+        raise RuntimeError("₹25k archive copy still carries a rank or shopping link")
+    return out
+
+
 def insert_first_answer(markup, answer):
     # Put the answer before explanatory copy, not in a JS-only area.
     # This guide already starts with reviewed buyer choices. Keep the legacy
@@ -141,7 +175,8 @@ def insert_first_answer(markup, answer):
         heading = re.search(r'<h2 id="u25-check">', markup)
         if not heading:
             raise RuntimeError("No buyer checklist on the ₹25,000 budget guide")
-        section = '<details class="cw-u25-research-order"><summary>' + label + '</summary>' + answer + '</details>'
+        archive = archive_copy(answer, '<html lang="hi-IN"' in markup)
+        section = '<details class="cw-u25-research-order"><summary>' + label + '</summary>' + archive + '</details>'
         return markup[:heading.start()] + section + markup[heading.start():]
     where = re.search(r"</h1\s*>", markup, re.I)
     if not where:

@@ -209,6 +209,10 @@ INDIA_LISTING = {
 }
 # Model-specific manufacturer documents hosted outside their product domains.
 EXACT_MANUFACTURER_DOCUMENT = {
+    ('poco|x8 power 5g', 'display_protection'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/10.webp',
+    ('poco|x8 power 5g', 'build_material'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/8.webp',
+    ('poco|x8 power 5g', 'rear_video'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/23.webp',
+    ('poco|x8 power 5g', 'bypass_charging'): 'https://it-poco-bucket.azpn0.mi-fds.com//it-poco-bucket/product-details/X8Power/Mobile/6.webp',
     ('oneplus|nord ce4', 'comparison_software'): 'https://www.oneplus.in/nord-ce4-5g/specs',
     ('oneplus|nord 6', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-6',
     ('oneplus|nord 5', 'comparison_software'): 'https://www.oneplus.in/oneplus-nord-5?sku=5011113179',
@@ -2366,6 +2370,42 @@ HINDI_EXTRA_LABELS = {
     "Manufacturer-rated video playback": "कंपनी के अनुसार वीडियो प्लेबैक",
     "Apple-rated video playback": "Apple के अनुसार वीडियो प्लेबैक",
 }
+
+# Hindi pages showed these maker-sheet labels in English. Everyday Hindi, with
+# the tech words people actually say (RAM, USB, GPS) kept as they are.
+_EVERYDAY_HINDI = {
+    "Bluetooth": "ब्लूटूथ", "Wi-Fi": "वाई-फ़ाई", "Physical RAM": "असली RAM",
+    "Navigation": "नेविगेशन (GPS)", "Rated battery capacity": "बैटरी की रेटेड क्षमता",
+    "USB data version": "USB डेटा स्पीड", "Storage expansion": "मेमोरी कार्ड (microSD)",
+    "Sensors": "सेंसर", "Storage technology": "स्टोरेज टाइप",
+    "Reviewed India configuration": "जाँचा गया भारतीय वेरिएंट", "RAM type": "RAM टाइप",
+    "USB / connector": "USB पोर्ट", "Display protection": "स्क्रीन ग्लास",
+    "Manufacturer video playback rating": "कंपनी के हिसाब से वीडियो प्लेबैक", "Enclosure": "बॉडी",
+    "SIM and eSIM": "SIM और eSIM", "India storage options": "भारत में स्टोरेज वेरिएंट",
+    "Satellite positioning": "लोकेशन (GPS)", "SIM slots": "SIM स्लॉट", "RAM technology": "RAM टाइप",
+    "Internal storage technology": "स्टोरेज टाइप", "Fingerprint reader": "फिंगरप्रिंट सेंसर",
+    "Headphone connector": "हेडफ़ोन कनेक्शन", "Internal storage options": "स्टोरेज वेरिएंट",
+    "Positioning": "लोकेशन (GPS)", "Neural Engine": "Neural Engine (AI चिप)",
+    "Rear camera video": "पीछे के कैमरे से वीडियो", "Wired fast-charge reference": "फ़ास्ट चार्जिंग (कंपनी का टेस्ट)",
+    "Connector and data": "पोर्ट और डेटा स्पीड", "Audio playback": "ऑडियो",
+    "iOS compatibility in India": "iOS अपडेट", "NFC / Ultra Wideband": "NFC / UWB",
+    "India storage configurations": "भारत में RAM/स्टोरेज वेरिएंट", "Charging connector": "चार्जिंग पोर्ट",
+    "Back cover material": "पीछे का कवर", "SIM layout": "SIM स्लॉट", "SIM and microSD": "SIM और microSD",
+    "Headphone jack": "हेडफ़ोन जैक", "Apple rated runtime": "Apple के हिसाब से बैटरी बैकअप",
+    "Google rated runtime": "Google के हिसाब से बैटरी बैकअप", "Battery capacity (rated)": "बैटरी की रेटेड क्षमता",
+    "OS and security updates": "OS और सिक्योरिटी अपडेट", "Security updates through": "सिक्योरिटी अपडेट कब तक",
+    "Security update end date": "सिक्योरिटी अपडेट कब तक", "Local peak brightness": "सबसे ज़्यादा ब्राइटनेस",
+    "Maker-listed India storage": "भारत में स्टोरेज वेरिएंट", "Wired charging (Google test/reference)": "वायर्ड चार्जिंग (Google का टेस्ट)",
+    "Security chip": "सिक्योरिटी चिप", "Internal storage": "स्टोरेज", "Speaker system": "स्पीकर",
+    "Expandable storage": "मेमोरी कार्ड (microSD)", "Speakers and audio": "स्पीकर और ऑडियो",
+    "Typical battery capacity": "बैटरी क्षमता", "Video recording": "वीडियो रिकॉर्डिंग",
+    "Built-in storage expansion": "मेमोरी कार्ड (microSD)", "SIM options": "SIM विकल्प",
+    "Gaming coprocessor": "गेमिंग चिप", "Bypass charging": "बायपास चार्जिंग", "USB connector and data": "USB पोर्ट और डेटा",
+    "Wired audio": "वायर्ड ऑडियो", "Reverse charging": "रिवर्स चार्जिंग", "SIM type": "SIM टाइप",
+}
+for _label, _hindi in _EVERYDAY_HINDI.items():
+    HINDI_EXTRA_LABELS.setdefault(_label, _hindi)
+
 
 
 def extra_spec_entries(card, *, hindi=False):

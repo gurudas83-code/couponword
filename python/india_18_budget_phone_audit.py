@@ -9,7 +9,15 @@ import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.tecno_pova_curve_price_first import supports as _tecno_pova_curve_price_first_supported
+from python.moto_g45_price_first import supports as _moto_g45_price_first_supported
+from python.realme_p1_price_first import supports as _realme_p1_price_first_supported
+from python.infinix_note_40x_price_first import supports as _note_40x_price_first_supported
+from python.infinix_note_40_price_first import supports as _note_40_price_first_supported
+from python.galaxy_a16_price_first import supports as _galaxy_a16_price_first_supported
+from python.galaxy_m36_price_first import supports as _galaxy_m36_price_first_supported
 from python.product_artwork import GENERIC_CAPTION
+from python.redmi_15_price_first import supports as _redmi_15_price_first_supported
 from python.under_15000_buyer_panel import card_spec_summary, listing_observation
 from python.under_15000_standouts import AUDIT_USE, STYLE as STANDOUT_STYLE, standout
 from python.under_15000_current_pages import DATA as CURRENT_SHORTLIST, MODEL_SUMMARY_STYLE, SITE, esc, page
@@ -411,6 +419,80 @@ def _detail(model: dict, checked: str, *, gpu=None, card=None) -> str:
         sheet = sheet.replace('<div class="cw-spec-sheet">', '<div class="cw-spec-sheet">' + tiles, 1)
     else:
         sheet = render_spec_sheet(entries, sources_heading="Documented hardware and software sources")
+    if model["slug"] == "infinix-note-40-5g" and _note_40_price_first_supported(model, checked):
+        from python.infinix_note_40_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "infinix-note-40x-5g" and _note_40x_price_first_supported(model, checked):
+        from python.infinix_note_40x_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "realme-p1-5g":
+        observation = listing_observation("realme-p1-5g")
+        if _realme_p1_price_first_supported(model, observation):
+            from python.realme_p1_price_first import detail
+            return detail(model, HUB, sheet, sources, observation=observation, image=AUDIT_IMAGE,
+                          alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "moto-g45-5g":
+        observation = listing_observation("moto-g45-5g")
+        if _moto_g45_price_first_supported(model, observation):
+            from python.moto_g45_price_first import detail
+            return detail(model, HUB, sheet, sources, observation=observation, image=AUDIT_IMAGE,
+                          alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "tecno-pova-curve-5g" and _tecno_pova_curve_price_first_supported(model, checked):
+        from python.tecno_pova_curve_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "samsung-galaxy-a16-5g" and _galaxy_a16_price_first_supported(model, checked):
+        from python.galaxy_a16_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "samsung-galaxy-m36-5g" and _galaxy_m36_price_first_supported(model, checked):
+        from python.galaxy_m36_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "redmi-15-5g" and _redmi_15_price_first_supported(model, checked):
+        from python.redmi_15_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "redmi-15c-5g":
+        from python.redmi_15c_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "lava-virat-v1-5g":
+        from python.lava_virat_v1_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "iqoo-z9x-5g":
+        from python.iqoo_z9x_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "samsung-galaxy-m35-5g":
+        from python.galaxy_m35_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "cmf-phone-1":
+        from python.cmf_phone_1_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "poco-m7-pro-5g":
+        from python.poco_m7_pro_price_first import detail
+        observation = listing_observation("poco-m7-pro-5g")
+        if not observation:
+            raise RuntimeError("Missing reviewed POCO M7 Pro India listing observation")
+        return detail(model, checked, HUB, sheet, sources, observation=observation,
+                      image=AUDIT_IMAGE, alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "poco-m7-5g":
+        from python.poco_m7_price_first import detail
+        observation = listing_observation("poco-m7-5g")
+        if not observation:
+            raise RuntimeError("Missing reviewed POCO M7 India listing observation")
+        return detail(model, checked, HUB, sheet, sources, observation=observation,
+                      image=AUDIT_IMAGE, alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
+    if model["slug"] == "iqoo-z10x-5g":
+        from python.iqoo_z10x_price_first import detail
+        return detail(model, checked, HUB, sheet, sources, image=AUDIT_IMAGE,
+                      alt=AUDIT_IMAGE_ALT, caption=AUDIT_IMAGE_LABEL)
     buyer = """<section id="buyer-verdict"><h2>Who should buy the Galaxy M35 5G?</h2>
 <p><strong>Consider it if you want a 120 Hz Super AMOLED screen and a large battery, and do not mind a heavier phone.</strong> Samsung India lists 6,000 mAh typical and 222 g for the reviewed 6 GB / 128 GB India model. Typical capacity is not tested runtime. <a href="https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/">Samsung India M35 specifications</a>.</p>
 <h3>Which India variant?</h3><p>Compare 6 GB / 128 GB, 8 GB / 128 GB and 8 GB / 256 GB. Pay for 256 GB if you often store videos offline, or compare the 128 GB versions if you only need more physical RAM. <a href="https://news.samsung.com/in/samsung-unveils-galaxy-m35-5g-with-segment-leading-monster-features-in-india">Samsung India launch variants</a>.</p>
@@ -703,10 +785,59 @@ def publish(output: Path) -> dict:
             else:
                 crumb = f'<p><a href="/">Home</a> / <a href="{HUB}#india-eighteen-audit">India phone audit</a></p>'
             body = crumb + f'<h1>{esc(model["name"])} — complete specifications and price check</h1>' + detail
-            markup = _add_detail_visual(page(
-                model["name"] + " India specifications and listing check",
-                "Manufacturer sources, exact variant listing observations and India specifications for " + model["name"],
-                route, body))
+            if slug == "redmi-15-5g" and _redmi_15_price_first_supported(model, checked):
+                from python.redmi_15_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "infinix-note-40-5g" and _note_40_price_first_supported(model, checked):
+                from python.infinix_note_40_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "infinix-note-40x-5g" and _note_40x_price_first_supported(model, checked):
+                from python.infinix_note_40x_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "realme-p1-5g" and _realme_p1_price_first_supported(model, listing_observation(slug)):
+                from python.realme_p1_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "moto-g45-5g" and _moto_g45_price_first_supported(model, listing_observation(slug)):
+                from python.moto_g45_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "tecno-pova-curve-5g" and _tecno_pova_curve_price_first_supported(model, checked):
+                from python.tecno_pova_curve_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "samsung-galaxy-a16-5g" and _galaxy_a16_price_first_supported(model, checked):
+                from python.galaxy_a16_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "samsung-galaxy-m36-5g" and _galaxy_m36_price_first_supported(model, checked):
+                from python.galaxy_m36_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "redmi-15c-5g":
+                from python.redmi_15c_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "lava-virat-v1-5g":
+                from python.lava_virat_v1_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "iqoo-z9x-5g":
+                from python.iqoo_z9x_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "samsung-galaxy-m35-5g":
+                from python.galaxy_m35_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "cmf-phone-1":
+                from python.cmf_phone_1_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "poco-m7-pro-5g":
+                from python.poco_m7_pro_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "poco-m7-5g":
+                from python.poco_m7_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            elif slug == "iqoo-z10x-5g":
+                from python.iqoo_z10x_price_first import META, TITLE
+                markup = _with_visual_styles(page(TITLE, META, route, detail))
+            else:
+                markup = _add_detail_visual(page(
+                    model["name"] + " India specifications and listing check",
+                    "Manufacturer sources, exact variant listing observations and India specifications for " + model["name"],
+                    route, body))
             if slug in BUYER_FLOW:
                 markup = markup.replace("</head>", MODEL_SUMMARY_STYLE + "</head>", 1)
             path.write_text(markup, encoding="utf-8")
