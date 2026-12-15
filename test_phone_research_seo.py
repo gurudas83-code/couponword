@@ -630,13 +630,20 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
         self.assertEqual(page.count("<h2>"), len(sections))
         self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
-        offer = page.split('id="bank-offers"', 1)[1].split("</section>", 1)[0]
-        for token in ("/p/308336", "/p/308344"):
-            self.assertIn(token, offer)
-        self.assertNotIn("itm56c65493e8ef9", offer)
-        for token in ("₹17,999", "2026-12-05", "older reference, above budget",
-                      "not a buy link", "end of major software support", 'id="box-and-protection"'):
+        prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        variants, earlier = prices.split("</table>", 1)
+        for label, sku in (("Check 6/128 GB on Croma", "308336"), ("Check 8/128 GB on Croma", "308344")):
+            self.assertIn(f'/p/{sku}">{label}', variants)
+        self.assertNotIn("itm56c65493e8ef9", variants)
+        self.assertNotIn("₹17,999", variants)
+        self.assertIn("itm56c65493e8ef9", earlier)
+        self.assertEqual(earlier.count("Older Flipkart reference:"), 1)
+        self.assertEqual(earlier.count('datetime="2026-12-05"'), 1)
+        for token in ("₹17,999", "cannot confirm the price for either exact variant",
+                      "not current offers", "end of major software support", 'id="box-and-protection"'):
             self.assertIn(token, page)
+        for slug in ("poco-m7-pro-5g", "realme-p1-5g"):
+            self.assertIn(f'/phones/under-15000/{slug}/#india-price-availability', page)
         self.assertNotIn('"@type": "Offer"', page)
 
     def test_infinix_note_40_5g_buyer_detail_has_india_decision_evidence(self):
