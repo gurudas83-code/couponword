@@ -21471,9 +21471,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-black-128gb-sm-m066bzkgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21677,9 +21678,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-black-128gb-sm-m166pzkgins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21772,9 +21774,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21858,9 +21861,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-moonlight-silver-128gb-sm-m176bzsains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -21949,9 +21953,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17-5g-black-128gb-sm-m176bzkains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22038,9 +22043,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m17e-5g-blitz-blue-128gb-sm-m076blbains/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22158,9 +22164,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-gray-128gb-sm-m356bzabins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22263,9 +22270,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkdins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22368,9 +22376,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
@@ -22458,9 +22467,10 @@
           "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
         },
         "connector_data_version": {
-          "label": "USB data version",
-          "value": "USB 2.0 over USB-C.",
-          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/"
+          "label": "USB port",
+          "value": "USB Type-C (USB 2.0)",
+          "source_url": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m47-5g-rogue-red-128gb-sm-m476bzrbins/",
+          "checked_on": "2026-12-15"
         },
         "wifi": {
           "label": "Wi-Fi",
