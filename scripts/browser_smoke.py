@@ -1166,10 +1166,16 @@ def run(root: Path):
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + cmf_route
                     assert page.locator("main > section > h2").count() == 5
                     assert page.locator("#price-first-specs tbody tr").count() == 6
-                    assert page.locator('#india-price-availability time').count() == 0
-                    assert page.locator('main h1 + p time').get_attribute("datetime") == "2026-12-05"
-                    assert page.locator('#bank-offers a[href$="/p/308344"]').is_visible()
-                    assert page.locator('#bank-offers a[href$="/p/308336"]').is_visible()
+                    cmf_prices = page.locator("#india-price-availability")
+                    assert cmf_prices.locator("time").get_attribute("datetime") == "2026-12-05"
+                    assert page.locator("main h1 + p time").count() == 0
+                    assert cmf_prices.locator('table a[href$="/p/308344"]').is_visible()
+                    assert cmf_prices.locator('table a[href$="/p/308336"]').is_visible()
+                    assert cmf_prices.locator('table a[href*="flipkart"]').count() == 0
+                    cmf_launch = cmf_prices.locator(".cmf-launch")
+                    assert cmf_launch.get_attribute("open") is None
+                    cmf_launch.locator("summary").press("Enter")
+                    assert cmf_launch.get_attribute("open") is not None
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     assert page.locator('#box-and-protection').evaluate("(e) => e.nextElementSibling.id") == "before-you-pay"
                     cmf_audit = page.locator("#india-phone-evidence-audit")

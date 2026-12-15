@@ -9,7 +9,7 @@ SUPPORT = "https://in.nothing.tech/nothing-os"
 
 def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
     if model["exact_variant"] != "8/128 Blue":
-        raise ValueError("CMF Phone 1 older price refers to the reviewed Blue 8/128 GB variant")
+        raise ValueError("CMF Phone 1 audit record must retain its original Blue 8/128 GB key")
     amount = model["observed_inr"]
     croma8 = escape(model["listing"])
     flip = escape(model["secondary_listing"])
@@ -21,27 +21,32 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 .u15 .cmf-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .cmf-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 .cmf-variant-link{{padding:.15rem .55rem;white-space:normal}}
+.u15 .cmf-price-note{{margin:.75rem 0}}
+.u15 .cmf-launch > summary{{cursor:pointer;padding:.4rem 0}}
+.u15 .cmf-launch > summary::marker{{font-size:0}}
+.u15 #india-phone-evidence-audit .spec-tile strong,.u15 #india-phone-evidence-audit .spec-tile small{{white-space:normal;overflow-wrap:anywhere}}
+@media print{{.u15 .cmf-scroll{{overflow:visible}}.u15 #buyer-comparison table{{min-width:0}}.u15 .cmf-launch::details-content{{content-visibility:visible}}}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .cmf-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
-<div><h1>{name} price in India and variants</h1>
-<p>The <time datetime="{escape(checked)}">5 December 2026</time> audit kept a ₹{amount:,} Flipkart reference for Blue 8/128 GB. That was above ₹15,000. The listing has inconsistent RAM labels, so use the exact Croma variant links below rather than treating it as today’s price.</p></div>
+<div><h1>{name} price in India and variants</h1></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
 <div class="cmf-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>Blue India variants and dated price evidence</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB · Blue<br><a href="{CROMA6}">Exact Croma listing</a></th><td>No exact price verified</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB · Blue<br><a href="{croma8}">Exact Croma listing</a></th><td>₹{amount:,} in the 5 Dec audit (older reference, above budget)</td><td>No exact price verified</td></tr></tbody></table></div>
-<p id="buyer-variants">Both variants have the same 128 GB storage. Choose the 8 GB model if extra physical RAM is worth the price difference. The <a href="{flip}">historical Flipkart source</a> has conflicting 6 GB and 8 GB labels; it is not a buy link for either exact variant. No checkout PIN was verified.</p>
-<details><summary>Historical launch prices</summary><p>India launch {escape(model["launch_date"])} · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} These were launch references, not active offers.</p></details></section>
-<section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current instant bank discount or coupon is verified for these variants. Check the delivered price on an exact listing and add a compatible wall charger only if you need one.</p>
-<p><a class="compare-button" href="{croma8}">Check the Blue 8/128 GB listing on Croma</a> · <a href="{CROMA6}">Check the Blue 6/128 GB listing on Croma</a></p></section>
+<caption>Blue India variants</caption>
+<thead><tr><th scope="col">RAM and storage</th><th scope="col">Exact retailer listing</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB · Blue</th><td><a class="compare-button cmf-variant-link" href="{CROMA6}">Check 6/128 GB on Croma</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB · Blue</th><td><a class="compare-button cmf-variant-link" href="{croma8}">Check 8/128 GB on Croma</a></td></tr></tbody></table></div>
+<p id="buyer-variants">Both have 128 GB of storage. The 8 GB version adds RAM, not storage.</p>
+<p class="cmf-price-note"><strong>Older Flipkart reference:</strong> ₹{amount:,} · <time datetime="{escape(checked)}">5 Dec 2026 IST</time> (above ₹15,000). The <a href="{flip}">saved listing</a> mixes 6 GB and 8 GB RAM labels, so it cannot confirm the price for either exact variant. No checkout PIN was verified.</p>
+<details class="cmf-launch"><summary>★ Historical launch prices (not current offers)</summary><p>India launch {escape(model["launch_date"])} · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} For today’s price, check the exact retailer listing above.</p></details></section>
+<section id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Check your exact listing and PIN for any eligible discount. Add the cost of a compatible wall charger if you need one.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="cmf-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want to change how the phone looks without replacing it. Nothing designed the back cover to be changed; that does not mean a removable battery.</li>
@@ -71,7 +76,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <p>Compare the POCO M7 Pro if main-camera OIS matters more than the changeable cover, or the realme P1 if you want a Full HD+ AMOLED screen and a documented India box adapter. Compare matching condition, warranty and delivered price.</p>
 <div class="cmf-scroll" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}poco-m7-pro-5g/">POCO M7 Pro 5G</a></th><th scope="col"><a href="{hub}realme-p1-5g/">realme P1 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated reference above</td><td>See dated price on its page</td><td>See dated price on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check Croma variant listings</a></td><td><a href="{hub}poco-m7-pro-5g/#india-price-availability">Check retailer options</a></td><td><a href="{hub}realme-p1-5g/#india-price-availability">Check retailer options</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 7300 5G</td><td>Dimensity 7025-Ultra</td><td>Dimensity 7050</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 16 MP front</td><td>50 MP main with OIS · 20 MP front</td><td>50 MP main · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,000 mAh</td><td>5,110 mAh</td><td>5,000 mAh</td></tr></tbody></table></div></section>
