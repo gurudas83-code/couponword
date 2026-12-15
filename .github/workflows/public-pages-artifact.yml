@@ -279,7 +279,7 @@ jobs:
               "/phones/india-market-demand-q3-2026/": (b"ten research entries", b"does not rank these ten models by units sold", b"Galaxy A07 5G"),
               "/phones/india-sales-coverage-2026/": (b"8 phones from India market reports", b"All eight phones are searchable"),
               "/phones/india-market-demand-q3-2026/samsung-galaxy-a07-5g/": (b"Galaxy A07 5G", b"Manufacturer source", b"noindex,follow"),
-              "/phones/samsung-galaxy-a56-5g/": (b"Manufacturer source", b"Unknowns and purchasing limitations"),
+              "/phones/samsung-galaxy-a56-5g/": (b"Manufacturer source", b"cw-disclaimer"),
               "/phones/google-pixel-10/": (b"Google Pixel 10", b"Manufacturer source"),
               "/phones/samsung-galaxy-f05/": (b"4G LTE", b"Manufacturer source"),
               "/products/oneplus-nord-ce-30/": (b"noindex,follow", b"Current price and stock not verified"),
