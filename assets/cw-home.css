@@ -174,3 +174,4 @@ body.cw-home .research-search-workspace:has(#mobileResearchResults[hidden]):has(
 body.cw-home .research-search-workspace:has(#mobileResearchResults[hidden]):has(#cwSearchAnswer[hidden]):not(:has(details[open])) .research-search-controls{display:flex;gap:30px;width:auto;margin:0;padding:0}
 body.cw-home .research-search-workspace:has(#mobileResearchResults[hidden]):has(#cwSearchAnswer[hidden]):not(:has(details[open])) .research-search-output{width:auto;margin:0;padding:0}
 body.cw-home .research-search-workspace:has(#mobileResearchResults[hidden]):has(#cwSearchAnswer[hidden]) #mobileResearchSearchStatus:empty{display:none}}
+body.cw-home .hero-stats{max-width:none}
