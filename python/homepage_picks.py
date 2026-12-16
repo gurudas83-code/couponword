@@ -146,7 +146,7 @@ def recent_phones(output: Path, *, today: date | None = None) -> tuple[str, int]
             value = value if len(value) <= 95 else value[:92].rstrip() + "…"
             fact = f'<p><strong>{label}:</strong> {esc(value)}</p>'
             break
-        availability = ('<p>India price and sale date not verified.</p>'
+        availability = ('<p>Launch price: ₹1,34,999 (12 GB + 256 GB), checked 16 Dec 2026.</p>'
                         if card["detail_url"] == "/phones/new-india-mobiles/motorola-signature-27/" else "")
         lines.append(
             f'<article class="mobile-research-result-card cw-home-recent-brief" data-mobile-model-card="{esc(card["model_key"])}">'

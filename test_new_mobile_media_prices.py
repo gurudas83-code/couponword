@@ -58,6 +58,8 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                     self.assertIn("confirm current price, stock and seller warranty at the store", html)
                     self.assertIn("Retailer links open searches, not verified offers.", html)
                     self.assertNotIn("Dated budget reference:", html)
+                elif row["model_key"] == "motorola|signature 27":
+                    self.assertIn("₹1,34,999", html)
                 else:
                     self.assertIn("Current price unavailable", html)
                 if row["model_key"] == "karbonn|rebel":

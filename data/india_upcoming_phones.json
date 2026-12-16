@@ -10,13 +10,14 @@
       "launch_label": "India launch 9 Dec 2026",
       "launch_window": "9 Dec 2026",
       "segment": "Flagship",
-      "summary": "Motorola's top phone for 2026, with a 200 MP periscope zoom camera, a very bright tandem OLED screen and a 7000 mAh battery. Motorola India has set the launch for 9 December.",
+      "summary": "Motorola's top phone for 2026, with a 200 MP periscope zoom camera, a very bright tandem OLED screen and a 7000 mAh battery. It launched in India on 9 December and went on sale on 16 December 2026.",
       "confirmed": [
         ["Launch date", "9 Dec 2026"],
         ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
         ["Display", "6.8-inch Extreme AMOLED Duo (tandem OLED)"],
         ["India RAM / storage options", "12 GB + 256 GB, 16 GB + 512 GB"],
-        ["Where to buy", "Motorola.in and retail stores"]
+        ["Colours", "PANTONE Coal Smoke, PANTONE Capulet Olive"],
+        ["Where to buy", "Flipkart, Motorola.in, Reliance Digital and retail stores"]
       ],
       "global_specs": {
         "label": "Global model, as published by Motorola",
@@ -32,8 +33,8 @@
           ["Updates", "7 OS updates, up to 7 years of security updates from global launch"]
         ]
       },
-      "pending": "India price, sale date, launch offers and whether every global spec carries over to the India model are expected at the 9 December launch.",
-      "unknown": ["India price", "Sale date and launch offers", "India colour options"],
+      "pending": "Open the full phone page for the dated India price, offers and specifications.",
+      "unknown": ["India 5G band list", "India SAR value"],
       "sources": [
         ["Motorola global product page (official)", "https://www.motorola.com/us/en/motorola-signature/motorola-signature-2027"],
         ["Motorola.in listing (official)", "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780"],
