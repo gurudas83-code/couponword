@@ -264,8 +264,7 @@ def run(root: Path):
                     assert recent_preview.locator("article.cw-home-recent-brief").count() == 6, width
                     assert recent_preview.locator("img, details, button").count() == 0, width
                     assert page.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').count() == 1, width
-                    assert page.locator('#indiaPhoneSources a[href="/phones/"]').count() == 1, width
-                    assert page.locator('#indiaPhoneSources h3 a').count() == 0, width
+                    assert page.locator('#indiaPhoneSources').count() == 0, width
                     assert "current prices not verified here" in page.locator("#mobileResearchNew").inner_text().lower(), width
                     assert page.evaluate(
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy F70 5G').some("
@@ -420,23 +419,21 @@ def run(root: Path):
                     budget_audit = []
                     previous_keys = set()
                     for limit in range(5000, 200001, 5000):
-                        # Only five buttons are prominent. Other bands remain
-                        # fully accessible through the advanced budget selector.
+                        # Every band stays searchable. The selector lists five narrow
+                        # bands and five wider tiers above ₹30,000.
                         button = page.locator(
                             f'.mobile-budget-chips [data-mobile-query="mobile under {limit}"]'
                         )
-                        assert page.locator(f'#researchGuidedBudget option[value="{limit}"]').count() == 1, (width, limit)
                         if limit in primary_shortcuts:
                             assert button.count() == 1, (width, limit)
                             button.evaluate("(el) => el.click()")
                             expected_query = f"mobile under {limit}"
                         else:
                             assert button.count() == 0, (width, limit)
-                            page.locator("#researchGuidedBudget").select_option(str(limit))
-                            page.locator("#researchGuidedScope").select_option("band")
-                            page.locator("#researchGuidedApply").evaluate("(el) => el.click()")
-                            expected_query = f"phone under {limit} nearby band"
-                        assert page.locator("#heroSearch").input_value() == expected_query, (width, limit)
+                            page.evaluate("(limit) => window.CouponWorldMobileResearch.search('phone under ' + limit + ' nearby band')", limit)
+                            expected_query = None
+                        if expected_query:
+                            assert page.locator("#heroSearch").input_value() == expected_query, (width, limit)
                         if limit in primary_shortcuts:
                             # Quick buttons intentionally target local Research Top 3.
                             assert page.locator("#mobileResearchResults .research-verified-top3").count() == 1, (width, limit)
@@ -471,16 +468,26 @@ def run(root: Path):
                         del measure["keys"]
                         budget_audit.append(measure)
                         print("BUDGET_FILTER_AUDIT", width, json.dumps(measure, ensure_ascii=False), flush=True)
-                    # Select each guided budget and actually click the Apply action.
-                    for cap in range(5000, 200001, 5000):
-                        page.locator("#researchGuidedBudget").select_option(str(cap))
+                    # Select each guided range and actually click the Apply action.
+                    ranges = page.locator("#researchGuidedBudget option").evaluate_all("els => els.map(e => e.value).filter(Boolean)")
+                    assert len(ranges) == 10, (width, ranges)
+                    edge = 5000
+                    for value in ranges:
+                        low, high = map(int, value.split("-")) if "-" in value else (int(value) - 5000, int(value))
+                        assert low == edge, (width, value, "gap or overlap between ranges")
+                        edge = high
+                        page.locator("#researchGuidedBudget").select_option(value)
                         page.locator("#researchGuidedScope").select_option("band")
                         page.locator("#researchGuidedApply").evaluate("(el) => el.click()")
-                        assert page.locator("#heroSearch").input_value() == f"phone under {cap} nearby band", (width, cap)
-                        expected_count = next(a["count"] for a in budget_audit if a["limit"] == cap)
+                        expected_count = sum(a["count"] for a in budget_audit if low < a["limit"] <= high)
                         assert page.locator("#mobileResearchSearchStatus").inner_text().startswith(
                             f"{expected_count} dated budget-reference matches"
-                        ), (width, cap)
+                        ), (width, value, expected_count, page.locator("#mobileResearchSearchStatus").inner_text())
+                    assert edge == 200000, (width, edge)
+                    page.locator("#researchGuidedBudget").select_option("30000-40000")
+                    page.locator("#researchGuidedScope").select_option("all")
+                    page.locator("#researchGuidedApply").evaluate("(el) => el.click()")
+                    assert "under 40000 full budget" in page.locator("#heroSearch").input_value(), width
                     page.unroute("**/api/recommend?*")
                     page.evaluate("window.CouponWorldMobileResearch.search('phone under 30000')")
                     # Identity-only research is never mistaken for a valid budget match.
@@ -803,11 +810,7 @@ def run(root: Path):
                         response=page.goto(url+removed, wait_until="domcontentloaded")
                         assert response.status == 404, removed
                     page.goto(url, wait_until="domcontentloaded")
-                    recent_links = page.locator("#indiaPhoneSources article h3 a[href^='/phones/new-india-mobiles/']")
-                    assert recent_links.count() == 0, width
-                    assert page.locator("#indiaPhoneSources").get_by_role("link", name="Browse the full phone catalogue").is_visible(), width
-                    assert "Source-checked phone answers" in page.locator("#indiaPhoneSources").inner_text(), width
-                    watch_link = page.locator("#indiaPhoneSources a[href='/seo/india-30-phone-price-watch.html']")
+                    watch_link = page.locator("#homeGuides a[href='/seo/india-30-phone-price-watch.html']")
                     assert watch_link.is_visible(), width
                     hero_phone = page.locator(".hero-copy h1 img[src$='phone-in-magnifier.webp']")
                     assert hero_phone.is_visible(), width

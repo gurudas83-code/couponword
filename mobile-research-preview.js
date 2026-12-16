@@ -1982,7 +1982,10 @@
     var values = guidedControls.map(function (control) { return String(control && control.value || ""); });
     if (!values.some(Boolean)) { if (guidedStatus) guidedStatus.textContent = "Choose a budget, priority, exact memory or brand exclusion to start."; return; }
     var query = (values[1] ? values[1] + " " : "") + "phone";
-    if (values[0]) query += " under " + values[0] + (guidedScope && guidedScope.value === "band" ? " nearby band" : " full budget");
+    var range = /^(\d+)-(\d+)$/.exec(values[0]);  // wider tiers above ₹30,000
+    if (range && guidedScope && guidedScope.value === "band") query += " between " + range[1] + " and below " + range[2];
+    else if (range) query += " under " + range[2] + " full budget";
+    else if (values[0]) query += " under " + values[0] + (guidedScope && guidedScope.value === "band" ? " nearby band" : " full budget");
     if (values[2]) query += " " + values[2] + "GB physical RAM";
     if (values[3]) query += " " + values[3] + "GB storage";
     if (values[4]) query += " exclude " + values[4];

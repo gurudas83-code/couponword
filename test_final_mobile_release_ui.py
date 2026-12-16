@@ -31,8 +31,9 @@ class FinalMobileReleaseUITests(unittest.TestCase):
             )
         self.assertNotIn('class="cw-budget-more"', source)
         self.assertIn('id="researchGuidedBudget"', source)
-        for cap in range(5000, 200001, 5000):
-            self.assertIn(f'<option value="{cap}">', source)
+        for value in ("10000", "30000", "30000-40000", "100000-200000"):
+            self.assertIn(f'<option value="{value}">', source)
+        self.assertNotIn('<option value="105000">', source)
 
 
     def test_retailer_choices_and_verification_explanation_are_visible(self):

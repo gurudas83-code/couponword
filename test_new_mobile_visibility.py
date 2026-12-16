@@ -56,11 +56,8 @@ class NewMobileVisibleTests(unittest.TestCase):
         self.assertEqual(payload["mode"], MODE)
         self.assertEqual(len(payload["model_cards"]), 15)
         home = (public / "index.html").read_text(encoding="utf-8")
-        sources = home.split('id="indiaPhoneSources"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('href="/phones/"', sources)
-        self.assertNotIn('Manufacturer page ↗', sources)
-        self.assertNotIn('Karbonn Rebel', sources)
-        self.assertIn('Source-checked phone answers', sources)
+        self.assertNotIn('id="indiaPhoneSources"', home)
+        self.assertIn('href="/phones/"', home)
         self.assertIn('Specs reviewed · Current prices not verified here', home)
         from html.parser import HTMLParser
 

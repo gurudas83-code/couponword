@@ -120,13 +120,23 @@ setImmediate(()=> {
  check('unknown exact memory is explained without claiming market absence',()=>{search('Galaxy A36 16GB physical RAM 1TB storage');let html=element('mobileResearchResults').innerHTML;assert(html.includes('exact memory variant'));assert(html.includes('not proof that no suitable phone exists'));assert(html.includes('No constraint has been relaxed'));});
  check('invalid budget ranges have an actionable explanation',()=>{assert.equal(search('phone between 50000 and 20000').length,0);assert(element('mobileResearchResults').innerHTML.includes('lower budget is higher'));});
  check('build reliability only exposes documented fields and limitations',()=>{let r=search('build reliability phone under 50000');assert(r.length);assert(r.every(x=>x.card.specifications.ip_rating||x.card.specifications.durability));assert(element('mobileResearchResults').innerHTML.includes('does not establish drop resistance'));});
- check('all 40 advanced budget bands exist from ₹0 to ₹2L without leakage',()=>{
+ check('budget ranges cover ₹5,000 to ₹2L without gaps or leakage',()=>{
   const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');
   for (let cap=5000;cap<=200000;cap+=5000) {
-   assert(homepage.includes('<option value="'+cap+'">'),'advanced filter '+cap);
    const matches=search('phone under '+cap);
    assert(matches.every(x=>x.card.research_budget_reference.reference_price_inr>=cap-5000&&x.card.research_budget_reference.reference_price_inr<cap),'price barrier '+cap);
   }
+  const select=homepage.split('id="researchGuidedBudget">')[1].split('</select>')[0];
+  let edge=5000;
+  for (const [,value] of select.matchAll(/<option value="([^"]+)">/g)) {
+   const tier=value.includes('-'), [low,high]=tier?value.split('-').map(Number):[Number(value)-5000,Number(value)];
+   assert.equal(low,edge,'gap before '+value); edge=high;
+   element('researchGuidedBudget').value=value;element('researchGuidedScope').value='band';element('researchGuidedApply').events.click();
+   const found=search(element('mobileResearchQuery').value);
+   assert(found.every(x=>x.card.research_budget_reference.reference_price_inr>=low&&x.card.research_budget_reference.reference_price_inr<high),'price barrier '+value);
+  }
+  assert.equal(edge,200000);
+  element('researchClearSearch').events.click();
  });
  check('five headline shortcuts preserve the full advanced budget selector',()=>{
   const homepage=fs.readFileSync(path.join(root,'index.html'),'utf8');

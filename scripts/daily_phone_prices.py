@@ -480,7 +480,7 @@ def render_watch_schema(rows, cards):
 
 def render_home_watch(output, rows, cards, media, stores, now):
     """Use the same reviewed snapshot as the price-watch page; never collect here."""
-    chosen = []
+    chosen, stocked = [], {}
     for row in rows:
         key = row["model_key"]
         offers = []
@@ -492,7 +492,10 @@ def render_home_watch(output, rows, cards, media, stores, now):
         if offers:
             amount, retailer, url, variant, checked = min(offers, key=lambda offer: (offer[0], offer[1]))
             chosen.append((amount, key, retailer, url, variant, checked))
-    chosen.sort(key=lambda item: (item[0], item[1]))
+            stocked[key] = [offer[1] for offer in offers]
+    # A "lowest" price means little when a large store returned no match, so
+    # phones priced at both Amazon and Flipkart fill the tiles first.
+    chosen.sort(key=lambda item: (not {"Amazon", "Flipkart"} <= set(stocked[item[1]]), item[0], item[1]))
     # Do not promote Amazon-derived comparison amounts on a new surface;
     # the affiliate programme requires an authorized pricing source.
     gaps = price_gap_rows(rows, cards, stores, now, platforms=("Flipkart", "Croma"))[:3]
@@ -513,7 +516,8 @@ def render_home_watch(output, rows, cards, media, stores, now):
         # No licensed photo: show the facts, not a box of stand-in artwork.
         figure = "" if caption == GENERIC_PHONE_CAPTION else f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
         target = ROUTE + "#watch-" + re.sub(r"[^a-z0-9]+", "-", key).strip("-")
-        price_label = "Retailer stock observed"
+        found = stocked.get(key, [])
+        price_label = f"Lowest of {len(found)} stores" if len(found) > 1 else f"Only {retailer} had stock in our check"
         timing = f'{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time>'
         more = ""
         intent = "price_watch_lowest"
@@ -545,7 +549,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
                  [tile(key, low[0], low[1], low[3], variant, low[2], gap=(difference, high))
                   for difference, key, _, variant, low, high in gaps])
     body += block("More phones across budgets" if gaps else "Recent prices across budgets",
-                  "Selected budget and mid-range listings, in price order, not a quality ranking.",
+                  "Store selling prices, not MRP, with no bank or exchange offer included. Other stores may be cheaper. In price order, not a quality ranking.",
                   [tile(key, amount, retailer, url, variant, checked)
                    for amount, key, retailer, url, variant, checked in highlights])
     if not body:
