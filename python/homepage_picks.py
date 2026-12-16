@@ -54,6 +54,56 @@ def reference(card: dict) -> tuple[int, str, str] | None:
     return price, retailer, f"{int(d)} {months[int(m) - 1]} {y}"
 
 
+def freshest_prices(output: Path) -> dict:
+    """Cheapest in-stock exact variant from each phone's newest saved store check.
+
+    Reads the two observation files already published with this build. Amazon
+    amounts are left out: that programme needs an authorised price source.
+    """
+    found: dict = {}
+
+    def add(key, offer, variant):
+        memory = re.match(r"(\d+)GB RAM / (\d+)GB\b", str(variant or ""))
+        stamp = re.match(r"\d{4}-\d{2}-\d{2}", str(offer.get("observed_at") or ""))
+        price, store = offer.get("price"), str(offer.get("retailer") or "").lower()
+        if (store not in ("flipkart", "croma") or offer.get("availability") != "in_stock" or not memory or not stamp
+                or offer.get("conditional_price") or type(price) not in (int, float) or price <= 0):
+            return
+        day = date.fromisoformat(stamp.group(0))
+        row = (day, -int(price), store.title(), int(memory.group(1)), int(memory.group(2)))
+        if key not in found or row[:2] > found[key][:2]:
+            found[key] = row
+
+    def read(name):
+        path = output / "data" / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+    for key, configs in (read("retailer_price_observations.json").get("models") or {}).items():
+        for config in configs:
+            for offer in config.get("offers", []):
+                add(key, offer, config.get("variant"))
+    for key, stores in (read("india_daily_price_watch_snapshot.json").get("stores") or {}).items():
+        for store in (stores or {}).values():
+            for offer in (store or {}).get("offers", []):
+                add(key, offer, offer.get("variant"))
+    return found
+
+
+def with_fresh_price(card: dict, fresh: dict) -> dict:
+    """The same card with its dated reference replaced by a newer exact-variant check."""
+    newer, ref = fresh.get(card["model_key"]), card.get("research_budget_reference") or {}
+    old = re.search(r"\d{4}-\d{2}-\d{2}", str(ref.get("checked_at") or ""))
+    if not newer or (old and newer[0] <= date.fromisoformat(old.group(0))):
+        return card
+    day, price, store, ram, storage = newer
+    return dict(card, research_budget_reference=dict(
+        reference_price_inr=-price, retailer=store, checked_at=day.isoformat(), ram_gb=ram, storage_gb=storage))
+
+
+def checked_day(card: dict) -> str:
+    return re.search(r"\d{4}-\d{2}-\d{2}", str(card["research_budget_reference"]["checked_at"])).group(0)
+
+
 def amazon_link(card: dict) -> str | None:
     for link in card.get("retailer_search_links", []):
         # The build tags every amazon.in href afterwards (python.affiliate_links).
@@ -65,7 +115,9 @@ def amazon_link(card: dict) -> str | None:
 def pick_phones(cards: list[dict], pages: set[str]) -> list[tuple[str, list[dict]]]:
     eligible = [c for c in cards if c.get("status") == "OFFICIAL_VERIFIED" and slug_for(c) in pages
                 and reference(c) and amazon_link(c)]
-    eligible.sort(key=lambda c: (-len(c.get("specifications", {})), slug_for(c)))
+    # Newest store check first, then documented depth, then a stable tie-break.
+    eligible.sort(key=lambda c: (-date.fromisoformat(checked_day(c)).toordinal(),
+                                 -len(c.get("specifications", {})), slug_for(c)))
     groups = []
     for label, low, high in BANDS:
         band = [c for c in eligible if low <= reference(c)[0] <= high]
@@ -190,7 +242,8 @@ STYLE = (
 def block(output: Path) -> str:
     catalogue = json.loads((output / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
     pages = {p.name for p in (output / "phones").iterdir() if (p / "index.html").exists()}
-    groups = pick_phones(catalogue["model_cards"], pages)
+    fresh = freshest_prices(output)
+    groups = pick_phones([with_fresh_price(c, fresh) for c in catalogue["model_cards"]], pages)
     phones = ('<h3>Phones by budget</h3><div class="cw-pick-grid">'
               + "".join(phone_card(c, label) for label, cards in groups for c in cards) + "</div>")
     sizes = [p.name for p in sorted((output / "tvs").glob("*-inch")) if (p / "index.html").exists()]
@@ -206,7 +259,7 @@ def block(output: Path) -> str:
         '<h2 id="startHereTitle">Start here: source-checked phones and TVs</h2>'
         '<p>Picked by a fixed rule, not a ranking. No one paid to be here.</p>'
         '<details class="cw-picks-how"><summary>How these are picked</summary><p class="cw-picks-rule">Phones with a manufacturer-verified spec sheet and a dated price check, '
-        'up to two per budget, most documented specs first; TVs that meet our documented gaming rule (native 120 Hz+ and HDMI 2.1 '
+        'up to two per budget, newest price checks first and then most documented specs; TVs that meet our documented gaming rule (native 120 Hz+ and HDMI 2.1 '
         'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices; Amazon shows today\'s price.</p></details>'
         f'{phones}'
         '<h3>TVs: choose by screen size</h3>'
@@ -217,6 +270,60 @@ def block(output: Path) -> str:
         '<a href="/guides/about-coupon-world/">How we research and earn</a></p>'
         "</section>"
     )
+
+
+def brand_row(output: Path) -> str:
+    """Links to each brand's list, with the count that page itself shows."""
+    page = output / "phones/all/index.html"
+    if not page.is_file():
+        return ""
+    brands = re.findall(r'id="(brand-[a-z0-9-]+)".*?<h2>([^<]+?)\s*<small>(\d+) phones</small></h2>',
+                        page.read_text(encoding="utf-8"), re.S)
+    brands.sort(key=lambda b: (-int(b[2]), b[1].lower()))
+    links = "".join(f'<a href="/phones/all/#{esc(a)}">{esc(html.unescape(n))} <small>{c}</small></a>' for a, n, c in brands[:12])
+    return f'<h3>Phones by brand</h3><nav class="cw-brand-row" aria-label="Phones by brand">{links}</nav>' if links else ""
+
+
+FULL_COMPARISONS = (
+    ("Samsung Galaxy A36 5G", "Samsung Galaxy A56 5G", "/answers/galaxy-a36-vs-galaxy-a56/"),
+    ("vivo X500 Pro", "iPhone 18 Pro", "/compare/vivo-x500-pro-vs-iphone-18-pro/"),
+)
+
+
+def comparison_section(output: Path) -> str:
+    """Written comparisons first, then same-budget pairs opened in the compare tool."""
+    from urllib.parse import quote_plus
+    cards = [(a, b, url, "Full comparison") for a, b, url in FULL_COMPARISONS
+             if (output / url.strip("/") / "index.html").is_file()]
+    catalogue = json.loads((output / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
+    pages = {p.name for p in (output / "phones").iterdir() if (p / "index.html").exists()}
+    fresh = freshest_prices(output)
+    for _, pair in pick_phones([with_fresh_price(c, fresh) for c in catalogue["model_cards"]], pages):
+        if len(pair) == 2:
+            names = [f'{c["brand"]} {c["model"]}' for c in pair]
+            cards.append((*names, "/#mobileResearchSearch?q=" + quote_plus(" vs ".join(names)), "Specs side by side"))
+    if not cards:
+        return ""
+    tiles = "".join(f'<a class="cw-versus" href="{esc(url)}"><span>{esc(a)}</span><i>vs</i><span>{esc(b)}</span>'
+                    f'<small>{esc(label)}</small></a>' for a, b, url, label in cards)
+    return ('<section class="container cw-comparisons" id="homeCompare" aria-labelledby="homeCompareTitle">'
+            '<div class="section-heading"><div><h2 id="homeCompareTitle">Compare two phones</h2>'
+            '<p>Two written comparisons, and pairs from the same budget that open side by side.</p></div>'
+            '<a class="btn btn-ghost" href="/compare/">Compare any phones</a></div>'
+            f'<div class="cw-versus-grid">{tiles}</div></section>')
+
+
+def upcoming_row(output: Path, *, today: date | None = None) -> str:
+    """Phones not launched in India yet. No prices and no guessed dates."""
+    today = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    source = Path(__file__).resolve().parent.parent / "data/india_upcoming_phones.json"
+    if not source.is_file() or not (output / "phones/upcoming-india/index.html").is_file():
+        return ""
+    models = [m for m in json.loads(source.read_text(encoding="utf-8"))["models"]
+              if not m.get("launch_date") or date.fromisoformat(m["launch_date"]) > today]
+    items = "".join(f'<li><a href="/phones/upcoming-india/">{esc(m["name"])}</a> <span>{esc(m["launch_label"])}</span></li>'
+                    for m in models[:4])
+    return f'<h3>Coming soon to India</h3><ul class="cw-upcoming-row">{items}</ul>' if items else ""
 
 
 def tidy_late_blocks(markup: str, output: Path) -> str:
@@ -258,6 +365,12 @@ def inject(output: Path) -> None:
         shortcut = f'<a href="{hindi_5g_guide}" lang="hi">₹30,000 से कम के 5G फ़ोन · हिंदी →</a>'
         markup = markup.replace(budget_group, budget_group + "\n            " + shortcut, 1)
     markup = tidy_late_blocks(markup, output)
+    for marker, content in (("<!-- CW_HOME_BRANDS -->", brand_row(output)),
+                            ("<!-- CW_HOME_COMPARE -->", comparison_section(output)),
+                            ("<!-- CW_HOME_UPCOMING -->", upcoming_row(output))):
+        if markup.count(marker) != 1:
+            raise RuntimeError("homepage marker moved: " + marker)
+        markup = markup.replace(marker, content, 1)
     index.write_text(markup.replace(MARKER, block(output), 1), encoding="utf-8")
     from python.home_search_index import write as write_search_index
     print("Homepage search index:", write_search_index(output), "entries")
