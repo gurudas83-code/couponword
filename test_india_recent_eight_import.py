@@ -32,7 +32,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 allowed_sources.add("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/")
             self.assertTrue(all(field["source_url"] in allowed_sources
                                 for field in card["specifications"].values()))
-            reviewed = {"motorola|signature 27": "2026-12-09",
+            reviewed = {"motorola|signature 27": "2026-12-16",
                         "samsung|galaxy f70 5g": "2026-12-01", "vivo|x500 pro max": "2026-12-03"}.get(card["model_key"], "2026-11-29")
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
@@ -126,9 +126,13 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         self.assertIn(marker, content)
                     self.assertNotIn("₹", content)
                 else:
-                    if card["model_key"] != "motorola|signature 27":
+                    if card["model_key"] == "motorola|signature 27":
+                        # Purpose-written page with dated launch prices.
+                        self.assertIn("₹1,34,999", content)
+                        self.assertIn('datetime="2026-12-16"', content)
+                    else:
                         self.assertIn("AI-generated illustration · NOT an actual model photo", content)
-                    self.assertIn("Current price unavailable", content)
+                        self.assertIn("Current price unavailable", content)
                 if card["model_key"] == "karbonn|rebel":
                     rows = re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', content)
                     for value in ("650 nits", "Android 16", "Bluetooth 5.0", "3.5 mm", "IP64",
@@ -156,7 +160,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertEqual(content.count('id="buyer-comparison"'), 1)
                     self.assertIn("B0HMRW4MT9", comparison)
                     self.assertNotIn("215 g", comparison)
-                if card.get("detail_review"):
+                if card.get("detail_review") and card["model_key"] != "motorola|signature 27":
                     for marker in ("India Research Status", "Key specifications", "What is confirmed",
                                    "What is not confirmed", "Pros based on specifications", "Limitations",
                                    "Price and availability", "FAQ", "Official source and last checked date"):

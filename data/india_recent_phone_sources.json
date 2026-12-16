@@ -5,7 +5,7 @@
     {
       "name": "Motorola Signature 27",
       "source": "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780",
-      "evidence": "Motorola India product page reviewed 2026-12-09. Official listing shows 12GB/256GB and 16GB/512GB configurations and currently says out of stock. India price and sale date not displayed; no retailer offer or current stock independently verified.",
+      "evidence": "Motorola India product page reviewed 2026-12-16: 12GB/256GB at INR 134,999 marked in stock. Launch prices INR 134,999 (12GB/256GB) and INR 149,999 (16GB/512GB). Flipkart exact listing checked the same day: 12GB/256GB at INR 134,999, 16GB/512GB out of stock.",
       "context": "https://www.motorola.com/in/blogs/articles/motorola-signature-27",
       "photo_reuse": {
         "status": "WRITTEN_PERMISSION_REQUIRED",
@@ -15,7 +15,7 @@
         "chipset": "Qualcomm Snapdragon 8 Elite Extreme Gen 6",
         "display_type_description": "6.8-inch Extreme AMOLED Duo tandem LTPO display; 1.5K Super HD (2772 × 1272); up to 12,000 nits peak brightness",
         "battery_capacity_description": "7000 mAh silicon-carbon battery",
-        "rear_camera_system": "50 MP Sony LYTIA L910 main with OIS, 50 MP ultrawide with autofocus, 200 MP periscope telephoto with OIS and 3.5× optical zoom; dedicated EVS Action Sensor",
+        "rear_camera_system": "50 MP Sony LYTIA L910 main with OIS, 50 MP ultrawide with autofocus, 200 MP periscope telephoto with OIS and 3× optical zoom; dedicated EVS Action Sensor",
         "charging_description": "90 W wired and 50 W wireless TurboPower; reverse charging",
         "front_camera_system": "50 MP with autofocus",
         "memory_storage_description": "Official India listing shows 12 GB + 256 GB and 16 GB + 512 GB; LPDDR5X RAM and UFS 4.1 storage",
@@ -24,7 +24,7 @@
         "audio": "Audio by Bang & Olufsen; Dolby Atmos",
         "colour_options": "PANTONE Capulet Olive (Green) and PANTONE Coal Smoke (Dark Gray)"
       },
-      "reviewed_on": "2026-12-09",
+      "reviewed_on": "2026-12-16",
       "detail_review": {
         "variant_field": "memory_storage_description",
         "highlights": [
@@ -34,15 +34,15 @@
           "charging_description"
         ],
         "pros": "The official India listing documents a high-brightness tandem AMOLED display, a 200 MP periscope camera, a dedicated action sensor, and wired plus wireless charging.",
-        "limitations": "Motorola India currently marks the listing out of stock. India price and confirmed sale date, box contents, independent performance results and current retailer offers remain unverified.",
+        "limitations": "Sustained heavy load, selfies and weight are its weaker points in published reviews; see the detail page for named test sources.",
         "question": "What is the Motorola Signature 27 price in India?",
-        "answer": "No confirmed India price is displayed on Motorola India's product listing checked on 9 December 2026. Check the manufacturer page for confirmed price and sale status.",
+        "answer": "Launch prices are INR 134,999 for 12 GB + 256 GB and INR 149,999 for 16 GB + 512 GB, checked on 16 December 2026.",
         "historical_specs": false,
         "comparison_model": "vivo X Fold6",
         "comparison": "The Signature 27 has a conventional screen. The vivo X Fold6 has separate inner and cover displays and a documented 12 GB / 512 GB India configuration."
       },
       "launch_date_india": "2026-12-09",
-      "india_status": "India launch date announced for 9 December 2026. Motorola India product listing is live but currently shows out of stock; confirmed India price and sale date are not shown on the official listing checked on 9 December 2026."
+      "india_status": "Launched in India 9 December 2026; on sale since 16 December 2026, 12 noon, via Flipkart, motorola.in, Reliance Digital and retail stores."
     },
     {
       "name": "Karbonn Rebel",

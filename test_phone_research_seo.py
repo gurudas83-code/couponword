@@ -879,7 +879,8 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_recent_motorola_signature_27_makes_variant_scope_clear(self):
         page = (PUBLIC / 'phones/new-india-mobiles/motorola-signature-27/index.html').read_text(encoding="utf-8")
-        for value in ['buyer-verdict', 'buyer-comparison', 'index,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter']:
+        for value in ['buyer-verdict', 'buyer-comparison', 'index,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter',
+                      '₹1,34,999', '₹1,49,999', 'datetime="2026-12-16"']:
             self.assertIn(value, page)
 
     def test_recent_signature_27_distinguishes_evs_and_sustained_performance(self):
@@ -887,7 +888,7 @@ class ResearchSeoTests(unittest.TestCase):
         for value in (
             'id="signature27-standout"', 'id="signature27-performance"',
             "EVS Action Sensor", "40% of peak", "five-minute CPU run",
-            "48.1 fps", "not normal full-screen brightness", "3.5× in Portrait",
+            "48.1 fps", "Not across the whole screen", "4,340 nits", "3.5× in Portrait",
             "Coupon World did not perform these tests",
             "https://www.91mobiles.com/reviews/motorola-signature-27-review/",
         ):
@@ -900,8 +901,28 @@ class ResearchSeoTests(unittest.TestCase):
         for target in ("signature27-standout", "signature27-performance", "buyer-variants", "signature27-price"):
             self.assertEqual(page.count(f'id="{target}"'), 1)
             self.assertIn(f'href="#{target}"', page)
-        self.assertIn("<summary>See benchmark, gaming and battery test results</summary>", page)
-        self.assertIn("We do not have a verified checkout price", page)
+        self.assertIn("<summary>See benchmark, gaming and heating results</summary>", page)
+        self.assertNotIn("Current price unavailable", page)
+        self.assertNotIn("We do not have a verified checkout price", page)
+
+    def test_signature_27_answers_each_question_once(self):
+        from html import escape
+        from python.signature27_page import DESCRIPTION, FAQ, SPECS, TITLE
+        page = (PUBLIC / "phones/new-india-mobiles/motorola-signature-27/index.html").read_text(encoding="utf-8")
+        questions = [question for question, _ in FAQ]
+        labels = [row[1] for row in SPECS]
+        self.assertEqual(len(questions), len(set(questions)))
+        self.assertEqual(len(labels), len(set(labels)))
+        for question, answer in FAQ:
+            self.assertEqual(page.count(f"<summary>{escape(question)}</summary>"), 1, question)
+            self.assertIn(f"<p>{escape(answer)}</p>", page)
+        for _, label, value, _, _ in SPECS:
+            self.assertEqual(page.count(f"<span>{escape(label)}</span>"), 1, label)
+            self.assertIn(escape(value), page)
+        self.assertEqual(page.count('"@type": "FAQPage"'), 1)
+        self.assertNotIn('"@type": "Offer"', page)
+        self.assertLessEqual(len(TITLE), 65)
+        self.assertLessEqual(len(DESCRIPTION), 160)
 
     def test_remaining_market_apple_iphone_17(self):
         page = (PUBLIC / 'phones/india-market-demand-q3-2026/apple-iphone-17/index.html').read_text(encoding="utf-8")
