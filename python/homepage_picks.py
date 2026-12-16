@@ -22,7 +22,7 @@ BANDS = (
     ("₹20,000 – ₹30,000", 20001, 30000),
     ("Above ₹30,000", 30001, 10**9),
 )
-MARKER = '<section class="container mobile-research-search-section"'
+MARKER = "<!-- CW_HOME_PICKS -->"
 RECENT_MARKER = "<!-- CW_HOME_RECENT_CARDS -->"
 RECENT_DEFAULT = '<p id="mobileResearchNewCount">Open a model to see its specifications and sources.</p>'
 RECENT_FEEDS = ("india_sales_eight_research", "india_recent_manufacturer_research")
@@ -204,9 +204,10 @@ def block(output: Path) -> str:
         STYLE
         + '<section class="container cw-picks" id="startHere" aria-labelledby="startHereTitle">'
         '<h2 id="startHereTitle">Start here: source-checked phones and TVs</h2>'
-        '<p class="cw-picks-rule">How these are picked: phones with a manufacturer-verified spec sheet and a dated price check, '
+        '<p>Picked by a fixed rule, not a ranking. No one paid to be here.</p>'
+        '<details class="cw-picks-how"><summary>How these are picked</summary><p class="cw-picks-rule">Phones with a manufacturer-verified spec sheet and a dated price check, '
         'up to two per budget, most documented specs first; TVs that meet our documented gaming rule (native 120 Hz+ and HDMI 2.1 '
-        'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices; Amazon shows today\'s price.</p>'
+        'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices; Amazon shows today\'s price.</p></details>'
         f'{phones}'
         '<h3>TVs: choose by screen size</h3>'
         f'<div class="cw-size-row">{size_row}</div>'
@@ -216,6 +217,23 @@ def block(output: Path) -> str:
         '<a href="/guides/about-coupon-world/">How we research and earn</a></p>'
         "</section>"
     )
+
+
+def tidy_late_blocks(markup: str, output: Path) -> str:
+    """Fold blocks that earlier steps append before </main> into the guides section.
+
+    Those steps also serve their own pages and tests, so they stay unchanged.
+    The same routes remain linked from the homepage, once each.
+    """
+    for pattern in (
+        r'<section class="container premium-panel"><h2>Current phones under ₹15,000</h2>.*?</section>',
+        r'<section class="comparison-discovery" id="cw-comparison-guide-entry">.*?</section>',
+        r'<section class="container"><h2><a href="/answers/">.*?</section>',
+    ):
+        markup = re.sub(pattern, "", markup, flags=re.S)
+    answers = ('<a href="/answers/">Answers to buying questions</a>'
+               if (output / "answers/index.html").is_file() else "")
+    return markup.replace("<!-- CW_HOME_ANSWERS_LINK -->", answers, 1)
 
 
 def inject(output: Path) -> None:
@@ -239,4 +257,7 @@ def inject(output: Path) -> None:
     if (output / hindi_5g_guide.strip("/") / "index.html").is_file() and hindi_5g_guide not in markup:
         shortcut = f'<a href="{hindi_5g_guide}" lang="hi">₹30,000 से कम के 5G फ़ोन · हिंदी →</a>'
         markup = markup.replace(budget_group, budget_group + "\n            " + shortcut, 1)
-    index.write_text(markup.replace(MARKER, block(output) + MARKER, 1), encoding="utf-8")
+    markup = tidy_late_blocks(markup, output)
+    index.write_text(markup.replace(MARKER, block(output), 1), encoding="utf-8")
+    from python.home_search_index import write as write_search_index
+    print("Homepage search index:", write_search_index(output), "entries")

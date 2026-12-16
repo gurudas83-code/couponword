@@ -185,7 +185,7 @@ class AuditRoutes(unittest.TestCase):
 
     def test_hubs_and_hidden_initial_states(self):
         s = read(ROUTES[8])
-        self.assertLess(s.index("Current phones under ₹15,000"), s.index("<footer"))
+        self.assertLess(s.index('href="/phones/under-15000/"'), s.index("<footer"))
         self.assertIn('id="aiRecommendation" hidden', s)
         self.assertIn('id="browse" hidden', s)
         self.assertIn('id="cw-answer-search"', read(ROUTES[9]))

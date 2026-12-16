@@ -54,5 +54,45 @@ class HomepagePicksTests(unittest.TestCase):
         self.assertNotRegex(self.block, r"(?i)best seller|only \d+ left|hurry|\d(\.\d)? ?★|\d+ (ratings|reviews)\b")
 
 
+class HomepageLayoutTests(HomepagePicksTests):
+    """One clear order, no repeated blocks, and a search index that only lists real pages."""
+
+    def setUp(self):
+        self.page = (self.root / "index.html").read_text(encoding="utf-8")
+
+    def test_sections_follow_the_buying_order(self):
+        order = ["top", "mobileResearchSearch", "researchCategories", "cwAssistant", "startHere",
+                 "cwHomeWatchTitle", "mobileResearchNew", "homeGuides", "howToShop", "why-us", "indiaPhoneSources"]
+        places = [self.page.index(f'id="{name}"') for name in order]
+        self.assertEqual(places, sorted(places))
+        ids = re.findall(r'\sid="([^"]+)"', self.page)
+        self.assertEqual(len(ids), len(set(ids)), "repeated id")
+
+    def test_late_blocks_are_folded_into_guides(self):
+        self.assertNotIn("cw-comparison-guide-entry", self.page)
+        self.assertNotIn("Current phones under ₹15,000</h2>", self.page)
+        self.assertEqual(self.page.count('id="phone-checker"'), 1)
+        guides = self.page[self.page.index('id="homeGuides"'):self.page.index('id="howToShop"')]
+        for route in ("/answers/", "/phones/under-15000/", "/seo/india-30-phone-price-watch.html"):
+            self.assertIn(f'href="{route}"', guides)
+        self.assertNotIn("CW_HOME_ANSWERS_LINK", self.page)
+
+    def test_search_helpers(self):
+        import subprocess
+        root = Path(__file__).resolve().parent
+        result = subprocess.run(["node", "test_home_search.cjs"], cwd=root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr[-800:])
+
+    def test_search_index_lists_only_published_pages(self):
+        import json
+        rows = json.loads((self.root / "data/home_search_index.json").read_text(encoding="utf-8"))
+        self.assertGreater(len(rows), 300)
+        self.assertEqual({row["k"] for row in rows}, {"phone", "tv", "earbuds", "accessory", "guide"})
+        for row in rows:
+            path = row["u"].split("#")[0].lstrip("/")
+            target = self.root / path / "index.html" if path.endswith("/") else self.root / path
+            self.assertTrue(target.is_file(), row["u"])
+
+
 if __name__ == "__main__":
     unittest.main()
