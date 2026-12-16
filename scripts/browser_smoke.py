@@ -1075,8 +1075,11 @@ def run(root: Path):
                     assert page.locator("#price-first-specs tbody tr").count() == 6
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     assert page.evaluate("""() => {
-                        const price = document.querySelector('main h1').nextElementSibling;
+                        const price = document.querySelector('#prices > p');
+                        const variants = document.querySelector('#india-price-availability');
                         return price.textContent.includes('₹17,680') && price.textContent.includes('above ₹15,000')
+                             && price.querySelector('time').dateTime === '2026-12-13T08:34:00+05:30'
+                             && !variants.textContent.includes('₹') && variants.querySelectorAll('a.compare-button').length === 5
                              && Array.from(document.querySelectorAll('main h2'), h => h.parentElement.id).join(',')
                                 === 'prices,bank-offers,buyer-verdict,specs,buyer-comparison';
                     }""")
