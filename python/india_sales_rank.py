@@ -9,11 +9,14 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
+from .india_top5_buyers import enhance, read_data
+
 SOURCE = "https://counterpointresearch.com/en/insights/top-5-smartphone-model-share-8-countries"
 CHECKED = "14 December 2026"
 
 # route -> (rank, sales share %, model name as Counterpoint lists it)
 RANKS = {
+    "/phones/india-sales-coverage-2026/oppo-a6x-5g/": (1, 4, "OPPO A6X 5G"),
     "/phones/under-15000/oppo-a6x-5g/": (1, 4, "OPPO A6X 5G"),
     "/phones/india-sales-coverage-2026/vivo-y11-5g/": (2, 3, "vivo Y11 5G"),
     "/phones/india-sales-coverage-2026/vivo-y31-5g/": (3, 3, "vivo Y31 5G"),
@@ -39,12 +42,19 @@ def note(route: str) -> str:
 
 def apply(root: Path) -> list[str]:
     """Insert the rank line after the first paragraph under each page's single h1."""
+    entries = read_data()
     done = []
     for route in RANKS:
         page = root / route.strip("/") / "index.html"
         if not page.is_file():
             continue
         html = page.read_text(encoding="utf-8")
+        if route in entries:
+            updated = enhance(route, html, note(route), entries)
+            if updated != html:
+                page.write_text(updated, encoding="utf-8")
+                done.append(route)
+            continue
         if 'id="india-sales-rank"' in html or html.count("</h1>") != 1:
             continue
         # After the first paragraph under the h1, so the lead/price line stays first.

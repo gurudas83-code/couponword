@@ -227,6 +227,33 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertNotIn("7,000 mAh rated 6,790 mAh", page)
             self.assertIn("6,790 mAh rated", page)
 
+    def test_india_top_five_extensions_preserve_the_existing_routes(self):
+        from python.india_top5_buyers import APPLE_ROUTE, OPPO_ROUTE, read_data
+        expected = {
+            OPPO_ROUTE: (1, "2 December 2025", "itm1cc27519365bc"),
+            "/phones/india-sales-coverage-2026/vivo-y11-5g/": (2, "25 March 2026", "13 MP main, corroborated"),
+            "/phones/india-sales-coverage-2026/vivo-y31-5g/": (3, "September 2025", "itm5337e173eced8"),
+            APPLE_ROUTE: (4, "id=\"iphone-compare\"", "itm6eb39da622cdd"),
+            "/phones/india-sales-coverage-2026/vivo-y21-5g/": (5, "25 March 2026", "4 GB + 64 GB"),
+        }
+        self.assertEqual(set(read_data()), set(expected))
+        for route, (rank, evidence, exact) in expected.items():
+            with self.subTest(route=route):
+                page = (PUBLIC / route.strip("/") / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count('id="india-sales-rank"'), 1)
+                self.assertLess(page.index("</h1>"), page.index('id="india-sales-rank"'))
+                self.assertIn(f"No. {rank}", page)
+                self.assertIn("July–September", page)
+                self.assertIn('id="india-store-checks"', page)
+                self.assertIn(evidence, page)
+                self.assertIn(exact, page)
+                if route != APPLE_ROUTE:
+                    self.assertIn('id="india-buyer-questions"', page)
+                    self.assertIn("Historical launch prices:", page)
+                    self.assertNotIn("Box contents not verified for this India pack.", page)
+                if route == OPPO_ROUTE:
+                    self.assertIn('content="noindex,follow"', page)
+
     def test_vivo_y11_sales_page_uses_india_charging_and_ram_variants(self):
         page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y11-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '6,500 mAh typical', '15 W wired charging', '44 W charging',
