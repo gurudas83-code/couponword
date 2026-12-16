@@ -294,42 +294,13 @@ def _render_recent_phone_sources(destination: Path) -> None:
         if model.get("context"):
             source_link(model["context"], "Brand announcement")
 
-    answers = []
     for answer in data["answers"]:
-        # A card whose whole message is "no verified Top 3" helps nobody on the
-        # homepage; publish it again once a verified Top 3 exists.
-        if (answer["answer"].startswith("A verified Top 3 is unavailable")
-                or answer["answer"].startswith("No qualifying offer")):
-            continue
-        links = [source_link(source["url"], source["label"]) for source in answer["sources"]]
-        answers.append(
-            f'<article class="mobile-research-result-card"><h3>{escape(answer["title"])}</h3>'
-            f'<p>{escape(answer["answer"])}</p>'
-            + (f'<p>{" · ".join(links)}</p>' if links else "")
-            + "</article>"
-        )
-
-    section = (
-        '<section id="indiaPhoneSources" class="container mobile-research-new-section" '
-        'aria-labelledby="indiaPhoneSourcesTitle"><div class="section-panel premium-panel">'
-        '<div class="section-heading"><div><span class="section-kicker">INDIA PRODUCT SOURCES</span>'
-        '<h2 id="indiaPhoneSourcesTitle">Phone specifications and sources</h2>'
-        '<p>Find the full specifications and manufacturer links on each model page.</p>'
-        '<p><a class="btn btn-ghost" href="/phones/">Browse the full phone catalogue</a> '
-        '<a href="/seo/india-30-phone-price-watch.html">India phone price watch · 30 models</a></p>'
-        '</div></div>'
-        + ('<h3>Source-checked phone answers</h3><div class="mobile-research-results">'
-           + "".join(answers) + "</div>" if answers else "")
-        + "</div></section>"
-    )
+        for source in answer["sources"]:
+            source_link(source["url"], source["label"])
     home = destination / "index.html"
     html = home.read_text(encoding="utf-8")
-    placeholder = "<!-- REVIEWED_INDIA_PHONE_SOURCES -->"
-    if html.count(placeholder) != 1:
-        raise RuntimeError("missing or repeated recent phone source section")
     from scripts.cuelinks_phone_deals import render_phone_deals
-    home.write_text(html.replace(placeholder, section).replace(
-        "<!-- CUELINKS_PHONE_DEALS -->", render_phone_deals()), encoding="utf-8")
+    home.write_text(html.replace("<!-- CUELINKS_PHONE_DEALS -->", render_phone_deals()), encoding="utf-8")
 
 
 

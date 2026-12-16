@@ -62,7 +62,7 @@ class HomepageLayoutTests(HomepagePicksTests):
 
     def test_sections_follow_the_buying_order(self):
         order = ["top", "mobileResearchSearch", "researchCategories", "cwAssistant", "cwHomeWatchTitle", "startHere",
-                 "homeCompare", "mobileResearchNew", "homeGuides", "howToShop", "why-us", "indiaPhoneSources"]
+                 "homeCompare", "mobileResearchNew", "homeGuides", "howToShop", "why-us"]
         places = [self.page.index(f'id="{name}"') for name in order]
         self.assertEqual(places, sorted(places))
         ids = re.findall(r'\sid="([^"]+)"', self.page)

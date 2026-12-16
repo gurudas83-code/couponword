@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="/style.css?v=price-watch-20261206">
   <link id="cw-catalogue-preload" rel="preload" href="/data/mobile_research_catalogue.json?v=audit-india-software-101-110-v1" as="fetch" fetchpriority="high" crossorigin="anonymous">
   <script defer src="/app.js?v=offer-shortlist-20261206"></script>
-  <script defer src="/mobile-research-preview.js?v=audit-india-software-101-110-v1-home-static-v2"></script>
+  <script defer src="/mobile-research-preview.js?v=audit-india-software-101-110-v1-home-static-v3"></script>
   <script defer src="/assets/cw-shopping-experience.js?v=price-watch-20261206"></script>
   <link rel="stylesheet" href="/assets/cw-research-assistant.css?v=chat-budget-20261202">
   <script defer src="/assets/cw-query-parser.js?v=voice-names-20261207"></script>
@@ -225,9 +225,9 @@
           <button id="mobileResearchSearchButton" class="btn btn-primary" type="button">Search smartphones</button>
         </div>
         </details>
-        <details class="research-guided-search"><summary>Advanced filters</summary><p>Budget filters use dated research, not live prices. Pick a ₹5,000 band or choose “All below” to widen the search. <a href="/phones/">Browse the full phone catalogue</a>.</p><div class="research-guided-fields">
-<label>Budget range<select id="researchGuidedBudget"><option value="">No budget filter</option><optgroup label="Under ₹20,000"><option value="5000">₹0 to below ₹5,000</option><option value="10000">₹5,000 to below ₹10,000</option><option value="15000">₹10,000 to below ₹15,000</option><option value="20000">₹15,000 to below ₹20,000</option></optgroup><optgroup label="₹20,000 – ₹50,000"><option value="25000">₹20,000 to below ₹25,000</option><option value="30000">₹25,000 to below ₹30,000</option><option value="35000">₹30,000 to below ₹35,000</option><option value="40000">₹35,000 to below ₹40,000</option><option value="45000">₹40,000 to below ₹45,000</option><option value="50000">₹45,000 to below ₹50,000</option></optgroup><optgroup label="₹50,000 – ₹1,00,000"><option value="55000">₹50,000 to below ₹55,000</option><option value="60000">₹55,000 to below ₹60,000</option><option value="65000">₹60,000 to below ₹65,000</option><option value="70000">₹65,000 to below ₹70,000</option><option value="75000">₹70,000 to below ₹75,000</option><option value="80000">₹75,000 to below ₹80,000</option><option value="85000">₹80,000 to below ₹85,000</option><option value="90000">₹85,000 to below ₹90,000</option><option value="95000">₹90,000 to below ₹95,000</option><option value="100000">₹95,000 to below ₹1,00,000</option></optgroup><optgroup label="₹1,00,000 – ₹2,00,000"><option value="105000">₹1,00,000 to below ₹1,05,000</option><option value="110000">₹1,05,000 to below ₹1,10,000</option><option value="115000">₹1,10,000 to below ₹1,15,000</option><option value="120000">₹1,15,000 to below ₹1,20,000</option><option value="125000">₹1,20,000 to below ₹1,25,000</option><option value="130000">₹1,25,000 to below ₹1,30,000</option><option value="135000">₹1,30,000 to below ₹1,35,000</option><option value="140000">₹1,35,000 to below ₹1,40,000</option><option value="145000">₹1,40,000 to below ₹1,45,000</option><option value="150000">₹1,45,000 to below ₹1,50,000</option><option value="155000">₹1,50,000 to below ₹1,55,000</option><option value="160000">₹1,55,000 to below ₹1,60,000</option><option value="165000">₹1,60,000 to below ₹1,65,000</option><option value="170000">₹1,65,000 to below ₹1,70,000</option><option value="175000">₹1,70,000 to below ₹1,75,000</option><option value="180000">₹1,75,000 to below ₹1,80,000</option><option value="185000">₹1,80,000 to below ₹1,85,000</option><option value="190000">₹1,85,000 to below ₹1,90,000</option><option value="195000">₹1,90,000 to below ₹1,95,000</option><option value="200000">₹1,95,000 to below ₹2,00,000</option></optgroup></select></label>
-<label>Budget search scope<select id="researchGuidedScope"><option value="band" selected>Previous ₹5,000 band (default)</option><option value="all">All below my budget (optional)</option></select></label>
+        <details class="research-guided-search"><summary>Advanced filters</summary><p>Budget filters use dated research, not live prices. Pick a price range, or include everything cheaper. <a href="/phones/">Browse the full phone catalogue</a>.</p><div class="research-guided-fields">
+<label>Budget range<select id="researchGuidedBudget"><option value="">Any budget</option><option value="10000">₹5,000 to below ₹10,000</option><option value="15000">₹10,000 to below ₹15,000</option><option value="20000">₹15,000 to below ₹20,000</option><option value="25000">₹20,000 to below ₹25,000</option><option value="30000">₹25,000 to below ₹30,000</option><option value="30000-40000">₹30,000 to below ₹40,000</option><option value="40000-50000">₹40,000 to below ₹50,000</option><option value="50000-70000">₹50,000 to below ₹70,000</option><option value="70000-100000">₹70,000 to below ₹1,00,000</option><option value="100000-200000">₹1,00,000 to below ₹2,00,000</option></select></label>
+<label>Budget search scope<select id="researchGuidedScope"><option value="band" selected>Only this price range</option><option value="all">Everything below the upper price</option></select></label>
 <label>What matters most<select id="researchGuidedPriority"><option value="">Any priority</option><option value="camera">Camera</option><option value="battery">Battery</option><option value="gaming">Gaming</option><option value="display">Display</option><option value="software support">Software support</option><option value="build reliability">Build / reliability</option></select></label>
 <label>Exact physical RAM<select id="researchGuidedRam"><option value="">Any documented RAM</option><option value="4">4GB physical RAM</option><option value="6">6GB physical RAM</option><option value="8">8GB physical RAM</option><option value="12">12GB physical RAM</option><option value="16">16GB physical RAM</option><option value="24">24GB physical RAM</option></select></label>
 <label>Exact storage<select id="researchGuidedStorage"><option value="">Any documented storage</option><option value="64">64GB</option><option value="128">128GB</option><option value="256">256GB</option><option value="512">512GB</option><option value="1024">1024GB</option></select></label>
@@ -349,7 +349,6 @@
             <!-- CW_HOME_ANSWERS_LINK -->
             <a href="/compare/">Evidence-backed phone comparison guide</a>
             <a href="/seo/india-30-phone-price-watch.html">Price watch for 30 phones</a>
-            <a href="/seo/phone-research-evidence-method.html">How we check facts</a>
             <a data-analytics-intent="search_demand" href="/seo/india-smartphone-search-demand.html">What India searches for</a>
             <a href="/phones/india-sales-coverage-2026/">Phones from market reports</a>
             <a href="/phones/india-market-demand-q3-2026/">Top-selling model coverage</a>
@@ -371,8 +370,6 @@
       <div class="trust-proof-grid"><article><span>01 / SPECIFICATIONS</span><h3>Trace the source.</h3><p>Manufacturer links support documented specifications. Exact RAM, storage and regional applicability matter.</p><a href="/seo/phone-research-evidence-method.html">Read our research method →</a></article><article><span>02 / TEST EVIDENCE</span><h3>Understand the conditions.</h3><p>Lab results retain their publisher and tested-unit context. Missing or incompatible evidence does not become a performance score.</p><a href="/seo/compare-phones-exact-variants.html">How comparisons work →</a> · <a href="#mobileResearchPreview">View saved test context →</a></article><article><span>03 / FRESHNESS & FUNDING</span><h3>Check what is current.</h3><p>Research is updated in reviewed batches, with checking dates on cards. Retailers confirm today's offers. Qualifying Amazon purchases may earn us commission.</p><a href="/guides/about-coupon-world/#updates">Updates and affiliate disclosure →</a></article></div>
     </section>
 
-    <!-- REVIEWED_INDIA_PHONE_SOURCES -->
-
     <section class="container" id="aiRecommendation" hidden>
       <div class="section-panel premium-panel">
         <div class="section-heading">
@@ -384,7 +381,7 @@
         </div>
 
         <div id="shoppingBrainCard" aria-live="polite" aria-atomic="true">
-          Search above to explore smartphone research.
+
         </div>
       </div>
     </section>
@@ -540,7 +537,6 @@
         <a href="#top">Back to top</a>
       </div>
     </div>
-  <p class="affiliate-disclosure">Coupon World may earn a commission from qualifying purchases made through affiliate links on this website, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
 </footer>
 
   <link rel="stylesheet" href="/assets/page-feedback.css?v=20261112">
