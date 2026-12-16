@@ -631,6 +631,16 @@ class ReviewedBudgetPages(unittest.TestCase):
             pages = root / "phones/under-15000"
             detail = (pages / "lava-bold-n2-5g/index.html").read_text()
             self.assertIn("Lava Mobiles official launch video", detail)
+            prices = detail.split('id="prices"', 1)[1].split("</section>", 1)[0]
+            self.assertIn("Check price on Flipkart", prices)
+            self.assertIn("Check price on Amazon (64 GB)", prices)
+            self.assertIn("Check price on Amazon (128 GB)", prices)
+            self.assertIn("Flipkart’s chipset fields conflict", prices)
+            self.assertIn("<summary>★ Historical launch prices</summary>", prices)
+            self.assertIn("₹12,999 for 4 GB / 64 GB; ₹11,999 was a day-one Amazon offer", prices)
+            self.assertIn("Neither is a current price.", prices)
+            self.assertIn("/lava-shark-2-5g/#prices", detail)
+            self.assertIn("/lava-virat-v1-5g/#india-price-availability", detail)
             self.assertIn("Exact pixel count not stated by Lava", detail)
             self.assertNotIn("Integrated GPU", detail)
             table = (pages / "compare/index.html").read_text()
