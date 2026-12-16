@@ -285,6 +285,15 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn("All three India RAM options come with 128 GB", page)
         self.assertIn("vivo standard charger supporting up to 44 W", page)
         self.assertIn("not a checked pack from a specific seller", page)
+        prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(prices.count('>5 Dec 2026 IST</time>'), 1)
+        self.assertEqual(prices.count('₹17,999'), 1)
+        self.assertEqual(prices.count('₹11,999'), 1)
+        self.assertIn("★ Historical launch prices", prices)
+        self.assertIn("skuId=8275", prices)
+        self.assertIn('href="https://shop.iqoo.com/in/product/2055"', prices)
+        self.assertIn("without accessories", prices)
+        self.assertNotIn("Amazon price</th>", prices)
         self.assertIn("Full India evidence and specifications", page)
         self.assertLess(page.index('id="box-and-protection"'), page.index('id="before-you-pay"'))
 
