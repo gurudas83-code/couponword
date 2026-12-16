@@ -999,25 +999,26 @@ def redmi_a7_pro_detail(model, checked, hub, compare):
 .u15 .redmi-a7-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .redmi-a7-table table{{min-width:33rem}}
 .u15 .redmi-a7-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-box" aria-labelledby="redmi-a7-title"><h1 id="redmi-a7-title">{name} price in India and variants</h1>
-<p id="redmi-store-price">Xiaomi India's Black 4 GB / 64 GB listing showed ₹15,999, above the ₹15,000 budget, on <time datetime="2026-12-12">12 Dec 2026</time>. That was a store listing, not a checkout quote. The reason to consider this phone is Xiaomi's published six years of security updates.</p></section>
+<p>Start with the exact India variant. Xiaomi lists six years of security updates, but check the store total before counting this as a phone under ₹15,000.</p></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div id="india-price-availability" class="redmi-a7-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
 <caption>India memory pairs; check the current price for the same colour and storage</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flipkart}">Check price · Sunset Orange</a></td><td>Not verified</td></tr>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart listing</th><th scope="col">Amazon listing</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flipkart}">Sunset Orange listing</a></td><td>Not verified</td></tr>
 <tr><th scope="row">4 GB + 128 GB</th><td>Exact listing not verified here</td><td>Not verified</td></tr>
 <tr><th scope="row">6 GB + 128 GB</th><td>Exact listing not verified here</td><td>Not verified</td></tr></tbody></table></div>
+<p class="price-first-ctas"><a class="compare-button" href="{flipkart}">Check price on Flipkart (4/64 GB)</a> · <a href="{store}">Choose a variant at Xiaomi India</a></p>
 <p id="buyer-variants">Both 128 GB versions have the same storage; the 6 GB one adds physical RAM. Xiaomi lists LPDDR4X and UFS 2.2. Virtual RAM uses storage. The reviewed Flipkart listing identifies model 26020RN1AI. Match the colour and memory on the actual store page.</p>
-<details><summary>Older market reference</summary><p>₹{model["price_inr"]:,} on <time datetime="{checked_date}">{market_day}</time>. Older market reference only. It is not a quote for a specific store or variant today.</p></details></section>
+<details id="redmi-store-price"><summary>Earlier store and market records ★</summary><p>Xiaomi India's Black 4 GB / 64 GB listing showed ₹15,999, above the ₹15,000 budget, on <time datetime="2026-12-12">12 Dec 2026</time>. This is not the current checkout price.</p><p>₹{model["price_inr"]:,} on <time datetime="{checked_date}">{market_day}</time>. Older market reference only. It is not a quote for a specific store or variant today.</p></details></section>
 <section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
 <p>No instant card discount or coupon is confirmed for the checked listings. Compare the base price, then count a discount only when it appears in the store's order summary.</p>
-<p><a class="compare-button" href="{flipkart}">Check latest price on Flipkart (4/64 GB)</a> · <a href="{store}">Check the Xiaomi India listing</a></p>
+
 <p id="before-you-pay">Confirm seller, warranty, stock, delivery PIN and final amount. Make sure the name says 5G: the <a href="https://www.mi.com/in/product/redmi-a7-pro/specs/">4G namesake</a> also lists 6,300 mAh typical, so the battery figure alone cannot distinguish them. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -1049,7 +1050,7 @@ def redmi_a7_pro_detail(model, checked, hub, compare):
 <p>Compare OPPO A6x 5G for faster listed wired charging, or Boltt ACE 5G if you want another model with a published security commitment. Match the variant and check what you would pay today.</p>
 <div class="redmi-a7-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}oppo-a6x-5g/">OPPO A6x 5G</a></th><th scope="col"><a href="{hub}boltt-ace-5g/">Boltt ACE 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated Xiaomi listing above</td><td>See dated variant prices on its buyer page</td><td>See dated variant prices on its buyer page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#prices">Check today’s store price</a></td><td><a href="{hub}oppo-a6x-5g/#prices">Check today’s store price</a></td><td><a href="{hub}boltt-ace-5g/#prices">Check today’s store price</a></td></tr>
 <tr><th scope="row">Processor</th><td>UNISOC T8300 5G</td><td>Dimensity 6300</td><td>UNISOC T8200</td></tr>
 <tr><th scope="row">Camera</th><td>32 MP main · 8 MP front</td><td>13 MP main · 5 MP front</td><td>64 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,300 mAh typical</td><td>6,500 mAh typical</td><td>6,000 mAh listed</td></tr></tbody></table></div>
