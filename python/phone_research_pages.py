@@ -860,9 +860,16 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
 .iphone-compare-side-table{{border-collapse:collapse;min-width:680px;width:100%}}
 .iphone-compare-side-table th,.iphone-compare-side-table td{{padding:10px;border:1px solid #e5eaf1;text-align:left;vertical-align:top}}
 .iphone-compare-side-table thead th{{background:#eaf3fb}}
+@media(max-width:700px){{
+.iphone-compare{{padding:12px}}
+.iphone-compare .iphone-compare-wrap table{{min-width:0}}
+.iphone-compare-wrap tr > :nth-child(n+2):nth-child(-n+5){{display:none}}
+.iphone-compare .iphone-compare-side-table{{min-width:0;table-layout:fixed;overflow-wrap:anywhere}}
+.iphone-compare-side-table th,.iphone-compare-side-table td{{padding:6px;font-size:.83rem}}
+}}
 </style>
 <h2>Compare iPhone models on this page</h2>
-<p>Start with {esc(current_title)}, select up to three available iPhone models, and see their documented India-research specs together. This is a specification comparison, not a camera or battery lab ranking.</p>
+<p>Choose two or three models to compare their documented India specifications. Include {esc(current_title)} to see how it compares.</p>
 <div class="iphone-compare-wrap"><table>
 <thead><tr><th>Model</th><th>Display</th><th>Processor</th><th>Rear camera</th><th>Battery / charging</th><th>Choose</th></tr></thead>
 <tbody>{table}</tbody></table></div>
@@ -877,11 +884,18 @@ def iphone_compare_box(current: dict, iphones: list[dict]) -> str:
 const root=document.getElementById('iphone-compare');
 if(!root)return;
 const buttons=[...root.querySelectorAll('[data-iphone-compare]')];
+const rowsByName=new Map([...root.querySelectorAll('[data-iphone-row]')].map(row=>[row.dataset.iphoneRow,row]));
 const result=root.querySelector('#iphone-compare-result');
 const sideBySide=root.querySelector('#iphone-compare-side-by-side');
 const sideWrap=root.querySelector('#iphone-compare-side-wrap');
 const selected=new Set();
 const fallbackFields=['Display','Processor','Rear camera','Battery / charging'];
+function cell(tag,text,scope){{
+ const el=document.createElement(tag);
+ el.textContent=text;
+ if(scope) el.scope=scope;
+ return el;
+}}
 function renderSideBySide(){{
  sideWrap.textContent='';
  if(selected.size<2){{
@@ -889,7 +903,7 @@ function renderSideBySide(){{
    return;
  }}
  const records=[...selected].map(name=>{{
-   const row=root.querySelector('[data-iphone-row="'+CSS.escape(name)+'"]');
+   const row=rowsByName.get(name);
    let specs=[];
    try{{ specs=JSON.parse(row?.dataset.iphoneSpecs||'[]'); }}catch(error){{ specs=[]; }}
    return {{name,row,specs}};
@@ -903,9 +917,9 @@ function renderSideBySide(){{
  table.className='iphone-compare-side-table';
  const head=document.createElement('thead');
  const headRow=document.createElement('tr');
- headRow.appendChild(cell('th','Specification'));
+ headRow.appendChild(cell('th','Specification','col'));
  records.forEach(record=>{{
-   const th=cell('th',record.name);
+   const th=cell('th',record.name,'col');
    const link=record.row?.querySelector('th a');
    if(link){{
      th.textContent='';
@@ -921,7 +935,7 @@ function renderSideBySide(){{
  const body=document.createElement('tbody');
  fields.forEach(label=>{{
    const row=document.createElement('tr');
-   row.appendChild(cell('th',label));
+   row.appendChild(cell('th',label,'row'));
    records.forEach(record=>{{
      const spec=record.specs.find(item=>item.label===label);
      row.appendChild(cell('td',spec?.value||'Not documented on this page'));
@@ -936,7 +950,7 @@ function update(){{
  const names=[...selected];
  if(names.length===0) result.textContent='Selected: none. Choose 2–3 models to compare.';
  else if(names.length===1) result.textContent='Selected: '+names[0]+'. Select one more model to see the side-by-side comparison.';
- else result.textContent='Selected: '+names.join(' · ')+'. Side-by-side comparison is shown below.';
+ else result.textContent='Comparing: '+names.join(' · ')+'.';
  buttons.forEach(b=>{{
    const active=selected.has(b.dataset.iphoneCompare);
    b.setAttribute('aria-pressed',String(active));

@@ -644,6 +644,31 @@ def run(root: Path):
                     assert document_width <= width + 8, (
                         f"Phone research page overflows {width}px viewport: {document_width}"
                     )
+                    # Reproduce the iPhone 17 / 17 Pro chooser journey, not just initial markup.
+                    page.goto(url + "phones/apple-iphone-17/#iphone-compare", wait_until="domcontentloaded", timeout=30000)
+                    compare = page.locator("#iphone-compare")
+                    chooser = compare.locator(".iphone-compare-wrap")
+                    output = compare.locator("#iphone-compare-side-by-side")
+                    base_choice = compare.locator('[data-iphone-compare="Apple iPhone 17"]')
+                    pro_choice = compare.locator('[data-iphone-compare="Apple iPhone 17 Pro"]')
+                    assert not output.is_visible(), width
+                    if width <= 700:
+                        assert chooser.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), width
+                    base_choice.click()
+                    assert not output.is_visible(), width
+                    pro_choice.press("Enter")
+                    assert output.is_visible(), width
+                    assert output.locator("thead th").all_inner_texts() == [
+                        "Specification", "Apple iPhone 17", "Apple iPhone 17 Pro"
+                    ], width
+                    assert output.locator("tbody tr").count() >= 8, width
+                    assert "A19 Pro" in output.locator("tbody").inner_text(), width
+                    if width <= 700:
+                        assert output.locator(".iphone-compare-side-wrap").evaluate(
+                            "(el) => el.scrollWidth <= el.clientWidth + 1"
+                        ), width
+                    pro_choice.click()
+                    assert not output.is_visible(), width
                     # New editorial formats also work at both mobile and desktop widths.
                     for guide_route, marker in (
                         ("phones/new-india-mobiles/oppo-f35-5g/", "expandable storage"),
