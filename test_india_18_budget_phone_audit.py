@@ -568,7 +568,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertNotIn("Amazon price", variant_table)
                     self.assertNotIn("₹16,999", variant_table)
                     self.assertIn("Recorded prices, not live offers", dated)
-                    self.assertIn("Older variant-selector reference; above budget", dated)
+                    self.assertIn("Older variant selector reference; above budget", dated)
                     self.assertIn('id="m7pro-launch-prices"', dated)
                 self.assertIn("Historical launch price", page)
                 self.assertNotIn('"@type": "Offer"', page)

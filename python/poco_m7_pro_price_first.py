@@ -50,7 +50,7 @@ def detail(model, checked, hub, sheet, sources, *, observation, image, alt, capt
 <p id="buyer-variants">The 8/256 GB version gives you more room for photos and offline videos.</p>
 <details id="m7pro-recorded-prices"><summary>Recorded prices, not live offers</summary>
 <ul><li>Flipkart 6/128 GB: ₹{amount:,} · <time datetime="{escape(observed_on)}">{_date_label(observed_on)}</time> IST.{budget_note}</li>
-<li>Flipkart 8/256 GB: ₹16,999 · <time datetime="{escape(checked)}">{_date_label(checked)}</time> IST. Older variant-selector reference; above budget.</li></ul>
+<li>Flipkart 8/256 GB: ₹16,999 · <time datetime="{escape(checked)}">{_date_label(checked)}</time> IST. Older variant selector reference; above budget.</li></ul>
 <p>Stock, delivery and final prices were not verified at checkout.</p></details>
 <details id="m7pro-launch-prices"><summary>Historical launch prices <span aria-hidden="true">★</span></summary>
 <p>India launch {_date_label(model["launch_date"])} · first sale {_date_label(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} These are not current prices.</p></details></section>
