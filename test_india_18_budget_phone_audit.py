@@ -23,6 +23,28 @@ from python.redmi_15_price_first import supports as redmi_15_price_first_support
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_poco_m7_unlocked_links_and_old_prices_are_separate(self):
+        page = (Path(__file__).parent / "public/phones/under-15000/poco-m7-5g/index.html").read_text(encoding="utf-8")
+        section = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        table = section.split('<table>', 1)[1].split("</table>", 1)[0]
+        self.assertNotIn("₹", table)
+        self.assertNotIn("itm413f09c80c1c9", table)
+        rows = table.split("<tbody>", 1)[1].split("</tr>")
+        self.assertEqual(len(rows), 3)
+        for row, variant, listing in zip(rows, ("6 GB + 128 GB", "8 GB + 128 GB"),
+                                         ("itm6bd5e3075275f", "itmfcda6248f1fdd")):
+            self.assertIn(variant, row)
+            self.assertIn(listing, row)
+        for amount, date in (("₹12,499", "2026-12-12"), ("₹13,499", "2026-12-05")):
+            self.assertEqual(page.count(amount), 1)
+            record = next(line for line in section.splitlines() if amount in line)
+            self.assertIn(f'datetime="{date}"', record)
+        self.assertIn("not current checkout prices", section)
+        self.assertIn("Airtel prepaid-locked Satin Black", page)
+        self.assertIn("itm413f09c80c1c9", page)
+        self.assertIn("not current prices", section)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_poco_c85_5g_keeps_exact_variant_links_apart_from_saved_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/poco-c85-5g/index.html").read_text(encoding="utf-8")
         section = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
