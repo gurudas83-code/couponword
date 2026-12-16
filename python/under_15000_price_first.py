@@ -1264,8 +1264,8 @@ def bold_n2_5g_detail(model, checked, hub, compare, artwork_caption):
 <div class="bold-n2-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
 <caption>Billionaire Blue · retailer price checks</caption>
 <thead><tr><th scope="col">Variant</th><th scope="col">Flipkart</th><th scope="col">Amazon</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a class="bold-n2-link" href="{flip}">Check price on Flipkart</a></td><td><a class="bold-n2-link" href="{amazon64}" rel="sponsored nofollow">Check price on Amazon (64 GB)</a></td></tr>
-<tr><th scope="row">4 GB + 128 GB</th><td>No matching listing verified</td><td><a class="bold-n2-link" href="{amazon}" rel="sponsored nofollow">Check price on Amazon (128 GB)</a></td></tr></tbody></table></div>
+<tbody><tr><th scope="row">4 GB / 64 GB</th><td><a class="bold-n2-link" href="{flip}">Check price on Flipkart</a></td><td><a class="bold-n2-link" href="{amazon64}" rel="sponsored nofollow">Check price on Amazon (64 GB)</a></td></tr>
+<tr><th scope="row">4 GB / 128 GB</th><td>No matching listing verified</td><td><a class="bold-n2-link" href="{amazon}" rel="sponsored nofollow">Check price on Amazon (128 GB)</a></td></tr></tbody></table></div>
 <p id="buyer-variants"><strong>No verified current price.</strong> The 64 GB launch pack and the separate 128 GB Amazon listing both identify 4 GB of physical RAM. Check the selected storage and box contents before ordering. Flipkart’s chipset fields conflict, so use the Lava source below for the processor.</p>
 <details id="bold-n2-launch-price" class="bold-n2-history"><summary>★ Historical launch prices</summary>
 <p><a href="{launch_video}">Lava Mobiles official launch video</a>: {escape(model["launch_date"])}. First sale: {escape(model["sale_date"])}. {escape(model["launch_price"])}</p>
