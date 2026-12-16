@@ -204,8 +204,15 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"', detail),
                              ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
             self.assertEqual(len(re.findall(r"<h2>", detail)), 5)
-            self.assertIn("No current price, instant card discount or coupon was verified", detail)
-            self.assertIn("Karbonn and check the Amazon price", detail)
+            self.assertIn("No instant card discount or coupon was verified", detail)
+            prices = detail.split('id="prices"', 1)[1].split('</section>', 1)[0]
+            self.assertIn('href="https://karbonnr-bel.com/"', prices)
+            self.assertIn('Check Amazon via Karbonn', prices)
+            self.assertIn('<summary>★ Historical launch price</summary>', prices)
+            self.assertEqual(prices.count('₹11,999'), 1)
+            self.assertIn('This is not a current price.', prices)
+            self.assertIn('/infinix-smart-20-4g/#prices', detail)
+            self.assertIn('/moto-g45-5g/#india-price-availability', detail)
             self.assertIn('<section class="review-hero" aria-labelledby="karbonn-title"><div><h1 id="karbonn-title">', detail)
             self.assertEqual(len(re.findall(r"<h1(?: |>)", detail)), 1)
             self.assertIn('href="/phones/under-15000/infinix-smart-20-4g/"', detail)
