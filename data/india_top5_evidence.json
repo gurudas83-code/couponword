@@ -1,0 +1,403 @@
+{
+  "/phones/india-sales-coverage-2026/oppo-a6x-5g/": {
+    "name": "OPPO A6x 5G",
+    "slug": "oppo-a6x-5g",
+    "hook": "The big-battery pick: the India CPH2823 pairs 6,500 mAh typical capacity with up to 45 W charging. Think twice if you want a sharper screen, stronger cameras or a lighter phone (about 212 g).",
+    "pick": "Start with 4 GB + 128 GB. Pay a little more for 6 GB + 128 GB if you switch between apps often. More RAM is not more storage.",
+    "launch": "India launch: 2 December 2025.",
+    "launchurl": "https://www.gadgets360.com/mobiles/news/oppo-a6x-5g-price-in-india-launch-specifications-features-9735500",
+    "launchprices": [
+      [
+        "4 GB + 64 GB",
+        "₹12,499"
+      ],
+      [
+        "4 GB + 128 GB",
+        "₹13,499"
+      ],
+      [
+        "6 GB + 128 GB",
+        "₹14,999"
+      ]
+    ],
+    "storecaveat": "The exact Flipkart link identifies 4/64 GB Olive Green, not a verified current price or checkout stock. Confirm the selected RAM/storage, seller and delivery PIN. The Amazon link is a search.",
+    "oem": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/",
+    "gallery": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/",
+    "stores": [
+      [
+        "Flipkart · Olive Green 4/64",
+        "https://www.flipkart.com/oppo-a6x-5g-olive-green-64-gb/p/itm1cc27519365bc"
+      ],
+      [
+        "Croma · Ice Blue 4/64",
+        "https://www.croma.com/a/p/322465"
+      ],
+      [
+        "OPPO India · Ice Blue 4/128",
+        "https://www.oppo.com/in/product/a6x-5g.P.P1110110?sku=5011110209"
+      ],
+      [
+        "OPPO India · Olive Green 4/128",
+        "https://www.oppo.com/in/product/a6x-5g.P.P1110110?sku=5011110212"
+      ],
+      [
+        "OPPO India · check 6/128 option",
+        "https://www.oppo.com/in/product/a6x-5g.P.P1110110"
+      ],
+      [
+        "Search Amazon for CPH2823",
+        "https://www.amazon.in/s?k=OPPO+A6x+5G+CPH2823"
+      ]
+    ],
+    "faqs": [
+      [
+        "How do I tell the A6x 5G and A6x 4G apart?",
+        "Look for <strong>CPH2823</strong> and Dimensity 6300 on the India 5G listing. The <a href=\"https://www.oppo.com/in/smartphones/series-a/a6x/specs/\">India A6x 4G</a> is CPH2819 with Snapdragon 685. Similar names and battery figures do not make the two interchangeable."
+      ],
+      [
+        "Will the 6,500 mAh battery last two days?",
+        "It might for some users, but we haven’t measured that. The 6,500 mAh figure is typical capacity, not hours of screen time. Heavy hotspot use, weak signal, outdoor brightness and gaming can run it down faster."
+      ],
+      [
+        "Is a charger included, and will any USB-C charger give 45 W?",
+        "<a href=\"https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/\">OPPO India lists an adapter in the box</a>, along with a case and USB cable. The phone’s 45 W figure is its maximum with compatible SUPERVOOC equipment, not a guarantee for every USB-C charger or seller pack. Check the model and wattage on the adapter if 45 W matters."
+      ],
+      [
+        "Can I add a memory card and still use two SIMs?",
+        "OPPO lists two SIMs and memory-card support but does not make simultaneous two-SIM-plus-card use clear on the India spec sheet. Retailer tray descriptions conflict. Ask the seller to show the exact tray, and don’t rely on an unconfirmed card-capacity limit."
+      ],
+      [
+        "Will it work on Jio and Airtel 5G?",
+        "The India model lists n28B and n78, among other bands. Check your operator’s coverage, plan and device eligibility in your area. A listed band does not guarantee 5G at your address."
+      ],
+      [
+        "Does it have NFC, eSIM or a headphone jack?",
+        "No NFC and yes to a 3.5 mm headphone jack. OPPO lists physical nano-SIMs; we couldn’t confirm an eSIM option for CPH2823. Do not buy it for NFC tap-to-pay."
+      ],
+      [
+        "Is it good for BGMI or Free Fire?",
+        "The Dimensity 6300 puts it in budget territory. Start with lower graphics for casual play and check your game version’s available settings. We don’t have a sustained FPS or heating test for this India model. A 120 Hz screen does not mean games will run at 120 fps."
+      ],
+      [
+        "Is the display AMOLED or Full HD?",
+        "Neither. It is a 1570 × 720 HD+ LCD. Up to 120 Hz can make supported scrolling smoother, but it does not make small text sharper. No named Gorilla Glass grade was confirmed in <a href=\"https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/\">the India spec sheet</a>."
+      ],
+      [
+        "Is it waterproof?",
+        "No. <a href=\"https://www.oppo.com/in/smartphones/series-a/a6x-5g/\">OPPO lists IP64</a>: dust-tight and resistant to splashes under controlled tests. Don’t take it swimming, put it under a tap or charge it while wet."
+      ],
+      [
+        "Does the camera have an ultrawide, OIS, 4K or 60 fps?",
+        "There is no dedicated ultrawide on <a href=\"https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/\">the India spec sheet</a>, and OIS and 4K are not listed. The 4 GB models are listed at up to 1080p/30 fps rear video; OPPO lists a 60 fps mode for non-4 GB versions. Buy for basic photos and video calls, not advanced video."
+      ],
+      [
+        "Can I use it to charge earbuds or another phone?",
+        "<a href=\"https://www.oppo.com/in/smartphones/series-a/a6x-5g/\">OPPO lists wired reverse charging</a> at up to 5 V/1 A (5 W). That’s useful for a small emergency top-up, not as a replacement for a fast power bank."
+      ],
+      [
+        "Does 48-month fluency protection mean four years of Android updates?",
+        "No. It is <a href=\"https://www.oppo.com/in/smartphones/series-a/a6x-5g/\">an OPPO lab claim about fluency</a>, not an OS or security update commitment. We did not verify a specific security end date for India model CPH2823."
+      ],
+      [
+        "What warranty should I look for?",
+        "Check <a href=\"https://support.oppo.com/in/warranty-policy/\">OPPO India’s warranty policy</a> and the listing before ordering. Flipkart’s checked 4/64 GB listing describes one year on the phone and six months on in-box accessories. Keep the invoice; do not assume identical coverage for imported packs."
+      ]
+    ],
+    "storeobs": ""
+  },
+  "/phones/india-sales-coverage-2026/vivo-y11-5g/": {
+    "name": "vivo Y11 5G",
+    "slug": "vivo-y11-5g",
+    "hook": "The Y11’s practical appeal is its 6,500 mAh battery and IP65 protection in a basic 5G phone. Its comparatively slow 15 W charging is the main catch if you often have only a few minutes to plug in.",
+    "pick": "Choose 4 GB + 128 GB if you keep lots of WhatsApp media or use both SIM slots. The 64 GB version is worth considering only if it is meaningfully cheaper. The two versions have the same physical RAM.",
+    "launch": "vivo announced the Y11 5G in India on 25 March 2026 and said it was available from that day.",
+    "launchurl": "https://vivonewsroom.in/press-release/vivo-unveils-y21-5g-and-y11-5g-designed-for-endurance-with-long-lasting-battery-and-military-grade-durability/",
+    "launchprices": [
+      [
+        "4 GB + 64 GB",
+        "₹14,999"
+      ],
+      [
+        "4 GB + 128 GB",
+        "₹16,999"
+      ]
+    ],
+    "storecaveat": "vivo’s store and spec sheet use different colour labels. The links above use the store’s labels. A Flipkart listing’s URL and selected variant disagreed, so no matched Flipkart price is shown. Search links are not verified offers.",
+    "oem": "https://www.vivo.com/in/products/param/y11-5g",
+    "gallery": "https://www.vivo.com/in/products/y11-5g",
+    "stores": [
+      [
+        "vivo · Mystic Blue 4/64",
+        "https://shop.vivo.com/in/product/10357?skuId=19465"
+      ],
+      [
+        "vivo · Cosmic Gold 4/64",
+        "https://shop.vivo.com/in/product/10357?skuId=19466"
+      ],
+      [
+        "vivo · Mystic Blue 4/128",
+        "https://shop.vivo.com/in/product/10357?skuId=19467"
+      ],
+      [
+        "vivo · Cosmic Gold 4/128",
+        "https://shop.vivo.com/in/product/10357?skuId=19468"
+      ],
+      [
+        "Croma · 4/64 GB",
+        "https://www.croma.com/vivo-y11-5g-4gb-ram-64gb-midnight-blue-/p/322039"
+      ],
+      [
+        "Search Flipkart",
+        "https://www.flipkart.com/search?q=vivo%20Y11%205G"
+      ],
+      [
+        "Search Amazon",
+        "https://www.amazon.in/s?k=vivo+Y11+5G"
+      ]
+    ],
+    "faqs": [
+      [
+        "Can I use two SIMs and microSD at the same time?",
+        "No. The hybrid tray lets you use a second nano-SIM or a microSD card up to 2 TB, not both in that slot. <a href=\"https://www.vivo.com/in/products/param/y11-5g\">Source</a>."
+      ],
+      [
+        "Is it AMOLED, and does 120 Hz mean 120 fps in games?",
+        "It is an HD+ LCD. A supported 120 Hz refresh rate can make scrolling smoother, but does not tell you BGMI frame rates. <a href=\"https://www.vivo.com/in/products/param/y11-5g\">Source</a>."
+      ],
+      [
+        "Does the battery make up for 15 W charging?",
+        "The capacity is appealing if you charge overnight. If you rely on short top-ups during the day, compare the Y21’s 44 W charging. No real-world runtime is claimed. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Does it have a 50 MP camera or OIS?",
+        "vivo’s launch and product overview agree on a 13 MP main camera and 5 MP selfie camera. An isolated spec row conflicts, so do not buy this model expecting 50 MP. OIS is not stated. <a href=\"https://vivonewsroom.in/press-release/vivo-unveils-y21-5g-and-y11-5g-designed-for-endurance-with-long-lasting-battery-and-military-grade-durability/\">Source</a>."
+      ],
+      [
+        "Is the phone waterproof?",
+        "No. IP65 covers dust and water jets in controlled tests, not immersion. <a href=\"https://www.vivo.com/in/products/param/y11-5g\">Source</a>."
+      ],
+      [
+        "Does it support tap-to-pay or UPI QR payments?",
+        "The India spec sheet says no NFC, so do not expect NFC tap-to-pay. Ordinary UPI QR scanning does not require NFC. <a href=\"https://www.vivo.com/in/products/param/y11-5g\">Source</a>."
+      ],
+      [
+        "How long will it get security updates?",
+        "vivo lists it on its global monthly security schedule; that is not a confirmed India support end date. <a href=\"https://www.vivo.com/en/security\">Source</a>."
+      ],
+      [
+        "Is this the same as the older vivo Y11?",
+        "No. Match the full Y11 5G name and the RAM/storage combination before buying; the older Y11 name also appears on 4G listings. <a href=\"https://www.vivo.com/in/products/param/y11-5g\">Source</a>."
+      ]
+    ],
+    "storeobs": "vivo India displayed ₹18,999 for 4/64 GB and ₹22,499 for 4/128 GB on 16 December 2026. These were public store-page figures; delivery, stock and checkout were not verified."
+  },
+  "/phones/india-sales-coverage-2026/vivo-y31-5g/": {
+    "name": "vivo Y31 5G",
+    "slug": "vivo-y31-5g",
+    "hook": "The Y31 stands out for IP68 and IP69 lab ratings, stereo speakers, and a 6,500 mAh battery with 44 W charging. The trade-offs are the HD+ LCD, eMMC storage and roughly 209 g weight.",
+    "pick": "Choose 6 GB + 128 GB if you switch apps often and it costs only a little more. It adds memory, not storage. If the asking price gets close to a sharper-display or faster-storage phone, compare first.",
+    "launch": "The Y31 5G reached the Indian market in September 2025. Contemporary coverage gives different exact days. The prices below are reported early selling prices; the respective list prices were ₹19,999 and ₹21,499.",
+    "launchurl": "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/vivo-y31-5g-featuring-snapdragon-4-gen-2-processor-50mp-main-camera-6500-mah-battery-and-more-officially-unveiled-in-india-at-inr-14999-starting-price/",
+    "launchprices": [
+      [
+        "4 GB + 128 GB",
+        "₹14,999"
+      ],
+      [
+        "6 GB + 128 GB",
+        "₹16,499"
+      ]
+    ],
+    "storecaveat": "These links identify the shown variants, not current stock, a verified checkout quote or a discount. The vivo store also shows later options; the historical prices above cover the two documented launch variants.",
+    "oem": "https://www.vivo.com/in/products/param/y31-5g?id=767",
+    "gallery": "https://www.vivo.com/in/products/y31-5g",
+    "stores": [
+      [
+        "vivo · India store",
+        "https://shop.vivo.com/in/product/10323"
+      ],
+      [
+        "Flipkart · Coral Green 6/128",
+        "https://www.flipkart.com/vivo-y31-5g-green-128-gb/p/itm5337e173eced8"
+      ],
+      [
+        "Croma · Diamond Green 4/128",
+        "https://www.croma.com/vivo-y31-5g-4gb-ram-128gb-diamond-green-/p/318679"
+      ],
+      [
+        "Croma · Diamond Green 6/128",
+        "https://www.croma.com/vivo-y31-5g-6gb-ram-128gb-diamond-green-/p/318684"
+      ],
+      [
+        "Amazon · Blush Red 6/128",
+        "https://www.amazon.in/dp/B0H3KZHC8L"
+      ]
+    ],
+    "faqs": [
+      [
+        "Is IP68/IP69 a reason to use it underwater?",
+        "No. The ratings cover specified immersion or water-jet tests. They are not an underwater-use recommendation or a promise of liquid-damage coverage. <a href=\"https://www.vivo.com/in/products/param/y31-5g?id=767\">Source</a>."
+      ],
+      [
+        "Does the Y31 have AMOLED or Full HD+?",
+        "No. It has a 6.68-inch HD+ LCD. Up to 120 Hz can help scrolling, but it does not increase picture resolution. <a href=\"https://www.vivo.com/in/products/param/y31-5g?id=767\">Source</a>."
+      ],
+      [
+        "Is the 44 W charger in the box?",
+        "vivo lists a charger in the standard India box. Peak charging requires compatible equipment; confirm the exact seller pack and do not assume a full-charge duration. <a href=\"https://www.vivo.com/in/products/param/y31-5g?id=767\">Source</a>."
+      ],
+      [
+        "Is the Y31 good for BGMI?",
+        "It can be considered for casual play, but its Snapdragon 4 Gen 2 and eMMC storage are not the main reasons to buy it. We have no tested FPS result. <a href=\"https://www.vivo.com/in/products/param/y31-5g?id=767\">Source</a>."
+      ],
+      [
+        "Does it support Jio and Airtel 5G?",
+        "The India band list includes n28B and n78. Check your carrier’s coverage, plan and device software where you will use the phone. <a href=\"https://www.vivo.com/in/products/param/y31-5g?id=767\">Source</a>."
+      ],
+      [
+        "Does it have OIS, ultrawide or 4K video?",
+        "Do not buy it expecting these. The India sheet documents the 50 MP main camera, secondary rear sensor and 8 MP selfie camera, but it does not establish those capabilities. <a href=\"https://www.vivo.com/in/products/param/y31-5g?id=767\">Source</a>."
+      ],
+      [
+        "What about security updates?",
+        "vivo lists the Y31 5G on its global monthly security schedule. That is not a promise of the exact update day in India; check the device’s actual patch date before buying. <a href=\"https://www.vivo.com/en/security\">Source</a>."
+      ],
+      [
+        "Is this the same as Y31 Pro 5G?",
+        "No. The Pro uses Dimensity 7300, a Full HD+ LCD and UFS 3.1 storage. Compare the precise variant rather than relying on the shared Y31 name. <a href=\"https://www.vivo.com/in/products/param/y31-pro-5g\">Source</a>."
+      ]
+    ],
+    "storeobs": ""
+  },
+  "/phones/apple-iphone-17/": {
+    "name": "Apple iPhone 17",
+    "slug": "apple-iphone-17",
+    "hook": "The standard iPhone gets two upgrades you notice without buying a Pro: smoother 120 Hz ProMotion scrolling and 256 GB in the base model. The main limitation for photographers is that there is no dedicated telephoto lens.",
+    "pick": "Start with 256 GB. Pay for 512 GB if you regularly shoot a lot of 4K video or keep large downloads offline. If zoom or fast wired file transfers matters more than storage, compare the Pro before choosing.",
+    "launch": "Apple introduced iPhone 17 on 9 September 2025. India pre-orders opened 12 September and first sale was 19 September 2025.",
+    "launchurl": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/",
+    "launchprices": [
+      [
+        "256 GB",
+        "₹82,900 · Apple India announcement"
+      ]
+    ],
+    "storecaveat": "The Flipkart and Croma links identify the model but do not verify today’s delivered price, stock, or bank eligibility. The Amazon link is a search, not an exact verified listing.",
+    "oem": "https://www.apple.com/in/iphone-17/specs/",
+    "gallery": "https://www.apple.com/in/iphone-17/",
+    "stores": [
+      [
+        "Check Apple India",
+        "https://www.apple.com/in/shop/buy-iphone/iphone-17"
+      ],
+      [
+        "Flipkart · Black 256 GB",
+        "https://www.flipkart.com/apple-iphone-17/p/itm6eb39da622cdd"
+      ],
+      [
+        "Croma · Black 256 GB",
+        "https://www.croma.com/a/p/324530"
+      ],
+      [
+        "Search Amazon",
+        "https://www.amazon.in/s?k=Apple+iPhone+17+256GB"
+      ]
+    ],
+    "faqs": [],
+    "storeobs": "Apple India displayed ₹99,900 for 256 GB and ₹1,24,900 for 512 GB on 16 December 2026. These are Apple Store prices, not matched marketplace prices or checkout totals."
+  },
+  "/phones/india-sales-coverage-2026/vivo-y21-5g/": {
+    "name": "vivo Y21 5G",
+    "slug": "vivo-y21-5g",
+    "hook": "The Y21 keeps the Y11’s 6,500 mAh battery but lifts charging from 15 W to 44 W and offers up to 8 GB of physical RAM. Choose it for quicker top-ups and app switching, not a sharper screen.",
+    "pick": "Start with 6 GB + 128 GB if you keep several apps open. The 8 GB version is worth a small premium for more memory, but its storage is still 128 GB.",
+    "launch": "vivo announced India availability on 25 March 2026 for the three 128 GB versions below. The maker’s store now also lists a 4 GB + 64 GB option, which was not in the original launch list.",
+    "launchurl": "https://vivonewsroom.in/press-release/vivo-unveils-y21-5g-and-y11-5g-designed-for-endurance-with-long-lasting-battery-and-military-grade-durability/",
+    "launchprices": [
+      [
+        "4 GB + 128 GB",
+        "₹18,999"
+      ],
+      [
+        "6 GB + 128 GB",
+        "₹20,999"
+      ],
+      [
+        "8 GB + 128 GB",
+        "₹22,999"
+      ]
+    ],
+    "storecaveat": "Use the precise seller colour and RAM/storage when checking. No confirmed matching Flipkart price is shown because the listing title and variant selector disagreed. The 64 GB pack does not inherit a 128 GB launch price.",
+    "oem": "https://www.vivo.com/in/products/param/y21-5g",
+    "gallery": "https://www.vivo.com/in/products/y21-5g",
+    "stores": [
+      [
+        "vivo · 4/128 Champagne Gold",
+        "https://shop.vivo.com/in/product/10340"
+      ],
+      [
+        "vivo · 4/128 Straw Gold",
+        "https://shop.vivo.com/in/product/10360"
+      ],
+      [
+        "Croma · 4/128 Champagne Gold",
+        "https://www.croma.com/vivo-y21-5g-4gb-ram-128gb-champagne-gold-/p/322046"
+      ],
+      [
+        "Croma · 6/128 Champagne Gold",
+        "https://www.croma.com/vivo-y21-5g-6gb-ram-128gb-champagne-gold-/p/322048"
+      ],
+      [
+        "Croma · 8/128 Champagne Gold",
+        "https://www.croma.com/vivo-y21-5g-8gb-ram-128gb-champagne-gold-/p/322050"
+      ],
+      [
+        "Search Flipkart",
+        "https://www.flipkart.com/search?q=vivo%20Y21%205G"
+      ],
+      [
+        "Search Amazon",
+        "https://www.amazon.in/s?k=vivo+Y21+5G"
+      ]
+    ],
+    "faqs": [
+      [
+        "Does 8 GB + 8 GB mean 16 GB of physical RAM?",
+        "No. The extra amount is Extended RAM, which uses storage. Wisely compare the physical number on the exact listing. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "How fast does it charge, and is a charger supplied?",
+        "It supports up to 44 W, and vivo lists a charger in the India box. Confirm the seller pack; no full-charge time was verified. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Is the display AMOLED?",
+        "No. It is an HD+ LCD with up to 120 Hz refresh. The higher refresh rate can make scrolling smoother but does not make the screen sharper. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Is it a gaming phone?",
+        "The Dimensity 6300 is a practical choice for casual gaming, not proof of sustained high frame rates. vivo lists no gyroscope for this India model. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Does it have OIS or an ultrawide camera?",
+        "vivo lists a 50 MP main camera and an auxiliary sensor, not a dedicated ultrawide. OIS is not stated. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Can it go in water?",
+        "No. IP65 means dust-tight and water-jet resistance under lab conditions, not immersion protection. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Does it support NFC or two SIMs with a memory card?",
+        "No NFC. On the documented 128 GB India packs, the second SIM and microSD share one slot. Do not assume the same tray for a separately listed pack without checking. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ],
+      [
+        "Will it get regular security patches?",
+        "vivo lists the Y21 5G on its global monthly security list. That does not establish an India-specific end date. <a href=\"https://www.vivo.com/en/security\">Source</a>."
+      ],
+      [
+        "Is this the older Y21 4G or vivo V21 5G?",
+        "Neither. Look for the exact name Y21 5G and confirm the memory, storage and seller pack before ordering. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
+      ]
+    ],
+    "storeobs": "On 16 December 2026, vivo India showed ₹18,999 for 4/128 GB Champagne Gold but marked it unavailable, and showed ₹23,999 for 4/128 GB Straw Gold on a separate public listing. Neither was checked at a delivery PIN or checkout."
+  }
+}
