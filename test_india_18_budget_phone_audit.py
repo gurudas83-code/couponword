@@ -271,6 +271,12 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertIn('href="/phones/under-15000/lava-virat-v1-pro-5g/"', page)
         self.assertLess(page.index('id="box-and-protection"'), page.index('id="before-you-pay"'))
+        prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("itm371b7f48b3eb1", prices.split("</tr>")[1])
+        self.assertIn("itm11c9a497c9644", prices.split("</tr>")[2])
+        self.assertEqual(prices.count("₹13,999"), 1)
+        self.assertIn("These are not current prices.", prices)
+        self.assertIn('href="/phones/under-15000/lava-virat-v1-pro-5g/#prices"', page)
 
     def test_z9x_price_first_keeps_variants_and_manufacturer_pack_separate(self):
         from re import findall
