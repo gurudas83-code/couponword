@@ -231,6 +231,21 @@ class AnswersTests(unittest.TestCase):
             if target.fragment:
                 self.assertIn(f'id="{target.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_english_5000mah_distinguishes_models_from_dated_variant_records(self):
+        en = (PUBLIC / "answers/5000mah-battery-phone-under-20000/index.html").read_text(encoding="utf-8")
+        quick = en.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        table = en.split('id="battery-compare"', 1)[1].split("</section>", 1)[0]
+        method = en.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+        records = en.split('id="battery-models"', 1)[1].split('id="answer-checks"', 1)[0]
+        self.assertIn("14 models across 15 dated variant records", quick)
+        self.assertEqual(table.count('<th scope="row">'), 14)
+        self.assertEqual(records.count('<article class="answer-model">'), 15)
+        self.assertIn("same clip, brightness and network", method)
+        self.assertIn("in.nothing.tech/products/cmf-phone-1", method)
+        self.assertIn("sm-a066bzadins", method)
+        self.assertNotIn("Fastest wired charging", table)
+        self.assertNotIn("that fact does not establish an AMOLED screen", en)
+
     def test_hindi_5000mah_guide_compares_equal_capacity_and_links_models(self):
         path = "answers/5000mah-battery-phone-under-20000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))

@@ -1182,6 +1182,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     battery_carry_hi = hi and norm(g["query"]) == "7000mah battery phone under 30000"
 
     same_capacity_hi = hi and norm(g["query"]) == "5000mah battery phone under 20000"
+    same_capacity_en = not hi and norm(g["query"]) == "5000mah battery phone under 20000"
+    if same_capacity_en:
+        from python.phone_research_pages import clean_title
+        model_count = len({clean_title(display_model_title(row)).casefold() for row in rows})
 
     def same_capacity_link(card):
         key = card["model_key"]
@@ -1386,6 +1390,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 "affect how much charge you get in a short break.")
         reviewed = "2026-12-17"
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
+    if same_capacity_en and rows:
+        lead = ("A 5,000 mAh battery is a starting filter, not a promise about how long the phone will last. "
+                "The comparison uses saved prices for Indian variants below ₹20,000, not current offers.")
+        direct = (f"Compare {model_count} models across {len(rows)} dated variant records. For calls and messages, "
+                  "look for a test that includes standby. For maps or hotspot use, compare battery drain in that task. "
+                  "If short charging breaks matter most, look for measured 20–80% charging times.")
     if gaming_budget_hi:
         reviewed = "2026-12-15"
         lead = ("₹20,000 से कम में गेमिंग फ़ोन चाहिए? पहले चिपसेट देखें, फिर अपने गेम में मिलने वाली सेटिंग। "
@@ -1556,7 +1566,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body += compact.width_table()
     if guide and rows:
         section_prefix, decision_guide = guide
-        body+=decision_guide(rows,hi)
+        if not same_capacity_en:
+            body+=decision_guide(rows,hi)
     if target_query and rows:
         from python.fiveg_30000_evidence import dedicated_specs_path, hindi_model_detail
 
@@ -1754,6 +1765,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                               "Charging watts are manufacturer ratings, not measured refill times.</caption>", overview, count=1)
             overview = re.sub(r">[–—-]</td>", ">Not confirmed</td>", overview)
             notes = []
+        if same_capacity_en:
+            notes = []
+            overview = re.sub(r"<caption>.*?</caption>",
+                              "<caption>One row per model. Sorted by listed battery capacity, not measured runtime.</caption>",
+                              overview, count=1)
+            overview = re.sub(r">[–—-]</td>", ">Not confirmed</td>", overview)
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
@@ -1886,6 +1903,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://www.realme.com/in/realme-p3-pro/specs">realme India</a> P3 Pro के लिए 80 W SUPERVOOC '
                 'और सामान्य बॉक्स में 80 W अडैप्टर व USB-C केबल दर्ज करता है। '
                 'ये कंपनियों की जानकारी है; हमने घर के अलग-अलग चार्जरों की स्पीड नहीं मापी है।</p></section>'
+            )
+        elif same_capacity_en:
+            body += (
+                '<section id="answer-method"><h2>Two 5,000 mAh phones: how to compare runtime</h2>'
+                '<p><a href="https://in.nothing.tech/products/cmf-phone-1">Nothing India lists CMF Phone 1 at 5,000 mAh</a>, '
+                'as does <a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/">'
+                'Samsung India for Galaxy A06 5G</a>. Neither spec tells you which will last longer.</p>'
+                '<p>Pick one test that matches your day. For video, look for the same clip, brightness and network. '
+                'For maps or hotspot, look for the same route or data load and similar signal strength. '
+                'Compare battery percentage used over the same time, not one phone’s standby time against the other’s video time. '
+                'Coupon World did not run these tests.</p><p><a href="/seo/battery-mah-vs-real-runtime.html">Read the battery runtime guide</a>.</p></section>'
             )
         elif same_capacity_hi:
             body += (
@@ -2143,6 +2171,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         shown=len(rows) if expanded else (min(len(rows),4) if norm(g["query"]) == "5g mobile under 30000" else min(len(rows),6))
         all_shown=shown==len(rows)
         heading=(("इस फोन की पूरी जानकारी" if shown==1 else "दोनों फोन की पूरी जानकारी" if shown==2 else "सभी "+str(shown)+" फोन की पूरी जानकारी") if hi else ("Full sourced specs for this phone" if shown==1 else "Full sourced specs for both phones" if shown==2 else "Full sourced specs for all "+str(shown)+" phones")) if all_shown else ("पहले "+str(shown)+" फोन की पूरी जानकारी" if hi else "Full sourced specs for the first "+str(shown))
+        if same_capacity_en:
+            heading = f"Sourced specifications for {len(rows)} dated variant records"
         if battery_priority:
             heading = "शोध के पुराने मॉडल रिकॉर्ड" if hi else "Saved model research"
         section_id=f' id="{section_prefix}-models"' if guide else ''
@@ -2169,7 +2199,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         if battery_priority:
             body += '</details>'
     body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
-    sources=[] if not hi and norm(g["query"]) in BATTERY_CAPACITY_EN else _relevant_sources(g,rows,focus)
+    sources=[] if not hi and (norm(g["query"]) in BATTERY_CAPACITY_EN or same_capacity_en) else _relevant_sources(g,rows,focus)
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
                +''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in sources)+'</ul></section>')
@@ -2283,6 +2313,9 @@ def publish_answers(destination):
                 search_summary=(("₹18,000 से कम के स्टूडेंट फ़ोन: RAM, स्टोरेज, 5G, डिस्प्ले, चार्जिंग और अपडेट की तुलना। कीमत और डिलीवरी स्टोर पर जाँचें।" if hi
                                  else "Compare India student phones under ₹18,000 by RAM, storage, display, 4G/5G, charging and security updates. Check the exact retailer listing.")
                                 if student_focus else meta_description(title,rows,hi))
+                if not hi and buyer_query == "5000mah battery phone under 20000":
+                    search_summary = ("Compare 5,000 mAh and larger phones with dated India prices below ₹20,000. "
+                                      "See how to compare runtime for your own use and check charging.")
                 if hi and buyer_query == "phone for bgmi under 30000":
                     search_summary = "₹30,000 तक BGMI फ़ोन चुनें: स्क्रीन के Hz, गेम में 90 FPS का विकल्प और लंबे मैच में मापा FPS अलग-अलग जाँचें।"
                 if hi and buyer_query == TARGET_5G_30000:
