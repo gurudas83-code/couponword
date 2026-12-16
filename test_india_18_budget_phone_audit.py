@@ -278,6 +278,19 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn("These are not current prices.", prices)
         self.assertIn('href="/phones/under-15000/lava-virat-v1-pro-5g/#prices"', page)
 
+    def test_virat_shopper_panel_does_not_claim_unverified_market_data(self):
+        path = Path(__file__).parent / "public/phones/under-15000/lava-virat-v1-5g/index.html"
+        page = path.read_text(encoding="utf-8")
+        panel = page.split('id="bank-offers"', 1)[1].split("</section>", 1)[0]
+        for entry in ("itm371b7f48b3eb1", "itm11c9a497c9644", "Search Amazon India for LXX528", "No exact match verified here"):
+            self.assertIn(entry, panel)
+        self.assertNotIn("₹", panel)
+        self.assertNotIn("aggregateRating", page)
+        self.assertIn("dedicated memory-card slot", page)
+        self.assertIn("six months for in-box accessories", page)
+        self.assertIn("n1/n3/n5/n8/n28/n40/n77/n78", page)
+        self.assertIn("https://www.lavamobiles.com/smartphones/virat-v1-5g", page)
+
     def test_z9x_price_first_keeps_variants_and_manufacturer_pack_separate(self):
         from re import findall
         path = Path(__file__).parent / "public/phones/under-15000/iqoo-z9x-5g/index.html"
