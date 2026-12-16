@@ -5,6 +5,10 @@ from urllib.parse import urlsplit
 TITLE = "Redmi 15 5G price in India: variants, 7,000 mAh battery and charger"
 META = "Compare Redmi 15 5G India variants and dated Flipkart amounts. See the included 33 W charger, 18 W reverse charging, specifications and alternatives."
 
+RELIANCE_6_128 = "https://www.reliancedigital.in/product/redmi-15-5g-128-gb-6-gb-ram-frosted-white-mobile-phone-mev4jf-9347780"
+RELIANCE_8_256 = "https://www.reliancedigital.in/product/redmi-15-5g-256-gb-8-gb-ram-frosted-white-mobile-phone-mev4pr-9347782"
+AMAZON_SEARCH = "https://www.amazon.in/s?k=Redmi+15+5G"
+
 
 def supports(model, checked):
     """Bind the paired dated amounts to the exact audited listing record."""
@@ -35,15 +39,20 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <figure class="audit-phone-illustration"><img src="{e(image)}" alt="{e(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{n} price and India variants</h2>
 <div class="r15-table" role="region" aria-label="{n} variant prices" tabindex="0"><table>
-<caption>Flipkart observations from {d} IST, not checkout quotes</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead><tbody>
-<tr><th scope="row">6 GB + 128 GB</th><td>₹{amount:,} · Frosted White<br><a href="{listing}">Check the selected Flipkart variant</a></td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 256 GB</th><td>₹26,441 · older selector observation</td><td>No exact price verified</td></tr>
+<caption>India variants and retailer pages</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Exact retailer page</th></tr></thead><tbody>
+<tr><th scope="row">6 GB + 128 GB · Frosted White</th><td><a href="{RELIANCE_6_128}">View on Reliance Digital</a> (listed as unavailable online when checked)</td></tr>
+<tr><th scope="row">8 GB + 256 GB · Frosted White</th><td><a href="{RELIANCE_8_256}">Check price on Reliance Digital</a></td></tr>
 </tbody></table></div>
-<p id="buyer-variants"><a href="{maker}">Xiaomi India’s sheet</a> lists 6 GB + 128 GB and 8 GB + 256 GB. 8 GB / 128 GB was reported at launch, but is not in the reviewed OEM variant list. The retailer link can open the 8/256 option despite the 128 GB URL. Check the selected RAM/storage and final total. No checkout PIN was verified.</p>
+<p><a href="{listing}">Open the Flipkart variant selector</a> · <a href="{AMAZON_SEARCH}">Search on Amazon</a>. These links do not guarantee the selected variant. Match the colour, RAM and storage before using any displayed price.</p>
+<p id="buyer-variants"><a href="{maker}">Xiaomi India’s sheet</a> lists 6 GB + 128 GB and 8 GB + 256 GB. 8 GB / 128 GB was reported at launch, but is not in the reviewed OEM variant list.</p>
+<details id="recorded-price"><summary>Earlier Flipkart prices · <time datetime="{d}">{d} IST</time></summary><ul>
+<li>₹{amount:,} for 6 GB / 128 GB · Frosted White.</li>
+<li>₹26,441 for 8 GB / 256 GB (retailer selector observation).</li></ul>
+<p>These are not current prices. No checkout PIN was verified. Flipkart may reopen on a different variant.</p></details>
 <details><summary>Historical launch prices</summary><p><a href="{e(model["launch_source"])}">India launch {e(model["launch_date"])}</a> · first sale {e(model["sale_date"])}. Historical launch price: {e(model["historical_launch_price"])} This is not current pricing.</p></details></section>
 <section id="bank-offers"><h2>Bank offers and coupons</h2><p>No current instant bank discount or coupon was verified. Neither dated Flipkart price is below ₹15,000. Check the exact variant before comparing card offers or exchange.</p>
-<p><a class="compare-button" href="{listing}">Check the Flipkart listing</a></p></section>
+<p><a class="compare-button" href="{listing}">Open the Flipkart variant selector</a></p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="r15-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want a 7,000 mAh typical battery in a phone that can also lend up to 18 W of power to a compatible wired device.</li>
@@ -75,7 +84,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <p><a href="https://www.mi.com/in/product/redmi-15c-5g/specs/">Redmi 15C 5G</a> has a 6,000 mAh typical battery and an HD+ screen; both Redmis list a 33 W adapter, but the 15C lists 10 W reverse. <a href="https://www.motorola.in/smartphones-moto-g37-power/p">moto g37 power</a> is another listed 7,000 mAh phone. Compare exact variants and current payable amounts; capacities are not runtime measurements.</p>
 <div class="r15-table" role="region" aria-label="{n} compared with two alternatives" tabindex="0"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{n}</th><th scope="col"><a href="{hub}redmi-15c-5g/">Redmi 15C 5G</a></th><th scope="col"><a href="{hub}moto-g37-power/">moto g37 power</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated references above</td><td>See its dated references</td><td>See its dated references</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check retailer pages</a></td><td><a href="{hub}redmi-15c-5g/#india-price-availability">Check retailer pages</a></td><td><a href="{hub}moto-g37-power/#prices">Check retailer pages</a></td></tr>
 <tr><th scope="row">Processor</th><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td><td>Dimensity 6400</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>7,000 mAh typical</td><td>6,000 mAh typical</td><td>7,000 mAh listed</td></tr></tbody></table></div></section>
