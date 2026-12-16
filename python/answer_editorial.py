@@ -634,7 +634,7 @@ FOCUS.update({
     "क्या IP69, IP68 से बेहतर है?",
     "दोनों अलग चीज़ें जाँचते हैं। IP68 पानी में डूबे रहने के बारे में है; IP69 गरम, तेज़ धार वाले पानी के बारे में। जिस फोन पर दोनों लिखे हैं, उसकी दोनों जाँच हुई है। सिर्फ़ IP69 वाले फोन की पानी में डुबोने की जाँच ज़रूरी नहीं कि हुई हो।")]),
  "6000mah battery phone under 20000": _f(
-  "Under ₹20,000, a 6000 mAh or bigger battery is now common, and it usually means a full day of heavy use with something left over. This page lists the phones in our records that state at least 6000 mAh, biggest first, with charging speed next to it so you can see how long a refill takes.",
+  "These phones have a maker-listed battery of at least 6,000 mAh and a saved India price below ₹20,000. Battery capacity helps narrow the list; it does not tell you how many hours a phone lasts or how long a top-up takes.",
   "₹20,000 से कम में अब 6000 mAh या उससे बड़ी बैटरी आम है, और आमतौर पर इससे भारी इस्तेमाल में भी पूरा दिन निकल जाता है। यह पेज हमारे रिकॉर्ड के वे फोन दिखाता है जिनकी कंपनी कम से कम 6000 mAh लिखती है, सबसे बड़ी पहले, और साथ में चार्जिंग स्पीड भी ताकि दिखे कि दोबारा भरने में कितना समय लगेगा।",
   ["battery", "charging"], ["battery", "charging", "screen", "chip"], ["battery", "charging"],
   [("Does a bigger battery always last longer?",
@@ -646,7 +646,7 @@ FOCUS.update({
     "क्या बड़ी बैटरी वाले फोन भारी होते हैं?",
     "आमतौर पर थोड़ा। अगर फोन किसी ऐसे के लिए है जो लंबी कॉल पर हाथ में पकड़ते हैं, तो कंपनी के पेज पर वज़न देख लें।")]),
  "7000mah battery phone under 30000": _f(
-  "7000 mAh and above is the new big-battery class, and several phones under ₹30,000 now state it. This page lists them biggest first, with charging speed next to the battery because a bigger battery takes longer to fill. Note how much the charging watts vary between them.",
+  "Compare phones with at least 7,000 mAh and a saved India price below ₹30,000. The table puts capacity first and shows the maker’s rated charging power separately. Neither number is a measured runtime or refill time.",
   "7000 mAh और उससे ऊपर बड़ी बैटरी की नई श्रेणी है, और ₹30,000 से कम के कई फोन अब इसे लिखते हैं। यह पेज उन्हें सबसे बड़ी बैटरी से क्रम में दिखाता है, और साथ में चार्जिंग स्पीड भी, क्योंकि बड़ी बैटरी भरने में ज़्यादा समय लेती है। देखें कि इनमें चार्जिंग वॉट कितने अलग हैं।",
   ["battery", "charging"], ["battery", "charging", "screen", "chip"], ["battery", "charging"],
   [("Why is a 7000 mAh phone I know missing?",
@@ -654,7 +654,7 @@ FOCUS.update({
     "मेरा जाना-पहचाना 7000 mAh फोन यहाँ क्यों नहीं है?",
     "हम फोन तभी दिखाते हैं जब कंपनी के India पेज पर बैटरी लिखी हो और ₹30,000 से कम की तारीख़ वाली कीमत हमारे पास हो। 7000 mAh वाले और फोन भी हो सकते हैं; वे अभी हमारे जाँचे रिकॉर्ड में नहीं हैं।"),
    ("Is it safe to charge a big battery overnight?",
-    "Phones stop charging when full. Use the charger that came with the phone or one the maker recommends, and avoid charging under a pillow, where heat builds up.",
+    "Follow the phone maker’s charging instructions. Use compatible equipment and charge on a firm, ventilated surface, not under a pillow or blanket.",
     "क्या बड़ी बैटरी रात भर चार्ज करना ठीक है?",
     "फोन भर जाने पर चार्जिंग रोक देता है। फोन के साथ आया या कंपनी का सुझाया चार्जर इस्तेमाल करें, और तकिये के नीचे चार्ज न करें, वहाँ गर्मी बढ़ती है।")]),
 })

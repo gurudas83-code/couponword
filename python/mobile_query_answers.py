@@ -212,6 +212,9 @@ CAMERA_30K_EN = "camera sabse acha under 30k"
 CAMERA_20K_EN = "camera mast hona chahiye 20k tak"
 OIS_30K_EN = "ois camera phone under 30000"
 CHARGING_30K_EN = "fast charging phone under 30000"
+BATTERY_20K_EN = "6000mah battery phone under 20000"
+BATTERY_30K_EN = "7000mah battery phone under 30000"
+BATTERY_CAPACITY_EN = {BATTERY_20K_EN, BATTERY_30K_EN}
 CHARGING_30K_SOURCES = {
     "oppo|reno12": (80, "https://www.oppo.com/in/smartphones/series-reno/reno12/"),
     "nothing|phone 3a": (50, "https://in.nothing.tech/products/phone-3a"),
@@ -906,6 +909,16 @@ def _direct_line(g,rows,focus,hi):
                 "manufacturer-confirmed main-camera OIS and a dated price below ₹30,000. Start with real samples: "
                 "a steady night scene for hand shake, and a moving person for motion blur. OIS helps with the first, "
                 "but a faster shutter or better light matters more for the second. Check today's price for the exact variant.")
+    if not hi and norm(g["query"]) == BATTERY_20K_EN:
+        return (f"{n} models meet the capacity filter in our dated India price records. "
+                "The 7,000 mAh OnePlus N6 Lite (4G) and realme NARZO 100 Lite 5G both list 15 W charging. "
+                "If you often charge in short breaks, compare the listed 45 W alternatives below. "
+                "Check the exact variant’s price before buying.")
+    if not hi and norm(g["query"]) == BATTERY_30K_EN:
+        return (f"{n} models meet the capacity filter in our dated India price records. "
+                "The realme NARZO 100x 5G and P4R 5G both list 8,000 mAh. "
+                "If short top-ups matter, compare the 7,000 mAh OPPO K13 Turbo, rated at 80 W with compatible equipment. "
+                "The prices are saved records, not current checkout totals.")
     if not hi and norm(g["query"]) == CHARGING_30K_EN:
         fast = sum(_charging_65w(c) for c in rows)
         return (f"Start with {fast} of {n} documented models rated at 65 W or more with a compatible charger. "
@@ -942,6 +955,10 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
                 '<p>The Galaxy F70 Pro 5G (6 GB / 128 GB) showed ₹37,999 in our newer 13 Dec record, so it is not '
                 'in the under-₹30,000 table. Include the cost of any adapter or cable you need. '
                 '<a href="/answers/fast-charging-phone-under-25000/">See the tighter ₹25,000 charging shortlist</a>.</p></section>')
+    if not hi and norm(g["query"]) in BATTERY_CAPACITY_EN:
+        return ('<section class="answer-step"><h2>Check the exact price before stretching your budget</h2>'
+                '<p>Compare the same memory configuration at today’s unconditional price. Do not count a bank-card '
+                'offer or the value of an exchange unless it actually applies at checkout.</p></section>')
     if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
         shown={display_model_title(c).casefold() for c in rows}
         more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
@@ -1731,6 +1748,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             overview += ('<p>Maker ratings: <a href="https://www.oppo.com/in/smartphones/series-reno/reno12/">'
                          'OPPO Reno12: 80 W SUPERVOOC</a> · <a href="https://in.nothing.tech/products/phone-3a">'
                          'Nothing Phone (3a): 50 W</a>.</p>')
+        if not hi and norm(g["query"]) in BATTERY_CAPACITY_EN:
+            overview = re.sub(r"<caption>.*?</caption>",
+                              "<caption>Saved under-budget models, sorted by maker-listed battery capacity. "
+                              "Charging watts are manufacturer ratings, not measured refill times.</caption>", overview, count=1)
+            overview = re.sub(r">[–—-]</td>", ">Not confirmed</td>", overview)
+            notes = []
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
@@ -2008,6 +2031,29 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '</ul><p>ये निर्माता की सामान्य पैक सूचियाँ हैं। जिस विक्रेता से ले रहे हैं, उसके पैक की “In the Box” जानकारी मिलाएँ। '
                 'वॉट न लिखे हों तो बॉक्स या अडैप्टर का लेबल देखकर ही मानें।</p></section>'
             )
+        elif not hi and norm(g["query"]) == BATTERY_20K_EN:
+            body += ('<section id="answer-method"><h2>Choose for your day, not the biggest number</h2><ul>'
+                     '<li><strong>Away from a plug:</strong> Compare similar-use runtime, brightness and network. '
+                     '<a href="https://www.oneplus.in/n6-lite/specs">OnePlus India</a> and '
+                     '<a href="https://www.realme.com/in/realme-narzo-100-lite-5g/specs">realme India</a> list 7,000 mAh typical '
+                     'for their two models, but the OnePlus is 4G and the realme supports 5G.</li>'
+                     '<li><strong>Short charging breaks:</strong> '
+                     '<a href="https://www.oppo.com/in/smartphones/series-k/k14x-5g/specs/">OPPO K14x 5G</a>, '
+                     '<a href="https://www.oppo.com/in/smartphones/series-a/a5-5g/specs/">OPPO A5 5G</a> and '
+                     '<a href="https://www.realme.com/in/realme-p3-5g/specs">realme P3 5G</a> list up to 45 W. '
+                     'Compare measured 20–80% times with compatible equipment, not just the equal ratings.</li></ul></section>')
+        elif not hi and norm(g["query"]) == BATTERY_30K_EN:
+            body += ('<section id="answer-method"><h2>Choose between capacity and short top-ups</h2><ul>'
+                     '<li><strong>Largest listed capacity:</strong> '
+                     '<a href="https://www.realme.com/in/realme-narzo-100x-5g/specs">NARZO 100x 5G</a> and '
+                     '<a href="https://www.realme.com/in/realme-p4r-5g/specs">P4R 5G</a> tie at 8,000 mAh typical and 45 W.</li>'
+                     '<li><strong>Middle ground:</strong> '
+                     '<a href="https://www.iqoo.com/in/products/param/z11x">iQOO Z11x</a> and '
+                     '<a href="https://www.vivo.com/in/products/param/t5x?id=819">vivo T5x 5G</a> list 7,200 mAh and 44 W.</li>'
+                     '<li><strong>Short breaks:</strong> '
+                     '<a href="https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/">OPPO K13 Turbo</a> lists '
+                     '7,000 mAh and up to 80 W SUPERVOOC. Check the adapter and cable, then compare measured 20–80% top-ups '
+                     'under similar conditions.</li></ul></section>')
         elif not hi and norm(g["query"]) == OIS_30K_EN:
             body += ('<section id="answer-method"><h2>Pick the sample that matches your use</h2><ul>'
                      '<li><strong>Night streets or still portraits:</strong> Compare handheld 1× photos from both phones '
@@ -2123,7 +2169,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         if battery_priority:
             body += '</details>'
     body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
-    sources=_relevant_sources(g,rows,focus)
+    sources=[] if not hi and norm(g["query"]) in BATTERY_CAPACITY_EN else _relevant_sources(g,rows,focus)
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
                +''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in sources)+'</ul></section>')

@@ -165,6 +165,27 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_english_battery_capacity_guides_separate_runtime_and_ratings(self):
+        fixtures = (
+            ("6000mah-battery-phone-under-20000", "OnePlus N6 Lite (4G)", "OPPO K14x 5G", "realme P3 5G"),
+            ("7000mah-battery-phone-under-30000", "both list 8,000 mAh", "iQOO Z11x", "80 W SUPERVOOC"),
+        )
+        for slug, quick_wording, first, second in fixtures:
+            with self.subTest(slug=slug):
+                page = (PUBLIC / f"answers/{slug}/index.html").read_text(encoding="utf-8")
+                quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+                table = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+                method = page.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(quick_wording, quick)
+                self.assertIn("not measured refill times", table)
+                self.assertEqual(table.count('<th scope="row">'), 9)
+                self.assertIn(first, method)
+                self.assertIn(second, method)
+                self.assertIn("20–80%", method)
+                self.assertNotIn("Stretching to ", page)
+                self.assertNotIn("Galaxy F70 Pro", page)
+                self.assertNotIn("Fastest wired charging", table)
+
     def test_hindi_battery_30k_compares_pocket_fit_and_links_exact_models(self):
         path = "answers/7000mah-battery-phone-under-30000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
