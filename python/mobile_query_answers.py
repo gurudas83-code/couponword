@@ -210,6 +210,7 @@ TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
 CAMERA_30K_EN = "camera sabse acha under 30k"
 CAMERA_20K_EN = "camera mast hona chahiye 20k tak"
+OIS_30K_EN = "ois camera phone under 30000"
 CAMERA_30K_EN_OIS = {
     "lava|agni 4": "https://www.lavamobiles.com/smartphones/agni-4",
     "oppo|k13 turbo": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
@@ -265,6 +266,14 @@ def _camera_30k_en_rows(rows, focus, cap):
     for card in sort_rows(current, focus["sort"], spec, model_title):
         unique.setdefault(clean_title(display_model_title(card)).casefold(), card)
     return list(unique.values())
+
+def _confirmed_ois_en(g, cards, focus, cap):
+    pool = clean_target_rows(candidates(dict(g, cap=cap, must=[x for x in g["must"] if x != "ois"]), cards))
+    # This discovery alias points to the same Moonlight Silver retailer observation.
+    pool = [c for c in pool if c.get("model_key") != "samsung|galaxy m17 5g mobile sapphire"]
+    rows = _camera_30k_en_rows(pool, focus, cap)
+    return [c for c in rows if _camera_30k_en_cell("ois", metric_value(c, "ois", spec)) == "Yes"]
+
 
 TARGET_5G_20000 = "5g mobile under 20000"
 
@@ -786,7 +795,8 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
     graph={"@context":"https://schema.org","@graph":[schema,article,breadcrumb]}
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
     camera_mobile = not hi and path in {"/answers/camera-sabse-acha-under-30k/",
-                                        "/answers/camera-mast-hona-chahiye-20k-tak/"}
+                                        "/answers/camera-mast-hona-chahiye-20k-tak/",
+                                        "/answers/ois-camera-phone-under-30000/"}
     page_css = CAMERA_30K_MOBILE_STYLE if camera_mobile else ""
     page_body = '<body class="camera-30k">' if camera_mobile else "<body>"
     related_label="इस जवाब से जुड़े पेज" if hi else "Related Coupon World pages"
@@ -861,6 +871,11 @@ def _direct_line(g,rows,focus,hi):
                 "OIS helps with hand shake, not a moving subject. If you mostly photograph children "
                 "or pets indoors, compare moving-subject samples, not just megapixels. "
                 "We haven’t tested the cameras or verified today’s checkout prices.")
+    if not hi and norm(g["query"]) == OIS_30K_EN:
+        return (f"{n} distinct models in our saved India price records meet both conditions: "
+                "manufacturer-confirmed main-camera OIS and a dated price below ₹30,000. Start with real samples: "
+                "a steady night scene for hand shake, and a moving person for motion blur. OIS helps with the first, "
+                "but a faster shutter or better light matters more for the second. Check today's price for the exact variant.")
     if not hi and norm(g["query"]) == CAMERA_20K_EN:
         confirmed = sum(_camera_30k_en_cell("ois", metric_value(c, "ois", spec)) == "Yes" for c in rows)
         evidence = (f"{confirmed} of {n} documented models have manufacturer-confirmed main-camera OIS."
@@ -882,6 +897,11 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
     out=[]
     have={c['model_key'] for c in rows}
     cap=g.get('cap')
+    if not hi and norm(g["query"]) == OIS_30K_EN:
+        return ('<section class="answer-step"><h2>Why some models are not listed</h2>'
+                '<p>The newer saved price for the Galaxy F70 Pro 5G (6 GB / 128 GB) was ₹37,999 on 13 Dec, '
+                'so it is not in the under-₹30,000 comparison. A missing model can also mean its optical '
+                'stabilisation or exact-variant price has not been documented.</p></section>')
     if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
         shown={display_model_title(c).casefold() for c in rows}
         more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
@@ -1296,6 +1316,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
+    if not hi and norm(g["query"]) == OIS_30K_EN:
+        lead = ("Optical image stabilisation (OIS) compensates for small camera movements. It can help "
+                "when you shoot a still scene by hand in dim light. It cannot stop a child or pet from moving. "
+                "Use this list as a hardware and budget filter, not a ranking of photo quality.")
     if not hi and norm(g["query"]) == CAMERA_20K_EN:
         lead = ("A ₹20,000 camera budget does not tell you which phone handles indoor motion, faces or video better. "
                 "Start with confirmed hardware, then compare real samples for the two phones you can actually buy. "
@@ -1640,6 +1664,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                          'Samsung India lists no rear OIS for the Galaxy A06 5G (4 GB / 64 GB)</a>.</p>')
             notes = [f"{sum(_camera_30k_en_cell('ois', metric_value(c, 'ois', spec)) == 'Yes' for c in rows)} "
                      f"of {len(rows)} distinct models have manufacturer-confirmed OIS in this shortlist."]
+        if not hi and norm(g["query"]) == OIS_30K_EN:
+            notes = []
+            overview = glance_table(rows, focus['cols'], spec, model_title, link, focus['sort'], limit=len(rows),
+                                    name_for=display_model_title, format_cell=_camera_30k_en_cell)
+            overview = re.sub(r"<caption>.*?</caption>",
+                              "<caption>Models with documented main-camera OIS and an under-₹30,000 dated India price. "
+                              "Megapixel counts are not camera test scores.</caption>", overview, count=1)
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
@@ -1917,6 +1948,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '</ul><p>ये निर्माता की सामान्य पैक सूचियाँ हैं। जिस विक्रेता से ले रहे हैं, उसके पैक की “In the Box” जानकारी मिलाएँ। '
                 'वॉट न लिखे हों तो बॉक्स या अडैप्टर का लेबल देखकर ही मानें।</p></section>'
             )
+        elif not hi and norm(g["query"]) == OIS_30K_EN:
+            body += ('<section id="answer-method"><h2>Pick the sample that matches your use</h2><ul>'
+                     '<li><strong>Night streets or still portraits:</strong> Compare handheld 1× photos from both phones '
+                     'in similar light. Look at fine detail, noise and skin tones.</li>'
+                     '<li><strong>Children, pets or sports:</strong> Compare a moving subject, not a night skyline. '
+                     'Look for a shutter fast enough to freeze movement.</li>'
+                     '<li><strong>Video:</strong> Test the lens and settings you will actually use. '
+                     'For example, <a href="https://www.oppo.com/in/smartphones/series-reno/reno12/specs/">OPPO India lists 4K at 30 fps for the Reno12 rear camera</a>. '
+                     'A rear-camera mode does not guarantee the same setting for each lens.</li></ul>'
+                     '<p><a href="/answers/ois-camera-phone-under-25000/">See the tighter ₹25,000 OIS shortlist</a>.</p></section>')
         elif not hi and norm(g["query"]) == CAMERA_20K_EN:
             body += (
                 '<section id="answer-method"><h2>Three shots to compare before buying</h2><ol>'
@@ -1949,6 +1990,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if not hi and norm(g["query"]) == OIS_30K_EN:
+        faq = ('<section class="answer-faq"><h2>Questions people ask about this</h2>'
+               '<details><summary>Does OIS freeze a moving person?</summary><p>No. OIS steadies the camera. '
+               'Better light and a faster shutter are more useful for freezing movement.</p></details>'
+               '<details><summary>Is a higher megapixel count always better?</summary><p>No. More pixels can help with '
+               'cropping in good light, but the lens, sensor, processing and lighting matter as well.</p></details>'
+               '<details><summary>What if the maker lists only EIS?</summary><p>Electronic stabilisation is not confirmation '
+               'of optical stabilisation. It can help with video, but we do not count it as OIS.</p></details></section>')
     if not hi and norm(g["query"]) == CAMERA_20K_EN:
         faq = faq.replace(esc("Look at the 'what ₹5,000 more adds' section below. If it adds phones with OIS that aren't here, the stretch may be worth it for you."),
                           'If main-camera OIS is non-negotiable, compare the '
@@ -2073,6 +2122,8 @@ def publish_answers(destination):
         for hi in (False,True):
             rows = (_camera_30k_en_rows(original_rows, focus, cap)
                     if not hi and focus and cap and buyer_query in {CAMERA_30K_EN, CAMERA_20K_EN} else original_rows)
+            if not hi and buyer_query == OIS_30K_EN and focus and cap:
+                rows = _confirmed_ois_en(g, cards, focus, cap)
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             if buyer_query == TARGET_5G_30000:
