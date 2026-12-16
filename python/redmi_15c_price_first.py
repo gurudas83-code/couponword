@@ -9,6 +9,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
     if model["exact_variant"] != "4/128 Dusk Purple":
         raise ValueError("Redmi 15C requires the original 4/128 Dusk Purple observation")
     n, d = e(model["name"]), e(checked)
+    product = e(model["reporting"], quote=True)
     amount = model["observed_inr"]
     listing, maker = e(model["listing"], quote=True), e(model["manufacturer"], quote=True)
     links = "".join(f"<li>{x}</li>" for x in sources if x)
@@ -25,19 +26,24 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{n}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail"><div><h1>{n} price in India and variants</h1>
-<p>The 4 GB / 128 GB Dusk Purple listing was ₹{amount:,} on Flipkart on <time datetime="{d}">{d} (IST)</time>, above ₹15,000. This is a dated record, not today's checkout price. Match the full 5G model name.</p></div>
+<p>All three India versions have 128 GB of storage. Choose how much physical RAM you need, and check the exact 5G variant before paying.</p></div>
 <figure class="audit-phone-illustration"><img src="{e(image)}" alt="{e(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{n} price and India variants</h2>
 <div class="r15c-table" role="region" aria-label="{n} variant prices" tabindex="0"><table>
-<caption>Flipkart observations from {d} IST, not checkout quotes</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB / 128 GB</th><td>₹{amount:,} · Dusk Purple<br><a href="{listing}">Check RAM and colour on Flipkart</a></td><td>No exact price verified</td></tr>
-<tr><th scope="row">6 GB / 128 GB</th><td>₹20,185 · Black<br>₹20,334 · Blue</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB / 128 GB</th><td>No exact price verified</td><td>No exact price verified</td></tr></tbody></table></div>
-<p id="buyer-variants">The 4 GB, 6 GB and 8 GB physical RAM options all have 128 GB of internal storage; extra RAM does not increase storage. Flipkart may select a different option from the URL. No current sub-₹15,000 price was verified. No checkout PIN was verified.</p>
-<details><summary>Historical launch prices</summary><p><a href="{e(model["launch_source"])}">India launch {e(model["launch_date"])}</a> · first sale {e(model["sale_date"])}. {e(model["historical_launch_price"])} These are launch references.</p></details></section>
-<section id="bank-offers"><h2>Bank offers and coupons</h2><p>No current instant bank discount or coupon was verified. Check your delivery PIN and the store's final payable amount for the exact variant.</p>
-<p><a class="compare-button" href="{listing}">Check the Flipkart listing</a></p></section>
+<caption>India configurations: physical RAM and storage</caption>
+<thead><tr><th scope="col">Physical RAM</th><th scope="col">Storage</th></tr></thead>
+<tbody><tr><th scope="row">4 GB</th><td>128 GB</td></tr>
+<tr><th scope="row">6 GB</th><td>128 GB</td></tr>
+<tr><th scope="row">8 GB</th><td>128 GB</td></tr></tbody></table></div>
+<p id="buyer-variants">Xiaomi lists 4 GB, 6 GB and 8 GB of physical RAM, and three colours: Dusk Purple, Midnight Black and Moonlight Blue. More RAM does not mean more storage. The Flipkart link opens the model's variant selector; confirm the displayed RAM and colour. <a href="{product}">View Redmi 15C 5G on Xiaomi India</a>.</p>
+<details id="redmi-15c-saved-prices"><summary>Earlier Flipkart records: <time datetime="{d}">{d} (IST)</time></summary>
+<ul><li>4 GB / 128 GB · Dusk Purple: ₹{amount:,}</li>
+<li>6 GB / 128 GB · Midnight Black: ₹20,185</li>
+<li>6 GB / 128 GB · Moonlight Blue: ₹20,334</li></ul>
+<p>These saved amounts were above ₹15,000. They are not current checkout prices. No checkout PIN was verified.</p></details>
+<details id="redmi-15c-launch-prices"><summary>Historical launch prices *</summary><p><a href="{e(model["launch_source"])}">India launch {e(model["launch_date"])}</a> · first sale {e(model["sale_date"])}. {e(model["historical_launch_price"])} Launch prices are not current offers.</p></details></section>
+<section id="bank-offers"><h2>Bank offers and coupons</h2><p>Check the retailer for today's payable price, card offers or coupons for your variant and delivery PIN.</p>
+<p><a class="compare-button" href="{listing}">Check price on Flipkart</a></p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="r15c-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want to keep both SIMs in use and add a microSD card for more photos and downloads.</li><li>You want bigger controls and are happy with a 6.9-inch HD+ display.</li><li>You want a 6,000 mAh typical battery and a 33 W adapter in the standard India box.</li></ul></article>
@@ -67,7 +73,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <p>The <a href="https://www.mi.com/in/product/redmi-17c-5g/specs/">17C</a> starts on Android 16 versus Android 15 for the 15C, but tops out at 6 GB physical RAM. Both list 6,000 mAh typical capacity, a 33 W in-box charger and 10 W wired reverse charging. The <a href="https://www.mi.com/in/product/redmi-15-5g/specs/">Redmi 15 5G</a> has a sharper Full HD+ display and a larger listed battery. Check prices for the exact India variants.</p>
 <div class="r15c-table" role="region" aria-label="{n} compared with two alternatives" tabindex="0"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{n}</th><th scope="col"><a href="/phones/new-india-mobiles/redmi-17c-5g/">Redmi 17C 5G</a></th><th scope="col"><a href="{hub}redmi-15-5g/">Redmi 15 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated references above</td><td>Check its listing</td><td>See dated references on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="{listing}">Check price on Flipkart</a></td><td><a href="https://www.mi.com/in/product/redmi-17c-5g/">View on Xiaomi India</a></td><td><a href="https://www.mi.com/in/product/redmi-15-5g/">View on Xiaomi India</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Dimensity 6300</td><td>Snapdragon 6s Gen 3</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>6,000 mAh typical</td><td>7,000 mAh typical</td></tr></tbody></table></div></section>

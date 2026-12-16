@@ -386,11 +386,21 @@ class IndiaBudgetAuditTests(unittest.TestCase):
 
     def test_redmi_15c_price_first_does_not_relabel_recorded_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/redmi-15c-5g/index.html").read_text(encoding="utf-8")
-        self.assertIn("₹17,263", page)
-        self.assertIn("₹20,185", page)
-        self.assertIn("₹20,334", page)
-        self.assertIn("2026-12-05", page)
-        self.assertIn("above ₹15,000", page)
+        prices = page.split('id="india-price-availability"', 1)[1].split('</section>', 1)[0]
+        table = prices.split('</table>', 1)[0]
+        saved = prices.split('id="redmi-15c-saved-prices"', 1)[1].split('</details>', 1)[0]
+        self.assertEqual(table.count('<td>128 GB</td>'), 3)
+        self.assertNotIn("₹", table)
+        self.assertNotIn("No exact price verified", prices)
+        for record in ("Dusk Purple: ₹17,263", "Midnight Black: ₹20,185", "Moonlight Blue: ₹20,334"):
+            self.assertIn(record, saved)
+            self.assertEqual(page.count(record), 1)
+        self.assertIn('datetime="2026-12-05"', saved)
+        self.assertIn("above ₹15,000", saved)
+        self.assertIn("not current checkout prices", saved)
+        self.assertIn("Launch prices are not current offers", prices)
+        self.assertIn("Check price on Flipkart", page)
+        self.assertNotIn("Prime Edition on Amazon", page)
         self.assertIn("up to 1 TB", page)
         self.assertEqual(page.count('id="box-and-protection"'), 1)
 
