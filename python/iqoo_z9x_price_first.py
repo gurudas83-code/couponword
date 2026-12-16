@@ -33,7 +33,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
 <div><h1>{name} price in India and variants</h1>
-<p>All three India RAM options come with 128 GB. Compare the price of extra RAM only after checking that both listings are for phones in the same condition.</p></div>
+<p>All three India RAM options come with 128 GB internal storage. Compare the price of extra RAM only after checking that both listings are for phones in the same condition.</p></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
 <div class="z9x-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
