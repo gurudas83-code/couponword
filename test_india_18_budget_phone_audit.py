@@ -363,6 +363,15 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                      '18 W refers to reverse charging', '8 GB / 128 GB was reported at launch'):
             self.assertIn(text, page)
         self.assertEqual(page.count('id="box-and-protection"'), 1)
+        variants = page.split('id="india-price-availability"', 1)[1].split('</section>', 1)[0]
+        table, archived = variants.split('id="recorded-price"', 1)
+        self.assertIn("mev4jf-9347780", table)
+        self.assertIn("mev4pr-9347782", table)
+        self.assertIn("Open the Flipkart variant selector", table)
+        self.assertNotIn("₹21,995", table)
+        self.assertNotIn("₹26,441", table)
+        self.assertIn("₹21,995", archived)
+        self.assertIn("₹26,441", archived)
 
     def test_redmi_15_revised_retail_record_falls_back_without_breaking_build(self):
         from copy import deepcopy
