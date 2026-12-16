@@ -143,6 +143,7 @@ def _quick() -> str:
 
 def _price(search_links: list[dict]) -> str:
     amazon = next(x["url"] for x in search_links if x["retailer"] == "amazon")
+    flipkart = next(x["url"] for x in search_links if x["retailer"] == "flipkart")
     croma = next(x["url"] for x in search_links if x["retailer"] == "croma")
     table = _table("signature27-price", ("Price detail", "12 GB + 256 GB", "16 GB + 512 GB"), (
         ("Launch price", "₹1,34,999", "₹1,49,999"),
@@ -164,6 +165,7 @@ def _price(search_links: list[dict]) -> str:
 <ul>
 <li>{_a(FLIPKART, "Check the 256 GB model on Flipkart")}</li>
 <li>{_a(FLIPKART_512, "Check the 512 GB Capulet Olive model on Flipkart")}</li>
+<li><a href="{escape(flipkart, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">Search Flipkart</a> for other colours and sellers</li>
 <li>{_a(MOTO_BUY, "Check Motorola India’s store")}</li>
 <li>{_a(RELIANCE, "Check Reliance Digital")}</li>
 <li><a href="{escape(croma, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">Search Croma</a></li>
