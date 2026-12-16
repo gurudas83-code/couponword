@@ -427,23 +427,24 @@ def realme_14x_detail(model, checked, hub, compare):
 .u15 .r14x-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .r14x-table table{{min-width:33rem}}
 .u15 .r14x-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 :is(#prices,#bank-offers) .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 .r14x-history > summary{{padding:.55rem 0;cursor:pointer}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-box" aria-labelledby="realme-14x-title"><h1 id="realme-14x-title">{name} price in India and variants</h1>
-<p>₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>. It is not today’s price for a specific variant. The India model includes a 45 W charger and a case.</p></section>
+<p>India model RMX3940. The <time datetime="{checked_date}">{market_day}</time> market record is below the retailer links. The India model includes a 45 W charger and a case.</p></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
-<div class="r14x-table" tabindex="0" role="region" aria-label="{name} variant prices">
-<table><caption>India variants: both have 128 GB of internal storage</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB</th><td><a href="{flipkart}">Check price · Crystal Black</a></td><td>Not verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr></tbody></table></div>
-<p>The 8 GB option adds physical RAM, not storage. Expanded RAM is not a substitute for physical RAM. <a href="{maker}">realme India variant specifications</a>.</p></section>
+<div class="review-grid">
+<article><h3>6 GB + 128 GB</h3><p>Crystal Black · Flipkart</p><p><a class="compare-button" href="{flipkart}">Check price on Flipkart</a></p></article>
+<article><h3>8 GB + 128 GB</h3><p>More physical RAM, not more storage. Extended RAM is not a substitute for physical RAM.</p><p>If you pick this version, confirm the listing says 8 GB of physical RAM.</p></article>
+</div>
+<p><a href="https://buy.realme.com/in/goods/732?from=storebanner">View at realme India Store</a> · <a href="{maker}">realme India variant specifications</a>.</p>
+<details class="r14x-history" id="recorded-price"><summary>Earlier market reference: ₹{model["price_inr"]:,} · {market_day}</summary><p>This is a dated market reference, not today’s checkout price or a quote for either variant.</p></details>
+<details class="r14x-history"><summary>India launch and first sale</summary><p><a href="https://www.realme.com/in/newsroom/realme-14x-5g-launching">India launch</a> and <a href="https://www.realme.com/in/offer/realme-14x-Warranty-Insurance-First-Sale">first sale</a>: <time datetime="2024-12-18">18 Dec 2024</time>.</p></details></section>
 <section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No card offer or coupon was verified for this exact listing. Only count a discount if it is applied in your order summary.</p>
-<p><a class="compare-button" href="{flipkart}">Check latest price on Flipkart</a></p>
+<p><a href="{flipkart}">Check Flipkart’s current offer terms</a>. Count a discount only if it appears in your order summary.</p>
 <p id="before-you-pay">Before you pay, match India model RMX3940, RAM, storage and colour to the <a href="{flipkart}">reviewed 6/128 GB Crystal Black listing</a>. Enter your delivery PIN and confirm seller, warranty and payable total. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -471,13 +472,14 @@ def realme_14x_detail(model, checked, hub, compare):
 <details><summary>Does IP69 mean liquid damage is covered?</summary><p>No. IP69 and IP68 refer to different lab tests. realme excludes liquid damage from the standard warranty. <a href="{escape(sources['Durability'], quote=True)}">realme India test and warranty notes</a> · <a href="https://eur-lex.europa.eu/eli/C/2025/214/oj/eng">What IP tests mean</a>.</p></details></div>
 <p><a href="{compare}#compare-{REALME_14X}">Compare all 22 specifications with other phones</a></p></section>
 <section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
-<p>Choose the realme P1 5G if a sharper FHD+ AMOLED display matters more. Both list 45 W wired charging; the 14x has higher stated battery capacity, which does not prove longer runtime. The prices below are dated references for different variants, not checkout quotes.</p>
+<p>Choose the realme P1 5G if a sharper FHD+ AMOLED display matters more. Both list 45 W wired charging; the 14x has higher stated battery capacity, which does not prove longer runtime. Use the retailer links for today’s prices.</p>
 <div class="r14x-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}realme-p1-5g/">realme P1 5G</a></th><th scope="col"><a href="{hub}moto-g45-5g/">Moto G45 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td>₹13,999 · Flipkart 6/128 GB · 12 Dec 2026</td><td>₹11,999 · Flipkart Brilliant Green 8/128 GB · 12 Dec 2026</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#prices">Check retailer price</a></td><td><a href="{hub}realme-p1-5g/#india-price-availability">Check retailer price</a></td><td><a href="{hub}moto-g45-5g/#india-price-availability">Check retailer price</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Dimensity 7050</td><td>Snapdragon 6s Gen 3</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP rear · 8 MP front</td><td>50 MP main + 2 MP monochrome · 16 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>5,000 mAh typical</td><td>5,000 mAh</td></tr></tbody></table></div>
+<details class="r14x-history"><summary>Earlier comparison prices</summary><ul><li>realme P1 5G: ₹13,999 · Flipkart 6/128 GB · 12 Dec 2026</li><li>Moto G45 5G: ₹11,999 · Flipkart Brilliant Green 8/128 GB · 12 Dec 2026</li></ul></details>
 <p><a href="https://www.realme.com/in/realme-p1-5g/specs">realme India P1 specifications</a> · <a href="https://www.motorola.in/smartphones-moto-g-45-5g/p">Motorola India G45 specifications</a></p></section>"""
 
 

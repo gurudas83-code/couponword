@@ -162,6 +162,17 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertEqual(detail.count("<h2>"), 5)
             self.assertEqual(detail.count('href="https://www.flipkart.com/realme-14x-5g-crystal-black-128-gb/p/itmb45ae2fd70ae9"'), 4)
             self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', detail)
+            price = detail.split('<section class="review-box" id="prices">', 1)[1].split('</section>', 1)[0]
+            self.assertLess(price.index("Check price on Flipkart"), price.index("Earlier market reference"))
+            self.assertIn("₹14,999 · 5 Dec 2026", price)
+            self.assertEqual(detail.count("₹14,999"), 1)
+            self.assertIn("not today’s checkout price", price)
+            self.assertNotIn("Amazon price", price)
+            self.assertIn('href="https://buy.realme.com/in/goods/732?from=storebanner"', price)
+            self.assertIn('href="/phones/under-15000/realme-p1-5g/#india-price-availability"', detail)
+            self.assertIn('href="/phones/under-15000/moto-g45-5g/#india-price-availability"', detail)
+            self.assertIn("₹13,999 · Flipkart 6/128 GB · 12 Dec 2026", detail)
+            self.assertIn("₹11,999 · Flipkart Brilliant Green 8/128 GB · 12 Dec 2026", detail)
             for label, value in model["specs"].items():
                 expected = f'<th scope="row">{escape(label)}</th><td>{escape(value)} <a href="{escape(model["spec_sources"][label])}">'
                 self.assertIn(expected, detail)
