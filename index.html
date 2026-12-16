@@ -43,6 +43,8 @@
   <link rel="stylesheet" href="/assets/cw-research-assistant.css?v=chat-budget-20261202">
   <script defer src="/assets/cw-query-parser.js?v=voice-names-20261207"></script>
   <script defer src="/assets/cw-research-assistant.js?v=voice-names-20261207"></script>
+  <link rel="stylesheet" href="/assets/cw-home.css?v=20261216">
+  <script defer src="/assets/cw-home-search.js?v=20261216"></script>
   <link rel="stylesheet" href="/assets/retailer-observations.css?v=shopper-ux-20261118">
   <script defer src="/assets/retailer-observations.js?v=brand-fallback-20261206"></script>
 
@@ -110,7 +112,7 @@
   </style>
 </head>
 
-<body class="clean-ui cw-navy-theme">
+<body class="clean-ui cw-navy-theme cw-home">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="page-glow page-glow-one"></div>
   <div class="page-glow page-glow-two"></div>
@@ -126,15 +128,13 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#mobileResearchSearch">Find a phone</a>
-        <a href="/phones/">Specifications</a>
-        <a href="/phones/new-india-mobiles/">New mobiles</a>
+        <a href="/phones/">Phones</a>
+        <a href="/phones/new-india-mobiles/">New phones</a>
         <a href="/phones/upcoming-india/">Upcoming</a>
-        <a href="/seo/top-30-phone-research-india.html">Top 30 research</a>
         <a href="/compare/">Compare</a>
         <a href="/accessories/earbuds-20/">Earbuds</a>
         <a href="/tvs/">TVs</a>
-        <a href="/guides/phone-budget-guides/">Buying guides</a>
+        <a href="/guides/phone-budget-guides/">Guides</a>
       </nav>
 
       <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
@@ -142,15 +142,13 @@
       <a class="header-action" href="#mobileResearchSearch">Find my phone</a>
     </div>
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
-      <a href="#mobileResearchSearch">Find a phone</a>
-      <a href="/phones/">Specifications</a>
-      <a href="/phones/new-india-mobiles/">New mobiles</a>
+      <a href="/phones/">Phones</a>
+      <a href="/phones/new-india-mobiles/">New phones</a>
       <a href="/phones/upcoming-india/">Upcoming</a>
-      <a href="/seo/top-30-phone-research-india.html">Top 30 research</a>
       <a href="/compare/">Compare</a>
       <a href="/accessories/earbuds-20/">Earbuds</a>
       <a href="/tvs/">TVs</a>
-      <a href="/guides/phone-budget-guides/">Buying guides</a>
+      <a href="/guides/phone-budget-guides/">Guides</a>
     </nav>
   </header>
 
@@ -166,42 +164,117 @@
 
           <h1>Find a phone.&nbsp;<img src="/assets/phone-illustrations/phone-in-magnifier.webp" width="64" height="64" alt="" style="display:inline-block;width:clamp(40px,1em,64px);height:auto;vertical-align:-.16em"><br><em>For your budget.</em></h1>
 
-          <p>
-            Pick a budget or type the feature you need. See the first three documented matches and why each appears. Check today’s price and stock with the retailer.
-          </p>
+          <p>Search by budget, need or model name. See the specs, where they came from and the date of any price we show.</p>
 
           <div class="hero-search">
-            <label for="heroSearch">What phone are you looking for?</label>
+            <label for="heroSearch">Search phones, TVs, earbuds or chargers</label>
             <div class="hero-search-row">
-              <input id="heroSearch" type="search" placeholder="e.g. camera phone under ₹25,000" autocomplete="off" />
+              <input id="heroSearch" type="search" placeholder="e.g. camera phone under ₹25,000" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cwSearchSuggestions" />
               <button id="heroSearchButton" type="button">Search</button>
             </div>
+            <ul id="cwSearchSuggestions" class="cw-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
           </div>
 
           <div class="mobile-budget-chips" aria-label="Quick smartphone budget searches">
-            <span>Browse by budget <small>Dated reference prices</small></span>
-            <button type="button" data-mobile-query="mobile under 10000" title="₹5,000 to below ₹10,000 (dated price references)" aria-label="Phones ₹5,000 to below ₹10,000">₹5k–&lt;₹10k</button>
-            <button type="button" data-mobile-query="mobile under 15000" title="₹10,000 to below ₹15,000 (dated price references)" aria-label="Phones ₹10,000 to below ₹15,000">₹10k–&lt;₹15k</button>
-            <button type="button" data-mobile-query="mobile under 20000" title="₹15,000 to below ₹20,000 (dated price references)" aria-label="Phones ₹15,000 to below ₹20,000">₹15k–&lt;₹20k</button>
-            <button type="button" data-mobile-query="mobile under 25000" title="₹20,000 to below ₹25,000 (dated price references)" aria-label="Phones ₹20,000 to below ₹25,000">₹20k–&lt;₹25k</button>
-            <button type="button" data-mobile-query="mobile under 30000" title="₹25,000 to below ₹30,000 (dated price references)" aria-label="Phones ₹25,000 to below ₹30,000">₹25k–&lt;₹30k</button>
+            <span>Phones by budget <small>uses dated prices, not live ones</small></span>
+            <button type="button" data-mobile-query="mobile under 10000" title="₹5,000 to below ₹10,000 (dated price references)" aria-label="Phones ₹5,000 to below ₹10,000">₹5,000–9,999</button>
+            <button type="button" data-mobile-query="mobile under 15000" title="₹10,000 to below ₹15,000 (dated price references)" aria-label="Phones ₹10,000 to below ₹15,000">₹10,000–14,999</button>
+            <button type="button" data-mobile-query="mobile under 20000" title="₹15,000 to below ₹20,000 (dated price references)" aria-label="Phones ₹15,000 to below ₹20,000">₹15,000–19,999</button>
+            <button type="button" data-mobile-query="mobile under 25000" title="₹20,000 to below ₹25,000 (dated price references)" aria-label="Phones ₹20,000 to below ₹25,000">₹20,000–24,999</button>
+            <button type="button" data-mobile-query="mobile under 30000" title="₹25,000 to below ₹30,000 (dated price references)" aria-label="Phones ₹25,000 to below ₹30,000">₹25,000–29,999</button>
 
           </div>
-          <div class="cw-budget-extra" aria-label="More phone budget answers">
-            <a href="/guides/phone-budget-guides/#top-10-20">₹10k–&lt;₹20k</a>
-            <a href="/guides/phone-budget-guides/#top-30-35">₹30k–&lt;₹35k</a>
-            <a href="/guides/phone-budget-guides/#budget-answers">All budget answers →</a>
-          </div>
           <div class="hero-intents" aria-label="Start with what matters most">
-            <span>Start with a goal</span>
+            <span>What matters most</span>
             <button type="button" data-mobile-query="camera phone">Camera</button>
             <button type="button" data-mobile-query="gaming phone">Gaming</button>
             <button type="button" data-mobile-query="battery phone">Battery</button>
             <button type="button" data-mobile-query="software support phone">Clean software</button>
           </div>
-          <a class="hero-watch-shortcut" href="/seo/india-30-phone-price-watch.html">India Top 30 Phones · Price Watch <span aria-hidden="true">↗</span></a>
 
-          <details class="cw-assistant" id="cwAssistant" aria-label="Ask Coupon World about products">
+            <button id="researchSavedShortlist" type="button" class="btn btn-ghost" hidden>View saved shortlist</button>
+          <div class="hero-stats"><div><strong>255</strong><span>Phone research entries</span></div><div><strong>248</strong><span>With sourced specifications</span></div><div><strong>20</strong><span>Practical buying guides</span></div></div>
+          <div hidden><span id="statDeals"></span><span id="statCategories"></span></div>
+        </div>
+
+        <aside class="cw-discover-panel" aria-label="Explore tech research">
+          <h2>New here? Watch a 1-minute guide</h2>
+          <div class="cw-hero-video">
+            <video id="cwHeroVideo" controls preload="none" playsinline width="960" height="540" poster="/assets/phone-videos/phone-guide-needs.webp"><source src="/assets/phone-videos/phone-guide-needs.mp4" type="video/mp4"></video>
+            <div class="cw-vtabs" role="group" aria-label="Phone video guides"><button type="button" aria-pressed="true" data-src="/assets/phone-videos/phone-guide-needs.mp4" data-poster="/assets/phone-videos/phone-guide-needs.webp">आपकी ज़रूरत क्या है</button><button type="button" aria-pressed="false" data-src="/assets/phone-videos/phone-guide-site.mp4" data-poster="/assets/phone-videos/phone-guide-site.webp">साइट पर कैसे खोजें</button></div>
+            <span class="cw-art-label">In Hindi · illustrations and real site screens</span>
+          </div>
+          <style>.cw-hero-video{margin:14px 0 18px}.cw-hero-video video{display:block;width:100%;height:auto;border-radius:16px;background:#071319;box-shadow:0 18px 40px #0008}.cw-vtabs{display:flex;gap:8px;margin-top:10px}.cw-vtabs button{flex:1;min-height:42px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font:inherit;font-weight:700;cursor:pointer}.cw-vtabs button[aria-pressed="true"]{background:#5ee6d8;border-color:#5ee6d8;color:#04313a}.cw-hero-video .cw-art-label{display:block;margin-top:8px}@media(max-width:760px){.cw-discover-panel .cw-hero-video,.cw-discover-panel h2,.cw-discover-panel .cw-panel-eyebrow{grid-column:1/-1}.cw-vtabs button{font-size:.95rem}}</style>
+          <script>document.querySelectorAll('.cw-vtabs button').forEach(function(tab){tab.addEventListener('click',function(){var v=document.getElementById('cwHeroVideo');document.querySelectorAll('.cw-vtabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b===tab));});v.poster=tab.dataset.poster;v.querySelector('source').src=tab.dataset.src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});});});</script>
+        </aside>
+
+        <aside class="spotlight" aria-label="Featured deal" hidden><div id="featuredDeal"></div></aside>
+      </div>
+    </section>
+
+    <section class="container mobile-research-search-section" id="mobileResearchSearch" aria-labelledby="mobileResearchSearchTitle">
+      <div class="section-panel premium-panel mobile-research-search-panel">
+        <div class="section-heading"><div>
+          <h2 id="mobileResearchSearchTitle">Search results and filters</h2>
+          <p>Your matches appear here. Use the filters for exact RAM, storage, brand and budget.</p>
+        </div></div>
+        <div class="research-search-workspace">
+          <div class="research-search-controls">
+        <details class="research-secondary-search"><summary>Edit search text</summary><div class="mobile-research-search-row" role="search">
+          <label class="sr-only" for="mobileResearchQuery">Search smartphone research</label>
+          <input id="mobileResearchQuery" type="search" placeholder="Try camera phone under 20000 or Galaxy A36 8GB 256GB" autocomplete="off" />
+          <button id="mobileResearchSearchButton" class="btn btn-primary" type="button">Search smartphones</button>
+        </div>
+        </details>
+        <details class="research-guided-search"><summary>Advanced filters</summary><p>Budget filters use dated research, not live prices. Pick a ₹5,000 band or choose “All below” to widen the search. <a href="/phones/">Browse the full phone catalogue</a>.</p><div class="research-guided-fields">
+<label>Budget range<select id="researchGuidedBudget"><option value="">No budget filter</option><optgroup label="Under ₹20,000"><option value="5000">₹0 to below ₹5,000</option><option value="10000">₹5,000 to below ₹10,000</option><option value="15000">₹10,000 to below ₹15,000</option><option value="20000">₹15,000 to below ₹20,000</option></optgroup><optgroup label="₹20,000 – ₹50,000"><option value="25000">₹20,000 to below ₹25,000</option><option value="30000">₹25,000 to below ₹30,000</option><option value="35000">₹30,000 to below ₹35,000</option><option value="40000">₹35,000 to below ₹40,000</option><option value="45000">₹40,000 to below ₹45,000</option><option value="50000">₹45,000 to below ₹50,000</option></optgroup><optgroup label="₹50,000 – ₹1,00,000"><option value="55000">₹50,000 to below ₹55,000</option><option value="60000">₹55,000 to below ₹60,000</option><option value="65000">₹60,000 to below ₹65,000</option><option value="70000">₹65,000 to below ₹70,000</option><option value="75000">₹70,000 to below ₹75,000</option><option value="80000">₹75,000 to below ₹80,000</option><option value="85000">₹80,000 to below ₹85,000</option><option value="90000">₹85,000 to below ₹90,000</option><option value="95000">₹90,000 to below ₹95,000</option><option value="100000">₹95,000 to below ₹1,00,000</option></optgroup><optgroup label="₹1,00,000 – ₹2,00,000"><option value="105000">₹1,00,000 to below ₹1,05,000</option><option value="110000">₹1,05,000 to below ₹1,10,000</option><option value="115000">₹1,10,000 to below ₹1,15,000</option><option value="120000">₹1,15,000 to below ₹1,20,000</option><option value="125000">₹1,20,000 to below ₹1,25,000</option><option value="130000">₹1,25,000 to below ₹1,30,000</option><option value="135000">₹1,30,000 to below ₹1,35,000</option><option value="140000">₹1,35,000 to below ₹1,40,000</option><option value="145000">₹1,40,000 to below ₹1,45,000</option><option value="150000">₹1,45,000 to below ₹1,50,000</option><option value="155000">₹1,50,000 to below ₹1,55,000</option><option value="160000">₹1,55,000 to below ₹1,60,000</option><option value="165000">₹1,60,000 to below ₹1,65,000</option><option value="170000">₹1,65,000 to below ₹1,70,000</option><option value="175000">₹1,70,000 to below ₹1,75,000</option><option value="180000">₹1,75,000 to below ₹1,80,000</option><option value="185000">₹1,80,000 to below ₹1,85,000</option><option value="190000">₹1,85,000 to below ₹1,90,000</option><option value="195000">₹1,90,000 to below ₹1,95,000</option><option value="200000">₹1,95,000 to below ₹2,00,000</option></optgroup></select></label>
+<label>Budget search scope<select id="researchGuidedScope"><option value="band" selected>Previous ₹5,000 band (default)</option><option value="all">All below my budget (optional)</option></select></label>
+<label>What matters most<select id="researchGuidedPriority"><option value="">Any priority</option><option value="camera">Camera</option><option value="battery">Battery</option><option value="gaming">Gaming</option><option value="display">Display</option><option value="software support">Software support</option><option value="build reliability">Build / reliability</option></select></label>
+<label>Exact physical RAM<select id="researchGuidedRam"><option value="">Any documented RAM</option><option value="4">4GB physical RAM</option><option value="6">6GB physical RAM</option><option value="8">8GB physical RAM</option><option value="12">12GB physical RAM</option><option value="16">16GB physical RAM</option><option value="24">24GB physical RAM</option></select></label>
+<label>Exact storage<select id="researchGuidedStorage"><option value="">Any documented storage</option><option value="64">64GB</option><option value="128">128GB</option><option value="256">256GB</option><option value="512">512GB</option><option value="1024">1024GB</option></select></label>
+<label>Exclude a brand<select id="researchGuidedExclude"><option value="">No brand excluded</option><option value="Samsung">Samsung</option><option value="Apple">Apple</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="Redmi">Redmi</option><option value="Xiaomi">Xiaomi</option><option value="Motorola">Motorola</option><option value="Nothing">Nothing</option><option value="CMF">CMF</option><option value="OPPO">OPPO</option><option value="realme">realme</option><option value="vivo">vivo</option><option value="iQOO">iQOO</option><option value="POCO">POCO</option><option value="Lava">Lava</option><option value="Infinix">Infinix</option><option value="Tecno">Tecno</option></select></label></div><button id="researchGuidedApply" type="button" class="btn btn-primary">Find matching phones</button><p id="researchGuidedStatus" role="status"></p></details>
+        <div class="research-applied-row"><div id="researchAppliedFilters" hidden aria-label="Applied search conditions"></div><button id="researchClearSearch" class="btn btn-ghost" type="button" hidden>Clear search</button></div>
+          </div>
+          <div class="research-search-output">
+            <div id="cwSearchAnswer" class="cw-search-answer" role="status" aria-live="polite" hidden></div>
+            <div id="mobileResearchCompare" hidden aria-live="polite" tabindex="-1"></div>
+            <p id="mobileResearchSearchStatus" class="mobile-research-search-status" aria-live="polite"></p>
+            <div id="mobileResearchResults" class="mobile-research-results" aria-live="polite" hidden></div>
+            <button id="mobileResearchResultsMore" class="btn btn-ghost" type="button" hidden>Load more research results</button>
+            <a id="mobileResearchBrowse" class="small-action" href="/phones/">Browse phone specifications →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <section class="container section-panel" aria-labelledby="noScriptResearchTitle">
+        <h2 id="noScriptResearchTitle">Phone research without interactive search</h2>
+        <p>Use these source-linked pages if interactive search is unavailable. Each page explains the evidence, trade-offs and what to verify at the retailer.</p>
+        <p><a href="/phones/under-25000/">Phones under ₹25,000</a> · <a href="/phones/">All phone specifications</a> · <a href="/compare/">Compare phones</a></p>
+        <p><a href="/seo/camera-phone-buying-guide.html">Camera guide</a> · <a href="/seo/gaming-phone-buying-guide.html">Gaming guide</a> · <a href="/seo/battery-phone-buying-guide.html">Battery guide</a></p>
+      </section>
+    </noscript>
+
+    <section class="container cw-research-categories" id="researchCategories" aria-labelledby="researchCategoriesTitle">
+      <h2 id="researchCategoriesTitle">What are you shopping for?</h2>
+      <div class="cw-research-category-grid">
+        <article class="cw-research-category"><h3><a href="/phones/">Phones</a></h3><p>Specifications with links to where they came from.</p></article>
+        <article class="cw-research-category"><h3><a href="/tvs/">TVs</a></h3><p>Screen size, real refresh rate, HDMI ports and gaming support.</p></article>
+        <article class="cw-research-category"><h3><a href="/accessories/earbuds-20/">Earbuds</a></h3><p>20 models compared on noise cancelling, battery and codecs.</p></article>
+        <article class="cw-research-category"><h3><a href="/accessories/">Chargers and power banks</a></h3><p>Check what works with your phone before you pay.</p></article>
+      </div>
+<div class="hero-actions cw-primary-actions" aria-label="Popular ways to start">
+            <a class="btn btn-primary" data-analytics-intent="budget_25000" href="/phones/under-25000/">Phones under ₹25k</a>
+            <a class="btn btn-ghost" href="/phones/" data-home-repository-link>Browse all phones by brand</a>
+            <a class="btn btn-ghost" data-analytics-intent="compare" href="/compare/">Compare phones</a>
+            <a class="btn btn-ghost" href="/seo/top-30-phone-research-india.html">30 phones to research</a>
+            <a class="btn btn-primary" href="/phones/new-india-mobiles/">New India phones</a>
+          </div>
+    </section>
+
+    <section class="container cw-ask" aria-label="Ask a question in Hindi or English">
+      <details class="cw-assistant" id="cwAssistant" aria-label="Ask Coupon World about products">
             <summary>Ask Coupon World · सवाल पूछें</summary>
             <div class="cw-assistant-messages" id="cwAssistantMessages" role="log" aria-live="polite" aria-relevant="additions text">
               <div class="cw-assistant-message cw-assistant-bot"><strong>Coupon World research</strong><p>फोन, TV, earbuds या chargers के बारे में पूछें। मैं हमारी प्रकाशित रिसर्च से जवाब दूँगा और उसकी सीमाएँ बताऊँगा।</p></div>
@@ -223,147 +296,11 @@
             </div>
             <p class="cw-assistant-note" id="cwAssistantNotice">Voice requires browser support and microphone permission. No audio recording is stored by Coupon World; browser speech services may process audio. Answers use dated research, not live retailer prices.</p>
           </details>
-
-            <button id="researchSavedShortlist" type="button" class="btn btn-ghost" hidden>View saved shortlist</button>
-          <details class="cw-explore-more"><summary>Explore guides, comparisons &amp; new phones <span aria-hidden="true">＋</span></summary>
-          <div class="hero-actions cw-primary-actions" aria-label="Popular ways to start">
-            <a class="btn btn-primary" data-analytics-intent="budget_25000" href="/phones/under-25000/">Phones under ₹25k</a>
-            <a class="btn btn-ghost" href="/phones/" data-home-repository-link>Browse all phones by brand</a>
-            <a class="btn btn-ghost" data-analytics-intent="compare" href="/compare/">Compare phones</a>
-            <a class="btn btn-ghost" href="/seo/top-30-phone-research-india.html">30 phones to research</a>
-            <a class="btn btn-primary" href="/phones/new-india-mobiles/">New India phones</a>
-          </div>
-          <nav class="seo-crawl-paths" aria-label="Popular phone guides">
-            <p><strong>Buying and research guides</strong></p>
-            <div class="seo-crawl-grid">
-              <a href="/seo/phones-under-10000.html">Phones under ₹10,000</a>
-              <a href="/seo/phones-under-15000.html">Phones under ₹15,000</a>
-              <a href="/seo/phones-under-20000.html">Phones under ₹20,000</a>
-              <a href="/seo/camera-phone-buying-guide.html">Camera phone guide</a>
-              <a href="/seo/gaming-phone-buying-guide.html">Gaming phone guide</a>
-              <a href="/seo/5g-phone-india-checklist.html">5G phone checklist</a>
-              <a href="/guides/smartphone-buying-guide/">Phone buying guide</a>
-              <a href="/phones/">Source-linked specifications</a>
-              <a href="/seo/phone-research-evidence-method.html">Our evidence method</a>
-              <a data-analytics-intent="search_demand" href="/seo/india-smartphone-search-demand.html">Search trends</a>
-              <a href="/phones/india-sales-coverage-2026/">8 newly added market phones</a>
-            </div>
-          </nav>
-          </details>
-          <p class="hero-evidence-note">Tap a phone photo for Amazon, Flipkart and Croma options where available. Confirm the exact variant, today's price and delivery on the retailer's site.</p>
-          <div class="hero-stats"><div><strong>255</strong><span>Phone research entries</span></div><div><strong>248</strong><span>With sourced specifications</span></div><div><strong>20</strong><span>Practical buying guides</span></div></div>
-          <div hidden><span id="statDeals"></span><span id="statCategories"></span></div>
-        </div>
-
-        <aside class="cw-discover-panel" aria-label="Explore tech research">
-          <span class="cw-panel-eyebrow">LESS GUESSWORK. BETTER CHOICES.</span>
-          <h2>Your next phone.<br>A clearer choice.</h2>
-          <div class="cw-hero-video">
-            <video id="cwHeroVideo" controls preload="none" playsinline width="960" height="540" poster="/assets/phone-videos/phone-guide-needs.webp"><source src="/assets/phone-videos/phone-guide-needs.mp4" type="video/mp4"></video>
-            <div class="cw-vtabs" role="group" aria-label="Phone video guides"><button type="button" aria-pressed="true" data-src="/assets/phone-videos/phone-guide-needs.mp4" data-poster="/assets/phone-videos/phone-guide-needs.webp">आपकी ज़रूरत क्या है</button><button type="button" aria-pressed="false" data-src="/assets/phone-videos/phone-guide-site.mp4" data-poster="/assets/phone-videos/phone-guide-site.webp">साइट पर कैसे खोजें</button></div>
-            <span class="cw-art-label">Two 1-minute video guides in Hindi · illustrations and real site screens</span>
-          </div>
-          <style>.cw-hero-video{margin:14px 0 18px}.cw-hero-video video{display:block;width:100%;height:auto;border-radius:16px;background:#071319;box-shadow:0 18px 40px #0008}.cw-vtabs{display:flex;gap:8px;margin-top:10px}.cw-vtabs button{flex:1;min-height:42px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff12;color:#fff;font:inherit;font-weight:700;cursor:pointer}.cw-vtabs button[aria-pressed="true"]{background:#5ee6d8;border-color:#5ee6d8;color:#04313a}.cw-hero-video .cw-art-label{display:block;margin-top:8px}@media(max-width:760px){.cw-discover-panel .cw-hero-video,.cw-discover-panel h2,.cw-discover-panel .cw-panel-eyebrow{grid-column:1/-1}.cw-vtabs button{font-size:.95rem}}</style>
-          <script>document.querySelectorAll('.cw-vtabs button').forEach(function(tab){tab.addEventListener('click',function(){var v=document.getElementById('cwHeroVideo');document.querySelectorAll('.cw-vtabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b===tab));});v.poster=tab.dataset.poster;v.querySelector('source').src=tab.dataset.src;v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});});});</script>
-          <div class="cw-panel-links"><a href="/compare/"><span>01 / SIDE BY SIDE</span><strong>Compare phones ↗</strong></a><a href="/seo/india-30-phone-price-watch.html"><span>02 / PRICE REFERENCES</span><strong>30-phone price watch ↗</strong></a></div>
-          <p>Documented specs. Clear sources. Check today's offers at the retailer.</p>
-        </aside>
-
-        <aside class="spotlight" aria-label="Featured deal" hidden><div id="featuredDeal"></div></aside>
-      </div>
     </section>
 
-    <section class="container mobile-research-search-section" id="mobileResearchSearch" aria-labelledby="mobileResearchSearchTitle">
-      <div class="section-panel premium-panel mobile-research-search-panel">
-        <div class="section-heading"><div>
-          <h2 id="mobileResearchSearchTitle">Phone search &amp; filters</h2>
-          <p>Search above for quick picks, or refine by budget, physical RAM and storage.</p>
-        </div></div>
-        <div class="research-search-workspace">
-          <div class="research-search-controls">
-        <details class="research-secondary-search"><summary>Edit search text</summary><div class="mobile-research-search-row" role="search">
-          <label class="sr-only" for="mobileResearchQuery">Search smartphone research</label>
-          <input id="mobileResearchQuery" type="search" placeholder="Try camera phone under 20000 or Galaxy A36 8GB 256GB" autocomplete="off" />
-          <button id="mobileResearchSearchButton" class="btn btn-primary" type="button">Search smartphones</button>
-        </div>
-        </details>
-        <details class="research-guided-search"><summary>Advanced filters</summary><p>Budget filters use dated research, not live prices. Pick a ₹5,000 band or choose “All below” to widen the search. <a href="/phones/">Browse the full phone catalogue</a>.</p><div class="research-guided-fields">
-<label>Budget range<select id="researchGuidedBudget"><option value="">No budget filter</option><optgroup label="Under ₹20,000"><option value="5000">₹0 to below ₹5,000</option><option value="10000">₹5,000 to below ₹10,000</option><option value="15000">₹10,000 to below ₹15,000</option><option value="20000">₹15,000 to below ₹20,000</option></optgroup><optgroup label="₹20,000 – ₹50,000"><option value="25000">₹20,000 to below ₹25,000</option><option value="30000">₹25,000 to below ₹30,000</option><option value="35000">₹30,000 to below ₹35,000</option><option value="40000">₹35,000 to below ₹40,000</option><option value="45000">₹40,000 to below ₹45,000</option><option value="50000">₹45,000 to below ₹50,000</option></optgroup><optgroup label="₹50,000 – ₹1,00,000"><option value="55000">₹50,000 to below ₹55,000</option><option value="60000">₹55,000 to below ₹60,000</option><option value="65000">₹60,000 to below ₹65,000</option><option value="70000">₹65,000 to below ₹70,000</option><option value="75000">₹70,000 to below ₹75,000</option><option value="80000">₹75,000 to below ₹80,000</option><option value="85000">₹80,000 to below ₹85,000</option><option value="90000">₹85,000 to below ₹90,000</option><option value="95000">₹90,000 to below ₹95,000</option><option value="100000">₹95,000 to below ₹1,00,000</option></optgroup><optgroup label="₹1,00,000 – ₹2,00,000"><option value="105000">₹1,00,000 to below ₹1,05,000</option><option value="110000">₹1,05,000 to below ₹1,10,000</option><option value="115000">₹1,10,000 to below ₹1,15,000</option><option value="120000">₹1,15,000 to below ₹1,20,000</option><option value="125000">₹1,20,000 to below ₹1,25,000</option><option value="130000">₹1,25,000 to below ₹1,30,000</option><option value="135000">₹1,30,000 to below ₹1,35,000</option><option value="140000">₹1,35,000 to below ₹1,40,000</option><option value="145000">₹1,40,000 to below ₹1,45,000</option><option value="150000">₹1,45,000 to below ₹1,50,000</option><option value="155000">₹1,50,000 to below ₹1,55,000</option><option value="160000">₹1,55,000 to below ₹1,60,000</option><option value="165000">₹1,60,000 to below ₹1,65,000</option><option value="170000">₹1,65,000 to below ₹1,70,000</option><option value="175000">₹1,70,000 to below ₹1,75,000</option><option value="180000">₹1,75,000 to below ₹1,80,000</option><option value="185000">₹1,80,000 to below ₹1,85,000</option><option value="190000">₹1,85,000 to below ₹1,90,000</option><option value="195000">₹1,90,000 to below ₹1,95,000</option><option value="200000">₹1,95,000 to below ₹2,00,000</option></optgroup></select></label>
-<label>Budget search scope<select id="researchGuidedScope"><option value="band" selected>Previous ₹5,000 band (default)</option><option value="all">All below my budget (optional)</option></select></label>
-<label>What matters most<select id="researchGuidedPriority"><option value="">Any priority</option><option value="camera">Camera</option><option value="battery">Battery</option><option value="gaming">Gaming</option><option value="display">Display</option><option value="software support">Software support</option><option value="build reliability">Build / reliability</option></select></label>
-<label>Exact physical RAM<select id="researchGuidedRam"><option value="">Any documented RAM</option><option value="4">4GB physical RAM</option><option value="6">6GB physical RAM</option><option value="8">8GB physical RAM</option><option value="12">12GB physical RAM</option><option value="16">16GB physical RAM</option><option value="24">24GB physical RAM</option></select></label>
-<label>Exact storage<select id="researchGuidedStorage"><option value="">Any documented storage</option><option value="64">64GB</option><option value="128">128GB</option><option value="256">256GB</option><option value="512">512GB</option><option value="1024">1024GB</option></select></label>
-<label>Exclude a brand<select id="researchGuidedExclude"><option value="">No brand excluded</option><option value="Samsung">Samsung</option><option value="Apple">Apple</option><option value="Google">Google</option><option value="OnePlus">OnePlus</option><option value="Redmi">Redmi</option><option value="Xiaomi">Xiaomi</option><option value="Motorola">Motorola</option><option value="Nothing">Nothing</option><option value="CMF">CMF</option><option value="OPPO">OPPO</option><option value="realme">realme</option><option value="vivo">vivo</option><option value="iQOO">iQOO</option><option value="POCO">POCO</option><option value="Lava">Lava</option><option value="Infinix">Infinix</option><option value="Tecno">Tecno</option></select></label></div><button id="researchGuidedApply" type="button" class="btn btn-primary">Find matching phones</button><p id="researchGuidedStatus" role="status"></p></details>
-        <div class="research-applied-row"><div id="researchAppliedFilters" hidden aria-label="Applied search conditions"></div><button id="researchClearSearch" class="btn btn-ghost" type="button" hidden>Clear search</button></div>
-          </div>
-          <div class="research-search-output">
-            <div id="mobileResearchCompare" hidden aria-live="polite" tabindex="-1"></div>
-            <p id="mobileResearchSearchStatus" class="mobile-research-search-status" aria-live="polite"></p>
-            <div id="mobileResearchResults" class="mobile-research-results" aria-live="polite" hidden></div>
-            <button id="mobileResearchResultsMore" class="btn btn-ghost" type="button" hidden>Load more research results</button>
-            <a id="mobileResearchBrowse" class="small-action" href="/phones/">Browse phone specifications →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-
-
-
+    <!-- CW_HOME_PICKS -->
 
     <!-- HOMEPAGE_PRICE_WATCH -->
-
-    <noscript>
-      <section class="container section-panel" aria-labelledby="noScriptResearchTitle">
-        <h2 id="noScriptResearchTitle">Phone research without interactive search</h2>
-        <p>Use these source-linked pages if interactive search is unavailable. Each page explains the evidence, trade-offs and what to verify at the retailer.</p>
-        <p><a href="/phones/under-25000/">Phones under ₹25,000</a> · <a href="/phones/">All phone specifications</a> · <a href="/compare/">Compare phones</a></p>
-        <p><a href="/seo/camera-phone-buying-guide.html">Camera guide</a> · <a href="/seo/gaming-phone-buying-guide.html">Gaming guide</a> · <a href="/seo/battery-phone-buying-guide.html">Battery guide</a></p>
-      </section>
-    </noscript>
-
-
-    <section class="container decision-path" id="howToShop" aria-label="Three steps to shop">
-      <div><span class="path-number">01</span><p><strong>Find your phone</strong><span>Search by model, budget or what matters most.</span></p></div>
-      <div><span class="path-number">02</span><p><strong>Tap the phone photo</strong><span>Open the retailer choices. Check the specifications and exact memory variant.</span></p></div>
-      <div><span class="path-number">03</span><p><strong>Check at the store</strong><span>Choose Amazon, Flipkart or Croma when linked. Confirm today's price, stock and delivery before purchasing.</span></p></div>
-    </section>
-
-    <section class="container cw-research-categories" id="researchCategories" aria-labelledby="researchCategoriesTitle">
-      <div class="section-heading standalone">
-        <div>
-          <span class="section-kicker">EXPLORE BY PRODUCT TYPE</span>
-          <h2 id="researchCategoriesTitle">One research standard. Three buying decisions.</h2>
-          <p>Start with the category that matches your need. We keep official sources, unknowns and current-offer eligibility distinct.</p>
-        </div>
-      </div>
-      <div class="cw-research-category-grid">
-        <article class="cw-research-category">
-          <span class="cw-research-category-label">01 / SMARTPHONES</span>
-          <h3>Choose a phone</h3>
-          <p>Explore the phone catalogue, filter by memory and compare documented specifications.</p>
-          <a href="/phones/">Explore smartphone specifications →</a>
-          <a href="/phones/india-market-demand-q3-2026/">India 2026 sales-report model coverage →</a>
-          <a href="#indiaPhoneSources">Recent India phone source checks →</a>
-        </article>
-        <article class="cw-research-category">
-          <span class="cw-research-category-label">02 / MOBILE ACCESSORIES</span>
-          <h3>Check compatibility first</h3>
-          <p>Compare documented chargers, earbuds and power banks, including supported interfaces, battery claims and device-specific caveats.</p>
-          <a href="/accessories/">Research mobile accessories →</a>
-          <a href="/accessories/earbuds-20/">Compare 20 earbuds →</a>
-        </article>
-        <article class="cw-research-category">
-          <span class="cw-research-category-label">03 / TELEVISIONS</span>
-          <h3>Choose for your room</h3>
-          <p>Study screen size, resolution, native refresh, HDMI and smart TV features from original maker sources. No invented prices or scores.</p>
-          <a href="/tvs/">Research televisions →</a>
-          <a href="/tvs/">Compare 50 TVs →</a>
-        </article>
-      </div>
-      <p class="cw-category-research-disclaimer">Accessory and TV research starts with a small curated set and will expand only after manufacturer evidence review. The phone shopping filters do not claim to search these categories.</p>
-    </section>
 
     <section class="container mobile-research-new-section" id="mobileResearchNew" aria-labelledby="mobileResearchNewTitle">
       <div class="section-panel premium-panel">
@@ -381,6 +318,57 @@
       </div>
     </section>
 
+    <section class="container cw-guides" id="homeGuides" aria-labelledby="homeGuidesTitle">
+      <div class="cw-checker" id="phone-checker">
+        <div><h2>Not sure which phone to buy?</h2><p>Answer three quick questions about budget, use and must-haves. You will see which phones pass each check.</p></div>
+        <p><a class="btn btn-primary" href="/guides/smartphone-buying-guide/#chooser">Start the 3-step phone checker</a> <a href="/hi/guides/smartphone-buying-guide/" lang="hi">हिंदी में गाइड</a></p>
+      </div>
+      <h2 id="homeGuidesTitle">Buying guides</h2>
+      <nav class="cw-guide-grid seo-crawl-paths" aria-label="Popular phone guides">
+        <div><h3>By budget</h3><div class="cw-budget-extra" aria-label="More phone budget answers">
+            <a href="/seo/phones-under-10000.html">Phones under ₹10,000</a>
+            <a href="/seo/phones-under-15000.html">Phones under ₹15,000</a>
+            <a href="/seo/phones-under-20000.html">Phones under ₹20,000</a>
+            <a href="/guides/phone-budget-guides/#top-10-20">Phones from ₹10,000 to ₹20,000</a>
+            <a href="/guides/phone-budget-guides/#top-30-35">Phones from ₹30,000 to ₹35,000</a>
+            <a href="/guides/phone-budget-guides/#budget-answers">All budget guides</a>
+          </div></div>
+        <div><h3>By need</h3>
+            <a href="/seo/camera-phone-buying-guide.html">Camera phones</a>
+            <a href="/seo/gaming-phone-buying-guide.html">Gaming phones</a>
+            <a href="/seo/battery-phone-buying-guide.html">Battery life</a>
+            <a href="/seo/5g-phone-india-checklist.html">5G checklist for India</a>
+            <a href="/phones/under-15000/">Compare phones under ₹15,000</a>
+            <a href="/guides/smartphone-buying-guide/#specs">What each spec means</a>
+          </div>
+        <div><h3>Go deeper</h3>
+            <!-- CW_HOME_ANSWERS_LINK -->
+            <a href="/compare/">Evidence-backed phone comparison guide</a>
+            <a href="/seo/india-30-phone-price-watch.html">Price watch for 30 phones</a>
+            <a href="/seo/phone-research-evidence-method.html">How we check facts</a>
+            <a data-analytics-intent="search_demand" href="/seo/india-smartphone-search-demand.html">What India searches for</a>
+            <a href="/phones/india-sales-coverage-2026/">Phones from market reports</a>
+            <a href="/phones/india-market-demand-q3-2026/">Top-selling model coverage</a>
+          </div>
+      </nav>
+    </section>
+
+    <!-- CUELINKS_PHONE_DEALS -->
+
+    <section class="container decision-path" id="howToShop" aria-label="Three steps to shop">
+      <h2>How it works</h2>
+      <div><span class="path-number">01</span><p><strong>Find your phone</strong><span>Search by model, budget or what matters most.</span></p></div>
+      <div><span class="path-number">02</span><p><strong>Tap the phone photo</strong><span>Open the retailer choices. Check the specifications and exact memory variant.</span></p></div>
+      <div><span class="path-number">03</span><p><strong>Check at the store</strong><span>Choose Amazon, Flipkart or Croma when linked. Confirm today's price, stock and delivery before purchasing.</span></p></div>
+    </section>
+
+    <section class="container research-trust" id="why-us" aria-labelledby="researchTrustTitle">
+      <div class="trust-intro"><span class="section-kicker">OUR RESEARCH PROMISE</span><h2 id="researchTrustTitle">Why you can check everything here</h2><p>Coupon World is an independent smartphone research and comparison guide for India. We help you narrow the options; the original evidence and its limits stay visible.</p><a href="/guides/about-coupon-world/">About Coupon World →</a></div>
+      <div class="trust-proof-grid"><article><span>01 / SPECIFICATIONS</span><h3>Trace the source.</h3><p>Manufacturer links support documented specifications. Exact RAM, storage and regional applicability matter.</p><a href="/seo/phone-research-evidence-method.html">Read our research method →</a></article><article><span>02 / TEST EVIDENCE</span><h3>Understand the conditions.</h3><p>Lab results retain their publisher and tested-unit context. Missing or incompatible evidence does not become a performance score.</p><a href="/seo/compare-phones-exact-variants.html">How comparisons work →</a> · <a href="#mobileResearchPreview">View saved test context →</a></article><article><span>03 / FRESHNESS & FUNDING</span><h3>Check what is current.</h3><p>Research is updated in reviewed batches, with checking dates on cards. Retailers confirm today's offers. Qualifying Amazon purchases may earn us commission.</p><a href="/guides/about-coupon-world/#updates">Updates and affiliate disclosure →</a></article></div>
+    </section>
+
+    <!-- REVIEWED_INDIA_PHONE_SOURCES -->
+
     <section class="container" id="aiRecommendation" hidden>
       <div class="section-panel premium-panel">
         <div class="section-heading">
@@ -396,18 +384,6 @@
         </div>
       </div>
     </section>
-
-
-
-    <section class="container research-trust" id="why-us" aria-labelledby="researchTrustTitle">
-      <div class="trust-intro"><span class="section-kicker">OUR RESEARCH PROMISE</span><h2 id="researchTrustTitle">Know what supports your choice.</h2><p>Coupon World is an independent smartphone research and comparison guide for India. We help you narrow the options; the original evidence and its limits stay visible.</p><a href="/guides/about-coupon-world/">About Coupon World →</a></div>
-      <div class="trust-proof-grid"><article><span>01 / SPECIFICATIONS</span><h3>Trace the source.</h3><p>Manufacturer links support documented specifications. Exact RAM, storage and regional applicability matter.</p><a href="/seo/phone-research-evidence-method.html">Read our research method →</a></article><article><span>02 / TEST EVIDENCE</span><h3>Understand the conditions.</h3><p>Lab results retain their publisher and tested-unit context. Missing or incompatible evidence does not become a performance score.</p><a href="/seo/compare-phones-exact-variants.html">How comparisons work →</a> · <a href="#mobileResearchPreview">View saved test context →</a></article><article><span>03 / FRESHNESS & FUNDING</span><h3>Check what is current.</h3><p>Research is updated in reviewed batches, with checking dates on cards. Retailers confirm today's offers. Qualifying Amazon purchases may earn us commission.</p><a href="/guides/about-coupon-world/#updates">Updates and affiliate disclosure →</a></article></div>
-    </section>
-
-    <!-- REVIEWED_INDIA_PHONE_SOURCES -->
-    <!-- CUELINKS_PHONE_DEALS -->
-
-
 
     <section class="container mobile-research-section" id="mobileResearchPreview" aria-labelledby="mobileResearchTitle" hidden>
       <div class="section-panel premium-panel">
@@ -458,15 +434,11 @@
       </div>
     </section>
 
-
-
     <!-- QUICK VALUE STRIP -->
 
     <!-- QUICK VALUE STRIP -->
-
 
     <!-- PRICE DROPS -->
-
 
     <!-- BROWSE -->
     <section class="container" id="browse" hidden>
@@ -504,9 +476,7 @@
 
     <!-- CATEGORIES -->
 
-
     <!-- UNDER BUDGET -->
-
 
     <!-- WHY US -->
     <!-- FAQ -->
@@ -532,8 +502,6 @@
         <p>Licensed model photos are shown with their source and attribution where available. Other cards use labelled generic illustrations, which are not photos of the named phone.</p>
       </details>
     </section>
-
-
 
   <section class="container page-feedback" data-page-feedback data-feedback-kind="homepage" aria-labelledby="page-feedback-title">
     <h2 id="page-feedback-title">Was this page useful?</h2>

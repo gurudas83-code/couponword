@@ -15,11 +15,11 @@ class FinalMobileReleaseUITests(unittest.TestCase):
         self.assertIn('clean-ui', body_classes.group(1).split())
         # Five primary shortcuts; the full 40-band coverage stays in the
         # advanced filter, not in a crowded homepage button menu.
-        primary = (("₹5k–&lt;₹10k", "mobile under 10000"),
-                   ("₹10k–&lt;₹15k", "mobile under 15000"),
-                   ("₹15k–&lt;₹20k", "mobile under 20000"),
-                   ("₹20k–&lt;₹25k", "mobile under 25000"),
-                   ("₹25k–&lt;₹30k", "mobile under 30000"))
+        primary = (("₹5,000–9,999", "mobile under 10000"),
+                   ("₹10,000–14,999", "mobile under 15000"),
+                   ("₹15,000–19,999", "mobile under 20000"),
+                   ("₹20,000–24,999", "mobile under 25000"),
+                   ("₹25,000–29,999", "mobile under 30000"))
         self.assertEqual(
             len(re.findall(r'<button[^>]*data-mobile-query="mobile under \d+"', source)),
             len(primary),
