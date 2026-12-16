@@ -1099,8 +1099,14 @@ def run(root: Path):
                     assert page.locator("#price-first-specs tbody tr").count() == 6
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     assert page.locator('main h1').is_visible()
-                    assert '₹14,999' in page.locator('main h1 + p').inner_text()
                     assert page.locator('main h1 + p time').get_attribute('datetime') == '2026-12-05'
+                    assert page.locator('#prices a.compare-button[href*="itmb45ae2fd70ae9"]').is_visible()
+                    price_record = page.locator('#recorded-price')
+                    assert '₹14,999' in price_record.locator('summary').inner_text()
+                    assert price_record.get_attribute('open') is None
+                    price_record.locator('summary').press('Enter')
+                    assert price_record.get_attribute('open') is not None
+                    assert 'not today’s checkout price' in price_record.inner_text()
                     assert page.locator('#before-you-pay a[href*="itmb45ae2fd70ae9"]').count() == 1
                     realme_faq = page.locator("#buyer-faq details").first
                     realme_faq.locator("summary").press("Enter")
