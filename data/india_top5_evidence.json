@@ -103,7 +103,19 @@
         "Check <a href=\"https://support.oppo.com/in/warranty-policy/\">OPPO India’s warranty policy</a> and the listing before ordering. Flipkart’s checked 4/64 GB listing describes one year on the phone and six months on in-box accessories. Keep the invoice; do not assume identical coverage for imported packs."
       ]
     ],
-    "storeobs": ""
+    "storeobs": "",
+    "price_check": {
+      "date": "2026-12-16",
+      "prices": [
+        [
+          "Flipkart · Olive Green 4/64 GB",
+          18999,
+          "https://www.flipkart.com/oppo-a6x-5g-olive-green-64-gb/p/itm1cc27519365bc"
+        ]
+      ],
+      "comparison": "No comparable earlier price verified for this exact listing.",
+      "offer": null
+    }
   },
   "/phones/india-sales-coverage-2026/vivo-y11-5g/": {
     "name": "vivo Y11 5G",
@@ -189,7 +201,28 @@
         "No. Match the full Y11 5G name and the RAM/storage combination before buying; the older Y11 name also appears on 4G listings. <a href=\"https://www.vivo.com/in/products/param/y11-5g\">Source</a>."
       ]
     ],
-    "storeobs": "vivo India displayed ₹18,999 for 4/64 GB and ₹22,499 for 4/128 GB on 16 December 2026. These were public store-page figures; delivery, stock and checkout were not verified."
+    "storeobs": "vivo India displayed ₹18,999 for 4/64 GB and ₹22,499 for 4/128 GB on 16 December 2026. These were public store-page figures; delivery, stock and checkout were not verified.",
+    "price_check": {
+      "date": "2026-12-16",
+      "prices": [
+        [
+          "vivo India · Mystic Blue 4/64 GB",
+          18999,
+          "https://shop.vivo.com/in/product/10357?skuId=19465"
+        ],
+        [
+          "vivo India · Mystic Blue 4/128 GB",
+          22499,
+          "https://shop.vivo.com/in/product/10357?skuId=19467"
+        ]
+      ],
+      "comparison": "No like-for-like price drop verified.",
+      "offer": {
+        "text": "₹1,000 vivo new-user voucher on the listed Mystic Blue 4/128 GB model. Eligible new registrations only, through 31 Dec 2026; voucher valid for 90 days. Check My Coupons before paying.",
+        "url": "https://shop.vivo.com/in/new-people-gift",
+        "label": "vivo offer terms"
+      }
+    }
   },
   "/phones/india-sales-coverage-2026/vivo-y31-5g/": {
     "name": "vivo Y31 5G",
@@ -267,7 +300,19 @@
         "No. The Pro uses Dimensity 7300, a Full HD+ LCD and UFS 3.1 storage. Compare the precise variant rather than relying on the shared Y31 name. <a href=\"https://www.vivo.com/in/products/param/y31-pro-5g\">Source</a>."
       ]
     ],
-    "storeobs": ""
+    "storeobs": "",
+    "price_check": {
+      "date": "2026-12-16",
+      "prices": [
+        [
+          "vivo India · Prism Green 6/128 GB",
+          27999,
+          "https://shop.vivo.com/in/product/10359"
+        ]
+      ],
+      "comparison": "vivo’s stated 30-day low for this listing was also ₹27,999.",
+      "offer": null
+    }
   },
   "/phones/apple-iphone-17/": {
     "name": "Apple iPhone 17",
@@ -304,7 +349,29 @@
       ]
     ],
     "faqs": [],
-    "storeobs": "Apple India displayed ₹99,900 for 256 GB and ₹1,24,900 for 512 GB on 16 December 2026. These are Apple Store prices, not matched marketplace prices or checkout totals."
+    "storeobs": "Apple India displayed ₹99,900 for 256 GB and ₹1,24,900 for 512 GB on 16 December 2026. These are Apple Store prices, not matched marketplace prices or checkout totals.",
+    "price_check": {
+      "date": "2026-12-16",
+      "prices": [
+        [
+          "Flipkart · Mist Blue 256 GB",
+          89100,
+          "https://www.flipkart.com/apple-iphone-17-mist-blue-256-gb/p/itmfd8c16e287599"
+        ],
+        [
+          "Flipkart · Mist Blue 512 GB",
+          114100,
+          "https://www.flipkart.com/apple-iphone-17-mist-blue-512-gb/p/itm4eaa82f5f27dd"
+        ]
+      ],
+      "comparison": "Apple India’s listed prices were unchanged from 7 Dec. A lower price at a different retailer is not a price drop.",
+      "offer": {
+        "text": "₹1,000 instant cashback on iPhone 17 at Apple India with an eligible American Express, Axis Bank or ICICI Bank card. Check eligibility at Apple checkout; this does not apply to the Flipkart prices above.",
+        "url": "https://www.apple.com/in/shop/ways-to-buy",
+        "label": "Apple offer terms"
+      },
+      "apple_price_checked": "16 Dec 2026"
+    }
   },
   "/phones/india-sales-coverage-2026/vivo-y21-5g/": {
     "name": "vivo Y21 5G",
@@ -398,6 +465,18 @@
         "Neither. Look for the exact name Y21 5G and confirm the memory, storage and seller pack before ordering. <a href=\"https://www.vivo.com/in/products/param/y21-5g\">Source</a>."
       ]
     ],
-    "storeobs": "On 16 December 2026, vivo India showed ₹18,999 for 4/128 GB Champagne Gold but marked it unavailable, and showed ₹23,999 for 4/128 GB Straw Gold on a separate public listing. Neither was checked at a delivery PIN or checkout."
+    "storeobs": "On 16 December 2026, vivo India showed ₹18,999 for 4/128 GB Champagne Gold but marked it unavailable, and showed ₹23,999 for 4/128 GB Straw Gold on a separate public listing. Neither was checked at a delivery PIN or checkout.",
+    "price_check": {
+      "date": "2026-12-16",
+      "prices": [
+        [
+          "vivo India · Straw Gold 4/128 GB",
+          23999,
+          "https://shop.vivo.com/in/product/10360"
+        ]
+      ],
+      "comparison": "vivo’s stated 30-day low for this listing was also ₹23,999.",
+      "offer": null
+    }
   }
 }
