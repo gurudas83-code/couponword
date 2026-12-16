@@ -4,7 +4,7 @@ from html import escape
 
 TITLE = "Lava Virat V1 5G price in India: 64 GB and 128 GB variants"
 META = "Compare India Lava Virat V1 5G variants, dated Flipkart prices, the 6,000 mAh battery and what the exact seller listing says is in the box."
-SONAR64 = "https://www.flipkart.com/lava-virat-v1-5g-sonar-gold-64-gb/p/itm371b7f48b3eb1"
+SONAR64 = "https://www.flipkart.com/lava-virat-v1-arya-blue-64-gb/p/itm371b7f48b3eb1"
 BLUE128 = "https://www.flipkart.com/lava-virat-v1-5g-arya-blue-128-gb/p/itm11c9a497c9644?BU=Mobile&param=22213"
 PRO128 = "https://www.flipkart.com/lava-virat-v1-pro-5g-spiti-frost-128-gb/p/itmd2711f16b802e"
 CHIP = "https://www.unisoc.com/en/product/SmartPhoneUS/T8200"
@@ -45,7 +45,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <thead><tr><th scope="col">India variant</th><th scope="col">Saved Flipkart selector price</th><th scope="col">Check retailer</th></tr></thead>
 <tbody><tr><th scope="row">4 GB + 64 GB</th><td>₹{amount:,} · <time datetime="{date}">{formatted_date}</time> IST</td><td><a class="compare-button" href="{flip64}">Check Sonar Gold on Flipkart</a></td></tr>
 <tr><th scope="row">4 GB + 128 GB</th><td>₹13,999 · <time datetime="{date}">{formatted_date}</time> IST</td><td><a class="compare-button" href="{flip128}">Check Arya Blue on Flipkart</a></td></tr></tbody></table></div>
-<p id="buyer-variants">Both have 4 GB of physical RAM. Pick 128 GB if you keep more photos or downloads. These are not confirmed checkout prices and were not recorded by colour. The delivery message on the <a href="{old_listing}">older selector</a> applied to the displayed 128 GB option, not 64 GB. No checkout PIN or exact Amazon price was verified.</p>
+<p id="buyer-variants">Both have 4 GB of physical RAM. Pick 128 GB if you keep more photos or downloads. These are not confirmed checkout prices and were not recorded by colour. The delivery message on the <a href="{old_listing}">older selector</a> applied to the displayed 128 GB option, not 64 GB. No checkout PIN was verified. No exact Amazon price was verified.</p>
 <details id="virat-v1-launch"><summary>★ Historical launch prices</summary><p><a href="{escape(model["launch_source"])}">India launch {escape(model["launch_date"])}</a> · first sale {escape(model["sale_date"])}. {escape(model["historical_launch_price"])} These are not current prices.</p></details></section>
 <section id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>Check Flipkart for any eligible offer and the payable total for your selected variant. No current bank discount or coupon was verified.</p></section>
