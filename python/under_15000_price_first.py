@@ -1248,27 +1248,31 @@ def bold_n2_5g_detail(model, checked, hub, compare, artwork_caption):
 .u15 .bold-n2-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .bold-n2-table table{{min-width:32rem}}
 .u15 .bold-n2-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .bold-n2-link{{display:inline-flex;align-items:center;min-height:44px}}
+.u15 .bold-n2-history > summary{{cursor:pointer;padding:.55rem 0}}
+.u15 .bold-n2-history > summary::marker{{font-size:0}}
+.u15 .bold-n2-history > summary:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+@media print{{.u15 .bold-n2-history::details-content{{content-visibility:visible}}.u15 #buyer-comparison .bold-n2-table table{{min-width:0}}}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-hero"><div><h1>{name} price in India and variants</h1>
-<p><strong>No verified current price.</strong> Check the exact 4 GB / 64 GB or 4 GB / 128 GB listing below. The India launch record lists a 6,000 mAh battery. This is the 5G model, not the Bold N2 4G or Bold N2 Lite.</p></div>
+<p>The India launch model pairs 5G with a listed 6,000 mAh battery. This is the 5G model, not the Bold N2 4G or Bold N2 Lite.</p></div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div class="bold-n2-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>Billionaire Blue · retailer listings, not checkout quotes</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td><a href="{flip}">Check exact listing</a></td><td><a href="{amazon64}" rel="sponsored nofollow">Check 64 GB listing</a></td></tr>
-<tr><th scope="row">4 GB + 128 GB</th><td>Exact listing not verified in this check</td><td><a href="{amazon}" rel="sponsored nofollow">Check 128 GB listing</a></td></tr></tbody></table></div>
-<p id="buyer-variants">64 GB is the documented launch pack. The 128 GB Amazon reference is a separate retailer variant with the same 4 GB of physical RAM. Confirm the selected storage and pack before ordering.</p>
-<details><summary>Recorded launch prices and retailer notes</summary><p>{escape(model["stock_note"])}</p>
+<caption>Billionaire Blue · retailer price checks</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart</th><th scope="col">Amazon</th></tr></thead>
+<tbody><tr><th scope="row">4 GB / 64 GB</th><td><a class="bold-n2-link" href="{flip}">Check price on Flipkart</a></td><td><a class="bold-n2-link" href="{amazon64}" rel="sponsored nofollow">Check price on Amazon (64 GB)</a></td></tr>
+<tr><th scope="row">4 GB / 128 GB</th><td>No matching listing verified</td><td><a class="bold-n2-link" href="{amazon}" rel="sponsored nofollow">Check price on Amazon (128 GB)</a></td></tr></tbody></table></div>
+<p id="buyer-variants"><strong>No verified current price.</strong> The 64 GB launch pack and the separate 128 GB Amazon listing both identify 4 GB of physical RAM. Check the selected storage and box contents before ordering. Flipkart’s chipset fields conflict, so use the Lava source below for the processor.</p>
+<details id="bold-n2-launch-price" class="bold-n2-history"><summary>★ Historical launch prices</summary>
 <p><a href="{launch_video}">Lava Mobiles official launch video</a>: {escape(model["launch_date"])}. First sale: {escape(model["sale_date"])}. {escape(model["launch_price"])}</p>
+<p>{escape(model["stock_note"])}</p>
 <p>Previous review: <time datetime="{escape(checked)}">{escape(checked)}</time> IST. No price, stock or delivery PIN was verified at checkout.</p></details></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>No instant card discount or coupon is confirmed for either exact variant. Check the base price and final payable total before counting any discount.</p>
-<p><a class="compare-button" href="{flip}">Check latest price on Flipkart (4/64 GB)</a> · <a href="{amazon}" rel="sponsored nofollow">Check Amazon (4/128 GB)</a></p>
 <p>As an Amazon Associate I earn from qualifying purchases. <a href="/guides/about-coupon-world/#privacy">About, affiliate disclosure and privacy</a>.</p>
 </section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
@@ -1299,7 +1303,7 @@ def bold_n2_5g_detail(model, checked, hub, compare, artwork_caption):
 <p>Compare Shark 2 5G for another documented 4/64 GB pack, or Virat V1 5G for a reviewed 4/128 GB option. The battery capacities are not runtime measurements.</p>
 <div class="bold-n2-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}lava-shark-2-5g/">Lava Shark 2 5G</a></th><th scope="col"><a href="{hub}lava-virat-v1-5g/">Lava Virat V1 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>Check the exact listing above</td><td>See dated references on its page</td><td>See dated references on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#prices">Check retailer prices</a></td><td><a href="{hub}lava-shark-2-5g/#prices">Check retailer prices</a></td><td><a href="{hub}lava-virat-v1-5g/#india-price-availability">Check retailer prices</a></td></tr>
 <tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>UNISOC T8200</td><td>UNISOC T8200</td></tr>
 <tr><th scope="row">Camera</th><td>13 MP rear · 5 MP front</td><td>13 MP rear · 5 MP front</td><td>13 MP main · 5 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh listed</td><td>6,000 mAh listed</td></tr></tbody></table></div></section>
