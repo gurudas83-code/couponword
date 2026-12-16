@@ -177,6 +177,18 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         for expected in ("₹13,999", "2026-12-12", "RMX3870", "4,880 mAh rated",
                          "The packing list does not state", "shared tray and up to 2 TB", "Dynamic RAM uses storage"):
             self.assertIn(expected, page)
+        price_section = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        price_table = price_section.split("</table>", 1)[0]
+        self.assertNotIn("₹13,999", price_table)
+        self.assertIn("itmae4447062b5b5", price_table)
+        self.assertIn("itm855b3041eb227", price_table)
+        self.assertIn("Search on Amazon", price_table)
+        self.assertIn('id="recorded-price"', price_section)
+        self.assertIn('<time datetime="2026-12-12">', price_section)
+        self.assertEqual(price_section.count("₹13,999"), 1)
+        self.assertIn("This is not the current price", price_section)
+        self.assertIn('realme-14x-5g/#prices', page)
+        self.assertIn('poco-m7-pro-5g/#india-price-availability', page)
         self.assertNotIn('2026-12-05', page)
         self.assertNotIn('"@type": "Offer"', page)
         self.assertFalse(realme_p1_price_first_supported(model, ("8 GB / 256 GB", *observation[1:])))
