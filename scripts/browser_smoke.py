@@ -1148,8 +1148,8 @@ def run(root: Path):
                                 assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
                                 assert page.locator('#bank-offers a[href*="itm4f3bbebe58a57"]').is_visible()
                             elif slug == "realme-p1-5g":
-                                assert page.locator('#india-price-availability a[href*="itmae4447062b5b5"]').is_visible()
-                                assert page.locator('#india-price-availability a[href*="itm855b3041eb227"]').is_visible()
+                                assert page.locator('#india-price-availability table a[href*="itmae4447062b5b5"]').is_visible()
+                                assert page.locator('#india-price-availability table a[href*="itm855b3041eb227"]').is_visible()
                                 assert "₹13,999" not in page.locator("#india-price-availability table").inner_text()
                                 historical = page.locator("#recorded-price")
                                 historical.locator("summary").press("Enter")
