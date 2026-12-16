@@ -211,6 +211,11 @@ TARGET_5G_30000 = "5g mobile under 30000"
 CAMERA_30K_EN = "camera sabse acha under 30k"
 CAMERA_20K_EN = "camera mast hona chahiye 20k tak"
 OIS_30K_EN = "ois camera phone under 30000"
+CHARGING_30K_EN = "fast charging phone under 30000"
+CHARGING_30K_SOURCES = {
+    "oppo|reno12": (80, "https://www.oppo.com/in/smartphones/series-reno/reno12/"),
+    "nothing|phone 3a": (50, "https://in.nothing.tech/products/phone-3a"),
+}
 CAMERA_30K_EN_OIS = {
     "lava|agni 4": "https://www.lavamobiles.com/smartphones/agni-4",
     "oppo|k13 turbo": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
@@ -273,6 +278,28 @@ def _confirmed_ois_en(g, cards, focus, cap):
     pool = [c for c in pool if c.get("model_key") != "samsung|galaxy m17 5g mobile sapphire"]
     rows = _camera_30k_en_rows(pool, focus, cap)
     return [c for c in rows if _camera_30k_en_cell("ois", metric_value(c, "ois", spec)) == "Yes"]
+
+
+def _charging_30k_en_rows(rows, focus, cap):
+    from python.phone_research_pages import clean_title
+    unique = {}
+    for card in rows:
+        key = card.get("model_key")
+        if key == "samsung|galaxy m17 5g mobile sapphire" or (card.get("_above_cap") or 0) >= cap:
+            continue
+        rating = CHARGING_30K_SOURCES.get(key)
+        if rating and spec(card, "wired_charging_max_w") is None:
+            watts, source = rating
+            field = {"value": watts, "label": "Wired charging", "source_url": source,
+                     "checked_at": "2026-12-17", "applicability": "MODEL_SHARED",
+                     "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW"}
+            card = dict(card, specifications={**(card.get("specifications") or {}), "wired_charging_max_w": field})
+        unique.setdefault(clean_title(display_model_title(card)).casefold(), card)
+    return sort_rows(list(unique.values()), focus["sort"], spec, model_title)
+
+
+def _charging_65w(card):
+    return (number(metric_value(card, "charging", spec)) or 0) >= 65
 
 
 TARGET_5G_20000 = "5g mobile under 20000"
@@ -796,8 +823,11 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
     camera_mobile = not hi and path in {"/answers/camera-sabse-acha-under-30k/",
                                         "/answers/camera-mast-hona-chahiye-20k-tak/",
-                                        "/answers/ois-camera-phone-under-30000/"}
+                                        "/answers/ois-camera-phone-under-30000/",
+                                        "/answers/fast-charging-phone-under-30000/"}
     page_css = CAMERA_30K_MOBILE_STYLE if camera_mobile else ""
+    if not hi and path == "/answers/fast-charging-phone-under-30000/":
+        page_css = page_css.replace("#camera-more summary", "#charging-more summary")
     page_body = '<body class="camera-30k">' if camera_mobile else "<body>"
     related_label="इस जवाब से जुड़े पेज" if hi else "Related Coupon World pages"
     related=(f'<aside class="answer-related" aria-labelledby="related-heading"><h2 id="related-heading">{related_label}</h2><ul>'
@@ -876,6 +906,11 @@ def _direct_line(g,rows,focus,hi):
                 "manufacturer-confirmed main-camera OIS and a dated price below ₹30,000. Start with real samples: "
                 "a steady night scene for hand shake, and a moving person for motion blur. OIS helps with the first, "
                 "but a faster shutter or better light matters more for the second. Check today's price for the exact variant.")
+    if not hi and norm(g["query"]) == CHARGING_30K_EN:
+        fast = sum(_charging_65w(c) for c in rows)
+        return (f"Start with {fast} of {n} documented models rated at 65 W or more with a compatible charger. "
+                "The budget check uses dated India prices, not today’s stock or checkout totals. "
+                "Using your existing charger? Check which charging protocol both devices support, not just the wattage on the plug.")
     if not hi and norm(g["query"]) == CAMERA_20K_EN:
         confirmed = sum(_camera_30k_en_cell("ois", metric_value(c, "ois", spec)) == "Yes" for c in rows)
         evidence = (f"{confirmed} of {n} documented models have manufacturer-confirmed main-camera OIS."
@@ -902,6 +937,11 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
                 '<p>The newer saved price for the Galaxy F70 Pro 5G (6 GB / 128 GB) was ₹37,999 on 13 Dec, '
                 'so it is not in the under-₹30,000 comparison. A missing model can also mean its optical '
                 'stabilisation or exact-variant price has not been documented.</p></section>')
+    if not hi and norm(g["query"]) == CHARGING_30K_EN:
+        return ('<section class="answer-step"><h2>Check the budget with the right charger</h2>'
+                '<p>The Galaxy F70 Pro 5G (6 GB / 128 GB) showed ₹37,999 in our newer 13 Dec record, so it is not '
+                'in the under-₹30,000 table. Include the cost of any adapter or cable you need. '
+                '<a href="/answers/fast-charging-phone-under-25000/">See the tighter ₹25,000 charging shortlist</a>.</p></section>')
     if cap and cap+5000<=100000 and norm(g['query']) != TARGET_5G_30000:
         shown={display_model_title(c).casefold() for c in rows}
         more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
@@ -1007,7 +1047,7 @@ def charging_decision_guide(rows, hi):
     example = ("OPPO K13 Turbo का उदाहरण। OPPO India इस मॉडल के लिए 80 W SUPERVOOC, 33 W PPS और 13.5 W USB PD दर्ज करता है। India बॉक्स सूची में चार्जर और केबल हैं।"
                if hi else "OPPO K13 Turbo shows why protocol matters. OPPO India lists up to 80 W with SUPERVOOC, 33 W with PPS and 13.5 W with USB PD. The India box list includes a charger and cable.")
     title = "स्पेक शीट से सही चार्जर कैसे चुनें" if hi else "How to choose a phone and charger together"
-    compare = "सभी फ़ोन की तुलना" if hi else "Compare every matching phone"
+    compare = "सभी फ़ोन की तुलना" if hi else "Compare every documented model"
     details = "चुने हुए मॉडल की जानकारी" if hi else "See detailed model checks"
     return (f'<section class="amoled-guide"><h2>{title}</h2><p>{count}</p>'
             f'<div class="amoled-decisions">{cards}</div><p>{example} '
@@ -1324,6 +1364,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         lead = ("A ₹20,000 camera budget does not tell you which phone handles indoor motion, faces or video better. "
                 "Start with confirmed hardware, then compare real samples for the two phones you can actually buy. "
                 "A bigger megapixel number alone does not settle it.")
+    if charging and not hi:
+        lead = ("Peak watts are useful for a shortlist, not a stopwatch. The charger, cable and battery temperature "
+                "affect how much charge you get in a short break.")
+        reviewed = "2026-12-17"
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
     if gaming_budget_hi:
         reviewed = "2026-12-15"
@@ -1671,6 +1715,22 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             overview = re.sub(r"<caption>.*?</caption>",
                               "<caption>Models with documented main-camera OIS and an under-₹30,000 dated India price. "
                               "Megapixel counts are not camera test scores.</caption>", overview, count=1)
+        if charging and not hi:
+            def table(group, caption):
+                html = glance_table(group, focus["cols"], spec, model_title, link, focus["sort"],
+                                    limit=len(group), name_for=display_model_title, format_cell=_camera_30k_en_cell)
+                return re.sub(r"<caption>.*?</caption>", f"<caption>{esc(caption)}</caption>", html, count=1)
+            fast = [card for card in rows if _charging_65w(card)]
+            other = [card for card in rows if not _charging_65w(card)]
+            notes = []
+            overview = table(fast, "Start here: maker-rated wired charging of 65 W or more. Not measured charging times.") if fast else ""
+            if other:
+                overview += (f'<details id="charging-more"><summary>Show {len(other)} other documented models</summary>'
+                             + table(other, "Below 65 W or not confirmed; not part of the fast-charge shortlist.")
+                             + '</details>')
+            overview += ('<p>Maker ratings: <a href="https://www.oppo.com/in/smartphones/series-reno/reno12/">'
+                         'OPPO Reno12: 80 W SUPERVOOC</a> · <a href="https://in.nothing.tech/products/phone-3a">'
+                         'Nothing Phone (3a): 50 W</a>.</p>')
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
@@ -2012,6 +2072,15 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if camera_test_hi:
         faq = faq.replace("ट्यूबलाइट में अंदर की एक फोटो, किसी चलते बच्चे या पालतू की एक फोटो, और चलते हुए छोटा वीडियो लें। उन्हें उसी फोन और अपने अभी के फोन पर मिलाएँ।",
                           'फ़ोटो के लिए <a href="#answer-method">ऊपर वाली दो-फ़ोटो जाँच</a> करें। वीडियो ज़रूरी है तो चलते हुए छोटी क्लिप भी लें और चेहरा, फ्रेम का हिलना और आवाज़ देखें।')
+    if charging and not hi:
+        faq = ('<section class="answer-faq"><h2>Questions people ask about charging</h2>'
+               '<details><summary>Will my 65 W USB-C charger deliver 65 W to the phone?</summary>'
+               '<p>Not necessarily. The phone, adapter and cable need to support the same charging mode. '
+               'A compatible lower-power mode may charge more slowly.</p></details>'
+               '<details><summary>Does 80 W charge faster than 65 W?</summary><p>Not always. Compare the same '
+               'battery interval on the exact models with compatible equipment, at similar temperatures.</p></details>'
+               '<details><summary>Do I need to buy an adapter?</summary><p>Check the India box contents for '
+               'your variant. If the right adapter or cable is extra, add that cost before comparing prices.</p></details></section>')
     if ois_walk_hi:
         faq = faq.replace(
             "कम रोशनी और चलती चीज़ों के लिए आमतौर पर हाँ। OIS हाथ हिलने से आने वाला धुंधलापन कम करता है; ज़्यादा मेगापिक्सल से ज़्यादातर फाइल बड़ी होती है। दोनों दिखाए गए हैं ताकि आप तौल सकें।",
@@ -2124,6 +2193,8 @@ def publish_answers(destination):
                     if not hi and focus and cap and buyer_query in {CAMERA_30K_EN, CAMERA_20K_EN} else original_rows)
             if not hi and buyer_query == OIS_30K_EN and focus and cap:
                 rows = _confirmed_ois_en(g, cards, focus, cap)
+            if not hi and buyer_query == CHARGING_30K_EN and focus and cap:
+                rows = _charging_30k_en_rows(original_rows, focus, cap)
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             if buyer_query == TARGET_5G_30000:
