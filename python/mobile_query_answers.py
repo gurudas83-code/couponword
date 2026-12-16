@@ -208,6 +208,36 @@ SOURCE_NOTES = [
 
 TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
+CAMERA_30K_EN = "camera sabse acha under 30k"
+CAMERA_30K_EN_OIS = {
+    "lava|agni 4": "https://www.lavamobiles.com/smartphones/agni-4",
+    "nothing|phone 2a": "https://checkout.nothing.tech/pages/phone-2a",
+    "nothing|phone 3a": "https://in.nothing.tech/products/phone-3a",
+    "redmi|redmi note 15 5g": "https://www.mi.com/in/product/redmi-note-15-5g/",
+    "xiaomi redmi|redmi note 15": "https://www.mi.com/in/product/redmi-note-15-5g/",
+}
+
+
+def _camera_30k_en_rows(rows, focus, cap):
+    # Later exact-variant prices supersede the older observation. Apply only
+    # for this English presentation; keep the historical evidence untouched.
+    current = []
+    for card in rows:
+        if card.get("_above_cap") and card["_above_cap"] >= cap:
+            continue
+        source = CAMERA_30K_EN_OIS.get(card.get("model_key"))
+        if source and spec(card, "ois") is None:
+            field = {"value": "YES", "label": "OIS", "source_url": source,
+                     "checked_at": "2026-12-16", "applicability": "MODEL_SHARED",
+                     "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW"}
+            card = dict(card, specifications={**(card.get("specifications") or {}), "ois": field})
+        current.append(card)
+    from python.phone_research_pages import clean_title
+    unique = {}
+    for card in sort_rows(current, focus["sort"], spec, model_title):
+        unique.setdefault(clean_title(display_model_title(card)).casefold(), card)
+    return list(unique.values())
+
 TARGET_5G_20000 = "5g mobile under 20000"
 
 
@@ -791,6 +821,14 @@ def _direct_line(g,rows,focus,hi):
     if re.search(r'compact|clean ui|clean software',g['query'],re.I):
         caveat=('ध्यान दें: छोटा आकार या साफ़ सॉफ़्टवेयर स्पेक शीट से साबित नहीं होता, इसलिए यह क्रम सिर्फ़ एक शुरुआती फ़िल्टर है। ' if hi
                 else "Note: compact handling or clean software can't be proven from a spec sheet, so this order is only a starting filter. ")
+    if not hi and norm(g["query"]) == CAMERA_30K_EN:
+        distinct = len(rows)
+        ois = sum(str(metric_value(c, "ois", spec)).upper() == "YES" for c in rows)
+        return (f"Start with the {ois} model names with manufacturer-confirmed main-camera OIS "
+                f"among {distinct} documented options with a dated India price below ₹30,000. "
+                "OIS helps with hand shake, not a moving subject. If you mostly photograph children "
+                "or pets indoors, compare moving-subject samples, not just megapixels. "
+                "We haven’t tested the cameras or verified today’s checkout prices.")
     if not hi and norm(g["query"]) == "long software updates phone under 18000 parents ke liye":
         distinct = len({display_model_title(card).casefold() for card in rows})
         return (f"Start with the documented security-update promise: {joined}. "
@@ -809,6 +847,9 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
         shown={display_model_title(c).casefold() for c in rows}
         more=[c for c in clean_target_rows(candidates(dict(g,cap=cap+5000),cards))
               if c['model_key'] not in have and display_model_title(c).casefold() not in shown]
+        if not hi and norm(g["query"]) == CAMERA_30K_EN:
+            more = [c for c in more if not c.get("_above_cap")]
+
         if more:
             names=", ".join(display_model_title(c) for c in more[:4])
             out.append(f"₹{cap+5000:,} तक बजट बढ़ाने पर {len(more)} और फोन जुड़ते हैं, जैसे {names}।" if hi
@@ -1529,6 +1570,12 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             limit=len(rows) if (charging or target_query) else 15,
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
+        if not hi and norm(g["query"]) == CAMERA_30K_EN:
+            overview = re.sub(r"<caption>.*?</caption>",
+                              "<caption>Up to 15 documented models. Main-camera OIS first, then megapixels; neither is a camera-quality test.</caption>",
+                              overview, count=1)
+            overview = re.sub(r"<p>(\d+) more phones also match; they are counted on the question coverage page.</p>",
+                              r"<p>\1 additional models are in our dated research records but are not shown in this table.</p>", overview, count=1)
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
@@ -1941,7 +1988,10 @@ def publish_answers(destination):
             rows=student.choose(rows,cards)
         elif gaming_focus:
             rows=gaming.choose(rows)
+        original_rows = rows
         for hi in (False,True):
+            rows = (_camera_30k_en_rows(original_rows, focus, cap)
+                    if not hi and focus and cap and buyer_query == CAMERA_30K_EN else original_rows)
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             if buyer_query == TARGET_5G_30000:

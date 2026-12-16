@@ -360,6 +360,19 @@ class AnswersTests(unittest.TestCase):
         self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),53)
         self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),53)
 
+    def test_english_camera_shortlist_uses_newer_exact_price_and_oem_ois(self):
+        page = (PUBLIC / "answers/camera-sabse-acha-under-30k/index.html").read_text(encoding="utf-8")
+        comparison = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        import re
+        for model in ("Redmi Note 15 5G", "Lava Agni 4", "Nothing Phone (2a)", "Nothing Phone (3a)"):
+            matching = [row for row in re.findall(r"<tr>.*?</tr>", comparison) if model in row]
+            self.assertTrue(matching, model)
+            self.assertIn("<td>Yes</td>", matching[0], model)
+        self.assertNotIn("Galaxy F70 Pro 5G", page)
+        self.assertNotIn("above this budget", comparison)
+        self.assertIn("OIS helps with hand shake, not a moving subject", page)
+        self.assertIn("Up to 15 documented models", comparison)
+
     def test_english_hub_retains_answer_directory_and_quick_answers(self):
         from html.parser import HTMLParser
         class Links(HTMLParser):
