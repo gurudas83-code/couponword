@@ -23,6 +23,25 @@ from python.redmi_15_price_first import supports as redmi_15_price_first_support
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_mivi_variant_links_are_separate_from_the_dated_market_reference(self):
+        from re import findall
+        path = Path(__file__).parent / "public/phones/under-15000/mivi-one-5g/index.html"
+        page = path.read_text(encoding="utf-8")
+        prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        rows = findall(r'<tr><th scope="row">([^<]+)</th><td><a [^>]+href="([^"]+)"[^>]*>([^<]+)</a>', prices)
+        self.assertEqual([(variant, href.rsplit("/", 1)[-1], label) for variant, href, label in rows], [
+            ("4 GB + 128 GB", "itm596121720eed0", "Check Flipkart · Green"),
+            ("6 GB + 128 GB", "itm85a0ca1efac46", "Check Flipkart · Dark Blue"),
+            ("8 GB + 128 GB", "itmc4fe391b356ab", "Check Flipkart · Dark Blue"),
+        ])
+        self.assertNotIn("₹", prices.split("</table>", 1)[0])
+        self.assertEqual(page.count("₹14,999"), 1)
+        self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', prices)
+        self.assertIn("This is not a current checkout price.", prices)
+        detail = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
+        self.assertEqual(detail.count('<th scope="row">'), 22)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_poco_x6_neo_price_first_retains_only_exact_old_astral_black_observation(self):
         import re
         from python.india_18_budget_phone_audit import _detail

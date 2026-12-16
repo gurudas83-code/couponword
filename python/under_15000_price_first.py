@@ -693,6 +693,8 @@ def mivi_one_detail(model, checked, hub, compare):
     maker = escape(model["manufacturer"], quote=True)
     pack = escape(sources["Box contents"], quote=True)
     review = escape(sources["Audio"], quote=True)
+    flipkart_6 = "https://www.flipkart.com/mivi-one-5g-dark-blue-128-gb/p/itm85a0ca1efac46"
+    flipkart_8 = "https://www.flipkart.com/mivi-one-5g-dark-blue-128-gb/p/itmc4fe391b356ab"
     checked_date = date.fromisoformat(checked)
     market_day = f"{checked_date.day} {checked_date:%b %Y}"
     facts = "".join(
@@ -706,24 +708,25 @@ def mivi_one_detail(model, checked, hub, compare):
 .u15 .mivi-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .mivi-table table{{min-width:33rem}}
 .u15 .mivi-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .mivi-table td{{padding-left:.75rem}}
 .u15 #specs summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-box" aria-labelledby="mivi-one-title"><h1 id="mivi-one-title">{name} price in India and variants</h1>
-<p>₹{model["price_inr"]:,} was the dated market reference on <time datetime="{checked_date}">{market_day}</time>, not a checkout quote. Even the 4 GB version has 128 GB of UFS 2.2 storage. Pay for more RAM if you need it, not because you expect more storage.</p></section>
-<section class="review-box" id="prices"><h2>{name} price and India variants</h2>
-<div id="india-price-availability" class="mivi-table" tabindex="0" role="region" aria-label="{name} variant prices">
-<table><caption>Each India variant has 128 GB of internal storage</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 128 GB</th><td><a href="{pack}">Check listing · Green</a></td><td>Not verified</td></tr>
-<tr><th scope="row">6 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td>Not verified</td><td>Not verified</td></tr></tbody></table></div>
-<p id="buyer-variants">4 GB, 6 GB and 8 GB are physical LPDDR4X RAM options, not figures that include virtual RAM. The <a href="{pack}">checked Green 4 GB / 128 GB pack</a> is model MVNOE0428GN. Confirm the selected RAM and colour before buying.</p></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current checkout price or instant card offer is verified here. Compare the store’s base price first. Count a card discount only if it appears in the order summary.</p>
-<p><a class="compare-button" href="{pack}">Check latest price on Flipkart</a> · <a href="{maker}">View Mivi India specifications</a></p>
+</section>
+<section class="review-box" id="prices"><h2>India variants and retailer links</h2>
+<div id="india-price-availability" class="mivi-table" tabindex="0" role="region" aria-label="{name} India variants">
+<table><caption>All three RAM options have 128 GB of UFS 2.2 storage.</caption>
+<thead><tr><th scope="col">RAM + storage</th><th scope="col">Flipkart listing</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 128 GB</th><td><a class="compare-button" href="{pack}">Check Flipkart · Green</a></td></tr>
+<tr><th scope="row">6 GB + 128 GB</th><td><a class="compare-button" href="{flipkart_6}">Check Flipkart · Dark Blue</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB</th><td><a class="compare-button" href="{flipkart_8}">Check Flipkart · Dark Blue</a></td></tr></tbody></table></div>
+<p><strong>Earlier market reference:</strong> ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>. This is not a current checkout price.</p>
+<p id="buyer-variants">The RAM figures are physical RAM, not virtual RAM. Pick 6 GB or 8 GB for more room to switch between apps, not for more storage. The checked Green 4 GB / 128 GB pack is model MVNOE0428GN. <a href="{maker}">View Mivi India specifications</a>.</p></section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Check Flipkart for eligible offers. Compare the base price first and count a card discount only if it appears in the order summary.</p>
 <p id="before-you-pay">Before you pay, match the RAM, model number, seller and delivery PIN. The selected pack already lists a charger; only add a spare if you need it. <a href="{hub}#budget-cost">Check your checkout total</a>.</p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul>
@@ -756,7 +759,7 @@ def mivi_one_detail(model, checked, hub, compare):
 <p>Compare the Boltt ACE 5G if a stated security-update term matters: Boltt advertises three OS upgrades and four years of security support. Compare the Ai+ Nova 2 5G if you need two SIMs and a microSD card at once; it lists a dedicated slot. Confirm the exact variant and checkout price before switching.</p>
 <div class="mivi-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}boltt-ace-5g/">Boltt ACE 5G</a></th><th scope="col"><a href="{hub}ai-plus-nova-2-5g/">Ai+ Nova 2 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>₹{model["price_inr"]:,} market reference · {market_day}</td><td>See dated variant quotes on the buyer page</td><td>See dated reference on the buyer page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check retailer price</a></td><td><a href="{hub}boltt-ace-5g/#prices">Check retailer price</a></td><td><a href="{hub}ai-plus-nova-2-5g/#india-price-availability">Check retailer price</a></td></tr>
 <tr><th scope="row">Processor</th><td>Snapdragon 4 Gen 2</td><td>UNISOC T8200</td><td>UNISOC T8200</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>64 MP main · 8 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh</td><td>6,000 mAh</td><td>6,000 mAh</td></tr>
