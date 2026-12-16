@@ -1,8 +1,17 @@
 """Price-first buying guide for the exact India POCO M7 Pro 5G."""
+from datetime import date
 from html import escape
 
 TITLE = "POCO M7 Pro 5G price in India: 6/128 GB and 8/256 GB variants"
 META = "Compare POCO M7 Pro 5G India variants, dated Flipkart prices, the 45 W box charger and what OIS does for photos."
+
+
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _date_label(iso):
+    day = date.fromisoformat(iso)
+    return f"{day.day:02d} {_MONTHS[day.month - 1]} {day.year}"
 
 
 def detail(model, checked, hub, sheet, sources, *, observation, image, alt, caption):
@@ -14,35 +23,39 @@ def detail(model, checked, hub, sheet, sources, *, observation, image, alt, capt
     maker = escape(model["manufacturer"])
     name = escape(model["name"])
     room = 15000 - amount
-    budget_note = (f" That left ₹{room:,} before the ₹15,000 ceiling, excluding fees and delivery."
-                   if room > 0 else " This reference did not fall below ₹15,000.")
+    budget_note = (f" That left ₹{room:,} below ₹15,000 before delivery and fees."
+                   if room > 0 else " This recorded price was not below ₹15,000.")
     return f"""
 <style>
 .u15 .m7pro-scroll{{overflow:auto;border:1px solid #cbded8;border-radius:.7rem}}
 .u15 .m7pro-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .m7pro-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability details>summary{{cursor:pointer;padding:.55rem 0}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .m7pro-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
-<div><h1>{name} price in India and variants</h1>
-<p>The {escape(variant)} variant was listed at ₹{amount:,} on Flipkart on {escape(observed_on)} (IST).{budget_note}</p></div>
+<div><h1>{name} price in India and variants</h1></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
-<div class="m7pro-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>Lunar Dust listings and dated price references</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB</th><td><a href="{flip6}">₹{amount:,}</a> · <time datetime="{escape(observed_on)}">{escape(observed_on)}</time> IST</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 256 GB</th><td><a href="{flip8}">₹16,999</a> · <time datetime="{escape(checked)}">{escape(checked)}</time> IST (variant selector reference; above budget)</td><td>No exact price verified</td></tr></tbody></table></div>
-<p id="buyer-variants">The 8/256 GB model gives you more room for photos and offline videos. The old variant selector price is not a checkout quote. Stock, delivery and the final price were not verified at checkout.</p>
-<details><summary>Historical launch prices</summary><p>India launch {escape(model["launch_date"])} · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])}</p></details></section>
+<div class="m7pro-scroll" tabindex="0" role="region" aria-label="{name} variant listings"><table>
+<caption>Exact India listings on Flipkart</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Where to check today’s price</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB · Lunar Dust</th><td><a class="compare-button" href="{flip6}">Check 6/128 GB on Flipkart</a></td></tr>
+<tr><th scope="row">8 GB + 256 GB · Lunar Dust</th><td><a class="compare-button" href="{flip8}">Check 8/256 GB on Flipkart</a></td></tr></tbody></table></div>
+<p id="buyer-variants">The 8/256 GB version gives you more room for photos and offline videos.</p>
+<details id="m7pro-recorded-prices"><summary>Recorded prices, not live offers</summary>
+<ul><li>Flipkart 6/128 GB: ₹{amount:,} · <time datetime="{escape(observed_on)}">{_date_label(observed_on)}</time> IST.{budget_note}</li>
+<li>Flipkart 8/256 GB: ₹16,999 · <time datetime="{escape(checked)}">{_date_label(checked)}</time> IST. Older variant selector reference; above budget.</li></ul>
+<p>Stock, delivery and final prices were not verified at checkout.</p></details>
+<details id="m7pro-launch-prices"><summary>Historical launch prices <span aria-hidden="true">★</span></summary>
+<p>India launch {_date_label(model["launch_date"])} · first sale {_date_label(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} These are not current prices.</p></details></section>
 <section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current instant bank discount or coupon is verified for these exact variants. See the base price and any eligible discount on the selected listing.</p>
-<p><a class="compare-button" href="{flip6}">Check latest price on Flipkart (6/128 GB)</a> · <a href="{flip8}">Check the 8/256 GB listing</a></p></section>
+<p>Open the exact Flipkart listing above to check bank offers or coupons for your card and delivery PIN. No current discount is verified here.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="m7pro-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You take handheld photos of things that stay still. OIS on the 50 MP main camera helps reduce hand shake; it will not freeze a moving child or pet.</li>
@@ -73,7 +86,7 @@ def detail(model, checked, hub, sheet, sources, *, observation, image, alt, capt
 <p>The regular M7 trades the AMOLED screen and documented OIS for a lower recorded price. Compare the realme P1 for Full HD+ AMOLED if main-camera OIS is not a must.</p>
 <div class="m7pro-scroll" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}poco-m7-5g/">POCO M7 5G</a></th><th scope="col"><a href="{hub}realme-p1-5g/">realme P1 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated listings above</td><td>See dated price on its page</td><td>See dated price on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check retailer prices</a></td><td><a href="{hub}poco-m7-5g/#india-price-availability">Check retailer prices</a></td><td><a href="{hub}realme-p1-5g/#india-price-availability">Check retailer prices</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 7025-Ultra</td><td>Snapdragon 4 Gen 2</td><td>Dimensity 7050</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main with OIS · 20 MP front</td><td>50 MP main · 8 MP front</td><td>50 MP main · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,110 mAh</td><td>5,160 mAh</td><td>5,000 mAh</td></tr></tbody></table></div></section>

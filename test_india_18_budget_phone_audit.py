@@ -559,6 +559,17 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn("Check final price and availability for your PIN", page)
                 else:
                     self.assertIn("were not verified at checkout" if priority else "No checkout PIN was verified", page)
+                if card["model_key"] == "poco|m7 pro":
+                    variant_section = page.split('id="india-price-availability"', 1)[1].split('id="bank-offers"', 1)[0]
+                    variant_table, dated = variant_section.split('id="m7pro-recorded-prices"', 1)
+                    self.assertIn("Check 6/128 GB on Flipkart", variant_table)
+                    self.assertIn("Check 8/256 GB on Flipkart", variant_table)
+                    self.assertIn("itmf2e9e7e09f237", variant_table)
+                    self.assertNotIn("Amazon price", variant_table)
+                    self.assertNotIn("₹16,999", variant_table)
+                    self.assertIn("Recorded prices, not live offers", dated)
+                    self.assertIn("Older variant selector reference; above budget", dated)
+                    self.assertIn('id="m7pro-launch-prices"', dated)
                 self.assertIn("Historical launch price", page)
                 self.assertNotIn('"@type": "Offer"', page)
                 if "noindex,follow" not in page:
