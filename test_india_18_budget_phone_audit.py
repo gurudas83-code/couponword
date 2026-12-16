@@ -144,6 +144,14 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                        "175 g handset", "33 W charger", "1080p at 30 fps", "12 GB + 256 GB",
                        'id="india-phone-evidence-audit"', '/p/itm92b6e8a77371b'):
             self.assertIn(wanted, page)
+        prices = page.split('id="india-price-availability"', 1)[1].split('id="bank-offers"', 1)[0]
+        listings, history = prices.split('id="x6neo-recorded-prices"', 1)
+        for token in ("itm62ea93415afb4", "itm92b6e8a77371b", "Check 8/128 GB on Flipkart", "Check 12/256 GB on Flipkart"):
+            self.assertIn(token, listings)
+        for token in ("₹13,880", "Recorded prices, not live offers", "There is no saved 12/256 GB price", 'id="x6neo-launch-prices"'):
+            self.assertIn(token, history)
+        self.assertNotIn("Amazon price", listings)
+        self.assertNotIn("₹13,880", listings)
         self.assertNotIn("Box contents not verified for this India pack", page)
         self.assertNotIn('"@type": "Offer"', page)
         self.assertFalse(poco_x6_neo_price_first_supported(model, "2026-12-15"))
