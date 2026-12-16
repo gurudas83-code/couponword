@@ -177,7 +177,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
             "availability": "in_stock", "observed_at": date.isoformat(),
         }]}
 
-    def test_homepage_showcases_gap_once_with_labeled_generic_artwork(self):
+    def test_homepage_showcases_gap_once_without_stand_in_artwork(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from scripts.daily_phone_prices import render_home_watch
@@ -196,8 +196,8 @@ class SameVariantPriceGapTests(unittest.TestCase):
         self.assertNotIn("₹18,649", html)
         self.assertIn("Compared with ₹22,999 at Croma", html)
         self.assertIn("price_watch_matched_gap", html)
-        self.assertIn("original-generic-phone.svg", html)
-        self.assertIn("Original generic artwork · NOT an actual model photo", html)
+        self.assertNotIn("original-generic-phone.svg", html)
+        self.assertNotIn("<figure>", html)
         self.assertNotIn("generic-3d", html)
         self.assertEqual(html.count("<article "), 1)
 

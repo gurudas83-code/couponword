@@ -510,7 +510,8 @@ def render_home_watch(output, rows, cards, media, stores, now):
     def tile(key, amount, retailer, url, variant, checked, *, gap=None):
         name = phone_name(cards[key])
         image, caption = watch_visual(media.get(key, {}), output, name)
-        figure = f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
+        # No licensed photo: show the facts, not a box of stand-in artwork.
+        figure = "" if caption == GENERIC_PHONE_CAPTION else f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
         target = ROUTE + "#watch-" + re.sub(r"[^a-z0-9]+", "-", key).strip("-")
         price_label = "Retailer stock observed"
         timing = f'{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time>'
