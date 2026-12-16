@@ -40,7 +40,7 @@ def detail(model, checked, hub, sheet, sources, *, observation, image, alt, capt
 <li>6 GB + 128 GB · Satin Black: <strong>₹{amount:,}</strong> · <time datetime="{escape(observed_on)}">{escape(observed_on)}</time> IST.</li>
 <li>8 GB + 128 GB · Satin Black: <strong>₹13,499</strong> · <time datetime="{escape(checked)}">{escape(checked)}</time> IST.</li>
 </ul>
-<p id="buyer-variants">Both options have 128 GB storage. Choose 8 GB physical RAM if you often switch between apps; it does not add storage. Check the delivered total for your PIN on the listing.</p>
+<p id="buyer-variants">Both options have 128 GB storage. Choose 8 GB physical RAM if you often switch between apps; it does not add storage. These listings were not verified at checkout. Check the delivered total for your PIN.</p>
 <details><summary>Historical launch prices <span aria-hidden="true">★</span></summary><p>India launch {escape(model["launch_date"])} · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} These are launch references, not current prices. <a href="#unlocked-retailer-options">Check today’s retailer prices</a>.</p></details></section>
 <section id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>No current instant bank discount or coupon is verified for either unlocked variant. Compare the base price and final payable amount on the same listing.</p>
