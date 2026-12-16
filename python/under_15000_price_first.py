@@ -102,20 +102,24 @@ def karbonn_detail(model, hub, compare, artwork_caption):
 .u15 .price-first-table caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 .price-first-actions a{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
 .u15 .price-first-legal{{font-size:.88rem}}
+.u15 .rebel-history > summary{{cursor:pointer;padding:.55rem 0}}
+.u15 .rebel-history > summary::marker{{font-size:0}}
+.u15 .rebel-history > summary:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+@media print{{.u15 .rebel-history::details-content{{content-visibility:visible}} .u15 #buyer-comparison .price-first-table table{{min-width:0}}}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
-<section class="review-hero" aria-labelledby="karbonn-title"><div><h1 id="karbonn-title">{name} price in India: variant and where to check</h1>
-<p>No verified current price for the India Rebel 4G. The reviewed handset had 4 GB RAM and 128 GB storage. This is the 4G-only Rebel, not the Rebel Pro.</p></div>
+<section class="review-hero" aria-labelledby="karbonn-title"><div><h1 id="karbonn-title">{name} price in India and variants</h1>
+<p>This is the 4G-only Rebel, not the Rebel Pro.</p></div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
-<div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
-<table><caption>Where to check the reviewed configuration</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 128 GB</th><td>No matching listing checked</td><td>Check the retailer through Karbonn; exact Amazon variant and current price not confirmed</td></tr></tbody></table></div>
-<p>₹11,999 was reported around launch for 4 GB / 128 GB; it is not today's price. Karbonn advertises up to 6 GB + 128 GB, but a 6 GB retail variant was not verified.</p></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current price, instant card discount or coupon was verified, and no delivery PIN was verified. Confirm your variant, seller warranty and delivery PIN before paying. On the campaign page, use its Amazon India Buy Now link (ASIN B0HMRVGQLQ).</p>
-<p class="price-first-actions"><a class="compare-button" href="{campaign}">Open Karbonn and check the Amazon price</a></p>
+<div class="price-first-table" tabindex="0" role="region" aria-label="Karbonn Rebel 4G variant and retailer options">
+<table><caption>Reviewed India configuration</caption><thead><tr><th scope="col">Variant</th><th scope="col">Where to check the price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 128 GB</th><td><div class="price-first-actions"><a class="compare-button" href="{campaign}">Check Amazon via Karbonn</a></div></td></tr></tbody></table></div>
+<p>No verified current price or matching Flipkart listing. On Karbonn’s campaign page, use its Amazon India Buy Now link (ASIN B0HMRVGQLQ) and confirm the RAM and storage. Karbonn advertises up to 6 GB + 128 GB, but a separate 6 GB retail variant was not verified.</p>
+<details class="rebel-history" id="rebel-launch-price"><summary>★ Historical launch price</summary><p>₹11,999 for 4 GB / 128 GB, reported around launch by the <a href="{review}">India review</a>. This is not a current price.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Confirm the seller warranty and any card discount or coupon in checkout; no delivery PIN was verified.</p>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Calls and everyday apps if you want a listed 7,000 mAh battery and 4G is enough.</li>
@@ -133,15 +137,16 @@ def karbonn_detail(model, hub, compare, artwork_caption):
 </tbody></table>
 <p id="sources"><a href="{campaign}">Karbonn's published specs and box claims</a> · <a href="{review}">India hands-on review</a> · <a href="{compare}#compare-{KARBONN}">Full India specifications and sources</a></p></section>
 <section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
-<p>Compare a lower-capacity 4G option or a 5G alternative. These are dated references, not promises of current pricing, stock or battery life.</p>
+<p>Compare the Smart 20 if 4G is enough, or the Moto G45 if you want 5G.</p>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Karbonn Rebel 4G compared with two alternatives"><table>
 <caption>Rebel 4G, Infinix Smart 20 4G and Moto G45 5G</caption>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col">Infinix Smart 20 4G</th><th scope="col">Moto G45 5G</th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td>₹11,999 reported around launch; no verified current price</td><td>₹12,999 on Infinix India · 4/64 GB, Sunlike Orange · 12 Dec 2026 · out of stock at check</td><td>₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026</td></tr>
+<tr><th scope="row">Price</th><td><a href="#prices">Check retailer options</a></td><td><a href="{hub}infinix-smart-20-4g/#prices">Check Infinix Store and retailer options</a></td><td><a href="{hub}moto-g45-5g/#india-price-availability">Check retailer options</a></td></tr>
 <tr><th scope="row">Processor</th><td>Helio G81</td><td>Helio G81 Ultimate</td><td>Snapdragon 6s Gen 3</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP + 0.8 MP rear · 5 MP front</td><td>8 MP rear · 8 MP front</td><td>50 MP + 2 MP macro · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>7,000 mAh listed</td><td>5,200 mAh typical</td><td>5,000 mAh</td></tr>
 </tbody></table></div>
+<details class="rebel-history"><summary>Earlier prices for these alternatives</summary><ul><li>Infinix Smart 20 4G: ₹12,999 on Infinix India · 4/64 GB, Sunlike Orange · 12 Dec 2026 · out of stock at check.</li><li>Moto G45 5G: ₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026.</li></ul></details>
 <p>Compare: <a href="{hub}infinix-smart-20-4g/">Infinix Smart 20 4G</a> · <a href="{hub}moto-g45-5g/">Moto G45 5G</a></p></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
 
