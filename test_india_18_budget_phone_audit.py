@@ -38,7 +38,8 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertIn(listing, row)
         for amount, day in (("₹16,050", "2026-12-13"), ("₹17,999", "2026-12-12"), ("₹15,880", "2026-12-05")):
             self.assertEqual(page.count(amount), 1)
-            self.assertIn(f'datetime="{day}"', section.split(amount, 1)[1])
+            record = next(line for line in section.splitlines() if amount in line)
+            self.assertIn(f'="{day}"', record)
         self.assertIn("not current checkout prices", section)
         self.assertIn("#compare-poco-c85-5g", page)
         self.assertNotIn('"@type": "Offer"', page)

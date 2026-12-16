@@ -194,10 +194,10 @@ def c85_detail(model, hub, compare, artwork_caption):
 <tr><th scope="row">8 GB + 128 GB · Power Black</th><td><a href="{f8}">Check Flipkart</a></td></tr></tbody></table></div>
 <p>The Flipkart 4 GB + 128 GB and Reliance Digital 6 GB + 128 GB checks were both above ₹15,000. These saved prices are not current checkout prices. No delivery PIN was verified.</p>
 <ul id="c85-dated-prices">
-<li>Flipkart · Power Black · 4 GB + 128 GB: <strong>₹16,050</strong> · <time datetime="2026-12-13">13 Dec 2026</time>.</li>
+<li data-checked-on="2026-12-13">Flipkart · Power Black · 4 GB + 128 GB: ₹16,050 on 13 Dec 2026, above ₹15,000.</li>
 <li>Reliance Digital · Black · 6 GB + 128 GB: <strong>₹17,999</strong> · <time datetime="2026-12-12">12 Dec 2026</time>.</li>
 </ul>
-<details><summary>Earlier Flipkart price <span aria-hidden="true">★</span></summary><p>Power Black 4 GB + 128 GB: ₹15,880 on <time datetime="2026-12-05">5 Dec 2026</time>, above ₹15,000. This is not a current checkout price. <a href="{f4}">Check today’s price on Flipkart</a>.</p></details></section>
+<details><summary>Earlier Flipkart price <span aria-hidden="true">★</span></summary><p>Power Black 4 GB + 128 GB: ₹15,880 listing · above budget · <time datetime="2026-12-05">5 Dec 2026</time>. This is not a current checkout price. <a href="{f4}">Check today’s price on Flipkart</a>.</p></details></section>
 <section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>No instant discount or coupon is confirmed for the checked price. Enter your PIN and count a card discount only if it is applied to the exact variant at checkout.</p>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
