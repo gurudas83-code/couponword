@@ -383,6 +383,22 @@ class AnswersTests(unittest.TestCase):
             self.assertTrue(matching, name)
             self.assertIn(f"<td>{status}</td>", matching[0], name)
 
+    def test_english_under_20k_camera_discloses_ois_and_links_to_real_next_step(self):
+        page = (PUBLIC / "answers/camera-mast-hona-chahiye-20k-tak/index.html").read_text(encoding="utf-8")
+        quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        comparison = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("None of these 17 documented models", quick)
+        self.assertNotIn("Sorted by OIS", quick)
+        self.assertEqual(len(re.findall(r'<tr><th scope="row">', comparison)), 17)
+        self.assertNotRegex(comparison, r"<td>[—–-]</td>")
+        matching = [row for row in re.findall(r"<tr>.*?</tr>", comparison) if "Galaxy A06 5G" in row]
+        self.assertEqual(len(matching), 1)
+        self.assertIn("<td>No</td>", matching[0])
+        self.assertIn("Three shots to compare before buying", page)
+        faq = page.split('id="answer-faq"', 1)[1].split("</div>", 1)[0]
+        self.assertIn('href="/answers/ois-camera-phone-under-25000/"', faq)
+        self.assertNotIn("what ₹5,000 more adds", faq)
+
     def test_english_hub_retains_answer_directory_and_quick_answers(self):
         from html.parser import HTMLParser
         class Links(HTMLParser):

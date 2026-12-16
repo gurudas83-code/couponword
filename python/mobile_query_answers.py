@@ -209,6 +209,7 @@ SOURCE_NOTES = [
 TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
 CAMERA_30K_EN = "camera sabse acha under 30k"
+CAMERA_20K_EN = "camera mast hona chahiye 20k tak"
 CAMERA_30K_EN_OIS = {
     "lava|agni 4": "https://www.lavamobiles.com/smartphones/agni-4",
     "oppo|k13 turbo": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
@@ -784,7 +785,8 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
     article={"@type":"Article","headline":title,"url":canon,"dateModified":reviewed,"author":{"@type":"Organization","name":"Coupon World"},"publisher":{"@type":"Organization","name":"Coupon World"},"mainEntityOfPage":canon}
     graph={"@context":"https://schema.org","@graph":[schema,article,breadcrumb]}
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
-    camera_mobile = not hi and path == "/answers/camera-sabse-acha-under-30k/"
+    camera_mobile = not hi and path in {"/answers/camera-sabse-acha-under-30k/",
+                                        "/answers/camera-mast-hona-chahiye-20k-tak/"}
     page_css = CAMERA_30K_MOBILE_STYLE if camera_mobile else ""
     page_body = '<body class="camera-30k">' if camera_mobile else "<body>"
     related_label="इस जवाब से जुड़े पेज" if hi else "Related Coupon World pages"
@@ -859,6 +861,13 @@ def _direct_line(g,rows,focus,hi):
                 "OIS helps with hand shake, not a moving subject. If you mostly photograph children "
                 "or pets indoors, compare moving-subject samples, not just megapixels. "
                 "We haven’t tested the cameras or verified today’s checkout prices.")
+    if not hi and norm(g["query"]) == CAMERA_20K_EN:
+        confirmed = sum(_camera_30k_en_cell("ois", metric_value(c, "ois", spec)) == "Yes" for c in rows)
+        evidence = (f"{confirmed} of {n} documented models have manufacturer-confirmed main-camera OIS."
+                    if confirmed else f"None of these {n} documented models has manufacturer-confirmed main-camera OIS in our records.")
+        return (f"{evidence} This is a dated India price shortlist, not today's stock or checkout prices. "
+                "If OIS is a must, verify the exact variant and price before buying. "
+                "For everyday photos, compare samples in the lighting you actually use.")
     if not hi and norm(g["query"]) == "long software updates phone under 18000 parents ke liye":
         distinct = len({display_model_title(card).casefold() for card in rows})
         return (f"Start with the documented security-update promise: {joined}. "
@@ -1287,6 +1296,10 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
+    if not hi and norm(g["query"]) == CAMERA_20K_EN:
+        lead = ("A ₹20,000 camera budget does not tell you which phone handles indoor motion, faces or video better. "
+                "Start with confirmed hardware, then compare real samples for the two phones you can actually buy. "
+                "A bigger megapixel number alone does not settle it.")
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
     if gaming_budget_hi:
         reviewed = "2026-12-15"
@@ -1616,6 +1629,17 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                          'OPPO India lists OIS for the K13 Turbo main camera</a>; '
                          '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-128gb-sm-a066blghins/">'
                          'Samsung India lists no rear OIS on the Galaxy A06 5G</a>.</p>')
+        if not hi and norm(g["query"]) == CAMERA_20K_EN:
+            overview = glance_table(rows, focus['cols'], spec, model_title, link, focus['sort'], limit=len(rows),
+                                    name_for=display_model_title, format_cell=_camera_30k_en_cell)
+            overview = re.sub(r"<caption>.*?</caption>",
+                              "<caption>All documented models in this dated shortlist. No means the maker "
+                              "explicitly lists no OIS. Not confirmed is not evidence of absence.</caption>",
+                              overview, count=1)
+            overview += ('<p><a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/">'
+                         'Samsung India lists no rear OIS for the Galaxy A06 5G (4 GB / 64 GB)</a>.</p>')
+            notes = [f"{sum(_camera_30k_en_cell('ois', metric_value(c, 'ois', spec)) == 'Yes' for c in rows)} "
+                     f"of {len(rows)} distinct models have manufacturer-confirmed OIS in this shortlist."]
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
@@ -1893,6 +1917,18 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '</ul><p>ये निर्माता की सामान्य पैक सूचियाँ हैं। जिस विक्रेता से ले रहे हैं, उसके पैक की “In the Box” जानकारी मिलाएँ। '
                 'वॉट न लिखे हों तो बॉक्स या अडैप्टर का लेबल देखकर ही मानें।</p></section>'
             )
+        elif not hi and norm(g["query"]) == CAMERA_20K_EN:
+            body += (
+                '<section id="answer-method"><h2>Three shots to compare before buying</h2><ol>'
+                '<li><strong>Indoor faces:</strong> Compare a moving person under the same light with the rear 1× camera. '
+                'OIS can steady your hands, but it cannot freeze the person.</li>'
+                '<li><strong>Documents and QR codes:</strong> Use the main camera to check how quickly it focuses '
+                'and whether small print is legible.</li>'
+                '<li><strong>Video calls:</strong> Try the front camera under the light you normally call in. '
+                'Check exposure and whether your face stays clear as you move.</li></ol>'
+                '<p>If optical stabilisation is essential, use the <a href="/answers/ois-camera-phone-under-25000/">'
+                'under-₹25,000 OIS comparison</a> and check the exact variant’s retailer price before stretching your budget.</p></section>'
+            )
         elif camera_video_hi:
             body += (
                 '<section id="answer-method"><h2>ग्रुप वीडियो चाहिए? पहले लेंस, फिर वीडियो सेटिंग देखें</h2><ol>'
@@ -1913,6 +1949,11 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if not hi and norm(g["query"]) == CAMERA_20K_EN:
+        faq = faq.replace(esc("Look at the 'what ₹5,000 more adds' section below. If it adds phones with OIS that aren't here, the stretch may be worth it for you."),
+                          'If main-camera OIS is non-negotiable, compare the '
+                          '<a href="/answers/ois-camera-phone-under-25000/">documented OIS models under ₹25,000</a>. '
+                          'Check the exact variant price and compare indoor samples before spending more.')
     if bgmi_hz_hi:
         focus = dict(focus, faq=[
             (*focus["faq"][0][:3], "पहले जिस ग्राफ़िक्स सेटिंग पर खेलते हैं, वही चुनें। फिर वहाँ दिए FPS विकल्प देखें; दूसरी ग्राफ़िक्स सेटिंग पर सूची अलग हो सकती है।"),
@@ -2031,7 +2072,7 @@ def publish_answers(destination):
         original_rows = rows
         for hi in (False,True):
             rows = (_camera_30k_en_rows(original_rows, focus, cap)
-                    if not hi and focus and cap and buyer_query == CAMERA_30K_EN else original_rows)
+                    if not hi and focus and cap and buyer_query in {CAMERA_30K_EN, CAMERA_20K_EN} else original_rows)
             title=("मोबाइल सवाल: "+g['query']) if hi else g['query'][0].upper()+g['query'][1:]+" — evidence answer"
             if g['query'].lower() in EDITORIAL_TITLES:title=EDITORIAL_TITLES[g['query'].lower()][int(hi)]
             if buyer_query == TARGET_5G_30000:
