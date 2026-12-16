@@ -791,6 +791,12 @@ def _direct_line(g,rows,focus,hi):
     if re.search(r'compact|clean ui|clean software',g['query'],re.I):
         caveat=('ध्यान दें: छोटा आकार या साफ़ सॉफ़्टवेयर स्पेक शीट से साबित नहीं होता, इसलिए यह क्रम सिर्फ़ एक शुरुआती फ़िल्टर है। ' if hi
                 else "Note: compact handling or clean software can't be proven from a spec sheet, so this order is only a starting filter. ")
+    if not hi and norm(g["query"]) == "long software updates phone under 18000 parents ke liye":
+        distinct = len({display_model_title(card).casefold() for card in rows})
+        return (f"Start with the documented security-update promise: {joined}. "
+                f"We found {n} dated variant records across {distinct} model names; these are not current checkout prices. "
+                "The listed update years are the maker’s original promise, not the years remaining from the day you buy. "
+                "Check the exact India model’s support end date before paying.")
     if hi:
         return caveat+f"हमारे रिकॉर्ड में {n} फोन इस सवाल पर खरे उतरते हैं। {phrase} के क्रम में पहले तीन हैं: {joined}। यह किसी स्पेक का क्रम है, हमारा टेस्ट किया हुआ विजेता नहीं।"
     return caveat+f"{n} phones in our records fit this question. Sorted by {phrase}, the first three are {joined}. That's an order by one documented spec, not a winner we tested."
@@ -2025,18 +2031,30 @@ def publish_answers(destination):
             method=('<h2>ये जवाब कैसे बनते हैं</h2><p>कोई सवाल तभी जवाब-पेज बनता है जब कम से कम दो फोन उसकी हर ज़रूरी शर्त निर्माता के दस्तावेज़ों से पूरी करते हों। '
                     'जिस सवाल का प्रमाण किसी दूसरे जवाब जैसा ही हो, उसे अलग पेज नहीं बनाया जाता। कीमतें सिर्फ़ तारीख़ और विक्रेता के साथ दिखती हैं।</p>')
         else:
-            intro=(f'<p>Start with a concrete buying question. {count} questions are answered here; each answer keeps mandatory conditions, preferences, dated references and unknowns visible. '
-                   'They do not claim live prices, a tested best phone or measured search volume.</p>'
-                   f'<p>Reviewed {readable_check_date(REVIEWED)} · <a href="/phones/">Source-linked models</a> · <a href="/compare/">Model comparisons</a></p>')
-            if "Comparisons" in sections:
-                sections = sections.replace("<h2>Comparisons</h2>", "<h2>Model comparisons</h2>", 1)
-            intro += ('<form id="cw-answer-search" role="search" hidden><label for="cw-answer-query">Find a buying question</label> '
-                      '<input type="search" id="cw-answer-query" placeholder="Try battery, gaming or 5G" autocomplete="off"> '
-                      '<span id="cw-answer-count" role="status"></span></form>'
-                      '<script defer src="/assets/cw-answer-filter.js"></script>')
-            sections = '<div id="cw-answer-links">' + sections + '</div>'
-            method=('<h2>How these answers are built</h2><p>A question becomes an answer page only when at least two phones meet every mandatory condition from manufacturer documents. '
-                    'A question whose evidence would duplicate another answer does not get its own page. Prices appear only with the retailer and the date they were seen.</p>')
+            intro=(f'<div class="cw-answers-hub"><p class="answer-lead">Buying a phone in India? Start with your budget and the one thing you won’t compromise on. '
+                   f'Browse {count} buying questions with manufacturer sources, variant details and dated price evidence.</p>'
+                   '<nav class="cw-answer-topics" aria-label="Answer topics">'
+                   + ''.join(f'<a href="#answers-{key}">{("Model comparisons" if key == "compare" else HUB_TOPICS[key][0])}</a>'
+                             for key in HUB_TOPICS if key in groups)
+                   + '</nav><form id="cw-answer-search" role="search" hidden><label for="cw-answer-query">Find a buying question</label>'
+                   '<input type="search" id="cw-answer-query" placeholder="Try 30k 5G, battery or OIS" autocomplete="off" aria-controls="cw-answer-links">'
+                   '<span id="cw-answer-count" role="status" aria-atomic="true"></span></form>'
+                   '<script defer src="/assets/cw-answer-filter.js"></script>'
+                   '<section id="cw-answer-starters" aria-labelledby="cw-answer-starters-title"><h2 id="cw-answer-starters-title">Quick answers before you shortlist</h2>'
+                   '<div class="cw-answer-starter-grid">'
+                   '<article><h3>What should I check first on a budget?</h3><p>Match the exact India RAM and storage variant. Compare the amount you would actually pay, including a charger if needed, not an old price or a card offer you cannot use.</p><a href="#answers-use">Choose by who will use it</a></article>'
+                   '<article><h3>Does OIS make every photo sharper?</h3><p>It can reduce blur from your hands moving. It does not freeze a child or pet that’s moving, and megapixels alone don’t tell you how good a camera is.</p><a href="#answers-camera">Compare camera and battery trade-offs</a></article>'
+                   '<article><h3>Does a 120 Hz screen mean 120 fps in games?</h3><p>No. Refresh rate describes the screen. Game frame rates also depend on the chipset, game settings and heat during longer sessions.</p><a href="#answers-gaming">Check gaming evidence</a></article>'
+                   '<article><h3>Does any 5G phone work the same on every network?</h3><p>Check the exact India variant, the carrier’s bands, local coverage and plan. A printed 5G badge is not a coverage promise.</p><a href="#answers-other">Check 5G, display and software</a></article>'
+                   '</div></section></div>')
+            sections = '<div id="cw-answer-links">' + ''.join(
+                f'<h2 id="answers-{key}">{("Model comparisons" if key == "compare" else HUB_TOPICS[key][0])}</h2><ul>'
+                + ''.join(f'<li><a href="{x["route"]}">{esc(_answer_label(x, False))}</a></li>' for x in groups[key])
+                + '</ul>' for key in HUB_TOPICS if key in groups) + '</div>'
+            method=('<section id="answers-method"><h2>How to read our evidence</h2>'
+                    '<p>We separate must-have specs from nice-to-haves. Manufacturer documents support the specs; prices, where available, are dated retailer observations, not live checkout quotes. We do not claim hands-on testing.</p>'
+                    '<p>If two phones cannot be verified against the must-haves, or an existing guide serves the same question, we record the gap instead of publishing another shortlist.</p>'
+                    '<p><a href="/guides/smartphone-buying-guide/">Understand phone specs</a> · <a href="/phones/">Browse source-linked phones</a> · <a href="/compare/">Compare exact models</a></p></section>')
         body=f'<h1>{title}</h1>{intro}{sections}{method}<p><a href="{HI if hi else EN}coverage/">{"सवालों की कवरेज और प्रमाण की कमियाँ" if hi else "Question coverage and evidence gaps"}</a></p>'
         save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True,description=(f'भारत में फोन खरीदने के {count} आम सवालों के सीधे जवाब: ज़रूरी शर्तें, निर्माता स्रोत वाले स्पेक्स और तारीख़ वाले बजट प्रमाण। लाइव कीमत या रैंकिंग का दावा नहीं।' if hi else f'Plain answers to {count} common phone buying questions in India: must-haves, maker-sourced specs and dated budget checks. No live prices or rankings claimed.')))
         table=''.join((f'<tr><td><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></td>' if x["indexable"] else f'<tr><td>{esc(x["question"])}</td>') + f'<td>{len(x["matched_model_keys"])}</td><td>{("समीक्षित रिसर्च जवाब" if hi else "Reviewed research answer") if x["indexable"] else ("प्रमाण की कमी या मौजूदा गाइड" if hi else "Evidence gap or existing guide")}</td></tr>' for x in ledger)

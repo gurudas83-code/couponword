@@ -360,6 +360,31 @@ class AnswersTests(unittest.TestCase):
         self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),53)
         self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),53)
 
+    def test_english_hub_retains_answer_directory_and_quick_answers(self):
+        from html.parser import HTMLParser
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = set()
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "a":
+                    self.links.add(dict(attrs).get("href"))
+
+        hub = (PUBLIC / "answers/index.html").read_text(encoding="utf-8")
+        hi = (PUBLIC / "hi/answers/index.html").read_text(encoding="utf-8")
+        coverage = json.loads((PUBLIC / "data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
+        parser = Links()
+        parser.feed(hub)
+        expected = {entry["route"] for entry in coverage["answers"] if entry["indexable"]}
+        linked = {link for link in parser.links if link and link.startswith("/answers/")}
+        self.assertEqual(linked, expected | {"/answers/", "/answers/coverage/"})
+        for marker in ('id="cw-answer-links"', 'id="cw-answer-starters"', 'id="answers-method"',
+                       'id="cw-answer-query"', 'aria-controls="cw-answer-links"',
+                       'href="#answers-use"', 'href="#answers-other"'):
+            self.assertIn(marker, hub)
+        self.assertNotIn('id="cw-answer-starters"', hi)
+
     def test_price_and_memory_stay_on_the_same_reference(self):
         g=parsed_group('8GB RAM 256GB phone under 20000','T')
         base=copy.deepcopy(next(c for c in self.cards if c.get('research_budget_reference') and len(c.get('specifications',{}))>=8))
