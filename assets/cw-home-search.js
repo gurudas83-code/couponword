@@ -188,6 +188,9 @@
   document.addEventListener("click", function (event) {
     var tile = event.target.closest && event.target.closest('.cw-versus[href*="#mobileResearchSearch"]');
     if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+    toComparison();
+  });
+  function toComparison() {
     var tries = 0;
     (function show() {
       var box = document.getElementById("mobileResearchCompare");
@@ -196,7 +199,8 @@
         box.tabIndex = -1; box.focus({preventScroll: true});
       } else if (++tries < 30) setTimeout(show, 100); else reveal();
     }());
-  });
+  }
+  if (/^#mobileResearchSearch\?q=.*(\+|%20)vs(\+|%20)/i.test(root.location.hash)) toComparison();
   function resetPhones() { var r = root.CouponWorldMobileResearch; if (r) r.clear(); }
   function phones(query) {  // hand over to the existing phone search
     input.value = query; replaying = true;
