@@ -399,6 +399,18 @@ class AnswersTests(unittest.TestCase):
         self.assertIn('href="/answers/ois-camera-phone-under-25000/"', faq)
         self.assertNotIn("what ₹5,000 more adds", faq)
 
+    def test_english_ois_30k_shortlist_is_strict_and_does_not_promise_frozen_motion(self):
+        page = (PUBLIC / "answers/ois-camera-phone-under-30000/index.html").read_text(encoding="utf-8")
+        quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        compare = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("10 distinct models", quick)
+        self.assertEqual(compare.count("<td>Yes</td>"), 10)
+        self.assertNotIn("F70 Pro", compare)
+        self.assertIn("₹37,999 on 13 Dec", page)
+        self.assertNotIn("Highest-resolution", compare)
+        self.assertIn("It cannot stop a child or pet from moving", page)
+        self.assertIn("Electronic stabilisation is not confirmation", page)
+
     def test_english_hub_retains_answer_directory_and_quick_answers(self):
         from html.parser import HTMLParser
         class Links(HTMLParser):
