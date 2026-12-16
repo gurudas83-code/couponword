@@ -895,6 +895,14 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn("independent performance results and current retailer offers remain unverified", page)
         self.assertNotIn("3.5× optical zoom", page)
 
+    def test_signature_27_quick_links_and_expandable_tests(self):
+        page = (PUBLIC / "phones/new-india-mobiles/motorola-signature-27/index.html").read_text(encoding="utf-8")
+        for target in ("signature27-standout", "signature27-performance", "buyer-variants", "signature27-price"):
+            self.assertEqual(page.count(f'id="{target}"'), 1)
+            self.assertIn(f'href="#{target}"', page)
+        self.assertIn("<summary>See benchmark, gaming and battery test results</summary>", page)
+        self.assertIn("We do not have a verified checkout price", page)
+
     def test_remaining_market_apple_iphone_17(self):
         page = (PUBLIC / 'phones/india-market-demand-q3-2026/apple-iphone-17/index.html').read_text(encoding="utf-8")
         for value in ('up to 120 Hz', 'noindex,follow', 'id="buyer-comparison"', 'https://support.apple.com/en-in/125089', 'https://support.apple.com/en-in/125090'):
