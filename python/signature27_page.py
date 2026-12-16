@@ -23,6 +23,9 @@ MOTO_BLOG = "https://www.motorola.com/in/blogs/articles/motorola-signature-27"
 MOTO_GLOBAL = "https://www.motorola.com/us/en/motorola-signature/motorola-signature-2027"
 SHEET_PDF = "https://www.xavierstuder.com/wp-content/uploads/2026/11/motorola-signature-27-tech-specs.pdf"
 FLIPKART = "https://www.flipkart.com/motorola-signature-27/p/itm64cdc336ec84b?pid=MOBHTFFHAK7DAATQ"
+FLIPKART_512 = "https://1.www.flipkart.com/motorola-signature-27-pantone-capulet-olive-512-gb/p/itme2cec6a54a936"
+INDIA_LAUNCH_RELEASE = ("https://www.uniindia.com/press-releases/motorola-sets-a-new-flagship-standard-with-launch-"
+                        "of-motorola-signature-27-featuring-its-most-advanc/272436")
 RELIANCE = "https://www.reliancedigital.in/sections/moto-signature-27"
 SALE_NOTE = ("https://english.punjabkesari.com/business/motorola-signature-27-goes-on-sale-with-dxomarks-best-2026-"
              "camera-gemini-ai-snapdragon-8-elite-gen-6-and-brightest-display")
@@ -133,42 +136,40 @@ FAQ = (
 def _quick() -> str:
     return f"""
 <section aria-labelledby="signature27-quick"><h2 id="signature27-quick">Motorola Signature 27 at a glance</h2>
-<p><strong>The Motorola Signature 27 costs ₹1,34,999 in India for 12 GB + 256 GB, and ₹1,49,999 for 16 GB + 512 GB.</strong> Its first sale started on 16 December 2026 at 12 noon.</p>
+<p><strong>The Motorola Signature 27 launched in India at ₹1,34,999 for 12 GB + 256 GB and ₹1,49,999 for 16 GB + 512 GB.</strong> Its first sale started on 16 December 2026 at 12 noon.</p>
 <p>It is a strong pick if you want long battery life, photos of moving subjects and a very bright screen. Think twice if you mostly play heavy games for hours, take a lot of selfies or want a light phone.</p>
 <nav aria-label="On this page"><p><a href="#signature27-price">Price and offers</a> · <a href="#buyer-verdict">Who should buy</a> · <a href="#buyer-variants">Full specs</a> · <a href="#signature27-standout">Camera</a> · <a href="#signature27-performance">Performance and heating</a> · <a href="#signature27-battery">Battery</a> · <a href="#buyer-comparison">Compare rivals</a> · <a href="#signature27-faq">Questions</a></p></nav></section>"""
 
 
 def _price(search_links: list[dict]) -> str:
     amazon = next(x["url"] for x in search_links if x["retailer"] == "amazon")
-    flipkart = next(x["url"] for x in search_links if x["retailer"] == "flipkart")
     croma = next(x["url"] for x in search_links if x["retailer"] == "croma")
     table = _table("signature27-price", ("Price detail", "12 GB + 256 GB", "16 GB + 512 GB"), (
         ("Launch price", "₹1,34,999", "₹1,49,999"),
-        ("With ₹10,000 bank offer", "₹1,24,999", "₹1,39,999"),
-        ("No-cost EMI, 24 months", "₹5,625 a month", "₹6,250 a month"),
-        ("Flipkart, 16 December", "₹1,34,999", "Out of stock"),
+        ("With eligible ₹10,000 bank discount or exchange bonus", "₹1,24,999", "₹1,39,999"),
+        ("Advertised EMI with eligible 24-month no-cost plan", "₹5,625 a month", "₹6,250 a month"),
+        ("Flipkart, Capulet Olive · 16 December", "₹1,34,999 listed", "₹1,49,999 listed; out of stock at this check"),
     ), "0")
     return f"""
 <section aria-labelledby="signature27-price"><h2 id="signature27-price">What is the Motorola Signature 27 price in India?</h2>
 {table}
-<p>Prices and stock checked <time datetime="{CHECKED}">{CHECKED_TEXT}</time>, soon after the sale opened. They can change at any time, so confirm the final amount at checkout.</p>
+<p>The Flipkart row is a <time datetime="{CHECKED}">{CHECKED_TEXT}</time> snapshot for Capulet Olive, not a live price or a stock check for every colour or PIN code. Confirm the amount and delivery at checkout.</p>
 <h3>How do the offers work?</h3>
 <ul>
-<li><strong>Bank offer or exchange bonus:</strong> Motorola gives ₹10,000 off through one of them, not both. It depends on your card or old phone.</li>
-<li><strong>The “₹99,999” price:</strong> this is not a straight discount. It adds the ₹10,000 exchange bonus to an estimated ₹25,000 for an old Motorola Signature or similar phone. Your own exchange value may be lower.</li>
-<li><strong>Flipkart:</strong> the 256 GB listing also showed a bank offer of up to ₹14,000, which brings it to ₹1,20,999 on eligible cards.</li>
+<li><strong>Bank offer or exchange bonus:</strong> Motorola’s advertised effective prices assume an eligible card discount or exchange bonus, not both. Any value for your old phone is a separate, device-specific quote.</li>
+<li><strong>Flipkart:</strong> Check which card discount appears for your variant at checkout. We could not confirm the reported ₹14,000 card offer on the public listing.</li>
 <li><strong>Buyback:</strong> Motorola advertises up to 70% of the purchase price. Read the time limits and phone-condition rules before you count on it.</li>
 </ul>
 <h3>Where can you buy it?</h3>
 <ul>
 <li>{_a(FLIPKART, "Check the 256 GB model on Flipkart")}</li>
-<li><a href="{escape(flipkart, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">Search Flipkart</a> for the 512 GB model</li>
+<li>{_a(FLIPKART_512, "Check the 512 GB Capulet Olive model on Flipkart")}</li>
 <li>{_a(MOTO_BUY, "Check Motorola India’s store")}</li>
 <li>{_a(RELIANCE, "Check Reliance Digital")}</li>
 <li><a href="{escape(croma, quote=True)}" target="_blank" rel="noopener noreferrer nofollow">Search Croma</a></li>
 <li><a href="{escape(amazon, quote=True)}" target="_blank" rel="noopener noreferrer nofollow sponsored">Search Amazon</a> (not a named launch seller)</li>
 </ul>
-<p>The Amazon link is an affiliate link. As an Amazon Associate I earn from qualifying purchases. {_a(SALE_NOTE, "Motorola’s sale and offer terms")}.</p></section>"""
+<p>The Amazon link is an affiliate link. As an Amazon Associate I earn from qualifying purchases. {_a(INDIA_LAUNCH_RELEASE, "Motorola’s India launch and offer announcement")}.</p></section>"""
 
 
 def _verdict() -> str:
@@ -217,10 +218,10 @@ def _battery() -> str:
 <p><strong>It lasted one and a half to two days for 91mobiles, and the India listing includes a 90 W charger.</strong></p>
 <ul>
 <li><strong>Battery life:</strong> 91mobiles got about 6.5 hours of screen use and 15.1 hours in the PCMark test. The vivo X500 Pro lasted longer in the same test, at 16.3 hours, with a smaller battery.</li>
-<li><strong>Wired charging:</strong> Digit needed about 60 minutes for a full charge. 91mobiles took about 50 minutes from 20% to 100%. Charge Boost is faster but makes the phone warmer, and it is off by default.</li>
-<li><strong>Wireless charging:</strong> Motorola claims up to 80 minutes for a full charge at 50 W.</li>
+<li><strong>Wired charging:</strong> Digit measured about 60 minutes from 0% to 100%. 91mobiles measured about 50 minutes from 20% to 100% with Charge Boost off. These are different tests, not interchangeable full-charge times.</li>
+<li><strong>Wireless charging:</strong> Motorola advertises up to 50 W wireless charging with a compatible charger sold separately. Its up-to-80-minute 0–100% claim is for markets outside India, not an India test.</li>
 <li><strong>Charger:</strong> Flipkart’s India listing names the 90 W adapter in the box. One Motorola footnote says the charger is sold separately, so check the box details on your order.</li>
-<li><strong>Two battery numbers:</strong> 7,000 mAh typical and 6,790 mAh rated describe the same phone. The rated figure is the guaranteed minimum.</li>
+<li><strong>Two battery numbers:</strong> 7,000 mAh typical and 6,790 mAh rated describe the same phone. Motorola defines the rated figure as the minimum guaranteed capacity under controlled conditions.</li>
 </ul></section>"""
 
 
