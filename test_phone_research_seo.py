@@ -905,6 +905,19 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn("Current price unavailable", page)
         self.assertNotIn("We do not have a verified checkout price", page)
 
+    def test_signature_27_scopes_offer_stock_and_charge_times(self):
+        page = (PUBLIC / "phones/new-india-mobiles/motorola-signature-27/index.html").read_text(encoding="utf-8")
+        for value in (
+            "Capulet Olive · 16 December", "₹1,49,999 listed; out of stock at this check",
+            "itme2cec6a54a936", "not a live price or a stock check for every colour or PIN code",
+            "could not confirm the reported ₹14,000 card offer",
+            "60 minutes from 0% to 100%", "50 minutes from 20% to 100% with Charge Boost off",
+            "claim is for markets outside India", "minimum guaranteed capacity under controlled conditions",
+        ):
+            self.assertIn(value, page)
+        for unsupported in ("₹99,999", "₹1,20,999", "the 256 GB listing also showed"):
+            self.assertNotIn(unsupported, page)
+
     def test_signature_27_answers_each_question_once(self):
         from html import escape
         from python.signature27_page import DESCRIPTION, FAQ, SPECS, TITLE
