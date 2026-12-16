@@ -1,4 +1,5 @@
 """Buyer view of the existing India Galaxy A16 5G audit, with dated evidence."""
+from datetime import date
 from html import escape
 
 TITLE = "Samsung Galaxy A16 5G price in India: variants and updates"
@@ -21,6 +22,8 @@ def supports(model, checked):
 def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
     name, day = escape(model["name"]), escape(checked)
     retailer, launch = escape(model["listing"]), escape(model["launch_source"])
+    checked_date = date.fromisoformat(checked)
+    readable_day = f"{checked_date.day} {checked_date:%b %Y}"
     price = f"₹{model['observed_inr']:,}"
     return f"""
 <style>
@@ -28,7 +31,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 .u15 .a16-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .a16-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .a16-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
@@ -36,20 +39,22 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
 <div><h1>{name} price in India and variants</h1>
-<p>Flipkart showed Light Green 6 GB / 128 GB at <strong>{price}</strong> on <time datetime="{day}">{day} IST</time>, but the listing was out of stock. This is an older listing record, not a current under-₹15,000 offer.</p></div>
+<p>Check the exact India variant before comparing prices. Samsung lists six years of security maintenance, and the 25 W wall charger is sold separately.</p></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
-<div class="a16-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>India variants and dated listing evidence</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB · Light Green</th><td><a href="{retailer}">{price}</a> · {day} IST (out of stock when checked)</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td>No exact price verified</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 256 GB</th><td>No exact price verified</td><td>No exact price verified</td></tr></tbody></table></div>
+<div class="a16-scroll" tabindex="0" role="region" aria-label="{name} variant and store links"><table>
+<caption>Exact India variants and where to check prices</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Store link</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB · Light Green</th><td><a class="compare-button" href="{retailer}">Check price on Flipkart</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB · Light Green</th><td><a href="{GREEN_8}buy/">Check Samsung India</a></td></tr>
+<tr><th scope="row">8 GB + 256 GB · Gold</th><td><a href="{GOLD_256}buy/">Check Samsung India</a></td></tr></tbody></table></div>
+<p>No exact Amazon listing was verified for these variants.</p>
 <p id="buyer-variants">Match RAM and storage before you compare prices. The <a href="{GOLD_256}">8 GB / 256 GB India model</a> gives you more storage without using the second SIM position for microSD. No checkout PIN was verified.</p>
-<details><summary>Historical launch prices</summary><p>Samsung’s India SKU record is dated {escape(model["launch_date"])}; <a href="{launch}">{escape(model["sale_date"])}</a>. Historical prices for the original variants: {escape(model["historical_launch_price"])} They are not current prices.</p></details></section>
+<details id="a16-saved-store-price"><summary>Earlier Flipkart record ★</summary><p>Light Green 6 GB / 128 GB: <a href="{retailer}">{price}</a> on <time datetime="{day}">{readable_day} IST</time> (out of stock when checked). Not a current offer.</p></details>
+<details id="a16-launch-prices"><summary>Historical launch prices ★</summary><p>Samsung’s India SKU record is dated {escape(model["launch_date"])}; <a href="{launch}">{escape(model["sale_date"])}</a>. Historical prices for the original variants: {escape(model["historical_launch_price"])} They are not current prices.</p></details></section>
 <section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
 <p>No current instant bank discount or coupon is verified for this exact variant. Check stock and the final amount for your PIN, including a charger only if you need one.</p>
-<p><a class="compare-button" href="{retailer}">Check latest price on Flipkart: Light Green 6/128 GB</a></p></section>
+</section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="a16-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want to keep a phone for several years. <a href="{MODEL_6}">Samsung India states up to six generations of OS upgrades and six years of security maintenance</a>. That window does not start again on the day you buy it.</li>
@@ -80,7 +85,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <p>Compare M35 5G if you want a larger listed battery and main-camera OIS, or M36 5G if you want OIS and a newer launch OS without the M35's extra weight. Check each exact price rather than assuming that all three are under ₹15,000.</p>
 <div class="a16-scroll" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}samsung-galaxy-m35-5g/">Samsung Galaxy M35 5G</a></th><th scope="col"><a href="{hub}samsung-galaxy-m36-5g/">Samsung Galaxy M36 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated out-of-stock record above</td><td>See dated price on its page</td><td>See dated price on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check today’s store price</a></td><td><a href="{hub}samsung-galaxy-m35-5g/#india-price-availability">Check today’s store price</a></td><td><a href="{hub}samsung-galaxy-m36-5g/#india-price-availability">Check today’s store price</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Exynos 1380</td><td>Exynos 1380</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 13 MP front</td><td>50 MP main with OIS · 13 MP front</td><td>50 MP main with OIS · 13 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,000 mAh typical</td><td>6,000 mAh typical</td><td>5,000 mAh typical</td></tr></tbody></table></div></section>

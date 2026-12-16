@@ -287,6 +287,15 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         for text in ("₹13,047", "2026-12-05", "out of stock", "31 October 2030", "30 September 2030",
                      "the 25 W wall charger is sold separately", "No checkout PIN was verified"):
             self.assertIn(text, page)
+        prices = page.split('id="india-price-availability"', 1)[1].split('id="bank-offers"', 1)[0]
+        current, archive = prices.split('<details id="a16-saved-store-price">', 1)
+        for token in ("Check price on Flipkart", "sm-a166plghins/buy/", "sm-a166pzdiins/buy/"):
+            self.assertIn(token, current)
+        for amount in ("₹13,047", "₹18,999", "₹21,999"):
+            self.assertNotIn(amount, current)
+            self.assertIn(amount, archive)
+        self.assertIn("Not a current offer.", archive)
+        self.assertEqual(page.count(">Check today’s store price</a>"), 3)
         for variant in ("sm-a166plgbins/", "sm-a166plghins/"):
             self.assertIn(variant, page)
         self.assertNotIn('"@type": "Offer"', page)
