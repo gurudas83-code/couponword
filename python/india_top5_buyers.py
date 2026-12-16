@@ -1,10 +1,13 @@
 """Buyer-facing India launch and store evidence for five existing detail URLs."""
 from __future__ import annotations
 
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
 import re
+
+from .phone_page_guides import rupees
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "india_top5_evidence.json"
 BOX_UNKNOWN = ("Box contents not verified for this India pack. Check the exact listing for "
@@ -19,6 +22,8 @@ STYLE = ('<style id="cw-top5-buyer-style">.cw-top5-lead,.cw-top5-buy,.cw-top5-fa
          '.cw-top5-lead p,.cw-top5-buy p{margin:.45rem 0}'
          '.cw-top5-buy a,.cw-top5-faq a{overflow-wrap:anywhere}'
          '.cw-top5-buy ul{padding-inline-start:1.3rem}.cw-top5-buy li{margin:.38rem 0}'
+         '.cw-top5-price{padding:.8rem 1rem;border:1px solid #9fbbb0;border-radius:.55rem;margin:.65rem 0 1rem}'
+         '.cw-top5-price p,.cw-top5-price ul{margin:.4rem 0}.cw-top5-buy details{margin:.65rem 0}'
          '.cw-top5-faq details{padding:.5rem 0;border-block-end:1px solid #8ba69b}'
          '.cw-top5-faq summary{cursor:pointer;font-weight:650}'
          '.cw-top5-lead #india-sales-rank{font-weight:700}'
@@ -37,6 +42,22 @@ def read_data() -> dict:
 def _shops(record: dict) -> str:
     return "<ul>" + "".join(f"<li>{link(url, title)}</li>"
                              for title, url in record["stores"]) + "</ul>"
+
+
+def _price_snapshot(record: dict) -> str:
+    snap = record["price_check"]
+    day = date.fromisoformat(snap["date"])
+    checked = f"{day.day} {day:%b %Y}"
+    prices = "".join(f'<li>{link(url, label)}: <strong>{rupees(amount)}</strong></li>'
+                     for label, amount, url in snap["prices"])
+    offer = snap.get("offer")
+    terms = (escape(offer["text"]) + " " + link(offer["url"], offer["label"]) + "."
+             if offer else "No exact-variant bank offer or coupon confirmed.")
+    return ('<div class="cw-top5-price" id="india-price-snapshot">'
+            f'<p><strong>Public listing prices</strong> · <time datetime="{day.isoformat()}">{checked} IST</time></p>'
+            f'<ul>{prices}</ul><p>{escape(snap["comparison"])}</p>'
+            f'<p><strong>Offers:</strong> {terms}</p>'
+            '<p>Delivery, stock and final checkout price depend on your PIN and seller.</p></div>')
 
 
 def _faq(record: dict) -> str:
@@ -66,10 +87,12 @@ def enhance(route: str, html: str, rank_note: str, entries: dict) -> str:
         # The existing price card, comparison widget, full specs, licensed image
         # and original FAQ remain the source of truth for this flagship guide.
         retail = ('<div class="cw-top5-buy" id="india-store-checks">'
-                  '<h3>Check the exact India variant</h3>' + _shops(record)
-                  + '<p>' + escape(record["storecaveat"]) + '</p></div>')
+                  '<h3>Retailer prices and offers</h3>' + _price_snapshot(record)
+                  + '<details><summary>Other store links</summary>' + _shops(record)
+                  + '</details></div>')
         expr = r'(<section class="guide-price" id="price">.*?)(</section>)'
-        html, n = re.subn(expr, lambda m: m[1] + retail + m[2], html, count=1, flags=re.S)
+        html, n = re.subn(expr, lambda m: m[1].replace("7 Dec 2026", record["price_check"]["apple_price_checked"])
+                          + retail + m[2], html, count=1, flags=re.S)
         if n != 1:
             raise ValueError(f"Missing price section: {route}")
         expr = r'(<section class="guide-faq" id="faq">.*?)(</section>)'
@@ -80,18 +103,20 @@ def enhance(route: str, html: str, rank_note: str, entries: dict) -> str:
                   ' adds adaptive 120 Hz ProMotion and starts with 256 GB rather than 128 GB. If the'
                   ' iPhone 16 already meets your needs, compare prices before upgrading. '
                   + link(record["launchurl"], 'Apple India launch announcement') + '.</p></details>')
-        html, n = re.subn(expr, lambda m: m[1] + extras + m[2], html, count=1, flags=re.S)
+        html, n = re.subn(expr, lambda m: m[1].replace("checked 7 December 2026", "checked 16 December 2026")
+                          + extras + m[2], html, count=1, flags=re.S)
         if n != 1:
             raise ValueError(f"Missing FAQ section: {route}")
         return html
 
     launch = '; '.join(f'{variant}: {amount}' for variant, amount in record["launchprices"])
-    buy = ('<section class="cw-top5-buy" id="india-store-checks"><h2>India launch and where to check prices</h2>'
+    buy = ('<section class="cw-top5-buy" id="india-store-checks"><h2 id="commerce-title">Coupon World buying details</h2>'
+           + _price_snapshot(record)
+           + '<details><summary>India launch prices and other store links</summary>'
            + f'<p>{escape(record["launch"])} {link(record["launchurl"], "Launch source")}.</p>'
            + f'<p><strong>Historical launch prices:</strong> {escape(launch)}. These are not today’s offers.</p>'
-           + (f'<p>{escape(record["storeobs"])}</p>' if record["storeobs"] else '')
            + _shops(record) + f'<p>{escape(record["storecaveat"])}</p>'
-           + '<p>' + link(record["gallery"], 'See official model photos') + '.</p></section>')
+           + '<p>' + link(record["gallery"], 'See official model photos') + '.</p></details></section>')
     marker = '<section id="buyer-verdict">'
     if html.count(marker) != 1:
         raise ValueError(f"Missing buyer-verdict section: {route}")
@@ -113,7 +138,8 @@ def enhance(route: str, html: str, rank_note: str, entries: dict) -> str:
     # Counterpoint lead as a prior quarter instead of rewriting its source.
     html = html.replace('Counterpoint · India sales Top 5, Q2 2026.',
                         'Earlier market evidence: Counterpoint · India sales Top 5, Q2 2026.', 1)
-    marker = '<section class="cr-commerce" aria-labelledby="commerce-title">'
-    if html.count(marker) != 1:
-        raise ValueError(f"Missing commerce section: {route}")
-    return html.replace(marker, _faq(record) + marker, 1)
+    commerce = r'<section class="cr-commerce" aria-labelledby="commerce-title">.*?</section>'
+    html, n = re.subn(commerce, lambda _match: _faq(record), html, count=1, flags=re.S)
+    if n != 1:
+        raise ValueError(f"Missing original commerce section: {route}")
+    return html

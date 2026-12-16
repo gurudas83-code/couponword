@@ -254,6 +254,32 @@ class ResearchSeoTests(unittest.TestCase):
                 if route == OPPO_ROUTE:
                     self.assertIn('content="noindex,follow"', page)
 
+    def test_top_five_price_snapshots_show_only_dated_exact_listings(self):
+        from python.india_top5_buyers import APPLE_ROUTE, OPPO_ROUTE, read_data
+        from python.phone_page_guides import rupees
+        for route, record in read_data().items():
+            with self.subTest(route=route):
+                page = (PUBLIC / route.strip("/") / "index.html").read_text(encoding="utf-8")
+                snap = page.split('id="india-price-snapshot"', 1)[1].split("</div>", 1)[0]
+                price_check = record["price_check"]
+                self.assertIn(f'datetime="{price_check["date"]}"', snap)
+                for label, amount, url in price_check["prices"]:
+                    self.assertIn(label, snap)
+                    self.assertIn(rupees(amount), snap)
+                    self.assertIn(url, snap)
+                self.assertNotIn("Current price unavailable", page)
+                self.assertNotIn(' "Offer"', snap)
+                self.assertIn("final checkout price depend on your PIN and seller", snap)
+                if route == APPLE_ROUTE:
+                    self.assertIn("₹1,000 instant cashback on iPhone 17 at Apple India", snap)
+                    self.assertIn("does not apply to the Flipkart prices", snap)
+                elif route.endswith("/vivo-y11-5g/"):
+                    self.assertIn("new-user voucher on the listed Mystic Blue 4/128 GB", snap)
+                else:
+                    self.assertIn("No exact-variant bank offer or coupon confirmed.", snap)
+                if route == OPPO_ROUTE:
+                    self.assertIn('content="noindex,follow"', page)
+
     def test_vivo_y11_sales_page_uses_india_charging_and_ram_variants(self):
         page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y11-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '6,500 mAh typical', '15 W wired charging', '44 W charging',
