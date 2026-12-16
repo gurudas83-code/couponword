@@ -50,3 +50,19 @@ main{max-width:1060px;margin:auto;padding:2rem 1.25rem}nav{display:flex;flex-wra
 .buyer-decision-rail article h3{margin:.1rem 0 .4rem;font-size:1rem}
 .buyer-decision-rail article p{margin:.2rem 0;line-height:1.5}
 @media(min-width:700px){.buyer-decision-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* English answer directory. The full link list remains visible without JS. */
+.cw-answers-hub .cw-answer-topics{gap:.55rem;padding:0;margin:1.1rem 0;align-items:center}
+.cw-answers-hub .cw-answer-topics a{padding:.55rem .7rem;border:1px solid #89a796;border-radius:.5rem;color:#164a38;background:#f4faf6;text-decoration:none}
+.cw-answers-hub .cw-answer-topics a:hover{background:#e0f0e7}
+.cw-answers-hub #cw-answer-search:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;max-width:35rem;margin:1rem 0}
+.cw-answers-hub #cw-answer-search label{font-weight:700}
+.cw-answers-hub #cw-answer-query{box-sizing:border-box;min-height:44px;width:100%;padding:.6rem .75rem;border:1px solid #668578;border-radius:.45rem;color:#152b21;background:#fff;font:inherit}
+.cw-answers-hub #cw-answer-count:not(:empty){font-size:.9rem;color:#355348}
+.cw-answer-starter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}
+.cw-answer-starter-grid article{padding:.8rem 1rem;border:1px solid #c6d9cd;border-radius:.65rem;background:#f5faf7}
+.cw-answer-starter-grid h3{font-size:1rem;margin:.2rem 0 .55rem}
+.cw-answer-starter-grid p{margin:.2rem 0 .6rem}
+#cw-answer-links h2{scroll-margin-top:1rem}
+#cw-answer-links li{margin:.35rem 0}
+#cw-answer-links [hidden]{display:none!important}

@@ -66,15 +66,15 @@ def _f(lead_en, lead_hi, sort, cols, notes, faq):
 # Keyed by the normalised question (lowercase, alphanumerics and single spaces).
 FOCUS = {
  "long software updates phone under 18000 parents ke liye": _f(
-  "If you're buying for mum or dad, the phone has to stay safe and keep working for years, because they won't swap it every year. So this page puts the update promise first, then battery, and leaves gaming out of it.",
+  "For a parent who plans to keep the phone for several years, start with the security support that is still left. Then try the call volume, text size and grip. A bigger screen can be easier to read but harder to hold.",
   "मम्मी-पापा के लिए फोन ले रहे हैं तो फोन कई साल सुरक्षित और ठीक चलना चाहिए, क्योंकि वे हर साल फोन नहीं बदलते। इसलिए यहाँ पहले अपडेट का वादा देखा गया है, फिर बैटरी; गेमिंग को छोड़ दिया गया है।",
   ["security", "battery"], ["security", "battery", "screen", "panel"], ["security", "battery", "screen"],
   [("Do security updates matter for a phone that's only used for calls and WhatsApp?",
-    "Yes. UPI, banking and WhatsApp all run on the same phone, and security patches fix holes that scammers use. A phone that stops getting patches still works, but it gets riskier every year.",
+    "Yes. Patches fix known software vulnerabilities even if you mostly call or message. They don’t stop phishing or fraudulent payment requests. If the phone is used for UPI or banking, check its current patch and the maker’s support policy.",
     "सिर्फ़ कॉल और WhatsApp वाले फोन के लिए सिक्योरिटी अपडेट ज़रूरी हैं?",
     "हाँ। UPI, बैंकिंग और WhatsApp उसी फोन पर चलते हैं, और सिक्योरिटी पैच उन कमज़ोरियों को बंद करते हैं जिनका फायदा धोखेबाज़ उठाते हैं। पैच बंद होने पर फोन चलता रहता है, पर हर साल जोखिम बढ़ता है।"),
    ("Why do some phones here show no update promise?",
-    "Because the maker's page we checked doesn't state one. We leave it blank instead of guessing. Ask the shop or check the brand's India support page before buying.",
+    "A dash means the maker source we checked did not state the update promise. It does not mean zero updates. Check the India support page for the exact model before buying.",
     "यहाँ कुछ फोन में अपडेट का वादा क्यों नहीं दिखता?",
     "क्योंकि जिस निर्माता पेज को हमने देखा, उसमें यह नहीं लिखा है। हम अंदाज़ा नहीं लगाते, खाली छोड़ते हैं। खरीदने से पहले दुकान से पूछें या ब्रांड का India support पेज देखें।")]),
  "25000 tak 8gb ram mobile college use": _f(
