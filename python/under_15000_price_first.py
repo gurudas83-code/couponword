@@ -176,34 +176,37 @@ def c85_detail(model, hub, compare, artwork_caption):
 .u15 .price-first-table table{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .price-first-table table{{min-width:34rem}}
 .u15 .price-first-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 .price-first-actions{{display:flex;flex-wrap:wrap;gap:.55rem}}
-.u15 .price-first-actions a{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability a{{display:inline-flex;align-items:center;min-height:44px}}
+.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .price-first-legal{{font-size:.88rem}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
 <section class="review-hero" aria-labelledby="c85-title"><div><h1 id="c85-title">{name} price in India: variant and budget check</h1>
-<p>The Flipkart Power Black 4 GB + 128 GB listing showed ₹16,050 on 13 Dec 2026, above ₹15,000. No delivery PIN was verified; compare your total before buying.</p></div>
+<p>All three Power Black options have 128 GB of storage. Pick the RAM you need, then check the delivered price for your PIN.</p></div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
-<div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
-<table><caption>Power Black listings and dated price evidence</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 128 GB</th><td>₹16,050 · 13 Dec 2026 · above budget</td><td>No matching listing checked</td></tr>
-<tr><th scope="row">6 GB + 128 GB</th><td><a href="{f6}">Exact listing</a>; no new price confirmed</td><td>No matching listing checked</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td><a href="{f8}">Retailer listing</a>; no new price confirmed</td><td>No matching listing checked</td></tr></tbody></table></div>
-<p>Reliance Digital Black 6 GB / 128 GB was listed at ₹17,999 on 12 Dec 2026 before PIN validation. Confirm stock and the final cost at checkout.</p>
-<details><summary>Earlier Flipkart reference</summary><p>Power Black 4 GB / 128 GB: ₹15,880 listing · above budget at the 5 Dec 2026 check. This is not the current observation.</p></details></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
+<div class="price-first-table" tabindex="0" role="region" id="india-price-availability" aria-label="Exact POCO C85 5G India retailer listings">
+<table><caption>Open the exact India variant</caption><thead><tr><th scope="col">Variant</th><th scope="col">Retailer listing</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 128 GB · Power Black</th><td><a href="{f4}">Check Flipkart</a></td></tr>
+<tr><th scope="row">6 GB + 128 GB · Power Black</th><td><a href="{f6}">Check Flipkart</a></td></tr>
+<tr><th scope="row">6 GB + 128 GB · Black</th><td><a href="{reliance}">Check Reliance Digital</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB · Power Black</th><td><a href="{f8}">Check Flipkart</a></td></tr></tbody></table></div>
+<p>The Flipkart 4 GB + 128 GB and Reliance Digital 6 GB + 128 GB checks were both above ₹15,000. These saved prices are not current checkout prices. No delivery PIN was verified.</p>
+<ul id="c85-dated-prices">
+<li data-checked-on="2026-12-13">Flipkart · Power Black · 4 GB + 128 GB: ₹16,050 on 13 Dec 2026, above ₹15,000.</li>
+<li>Reliance Digital · Black · 6 GB + 128 GB: <strong>₹17,999</strong> · <time datetime="2026-12-12">12 Dec 2026</time>.</li>
+</ul>
+<details><summary>Earlier Flipkart price <span aria-hidden="true">★</span></summary><p>Power Black 4 GB + 128 GB: ₹15,880 listing · above budget · <time datetime="2026-12-05">5 Dec 2026</time>. This is not a current checkout price. <a href="{f4}">Check today’s price on Flipkart</a>.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>No instant discount or coupon is confirmed for the checked price. Enter your PIN and count a card discount only if it is applied to the exact variant at checkout.</p>
-<div class="price-first-actions"><a class="compare-button" href="{f4}">Check latest price on Flipkart (4/128 GB)</a>
-<a class="compare-button" href="{reliance}">Check latest price on Reliance Digital (6/128 GB)</a></div>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Everyday 5G use if you want a 6,000 mAh listed battery and can stay within your budget.</li>
 <li>You want to top up a compatible accessory by cable with 10 W wired reverse charging.</li><li>You use wired headphones and want a 3.5 mm jack.</li></ul></article>
 <article><h3>Skip if</h3><ul><li>₹15,000 is a hard limit. The checked 4 GB listing was over it, without a confirmed discount.</li>
 <li>You want sharper Full HD+ text or a dedicated ultrawide camera. This phone is HD+ and no dedicated ultrawide is listed.</li></ul></article></div>
-<p>Both reviewed 4 GB and 6 GB variants have 128 GB storage. Check the SIM and microSD tray for your pack; the Flipkart and Reliance descriptions differ.</p></section>
+<p>Choose 6 GB or 8 GB if you tend to keep more apps open. You get the same 128 GB of storage either way. Check the SIM and microSD tray for your pack; the Flipkart and Reliance descriptions differ.</p></section>
 <section class="review-box" id="specs"><h2>{name} key specifications</h2>
 <table id="price-first-specs"><caption>Reviewed India specifications</caption><tbody>
 <tr><th scope="row">Display</th><td>6.9-inch HD+ LCD, 1600 × 720 pixels, up to 120 Hz; 660 nits typical, 810 nits HBM.</td></tr>
@@ -220,11 +223,12 @@ def c85_detail(model, hub, compare, artwork_caption):
 <div class="price-first-table" tabindex="0" role="region" aria-label="POCO C85 5G compared with two alternatives"><table>
 <caption>POCO C85 5G, Moto G45 5G and iQOO Z10 Lite 5G</caption>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col">Moto G45 5G</th><th scope="col">iQOO Z10 Lite 5G</th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td>₹16,050 on Flipkart · 4/128 GB, Power Black · 13 Dec 2026</td><td>₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026</td><td>₹10,813 market reference · 5 Dec 2026</td></tr>
+<tr><th scope="row">Price</th><td><a href="#prices">Check retailer listings</a></td><td><a href="{hub}moto-g45-5g/#india-price-availability">Check retailer listings</a></td><td><a href="{hub}iqoo-z10-lite-5g/#prices">Check retailer listings</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 6300</td><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main plus auxiliary · 8 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td><td>50 MP main + 2 MP bokeh · 5 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>5,000 mAh</td><td>6,000 mAh typical</td></tr>
 </tbody></table></div>
+<details><summary>Earlier prices for these alternatives</summary><ul><li>Moto G45 5G: ₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026.</li><li>iQOO Z10 Lite 5G: ₹10,813 market reference · 5 Dec 2026.</li></ul></details>
 <p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p></footer>"""
 
