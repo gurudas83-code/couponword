@@ -119,7 +119,7 @@ def karbonn_detail(model, hub, compare, artwork_caption):
 <p>No verified current price or matching Flipkart listing. On Karbonn’s campaign page, use its Amazon India Buy Now link (ASIN B0HMRVGQLQ) and confirm the RAM and storage. Karbonn advertises up to 6 GB + 128 GB, but a separate 6 GB retail variant was not verified.</p>
 <details class="rebel-history" id="rebel-launch-price"><summary>★ Historical launch price</summary><p>₹11,999 for 4 GB / 128 GB, reported around launch by the <a href="{review}">India review</a>. This is not a current price.</p></details></section>
 <section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
-<p>Confirm the seller warranty and any card discount or coupon in checkout; no delivery PIN was verified.</p>
+<p>No instant card discount or coupon was verified. Confirm the seller warranty and any discount in checkout; no delivery PIN was verified.</p>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Calls and everyday apps if you want a listed 7,000 mAh battery and 4G is enough.</li>

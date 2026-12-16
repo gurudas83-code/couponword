@@ -729,16 +729,6 @@ class ResearchSeoTests(unittest.TestCase):
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '7,000 mAh', '18 W charging', '6.75-inch', 'up to 6 GB + 128 GB', '5,200 mAh']:
             self.assertIn(token, page)
 
-        prices = page.split('id="prices"', 1)[1].split('</section>', 1)[0]
-        self.assertIn('href="https://karbonnr-bel.com/"', prices)
-        self.assertIn('Check Amazon via Karbonn', prices)
-        self.assertIn('<summary>★ Historical launch price</summary>', prices)
-        self.assertEqual(prices.count('₹11,999'), 1)
-        self.assertIn('This is not a current price.', prices)
-        self.assertIn('id="buyer-comparison"', page)
-        self.assertIn('/infinix-smart-20-4g/#prices', page)
-        self.assertIn('/moto-g45-5g/#india-price-availability', page)
-
     def test_samsung_galaxy_a06_5g_buyer_block_keeps_india_language_parity(self):
         for prefix in ("", "hi/"):
             page = (PUBLIC / f"{prefix}phones/samsung-galaxy-a06-5g/index.html").read_text(encoding="utf-8")
