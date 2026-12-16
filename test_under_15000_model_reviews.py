@@ -842,6 +842,15 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertIn("Check latest price on Flipkart (4/64 GB)", page)
             self.assertIn("Check latest price on Amazon (4/128 GB)", page)
             self.assertIn("B0HS7CL63L", page)
+            prices = page.split('id="prices"', 1)[1].split("</section>", 1)[0]
+            for token in ("Sonar Gold", "Arya Blue", "★ Historical launch price", "26 May 2026",
+                          "not a current sale price", "₹14,799", "₹15,799"):
+                self.assertIn(token, prices)
+            self.assertEqual(prices.count("₹11,999"), 1)
+            self.assertEqual(page.count("Check latest price on Flipkart (4/64 GB)"), 1)
+            self.assertEqual(page.count("Check latest price on Amazon (4/128 GB)"), 1)
+            self.assertIn("/moto-g45-5g/#india-price-availability", page)
+            self.assertIn("/iqoo-z10-lite-5g/#prices", page)
             self.assertIn("₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026", page)
             for banned in ("Price Today", "NO_ACCEPTED_OBSERVATION", "TECHNICAL_RESEARCH", "0 deals found"):
                 self.assertNotIn(banned, page)
