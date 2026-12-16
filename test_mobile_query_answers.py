@@ -411,6 +411,27 @@ class AnswersTests(unittest.TestCase):
         self.assertIn("It cannot stop a child or pet from moving", page)
         self.assertIn("Electronic stabilisation is not confirmation", page)
 
+    def test_english_charging_30k_counts_unique_budget_models_and_separates_context(self):
+        page = (PUBLIC / "answers/fast-charging-phone-under-30000/index.html").read_text(encoding="utf-8")
+        quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        comparison = page.split('id="charging-compare"', 1)[1].split("</section>", 1)[0]
+        top, other = comparison.split('id="charging-more"', 1)
+        count = re.search(r"(\d+) of (\d+) documented models", quick)
+        rows = lambda html: re.findall(r'<tr><th scope="row">.*?</tr>', html)
+        self.assertEqual(int(count.group(1)), len(rows(top)))
+        self.assertEqual(int(count.group(2)), len(rows(comparison)))
+        self.assertNotIn("F70 Pro", comparison)
+        self.assertIn("₹37,999", page)
+        for name, watts, group in (("OPPO Reno12", 80, top), ("Nothing Phone (3a)", 50, other)):
+            pair = [row for row in rows(group) if name in row]
+            self.assertEqual(len(pair), 1)
+            self.assertIn(f"<td>{watts} W</td>", pair[0])
+        self.assertIn("Not confirmed", other)
+        self.assertIn("20% to 80%", page)
+        self.assertIn("13.5 W with USB PD", page)
+        self.assertNotIn("35 matching phones", page)
+        self.assertNotIn("Galaxy M17 5G Mobile Sapphire", comparison)
+
     def test_english_hub_retains_answer_directory_and_quick_answers(self):
         from html.parser import HTMLParser
         class Links(HTMLParser):
