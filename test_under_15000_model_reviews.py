@@ -614,6 +614,12 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertEqual(evidence.count('<tr>'), 22)
             self.assertIn("Does the Lava Virat V1 Pro 5G include a charger?", page)
             self.assertIn("both hybrid and dedicated", page)
+            self.assertIn("Check Spiti Frost on Flipkart", page)
+            self.assertIn("Check Sikkim Midnight on Flipkart", page)
+            self.assertIn("₹14,999", page.split("Earlier Flipkart listing:", 1)[1])
+            self.assertIn("n1/n3/n5/n8/n28/n40/n41/n77/n78", evidence)
+            self.assertIn("https://www.lavamobiles.com/smartphones/virat-v1-pro-5g", evidence)
+            self.assertIn("Lava India lists an 18 W adapter", evidence)
             self.assertNotIn('data-live-price-check=', page)
 
     def test_bold_n2_uses_lava_launch_pack_and_unisoc_gpu(self):
