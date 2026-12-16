@@ -25,26 +25,27 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 .u15 .x6-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .x6-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers a.compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability a.compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability details>summary{{cursor:pointer;padding:.55rem 0}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .x6-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
-<div><h1>{name} price in India and variants</h1>
-<p>Flipkart showed <strong>₹{amount:,}</strong> for the <strong>8 GB / 128 GB · Astral Black (2312FRAFDI)</strong> pack on <time datetime="{checked}">5 Dec 2026 (IST)</time>, when the pack was out of stock. It is not a current buying price.</p></div>
+<div><h1>{name} price in India and variants</h1></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
-<div class="x6-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>Dated retailer evidence for the India variants</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">8 GB + 128 GB · Astral Black</th><td><a href="{LISTING}">₹{amount:,}</a> · 5 Dec 2026; out of stock at that check.</td><td>Check price for this exact variant separately.</td></tr>
-<tr><th scope="row">12 GB + 256 GB · Astral Black</th><td><a href="{LISTING_256}">Check the 12 GB / 256 GB listing</a>; out of stock at the 5 Dec check.</td><td>Check price for this exact variant separately.</td></tr></tbody></table></div>
-<p>{escape(model["listing_notes"])} No checkout PIN was verified at that check. No current under-₹15,000 offer is verified.</p>
-<details><summary>Historical launch prices</summary><p><a href="{LAUNCH}">India launch {escape(model['launch_date'])}</a> · first sale {escape(model['sale_date'])}. {escape(model['historical_launch_price'])} These are not active offers.</p></details></section>
+<div class="x6-scroll" tabindex="0" role="region" aria-label="{name} variant listings"><table>
+<caption>Exact India listings on Flipkart</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Where to check today’s price</th></tr></thead>
+<tbody><tr><th scope="row">8 GB + 128 GB · Astral Black</th><td><a class="compare-button" href="{LISTING}">Check 8/128 GB on Flipkart</a></td></tr>
+<tr><th scope="row">12 GB + 256 GB · Astral Black</th><td><a class="compare-button" href="{LISTING_256}">Check 12/256 GB on Flipkart</a></td></tr></tbody></table></div>
+<details id="x6neo-recorded-prices"><summary>Recorded prices, not live offers</summary>
+<p><time datetime="{escape(checked)}">5 Dec 2026</time> (IST): Flipkart seller festivedealss listed the 8 GB / 128 GB Astral Black (2312FRAFDI) pack at ₹{amount:,}. Both Astral Black variants were out of stock at that check. There is no saved 12/256 GB price from this check. No checkout PIN was verified. No current under-₹15,000 offer is verified.</p></details>
+<details id="x6neo-launch-prices"><summary>Historical launch prices <span aria-hidden="true">★</span></summary><p><a href="{LAUNCH}">India launch {escape(model['launch_date'])}</a> · first sale {escape(model['sale_date'])}. {escape(model['historical_launch_price'])} These are not active offers.</p></details></section>
 <section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current same-variant instant bank discount or coupon is verified. Ignore launch offers in today's calculation; enter your delivery PIN and check the final total before you pay.</p>
-<p><a class="compare-button" href="{LISTING}">Check latest price on Flipkart: Astral Black 8/128 GB</a></p></section>
+<p>Check the exact Flipkart listing above for any card discount or coupon and the final total for your PIN. No current same-variant instant discount or coupon is verified here.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="x6-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want a lighter phone without moving to an HD+ screen. POCO India lists a 175 g handset with a 120 Hz Full HD+ AMOLED panel; 120 Hz does not guarantee a game's frame rate.</li>
@@ -81,7 +82,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <p>Compare POCO M7 Pro if you need main-camera OIS, or realme P1 if a flat AMOLED and up to 45 W handset charging suit you. Check each exact listing, since dated prices do not promise availability and battery size does not tell you actual runtime.</p>
 <div class="x6-scroll" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}poco-m7-pro-5g/">POCO M7 Pro 5G</a></th><th scope="col"><a href="{hub}realme-p1-5g/">realme P1 5G</a></th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td>See the dated listing above</td><td>See the dated price on its page</td><td>See the dated price on its page</td></tr>
+<tr><th scope="row">Price</th><td><a href="#india-price-availability">Check retailer prices</a></td><td><a href="{hub}poco-m7-pro-5g/#india-price-availability">Check retailer prices</a></td><td><a href="{hub}realme-p1-5g/#india-price-availability">Check retailer prices</a></td></tr>
 <tr><th scope="row">Processor</th><td>Dimensity 6080</td><td>Dimensity 7025-Ultra</td><td>Dimensity 7050</td></tr>
 <tr><th scope="row">Camera</th><td>108 + 2 MP rear · 16 MP front</td><td>50 MP OIS main + 2 MP · 20 MP front</td><td>50 + 2 MP rear · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,000 mAh</td><td>5,110 mAh</td><td>5,000 mAh typical</td></tr></tbody></table></div>
