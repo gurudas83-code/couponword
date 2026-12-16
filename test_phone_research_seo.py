@@ -882,6 +882,19 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ['buyer-verdict', 'buyer-comparison', 'index,follow', '7,000 mAh typical', '6,790 mAh rated', '16 GB + 512 GB', '90 W adapter']:
             self.assertIn(value, page)
 
+    def test_recent_signature_27_distinguishes_evs_and_sustained_performance(self):
+        page = (PUBLIC / "phones/new-india-mobiles/motorola-signature-27/index.html").read_text(encoding="utf-8")
+        for value in (
+            'id="signature27-standout"', 'id="signature27-performance"',
+            "EVS Action Sensor", "40% of peak", "five-minute CPU run",
+            "48.1 fps", "not normal full-screen brightness", "3.5× in Portrait",
+            "Coupon World did not perform these tests",
+            "https://www.91mobiles.com/reviews/motorola-signature-27-review/",
+        ):
+            self.assertIn(value, page)
+        self.assertNotIn("independent performance results and current retailer offers remain unverified", page)
+        self.assertNotIn("3.5× optical zoom", page)
+
     def test_remaining_market_apple_iphone_17(self):
         page = (PUBLIC / 'phones/india-market-demand-q3-2026/apple-iphone-17/index.html').read_text(encoding="utf-8")
         for value in ('up to 120 Hz', 'noindex,follow', 'id="buyer-comparison"', 'https://support.apple.com/en-in/125089', 'https://support.apple.com/en-in/125090'):
