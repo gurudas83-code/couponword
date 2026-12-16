@@ -31,25 +31,27 @@ def shark_detail(model, checked, hub, compare, artwork_caption):
 .u15 #buyer-comparison .price-first-table table{{min-width:34rem}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.42rem}}}}
 .u15 .price-first-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 .price-first-actions{{display:flex;flex-wrap:wrap;gap:.55rem}}
-.u15 .price-first-actions a{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #prices .shark-price-link{{display:inline-flex;align-items:center;min-height:44px}}
+.u15 .shark-history > summary{{cursor:pointer;padding:.55rem 0}}
+.u15 .shark-history > summary::marker{{font-size:0}}
+.u15 .shark-history > summary:focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+@media print{{.u15 .shark-history::details-content{{content-visibility:visible}}.u15 #buyer-comparison .price-first-table table{{min-width:0}}}}
 .u15 .price-first-legal{{font-size:.88rem}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / {name}</nav>
 <section class="review-hero" aria-labelledby="shark-title"><div><h1 id="shark-title">{name} price in India: Flipkart and Amazon listings</h1>
-<p>No current purchase price or instant card discount is confirmed for the exact India variants reviewed. Match the storage before you compare: the listings below are 4 GB / 64 GB and 4 GB / 128 GB.</p></div>
+<p>Compare the 64 GB and 128 GB variants before ordering. Both reviewed listings identify 4 GB of RAM.</p></div>
 <figure><img src="/assets/phone-illustrations/india-budget-audit-3d.webp" width="640" height="480" decoding="async" alt="Generic 3D smartphone illustration"></figure></section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Flipkart and Amazon variant price table">
-<table><caption>Retailer listing price check</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 64 GB</th><td>Sonar Gold listing; check current price</td><td>No matching listing checked</td></tr>
-<tr><th scope="row">4 GB + 128 GB</th><td>No matching listing checked</td><td>Arya Blue listing; check current price</td></tr></tbody></table></div>
-<p>Confirm the seller, stock and delivery to your PIN on the exact listing. The 64 GB model launched at ₹11,999; that is not a current sale price.</p>
-<details><summary>Earlier Poorvika listings ({escape(checked)} IST)</summary><p>{old_quotes}. These were not standard checkout prices.</p></details></section>
-<section class="review-box" id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No instant card discount or coupon is confirmed for these listings. Compare the base price at each retailer; subtract a discount only once it applies to your card and variant at checkout.</p>
-<div class="price-first-actions"><a class="compare-button" rel="sponsored nofollow noopener" href="{escape(FLIPKART, quote=True)}">Check latest price on Flipkart (4/64 GB)</a>
-<a class="compare-button" rel="sponsored nofollow noopener" href="{amazon}">Check latest price on Amazon (4/128 GB)</a></div>
+<table><caption>Reviewed India listings</caption><thead><tr><th scope="col">Variant</th><th scope="col">Where to check the price</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 64 GB · Sonar Gold</th><td><a class="shark-price-link" rel="sponsored nofollow noopener" href="{escape(FLIPKART, quote=True)}">Check latest price on Flipkart (4/64 GB)</a></td></tr>
+<tr><th scope="row">4 GB + 128 GB · Arya Blue</th><td><a class="shark-price-link" rel="sponsored nofollow noopener" href="{amazon}">Check latest price on Amazon (4/128 GB)</a></td></tr></tbody></table></div>
+<p>No current purchase price or instant card discount is confirmed. Confirm the seller, stock and delivery to your PIN on the exact listing.</p>
+<details id="shark-launch-price" class="shark-history"><summary>★ Historical launch price</summary><p><a href="{source}">Reported India launch</a>, <time datetime="2026-05-26">26 May 2026</time>: ₹11,999 for 4 GB / 64 GB. This is not a current sale price.</p></details>
+<details class="shark-history"><summary>Earlier Poorvika listings ({escape(checked)} IST)</summary><p>{old_quotes}. These were not standard checkout prices.</p></details></section>
+<section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>Compare the base price at each retailer and count only the card discount or coupon that appears in your order summary.</p>
 <p><a href="{hub}#budget-cost">Calculate the amount you actually pay</a></p></section>
 <section class="review-box" id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="review-grid"><article><h3>Buy if</h3><ul><li><strong>Useful for:</strong> Everyday apps on 5G if you want a listed 6,000 mAh battery.</li>
@@ -68,15 +70,16 @@ def shark_detail(model, checked, hub, compare, artwork_caption):
 </tbody></table>
 <p id="sources"><a href="{source}">Lava launch release (published copy)</a> · <a href="{compare}#compare-{SHARK}">Full India specs and sources</a></p></section>
 <section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
-<p>Two alternatives with earlier references below ₹15,000. Prices are dated, not today’s checkout offers. Camera numbers and battery capacity are not tests of quality or runtime.</p>
+<p>Compare Moto G45 for a reviewed 128 GB pack or iQOO Z10 Lite for another phone with a listed 6,000 mAh battery. Camera numbers and battery capacity are not tests of quality or runtime.</p>
 <div class="price-first-table" tabindex="0" role="region" aria-label="Shark 2 5G comparison with two alternatives"><table>
 <caption>Shark 2 5G, Moto G45 5G and iQOO Z10 Lite 5G</caption>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col">Moto G45 5G</th><th scope="col">iQOO Z10 Lite 5G</th></tr></thead><tbody>
-<tr><th scope="row">Price</th><td>No purchase price confirmed</td><td>₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026</td><td>₹10,813 market reference · 5 Dec 2026</td></tr>
+<tr><th scope="row">Price</th><td><a href="#prices">Check retailer prices</a></td><td><a href="{hub}moto-g45-5g/#india-price-availability">Check retailer prices</a></td><td><a href="{hub}iqoo-z10-lite-5g/#prices">Check retailer prices</a></td></tr>
 <tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>Snapdragon 6s Gen 3</td><td>Dimensity 6300</td></tr>
 <tr><th scope="row">Camera</th><td>13 MP rear · 5 MP front</td><td>50 MP main + 2 MP macro · 16 MP front</td><td>50 MP main + 2 MP bokeh · 5 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>5,000 mAh</td><td>6,000 mAh typical</td></tr>
 </tbody></table></div>
+<details class="shark-history"><summary>Earlier prices for these alternatives</summary><ul><li>Moto G45 5G: ₹11,999 on Flipkart · 8/128 GB, Brilliant Green · 12 Dec 2026.</li><li>iQOO Z10 Lite 5G: ₹10,813 market reference · 5 Dec 2026.</li></ul></details>
 <p>Compare: <a href="{hub}moto-g45-5g/">Moto G45 5G</a> · <a href="{hub}iqoo-z10-lite-5g/">iQOO Z10 Lite 5G</a></p></section>
 <footer class="price-first-legal"><p>{escape(artwork_caption)}.</p><p>As an Amazon Associate I earn from qualifying purchases.</p></footer>"""
 
