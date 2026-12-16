@@ -1059,6 +1059,8 @@ def virat_pro_detail(model, hub, compare):
     extras = model.get("spec_source_extras", {})
     midnight = "https://www.flipkart.com/lava-virat-v1-pro-5g-sikkim-midnight-128-gb/p/itmbb34c4f1a7a89"
     unboxing = escape(sources["Rear camera"], quote=True)
+    maker = "https://www.lavamobiles.com/smartphones/virat-v1-pro-5g"
+    bands = "n1/n3/n5/n8/n28/n40/n41/n77/n78"
     launch = "https://www.youtube.com/watch?v=itsFg2L-MhA"
     launch_day = "https://www.youtube.com/watch?v=xjT9E62UYyU"
     facts = []
@@ -1066,14 +1068,18 @@ def virat_pro_detail(model, hub, compare):
         rendered = escape(value)
         if label == "Availability":
             rendered = '<a href="#india-price-availability">See the dated Spiti Frost listing above</a>. Current checkout and stock are not confirmed.'
+        elif label == "Network":
+            rendered = f"LXX527 lists 5G, 4G LTE/VoLTE, 3G and 2G. Lava lists 5G bands {bands} for the Pro 5G."
         elif label == "Box contents":
             rendered = ('The reviewed Spiti Frost listing includes the handset, USB-C cable, charger, SIM ejector and back cover. '
-                        'An independent Sikkim Midnight unboxing identifies an 18 W adapter; the Spiti Frost listing does not specify adapter wattage.')
+                        'Lava India lists an 18 W adapter for the Pro 5G, also seen in a Sikkim Midnight unboxing. The exact Spiti Frost retailer listing does not state adapter wattage.')
         if label == "Support":
             rendered += " Reported at launch; no exact last patch date confirmed."
         links = [f'<a href="{escape(sources[label], quote=True)}">Evidence</a>'] + [
             f'<a href="{escape(url, quote=True)}">Additional evidence</a>' for url in extras.get(label, ())
         ]
+        if label in {"Network", "Box contents"}:
+            links.append(f'<a href="{maker}">Lava India specifications</a>')
         facts.append(f'<tr><th scope="row">{escape(label)}</th><td>{rendered} {" · ".join(links)}</td></tr>')
     return f"""
 <style>
@@ -1081,21 +1087,22 @@ def virat_pro_detail(model, hub, compare):
 .u15 .virat-pro-table table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 #buyer-comparison .virat-pro-table table{{min-width:32rem}}
 .u15 .virat-pro-table caption{{text-align:left;padding:.6rem;font-weight:700}}
-.u15 #buyer-retailers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #buyer-retailers .compare-button,.u15 #prices .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff;margin:.3rem 0}}
 .u15 #specifications summary{{padding:.55rem 0;cursor:pointer}}
 @media(max-width:520px){{.u15 #prices :is(td,th){{padding:.4rem}}}}
 </style>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <section class="review-box" aria-labelledby="virat-pro-title"><h1 id="virat-pro-title">{name} price in India and variants</h1>
-<p>Flipkart listed the Spiti Frost 6 GB / 128 GB model at ₹{model["price_inr"]:,} on <time datetime="2026-12-12">12 December 2026</time>. That was a listing price, not a checkout quote. The 6,000 mAh battery and included charger are the main reason to consider it.</p></section>
+</section>
 <section class="review-box" id="prices"><h2>{name} price and India variants</h2>
 <div id="india-price-availability" class="virat-pro-table" tabindex="0" role="region" aria-label="{name} variant prices"><table>
 <caption>India 6 GB / 128 GB variants by colour</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB · Spiti Frost</th><td><a href="{VIRAT_PRO_SKU}">₹{model["price_inr"]:,} · 12 Dec 2026</a><br><small>Truenet Commerce · dated listing</small></td><td>Exact listing not verified</td></tr>
-<tr><th scope="row">6 GB + 128 GB · Sikkim Midnight</th><td><a href="{midnight}">Check latest price</a></td><td>Exact listing not verified</td></tr></tbody></table></div>
-<p id="buyer-variants">The reviewed Spiti Frost listing identifies LXX527. Both colours have 6 GB physical RAM and 128 GB storage. The extra virtual RAM uses that storage. The <a href="{launch_day}">Lava Mobiles launch announcement</a> dated the India launch to 24 August 2026; sales started 31 August.</p>
-<details><summary>Historical launch offer</summary><p><a href="{launch}">Lava Mobiles advertised ₹13,999 at launch</a> with offer terms. That is not the base price or an active discount today.</p></details></section>
+<thead><tr><th scope="col">India variant</th><th scope="col">Where to check today’s price</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB · Spiti Frost</th><td><a class="compare-button" href="{VIRAT_PRO_SKU}">Check Spiti Frost on Flipkart</a></td></tr>
+<tr><th scope="row">6 GB + 128 GB · Sikkim Midnight</th><td><a class="compare-button" href="{midnight}">Check Sikkim Midnight on Flipkart</a></td></tr></tbody></table></div>
+<p><strong>Earlier Flipkart listing:</strong> Spiti Frost 6 GB / 128 GB was ₹{model["price_inr"]:,} (Truenet Commerce, <time datetime="2026-12-12">12 December 2026</time>). This is not today’s checkout price.</p>
+<p id="buyer-variants">Both exact Flipkart listings identify LXX527. Both colours have 6 GB physical RAM and 128 GB storage. The extra virtual RAM uses that storage. The <a href="{launch_day}">Lava Mobiles launch announcement</a> dated the India launch to 24 August 2026; sales started 31 August.</p>
+<details><summary>★ Historical launch offer (not a current price)</summary><p><a href="{launch}">Lava Mobiles advertised ₹13,999 at launch</a> with offer terms. That is not the base price or an active discount today.</p></details></section>
 <section class="review-box" id="buyer-retailers"><h2>Lowest price with bank offers and coupons</h2>
 <p>No active bank discount or coupon is confirmed for the checked variant. Use the retailer’s base price and deduct a discount only if it appears in your order summary.</p>
 <p><a class="compare-button" href="{VIRAT_PRO_SKU}">Check latest price on Flipkart</a></p>
@@ -1113,22 +1120,22 @@ def virat_pro_detail(model, hub, compare):
 <tr><th scope="row">Processor</th><td>UNISOC T8200 · {escape(specs["GPU"])} <a href="{UNISOC}">Chipmaker specifications</a></td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front. A dedicated ultrawide is not listed in the reviewed India variant.</td></tr>
 <tr><th scope="row">Battery and charging</th><td>6,000 mAh listed. USB-C wired input up to 18 W.</td></tr>
-<tr><th scope="row">5G bands and OS</th><td>India listing confirms 5G; exact band list not confirmed. Android 16 at launch.</td></tr>
-<tr id="box-and-protection"><th scope="row">In the box</th><td><a href="{VIRAT_PRO_SKU}">Spiti Frost listing</a>: handset, charger, USB-C cable, SIM pin and back cover. The listing does not state charger wattage; a <a href="{unboxing}">Sikkim Midnight unboxing</a> showed an 18 W adapter. IP64 splash protection, not for immersion.</td></tr>
+<tr><th scope="row">5G bands and OS</th><td><a href="{maker}">Lava India</a> lists 5G bands {bands}. Android 16 at launch.</td></tr>
+<tr id="box-and-protection"><th scope="row">In the box</th><td><a href="{VIRAT_PRO_SKU}">Spiti Frost listing</a>: handset, charger, USB-C cable, SIM pin and back cover. <a href="{maker}">Lava India</a> lists an 18 W adapter in the Pro 5G box. A <a href="{unboxing}">Sikkim Midnight unboxing</a> also showed one. The Spiti Frost listing does not state its adapter wattage. IP64 splash protection, not for immersion.</td></tr>
 </tbody></table>
 <details id="source-linked-specs"><summary>Source-linked India specifications (all {len(specs)} fields)</summary>
 <div class="virat-pro-table" tabindex="0" role="region" aria-label="All sourced {name} specifications"><table><tbody>{"".join(facts)}</tbody></table></div>
 <p>{escape(model["evidence"])}</p></details>
 <div id="buyer-faq"><h3>Buyer FAQ</h3>
 <details><summary>Does the Lava Virat V1 Pro 5G include a charger?</summary><p>Yes, the exact Spiti Frost listing includes a charger. It does not give its wattage. FoneArena saw an 18 W charger in a Sikkim Midnight box; 18 W is also the phone’s listed charging limit.</p></details>
-<details><summary>Can I use two SIMs and a microSD card together?</summary><p>Do not assume so. Flipkart uses both hybrid and dedicated to describe the tray. Ask to see the tray in the exact LXX527 pack if you need all three at once.</p></details>
+<details><summary>Can I use two SIMs and a microSD card together?</summary><p><a href="{maker}">Lava India</a> lists a hybrid tray: two nano-SIMs or one nano-SIM and a microSD card. Flipkart uses both hybrid and dedicated to describe the tray; do not count on using all three together.</p></details>
 <details><summary>Is it the same as the Lava Virat V1 5G?</summary><p>No. This is the Pro 5G, LXX527, with 6 GB physical RAM and a 50 MP main camera. The <a href="{hub}lava-virat-v1-5g/">standard Virat V1 5G</a> reviewed here has 4 GB physical RAM and a 13 MP main camera.</p></details></div>
 <p><a href="{compare}#compare-lava-virat-v1-pro-5g">Compare all {len(specs)} specifications</a>. Coupon World did not lab-test this phone. Being in the guide does not confirm it currently costs under ₹15,000.</p></section>
 <section class="review-box" id="buyer-comparison"><h2>Top alternatives and comparison</h2>
 <p>Check the standard Virat V1 if you can give up some RAM. Check Ai+ Nova 2 if you need a maker-listed separate memory-card slot.</p>
 <div class="virat-pro-table" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}lava-virat-v1-5g/">Lava Virat V1 5G</a></th><th scope="col"><a href="{hub}ai-plus-nova-2-5g/">Ai+ Nova 2 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated Spiti Frost price above</td><td>See variant price on its page</td><td>See dated variant price on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="{VIRAT_PRO_SKU}">Check today’s price on Flipkart</a></td><td><a href="{hub}lava-virat-v1-5g/#india-price-availability">Check retailer options</a></td><td><a href="{hub}ai-plus-nova-2-5g/#prices">Check retailer options</a></td></tr>
 <tr><th scope="row">Processor</th><td>UNISOC T8200</td><td>UNISOC T8200</td><td>UNISOC T8200</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main · 8 MP front</td><td>13 MP main · 5 MP front</td><td>50 MP main · 8 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh listed</td><td>6,000 mAh listed</td><td>6,000 mAh listed</td></tr></tbody></table></div></section>"""
