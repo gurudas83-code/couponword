@@ -23,6 +23,28 @@ from python.redmi_15_price_first import supports as redmi_15_price_first_support
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_oppo_a6x_separates_exact_listing_links_from_dated_amazon_prices(self):
+        page = (Path(__file__).parent / "public/phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
+        prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        table = prices.split("</table>", 1)[0]
+        self.assertNotIn("₹", table)
+        self.assertNotIn("No matching price verified", table)
+        rows = table.split("<tbody>", 1)[1].split("</tr>")
+        for row, variant, links in zip(rows, ("4 GB + 64 GB", "4 GB + 128 GB", "6 GB + 128 GB"), (
+            ("B0HRPPWP4L", "B0HRQ5FWTF"), ("5011110388",), ("B0G3XH5M9M", "319723"),
+        )):
+            self.assertIn(variant, row)
+            for link in links:
+                self.assertIn(link, row)
+        for amount in ("₹17,680", "₹17,999", "₹26,999"):
+            self.assertEqual(page.count(amount), 1)
+        self.assertIn('datetime="2026-12-13T08:34:00+05:30"', prices)
+        self.assertIn("not current checkout prices", prices)
+        self.assertIn("₹12,999 dated market reference", prices)
+        detail = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
+        self.assertEqual(detail.count('<th scope="row">'), 22)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_moto_g37_power_variant_links_do_not_inherit_the_old_price(self):
         path = Path(__file__).parent / "public/phones/under-15000/moto-g37-power/index.html"
         page = path.read_text(encoding="utf-8")
