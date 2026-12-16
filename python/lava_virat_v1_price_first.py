@@ -55,7 +55,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <article><h3>Flipkart</h3><p>Open the exact listing to see its current price, customer ratings and any eligible offer for your delivery PIN.</p>
 <ul><li><a href="{flip64}">Sonar Gold · 4 GB / 64 GB</a></li><li><a href="{flip128}">Arya Blue · 4 GB / 128 GB</a></li></ul></article>
 <article><h3>Amazon India</h3><p>No exact match verified here. Check for model LXX528 and the RAM/storage before relying on a result.</p>
-<p><a href="https://www.amazon.in/s?k=Lava+Virat+V1+5G+LXX528">Search Amazon India for LXX528</a></p></article>
+<p><a href="https://www.amazon.in/s?k=Lava+Virat+V1+5G+LXX528">Search Amazon India for LXX528</a> (paid link)</p></article>
 </div><p>Compare what you actually pay after delivery fees. A bank or exchange offer may not apply to your order.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="virat-choices"><article><h3>Buy if</h3><ul>
