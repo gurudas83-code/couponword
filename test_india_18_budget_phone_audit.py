@@ -23,6 +23,29 @@ from python.redmi_15_price_first import supports as redmi_15_price_first_support
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_moto_g37_power_variant_links_do_not_inherit_the_old_price(self):
+        path = Path(__file__).parent / "public/phones/under-15000/moto-g37-power/index.html"
+        page = path.read_text(encoding="utf-8")
+        prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        table = prices.split("</table>", 1)[0]
+        rows = table.split("<tbody>", 1)[1].split("</tr>")
+        for row, variant, links in zip(rows, ("4 GB + 64 GB", "4 GB + 128 GB", "8 GB + 128 GB"), (
+            ("itmde5e2403ff964",), ("itm30e95f8678f47",), ("itme156c3f7d6280", "B0H2X3K2BP"),
+        )):
+            self.assertIn(variant, row)
+            for link in links:
+                self.assertIn(link, row)
+        self.assertNotIn("₹", table)
+        self.assertEqual(page.count("₹14,499"), 1)
+        self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', prices)
+        self.assertIn("This is not a current checkout price.", prices)
+        self.assertIn("not a second camera", page)
+        self.assertIn("30 W charging limit", page)
+        self.assertIn("33 W included adapter", page)
+        detail = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
+        self.assertEqual(detail.count('<th scope="row">'), 22)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_mivi_variant_links_are_separate_from_the_dated_market_reference(self):
         from re import findall
         path = Path(__file__).parent / "public/phones/under-15000/mivi-one-5g/index.html"
