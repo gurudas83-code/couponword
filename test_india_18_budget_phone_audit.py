@@ -23,6 +23,26 @@ from python.redmi_15_price_first import supports as redmi_15_price_first_support
 
 
 class IndiaBudgetAuditTests(unittest.TestCase):
+    def test_poco_c85_5g_keeps_exact_variant_links_apart_from_saved_prices(self):
+        page = (Path(__file__).parent / "public/phones/under-15000/poco-c85-5g/index.html").read_text(encoding="utf-8")
+        section = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        table = section.split("</table>", 1)[0]
+        self.assertNotIn("₹", table)
+        rows = table.split("<tbody>", 1)[1].split("</tr>")
+        self.assertEqual(len(rows), 5)
+        for row, variant, listing in zip(rows, (
+            "4 GB + 128 GB · Power Black", "6 GB + 128 GB · Power Black",
+            "6 GB + 128 GB · Black", "8 GB + 128 GB · Power Black",
+        ), ("itm1f62dee4df0ad", "itm2003fa46382ff", "mj70to-9690586", "itm6d362ee1eec68")):
+            self.assertIn(variant, row)
+            self.assertIn(listing, row)
+        for amount, day in (("₹16,050", "2026-12-13"), ("₹17,999", "2026-12-12"), ("₹15,880", "2026-12-05")):
+            self.assertEqual(page.count(amount), 1)
+            self.assertIn(f'datetime="{day}"', section.split(amount, 1)[1])
+        self.assertIn("not current checkout prices", section)
+        self.assertIn("#compare-poco-c85-5g", page)
+        self.assertNotIn('"@type": "Offer"', page)
+
     def test_oppo_a6x_separates_exact_listing_links_from_dated_amazon_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
         prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
