@@ -812,7 +812,7 @@ def sort_phrase(sort, hi=False):
     return SORT_PHRASE.get(first, SORT_PHRASE["battery"])[int(hi)]
 
 
-def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15, max_cols=3, name_for=None):
+def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=15, max_cols=3, name_for=None, format_cell=fmt):
     # Keep the default overview narrow enough to read on a phone. Specialist
     # pages may opt into a wider, still horizontal comparison table.
     cols = list(cols)[:max_cols]
@@ -838,7 +838,7 @@ def glance_table(rows, cols, spec, model_title, link_for, sort, hi=False, limit=
         if card.get("_above_cap"):
             cell += (f'<br><small>13 दिसंबर को ₹{card["_above_cap"]:,}: इस बजट से ऊपर</small>' if hi
                      else f'<br><small>₹{card["_above_cap"]:,} on 13 Dec: above this budget</small>')
-        tds = "".join(f"<td>{esc(fmt(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
+        tds = "".join(f"<td>{esc(format_cell(c, metric_value(card, c, spec), hi))}</td>" for c in cols)
         body.append(f"<tr><th scope=\"row\">{cell}</th>{tds}</tr>")
     more = ""
     if len(rows) > limit:

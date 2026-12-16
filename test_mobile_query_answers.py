@@ -372,6 +372,16 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("above this budget", comparison)
         self.assertIn("OIS helps with hand shake, not a moving subject", page)
         self.assertIn("Up to 15 documented models", comparison)
+        self.assertIn('class="camera-30k"', page)
+        self.assertIn("Show 18 more documented models", comparison)
+        self.assertEqual(len(re.findall(r'<tr><th scope="row">', comparison)), 33)
+        self.assertNotRegex(comparison, r"<td>[—–-]</td>")
+        for name, status in (("OPPO K13 Turbo", "Yes"), ("Galaxy A06 5G", "No"),
+                             ("CMF Phone 1", "Not confirmed"), ("iQOO Z11x", "Not confirmed")):
+            matching = [row for row in re.findall(r"<tr>.*?</tr>", comparison)
+                        if name.lower() in row.lower()]
+            self.assertTrue(matching, name)
+            self.assertIn(f"<td>{status}</td>", matching[0], name)
 
     def test_english_hub_retains_answer_directory_and_quick_answers(self):
         from html.parser import HTMLParser

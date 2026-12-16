@@ -211,11 +211,36 @@ TARGET_5G_30000 = "5g mobile under 30000"
 CAMERA_30K_EN = "camera sabse acha under 30k"
 CAMERA_30K_EN_OIS = {
     "lava|agni 4": "https://www.lavamobiles.com/smartphones/agni-4",
+    "oppo|k13 turbo": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
+    "oppo|k13 turbo 5g": "https://www.oppo.com/in/smartphones/series-k/k13-turbo/",
     "nothing|phone 2a": "https://checkout.nothing.tech/pages/phone-2a",
     "nothing|phone 3a": "https://in.nothing.tech/products/phone-3a",
     "redmi|redmi note 15 5g": "https://www.mi.com/in/product/redmi-note-15-5g/",
     "xiaomi redmi|redmi note 15": "https://www.mi.com/in/product/redmi-note-15-5g/",
 }
+
+CAMERA_30K_NO_OIS = {
+    "samsung|galaxy a06 5g": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-128gb-sm-a066blghins/",
+    "samsung|galaxy a06 5g light": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-gray-64gb-sm-a066bzadins/",
+}
+CAMERA_30K_MOBILE_STYLE = """<style>
+@media(max-width:700px){
+.camera-30k #main,.camera-30k #answer-compare{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.camera-30k .answer-rail{grid-template-columns:minmax(0,1fr)}
+.camera-30k #answer-compare .answer-glance{table-layout:fixed;width:100%;min-width:0}
+.camera-30k #answer-compare .answer-glance :is(th,td){padding:.5rem .3rem;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.camera-30k #answer-compare .answer-glance th:first-child{width:38%}
+.camera-30k #answer-compare .answer-glance thead th:nth-child(2){width:24%}
+.camera-30k #answer-compare .answer-glance thead th:nth-child(n+3){width:19%}
+}
+.camera-30k #camera-more summary{cursor:pointer;font-weight:700;padding:.6rem 0}
+</style>"""
+
+
+def _camera_30k_en_cell(metric, value, hi=False):
+    if metric == "ois":
+        return {"YES": "Yes", "NO": "No"}.get(str(value).strip().upper(), "Not confirmed")
+    return fmt(metric, value, hi) if value is not None else "Not confirmed"
 
 
 def _camera_30k_en_rows(rows, focus, cap):
@@ -225,9 +250,11 @@ def _camera_30k_en_rows(rows, focus, cap):
     for card in rows:
         if card.get("_above_cap") and card["_above_cap"] >= cap:
             continue
-        source = CAMERA_30K_EN_OIS.get(card.get("model_key"))
+        key = card.get("model_key")
+        yes_source = CAMERA_30K_EN_OIS.get(key)
+        source = yes_source or CAMERA_30K_NO_OIS.get(key)
         if source and spec(card, "ois") is None:
-            field = {"value": "YES", "label": "OIS", "source_url": source,
+            field = {"value": "YES" if yes_source else "NO", "label": "OIS", "source_url": source,
                      "checked_at": "2026-12-16", "applicability": "MODEL_SHARED",
                      "evidence_status": "WORKBOOK_MANUFACTURER_REVIEW"}
             card = dict(card, specifications={**(card.get("specifications") or {}), "ois": field})
@@ -757,6 +784,9 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
     article={"@type":"Article","headline":title,"url":canon,"dateModified":reviewed,"author":{"@type":"Organization","name":"Coupon World"},"publisher":{"@type":"Organization","name":"Coupon World"},"mainEntityOfPage":canon}
     graph={"@context":"https://schema.org","@graph":[schema,article,breadcrumb]}
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
+    camera_mobile = not hi and path == "/answers/camera-sabse-acha-under-30k/"
+    page_css = CAMERA_30K_MOBILE_STYLE if camera_mobile else ""
+    page_body = '<body class="camera-30k">' if camera_mobile else "<body>"
     related_label="इस जवाब से जुड़े पेज" if hi else "Related Coupon World pages"
     related=(f'<aside class="answer-related" aria-labelledby="related-heading"><h2 id="related-heading">{related_label}</h2><ul>'
              f'<li><a href="{HI if hi else EN}">{"सभी मोबाइल सवाल" if hi else "All phone questions"}</a></li>'
@@ -775,7 +805,7 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
                    '<li><a href="/seo/phones-under-20000.html">Phones under ₹20,000</a></li>'
                    '<li><a href="/answers/5g-mobile-under-25000/">5G phones under ₹25,000</a></li>'
                    '</ul></aside>')
-    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script></head><body><a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script>{page_css}</head>{page_body}<a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
 
 def _page_link(card,hi):
     return phone_page(card,hi)
@@ -1571,11 +1601,21 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             max_cols=5 if target_query else 3, name_for=display_model_title,
         )
         if not hi and norm(g["query"]) == CAMERA_30K_EN:
-            overview = re.sub(r"<caption>.*?</caption>",
-                              "<caption>Up to 15 documented models. Main-camera OIS first, then megapixels; neither is a camera-quality test.</caption>",
-                              overview, count=1)
-            overview = re.sub(r"<p>(\d+) more phones also match; they are counted on the question coverage page.</p>",
-                              r"<p>\1 additional models are in our dated research records but are not shown in this table.</p>", overview, count=1)
+            def camera_table(group, caption):
+                table = glance_table(group, focus['cols'], spec, model_title, link, focus['sort'],
+                                     limit=len(group), name_for=display_model_title, format_cell=_camera_30k_en_cell)
+                return re.sub(r"<caption>.*?</caption>", f"<caption>{esc(caption)}</caption>", table, count=1)
+            overview = ('<p id="camera-ois-key"><strong>Main-camera OIS:</strong> Yes means the maker confirms it; '
+                        'No means the maker explicitly lists no OIS; Not confirmed means we found no definitive maker statement. '
+                        'Electronic stabilisation (EIS) alone does not establish OIS.</p>'
+                        + camera_table(rows[:15], "Up to 15 documented models. Main-camera OIS first, then megapixels; neither is a camera-quality test."))
+            if len(rows) > 15:
+                overview += (f'<details id="camera-more"><summary>Show {len(rows)-15} more documented models</summary>'
+                             + camera_table(rows[15:], "Remaining models with dated under-budget records.") + '</details>')
+            overview += ('<p>Examples checked: <a href="https://www.oppo.com/in/smartphones/series-k/k13-turbo/">'
+                         'OPPO India lists OIS for the K13 Turbo main camera</a>; '
+                         '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-128gb-sm-a066blghins/">'
+                         'Samsung India lists no rear OIS on the Galaxy A06 5G</a>.</p>')
         if samsung_series_hi or camera_zoom_hi or battery_workload_hi or battery_service_hi or battery_total_hi or battery_carry_hi or same_capacity_hi:
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
