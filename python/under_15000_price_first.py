@@ -813,7 +813,7 @@ def moto_g37_power_detail(model, checked, hub, compare):
 <tbody><tr><th scope="row">4 GB + 64 GB</th><td><a class="compare-button" href="{flipkart_64}">Flipkart · Pantone Capri</a></td></tr>
 <tr><th scope="row">4 GB + 128 GB</th><td><a class="compare-button" href="{pack}">Flipkart · Pantone Capri</a></td></tr>
 <tr><th scope="row">8 GB + 128 GB</th><td><div class="moto-store-links"><a class="compare-button" href="{flipkart_8}">Flipkart · Pantone Impenetrable</a><a class="compare-button" href="{amazon}">Amazon · Pantone Impenetrable</a></div></td></tr></tbody></table></div>
-<p><strong>Earlier market reference:</strong> ₹{model["price_inr"]:,} · <time datetime="{checked_date}">{market_day}</time>. This is not a current checkout price. If ₹15,000 is your limit, check the total for your variant before buying.</p>
+<p><strong>Earlier market reference:</strong> ₹{model["price_inr"]:,} was the market reference on <time datetime="{checked_date}">{market_day}</time>. This is not a current checkout price. If ₹15,000 is your limit, check the total for your variant before buying.</p>
 <p id="buyer-variants">The 128 GB launch variants use UFS 2.2. Don't assume the 64 GB option uses the same storage type. RAM Boost uses storage; it does not increase the phone's physical RAM. <a href="https://www.motorola.in/smartphones/moto-g-family">Motorola India variant listings</a>.</p></section>
 <section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
 <p>Check the retailer for eligible offers. Compare the base price first and only subtract a discount if it appears in your order summary.</p>
