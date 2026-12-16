@@ -1137,7 +1137,7 @@ def run(root: Path):
                             assert page.locator("#india-price-availability tbody tr").count() == (3 if slug == "realme-p1-5g" else 2)
                             assert page.locator("#india-price-availability time").evaluate_all(
                                 "(nodes) => nodes.map(n => n.dateTime)"
-                            ) == ([] if slug in {"moto-g45-5g", "realme-p1-5g"} else ["2026-12-12", "2026-12-05"])
+                            ) == ([] if slug == "moto-g45-5g" else ["2026-12-12"] if slug == "realme-p1-5g" else ["2026-12-12", "2026-12-05"])
                             assert page.evaluate("""() => {
                                 const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
                                 return price.id === 'india-price-availability' && price.nextElementSibling.id === 'bank-offers'
@@ -1148,7 +1148,13 @@ def run(root: Path):
                                 assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
                                 assert page.locator('#bank-offers a[href*="itm4f3bbebe58a57"]').is_visible()
                             elif slug == "realme-p1-5g":
-                                assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
+                                assert page.locator('#india-price-availability a[href*="itmae4447062b5b5"]').is_visible()
+                                assert page.locator('#india-price-availability a[href*="itm855b3041eb227"]').is_visible()
+                                assert "₹13,999" not in page.locator("#india-price-availability table").inner_text()
+                                historical = page.locator("#recorded-price")
+                                historical.locator("summary").press("Enter")
+                                assert historical.get_attribute("open") is not None
+                                assert "This is not the current price" in historical.inner_text()
                                 assert page.locator('#bank-offers a[href*="itmae4447062b5b5"]').is_visible()
                                 assert "wattage" in page.locator("#price-first-specs tbody tr").last.inner_text()
                             elif slug == "poco-m7-5g":
