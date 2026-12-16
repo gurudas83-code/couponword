@@ -184,6 +184,19 @@
     var section = document.getElementById("mobileResearchSearch");
     if (section) section.scrollIntoView({behavior: "instant", block: "start"});
   }
+  // A comparison tile fills the shortlist above it, so take the reader there.
+  document.addEventListener("click", function (event) {
+    var tile = event.target.closest && event.target.closest('.cw-versus[href*="#mobileResearchSearch"]');
+    if (!tile || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+    var tries = 0;
+    (function show() {
+      var box = document.getElementById("mobileResearchCompare");
+      if (box && !box.hidden && box.getClientRects().length && box.textContent.trim()) {
+        box.scrollIntoView({behavior: "instant", block: "start"});
+        box.tabIndex = -1; box.focus({preventScroll: true});
+      } else if (++tries < 30) setTimeout(show, 100); else reveal();
+    }());
+  });
   function resetPhones() { var r = root.CouponWorldMobileResearch; if (r) r.clear(); }
   function phones(query) {  // hand over to the existing phone search
     input.value = query; replaying = true;

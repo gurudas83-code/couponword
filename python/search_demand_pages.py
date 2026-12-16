@@ -77,7 +77,7 @@ def publish_search_demand(destination: Path) -> str:
 <body><a class="skip" href="#content">Skip to content</a><header><nav aria-label="Main navigation"><a class="brand" href="/">CW <span>Coupon World<small>Research before you buy</small></span></a><a href="/phones/">Phone specifications</a><a href="/guides/phone-budget-guides/">Buying guides</a><a href="/">Find a phone ↗</a></nav></header>
 <main id="content"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/phone-budget-guides/">Phone guides</a> / Search demand</nav>
 <article><div class="eyebrow">COUPON WORLD / EDITORIAL PRIORITY</div><h1>India smartphone search demand: what we cover</h1>
-<p class="byline">By Coupon World editorial team · Updated <time datetime="2026-11-14">14 November 2026</time></p>
+<p class="byline">By Coupon World · Updated <time datetime="2026-11-14">14 November 2026</time></p>
 <p class="lead">Use search demand to decide what to research next, not to manufacture pages. This page connects a historical planning signal to the source-linked phone research already published on Coupon World.</p>
 <section><h2>How this page was created</h2><p>We reviewed an archived Google Keyword Planner export, checked each model against our India-focused source catalogue, and linked only to pages that passed the current evidence review. The list is an editorial planning aid—not a promise of rankings, traffic, sales, or current search volume.</p></section>
 <aside class="note"><strong>Important context</strong><p>The underlying Google Keyword Planner export covers 1 September 2025 to 31 August 2026 and was exported on 12 September 2026. It is not a current Search Console report, a ranking report, a sales forecast, or proof that Google will send traffic.</p></aside>
@@ -552,7 +552,7 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
             '<article><div class="eyebrow">COUPON WORLD / EVIDENCE FIRST</div><h1>' +
             esc(heading) + '</h1><p class="byline">' +
             ("Coupon World संपादकीय टीम · अपडेट: 20 नवंबर 2026" if hindi else
-             "By Coupon World editorial team · Updated 20 November 2026") +
+             "By Coupon World · Updated 20 November 2026") +
             '</p><p class="lead">' + esc(description) +
             '</p><aside class="cw-pilot-note"><strong>' + esc(note) + '</strong></aside>' +
             '<section><h2>' + ("यह चयन कैसे हुआ" if hindi else "How this shortlist was selected") +

@@ -8,6 +8,9 @@ import re
 MARK = "cw-disclaimer"
 
 EN = (
+    '<p class="cw-disclaimer-who">Published by Coupon World, an independent guide for buyers in India. Pages are prepared '
+    'with AI help from the linked sources. <a href="/seo/phone-research-evidence-method.html">How we check facts</a> · '
+    '<a href="/guides/about-coupon-world/">About us and corrections</a></p>'
     '<p class="cw-disclaimer"><strong>Disclaimer:</strong> Specifications come from each maker\'s '
     "official pages, or from the exact model's Amazon, Flipkart or Croma listing where the maker "
     "does not say. We have not hands-on tested these phones. Saved prices are not live prices or "
@@ -18,6 +21,9 @@ EN = (
 )
 
 HI = (
+    '<p class="cw-disclaimer-who">यह पेज Coupon World का है, जो भारत के ख़रीदारों के लिए एक स्वतंत्र गाइड है। जानकारी दिए गए '
+    'सोर्स से AI की मदद से तैयार की जाती है। <a href="/hi/seo/phone-research-evidence-method.html">हम जानकारी कैसे जाँचते हैं</a> · '
+    '<a href="/guides/about-coupon-world/">हमारे बारे में और ग़लती बताएँ</a></p>'
     '<p class="cw-disclaimer"><strong>ज़रूरी बात:</strong> फ़ोन की जानकारी कंपनी की अपनी वेबसाइट से ली गई है। '
     "जो बात कंपनी ने नहीं बताई, वह उसी मॉडल की Amazon, Flipkart या Croma लिस्टिंग से ली है। "
     "हमने ये फ़ोन ख़ुद चलाकर नहीं परखे हैं। यहाँ लिखे पुराने दाम आज की कीमत नहीं हैं, इसलिए ख़रीदने से पहले "

@@ -61,8 +61,8 @@ class HomepageLayoutTests(HomepagePicksTests):
         self.page = (self.root / "index.html").read_text(encoding="utf-8")
 
     def test_sections_follow_the_buying_order(self):
-        order = ["top", "mobileResearchSearch", "researchCategories", "cwAssistant", "startHere",
-                 "cwHomeWatchTitle", "mobileResearchNew", "homeGuides", "howToShop", "why-us", "indiaPhoneSources"]
+        order = ["top", "mobileResearchSearch", "researchCategories", "cwAssistant", "cwHomeWatchTitle", "startHere",
+                 "homeCompare", "mobileResearchNew", "homeGuides", "howToShop", "why-us", "indiaPhoneSources"]
         places = [self.page.index(f'id="{name}"') for name in order]
         self.assertEqual(places, sorted(places))
         ids = re.findall(r'\sid="([^"]+)"', self.page)
@@ -76,6 +76,24 @@ class HomepageLayoutTests(HomepagePicksTests):
         for route in ("/answers/", "/phones/under-15000/", "/seo/india-30-phone-price-watch.html"):
             self.assertIn(f'href="{route}"', guides)
         self.assertNotIn("CW_HOME_ANSWERS_LINK", self.page)
+
+    def test_brands_comparisons_and_upcoming_are_linked(self):
+        self.assertIn('href="/phones/all/#brand-samsung"', self.page)
+        self.assertIn('href="/answers/galaxy-a36-vs-galaxy-a56/"', self.page)
+        upcoming = self.page[self.page.index('class="cw-upcoming-row"'):]
+        self.assertNotIn("₹", upcoming[:upcoming.index("</ul>")])
+        self.assertNotIn("CW_HOME_", self.page)
+
+    def test_newest_store_check_replaces_an_older_reference(self):
+        from datetime import date
+        from python.homepage_picks import with_fresh_price
+        card = {"model_key": "a", "research_budget_reference": {
+            "reference_price_inr": 16999, "retailer": "Flipkart", "checked_at": "2026-11-03", "ram_gb": 4, "storage_gb": 128}}
+        newer = with_fresh_price(card, {"a": (date(2026, 12, 16), -20499, "Flipkart", 4, 128)})
+        self.assertEqual(newer["research_budget_reference"]["reference_price_inr"], 20499)
+        self.assertEqual(newer["research_budget_reference"]["checked_at"], "2026-12-16")
+        older = with_fresh_price(card, {"a": (date(2026, 10, 1), -1, "Flipkart", 4, 128)})
+        self.assertIs(older, card)
 
     def test_search_helpers(self):
         import subprocess

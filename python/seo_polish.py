@@ -98,6 +98,33 @@ def link_disclosure_page(markup: str) -> str:
     return markup
 
 
+TRAIL = re.compile(r'(?is)<(p|nav|div|ol)\b[^>]*>\s*(?:<(?:ol|ul|li)[^>]*>\s*)*<a\b[^>]*href="/(?:hi/)?"[^>]*>\s*(?:Home|होम)\s*</a>(.*?)</\1>')
+
+
+def add_breadcrumb(markup: str, page_url: str) -> str:
+    """Describe a breadcrumb the reader can already see. Never invents a trail."""
+    if "BreadcrumbList" in markup or re.search(r'(?i)<meta[^>]+name="robots"[^>]+noindex', markup):
+        return markup
+    found = TRAIL.search(markup)
+    if not found or len(found.group(2)) > 900:
+        return markup
+    rest = found.group(2)
+    trail = [("Home", ORIGIN + "/")]
+    for href, label in re.findall(r'(?is)<a\b[^>]*href="(/[^"#?]*)"[^>]*>(.*?)</a>', rest):
+        trail.append((" ".join(html.unescape(re.sub(r"<[^>]+>", " ", label)).split()), ORIGIN + href))
+    last = html.unescape(re.sub(r"<[^>]+>", " ", rest.rsplit("</a>", 1)[-1])).strip(" /›»>·|\n\t")
+    last = " ".join(last.split())
+    if not last:  # site navigation, not a trail that names this page
+        return markup
+    trail.append((last, page_url))
+    if len(trail) < 2 or any(not name or len(name) > 120 for name, _ in trail):
+        return markup
+    record = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": item} for i, (name, item) in enumerate(trail, 1)]}
+    data = json.dumps(record, ensure_ascii=False).replace("</", "<\\/")
+    return markup.replace("</head>", f'<script type="application/ld+json">{data}</script></head>', 1)
+
+
 def polish_page(markup: str, url: str) -> str:
     if "</head>" not in markup:
         return markup
@@ -145,6 +172,7 @@ def polish_page(markup: str, url: str) -> str:
         markup = _set_meta(markup, "og:type", "property", "website")
     if _meta_value(markup, "og:site_name", "property") is None:
         markup = _set_meta(markup, "og:site_name", "property", "Coupon World")
+    markup = add_breadcrumb(markup, page_url)
     card = _meta_value(markup, "twitter:card", "name")
     if card is None or card == "summary":
         markup = _set_meta(markup, "twitter:card", "name", "summary_large_image")
