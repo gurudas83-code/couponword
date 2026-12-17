@@ -519,8 +519,9 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_pixel_10_buying_guide_distinguishes_optical_zoom_from_super_zoom(self):
         page = (PUBLIC / "phones/google-pixel-10/index.html").read_text(encoding="utf-8")
-        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
-        for expected in ("10.8 MP 5× optical", "Super Zoom up to 20×", "48 MP 5× telephoto",
+        self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
+        self.assertLess(page.index('id="buyer-retailers"'), page.index('id="specifications"'))
+        for expected in ("10.8 MP 5× optical", "Super Zoom up to 20×", "GK2MP",
                          "12 GB + 256 GB", "Qi2", "183 g", "4,835 mAh minimum"):
             self.assertIn(expected, page)
         self.assertIn('href="/phones/google-pixel-10a/"', page)
@@ -529,9 +530,10 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_pixel_10a_guide_explains_the_9a_and_10_tradeoffs(self):
         page = (PUBLIC / "phones/google-pixel-10a/index.html").read_text(encoding="utf-8")
-        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
-        for expected in ("21 g lighter", "5,000 mAh minimum", "Gorilla Glass 7i",
-                         "Qi-certified", "5× optical telephoto", "8 GB + 256 GB"):
+        self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
+        self.assertLess(page.index('id="buyer-retailers"'), page.index('id="specifications"'))
+        for expected in ("21 g extra", "5,000 mAh minimum", "Gorilla Glass 7i",
+                         "Qi-certified", "5× optical telephoto", "8 GB + 256 GB", "G4H7L"):
             self.assertIn(expected, page)
         for route in ('/phones/google-pixel-9a/', '/phones/google-pixel-10/'):
             self.assertIn(f'href="{route}"', page)
@@ -567,18 +569,20 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_iphone_17_pro_buying_guide_distinguishes_native_zoom_from_crop(self):
         page = (PUBLIC / "phones/apple-iphone-17-pro/index.html").read_text(encoding="utf-8")
-        for value in ('id="iphone-compare"', 'id="buyer-comparison"', "4× optical",
-                      "8× optical-quality mode", "206 g", "233 g", "256 GB", "1 TB"):
+        for value in ('id="iphone-compare"', 'id="buyer-comparison"', "4× Fusion Telephoto",
+                      "8× optical-quality mode", "204 g", "231 g", "256 GB", "1 TB", "A3523", "31 hours"):
             self.assertIn(value, page)
         self.assertIn('href="/phones/apple-iphone-17-pro-max/"', page)
+        self.assertNotRegex(page, r"\b(?:206|233) g\b")
         self.assertNotIn('"@type": "Offer"', page)
 
     def test_iphone_17_pro_max_buyer_guide_preserves_widget_and_the_max_tradeoff(self):
         page = (PUBLIC / "phones/apple-iphone-17-pro-max/index.html").read_text(encoding="utf-8")
-        for v in ('id="iphone-compare"', 'id="buyer-comparison"', "233 g", "206 g", "2 TB",
+        for v in ('id="iphone-compare"', 'id="buyer-comparison"', "231 g", "204 g", "2 TB", "A3526", "37 hours",
                   "dedicated 4× Fusion Telephoto", "6.9-inch", "8× optical-quality"):
             self.assertIn(v, page)
         self.assertIn('href="/phones/apple-iphone-17-pro/"', page)
+        self.assertNotRegex(page, r"\b(?:206|233) g\b")
         self.assertNotIn('"@type": "Offer"', page)
 
     def test_nothing_3a_keeps_standard_model_source_and_compares_zoom(self):
