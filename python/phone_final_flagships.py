@@ -96,7 +96,7 @@ def transform(markup, model, hindi=False, *, record=None):
     rival_heading="दो विकल्प भी देखें" if hindi else "Compare two alternatives"
     prefix="/hi/phones/" if hindi else "/phones/"
     rivals=f'<section id="buyer-comparison" class="cw-final-section"><h2>{rival_heading}</h2><ul>'
-    rivals+=''.join(f'<li>{sourced(label,prefix+slug+"/")}: {reason[i]} {sourced("स्रोत" if hindi else "Specifications",src)}.</li>'
+    rivals+=''.join(f'<li>{sourced(label,("/phones/" if "/" in slug else prefix)+slug+"/")}: {reason[i]} {sourced("स्रोत" if hindi else "Specifications",src)}.</li>'
                    for slug,label,src,reason in d["rivals"])+'</ul></section>'
     faq_heading="खरीदने से पहले सवाल" if hindi else "Buyer FAQs"
     faq_id='faq' if model=="apple-iphone-17" and not hindi else 'buyer-faq'
