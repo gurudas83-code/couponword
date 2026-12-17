@@ -248,15 +248,17 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not note_40x_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2(?: [^>]*)?>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        values = [page.index(f'id="{name}"') for name in ids]
+        self.assertEqual(values, sorted(values))
+        self.assertNotIn(AUDIT_IMAGE, page)
         for expected in ("₹12,999", "₹13,749", "2026-12-05", "X6838", "X6852",
                          "15 W wireless charging", "adapter without a wattage", "Check price on Flipkart",
                          "Search on Amazon", "not live offers", "These are not current prices.",
                          'datetime="2024-08-05"', 'datetime="2024-08-09"',
-                         "The Starlit Black 8/256 GB pack is not confirmed", "OIS not verified"):
+                         "The Starlit Black 8/256 GB pack is not confirmed", "X6838"):
             self.assertIn(expected, page)
+        self.assertNotIn("108 MP main with OIS", page)
         self.assertLess(page.index('id="india-price-availability"'), page.index("₹12,999"))
         self.assertEqual(page.count("₹12,999"), 1)
         self.assertEqual(page.count("₹13,749"), 1)
@@ -314,9 +316,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not galaxy_a16_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        values = [page.index(f'id="{name}"') for name in ids]
+        self.assertEqual(values, sorted(values))
+        self.assertNotIn(AUDIT_IMAGE, page)
         for text in ("₹13,047", "2026-12-05", "out of stock", "31 October 2030", "30 September 2030",
                      "the 25 W wall charger is sold separately", "No checkout PIN was verified"):
             self.assertIn(text, page)
@@ -345,9 +348,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not tecno_pova_curve_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        values = [page.index(f'id="{name}"') for name in ids]
+        self.assertEqual(values, sorted(values))
+        self.assertNotIn(AUDIT_IMAGE, page)
         for text in ("2026-12-05", "Magic Silver, 8 GB / 256 GB", "Charger not confirmed for Neon Cyan",
                      "No checkout PIN was verified", "Up to 144 Hz refresh", "IP64"):
             self.assertIn(text, page)
@@ -387,7 +391,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not galaxy_m36_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        sections = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
         offsets = [page.index(f'id="{key}"') for key in sections]
         self.assertEqual(offsets, sorted(offsets))
         for text in ("₹23,999", "2026-12-05", "not today's price", "31 December 2031",
@@ -502,9 +506,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         from re import findall
         path = Path(__file__).parent / "public/phones/under-15000/iqoo-z9x-5g/index.html"
         page = path.read_text(encoding="utf-8")
-        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        values = [page.index(f'id="{name}"') for name in ids]
+        self.assertEqual(values, sorted(values))
+        self.assertNotIn(AUDIT_IMAGE, page)
         self.assertIn("Storm Grey 4/128 GB", page)
         self.assertIn('<time datetime="2026-12-05">', page)
         self.assertIn("out of stock in the dated check", page)
@@ -520,16 +525,17 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn('href="https://shop.iqoo.com/in/product/2055"', prices)
         self.assertIn("without accessories", prices)
         self.assertNotIn("Amazon price</th>", prices)
-        self.assertIn("Full India evidence and specifications", page)
-        self.assertLess(page.index('id="box-and-protection"'), page.index('id="before-you-pay"'))
+        self.assertIn("Full India specifications by category", page)
+        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
 
     def test_m35_price_first_keeps_price_and_pack_provenance(self):
         from re import findall
         path = Path(__file__).parent / "public/phones/under-15000/samsung-galaxy-m35-5g/index.html"
         page = path.read_text(encoding="utf-8")
-        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        values = [page.index(f'id="{name}"') for name in ids]
+        self.assertEqual(values, sorted(values))
+        self.assertNotIn(AUDIT_IMAGE, page)
         self.assertIn("SM-M356BZABINS", page)
         links = page.split('id="india-price-availability"', 1)[1].split('id="m35-saved-store-price"', 1)[0]
         self.assertIn("itm24a2a82cf1782", links)
@@ -541,8 +547,8 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn('<time datetime="2026-12-05">', page)
         self.assertIn("not today's price or a checkout quote", page)
         self.assertIn("25 W wall adapter is sold separately", page)
-        self.assertIn("Full India evidence and specifications", page)
-        self.assertLess(page.index('id="box-and-protection"'), page.index('id="before-you-pay"'))
+        self.assertIn("Full India specifications by category", page)
+        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
         self.assertIn('href="/phones/under-15000/samsung-galaxy-m36-5g/"', page)
         self.assertIn('href="/phones/under-15000/poco-m7-pro-5g/"', page)
 
@@ -630,6 +636,19 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertNotIn(AUDIT_IMAGE, page)
                     self.assertNotIn(AUDIT_IMAGE_LABEL, page)
+                elif card["model_key"] in {
+                    "iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g",
+                    "redmi|15c 5g", "redmi|15 5g", "samsung|galaxy m36 5g", "tecno|pova curve 5g",
+                    "samsung|galaxy a16 5g", "infinix|note 40x 5g",
+                }:
+                    hero = page.split('class="cw-final-section cw-final-overview"',1)[1].split("</section>",1)[0]
+                    self.assertIn('<strong>Verdict:</strong>',hero)
+                    self.assertEqual(page.count('id="standout"'),1)
+                    self.assertIn('class="cw-final-highlights"',hero)
+                    self.assertNotIn(AUDIT_IMAGE,page)
+                    self.assertNotIn(AUDIT_IMAGE_LABEL,page)
+                    self.assertLess(page.index('id="buyer-verdict"'),page.index('id="india-price-availability"'))
+                    self.assertIn('id="buyer-faqs"',page)
                 elif card["model_key"] in {"lava|virat v1 5g", "motorola|moto g34 5g"}:
                     hero = page.split('class="cw-final-section cw-final-overview"',1)[1].split("</section>",1)[0]
                     self.assertIn('<strong>Verdict:</strong>',hero)

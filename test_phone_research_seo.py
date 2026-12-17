@@ -146,13 +146,12 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_iqoo_z10x_price_first_preserves_dated_offer_scope(self):
         page = (PUBLIC / "phones/under-15000/iqoo-z10x-5g/index.html").read_text(encoding="utf-8")
-        sections = ("prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        sections = ("buyer-verdict", "prices", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
         self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
-        self.assertEqual(page.count("<h2>"), len(sections))
-        compact = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
-        self.assertEqual(compact.count("<tr"), 6)
-        self.assertIn("not a confirmed adapter rating", compact)
-        self.assertIn("n28B", compact)
+        self.assertIn("Full India specifications by category", page)
+        self.assertIn("n28B", page)
+        self.assertIn("iQOO India", page)
+        self.assertIn("44 W wired charging", page)
         prices = page.split('id="prices"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(prices.count('<time datetime="2026-12-05">5 Dec 2026 IST'), 1)
         self.assertNotIn("Amazon price</th>", prices)
@@ -686,10 +685,10 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_cmf_phone_1_price_first_does_not_link_conflicting_flipkart_as_exact(self):
         page = (PUBLIC / "phones/under-15000/cmf-phone-1/index.html").read_text(encoding="utf-8")
-        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        sections = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
         self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
-        self.assertEqual(page.count("<h2>"), len(sections))
-        self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
+        self.assertIn("Full India specifications by category", page)
+        self.assertIn("6.67-inch Full HD+", page)
         prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
         variants, earlier = prices.split("</table>", 1)
         for label, sku in (("Check 6/128 GB on Croma", "308336"), ("Check 8/128 GB on Croma", "308344")):

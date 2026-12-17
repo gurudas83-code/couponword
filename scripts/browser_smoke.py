@@ -1022,7 +1022,13 @@ def run(root: Path):
                             no_js.close()
                     label = "Illustration · not a photo of this model"
                     audit_cards.first.locator("h4 a").click()
-                    if page.url.endswith(("/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/", "/phones/under-15000/poco-m7-5g/", "/phones/under-15000/poco-m7-pro-5g/")):
+                    if page.url.endswith(tuple("/phones/under-15000/" + slug + "/" for slug in (
+                        "moto-g45-5g", "realme-p1-5g", "poco-m7-5g", "poco-m7-pro-5g",
+                        "lava-virat-v1-5g", "moto-g34-5g", "iqoo-z10x-5g", "cmf-phone-1",
+                        "samsung-galaxy-m35-5g", "iqoo-z9x-5g", "redmi-15c-5g", "redmi-15-5g",
+                        "samsung-galaxy-m36-5g", "tecno-pova-curve-5g", "samsung-galaxy-a16-5g",
+                        "infinix-note-40x-5g",
+                    ))):
                         detail_visual = page.locator("main .cw-final-overview")
                         assert detail_visual.locator("h1").is_visible(), width
                         assert detail_visual.locator(".cw-final-highlights dt").count() >= 4, width
@@ -1279,8 +1285,14 @@ def run(root: Path):
                     cmf_route = "phones/under-15000/cmf-phone-1/"
                     page.goto(url + cmf_route, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + cmf_route
-                    assert page.locator("main > section > h2").count() == 5
-                    assert page.locator("#price-first-specs tbody tr").count() == 6
+                    assert page.locator("main h1").count() == 1
+                    assert page.locator(".cw-final-highlights dt").count() >= 4
+                    assert page.locator("#buyer-verdict li").count() == 4
+                    assert page.locator('main img[src*="india-budget-audit-3d"]').count() == 0
+                    assert page.evaluate("""() => {
+                        const seq=['buyer-verdict','india-price-availability','specs','buyer-comparison','box-and-protection','buyer-faqs'].map(id=>document.getElementById(id));
+                        return seq.every((el,i)=>el && (!i || !!(seq[i-1].compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)));
+                    }""")
                     cmf_prices = page.locator("#india-price-availability")
                     assert cmf_prices.locator("time").get_attribute("datetime") == "2026-12-05"
                     assert page.locator("main h1 + p time").count() == 0
@@ -1292,7 +1304,10 @@ def run(root: Path):
                     cmf_launch.locator("summary").press("Enter")
                     assert cmf_launch.get_attribute("open") is not None
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                    assert page.locator('#box-and-protection').evaluate("(e) => e.nextElementSibling.id") == "before-you-pay"
+                    cmf_box = page.locator("#box-and-protection")
+                    assert cmf_box.locator("summary").is_visible()
+                    cmf_box.locator("summary").press("Enter")
+                    assert cmf_box.get_attribute("open") is not None
                     cmf_audit = page.locator("#india-phone-evidence-audit")
                     assert cmf_audit.get_attribute("open") is None
                     cmf_audit.locator(":scope > summary").press("Enter")

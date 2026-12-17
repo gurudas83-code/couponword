@@ -23,7 +23,7 @@ class ArtworkMarkup(HTMLParser):
 
 
 class PublicProductArtwork(unittest.TestCase):
-    def test_budget_hub_is_text_only_but_audit_detail_keeps_labeled_art(self):
+    def test_budget_hub_text_only_and_scoped_model_highlights_do_not_fake_photo(self):
         root = Path(__file__).with_name("public")
         hub = (root / "phones/under-15000/index.html").read_text()
         parser = ArtworkMarkup()
@@ -32,8 +32,14 @@ class PublicProductArtwork(unittest.TestCase):
         self.assertNotIn(GENERIC_CAPTION, hub)
 
         detail = (root / "phones/under-15000/samsung-galaxy-m35-5g/index.html").read_text()
-        self.assertIn(f'src="{AUDIT_IMAGE}"', detail)
-        self.assertIn(GENERIC_CAPTION, detail)
+        self.assertNotIn(f'src="{AUDIT_IMAGE}"', detail)
+        self.assertNotIn(GENERIC_CAPTION, detail)
+        self.assertIn('class="cw-final-highlights"', detail)
+        self.assertIn("SM-M356BZABINS", detail)
+        self.assertIn("6,000 mAh typical", detail)
+        untouched = (root / "phones/under-15000/infinix-note-40-5g/index.html").read_text()
+        self.assertIn(f'src="{AUDIT_IMAGE}"', untouched)
+        self.assertIn(GENERIC_CAPTION, untouched)
         self.assertTrue((root / AUDIT_IMAGE.lstrip("/")).is_file())
         self.assertNotRegex(detail, r'"image"\s*:\s*"(?:https://coupon-world\.in)?' + re.escape(AUDIT_IMAGE))
 
@@ -49,7 +55,12 @@ class PublicProductArtwork(unittest.TestCase):
         ):
             with self.subTest(route=route):
                 content = (root / route).read_text()
-                self.assertIn(GENERIC_CAPTION, content)
+                if route == "phones/under-15000/samsung-galaxy-m35-5g/index.html":
+                    self.assertNotIn(GENERIC_CAPTION, content)
+                    self.assertNotIn(AUDIT_IMAGE, content)
+                    self.assertIn('class="cw-final-highlights"', content)
+                else:
+                    self.assertIn(GENERIC_CAPTION, content)
                 parser = ArtworkMarkup()
                 parser.feed(content)
                 for path in set(parser.images):
