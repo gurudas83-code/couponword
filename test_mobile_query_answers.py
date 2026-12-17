@@ -80,6 +80,17 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("M17 या M17e?", (PUBLIC / f"answers/{slug}/index.html").read_text())
 
 
+    def test_phone_above_budget_never_leads_a_budget_answer(self):
+        for prefix in ("", "hi/"):
+            for slug in ("samsung-only-phone-under-30000", "samsung-ya-oneplus-phone-under-30000",
+                         "120hz-amoled-phone-under-30000"):
+                page = (PUBLIC / f"{prefix}answers/{slug}/index.html").read_text(encoding="utf-8")
+                lead = page.split('class="quick-answer"', 1)[1].split("</section>", 1)[0]
+                description = re.search(r'name="description" content="([^"]+)"', page)[1]
+                for phone in ("Galaxy A36", "Galaxy F70 Pro"):
+                    self.assertNotIn(phone, lead, prefix + slug)
+                    self.assertNotIn(phone, description, prefix + slug)
+
     def test_hindi_parents_battery_guide_has_one_practical_setup_check(self):
         slug = "simple-phone-with-good-battery-for-parents"
         hi = (PUBLIC / "hi" / "answers" / slug / "index.html").read_text(encoding="utf-8")
@@ -482,8 +493,8 @@ class AnswersTests(unittest.TestCase):
         self.assertIn("OIS helps with hand shake, not a moving subject", page)
         self.assertIn("Up to 15 documented models", comparison)
         self.assertIn('class="camera-30k"', page)
-        self.assertIn("Show 18 more documented models", comparison)
-        self.assertEqual(len(re.findall(r'<tr><th scope="row">', comparison)), 33)
+        self.assertIn("Show 17 more documented models", comparison)
+        self.assertEqual(len(re.findall(r'<tr><th scope="row">', comparison)), 32)
         self.assertNotRegex(comparison, r"<td>[—–-]</td>")
         for name, status in (("OPPO K13 Turbo", "Yes"), ("Galaxy A06 5G", "No"),
                              ("CMF Phone 1", "Not confirmed"), ("iQOO Z11x", "Not confirmed")):
@@ -512,8 +523,9 @@ class AnswersTests(unittest.TestCase):
         page = (PUBLIC / "answers/ois-camera-phone-under-30000/index.html").read_text(encoding="utf-8")
         quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
         compare = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("10 distinct models", quick)
-        self.assertEqual(compare.count("<td>Yes</td>"), 10)
+        self.assertIn("9 distinct models", quick)
+        self.assertEqual(compare.count("<td>Yes</td>"), 9)
+        self.assertNotIn("Galaxy A36", compare)  # ₹39,499 on 13 Dec
         self.assertNotIn("F70 Pro", compare)
         self.assertIn("₹37,999 on 13 Dec", page)
         self.assertNotIn("Highest-resolution", compare)

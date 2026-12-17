@@ -667,7 +667,7 @@ async function renderOfferUnavailableWithResearch(query, signal) {
 function renderOfferUnavailable() {
   return `<section class="ai-detail-block ai-unknowns" aria-label="Verified offer status">
     <h3>Verified offers are currently unavailable</h3>
-    <p>No current in-stock retailer offer passed the existing price, identity and freshness gates for this shopping query.</p>
+    <p>We could not confirm a current in-stock offer for this search.</p>
     ${standardBuyingGuideFallback()}
   </section>`;
 }

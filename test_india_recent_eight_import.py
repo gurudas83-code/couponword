@@ -73,10 +73,10 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             for model in ("Samsung Galaxy F70 5G", "REDMI 17C 5G", "realme P4s Lite"):
                 self.assertIn(model, html)
             self.assertIn('rel="canonical"', html)
-            self.assertEqual(html.count("AI-generated illustration · NOT an actual model photo"), 13)
+            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 13)
             for card in payload["model_cards"]:
                 if card["model_key"] in {"redmi|a5", "vivo|x500 pro max"}:
-                    self.assertIn("Original generic artwork · NOT an actual model photo", html)
+                    self.assertIn("Illustration · not a photo of this model", html)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 image = f"assets/phone-illustrations/recent-india-pairs/{slug}.webp"
@@ -92,7 +92,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertIn("1,79,999", content)
                     continue
                 if card["model_key"] == "redmi|a5":
-                    self.assertIn("Original generic artwork · NOT an actual model photo", html)
+                    self.assertIn("Illustration · not a photo of this model", html)
                     self.assertIn("Check Latest Price on Amazon", content)
                     self.assertIn("Flipkart availability was not confirmed", content)
                     self.assertNotIn("Dated budget reference", content)
@@ -116,11 +116,11 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 if card["model_key"] == "motorola|signature 27":
                     self.assertNotIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
-                    self.assertNotIn("AI-generated illustration · NOT an actual model photo", content)
+                    self.assertNotIn("AI-generated illustration · not a photo of this model", content)
                 else:
                     self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
                 if card["model_key"] == "vivo|x fold6":
-                    for marker in ("India Research Status", "NOT an actual model photo",
+                    for marker in ("India Research Status", "not a photo of this model",
                                    "2504 × 2312", "2528 × 1120", "Galaxy Z Fold7",
                                    "vivo X Fold6 foldable smartphone research illustration"):
                         self.assertIn(marker, content)
@@ -131,7 +131,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         self.assertIn("₹1,34,999", content)
                         self.assertIn('datetime="2026-12-16"', content)
                     else:
-                        self.assertIn("AI-generated illustration · NOT an actual model photo", content)
+                        self.assertIn("AI-generated illustration · not a photo of this model", content)
                         self.assertIn("Current price unavailable", content)
                 if card["model_key"] == "karbonn|rebel":
                     rows = re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', content)

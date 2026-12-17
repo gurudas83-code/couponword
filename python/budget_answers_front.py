@@ -111,21 +111,21 @@ def summary(lo, hi, picks, asof, hindi=False, nested=False, *, intent="", query=
             reason = f'{pick["order"]["total"]} source-linked specs in the record.'
             observed = f'{amount} saved reference · {h(pick["checked"])}'
         if sum(other["order"] == pick["order"] for other in picks) > 1:
-            reason += (" प्रमाण बराबर होने पर नाम का क्रम।" if hindi else " Equal coverage is ordered by model name.")
+            reason += (" प्रमाण बराबर होने पर नाम का क्रम।" if hindi else " Ties are listed by name.")
         if pick.get("expires"):
-            observed += f' · {"मान्य सीमा" if hindi else "Eligibility expires"} {h(pick["expires"])} IST'
+            observed += f' · {"मान्य सीमा" if hindi else "Price reference valid until"} {h(pick["expires"])} IST'
         cards.append(f'<li data-rank="{rank}" data-reference-price="{price:g}" data-model-key="{h(pick["model_key"])}">'
                      f'<{card_heading}>#{rank} {h(clean_title(pick["name"]))}</{card_heading}>'
                      f'<p><strong>{pick["ram"]} GB RAM / {pick["storage"]} GB</strong> · {observed}</p>'
                      f'<p><strong>{"यह क्रम क्यों" if hindi else "Why here"}:</strong> {h(reason)}</p>'
                      + (f'<p>{specs}</p>' if specs else '') + '</li>')
     pre = ((intent + ". ") if intent else "") + ("यह तारीख़ वाले रिकॉर्ड की सूची है, आज का स्टॉक या प्रदर्शन रैंकिंग नहीं।"
-           if hindi else "Ordered by documented evidence, not tested performance. Current price and stock are unverified.")
+           if hindi else "Ordered by how many specs we could source, not by tested performance. Check today’s price and stock at the store.")
     pre += (f' सूची की तारीख़: {asof} IST · 3 में से {len(picks)} विकल्प।' if hindi
-            else f' List as of {asof} IST · {len(picks)} of 3 picks.')
+            else f' List as of {asof} IST.')
     content = ('<ol class="cw-rank-grid">' + ''.join(cards) + '</ol>') if cards else (
         '<p>' + ("इस दायरे में सटीक भारत वेरिएंट का पर्याप्त तारीख़ वाला मूल्य प्रमाण नहीं मिला।"
-                if hindi else "No exact India variant passed every requirement and the saved-price gate. This does not mean no phone is sold in this range. Try the next budget up or the phone search below.") + '</p>')
+                if hindi else "We have no phone with all of these specs and a checked price in this budget. Phones may still be on sale in this range, so try the next budget up or the phone search below.") + '</p>')
     formula = ("सूची में सिर्फ़ वे फोन हैं जिनका सटीक भारत RAM/स्टोरेज वेरिएंट और इस बजट के अंदर तारीख़ वाला मूल्य दर्ज है। फिर क्रम: खोजे गए मॉडल से सटीक मिलान, माँगे गए फीचर के ज़्यादा स्रोत वाले स्पेक्स, कुल ज़्यादा स्रोत वाले स्पेक्स, और बराबरी पर मॉडल का नाम। कीमत से सिर्फ़ तय होता है कि फोन सूची में आए या नहीं, क्रम नहीं।"
                if hindi else "Only phones with an exact India RAM/storage version and a dated price inside this range are listed. They are then ordered by: an exact match to the model searched, more source-linked specs for the feature asked about, more source-linked specs overall, and model name if still tied. Price decides who is listed, not the order.")
     return (f'<section class="cw-rank-answer" id="{fragment(lo,hi)}" aria-labelledby="{fragment(lo,hi)}-title">'

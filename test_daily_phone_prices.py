@@ -216,7 +216,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
             artwork = render_image({"photo": photo}, path, "Model 5G", "watch-spec-5g")
             self.assertIn('alt=""', artwork)
             self.assertIn('data-phone-dialog="watch-spec-5g"', artwork)
-            self.assertIn("Original generic artwork · NOT an actual model photo", artwork)
+            self.assertIn("Illustration · not a photo of this model", artwork)
             (path / "phone.webp").touch()
             real = render_image({"photo": photo}, path, "Model 5G", "watch-spec-5g", first=True)
             self.assertIn('alt="Model 5G model photograph"', real)

@@ -164,7 +164,7 @@ class AuditRoutes(unittest.TestCase):
     def test_samsung_pair_equal_memory_and_direct_answers(self):
         for route in (ROUTES[6], ROUTES[10]):
             s = read(route)
-            for token in ("What this answer does and does not require", "इस सवाल की शर्तें", "answer-method"):
+            for token in ("What we filtered for", "इस सवाल की शर्तें", "answer-method"):
                 self.assertNotIn(token, s)
             self.assertGreaterEqual(s.count("8 GB / 128 GB"), 2)
             self.assertIn("SM-", s.upper())

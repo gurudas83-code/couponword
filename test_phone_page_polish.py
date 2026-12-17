@@ -57,7 +57,7 @@ class IndiaLaunchAndBuyerPolishTests(unittest.TestCase):
         self.assertEqual(sum("5,830 mAh" in body for _, body in specs(f70)), 1)
         self.assertEqual(sum("120 Hz" in body for _, body in specs(f70)), 1)
         self.assertIn("6,000 mAh typical", f70)
-        self.assertIn("Original generic artwork · NOT an actual model photo", f70)
+        self.assertIn("Illustration · not a photo of this model", f70)
         self.assertIn("neither is confirmed", f70)
 
         lava = read("under-15000/lava-virat-v1-pro-5g")
