@@ -806,8 +806,8 @@ def meta_description(title, rows, hi=False):
     head=title.split(": ")[0]
     tail=" स्पेक्स निर्माता स्रोत से, रैंकिंग नहीं।" if hi else " Maker-sourced specs, not a ranking."
     if len(rows)<=2 and re.search(r" vs | बनाम ",head):
-        options=[f"{head}: प्रोसेसर, कैमरा, चार्जिंग और अपडेट में क्या फर्क है, कंपनी के स्पेक्स के साथ देखें।" if hi
-                 else f"{head}: see where they differ on processor, camera, charging and updates, from maker specs."]
+        options=[f"{head}: प्रोसेसर, कैमरा, चार्जिंग और अपडेट की तुलना, कंपनी के स्पेक्स के साथ।" if hi
+                 else f"{head}: processor, camera, charging and updates side by side, from maker specs."]
     else:
         options=[]
         for count in (2,1):
@@ -816,7 +816,7 @@ def meta_description(title, rows, hi=False):
                 core=f"{head}: {names} दोनों हर ज़रूरी शर्त पूरी करते हैं।" if hi else f"{head}: {names} both meet every must-have."
                 options+=[core+tail,core]
                 break
-            core=f"{head}: {len(rows)} फोन की तुलना, जैसे {names}।" if hi else f"{head}: {len(rows)} phones compared, including {names}."
+            core=f"{head}: {len(rows)} फोन मिले, जैसे {names}।" if hi else f"{head}: {len(rows)} phones match, including {names}."
             options+=[core+tail,core]
     return next((o for o in options if len(o)<=160),options[-1])
 
