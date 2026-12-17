@@ -3,7 +3,7 @@ from html import escape as esc
 
 QUERY = "fast charging phone under 25000"
 DIRECT = (
-    "The realme P3 Pro 5G is the lower-priced 80 W pick here at ₹20,999. POCO X7 Pro 5G adds 256 GB and lists 90 W at ₹23,999. If 45 W is enough, the ₹16,999 realme P3 5G saves ₹4,000 versus the Pro. All three checked options list an adapter of the stated wattage.",
+    "In the 13 December 2026 Flipkart check, the realme P3 Pro 5G (80 W) was ₹20,999 and the POCO X7 Pro 5G (90 W, 256 GB) was ₹23,999. The realme P3 5G (45 W) was ₹16,999, ₹4,000 less than the Pro. All three records list a matching adapter. Check the same variant’s current delivered price before deciding.",
     "80 W चाहिए तो यहाँ realme P3 Pro 5G कम दाम पर दिखा: ₹20,999। 256 GB स्टोरेज और 90 W चाहिए तो POCO X7 Pro 5G ₹23,999 पर था। 45 W काफ़ी है तो ₹16,999 का realme P3 5G, Pro से ₹4,000 कम था। तीनों के बॉक्स में उसी रेटिंग का अडैप्टर दर्ज है।",
 )
 LEAD = (
@@ -33,7 +33,7 @@ def compare(hi, history):
     def link(url, title, retail=False):
         rel = ' rel="sponsored nofollow noreferrer"' if retail else ''
         return f'<a href="{esc(url,quote=True)}"{rel}>{esc(title)}</a>'
-    headers = (l("India phone and variant","फ़ोन और भारतीय वेरिएंट"), l("Phone's max. wired input","फ़ोन की अधिकतम वायर्ड चार्जिंग"),
+    headers = (l("India phone and variant","फ़ोन और भारतीय वेरिएंट"), l("Maker-rated wired charging","फ़ोन की अधिकतम वायर्ड चार्जिंग"),
                l("Adapter listed in box","बॉक्स में दर्ज अडैप्टर"),l("Typical battery","सामान्य बैटरी क्षमता"),l("Dated Flipkart price","तारीख़ वाला Flipkart दाम"))
     rows = []
     for name, variant, price, max_input, capacity, adapter, maker, listing in ROWS:
@@ -51,7 +51,7 @@ def compare(hi, history):
     title = l("Phone rating and the charger you actually get","फ़ोन कितने वॉट लेता है, बॉक्स में क्या मिलता है?")
     note = l("Base Flipkart prices observed on 13 December 2026, before fees, delivery and conditional offers. Stock and final totals for your PIN are not verified. The POCO battery and box are for the India variant.",
              "13 दिसंबर 2026 को Flipkart पर दिखे फ़ोन के दाम। शुल्क, डिलीवरी और शर्त वाली छूट अलग हैं। स्टॉक या आपके PIN का कुल दाम नहीं जाँचा गया। POCO की बैटरी और बॉक्स भारतीय वेरिएंट के हैं।")
-    guide = l("Compare 20% to 80% in one like-for-like test, using the supplied adapter and cable. Sharing a USB-C plug does not mean chargers support the same fast-charging protocol.",
+    guide = l("If quick top-ups are what matter, compare 20% to 80% with the supplied charger and cable, at similar temperatures and with the screen off. The charger label is an output rating, not a measurement of what reaches the battery. The same USB-C plug does not guarantee the same charging protocol.",
               "जल्दी चार्ज करना है तो एक जैसे टेस्ट में 20% से 80% का समय मिलाएँ। बॉक्स वाला अडैप्टर और केबल इस्तेमाल करें। USB-C प्लग एक जैसा हो सकता है, चार्जिंग का तरीका नहीं।")
     archive = l("Older specification records, not a price shortlist","पुराने स्पेक्स देखें, ये आज की कीमतों की सूची नहीं")
     return (f'<section id="answer-compare" class="answer-numbers"><h2>{esc(title)}</h2><p>{esc(note)}</p>'
