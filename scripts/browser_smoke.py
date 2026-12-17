@@ -1022,19 +1022,27 @@ def run(root: Path):
                             no_js.close()
                     label = "Illustration · not a photo of this model"
                     audit_cards.first.locator("h4 a").click()
-                    detail_visual = page.locator(".audit-phone-name-detail")
-                    assert detail_visual.locator("h1").is_visible(), width
-                    if page.url.endswith(("/phones/under-15000/poco-m7-5g/", "/phones/under-15000/poco-m7-pro-5g/", "/phones/under-15000/cmf-phone-1/")):
-                        # This reviewed detail puts the single artwork disclosure
-                        # after the buying guide rather than inside the hero.
-                        caption = page.locator("main > p.muted").filter(has_text=label)
-                        assert caption.count() == 1 and caption.is_visible(), width
-                        assert caption.inner_text() == label, width
-                        assert detail_visual.locator("figcaption").count() == 0, width
+                    if page.url.endswith(("/phones/under-15000/moto-g45-5g/", "/phones/under-15000/realme-p1-5g/", "/phones/under-15000/poco-m7-5g/", "/phones/under-15000/poco-m7-pro-5g/")):
+                        detail_visual = page.locator("main .cw-final-overview")
+                        assert detail_visual.locator("h1").is_visible(), width
+                        assert detail_visual.locator(".cw-final-highlights dt").count() >= 4, width
+                        assert page.locator('main img[src*="india-budget-audit-3d"]').count() == 0, width
+                        assert page.get_by_text(label, exact=True).count() == 0, width
+                        assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
                     else:
-                        assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
-                    assert detail_visual.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
-                    assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
+                        detail_visual = page.locator(".audit-phone-name-detail")
+                        assert detail_visual.locator("h1").is_visible(), width
+                        if page.url.endswith("/phones/under-15000/cmf-phone-1/"):
+                            # This reviewed detail puts the single artwork disclosure
+                            # after the buying guide rather than inside the hero.
+                            caption = page.locator("main > p.muted").filter(has_text=label)
+                            assert caption.count() == 1 and caption.is_visible(), width
+                            assert caption.inner_text() == label, width
+                            assert detail_visual.locator("figcaption").count() == 0, width
+                        else:
+                            assert " ".join(detail_visual.locator("figcaption").inner_text().split()) == label, width
+                        assert detail_visual.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 640 && img.naturalHeight === 480)"), width
+                        assert detail_visual.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), width
                     if width == 390:
                         research_query = "top+3+phones+under+15000"
                         for suffix, robots in (("?q=" + research_query, "noindex,follow"),
