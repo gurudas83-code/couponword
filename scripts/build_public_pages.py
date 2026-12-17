@@ -743,6 +743,8 @@ def build(output: Path) -> Path:
     # This is a research lane; it does not promote unverified stock to a live offer.
     from python.under_15000_current_pages import publish as publish_under_15000
     publish_under_15000(output)
+    from python.oppo_a6x_mobile_layout import apply as polish_oppo_a6x_mobile
+    polish_oppo_a6x_mobile(output)
 
     # Add a source-only listing audit; the frozen model and retailer registries
     # stay untouched, and the existing public search overlays duplicate IDs.
