@@ -32,8 +32,12 @@ class BudgetStandouts(unittest.TestCase):
                 if slug == "lava-virat-v1-pro-5g":
                     # This exact detail now opens with buyer fit and the real trade-off.
                     verdict = html.split('id="buyer-verdict"', 1)[1].split("</section>", 1)[0]
-                    for value in ("6,000 mAh", "120 Hz", "Unisoc T8200", "HD+, not Full HD+"):
+                    self.assertEqual(verdict.count("<li>"), 4)
+                    for value in ("6 GB physical RAM", "Full HD+", "18 W input", "shared slot"):
                         self.assertIn(value, verdict)
+                    overview = html.split('class="cw-final-section cw-final-overview"', 1)[1].split("</section>", 1)[0]
+                    for value in ("LXX527", "6,000 mAh", "120 Hz", "UNISOC T8200"):
+                        self.assertIn(value, overview)
                     self.assertIn("does not confirm it currently costs under", html)
                 elif slug == "oppo-a6x-5g":
                     # The pilot puts a model-specific takeaway in the first screen.

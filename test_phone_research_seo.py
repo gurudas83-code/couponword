@@ -774,18 +774,19 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_bold_n2_5g_puts_price_and_decision_before_details(self):
         page = (PUBLIC / "phones/under-15000/lava-bold-n2-5g/index.html").read_text(encoding="utf-8")
-        ids = ("prices", "buyer-verdict", "standout", "specs", "box-and-protection", "before-you-pay", "buyer-faq")
+        ids = ("standout", "buyer-verdict", "prices", "bank-offers", "specs",
+               "before-you-pay", "buyer-comparison", "box-and-protection", "buyer-faq")
         positions = []
         for item in ids:
             self.assertEqual(page.count(f'id="{item}"'), 1)
             positions.append(page.index(f'id="{item}"'))
         self.assertEqual(positions, sorted(positions))
         for token in ("No verified current price", "10 W wall adapter", "18 W input", "4 GB / 128 GB",
-                      "Skip or compare first if", 'id="price-first-specs"', "#budget-cost"):
+                      "Skip it if", 'id="price-first-specs"', "#budget-cost", "B0GZQDHYMD", "B0HDD8H49F"):
             self.assertIn(token, page)
-        summary = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
-        self.assertEqual(summary.count("<tr"), 6)
-        self.assertLess(page.index('id="bank-offers"'), page.index('id="buyer-verdict"'))
+        verdict = page.split('id="buyer-verdict"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(verdict.count("<li>"), 4)
+        self.assertNotIn("₹13,999", page)
         self.assertNotIn("rated 6,000 mAh", page)
 
     def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
