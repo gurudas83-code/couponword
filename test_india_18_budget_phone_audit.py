@@ -479,6 +479,13 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
         ])
         self.assertIn("SM-M356BZABINS", page)
+        links = page.split('id="india-price-availability"', 1)[1].split('id="m35-saved-store-price"', 1)[0]
+        self.assertIn("itm24a2a82cf1782", links)
+        self.assertIn("itme75c2fc428d00", links)
+        self.assertIn("sm-m356bdbgins/buy/", links)
+        self.assertNotIn("TWO SHADES OF BLACK", links)
+        self.assertIn('id="m35-launch-prices"><summary>Historical launch prices ★', page)
+        self.assertIn('href="/phones/under-15000/poco-m7-pro-5g/#india-price-availability"', page)
         self.assertIn('<time datetime="2026-12-05">', page)
         self.assertIn("not today's price or a checkout quote", page)
         self.assertIn("25 W wall adapter is sold separately", page)
