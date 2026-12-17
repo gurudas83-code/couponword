@@ -231,6 +231,19 @@ class AnswersTests(unittest.TestCase):
             if target.fragment:
                 self.assertIn(f'id="{target.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_english_ip_guides_distinguish_immersion_and_jet_tests(self):
+        for slug, phrase in (("paani-se-bachne-wala-phone-under-30000", "Splashes or immersion?"),
+                             ("ip68-phone-under-50000", "Compare the immersion limits")):
+            with self.subTest(slug=slug):
+                en = (PUBLIC / "answers" / slug / "index.html").read_text(encoding="utf-8")
+                self.assertIn(phrase, en)
+                self.assertIn("an IP69 label alone", en)
+                self.assertIn("not establish IP68", en)
+                self.assertIn("a wet port", en)
+                self.assertIn("iec.ch/taxonomy/term/914", en)
+                self.assertNotIn("toilet", en)
+                self.assertNotIn("Rinse and dry", en)
+
     def test_english_5000mah_distinguishes_models_from_dated_variant_records(self):
         en = (PUBLIC / "answers/5000mah-battery-phone-under-20000/index.html").read_text(encoding="utf-8")
         quick = en.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
