@@ -27,6 +27,52 @@ BRAND_DISPLAY = {"lava": "Lava", "samsung": "Samsung", "iqoo": "iQOO", "poco": "
                  "xiaomi/redmi": "Redmi", "xiaomi redmi": "Redmi", "karbonn": "Karbonn", "infinix": "Infinix"}
 
 
+# Store rows that name a colour or memory size, or drop "5G", for a phone already
+# listed. Each was matched on chipset, screen, battery and camera. Phones that
+# really differ (Lava Bold N2 and Bold N2 5G, for example) are not here.
+SAME_PHONE = {
+    "Apple iPhone 15 256GB": "Apple iPhone 15",
+    "Apple iPhone 15 512GB": "Apple iPhone 15",
+    "Apple iPhone 15 Plus 256GB": "Apple iPhone 15 Plus",
+    "Apple iPhone 16e 256GB": "Apple iPhone 16e",
+    "Apple iPhone 17e 512GB": "Apple iPhone 17e",
+    "Infinix Note 50X": "Infinix Note 50X 5G",
+    "Infinix Smart 8 128GB": "Infinix Smart 8",
+    "Karbonn Rebel 4G": "Karbonn Rebel",
+    "Lava Yuva 5G 128GB": "Lava Yuva 5G",
+    "OnePlus 15R 16GB 512GB": "OnePlus 15R",
+    "OPPO A3X 128GB": "OPPO A3X",
+    "OPPO K13 Turbo": "OPPO K13 Turbo 5G",
+    "POCO X7 Pro": "POCO X7 Pro 5G",
+    "realme C61 6GB RAM": "realme C61",
+    "realme narzo 100 Lite 5G Frost": "realme narzo 100 Lite 5G",
+    "realme narzo 100 Lite 5G Thunder": "realme narzo 100 Lite 5G",
+    "realme NARZO 100x 5G Midnight": "realme narzo 100x 5G",
+    "realme narzo 80 Lite 4G See": "realme narzo 80 Lite 4G",
+    "realme P4R 5G Smartphone": "realme P4R 5G",
+    "Redmi Note 15": "Redmi Note 15 5G",
+    "Samsung Galaxy A06 5G Light": "Samsung Galaxy A06 5G",
+    "Samsung Galaxy F06 5G Bahama": "Samsung Galaxy F06 5G",
+    "Samsung Galaxy F36 5G Violet": "Samsung Galaxy F36 5G",
+    "Samsung Galaxy M04 128GB": "Samsung Galaxy M04",
+    "Samsung Galaxy M17 5G Mobile Moonlight": "Samsung Galaxy M17 5G",
+    "Samsung Galaxy M17 5G Mobile Sapphire": "Samsung Galaxy M17 5G",
+    "Samsung Galaxy M36 5G Mobile Velvet": "Samsung Galaxy M36 5G",
+    "Samsung Galaxy S24 5G": "Samsung Galaxy S24",
+    "vivo T4x": "vivo T4x 5G",
+    "vivo T5 Pro": "vivo T5 Pro 5G",
+    "vivo T5x": "vivo T5x 5G",
+}
+# Phones with their own page here but no row in the feeds above.
+UNDER_15000 = Path(__file__).resolve().parents[1] / "data/under_15000_current_research.json"
+STANDALONE = (
+    ("vivo X500 Pro", "vivo", "/phones/vivo-x500-pro/", [
+        ("Processor", "MediaTek Dimensity 9600 Pro"), ("Display", "6.36 inch, 144 Hz"),
+        ("Battery", "6,510 mAh"), ("Main camera", "50 MP"), ("Network", "5G")]),
+    ("Apple iPhone 18 Pro", "Apple", "/phones/iphone-18-pro/", []),
+)
+
+
 def esc(value) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
@@ -62,7 +108,9 @@ def key_specs(card: dict) -> list[tuple[str, str]]:
     out = []
     chip = _value(card, "chipset")
     if chip:
-        out.append(("Processor", re.split(r"[,;]", chip)[0].strip()))
+        first = re.split(r"[,;]", chip)[0].strip().rstrip(".")
+        # Some maker pages give only a clock speed; do not present it as a chip name.
+        out.append(("Processor speed" if re.fullmatch(r"[\d. ]+GHz", first) else "Processor", first))
     size = _value(card, "display_inches", "display_size_description")
     refresh = _value(card, "display_refresh_max_hz")
     if not size:
@@ -85,11 +133,35 @@ def key_specs(card: dict) -> list[tuple[str, str]]:
     if camera:
         out.append(("Main camera", f"{camera} MP" if re.fullmatch(r"\d+(?:\.\d+)?", camera) else camera))
     network = _value(card, "network_support")
-    if network and re.search(r"\b5G\b", network) and not re.search(r"not 5G|no 5G", network, re.I):
+    if network and re.search(r"\b5G\b", network) and not re.search(
+            r"not 5G|no (?:mobile )?5G|5G (?:is )?not supported|4G only", network, re.I):
         out.append(("Network", "5G"))
     elif network:
         out.append(("Network", "4G"))
     return [(label, re.sub(r"\s+", " ", value)[:60]) for label, value in out]
+
+
+def _own_pages(destination: Path) -> list[dict]:
+    """Published phone pages that the feeds do not carry, so none is left out."""
+    rows = list(STANDALONE)
+    for model in json.loads(UNDER_15000.read_text(encoding="utf-8"))["models"]:
+        name = re.sub(r"^moto g", "Moto G", model["name"]).replace("power", "Power")
+        specs = model.get("specs") or {}
+        facts = [("Processor", re.split(r"[,;]", specs.get("Chipset") or "")[0].strip())]
+        for label, field, pattern in (("Display", "Display", r"\d+(?:\.\d+)?\s*-?\s*inch"),
+                                      ("Battery", "Battery", r"\d[\d,]*\s*mAh"),
+                                      ("Main camera", "Rear camera", r"\d+\s*MP")):
+            found = re.search(pattern, specs.get(field) or "", re.I)
+            facts.append((label, found.group(0) if found else ""))
+        rows.append((name, name.split()[0] if not name.startswith("Moto ") else "Motorola",
+                     f'/phones/under-15000/{model["route"]}/', [x for x in facts if x[1]]))
+    out = []
+    for name, brand, url, specs in rows:
+        if not (destination / url.strip("/") / "index.html").is_file():
+            raise RuntimeError("phone page missing for the repository: " + url)
+        out.append({"model_key": "page|" + slug(name), "name": name, "brand": brand, "anchor": slug(name),
+                    "url": url, "specs": specs, "price": None, "price_checked": "", "retailer": ""})
+    return out
 
 
 def collect(destination: Path) -> list[dict]:
@@ -122,19 +194,28 @@ def collect(destination: Path) -> list[dict]:
                     "price": price if isinstance(price, (int, float)) and price > 0 else None,
                     "price_checked": checked.group(0) if checked else "",
                     "retailer": ref.get("retailer") or ""})
-    # The feeds hold a few duplicate identities for one phone ("redmi|13 5g",
-    # "xiaomi redmi|redmi 13 5g"): list the phone once, keep every key pointing to it.
+    out += _own_pages(destination)
+    # One phone, one entry: variants and repeated identities join the same row,
+    # and every old key and #link keeps pointing to it.
     merged: dict[str, dict] = {}
     for phone in out:
-        name_key = re.sub(r"\s+", " ", phone["name"].casefold())
+        anchors = [phone["anchor"]]
+        name = SAME_PHONE.get(phone["name"], phone["name"])
+        phone = dict(phone, name=name, anchor=slug(name))
+        name_key = re.sub(r"\s+", " ", name.casefold())
         best = merged.get(name_key)
         if best is None:
-            merged[name_key] = dict(phone, keys=[phone["model_key"]])
+            merged[name_key] = dict(phone, keys=[phone["model_key"]], anchors=anchors)
             continue
-        best["keys"].append(phone["model_key"])
-        if (bool(phone["url"]), len(phone["specs"]), bool(phone["price"])) > (bool(best["url"]), len(best["specs"]), bool(best["price"])):
-            keys = best["keys"]
-            merged[name_key] = dict(phone, keys=keys)
+        keys, anchors = best["keys"] + [phone["model_key"]], best["anchors"] + anchors
+        rank = lambda p: (bool(p["url"]), len(p["specs"]), bool(p["price"]))
+        first, other = (phone, best) if rank(phone) > rank(best) else (best, phone)
+        have = {label for label, _ in first["specs"]}
+        first = dict(first, name=best["name"], anchor=best["anchor"], keys=keys, anchors=anchors,
+                     specs=first["specs"] + [x for x in other["specs"] if x[0] not in have])
+        if not first["price"]:
+            first.update({k: other[k] for k in ("price", "price_checked", "retailer")})
+        merged[name_key] = first
     out = list(merged.values())
     out.sort(key=lambda p: (p["brand"].casefold(), p["name"].casefold()))
     return out
@@ -183,10 +264,11 @@ def page(phones: list[dict]) -> str:
             title = f'<a href="{esc(p["url"])}">{esc(p["name"])}</a>' if p["url"] else esc(p["name"])
             more = (f'<a class="repo-open" href="{esc(p["url"])}">Full specifications →</a>' if p["url"] else
                     f'<a class="repo-open" href="/?q={esc(re.sub(" ", "+", p["name"]))}#mobileResearchSearch">Open in phone search →</a>')
+            old = "".join(f'<span id="{esc(a)}"></span>' for a in sorted(set(p["anchors"]) - {p["anchor"]}))
             rows.append(f'<article class="repo-phone" id="{esc(p["anchor"])}" data-name="{esc(p["name"].casefold())}">'
-                        f'<h3>{title}</h3>{_press_photo(p["model_key"])}<ul class="repo-facts">{facts}</ul>{price}{more}</article>')
+                        f'{old}<h3>{title}</h3>{_press_photo(p["model_key"])}<ul class="repo-facts">{facts}</ul>{price}{more}</article>')
         sections.append(f'<section class="repo-brand" id="brand-{slug(brand)}"><h2>{esc(brand)} '
-                        f'<small>{len(items)} phones</small></h2><div class="repo-grid">{"".join(rows)}</div></section>')
+                        f'<small>{len(items)} {"phone" if len(items) == 1 else "phones"}</small></h2><div class="repo-grid">{"".join(rows)}</div></section>')
     with_page = sum(1 for p in phones if p["url"])
     body = (
         '<p class="repo-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> / All phones</p>'
@@ -269,7 +351,7 @@ def publish_repository(destination: Path) -> dict:
     directory = {key: {"name": p["name"], "brand": p["brand"], "url": p["url"] or ROUTE + "#" + p["anchor"]}
                  for p in phones for key in p["keys"]}
     (destination / "data" / "phone_directory.json").write_text(
-        json.dumps({"route": ROUTE, "count": len(phones), "phones": directory}, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps({"route": ROUTE, "count": len(phones), "with_specs": sum(bool(p["specs"]) for p in phones), "phones": directory}, ensure_ascii=False) + "\n", encoding="utf-8")
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns)
     sitemap = destination / "sitemap.xml"

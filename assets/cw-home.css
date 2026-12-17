@@ -148,7 +148,7 @@ body.cw-home main>section.page-feedback.container{width:calc(100% - 28px);max-wi
 body.cw-home .footer{background:#e9eff6}
 body.cw-home .footer>p,body.cw-home .footer p.cw-site-disclaimer{max-width:1180px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px;font-size:.88rem;line-height:1.6}
 @media(min-width:721px){body.cw-home .mobile-budget-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}body.cw-home .mobile-budget-chips>span{grid-column:1/-1}body.cw-home .mobile-budget-chips button{padding:0 4px;white-space:nowrap}}
-@media(min-width:1001px) and (max-width:1240px){body.cw-home .mobile-budget-chips button{font-size:.82rem}}
+
 @media(max-width:1000px){body.cw-home .cw-size-row~.cw-pick-grid,body.cw-home .cw-pick-more-tvs .cw-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Phones: swipe through cards instead of one very long column. */
 @media(max-width:560px){
@@ -199,3 +199,6 @@ body.cw-home .cw-disclaimer-who a{text-decoration:underline}
 @media(min-width:721px){body.cw-home .mobile-budget-chips .cw-chip-link{grid-column:span 2}}
 /* two phones fit a small screen; a third scrolls */
 @media(max-width:720px){body.cw-home .research-spec-table{min-width:100%;font-size:.84rem}body.cw-home .research-spec-table th,body.cw-home .research-spec-table td{padding:9px 8px;min-width:92px;overflow-wrap:anywhere}body.cw-home .research-spec-table tr>th:first-child{min-width:98px;width:98px;font-size:.8rem;overflow-wrap:normal}}
+.cw-brand-row a.cw-brand-all{color:#0b5f59;border-color:#0b736c}
+/* five across only where the amounts fit inside their buttons */
+@media(min-width:721px) and (max-width:1240px){body.cw-home .mobile-budget-chips{grid-template-columns:repeat(3,minmax(0,1fr))}body.cw-home .mobile-budget-chips .cw-chip-link{grid-column:span 1}body.cw-home .mobile-budget-chips .cw-chip-link+.cw-chip-link{grid-column:1/-1}}

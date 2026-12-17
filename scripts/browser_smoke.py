@@ -37,7 +37,9 @@ def run(root: Path):
         for card in data["model_cards"] + data.get("current_review_cards", []):
             key = card["model_key"]
             inventory_coverage[key] = inventory_coverage.get(key, False) or bool(card["specifications"])
-    expected_stats = [str(len(inventory_coverage) + 2), str(sum(inventory_coverage.values())), "20"]
+    # The homepage counts distinct phones, so it must agree with the cards on /phones/all/.
+    listed = (root / "phones/all/index.html").read_text(encoding="utf-8").split('<article class="repo-phone"')[1:]
+    expected_stats = [str(len(listed)), str(sum("Specifications are being checked" not in x for x in listed)), "20"]
 
     class SilentHandler(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):
