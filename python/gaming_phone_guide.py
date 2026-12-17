@@ -106,16 +106,38 @@ def _anchor(k):
 def body(rows,hi,title,phone_page):
     h=int(hi)
     def l(en,hn):return(en,hn)[h]
+    present = {obs[0]: obs for row in rows if (obs := _observation(row))}
+    if hi:
+        quick = (
+            '<p>लंबे BGMI या COD Mobile सेशन के लिए पहले चिपसेट, कूलिंग और स्वतंत्र गेमिंग टेस्ट देखें। '
+            '144 Hz स्क्रीन का मतलब गेम में 144 FPS नहीं है। कम दाम वाला फ़ोन आपकी गेम सेटिंग संभालता है, '
+            'तो ₹20,000 खर्च करना ज़रूरी नहीं।</p>'
+        )
+    else:
+        lead_picks = {
+            "oppo|k13 turbo": ("For long BGMI sessions", "a built-in fan and an independent one-hour BGMI test. Check the game’s current FPS menu on the standard Turbo, not the Pro."),
+            "poco|x7 pro": ("For more room for games", "256 GB in the listed variant. The linked gaming review tested 12 GB of RAM, not the 8 GB listing below."),
+            "realme|p3": ("For lighter gaming on a lower budget", "start here if your game runs at the settings you want. Don’t buy it expecting the same sustained performance as the gaming-first picks."),
+        }
+        lead = [
+            f'<li><strong>{esc(label)}:</strong> {_link("#" + _anchor(k), PICKS[k][1])} '
+            f'({present[k][1]}/{present[k][2]} GB) — {esc(reason)}</li>'
+            for k, (label, reason) in lead_picks.items() if k in present
+        ]
+        quick = (
+            ('<ul id="gaming-first-picks">' + ''.join(lead) + '</ul>' if lead else '')
+            + '<p>Choose for the game and settings you actually use. A 120 or 144 Hz screen does not guarantee '
+            'that frame rate in-game. ' + _link("#answer-tests", "See the original game tests and their limits") + '.</p>'
+        )
     head=(f'<h1>{esc(title)}</h1><p class="byline">{l("Coupon World editorial research · Reviewed 10 December 2026","Coupon World संपादकीय रिसर्च · 10 दिसंबर 2026")}</p>'
-          f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2>'
-          f'<p>{l("For long BGMI or COD Mobile sessions, check the chipset, cooling and an independent sustained test first. A 144 Hz panel does not mean the game runs at 144 FPS. You don’t have to spend ₹20,000 if a cheaper phone meets your game and settings.","लंबे BGMI या COD Mobile सेशन के लिए पहले चिपसेट, कूलिंग और स्वतंत्र गेमिंग टेस्ट देखें। 144 Hz स्क्रीन का मतलब गेम में 144 FPS नहीं है। कम दाम वाला फ़ोन आपकी गेम सेटिंग संभालता है, तो ₹20,000 खर्च करना ज़रूरी नहीं।")}</p></section>')
+          f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2>{quick}</section>')
     cards=[]
     for k,label,reason in [
         ("oppo|k13 turbo",l("For long sessions","लंबे गेमिंग सेशन के लिए"),l("Built-in fan and Dimensity 8450. Check your game’s current FPS options before buying; this is the standard K13 Turbo, not the Pro.","अंदर लगा कूलिंग फैन और Dimensity 8450। खरीद से पहले अपने गेम की मौजूदा FPS सेटिंग देखें; यह K13 Turbo है, Pro नहीं।")),
         ("poco|x7 pro",l("For 256 GB and fast top-ups","256 GB और तेज़ चार्जिंग के लिए"),l("Dimensity 8400-Ultra and 90 W listed charging. The exact 8/256 GB listing showed ₹23,999; check delivery for your PIN.","Dimensity 8400-Ultra और 90 W चार्जिंग। सटीक 8/256 GB लिस्टिंग में ₹23,999 दिखा; अपने PIN पर डिलीवरी देखें।")),
         ("realme|p3",l("For lighter gaming under ₹20,000","₹20,000 से कम में हल्की गेमिंग के लिए"),l("The 8/128 GB model gives you room for games and a 120 Hz AMOLED screen. It is not an equivalent for long, demanding sessions.","8/128 GB मॉडल में गेम रखने की जगह और 120 Hz AMOLED स्क्रीन है। लंबी, भारी गेमिंग के लिए इसे ऊपर वाले फ़ोनों के बराबर न समझें।")),
     ]:
-        if any(_observation(c)[0]==k for c in rows):
+        if hi and k in present:
             cards.append(f'<article><h3>{esc(label)}</h3><p><a href="#{_anchor(k)}">{esc(PICKS[k][1])}</a></p><p>{esc(reason)}</p></article>')
     labels=[l("Phone / hardware tier","फ़ोन / हार्डवेयर श्रेणी"),l("Chipset and GPU","चिपसेट और GPU"),
             l("Physical RAM / storage","असली RAM / स्टोरेज"),l("Screen","स्क्रीन"),
@@ -162,7 +184,12 @@ def body(rows,hi,title,phone_page):
         'ग्राफ़िक्स सेटिंग और FPS की सीमा एक जैसी रखें। फिर देखें कि 30 मिनट बाद '
         'खेल उतना ही स्मूद है या बीच-बीच में अटकता है। किसी टेस्ट में बस सबसे ऊँचा FPS दिया है, '
         'तो उसे दूसरे फ़ोन के औसत FPS से मत मिलाएँ।</p>'
-    ) if hi else ""
+    ) if hi else (
+        '<p id="gaming-comparable-test"><strong>Compare tests you can actually use:</strong> Match the game version, '
+        'graphics preset and frame-rate cap. Look for average FPS and frame drops after at least 30 minutes, not '
+        'the highest number at the start. If a review reports only peak FPS or tests a different RAM variant, '
+        'treat it as context rather than a ranking.</p>'
+    )
     methods=l("This editorial shortlist requires a selected gaming-capable platform, at least 8 GB physical RAM, 128 GB internal storage and an exact listing observed below ₹30,000. The 8 GB cutoff is a buying filter, not a game requirement. It puts stronger hardware first; within a tier, fresher dated evidence appears first. No mixed AnTuTu rankings. Prices are not checkout quotes; no stock or delivery PIN is confirmed.",
               "इस शॉर्टलिस्ट के लिए गेमिंग के अनुकूल चुना गया चिपसेट, कम से कम 8 GB असली RAM, 128 GB स्टोरेज और ₹30,000 से कम का तारीख़ वाला सटीक दाम चाहिए। 8 GB हमारी खरीद फ़िल्टर सीमा है, गेम की अनिवार्य शर्त नहीं। पहले मज़बूत हार्डवेयर है; एक श्रेणी में नई कीमत-जाँच पहले है। अलग-अलग AnTuTu टेस्ट मिलाकर रैंक नहीं दिए। आज का दाम, स्टॉक और PIN डिलीवरी सत्यापित नहीं हैं।")
     if not hi:
@@ -186,7 +213,9 @@ def body(rows,hi,title,phone_page):
       (l("Does a cooling fan guarantee more FPS?","क्या कूलिंग फैन से FPS बढ़ना तय है?"),
        l("No. It can help manage heat, but game limits, settings and room temperature matter. Use an independent sustained test before paying extra.","नहीं। फैन गर्मी सँभालने में मदद कर सकता है, लेकिन गेम की सीमा, सेटिंग और कमरे का तापमान मायने रखते हैं। ज़्यादा पैसे देने से पहले स्वतंत्र लंबा टेस्ट देखें।")),
     ]
-    return (head+f'<section class="amoled-guide"><h2>{l("Choose by gaming need","गेमिंग की ज़रूरत के हिसाब से चुनें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
+    choice_cards = (f'<section class="amoled-guide"><h2>गेमिंग की ज़रूरत के हिसाब से चुनें</h2>'
+                    f'<div class="amoled-decisions">{"".join(cards)}</div></section>') if hi else ""
+    return (head+choice_cards
             +f'<section id="answer-compare" class="answer-numbers"><h2>{l("Compare the gaming shortlist","गेमिंग शॉर्टलिस्ट की तुलना")}</h2><p>{esc(methods)}</p>{table}</section>'
             +f'<section id="answer-tests"><h2>{l("What independent reviewers tested","स्वतंत्र रिव्यू में क्या टेस्ट हुआ")}</h2><ul>{"".join(evidence)}</ul>{test_check}'
             +f'<p>{l("These sessions are not directly comparable. Game builds, presets and temperatures can differ. We did not perform these tests.","ये सेशन सीधे तुलना करने लायक नहीं हैं। गेम बिल्ड, प्रीसेट और तापमान अलग हो सकते हैं। ये टेस्ट हमने नहीं किए।")}</p></section>'

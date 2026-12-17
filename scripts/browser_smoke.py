@@ -1265,7 +1265,12 @@ def run(root: Path):
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + gaming_route
                     assert page.locator(".gaming-compare tbody tr").count() == 5
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                    page.locator('.amoled-decisions a[href="#gaming-poco-x7-pro"]').click()
+                    assert page.locator("#gaming-first-picks li").count() == 3
+                    quick_test = page.locator('#answer-quick a[href="#answer-tests"]')
+                    quick_test.press("Enter")
+                    assert page.url.endswith("#answer-tests")
+                    assert page.locator("#gaming-comparable-test").is_visible()
+                    page.locator('#gaming-first-picks a[href="#gaming-poco-x7-pro"]').click()
                     assert page.url.endswith("#gaming-poco-x7-pro")
                     assert page.locator("#gaming-poco-x7-pro").is_visible()
                     assert page.locator("#gaming-poco-x7-pro").get_by_text("90 W charger listed in box", exact=True).is_visible()
