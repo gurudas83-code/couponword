@@ -29,6 +29,24 @@ class AnswersTests(unittest.TestCase):
         cls.report={'answers':[dict(query_ids=g['query_ids']) for g in cls.groups]}
         cls.sitemap={e.text for e in ET.parse(PUBLIC/'sitemap.xml').getroot().iter() if e.tag.endswith('}loc')}
 
+    def test_english_under20k_battery_camera_tradeoffs_and_archive(self):
+        route = "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html"
+        page = (PUBLIC / route).read_text(encoding="utf-8")
+        section = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        picks, archive = section.split('id="battery-camera-more"', 1)
+        self.assertEqual(picks.count('<th scope="row">'), 3)
+        self.assertIn("vivo T4x 5G", picks)
+        self.assertIn("7,000 mAh · 15 W", picks)
+        self.assertIn("rear 4K/30 fps", picks)
+        self.assertIn("EIS at 1080p/60 fps", picks)
+        self.assertNotIn("Highest-resolution main camera", page)
+        self.assertIn('<td>6000 mAh</td><td>Not confirmed</td><td>50 MP</td>', archive)
+        names = re.findall(r'<th scope="row"><a[^>]*>([^<]+)</a></th>', archive)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertGreater(len(names), 15)
+        self.assertNotIn("more phones also match", archive)
+        self.assertNotIn("battery-camera-more", (PUBLIC / "hi" / route).read_text(encoding="utf-8"))
+
     def test_english_under20k_charging_separates_modes_and_box(self):
         path = "answers/fast-charging-phone-under-20000/index.html"
         page = (PUBLIC / path).read_text(encoding="utf-8")

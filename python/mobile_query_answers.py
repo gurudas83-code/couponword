@@ -1176,6 +1176,11 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     battery_camera_hi = hi and norm(g["query"]) == "phone under 20k camera achha but battery more important"
 
+    battery_camera_en = not hi and norm(g["query"]) == "phone under 20k camera achha but battery more important"
+    if battery_camera_en:
+        from python import battery_camera_20k_en
+        rows = [battery_camera_20k_en.with_verified_camera(card) for card in rows]
+
     def battery_camera_link(card):
         name = model_title(card)
         archive = {
@@ -1539,6 +1544,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                   "एक चार्ज पर चलने के घंटे नहीं।")
     if battery_priority:
         direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
+    if battery_camera_en:
+        reviewed = "2026-12-17"
+        lead, direct = battery_camera_20k_en.LEAD, battery_camera_20k_en.DIRECT
     if charger_box_en:
         reviewed = "2026-12-17"
         lead = ("A phone’s maximum wired wattage, what comes in the box, and what your own adapter can deliver "
@@ -1659,6 +1667,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  f'<p>{ranking_note}</p>'
                  + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
                  + '</section>')
+    elif battery_camera_en and rows:
+        history = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link,
+                               focus['sort'], limit=len(rows), name_for=display_model_title,
+                               format_cell=_camera_30k_en_cell)
+        history = re.sub(r"<caption>.*?</caption>",
+                         "<caption>Distinct models from dated budget records, ordered by battery capacity.</caption>",
+                         history, count=1)
+        body += battery_camera_20k_en.compare(compare_id, history)
     elif charger_box_en and rows:
         from python import charging_20k_en
         history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c, hi),
@@ -1881,7 +1897,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=(f'<section class="answer-numbers"{section_id}><h2>{esc(NUMBERS_HEADING[int(hi)])}</h2>'
                +('<ul>'+''.join(f'<li>{esc(x)}</li>' for x in notes)+'</ul>' if notes else '')
                +overview+'</section>')
-    if battery_priority:
+    if battery_camera_en:
+        body += battery_camera_20k_en.BUDGET
+    elif battery_priority:
         body += samsung_battery.next_step(hi)
     else:
         body+=_budget_step(g,rows,cards,hi,budget_extra=budget_extra)
@@ -2222,6 +2240,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<p>If optical stabilisation is essential, use the <a href="/answers/ois-camera-phone-under-25000/">'
                 'under-₹25,000 OIS comparison</a> and check the exact variant’s retailer price before stretching your budget.</p></section>'
             )
+        elif battery_camera_en:
+            body += battery_camera_20k_en.METHOD
         elif charger_box_en:
             from python import charging_20k_en
             body += charging_20k_en.METHOD
@@ -2245,6 +2265,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if battery_camera_en:
+        faq = battery_camera_20k_en.FAQ
     if charger_box_en:
         from python import charging_20k_en
         faq = charging_20k_en.FAQ
@@ -2459,6 +2481,10 @@ def publish_answers(destination):
                     latest=buyer_curated.reviewed_on(buyer_query)
                 if buyer_query == samsung_battery.QUERY:
                     search_summary, latest = samsung_battery.META[int(hi)], "2026-12-13"
+                if not hi and buyer_query == "phone under 20k camera achha but battery more important":
+                    search_summary = ("Compare 6,000 to 7,000 mAh phones with dated India prices below ₹20,000. "
+                                      "See camera and charging trade-offs for everyday use.")
+                    latest = "2026-12-17"
                 if not hi and buyer_query == CHARGING_20K_EN:
                     search_summary = ("Compare 45 W phones with dated under-₹20,000 records. "
                                       "See the India box contents and how SUPERVOOC, PPS and USB-PD differ.")
