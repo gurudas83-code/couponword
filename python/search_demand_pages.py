@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -28,41 +29,31 @@ def publish_search_demand(destination: Path) -> str:
     if data.get("market") != "IN" or data.get("category") != "smartphone":
         raise ValueError("search-demand source must be scoped to Indian smartphones")
 
-    # Only link to pages that the current editorial publication already
-    # supports. Do not create thin pages just because a keyword seed exists.
-    published = {
-        "vivo t4x": ("vivo T4x 5G", "/phones/vivo-t4x-5g/"),
-        "apple iphone 16": ("Apple iPhone 16", "/phones/apple-iphone-16/"),
-        "apple iphone 17": ("Apple iPhone 17", "/phones/apple-iphone-17/"),
-        "apple iphone 17 pro": ("Apple iPhone 17 Pro", "/phones/apple-iphone-17-pro/"),
-        "apple iphone 17 pro max": ("Apple iPhone 17 Pro Max", "/phones/apple-iphone-17-pro-max/"),
-        "google pixel 10": ("Google Pixel 10", "/phones/google-pixel-10/"),
-        "samsung galaxy a36 5g": ("Samsung Galaxy A36 5G", "/phones/samsung-galaxy-a36-5g/"),
-        "samsung galaxy a56 5g": ("Samsung Galaxy A56 5G", "/phones/samsung-galaxy-a56-5g/"),
-        "nothing phone 3a": ("Nothing Phone (3a)", "/phones/nothing-phone-3a/"),
-        "poco x7 pro": ("POCO X7 Pro", "/phones/poco-x7-pro/"),
+    # Explicit matches to existing India research, never a nearby model name.
+    details = {
+        "vivo t4x": ("vivo T4x 5G", "/phones/vivo-t4x-5g/", "Source-linked phone page"),
+        "apple iphone 16": ("Apple iPhone 16", "/phones/apple-iphone-16/", "Source-linked phone page"),
+        "apple iphone 17": ("Apple iPhone 17", "/phones/apple-iphone-17/", "Source-linked phone page"),
+        "apple iphone 17 pro": ("Apple iPhone 17 Pro", "/phones/apple-iphone-17-pro/", "Source-linked phone page"),
+        "apple iphone 17 pro max": ("Apple iPhone 17 Pro Max", "/phones/apple-iphone-17-pro-max/", "Source-linked phone page"),
+        "poco m7 pro": ("POCO M7 Pro 5G", "/phones/under-15000/poco-m7-pro-5g/", "Source-linked phone page"),
+        "realme p3": ("realme P3 5G", "/#mobileResearchDetail/realme%7Cp3", "Exact model in the phone research tool"),
+        "oppo k14x 5g": ("OPPO K14x 5G", "/#mobileResearchDetail/oppo%7Ck14x%205g", "Exact model in the phone research tool"),
+        "apple iphone 15": ("Apple iPhone 15", "/#mobileResearchDetail/apple%7Ciphone%2015", "Exact model in the phone research tool"),
+        "oppo a5x": ("OPPO A5x", "/#mobileResearchDetail/oppo%7Ca5x", "Exact model in the phone research tool"),
     }
-    selected = products[:10]
     coverage_rows = []
-    for item in selected:
+    for item in products[:10]:
         key = f'{item["brand"]} {item["model"]}'.casefold()
-        # Exact name first, then the longest overlapping name, so "iPhone 17 Pro"
-        # is not reported as the shorter "iPhone 17".
-        candidates = [name for name in published if name in key or key in name]
-        best = key if key in published else max(candidates, key=len, default=None)
-        match = published[best] if best else None
-        label = match[0] if match else f'{item["brand"]} {item["model"]}'
-        tier = item.get("google_demand_tier", "historical planning signal")
+        match = details.get(key)
+        tier = esc(item.get("google_demand_tier", "historical planning signal").replace("_", " "))
         if match:
-            coverage_rows.append(
-                f'<tr><th scope="row"><a href="{match[1]}">{esc(label)}</a></th>'
-                f'<td>{esc(tier.replace("_", " "))}</td><td>Source-linked page published</td></tr>'
-            )
+            label, route, status = match
+            model = f'<a href="{esc(route)}">{esc(label)}</a>'
         else:
-            coverage_rows.append(
-                f'<tr><th scope="row">{esc(label)}</th><td>{esc(tier.replace("_", " "))}</td>'
-                '<td>Coverage gap; no page published without an evidence review</td></tr>'
-            )
+            model = esc(f'{item["brand"]} {item["model"]}')
+            status = "Coverage gap; no verified link yet"
+        coverage_rows.append(f'<tr><th scope="row">{model}</th><td>{tier}</td><td>{esc(status)}</td></tr>')
 
     title = "India Smartphone Search Demand: What We Cover | Coupon World"
     description = (
@@ -82,7 +73,7 @@ def publish_search_demand(destination: Path) -> str:
 <section><h2>How this page was created</h2><p>We reviewed an archived Google Keyword Planner export, checked each model against our India-focused source catalogue, and linked only to pages that passed the current evidence review. The list is an editorial planning aid—not a promise of rankings, traffic, sales, or current search volume.</p></section>
 <aside class="note"><strong>Important context</strong><p>The underlying Google Keyword Planner export covers 1 September 2025 to 31 August 2026 and was exported on 12 September 2026. It is not a current Search Console report, a ranking report, a sales forecast, or proof that Google will send traffic.</p></aside>
 <section><h2>What people usually need from a phone page</h2><p>The demand file groups model research with practical follow-up questions: price, buy intent, and exact RAM/storage variants. A useful page must answer those questions with a clear model identity, India applicability, source-linked specifications, missing information, and honest retailer checks.</p><ul><li>Confirm the exact model and memory variant.</li><li>Separate dated budget references from today’s price and stock.</li><li>Explain trade-offs instead of inventing a universal “best” score.</li><li>Link to original manufacturer evidence and comparable independent tests where available.</li></ul></section>
-<section><h2>Coverage of the highest-priority planning signals</h2><p>These are the first ten entries in the archived planning file. “Published” means a source-linked research page exists. “Coverage gap” means we have not published a page yet because the sources are not complete enough.</p><div class="table-wrap"><table><thead><tr><th scope="col">Model signal</th><th scope="col">Planning tier</th><th scope="col">Editorial status</th></tr></thead><tbody>{''.join(coverage_rows)}</tbody></table></div></section>
+<section><h2>Coverage of the highest-priority planning signals</h2><p>These are the first ten entries in the archived planning file. Open an existing phone page where available, or jump directly to the exact model in the phone research tool. Hindi specifications are marked. “Coverage gap” means an exact destination has not been verified.</p><div class="table-wrap"><table><thead><tr><th scope="col">Model signal</th><th scope="col">Planning tier</th><th scope="col">Editorial status</th></tr></thead><tbody>{''.join(coverage_rows)}</tbody></table></div></section>
 <section><h2>Start with the pages that can answer a real decision</h2><p><a href="/phones/">Browse source-linked phone specifications</a> for exact model research, <a href="/phones/under-25000/">read the under-₹25,000 guide</a> for budget trade-offs, or <a href="/compare/">compare exact variants</a> when two models are already on your shortlist.</p><p>For camera, battery, gaming, software support, and memory questions, use the <a href="/guides/phone-budget-guides/">phone buying guides</a>. Each guide shows what the evidence does and does not establish.</p></section>
 <section><h2>What we will publish next</h2><p>New pages will be added only when the model identity, India source coverage, and meaningful editorial explanation pass review. A large keyword list is not enough. If a model lacks reliable evidence, the correct action is to keep it in the research queue rather than create a near-duplicate page.</p></section>
 <section class="action"><h2>Help us choose the next question</h2><p>Search the existing research by budget, camera, battery, gaming, software support, RAM, or storage. The tool is designed to expose gaps instead of silently relaxing a user’s request.</p><a class="button" href="/?q=phone+under+25000#mobileResearchSearch">Find a phone by your need ↗</a></section>
@@ -105,6 +96,29 @@ def publish_search_demand(destination: Path) -> str:
     tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     return url
 
+
+
+def link_existing_hindi_demand_specs(destination: Path) -> None:
+    """Replace catalogue jumps once the two exact Hindi destinations exist."""
+    target = destination / PATH.lstrip("/")
+    markup = target.read_text(encoding="utf-8")
+    for model, slug, key in (
+        ("realme P3 5G", "realme-p3", "realme%7Cp3"),
+        ("OPPO K14x 5G", "oppo-k14x-5g", "oppo%7Ck14x%205g"),
+    ):
+        route = f"/hi/phones/model-specs/{slug}/"
+        if not (destination / route.lstrip("/") / "index.html").is_file():
+            continue
+        old = f'<a href="/#mobileResearchDetail/{key}">{model}</a>'
+        new = f'<a href="{route}" hreflang="hi-IN">{model}</a>'
+        markup, count = re.subn(
+            r"(" + re.escape(old) + r"</th><td>[^<]+</td><td>)Exact model in the phone research tool",
+            lambda m: m[1].replace(old, new) + "Specifications in Hindi",
+            markup,
+        )
+        if count != 1:
+            raise ValueError(f"Expected one demand row for {model}; found {count}")
+    target.write_text(markup, encoding="utf-8")
 
 
 # The 30-phone pilot is an editorial RESEARCH PRIORITY, not an ordered
