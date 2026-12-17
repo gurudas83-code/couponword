@@ -469,21 +469,21 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         from re import findall
         path = Path(__file__).parent / "public/phones/under-15000/lava-virat-v1-5g/index.html"
         page = path.read_text(encoding="utf-8")
-        self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ["buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs"]
+        positions = [page.index(f'id="{name}"') for name in ids]
+        self.assertEqual(positions, sorted(positions))
         for value in ("LXX528", "itm11c9a497c9644", "itm3ccc431ccf8aa", "₹12,999", "₹13,999",
                       "not confirmed checkout prices", "10 W", "18 W", "up to 2.3 GHz",
-                      "does not state the adapter wattage", "Full India evidence and specifications"):
+                      "does not state the adapter wattage", "Full India specifications by category"):
             self.assertIn(value, page)
         self.assertIn('href="/phones/under-15000/lava-virat-v1-pro-5g/"', page)
-        self.assertLess(page.index('id="box-and-protection"'), page.index('id="before-you-pay"'))
+        self.assertLess(page.index('id="before-you-pay"'), page.index('id="box-and-protection"'))
         prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
         self.assertIn("itm371b7f48b3eb1", prices.split("</tr>")[1])
         self.assertIn("itm11c9a497c9644", prices.split("</tr>")[2])
+        self.assertLess(prices.index("itm371b7f48b3eb1"), prices.index("₹12,999"))
         self.assertEqual(prices.count("₹13,999"), 1)
         self.assertIn("These are not current prices.", prices)
-        self.assertIn('href="/phones/under-15000/lava-virat-v1-pro-5g/#prices"', page)
 
     def test_virat_shopper_panel_does_not_claim_unverified_market_data(self):
         path = Path(__file__).parent / "public/phones/under-15000/lava-virat-v1-5g/index.html"
@@ -630,6 +630,15 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertNotIn(AUDIT_IMAGE, page)
                     self.assertNotIn(AUDIT_IMAGE_LABEL, page)
+                elif card["model_key"] in {"lava|virat v1 5g", "motorola|moto g34 5g"}:
+                    hero = page.split('class="cw-final-section cw-final-overview"',1)[1].split("</section>",1)[0]
+                    self.assertIn('<strong>Verdict:</strong>',hero)
+                    self.assertIn('class="cw-final-highlights"',hero)
+                    self.assertIn("LXX528" if card["model_key"].startswith("lava|") else "PB1V0002IN",hero)
+                    self.assertNotIn(AUDIT_IMAGE,page)
+                    self.assertNotIn(AUDIT_IMAGE_LABEL,page)
+                    self.assertIn('id="box-and-protection"',page)
+                    self.assertLess(page.index('id="buyer-verdict"'),page.index('id="buyer-comparison"'))
                 elif card["model_key"] in {"realme|p1 5g", "poco|m7 5g", "poco|m7 pro"}:
                     hero = page.split('class="cw-final-section cw-final-overview"', 1)[1].split("</section>", 1)[0]
                     self.assertIn('<strong>Verdict:</strong>', hero)

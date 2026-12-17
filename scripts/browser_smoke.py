@@ -1092,24 +1092,29 @@ def run(root: Path):
                     page.get_by_role("link", name="Full 22 specifications and sources").click()
                     assert page.locator("#compare-boltt-ace-5g").count() == 1
                     print(f"PASS {width}px Boltt variant links, dated prices, specs and hybrid SIM FAQ")
-                    shark = "phones/under-15000/lava-shark-2-5g/"
-                    page.goto(url + shark, wait_until="domcontentloaded")
-                    hero = page.locator("main .review-hero")
-                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
-                    assert hero.locator("#shark-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    assert hero.locator("#shark-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    karbonn = "phones/under-15000/karbonn-rebel-4g/"
-                    page.goto(url + karbonn, wait_until="domcontentloaded")
-                    hero = page.locator("main .review-hero")
-                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
-                    assert hero.locator("#karbonn-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    assert hero.locator("#karbonn-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    c85 = "phones/under-15000/poco-c85-5g/"
-                    page.goto(url + c85, wait_until="domcontentloaded")
-                    hero = page.locator("main .review-hero")
-                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
-                    assert hero.locator("#c85-title").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    assert hero.locator("#c85-title + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
+                    for slug, title_id, claim in (
+                        ("lava-shark-2-5g", "shark-title", "6,000 mAh"),
+                        ("karbonn-rebel-4g", "karbonn-title", "7,000 mAh"),
+                        ("poco-c85-5g", "c85-title", "MZB0LVEIN"),
+                    ):
+                        page.goto(url + "phones/under-15000/" + slug + "/", wait_until="domcontentloaded")
+                        hero = page.locator("main .cw-final-overview")
+                        assert hero.locator("#" + title_id).is_visible(), (slug, width)
+                        assert claim in hero.inner_text(), (slug, width)
+                        assert hero.locator(".cw-final-highlights dt").count() >= 4, (slug, width)
+                        assert page.locator('main img[src*="india-budget-audit-3d"]').count() == 0, (slug, width)
+                        assert page.locator("#buyer-faq details").count() >= 3, (slug, width)
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width, (slug, width)
+                        assert hero.evaluate(r"""el => {
+                            const rgb = e => getComputedStyle(e).color.match(/\d+/g).map(Number);
+                            const bg = getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number);
+                            const lum = c => c.slice(0,3).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
+                                .reduce((n,v,i)=>n+v*[0.2126,0.7152,0.0722][i],0);
+                            return [el.querySelector('h1'),el.querySelector('p')].every(t=>{
+                                const x=lum(rgb(t)),y=lum(bg);
+                                return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)>=4.5;
+                            });
+                        }"""), (slug,width)
                     a6x = "phones/under-15000/oppo-a6x-5g/"
                     page.goto(url + a6x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x
