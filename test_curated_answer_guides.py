@@ -51,6 +51,25 @@ class CuratedAnswerTests(unittest.TestCase):
         self.assertIn("Test the lens, not just the phone", page)
         self.assertNotIn('id="ois-checkout-room"', (PUBLIC / "hi" / slug).read_text())
 
+    def test_combined_english_guide_answers_buyers_before_the_table(self):
+        slug = "answers/phone-under-25000-with-amoled-ois-and-8gb-ram/index.html"
+        en, hi = ((PUBLIC / prefix / slug).read_text() for prefix in ("", "hi"))
+        quick = en.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        for key in ("p3pro", "poco", "nothing"):
+            self.assertIn(f'href="#pick-{key}"', quick)
+            self.assertIn(ITEMS[key]["name"], quick)
+            self.assertIn(f'₹{ITEMS[key]["price"]:,}', quick)
+        self.assertEqual(quick.count("<li>"), 3)
+        self.assertIn("10 Dec 2026", quick)
+        self.assertIn("only ₹1 left", quick)
+        self.assertIn("not live offers", quick)
+        aid = en.split('id="combined-spec-checks"', 1)[1].split("</div>", 1)[0]
+        for phrase in ("120 Hz LCD", "(EIS) alone", "4 GB + 4 GB virtual RAM", "/phones/under-25000/#u25-cost"):
+            self.assertIn(phrase, aid)
+        self.assertNotIn('id="combined-spec-picks"', hi)
+        self.assertNotIn('id="combined-spec-checks"', hi)
+        self.assertNotIn("What to check first, by need", en)
+
     def test_hindi_three_spec_guide_checks_the_exact_variant(self):
         slug = "answers/phone-under-25000-with-amoled-ois-and-8gb-ram/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text() for prefix in ("hi", ""))
