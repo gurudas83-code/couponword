@@ -1,4 +1,5 @@
 """Price and use-case layout for the existing Moto G45 5G India audit."""
+from datetime import date as calendar_date
 from html import escape
 
 TITLE = "Moto G45 5G price in India: variants and box charger"
@@ -21,6 +22,8 @@ def supports(model, observation):
 def detail(model, hub, sheet, sources, *, observation, image, alt, caption):
     variant, amount, date, url = observation
     name, day, retailer = escape(model["name"]), escape(date), escape(url)
+    observed = calendar_date.fromisoformat(date)
+    readable = f"{observed.day} {observed:%b %Y}"
     maker, other = escape(model["manufacturer"]), escape(model["secondary_listing"])
     return f"""
 <style>
@@ -28,7 +31,7 @@ def detail(model, hub, sheet, sources, *, observation, image, alt, caption):
 .u15 .g45-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .g45-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .g45-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
@@ -36,18 +39,18 @@ def detail(model, hub, sheet, sources, *, observation, image, alt, caption):
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
 <div><h1>{name} price in India and variants</h1>
-<p>Flipkart listed <strong>{escape(variant)}</strong> at <strong>₹{amount:,}</strong> on <time datetime="{day}">{day} IST</time>, before bank or exchange discounts. This dated listing is not today's price or a checkout quote.</p></div>
+<p>Both India memory options have 128 GB of storage. Match the RAM and colour on the retailer page. The Moto G45 5G also has stereo speakers and a 3.5 mm headphone jack.</p></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
-<div class="g45-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>India variants and dated listing evidence</caption><thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">4 GB + 128 GB</th><td><a href="{other}">Check the Viva Magenta listing</a>; no current price verified</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB · Brilliant Green</th><td><a href="{retailer}">₹{amount:,}</a> · {day} IST (dated reference)</td><td>No exact price verified</td></tr></tbody></table></div>
-<p id="buyer-variants">Both variants have 128 GB. Choose 8 GB if you switch between apps often or want Smart Connect, which Motorola <a href="{LAUNCH}">listed for the 8 GB variant at launch</a>. Stock, delivery and the payable price were not verified at checkout.</p>
-<details><summary>Historical launch prices</summary><p><a href="{escape(model["launch_source"])}">India launch {escape(model["launch_date"])}</a> · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} That conditional launch price is not a current offer.</p></details></section>
-<section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
-<p>No current instant bank discount or coupon is verified for this exact variant. Compare the final amount before applying optional exchange or card benefits.</p>
-<p><a class="compare-button" href="{retailer}">Check latest price on Flipkart: Brilliant Green 8/128 GB</a></p></section>
+<div class="g45-scroll" tabindex="0" role="region" aria-label="{name} variants and store links"><table>
+<caption>Exact India variants and where to check prices</caption><thead><tr><th scope="col">Variant</th><th scope="col">Store link</th></tr></thead>
+<tbody><tr><th scope="row">4 GB + 128 GB · Viva Magenta</th><td><a href="{other}">Check price on Flipkart</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB · Brilliant Green</th><td><a class="compare-button" href="{retailer}">Check price on Flipkart</a></td></tr></tbody></table></div>
+<p id="buyer-variants">Choose 8 GB if you switch between apps often or want Smart Connect, which Motorola <a href="{LAUNCH}">listed for the 8 GB variant at launch</a>. <a href="{maker}">See Motorola India specifications</a>.</p>
+<details id="g45-saved-store-price"><summary>Earlier Flipkart price ★</summary><p>{escape(variant)}: <a href="{retailer}">₹{amount:,}</a> on <time datetime="{day}">{readable} IST</time>, before bank or exchange discounts. This is a dated record, not today’s price or a checkout quote. Stock, delivery and the payable price were not verified at checkout.</p></details>
+<details id="g45-launch-prices"><summary>Historical launch prices ★</summary><p><a href="{escape(model["launch_source"])}">India launch {escape(model["launch_date"])}</a> · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} Those are not current offers.</p></details></section>
+<section id="bank-offers"><h2>Bank offers and coupons</h2>
+<p>No current instant bank discount or coupon is verified for this exact variant. Compare the final amount before applying optional exchange or card benefits.</p></section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="g45-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You use wired earphones but still want stereo speakers for videos. <a href="{maker}">Motorola India</a> lists both stereo speakers and a 3.5 mm jack.</li>
@@ -80,7 +83,7 @@ def detail(model, hub, sheet, sources, *, observation, image, alt, caption):
 <p>The G34 is another HD+ 120 Hz-class phone with stereo speakers. Do not declare a speed winner from processor names. Compare the P1 if you prefer a sharper AMOLED panel; verify the final price and exact variant for both alternatives.</p>
 <div class="g45-scroll" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}moto-g34-5g/">Moto G34 5G</a></th><th scope="col"><a href="{hub}realme-p1-5g/">realme P1 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated listing above</td><td>See dated price on its page</td><td>See dated price on its page</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check store prices</a></td><td><a href="{hub}moto-g34-5g/">Check store prices</a></td><td><a href="{hub}realme-p1-5g/#india-price-availability">Check store prices</a></td></tr>
 <tr><th scope="row">Processor</th><td>Snapdragon 6s Gen 3</td><td>Snapdragon 695</td><td>Dimensity 7050</td></tr>
 <tr><th scope="row">Camera</th><td>50 + 2 MP rear · 16 MP front</td><td>50 + 2 MP rear · 16 MP front</td><td>50 + 2 MP rear · 16 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>5,000 mAh</td><td>5,000 mAh</td><td>5,000 mAh typical</td></tr></tbody></table></div>
