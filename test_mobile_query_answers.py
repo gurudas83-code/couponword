@@ -224,6 +224,17 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_english_25k_charging_labels_dated_prices_and_rated_watts(self):
+        page = (PUBLIC / "answers/fast-charging-phone-under-25000/index.html").read_text(encoding="utf-8")
+        answer = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("13 December 2026 Flipkart check", answer)
+        self.assertIn("current delivered price", answer)
+        compare = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("Maker-rated wired charging", compare)
+        self.assertIn("output rating, not a measurement", compare)
+        self.assertIn("similar temperatures", compare)
+        self.assertIn("Older specification records, not a price shortlist", compare)
+
     def test_hindi_25k_charging_checks_existing_charger_and_links_exact_records(self):
         path = "answers/fast-charging-phone-under-25000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
