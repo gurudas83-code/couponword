@@ -95,6 +95,12 @@ class HomepageLayoutTests(HomepagePicksTests):
         older = with_fresh_price(card, {"a": (date(2026, 10, 1), -1, "Flipkart", 4, 128)})
         self.assertIs(older, card)
 
+    def test_check_dates_use_the_indian_calendar_day(self):
+        from datetime import date
+        from python.homepage_picks import india_day
+        self.assertEqual(india_day("2026-12-16T20:23:00+00:00"), date(2026, 12, 17))
+        self.assertEqual(india_day("2026-11-19"), date(2026, 11, 19))
+
     def test_search_helpers(self):
         import subprocess
         root = Path(__file__).resolve().parent

@@ -54,6 +54,18 @@ def reference(card: dict) -> tuple[int, str, str] | None:
     return price, retailer, f"{int(d)} {months[int(m) - 1]} {y}"
 
 
+def india_day(stamp) -> date | None:
+    """Calendar day in India for a saved check; stored times are often in UTC."""
+    text = str(stamp or "")
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return date.fromisoformat(text[:10]) if re.match(r"\d{4}-\d{2}-\d{2}", text) else None
+    if len(text) > 10 and moment.tzinfo:
+        moment = moment.astimezone(timezone(timedelta(hours=5, minutes=30)))
+    return moment.date()
+
+
 def freshest_prices(output: Path) -> dict:
     """Cheapest in-stock exact variant from each phone's newest saved store check.
 
@@ -64,12 +76,11 @@ def freshest_prices(output: Path) -> dict:
 
     def add(key, offer, variant):
         memory = re.match(r"(\d+)GB RAM / (\d+)GB\b", str(variant or ""))
-        stamp = re.match(r"\d{4}-\d{2}-\d{2}", str(offer.get("observed_at") or ""))
+        day = india_day(offer.get("observed_at"))
         price, store = offer.get("price"), str(offer.get("retailer") or "").lower()
-        if (store not in ("flipkart", "croma") or offer.get("availability") != "in_stock" or not memory or not stamp
+        if (store not in ("flipkart", "croma") or offer.get("availability") != "in_stock" or not memory or not day
                 or offer.get("conditional_price") or type(price) not in (int, float) or price <= 0):
             return
-        day = date.fromisoformat(stamp.group(0))
         row = (day, -int(price), store.title(), int(memory.group(1)), int(memory.group(2)))
         if key not in found or row[:2] > found[key][:2]:
             found[key] = row
@@ -277,11 +288,14 @@ def brand_row(output: Path) -> str:
     page = output / "phones/all/index.html"
     if not page.is_file():
         return ""
-    brands = re.findall(r'id="(brand-[a-z0-9-]+)".*?<h2>([^<]+?)\s*<small>(\d+) phones</small></h2>',
+    brands = re.findall(r'id="(brand-[a-z0-9-]+)".*?<h2>([^<]+?)\s*<small>(\d+) phones?</small></h2>',
                         page.read_text(encoding="utf-8"), re.S)
     brands.sort(key=lambda b: (-int(b[2]), b[1].lower()))
-    links = "".join(f'<a href="/phones/all/#{esc(a)}">{esc(html.unescape(n))} <small>{c}</small></a>' for a, n, c in brands[:12])
-    return f'<h3>Phones by brand</h3><nav class="cw-brand-row" aria-label="Phones by brand">{links}</nav>' if links else ""
+    total = sum(int(b[2]) for b in brands)
+    links = "".join(f'<a href="/phones/all/#{esc(a)}">{esc(html.unescape(n))} <small>{c}</small></a>'
+                    for a, n, c in brands if int(c) >= 4)
+    links += f'<a class="cw-brand-all" href="/phones/all/">All {total} phones, {len(brands)} brands</a>'
+    return f'<h3>Phones by brand</h3><nav class="cw-brand-row" aria-label="Phones by brand">{links}</nav>'
 
 
 FULL_COMPARISONS = (
@@ -357,6 +371,13 @@ def inject(output: Path) -> None:
                    "Open a model to see its specifications and sources.") if count else "Browse the linked phone research collections."
     markup = markup.replace(RECENT_MARKER, cards, 1).replace(
         RECENT_DEFAULT, f'<p id="mobileResearchNewCount">{count_label}</p>', 1)
+    # Say how many phones each button opens, so the two add up to the count above.
+    for name, old, new in (("india_recent_manufacturer_research", "See all new phones", "See {} new phones"),
+                           ("india_sales_eight_research", "See phones from India market reports", "See {} phones from market reports")):
+        source = output / "data" / f"{name}.json"
+        if source.is_file() and markup.count(old) == 1:
+            found = len(json.loads(source.read_text(encoding="utf-8"))["model_cards"])
+            markup = markup.replace(old, new.format(found), 1)
     # Answer routes are generated after early publication-policy validation.
     # Keep this shortcut in the rendered homepage, only when the target exists.
     hindi_5g_guide = "/hi/answers/5g-mobile-under-30000/"

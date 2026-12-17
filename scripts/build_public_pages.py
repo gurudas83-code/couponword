@@ -140,41 +140,11 @@ def _prune_unverified_product_sitemap_entries(destination: Path) -> None:
 
 
 def _render_verified_homepage_counts(destination: Path) -> None:
-    """Never publish stale marketing counts when the generated research data changes.
-
-    These are model research coverage counts, not performance-ranked models,
-    validated retail SKUs, offers, or current-buyability totals.
-    """
-    catalogue = json.loads(
-        (destination / "data/mobile_research_catalogue.json").read_text(encoding="utf-8")
-    )
-    cards = list(catalogue["model_cards"])
-    for filename in ("india_sales_eight_research", "india_recent_manufacturer_research"):
-        intake = json.loads((destination / "data" / f"{filename}.json").read_text(encoding="utf-8"))
-        cards.extend(intake["model_cards"])
-    if len({card["model_key"] for card in cards}) != len(cards):
-        raise RuntimeError("Duplicate public model identity in homepage metrics")
-    audit_file = destination / "data/india_18_budget_phone_research.json"
-    if audit_file.is_file():
-        audit = json.loads(audit_file.read_text(encoding="utf-8"))
-        audited = audit["model_cards"] + audit.get("current_review_cards", [])
-        by_identity = {card["model_key"]: card for card in cards}
-        for row in audited:
-            card = by_identity.get(row["model_key"])
-            if card:
-                card["specifications"] = (row["specifications"] if row.get("current_budget_review")
-                                           else {**row["specifications"], **(card.get("specifications") or {})})
-            else:
-                by_identity[row["model_key"]] = row
-        cards = list(by_identity.values())
-    # The two source-linked flagship phone pages published with the vivo X500
-    # Pro vs iPhone 18 Pro comparison are standalone research entries rather
-    # than rows in the 232-card catalogue feeds. Keep the homepage total in
-    # sync with what visitors can actually open on the site.
-    standalone_phone_pages = 2
+    """Homepage totals come from the one phone list, so they always agree with it."""
+    directory = json.loads((destination / "data/phone_directory.json").read_text(encoding="utf-8"))
     counts = {
-        "Phone research entries": len(cards) + standalone_phone_pages,
-        "With sourced specifications": sum(bool(card.get("specifications")) for card in cards),
+        "Phones listed": directory["count"],
+        "With sourced specifications": directory["with_specs"],
         "Practical buying guides": len(
             json.loads((ROOT / "data/phone-guides.json").read_text(encoding="utf-8"))["pages"]
         ),
@@ -778,7 +748,6 @@ def build(output: Path) -> Path:
     # stay untouched, and the existing public search overlays duplicate IDs.
     from python.india_18_budget_phone_audit import publish as publish_eighteen_audit
     publish_eighteen_audit(output)
-    _render_verified_homepage_counts(output)
 
     from scripts.daily_phone_prices import publish as publish_daily_phone_prices
     publish_daily_phone_prices(output, os.environ.get("CW_DAILY_PRICE_SNAPSHOT"))
@@ -796,15 +765,16 @@ def build(output: Path) -> Path:
     from python.mobile_query_answers import publish_answers
     publish_answers(output)
     # One place that lists every researched phone (and the assistant's name -> page map).
+    from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
+    publish_x500_iphone_comparison(output)
     from python.phone_repository import publish_repository
     publish_repository(output)
+    _render_verified_homepage_counts(output)
 
     # Publish the exact, source-linked flagship pages requested for the current
     # vivo X500 Pro vs iPhone 18 Pro comparison. Keep this before sitemap and
     # internal-link reconciliation so the routes are audited like every other
     # public page.
-    from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
-    publish_x500_iphone_comparison(output)
     from python.coupon_world_audit13 import add_hub_links
     add_hub_links(output)
 

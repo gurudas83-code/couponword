@@ -80,21 +80,13 @@ class PublicationPolicyTests(unittest.TestCase):
 
     def test_homepage_numbers_match_generated_public_research(self):
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
-        data = json.loads((PUBLIC / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
-        cards = data["model_cards"]
-        for filename in ("india_sales_eight_research", "india_recent_manufacturer_research"):
-            intake = json.loads((PUBLIC / "data" / f"{filename}.json").read_text(encoding="utf-8"))
-            cards.extend(intake["model_cards"])
-        self.assertEqual(len({card["model_key"] for card in cards}), len(cards))
-        audited = json.loads((PUBLIC / "data/india_18_budget_phone_research.json").read_text(encoding="utf-8"))
-        by_key = {card["model_key"]: bool(card.get("specifications")) for card in cards}
-        for model in audited["model_cards"] + audited.get("current_review_cards", []):
-            key = model["model_key"]
-            by_key[key] = by_key.get(key, False) or bool(model["specifications"])
+        listing = (PUBLIC / "phones/all/index.html").read_text(encoding="utf-8")
+        phones = listing.split('<article class="repo-phone"')[1:]
+        with_specs = [p for p in phones if "Specifications are being checked" not in p]
         guides = json.loads((Path(__file__).resolve().parent / "data/phone-guides.json").read_text(encoding="utf-8"))
         values = (
-            ("Phone research entries", len(by_key) + 2),
-            ("With sourced specifications", sum(by_key.values())),
+            ("Phones listed", len(phones)),
+            ("With sourced specifications", len(with_specs)),
             ("Practical buying guides", len(guides["pages"])),
         )
         for label, value in values:

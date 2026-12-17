@@ -15,7 +15,7 @@ class PhoneRepositoryTests(unittest.TestCase):
 
     def test_every_phone_listed_once_with_a_working_link(self):
         cards = re.findall(r'<article class="repo-phone" id="([^"]+)"', self.html)
-        self.assertGreaterEqual(len(cards), 260)
+        self.assertGreaterEqual(len(cards), 240)  # the homepage says "240+"
         self.assertEqual(len(cards), len(set(cards)))
         self.assertIn(f"all {len(cards)} phones", self.html)
         for entry in self.directory["phones"].values():
@@ -24,6 +24,44 @@ class PhoneRepositoryTests(unittest.TestCase):
                 self.assertIn(f'id="{url.split("#", 1)[1]}"', self.html)
             else:
                 self.assertTrue((PUBLIC / url.strip("/") / "index.html").is_file(), url)
+
+    def test_a_colour_or_memory_version_is_not_counted_as_another_phone(self):
+        import html
+        names = [html.unescape(re.sub("<[^>]+>", "", n)) for n in re.findall(r"<h3>(.*?)</h3>", self.html)]
+        variant = re.compile(r"\b\d+\s*(?:GB|TB)\b|\b(?:Smartphone|Mobile|Violet|Velvet|Moonlight|Sapphire|Bahama|"
+                             r"Midnight|Frost|Thunder|Black|Blue|Green|Silver|Gold|White|Grey|Gray|Purple)\b", re.I)
+        self.assertEqual([n for n in names if variant.search(n)], [])
+        # "X" beside "X 5G" must be two different phones, confirmed here by name.
+        low = {n.casefold() for n in names}
+        pairs = {n for n in low if n + " 5g" in low}
+        self.assertEqual(pairs, {"lava bold n2", "lava virat v1"})
+
+    def test_every_published_phone_page_is_listed(self):
+        linked = set(re.findall(r'href="(/phones/[^"#]+)"', self.html))
+        names = {u["url"] for u in self.directory["phones"].values()}
+        for route in ("phones", "phones/under-15000"):
+            for page in (PUBLIC / route).glob("*/index.html"):
+                text = page.read_text(encoding="utf-8")
+                url = "/" + page.parent.relative_to(PUBLIC).as_posix() + "/"
+                if "Full Specifications" in text.split("</h1>")[0] and "noindex" not in text:
+                    self.assertTrue(url in linked or url in names, url)
+
+    def test_brand_totals_match_the_cards_and_the_homepage(self):
+        home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+        total = 0
+        for anchor, body in re.findall(r'<section class="repo-brand" id="([^"]+)">(.*?)</section>', self.html, re.S):
+            shown = int(re.search(r"<small>(\d+) phones?</small>", body).group(1))
+            self.assertEqual(shown, body.count('<article class="repo-phone"'), anchor)
+            total += shown
+            if shown >= 4:
+                self.assertRegex(home, rf'#{anchor}">[^<]+<small>{shown}</small>')
+        self.assertEqual(total, self.directory["count"])
+        self.assertIn(f"All {total} phones", home)
+
+    def test_4g_phones_are_not_labelled_5g(self):
+        for name, body in re.findall(r'data-name="([^"]+)">(.*?)</article>', self.html, re.S):
+            if name.endswith(" 4g"):
+                self.assertNotIn("<span>Network</span> 5G", body, name)
 
     def test_oem_press_photo_has_exact_model_attribution_and_local_asset(self):
         path = "/assets/phone-photos/google-pixel-8a-oem.webp"
