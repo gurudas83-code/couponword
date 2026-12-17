@@ -12,6 +12,8 @@ from python import phone_final_boltt as boltt
 from python import phone_final_next as upcoming
 from python import phone_final_more as more
 from python import phone_final_budget_next as budget_next
+from python import phone_final_budget_last as budget_last
+from python import phone_final_mirrors as mirrors
 from python import phone_final_pilot_samsung as samsung
 
 ROUTES = {
@@ -23,6 +25,8 @@ ROUTES = {
     **{f"phones/under-15000/{slug}/": transform for slug, transform in upcoming.TRANSFORMS.items()},
     **{f"phones/under-15000/{slug}/": transform for slug, transform in more.TRANSFORMS.items()},
     **{f"phones/under-15000/{slug}/": transform for slug, transform in budget_next.TRANSFORMS.items()},
+    **{f"phones/under-15000/{slug}/": transform for slug, transform in budget_last.TRANSFORMS.items()},
+    **{f'{"hi/" if hindi else ""}phones/{slug}/': (lambda html, slug=slug, hindi=hindi: mirrors.transform(html, slug, hindi)) for slug in mirrors.DATA for hindi in (False, True)},
     "phones/samsung-galaxy-a06-5g/": lambda html: samsung.transform(html, False),
     "hi/phones/samsung-galaxy-a06-5g/": lambda html: samsung.transform(html, True),
 }
