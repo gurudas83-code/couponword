@@ -529,12 +529,13 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_oneplus_13r_buying_guide_compares_the_correct_india_models(self):
         page = (PUBLIC / "phones/oneplus-13r/index.html").read_text(encoding="utf-8")
-        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
+        self.assertLess(page.index('id="buyer-variants"'), page.index('id="specifications"'))
+        self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
         comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
-        for value in ('/phones/oneplus-12/', '/phones/oneplus-13/', '2× optical',
-                      '3× telephoto', '6,000 mAh typical', '50 W wireless',
-                      'www.oneplus.in/13r/specs', 'www.oneplus.in/12/specs', 'www.oneplus.in/13/specs'):
+        for value in ('/phones/oneplus-12/', '/phones/oneplus-13/', '3× telephoto', '50 W wireless', 'www.oneplus.in/12/specs', 'www.oneplus.in/13/specs'):
             self.assertIn(value, comparison)
+        for fact in ("2× optical", "6,000 mAh typical equivalent", "www.oneplus.in/13r/specs"):
+            self.assertIn(fact, page)
         self.assertNotIn("₹", comparison)
         self.assertNotIn('"@type": "Offer"', page)
         self.assertIn('rel="canonical" href="https://coupon-world.in/phones/oneplus-13r/"', page)
@@ -1017,14 +1018,17 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_signature_27_answers_each_question_once(self):
         from html import escape
+        from python.phone_final_premium import S27_CORE
         from python.signature27_page import DESCRIPTION, FAQ, SPECS, TITLE
         page = (PUBLIC / "phones/new-india-mobiles/motorola-signature-27/index.html").read_text(encoding="utf-8")
         questions = [question for question, _ in FAQ]
         labels = [row[1] for row in SPECS]
         self.assertEqual(len(questions), len(set(questions)))
         self.assertEqual(len(labels), len(set(labels)))
-        for question, answer in FAQ:
-            self.assertEqual(page.count(f"<summary>{escape(question)}</summary>"), 1, question)
+        self.assertEqual(len(S27_CORE), 6)
+        for i, (question, answer) in enumerate(FAQ):
+            expected = "summary" if i in S27_CORE else "h3"
+            self.assertEqual(page.count(f"<{expected}>{escape(question)}</{expected}>"), 1, question)
             self.assertIn(f"<p>{escape(answer)}</p>", page)
         for _, label, value, _, _ in SPECS:
             self.assertEqual(page.count(f"<span>{escape(label)}</span>"), 1, label)
@@ -1057,7 +1061,7 @@ class ResearchSeoTests(unittest.TestCase):
     def test_oneplus_12_buying_guide_keeps_india_zooms_and_variants_distinct(self):
         for prefix in ("", "hi/"):
             page = (PUBLIC / f"{prefix}phones/oneplus-12/index.html").read_text(encoding="utf-8")
-            for item in ('id="buyer-verdict"', 'id="buyer-comparison"', "3×", "6×", "220 g", "206 g", "16 GB + 512 GB",
+            for item in ('id="buyer-verdict"', 'id="buyer-comparison"', "3×", "6×", "220 g" if not prefix else "220 ग्राम", "206 g" if not prefix else "206 ग्राम", "16 GB + 512 GB",
                          "https://www.oneplus.in/12/specs", "https://www.oneplus.in/13r/specs", "https://www.oneplus.in/13/specs",
                          f'/{prefix}phones/oneplus-13r/', f'/{prefix}phones/oneplus-13/'):
                 self.assertIn(item, page)
@@ -1222,13 +1226,17 @@ class ResearchSeoTests(unittest.TestCase):
                 route = "phones/" + slug + "/"
                 page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
+                if slug == "oneplus-13":
+                    self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
+                else:
+                    self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
                 self.assertLess(page.index('id="buyer-variants"'), page.index('id="specifications"'))
                 comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
                 for wanted_text in (rival_a, rival_b, "India specification source"):
                     self.assertIn(wanted_text, comparison)
                 self.assertIn(evidence, page)
-                faq = page.split("<h2>Buyer FAQ</h2>", 1)[1].split("</section>", 1)[0]
+                faq_anchor = 'id="buyer-faq"' if slug == "oneplus-13" else "<h2>Buyer FAQ</h2>"
+                faq = page.split(faq_anchor, 1)[1].split("</section>", 1)[0]
                 self.assertEqual(faq.count("<summary>"), 3)
                 self.assertNotIn("FAQPage", page)
                 self.assertNotIn('"@type": "Offer"', page)
