@@ -1152,7 +1152,49 @@ def run(root: Path):
                         detail_route = "phones/under-15000/" + slug + "/"
                         page.goto(url + detail_route, wait_until="domcontentloaded")
                         assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + detail_route
-                        five_section = slug in {"moto-g45-5g", "poco-m7-5g", "poco-m7-pro-5g"} or (
+                        if slug == "moto-g45-5g":
+                            assert page.locator("main h1").count() == 1
+                            assert page.locator(".cw-final-highlights dt").count() == 5
+                            assert page.locator('main img[src*="india-budget-audit-3d"]').count() == 0
+                            assert page.locator("#buyer-verdict li").count() == 4
+                            assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                            assert page.evaluate("""() => {
+                                const ids = ['buyer-verdict','india-price-availability','bank-offers','specs','buyer-comparison','g45-ownership'];
+                                const nodes = ids.map(id => document.getElementById(id));
+                                return nodes.every((node,i) => node && (!i ||
+                                    nodes[i-1].compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING));
+                            }""")
+                            spec = page.locator("#india-phone-evidence-audit")
+                            assert spec.get_attribute("open") is None
+                            spec.locator(":scope > summary").press("Enter")
+                            assert spec.locator(".cw-spec-sheet").is_visible()
+                            assert spec.locator(".spec-group").count() >= 4
+                            assert spec.get_by_text("Checked observation:", exact=True).count() == 0
+                            assert page.locator('nav[aria-label="Breadcrumb"] a[href="/phones/under-15000/"]').count() == 1
+                            table = page.locator("#india-price-availability table")
+                            assert table.locator("tbody tr").count() == 2
+                            assert table.locator('tr:has-text("Viva Magenta") a[href*="itma7339032613f8"]').is_visible()
+                            assert table.locator('tr:has-text("Brilliant Green") a[href*="itm4f3bbebe58a57"]').is_visible()
+                            assert "₹11,999" not in table.inner_text()
+                            assert page.locator("#india-price-availability a.compare-button").evaluate_all(
+                                "links => links.length === 3 && links.every(link => link.getBoundingClientRect().height >= 44)"
+                            )
+                            saved = page.locator("#g45-saved-store-price")
+                            assert saved.get_attribute("open") is None and not saved.locator("p").is_visible()
+                            saved.locator("summary").press("Enter")
+                            assert saved.locator('time[datetime="2026-12-12"]').is_visible()
+                            assert "₹11,999" in saved.inner_text() and "not today’s price" in saved.inner_text()
+                            assert page.locator("#g45-launch-prices").get_attribute("open") is None
+                            assert page.locator("#box-and-protection").evaluate("(e) => e.parentElement.id") == "g45-ownership"
+                            assert page.locator("#before-you-pay").evaluate("(e) => e.parentElement.id") == "g45-ownership"
+                            assert page.locator("#buyer-faqs details").count() == 5
+                            faq = page.locator("#buyer-faqs details").first
+                            faq.locator("summary").press("Enter")
+                            assert faq.get_attribute("open") is not None and "8 GB only" in faq.inner_text()
+                            assert "doesn't guarantee coverage" in page.locator("#buyer-faqs details").last.text_content()
+                            print(f"PASS {width}px {slug} safe model layout, collapsible sources, exact prices and FAQ")
+                            continue
+                        five_section = slug in {"poco-m7-5g", "poco-m7-pro-5g"} or (
                             slug == "realme-p1-5g" and page.locator("#price-first-specs").count() == 1
                         )
                         if five_section:
@@ -1172,25 +1214,14 @@ def run(root: Path):
                             assert page.locator("#india-price-availability tbody tr").count() == (3 if slug == "realme-p1-5g" else 2)
                             assert page.locator("#india-price-availability time").evaluate_all(
                                 "(nodes) => nodes.map(n => n.dateTime)"
-                            ) == (["2026-12-12"] if slug in {"moto-g45-5g", "realme-p1-5g"} else ["2026-12-12", "2026-12-05"])
+                            ) == (["2026-12-12"] if slug == "realme-p1-5g" else ["2026-12-12", "2026-12-05"])
                             assert page.evaluate("""() => {
                                 const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
                                 return price.id === 'india-price-availability' && price.nextElementSibling.id === 'bank-offers'
                                     && price.nextElementSibling.nextElementSibling.id === 'buyer-verdict'
                                     && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
                             }""")
-                            if slug == "moto-g45-5g":
-                                table = page.locator("#india-price-availability table")
-                                assert table.locator('tr:has-text("Viva Magenta") a[href*="itma7339032613f8"]').is_visible()
-                                assert table.locator('tr:has-text("Brilliant Green") a[href*="itm4f3bbebe58a57"]').is_visible()
-                                assert "₹11,999" not in table.inner_text()
-                                saved = page.locator("#g45-saved-store-price")
-                                assert not saved.locator("p").is_visible()
-                                saved.locator("summary").press("Enter")
-                                assert saved.locator('time[datetime="2026-12-12"]').is_visible()
-                                assert "₹11,999" in saved.inner_text() and "not today’s price" in saved.inner_text()
-                                assert page.locator("#g45-launch-prices").get_attribute("open") is None
-                            elif slug == "realme-p1-5g":
+                            if slug == "realme-p1-5g":
                                 assert page.locator('#india-price-availability table a[href*="itmae4447062b5b5"]').is_visible()
                                 assert page.locator('#india-price-availability table a[href*="itm855b3041eb227"]').is_visible()
                                 assert "₹13,999" not in page.locator("#india-price-availability table").inner_text()
@@ -1218,8 +1249,6 @@ def run(root: Path):
                         faq = page.locator("#buyer-faqs details").first
                         faq.locator("summary").press("Enter")
                         assert faq.get_attribute("open") is not None
-                        if slug == "moto-g45-5g":
-                            assert "8 GB only" in faq.inner_text()
                         print(f"PASS {width}px {slug} buyer order, six specs and FAQ")
 
                     cmf_route = "phones/under-15000/cmf-phone-1/"
