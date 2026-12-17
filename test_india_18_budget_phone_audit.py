@@ -269,6 +269,16 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         for text in ("₹11,999", "2026-12-12", "Brilliant Green", "20 W box adapter",
                      "18 W phone input", "Smart Connect for 8 GB only", "tilted dripping water"):
             self.assertIn(text, page)
+        self.assertEqual(page.count("₹11,999"), 1)
+        area = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        table = area.split("</table>", 1)[0]
+        self.assertIn("4 GB + 128 GB · Viva Magenta", table)
+        self.assertIn("8 GB + 128 GB · Brilliant Green", table)
+        self.assertEqual(table.count("Check price on Flipkart"), 2)
+        self.assertNotIn("₹", table)
+        self.assertIn("Earlier Flipkart price ★", area)
+        self.assertIn("Historical launch prices ★", area)
+        self.assertIn("12 Dec 2026 IST", area)
         self.assertNotIn("2026-12-05", page)
         self.assertNotIn('"@type": "Offer"', page)
 
