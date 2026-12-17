@@ -1,8 +1,11 @@
 """Price-first buyer layout for the existing Samsung Galaxy M35 5G India audit."""
+from datetime import date
 from html import escape
 
 TITLE = "Samsung Galaxy M35 5G price in India: variants and charger"
 META = "Compare Galaxy M35 5G India variants, the dated Thunder Grey listing, 6,000 mAh battery and separate 25 W wall charger."
+FLIPKART_GREY_8 = "https://www.flipkart.com/samsung-galaxy-m35-5g-thunder-grey-128-gb/p/itme75c2fc428d00"
+SAMSUNG_BLUE_256 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m35-5g-dark-blue-256gb-sm-m356bdbgins/buy/"
 M36 = "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m36-5g-velvet-black-128gb-sm-m366bzkbins/"
 
 
@@ -10,7 +13,9 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
     if model["exact_variant"] != "6/128 Thunder Grey SM-M356BZABINS":
         raise ValueError("Galaxy M35 5G price evidence must match the Thunder Grey 6/128 GB India variant")
     amount = model["observed_inr"]
-    date = escape(checked)
+    day = escape(checked)
+    observed = date.fromisoformat(checked)
+    readable = f"{observed.day} {observed:%b %Y}"
     flip = escape(model["listing"])
     maker = escape(model["manufacturer"])
     launch = escape(model["launch_source"])
@@ -21,7 +26,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 .u15 .m35-scroll table,.u15 #price-first-specs{{min-width:0;overflow-wrap:anywhere}}
 .u15 .m35-scroll caption{{text-align:left;padding:.6rem;font-weight:700}}
 .u15 #buyer-comparison table{{min-width:32rem}}
-.u15 #bank-offers .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
+.u15 #india-price-availability .compare-button{{display:inline-flex;align-items:center;min-height:44px;color:#fff}}
 .u15 #specs summary{{cursor:pointer;padding:.55rem 0}}
 .u15 .m35-choices{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}}
 @media(max-width:520px){{.u15 #india-price-availability :is(td,th){{padding:.4rem}}}}
@@ -29,20 +34,21 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="{hub}">Phones under ₹15,000</a> / <span aria-current="page">{name}</span></nav>
 <div class="audit-phone-name-row audit-phone-name-detail">
 <div><h1>{name} price in India and variants</h1>
-<p>The <time datetime="{date}">{date} (IST)</time> Flipkart check recorded ₹{amount:,} for Thunder Grey, 6 GB / 128 GB. That was above ₹15,000. It was a listing observation, not today's price or a checkout quote.</p></div>
+<p>Start with the exact RAM and storage. The M35 pairs a 6,000 mAh typical battery with a Full HD+ Super AMOLED screen; Samsung sells the 25 W wall adapter separately.</p></div>
 <figure class="audit-phone-illustration"><img src="{escape(image)}" alt="{escape(alt)}" width="128" height="96" loading="eager" decoding="async"></figure></div>
 <section id="india-price-availability"><h2>{name} price and India variants</h2>
-<div class="m35-scroll" tabindex="0" role="region" aria-label="{name} variant prices"><table>
-<caption>India variants and dated listing evidence</caption>
-<thead><tr><th scope="col">Variant</th><th scope="col">Flipkart price</th><th scope="col">Amazon price</th></tr></thead>
-<tbody><tr><th scope="row">6 GB + 128 GB · Thunder Grey<br>SM-M356BZABINS</th><td><a href="{flip}">₹{amount:,}</a> · {date} IST (older reference)</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 128 GB</th><td>No exact price verified</td><td>No exact price verified</td></tr>
-<tr><th scope="row">8 GB + 256 GB</th><td>No exact price verified</td><td>No exact price verified</td></tr></tbody></table></div>
-<p id="buyer-variants">Choose 256 GB for extra space for offline videos, or compare both 128 GB variants if you only need more physical RAM. The dated listing was from TWO SHADES OF BLACK on Flipkart. No checkout PIN was verified. Check current stock and delivery before ordering.</p>
-<details><summary>Historical launch prices</summary><p><a href="{launch}">India launch {escape(model["launch_date"])}</a> · first sale {escape(model["sale_date"])}. Historical launch price: {escape(model["historical_launch_price"])} Those launch discounts are not current offers.</p></details></section>
+<div class="m35-scroll" tabindex="0" role="region" aria-label="{name} variants and store links"><table>
+<caption>Exact India variants and where to check prices</caption>
+<thead><tr><th scope="col">Variant</th><th scope="col">Store link</th></tr></thead>
+<tbody><tr><th scope="row">6 GB + 128 GB · Thunder Grey<br>SM-M356BZABINS</th><td><a class="compare-button" href="{flip}">Check price on Flipkart</a></td></tr>
+<tr><th scope="row">8 GB + 128 GB · Thunder Grey</th><td><a href="{FLIPKART_GREY_8}">Check price on Flipkart</a></td></tr>
+<tr><th scope="row">8 GB + 256 GB · Dark Blue</th><td><a href="{SAMSUNG_BLUE_256}">Check Samsung India</a></td></tr></tbody></table></div>
+<p id="buyer-variants">Choose 256 GB to keep more offline videos without a microSD card, or choose 8 GB / 128 GB if you want more RAM but not more storage. No exact Amazon listing was verified.</p>
+<details id="m35-saved-store-price"><summary>Earlier Flipkart record ★</summary><p>Thunder Grey 6 GB / 128 GB: <a href="{flip}">₹{amount:,}</a> on <time datetime="{day}">{readable} IST</time> from TWO SHADES OF BLACK. It was above ₹15,000. No checkout PIN was verified. This older reference is not today's price or a checkout quote.</p></details>
+<details id="m35-launch-prices"><summary>Historical launch prices ★</summary><p><a href="{launch}">India launch {escape(model["launch_date"])}</a> · first sale {escape(model["sale_date"])}. {escape(model["historical_launch_price"])} Those launch discounts are not current offers.</p></details></section>
 <section id="bank-offers"><h2>Lowest price with bank offers and coupons</h2>
 <p>No current instant bank discount or coupon is verified for this SKU. Set your PIN to check the delivered price, and count a compatible wall charger only if you need to buy one.</p>
-<p><a class="compare-button" href="{flip}">Check latest price on Flipkart: Thunder Grey 6/128 GB</a></p></section>
+</section>
 <section id="buyer-verdict"><h2>Who should buy it, and who should skip it?</h2>
 <div class="m35-choices"><article><h3>Buy if</h3><ul>
 <li id="standout"><strong>Useful for:</strong> You want 6,000 mAh typical capacity without giving up a Full HD+ 120 Hz Super AMOLED screen. Capacity is not measured runtime.</li>
@@ -72,7 +78,7 @@ def detail(model, checked, hub, sheet, sources, *, image, alt, caption):
 <p>Compare the <a href="{M36}">197 g Galaxy M36 5G</a> if the M35’s weight matters more than the larger listed battery. Check POCO M7 Pro 5G if staying near ₹15,000 matters most. These are dated references, not confirmed delivered prices.</p>
 <div class="m35-scroll" tabindex="0" role="region" aria-label="{name} compared with two alternatives"><table>
 <thead><tr><th scope="col">What to compare</th><th scope="col">{name}</th><th scope="col"><a href="{hub}samsung-galaxy-m36-5g/">Samsung Galaxy M36 5G</a></th><th scope="col"><a href="{hub}poco-m7-pro-5g/">POCO M7 Pro 5G</a></th></tr></thead>
-<tbody><tr><th scope="row">Price</th><td>See dated reference above</td><td>See dated price on its page</td><td>₹14,999 (6/128 GB, 12 Dec 2026)</td></tr>
+<tbody><tr><th scope="row">Price</th><td><a href="#india-price-availability">Check store price</a></td><td><a href="{hub}samsung-galaxy-m36-5g/#india-price-availability">Check store price</a></td><td><a href="{hub}poco-m7-pro-5g/#india-price-availability">Check store price</a><br><small>Saved: ₹14,999 (6/128 GB, 12 Dec 2026)</small></td></tr>
 <tr><th scope="row">Processor</th><td>Exynos 1380</td><td>Exynos 1380</td><td>Dimensity 7025-Ultra</td></tr>
 <tr><th scope="row">Camera</th><td>50 MP main with OIS · 13 MP front</td><td>50 MP main with OIS · 13 MP front</td><td>50 MP main with OIS · 20 MP front</td></tr>
 <tr><th scope="row">Battery</th><td>6,000 mAh typical</td><td>5,000 mAh typical</td><td>5,110 mAh</td></tr></tbody></table></div></section>
