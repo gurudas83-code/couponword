@@ -5,10 +5,12 @@ from urllib.parse import urlsplit
 import re
 
 from python import phone_final_pilot_oppo as oppo
+from python import phone_final_g45 as g45
 from python import phone_final_pilot_samsung as samsung
 
 ROUTES = {
     "phones/under-15000/oppo-a6x-5g/": oppo.transform,
+    "phones/under-15000/moto-g45-5g/": g45.transform,
     "phones/samsung-galaxy-a06-5g/": lambda html: samsung.transform(html, False),
     "hi/phones/samsung-galaxy-a06-5g/": lambda html: samsung.transform(html, True),
 }
