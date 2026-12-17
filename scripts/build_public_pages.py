@@ -725,7 +725,7 @@ def build(output: Path) -> Path:
     publish_sales_priority(output)
 
     # Use historical demand only to prioritize source-backed editorial coverage.
-    from python.search_demand_pages import publish_search_demand
+    from python.search_demand_pages import link_existing_hindi_demand_specs, publish_search_demand
     publish_search_demand(output)
 
     # Reuse the approved model publication gate: two bilingual Top30 research hubs,
@@ -769,6 +769,7 @@ def build(output: Path) -> Path:
     publish_x500_iphone_comparison(output)
     from python.phone_repository import publish_repository
     publish_repository(output)
+    link_existing_hindi_demand_specs(output)
     _render_verified_homepage_counts(output)
 
     # Publish the exact, source-linked flagship pages requested for the current
