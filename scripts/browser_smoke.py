@@ -1162,7 +1162,7 @@ def run(root: Path):
                             assert page.locator("#india-price-availability tbody tr").count() == (3 if slug == "realme-p1-5g" else 2)
                             assert page.locator("#india-price-availability time").evaluate_all(
                                 "(nodes) => nodes.map(n => n.dateTime)"
-                            ) == ([] if slug == "moto-g45-5g" else ["2026-12-12"] if slug == "realme-p1-5g" else ["2026-12-12", "2026-12-05"])
+                            ) == (["2026-12-12"] if slug in {"moto-g45-5g", "realme-p1-5g"} else ["2026-12-12", "2026-12-05"])
                             assert page.evaluate("""() => {
                                 const price = document.querySelector('.audit-phone-name-detail').nextElementSibling;
                                 return price.id === 'india-price-availability' && price.nextElementSibling.id === 'bank-offers'
@@ -1170,8 +1170,16 @@ def run(root: Path):
                                     && document.querySelector('#box-and-protection').nextElementSibling.id === 'before-you-pay';
                             }""")
                             if slug == "moto-g45-5g":
-                                assert page.locator("main h1 + p time").get_attribute("datetime") == "2026-12-12"
-                                assert page.locator('#bank-offers a[href*="itm4f3bbebe58a57"]').is_visible()
+                                table = page.locator("#india-price-availability table")
+                                assert table.locator('tr:has-text("Viva Magenta") a[href*="itma7339032613f8"]').is_visible()
+                                assert table.locator('tr:has-text("Brilliant Green") a[href*="itm4f3bbebe58a57"]').is_visible()
+                                assert "₹11,999" not in table.inner_text()
+                                saved = page.locator("#g45-saved-store-price")
+                                assert not saved.locator("p").is_visible()
+                                saved.locator("summary").press("Enter")
+                                assert saved.locator('time[datetime="2026-12-12"]').is_visible()
+                                assert "₹11,999" in saved.inner_text() and "not today’s price" in saved.inner_text()
+                                assert page.locator("#g45-launch-prices").get_attribute("open") is None
                             elif slug == "realme-p1-5g":
                                 assert page.locator('#india-price-availability table a[href*="itmae4447062b5b5"]').is_visible()
                                 assert page.locator('#india-price-availability table a[href*="itm855b3041eb227"]').is_visible()
