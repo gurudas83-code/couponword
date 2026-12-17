@@ -88,8 +88,13 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         for label in ("Display", "Chipset", "GPU", "Memory and storage", "Rear camera", "Front camera",
                       "Battery", "Charging", "Network", "Connectivity", "Audio", "Unlocking",
                       "Sensors and positioning", "OS", "Weight", "Dimensions", "Colours",
-                      "Availability", "Warranty"):
+                      "Touch sampling", "Screen-to-body ratio"):
             self.assertIn(f"<dt>{label}</dt><dd>", detail)
+        self.assertNotIn("croma.com", detail, "Prefer maker specs; retain Croma only as a store link")
+        comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("/phones/under-15000/realme-14x-5g/", comparison)
+        self.assertIn("/phones/under-15000/moto-g45-5g/", comparison)
+        self.assertNotIn("₹", comparison, "Rival prices belong on the rival pages")
         practical = page.split('id="box-and-protection"', 1)[1].split("</section>", 1)[0]
         for label in ("Box contents", "Software updates", "Dust and water"):
             self.assertIn(f"<dt>{label}</dt><dd>", practical)

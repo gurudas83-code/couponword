@@ -88,18 +88,16 @@ def transform(html: str) -> str:
     rows["Security/connectivity"] = rows["Security/connectivity"].replace(
         "Side fingerprint reader", "Fingerprint reader"
     )
-    rows["Availability"] = rows["Availability"].replace(
-        "listing reviewed; current price, stock and delivery PIN not verified",
-        "retailer listing; check price and delivery for your PIN",
-    )
+    rows["Touch sampling"] = f'Up to 240 Hz; 120 Hz by default <a href="{SPECS}">Source</a>'
+    rows["Screen-to-body ratio"] = f'90.6% as listed by OPPO India <a href="{SPECS}">Source</a>'
     labels = {"Dimensions/weight": "Dimensions", "Security/connectivity": "Unlocking",
               "Connectivity/security": "Sensors and positioning", "RAM/storage": "Memory and storage"}
     ids = {"Display": ' id="oppo-a6x-screen"', "Dimensions/weight": ' id="oppo-a6x-body"'}
     groups = (
-        ("Display and speed", ("Display", "Chipset", "GPU", "RAM/storage")),
+        ("Display and speed", ("Display", "Touch sampling", "Screen-to-body ratio", "Chipset", "GPU", "RAM/storage")),
         ("Cameras and power", ("Rear camera", "Front camera", "Battery", "Charging")),
         ("Connections and audio", ("Network", "Connectivity", "Audio", "Security/connectivity", "Connectivity/security")),
-        ("Software, size and warranty", ("OS", "Weight", "Dimensions/weight", "Colours", "Availability", "Warranty")),
+        ("Software and build", ("OS", "Weight", "Dimensions/weight", "Colours")),
     )
     grouped = []
     for heading, keys in groups:
@@ -125,10 +123,15 @@ def transform(html: str) -> str:
 <details><summary>Does it have OIS, an ultrawide camera or 4K video?</summary><p>OPPO India doesn't list any of the three. The 6 GB version supports rear 1080p at up to 60 fps; the 4 GB versions top out at 30 fps at that resolution. <a href="{SPECS}">Camera and video specifications</a></p></details>
 <details><summary>Can I use the phone underwater?</summary><p>No. IP64 is for splashes, not immersion. Take a waterproof pouch if you're going out on the water. <a href="{OPPO}">OPPO India IP64 notes</a></p></details>
 </section>'''
-    comparison_new = comparison.replace(
-        '<p>Compared with the A6x, the realme 14x 5G weighs about 197 g and also lists 45 W charging. <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a>.</p>',
-        '<p>Compare the lighter realme 14x 5G (about 197 g) if you also want 45 W charging and stronger lab-tested water protection; compare the Moto G45 5G if you watch videos without headphones and want stereo speakers. <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a> · <a href="https://www.realme.com/in/realme-14x-5g">realme India IP ratings</a> · <a href="https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=492">Motorola India</a>.</p>',
-    )
+    # Explain the choice without repeating the spec sheet or the rivals' saved prices.
+    comparison_new = '''
+<section class="review-box cw-final-section" id="buyer-comparison">
+<h2>Compare two alternatives</h2>
+<ul>
+<li><a href="/phones/under-15000/realme-14x-5g/">realme 14x 5G</a>: At about 197 g, it's easier to hold one-handed. It also has a stronger lab-tested water-resistance rating. <a href="https://www.realme.com/in/realme-14x-5g/specs">realme India specifications</a> · <a href="https://www.realme.com/in/realme-14x-5g">realme India IP ratings</a></li>
+<li><a href="/phones/under-15000/moto-g45-5g/">Moto G45 5G</a>: Its stereo speakers are the reason to compare it if you watch videos without headphones. <a href="https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=492">Motorola India</a></li>
+</ul>
+</section>'''
     start, stop = html.index(prices), html.index(comparison) + len(comparison)
     for section in (bank, decisions, specs):
         if section not in html[start:stop]:

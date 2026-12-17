@@ -35,6 +35,18 @@ class BudgetStandouts(unittest.TestCase):
                     for value in ("6,000 mAh", "120 Hz", "Unisoc T8200", "HD+, not Full HD+"):
                         self.assertIn(value, verdict)
                     self.assertIn("does not confirm it currently costs under", html)
+                elif slug == "oppo-a6x-5g":
+                    # The pilot puts a model-specific takeaway in the first screen.
+                    overview = html.split('class="review-box cw-final-overview"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn("<strong>Verdict:</strong>", overview)
+                    for value in ("a big battery", "charger and case", "HD+ screen", "6,500 mAh", "CPH2823"):
+                        self.assertIn(value, overview)
+                    verdict = html.split('id="buyer-verdict"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn("<h3>Buy it if</h3>", verdict)
+                    self.assertIn("<h3>Skip it if</h3>", verdict)
+                    self.assertEqual(verdict.count("<li>"), 4)
+                    for value in ("45 W SUPERVOOC", "1080p at 60 frames per second", "Full HD+", "212 g"):
+                        self.assertIn(value, verdict)
                 else:
                     self.assertIn("<strong>Useful for:</strong>", html)
         c85 = (root / "poco-c85-5g/index.html").read_text()
