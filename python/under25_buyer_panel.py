@@ -38,14 +38,27 @@ def render(hi=False):
                     f'<td><strong>₹{price:,}</strong> · <time datetime="{REVIEWED}">{REVIEWED}</time><span>{shop}</span></td></tr>')
         options.append(f'<option value="{price}">{name} · ₹{price:,} ({REVIEWED})</option>')
     labels=(l("Exact India variant","सही भारतीय वेरिएंट"),l("Display","डिस्प्ले"),l("Battery and charger","बैटरी और चार्जर"),l("Dated phone-only price","तारीख़ वाली फ़ोन कीमत"))
-    fields=(
-        ("price",l("Phone price (₹)","फ़ोन की कीमत (₹)"),l("Order summary before the discounts below.","नीचे लिखी छूट लगाने से पहले की कीमत।")),
-        ("adapter",l("Charger and accessories (₹)","चार्जर और एक्सेसरी (₹)"),l("Price of compatible items you still need.","सिर्फ़ ज़रूरी संगत सामान की कीमत।")),
-        ("fees",l("Delivery and fees (₹)","डिलीवरी और शुल्क (₹)"),l("Use the fee after entering your delivery PIN.","अपना पिनकोड डालकर दिखा शुल्क लिखें।")),
-        ("bank",l("Applied bank discount (₹)","लगी हुई बैंक छूट (₹)"),l("Use the instant discount applied to your eligible card.","योग्य कार्ड पर लगी तत्काल छूट लिखें।")),
-        ("exchange",l("Accepted exchange credit (₹)","मंज़ूर एक्सचेंज छूट (₹)"),l("Only the credit accepted for your old phone at checkout.","चेकआउट पर मंज़ूर पुराने फ़ोन की छूट।")),
-    )
-    inputs="".join(f'<label for="u15-{k}">{label}<input id="u15-{k}" aria-describedby="u25-{k}-help" type="number" min="{int(k=="price")}" max="1000000" step=".01" inputmode="decimal" {"required" if k=="price" else ""}><small id="u25-{k}-help">{help_text}</small></label>' for k,label,help_text in fields)
+    def field(k,label,help_text,required=False):
+        return (f'<label for="u25-{k}">{label}<input id="u25-{k}" aria-describedby="u25-{k}-help" '
+                f'type="text" inputmode="decimal" maxlength="18" {"required" if required else ""}>'
+                f'<small id="u25-{k}-help">{help_text}</small></label>')
+    extras = (l("Extra charger or accessories (₹)", "अलग से चार्जर या एक्सेसरी (₹)"),
+              l("Only add items you need that are not included in the amount above.",
+                "सिर्फ़ वह ज़रूरी सामान जोड़ें जो ऊपर की रकम में शामिल नहीं है।"))
+    checkout = field("payable",l("Final amount shown by the store (₹)","दुकान पर दिख रही अंतिम रकम (₹)"),
+                     l("Copy the amount payable after delivery charges and any applied discounts. Do not subtract them again.",
+                       "डिलीवरी और लगी हुई छूट के बाद भुगतान वाली रकम लिखें। छूट दोबारा न घटाएँ।"),True)
+    itemized = "".join((
+        field("base",l("Phone price before discounts (₹)","छूट से पहले फ़ोन की कीमत (₹)"),
+              l("Use the phone-only price before the discounts below.","नीचे वाली छूट घटाने से पहले सिर्फ़ फ़ोन की कीमत लिखें।"),True),
+        field("delivery",l("Delivery and fees (₹)","डिलीवरी और शुल्क (₹)"),
+              l("Enter the fee shown for your PIN. Leave blank if unknown.","अपने पिनकोड का शुल्क लिखें। पता न हो तो खाली छोड़ें।")),
+        field("bank",l("Applied bank discount (₹)","लगी हुई बैंक छूट (₹)"),
+              l("Enter only a confirmed instant discount, not a later cashback.","सिर्फ़ पक्की तत्काल छूट लिखें, बाद का कैशबैक नहीं।")),
+        field("exchange",l("Accepted exchange credit (₹)","मंज़ूर एक्सचेंज छूट (₹)"),
+              l("Enter only the exchange credit accepted by the store.","सिर्फ़ दुकान की मंज़ूर एक्सचेंज छूट लिखें।")),
+        field("estimate-extra",*extras),
+    ))
     return f'''<div class="cw-u15-buyer" id="u25-buyer-guide">
 <p>{l("Start with what you need: spend less for a good screen, get OIS, buy more storage, or choose a real zoom lens. Keep money aside for a charger if needed.", "अपनी ज़रूरत से शुरू करें: कम खर्च में अच्छी स्क्रीन, OIS, ज़्यादा स्टोरेज या असली ज़ूम लेंस। चार्जर चाहिए तो उसका बजट भी रखें।")}</p>
 <nav class="cw-u15-jump" aria-label="{l("On this page","इस पेज पर")}"><a href="#u25-compare">{l("Compare phones","फ़ोन तुलना")}</a><a href="#u25-cost">{l("Calculate total cost","कुल खर्च निकालें")}</a><a href="#u25-check">{l("Before you pay","खरीदने से पहले")}</a></nav>
@@ -53,10 +66,19 @@ def render(hi=False):
 <section id="u25-compare"><h2>{heading}</h2><p>{l("Dated retailer references, not live offers. Delivery by PIN was not confirmed. The Galaxy A36 8 GB / 128 GB listing checked on 10 December was ₹27,999, so it is outside this shortlist. Older saved prices are separate.","ये तारीख़ वाली दुकान की कीमतें हैं, लाइव ऑफ़र नहीं। पिनकोड पर डिलीवरी की पुष्टि नहीं है। 10 दिसंबर को जाँचा गया Galaxy A36 8 GB / 128 GB ₹27,999 था, इसलिए मुख्य सूची से बाहर है। पुरानी दर्ज कीमतें अलग हैं।")}</p>
 <div class="cw-u15-table" role="region" aria-label="{heading}" tabindex="0"><table><caption>{l("RAM is physical. Phone prices exclude bank discounts and exchange.","RAM असली है। फ़ोन की कीमत में बैंक और एक्सचेंज छूट नहीं जोड़ी गई है।")}</caption><thead><tr>{"".join(f'<th scope="col">{x}</th>' for x in labels)}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>
 <section id="u25-cost" class="cw-u15-cost"><h2>{l("What will you actually pay?","कुल कितने देने होंगे?")}</h2>
-<p id="u25-cost-help">{l("Only the phone price is required. Leave other fields blank if they do not apply or are already counted. This estimate does not fetch checkout prices.","सिर्फ़ फ़ोन की कीमत ज़रूरी है। जो शुल्क या छूट लागू नहीं है, या कीमत में पहले से है, उसे खाली छोड़ें। कैलकुलेटर दुकान से कीमत नहीं लाता।")}</p>
-<form id="u15-cost-form" data-budget="25000" data-locale="{l("en-IN","hi-IN")}" aria-describedby="u25-cost-help">
-<label for="u15-preset">{l("Optional dated example","पुरानी कीमत का उदाहरण")}<select id="u15-preset">{"".join(options)}</select></label>
-<div class="cw-u15-cost-inputs">{inputs}</div><div class="cw-u15-form-actions"><button type="submit">{l("Calculate total","कुल निकालें")}</button><button type="reset">{l("Reset","रीसेट")}</button></div>
-<output id="u15-cost-result" aria-live="polite"></output></form>
-<noscript><p>{l("Add phone, accessories and fees, then subtract confirmed discounts.","फ़ोन, एक्सेसरी और शुल्क जोड़ें, फिर पक्की छूट घटाएँ।")}</p></noscript></section>
+<p id="u25-cost-help">{l("Have the final amount from the store? Enter it directly. If not, use the separate estimate. This tool does not fetch prices.","दुकान की अंतिम रकम पता है? सीधे वही लिखें। नहीं पता तो अलग से अनुमान लगाएँ। यह टूल दुकान से कीमत नहीं लाता।")}</p>
+<form id="u25-cost-form" data-budget="25000" data-locale="{l("en-IN","hi-IN")}" aria-describedby="u25-cost-help">
+<label for="u25-mode">{l("How do you want to calculate?","हिसाब कैसे लगाएँ?")}<select id="u25-mode">
+<option value="checkout">{l("I have the final store amount","दुकान की अंतिम रकम पता है")}</option>
+<option value="estimate">{l("Estimate from individual amounts","अलग-अलग रकम से अनुमान लगाएँ")}</option>
+</select></label>
+<fieldset id="u25-checkout-fields"><legend>{l("Final store amount","दुकान की अंतिम रकम")}</legend>
+<div class="cw-u15-cost-inputs">{checkout}{field("checkout-extra",*extras)}</div></fieldset>
+<fieldset id="u25-estimate-fields" hidden disabled><legend>{l("Itemized estimate","अलग-अलग रकम से अनुमान")}</legend>
+<label for="u25-preset">{l("Optional example using an old phone price","वैकल्पिक उदाहरण: फ़ोन की पुरानी कीमत")}<select id="u25-preset">{"".join(options)}</select></label>
+<div class="cw-u15-cost-inputs">{itemized}</div></fieldset>
+<div class="cw-u15-form-actions"><button type="submit">{l("Calculate total","कुल निकालें")}</button><button type="reset">{l("Reset","रीसेट")}</button></div>
+<output id="u25-cost-result" aria-live="polite"></output></form>
+<script defer src="/assets/under-25000-calculator.js?v=1"></script>
+<noscript><p>{l("Without JavaScript, add only any separate accessories to the store’s final amount.","JavaScript बंद हो तो दुकान की अंतिम रकम में सिर्फ़ अलग से खरीदा जाने वाला सामान जोड़ें।")}</p></noscript></section>
 </div>'''
