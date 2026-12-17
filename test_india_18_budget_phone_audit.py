@@ -185,10 +185,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertNotIn('id="price-first-specs"', page)
             return
         self.assertEqual(re.findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
+            "buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison",
         ])
-        for expected in ("₹13,999", "2026-12-12", "RMX3870", "4,880 mAh rated",
-                         "The packing list does not state", "shared tray and up to 2 TB", "Dynamic RAM uses storage"):
+        for expected in ("₹13,999", "2026-12-12", "RMX3870", "5,000 mAh typical",
+                         "does not state the adapter’s wattage", "shared tray and up to 2 TB", "Dynamic RAM uses storage"):
             self.assertIn(expected, page)
         price_section = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
         price_table = price_section.split("</table>", 1)[0]
@@ -200,6 +200,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn('<time datetime="2026-12-12">', price_section)
         self.assertEqual(price_section.count("₹13,999"), 1)
         self.assertIn("This is not the current price", price_section)
+        self.assertNotIn("4,880 mAh rated", page, "Do not display a rated capacity absent from the India manufacturer and exact variant listing")
         self.assertIn('realme-14x-5g/#prices', page)
         self.assertIn('poco-m7-pro-5g/#india-price-availability', page)
         self.assertNotIn('2026-12-05', page)
@@ -629,6 +630,18 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertEqual(page.count('id="standout"'), 1)
                     self.assertNotIn(AUDIT_IMAGE, page)
                     self.assertNotIn(AUDIT_IMAGE_LABEL, page)
+                elif card["model_key"] in {"realme|p1 5g", "poco|m7 5g", "poco|m7 pro"}:
+                    hero = page.split('class="cw-final-section cw-final-overview"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn('<strong>Verdict:</strong>', hero)
+                    self.assertIn('class="cw-final-highlights"', hero)
+                    code = {"realme|p1 5g": "RMX3870", "poco|m7 5g": "MZB0JM4IN", "poco|m7 pro": "MZB0ICAIN"}[card["model_key"]]
+                    self.assertIn(code, hero)
+                    self.assertEqual(page.count('id="standout"'), 1)
+                    self.assertNotIn(AUDIT_IMAGE, page)
+                    self.assertNotIn(AUDIT_IMAGE_LABEL, page)
+                    self.assertLess(page.index('id="buyer-verdict"'), page.index('id="india-price-availability"'))
+                    self.assertIn("Search", page.split('id="india-price-availability"',1)[1].split('</section>',1)[0])
+                    self.assertIn("In the box, updates and protection", page)
                 else:
                     if priority and not (moto_g45_price_first or realme_p1_price_first):
                         self.assertNotIn("<strong>Standout feature:</strong>", page)
@@ -682,7 +695,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                     self.assertIn("itmf2e9e7e09f237", variant_table)
                     self.assertNotIn("Amazon price", variant_table)
                     self.assertNotIn("₹16,999", variant_table)
-                    self.assertIn("Recorded prices, not live offers", dated)
+                    self.assertIn("Recorded Flipkart store prices, not live offers", dated)
                     self.assertIn("Older variant selector reference; above budget", dated)
                     self.assertIn('id="m7pro-launch-prices"', dated)
                 self.assertIn("Historical launch price", page)

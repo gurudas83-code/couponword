@@ -210,7 +210,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_realme_p1_buyer_differentiates_india_amoled_and_physical_ram(self):
         page = (PUBLIC / "phones/under-15000/realme-p1-5g/index.html").read_text(encoding="utf-8")
-        for x in ('id="buyer-comparison"', 'FHD+ 120 Hz AMOLED', '4,880 mAh rated',
+        for x in ('id="buyer-comparison"', 'Full HD+ AMOLED, up to 120 Hz', '5,000 mAh typical',
                   '6 GB + 128 GB', '8 GB + 128 GB', '8 GB + 256 GB', 'Dynamic RAM uses storage',
                   'href="/phones/under-15000/realme-14x-5g/"'):
             self.assertIn(x, page)
@@ -633,13 +633,13 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_poco_m7_5g_price_first_preserves_pack_and_dated_variant(self):
         page = (PUBLIC / "phones/under-15000/poco-m7-5g/index.html").read_text(encoding="utf-8")
-        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        sections = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "box-and-protection", "buyer-faqs")
         self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
-        self.assertEqual(page.count("<h2>"), len(sections))
-        spec = page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
-        self.assertEqual(spec.count("<tr"), 6)
-        for token in ("33 W charger", "18 W input limit"):
-            self.assertIn(token, spec)
+        spec = page.split('id="india-phone-evidence-audit"', 1)[1].split("</details>", 1)[0]
+        self.assertGreaterEqual(spec.count("spec-group-title"), 4)
+        self.assertIn('spec-source-mark', spec)
+        for token in ("33 W charger", "18 W phone input"):
+            self.assertIn(token, page)
         for token in ("2026-12-12", "2026-12-05", "₹12,499", "₹13,499", "Airtel prepaid-locked",
                       "dedicated microSD slot", "itm413f09c80c1c9", 'id="box-and-protection"'):
             self.assertIn(token, page)
@@ -647,15 +647,16 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_poco_m7_pro_5g_buyer_detail_uses_exact_india_scope(self):
         page = (PUBLIC / 'phones/under-15000/poco-m7-pro-5g/index.html').read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main camera', '120 Hz AMOLED', '8 GB + 256 GB', '1080p at 30 fps']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '50 MP main with OIS', 'Full HD+ AMOLED, up to 120 Hz', '8 GB + 256 GB', '1080p at 30 fps']:
             self.assertIn(token, page)
 
     def test_poco_m7_pro_5g_price_first_keeps_documented_limits_and_sources(self):
         page = (PUBLIC / "phones/under-15000/poco-m7-pro-5g/index.html").read_text(encoding="utf-8")
-        sections = ("india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison")
+        sections = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "box-and-protection", "buyer-faqs")
         self.assertEqual(sorted(sections, key=lambda key: page.index(f'id="{key}"')), list(sections))
-        self.assertEqual(page.count("<h2>"), len(sections))
-        self.assertEqual(page.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0].count("<tr"), 6)
+        spec = page.split('id="india-phone-evidence-audit"', 1)[1].split("</details>", 1)[0]
+        self.assertGreaterEqual(spec.count("spec-group-title"), 4)
+        self.assertIn('spec-source-mark', spec)
         for token in ("₹14,999", "2026-12-12", "₹16,999", "2026-12-05", "itm59a079d57519a",
                       "itmf2e9e7e09f237", "variant selector reference; above budget", "1080p at 30 fps",
                       "fields in the", "id=\"box-and-protection\"", "global POCO sheet"):
