@@ -1080,7 +1080,29 @@ FULL_COMPARISONS = {
 }
 
 
+IP_WATER_EN = "paani se bachne wala phone under 30000"
+IP_IMMERSION_EN = "ip68 phone under 50000"
+IP_IEC_GUIDE = "https://www.iec.ch/taxonomy/term/914"
+
+
+def ip_faq_en(focus):
+    faq = list(focus["faq"])
+    q, _, q_hi, a_hi = faq[0]
+    faq[0] = (q, "In these ratings, 6 means dust-tight. The second digit covers water: 4 is splashes, "
+             "5 is water jets, 7 is temporary immersion, 8 is immersion under specified conditions, "
+             "and 9 is hot, high-pressure jets. The tests are different; an IP69 label alone "
+             "does not establish IP68. Check the test conditions for your exact model.", q_hi, a_hi)
+    q, _, q_hi, a_hi = faq[1]
+    faq[1] = (q, "No. The maker’s test is not permission to use the phone in a pool or at sea. "
+             "If the phone gets wet, follow its maker’s instructions; do not plug a cable into a wet port. "
+             "Check the exact warranty before assuming liquid damage is covered.", q_hi, a_hi)
+    return dict(focus, faq=faq)
+
+
 def focused_body(g,rows,cards,hi,focus,title,existing):
+    ip_guide_en = norm(g["query"]) if not hi and norm(g["query"]) in {IP_WATER_EN, IP_IMMERSION_EN} else ""
+    if ip_guide_en:
+        focus = ip_faq_en(focus)
     from python import under25_household_durability
     if norm(g["query"]) == under25_household_durability.QUERY and rows:
         return under25_household_durability.body(rows, hi, title, phone_page=phone_page)
@@ -1390,6 +1412,18 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 "affect how much charge you get in a short break.")
         reviewed = "2026-12-17"
     direct = parents_pilot.DIRECT if parents_hi else _direct_line(g, rows, focus, hi)
+    if ip_guide_en == IP_WATER_EN:
+        lead = ("Start with the exact IP rating for the India model. Splash, water-jet and immersion "
+                "ratings describe different lab tests, not everyday waterproofing.")
+        direct = ("For splashes, compare phones with a maker-listed IP64 rating. If accidental immersion "
+                  "is the concern, look for a separate IP67 or IP68 claim and read the maker’s limits. "
+                  "The table uses saved India prices, not current offers.")
+    elif ip_guide_en == IP_IMMERSION_EN:
+        lead = ("IP68 means the maker lists dust-tight protection and an immersion test under specified "
+                "conditions. It does not guarantee that a phone will survive a drop into water.")
+        direct = ("Start with the maker’s IP68 claim for the exact India model. Compare the stated depth "
+                  "and time, then check the warranty separately. An additional IP69 badge is for a "
+                  "different test. The shortlist uses dated prices below ₹50,000, not current offers.")
     if same_capacity_en and rows:
         lead = ("A 5,000 mAh battery is a starting filter, not a promise about how long the phone will last. "
                 "The comparison uses saved prices for Indian variants below ₹20,000, not current offers.")
@@ -1904,6 +1938,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 'और सामान्य बॉक्स में 80 W अडैप्टर व USB-C केबल दर्ज करता है। '
                 'ये कंपनियों की जानकारी है; हमने घर के अलग-अलग चार्जरों की स्पीड नहीं मापी है।</p></section>'
             )
+        elif ip_guide_en:
+            if ip_guide_en == IP_WATER_EN:
+                title_ip = "Splashes or immersion? Pick the test that matches"
+                example = ("IP64 covers a splash test, not immersion. If the exact phone lists both IP68 and IP69, "
+                           "compare its immersion limits separately from its jet-test claim.")
+            else:
+                title_ip = "Compare the immersion limits, not just the IP68 badge"
+                example = ("Open the India spec sheet for each finalist and find the test depth, duration and "
+                           "water conditions. If either maker omits those details, don’t rank the two by "
+                           "depth or time. Check whether liquid damage is excluded on the India warranty page.")
+            body += (f'<section id="answer-method"><h2>{title_ip}</h2><p>{example}</p>'
+                     f'<p><a href="{IP_IEC_GUIDE}">IEC: what phone IP ratings test</a> · '
+                     '<a href="https://support.google.com/pixelphone/answer/7533279?hl=en-IN">'
+                     'Google: why water resistance can decline</a></p></section>')
         elif same_capacity_en:
             body += (
                 '<section id="answer-method"><h2>Two 5,000 mAh phones: how to compare runtime</h2>'
