@@ -1,0 +1,18 @@
+.cw-final-phone .cw-final-overview{margin-block:.75rem 1.15rem;padding:clamp(.75rem,2.7vw,1.1rem);border:1px solid #c8dfda;border-radius:.75rem;background:#f1f9f7}
+.cw-final-phone .cw-final-overview p:first-child{margin-top:0}
+.cw-final-phone .cw-final-highlights,.cw-final-phone .cw-final-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-block:.7rem}
+.cw-final-phone .cw-final-highlights>div,.cw-final-phone .cw-final-decisions>article{min-width:0;padding:.65rem .75rem;border:1px solid #c8dfda;border-radius:.55rem;background:#fff;overflow-wrap:anywhere}
+.cw-final-phone .cw-final-highlights dt{font-size:.84rem;color:#355a56}
+.cw-final-phone .cw-final-highlights dd{margin:.2rem 0 0;color:#16334b;font-weight:700}
+.cw-final-phone .cw-final-decisions h3{margin-top:0}
+.cw-final-phone .cw-final-decisions ul{padding-inline-start:1.25rem}
+.cw-final-phone .cw-final-store-links{display:flex;gap:.55rem;flex-wrap:wrap;margin-block:.45rem}
+.cw-final-phone .cw-final-store-links a{display:inline-flex;align-items:center;padding:.3rem .65rem;min-height:44px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.cw-final-phone .cw-final-price-note{padding:.65rem .75rem;border-inline-start:3px solid #176861;background:#edf8f4}
+.cw-final-phone .cw-final-section{margin-block:1rem}
+.cw-final-phone .cw-final-section summary{display:list-item;min-height:44px;cursor:pointer;align-content:center}
+@media(max-width:520px){.cw-final-phone .cw-final-decisions{grid-template-columns:minmax(0,1fr)}}
+.cw-final-phone .cw-final-spec-list>div{padding:.55rem 0;border-bottom:1px solid #dbe7e4}
+.cw-final-phone .cw-final-spec-list dt{font-weight:700}
+.cw-final-phone .cw-final-spec-list dd{margin:.15rem 0 0;overflow-wrap:anywhere}
+@media(max-width:520px){.cw-final-phone main h1:not(#oppo-a6x-title){font-size:clamp(1.75rem,6vw,2.25rem);line-height:1.15}}

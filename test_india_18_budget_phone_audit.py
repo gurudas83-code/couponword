@@ -83,9 +83,17 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertEqual(page.count(amount), 1)
         self.assertIn('datetime="2026-12-13T08:34:00+05:30"', prices)
         self.assertIn("not current checkout prices", prices)
-        self.assertIn("₹12,999 dated market reference", prices)
-        detail = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
-        self.assertEqual(detail.count('<th scope="row">'), 22)
+        self.assertNotIn("₹12,999", page, "Do not show a market reference without a dated exact store variant")
+        detail = page.split('id="source-linked-specs"', 1)[1].split("</div>\n<p>", 1)[0]
+        for label in ("Display", "Chipset", "GPU", "Memory and storage", "Rear camera", "Front camera",
+                      "Battery", "Charging", "Network", "Connectivity", "Audio", "Unlocking",
+                      "Sensors and positioning", "OS", "Weight", "Dimensions", "Colours",
+                      "Availability", "Warranty"):
+            self.assertIn(f"<dt>{label}</dt><dd>", detail)
+        practical = page.split('id="box-and-protection"', 1)[1].split("</section>", 1)[0]
+        for label in ("Box contents", "Software updates", "Dust and water"):
+            self.assertIn(f"<dt>{label}</dt><dd>", practical)
+        self.assertIn("Search Flipkart for OPPO A6x 5G", prices)
         self.assertNotIn('"@type": "Offer"', page)
 
     def test_moto_g37_power_variant_links_do_not_inherit_the_old_price(self):
