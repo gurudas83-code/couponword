@@ -142,6 +142,21 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
+    def test_english_camera_40k_adds_verified_ois_and_zoom_tradeoffs(self):
+        page = (PUBLIC / "answers/best-camera-phone-under-40000/index.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('id="answer-method"'), 1)
+        self.assertIn("separate 2× optical", page)
+        self.assertIn("3× in-sensor zoom", page)
+        self.assertIn('id="camera-more"', page)
+        table = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("–</td>", table)
+        for model in ("Redmi Note 15 5G", "Google Pixel 7a", "OnePlus 12R", "Lava Agni 4"):
+            row = next(row for row in table.split("</tr>") if model in row)
+            self.assertIn(">Yes</td>", row, model)
+        result = re.search(r"(\d+) distinct models .*?; (\d+) have", table)
+        self.assertEqual(int(result[1]), table.count('<th scope="row">'))
+        self.assertEqual(int(result[2]), table.count(">Yes</td>"))
+
     def test_hindi_battery_20k_uses_full_checkout_cost(self):
         path = "answers/6000mah-battery-phone-under-20000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
