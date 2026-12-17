@@ -51,7 +51,7 @@ SALES={
 "vivo-y11-5g":(Y11,"Start here for basic 5G and a large battery if speed of top-ups and extra physical RAM are not priorities.",
 ("6.74-inch HD+ LCD, up to 120 Hz","6,500 mAh typical, up to 15 W wired","13 MP rear and 5 MP front","Dimensity 6300"),
 ("You mainly make calls, message and browse, and 4 GB physical RAM fits that use.","You charge overnight and don’t depend on quick top-ups."),
-("You want more RAM for switching among several large apps.","You need the Y21’s faster wired charging when you’re in a hurry."),
+("You want more RAM for switching among several large apps.","You often have only a short break to charge; compare the Y21’s higher wired charging limit."),
 "4 GB + 64 GB / 4 GB + 128 GB",(("vivo-y21-5g","vivo Y21 5G","44 W wired charging and higher RAM tiers",Y21),("vivo-y31-5g","vivo Y31 5G","44 W charging and a stronger laboratory ingress rating",Y31))),
 "vivo-y21-5g":(Y21,"Choose the Y21 over the Y11 if faster top-ups or more physical RAM matter more than extra storage.",
 ("6.74-inch HD+ LCD, up to 120 Hz","6,500 mAh typical, up to 44 W wired","50 MP rear and 5 MP front","Dimensity 6300"),
