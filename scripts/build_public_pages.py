@@ -825,6 +825,9 @@ def build(output: Path) -> Path:
     from python.homepage_picks import inject as inject_homepage_picks
     inject_homepage_picks(output)
 
+    from python.phone_final_pilot import apply as apply_phone_final_pilot
+    apply_phone_final_pilot(output)
+
     from python.affiliate_links import tag_public_artifact
     tag_public_artifact(output)
 

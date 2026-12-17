@@ -1102,22 +1102,30 @@ def run(root: Path):
                     a6x = "phones/under-15000/oppo-a6x-5g/"
                     page.goto(url + a6x, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + a6x
-                    assert page.locator("#price-first-specs tbody tr").count() == 6
+                    assert page.locator("#source-linked-specs details").count() == 4
+                    assert page.locator("#source-linked-specs dt").count() == 19
+                    assert page.locator("#box-and-protection dt").count() == 3
+                    assert page.locator("main h1").count() == 1
+                    assert page.locator(".cw-final-highlights").is_visible()
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     assert page.evaluate("""() => {
-                        const price = document.querySelector('#prices > p');
+                        const price = document.querySelector('#prices > .cw-final-price-note');
                         const variants = document.querySelector('#india-price-availability');
+                        const ids = ['buyer-verdict','prices','bank-offers','specs','buyer-comparison','box-and-protection','buyer-faq'];
                         return price.textContent.includes('₹17,680') && price.textContent.includes('above ₹15,000')
                              && price.querySelector('time').dateTime === '2026-12-13T08:34:00+05:30'
+                             && !!(variants.compareDocumentPosition(price) & Node.DOCUMENT_POSITION_FOLLOWING)
                              && !variants.textContent.includes('₹') && variants.querySelectorAll('a.compare-button').length === 5
-                             && Array.from(document.querySelectorAll('main h2'), h => h.parentElement.id).join(',')
-                                === 'prices,bank-offers,buyer-verdict,specs,buyer-comparison';
+                             && [...variants.querySelectorAll('a.compare-button')].every(a => a.getBoundingClientRect().height >= 44)
+                             && ids.every((id, i) => document.getElementById(id) && (i === 0 ||
+                                document.getElementById(ids[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING));
                     }""")
-                    a6x_faq = page.locator("#buyer-faq details").first
+                    assert page.locator("#buyer-faq details").count() == 4
+                    a6x_faq = page.locator("#buyer-faq details").filter(has_text="OIS, an ultrawide")
                     a6x_faq.locator("summary").press("Enter")
                     assert a6x_faq.get_attribute("open") is not None
                     assert "60 fps" in a6x_faq.inner_text()
-                    print(f"PASS {width}px OPPO A6x five sections, six specs and 60 fps FAQ")
+                    print(f"PASS {width}px OPPO A6x pilot order, grouped specs, store links and 60 fps FAQ")
 
                     realme_14x = "phones/under-15000/realme-14x-5g/"
                     page.goto(url + realme_14x, wait_until="domcontentloaded")
