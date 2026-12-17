@@ -17,6 +17,7 @@ from python import phone_final_mirrors as mirrors
 from python import phone_final_flagships as flagships
 from python import phone_final_midrange as midrange
 from python import phone_final_premium as premium
+from python import phone_final_more_pairs as more_pairs
 from python import phone_final_pilot_samsung as samsung
 
 ROUTES = {
@@ -33,6 +34,9 @@ ROUTES = {
     **{f'{"hi/" if hindi else ""}phones/{slug}/': (lambda html, slug=slug, hindi=hindi: flagships.transform(html, slug, hindi)) for slug in flagships.DATA for hindi in (False, True)},
     **{f'{"hi/" if hindi else ""}phones/{slug}/': (lambda html, slug=slug, hindi=hindi: premium.model(html, slug, hindi)) for slug in premium.DATA for hindi in (False, True) if not (hindi and slug=="oneplus-13r")},
     "phones/new-india-mobiles/motorola-signature-27/": premium.signature27,
+    **{f'{"hi/" if hindi else ""}phones/{slug}/': (lambda html, slug=slug, hindi=hindi: more_pairs.regular(html, slug, hindi)) for slug in more_pairs.DATA for hindi in (False, True)},
+    "hi/phones/oneplus-13r/": lambda html: more_pairs.regular(html, "oneplus-13r", True),
+    "phones/redmi-13-5g/": more_pairs.redmi,
     **{f'{"hi/" if hindi else ""}phones/{slug}/': (lambda html, slug=slug, hindi=hindi: midrange.transform_pair(html, slug, hindi)) for slug in midrange.PAIRS for hindi in (False, True)},
     **{f"phones/india-sales-coverage-2026/{slug}/": (lambda html, slug=slug: midrange.sales(html, slug)) for slug in midrange.SALES},
     "phones/iphone-18-pro/": midrange.iphone18,

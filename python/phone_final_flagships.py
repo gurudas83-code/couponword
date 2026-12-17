@@ -80,7 +80,8 @@ def transform(markup, model, hindi=False, *, record=None):
     h1=grab(r'<h1\b[^>]*>.*?</h1>',markup)
     id_src=AID if model.startswith("apple-") else d["src"]
     source_label="मूल स्रोत" if hindi else "Original source"
-    label="भारत का 5G मॉडल" if hindi else "India 5G model"
+    network=d.get("network","5G")
+    label=f"भारत का {network} मॉडल" if hindi else f"India {network} model"
     india_id=f"{d['code']} · {label}" if d["code"] else label
     verdict="फैसला" if hindi else "Verdict"
     hero='<section class="cw-final-section cw-final-overview">'+h1+(
