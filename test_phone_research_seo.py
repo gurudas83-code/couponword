@@ -473,7 +473,15 @@ class ResearchSeoTests(unittest.TestCase):
             html = path.read_text(encoding="utf-8")
             hindi = (PUBLIC / "hi" / "phones" / slug_for(card) / "index.html").read_text(encoding="utf-8")
             if lens:
-                self.assertIn('class="cw-decision-lens"', html, card["model_key"])
+                if slug_for(card) in {"redmi-13-5g", "oneplus-nord-4"}:
+                    self.assertIn('class="cw-final-section cw-decision-lens" id="buyer-verdict"', html)
+                    self.assertIn("Buy it if", html)
+                    self.assertIn("Skip it if", html)
+                    manufacturer = ("https://www.oneplus.in/nord-4/specs" if slug_for(card) == "oneplus-nord-4"
+                                    else "https://www.mi.com/in/product/redmi-13-5g/specs/")
+                    self.assertIn(manufacturer, html)
+                else:
+                    self.assertIn('class="cw-decision-lens"', html, card["model_key"])
                 self.assertIn('class="cw-decision-lens"', hindi, card["model_key"])
                 self.assertIn("Original source", html)
                 self.assertIn("मूल स्रोत", hindi)
@@ -485,7 +493,8 @@ class ResearchSeoTests(unittest.TestCase):
         other = (PUBLIC / "phones/oneplus-13/index.html").read_text(encoding="utf-8")
         self.assertLess(nord.index('id="nord4-verdict"'), nord.index('id="specifications"'))
         self.assertNotIn('id="nord4-verdict"', other)
-        for value in ("Aluminum unibody.", "At least four Android OS generations",
+        self.assertIn("aluminum unibody", nord.lower())
+        for value in ("four Android OS generations",
                       "six years of security updates", "5,360 mAh equivalent",
                       "199.5 g", "UFS 3.1", "UFS 4.0", "No verified current price is shown"):
             self.assertIn(value, nord)
@@ -524,8 +533,10 @@ class ResearchSeoTests(unittest.TestCase):
             for value in scopes:
                 self.assertIn(value, page, slug)
         nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
-        self.assertIn('id="nord4-verdict"', nord)
-        self.assertNotIn('id="buyer-verdict"', nord)
+        self.assertEqual(nord.count('id="nord4-verdict"'), 1)
+        self.assertEqual(nord.count('id="buyer-verdict"'), 1)
+        self.assertLess(nord.index('id="buyer-verdict"'), nord.index('id="specifications"'))
+        self.assertLess(nord.index('id="specifications"'), nord.index('id="buyer-comparison"'))
 
     def test_oneplus_13r_buying_guide_compares_the_correct_india_models(self):
         page = (PUBLIC / "phones/oneplus-13r/index.html").read_text(encoding="utf-8")
@@ -862,6 +873,20 @@ class ResearchSeoTests(unittest.TestCase):
             page = (PUBLIC / f"{prefix}phones/redmi-13-5g/index.html").read_text(encoding="utf-8")
             for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '33 W', '5,030 mAh', '108 MP', '6 GB + 128 GB', '8 GB + 128 GB']:
                 self.assertIn(token, page)
+
+    def test_next_model_batch_uses_scoped_controls_and_exact_network(self):
+        for prefix in ("", "hi/"):
+            lite = (PUBLIC / f"{prefix}phones/oneplus-n6-lite/index.html").read_text(encoding="utf-8")
+            identity = lite.split('<p class="cw-final-identity">', 1)[1].split("</p>", 1)[0]
+            self.assertIn("4G", identity)
+            self.assertNotIn("5G", identity)
+            find = (PUBLIC / f"{prefix}phones/oppo-find-x9-5g/index.html").read_text(encoding="utf-8")
+            for cue in ("CPH2797", "7,025 mAh", "6,840 mAh"):
+                self.assertIn(cue, find)
+        redmi = (PUBLIC / "phones/redmi-13-5g/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("/assets/phone-illustrations/original-generic-phone.svg", redmi)
+        self.assertIn('id="buyer-retailers"', redmi)
+        self.assertIn("second SIM position and microSD share a slot", redmi)
 
     def test_redmi_a3x_buyer_block_keeps_india_language_parity(self):
         for prefix in ("", "hi/"):
@@ -1226,16 +1251,16 @@ class ResearchSeoTests(unittest.TestCase):
                 route = "phones/" + slug + "/"
                 page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                if slug == "oneplus-13":
+                if slug in {"oneplus-13", "oppo-find-x9-5g"}:
                     self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
                 else:
                     self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
                 self.assertLess(page.index('id="buyer-variants"'), page.index('id="specifications"'))
                 comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
-                for wanted_text in (rival_a, rival_b, "India specification source"):
+                for wanted_text in (rival_a, rival_b, "Specifications" if slug == "oppo-find-x9-5g" else "India specification source"):
                     self.assertIn(wanted_text, comparison)
                 self.assertIn(evidence, page)
-                faq_anchor = 'id="buyer-faq"' if slug == "oneplus-13" else "<h2>Buyer FAQ</h2>"
+                faq_anchor = 'id="buyer-faq"' if slug in {"oneplus-13", "oppo-find-x9-5g"} else "<h2>Buyer FAQ</h2>"
                 faq = page.split(faq_anchor, 1)[1].split("</section>", 1)[0]
                 self.assertEqual(faq.count("<summary>"), 3)
                 self.assertNotIn("FAQPage", page)
