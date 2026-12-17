@@ -320,6 +320,19 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertIn(text, page)
         for rival in ("poco-m7-pro-5g", "iqoo-z10x-5g"):
             self.assertIn(f'href="{HUB}{rival}/"', page)
+        availability = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        links = availability.split("</table>", 1)[0]
+        self.assertIn('6 GB + 128 GB · Neon Cyan', links)
+        self.assertIn('Choose variant on Flipkart', links)
+        self.assertIn('8 GB + 128 GB · Magic Silver', links)
+        self.assertIn('/dp/B0F79ZX5XG', links)
+        self.assertNotIn('B0F79GXPG2', page)
+        self.assertNotIn('₹', links)
+        self.assertIn('Earlier Flipkart listing check ★', availability)
+        self.assertIn('Historical launch prices ★', availability)
+        self.assertIn('5 Dec 2026 IST', availability)
+        for rival in ("poco-m7-pro-5g", "iqoo-z10x-5g"):
+            self.assertIn(f'href="{HUB}{rival}/#india-price-availability"', page)
         self.assertNotIn('₹14,999', page)
         self.assertNotIn('"@type": "Offer"', page)
 
