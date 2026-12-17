@@ -150,9 +150,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         model = next(m for m in audit["models"] if m["slug"] == "poco-x6-neo-5g")
         self.assertTrue(poco_x6_neo_price_first_supported(model, audit["date_ist"]))
         page = (Path(__file__).parent / "public/phones/under-15000/poco-x6-neo-5g/index.html").read_text()
-        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        positions = [page.index(f'id="{key}"') for key in ids]
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn(AUDIT_IMAGE, page)
         for wanted in ("2312FRAFDI", "₹13,880", "2026-12-05", "out of stock at that check",
                        "175 g handset", "33 W charger", "1080p at 30 fps", "12 GB + 256 GB",
                        'id="india-phone-evidence-audit"', '/p/itm92b6e8a77371b'):
@@ -219,9 +220,10 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         if not note_40_price_first_supported(model, audit["date_ist"]):
             self.assertNotIn('id="price-first-specs"', page)
             return
-        self.assertEqual(re.findall(r'<section id="([^"]+)"><h2(?: [^>]*)?>', page), [
-            "india-price-availability", "bank-offers", "buyer-verdict", "specs", "buyer-comparison",
-        ])
+        ids = ("buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison", "buyer-faqs")
+        positions = [page.index(f'id="{key}"') for key in ids]
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn(AUDIT_IMAGE, page)
         for expected in ("₹17,999", "₹19,999", "2026-12-05", "Notify me", "X6852", "X6838",
                          "15 W wireless", "33 W wired", "Colour not recorded.",
                          "Check price on Flipkart", "Search on Amazon", 'datetime="2024-06-21"',
@@ -639,7 +641,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                 elif card["model_key"] in {
                     "iqoo|z10x 5g", "cmf|phone 1", "samsung|galaxy m35 5g", "iqoo|z9x 5g",
                     "redmi|15c 5g", "redmi|15 5g", "samsung|galaxy m36 5g", "tecno|pova curve 5g",
-                    "samsung|galaxy a16 5g", "infinix|note 40x 5g",
+                    "samsung|galaxy a16 5g", "infinix|note 40x 5g", "infinix|note 40 5g", "poco|x6 neo 5g",
                 }:
                     hero = page.split('class="cw-final-section cw-final-overview"',1)[1].split("</section>",1)[0]
                     self.assertIn('<strong>Verdict:</strong>',hero)
