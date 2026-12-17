@@ -603,9 +603,10 @@ class ResearchSeoTests(unittest.TestCase):
         page = (PUBLIC / "phones/under-15000/iqoo-z10-lite-5g/index.html").read_text(encoding="utf-8")
         for marker in ('id="buyer-verdict"', 'id="buyer-comparison"', 'id="buyer-variants"',
                        'id="buyer-faq"', "6,000 mAh typical", "iQOO India exact model specifications",
-                       "not an immersion rating", "dated market reference"):
+                       "not an immersion rating", "Search on Flipkart"):
             self.assertIn(marker, page)
         self.assertIn('href="/phones/oneplus-n6-lite/"', page)
+        self.assertNotIn("₹10,813", page.split('id="prices"',1)[1].split("</section>",1)[0])
         self.assertNotIn("This record holds only the maker", page)
 
     def test_galaxy_a55_guide_explains_shared_slot_and_india_variants(self):
@@ -712,7 +713,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_realme_14x_5g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/realme-14x-5g/index.html").read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '5,860 mAh minimum', '45 W wired', '6 GB + 128 GB', '8 GB + 128 GB', 'FHD+ AMOLED']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '5,860 mAh minimum', '45 W', '6 GB + 128 GB', '8 GB + 128 GB', 'sharper AMOLED screen']:
             self.assertIn(token, page)
 
     def test_mivi_one_5g_buyer_detail_has_india_decision_evidence(self):
@@ -722,7 +723,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_boltt_ace_5g_buyer_detail_has_india_decision_evidence(self):
         page = (PUBLIC / "phones/under-15000/boltt-ace-5g/index.html").read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.79-inch', 'three Android OS upgrades', '6 GB + 128 GB', '8 GB + 128 GB', 'EVO as 4G']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6.79-inch', 'three Android upgrades', '6 GB + 128 GB', '8 GB + 128 GB', 'EVO as 4G']:
             self.assertIn(token, page)
 
     def test_redmi_a7_pro_5g_buyer_detail_has_india_decision_evidence(self):
