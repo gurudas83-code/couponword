@@ -791,8 +791,14 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_karbonn_rebel_4g_buyer_detail_has_exact_india_evidence(self):
         page = (PUBLIC / "phones/under-15000/karbonn-rebel-4g/index.html").read_text(encoding="utf-8")
-        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '7,000 mAh', '18 W charging', '6.75-inch', 'up to 6 GB + 128 GB', '5,200 mAh']:
+        for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '7,000 mAh', '18 W charging',
+                      '6.75-inch', '5,200 mAh', 'https://karbonnr-bel.com/', '1 TB',
+                      'two years of software updates and two years of security patches',
+                      'Search on Flipkart', 'Search on Amazon']:
             self.assertIn(token, page)
+        self.assertIn('Confirm the exact RAM and storage', page)
+        self.assertNotIn('₹11,999', page)
+        self.assertNotIn('not a photo of this model', page)
 
     def test_samsung_galaxy_a06_5g_buyer_block_keeps_india_language_parity(self):
         for prefix in ("", "hi/"):
