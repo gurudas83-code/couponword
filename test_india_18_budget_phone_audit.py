@@ -349,6 +349,12 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertIn(text, page)
         for rival in ("samsung-galaxy-m35-5g", "poco-m7-pro-5g"):
             self.assertIn(f'href="{HUB}{rival}/"', page)
+        links = page.split('id="india-price-availability"', 1)[1].split('id="m36-saved-store-price"', 1)[0]
+        for exact in ("itm1e7be51802033", "B0FDB9H277", "mpqw4w-10129084", "sm-m366blggins/buy/"):
+            self.assertIn(exact, links)
+        self.assertNotIn("₹23,999", links)
+        self.assertIn('id="m36-launch-prices"><summary>Historical launch prices ★', page)
+        self.assertIn('href="/phones/under-15000/samsung-galaxy-m35-5g/#india-price-availability"', page)
         self.assertNotIn("Checked observation:", page)
 
     def test_m36_revised_listing_uses_safe_fallback(self):
