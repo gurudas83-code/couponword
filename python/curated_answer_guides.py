@@ -682,10 +682,56 @@ def render(query, hi, title, public_root):
             'अगर एक ही नेटवर्क पर आवाज़ कटे, तो पहले कनेक्शन जाँचें।</li></ol>'
             '<p>ये आपके ऐप, इयरफ़ोन और नेटवर्क की जाँच है। हमने इन फ़ोनों की कॉल क्वालिटी का टेस्ट नहीं किया है।</p></section>'
         )
+    quick_body = f"<p>{esc(short[h])}</p>"
+    decisions = (f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2>'
+                 f'<div class="amoled-decisions">{"".join(cards)}</div></section>')
+    if query == OIS and not hi:
+        budget_room = {key: cap - ITEMS[key]["price"] for key in ("p3pro", "poco", "nothing")}
+        pick_reasons = {
+            "p3pro": ("Best value if you mainly use the main camera",
+                      "80 W adapter in the box; no dedicated ultrawide."),
+            "poco": ("Best if you want 256 GB",
+                     "Double the storage of the other two checked variants, plus an ultrawide."),
+            "nothing": ("Best fit for 2× portraits",
+                        f'A dedicated 2× zoom lens, but only ₹{budget_room["nothing"]:,} left below the cap '
+                        'at the saved price. If you need a new adapter, check the total first.'),
+        }
+        picks = []
+        for key, *_ in entries:
+            item_data = ITEMS[key]
+            label, caveat = pick_reasons[key]
+            price = f'₹{item_data["price"]:,}'
+            storage = f'{item_data["ram"]}/{item_data["storage"]} GB'
+            picks.append(f'<li><strong>{esc(label)}:</strong> {link("#pick-" + key, item_data["name"])} '
+                         f'({storage}, {price}). {esc(caveat)}</li>')
+        quick_body = (
+            '<p>All three exact India variants below have an AMOLED screen, 8 GB of physical RAM and optical image '
+            'stabilization (OIS) on the main rear camera.</p>'
+            '<p><strong>Saved Flipkart prices, 10 Dec 2026:</strong> before delivery and any checkout fees. '
+            'These are not live offers.</p>'
+            f'<ul id="combined-spec-picks">{"".join(picks)}</ul>'
+        )
+        decisions = ""
+        quick_jump += ' · ' + link("#combined-spec-checks", "Check another phone against all three requirements")
+        three_checks = (
+            '<div id="combined-spec-checks"><h3>Check all three on the same listing</h3>'
+            '<ol><li><strong>AMOLED:</strong> 120 Hz describes refresh rate, not panel type. '
+            'A 120 Hz LCD does not qualify.</li>'
+            '<li><strong>Main-camera OIS:</strong> look for optical stabilization on the main rear lens. '
+            'Electronic stabilization (EIS) alone does not qualify.</li>'
+            '<li><strong>8 GB physical RAM:</strong> choose the exact listing. '
+            'A phone advertised as 4 GB + 4 GB virtual RAM does not qualify.</li></ol>'
+            '<p><strong>Keep the ₹25,000 cap on the delivered total:</strong> add delivery, checkout fees '
+            'and an adapter if you need one. '
+            + link("/phones/under-25000/#u25-cost", "Check your total with the cost calculator")
+            + '.</p></div>'
+        )
+        footer = ("The table documents the exact storage, colour and seller listing behind each pick. "
+                  "Check the same variant and stock for your PIN before buying.")
     return (f'<h1>{esc(title)}</h1><p class="byline">{byline}</p>'
-            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2><p>{esc(short[h])}</p><p>{quick_jump}</p></section>'
+            f'<section class="quick-answer" id="answer-quick"><h2>{l("Short answer","सीधा जवाब")}</h2>{quick_body}<p>{quick_jump}</p></section>'
             f'{bgmi_intro}'
-            f'<section class="amoled-guide"><h2>{l("What to check first, by need","ज़रूरत के हिसाब से पहले क्या देखें")}</h2><div class="amoled-decisions">{"".join(cards)}</div></section>'
+            f'{decisions}'
             f'{office_call_check}'
             f'<section class="answer-numbers" id="{compare_id}"><h2>{caplabel}</h2><p>{esc(footer)}</p>'
             f'{camera_glossary}'
