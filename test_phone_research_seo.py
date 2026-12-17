@@ -757,6 +757,15 @@ class ResearchSeoTests(unittest.TestCase):
         page = (PUBLIC / "phones/under-15000/ai-plus-nova-2-5g/index.html").read_text(encoding="utf-8")
         for token in ['id="buyer-verdict"', 'id="buyer-comparison"', '6,000 mAh', '720 × 1600', '4 GB + 64 GB', '6 GB + 128 GB', '8 GB + 128 GB', 'https://aiplusstore.com/products/ai-nova-2-5g', '10 W', '18 W']:
             self.assertIn(token, page)
+        self.assertNotIn("₹13,199", page)
+        self.assertIn("Ai+ lists 10 W with 64 GB and 18 W with 128 GB.", page)
+        self.assertIn("says 10 W instead", page)
+        self.assertIn("AIN268BLU5", page)
+        self.assertIn("4K at 30 fps", page)
+        ids = ("buyer-verdict", "prices", "specs", "buyer-comparison", "buyer-faq")
+        self.assertEqual([page.count(f'id="{name}"') for name in ids], [1] * len(ids))
+        self.assertEqual([page.index(f'id="{name}"') for name in ids],
+                         sorted(page.index(f'id="{name}"') for name in ids))
 
     def test_lava_bold_n2_5g_buyer_detail_has_exact_india_evidence(self):
         page = (PUBLIC / "phones/under-15000/lava-bold-n2-5g/index.html").read_text(encoding="utf-8")
