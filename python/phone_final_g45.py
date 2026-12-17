@@ -44,7 +44,7 @@ def transform(markup):
         raise ValueError("Never remove a genuine image")
     overview = f'''<section class="cw-final-overview cw-final-section cw-final-g45">{title}
 <p class="cw-final-identity"><strong>India · 5G</strong> · {sourced("Brilliant Green 8 GB / 128 GB model codes PB3W0009IN / PB3W0002IN", RETAIL)}</p>
-<p><strong>Verdict:</strong> Pick it for stereo speakers and wired earphones, not for sharp small text or long software support.</p>
+<p><strong>Verdict:</strong> Pick it for stereo speakers and a 3.5 mm jack, not for sharp small text or long software support.</p>
 {highlights((("Display","6.5-inch HD+ LCD, up to 120 Hz"),("Battery","5,000 mAh"),("Cameras","50 MP main + 2 MP macro · 16 MP front"),("Processor","Snapdragon 6s Gen 3"),("Protection","IP52: dust and tilted drips, not rain")))}
 <p>{sourced("Motorola India specs", OEM)} · {sourced("Camera and India box listing", RETAIL)}</p></section>'''
     old_buyer = section(markup,"buyer-verdict")
@@ -85,7 +85,7 @@ def transform(markup):
     new_specs = new_specs[:tiles_start] + new_specs[tiles_end:]
     comparison_old = section(markup,'buyer-comparison')
     comparison = f'''<section id="buyer-comparison"><h2>Compare two alternatives</h2><ul>
-<li><a href="/phones/under-15000/moto-g34-5g/">Moto G34 5G</a>: A similar choice if you want stereo sound and are happy with HD+ resolution. {sourced("Exact India Moto G34 listing", G34)}.</li>
+<li><a href="/phones/under-15000/moto-g34-5g/">Moto G34 5G</a>: A similar choice if you want stereo sound and are happy with HD+ resolution. Its Snapdragon 695 is a different chip; compare real performance if gaming matters. {sourced("Exact India Moto G34 listing", G34)}.</li>
 <li><a href="/phones/under-15000/realme-p1-5g/#india-price-availability">realme P1 5G</a>: Consider its Full HD+ AMOLED screen for smaller text, or if you want faster wired charging. {sourced("realme India specifications", REALME)}.</li>
 </ul><p><a href="#india-price-availability">Back to Moto G45 store links</a></p></section>'''
     practical = f'''<section class="cw-final-section" id="g45-ownership"><h2>In the box, updates and protection</h2>
