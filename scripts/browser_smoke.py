@@ -1061,34 +1061,37 @@ def run(root: Path):
                     boltt = "phones/under-15000/boltt-ace-5g/"
                     page.goto(url + boltt, wait_until="domcontentloaded")
                     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + boltt
-                    headings = page.locator("main > section.review-box:has(h2)")
-                    assert headings.count() == 5, width
-                    assert headings.evaluate_all("(els) => els.map(el => el.id)") == [
-                        "prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"
-                    ], width
+                    assert page.locator("main h1").count() == 1
+                    assert page.locator(".cw-final-overview .cw-final-highlights dt").count() == 4
+                    assert "BGMP5G01" in page.locator(".cw-final-overview").inner_text()
+                    assert page.locator('img[src*="india-budget-audit-3d"]').count() == 0
+                    assert page.locator("#buyer-verdict li").count() == 4
                     assert page.locator("#price-first-specs tbody tr").count() == 6, width
                     assert page.locator("#prices tbody tr").count() == 3, width
-                    # Visibility alone can pass for white text on white.
-                    hero = page.locator("main .review-hero")
-                    assert hero.evaluate("(el) => getComputedStyle(el).backgroundImage.includes('linear-gradient')"), width
-                    assert hero.locator("h1").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    assert hero.locator("h1 + p").evaluate("(el) => getComputedStyle(el).color") == "rgb(255, 255, 255)", width
-                    assert page.locator("main h1 + p").is_visible()
-                    assert "₹13,999" in page.locator("#prices tbody").inner_text()
-                    assert "₹13,999" not in page.locator("main h1 + p").inner_text()
-                    assert "₹129" in page.locator("#prices").inner_text()
+                    assert "₹" not in page.locator("#prices tbody").inner_text()
+                    assert page.locator("#prices a.compare-button").evaluate_all(
+                        "links => links.length === 4 && links.every(link => link.getBoundingClientRect().height >= 44)"
+                    )
+                    assert page.locator("#buyer-verdict").evaluate(
+                        "(el) => el.nextElementSibling.id === 'prices'"
+                    )
+                    archive = page.locator("#prices .boltt-history")
+                    assert archive.get_attribute("open") is None
+                    archive.locator("summary").press("Enter")
+                    assert archive.locator('time[datetime="2026-12-13"]').is_visible()
+                    for amount in ("₹13,999", "₹14,999", "₹15,999", "₹129"):
+                        assert amount in archive.inner_text()
                     assert "wattage is not confirmed" in page.locator("#box-and-protection").inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                    comparison = page.locator("#buyer-comparison .price-first-table")
-                    assert comparison.locator("tr").count() == 5
-                    if width <= 390:
-                        assert comparison.evaluate("el => el.scrollWidth > el.clientWidth"), width
-                    hybrid_faq = page.locator("#specs details").filter(has_text="microSD card together")
+                    assert page.locator("#buyer-comparison li").count() == 2
+                    assert page.locator("#buyer-faq details").count() == 3
+                    hybrid_faq = page.locator("#buyer-faq details").filter(has_text="microSD card together")
                     hybrid_faq.locator("summary").press("Enter")
                     assert hybrid_faq.get_attribute("open") is not None
+                    assert hybrid_faq.locator('a[href$="/itmc7395bddbb3a4"]').count() == 1
                     page.get_by_role("link", name="Full 22 specifications and sources").click()
                     assert page.locator("#compare-boltt-ace-5g").count() == 1
-                    print(f"PASS {width}px Boltt five-section order, six specs, hybrid SIM FAQ and comparison")
+                    print(f"PASS {width}px Boltt variant links, dated prices, specs and hybrid SIM FAQ")
                     shark = "phones/under-15000/lava-shark-2-5g/"
                     page.goto(url + shark, wait_until="domcontentloaded")
                     hero = page.locator("main .review-hero")
@@ -1135,26 +1138,37 @@ def run(root: Path):
                     assert "60 fps" in a6x_faq.inner_text()
                     print(f"PASS {width}px OPPO A6x pilot order, grouped specs, store links and 60 fps FAQ")
 
-                    realme_14x = "phones/under-15000/realme-14x-5g/"
-                    page.goto(url + realme_14x, wait_until="domcontentloaded")
-                    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + realme_14x
-                    assert page.locator("main > section > h2").count() == 5
-                    assert page.locator("#price-first-specs tbody tr").count() == 6
-                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
-                    assert page.locator('main h1').is_visible()
-                    assert page.locator('main h1 + p time').get_attribute('datetime') == '2026-12-05'
-                    assert page.locator('#prices a.compare-button[href*="itmb45ae2fd70ae9"]').is_visible()
-                    price_record = page.locator('#recorded-price')
-                    assert '₹14,999' in price_record.locator('summary').inner_text()
-                    assert price_record.get_attribute('open') is None
-                    price_record.locator('summary').press('Enter')
-                    assert price_record.get_attribute('open') is not None
-                    assert 'not today’s checkout price' in price_record.inner_text()
-                    assert page.locator('#before-you-pay a[href*="itmb45ae2fd70ae9"]').count() == 1
-                    realme_faq = page.locator("#buyer-faq details").first
-                    realme_faq.locator("summary").press("Enter")
-                    assert realme_faq.get_attribute("open") is not None
-                    print(f"PASS {width}px realme 14x buyer order, six specs and shared-tray FAQ")
+                    for slug in ("realme-14x-5g", "infinix-note-50x-5g", "iqoo-z10-lite-5g", "mivi-one-5g", "moto-g37-power"):
+                        route = "phones/under-15000/" + slug + "/"
+                        page.goto(url + route, wait_until="domcontentloaded")
+                        assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + route
+                        assert page.locator("main h1").count() == 1
+                        assert page.locator(".cw-final-overview .cw-final-highlights dt").count() >= 4
+                        assert page.locator("#buyer-verdict li").count() == 4
+                        assert page.locator("#buyer-verdict").evaluate(
+                            "(el) => el.nextElementSibling.id === 'prices'"
+                        )
+                        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                        assert page.locator("#prices a.compare-button").evaluate_all(
+                            "links => links.length >= 2 && links.every(link => link.getBoundingClientRect().height >= 44)"
+                        )
+                        assert "Earlier market reference" not in page.locator("#prices").inner_text()
+                        full = page.locator("#source-linked-specs")
+                        assert full.get_attribute("open") is None
+                        full.locator("summary").press("Enter")
+                        assert full.locator("tbody tr").count() == 22
+                        assert full.locator("tbody a").count() >= 20
+                        assert page.locator("#buyer-comparison li").count() == 2
+                        assert 3 <= page.locator("#buyer-faq details").count() <= 6
+                        faq = page.locator("#buyer-faq details").first
+                        faq.locator("summary").press("Enter")
+                        assert faq.get_attribute("open") is not None
+                        assert page.locator("#box-and-protection a").count() >= 1
+                        if slug == "realme-14x-5g":
+                            assert page.locator('#prices a.compare-button[href*="itmb45ae2fd70ae9"]').is_visible()
+                            assert "₹14,999" not in page.locator("#prices").inner_text()
+                            assert page.locator('#before-you-pay a[href*="itmb45ae2fd70ae9"]').count() == 1
+                        print(f"PASS {width}px {slug} spec sources, seller targets and practical questions")
 
                     for slug in ("moto-g45-5g", "realme-p1-5g", "poco-m7-pro-5g", "poco-m7-5g"):
                         detail_route = "phones/under-15000/" + slug + "/"

@@ -114,9 +114,9 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             for link in links:
                 self.assertIn(link, row)
         self.assertNotIn("₹", table)
-        self.assertEqual(page.count("₹14,499"), 1)
-        self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', prices)
-        self.assertIn("This is not a current checkout price.", prices)
+        self.assertNotIn("₹14,499", prices, "Omit a market reference without an exact variant and store")
+        self.assertIn("cw-final-highlights", page)
+        self.assertLess(page.index('id="buyer-verdict"'), page.index('id="prices"'))
         self.assertIn("not a second camera", page)
         self.assertIn("30 W charging limit", page)
         self.assertIn("33 W included adapter", page)
@@ -136,9 +136,9 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             ("8 GB + 128 GB", "itmc4fe391b356ab", "Check Flipkart · Dark Blue"),
         ])
         self.assertNotIn("₹", prices.split("</table>", 1)[0])
-        self.assertEqual(page.count("₹14,999"), 1)
-        self.assertIn('<time datetime="2026-12-05">5 Dec 2026</time>', prices)
-        self.assertIn("This is not a current checkout price.", prices)
+        self.assertNotIn("₹14,999", prices, "Omit a market reference without an exact variant and store")
+        self.assertIn("cw-final-highlights", page)
+        self.assertLess(page.index('id="buyer-verdict"'), page.index('id="prices"'))
         detail = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
         self.assertEqual(detail.count('<th scope="row">'), 22)
         self.assertNotIn('"@type": "Offer"', page)
