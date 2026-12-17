@@ -25,6 +25,22 @@ class GamingGuideTests(unittest.TestCase):
         duplicate=card("poco|x7 pro 5g",disk=256,price=23999,url="https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb/")
         self.assertEqual(choose([x,duplicate,dict(duplicate,model_key="poco|x7 pro")]),[duplicate,x])
 
+    def test_english_names_the_picks_and_makes_test_limits_clear(self):
+        en, hi = ((PUBLIC / route.strip("/") / "index.html").read_text() for route in (EN, HI))
+        first = en.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(first.count("<li>"), 3)
+        for link, variant in (("oppo-k13-turbo", "8/128 GB"), ("poco-x7-pro", "8/256 GB"), ("realme-p3", "8/128 GB")):
+            self.assertIn('href="#gaming-' + link + '"', first)
+            self.assertIn(variant, first)
+        self.assertIn('href="#answer-tests"', first)
+        self.assertNotIn('115 FPS', first)
+        limits = en.split('id="gaming-comparable-test"', 1)[1].split("</p>", 1)[0]
+        for val in ("game version", "graphics preset", "average FPS", "at least 30 minutes", "peak FPS"):
+            self.assertIn(val, limits)
+        self.assertNotIn("Choose by gaming need", en)
+        self.assertNotIn('id="gaming-first-picks"', hi)
+        self.assertNotIn('id="gaming-comparable-test"', hi)
+
     def test_live_guide_output_shape_and_evidence(self):
         for route in EN,HI:
             s=(PUBLIC / route.strip("/") / "index.html").read_text()
