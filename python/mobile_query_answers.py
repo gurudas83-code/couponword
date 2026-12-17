@@ -209,6 +209,7 @@ SOURCE_NOTES = [
 TARGET_5G_25000 = "5g mobile under 25000"
 TARGET_5G_30000 = "5g mobile under 30000"
 CAMERA_30K_EN = "camera sabse acha under 30k"
+CAMERA_40K_EN = "best camera phone under 40000"
 CAMERA_20K_EN = "camera mast hona chahiye 20k tak"
 OIS_30K_EN = "ois camera phone under 30000"
 CHARGING_30K_EN = "fast charging phone under 30000"
@@ -227,6 +228,11 @@ CAMERA_30K_EN_OIS = {
     "nothing|phone 3a": "https://in.nothing.tech/products/phone-3a",
     "redmi|redmi note 15 5g": "https://www.mi.com/in/product/redmi-note-15-5g/",
     "xiaomi redmi|redmi note 15": "https://www.mi.com/in/product/redmi-note-15-5g/",
+}
+
+CAMERA_40K_EXTRA_OIS = {
+    "google|pixel 7a": "https://support.google.com/pixelphone/answer/7158570?hl=en-IN",
+    "oneplus|12r": "https://www.oneplus.in/12r/specs",
 }
 
 CAMERA_30K_NO_OIS = {
@@ -253,7 +259,7 @@ def _camera_30k_en_cell(metric, value, hi=False):
     return fmt(metric, value, hi) if value is not None else "Not confirmed"
 
 
-def _camera_30k_en_rows(rows, focus, cap):
+def _camera_30k_en_rows(rows, focus, cap, extra_ois=None):
     # Later exact-variant prices supersede the older observation. Apply only
     # for this English presentation; keep the historical evidence untouched.
     current = []
@@ -261,7 +267,7 @@ def _camera_30k_en_rows(rows, focus, cap):
         if card.get("_above_cap") and card["_above_cap"] >= cap:
             continue
         key = card.get("model_key")
-        yes_source = CAMERA_30K_EN_OIS.get(key)
+        yes_source = (extra_ois or {}).get(key) or CAMERA_30K_EN_OIS.get(key)
         source = yes_source or CAMERA_30K_NO_OIS.get(key)
         if source and spec(card, "ois") is None:
             field = {"value": "YES" if yes_source else "NO", "label": "OIS", "source_url": source,
@@ -826,6 +832,7 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
     camera_mobile = not hi and path in {"/answers/camera-sabse-acha-under-30k/",
                                         "/answers/camera-mast-hona-chahiye-20k-tak/",
+                                        "/answers/best-camera-phone-under-40000/",
                                         "/answers/ois-camera-phone-under-30000/",
                                         "/answers/fast-charging-phone-under-30000/"}
     page_css = CAMERA_30K_MOBILE_STYLE if camera_mobile else ""
@@ -1179,7 +1186,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         anchor = archive.get(name)
         return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
 
-    camera_zoom_hi = hi and norm(g["query"]) == "best camera phone under 40000"
+    camera_zoom_hi = hi and norm(g["query"]) == CAMERA_40K_EN
+    camera_zoom_en = not hi and norm(g["query"]) == CAMERA_40K_EN
 
     def camera_zoom_link(card):
         archive = {
@@ -1479,6 +1487,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         reviewed = "2026-12-14"
         direct = ("बैटरी आपकी पहली ज़रूरत है तो बड़ी क्षमता वाले दो फ़ोन चुनें। फिर दोनों से वही फ़ोटो लें जो आप अक्सर लेते हैं। "
                   "अगर बड़े बैटरी वाले फ़ोन की फ़ोटो आपके काम की है, तो सिर्फ़ ज़्यादा MP के लिए उसे छोड़ने की ज़रूरत नहीं।")
+    if camera_zoom_en:
+        reviewed = "2026-12-17"
+        lead = ("Start with the photo you take most. For a distant stage or portraits, compare a dedicated "
+                "telephoto with the main-camera crop. For groups in a small room, look for an ultrawide. "
+                "Megapixels alone tell you neither.")
+        direct = ("Nothing Phone (3a) is an example with a separate 2× telephoto and an ultrawide. "
+                  "Redmi Note 15 5G offers 3× in-sensor zoom from its main camera, not a separate telephoto. "
+                  "Both have maker-listed main-camera OIS. Match the exact variant and today’s price before buying.")
     if camera_zoom_hi:
         reviewed = "2026-12-14"
         lead = ("₹40,000 से कम में कैमरा फ़ोन चुन रहे हैं? दूर से स्टेज या पोर्ट्रेट लेते हैं तो ज़ूम वाला कैमरा देखें। "
@@ -1557,6 +1573,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         quick_action = ' <a href="#answer-method">बॉक्स के दो उदाहरण देखें</a>।'
     if battery_camera_hi:
         quick_action = ' <a href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें</a>।'
+    if camera_zoom_en:
+        quick_action = ' <a href="#answer-method">Compare optical zoom, crop and ultrawide</a>.'
     if camera_zoom_hi:
         quick_action = ' <a href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?</a>'
     if battery_workload_hi:
@@ -1759,6 +1777,20 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                          'OPPO India lists OIS for the K13 Turbo main camera</a>; '
                          '<a href="https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-light-green-128gb-sm-a066blghins/">'
                          'Samsung India lists no rear OIS on the Galaxy A06 5G</a>.</p>')
+        if camera_zoom_en:
+            def zoom_table(group, caption):
+                table = glance_table(group, focus['cols'], spec, model_title, link, focus['sort'],
+                                     limit=len(group), name_for=display_model_title, format_cell=_camera_30k_en_cell)
+                return re.sub(r"<caption>.*?</caption>", f"<caption>{esc(caption)}</caption>", table, count=1)
+            notes = []
+            ois_count = sum(_camera_30k_en_cell("ois", metric_value(c, "ois", spec)) == "Yes" for c in rows)
+            overview = (f'<p>{len(rows)} distinct models with dated India budget records; {ois_count} have '
+                        'maker-confirmed main-camera OIS. Not confirmed does not mean no. '
+                        'Electronic stabilisation alone does not count as optical stabilisation.</p>'
+                        + zoom_table(rows[:15], "First 15 models by main-camera megapixels, not photo quality."))
+            if len(rows) > 15:
+                overview += (f'<details id="camera-more"><summary>Show {len(rows)-15} more documented models</summary>'
+                             + zoom_table(rows[15:], "Remaining models with dated India budget records.") + '</details>')
         if not hi and norm(g["query"]) == CAMERA_20K_EN:
             overview = glance_table(rows, focus['cols'], spec, model_title, link, focus['sort'], limit=len(rows),
                                     name_for=display_model_title, format_cell=_camera_30k_en_cell)
@@ -2070,6 +2102,23 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<a href="https://support.google.com/pixelphone/answer/6090612?hl=en-in">Google की बैटरी सहायता</a> '
                 'स्क्रीन की चमक और हॉटस्पॉट को बैटरी खर्च से जोड़ती है।</p></section>'
             )
+        elif camera_zoom_en:
+            body += (
+                '<section id="answer-method"><h2>Optical zoom, sensor crop or ultrawide?</h2><ul>'
+                '<li><strong>Stage or portraits:</strong> From your usual distance, compare faces or signs at 2×. '
+                '<a href="https://in.nothing.tech/products/phone-3a">Nothing India</a> lists a separate 2× optical '
+                'telephoto on Phone (3a). <a href="https://www.mi.com/in/product/redmi-note-15-5g/faq/">Xiaomi India</a> '
+                'lists 3× in-sensor zoom on Redmi Note 15 5G. A zoom button does not prove a second zoom lens.</li>'
+                '<li><strong>Groups indoors:</strong> Try the ultrawide when you cannot step back. Examine faces near '
+                'the edges, not just the centre. Nothing India lists an 8 MP ultrawide on Phone (3a); '
+                '<a href="https://www.oppo.com/in/smartphones/series-reno/reno12/specs/">OPPO India</a> lists an 8 MP '
+                'ultrawide on Reno12 5G. These are hardware examples, not test results.</li>'
+                '<li><strong>Low light:</strong> OIS reduces hand shake, not the motion of a child or pet. '
+                'Compare real photos of a moving subject in similar light before deciding.</li></ul>'
+                '<p>Further OIS sources: <a href="https://support.google.com/pixelphone/answer/7158570?hl=en-IN">Google Pixel 7a</a> · '
+                '<a href="https://www.oneplus.in/12r/specs">OnePlus 12R India</a> · '
+                '<a href="https://www.lavamobiles.com/smartphones/agni-4">Lava Agni 4</a>.</p></section>'
+            )
         elif camera_zoom_hi:
             body += (
                 '<section id="answer-method"><h2>ज़ूम चाहिए या चौड़ा फ़्रेम?</h2>'
@@ -2315,6 +2364,8 @@ def publish_answers(destination):
         for hi in (False,True):
             rows = (_camera_30k_en_rows(original_rows, focus, cap)
                     if not hi and focus and cap and buyer_query in {CAMERA_30K_EN, CAMERA_20K_EN} else original_rows)
+            if not hi and buyer_query == CAMERA_40K_EN and focus and cap:
+                rows = _camera_30k_en_rows(original_rows, focus, cap, CAMERA_40K_EXTRA_OIS)
             if not hi and buyer_query == OIS_30K_EN and focus and cap:
                 rows = _confirmed_ois_en(g, cards, focus, cap)
             if not hi and buyer_query == CHARGING_30K_EN and focus and cap:
