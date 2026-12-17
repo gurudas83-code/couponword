@@ -788,7 +788,7 @@ class ReviewedBudgetPages(unittest.TestCase):
             for slug, page in pages.items():
                 with self.subTest(slug=slug):
                     self.assertIn(f'<link rel="canonical" href="https://coupon-world.in/phones/under-15000/{slug}/">', page)
-                    self.assertIn("Original generic artwork · NOT an actual model photo", page)
+                    self.assertIn("Illustration · not a photo of this model", page)
                     if slug == "lava-shark-2-5g":
                         self.assertIn("delivery to your PIN", page)
                         self.assertIn("Who should buy it, and who should skip it?", page)
@@ -823,7 +823,7 @@ class ReviewedBudgetPages(unittest.TestCase):
                         self.assertIn("/?q=top%203%20phones%20under%2015000#mobileResearchSearch", page)
                         self.assertNotIn("data-live-price-check=", page)
                         self.assertEqual(page.count('id="standout"'), 1)
-                        self.assertEqual(page.count("Original generic artwork"), 1)
+                        self.assertEqual(page.count("Illustration ·"), 1)
                         technical = page.split('id="source-linked-specs"', 1)[1].split("</details>", 1)[0]
                         self.assertEqual(technical.count("<tr>"), 22)
                     self.assertNotIn('"@type":"Offer"', page)
@@ -864,7 +864,7 @@ class ReviewedBudgetPages(unittest.TestCase):
             self.assertEqual(len(re.findall(r"<h1(?: |>)", page)), 1)
             self.assertIn('<section class="review-hero" aria-labelledby="shark-title"><div><h1 id="shark-title">', page)
             self.assertEqual(page.count("<h2>"), 5)
-            self.assertEqual(page.count("Original generic artwork · NOT an actual model photo"), 1)
+            self.assertEqual(page.count("Illustration · not a photo of this model"), 1)
             self.assertIn("No current purchase price or instant card discount is confirmed", page)
             self.assertIn("Check latest price on Flipkart (4/64 GB)", page)
             self.assertIn("Check latest price on Amazon (4/128 GB)", page)

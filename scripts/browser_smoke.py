@@ -856,7 +856,7 @@ def run(root: Path):
                     assert photo_images.count() + art_images.count() == count, width
                     art_cards = cards.filter(has=page.locator('img[src$="/original-generic-phone.svg"]'))
                     assert art_cards.locator("figcaption").all_text_contents() == [
-                        "Original generic artwork · NOT an actual model photo"
+                        "Illustration · not a photo of this model"
                     ] * art_images.count(), width
                     assert page.locator("#reported-top-five .phone-watch-details h2").all_text_contents() == [
                         "OPPO A6x 5G", "vivo Y11 5G", "vivo Y31 5G", "Apple iPhone 17", "vivo Y21 5G",
@@ -1020,7 +1020,7 @@ def run(root: Path):
                             assert native_audit.get_by_role("heading", name="Samsung Galaxy M35 5G").is_visible()
                         finally:
                             no_js.close()
-                    label = "Original generic artwork · NOT an actual model photo"
+                    label = "Illustration · not a photo of this model"
                     audit_cards.first.locator("h4 a").click()
                     detail_visual = page.locator(".audit-phone-name-detail")
                     assert detail_visual.locator("h1").is_visible(), width

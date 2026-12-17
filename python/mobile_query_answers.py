@@ -100,44 +100,44 @@ INDEX_REVIEW_QUERIES = {
 }
 
 EDITORIAL_TITLES = {
- 'samsung phone under 25000':('Samsung phones under ₹25,000: documented options','₹25,000 से कम Samsung फोन: दस्तावेज़ित विकल्प'),
- 'samsung nahi chahiye phone under 20000':('Phones under ₹20,000 excluding Samsung','Samsung को छोड़कर ₹20,000 से कम के फोन'),
+ 'samsung phone under 25000':('Samsung phones under ₹25,000 in India: prices compared','₹25,000 से कम के Samsung फोन: कीमत और तुलना'),
+ 'samsung nahi chahiye phone under 20000':('Non-Samsung phones under ₹20,000 in India','Samsung के अलावा ₹20,000 से कम के फोन'),
  'redmi nahi chahiye 20k ke andar':('Phones under ₹20,000 excluding Redmi','Redmi को छोड़कर ₹20,000 से कम के फोन'),
  '120hz amoled phone under 25000':('120 Hz AMOLED phones under ₹25,000','₹25,000 से कम के 120 Hz AMOLED फोन'),
- 'phone for student under 18000':('Phones for students under ₹18,000: study-first checks','विद्यार्थियों के लिए ₹18,000 से कम के फोन'),
- 'phone for office use under 20000':('Phones for office use under ₹20,000','कार्यालय उपयोग के लिए ₹20,000 से कम के फोन'),
+ 'phone for student under 18000':('Phones for students under ₹18,000 in India: compared','स्टूडेंट के लिए ₹18,000 से कम के फोन'),
+ 'phone for office use under 20000':('Phones for office use under ₹20,000','ऑफिस के काम के लिए ₹20,000 से कम के फोन'),
  'phone under 25000 with amoled ois and 8gb ram':('Phones under ₹25,000 with AMOLED, OIS and 8GB RAM','₹25,000 से कम में AMOLED, OIS और 8GB RAM वाले फोन'),
  '5g mobile under 30000':('5G phones under ₹30,000: regional and variant checks','₹30,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
- 'phone with long updates under 40000':('Phone update support under ₹40,000: promises and remaining years','₹40,000 से कम फोन में अपडेट समर्थन की जाँच'),
- 'gaming phone under 30000':('Gaming phones under ₹30,000: hardware and test evidence','₹30,000 से कम के गेमिंग फोन: हार्डवेयर और परीक्षण'),
- 'best battery phone under 35000':('Battery-focused phones under ₹35,000: evidence and trade-offs','₹35,000 से कम में बैटरी प्राथमिकता वाले फोन'),
- 'galaxy a36 vs galaxy a56':('Samsung Galaxy A36 5G vs Galaxy A56 5G: sourced comparison','Samsung Galaxy A36 5G बनाम Galaxy A56 5G: स्रोत आधारित तुलना'),
- 'camera mast hona chahiye 20k tak':('Camera-first phones under ₹20,000: what the specs show','₹20,000 तक अच्छे कैमरे वाले फोन: स्पेसिफिकेशन क्या बताते हैं'),
+ 'phone with long updates under 40000':('Phones with the longest software updates under ₹40,000','₹40,000 से कम में सबसे लंबे अपडेट वाले फोन'),
+ 'gaming phone under 30000':('Gaming phones under ₹30,000 in India: prices and game tests','₹30,000 से कम के गेमिंग फोन: कीमत और गेम टेस्ट'),
+ 'best battery phone under 35000':('Big battery phones under ₹35,000: mAh and charging','₹35,000 से कम में बड़ी बैटरी वाले फोन'),
+ 'galaxy a36 vs galaxy a56':('Samsung Galaxy A36 5G vs Galaxy A56 5G: key differences','Samsung Galaxy A36 5G vs Galaxy A56 5G: क्या फर्क है'),
+ 'camera mast hona chahiye 20k tak':('Camera phones under ₹20,000 in India: what to check','₹20,000 तक अच्छे कैमरे वाले फोन'),
  'gaming phone under 20k':('Gaming phones under ₹20,000: chipset and refresh-rate checks','₹20,000 से कम के गेमिंग फोन: चिपसेट और रिफ्रेश रेट'),
  'phone for bgmi under 25000':('Phones for BGMI under ₹25,000: hardware to check','₹25,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
  'phone under 20k camera achha but battery more important':('Battery first, good camera: phones under ₹20,000','₹20,000 से कम: बैटरी पहले, कैमरा भी अच्छा'),
  'long software updates phone under 18000 parents ke liye':('Phones for parents under ₹18,000 with long software updates','माता-पिता के लिए ₹18,000 तक लंबे अपडेट वाले फोन'),
  '25000 tak 8gb ram mobile college use':('8GB RAM phones for college under ₹25,000','कॉलेज के लिए ₹25,000 तक 8GB RAM वाले फोन'),
- 'camera sabse acha under 30k':('Camera-focused phones under ₹30,000: sensor and OIS evidence','₹30,000 से कम कैमरा-केंद्रित फोन: सेंसर और OIS'),
+ 'camera sabse acha under 30k':('Camera phones under ₹30,000 in India: OIS compared','₹30,000 से कम के कैमरा फोन: OIS की तुलना'),
  '40000 tak compact phone mobile daily use':('Compact phones under ₹40,000 for daily use','रोज़ाना इस्तेमाल के लिए ₹40,000 तक के कॉम्पैक्ट फोन'),
- 'samsung ya oneplus phone under 30000':('Samsung or OnePlus under ₹30,000: documented options','₹30,000 से कम Samsung या OnePlus: दस्तावेज़ित विकल्प'),
+ 'samsung ya oneplus phone under 30000':('Samsung or OnePlus phones under ₹30,000: compared','₹30,000 से कम में Samsung या OnePlus: तुलना'),
  'ois camera phone under 25000':('Phones with OIS under ₹25,000','₹25,000 से कम OIS कैमरा वाले फोन'),
  'fast charging phone under 20000':('Fast-charging phones under ₹20,000: watts and charger-in-box','₹20,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
  'best processor phone under 25000':('Phones under ₹25,000 by chipset: what the processor tells you','₹25,000 से कम फोन: प्रोसेसर से क्या पता चलता है'),
  'phone with clean ui under 25000':('Phones under ₹25,000: fewer extra apps, easier to use','₹25,000 तक के फोन: कम फालतू ऐप्स, आसान इस्तेमाल'),
  'samsung preferred but battery more important under 25k':('Samsung phones under ₹25,000 with battery first','₹25,000 तक Samsung, बैटरी को प्राथमिकता'),
- 'best camera phone under 40000':('Camera-focused phones under ₹40,000: sourced specs','₹40,000 से कम कैमरा-केंद्रित फोन: स्रोत आधारित'),
- 'best battery phone under 50000':('Battery-focused phones under ₹50,000','₹50,000 से कम बैटरी प्राथमिकता वाले फोन'),
+ 'best camera phone under 40000':('Camera phones under ₹40,000 in India: zoom and OIS','₹40,000 से कम के कैमरा फोन: कौन सा चुनें'),
+ 'best battery phone under 50000':('Big battery phones under ₹50,000 in India','₹50,000 से कम में बड़ी बैटरी वाले फोन'),
  'simple phone with good battery for parents':('Simple phones with good battery for parents','माता-पिता के लिए सरल और अच्छी बैटरी वाले फोन'),
- 'samsung only phone under 30000':('Samsung phones under ₹30,000: documented options','₹30,000 से कम Samsung फोन: दस्तावेज़ित विकल्प'),
+ 'samsung only phone under 30000':('Samsung phones under ₹30,000 in India: specs compared','₹30,000 से कम के Samsung फोन: तुलना'),
  'samsung phone with good camera and battery':('Samsung phones with strong camera and battery specs','अच्छे कैमरा और बैटरी वाले Samsung फोन'),
  'ois camera phone under 30000':('Phones with OIS under ₹30,000','₹30,000 से कम OIS कैमरा वाले फोन'),
  '5000mah battery phone under 20000':('5000 mAh+ battery phones under ₹20,000','₹20,000 से कम के 5000 mAh या ज़्यादा बैटरी वाले फ़ोन'),
- '5g mobile under 20000':('5G phones under ₹20,000: regional and variant checks','₹20,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
- '5g mobile under 25000':('5G phones under ₹25,000: regional and variant checks','₹25,000 से कम के 5G फोन: सटीक भारतीय वेरिएंट'),
+ '5g mobile under 20000':('5G phones under ₹20,000 in India: battery and chipset','₹20,000 से कम के 5G फोन: बैटरी और चिपसेट'),
+ '5g mobile under 25000':('5G phones under ₹25,000 in India: bands and specs','₹25,000 से कम के 5G फोन: बैंड और स्पेक्स'),
  '120hz display phone under 20000':('120 Hz display phones under ₹20,000','₹20,000 से कम के 120 Hz डिस्प्ले फोन'),
  '120hz amoled phone under 30000':('120 Hz AMOLED phones under ₹30,000','₹30,000 से कम के 120 Hz AMOLED फोन'),
- 'gaming phone under 40000':('Gaming phones under ₹40,000: hardware and test evidence','₹40,000 से कम के गेमिंग फोन: हार्डवेयर और परीक्षण'),
+ 'gaming phone under 40000':('Gaming phones under ₹40,000: chipset, Hz and battery','₹40,000 से कम के गेमिंग फोन: चिपसेट, Hz और बैटरी'),
  'phone for bgmi under 30000':('Phones for BGMI under ₹30,000: hardware to check','₹30,000 से कम में BGMI के लिए फोन: क्या जाँचें'),
  'fast charging phone under 25000':('Fast-charging phones under ₹25,000: watts and charger-in-box','₹25,000 से कम फास्ट चार्जिंग फोन: वॉट और बॉक्स में चार्जर'),
  'fast charging phone under 30000':('Fast-charging phones under ₹30,000','₹30,000 से कम के फ़ास्ट चार्जिंग फ़ोन'),
@@ -146,9 +146,9 @@ EDITORIAL_TITLES = {
  'ip68 phone under 50000':('IP68 phones under ₹50,000','₹50,000 तक IP68 वाले फोन'),
  '6000mah battery phone under 20000':('6000 mAh or bigger battery phones under ₹20,000','₹20,000 तक 6000 mAh या बड़ी बैटरी वाले फोन'),
  '7000mah battery phone under 30000':('7000 mAh or bigger battery phones under ₹30,000','₹30,000 तक 7000 mAh या बड़ी बैटरी वाले फोन'),
- 'clean ui phone under 20000':('Clean-software phones under ₹20,000','₹20,000 से कम साफ़ सॉफ़्टवेयर वाले फोन'),
- 'phone for office use under 25000':('Phones for office use under ₹25,000','कार्यालय उपयोग के लिए ₹25,000 से कम के फोन'),
- 'phone for student under 25000':('Phones for students under ₹25,000: study-first checks','विद्यार्थियों के लिए ₹25,000 से कम के फोन'),
+ 'clean ui phone under 20000':('Phones with clean software under ₹20,000','₹20,000 से कम में साफ़ सॉफ़्टवेयर वाले फोन'),
+ 'phone for office use under 25000':('Phones for office use under ₹25,000','ऑफिस के काम के लिए ₹25,000 से कम के फोन'),
+ 'phone for student under 25000':('Phones for students under ₹25,000 in India: compared','स्टूडेंट के लिए ₹25,000 से कम के फोन'),
 }
 
 # Editorial advice is deliberately topic-specific. Manufacturer specifications
@@ -579,6 +579,11 @@ def regional_records(cards):
         if not conflict:independent.extend(family)
     return independent
 
+# Dated exact-variant rechecks (13 Dec 2026, Flipkart) already published in
+# curated_answer_guides but not part of the ₹30k 5G evidence table.
+LATER_CHECKS = {"samsung|galaxy a36 5g": (39499, 8, 128)}
+
+
 def candidates(g, cards):
     out=[]
     avoid={brand_key(x.removeprefix("brand_")) for x in g["avoid"] if x.startswith("brand_")}
@@ -598,7 +603,7 @@ def candidates(g, cards):
             # A newer exact-variant recheck (13 Dec) may sit above this budget;
             # keep the saved row but say so next to the phone's name.
             from python.fiveg_30000_evidence import OBSERVED
-            seen=OBSERVED.get(c.get("model_key"))
+            seen=OBSERVED.get(c.get("model_key")) or LATER_CHECKS.get(c.get("model_key"))
             if seen and (seen[1],seen[2])==(ref.get("ram_gb"),ref.get("storage_gb")) and seen[0]>=g["cap"]:
                 c=dict(c,_above_cap=seen[0])
         if not all(supported(c,ref,f) for f in g["must"]):
@@ -797,20 +802,21 @@ def save(dest,path,text):
 
 def meta_description(title, rows, hi=False):
     """Page-specific search snippet built from the answer itself (kept within 160 characters)."""
+    rows=_within_budget(rows)
     head=title.split(": ")[0]
     tail=" स्पेक्स निर्माता स्रोत से, रैंकिंग नहीं।" if hi else " Maker-sourced specs, not a ranking."
     if len(rows)<=2 and re.search(r" vs | बनाम ",head):
-        options=[f"{head}: दोनों फोन हर ज़रूरी शर्त पूरी करते हैं; निर्माता स्रोत वाले स्पेक्स साथ-साथ, कोई विजेता नहीं चुना गया।" if hi
-                 else f"{head}: both phones meet every must-have; maker-sourced specs side by side, with no winner picked."]
+        options=[f"{head}: प्रोसेसर, कैमरा, चार्जिंग और अपडेट की तुलना, कंपनी के स्पेक्स के साथ।" if hi
+                 else f"{head}: processor, camera, charging and updates side by side, from maker specs."]
     else:
         options=[]
         for count in (2,1):
-            names=(" और " if hi else " and ").join(display_model_title(c) for c in rows[:count])
+            names=(" और " if hi else " and ").join(display_model_title(c) for c in _lead_rows(rows)[:count])
             if len(rows)<=2:
                 core=f"{head}: {names} दोनों हर ज़रूरी शर्त पूरी करते हैं।" if hi else f"{head}: {names} both meet every must-have."
                 options+=[core+tail,core]
                 break
-            core=f"{head}: {len(rows)} फोन हर ज़रूरी शर्त पूरी करते हैं, जैसे {names}।" if hi else f"{head}: {len(rows)} phones meet every must-have, including {names}."
+            core=f"{head}: {len(rows)} फोन मिले, जैसे {names}।" if hi else f"{head}: {len(rows)} phones match, including {names}."
             options+=[core+tail,core]
     return next((o for o in options if len(o)<=160),options[-1])
 
@@ -887,7 +893,20 @@ def _relevant_sources(g,rows,focus):
 def _first_metric(focus):
     return next((m.removesuffix('_asc') for m in focus['sort'] if m!='brand'),'battery')
 
+def _within_budget(rows):
+    """Rows whose newest dated price is still inside the asked budget."""
+    return [c for c in rows if not c.get('_above_cap')] or rows
+
+
+def _lead_rows(rows):
+    """First row per shopper-facing name, so a sentence never repeats a phone."""
+    out={}
+    for c in rows:out.setdefault(display_model_title(c).casefold(),c)
+    return list(out.values())
+
+
 def _direct_line(g,rows,focus,hi):
+    rows=_within_budget(rows)
     if not rows:
         return description(g,rows,hi)
     n=len(rows)
@@ -898,7 +917,7 @@ def _direct_line(g,rows,focus,hi):
               else f"By the makers' own pages, the {display_model_title(rows[0])} and {display_model_title(rows[1])} differ in {k} of the specs shown below; the rest match. ")
         return lead+('कौन बेहतर है, यह इस पर निर्भर है कि वे फ़र्क आपके काम के हैं या नहीं।' if hi else 'Which is better depends on whether those differences matter to you.')
     metric=_first_metric(focus)
-    top=[f"{display_model_title(c)} ({fmt(metric,metric_value(c,metric,spec),hi)})" for c in rows[:3]]
+    top=[f"{display_model_title(c)} ({fmt(metric,metric_value(c,metric,spec),hi)})" for c in _lead_rows(rows)[:3]]
     joined=(", ".join(top[:-1])+" और "+top[-1]) if hi and len(top)>1 else (", ".join(top[:-1])+" and "+top[-1]) if len(top)>1 else top[0]
     phrase=sort_phrase(focus['sort'],hi)
     caveat=''
@@ -1131,6 +1150,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             "iQOO Z11 Lite 5G": "iqoo-z11-lite-5g", "iQOO Z11x": "iqoo-z11x",
             "Lava Agni 4": "lava-agni-4", "Nothing Phone (2a)": "nothing-phone-2a",
             "OPPO A5 5G": "oppo-a5-5g", "OPPO K13 Turbo": "oppo-k13-turbo",
+            "OPPO K14x 5G": "oppo-k14x-5g", "realme 16x 5G": "realme-16x-5g",
         }
         name = model_title(card)
         anchor = archive.get(name)
@@ -1904,7 +1924,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     else:
         body+=_budget_step(g,rows,cards,hi,budget_extra=budget_extra)
     if not (target_query or samsung_pair):
-        body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
+        body+=f'<section id="answer-requirements"><h2>{"इस सवाल की शर्तें" if hi else "What we filtered for"}</h2>'+constraints(g,hi)+'</section>'
         if simple_parents_hi:
             body += (
                 '<section id="answer-method"><h2>माँ-पापा के साथ फोन की तीन छोटी जाँचें</h2><ol>'
@@ -2397,6 +2417,8 @@ def publish_answers(destination):
                 rows=dedupe_rows(rows,spec,model_title)
             if norm(g['query']) in (TARGET_5G_30000, TARGET_5G_20000):
                 rows=clean_target_rows(rows)
+            # A phone whose newer dated price is above the budget must not lead the page.
+            rows=sorted(rows,key=lambda c:bool(c.get('_above_cap')))
         from python import gaming_phone_guide as gaming, student_phone_guide as student
         from python import curated_answer_guides as buyer_curated
         buyer_query = norm(g['query'])
@@ -2436,7 +2458,7 @@ def publish_answers(destination):
             else:
                 answer=description(g,rows,hi)
                 body=f'<h1>{esc(title)}</h1><p class="byline">{"Coupon World संपादकीय रिसर्च · जवाब की समीक्षा" if hi else "Coupon World editorial research · Answer reviewed"} {readable_check_date(REVIEWED)}</p><section class="quick-answer"><h2>{"सीधा जवाब" if hi else "Direct answer"}</h2><p>{esc(answer)}</p></section>'
-                body+=f'<section><h2>{"इस सवाल की शर्तें" if hi else "What this answer does and does not require"}</h2>'+constraints(g,hi)+'</section>'
+                body+=f'<section><h2>{"इस सवाल की शर्तें" if hi else "What we filtered for"}</h2>'+constraints(g,hi)+'</section>'
                 if g['action']=='compare_against_model':
                     targets=[c for c in cards if norm(c['model'])==norm(g['target']) and documented(c)]
                     body+='<section><h2>'+('तुलना वाला मूल फोन (इस बजट में प्रमाणित नहीं)' if hi else 'Reference phone (not certified within this budget)')+'</h2>'+(''.join(model_card(c,hi) for c in targets[:1]) or ('<p>इस रिकॉर्ड में मूल मॉडल के लिए निर्माता स्रोत वाली पर्याप्त जानकारी नहीं है। कोई विजेता नहीं चुना गया।</p>' if hi else '<p>The reference model lacks sufficient manufacturer-linked fields in this record. No comparison winner is asserted.</p>'))+'</section>'

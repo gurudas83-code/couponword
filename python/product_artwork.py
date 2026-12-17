@@ -1,8 +1,8 @@
 """Consistent, honest image fallback. Never add artwork to Product schema."""
 from html import escape
 
-GENERIC_CAPTION = "Original generic artwork · NOT an actual model photo"
-AI_CAPTION = "AI-generated illustration · NOT an actual model photo"
+GENERIC_CAPTION = "Illustration · not a photo of this model"
+AI_CAPTION = "AI-generated illustration · not a photo of this model"
 PHONE_ART = "/assets/phone-illustrations/original-generic-phone.svg"
 TV_ART = "/assets/tv-illustrations/original-generic-tv.svg"
 EARBUD_ART = "/assets/earbuds/original-generic-earbuds.svg"

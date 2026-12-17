@@ -237,11 +237,11 @@
         escapeHtml(card.model_key) + '" aria-label="View retailer choices for ' + escapeHtml(name) +
         '" aria-expanded="false"><img src="' + escapeHtml(card.research_art_url) +
         '" width="540" height="430" loading="lazy" decoding="async" alt="Generic illustrated smartphone, not an actual photo of ' +
-        escapeHtml(name) + '"></button><p class="research-illustration-label">Original generic artwork · NOT an actual model photo · Tap to see retailers</p>';
+        escapeHtml(name) + '"></button><p class="research-illustration-label">Illustration · not a photo of this model · Tap to see retailers</p>';
     }
     return '<figure class="research-phone-photo">' + trigger +
       '<img src="/assets/phone-illustrations/original-generic-phone.svg" width="240" height="240" loading="lazy" decoding="async" alt="">' +
-      '</button><figcaption>Original generic artwork · NOT an actual model photo · Tap to see retailer options</figcaption></figure>';
+      '</button><figcaption>Illustration · not a photo of this model · Tap to see retailer options</figcaption></figure>';
   }
 
   function researchTitleLink(card) {
@@ -375,7 +375,7 @@
        ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
         '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(displayPhoneName(card)) + '</a>' :
         escapeHtml(displayPhoneName(card))) + '</h3>' + launch +
-      (card.market_intake ? '<p class="mobile-research-gate"><strong>Additional India research model:</strong> ' + (card.reviewed_model_photo ? 'Licensed model photograph; ' : 'Original illustration, not exact model photograph; ') + 'fresh exact-SKU price unavailable. ' + link(card.manufacturer_page || (card.source_urls || [])[0], "Manufacturer source") + '</p>' : '') +
+      (card.market_intake ? '<p class="mobile-research-gate">' + (card.reviewed_model_photo ? 'Licensed photo of this model. ' : 'Illustration, not a photo of this model. ') + 'Check today’s price at the store. ' + link(card.manufacturer_page || (card.source_urls || [])[0], "Manufacturer source") + '</p>' : '') +
       '<p class="mobile-research-variant">' + escapeHtml(counts || "Model research reference") + '</p>' +
       '<ul class="mobile-research-variant-list">' + (variantItems || "<li>Variant details are not specified in the source universe.</li>") + '</ul>' +
       '<p class="mobile-research-inventory-fields"><strong>Verified fields:</strong> ' + escapeHtml(fields) + '</p>' +
@@ -384,7 +384,7 @@
        'Recently added phone. Check the exact variant, current price and availability with the retailer.' :
        'Model card groups source-backed discovery records and frozen exact variants. It does not certify availability or purchase eligibility.') + '</p>' +
       '<div class="mobile-research-sources">' + sources + '</div>' + retailerResearchLinks(card) +
-      '<p class="mobile-research-gate">Research only · no price · no stock · no purchase action</p>' +
+      '<p class="mobile-research-gate">Research only · no price shown · check today’s price and stock at the store</p>' +
       '</div></article>';
   }
 
@@ -875,7 +875,7 @@
       '<div class="mobile-research-evidence"><p><strong>Battery:</strong> ' + escapeHtml(battery.status || "Unavailable") + ' · ' + escapeHtml(metricNames(battery.metrics)) + ' <span class="research-scope">(' + escapeHtml(battery.applicability || "scope not stated") + ')</span></p>' +
       '<p><strong>Camera:</strong> ' + escapeHtml(camera.status || "Unavailable") + ' · ' + escapeHtml((camera.observation_types || []).join(", ").replace(/_/g, " ") || "No accepted observation") + ' <span class="research-scope">(' + escapeHtml(cameraScope || "scope not stated") + ')</span></p></div>' +
       '<div class="mobile-research-sources">' + link(product.official_source, "Official source") + (battery.source_urls && battery.source_urls[0] ? link(battery.source_urls[0], "Battery source") : "") + (camera.source_urls && camera.source_urls[0] ? link(camera.source_urls[0], "Camera source") : "") + '</div>' +
-      '<p class="mobile-research-gate">No live offer · no price · no purchase action</p>' +
+      '<p class="mobile-research-gate">Check today’s price and stock at the store</p>' +
       '</article>';
   }
 
@@ -1369,8 +1369,8 @@
       '<div class="research-card-actions"><button type="button" class="btn btn-ghost mobile-research-detail-button" data-research-detail="' + escapeHtml(card.model_key) + '">All specifications</button>' +
       '<button type="button" class="btn btn-ghost" data-research-compare="' + escapeHtml(card.model_key) + '" aria-pressed="' + selected + '">' + (selected ? 'Remove comparison' : 'Compare') + '</button></div>' + retailerResearchLinks(card) +
       (card.price_watch_url ? '<a class="research-current-price-link" href="' + escapeHtml(card.price_watch_url) + '">Recent retailer prices &amp; variants →</a>' : '') +
-      (card.market_intake ? '<p class="mobile-research-gate"><strong>Price unavailable:</strong> no fresh authorized exact-SKU API price. Open the model specifications page for manufacturer evidence.</p>' : '') +
-       '<p class="mobile-research-gate">Model-targeted retailer searches only, not exact-SKU purchase links. Exact listing links appear only where a retailer ID, model and physical variant were separately verified. Other retailer links are model searches. Confirm RAM/storage, current price, stock and delivery on retailer sites.</p></div></article>';
+      (card.market_intake ? '<p class="mobile-research-gate"><strong>Price unavailable:</strong> we have no recent price for this exact version. Open the specifications page for maker details.</p>' : '') +
+       '<p class="mobile-research-gate">Most store links open a search for this model. Confirm the RAM/storage, price, stock and delivery on the store’s page.</p></div></article>';
   }
 
   function auditSourceLabel(fact, fallback) {

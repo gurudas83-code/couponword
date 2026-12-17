@@ -82,7 +82,7 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
         js = (ROOT / "mobile-research-preview.js").read_text("utf-8")
         self.assertEqual(js.count("research-model-name-link"), 2)
         self.assertIn("card.detail_url", js)
-        self.assertIn("Original generic artwork", js)
+        self.assertIn("Illustration ·", js)
         self.assertIn("Price unavailable", js)
 
     def test_no_fresh_provider_price_for_new_models_in_saved_snapshot(self):
