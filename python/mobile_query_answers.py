@@ -212,6 +212,7 @@ CAMERA_30K_EN = "camera sabse acha under 30k"
 CAMERA_40K_EN = "best camera phone under 40000"
 CAMERA_20K_EN = "camera mast hona chahiye 20k tak"
 OIS_30K_EN = "ois camera phone under 30000"
+CHARGING_20K_EN = "fast charging phone under 20000"
 CHARGING_30K_EN = "fast charging phone under 30000"
 BATTERY_20K_EN = "6000mah battery phone under 20000"
 BATTERY_30K_EN = "7000mah battery phone under 30000"
@@ -834,7 +835,8 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
                                         "/answers/camera-mast-hona-chahiye-20k-tak/",
                                         "/answers/best-camera-phone-under-40000/",
                                         "/answers/ois-camera-phone-under-30000/",
-                                        "/answers/fast-charging-phone-under-30000/"}
+                                        "/answers/fast-charging-phone-under-30000/",
+                                        "/answers/fast-charging-phone-under-20000/"}
     page_css = CAMERA_30K_MOBILE_STYLE if camera_mobile else ""
     if not hi and path == "/answers/fast-charging-phone-under-30000/":
         page_css = page_css.replace("#camera-more summary", "#charging-more summary")
@@ -1150,7 +1152,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             f"/phones/all/#{anchor}" if anchor else None
         )
 
-    charger_box_hi = hi and norm(g["query"]) == "fast charging phone under 20000"
+    charger_box_hi = hi and norm(g["query"]) == CHARGING_20K_EN
+    charger_box_en = not hi and norm(g["query"]) == CHARGING_20K_EN
 
     def charger_box_link(card):
         name = model_title(card)
@@ -1536,6 +1539,14 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                   "एक चार्ज पर चलने के घंटे नहीं।")
     if battery_priority:
         direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
+    if charger_box_en:
+        reviewed = "2026-12-17"
+        lead = ("A phone’s maximum wired wattage, what comes in the box, and what your own adapter can deliver "
+                "are three different things.")
+        direct = ("Start with the realme P3 5G if you want a documented 45 W adapter in the India box. "
+                  "OPPO rates the K14x 5G and A5 5G at up to 45 W with SUPERVOOC, but lists up to 33 W "
+                  "with PPS and 13.5 W with standard USB Power Delivery. These models qualified on dated "
+                  "under-₹20,000 records; check the exact variant’s delivered price before buying.")
     if charging_25k:
         direct, lead, reviewed = charging_25k_picks.DIRECT[int(hi)], charging_25k_picks.LEAD[int(hi)], "2026-12-13"
     if band:
@@ -1648,6 +1659,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  f'<p>{ranking_note}</p>'
                  + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
                  + '</section>')
+    elif charger_box_en and rows:
+        from python import charging_20k_en
+        history = glance_table(rows, focus['cols'], spec, model_title, lambda c: _page_link(c, hi),
+                               focus['sort'], limit=len(rows), name_for=display_model_title)
+        history = re.sub(r"<caption>.*?</caption>",
+                         "<caption>Distinct models from dated budget records, ordered by documented wired wattage. "
+                         "Not confirmed means the saved research does not establish a value.</caption>",
+                         history, count=1)
+        history = re.sub(r">(—|–|-)</td>", ">Not confirmed</td>", history)
+        body += charging_20k_en.compare(compare_id, history)
     elif charging_25k and rows:
         history = glance_table(rows, focus['cols'], spec, model_title,
                                charger_fit_link if charger_fit_hi else lambda c: _page_link(c,hi),
@@ -2201,6 +2222,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 '<p>If optical stabilisation is essential, use the <a href="/answers/ois-camera-phone-under-25000/">'
                 'under-₹25,000 OIS comparison</a> and check the exact variant’s retailer price before stretching your budget.</p></section>'
             )
+        elif charger_box_en:
+            from python import charging_20k_en
+            body += charging_20k_en.METHOD
         elif camera_video_hi:
             body += (
                 '<section id="answer-method"><h2>ग्रुप वीडियो चाहिए? पहले लेंस, फिर वीडियो सेटिंग देखें</h2><ol>'
@@ -2221,6 +2245,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if samsung_pair:
         body += samsung_content(hi)
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
+    if charger_box_en:
+        from python import charging_20k_en
+        faq = charging_20k_en.FAQ
     if not hi and norm(g["query"]) == OIS_30K_EN:
         faq = ('<section class="answer-faq"><h2>Questions people ask about this</h2>'
                '<details><summary>Does OIS freeze a moving person?</summary><p>No. OIS steadies the camera. '
@@ -2432,6 +2459,10 @@ def publish_answers(destination):
                     latest=buyer_curated.reviewed_on(buyer_query)
                 if buyer_query == samsung_battery.QUERY:
                     search_summary, latest = samsung_battery.META[int(hi)], "2026-12-13"
+                if not hi and buyer_query == CHARGING_20K_EN:
+                    search_summary = ("Compare 45 W phones with dated under-₹20,000 records. "
+                                      "See the India box contents and how SUPERVOOC, PPS and USB-PD differ.")
+                    latest = "2026-12-17"
                 if buyer_query == charging_25k_picks.QUERY:
                     search_summary, latest = charging_25k_picks.META[int(hi)], "2026-12-13"
                 from python import under25_household_durability
