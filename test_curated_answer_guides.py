@@ -40,6 +40,17 @@ class CuratedAnswerTests(unittest.TestCase):
                     for target in re.findall(r'href="(/(?:hi/)?phones/[^"#?]+)', html):
                         self.assertTrue((PUBLIC / target.strip('/') / 'index.html').exists(),target)
 
+    def test_english_ois_headroom_uses_dated_prices_and_stays_scoped(self):
+        slug = "answers/ois-camera-phone-under-25000/index.html"
+        page = (PUBLIC / slug).read_text()
+        block = page.split('id="ois-checkout-room"', 1)[1].split("</section>", 1)[0]
+        for key in ("p3pro", "poco", "nothing"):
+            self.assertIn(f'₹{25000 - ITEMS[key]["price"]:,}', block)
+        self.assertIn("not discounts or current prices", block)
+        self.assertIn('/phones/under-25000/#u25-cost', block)
+        self.assertIn("Test the lens, not just the phone", page)
+        self.assertNotIn('id="ois-checkout-room"', (PUBLIC / "hi" / slug).read_text())
+
     def test_hindi_three_spec_guide_checks_the_exact_variant(self):
         slug = "answers/phone-under-25000-with-amoled-ois-and-8gb-ram/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text() for prefix in ("hi", ""))

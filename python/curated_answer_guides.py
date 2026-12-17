@@ -528,6 +528,11 @@ def render(query, hi, title, public_root):
             + link("/hi/phones/under-25000/#u25-cost", "अपना कुल खर्च निकालें")
             + '</p></li>' + f'<li>{esc(notes[2][h])}</li>'
         )
+    if query == OIS_CAMERA and not hi:
+        tips += ('<li><strong>Test the lens, not just the phone:</strong> '
+                 'For a family portrait, take a 1× and a 2× photo from the same spot in similar light. '
+                 'Then check a photo from the ultrawide if group shots matter. The OIS in this comparison '
+                 'is confirmed for the main camera, not the separate telephoto or ultrawide.</li>')
     buyer_tips = []
     for k, en, hn, refs in BUYER_LIMITS.get(query, ()):
         sources = " · ".join(link(url, l(label_en, label_hi)) for url, label_en, label_hi in refs)
@@ -628,6 +633,20 @@ def render(query, hi, title, public_root):
         prefix = "/hi" if hi else ""
         college_extras = (
             f'<p id="camera-related">{link(prefix + "/answers/phone-under-25000-with-amoled-ois-and-8gb-ram/", l("Also need AMOLED and 8 GB RAM? See the combined checklist.", "AMOLED और 8 GB RAM भी चाहिए? तीनों शर्तों वाली गाइड देखें।"))}</p>')
+    if query == OIS_CAMERA and not hi:
+        room = {key: cap - ITEMS[key]["price"] for key in ("p3pro", "poco", "nothing")}
+        college_extras = (
+            '<section id="ois-checkout-room"><h2>Will the phone and charger fit your budget?</h2>'
+            '<p>Using the dated phone-only listings above, this is the amount left before reaching ₹25,000:</p>'
+            f'<ul><li>realme P3 Pro: <strong>₹{room["p3pro"]:,}</strong></li>'
+            f'<li>POCO X7 Pro: <strong>₹{room["poco"]:,}</strong></li>'
+            f'<li>Nothing Phone (3a): <strong>₹{room["nothing"]:,}</strong></li></ul>'
+            '<p>These amounts are not discounts or current prices. Add delivery and any required fees. '
+            'If you choose the Nothing and need to buy an adapter, add that too. '
+            'An existing compatible adapter costs you nothing extra, but may not deliver the phone’s maximum charging rate.</p>'
+            '<p>' + link("/phones/under-25000/#u25-cost", "Calculate your current delivered total") + '</p></section>'
+            + college_extras
+        )
     if query == BGMI:
         college_extras = (
             f'<section id="bgmi-game-settings"><h2>{l("How to check 90 or 120 FPS in BGMI","BGMI में 90 या 120 FPS कैसे जाँचें?")}</h2>'
