@@ -288,7 +288,7 @@ class ResearchSeoTests(unittest.TestCase):
     def test_vivo_y31_sales_page_compares_ingress_and_indian_variants(self):
         page = (PUBLIC / "phones/india-sales-coverage-2026/vivo-y31-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', 'IP68 and IP69', 'IP65 for the Y21', '1608 × 720',
-                      '6 GB + 128 GB', '8 GB + 128 GB option not listed for the Y31', 'eMMC 5.1', 'second nano-SIM'):
+                      '6 GB + 128 GB', '8 GB + 128 GB option is not listed for the Y31', 'eMMC 5.1', 'second nano-SIM'):
             self.assertIn(value, page)
 
     def test_vivo_y21_sales_page_displays_exact_india_buying_comparison(self):
@@ -299,6 +299,28 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         duplicate = (PUBLIC / "phones/india-market-demand-q3-2026/vivo-y21-5g/index.html").read_text(encoding="utf-8")
         self.assertNotIn('id="buyer-comparison"', duplicate)
+
+    def test_vivo_final_sales_pages_keep_rank_and_dates_without_fake_photos(self):
+        for slug in ("vivo-y11-5g", "vivo-y21-5g", "vivo-y31-5g"):
+            page = (PUBLIC / "phones/india-sales-coverage-2026" / slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="india-sales-rank"', page)
+            self.assertIn('id="india-price-snapshot"', page)
+            self.assertLess(page.index('id="buyer-retailers"'), page.index('id="india-price-snapshot"'))
+            self.assertNotIn("Illustration · not a photo of this model", page)
+            questions = page.split('id="india-buyer-questions"', 1)[1].split("</section>", 1)[0]
+            self.assertTrue(3 <= questions.count("<details") <= 6, slug)
+            comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
+            self.assertEqual(comparison.count('href="/phones/india-sales-coverage-2026/'), 2, slug)
+
+    def test_iphone18_final_buyer_page_preserves_dated_price_and_exact_india_scope(self):
+        page = (PUBLIC / "phones/iphone-18-pro/index.html").read_text(encoding="utf-8")
+        for cue in ("A3714", "34 hours local video", "₹1,64,900", "checked 10 December 2026",
+                    "/phones/apple-iphone-17-pro/", "/phones/apple-iphone-17-pro-max/"):
+            self.assertIn(cue, page)
+        self.assertLess(page.index('id="buyer-retailers"'), page.index('<div class="price">'))
+        faq = page.split('id="buyer-faq"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(faq.count("<details"), 4)
+        self.assertIn("60 W-capable adapter", faq)
 
     def test_redmi_a5_buyer_distinguishes_in_box_chargers_from_maximum(self):
         page = (PUBLIC / "phones/new-india-mobiles/redmi-a5/index.html").read_text(encoding="utf-8")
@@ -541,8 +563,9 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_pixel_9a_guide_distinguishes_hdr_from_peak_and_has_india_variants(self):
         page = (PUBLIC / "phones/google-pixel-9a/index.html").read_text(encoding="utf-8")
-        self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
-        for expected in ("1,800 nits HDR", "2,700 nits peak", "186 g", "5,000 mAh minimum", "8 GB + 256 GB"):
+        self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
+        self.assertLess(page.index('id="buyer-retailers"'), page.index('id="specifications"'))
+        for expected in ("1,800 nits HDR", "2,700 nits peak", "186 g", "GTF7P", "5,000 mAh minimum", "8 GB + 256 GB"):
             self.assertIn(expected, page)
         for route in ("/phones/google-pixel-10a/", "/phones/google-pixel-10/"):
             self.assertIn(f'href="{route}"', page)
@@ -1229,7 +1252,7 @@ class ResearchSeoTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                if slug.endswith("lava-virat-v1-pro-5g"):
+                if slug in {"under-15000/lava-virat-v1-pro-5g", "iqoo-neo-10"}:
                     self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
                 else:
                     self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
