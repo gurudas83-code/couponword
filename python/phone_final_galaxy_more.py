@@ -94,7 +94,8 @@ def transform(html, model, hindi=False, *, record=None, rival_records=None):
     net=d.get("network","5G")
     h1=grab(r'<h1\b[^>]*>.*?</h1>',html)
     names=P(("Display","Battery","Cameras","Processor"),("स्क्रीन","बैटरी","कैमरा","प्रोसेसर"))[i]
-    hero='<section class="cw-final-section cw-final-overview">'+h1+f'<p class="cw-final-identity"><strong>{d["id"]} · {P("India "+net+" model","भारत का "+net+" मॉडल")[i]}</strong> · {ref}</p><p><strong>{P("Verdict","फैसला")[i]}:</strong> {d["verdict"][i]}</p>'+highlights(list(zip(names,[x[i] for x in d["facts"]])))+'</section>'
+    model_id=f'{escape(d["id"])} · ' if d.get("id") else ""
+    hero='<section class="cw-final-section cw-final-overview">'+h1+f'<p class="cw-final-identity"><strong>{model_id}{P("India "+net+" model","भारत का "+net+" मॉडल")[i]}</strong> · {ref}</p><p><strong>{P("Verdict","फैसला")[i]}:</strong> {d["verdict"][i]}</p>'+highlights(list(zip(names,[x[i] for x in d["facts"]])))+'</section>'
     decision='<section id="buyer-verdict" class="cw-decision-lens"><h2>'+P("Who should buy it, and who should skip it?","किसके लिए सही है?")[i]+'</h2><div class="cw-final-decisions">'
     for key,name in (("buy",P("Buy it if","लें अगर")),("skip",P("Skip it if","न लें अगर"))):
         decision+=f'<article><h3>{name[i]}</h3><ul>'+''.join(f'<li>{x[i]}</li>' for x in d[key])+'</ul></article>'
@@ -140,8 +141,13 @@ def transform(html, model, hindi=False, *, record=None, rival_records=None):
     s=s[:start]+'<details class="cw-final-section"><summary>'+P("Open full specifications","पूरे स्पेसिफिकेशन खोलें")[i]+'</summary>'+s[start:end]+'</details>'+s[end:]
     comp='<section id="buyer-comparison" class="cw-final-section"><h2>'+P("Compare two alternatives","दो विकल्प भी देखें")[i]+'</h2><ul>'
     for slug,why in d["rivals"]:
-        name,url=(RIVALS if rival_records is None else rival_records)[slug]
-        route = "/phones/"+slug+"/" if "/" in slug else ("/hi/phones/" if hindi else "/phones/")+"samsung-galaxy-"+slug+"/"
+        name,url,*explicit_route=(RIVALS if rival_records is None else rival_records)[slug]
+        if explicit_route:
+            route = explicit_route[0]
+        elif slug.startswith("/phones/"):
+            route = ("/hi" if hindi else "") + slug
+        else:
+            route = "/phones/"+slug+"/" if "/" in slug else ("/hi/phones/" if hindi else "/phones/")+"samsung-galaxy-"+slug+"/"
         comp+=f'<li>{sourced(name,route)}: {why[i]} {sourced(lab,url)}.</li>'
     comp+='</ul></section>'
     boxref,contents=d["box"]
