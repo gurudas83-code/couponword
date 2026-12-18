@@ -825,12 +825,12 @@ def redirect_page(target, title):
 def publish_tv_redirects(destination, records):
     """Keep the legacy research URLs as noindex redirects into the merged TV hub."""
     from python.tv_50_live_page import load_50_rows
-    from python.tv_picker import model_route as tv_route
+    from python.tv_picker import model_journey, model_route as tv_route
     norm = lambda value: re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
     rows = load_50_rows()
     folder = destination / "tvs" / "india-20"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "index.html").write_text(redirect_page("/tvs/", "Compare 52 smart TVs in India"), encoding="utf-8")
+    (folder / "index.html").write_text(redirect_page("/tvs/", "Compare smart TVs in India"), encoding="utf-8")
     for item in records:
         code = norm(item.get("model_code"))
         row = next((r for r in rows if code and norm(r.get("code")) == code), None)
@@ -839,7 +839,12 @@ def publish_tv_redirects(destination, records):
         dst.mkdir(parents=True, exist_ok=True)
         # New series entries without a published India SKU get a full research
         # page, while exact legacy models retain their merged-hub redirect.
-        page = detail(item) if item.get("id") in {"TV21", "TV22"} else redirect_page(target, display_name(item))
+        if item.get("id") in {"TV21", "TV22"}:
+            route = f'/tvs/india-20/{item["id"].lower()}/'
+            dossier_row = next(r for r in rows if tv_route(r) == route)
+            page = detail(item).replace("</main>", model_journey(dossier_row, rows, "en") + "</main>", 1)
+        else:
+            page = redirect_page(target, display_name(item))
         (dst / "index.html").write_text(page, encoding="utf-8")
     hub = destination / "tvs" / "index.html"
     if hub.exists():

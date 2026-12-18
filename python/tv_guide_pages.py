@@ -70,7 +70,15 @@ def publish(destination: Path):
     body = body.replace('<div class="tech-card tech-note">', lab_markup + '<div class="tech-card tech-note">', 1)
     route_dir = destination / "tvs" / "how-to-choose"
     route_dir.mkdir(parents=True, exist_ok=True)
-    body = body.replace("Compare 50 India-market TVs", "Compare 52 India-market TVs")
+    from python.tv_picker import SIZE_GUIDES_EN
+    from python.tv_50_live_page import load_50_rows
+    sizes = sorted({int(row["size"]) for row in load_50_rows()})
+    size_paths = [(size, f"/tvs/{size}-inch/" if size in SIZE_GUIDES_EN else f"/tvs/?size={size}#picker") for size in sizes]
+    browse_size = '<section><h2>Compare TVs after choosing a size</h2><ul>' + "".join(
+        f'<li><a href="{path}">{size}-inch TVs</a></li>' for size, path in size_paths
+    ) + '</ul><p><a href="/hi/tvs/">हिंदी में TV की तुलना करें</a></p></section>'
+    body = body.replace('</main><aside', browse_size + '</main><aside', 1)
+    body = body.replace("Compare 50 India-market TVs", "Compare all India-market TVs")
     html = doc("How to Choose a TV for Bedroom, Living Room or Hall", "A practical India TV buying guide covering room size, viewing distance, LED, QLED, Mini LED, OLED, QNED and eye-comfort habits.", ROUTE, body, schema("How to Choose a TV", ROUTE, "tvs"))
     (route_dir / "index.html").write_text(html.replace("</body>", SCRIPT + "</body>"), encoding="utf-8")
     # The /tvs/ hubs (English and Hindi) now carry their own tools section; nothing is injected here.

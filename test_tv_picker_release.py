@@ -8,10 +8,57 @@ from urllib.parse import parse_qs, urlsplit
 
 from python.tv_50_live_page import build, load_50_rows
 from python.footer_disclaimer import inject
-from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, shop_urls, source_kind, store_cta, use_tags
+from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, related_models, shop_urls, source_kind, store_cta, use_tags
 
 
 class TVPickerRelease(unittest.TestCase):
+    def test_every_tv_links_to_guide_and_a_connected_network_of_models(self):
+        from python.tv_earbuds_workbook_pages import load_catalogue, publish_tv_redirects
+        rows = load_50_rows()
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            publish_tv_redirects(root, [r for r in load_catalogue()["records"] if r["category"] == "tvs"])
+            for lang, prefix in (("en", ""), ("hi", "/hi")):
+                graph = {}
+                for row in rows:
+                    current = model_route(row, lang)
+                    actual_lang = "hi" if current.startswith("/hi/") else "en"
+                    markup = (root / current.strip("/") / "index.html").read_text(encoding="utf-8")
+                    self.assertEqual(markup.count('id="tv-related-models"'), 1, current)
+                    block = markup.split('id="tv-related-models"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn('href="/tvs/how-to-choose/"', block)
+                    self.assertIn('tv-size-calculator/', block)
+                    neighbors = {model_route(item, actual_lang) for item in related_models(row, rows, actual_lang)}
+                    self.assertNotIn(current, neighbors)
+                    for uri in neighbors:
+                        self.assertIn(f'href="{uri}"', block)
+                        self.assertTrue((root / uri.strip("/") / "index.html").is_file())
+                    graph[current] = neighbors
+                # Check native-language routes alone; the two old English dossiers are
+                # cross-language fallbacks and must not make Hindi pages depend on them.
+                if lang == "hi":
+                    graph = {uri: {v for v in neighbors if v.startswith(prefix)} for uri, neighbors in graph.items() if uri.startswith(prefix)}
+                seen = set()
+                remaining = [next(iter(graph))]
+                while remaining:
+                    uri = remaining.pop()
+                    if uri not in seen:
+                        seen.add(uri)
+                        remaining.extend(graph[uri] - seen)
+                self.assertSetEqual(seen, set(graph))
+
+    def test_curated_answers_only_appear_for_the_exact_three_models(self):
+        from python.tv_model_answers import REVIEWED_ANSWERS
+        rows = load_50_rows()
+        for row in rows:
+            for lang in ("en", "hi"):
+                page = detail_page(row, rows, "", lang)
+                expected = REVIEWED_ANSWERS.get(row.get("code"), ())
+                self.assertEqual('id="tv-buyer-answers"' in page, bool(expected))
+                for en, _, hi, _ in expected:
+                    self.assertIn(en if lang == "en" else hi, page)
+
     def test_tv_footer_is_localized_and_scoped_to_tv_routes(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

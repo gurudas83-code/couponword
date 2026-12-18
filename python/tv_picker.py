@@ -522,8 +522,15 @@ def publish_details(destination, rows, lang="en"):
         shopping = shopping_block(row, lang)
         if target.exists():
             markup = target.read_text(encoding="utf-8")
+            additions = ""
+            # Two legacy English dossiers are referenced by both catalogues.
+            # Do not append Hindi content to those English-only URLs.
+            if 'id="tv-related-models"' not in markup and (lang == "en" or path.startswith("/hi/")):
+                additions += model_answers(row, lang) + model_journey(row, rows, lang)
             if 'id="tv-detail-retailers"' not in markup:
-                target.write_text(markup.replace("</main>", shopping + "</main>", 1), encoding="utf-8")
+                additions += shopping
+            if additions:
+                target.write_text(markup.replace("</main>", additions + "</main>", 1), encoding="utf-8")
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(detail_page(row, rows, shopping, lang), encoding="utf-8")
@@ -586,6 +593,64 @@ def source_kind(url):
     return "Third-party spec listing" if host else ""
 
 
+def related_models(row, rows, lang):
+    # Adjacent sizes are connected in both directions, with no 32-to-100 wraparound.
+    # Same-size additions put similar panels first; the three reviewed 55-inch examples
+    # also link to each other so a visitor can compare all three directly.
+    by_route = {model_route(item, lang): item for item in rows}
+    current = model_route(row, lang)
+    key = lambda item: (int(item["size"]), panel(item), item["brand"].casefold(), item["model"].casefold())
+    ordered = sorted(by_route.values(), key=key)
+    pos = next((i for i, item in enumerate(ordered) if model_route(item, lang) == current), None)
+    size = int(row["size"])
+    ranked = []
+    trio = {"L55MC-IN", "55C6K", "K-55XR80M2"}
+    if row.get("code") in trio:
+        ranked.extend(item for item in ordered if item.get("code") in trio)
+    if pos is not None:
+        ranked.extend(ordered[max(0, pos - 1):pos + 2])
+    ranked.extend(sorted(ordered, key=lambda item: (abs(int(item["size"]) - size), panel(item) != panel(row), key(item))))
+    unique = {}
+    for item in ranked:
+        uri = model_route(item, lang)
+        if uri != current:
+            unique.setdefault(uri, item)
+        if len(unique) >= 4:
+            break
+    return list(unique.values())
+
+
+def model_journey(row, rows, lang):
+    size = int(row["size"])
+    pick = localized("/tvs/", lang) + f"?size={size}#picker"
+    size_url = localized(f"/tvs/{size}-inch/", lang) if size in SIZE_GUIDES else pick
+    calc = localized("/tvs/tv-size-calculator/", lang)
+    label_size = T(lang, f"Compare {size}-inch TVs", f"{size} इंच TV की तुलना")
+    guide = T(lang, "TV buying guide", "TV खरीदने की गाइड (English)")
+    alternatives = []
+    for item in related_models(row, rows, lang):
+        name = f'{item["brand"]} {item["model"]}'
+        facts = " · ".join(filter(None, (size_text(item["size"], lang), panel(item), short_refresh(item, lang))))
+        alternatives.append(f'<li><a href="{esc(model_route(item, lang))}">{esc(name)}</a> <small>{esc(facts)}</small></li>')
+    links = (f'<p><a href="/tvs/how-to-choose/">{guide}</a> · '
+             f'<a href="{esc(size_url)}">{label_size}</a> · '
+             f'<a href="{calc}">{T(lang, "Check your room size", "अपने कमरे के लिए साइज़ जाँचें")}</a></p>')
+    return (f'<section id="tv-related-models"><h2>{T(lang, "Compare alternative TVs", "दूसरे TV से तुलना करें")}</h2>'
+            + links + f'<ul>{"".join(alternatives)}</ul></section>')
+
+
+def model_answers(row, lang):
+    from python.tv_model_answers import REVIEWED_ANSWERS
+    answers = REVIEWED_ANSWERS.get(row.get("code"))
+    source = clean(row.get("official"))
+    if not answers or urlsplit(source).scheme != "https" or source_kind(source) != "Manufacturer page":
+        return ""
+    details = "".join(f'<details><summary>{esc(T(lang, q, q_hi))}</summary><p>{esc(T(lang, a, a_hi))}</p></details>'
+                      for q, a, q_hi, a_hi in answers)
+    return (f'<section class="panel" id="tv-buyer-answers"><h2>{T(lang, "Questions about this TV", "इस TV के बारे में आपके सवाल")}</h2>'
+            f'{details}<p><a href="{esc(source)}">{T(lang, "Check the manufacturer’s India specifications", "कंपनी की India स्पेसिफ़िकेशन देखें")}</a></p></section>')
+
+
 def detail_page(row, rows, shopping, lang="hi"):
     from python.tv_50_live_page import SPEC_OVERRIDES
     name = f'{row["brand"]} {row["model"]}'
@@ -611,9 +676,6 @@ def detail_page(row, rows, shopping, lang="hi"):
     width, height = screen_cm(size)
     band = next(((d, lo, hi) for d, lo, hi in DISTANCES if lo <= size <= (hi or 999)), None)
     checks = "".join(f"<li>{esc(item)}</li>" for item in (SIZE_CHECKS if lang == "hi" else SIZE_CHECKS_EN).get(size, ()))
-    size_link = f'<a href="{localized(f"/tvs/{size}-inch/", lang)}">{T(lang, f"All {size}-inch TVs", f"सभी {size} इंच TV")}</a> · ' if size in SIZE_GUIDES else ""
-    peers = [other for other in rows if int(other["size"]) == size and other is not row][:4]
-    peer_html = "".join(f'<li><a href="{esc(model_route(other, lang))}">{esc(other["brand"] + " " + other["model"])}</a></li>' for other in peers)
     notes = clean(row.get("notes")).strip(" ;")
     note_hi = hindi_note(notes) if lang == "hi" and notes else None
     standout = clean(row.get("standout_hi" if lang == "hi" else "standout"))
@@ -634,9 +696,10 @@ def detail_page(row, rows, shopping, lang="hi"):
         f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
         f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
         + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
+        + model_answers(row, lang) +
         f'<section><h2>{T(lang, f"Is {size} inch right for your room?", f"{size} इंच आपके कमरे के लिए")}</h2><p>{room}</p>' + (f"<ul>{checks}</ul>" if checks else "") +
-        f'<p>{size_link}<a href="{localized("/tvs/tv-size-calculator/", lang)}">{T(lang, "Size calculator", "साइज़ कैलकुलेटर")}</a></p></section>'
-        + (f'<section><h2>{T(lang, "Other TVs in this size", "इसी साइज़ के दूसरे TV")}</h2><ul>{peer_html}</ul></section>' if peer_html else "") +
+        '</section>'
+        + model_journey(row, rows, lang) +
         shopping + '</main></body></html>')
 
 
@@ -716,7 +779,7 @@ def publish_sizes(destination, rows, lang="en"):
         if lang == "hi":
             body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
-                    f'<p><a href="/hi/tvs/tv-size-calculator/">कमरे का साइज़ जाँचें</a> · <a href="/hi/tvs/?size={size}#picker">यह साइज़ TV चुनने वाले टूल में खोलें</a></p>'
+                    f'<p><a href="/hi/tvs/tv-size-calculator/">कमरे का साइज़ जाँचें</a> · <a href="/hi/tvs/?size={size}#picker">यह साइज़ TV चुनने वाले टूल में खोलें</a> · <a href="/tvs/how-to-choose/">TV खरीदने की गाइड (English)</a></p>'
                     f'{quick}<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। वेंटिलेशन और माउंट की जगह के लिए उसी मॉडल का मैनुअल देखें।</p>'
                     f'<h2>{size} इंच TV खरीदने से पहले क्या देखें</h2><ul>{checks}</ul>'
                     f'<h2>{size} इंच के मॉडल</h2>')
@@ -726,7 +789,7 @@ def publish_sizes(destination, rows, lang="en"):
         else:
             body = (f'<h1>{esc(title)}</h1><p class="byline">Latest maker-source check in the TV catalogue: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} Below are {len(matches)} models; every spec comes from a maker or retailer source, and unconfirmed fields are left out.</p>'
-                    f'<p><a href="/tvs/tv-size-calculator/">Check your room size</a> · <a href="/tvs/?size={size}#picker">Open this size in the TV picker</a></p>'
+                    f'<p><a href="/tvs/tv-size-calculator/">Check your room size</a> · <a href="/tvs/?size={size}#picker">Open this size in the TV picker</a> · <a href="/tvs/how-to-choose/">TV buying guide</a></p>'
                     f'{quick}<h2>How big is a {size}-inch screen?</h2><p>A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame and stand extra). Check the model’s manual for ventilation and mounting clearance.</p>'
                     f'<h2>What to check before buying a {size}-inch TV</h2><ul>{checks}</ul>'
                     f'<h2>{size}-inch models</h2>')
