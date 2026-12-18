@@ -698,8 +698,14 @@ def run(root: Path):
                     assert page.locator('a[href="/phones/apple-iphone-17/"]').count() >= 1, width
                     assert page.locator('a[href="/phones/google-pixel-10/"]').count() >= 1, width
                     page.goto(url + "phones/samsung-galaxy-f05/", wait_until="domcontentloaded", timeout=30000)
-                    assert "4G LTE" in page.locator(".cw-spec-sheet .spec-sheet").inner_text(), width
-                    assert "5G" not in page.locator(".cw-spec-sheet .spec-sheet").inner_text(), width
+                    f05_specs = page.locator(".cw-spec-sheet details.cw-final-section")
+                    assert f05_specs.count() == 1 and f05_specs.get_attribute("open") is None, width
+                    f05_specs.locator("summary").press("Enter")
+                    assert f05_specs.get_attribute("open") is not None, width
+                    f05_sheet = f05_specs.locator(".spec-sheet")
+                    assert f05_sheet.is_visible(), width
+                    assert "4G LTE" in f05_sheet.inner_text(), width
+                    assert "5G" not in f05_sheet.inner_text(), width
                     page.goto(url + "phones/google-pixel-10/", wait_until="domcontentloaded", timeout=30000)
                     assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 10, width
                     assert not page.locator(".shop-button").count(), width
