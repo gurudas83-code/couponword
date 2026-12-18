@@ -48,7 +48,7 @@ class TVPickerRelease(unittest.TestCase):
                         remaining.extend(graph[uri] - seen)
                 self.assertSetEqual(seen, set(graph))
 
-    def test_curated_answers_only_appear_for_the_exact_three_models(self):
+    def test_curated_answers_only_appear_for_reviewed_exact_models(self):
         from python.tv_model_answers import REVIEWED_ANSWERS
         rows = load_50_rows()
         for row in rows:
@@ -205,7 +205,7 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertSetEqual(set(re.findall(r'data-tv-size="(\d+)"', markup)), {str(v) for v in expected})
                 for size, n in expected.items():
                     self.assertEqual(markup.count(f'class="tv50-card" data-size="{size}"'), n)
-                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 15, "not-documented": 10}.items():
+                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 16, "not-documented": 9}.items():
                     self.assertIn(f'data-tv-panel="{key}"', markup)
                     self.assertEqual(markup.count(f'data-panel="{key}"'), n)
                 self.assertEqual(re.findall(r'<details class="tv-size-group[^>]+\sopen(?:[\s=>])', markup), [])
@@ -232,6 +232,10 @@ class TVPickerRelease(unittest.TestCase):
         self.assertEqual(native_refresh(rows["55C6K"]), 144)
         self.assertIn("gaming", use_tags(rows["55C6K"]))
         self.assertIn("port numbers not specified", rows["55C6K"]["hdmi"])
+        self.assertEqual(native_refresh(rows["K-55S25M2"]), 50)
+        self.assertIn("4K input up to 60 Hz", rows["K-55S25M2"]["hdmi"])
+        self.assertNotIn("gaming", use_tags(rows["K-55S25M2"]))
+        self.assertIn("HDMI 1–4", rows["QA55QN90FAULXL"]["hdmi"])
         self.assertIsNone(native_refresh(rows["QA55QN90FAULXL"]))
         self.assertNotIn("gaming", use_tags(rows["QA55QN90FAULXL"]))
         for code in ("OLED55C6PLA", "OLED55G6PLA", "K-55XR80M2", "QA55QN80HAULXL", "65Q6C"):
