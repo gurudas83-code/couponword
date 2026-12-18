@@ -21,8 +21,11 @@ const groups = [...document.querySelectorAll(".tv-size-group")].map(el => ({
 }));
 const panelButtons = [...document.querySelectorAll("[data-tv-panel]")];
 const filterStatus = document.querySelector("#tv-filter-status");
+const clearBudget = document.querySelector("#tv-budget-clear");
+const emptyBudget = HI ? "इस बजट में आपके फ़िल्टर से कोई दर्ज कीमत नहीं मिली। बाकी TV देखने के लिए सिर्फ बजट हटाएँ।"
+    : "No recorded prices match this budget and your filters. Clear just the budget to see more TVs.";
 const modelLabel = HI ? " मॉडल" : " models";
-const keys = ["distance", "use", "hz", "size", "panel"];
+const keys = ["distance", "use", "hz", "size", "panel", "room", "budget"];
 const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
 const searchKeys = cards.map(card => normalize(card.querySelector("h3").textContent + " " +
     (card.querySelector(".tv-model-code")?.textContent || "") + " " + card.querySelector("h3 a").pathname));
@@ -34,7 +37,7 @@ function applyFilters(readUrl = false) {
     if (readUrl) {
         for (const key of keys) picker.elements[key].value = params.get(key) || "";
     }
-    const { distance, use, hz, size, model, panel } = picker.elements;
+    const { distance, use, hz, size, model, panel, room, budget } = picker.elements;
     const words = model.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     if (distance.value) size.value = "";
     const band = distance.selectedOptions[0];
@@ -47,6 +50,9 @@ function applyFilters(readUrl = false) {
         card.hidden = Boolean((distance.value ? outsideBand : size.value && card.dataset.size !== size.value) ||
             (use.value && !card.dataset.use.split(" ").includes(use.value)) ||
             (panel.value && card.dataset.panel !== panel.value) ||
+            (room.value === "bright" && !card.dataset.use.split(" ").includes("bright")) ||
+            (room.value === "dim" && card.dataset.panel !== "oled") ||
+            (budget.value && (!card.dataset.datedPrice || Number(card.dataset.datedPrice) > Number(budget.value))) ||
             !words.every(word => searchKeys[index].includes(word)) ||
             (hz.value && (hz.value === "120" ? Number(card.dataset.hz) < 120 : card.dataset.hz !== hz.value)));
         if (!card.hidden) count++;
@@ -59,8 +65,9 @@ function applyFilters(readUrl = false) {
     }
     for (const button of panelButtons) button.setAttribute("aria-pressed", String(button.dataset.tvPanel === panel.value));
     filterStatus.hidden = !filtering;
-    document.querySelector("#tv-count").textContent = count ? L.shown(count, cards.length) : L.empty;
-    for (const field of [distance, use, hz, size, panel]) {
+    document.querySelector("#tv-count").textContent = count ? L.shown(count, cards.length) : budget.value ? emptyBudget : L.empty;
+    clearBudget.hidden = Boolean(count || !budget.value);
+    for (const field of [distance, use, hz, size, panel, room, budget]) {
         if (field.value) params.set(field.name, field.value);
         else params.delete(field.name);
     }
@@ -75,7 +82,8 @@ function updateCompare() {
     const selected = inputs.flatMap((input, index) => {
         if (!input.checked) return [];
         const card = cards[index];
-        return [{...JSON.parse(card.dataset.compareRecord), amazon: card.querySelector(".buy a").href}];
+        return [{...JSON.parse(card.dataset.compareRecord), amazon: card.querySelector(".buy a").href,
+            datedPrice: card.querySelector(".tv-dated-price")?.textContent.trim()}];
     });
     for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
     bar.hidden = compare.hidden = selected.length < 2;
@@ -98,6 +106,10 @@ function updateCompare() {
     for (const key of ["Size", "Panel", "Resolution", "Refresh", "Gaming input", "HDR", "OS", "Sound", "HDMI", "With stand (W × H × D)"]) {
         addRow(L.rows[key], selected.map(item => item.specs[key] || L.none));
     }
+    if (selected.some(item => item.datedPrice)) {
+        addRow(HI ? "तारीख वाली कीमत" : "Dated price (not live)",
+            selected.map(item => item.datedPrice?.replace(/^[^:]+:\s*/, "") || L.none));
+    }
     addRow(L.storeRow, selected.map(item => {
         const link = document.createElement("a");
         link.href = item.amazon;
@@ -114,7 +126,10 @@ function jumpToSizes() {
     document.querySelector("#picker").scrollIntoView({block: "start"});
 }
 
-document.querySelector("#tv-more-filters").hidden = false;
+const filterDetails = document.querySelector("#tv-more-filters");
+filterDetails.hidden = false;
+const incomingFilters = new URLSearchParams(location.search);
+if (incomingFilters.has("size") || incomingFilters.has("room") || incomingFilters.has("budget")) filterDetails.open = true;
 document.querySelector("#tv-panel-actions").hidden = false;
 picker.addEventListener("change", event => {
     if (event.target.name === "size" && event.target.value) picker.elements.distance.value = "";
@@ -133,9 +148,18 @@ for (const button of panelButtons) {
         jumpToSizes();
     });
 }
+clearBudget.addEventListener("click", () => {
+    picker.elements.budget.value = "";
+    applyFilters();
+    filterDetails.open = true;
+    picker.elements.budget.focus({preventScroll: true});
+});
 picker.addEventListener("reset", () => setTimeout(() => { applyFilters(); jumpToSizes(); }, 0));
 document.querySelector("#tv-compare-clear").addEventListener("click", () => {
     for (const card of cards) card.querySelector('input[type="checkbox"]').checked = false;
+    const url = new URL(location.href);
+    url.searchParams.delete("compare");
+    if (location.protocol !== "file:") history.replaceState(null, "", url);
     updateCompare();
     jumpToSizes();
 });
@@ -145,3 +169,13 @@ for (const card of cards) {
     choice.addEventListener("change", updateCompare);
 }
 applyFilters(true);
+const requestedModels = new Set((incomingFilters.get("compare") || "").split(",").slice(0, 3));
+const requestedChoices = cards.filter(card => {
+    const path = card.querySelector("h3 a").pathname.replace(/\/$/, "");
+    return requestedModels.has(path.slice(path.lastIndexOf("/") + 1));
+});
+if (requestedChoices.length >= 2) {
+    for (const card of requestedChoices) card.querySelector('input[type="checkbox"]').checked = true;
+    updateCompare();
+    if (location.hash === "#tv-compare") compare.scrollIntoView({block: "start"});
+}

@@ -1,0 +1,66 @@
+"""Use only dated exact-model retailer observations, never legacy catalogue prices."""
+from datetime import date
+from functools import lru_cache
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+
+def format_tv_price(amount):
+    digits = str(amount)
+    if len(digits) <= 3:
+        return digits
+    prefix, last = digits[:-3], digits[-3:]
+    groups = [last]
+    while prefix:
+        groups.append(prefix[-2:])
+        prefix = prefix[:-2]
+    return ",".join(reversed(groups))
+
+
+@lru_cache(maxsize=1)
+def tv_dated_prices():
+    source = Path(__file__).resolve().parents[1] / "data" / "india_tv_earbuds_40_catalogue.json"
+    result = {}
+    for row in json.loads(source.read_text(encoding="utf-8"))["records"]:
+        code = row.get("model_code")
+        if row.get("category") != "tvs" or not code:
+            continue
+        for retailer, obs in row.get("retailers", {}).items():
+            amount = obs.get("price_inr")
+            dated = obs.get("checked_at")
+            url = obs.get("observation_source_url") or ""
+            if (type(amount) is not int or amount <= 0 or not dated
+                    or obs.get("price_status") != "DATED_PUBLIC_LISTING_OBSERVATION"
+                    or obs.get("exact_model_code_confirmed") != code
+                    or not obs.get("exact_model_link_verified")
+                    or urlsplit(url).scheme != "https"):
+                continue
+            try:
+                date.fromisoformat(dated)
+            except (ValueError, TypeError):
+                continue
+            if code not in result or dated > result[code]["date"]:
+                result[code] = dict(price=amount, date=dated, url=url, store=retailer.capitalize())
+    # These are exact-model public listing checks, with no location-specific or live checkout claims.
+    manual = source.with_name("tv_dated_price_checks.json")
+    for obs in json.loads(manual.read_text(encoding="utf-8"))["observations"]:
+        code, amount, dated = (obs.get(key) for key in ("model_code", "price_inr", "date"))
+        url, store = obs.get("url", ""), obs.get("store")
+        parsed = urlsplit(url)
+        trusted_route = (
+            (store, parsed.hostname) == ("Reliance Digital", "www.reliancedigital.in")
+            or (store, parsed.hostname) == ("Vasanth & Co.", "vasanthandco.in")
+        )
+        if (not code or type(amount) is not int or amount <= 0 or not store
+                or obs.get("status") != "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+                or parsed.scheme != "https" or not trusted_route
+                or not parsed.path.startswith("/product/") or code.lower() not in parsed.path.lower()):
+            continue
+        try:
+            date.fromisoformat(dated)
+        except (ValueError, TypeError):
+            continue
+        if code not in result or dated > result[code]["date"]:
+            result[code] = dict(price=amount, date=dated, url=url, store=store)
+    return result
