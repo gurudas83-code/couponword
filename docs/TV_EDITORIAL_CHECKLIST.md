@@ -1,0 +1,10 @@
+# TV model page review
+
+Use the audit ledger for the exact India model, size, both languages (when present), source date and unresolved fields. A fact about one size, country or year does not apply to the rest of the series. Primary source: the brand's India specification, support page or manual; label exact-model retailer evidence when it fills a gap.
+
+- Front-load the model code and the main buyer trade-off. Keep the comparison useful: link size-appropriate alternatives, the buying guide and room calculator. Add size siblings only when the source identifies each model and its differences.
+- Distinguish LCD panel family (VA, IPS/ADS) from colour technology and backlight. Leave panel subtype, nits and app storage unconfirmed if the source does not disclose them. Separate native Hz, simulated motion modes, maximum input resolution/rate, VRR and console limits.
+- Answer what an exact-model shopper can act on: port numbers (where published), width and depth with stand, foot spacing or stand footprint, mounting pattern and weight, verified box contents, installation policy and panel-only versus full-TV warranty. No generic installation quotes or eARC/Atmos guarantees.
+- Cover room and viewing use where facts support it. Do not assume glare control, motion quality, usable storage, ads, lag or app performance. Avoid lab scores or review summaries without an attributable, exact-model source. Use as many individually useful FAQs as sources support, not a quota.
+- Keep historical prices dated and distinct from today's price. Search links are not verified retailer listings. Never create prices, stock, ratings, review credentials or structured offers for unsupported facts. Keep the affiliate and no-hands-on disclosures. Use only rights-cleared images or a plainly labelled original explainer; don't replace existing genuine photos.
+- Keep existing URLs, robots directives, canonicals, sitemap rules and affiliate links. Visible FAQs serve readers; don't add FAQPage/HowTo solely for Google rich results. Check mobile contrast, no overflow, keyboard interaction and guide links before release.

@@ -1384,6 +1384,12 @@ def run(root: Path):
                         })"""
                     )
                     assert page.evaluate("document.documentElement.scrollWidth") <= width
+                    for anchor in ("lcd-panel-types", "dth-and-sport", "before-tv-delivery"):
+                        target = page.locator(f"#{anchor}")
+                        page.locator(f'.tv-answer a[href="#{anchor}"]').click()
+                        assert page.url.endswith("#" + anchor)
+                        assert target.is_visible()
+                        assert target.evaluate("el => el.getBoundingClientRect().right <= innerWidth + 1")
                     print(f"PASS {width}px TV buying guide contrast, keyboard tabs and unclipped content")
 
                     page.goto(url + "tvs/", wait_until="domcontentloaded")
