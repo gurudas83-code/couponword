@@ -1,7 +1,7 @@
 "use strict";
 const HI = document.documentElement.lang.startsWith("hi");
-const L = HI ? {shown: (count, total) => `${total} में से ${count} TV दिख रहे हैं`, empty: "कोई TV नहीं मिला। फ़िल्टर हटाएँ या बदलें।", picked: " TV चुने", price: "Amazon पर कीमत देखें", none: "दर्ज नहीं", model: "मॉडल", rows: {Resolution: "रेज़ोल्यूशन", HDMI: "HDMI", "With stand (W × H × D)": "स्टैंड सहित (चौ × ऊँ × ग)", Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", "Gaming input": "गेमिंग इनपुट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, priceRow: "कीमत"}
-    : {shown: (count, total) => `${count} of ${total} TVs shown`, empty: "No TVs match. Change or clear the filters.", picked: " TVs picked", price: "Amazon price", none: "Not documented", model: "Model", rows: {Resolution: "Resolution", HDMI: "HDMI", "With stand (W × H × D)": "With stand (W × H × D)", Size: "Size", Panel: "Panel", Refresh: "Refresh", "Gaming input": "Gaming input", HDR: "HDR", OS: "OS", Sound: "Sound"}, priceRow: "Price"};
+const L = HI ? {shown: (count, total) => `${total} में से ${count} TV दिख रहे हैं`, empty: "कोई TV नहीं मिला। फ़िल्टर हटाएँ या बदलें।", picked: " TV चुने", search: "Amazon पर खोजें", listing: "Amazon की लिस्टिंग", none: "दर्ज नहीं", model: "मॉडल", rows: {Resolution: "रेज़ोल्यूशन", HDMI: "HDMI", "With stand (W × H × D)": "स्टैंड सहित (चौ × ऊँ × ग)", Size: "साइज़", Panel: "पैनल", Refresh: "रिफ़्रेश रेट", "Gaming input": "गेमिंग इनपुट", HDR: "HDR", OS: "स्मार्ट OS", Sound: "आवाज़"}, storeRow: "दुकान"}
+    : {shown: (count, total) => `${count} of ${total} TVs shown`, empty: "No TVs match. Change or clear the filters.", picked: " TVs picked", search: "Amazon search", listing: "Amazon listing", none: "Not documented", model: "Model", rows: {Resolution: "Resolution", HDMI: "HDMI", "With stand (W × H × D)": "With stand (W × H × D)", Size: "Size", Panel: "Panel", Refresh: "Refresh", "Gaming input": "Gaming input", HDR: "HDR", OS: "OS", Sound: "Sound"}, storeRow: "Store"};
 
 // Hero video tabs: swap the clip and poster, then play.
 const heroVideo = document.querySelector("#tv-guide-video");
@@ -72,7 +72,11 @@ function applyFilters(readUrl = false) {
 
 function updateCompare() {
     const inputs = cards.map(card => card.querySelector('input[type="checkbox"]'));
-    const selected = inputs.flatMap((input, index) => input.checked ? [JSON.parse(cards[index].dataset.compareRecord)] : []);
+    const selected = inputs.flatMap((input, index) => {
+        if (!input.checked) return [];
+        const card = cards[index];
+        return [{...JSON.parse(card.dataset.compareRecord), amazon: card.querySelector(".buy a").href}];
+    });
     for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
     bar.hidden = compare.hidden = selected.length < 2;
     bar.querySelector("span").textContent = selected.length + L.picked;
@@ -94,11 +98,11 @@ function updateCompare() {
     for (const key of ["Size", "Panel", "Resolution", "Refresh", "Gaming input", "HDR", "OS", "Sound", "HDMI", "With stand (W × H × D)"]) {
         addRow(L.rows[key], selected.map(item => item.specs[key] || L.none));
     }
-    addRow(L.priceRow, selected.map(item => {
+    addRow(L.storeRow, selected.map(item => {
         const link = document.createElement("a");
         link.href = item.amazon;
         link.rel = "sponsored nofollow";
-        link.textContent = L.price;
+        link.textContent = new URL(item.amazon).pathname.replace(/\/$/, "") === "/s" ? L.search : L.listing;
         return link;
     }));
     compare.querySelector(".table-scroll").replaceChildren(table);
