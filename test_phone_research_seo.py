@@ -1192,6 +1192,23 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_a_rollout_keeps_full_specs_behind_a_native_control(self):
+        cases = (("hi/", "27", "SM-A276B"), ("", "35", "Exynos 1380"),
+                 ("hi/", "36", "Snapdragon 6 Gen 3"), ("", "37", "1.5 metres"),
+                 ("hi/", "55", "Exynos 1480"), ("", "56", "Exynos 1580"))
+        for lang, model, anchor in cases:
+            path = PUBLIC / f"{lang}phones/samsung-galaxy-a{model}-5g/index.html"
+            page = path.read_text(encoding="utf-8")
+            self.assertIn(anchor, page)
+            self.assertEqual(page.count('id="buyer-verdict"'), 1)
+            self.assertLess(page.index('id="buyer-retailers"'), page.index('class="cw-spec-sheet"'))
+            self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
+            self.assertNotIn('class="spec-tiles"', page)
+            self.assertIn('<details class="cw-final-section"><summary>', page)
+            if not lang:
+                self.assertIn(f'/assets/phone-photos/samsung-galaxy-a{model}-5g.jpg',page)
+            self.assertNotIn('"@type": "Offer"',page)
+
     def test_galaxy_a35_buyer_guide_sets_hybrid_slot_and_software_tradeoffs(self):
         page = (PUBLIC / "phones/samsung-galaxy-a35-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', 'MicroSD up to 1 TB', '8 MP ultrawide',
@@ -1265,7 +1282,7 @@ class ResearchSeoTests(unittest.TestCase):
     def test_four_scoped_buying_guides_compare_existing_phones(self):
         wanted = {
             "oneplus-13": ("OnePlus 12", "OPPO Find X9 5G", "Snapdragon 8 Elite"),
-            "samsung-galaxy-a56-5g": ("Galaxy A36 5G", "OnePlus 13R", "12 MP ultrawide"),
+            "samsung-galaxy-a56-5g": ("Galaxy A36 5G", "Galaxy A55 5G", "12 MP ultrawide"),
             "oppo-find-x9-5g": ("OnePlus 13", "OPPO Reno16 5G", "7,025 mAh"),
             "india-market-demand-q3-2026/oppo-reno16-5g": ("OPPO Find X9 5G", "Galaxy A56 5G", "6,490 mAh rated"),
         }
@@ -1274,16 +1291,22 @@ class ResearchSeoTests(unittest.TestCase):
                 route = "phones/" + slug + "/"
                 page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                if slug in {"oneplus-13", "oppo-find-x9-5g"}:
+                if slug in {"oneplus-13", "oppo-find-x9-5g", "samsung-galaxy-a56-5g"}:
                     self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
                 else:
                     self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
                 self.assertLess(page.index('id="buyer-variants"'), page.index('id="specifications"'))
                 comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
-                for wanted_text in (rival_a, rival_b, "Specifications" if slug == "oppo-find-x9-5g" else "India specification source"):
+                if slug == "samsung-galaxy-a56-5g":
+                    self.assertIn('href="/phones/samsung-galaxy-a36-5g/"',comparison)
+                    self.assertIn('href="/phones/samsung-galaxy-a55-5g/"',comparison)
+                    self.assertIn('https://www.samsung.com/in/smartphones/galaxy-a/',comparison)
+                source_label = ("Specifications" if slug == "oppo-find-x9-5g" else
+                                "Original source" if slug == "samsung-galaxy-a56-5g" else "India specification source")
+                for wanted_text in (rival_a, rival_b, source_label):
                     self.assertIn(wanted_text, comparison)
                 self.assertIn(evidence, page)
-                faq_anchor = 'id="buyer-faq"' if slug in {"oneplus-13", "oppo-find-x9-5g"} else "<h2>Buyer FAQ</h2>"
+                faq_anchor = 'id="buyer-faq"' if slug in {"oneplus-13", "oppo-find-x9-5g", "samsung-galaxy-a56-5g"} else "<h2>Buyer FAQ</h2>"
                 faq = page.split(faq_anchor, 1)[1].split("</section>", 1)[0]
                 self.assertEqual(faq.count("<summary>"), 3)
                 self.assertNotIn("FAQPage", page)
@@ -1308,7 +1331,7 @@ class ResearchSeoTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                if slug in {"under-15000/lava-virat-v1-pro-5g", "iqoo-neo-10"}:
+                if slug in {"under-15000/lava-virat-v1-pro-5g", "iqoo-neo-10", "samsung-galaxy-a36-5g"}:
                     self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
                 else:
                     self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
