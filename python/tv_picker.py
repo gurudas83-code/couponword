@@ -309,7 +309,7 @@ def card(row, index, lang="en"):
     dialog = spec_popup(dialog_id, name, existing, row.get("code")) if lang == "en" and (existing or row.get("code") in XIAOMI_REVIEW) else ""
     # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
     shown = dict(data, Refresh=short_refresh(row, lang))
-    compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}},
+    compare = json.dumps({"specs": {k: v for k, v in shown.items() if v}},
                          ensure_ascii=False, separators=(",", ":"))
     compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
     shown["Refresh"] = shown["Refresh"] or T(lang, "Not confirmed", "पुष्टि बाकी")

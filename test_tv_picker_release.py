@@ -22,7 +22,7 @@ class TVPickerRelease(unittest.TestCase):
                          f'<a href="{escape(obs["url"])}">{escape(obs["store"])}</a> · '
                          f'<time datetime="{obs["date"]}">{obs["date"]}</time></p>')
                 stripped = stripped.replace(entry, "")
-        for value, label in ((30000, "30,000"), (50000, "50,000"), (75000, "75,000"),
+        for value, label in ((15000, "15,000"), (20000, "20,000"), (30000, "30,000"), (50000, "50,000"), (75000, "75,000"),
                              (100000, "1,00,000"), (200000, "2,00,000"), (250000, "2,50,000")):
             stripped = stripped.replace(f'<option value="{value}">₹{label}</option>', "")
         self.assertNotRegex(stripped, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
@@ -151,6 +151,28 @@ class TVPickerRelease(unittest.TestCase):
                     self.assertIn(model_route(row, lang), introduction)
                     self.assertIn(row["official"], introduction)
 
+    def test_32_inch_exact_sources_and_locally_filtered_cards(self):
+        from python.tv_dated_prices import tv_dated_prices
+        rows = {row.get("code"): row for row in load_50_rows()}
+        for code, width in (("UA32H4500FUXXL", "715.2"), ("UA32H4610FUXXL", "719.4")):
+            row = rows[code]
+            self.assertEqual(row["speaker_watts"], 20)
+            self.assertIn("eARC", row["hdmi"])
+            self.assertIn(width, row["sans_stand"])
+            self.assertFalse(native_refresh(row))
+        self.assertEqual(tv_dated_prices()["32HDGQMDDAQ"]["price"], 13699)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            for prefix in ("", "hi/"):
+                markup = (root / prefix / "tvs/32-inch/index.html").read_text()
+                self.assertEqual(markup.count('class="tv32-result"'), 11)
+                self.assertEqual(markup.count('"@type": "Question"'), 5)
+                self.assertIn('id="tv32-filter"', markup)
+                self.assertIn("itm247d6554b407b", markup)
+                self.assertLess(markup.index("32S5K", markup.index('id="tv32-grid"')),
+                                markup.index("32HDGQMDDAQ", markup.index('id="tv32-grid"')))
+
     def test_catalogue_artifact(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -257,7 +279,7 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertSetEqual(set(re.findall(r'data-tv-size="(\d+)"', markup)), {str(v) for v in expected})
                 for size, n in expected.items():
                     self.assertEqual(markup.count(f'class="tv50-card" data-size="{size}"'), n)
-                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 17, "not-documented": 8}.items():
+                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 18, "not-documented": 7}.items():
                     self.assertIn(f'data-tv-panel="{key}"', markup)
                     self.assertEqual(markup.count(f'data-panel="{key}"'), n)
                 self.assertEqual(re.findall(r'<details class="tv-size-group[^>]+\sopen(?:[\s=>])', markup), [])

@@ -82,7 +82,7 @@ function updateCompare() {
     const selected = inputs.flatMap((input, index) => {
         if (!input.checked) return [];
         const card = cards[index];
-        return [{...JSON.parse(card.dataset.compareRecord), amazon: card.querySelector(".buy a").href,
+        return [{...JSON.parse(card.dataset.compareRecord), name: card.querySelector("h3 a").textContent, amazon: card.querySelector(".buy a").href,
             datedPrice: card.querySelector(".tv-dated-price")?.textContent.trim()}];
     });
     for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
