@@ -1237,6 +1237,32 @@ class ResearchSeoTests(unittest.TestCase):
                     self.assertIn('<strong>IP64:</strong>', page)
                     self.assertIn('galaxy-phone-water-resistance/', page)
 
+    def test_galaxy_and_vivo_rollout_preserves_buyer_controls_and_model_boundaries(self):
+        from python.phone_final_vivo_galaxy import ROUTES
+        self.assertEqual(len(ROUTES), 10)
+        for route, (model, hindi) in ROUTES.items():
+            with self.subTest(route=route):
+                page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count('id="buyer-verdict"'), 1)
+                self.assertEqual(page.count('id="buyer-faq"'), 1)
+                self.assertLess(page.index('id="buyer-retailers"'), page.index('class="cw-spec-sheet"'))
+                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
+                self.assertIn('<details class="cw-final-section"><summary>', page)
+                self.assertIn('guru07cc-21', page)
+                self.assertNotIn('original-generic-phone.svg', page)
+                if model == 's26-ultra':
+                    self.assertIn('SM-S948B', page)
+                    self.assertIn('Privacy Display', page)
+                    if not hindi:
+                        self.assertIn('/assets/phone-photos/samsung-galaxy-s26-ultra.jpg', page)
+                        self.assertIn('เวียร์</a>', page)
+                if model == 'vivo-t5-pro-5g':
+                    self.assertIn('Snapdragon 7s Gen 4', page)
+                    self.assertIn('9,020 mAh', page)
+                if model == 'vivo-t5x-5g':
+                    self.assertIn('Dimensity 7400-Turbo', page)
+                    self.assertIn('<strong>IP68 / IP69:</strong>', page)
+
     def test_galaxy_a_rollout_keeps_full_specs_behind_a_native_control(self):
         cases = (("hi/", "27", "SM-A276B"), ("", "35", "Exynos 1380"),
                  ("hi/", "36", "Snapdragon 6 Gen 3"), ("", "37", "1.5 metres"),
