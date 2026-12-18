@@ -52,10 +52,12 @@ def tv_dated_prices():
             (store, parsed.hostname) == ("Reliance Digital", "www.reliancedigital.in")
             or (store, parsed.hostname) == ("Vasanth & Co.", "vasanthandco.in")
         )
+        flipkart_exact = ((store, parsed.hostname, code) == ("Flipkart", "www.flipkart.com", "32HDGQMDDAQ")
+                          and parsed.path == "/motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv/p/itm247d6554b407b")
         if (not code or type(amount) is not int or amount <= 0 or not store
                 or obs.get("status") != "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
-                or parsed.scheme != "https" or not trusted_route
-                or not parsed.path.startswith("/product/") or code.lower() not in parsed.path.lower()):
+                or parsed.scheme != "https" or not (flipkart_exact or (trusted_route
+                    and parsed.path.startswith("/product/") and code.lower() in parsed.path.lower()))):
             continue
         try:
             date.fromisoformat(dated)
