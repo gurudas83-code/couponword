@@ -1275,6 +1275,10 @@ class ResearchSeoTests(unittest.TestCase):
                 self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
                 self.assertIn('<details class="cw-final-section"><summary>', page)
                 self.assertNotIn('original-generic-phone.svg', page)
+                if model == 'vivo-v60':
+                    self.assertIn('चार साल OS अपडेट और छह साल सिक्योरिटी सपोर्ट', page)
+                    self.assertNotIn('OS अपग्रेड का वादा।', page)
+                    self.assertNotIn('सिक्योरिटी अपडेट: six साल', page)
                 if model == 'vivo-x500-pro':
                     self.assertIn(VIVO_STORE, page)
                     self.assertIn('<time datetime="2026-12-04">4 Dec 2026</time>', page)
