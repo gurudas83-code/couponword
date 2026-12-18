@@ -37,12 +37,12 @@ class PublicProductArtwork(unittest.TestCase):
         self.assertIn('class="cw-final-highlights"', detail)
         self.assertIn("SM-M356BZABINS", detail)
         self.assertIn("6,000 mAh typical", detail)
-        for slug in ("samsung-galaxy-f05","samsung-galaxy-f70-pro-5g"):
+        for slug in ("samsung-galaxy-f05","samsung-galaxy-f70-pro-5g","xiaomi-14-ultra"):
             reviewed = (root / f"phones/{slug}/index.html").read_text()
             self.assertNotIn(f'src="{PHONE_ART}"', reviewed)
             self.assertNotIn(GENERIC_CAPTION, reviewed)
             self.assertIn('class="cw-final-highlights"', reviewed)
-        untouched = (root / "phones/xiaomi-14-ultra/index.html").read_text()
+        untouched = (root / "phones/upcoming-india/index.html").read_text()
         self.assertIn(f'src="{PHONE_ART}"', untouched)
         self.assertIn(GENERIC_CAPTION, untouched)
         self.assertTrue((root / AUDIT_IMAGE.lstrip("/")).is_file())
@@ -63,6 +63,10 @@ class PublicProductArtwork(unittest.TestCase):
                 if route == "phones/under-15000/samsung-galaxy-m35-5g/index.html":
                     self.assertNotIn(GENERIC_CAPTION, content)
                     self.assertNotIn(AUDIT_IMAGE, content)
+                    self.assertIn('class="cw-final-highlights"', content)
+                elif route == "phones/xiaomi-14-ultra/index.html":
+                    self.assertNotIn(GENERIC_CAPTION, content)
+                    self.assertNotIn(PHONE_ART, content)
                     self.assertIn('class="cw-final-highlights"', content)
                 else:
                     self.assertIn(GENERIC_CAPTION, content)
