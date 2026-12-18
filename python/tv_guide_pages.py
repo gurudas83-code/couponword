@@ -85,22 +85,43 @@ def publish(destination: Path):
     lab_markup = '<div id="techLab" class="tech-lab" data-tech="miniled"><div class="lab-stage"><div class="lab-beam"></div><div class="lab-tv"><div class="lab-screen"><div class="lab-dots">' + ''.join('<span></span>' for _ in range(32)) + '</div></div><div class="lab-backlight"></div></div><div class="lab-callout">Light path is simplified for learning</div></div><div class="lab-copy"><h3>Science view: <span id="labFlow">many small LED zones dim independently → LCD shutter → screen.</span></h3><p>Think of the screen as a controlled light system. The visual changes with the tab: backlight layers for LED/QLED/Mini LED, or self-lit pixels for OLED.</p><div class="lab-legend"><span class="zone">Backlight / zones</span><span class="quantum">Quantum-dot colour</span><span class="self">Self-lit pixels</span></div></div></div>'
     body = body.replace('<p class="eyebrow">TV knowledge portal · India</p><h1>How to choose your TV for bedroom, living room or hall</h1><p>Start with the room, viewing distance and wall—not the brand name. Then choose the display technology that matches your light, content and budget.</p>', hero_markup, 1)
     answer_markup = (
-        '<section class="tv-answer"><p class="byline">Updated 29 Nov 2026</p>'
+        '<section class="tv-answer"><p class="byline">Updated 18 Dec 2026</p>'
         '<p><strong>Short answer:</strong> pick the size from your viewing distance first (about 43 inch at 6 ft, 50–55 inch at 8 ft, '
-        '65 inch at 10 ft), then the panel for your room light (Mini LED or QLED for bright rooms, OLED for dark-room films), and look for '
-        'native 120 Hz with HDMI 2.1 only if you play on a PS5, Xbox or PC.</p></section>'
+        '65 inch at 10 ft). For daytime viewing, check reflections and brightness; for films at night, compare black levels. '
+        'If you want 120 Hz console gaming, confirm both the native panel rate and 4K at 120 Hz on the HDMI port you will use.</p>'
+        '<p><a href="#lcd-panel-types">VA vs IPS/ADS</a> · <a href="#dth-and-sport">DTH and live sports</a> · <a href="#before-tv-delivery">Before delivery and running cost</a></p></section>'
     )
     beyond_markup = (
         '<section class="tv-beyond"><h2>Beyond the panel: the other specs that matter</h2>'
         '<h3>Resolution</h3><p>4K UHD (3840 × 2160) is standard from 43 inch up. Most 32-inch TVs are HD (1366 × 768), which is fine at a normal 5 ft distance.</p>'
-        '<h3>Refresh rate</h3><p>TV broadcasts in India are 50 Hz, so a 50/60 Hz panel shows them correctly. Native 120 Hz helps consoles and PC games; '
-        'a “120 Hz” figure reached with motion smoothing (MEMC) or dual-line gate (DLG) is not native.</p>'
+        '<h3>Refresh rate</h3><p>A 120 Hz panel can help with compatible console and PC games; it does not turn a lower-rate broadcast into native 120 fps. '
+        'A “120 Hz” figure reached with motion smoothing (MEMC) or dual-line gate (DLG) is not a native panel rating.</p>'
         '<h3>HDR</h3><p>HDR10 is the baseline. Dolby Vision and HDR10+ add scene-by-scene data that streaming apps use, but the benefit depends on how bright the TV can get.</p>'
-        '<h3>Smart platform</h3><p>Google TV, Tizen, webOS and Fire TV all carry the main Indian OTT apps; check that the ones you pay for are listed and how long the maker supports updates.</p>'
-        '<h3>Ports</h3><p>Count HDMI ports for a set-top box, console and soundbar. eARC on one port sends full-quality audio to a soundbar; HDMI 2.1 is needed for 4K at 120 Hz.</p>'
-        '<h3>Sound</h3><p>Built-in speakers are usually 20–40 W. A “Dolby Atmos” label means the TV decodes Atmos, not that it has upward-firing speakers; a soundbar on eARC is the usual upgrade.</p>'
+        '<h3>Smart platform</h3><p>Check the exact model’s India app store for the services you pay for, plus any plan requirements for 4K or HDR. Do not assume an app or its features are supported just from the OS name.</p>'
+        '<h3>Ports</h3><p>Count the ports you need. Check which input accepts 4K at 120 Hz and which sends audio to your soundbar over eARC. If both features use the same port on your TV, plan your connections before buying.</p>'
+        '<h3>Sound</h3><p>Speaker wattage doesn’t tell you if dialogue will be clear. A Dolby Atmos label alone doesn’t tell you whether the TV plays, virtualises or passes Atmos to a soundbar. Check the TV, audio system and source format together.</p>'
         '</section>'
     )
+    buyer_checks = """
+<section id="lcd-panel-types"><h2>VA vs IPS/ADS: which suits your seating?</h2>
+<p>VA and IPS/ADS describe the LCD picture layer. QLED describes the colour technology and Mini LED describes the backlight. Neither label tells you which LCD layer is inside.</p>
+<dl><dt><strong>VA: compare it for straight-on movie seating</strong></dt>
+<dd>VA LCDs generally have higher native contrast, but colour and contrast may fade from side seats.</dd>
+<dt><strong>IPS/ADS: compare it for a wide sofa</strong></dt>
+<dd>These LCDs generally hold the picture better from the side, but blacks can look lighter in a dark room. Local dimming and screen coatings can change the result.</dd></dl>
+<p>Check the exact India model and size; do not infer the LCD type or glare performance from the series name. <a href="https://www.samsung.com/au/monitors/monitor-buying-guide/ip-va-tn-oled/">Samsung display technology guide</a>.</p></section>
+<section id="dth-and-sport"><h2>Will DTH and live cricket look better on a 4K TV?</h2>
+<p>A 4K TV scales lower-resolution video to fit the screen. It cannot restore detail that the channel, stream or set-top box never supplied. For example, <a href="https://www.tataplay.com/dth/set-top-box/tata-play-hd-digital">Tata Play lists 1080i for its HD service</a>; that is not a rule for every channel or box.</p>
+<p>Try an HD match and an SD channel from your usual seat. Watch the ball and the scrolling score. Compare motion smoothing on and off; it can make pans look smoother but may leave artifacts around the ball. If you use streaming instead, check your plan and app’s supported quality on the exact TV.</p>
+<p>Connecting a soundbar? Match the TV’s <a href="https://www.hdmi.org/spec21sub/enhancedaudioreturnchannel">eARC</a> port and supported audio formats to the soundbar, and leave an HDMI input free for the box.</p></section>
+<section id="before-tv-delivery"><h2>Before delivery: stand, wall mount and running cost</h2>
+<ul><li><strong>Measure the cabinet and delivery path.</strong> Use the published width and depth with the stand, check the distance between the feet, and allow for cables and ventilation. Measure doors, stairs or lifts using the carton dimensions.</li>
+<li><strong>Confirm what’s included before paying.</strong> Match the on-box model code, confirm whether the stand or bracket is supplied, and ask for the cost of both parts and installation. For wall mounting, check the VESA hole spacing and load limit. A panel-only warranty is not the same as full-TV coverage. <a href="https://www.lg.com/in/care-accessories/tvs/">LG India’s bracket fit guidance</a>.</li>
+<li><strong>Estimate the electricity cost from the label.</strong> Use your TV’s <a href="https://beeindia.gov.in/sites/default/files/UHD_TV_Schedule.pdf">BEE annual energy use in kWh</a> where listed. Multiply by your per-unit rate and divide by 12. Example: a label showing 120 kWh/year at ₹8 per unit gives about ₹80 per month in energy charges at the label’s assumed use. Actual use depends on viewing hours and settings; this excludes fixed charges and taxes.</li></ul></section>
+<section id="tv-guide-method"><h2>How we check TV information</h2>
+<p>We start with the manufacturer’s India specifications for the exact model and size. If the maker does not list a feature, we look for the exact model in a retailer listing and name that source. We distinguish native refresh from accepted HDMI signals, and dated prices from live offers. This is a source-based buying guide, not a hands-on test or an installation quote.</p></section>
+"""
+    body = body.replace('<section><h2>3. Which is kinder to the eyes?</h2>', buyer_checks + '<section><h2>3. Which is kinder to the eyes?</h2>', 1)
     body = body.replace(STYLE + '<div class="tvguide-layout"', answer_markup + WORLD_STYLE + STYLE + LAB_STYLE + READABILITY_STYLE + choice_markup + beyond_markup + '<div class="tvguide-layout"', 1)
     body = body.replace('<div class="tech-card tech-note">', lab_markup + '<div class="tech-card tech-note">', 1)
     route_dir = destination / "tvs" / "how-to-choose"

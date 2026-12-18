@@ -59,6 +59,20 @@ class TVPickerRelease(unittest.TestCase):
                 for en, _, hi, _ in expected:
                     self.assertIn(en if lang == "en" else hi, page)
 
+    def test_lg_g6_distinguishes_native_refresh_vrr_and_soundbar_port(self):
+        rows = load_50_rows()
+        g6 = next(row for row in rows if row["code"] == "OLED55G6PLA")
+        self.assertEqual(native_refresh(g6), 120)
+        self.assertIn("eARC on HDMI 2", g6["hdmi"])
+        self.assertEqual(g6["hdr"], "Dolby Vision, HDR10, HLG")
+        for lang in ("en", "hi"):
+            result = detail_page(g6, rows, "", lang)
+            self.assertIn("48.5 × 26.3", result)
+            self.assertIn("VESA 300 × 200", result)
+            self.assertIn("165 Hz", result)
+            self.assertIn("MR26", result)
+            self.assertIn(g6["official"], result)
+
     def test_tv_footer_is_localized_and_scoped_to_tv_routes(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
