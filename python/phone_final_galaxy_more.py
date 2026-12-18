@@ -82,12 +82,12 @@ M = {
 }
 
 
-def transform(html, model, hindi=False):
+def transform(html, model, hindi=False, *, record=None, rival_records=None):
     if model=="a56-5g":
         if not hindi:
             raise ValueError("The English A56 is already complete")
         return galaxy_a(html,"56",True)
-    d,i=M[model],int(hindi)
+    d,i=(M[model] if record is None else record),int(hindi)
     source=d["src"]
     lab=P("Original source","मूल स्रोत")[i]
     ref=sourced(lab,source)
@@ -123,8 +123,13 @@ def transform(html, model, hindi=False):
     if model=="f70-pro-5g":
         # This legacy media report is not an India OEM or exact retailer record.
         s=re.sub(r'<p class="mobile-fact-note" id="india-launch-price">.*?</p>',"",s,count=1,flags=re.S)
-    if model=="a57-5g" and not hindi:
-        photo=grab(r'<figure><img src="/assets/phone-photos/samsung-galaxy-a57-5g.jpg".*?</figure>',s)
+    if record is not None:
+        s=re.sub(r'<section><h2>Manufacturer-listed India configurations</h2>.*?</section>',"",s,flags=re.S)
+        s=re.sub(r'(<section><h2>)(?:Compare before buying|Compare this phone with others|इस मॉडल की तुलना करें)(</h2>)',
+                 lambda m:m[1]+P("Open comparison tools","तुलना के टूल खोलें")[i]+m[2],s)
+    photo_name=d.get("photo") or ("samsung-galaxy-a57-5g.jpg" if model=="a57-5g" else "")
+    if photo_name and not hindi:
+        photo=grab(r'<figure><img src="/assets/phone-photos/'+re.escape(photo_name)+r'".*?</figure>',s)
         s=replace_once(s,h1,hero)
         s=replace_once(s,photo,photo+decision+v+stores)
     else:
@@ -135,15 +140,19 @@ def transform(html, model, hindi=False):
     s=s[:start]+'<details class="cw-final-section"><summary>'+P("Open full specifications","पूरे स्पेसिफिकेशन खोलें")[i]+'</summary>'+s[start:end]+'</details>'+s[end:]
     comp='<section id="buyer-comparison" class="cw-final-section"><h2>'+P("Compare two alternatives","दो विकल्प भी देखें")[i]+'</h2><ul>'
     for slug,why in d["rivals"]:
-        name,url=RIVALS[slug]
+        name,url=(RIVALS if rival_records is None else rival_records)[slug]
         route = "/phones/"+slug+"/" if "/" in slug else ("/hi/phones/" if hindi else "/phones/")+"samsung-galaxy-"+slug+"/"
         comp+=f'<li>{sourced(name,route)}: {why[i]} {sourced(lab,url)}.</li>'
     comp+='</ul></section>'
     boxref,contents=d["box"]
     ownership=f'<details class="cw-phone-box" id="box-and-protection"><summary>{P("Box contents and protection","बॉक्स का सामान और सुरक्षा")[i]}</summary><p>{contents[i]} {sourced(lab,boxref)}.</p>'
     if d.get("ip"):
-        code, plain=d["ip"]
-        ownership+=f'<p><strong>{code}:</strong> {plain[i]} {ref}.</p>'
+        code, plain, *ip_sources=d["ip"]
+        ip_ref=sourced(lab,ip_sources[0]) if ip_sources else ref
+        ownership+=f'<p><strong>{code}:</strong> {plain[i]} {ip_ref}.</p>'
+    if d.get("update"):
+        update_copy,update_src=d["update"]
+        ownership+=f'<p><strong>{P("Software support","सॉफ्टवेयर अपडेट")[i]}:</strong> {update_copy[i]} {sourced(lab,update_src)}.</p>'
     ownership+='</details>'
     qa='<section id="buyer-faq" class="cw-final-section"><h2>'+P("Buyer FAQs","खरीदने से पहले सवाल")[i]+'</h2>'
     qa+=''.join(faq(q[i],a[i]+f' {sourced(lab,u)}.') for q,a,u in d["faqs"])+'</section>'
