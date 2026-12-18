@@ -888,6 +888,29 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('id="buyer-retailers"', redmi)
         self.assertIn("second SIM position and microSD share a slot", redmi)
 
+    def test_redmi_rollout_uses_exact_variant_sources_and_plain_claims(self):
+        for lang in ("", "hi/"):
+            p = (PUBLIC / f"{lang}phones/redmi-note-14-5g/index.html").read_text()
+            self.assertIn("24094RAD4I", p)
+            self.assertIn("6 GB + 128 GB", p)
+            self.assertIn("itm11a447d125328", p)
+            self.assertIn("45 W", p)
+            self.assertNotIn('class="spec-tiles"', p)
+            self.assertLess(p.index('id="buyer-variants"'), p.index('id="buyer-retailers"'))
+            self.assertLess(p.index('id="buyer-retailers"'), p.index('class="cw-spec-sheet"'))
+            self.assertLess(p.index('id="buyer-comparison"'), p.index('id="box-and-protection"'))
+            self.assertLess(p.index('id="box-and-protection"'), p.index('id="buyer-faq"'))
+            a3 = (PUBLIC / f"{lang}phones/redmi-a3x/index.html").read_text()
+            identity = a3.split('class="cw-final-identity"', 1)[1].split('</p>', 1)[0]
+            self.assertIn("4G", identity)
+            self.assertNotIn("5G", identity)
+            self.assertNotIn("IP52", a3)
+            self.assertNotIn("/assets/phone-illustrations/original-generic-phone.svg", a3)
+        a27 = (PUBLIC / "phones/samsung-galaxy-a27-5g/index.html").read_text()
+        self.assertIn("itmd163cb888aa71", a27)
+        self.assertIn("samsung-galaxy-a27-5g.jpg", a27)
+        self.assertIn("JGBlue1509", a27)
+
     def test_redmi_a3x_buyer_block_keeps_india_language_parity(self):
         for prefix in ("", "hi/"):
             page = (PUBLIC / f"{prefix}phones/redmi-a3x/index.html").read_text(encoding="utf-8")
