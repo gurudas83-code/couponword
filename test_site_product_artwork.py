@@ -37,7 +37,12 @@ class PublicProductArtwork(unittest.TestCase):
         self.assertIn('class="cw-final-highlights"', detail)
         self.assertIn("SM-M356BZABINS", detail)
         self.assertIn("6,000 mAh typical", detail)
-        untouched = (root / "phones/samsung-galaxy-f05/index.html").read_text()
+        for slug in ("samsung-galaxy-f05","samsung-galaxy-f70-pro-5g"):
+            reviewed = (root / f"phones/{slug}/index.html").read_text()
+            self.assertNotIn(f'src="{PHONE_ART}"', reviewed)
+            self.assertNotIn(GENERIC_CAPTION, reviewed)
+            self.assertIn('class="cw-final-highlights"', reviewed)
+        untouched = (root / "phones/xiaomi-14-ultra/index.html").read_text()
         self.assertIn(f'src="{PHONE_ART}"', untouched)
         self.assertIn(GENERIC_CAPTION, untouched)
         self.assertTrue((root / AUDIT_IMAGE.lstrip("/")).is_file())
@@ -47,7 +52,7 @@ class PublicProductArtwork(unittest.TestCase):
         root = Path(__file__).with_name("public")
         for route in (
             "phones/index.html", "hi/phones/index.html",
-            "phones/samsung-galaxy-f05/index.html", "phones/upcoming-india/index.html",
+            "phones/xiaomi-14-ultra/index.html", "phones/upcoming-india/index.html",
             "phones/under-15000/samsung-galaxy-m35-5g/index.html", "seo/india-30-phone-price-watch.html",
             "tvs/index.html", "hi/tvs/index.html", "tvs/55-inch/index.html", "hi/tvs/55-inch/index.html",
             "accessories/index.html", "accessories/earbuds-20/index.html",

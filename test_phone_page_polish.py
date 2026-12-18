@@ -18,7 +18,6 @@ class IndiaLaunchAndBuyerPolishTests(unittest.TestCase):
     def test_all_prices_are_historical_not_offer_schema(self):
         for slug, labels in {
             "samsung-galaxy-a06-5g": ("Samsung India launch prices", "₹10,499 (4 GB / 64 GB)", "₹11,499 (4 GB / 128 GB)"),
-            "samsung-galaxy-f70-pro-5g": ("Reported India launch list price", "₹25,999 (6 GB / 128 GB)"),
             "under-15000/lava-virat-v1-pro-5g": ("advertised special launch price", "₹13,999", "launch offer terms applied"),
         }.items():
             with self.subTest(slug=slug):
@@ -47,6 +46,15 @@ class IndiaLaunchAndBuyerPolishTests(unittest.TestCase):
         self.assertIn('id="buyer-retailers"', html)
         self.assertIn("Search Amazon", html)
         self.assertIn("Search Flipkart", html)
+
+    def test_f70_pro_uses_exact_retailer_without_unsourced_historical_price(self):
+        html = read("samsung-galaxy-f70-pro-5g")
+        self.assertIn('id="buyer-retailers"', html)
+        self.assertIn("itm37bbb9ed78024", html)
+        self.assertNotIn('id="india-launch-price"', html)
+        self.assertNotIn("₹25,999", html)
+        self.assertNotIn('"@type": "Offer"', html)
+        self.assertIn('href="https://coupon-world.in/phones/samsung-galaxy-f70-pro-5g/"', html)
 
     def test_duplicate_rows_and_unknowns_are_cleaned(self):
         a3x = read("redmi-a3x")
