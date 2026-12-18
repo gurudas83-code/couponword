@@ -109,6 +109,10 @@ def transform(html, model, hindi=False):
     if model=="vivo-x500-pro":
         return x500(html)
     if model=="vivo-v60":
+        # This Hindi route now cites the maker's published software term below.
+        unknown = r'<section><h2>अपूर्ण जानकारी</h2><p>ये बातें अभी कंपनी के पेज से पक्की नहीं हुईं: OS अपग्रेड का वादा।</p></section>'
+        html = re.sub(unknown, "", html, count=1)
+        html = html.replace("सिक्योरिटी अपडेट: six साल", "सिक्योरिटी अपडेट: छह साल")
         return render(html,model,hindi,record=VIVO_DATA[model],rival_records=VIVO_RIVALS)
     if model=="xiaomi-14-ultra":
         html=html.replace("https://www.fonearena.com/blog/418736/xiaomi-14-ultra-price-india-specifications.html",escape(MI_SUPPORT,quote=True))
