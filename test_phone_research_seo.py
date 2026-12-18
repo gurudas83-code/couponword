@@ -1211,6 +1211,32 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_m_and_s_releases_keep_variant_and_source_controls(self):
+        from python.phone_final_galaxy_ms import ROUTES
+        self.assertEqual(len(ROUTES), 10)
+        for route, (model, hindi) in ROUTES.items():
+            with self.subTest(route=route):
+                page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count('id="buyer-verdict"'), 1)
+                self.assertEqual(page.count('id="buyer-faq"'), 1)
+                self.assertLess(page.index('id="buyer-retailers"'), page.index('class="cw-spec-sheet"'))
+                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
+                self.assertIn('<details class="cw-final-section"><summary>', page)
+                self.assertIn('guru07cc-21', page)
+                self.assertNotIn('original-generic-phone.svg', page)
+                if model == 's24':
+                    self.assertIn('SM-S921B / SM-S921E', page)
+                    self.assertIn('SM-S921EZKIINS', page)
+                    if not hindi:
+                        self.assertIn('/assets/phone-photos/samsung-galaxy-s24.jpg', page)
+                        self.assertIn('Vis M</a>', page)
+                if model == 'm17e-5g':
+                    self.assertIn('https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae">', page)
+                    self.assertRegex(page, r'itm673a019f689ae">[^<]*6 GB \+ 128 GB')
+                if model == 'm47-5g':
+                    self.assertIn('<strong>IP64:</strong>', page)
+                    self.assertIn('galaxy-phone-water-resistance/', page)
+
     def test_galaxy_a_rollout_keeps_full_specs_behind_a_native_control(self):
         cases = (("hi/", "27", "SM-A276B"), ("", "35", "Exynos 1380"),
                  ("hi/", "36", "Snapdragon 6 Gen 3"), ("", "37", "1.5 metres"),
