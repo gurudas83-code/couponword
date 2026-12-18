@@ -23,9 +23,12 @@ from python import phone_final_galaxy_a as galaxy_a
 from python import phone_final_galaxy_more as galaxy_more
 from python import phone_final_galaxy_ms as galaxy_ms
 from python import phone_final_vivo_galaxy as vivo_galaxy
+from python import phone_final_last_models as last_models
 from python import phone_final_pilot_samsung as samsung
 
 ROUTES = {
+    **{route: (lambda html, model=model, hindi=hindi: last_models.transform(html,model,hindi))
+       for route,(model,hindi) in last_models.ROUTES.items()},
     **{route: (lambda html, model=model, hindi=hindi: vivo_galaxy.transform(html,model,hindi))
        for route,(model,hindi) in vivo_galaxy.ROUTES.items()},
     **{route: (lambda html, model=model, hindi=hindi: galaxy_ms.transform(html,model,hindi))

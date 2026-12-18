@@ -1263,6 +1263,32 @@ class ResearchSeoTests(unittest.TestCase):
                     self.assertIn('Dimensity 7400-Turbo', page)
                     self.assertIn('<strong>IP68 / IP69:</strong>', page)
 
+    def test_last_six_model_pages_preserve_scoped_buyer_controls(self):
+        from python.phone_final_last_models import ROUTES, MI_SUPPORT, VIVO_STORE
+        self.assertEqual(len(ROUTES), 6)
+        for route, (model, hindi) in ROUTES.items():
+            with self.subTest(route=route):
+                page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count('id="buyer-verdict"'), 1)
+                self.assertEqual(page.count('id="buyer-faq"'), 1)
+                self.assertLess(page.index('id="buyer-retailers"'), page.index('class="cw-spec-sheet"'))
+                self.assertLess(page.index('id="buyer-comparison"'), page.index('id="box-and-protection"'))
+                self.assertIn('<details class="cw-final-section"><summary>', page)
+                self.assertNotIn('original-generic-phone.svg', page)
+                if model == 'vivo-x500-pro':
+                    self.assertIn(VIVO_STORE, page)
+                    self.assertIn('<time datetime="2026-12-04">4 Dec 2026</time>', page)
+                    self.assertLess(page.index(VIVO_STORE, page.index('id="buyer-retailers"')),
+                                    page.index("Saved vivo India e-store price"))
+                    self.assertIn('Search Amazon', page)
+                    self.assertNotIn('India variant and price', page)
+                if model == 'vivo-x200-pro' and not hindi:
+                    self.assertIn('/assets/phone-photos/vivo-x200-pro.jpg', page)
+                    self.assertIn('Blue model, rear view by X-SHLIED', page)
+                if model == 'xiaomi-14-ultra':
+                    self.assertIn(MI_SUPPORT, page)
+                    self.assertNotIn('fonearena.com', page)
+
     def test_galaxy_a_rollout_keeps_full_specs_behind_a_native_control(self):
         cases = (("hi/", "27", "SM-A276B"), ("", "35", "Exynos 1380"),
                  ("hi/", "36", "Snapdragon 6 Gen 3"), ("", "37", "1.5 metres"),
