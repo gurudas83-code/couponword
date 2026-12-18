@@ -3,8 +3,8 @@
   "overrides": [
     {"code": "55C6K", "official": "https://www.tcl.com/in/en/tvs/55c6k", "checked": "2026-12-02",
      "set": {"refresh": "144 Hz", "hdmi": "HDMI 2.1; TCL India lists 4K 144 Hz VRR, port numbers not specified", "notes": "TCL India lists 144 Hz native for 55C6K. Croma reports 120 Hz. Check the port marked for high-refresh input before connecting a console.", "gaming_mode": "4K up to 144 Hz VRR; confirm the HDMI port on the India unit."}},
-    {"code": "OLED55C6PLA", "official": "https://www.lg.com/in/tv-soundbars/oled-evo/oled55c6pla/", "checked": "2026-11-29",
-     "set": {"hdmi": "HDMI 2.1"}},
+    {"code": "OLED55C6PLA", "official": "https://www.lg.com/in/tv-soundbars/oled-evo/oled55c6pla/", "checked": "2026-12-18",
+     "set": {"hdmi": "4 (4K 120 Hz; eARC on HDMI 2)", "usb": "2 (USB 2.0)", "notes": "India 55-inch C6 only. Store links are model searches. Confirm bracket, installation and the exact retail pack before purchase."}},
     {"code": "K-55XR80M2", "official": "https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications", "checked": "2026-11-29",
      "set": {"hdmi": "HDMI 2.1 features: 4K120, eARC, VRR, ALLM and SBTM", "refresh": "120"}},
     {"code": "OLED55G6PLA", "official": "https://www.lg.com/in/tv-soundbars/oled-evo/oled55g6pla/", "checked": "2026-12-18",
