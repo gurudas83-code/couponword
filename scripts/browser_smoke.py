@@ -1364,6 +1364,28 @@ def run(root: Path):
                     assert first_faq.get_attribute("open") is not None
                     print(f"PASS {width}px gaming guide, comparison anchor and keyboard FAQ")
 
+                    page.goto(url + "tvs/how-to-choose/", wait_until="domcontentloaded")
+                    for selector, light_color in ((".world-copy h1", "rgb(255, 255, 255)"),
+                                                  (".choice-flow h2", "rgb(255, 255, 255)"),
+                                                  (".tech-visual h2", "rgb(255, 255, 255)"),
+                                                  (".lab-copy h3", "rgb(254, 240, 138)"),
+                                                  (".tvguide-side a", "rgb(255, 255, 255)")):
+                        assert page.locator(selector).first.evaluate("el => getComputedStyle(el).color") == light_color, selector
+                    for choice, expected_text in (("tech", "Mini LED"), ("use", "depends on use"), ("size", "Start with size")):
+                        button = page.locator(f'.choice-tabs [data-choice="{choice}"]')
+                        assert button.bounding_box()["height"] >= 44
+                        button.press("Enter")
+                        assert button.get_attribute("aria-selected") == "true"
+                        assert expected_text.casefold() in page.locator("#choicePanel").inner_text().casefold()
+                    assert page.locator(".tvguide-main, .tvguide-side, .world-copy, .choice-tabs").evaluate_all(
+                        """items => items.every(item => {
+                            const box = item.getBoundingClientRect();
+                            return box.left >= 0 && box.right <= document.documentElement.clientWidth + 1;
+                        })"""
+                    )
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width
+                    print(f"PASS {width}px TV buying guide contrast, keyboard tabs and unclipped content")
+
                     page.goto(url + "tvs/", wait_until="domcontentloaded")
                     tv_cards = page.locator("#grid .tv50-card")
                     tv_visible = page.locator("#grid .tv50-card:visible")
