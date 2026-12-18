@@ -1124,6 +1124,25 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertNotIn('href="/phones/redmi-note-14-pro-5g/"', page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_galaxy_more_scope_keeps_model_identity_and_retail_before_specs(self):
+        for lang, model, marker in (("", "f05", "India 4G model"),
+                                    ("hi/", "f05", "भारत का 4G मॉडल"),
+                                    ("hi/", "a56-5g", "SM-A566E"),
+                                    ("", "a57-5g", "Exynos 1680"),
+                                    ("", "f36-5g", "Exynos 1380"),
+                                    ("hi/", "f70-pro-5g", "SM-E476B"),
+                                    ("", "f70e-5g", "Dimensity 6300")):
+            p = PUBLIC / f"{lang}phones/samsung-galaxy-{model}/index.html"
+            page = p.read_text(encoding="utf-8")
+            self.assertIn(marker,page)
+            self.assertLess(page.index('id="buyer-retailers"'),page.index('class="cw-spec-sheet"'))
+            self.assertLess(page.index('id="buyer-comparison"'),page.index('id="box-and-protection"'))
+            self.assertNotIn('"@type": "Offer"',page)
+            self.assertNotIn("/assets/phone-illustrations/original-generic-phone.svg",page)
+            if model=="a57-5g":
+                self.assertIn("Galaxy_A57_back.jpg",page)
+                self.assertIn("Maksdroider",page)
+
     def test_galaxy_f36_guide_does_not_confuse_charging_or_main_camera(self):
         page = (PUBLIC / "phones/samsung-galaxy-f36-5g/index.html").read_text(encoding="utf-8")
         for v in ('id="buyer-comparison"', "50 MP", "6 GB or 8 GB + 128 GB", "8 GB + 256 GB",

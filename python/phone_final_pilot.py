@@ -20,6 +20,7 @@ from python import phone_final_premium as premium
 from python import phone_final_more_pairs as more_pairs
 from python import phone_final_redmi_samsung as redmi_samsung
 from python import phone_final_galaxy_a as galaxy_a
+from python import phone_final_galaxy_more as galaxy_more
 from python import phone_final_pilot_samsung as samsung
 
 ROUTES = {
@@ -44,6 +45,10 @@ ROUTES = {
         (lambda html, number=number, hindi=hindi: galaxy_a.transform(html, number, hindi))
         for number in galaxy_a.META for hindi in (False, True)
         if (number != "27" or hindi) and (number != "56" or not hindi)},
+    **{f'{"hi/" if hindi else ""}phones/samsung-galaxy-{model}/':
+       (lambda html, model=model, hindi=hindi: galaxy_more.transform(html, model, hindi))
+       for model in galaxy_more.M for hindi in (False, True) if (model!="f70e-5g" or not hindi)},
+    "hi/phones/samsung-galaxy-a56-5g/": lambda html: galaxy_more.transform(html, "a56-5g", True),
     "hi/phones/oneplus-13r/": lambda html: more_pairs.regular(html, "oneplus-13r", True),
     "phones/redmi-13-5g/": more_pairs.redmi,
     **{f'{"hi/" if hindi else ""}phones/{slug}/': (lambda html, slug=slug, hindi=hindi: midrange.transform_pair(html, slug, hindi)) for slug in midrange.PAIRS for hindi in (False, True)},
