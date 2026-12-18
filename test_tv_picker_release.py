@@ -7,10 +7,51 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qs, urlsplit
 
 from python.tv_50_live_page import build, load_50_rows
-from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, shop_urls, source_kind, use_tags
+from python.footer_disclaimer import inject
+from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, shop_urls, source_kind, store_cta, use_tags
 
 
 class TVPickerRelease(unittest.TestCase):
+    def test_tv_footer_is_localized_and_scoped_to_tv_routes(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path, lang in (("tvs", "en"), ("hi/tvs", "hi"), ("phones", "en"), ("hi/phones", "hi")):
+                target = root / path / "index.html"
+                target.parent.mkdir(parents=True)
+                target.write_text(f'<html lang="{lang}-IN"><link rel="canonical" href="/{path}/"><body><footer></footer></body></html>', encoding="utf-8")
+            self.assertEqual(inject(root), 4)
+            self.assertEqual(inject(root), 0)
+            for path, expected, excluded in (
+                ("tvs", "not tested these TVs", "RAM/storage"),
+                ("hi/tvs", "TV खुद चलाकर", "RAM/स्टोरेज"),
+                ("phones", "RAM/storage", "not tested these TVs"),
+                ("hi/phones", "RAM/स्टोरेज", "TV खुद चलाकर"),
+            ):
+                markup = (root / path / "index.html").read_text(encoding="utf-8")
+                self.assertIn(expected, markup)
+                self.assertNotIn(excluded, markup)
+                self.assertIn("As an Amazon Associate I earn from qualifying purchases", markup)
+
+    def test_retailer_label_distinguishes_search_from_listing(self):
+        self.assertEqual(store_cta("amazon", "https://www.amazon.in/s?k=55C6K", "en"), "Amazon search")
+        self.assertEqual(store_cta("amazon", "https://www.amazon.in/dp/B012345678", "en"), "Amazon listing")
+        self.assertEqual(store_cta("croma", "https://www.croma.com/search/?text=55C6K", "hi"), "Croma पर खोजें")
+        self.assertEqual(store_cta("flipkart", "https://www.flipkart.com/tv/p/example", "hi"), "Flipkart की लिस्टिंग")
+
+    def test_55_inch_examples_appear_before_all_model_cards(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            for prefix, lang, title in (("", "en", "Three 55-inch TVs to compare by use"),
+                                         ("hi/", "hi", "इस्तेमाल के हिसाब से तीन 55 इंच TV की तुलना")):
+                markup = (root / prefix / "tvs/55-inch/index.html").read_text(encoding="utf-8")
+                self.assertLess(markup.index(title), markup.index('class="tv-grid"'))
+                introduction = markup.split('class="tv-grid"', 1)[0]
+                for code in ("L55MC-IN", "55C6K", "K-55XR80M2"):
+                    row = next(row for row in load_50_rows() if row.get("code") == code)
+                    self.assertIn(model_route(row, lang), introduction)
+                    self.assertIn(row["official"], introduction)
+
     def test_catalogue_artifact(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

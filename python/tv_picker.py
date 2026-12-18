@@ -180,6 +180,14 @@ def shop_urls(row):
     return defaults
 
 
+def store_cta(store, url, lang):
+    name = {"amazon": "Amazon", "flipkart": "Flipkart", "croma": "Croma"}[store]
+    path = urlsplit(url).path.rstrip("/")
+    is_search = path in {"/s", "/search"}
+    return T(lang, f"{name} search" if is_search else f"{name} listing",
+             f"{name} पर खोजें" if is_search else f"{name} की लिस्टिंग")
+
+
 def model_route(row, lang="en"):
     if row.get("route"):
         return row["route"]
@@ -298,7 +306,7 @@ def card(row, index, lang="en"):
     dialog = spec_popup(dialog_id, name, existing, row.get("code")) if lang == "en" and (existing or row.get("code") in XIAOMI_REVIEW) else ""
     # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
     shown = dict(data, Refresh=short_refresh(row, lang))
-    compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}, "amazon": urls["amazon"]},
+    compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}},
                          ensure_ascii=False, separators=(",", ":"))
     compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
     shown["Refresh"] = shown["Refresh"] or T(lang, "Not confirmed", "पुष्टि बाकी")
@@ -319,10 +327,10 @@ def card(row, index, lang="en"):
         f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
         + (f'<div class="badges">{pending}</div>' if pending else "") +
         f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
-        f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a>'
+        f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{store_cta("amazon", urls["amazon"], lang)} ↗</a>'
         f'</div><details class="tv-card-more"><summary>{T(lang, "More specs &amp; stores", "और जानकारी व दुकानें")}</summary>'
-        f'{extra_specs}<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart ↗</a>'
-        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma ↗</a></div></details>'
+        f'{extra_specs}<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">{store_cta("flipkart", urls["flipkart"], lang)} ↗</a>'
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">{store_cta("croma", urls["croma"], lang)} ↗</a></div></details>'
         f'<div class="card-foot"><a href="{esc(path)}"{spec_link}>{T(lang, "Full specs →", "पूरी जानकारी →")}</a>'
         f'<label class="compare-choice" hidden><input type="checkbox"> {T(lang, "Compare", "तुलना")}</label></div>{dialog}</article>'
     )
@@ -492,17 +500,17 @@ def page(rows, updated, lang="en"):
 {extra}
 <dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
 <footer><p>{T(lang, "Coupon World takes part in affiliate programmes, including Amazon Associates.", "Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है।")} As an Amazon Associate I earn from qualifying purchases.</p><p>{T(lang, "Last updated", "आख़िरी अपडेट")} <time datetime="{updated}">{updated}</time></p></footer>
-</main><script defer src="/assets/tv-picker.js?v=tv-facets-20261206"></script></body></html>'''
+</main><script defer src="/assets/tv-picker.js?v=tv-store-labels-20261218"></script></body></html>'''
 
 
 def shopping_block(row, lang):
     urls = shop_urls(row)
     return (
         '<section id="tv-detail-retailers" style="margin-block:20px">'
-        f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{T(lang, "Amazon price ↗", "Amazon पर कीमत देखें ↗")}</a></p>'
+        f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{store_cta("amazon", urls["amazon"], lang)} ↗</a></p>'
         f'<p>{T(lang, "Affiliate link — we may earn a commission; your price stays the same.", "एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है।")} As an Amazon Associate I earn from qualifying purchases.</p>'
-        f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">Flipkart</a> · '
-        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">Croma</a></p>'
+        f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">{store_cta("flipkart", urls["flipkart"], lang)}</a> · '
+        f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">{store_cta("croma", urls["croma"], lang)}</a></p>'
         f'<p><a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a></p></section>'
     )
 
@@ -657,6 +665,30 @@ def latest_check():
     return f"{int(day[8:])} {months[int(day[5:7]) - 1]} {day[:4]}"
 
 
+def compare_55_examples(matches, lang):
+    choices = (
+        ("L55MC-IN",
+         "Streaming and everyday viewing: native 60 Hz; DLG 120 Hz is not native 120 Hz. The cabinet is 31.2 cm deep with its stand.",
+         "स्ट्रीमिंग और रोज़ के लिए: नेटिव 60 Hz है। DLG 120 Hz को नेटिव 120 Hz न समझें। स्टैंड के साथ TV की गहराई 31.2 सेमी है।"),
+        ("55C6K",
+         "High-refresh gaming: TCL lists native 144 Hz and 4K up to 144 Hz with VRR. Confirm the right HDMI port on the India unit.",
+         "हाई-रिफ़्रेश गेमिंग के लिए: TCL नेटिव 144 Hz और VRR के साथ 4K पर 144 Hz तक बताता है। भारत वाले मॉडल पर सही HDMI पोर्ट जाँचें।"),
+        ("K-55XR80M2",
+         "OLED for films in a dim room: Sony lists 4K120 input and specifies HDMI 3 and 4 for VRR. Measure for the 122.3 cm outside stand width.",
+         "कम रोशनी में फ़िल्मों के लिए OLED विकल्प: Sony 4K120 बताता है और HDMI 3 व 4 पर VRR है। बाहर की तरफ़ लगे स्टैंड के लिए 122.3 सेमी चौड़ाई नापें।"),
+    )
+    by_code = {row.get("code"): row for row in matches}
+    if not all(code in by_code and source_kind(clean(by_code[code].get("official"))) == "Manufacturer page" for code, _, _ in choices):
+        return ""
+    items = []
+    for code, en, hi in choices:
+        row = by_code[code]
+        name = f'{row["brand"]} {row["model"]}'
+        items.append(f'<li><a href="{esc(model_route(row, lang))}">{esc(name)}</a>: {esc(T(lang, en, hi))} '
+                     f'<a href="{esc(row["official"])}">{T(lang, "Maker specs", "कंपनी की जानकारी")}</a></li>')
+    return f'<section><h2>{T(lang, "Three 55-inch TVs to compare by use", "इस्तेमाल के हिसाब से तीन 55 इंच TV की तुलना")}</h2><ul>{"".join(items)}</ul></section>'
+
+
 def publish_sizes(destination, rows, lang="en"):
     guides = SIZE_GUIDES if lang == "hi" else SIZE_GUIDES_EN
     for size, (intro, question, answer) in guides.items():
@@ -680,11 +712,12 @@ def publish_sizes(destination, rows, lang="en"):
         target.parent.mkdir(parents=True, exist_ok=True)
         width, height = screen_cm(size)
         checks = "".join(f"<li>{esc(item)}</li>" for item in (SIZE_CHECKS if lang == "hi" else SIZE_CHECKS_EN)[size])
+        quick = compare_55_examples(matches, lang) if size == 55 else ""
         if lang == "hi":
             body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
                     f'<p><a href="/hi/tvs/tv-size-calculator/">कमरे का साइज़ जाँचें</a> · <a href="/hi/tvs/?size={size}#picker">यह साइज़ TV चुनने वाले टूल में खोलें</a></p>'
-                    f'<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। वेंटिलेशन और माउंट की जगह के लिए उसी मॉडल का मैनुअल देखें।</p>'
+                    f'{quick}<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। वेंटिलेशन और माउंट की जगह के लिए उसी मॉडल का मैनुअल देखें।</p>'
                     f'<h2>{size} इंच TV खरीदने से पहले क्या देखें</h2><ul>{checks}</ul>'
                     f'<h2>{size} इंच के मॉडल</h2>')
             foot = ('<p><small>एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। कीमत तभी दिखाई जाती है जब तारीख़ और दुकान का स्रोत दर्ज हो।</small></p>'
@@ -694,7 +727,7 @@ def publish_sizes(destination, rows, lang="en"):
             body = (f'<h1>{esc(title)}</h1><p class="byline">Latest maker-source check in the TV catalogue: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} Below are {len(matches)} models; every spec comes from a maker or retailer source, and unconfirmed fields are left out.</p>'
                     f'<p><a href="/tvs/tv-size-calculator/">Check your room size</a> · <a href="/tvs/?size={size}#picker">Open this size in the TV picker</a></p>'
-                    f'<h2>How big is a {size}-inch screen?</h2><p>A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame and stand extra). Check the model’s manual for ventilation and mounting clearance.</p>'
+                    f'{quick}<h2>How big is a {size}-inch screen?</h2><p>A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame and stand extra). Check the model’s manual for ventilation and mounting clearance.</p>'
                     f'<h2>What to check before buying a {size}-inch TV</h2><ul>{checks}</ul>'
                     f'<h2>{size}-inch models</h2>')
             foot = ('<p><small>Affiliate links — we may earn a commission; your price stays the same. Prices are shown only with a date and a retailer source.</small></p>'
