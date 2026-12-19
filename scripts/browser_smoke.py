@@ -1406,7 +1406,7 @@ def run(root: Path):
                         page.locator(f'[data-tv-panel="{panel}"]').click()
                         assert tv_visible.count() == count
                         assert set(tv_visible.evaluate_all("els => els.map(el => el.dataset.panel)")) == {panel}
-                    page.locator('#tv-filter-status button').click()
+                    page.locator('#tv-filter-status button[type="reset"][form="tv-picker"]').click()
                     page.wait_for_function("document.querySelector('#tv-filter-status').hidden")
                     assert not tv_visible.count()
                     page.locator('#tv-more-filters > summary').click()
@@ -1428,6 +1428,16 @@ def run(root: Path):
                     more_tv.locator("summary").click()
                     assert "Flipkart" in more_tv.inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
+                    page.goto(url + "tvs/?size=55&room=dim&budget=30000#picker", wait_until="domcontentloaded")
+                    assert not tv_visible.count()
+                    budget_only_reset = page.locator("#tv-budget-clear")
+                    assert budget_only_reset.is_visible()
+                    budget_only_reset.click()
+                    assert page.locator('#tv-picker select[name="budget"]').input_value() == ""
+                    assert page.locator('#tv-picker select[name="room"]').input_value() == "dim"
+                    assert page.locator('#tv-picker select[name="size"]').input_value() == "55"
+                    assert tv_visible.count() > 0
+                    assert not budget_only_reset.is_visible()
                     assert not page_errors, f"{width}px uncaught JS errors: {page_errors}"
                     results.append({"width": width, "search": "PASS", "full_budget_opt_in": "PASS", "exact_variant": "PASS",
                                     "comparison": "PASS", "engine_handoff": "PASS",
