@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 
 from python.tv_50_live_page import load_50_rows
 from python.tv_picker import publish_details
+from python.tv_earbuds_workbook_pages import load_catalogue, publish_tv_redirects
 
 
 class TVDelivery(unittest.TestCase):
@@ -27,6 +28,8 @@ class TVDelivery(unittest.TestCase):
                 self.assertEqual(xiaomi.count('id="tv-delivery-slot"'), 1)
                 self.assertIn('32.1', xiaomi)
                 self.assertNotIn('tv-car-pickup', xiaomi)
+            records = [r for r in load_catalogue()['records'] if r.get('id') in {'TV21','TV22'}]
+            publish_tv_redirects(root, records)
             large = (root / 'tvs/india-20/tv22/index.html').read_text()
             self.assertIn('packed weight are not verified', large)
             self.assertEqual(large.count('id="tv-delivery-route"'), 1)

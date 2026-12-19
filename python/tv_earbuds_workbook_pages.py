@@ -826,6 +826,7 @@ def publish_tv_redirects(destination, records):
     """Keep the legacy research URLs as noindex redirects into the merged TV hub."""
     from python.tv_50_live_page import load_50_rows
     from python.tv_picker import model_journey, model_route as tv_route
+    from python.tv_delivery import route_check
     norm = lambda value: re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
     rows = load_50_rows()
     folder = destination / "tvs" / "india-20"
@@ -843,6 +844,9 @@ def publish_tv_redirects(destination, records):
             route = f'/tvs/india-20/{item["id"].lower()}/'
             dossier_row = next(r for r in rows if tv_route(r) == route)
             page = detail(item).replace("</main>", model_journey(dossier_row, rows, "en") + "</main>", 1)
+            delivery = route_check(dossier_row, "en")
+            if delivery:
+                page = page.replace("</h1>", "</h1>" + delivery, 1)
         else:
             page = redirect_page(target, display_name(item))
         (dst / "index.html").write_text(page, encoding="utf-8")

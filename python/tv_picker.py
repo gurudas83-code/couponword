@@ -548,7 +548,7 @@ def publish_details(destination, rows, lang="en"):
         shopping = shopping_block(row, lang)
         if target.exists():
             markup = target.read_text(encoding="utf-8")
-            delivery = route_check(row, lang)
+            delivery = route_check(row, lang) if not row.get("route") else ""
             if delivery and all(f'id="{key}"' not in markup for key in ('tv-delivery-route', 'tv-car-pickup', 'tv-delivery-slot')):
                 markup = markup.replace("</h1>", "</h1>" + delivery, 1)
                 target.write_text(markup, encoding="utf-8")
@@ -725,7 +725,7 @@ def detail_page(row, rows, shopping, lang="hi"):
                    f"{name}: {size} इंच TV की जानकारी, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।"),
                  path, noindex=True, lang=lang, base_path=base)
     from python.tv_delivery import route_check
-    delivery = route_check(row, lang)
+    delivery = route_check(row, lang) if not row.get("route") else ""
     if row.get("code") == "K-55XR35M2":
         from python.tv_sony_pilot import render
 
