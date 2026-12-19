@@ -22,6 +22,8 @@ class TVPickerRelease(unittest.TestCase):
                          f'<a href="{escape(obs["url"])}">{escape(obs["store"])}</a> · '
                          f'<time datetime="{obs["date"]}">{obs["date"]}</time></p>')
                 stripped = stripped.replace(entry, "")
+        # Rows of a dated price-check table: each names a retailer page and the check date.
+        stripped = re.sub(r'<tr data-dated-price-row>(?:(?!</tr>).)*<a href="https://[^"]+"[^>]*>(?:(?!</tr>).)*<time datetime="\d{4}-\d{2}-\d{2}">(?:(?!</tr>).)*</tr>', "", stripped)
         for value, label in ((15000, "15,000"), (20000, "20,000"), (30000, "30,000"), (50000, "50,000"), (75000, "75,000"),
                              (100000, "1,00,000"), (200000, "2,00,000"), (250000, "2,50,000")):
             stripped = stripped.replace(f'<option value="{value}">₹{label}</option>', "")

@@ -49,9 +49,9 @@ def compact_rows():
         (5, "OLED42C54LA", LG + "tv-soundbars/oled-evo/oled42c54la/", 144, "webOS",
          "120 Hz native; up to 144 Hz VRR", "120 Hz नेटिव; VRR 144 Hz तक"),
         (4, "OLED42C44LA", LG + "tv-soundbars/oled/oled42c44la/", 144, "webOS",
-         "4K at 120 Hz over HDMI", "HDMI पर 4K 120 Hz"),
+         "120 Hz native; up to 144 Hz VRR", "120 Hz नेटिव; VRR 144 Hz तक"),
         (3, "OLED42C3PSA", LG + "small-medium-business/tv-soundbars/oled-evo/oled42c3psa/", None, "webOS 23",
-         "4K 120 Hz on an earlier OLED generation", "पुरानी OLED पीढ़ी में 4K 120 Hz"),
+         "120 Hz native; earlier generation (webOS 23)", "120 Hz नेटिव; पुरानी पीढ़ी (webOS 23)"),
     ):
         result.append(row("LG", f"OLED evo C{gen} 42", code, url, "OLED", UHD, en, hi, os=os, refresh="120 Hz",
                           hdr="Dolby Vision, HDR10, HLG", speaker_watts=20, audio_formats="Dolby Atmos",
