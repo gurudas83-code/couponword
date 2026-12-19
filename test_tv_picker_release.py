@@ -341,6 +341,12 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertNotIn("tv-3d-960.webp", english_markup)
                 self.assertIn('id="tv-buyer-answers"', markup)
                 self.assertIn("फिटिंग का सांकेतिक चित्र", markup)
+            elif row.get("code") == "55C6K":
+                self.assertIn('class="c6k-demo"', markup)
+                self.assertIn('class="c6k-demo"', english_markup)
+                self.assertNotIn('class="hdmi-map"', english_markup)
+                self.assertIn('id="c6k-pc"', english_markup)
+                self.assertIn('does not number', english_markup)
             else:
                 self.assertIn("tv-3d-960.webp", markup)
                 self.assertIn("चित्र — किसी ब्रांड", markup)

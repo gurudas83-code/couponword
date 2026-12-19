@@ -710,10 +710,22 @@ def detail_page(row, rows, shopping, lang="hi"):
 
         return render(document_head, lang, lang_switch(base, lang),
                       model_journey(row, rows, lang), shopping)
+    if row.get("code") == "55C6K":
+        from python.tv_c6k_buyer import blocks
+        routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
+        buyer_hero, buyer_content = blocks(lang, routes)
+        buyer_content = (
+            f'<p class="byline">{byline}</p>{standout_html}<p>{status_note}</p>' + buyer_content
+        )
+    else:
+        buyer_hero = (
+            f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
+            f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
+        )
+        buyer_content = ""
     return (document_head +
         f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "All TVs", "सभी TV")}</a> · {lang_switch(base, lang)}</nav>'
-        f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
-        f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
+        f'{buyer_hero}{buyer_content}'
         f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
         f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
         + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
