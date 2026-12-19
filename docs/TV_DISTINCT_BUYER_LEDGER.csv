@@ -1,9 +1,9 @@
 india_model,display_name,size_inches,english_url,existing_hindi_url,status,buyer_decision_or_research_lead,source_lead_to_verify,release_pr
 K-55XR35M2,Sony Bravia 3 II 55,55,/tvs/sony-k-55xr35m2/,/hi/tvs/sony-k-55xr35m2/,DONE,Two consoles plus HDMI 3 eARC; India stand caveat; first-screen port map,https://www.sony.co.in/bravia/products/bravia-3m2-xr35m2/spec,#975
-55C6K,TCL C6K 55 (55C6K),55,/tvs/tcl-55c6k/,/hi/tvs/tcl-55c6k/,TESTED,"Mini LED subtitle halo check; separate native 144 Hz, signal and device limits",https://www.tcl.com/in/en/tvs/55c6k,#974
-K-55XR80M2,Sony BRAVIA 8 II 55 (K-55XR80M2),55,/tvs/sony-k-55xr80m2/,/hi/tvs/sony-k-55xr80m2/,TODO,OLED dark-room decision; VRR input and stand placement as trade-offs,https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications,
+55C6K,TCL C6K 55 (55C6K),55,/tvs/tcl-55c6k/,/hi/tvs/tcl-55c6k/,DONE,"Mini LED subtitle halo check; separate native 144 Hz, signal and device limits",https://www.tcl.com/in/en/tvs/55c6k,#974
+K-55XR80M2,Sony BRAVIA 8 II 55 (K-55XR80M2),55,/tvs/sony-k-55xr80m2/,/hi/tvs/sony-k-55xr80m2/,TESTED,Dialogue-first QD-OLED test and the 72.2/78.3 cm stand-position trade-off; VRR on HDMI 3/4,https://www.sony.co.in/electronics/support/televisions-projectors-oled-tvs-android-/k-55xr80m2-in/specifications,
 L55MC-IN,Xiaomi S Mini LED 2026 55 (L55MC-IN),55,/tvs/xiaomi-l55mc-in/,/hi/tvs/xiaomi-l55mc-in/,TODO,Streaming-first 60 Hz vs DLG plus furniture depth measured with stand,https://www.mi.com/in/product/xiaomi-tv-s-mini-led-series/specs/,
-QA55QN80HAULXL,Samsung QN80H 55 (QA55QN80HAULXL),55,/tvs/samsung-qa55qn80haulxl/,/hi/tvs/samsung-qa55qn80haulxl/,TESTED,Daylight/cabinet fit; 4K144 signal without native refresh assumption,https://www.samsung.com/in/multistore/in_family/pd.QA55QN80HAULXL/,#974
+QA55QN80HAULXL,Samsung QN80H 55 (QA55QN80HAULXL),55,/tvs/samsung-qa55qn80haulxl/,/hi/tvs/samsung-qa55qn80haulxl/,DONE,Daylight/cabinet fit; 4K144 signal without native refresh assumption,https://www.samsung.com/in/multistore/in_family/pd.QA55QN80HAULXL/,#974
 55M70UHMINI,Haier M70 55,55,/tvs/haier-55m70uhmini/,/hi/tvs/haier-55m70uhmini/,TODO,,https://www.haier.com/in/about-haier/news/haier-india-introduces-mini-led-m70-series-with-ultra-vivid-picture-quality-and-theatre-like-sound-performance.shtml,
 55E75Q,Hisense 55E75Q,55,/tvs/hisense-55e75q/,/hi/tvs/hisense-55e75q/,TODO,,,
 55QNED70BLA,LG QNED70 55 2026,55,/tvs/lg-55qned70bla/,/hi/tvs/lg-55qned70bla/,TODO,,https://www.lg.com/in/tv-soundbars/qned/55qned70bla/,

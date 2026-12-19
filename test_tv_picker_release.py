@@ -347,6 +347,14 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertNotIn("tv-3d-960.webp", english_markup)
                 self.assertIn('id="tv-buyer-answers"', markup)
                 self.assertIn("फिटिंग का सांकेतिक चित्र", markup)
+            elif row.get("code") == "K-55XR80M2":
+                for variant in (markup, english_markup):
+                    self.assertNotIn("tv-3d-960.webp", variant)
+                    self.assertIn('id="sony8-soundbar"', variant)
+                    self.assertIn("122.4 × 72.2 × 27.5", variant)
+                    self.assertIn("122.4 × 78.3 × 27.5", variant)
+                    self.assertIn("6.1", variant)
+                    self.assertIn("50 W", variant)
             elif row.get("code") == "QA55QN80HAULXL":
                 for variant in (markup, english_markup):
                     self.assertNotIn("tv-3d-960.webp", variant)
