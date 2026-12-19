@@ -87,8 +87,35 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
         rows=load_catalogue()["records"]
         counts={s:sum(bool(x["retailers"][s]["price_inr"]) for x in rows) for s in ("amazon","flipkart","croma")}
         self.assertEqual(counts, load_catalogue()["counts"]["retailer_quote_counts"])
-        self.assertEqual(counts, {"amazon":2,"flipkart":3,"croma":9})  # Current evidence-admitted dated quotes; not historical workbook totals
+        self.assertEqual(counts, {"amazon":2,"flipkart":4,"croma":10})  # Current evidence-admitted dated quotes; not historical workbook totals
         self.assertGreaterEqual(sum(len(x["specifications"]) for x in rows),281)  # Current source-backed research fields; historical workbook had 251
+
+    def test_eb12_prices_match_colour_and_store_on_both_surfaces(self):
+        from python.tv_earbuds_workbook_pages import card, detail
+        from python.footer_disclaimer import text_for
+        item = next(r for r in load_catalogue()["records"] if r["id"] == "EB12")
+        page = detail(item)
+        self.assertLess(page.index('id="cw-retailer-detail"'), page.index("Specifications and original sources"))
+        self.assertEqual(page.count('data-price-observations="EB12"'), 1)
+        self.assertIn('name="robots" content="index,follow"', page)
+        self.assertIn("Check the price on Amazon", page)
+        for html in (page, card(item)):
+            self.assertNotIn("₹10,899", html)
+            self.assertIn("amazon.in/dp/B0DBHX75C4", html)
+            self.assertNotIn("Store links are searches", text_for(html))
+            for store, product, value in (("flipkart", "itmb3b8258254e33", "₹12,999"),
+                                          ("croma", "310642", "₹7,864")):
+                row = item["retailers"][store]
+                self.assertTrue(row["exact_model_link_verified"])
+                self.assertTrue(row["observation_source_url"].endswith("/p/" + product))
+                self.assertEqual(row["retailer_research_url"], row["observation_source_url"])
+                snippet = html.split('href="' + row["retailer_research_url"] + '"', 1)[1].split('<a ', 1)[0]
+                self.assertIn(value, snippet)
+                self.assertIn("Midnight Opus", snippet)
+                self.assertIn("19 Dec 2026", snippet)
+                if store == "croma":
+                    self.assertIn("no delivery to PIN 400049", snippet)
+
     def test_40_product_routes_and_two_hubs(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp)

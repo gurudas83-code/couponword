@@ -7,10 +7,19 @@ import re
 
 MARK = "cw-disclaimer"
 
-EN = (
+ABOUT_EN = (
     '<p class="cw-disclaimer-who">Published by Coupon World, an independent guide for buyers in India. Pages are prepared '
     'with AI help from the linked sources. <a href="/seo/phone-research-evidence-method.html">How we check facts</a> · '
     '<a href="/guides/about-coupon-world/">About us and corrections</a></p>'
+)
+
+EARBUD_PRICES_EN = ABOUT_EN + (
+    '<p class="cw-disclaimer">Prices reflect the dates and colours shown. Store links open a listing or a search. '
+    'Check the exact earbuds, seller, warranty and delivery before paying. Some links earn us a commission '
+    'at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>'
+)
+
+EN = ABOUT_EN + (
     '<p class="cw-disclaimer"><strong>Disclaimer:</strong> Specifications come from each maker\'s '
     "official pages, or from the exact model's Amazon, Flipkart or Croma listing where the maker "
     "does not say. We have not hands-on tested these phones. Saved prices are not live prices or "
@@ -61,6 +70,8 @@ TV_HI = (
 def text_for(markup: str, *, tv: bool = False) -> str:
     if tv:
         return TV_HI if _HINDI.search(markup) else TV_EN
+    if 'class="eb-price"' in markup and not _HINDI.search(markup):
+        return EARBUD_PRICES_EN
     return HI if _HINDI.search(markup) else EN
 
 
