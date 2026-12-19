@@ -567,7 +567,7 @@ def publish_details(destination, rows, lang="en"):
 
 
 MAKER_DOMAINS = ("lg.com", "samsung.com", "sony.co.in", "sony.com", "mi.com", "tcl.com", "hisense-india.com", "hisense.com",
-                 "realme.com", "motorola.com", "haier.com", "acer.com", "lumio.in", "thomsontv.in", "vutvs.com")
+                 "realme.com", "motorola.com", "haier.com", "haierindia.com", "acer.com", "lumio.in", "thomsontv.in", "vutvs.com")
 RETAILER_DOMAINS = ("amazon.in", "flipkart.com", "croma.com", "reliancedigital.in", "vijaysales.com")
 STATUS_TEXT = {
     "Verified source": ("ok", "निर्माता स्रोत से मिलाया गया", "नीचे की जानकारी कंपनी (निर्माता) के India पेज से मिलाई गई है।"),
@@ -693,6 +693,9 @@ def detail_page(row, rows, shopping, lang="hi"):
     size = int(row["size"])
     shown = fields(row)
     shown["Size"] = size_text(row["size"], lang)
+    if lang == "hi" and row.get("code") in {"55M70UHMINI", "55E75Q"}:
+        shown["HDMI"] = shown["HDMI"].replace("(eARC listed)", "(eARC दर्ज)")
+        shown["Refresh"] = shown["Refresh"].replace("(retailer listing)", "(दुकान की लिस्टिंग)")
     specs = "".join(f'<tr><th scope="row">{label(key, lang)}</th><td>{esc(value)}</td></tr>' for key, value in shown.items() if value)
     if row.get("code"):
         specs = f'<tr><th scope="row">{label("Model code", lang)}</th><td>{esc(row["code"])}</td></tr>' + specs
@@ -745,6 +748,13 @@ def detail_page(row, rows, shopping, lang="hi"):
         buyer_content = f'<p class="byline">{byline}</p><p>{status_note}</p>' + buyer_content
     elif row.get("code") == "L55MC-IN":
         from python.tv_xiaomi_dth_buyer import blocks
+        routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
+        buyer_hero, buyer_content = blocks(lang, routes)
+    elif row.get("code") in {"55M70UHMINI", "55E75Q"}:
+        if row["code"] == "55M70UHMINI":
+            from python.tv_haier_m70_buyer import blocks
+        else:
+            from python.tv_hisense_e75q_buyer import blocks
         routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
         buyer_hero, buyer_content = blocks(lang, routes)
     elif row.get("code") == "QA55QN80HAULXL":
