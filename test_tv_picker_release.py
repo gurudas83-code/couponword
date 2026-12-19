@@ -354,6 +354,20 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertIn("दूसरी वेबसाइट की लिस्टिंग", markup)
                 self.assertNotIn("कंपनी का पेज", markup)
 
+    def test_sony_pilot_uses_local_lazy_artwork_in_both_languages(self):
+        rows = load_50_rows()
+        sony = next(row for row in rows if row.get("code") == "K-55XR35M2")
+        for lang in ("en", "hi"):
+            markup = detail_page(sony, rows, "", lang)
+            self.assertNotIn("data:image/", markup)
+            for kind in ("fit", "specs"):
+                path = f"/assets/tv-illustrations/sony-k-55xr35m2-{kind}-{lang}.webp"
+                self.assertRegex(markup, r'<img [^>]*loading="lazy"[^>]*src="' + re.escape(path))
+                self.assertTrue(Path(path.lstrip("/")).is_file())
+            self.assertIn("50 Hz", markup)
+            self.assertIn("60 Hz", markup)
+            self.assertIn('id="tv-buyer-answers"', markup)
+
     def test_size_guides(self):
         from python.tv_picker import SIZE_GUIDES
         with TemporaryDirectory() as folder:
