@@ -366,6 +366,16 @@ class TVPickerRelease(unittest.TestCase):
                     self.assertIn("DLG 120 Hz", variant)
                 self.assertIn('href="/hi/tvs/xiaomi-l55mc-fsmin/"', markup)
                 self.assertIn('href="/tvs/tcl-55c6k/"', english_markup)
+            elif row.get("code") in {"55M70UHMINI", "55E75Q"}:
+                for variant in (markup, english_markup):
+                    self.assertNotIn("tv-3d-960.webp", variant)
+                    if row["code"] == "55M70UHMINI":
+                        for token in ('id="m70-shelf"', "24.0", "31.2", "7.2", "50 W", "60 Hz"):
+                            self.assertIn(token, variant)
+                    else:
+                        for token in ('id="e75-app-check"', "VIDAA", "60 Hz", "itm9d2a6c891ca7b"):
+                            self.assertIn(token, variant)
+                        self.assertEqual(variant.count('type="checkbox"'), 3)
             elif row.get("code") == "QA55QN80HAULXL":
                 for variant in (markup, english_markup):
                     self.assertNotIn("tv-3d-960.webp", variant)
