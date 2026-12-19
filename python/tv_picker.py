@@ -701,10 +701,16 @@ def detail_page(row, rows, shopping, lang="hi"):
     else:
         room = (f'A 16:9 {size}-inch screen is about {width} cm wide and {height} cm tall (frame extra). '
                 f'It is comfortable to watch from {f"about {band[0]} ft or more" if band else "a measured distance"}.')
-    return (head(f"{name} specs India" if lang == "en" else f"{name} स्पेसिफ़िकेशन",
+    document_head = head(f"{name} specs India" if lang == "en" else f"{name} स्पेसिफ़िकेशन",
                  T(lang, f"{name}: specs of this {size}-inch TV, source status and a pre-purchase checklist.",
                    f"{name}: {size} इंच TV की जानकारी, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।"),
-                 path, noindex=True, lang=lang, base_path=base) +
+                 path, noindex=True, lang=lang, base_path=base)
+    if row.get("code") == "K-55XR35M2":
+        from python.tv_sony_pilot import render
+
+        return render(document_head, lang, lang_switch(base, lang),
+                      model_journey(row, rows, lang), shopping)
+    return (document_head +
         f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "All TVs", "सभी TV")}</a> · {lang_switch(base, lang)}</nav>'
         f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
         f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
