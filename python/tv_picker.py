@@ -515,24 +515,43 @@ def page(rows, updated, lang="en"):
 
 
 def shopping_block(row, lang):
+    from python.tv_retailer_quotes import retailer_quotes
+    from python.tv_dated_prices import format_tv_price
     urls = shop_urls(row)
+    evidence = retailer_quotes(row)
+    for store in ("amazon", "flipkart"):
+        if store in evidence:
+            urls[store] = evidence[store]
+    flipkart_price = ""
+    if "flipkart_price" in evidence and row.get("code") != "K-55XR35M2":
+        checked = evidence["date"]
+        amount = format_tv_price(evidence["flipkart_price"])
+        observation = T(lang, f"Flipkart public listing for {row['code']}: ₹{amount}. Not a checkout quote, stock check or PIN-specific offer.",
+                        f"{row['code']} की Flipkart लिस्टिंग: ₹{amount}। यह चेकआउट का दाम, स्टॉक या आपके PIN का ऑफ़र नहीं है।")
+        flipkart_price = f'<p class="tv-retail-observation"><time datetime="{esc(checked)}">{esc(checked)}</time> · {esc(observation)}</p>'
     return (
         '<section id="tv-detail-retailers" style="margin-block:20px">'
         f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{store_cta("amazon", urls["amazon"], lang)} ↗</a></p>'
         f'<p>{T(lang, "Affiliate link — we may earn a commission; your price stays the same.", "एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है।")} As an Amazon Associate I earn from qualifying purchases.</p>'
         f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">{store_cta("flipkart", urls["flipkart"], lang)}</a> · '
         f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">{store_cta("croma", urls["croma"], lang)}</a></p>'
-        f'<p><a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a></p></section>'
+        + flipkart_price + f'<p><a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a></p></section>'
     )
 
 
 def publish_details(destination, rows, lang="en"):
+    from python.tv_delivery import route_check
+
     for row in rows:
         path = model_route(row, lang)
         target = destination / path.strip("/") / "index.html"
         shopping = shopping_block(row, lang)
         if target.exists():
             markup = target.read_text(encoding="utf-8")
+            delivery = route_check(row, lang) if not row.get("route") else ""
+            if delivery and all(f'id="{key}"' not in markup for key in ('tv-delivery-route', 'tv-car-pickup', 'tv-delivery-slot')):
+                markup = markup.replace("</h1>", "</h1>" + delivery, 1)
+                target.write_text(markup, encoding="utf-8")
             additions = ""
             # Two legacy English dossiers are referenced by both catalogues.
             # Do not append Hindi content to those English-only URLs.
@@ -705,15 +724,34 @@ def detail_page(row, rows, shopping, lang="hi"):
                  T(lang, f"{name}: specs of this {size}-inch TV, source status and a pre-purchase checklist.",
                    f"{name}: {size} इंच TV की जानकारी, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।"),
                  path, noindex=True, lang=lang, base_path=base)
+    from python.tv_delivery import route_check
+    delivery = route_check(row, lang) if not row.get("route") else ""
     if row.get("code") == "K-55XR35M2":
         from python.tv_sony_pilot import render
 
         return render(document_head, lang, lang_switch(base, lang),
                       model_journey(row, rows, lang), shopping)
+    if row.get("code") == "55C6K":
+        from python.tv_c6k_buyer import blocks
+        routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
+        buyer_hero, buyer_content = blocks(lang, routes)
+        buyer_content = (
+            f'<p class="byline">{byline}</p>{standout_html}<p>{status_note}</p>' + buyer_content
+        )
+    elif row.get("code") == "QA55QN80HAULXL":
+        from python.tv_qn80h_buyer import blocks
+        routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
+        buyer_hero, buyer_content = blocks(lang, routes)
+        buyer_content = f'<p class="byline">{byline}</p><p>{status_note}</p>' + buyer_content
+    else:
+        buyer_hero = (
+            f'<section class="hero{" has-art" if not delivery else ""}"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
+            f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{("" if delivery else TV_ART_HI if lang == "hi" else TV_ART)}</section>'
+        )
+        buyer_content = ""
     return (document_head +
         f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "All TVs", "सभी TV")}</a> · {lang_switch(base, lang)}</nav>'
-        f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
-        f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
+        f'{buyer_hero}{buyer_content}{delivery}'
         f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
         f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
         + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
