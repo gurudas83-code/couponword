@@ -515,14 +515,27 @@ def page(rows, updated, lang="en"):
 
 
 def shopping_block(row, lang):
+    from python.tv_retailer_quotes import retailer_quotes
+    from python.tv_dated_prices import format_tv_price
     urls = shop_urls(row)
+    evidence = retailer_quotes(row)
+    for store in ("amazon", "flipkart"):
+        if store in evidence:
+            urls[store] = evidence[store]
+    flipkart_price = ""
+    if "flipkart_price" in evidence and row.get("code") != "K-55XR35M2":
+        checked = evidence["date"]
+        amount = format_tv_price(evidence["flipkart_price"])
+        observation = T(lang, f"Flipkart public listing for {row['code']}: ₹{amount}. Not a checkout quote, stock check or PIN-specific offer.",
+                        f"{row['code']} की Flipkart लिस्टिंग: ₹{amount}। यह चेकआउट का दाम, स्टॉक या आपके PIN का ऑफ़र नहीं है।")
+        flipkart_price = f'<p class="tv-retail-observation"><time datetime="{esc(checked)}">{esc(checked)}</time> · {esc(observation)}</p>'
     return (
         '<section id="tv-detail-retailers" style="margin-block:20px">'
         f'<p><a class="primary" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#00635a;color:white" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{store_cta("amazon", urls["amazon"], lang)} ↗</a></p>'
         f'<p>{T(lang, "Affiliate link — we may earn a commission; your price stays the same.", "एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है।")} As an Amazon Associate I earn from qualifying purchases.</p>'
         f'<p><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">{store_cta("flipkart", urls["flipkart"], lang)}</a> · '
         f'<a href="{esc(urls["croma"])}" rel="sponsored nofollow">{store_cta("croma", urls["croma"], lang)}</a></p>'
-        f'<p><a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a></p></section>'
+        + flipkart_price + f'<p><a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a></p></section>'
     )
 
 

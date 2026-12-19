@@ -1,0 +1,104 @@
+{
+  "checked_on": "2026-12-19",
+  "scope": "Exact Indian model and size. Flipkart public PDP prices; no Amazon price data.",
+  "models": {
+    "K-55XR35M2": {
+      "size": 55,
+      "amazon_asin": "B0GY3TMJCT",
+      "flipkart": {
+        "id": "itm5d91716ac363c",
+        "price": 78990,
+        "slug": "sony-139-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-bravia-3ii-ai-xr-powered"
+      }
+    },
+    "55C6K": {
+      "size": 55,
+      "flipkart": {
+        "id": "itmea0d7d4394a70",
+        "price": 61990,
+        "slug": "tcl-c6k-139-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-512-local-dimming-zones-high-hdr-brightness-144-hz-native-refresh-rate-dolby-vision-iq-46-w-onkyo-2-1-ch-hi-fi-system-imax-enhanced"
+      }
+    },
+    "QA55QN80HAULXL": {
+      "size": 55,
+      "flipkart": {
+        "id": "itm6d385dce5f90e",
+        "price": 79999,
+        "slug": "samsung-qn80h-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv-2026-vision-ai"
+      }
+    },
+    "K-55XR80M2": {
+      "size": 55,
+      "flipkart": {
+        "id": "itm57c5b4b592475",
+        "price": 219991,
+        "slug": "sony-bravia-8-ii-138-8-cm-55-inch-oled-ultra-hd-4k-smart-google-tv"
+      }
+    },
+    "L55MC-IN": {
+      "size": 55,
+      "flipkart": {
+        "id": "itm994c1bd6357d4",
+        "price": 54991,
+        "slug": "xiaomi-s-series-138-68-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-2026-flagship-backlight-technology-high-1200-nits-brightness-upto-512-local-dimming-zones-34w-quad-dolby-audio-quantum-dot-magiq-visionmi"
+      }
+    },
+    "32HDGQMDDAQ": {
+      "size": 32,
+      "flipkart": {
+        "id": "itm247d6554b407b",
+        "price": 13699,
+        "slug": "motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv"
+      }
+    },
+    "K-55S25M2": {
+      "size": 55,
+      "flipkart": {
+        "price": 59989,
+        "id": "itm810810479121d",
+        "slug": "sony-bravia-2-139-cm-55-inch-ultra-hd-4k-led-smart-google-tv-resolution-4k-3840-x-2160-refresh-rate-60-hertz-connectivity-4-hdmi-ports-connect-set-top-box-blu-ray-players-gaming-console-usb-hard-drives-other-devices-sound-20-watts-output-2ch-open-baffle-speaker-dts-digital-surround-dts-x-dolby-atmos-audio-features-watchlist-assistant-google-cast-game-menu-allm-earc-hdmi-2-1-compatible-additional-apple-airplay-homekit-alexa-energy-rating-star-annual-consumption-186-76-kwh-display-processor-x1-live-color-x-reality-pro-motionflow-xr-200-hdr10-hlg"
+      }
+    },
+    "UA55M2EHAULXL": {
+      "size": 55,
+      "flipkart": {
+        "price": 54990,
+        "id": "itm17d71c7ea19ba",
+        "slug": "samsung-vision-ai-138-cm-55-inch-ultra-hd-4k-mini-led-smart-tizen-tv-2026-companion-30w-powerful-speakers-hdr-pure-spectrum-color-4k-upscaling-booster-knox-security-150-free-channels-dynamic-sound-pack"
+      },
+      "amazon_asin": "B0GXV5313B"
+    },
+    "L55MC-FSMIN": {
+      "size": 55,
+      "flipkart": {
+        "price": 46991,
+        "id": "itmfbcf48455d0b2",
+        "slug": "xiaomi-fx-series-138-4-cm-55-inch-ultra-hd-4k-mini-led-smart-fire-tv-2026-qled-technology-alexa-built-in-quantum-dot-filter-dlg-120hz-hdr-10-32-gb-storage-dolby-audio-premium-metallic-finish-design-film-maker-mode-mi"
+      }
+    },
+    "QA55QEF6AULXL": {
+      "size": 55,
+      "flipkart": {
+        "price": 44990,
+        "id": "itm3580d1a4d06ec",
+        "slug": "samsung-138-cm-55-inch-qled-ultra-hd-4k-smart-tizen-tv-vision-ai-100-color-volume-quantum-dot-real-sheet-hdr-pantone-validated-4k-upscaling-knox-security-100-free-channels"
+      }
+    },
+    "OLED55C6PLA": {
+      "size": 55,
+      "flipkart": {
+        "price": 119990,
+        "id": "itm9c0e38fb14d1b",
+        "slug": "lg-139-cm-55-inch-oled-ultra-hd-4k-smart-webos-tv-2026"
+      }
+    },
+    "L55MB-APIN": {
+      "size": 55,
+      "flipkart": {
+        "price": 43991,
+        "id": "itm89eea231e000a",
+        "slug": "xiaomi-x-pro-cinemagiqled-138-cm-55-inch-qled-ultra-hd-4k-smart-google-tv-dolby-vision-hdr-10-32-gb-storage-34w-audio-sound-film-maker-mode-120-hz-game-booster-mi"
+      }
+    }
+  }
+}
