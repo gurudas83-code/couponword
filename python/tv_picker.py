@@ -729,7 +729,7 @@ def detail_page(row, rows, shopping, lang="hi"):
                  path, noindex=True, lang=lang, base_path=base)
     from python.tv_delivery import route_check
     delivery = route_check(row, lang) if not row.get("route") else ""
-    if row.get("code") == "K-55XR35M2":
+    if row.get("code") == "K-55XR35M2" and size == 55:
         from python.tv_sony_pilot import render
 
         return render(document_head, lang, lang_switch(base, lang),
