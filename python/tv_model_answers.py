@@ -2,18 +2,6 @@
 
 REVIEWED_ANSWERS = {
     "L55MC-IN": (
-        ("Can I buy it for native 4K 120 Hz gaming?",
-         "Not for native 120 Hz. Xiaomi lists a 60 Hz panel and a separate DLG 120 Hz mode. Its India spec does not establish native 4K at 120 Hz.",
-         "क्या यह नेटिव 4K 120 Hz गेमिंग के लिए ठीक है?",
-         "नेटिव 120 Hz चाहिए तो नहीं। Xiaomi का पैनल 60 Hz है और DLG 120 Hz अलग मोड है। इसे नेटिव 4K 120 Hz न समझें।"),
-        ("How much cabinet space does it need?",
-         "With its stand it measures 122.6 cm wide, 76.9 cm high and 31.2 cm deep. Leave extra room for cables and the clearance in the manual.",
-         "स्टैंड के साथ कितनी जगह चाहिए?",
-         "स्टैंड के साथ यह 122.6 सेमी चौड़ा, 76.9 सेमी ऊँचा और 31.2 सेमी गहरा है। केबल और हवा के लिए मैनुअल के हिसाब से अतिरिक्त जगह छोड़ें।"),
-        ("Can I connect a soundbar and a set-top box?",
-         "Yes. Xiaomi lists three HDMI ports, one with eARC. Use the eARC port for a compatible soundbar and a different HDMI port for the set-top box.",
-         "क्या साउंडबार और सेट-टॉप बॉक्स साथ लगा सकते हैं?",
-         "हाँ। तीन HDMI पोर्ट हैं, जिनमें एक eARC है। उस पर संगत साउंडबार लगाएँ और सेट-टॉप बॉक्स दूसरे HDMI पोर्ट में लगाएँ।"),
         ("Does Xiaomi list a wall bracket in the box?",
          "Xiaomi lists two stand pieces and screws, but does not list a wall bracket in the box. Ask the seller or installer what they supply.",
          "क्या बॉक्स में दीवार का ब्रैकेट है?",
