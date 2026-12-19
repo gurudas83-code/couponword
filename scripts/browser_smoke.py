@@ -55,6 +55,11 @@ def run(root: Path):
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
             try:
+                if __package__:
+                    from .tv_home_smoke import assert_pilot
+                else:
+                    from tv_home_smoke import assert_pilot
+                assert_pilot(browser, url, root)
                 static_home = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
                 static_home.goto(url, wait_until="domcontentloaded", timeout=30000)
                 assert static_home.locator("#mobileResearchNew").is_visible()
