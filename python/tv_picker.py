@@ -14,7 +14,7 @@ from python.tv_50_live_page import (
 SITE = "https://coupon-world.in"
 SIZE_GUIDES = {
     32: ("करीब 5 फ़ुट की दूरी से शुरू करें।", "क्या 32 इंच TV छोटे बेडरूम में ठीक है?", "छोटे कमरे में स्क्रीन और स्टैंड की चौड़ाई नापें। पास से बैठते हैं तो रेज़ोल्यूशन भी देखें।"),
-    42: ("करीब 6 फ़ुट से शुरुआत करें।", "42 और 43 इंच TV में क्या फ़र्क़ है?", "आकार में फ़र्क़ छोटा है, लेकिन मॉडल अलग हैं। इस सूची में 42 इंच पर OLED हैं। खरीदने से पहले 43 इंच के LED विकल्प और स्टैंड की चौड़ाई भी देखें।"),
+    42: ("42 इंच TV 4 से 6 फ़ुट की दूरी के लिए सही है — बेडरूम, स्टडी या डेस्क पर मॉनिटर की तरह।", "42 और 43 इंच TV में क्या फ़र्क़ है?", "स्क्रीन लगभग बराबर है, पर बाज़ार अलग है। भारत में 42 इंच लगभग सिर्फ़ LG OLED में मिलता है, और यह एक लाख से ऊपर है (ऊपर तारीख़ वाली दाम जाँच देखें)। 43 इंच में LED और QLED हैं, जो इससे कहीं सस्ते हैं — 43 इंच गाइड में तुलना करें। OLED में गहरा काला रंग और 120 Hz गेमिंग मिलती है; सिर्फ़ टीवी चैनल और OTT के लिए 43 इंच काफ़ी है।"),
     43: ("करीब 6 फ़ुट की दूरी पर 40–43 इंच से शुरुआत करें।", "43 इंच में Full HD और 4K कैसे चुनें?", "पास से देखते हैं या 4K स्ट्रीमिंग करते हैं तो 4K लें। सामान्य HD चैनलों के लिए अपस्केलिंग की क्वालिटी भी देखें।"),
     55: ("करीब 8 फ़ुट पर 50–55 इंच से शुरुआत करें।", "55 इंच में गेमिंग के लिए क्या देखें?", "कंसोल के लिए नेटिव रिफ़्रेश रेट और HDMI पर 4K 120 Hz इनपुट की पुष्टि करें।"),
     65: ("करीब 10 फ़ुट पर 65 इंच से शुरुआत करें।", "65 इंच TV लगाते समय क्या नापें?", "दीवार या स्टैंड की चौड़ाई, माउंट के लिए जगह और डिलीवरी का रास्ता नापें।"),
@@ -22,7 +22,7 @@ SIZE_GUIDES = {
 }
 SIZE_GUIDES_EN = {
     32: ("Start at about 5 ft viewing distance.", "Is a 32-inch TV right for a small bedroom?", "Measure the screen and stand width for a small room. If you sit close, check the resolution too."),
-    42: ("Start at around 6 ft.", "How does a 42-inch TV compare with a 43-inch TV?", "The size difference is small, but the models differ. This 42-inch selection covers OLED. Compare it with 43-inch LED alternatives and check the actual stand width before buying."),
+    42: ("A 42-inch TV suits viewing from 4 to 6 ft — a bedroom, a study, or a desk used as a monitor.", "How does a 42-inch TV compare with a 43-inch TV?", "The screens are almost the same size, but the market is not. In India, 42 inch is almost only LG OLED, and it costs over a lakh (see the dated price check above). 43-inch TVs are LED and QLED and cost a fraction of that — compare them in the 43-inch guide. OLED gives deeper blacks and 120 Hz gaming; for TV channels and OTT alone, a 43-inch is enough."),
     43: ("Start with 40–43 inch at about 6 ft.", "Full HD or 4K in a 43-inch TV?", "Pick 4K if you sit close or stream 4K. For ordinary HD channels, check the upscaling quality as well."),
     55: ("Start with 50–55 inch at about 8 ft.", "What should I check in a 55-inch TV for gaming?", "For a console, confirm native refresh rate and 4K 120 Hz input over HDMI."),
     65: ("Start with 65 inch at about 10 ft.", "What should I measure before fitting a 65-inch TV?", "Measure wall or stand width, mounting clearance and the delivery path."),
@@ -32,7 +32,9 @@ SIZE_CHECKS = {
     32: ("32 इंच में HD (1366×768) आम है। पास से टेक्स्ट पढ़ते हैं या मॉनिटर की तरह इस्तेमाल करेंगे तो Full HD की तुलना करें।",
          "स्मार्ट OS में आपके OTT ऐप (Hotstar, Prime Video, YouTube) हैं या नहीं, यह जाँचें।",
          "दीवार पर लगाना हो तो ब्रैकेट डिब्बे में है या अलग से खरीदना है, यह दुकान से पूछें।"),
-    42: ("OLED का नेटिव रिफ़्रेश और VRR की अधिकतम दर अलग हैं।", "कंसोल के लिए HDMI पर 4K 120 Hz इनपुट पक्का करें।", "स्टैंड की चौड़ाई और गहराई नापें; 42 इंच स्क्रीन का माप है, स्टैंड का नहीं।"),
+    42: ("दूरी: 4 फ़ुट (1.3 मीटर) पर 42 इंच आँखों के सामने ~40° भरता है, यानी सिनेमा जैसा; 6 फ़ुट पर ~28°। 7 फ़ुट से दूर बैठते हैं तो यह छोटा लगेगा — 48 या 55 इंच देखें।",
+         "नेटिव रिफ़्रेश (120 Hz) और VRR की अधिकतम दर (144 या 165 Hz) अलग चीज़ें हैं। PS5 के लिए 4K 120 Hz काफ़ी है; 144/165 Hz का फ़ायदा PC गेमिंग में है।",
+         "स्टैंड के साथ चौड़ाई 93.2 सेमी और गहराई 17 सेमी है (LG के आँकड़े); टेबल इससे बड़ी हो। 42 इंच स्क्रीन का तिरछा माप है, स्टैंड का नहीं।"),
     43: ("43 इंच में 4K और Full HD दोनों मिलते हैं; 6 फ़ुट से पास बैठते हैं तो 4K का फ़र्क़ दिखता है।",
          "कम से कम 2 HDMI पोर्ट देखें — सेट-टॉप बॉक्स और साउंडबार/कंसोल दोनों के लिए।",
          "स्पीकर के वॉट से ज़्यादा ज़रूरी है कि आवाज़ साफ़ हो; छोटे कमरे में 20–24 W आम तौर पर काफ़ी है।"),
@@ -50,7 +52,9 @@ SIZE_CHECKS_EN = {
     32: ("HD (1366×768) is common at 32 inches. Compare Full HD if you sit close or read text on the TV.",
          "Check that the smart OS has your OTT apps (Hotstar, Prime Video, YouTube).",
          "If you will wall-mount it, ask the retailer whether the bracket is in the box."),
-    42: ("Separate native panel refresh from the maximum VRR figure.", "For a console, confirm 4K 120 Hz input over HDMI.", "Measure stand width and depth; 42 inches is the screen diagonal, not the stand width."),
+    42: ("Distance: at 4 ft (1.3 m) a 42-inch screen fills about 40° of your view, cinema-like; at 6 ft about 28°. Sit farther than 7 ft and it will look small — compare 48 or 55 inch.",
+         "Native refresh (120 Hz) and the maximum VRR figure (144 or 165 Hz) are different things. 4K 120 Hz is enough for a PS5; 144/165 Hz helps PC gaming.",
+         "With the stand it is 93.2 cm wide and 17 cm deep (LG figures); your table should be larger. 42 inches is the screen diagonal, not the stand width."),
     43: ("43-inch TVs come in both 4K and Full HD; closer than 6 ft, 4K is visibly sharper.",
          "Look for at least 2 HDMI ports — one for the set-top box, one for a soundbar or console.",
          "Clear sound matters more than speaker watts; 20–24 W is usually enough for a small room."),
@@ -830,6 +834,39 @@ def compare_55_examples(matches, lang):
     return f'<section><h2>{T(lang, "Three 55-inch TVs to compare by use", "इस्तेमाल के हिसाब से तीन 55 इंच TV की तुलना")}</h2><ul>{"".join(items)}</ul></section>'
 
 
+SIZE42_FAQ = (
+    ("Can I use a 42-inch OLED as a PC monitor?", "Yes, it is a common use. These LG TVs have HDMI only, no DisplayPort, so for 4K at 120 Hz or more your graphics card needs HDMI 2.1. OLED can keep a faint image of things that stay on screen for hours, such as a taskbar, so auto-hide it and let the TV finish its pixel refresh after you switch off.",
+     "क्या 42 इंच OLED को PC मॉनिटर की तरह इस्तेमाल कर सकते हैं?", "हाँ, यह आम इस्तेमाल है। इन LG TV में सिर्फ़ HDMI है, DisplayPort नहीं, इसलिए 4K पर 120 Hz या ज़्यादा के लिए ग्राफ़िक्स कार्ड में HDMI 2.1 चाहिए। OLED पर घंटों एक जगह टिकी चीज़ (जैसे टास्कबार) की हल्की छाप रह सकती है — टास्कबार ऑटो-हाइड रखें और TV बंद करने के बाद पिक्सेल रिफ़्रेश पूरा होने दें।"),
+    ("Should I buy the 42-inch or the 48-inch?", "The 48-inch is about 106 cm wide against 93 cm. At a desk the 42 is easier; at 5–7 ft the 48 is more immersive. Check prices on the day: on 19 Dec 2026 Croma listed the 48-inch C6 for less than LG India and Reliance Digital listed the 42-inch C6.",
+     "42 इंच लें या 48 इंच?", "48 इंच लगभग 106 सेमी चौड़ा है, 42 इंच 93 सेमी। डेस्क पर 42 आसान है; 5–7 फ़ुट दूर से 48 ज़्यादा भरा-भरा लगता है। ख़रीदने के दिन दाम देखें: 19 दिसंबर 2026 को Croma पर 48 इंच C6 का दाम LG India और Reliance Digital पर 42 इंच C6 से कम था।"),
+)
+
+
+def compare_42_prices(matches, lang):
+    if not any(row.get("code") == "OLED42C6PLA" for row in matches):
+        return ""
+    lg42 = "https://www.lg.com/in/tv-soundbars/oled-evo/oled42c6pla/"
+    rd42 = "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501"
+    croma48 = "https://www.croma.com/lg-evo-ai-121-cm-48-inch-3-star-oled-4k-ultra-hd-smart-webos-tv-with-ambient-filmmaker-mode-2026-model-/p/322607"
+    croma42c5 = "https://www.croma.com/lg-evo-ai-c5-106-cm-42-inch-oled-4k-ultra-hd-smart-webos-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316884"
+    rows = (
+        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "Lower, but marked unavailable online — store only", "सस्ता, पर ऑनलाइन उपलब्ध नहीं — सिर्फ़ स्टोर पर"),
+        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", "Marked discontinued", "बंद (discontinued) दिखाया"),
+        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", "Bigger screen, lower price than the 42-inch C6 above", "बड़ी स्क्रीन, ऊपर के 42 इंच C6 से कम दाम"),
+    )
+    when = '<time datetime="2026-12-19">' + T(lang, "19 Dec 2026", "19 दिसंबर 2026") + '</time>'
+    body = "".join(f'<tr data-dated-price-row><th scope="row">{esc(name)}</th><td><a href="{esc(url)}" rel="nofollow">{esc(store)}</a></td>'
+                   f'<td>{esc(price)} · {when}</td><td>{esc(T(lang, en, hi))}</td></tr>'
+                   for name, store, url, price, en, hi in rows)
+    head_row = T(lang, "<tr><th>Model</th><th>Store</th><th>Price</th><th>Note</th></tr>", "<tr><th>मॉडल</th><th>दुकान</th><th>दाम</th><th>नोट</th></tr>")
+    note = T(lang, "Public product pages checked one by one on 19 Dec 2026; not a checkout total and not a live offer. C4 and C3 are older generations: buy only if the seller confirms the exact model code and an India warranty.",
+             "19 दिसंबर 2026 को दुकानों के प्रोडक्ट पेज एक-एक करके देखे; यह चेकआउट का कुल दाम या लाइव ऑफ़र नहीं है। C4 और C3 पुरानी पीढ़ी के हैं — तभी लें जब दुकान सही मॉडल कोड और भारत की वारंटी पक्की करे।")
+    title = T(lang, "Price check, 19 Dec 2026: the 48-inch costs less", "दाम जाँच, 19 दिसंबर 2026: 48 इंच सस्ता निकला")
+    return (f'<section><h2>{title}</h2><div class="table-scroll"><table><thead>{head_row}</thead><tbody>{body}</tbody></table></div>'
+            f'<p><small>{esc(note)}</small></p></section>')
+
+
 SIZE32_FAQ = (
     ("HD Ready or Full HD at 32 inches?", "Full HD is worth comparing if you sit close or read subtitles and small text. HD Ready can still suit DTH in a bedroom at about five feet. Check the actual pixel resolution, not the HD label alone.",
      "32 इंच में HD Ready या Full HD?", "पास बैठते हैं या छोटे सबटाइटल पढ़ते हैं तो Full HD की तुलना करें। लगभग पाँच फ़ुट से बेडरूम में DTH के लिए HD Ready भी काम आ सकता है। सिर्फ़ HD नाम नहीं, पिक्सेल देखें।"),
@@ -908,8 +945,8 @@ def publish_sizes(destination, rows, lang="en"):
         matches = [row for row in rows if int(row["size"]) == size]
         if size == 32:
             matches.sort(key=lambda row: row.get("code") == "32HDGQMDDAQ")
-        questions = [(question, answer)] + ([(T(lang,en_q,hi_q), T(lang,en_a,hi_a))
-                                          for en_q,en_a,hi_q,hi_a in SIZE32_FAQ] if size == 32 else [])
+        extra_faq = {32: SIZE32_FAQ, 42: SIZE42_FAQ}.get(size, ())
+        questions = [(question, answer)] + [(T(lang,en_q,hi_q), T(lang,en_a,hi_a)) for en_q,en_a,hi_q,hi_a in extra_faq]
         visible_faq = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q,a in questions)
         description = T(lang, f"{len(matches)} source-linked {size}-inch TVs: compare panel, refresh rate, HDR, OS and sound. {intro}",
                         f"{len(matches)} स्रोत-जुड़े {size} इंच TV: पैनल, रिफ़्रेश रेट, HDR, OS और आवाज़ की तुलना करें। {intro}")
@@ -927,7 +964,7 @@ def publish_sizes(destination, rows, lang="en"):
         target.parent.mkdir(parents=True, exist_ok=True)
         width, height = screen_cm(size)
         checks = "".join(f"<li>{esc(item)}</li>" for item in (SIZE_CHECKS if lang == "hi" else SIZE_CHECKS_EN)[size])
-        quick = compare_55_examples(matches, lang) if size == 55 else ""
+        quick = compare_55_examples(matches, lang) if size == 55 else compare_42_prices(matches, lang) if size == 42 else ""
         if lang == "hi":
             body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
