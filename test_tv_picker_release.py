@@ -341,6 +341,11 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertNotIn("tv-3d-960.webp", english_markup)
                 self.assertIn('id="tv-buyer-answers"', markup)
                 self.assertIn("फिटिंग का सांकेतिक चित्र", markup)
+            elif row.get("code") in {"KD-32W835", "L75MC-IN"}:
+                cue = "tv-car-pickup" if row["code"] == "KD-32W835" else "tv-delivery-slot"
+                for variant in (markup, english_markup):
+                    self.assertNotIn("tv-3d-960.webp", variant)
+                    self.assertIn(f'id="{cue}"', variant)
             else:
                 self.assertIn("tv-3d-960.webp", markup)
                 self.assertIn("चित्र — किसी ब्रांड", markup)
