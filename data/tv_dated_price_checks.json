@@ -1,0 +1,53 @@
+{
+  "note": "Public exact model product page prices checked one-by-one. These are dated observations, not stock, PIN-specific delivery, or checked-out totals.",
+  "observations": [
+    {
+      "model_code": "OLED55G6PLA",
+      "price_inr": 214990,
+      "date": "2026-12-18",
+      "store": "Reliance Digital",
+      "url": "https://www.reliancedigital.in/product/lg-139-cm-55-inches-oled-evo-ai-tv-g6-with-alpha-11-gen3-ai-processor-4k-vrr-165hz-hyper-radiant-rgb-tech-dolby-vision-atmos-flex-connect-2026-black-oled55g6pla-mq6ji7-10141504",
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+    },
+    {
+      "model_code": "L55MC-FSMIN",
+      "price_inr": 44999,
+      "date": "2026-12-18",
+      "store": "Reliance Digital",
+      "url": "https://www.reliancedigital.in/product/xiaomi-1397-cm-55-inch-ultra-hd4k-fx-mini-led-fire-tv-l55mc-fsmin-msr65a-10409338",
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+    },
+    {
+      "model_code": "OLED42C6PLA",
+      "price_inr": 119990,
+      "date": "2026-12-18",
+      "store": "Reliance Digital",
+      "url": "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501",
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+    },
+    {
+      "model_code": "32S5K",
+      "price_inr": 19990,
+      "date": "2026-12-18",
+      "store": "Reliance Digital",
+      "url": "https://www.reliancedigital.in/product/tcl-8128-cm-32-inch-full-hd-qled-google-tv-32s5k-m99jvr-9054524",
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+    },
+    {
+      "model_code": "OLED55C6PLA",
+      "price_inr": 147490,
+      "date": "2026-12-18",
+      "store": "Vasanth & Co.",
+      "url": "https://vasanthandco.in/product/111100402869/lg-55-inch-139-cm-oled55c6pla-oled-evo-ai-4k-smart-tv",
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+    },
+    {
+      "model_code": "32HDGQMDDAQ",
+      "price_inr": 13699,
+      "date": "2026-12-18",
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv/p/itm247d6554b407b",
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+    }
+  ]
+}

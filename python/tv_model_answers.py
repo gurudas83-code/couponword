@@ -76,6 +76,15 @@ REVIEWED_ANSWERS = {
          "यह Mini-LED बैकलाइट वाला Neo QLED LCD है, OLED नहीं। Samsung एंटी-ग्लेयर स्क्रीन बताता है। सामने खिड़की है तो जहाँ बैठते हैं वहाँ से रिफ्लेक्शन देखकर फैसला करें।"),
     ),
     "OLED55G6PLA": (
+        ("Is the LG G6 good in a bright living room?",
+         "Yes, it's worth shortlisting if reflections bother you. LG lists Reflection Free Premium on the 55-inch G6 and claims 3.9 times the peak brightness of its conventional OLED in a small 3% window in internal tests. That is not a full-screen result or a comparison with the C6. If a window faces the TV, check reflections from your usual seat.",
+         "क्या LG G6 उजाले वाले लिविंग रूम के लिए ठीक है?",
+         "हाँ, अगर स्क्रीन पर परछाईं परेशान करती है तो इसे देखें। 55 इंच G6 पर LG Reflection Free Premium बताता है। अपने टेस्ट में 3% छोटे हिस्से पर सामान्य OLED से 3.9 गुना पीक ब्राइटनेस का दावा है। यह पूरी स्क्रीन का आँकड़ा या C6 से तुलना नहीं है। खिड़की सामने है तो अपनी सीट से परछाईं देखें।"),
+        ("LG G6 or C6: which 55-inch OLED should I choose?",
+         "Choose the C6 if it is meaningfully cheaper and you mainly want 4K at 120 Hz for films or gaming. Both support that input. Shortlist the G6 for its reflection treatment and slim wall-mount design, especially in a bright room. Compare the delivered and installed prices before paying extra.",
+         "55 इंच में LG G6 लें या C6?",
+         "अगर C6 काफ़ी सस्ता मिल रहा है और फ़िल्म या गेमिंग के लिए 4K 120 Hz चाहिए, तो C6 लें। यह दोनों में है। तेज़ रोशनी में परछाईं कम करना या दीवार पर पतला TV लगाना प्राथमिकता है तो G6 देखें। दोनों का डिलीवरी और इंस्टॉलेशन समेत खर्च मिलाएँ।"),
+
         ("Does the 55-inch G6 accept 4K at 120 Hz?",
          "Yes. LG India lists a native 120 Hz panel and Dolby Vision gaming at 4K 120 Hz. It lists VRR up to 165 Hz separately; that is not a console frame-rate promise.",
          "क्या 55 इंच G6 पर 4K 120 Hz गेमिंग चलेगी?",
@@ -89,9 +98,9 @@ REVIEWED_ANSWERS = {
          "क्या यह मेरी TV टेबल या पुराने वॉल ब्रैकेट पर फिट होगा?",
          "स्टैंड 48.5 × 26.3 सेमी जगह लेता है, लेकिन पूरी स्क्रीन 122.2 सेमी चौड़ी है। केबल की जगह भी रखें। बिना स्टैंड वजन 16.8 किलो है और VESA 300 × 200 मिमी है।"),
         ("Is the stand or wall bracket included?",
-         "LG India lists the MR26 remote and attached power cable under included accessories. That list does not confirm the stand or wall bracket for your order; check the exact pack and installation terms before paying.",
+         "Do not assume either is included. LG India lists the MR26 remote and attached power cable, and Croma’s exact OLED55G6PLA pack also lists no table stand or wall bracket. Confirm what your seller or installer supplies and what it costs.",
          "क्या स्टैंड या वॉल ब्रैकेट बॉक्स में मिलता है?",
-         "LG India की सूची में MR26 रिमोट और लगी हुई पावर केबल हैं। इस सूची से स्टैंड या वॉल ब्रैकेट पक्का नहीं होता। ऑर्डर से पहले बॉक्स और इंस्टॉलेशन की शर्तें जाँचें।"),
+         "स्टैंड या वॉल ब्रैकेट साथ मिलेगा, यह मानकर न चलें। LG India की सूची में MR26 रिमोट और लगी हुई पावर केबल हैं। Croma की OLED55G6PLA बॉक्स सूची में भी दोनों नहीं लिखे हैं। दुकान या इंस्टॉलर से पहले पूछें कि क्या मिलेगा और कितने में।"),
     ),
     "OLED55C6PLA": (
         ("Which port should I use for a soundbar and which for a console?",
