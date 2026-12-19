@@ -540,12 +540,18 @@ def shopping_block(row, lang):
 
 
 def publish_details(destination, rows, lang="en"):
+    from python.tv_delivery import route_check
+
     for row in rows:
         path = model_route(row, lang)
         target = destination / path.strip("/") / "index.html"
         shopping = shopping_block(row, lang)
         if target.exists():
             markup = target.read_text(encoding="utf-8")
+            delivery = route_check(row, lang)
+            if delivery and all(f'id="{key}"' not in markup for key in ('tv-delivery-route', 'tv-car-pickup', 'tv-delivery-slot')):
+                markup = markup.replace("</h1>", "</h1>" + delivery, 1)
+                target.write_text(markup, encoding="utf-8")
             additions = ""
             # Two legacy English dossiers are referenced by both catalogues.
             # Do not append Hindi content to those English-only URLs.
@@ -718,6 +724,8 @@ def detail_page(row, rows, shopping, lang="hi"):
                  T(lang, f"{name}: specs of this {size}-inch TV, source status and a pre-purchase checklist.",
                    f"{name}: {size} इंच TV की जानकारी, स्रोत की स्थिति और खरीदने से पहले की जाँच-सूची।"),
                  path, noindex=True, lang=lang, base_path=base)
+    from python.tv_delivery import route_check
+    delivery = route_check(row, lang)
     if row.get("code") == "K-55XR35M2":
         from python.tv_sony_pilot import render
 
@@ -725,9 +733,9 @@ def detail_page(row, rows, shopping, lang="hi"):
                       model_journey(row, rows, lang), shopping)
     return (document_head +
         f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "All TVs", "सभी TV")}</a> · {lang_switch(base, lang)}</nav>'
-        f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
-        f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
-        f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
+        f'<section class="hero{" has-art" if not delivery else ""}"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
+        f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{("" if delivery else TV_ART_HI if lang == "hi" else TV_ART)}</section>'
+        f'{delivery}<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
         f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
         + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
         + model_answers(row, lang) +

@@ -2,7 +2,7 @@ import os
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import sys
-base=Path(sys.argv[1])
+base=Path(sys.argv[1]).resolve()
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'),args=['--no-sandbox'])
     for width in (390,1440):
