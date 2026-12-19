@@ -71,6 +71,16 @@ class TVPickerRelease(unittest.TestCase):
                 page = detail_page(row, rows, "", lang)
                 expected = REVIEWED_ANSWERS.get(row.get("code"), ())
                 self.assertEqual('id="tv-buyer-answers"' in page, bool(expected))
+                if row.get("code") == "K-55XR35M2":
+                    block = page.split('id="tv-buyer-answers"', 1)[1].split("</section>", 1)[0]
+                    self.assertNotIn("<details", block)
+                    self.assertLess(page.index('id="tv-buyer-answers"'), page.index('class="spec-table"'))
+                    for value in ("4K120", "HDMI 3", "13.3", "73,899", "300 × 300", "AirPlay"):
+                        self.assertIn(value, block)
+                    for code in ("55C6K", "K-55XR80M2", "K-55S25M2"):
+                        alternative = next(item for item in rows if item.get("code") == code)
+                        self.assertIn(f'href="{model_route(alternative, lang)}"', block)
+                    continue
                 for en, _, hi, _ in expected:
                     self.assertIn(en if lang == "en" else hi, page)
 

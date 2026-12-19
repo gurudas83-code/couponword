@@ -668,6 +668,10 @@ def model_answers(row, lang):
 
 def detail_page(row, rows, shopping, lang="hi"):
     from python.tv_50_live_page import SPEC_OVERRIDES
+    from python.tv_buyer_pilot import MODEL as BUYER_PILOT_MODEL, buyer_pilot
+    is_pilot = row.get("code") == BUYER_PILOT_MODEL
+    routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")} if is_pilot else {}
+    buying = buyer_pilot(lang, routes) if is_pilot else ""
     name = f'{row["brand"]} {row["model"]}'
     path = model_route(row, lang)
     base = model_route(row)
@@ -708,10 +712,11 @@ def detail_page(row, rows, shopping, lang="hi"):
         f'<body><main class="tv-shell tv-detail"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "All TVs", "सभी TV")}</a> · {lang_switch(base, lang)}</nav>'
         f'<section class="hero has-art"><div><h1>{esc(name)}</h1><p class="byline">{byline}</p>'
         f'<p><span class="status {status_class}">{status_label}</span></p>{standout_html}<p>{status_note}</p></div>{TV_ART_HI if lang == "hi" else TV_ART}</section>'
+        f'{buying}'
         f'<section class="panel"><h2>{T(lang, "Specs", "स्पेसिफ़िकेशन")}</h2><table class="spec-table"><tbody>{specs}</tbody></table>'
         f'<p><small>{T(lang, "Fields no source confirmed are left out.", "जो जानकारी किसी स्रोत में पक्की नहीं मिली, वह यहाँ नहीं दिखाई गई।")}</small></p>{source_html}'
         + (f'<p><strong>{T(lang, "Note", "नोट" if note_hi else "स्रोत का नोट (English)")}:</strong> {esc(note_hi or notes)}</p>' if notes else "") + '</section>'
-        + model_answers(row, lang) +
+        + ("" if is_pilot else model_answers(row, lang)) +
         f'<section><h2>{T(lang, f"Is {size} inch right for your room?", f"{size} इंच आपके कमरे के लिए")}</h2><p>{room}</p>' + (f"<ul>{checks}</ul>" if checks else "") +
         '</section>'
         + model_journey(row, rows, lang) +
