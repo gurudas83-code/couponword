@@ -71,8 +71,13 @@ class TVPickerRelease(unittest.TestCase):
                 page = detail_page(row, rows, "", lang)
                 expected = REVIEWED_ANSWERS.get(row.get("code"), ())
                 self.assertEqual('id="tv-buyer-answers"' in page, bool(expected))
-                for en, _, hi, _ in expected:
-                    self.assertIn(en if lang == "en" else hi, page)
+                if row.get("code") == "K-55XR35M2":
+                    self.assertIn('class="hdmi-map"', page)
+                    self.assertIn("eARC", page)
+                    self.assertIn(f'id="{lang}-cabinet"', page)
+                else:
+                    for en, _, hi, _ in expected:
+                        self.assertIn(en if lang == "en" else hi, page)
 
     def test_dated_budget_only_uses_exact_model_records(self):
         from python.tv_dated_prices import format_tv_price, tv_dated_prices
@@ -336,9 +341,33 @@ class TVPickerRelease(unittest.TestCase):
         for row in rows:
             markup = detail_page(row, rows, "")
             self.assertIn('content="noindex,follow"', markup)
-            self.assertIn("tv-3d-960.webp", markup)
-            self.assertIn("चित्र — किसी ब्रांड", markup)
-            self.assertIn("Illustration", detail_page(row, rows, "", "en"))
+            english_markup = detail_page(row, rows, "", "en")
+            if row.get("code") == "K-55XR35M2":
+                self.assertNotIn("tv-3d-960.webp", markup)
+                self.assertNotIn("tv-3d-960.webp", english_markup)
+                self.assertIn('id="tv-buyer-answers"', markup)
+                self.assertIn("फिटिंग का सांकेतिक चित्र", markup)
+            elif row.get("code") == "QA55QN80HAULXL":
+                for variant in (markup, english_markup):
+                    self.assertNotIn("tv-3d-960.webp", variant)
+                    self.assertIn('id="qn80h-daylight"', variant)
+                    self.assertIn('class="qn80-seats"', variant)
+                    self.assertIn('103 × 21.8', variant)
+            elif row.get("code") in {"KD-32W835", "L75MC-IN"}:
+                cue = "tv-car-pickup" if row["code"] == "KD-32W835" else "tv-delivery-slot"
+                for variant in (markup, english_markup):
+                    self.assertNotIn("tv-3d-960.webp", variant)
+                    self.assertIn(f'id="{cue}"', variant)
+            elif row.get("code") == "55C6K":
+                self.assertIn('class="c6k-demo"', markup)
+                self.assertIn('class="c6k-demo"', english_markup)
+                self.assertNotIn('class="hdmi-map"', english_markup)
+                self.assertIn('id="c6k-pc"', english_markup)
+                self.assertIn('does not number', english_markup)
+            else:
+                self.assertIn("tv-3d-960.webp", markup)
+                self.assertIn("चित्र — किसी ब्रांड", markup)
+                self.assertIn("Illustration", english_markup)
             if not row.get("official"):
                 self.assertIn("model-specific page दर्ज नहीं", markup)
             if "smartprix" in str(row.get("official")):
@@ -347,6 +376,20 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertNotIn("Manufacturer page", english)
                 self.assertIn("दूसरी वेबसाइट की लिस्टिंग", markup)
                 self.assertNotIn("कंपनी का पेज", markup)
+
+    def test_sony_pilot_uses_local_lazy_artwork_in_both_languages(self):
+        rows = load_50_rows()
+        sony = next(row for row in rows if row.get("code") == "K-55XR35M2")
+        for lang in ("en", "hi"):
+            markup = detail_page(sony, rows, "", lang)
+            self.assertNotIn("data:image/", markup)
+            for kind in ("fit", "specs"):
+                path = f"/assets/tv-illustrations/sony-k-55xr35m2-{kind}-{lang}.webp"
+                self.assertRegex(markup, r'<img [^>]*loading="lazy"[^>]*src="' + re.escape(path))
+                self.assertTrue(Path(path.lstrip("/")).is_file())
+            self.assertIn("50 Hz", markup)
+            self.assertIn("60 Hz", markup)
+            self.assertIn('id="tv-buyer-answers"', markup)
 
     def test_size_guides(self):
         from python.tv_picker import SIZE_GUIDES
