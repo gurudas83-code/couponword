@@ -318,7 +318,13 @@ class TVPickerRelease(unittest.TestCase):
         self.assertIn("HDMI 1–4", rows["QA55QN90FAULXL"]["hdmi"])
         self.assertIsNone(native_refresh(rows["QA55QN90FAULXL"]))
         self.assertNotIn("gaming", use_tags(rows["QA55QN90FAULXL"]))
-        for code in ("OLED55C6PLA", "OLED55G6PLA", "K-55XR80M2", "QA55QN80HAULXL", "65Q6C"):
+        qn80 = rows["QA55QN80HAULXL"]
+        self.assertIn("144 Hz on HDMI 1–4", qn80["hdmi"])
+        self.assertIsNone(native_refresh(qn80))
+        self.assertNotIn("gaming", use_tags(qn80))
+        self.assertIn("bright", use_tags(qn80))
+        self.assertEqual(qn80["mount"], "VESA 300 × 200 mm")
+        for code in ("OLED55C6PLA", "OLED55G6PLA", "K-55XR80M2", "65Q6C"):
             self.assertIn("gaming", use_tags(rows[code]), code)
 
     def test_detail_pages_label_sources_and_art(self):
