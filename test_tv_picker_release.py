@@ -12,6 +12,21 @@ from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh
 
 
 class TVPickerRelease(unittest.TestCase):
+    def assert_no_unattributed_prices(self, markup):
+        from python.tv_dated_prices import format_tv_price, tv_dated_prices
+        from html import escape
+        stripped = markup
+        for obs in tv_dated_prices().values():
+            for label in ("Recorded price", "दर्ज कीमत"):
+                entry = (f'<p class="tv-standout tv-dated-price">{label}: ₹{format_tv_price(obs["price"])} · '
+                         f'<a href="{escape(obs["url"])}">{escape(obs["store"])}</a> · '
+                         f'<time datetime="{obs["date"]}">{obs["date"]}</time></p>')
+                stripped = stripped.replace(entry, "")
+        for value, label in ((15000, "15,000"), (20000, "20,000"), (30000, "30,000"), (50000, "50,000"), (75000, "75,000"),
+                             (100000, "1,00,000"), (200000, "2,00,000"), (250000, "2,50,000")):
+            stripped = stripped.replace(f'<option value="{value}">₹{label}</option>', "")
+        self.assertNotRegex(stripped, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
+
     def test_every_tv_links_to_guide_and_a_connected_network_of_models(self):
         from python.tv_earbuds_workbook_pages import load_catalogue, publish_tv_redirects
         rows = load_50_rows()
@@ -58,6 +73,29 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertEqual('id="tv-buyer-answers"' in page, bool(expected))
                 for en, _, hi, _ in expected:
                     self.assertIn(en if lang == "en" else hi, page)
+
+    def test_dated_budget_only_uses_exact_model_records(self):
+        from python.tv_dated_prices import format_tv_price, tv_dated_prices
+        from python.tv_picker import card
+        observed = tv_dated_prices()
+        self.assertEqual(observed["55C6K"]["price"], 61990)
+        self.assertEqual(observed["55C6K"]["date"], "2026-11-05")
+        self.assertEqual(observed["OLED55G6PLA"]["price"], 214990)
+        self.assertEqual(observed["OLED55G6PLA"]["date"], "2026-12-18")
+        self.assertEqual(observed["OLED55C6PLA"]["price"], 147490)
+        self.assertEqual(observed["32S5K"]["price"], 19990)
+        self.assertNotIn("OLED55C6XLA", observed)
+        rows = {row.get("code"): row for row in load_50_rows()}
+        priced = card(rows["55C6K"], 0, "en")
+        self.assertIn('data-dated-price="61990"', priced)
+        self.assertIn('datetime="2026-11-05"', priced)
+        self.assertIn("₹1,47,490", card(rows["OLED55C6PLA"], 1, "en"))
+        self.assertIn("bright", use_tags(rows["OLED55G6PLA"]))
+        for lang in ("en", "hi"):
+            page = detail_page(rows["OLED55G6PLA"], list(rows.values()), "", lang)
+            self.assertIn('name="robots" content="noindex,follow"', page)
+            self.assertIn("Reflection Free Premium", page)
+            self.assertIn("https://www.croma.com/-/p/323185", page)
 
     def test_lg_g6_distinguishes_native_refresh_vrr_and_soundbar_port(self):
         rows = load_50_rows()
@@ -113,6 +151,28 @@ class TVPickerRelease(unittest.TestCase):
                     self.assertIn(model_route(row, lang), introduction)
                     self.assertIn(row["official"], introduction)
 
+    def test_32_inch_exact_sources_and_locally_filtered_cards(self):
+        from python.tv_dated_prices import tv_dated_prices
+        rows = {row.get("code"): row for row in load_50_rows()}
+        for code, width in (("UA32H4500FUXXL", "715.2"), ("UA32H4610FUXXL", "719.4")):
+            row = rows[code]
+            self.assertEqual(row["speaker_watts"], 20)
+            self.assertIn("eARC", row["hdmi"])
+            self.assertIn(width, row["sans_stand"])
+            self.assertFalse(native_refresh(row))
+        self.assertEqual(tv_dated_prices()["32HDGQMDDAQ"]["price"], 13699)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            for prefix in ("", "hi/"):
+                markup = (root / prefix / "tvs/32-inch/index.html").read_text()
+                self.assertEqual(markup.count('class="tv32-result"'), 11)
+                self.assertEqual(markup.count('"@type": "Question"'), 5)
+                self.assertIn('id="tv32-filter"', markup)
+                self.assertIn("itm247d6554b407b", markup)
+                self.assertLess(markup.index("32S5K", markup.index('id="tv32-grid"')),
+                                markup.index("32HDGQMDDAQ", markup.index('id="tv32-grid"')))
+
     def test_catalogue_artifact(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
@@ -139,7 +199,7 @@ class TVPickerRelease(unittest.TestCase):
             self.assertEqual(markup.count('rel="sponsored nofollow">Amazon'), 64)
             self.assertIn("<noscript>", markup)
             self.assertIn("Viewing distance", markup)
-            self.assertNotRegex(markup, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
+            self.assert_no_unattributed_prices(markup)
             self.assertIn('content="noindex,follow"', (root / "tvs/india-50/index.html").read_text(encoding="utf-8"))
             for detail in root.glob("tvs/*/index.html"):
                 detail_markup = detail.read_text(encoding="utf-8")
@@ -219,7 +279,7 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertSetEqual(set(re.findall(r'data-tv-size="(\d+)"', markup)), {str(v) for v in expected})
                 for size, n in expected.items():
                     self.assertEqual(markup.count(f'class="tv50-card" data-size="{size}"'), n)
-                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 17, "not-documented": 8}.items():
+                for key, n in {"oled": 7, "qled": 14, "qd-mini-led": 9, "mini-led": 9, "led": 18, "not-documented": 7}.items():
                     self.assertIn(f'data-tv-panel="{key}"', markup)
                     self.assertEqual(markup.count(f'data-panel="{key}"'), n)
                 self.assertEqual(re.findall(r'<details class="tv-size-group[^>]+\sopen(?:[\s=>])', markup), [])
@@ -295,7 +355,7 @@ class TVPickerRelease(unittest.TestCase):
                 self.assertEqual(len(re.findall(r'href="https://www\.amazon\.in/[^"]*tag=guru07cc-21', markup)), count)
                 self.assertIn("As an Amazon Associate", markup)
                 self.assertEqual(markup.count("<h1>"), 1)
-                self.assertNotRegex(markup, r"(?i)best seller|only \d+ left|hurry|₹\s*\d")
+                self.assert_no_unattributed_prices(markup)
                 json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)[1])
                 robots = re.search(r'name="robots" content="([^"]+)"', markup)[1]
                 self.assertEqual(robots.startswith("noindex"), count < 3)

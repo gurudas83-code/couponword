@@ -126,9 +126,47 @@ def publish(destination: Path):
     body = body.replace('<div class="tech-card tech-note">', lab_markup + '<div class="tech-card tech-note">', 1)
     route_dir = destination / "tvs" / "how-to-choose"
     route_dir.mkdir(parents=True, exist_ok=True)
-    from python.tv_picker import SIZE_GUIDES_EN
+    from python.tv_picker import SIZE_GUIDES_EN, model_route
     from python.tv_50_live_page import load_50_rows
-    sizes = sorted({int(row["size"]) for row in load_50_rows()})
+    from python.tv_dated_prices import format_tv_price, tv_dated_prices
+    from html import escape
+    rows = load_50_rows()
+    sizes = sorted({int(row["size"]) for row in rows})
+    finder_size_options = "".join(f'<option value="{size}">{size} inch</option>' for size in sizes)
+    observations = tv_dated_prices()
+    dated_items = []
+    for row in rows:
+        obs = observations.get(row.get("code"))
+        if obs:
+            dated_items.append(f'<li><a href="{escape(model_route(row))}">{escape(row["brand"] + " " + row["model"])}</a>: '
+                               f'₹{format_tv_price(obs["price"])} · <a href="{escape(obs["url"])}">{escape(obs["store"])}</a> · '
+                               f'<time datetime="{obs["date"]}">{obs["date"]}</time></li>')
+    finder = f"""
+<section id="tv-finder" class="buyer-finder">
+<h2>Find and compare TVs for your room</h2>
+<p>Choose a size, room light or maximum budget. Results open in our main TV Finder, where you can compare up to three models.</p>
+<form action="/tvs/#picker" method="get">
+<label>Screen size <select name="size"><option value="">Any size</option>{finder_size_options}</select></label>
+<label>Room light <select name="room"><option value="">Any light</option><option value="bright">Bright room</option><option value="dim">Dim room (OLED shortlist)</option></select></label>
+<label>Budget limit <select name="budget"><option value="">Any budget</option><option value="30000">₹30,000</option><option value="50000">₹50,000</option><option value="75000">₹75,000</option><option value="100000">₹1,00,000</option><option value="200000">₹2,00,000</option><option value="250000">₹2,50,000</option></select></label>
+<button type="submit">Find TVs</button>
+</form>
+<p>Budget matches only models with a dated exact-model observation; it does not tell you today’s checkout price. Leave it blank for all {len(rows)} models.</p>
+<h3>Two 55-inch comparisons to start with</h3>
+<div class="tv-matchups">
+<article><h4>Streaming value or console gaming?</h4>
+<p>The <a href="/tvs/xiaomi-l55mc-fsmin/">Xiaomi FX Mini LED Fire TV</a> suits streaming buyers who don't need a native high-refresh panel. Xiaomi lists 60 Hz and a separate DLG 120 Hz mode. For high-refresh gaming, the <a href="/tvs/tcl-55c6k/">TCL C6K</a> is the better starting point: TCL lists native 144 Hz and 4K at up to 144 Hz with VRR. Check the input and your device before buying.</p>
+<a class="tv-matchup-link" href="/tvs/?size=55&amp;compare=xiaomi-l55mc-fsmin,tcl-55c6k#tv-compare">Compare Xiaomi and TCL</a></article>
+<article><h4>OLED for a dim room or a bright lounge?</h4>
+<p>Start with the <a href="/tvs/lg-oled55c6pla/">LG C6</a> for films in a dim room. Consider the <a href="/tvs/lg-oled55g6pla/#tv-buyer-answers">LG G6</a> if daytime reflections are the bigger problem: LG specifically lists Reflection Free Premium. If you'll use a cabinet, confirm the stand is in the seller's box before paying.</p>
+<a class="tv-matchup-link" href="/tvs/?size=55&amp;compare=lg-oled55c6pla,lg-oled55g6pla#tv-compare">Compare LG C6 and G6</a></article>
+</div>
+<h3>Dated retailer observations ({len(dated_items)} models)</h3>
+<ul>{"".join(dated_items)}</ul>
+</section>
+<style>.buyer-finder{{background:#fff;border:1px solid #dbe3ef;padding:18px;border-radius:16px}}.buyer-finder form{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;align-items:end}}.tv-matchups{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}}.tv-matchups article{{border:1px solid #dbe3ef;border-radius:10px;padding:12px;min-width:0}}.tv-matchup-link{{display:inline-flex;align-items:center;min-height:44px;font-weight:700}}.buyer-finder label{{display:grid;gap:4px;min-width:0}}.buyer-finder select,.buyer-finder button{{min-height:44px;width:100%}}.category-research .buyer-finder button{{background:#133d5c;color:#fff;border:1px solid #133d5c;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}}</style>
+"""
+    body = body.replace(choice_markup, finder + choice_markup, 1)
     size_paths = [(size, f"/tvs/{size}-inch/" if size in SIZE_GUIDES_EN else f"/tvs/?size={size}#picker") for size in sizes]
     browse_size = '<section><h2>Compare TVs after choosing a size</h2><ul>' + "".join(
         f'<li><a href="{path}">{size}-inch TVs</a></li>' for size, path in size_paths

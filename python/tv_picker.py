@@ -4,6 +4,7 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from python.product_artwork import GENERIC_CAPTION, TV_ART as TV_THUMB_ART, artwork_figure
+from python.tv_dated_prices import format_tv_price, tv_dated_prices
 from python.tv_compact_research import CHECKED as COMPACT_CHECKED
 from python.tv_50_live_page import (
     REVIEWED_CODES, XIAOMI_REVIEW, compatibility_block, category_records,
@@ -151,7 +152,7 @@ def use_tags(row):
     fast = hz is not None and hz >= 120
     return [key for key, passed in {
         "gaming": fast and bool(re.search(r"\bHDMI\s*2\.1\b|\b4K\s*1(?:[2-9]\d)\s*Hz\b|\b4K1[2-9]\d\b", clean(row.get("hdmi")), re.I)),
-        "bright": tech in {"QD Mini-LED", "Mini-LED", "QLED"},
+        "bright": tech in {"QD Mini-LED", "Mini-LED", "QLED"} or row.get("code") == "OLED55G6PLA",
         "movies": tech == "OLED" or "dolby vision" in clean(row.get("hdr")).casefold(),
         "bedroom": 32 <= int(row.get("size") or 0) <= 43,
         "sound": (row.get("speaker_watts") or 0) >= 40 or "dolby atmos" in clean(row.get("audio_formats")).casefold(),
@@ -206,11 +207,13 @@ def fields(row):
         "Resolution": resolution, "Refresh": clean(row.get("refresh")),
         "Gaming input": clean(row.get("gaming_mode")), "HDR": clean(row.get("hdr")), "OS": clean(row.get("os")), "HDMI": clean(row.get("hdmi")),
         "With stand (W × H × D)": clean(row.get("cabinet")),
+        "Without stand (W × H × D)": clean(row.get("sans_stand")),
+        "Mount": clean(row.get("mount")),
         "Sound": " · ".join(filter(None, [f"{watts:g} W" if watts is not None else "", clean(row.get("audio_formats"))])),
     }
 
 
-LABELS_HI = {"Size": "साइज़", "Panel": "पैनल", "Resolution": "रेज़ोल्यूशन", "Refresh": "रिफ़्रेश रेट", "HDR": "HDR",
+LABELS_HI = {"Without stand (W × H × D)": "बिना स्टैंड (चौ × ऊँ × ग)", "Mount": "वॉल माउंट", "Size": "साइज़", "Panel": "पैनल", "Resolution": "रेज़ोल्यूशन", "Refresh": "रिफ़्रेश रेट", "HDR": "HDR",
              "Gaming input": "गेमिंग इनपुट", "OS": "स्मार्ट OS", "HDMI": "HDMI", "Sound": "आवाज़", "Model code": "मॉडल कोड", "With stand (W × H × D)": "स्टैंड सहित (चौ × ऊँ × ग)"}
 
 
@@ -306,14 +309,14 @@ def card(row, index, lang="en"):
     dialog = spec_popup(dialog_id, name, existing, row.get("code")) if lang == "en" and (existing or row.get("code") in XIAOMI_REVIEW) else ""
     # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
     shown = dict(data, Refresh=short_refresh(row, lang))
-    compare = json.dumps({"name": name, "specs": {k: v for k, v in shown.items() if v}},
+    compare = json.dumps({"specs": {k: v for k, v in shown.items() if v}},
                          ensure_ascii=False, separators=(",", ":"))
     compare = compare.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
     shown["Refresh"] = shown["Refresh"] or T(lang, "Not confirmed", "पुष्टि बाकी")
     def spec_rows(keys):
         return "".join(f'<div><dt>{label(key, lang)}</dt><dd>{esc(shown[key])}</dd></div>' for key in keys if shown[key])
     specs = spec_rows(("Resolution", "Refresh"))
-    extra_specs = spec_rows(("Gaming input", "HDR", "OS", "Sound", "HDMI", "With stand (W × H × D)")) if row.get("standout") else spec_rows(("Gaming input", "HDR", "OS"))
+    extra_specs = spec_rows(("Gaming input", "HDR", "OS", "Sound", "HDMI", "With stand (W × H × D)", "Without stand (W × H × D)")) if row.get("standout") else spec_rows(("Gaming input", "HDR", "OS"))
     standout = clean(row.get("standout_hi" if lang == "hi" else "standout"))
     standout_html = f'<p class="tv-standout">{esc(standout)}</p>' if standout else ""
     code = clean(row.get("code"))
@@ -322,11 +325,16 @@ def card(row, index, lang="en"):
     badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags[:2])
     spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
     tone = (data["Panel"] or "LED").split()[-1].lower()
+    observation = tv_dated_prices().get(code)
+    price_data = f' data-dated-price="{observation["price"]}"' if observation else ""
+    price_copy = (f'<p class="tv-standout tv-dated-price">{T(lang, "Recorded price", "दर्ज कीमत")}: '
+                  f'₹{format_tv_price(observation["price"])} · <a href="{esc(observation["url"])}">{esc(observation["store"])}</a> · '
+                  f'<time datetime="{observation["date"]}">{observation["date"]}</time></p>') if observation else ""
     return (
-        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'>'
+        f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'{price_data}>'
         f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
         + (f'<div class="badges">{pending}</div>' if pending else "") +
-        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
+        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}{price_copy}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
         f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{store_cta("amazon", urls["amazon"], lang)} ↗</a>'
         f'</div><details class="tv-card-more"><summary>{T(lang, "More specs &amp; stores", "और जानकारी व दुकानें")}</summary>'
         f'{extra_specs}<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">{store_cta("flipkart", urls["flipkart"], lang)} ↗</a>'
@@ -467,7 +475,7 @@ def page(rows, updated, lang="en"):
 <h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
 <p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
 {tv_graphic_note(lang)}
-<div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
+<div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="button" id="tv-budget-clear" hidden>{T(lang, "Clear budget only", "सिर्फ बजट हटाएँ")}</button><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
 <div id="grid" class="tv-size-groups">{size_collections(rows, lang)}</div>
 </section>
 <section id="panel-picker" aria-labelledby="panel-heading">
@@ -482,6 +490,9 @@ def page(rows, updated, lang="en"):
 <label>{T(lang, "Screen size", "स्क्रीन का साइज़")} <select name="size"><option value="">{T(lang, "Any size", "सभी साइज़")}</option>{exact_sizes}</select></label>
 <label>{T(lang, "Viewing distance", "बैठने की दूरी")} <select name="distance"><option value="">{T(lang, "Any distance", "सभी दूरियाँ")}</option>{distances}</select></label>
 <label>{T(lang, "Panel type", "पैनल")} <select name="panel"><option value="">{T(lang, "Any panel", "सभी पैनल")}</option>{panel_options}</select></label>
+<label>{T(lang, "Room light", "कमरे में रोशनी")} <select name="room"><option value="">{T(lang, "Any light", "कोई भी")}</option><option value="bright">{T(lang, "Bright room", "ज्यादा उजाला")}</option><option value="dim">{T(lang, "Dim room (OLED shortlist)", "कम उजाला (OLED)")}</option></select></label>
+<label>{T(lang, "Budget limit (dated records)", "बजट (पुरानी दर्ज कीमतें)")} <select name="budget"><option value="">{T(lang, "Any budget", "कोई भी बजट")}</option><option value="30000">₹30,000</option><option value="50000">₹50,000</option><option value="75000">₹75,000</option><option value="100000">₹1,00,000</option><option value="200000">₹2,00,000</option><option value="250000">₹2,50,000</option></select></label>
+<p>{T(lang, "Budget uses dated exact-model records, not live prices. Leave it blank to see models without a recorded price.", "बजट फ़िल्टर पुरानी, उसी मॉडल की दर्ज कीमत पर चलता है। बिना दर्ज कीमत वाले मॉडल देखने के लिए बजट खाली रखें।")}</p>
 <label>{T(lang, "Main use", "मुख्य इस्तेमाल")} <select name="use"><option value="">{T(lang, "Any use", "सभी इस्तेमाल")}</option>{options}</select></label>
 <label>{T(lang, "Native refresh", "नेटिव रिफ़्रेश रेट")} <select name="hz"><option value="">{T(lang, "Any rate", "सभी")}</option><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="120">120 Hz+</option></select></label>
 <button type="submit">{T(lang, "See matching TVs ↑", "मिलते हुए TV देखें ↑")}</button>
@@ -500,7 +511,7 @@ def page(rows, updated, lang="en"):
 {extra}
 <dialog class="tv-spec-dialog" id="tv-shared-spec" aria-label="TV specifications"><form method="dialog"><button autofocus>Close</button></form><iframe title="TV specifications"></iframe></dialog>
 <footer><p>{T(lang, "Coupon World takes part in affiliate programmes, including Amazon Associates.", "Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है।")} As an Amazon Associate I earn from qualifying purchases.</p><p>{T(lang, "Last updated", "आख़िरी अपडेट")} <time datetime="{updated}">{updated}</time></p></footer>
-</main><script defer src="/assets/tv-picker.js?v=tv-store-labels-20261218"></script></body></html>'''
+</main><script defer src="/assets/tv-picker.js?v=tv-finder-20261218"></script></body></html>'''
 
 
 def shopping_block(row, lang):
@@ -645,10 +656,14 @@ def model_answers(row, lang):
     source = clean(row.get("official"))
     if not answers or urlsplit(source).scheme != "https" or source_kind(source) != "Manufacturer page":
         return ""
+    extra_sources = ""
+    if row.get("code") == "OLED55G6PLA":
+        extra_sources = (' · <a href="https://www.croma.com/-/p/323185">' + T(lang, "Check Croma’s exact-model box list", "Croma की इसी मॉडल की बॉक्स सूची") + '</a>'
+                         ' · <a href="/' + ("hi/" if lang == "hi" else "") + 'tvs/lg-oled55c6pla/">' + T(lang, "Compare the 55-inch LG C6", "55 इंच LG C6 से तुलना") + '</a>')
     details = "".join(f'<details><summary>{esc(T(lang, q, q_hi))}</summary><p>{esc(T(lang, a, a_hi))}</p></details>'
                       for q, a, q_hi, a_hi in answers)
     return (f'<section class="panel" id="tv-buyer-answers"><h2>{T(lang, "Questions about this TV", "इस TV के बारे में आपके सवाल")}</h2>'
-            f'{details}<p><a href="{esc(source)}">{T(lang, "Check the manufacturer’s India specifications", "कंपनी की India स्पेसिफ़िकेशन देखें")}</a></p></section>')
+            f'{details}<p><a href="{esc(source)}">{T(lang, "Check the manufacturer’s India specifications", "कंपनी की India स्पेसिफ़िकेशन देखें")}</a>{extra_sources}</p></section>')
 
 
 def detail_page(row, rows, shopping, lang="hi"):
@@ -752,6 +767,75 @@ def compare_55_examples(matches, lang):
     return f'<section><h2>{T(lang, "Three 55-inch TVs to compare by use", "इस्तेमाल के हिसाब से तीन 55 इंच TV की तुलना")}</h2><ul>{"".join(items)}</ul></section>'
 
 
+SIZE32_FAQ = (
+    ("HD Ready or Full HD at 32 inches?", "Full HD is worth comparing if you sit close or read subtitles and small text. HD Ready can still suit DTH in a bedroom at about five feet. Check the actual pixel resolution, not the HD label alone.",
+     "32 इंच में HD Ready या Full HD?", "पास बैठते हैं या छोटे सबटाइटल पढ़ते हैं तो Full HD की तुलना करें। लगभग पाँच फ़ुट से बेडरूम में DTH के लिए HD Ready भी काम आ सकता है। सिर्फ़ HD नाम नहीं, पिक्सेल देखें।"),
+    ("Does QLED make a 32-inch TV sharper?", "Not by itself. QLED describes a colour technology; sharpness depends in part on resolution. A 32-inch QLED can still be HD Ready. Check resolution, reflections and the viewing angle separately.",
+     "क्या 32 इंच का QLED ज़्यादा साफ़ दिखेगा?", "ज़रूरी नहीं। QLED रंगों की तकनीक है; तस्वीर कितनी बारीक दिखेगी, उसमें रेज़ोल्यूशन का भी हाथ है। QLED TV भी HD Ready हो सकता है।"),
+    ("Which operating system is best for my streaming apps?", "Start with the apps you pay for and check their support on the exact India model. If you use a Fire TV Stick or a set-top box already, count the HDMI ports you will actually use before choosing by operating system.",
+     "मेरे OTT ऐप के लिए कौन-सा सिस्टम सही है?", "पहले देखें कि जिन ऐप का आप इस्तेमाल करते हैं, वे इसी भारतीय मॉडल पर चलते हैं या नहीं। Fire TV Stick या सेट-टॉप बॉक्स पहले से है तो HDMI पोर्ट गिन लें।"),
+    ("Can I use a set-top box and soundbar together?", "Count separate ports. A set-top box needs an HDMI input, while an HDMI soundbar needs the TV’s marked ARC or eARC port. Two HDMI ports can cover both; a streaming stick may need a third.",
+     "सेट-टॉप बॉक्स और साउंडबार साथ लगा सकते हैं?", "अलग पोर्ट गिनें। सेट-टॉप बॉक्स के लिए HDMI चाहिए और HDMI साउंडबार के लिए ARC या eARC वाला पोर्ट। दोनों के लिए दो पोर्ट काफ़ी हो सकते हैं; स्ट्रीमिंग स्टिक के लिए तीसरा लग सकता है।"),
+)
+
+
+def size32_grid(matches, lang):
+    cards_html = []
+    for i,row in enumerate(matches):
+        os = clean(row.get("os")).casefold()
+        os_key = next((k for k in ("google", "tizen", "webos", "fire") if k in os), "other")
+        resolution = fields(row)["Resolution"].casefold()
+        res_key = "fhd" if "1080" in resolution or "full hd" in resolution else "hd" if "768" in resolution or "hd ready" in resolution else "other"
+        src_note = ""
+        if row.get("code") == "32HDGQMDDAQ":
+            src_note = f'<p>{T(lang,"Flipkart lists 60 Hz, 40 W and three HDMI ports. Manufacturer specs not found.","Flipkart पर 60 Hz, 40 W और तीन HDMI पोर्ट दर्ज हैं। कंपनी की स्पेसिफ़िकेशन नहीं मिली।")}</p>'
+        item = card(row, 900 + i, lang)
+        item = item.replace('</article>', src_note + '</article>', 1)
+        cards_html.append(f'<div class="tv32-result" data-os="{os_key}" data-resolution="{res_key}">{item}</div>')
+    hub = localized("/tvs/", lang)
+    return f'''<form id="tv32-filter" hidden style="margin:12px 0;gap:10px">
+<label>{T(lang,"Smart TV system","स्मार्ट TV सिस्टम")} <select name="os" style="min-height:44px"><option value="">{T(lang,"Any","कोई भी")}</option><option value="google">Google TV</option><option value="tizen">Tizen</option><option value="webos">webOS</option><option value="fire">Fire TV</option></select></label>
+<label>{T(lang,"Panel","पैनल")} <select name="panel" style="min-height:44px"><option value="">{T(lang,"Any","कोई भी")}</option><option value="qled">QLED</option><option value="led">LED</option></select></label>
+<label>{T(lang,"Resolution","रेज़ोल्यूशन")} <select name="resolution" style="min-height:44px"><option value="">{T(lang,"Any","कोई भी")}</option><option value="fhd">Full HD</option><option value="hd">HD Ready</option></select></label>
+<label>{T(lang,"Recorded price up to","दर्ज कीमत की सीमा")} <select name="budget" style="min-height:44px"><option value="">{T(lang,"Any","कोई भी")}</option><option value="15000">₹15,000</option><option value="20000">₹20,000</option></select></label>
+<button type="reset" style="min-height:44px">{T(lang,"Clear filters","फ़िल्टर हटाएँ")}</button>
+<p id="tv32-count" role="status" data-count="{T(lang,"TVs shown","TV दिख रहे हैं")}" data-empty="{T(lang,"No TVs match these filters.","इन फ़िल्टर से कोई TV नहीं मिला।")}" data-price-empty="{T(lang,"No recorded prices match. Clear the budget to see TVs without dated prices.","कोई दर्ज कीमत नहीं मिली। बिना दर्ज कीमत वाले TV देखने के लिए बजट हटाएँ।")}"></p>
+</form>
+<p><a id="tv32-compare" href="{hub}?size=32#picker">{T(lang,"Open 32-inch TV comparison","32 इंच TV की तुलना खोलें")}</a></p>
+<div id="tv32-grid" class="tv-grid">{''.join(cards_html)}</div>
+<script>
+(() => {{
+ const f=document.getElementById("tv32-filter"), count=document.getElementById("tv32-count"), compare=document.getElementById("tv32-compare");
+ const items=[...document.querySelectorAll("#tv32-grid .tv32-result")];
+ for(const item of items) item.querySelector(".compare-choice").hidden=false;
+ function update(){{
+  const selected=[];
+  let shown=0;
+  for(const item of items){{
+    const card=item.firstElementChild;
+    item.hidden=[["os",item.dataset.os],["panel",card.dataset.panel],["resolution",item.dataset.resolution]].some(([key,value])=>f.elements[key].value && f.elements[key].value!==value);
+    if(f.elements.budget.value && (!card.dataset.datedPrice || Number(card.dataset.datedPrice) > Number(f.elements.budget.value))) item.hidden=true;
+    const cb=item.querySelector("input[type=checkbox]");
+    if(item.hidden) cb.checked=false;
+    else {{shown++; if(cb.checked)selected.push(card.querySelector("h3 a").pathname.split("/").filter(Boolean).pop());}}
+  }}
+  for(const item of items){{const cb=item.querySelector("input[type=checkbox]"); cb.disabled=selected.length>=3&&!cb.checked;}}
+  count.textContent=shown ? shown+" "+count.dataset.count : f.elements.budget.value ? count.dataset.priceEmpty : count.dataset.empty;
+  const url=new URL(compare.href);
+  if(selected.length>=2){{url.searchParams.set("compare",selected.join(","));url.hash="tv-compare";}}
+  else{{url.searchParams.delete("compare");url.hash="picker";}}
+  compare.href=url.href;
+ }}
+ f.hidden=false;
+ f.style.display="flex"; f.style.flexWrap="wrap"; f.style.alignItems="center";
+ f.addEventListener("change",update);
+ f.addEventListener("reset",()=>setTimeout(update,0));
+ document.getElementById("tv32-grid").addEventListener("change",update);
+ update();
+}})();
+</script>'''
+
+
 def publish_sizes(destination, rows, lang="en"):
     guides = SIZE_GUIDES if lang == "hi" else SIZE_GUIDES_EN
     for size, (intro, question, answer) in guides.items():
@@ -759,6 +843,11 @@ def publish_sizes(destination, rows, lang="en"):
         path = localized(base, lang)
         title = T(lang, f"{size}-inch Smart TV India: models and buying guide", f"{size} इंच स्मार्ट TV India: मॉडल और खरीद गाइड")
         matches = [row for row in rows if int(row["size"]) == size]
+        if size == 32:
+            matches.sort(key=lambda row: row.get("code") == "32HDGQMDDAQ")
+        questions = [(question, answer)] + ([(T(lang,en_q,hi_q), T(lang,en_a,hi_a))
+                                          for en_q,en_a,hi_q,hi_a in SIZE32_FAQ] if size == 32 else [])
+        visible_faq = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q,a in questions)
         description = T(lang, f"{len(matches)} source-linked {size}-inch TVs: compare panel, refresh rate, HDR, OS and sound. {intro}",
                         f"{len(matches)} स्रोत-जुड़े {size} इंच TV: पैनल, रिफ़्रेश रेट, HDR, OS और आवाज़ की तुलना करें। {intro}")
         schema = {"@context": "https://schema.org", "@graph": [
@@ -767,7 +856,7 @@ def publish_sizes(destination, rows, lang="en"):
                 for index, row in enumerate(matches, 1)
             ]},
             {"@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q,a in questions
             ]},
         ]}
         others = " · ".join(f'<a href="{localized(f"/tvs/{other}-inch/", lang)}">{size_text(other, lang)}</a>' for other in guides if other != size)
@@ -784,7 +873,7 @@ def publish_sizes(destination, rows, lang="en"):
                     f'<h2>{size} इंच TV खरीदने से पहले क्या देखें</h2><ul>{checks}</ul>'
                     f'<h2>{size} इंच के मॉडल</h2>')
             foot = ('<p><small>एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। कीमत तभी दिखाई जाती है जब तारीख़ और दुकान का स्रोत दर्ज हो।</small></p>'
-                    f'<h2>अक्सर पूछा जाने वाला सवाल</h2><h3>{esc(question)}</h3><p>{esc(answer)}</p><nav aria-label="दूसरे साइज़">दूसरे साइज़: {others}</nav>'
+                    f'<h2>अक्सर पूछे जाने वाले सवाल</h2>{visible_faq}<nav aria-label="दूसरे साइज़">दूसरे साइज़: {others}</nav>'
                     '<footer><p>Coupon World एफ़िलिएट प्रोग्राम में शामिल है, जिसमें Amazon Associates भी है। As an Amazon Associate I earn from qualifying purchases.</p></footer>')
         else:
             body = (f'<h1>{esc(title)}</h1><p class="byline">Latest maker-source check in the TV catalogue: {esc(latest_check())}</p>'
@@ -794,8 +883,9 @@ def publish_sizes(destination, rows, lang="en"):
                     f'<h2>What to check before buying a {size}-inch TV</h2><ul>{checks}</ul>'
                     f'<h2>{size}-inch models</h2>')
             foot = ('<p><small>Affiliate links — we may earn a commission; your price stays the same. Prices are shown only with a date and a retailer source.</small></p>'
-                    f'<h2>Frequently asked question</h2><h3>{esc(question)}</h3><p>{esc(answer)}</p><nav aria-label="Other sizes">Other sizes: {others}</nav>'
+                    f'<h2>Frequently asked questions</h2>{visible_faq}<nav aria-label="Other sizes">Other sizes: {others}</nav>'
                     '<footer><p>Coupon World takes part in affiliate programmes, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p></footer>')
+        grid = size32_grid(matches, lang) if size == 32 else f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>'
         target.write_text(head(title, description, path, schema, noindex=len(matches) < 3, lang=lang, base_path=base) +
             f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a> · {lang_switch(base, lang)}</nav>'
-            + body + tv_graphic_note(lang) + f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>' + foot + '</main></body></html>', encoding="utf-8")
+            + body + tv_graphic_note(lang) + grid + foot + '</main></body></html>', encoding="utf-8")
