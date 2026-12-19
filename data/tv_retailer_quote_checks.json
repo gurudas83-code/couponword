@@ -99,6 +99,70 @@
         "id": "itm89eea231e000a",
         "slug": "xiaomi-x-pro-cinemagiqled-138-cm-55-inch-qled-ultra-hd-4k-smart-google-tv-dolby-vision-hdr-10-32-gb-storage-34w-audio-sound-film-maker-mode-120-hz-game-booster-mi"
       }
+    },
+    "55P6L": {
+      "size": 55,
+      "flipkart": {
+        "price": 36869,
+        "id": "itmce6cdbb288f2d",
+        "slug": "tcl-p6l-138-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-memc-dolby-vision-atmos-aipq-processor-game-master-hva-panel-metallic-bezel-less"
+      }
+    },
+    "55E75Q": {
+      "size": 55,
+      "flipkart": {
+        "price": 40989,
+        "id": "itm9f1e48ea2781f",
+        "slug": "hisense-55e75q-139-cm-55-inch-qled-ultra-hd-4k-smart-vidaa-tv"
+      }
+    },
+    "UA32H4500FUXXL": {
+      "size": 32,
+      "flipkart": {
+        "price": 16891,
+        "id": "itm46f9a52992ace",
+        "slug": "samsung-80-cm-32-inch-hd-ready-led-smart-tizen-tv-voice-assistance-remote-control-100-free-channels-hdr-10-support-purcolor-knox-security-digital-tuner-object-tracking-sound-lite-adaptive-q-symphony"
+      }
+    },
+    "32S5K": {
+      "size": 32,
+      "flipkart": {
+        "price": 19991,
+        "id": "itm2453a7a7965fe",
+        "slug": "tcl-s5k-2025-79-97-cm-32-inch-qled-full-hd-smart-google-tv-24-w-dolby-audio-assitant-chromecast-slim-design-hdr-10"
+      }
+    },
+    "K-43S22M2": {
+      "size": 43,
+      "flipkart": {
+        "price": 45719,
+        "id": "itmfcc0fa647a566",
+        "slug": "sony-bravia-2-ii-108-cm-43-inch-ultra-hd-4k-led-smart-google-tv"
+      }
+    },
+    "UA43UE81AFULXL": {
+      "size": 43,
+      "flipkart": {
+        "price": 29990,
+        "id": "itma6d9638b98c87",
+        "slug": "samsung-crystal-4k-vista-108-cm-43-inch-ultra-hd-4k-led-smart-tizen-tv-upscaling-hdr-10-purcolor-slim-look-knox-security-100-free-channels-voice-ready-smartthings-app-universal-gestures"
+      }
+    },
+    "QA55QN90FAULXL": {
+      "size": 55,
+      "flipkart": {
+        "price": 120690,
+        "id": "itm83db97b9bf172",
+        "slug": "samsung-mini-led-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv"
+      }
+    },
+    "L43MB-AFIN": {
+      "size": 43,
+      "flipkart": {
+        "price": 23499,
+        "id": "itmbde9e461b0bcb",
+        "slug": "xiaomi-series-108-cm-43-inch-full-hd-led-smart-google-tv-200-free-channels-hdr-10-dolby-audio-premium-metal-bezel-less-design-dts-x-virtual-mi"
+      }
     }
   }
 }
