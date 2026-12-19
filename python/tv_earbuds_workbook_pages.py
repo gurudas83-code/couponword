@@ -183,6 +183,11 @@ def quote_text(info, store):
         # An Amazon affiliate account does not imply Creators API price rights.
         return ""
     value = info.get("price_inr")
+    if value is not None and info.get("price_variant"):
+        note = info.get("delivery_note")
+        return (f'<b class="eb-price">₹{round(value):,}</b> · {esc(info["price_variant"])}'
+                f'<br>Checked <time datetime="{esc(info["checked_at"])}">{esc(short_date(info["checked_at"]))}</time>'
+                + ("<br>" + esc(note) if note else ""))
     return "₹" + format(round(value), ",") + " · dated " + esc(info.get("checked_at")) \
         if value is not None else "Not verified"
 
@@ -747,6 +752,28 @@ def earbud_checks(item, values):
     return checks
 
 
+def earbud_stores(item, priced):
+    stores = item["retailers"]
+    if priced:
+        cards = []
+        for store in ("flipkart", "croma", "amazon"):
+            info = stores[store]
+            link = retailer_link(info, store, item["category"])
+            quote = quote_text(info, store) or "Check the price on Amazon."
+            cards.append(f'<div class="eb-tile">{link}<br>{quote}</div>')
+        return f'''<section id="cw-retailer-detail">
+<h2>Prices on Amazon, Flipkart and Croma</h2>
+<p>Prices can change after the dates shown. Enter your PIN code at the store to check delivery and the final price.</p>
+<div class="cr-grid" role="group" aria-label="Dated quoted references">{''.join(cards)}</div></section>'''
+    merchant = ''.join(
+        '<tr><th scope="row">' + esc(s.title()) + '</th><td>' + quote_text(stores[s], s) +
+        '</td><td>' + retailer_link(stores[s], s, item["category"]) + '</td></tr>'
+        for s in ("amazon", "flipkart", "croma"))
+    return f'''<section id="cw-retailer-detail"><h2>Amazon, Flipkart and Croma</h2>
+<p>Links marked <strong>Verified product</strong> open the exact model. Links marked <strong>Search model</strong> open a store search. Prices shown are dated references, not today's price.</p>
+<div class="cr-scroll"><table class="cr-compare-table"><thead><tr><th>Retailer</th><th>Dated quoted reference</th><th>Link</th></tr></thead><tbody>{merchant}</tbody></table></div></section>'''
+
+
 def earbud_detail(item):
     route = model_route(item)
     name = display_name(item)
@@ -774,10 +801,9 @@ def earbud_detail(item):
         label = {"ANC type / status": "Noise cancelling (ANC)", "Claimed max ANC": "Claimed ANC depth"}.get(shown["label"], shown["label"])
         rows += ('<tr><th scope="row">' + esc(label) + '</th><td>' + esc(shown["value"]) +
                  '</td><td class="eb-src">' + link + (f'<small>Checked {esc(checked_text)}</small>' if checked_text else "") + '</td></tr>')
-    merchant = ''.join(
-        '<tr><th scope="row">' + esc(s.title()) + '</th><td>' + quote_text(item["retailers"][s], s) +
-        '</td><td>' + retailer_link(item["retailers"][s], s, item["category"]) + '</td></tr>'
-        for s in ("amazon", "flipkart", "croma"))
+    priced = any(item["retailers"][s].get("price_variant") and item["retailers"][s].get("price_inr")
+                 for s in ("flipkart", "croma"))
+    stores = earbud_stores(item, priced) + "\n" + observation_control(item)
     siblings = [x for x in load_catalogue()["records"] if x["category"] == "accessories" and x["id"] != item["id"]]
     index = int(re.sub(r"\D", "", item["id"]) or 1)
     similar = sorted(siblings, key=lambda x: abs(int(re.sub(r"\D", "", x["id"])) - index))[:4]
@@ -794,16 +820,13 @@ def earbud_detail(item):
 <h1>{esc(name)} specifications in India</h1>
 <p class="eb-byline">Specs checked one by one: <time datetime="{esc(checked)}">{esc(checked_text)}</time> · Main source: {esc(item["source_grade"])}</p>
 <p class="eb-answer"><strong>Short answer:</strong> {esc(item.get("latest_audit", {}).get("standout") or earbud_answer(item, values))}</p>
-</div>{EARBUD_ART}</section>
+</div>{EARBUD_ART}</section>{stores if priced else ""}
 <div class="eb-tiles">{tiles}</div>
 <section><h2>Specifications and original sources</h2>
 <p>{len(specs)} specs, each linked to where we found it. A field no source confirmed is left out rather than guessed. We have not tested these earbuds ourselves.</p>
 <div class="cr-scroll"><table class="cr-compare-table eb-table"><thead><tr><th>Spec</th><th>Value</th><th>Source</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section><h2>What to check on this model</h2><ul>{checks}</ul></section>
-<section id="cw-retailer-detail"><h2>Amazon, Flipkart and Croma</h2>
-<p>Links marked <strong>Verified product</strong> open the exact model. Links marked <strong>Search model</strong> open a store search. Prices shown are dated references, not today's price.</p>
-<div class="cr-scroll"><table class="cr-compare-table"><thead><tr><th>Retailer</th><th>Dated quoted reference</th><th>Link</th></tr></thead><tbody>{merchant}</tbody></table></div></section>
-{observation_control(item)}
+{"" if priced else stores}
 <section><h2>Similar earbuds to compare</h2><ul class="eb-similar">{similar_html}</ul></section>
 <p><a href="{esc(list_route("accessories"))}">Compare all 20 wireless earbuds</a></p></article>'''
     description = (name + " specs in India: ANC, drivers, battery, Bluetooth and IP rating, each linked to its source. "
