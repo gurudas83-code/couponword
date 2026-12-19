@@ -355,6 +355,17 @@ class TVPickerRelease(unittest.TestCase):
                     self.assertIn("122.4 × 78.3 × 27.5", variant)
                     self.assertIn("6.1", variant)
                     self.assertIn("50 W", variant)
+            elif row.get("code") == "L55MC-IN":
+                for variant in (markup, english_markup):
+                    self.assertNotIn("tv-3d-960.webp", variant)
+                    self.assertIn('id="xia-dth"', variant)
+                    for choice in ("hdmi", "av", "unsure"):
+                        self.assertEqual(variant.count(f'id="xia-dth-{choice}"'), 1)
+                        self.assertIn(f'href="#xia-dth-{choice}"', variant)
+                    self.assertIn("31.2", variant)
+                    self.assertIn("DLG 120 Hz", variant)
+                self.assertIn('href="/hi/tvs/xiaomi-l55mc-fsmin/"', markup)
+                self.assertIn('href="/tvs/tcl-55c6k/"', english_markup)
             elif row.get("code") == "QA55QN80HAULXL":
                 for variant in (markup, english_markup):
                     self.assertNotIn("tv-3d-960.webp", variant)

@@ -743,6 +743,10 @@ def detail_page(row, rows, shopping, lang="hi"):
         routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
         buyer_hero, buyer_content = blocks(lang, routes)
         buyer_content = f'<p class="byline">{byline}</p><p>{status_note}</p>' + buyer_content
+    elif row.get("code") == "L55MC-IN":
+        from python.tv_xiaomi_dth_buyer import blocks
+        routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
+        buyer_hero, buyer_content = blocks(lang, routes)
     elif row.get("code") == "QA55QN80HAULXL":
         from python.tv_qn80h_buyer import blocks
         routes = {item["code"]: model_route(item, lang) for item in rows if item.get("code")}
