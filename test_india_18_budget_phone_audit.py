@@ -188,7 +188,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertEqual(re.findall(r'<section id="([^"]+)"><h2>', page), [
             "buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison",
         ])
-        for expected in ("₹13,999", "2026-12-12", "RMX3870", "5,000 mAh typical",
+        for expected in ("₹13,999", "2026-12-20", "RMX3870", "5,000 mAh typical",
                          "does not state the adapter’s wattage", "shared tray and up to 2 TB", "Dynamic RAM uses storage"):
             self.assertIn(expected, page)
         price_section = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
@@ -198,7 +198,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn("itm855b3041eb227", price_table)
         self.assertIn("Search on Amazon", price_table)
         self.assertIn('id="recorded-price"', price_section)
-        self.assertIn('<time datetime="2026-12-12">', price_section)
+        self.assertIn('<time datetime="2026-12-20">', price_section)
         self.assertEqual(price_section.count("₹13,999"), 1)
         self.assertIn("This is not the current price", price_section)
         self.assertNotIn("4,880 mAh rated", page, "Do not display a rated capacity absent from the India manufacturer and exact variant listing")
@@ -284,7 +284,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertEqual(findall(r'<section id="([^"]+)"><h2>', page), [
             "buyer-verdict", "india-price-availability", "bank-offers", "specs", "buyer-comparison",
         ])
-        for text in ("₹11,999", "2026-12-12", "Brilliant Green", "20 W box adapter",
+        for text in ("₹11,999", "2026-12-20", "Brilliant Green", "20 W box adapter",
                      "18 W phone input", "Smart Connect for 8 GB only", "tilted dripping water"):
             self.assertIn(text, page)
         self.assertEqual(page.count("₹11,999"), 1)
@@ -296,7 +296,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertNotIn("₹", table)
         self.assertIn("Earlier Flipkart store price ★", area)
         self.assertIn("Historical launch prices ★", area)
-        self.assertIn("12 Dec 2026 IST", area)
+        self.assertIn("20 Dec 2026 IST", area)
         self.assertNotIn("2026-12-05", page)
         self.assertNotIn('"@type": "Offer"', page)
         self.assertNotIn("india-budget-audit-3d.webp", page)

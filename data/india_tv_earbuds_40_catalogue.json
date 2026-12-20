@@ -2788,28 +2788,145 @@
       "source_grade": "Manufacturer series page + India launch coverage; exact model code not published",
       "source_status": "SERIES_SIZE_RESEARCH_VERIFIED_2026-12-04",
       "specifications": [
-        {"label": "Size (in)", "value": "85", "source_url": "https://www.acerpure.com/in/products/television", "evidence": "OFFICIAL_MANUFACTURER_SERIES_SIZE_2026-12-04"},
-        {"label": "Panel / backlight", "value": "QD Mini LED", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "INDIA_LAUNCH_REPORTING_2026-12-04"},
-        {"label": "Local dimming", "value": "Up to 1,800 zones", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "MANUFACTURER_CLAIM_REPORTED_2026-12-04"},
-        {"label": "Announced India price", "value": "₹1,99,990 (reported launch price; not a live offer)", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "PRESS_REPORTED_NOT_LIVE_PRICE_2026-12-04"},
-        {"label": "Smart OS", "value": "Google TV 5.0", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "LAUNCH_REPORTING_2026-12-04"},
-        {"label": "Refresh / gaming", "value": "120Hz High Speed Refresh (HSR) announced for gaming-ready range; native Luxone panel refresh not separately disclosed", "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/", "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"},
-        {"label": "Acerpure Play", "value": "JioGames-powered access to 1,000+ games; internet and service terms to confirm", "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/", "evidence": "LAUNCH_ANNOUNCEMENT_2026-12-04"},
-        {"label": "HDR", "value": "Dolby Vision listed for select models; Luxone-specific confirmation not published", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"},
-        {"label": "Audio", "value": "Dolby Atmos listed for select models; Luxone-specific speaker configuration and wattage not published", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"},
-        {"label": "HDMI / USB / network ports", "value": "Not disclosed in the launch specification; do not infer from other Acerpure TV models", "source_url": "https://www.acerpure.com/in/products/television", "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"},
-        {"label": "Dimensions / weight / VESA", "value": "Not disclosed in the launch specification", "source_url": "https://www.acerpure.com/in/products/television", "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"},
-        {"label": "Warranty", "value": "Acerpure India warranty applies to authorised sales; exact Luxone duration and onsite terms must be confirmed on invoice/model warranty card", "source_url": "https://acerpure.com/in/warranty/in-warranty", "evidence": "OFFICIAL_WARRANTY_POLICY_MODEL_TERM_UNCONFIRMED_2026-12-04"},
-        {"label": "Availability", "value": "India retail rollout announced from December 2026; live stock not verified", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "LAUNCH_AVAILABILITY_NOT_LIVE_STOCK_2026-12-04"}
+        {
+          "label": "Size (in)",
+          "value": "85",
+          "source_url": "https://www.acerpure.com/in/products/television",
+          "evidence": "OFFICIAL_MANUFACTURER_SERIES_SIZE_2026-12-04"
+        },
+        {
+          "label": "Panel / backlight",
+          "value": "QD Mini LED",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "INDIA_LAUNCH_REPORTING_2026-12-04"
+        },
+        {
+          "label": "Local dimming",
+          "value": "Up to 1,800 zones",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "MANUFACTURER_CLAIM_REPORTED_2026-12-04"
+        },
+        {
+          "label": "Announced India price",
+          "value": "₹1,99,990 (reported launch price; not a live offer)",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "PRESS_REPORTED_NOT_LIVE_PRICE_2026-12-04"
+        },
+        {
+          "label": "Smart OS",
+          "value": "Google TV 5.0",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "LAUNCH_REPORTING_2026-12-04"
+        },
+        {
+          "label": "Refresh / gaming",
+          "value": "120Hz High Speed Refresh (HSR) announced for gaming-ready range; native Luxone panel refresh not separately disclosed",
+          "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/",
+          "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"
+        },
+        {
+          "label": "Acerpure Play",
+          "value": "JioGames-powered access to 1,000+ games; internet and service terms to confirm",
+          "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/",
+          "evidence": "LAUNCH_ANNOUNCEMENT_2026-12-04"
+        },
+        {
+          "label": "HDR",
+          "value": "Dolby Vision listed for select models; Luxone-specific confirmation not published",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"
+        },
+        {
+          "label": "Audio",
+          "value": "Dolby Atmos listed for select models; Luxone-specific speaker configuration and wattage not published",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"
+        },
+        {
+          "label": "HDMI / USB / network ports",
+          "value": "Not disclosed in the launch specification; do not infer from other Acerpure TV models",
+          "source_url": "https://www.acerpure.com/in/products/television",
+          "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"
+        },
+        {
+          "label": "Dimensions / weight / VESA",
+          "value": "Not disclosed in the launch specification",
+          "source_url": "https://www.acerpure.com/in/products/television",
+          "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"
+        },
+        {
+          "label": "Warranty",
+          "value": "Acerpure India warranty applies to authorised sales; exact Luxone duration and onsite terms must be confirmed on invoice/model warranty card",
+          "source_url": "https://acerpure.com/in/warranty/in-warranty",
+          "evidence": "OFFICIAL_WARRANTY_POLICY_MODEL_TERM_UNCONFIRMED_2026-12-04"
+        },
+        {
+          "label": "Availability",
+          "value": "India retail rollout announced from December 2026; live stock not verified",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "LAUNCH_AVAILABILITY_NOT_LIVE_STOCK_2026-12-04"
+        }
       ],
       "buyer_use_case": "85-inch premium QD Mini LED; large-room viewing",
       "evidence_caveat": "Acerpure India has announced the 85-inch Luxone size, but an exact India model code, full technical sheet, retailer SKU, live price and stock are not yet verified.",
       "retailers": {
-        "amazon": {"price_inr": null, "checked_at": null, "observation_source_url": null, "retailer_research_url": "https://www.amazon.in/s?k=Acerpure%20Luxone%2085%20inch", "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA", "price_status": "NOT_VERIFIED", "price_note": "Model-specific retailer search only; not a verified live product offer", "stock_status": "UNKNOWN", "live_offer": false, "checkout_eligible": false, "exact_model_link_verified": false, "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED", "link_audit_date": "2026-12-04"},
-        "flipkart": {"price_inr": null, "checked_at": null, "observation_source_url": null, "retailer_research_url": "https://www.flipkart.com/search?q=Acerpure%20Luxone%2085%20inch", "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA", "price_status": "NOT_VERIFIED", "price_note": "Model-specific retailer search only; not a verified live product offer", "stock_status": "UNKNOWN", "live_offer": false, "checkout_eligible": false, "exact_model_link_verified": false, "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED", "link_audit_date": "2026-12-04"},
-        "croma": {"price_inr": null, "checked_at": null, "observation_source_url": null, "retailer_research_url": "https://www.croma.com/search/?text=Acerpure%20Luxone%2085%20inch", "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA", "price_status": "NOT_VERIFIED", "price_note": "Model-specific retailer search only; not a verified live product offer", "stock_status": "UNKNOWN", "live_offer": false, "checkout_eligible": false, "exact_model_link_verified": false, "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED", "link_audit_date": "2026-12-04"}
+        "amazon": {
+          "price_inr": null,
+          "checked_at": null,
+          "observation_source_url": null,
+          "retailer_research_url": "https://www.amazon.in/s?k=Acerpure%20Luxone%2085%20inch",
+          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_status": "NOT_VERIFIED",
+          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "stock_status": "UNKNOWN",
+          "live_offer": false,
+          "checkout_eligible": false,
+          "exact_model_link_verified": false,
+          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
+          "link_audit_date": "2026-12-04"
+        },
+        "flipkart": {
+          "price_inr": null,
+          "checked_at": null,
+          "observation_source_url": null,
+          "retailer_research_url": "https://www.flipkart.com/search?q=Acerpure%20Luxone%2085%20inch",
+          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_status": "NOT_VERIFIED",
+          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "stock_status": "UNKNOWN",
+          "live_offer": false,
+          "checkout_eligible": false,
+          "exact_model_link_verified": false,
+          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
+          "link_audit_date": "2026-12-04"
+        },
+        "croma": {
+          "price_inr": null,
+          "checked_at": null,
+          "observation_source_url": null,
+          "retailer_research_url": "https://www.croma.com/search/?text=Acerpure%20Luxone%2085%20inch",
+          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_status": "NOT_VERIFIED",
+          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "stock_status": "UNKNOWN",
+          "live_offer": false,
+          "checkout_eligible": false,
+          "exact_model_link_verified": false,
+          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
+          "link_audit_date": "2026-12-04"
+        }
       },
-      "product_status": "RESEARCH_ONLY", "purchase_cta_eligible": false, "performance_ranking_eligible": false, "price_ranking_weight": 0, "reviewed_at": "2026-12-04", "image_url": null, "image_license_status": "NOT_CLEARED_DO_NOT_PUBLISH", "image_asset_status": "OFFICIAL_PRODUCT_PAGE_REFERENCE_ONLY_NO_IMAGE_RIGHTS", "image_source_page_url": "https://www.acerpure.com/in/products/television", "image_exact_model_visual_verified": false, "image_publish_eligible": false
+      "product_status": "RESEARCH_ONLY",
+      "purchase_cta_eligible": false,
+      "performance_ranking_eligible": false,
+      "price_ranking_weight": 0,
+      "reviewed_at": "2026-12-04",
+      "image_url": null,
+      "image_license_status": "NOT_CLEARED_DO_NOT_PUBLISH",
+      "image_asset_status": "OFFICIAL_PRODUCT_PAGE_REFERENCE_ONLY_NO_IMAGE_RIGHTS",
+      "image_source_page_url": "https://www.acerpure.com/in/products/television",
+      "image_exact_model_visual_verified": false,
+      "image_publish_eligible": false
     },
     {
       "id": "TV22",
@@ -2822,28 +2939,145 @@
       "source_grade": "Manufacturer series page + India launch coverage; exact model code not published",
       "source_status": "SERIES_SIZE_RESEARCH_VERIFIED_2026-12-04",
       "specifications": [
-        {"label": "Size (in)", "value": "100", "source_url": "https://www.acerpure.com/in/products/television", "evidence": "OFFICIAL_MANUFACTURER_SERIES_SIZE_2026-12-04"},
-        {"label": "Panel / backlight", "value": "QD Mini LED", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "INDIA_LAUNCH_REPORTING_2026-12-04"},
-        {"label": "Local dimming", "value": "Up to 1,800 zones", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "MANUFACTURER_CLAIM_REPORTED_2026-12-04"},
-        {"label": "Announced India price", "value": "₹3,49,900 (reported launch price; not a live offer)", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "PRESS_REPORTED_NOT_LIVE_PRICE_2026-12-04"},
-        {"label": "Smart OS", "value": "Google TV 5.0", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "LAUNCH_REPORTING_2026-12-04"},
-        {"label": "Refresh / gaming", "value": "120Hz High Speed Refresh (HSR) announced for gaming-ready range; native Luxone panel refresh not separately disclosed", "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/", "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"},
-        {"label": "Acerpure Play", "value": "JioGames-powered access to 1,000+ games; internet and service terms to confirm", "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/", "evidence": "LAUNCH_ANNOUNCEMENT_2026-12-04"},
-        {"label": "HDR", "value": "Dolby Vision listed for select models; Luxone-specific confirmation not published", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"},
-        {"label": "Audio", "value": "Dolby Atmos listed for select models; Luxone-specific speaker configuration and wattage not published", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"},
-        {"label": "HDMI / USB / network ports", "value": "Not disclosed in the launch specification; do not infer from other Acerpure TV models", "source_url": "https://www.acerpure.com/in/products/television", "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"},
-        {"label": "Dimensions / weight / VESA", "value": "Not disclosed in the launch specification", "source_url": "https://www.acerpure.com/in/products/television", "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"},
-        {"label": "Warranty", "value": "Acerpure India warranty applies to authorised sales; exact Luxone duration and onsite terms must be confirmed on invoice/model warranty card", "source_url": "https://acerpure.com/in/warranty/in-warranty", "evidence": "OFFICIAL_WARRANTY_POLICY_MODEL_TERM_UNCONFIRMED_2026-12-04"},
-        {"label": "Availability", "value": "India retail rollout announced from December 2026; live stock not verified", "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717", "evidence": "LAUNCH_AVAILABILITY_NOT_LIVE_STOCK_2026-12-04"}
+        {
+          "label": "Size (in)",
+          "value": "100",
+          "source_url": "https://www.acerpure.com/in/products/television",
+          "evidence": "OFFICIAL_MANUFACTURER_SERIES_SIZE_2026-12-04"
+        },
+        {
+          "label": "Panel / backlight",
+          "value": "QD Mini LED",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "INDIA_LAUNCH_REPORTING_2026-12-04"
+        },
+        {
+          "label": "Local dimming",
+          "value": "Up to 1,800 zones",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "MANUFACTURER_CLAIM_REPORTED_2026-12-04"
+        },
+        {
+          "label": "Announced India price",
+          "value": "₹3,49,900 (reported launch price; not a live offer)",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "PRESS_REPORTED_NOT_LIVE_PRICE_2026-12-04"
+        },
+        {
+          "label": "Smart OS",
+          "value": "Google TV 5.0",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "LAUNCH_REPORTING_2026-12-04"
+        },
+        {
+          "label": "Refresh / gaming",
+          "value": "120Hz High Speed Refresh (HSR) announced for gaming-ready range; native Luxone panel refresh not separately disclosed",
+          "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/",
+          "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"
+        },
+        {
+          "label": "Acerpure Play",
+          "value": "JioGames-powered access to 1,000+ games; internet and service terms to confirm",
+          "source_url": "https://www.passionateinmarketing.com/acerpure-unveils-next-generation-tv-portfolio-with-jiogames-integration-offering-access-to-1000-games-without-a-console/",
+          "evidence": "LAUNCH_ANNOUNCEMENT_2026-12-04"
+        },
+        {
+          "label": "HDR",
+          "value": "Dolby Vision listed for select models; Luxone-specific confirmation not published",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"
+        },
+        {
+          "label": "Audio",
+          "value": "Dolby Atmos listed for select models; Luxone-specific speaker configuration and wattage not published",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "PORTFOLIO_LEVEL_NOT_EXACT_MODEL_VERIFIED_2026-12-04"
+        },
+        {
+          "label": "HDMI / USB / network ports",
+          "value": "Not disclosed in the launch specification; do not infer from other Acerpure TV models",
+          "source_url": "https://www.acerpure.com/in/products/television",
+          "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"
+        },
+        {
+          "label": "Dimensions / weight / VESA",
+          "value": "Not disclosed in the launch specification",
+          "source_url": "https://www.acerpure.com/in/products/television",
+          "evidence": "MANUFACTURER_SPEC_NOT_PUBLISHED_2026-12-04"
+        },
+        {
+          "label": "Warranty",
+          "value": "Acerpure India warranty applies to authorised sales; exact Luxone duration and onsite terms must be confirmed on invoice/model warranty card",
+          "source_url": "https://acerpure.com/in/warranty/in-warranty",
+          "evidence": "OFFICIAL_WARRANTY_POLICY_MODEL_TERM_UNCONFIRMED_2026-12-04"
+        },
+        {
+          "label": "Availability",
+          "value": "India retail rollout announced from December 2026; live stock not verified",
+          "source_url": "https://www.gadgets360.com/tv/news/acerpure-play-tv-gaming-jiogames-luxone-qd-mini-led-models-price-features-12412717",
+          "evidence": "LAUNCH_AVAILABILITY_NOT_LIVE_STOCK_2026-12-04"
+        }
       ],
       "buyer_use_case": "100-inch premium QD Mini LED; very large-room viewing",
       "evidence_caveat": "Acerpure India has announced the 100-inch Luxone size, but an exact India model code, full technical sheet, retailer SKU, live price and stock are not yet verified.",
       "retailers": {
-        "amazon": {"price_inr": null, "checked_at": null, "observation_source_url": null, "retailer_research_url": "https://www.amazon.in/s?k=Acerpure%20Luxone%20100%20inch", "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA", "price_status": "NOT_VERIFIED", "price_note": "Model-specific retailer search only; not a verified live product offer", "stock_status": "UNKNOWN", "live_offer": false, "checkout_eligible": false, "exact_model_link_verified": false, "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED", "link_audit_date": "2026-12-04"},
-        "flipkart": {"price_inr": null, "checked_at": null, "observation_source_url": null, "retailer_research_url": "https://www.flipkart.com/search?q=Acerpure%20Luxone%20100%20inch", "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA", "price_status": "NOT_VERIFIED", "price_note": "Model-specific retailer search only; not a verified live product offer", "stock_status": "UNKNOWN", "live_offer": false, "checkout_eligible": false, "exact_model_link_verified": false, "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED", "link_audit_date": "2026-12-04"},
-        "croma": {"price_inr": null, "checked_at": null, "observation_source_url": null, "retailer_research_url": "https://www.croma.com/search/?text=Acerpure%20Luxone%20100%20inch", "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA", "price_status": "NOT_VERIFIED", "price_note": "Model-specific retailer search only; not a verified live product offer", "stock_status": "UNKNOWN", "live_offer": false, "checkout_eligible": false, "exact_model_link_verified": false, "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED", "link_audit_date": "2026-12-04"}
+        "amazon": {
+          "price_inr": null,
+          "checked_at": null,
+          "observation_source_url": null,
+          "retailer_research_url": "https://www.amazon.in/s?k=Acerpure%20Luxone%20100%20inch",
+          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_status": "NOT_VERIFIED",
+          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "stock_status": "UNKNOWN",
+          "live_offer": false,
+          "checkout_eligible": false,
+          "exact_model_link_verified": false,
+          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
+          "link_audit_date": "2026-12-04"
+        },
+        "flipkart": {
+          "price_inr": null,
+          "checked_at": null,
+          "observation_source_url": null,
+          "retailer_research_url": "https://www.flipkart.com/search?q=Acerpure%20Luxone%20100%20inch",
+          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_status": "NOT_VERIFIED",
+          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "stock_status": "UNKNOWN",
+          "live_offer": false,
+          "checkout_eligible": false,
+          "exact_model_link_verified": false,
+          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
+          "link_audit_date": "2026-12-04"
+        },
+        "croma": {
+          "price_inr": null,
+          "checked_at": null,
+          "observation_source_url": null,
+          "retailer_research_url": "https://www.croma.com/search/?text=Acerpure%20Luxone%20100%20inch",
+          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_status": "NOT_VERIFIED",
+          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "stock_status": "UNKNOWN",
+          "live_offer": false,
+          "checkout_eligible": false,
+          "exact_model_link_verified": false,
+          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
+          "link_audit_date": "2026-12-04"
+        }
       },
-      "product_status": "RESEARCH_ONLY", "purchase_cta_eligible": false, "performance_ranking_eligible": false, "price_ranking_weight": 0, "reviewed_at": "2026-12-04", "image_url": null, "image_license_status": "NOT_CLEARED_DO_NOT_PUBLISH", "image_asset_status": "OFFICIAL_PRODUCT_PAGE_REFERENCE_ONLY_NO_IMAGE_RIGHTS", "image_source_page_url": "https://www.acerpure.com/in/products/television", "image_exact_model_visual_verified": false, "image_publish_eligible": false
+      "product_status": "RESEARCH_ONLY",
+      "purchase_cta_eligible": false,
+      "performance_ranking_eligible": false,
+      "price_ranking_weight": 0,
+      "reviewed_at": "2026-12-04",
+      "image_url": null,
+      "image_license_status": "NOT_CLEARED_DO_NOT_PUBLISH",
+      "image_asset_status": "OFFICIAL_PRODUCT_PAGE_REFERENCE_ONLY_NO_IMAGE_RIGHTS",
+      "image_source_page_url": "https://www.acerpure.com/in/products/television",
+      "image_exact_model_visual_verified": false,
+      "image_publish_eligible": false
     },
     {
       "id": "EB01",
@@ -2928,19 +3162,21 @@
           "link_audit_date": "2026-11-10"
         },
         "croma": {
-          "price_inr": 1849,
-          "checked_at": "2026-11-05",
-          "observation_source_url": "https://www.croma.com/oneplus-phones-%26-wearables/bc/b-0948-1",
-          "retailer_research_url": "https://www.croma.com/search/?text=OnePlus%20Nord%20Buds%203r",
-          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_inr": 1999,
+          "checked_at": "2026-12-20",
+          "observation_source_url": "https://www.croma.com/one-plus-accessories/bc/b-0948-8",
+          "retailer_research_url": "https://www.croma.com/oneplus-nord-buds-3r-tws-earbuds-with-ai-call-noise-cancellation-ip55-dust-water-resistance-dual-device-connection-ash-black-/p/318486",
+          "link_scope": "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
           "price_status": "DATED_PUBLIC_LISTING_OBSERVATION",
-          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "price_note": "Dated exact Croma variant card. Not a checkout or availability quote.",
           "stock_status": "UNKNOWN",
           "live_offer": false,
           "checkout_eligible": false,
-          "exact_model_link_verified": false,
-          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
-          "link_audit_date": "2026-11-10"
+          "exact_model_link_verified": true,
+          "link_audit_status": "EXACT_VARIANT_LINKED_FROM_DATED_RETAILER_LISTING",
+          "link_audit_date": "2026-12-20",
+          "price_variant": "Ash Black",
+          "delivery_note": "Public Croma listing; stock, fees and delivery PIN not checked."
         }
       },
       "product_status": "RESEARCH_ONLY",
@@ -3287,19 +3523,21 @@
           "link_audit_date": "2026-11-10"
         },
         "croma": {
-          "price_inr": 3199,
-          "checked_at": "2026-11-05",
-          "observation_source_url": "https://www.croma.com/oneplus-mobile-accessories/bc/b-0948-943",
-          "retailer_research_url": "https://www.croma.com/search/?text=OnePlus%20Nord%20Buds%204",
-          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_inr": 3499,
+          "checked_at": "2026-12-20",
+          "observation_source_url": "https://www.croma.com/one-plus-accessories/bc/b-0948-8",
+          "retailer_research_url": "https://www.croma.com/oneplus-nord-buds-4-e522a-tws-earbuds-with-active-noise-cancellation-ip55-water-and-dust-resistant-ai-translate-astral-teal-/p/323633",
+          "link_scope": "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
           "price_status": "DATED_PUBLIC_LISTING_OBSERVATION",
-          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "price_note": "Dated exact Croma variant card. Not a checkout or availability quote.",
           "stock_status": "UNKNOWN",
           "live_offer": false,
           "checkout_eligible": false,
-          "exact_model_link_verified": false,
-          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
-          "link_audit_date": "2026-11-10"
+          "exact_model_link_verified": true,
+          "link_audit_status": "EXACT_VARIANT_LINKED_FROM_DATED_RETAILER_LISTING",
+          "link_audit_date": "2026-12-20",
+          "price_variant": "E522A · Astral Teal",
+          "delivery_note": "Public Croma listing; stock, fees and delivery PIN not checked."
         }
       },
       "product_status": "RESEARCH_ONLY",
@@ -3402,19 +3640,21 @@
           "link_audit_date": "2026-11-10"
         },
         "croma": {
-          "price_inr": 4199,
-          "checked_at": "2026-11-05",
-          "observation_source_url": "https://www.croma.com/oneplus-mobile-accessories/bc/b-0948-943",
-          "retailer_research_url": "https://www.croma.com/search/?text=OnePlus%20Nord%20Buds%204%20Pro",
-          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_inr": 4699,
+          "checked_at": "2026-12-20",
+          "observation_source_url": "https://www.croma.com/one-plus-accessories/bc/b-0948-8",
+          "retailer_research_url": "https://www.croma.com/oneplus-nord-buds-4-pro-tws-earbuds-with-active-noise-cancellation-ip55-dust-and-water-resistance-ai-translation-raven-black-/p/325060",
+          "link_scope": "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
           "price_status": "DATED_PUBLIC_LISTING_OBSERVATION",
-          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "price_note": "Dated exact Croma variant card. Not a checkout or availability quote.",
           "stock_status": "UNKNOWN",
           "live_offer": false,
           "checkout_eligible": false,
-          "exact_model_link_verified": false,
-          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
-          "link_audit_date": "2026-11-10"
+          "exact_model_link_verified": true,
+          "link_audit_status": "EXACT_VARIANT_LINKED_FROM_DATED_RETAILER_LISTING",
+          "link_audit_date": "2026-12-20",
+          "price_variant": "Raven Black",
+          "delivery_note": "Public Croma listing; stock, fees and delivery PIN not checked."
         }
       },
       "product_status": "RESEARCH_ONLY",
@@ -3923,19 +4163,21 @@
           "link_audit_date": "2026-11-10"
         },
         "croma": {
-          "price_inr": 6099,
-          "checked_at": "2026-11-05",
-          "observation_source_url": "https://www.croma.com/oneplus-mobile-accessories/bc/b-0948-943",
-          "retailer_research_url": "https://www.croma.com/search/?text=OnePlus%20Buds%204%20(E513A)",
-          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "price_inr": 6499,
+          "checked_at": "2026-12-20",
+          "observation_source_url": "https://www.croma.com/one-plus-accessories/bc/b-0948-8",
+          "retailer_research_url": "https://www.croma.com/oneplus-buds-4-e513a-tws-earbuds-with-adaptive-noise-cancellation-ipx55-water-resistant-dual-dynamic-drivers-storm-grey-/p/316448",
+          "link_scope": "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
           "price_status": "DATED_PUBLIC_LISTING_OBSERVATION",
-          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "price_note": "Dated exact Croma variant card. Not a checkout or availability quote.",
           "stock_status": "UNKNOWN",
           "live_offer": false,
           "checkout_eligible": false,
-          "exact_model_link_verified": false,
-          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
-          "link_audit_date": "2026-11-10"
+          "exact_model_link_verified": true,
+          "link_audit_status": "EXACT_VARIANT_LINKED_FROM_DATED_RETAILER_LISTING",
+          "link_audit_date": "2026-12-20",
+          "price_variant": "E513A · Storm Grey",
+          "delivery_note": "Public Croma listing; stock, fees and delivery PIN not checked."
         }
       },
       "product_status": "RESEARCH_ONLY",
@@ -4379,19 +4621,21 @@
           "link_audit_date": "2026-11-10"
         },
         "croma": {
-          "price_inr": 17900,
-          "checked_at": "2026-11-05",
+          "price_inr": 16490,
+          "checked_at": "2026-12-20",
           "observation_source_url": "https://www.croma.com/apple-truly-wireless-earbuds/bc/b-0025-611",
-          "retailer_research_url": "https://www.croma.com/search/?text=Apple%20AirPods%204%20with%20ANC",
-          "link_scope": "EXACT_MODEL_SEARCH_NOT_VERIFIED_SKU_CTA",
+          "retailer_research_url": "https://www.croma.com/apple-airpods-4-active-noise-cancellation-with-charging-case/p/309237",
+          "link_scope": "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
           "price_status": "DATED_PUBLIC_LISTING_OBSERVATION",
-          "price_note": "Model-specific retailer search only; not a verified live product offer",
+          "price_note": "Dated exact Croma variant card. Not a checkout or availability quote.",
           "stock_status": "UNKNOWN",
           "live_offer": false,
           "checkout_eligible": false,
-          "exact_model_link_verified": false,
-          "link_audit_status": "SEARCH_LINK_ONLY_NOT_EXACT_PRODUCT_VERIFIED",
-          "link_audit_date": "2026-11-10"
+          "exact_model_link_verified": true,
+          "link_audit_status": "EXACT_VARIANT_LINKED_FROM_DATED_RETAILER_LISTING",
+          "link_audit_date": "2026-12-20",
+          "price_variant": "MXP93HN/A · White · ANC version",
+          "delivery_note": "Public Croma listing; stock, fees and delivery PIN not checked."
         }
       },
       "product_status": "RESEARCH_ONLY",

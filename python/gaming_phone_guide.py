@@ -27,7 +27,7 @@ PICKS={
 }
 LIVE_CHECKS={
  "oppo|k13 turbo":(8,128,27999,REVIEWED,"Reliance Digital",OPPO_STORE),
- "poco|x7 pro":(8,256,23999,REVIEWED,"Flipkart","https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb?pid=MOBH7YZ9PPS9ZCNF"),
+ "poco|x7 pro":(8,256,23999,"2026-12-20","Flipkart","https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb?pid=MOBH7YZ9PPS9ZCNF"),
  "lava|agni 4":(8,256,29999,"2026-12-11","Flipkart","https://www.flipkart.com/lava-agni-4-5g-lunar-mist-256-gb/p/itm7260ce75eee29"),
  "realme|p3":(8,128,16999,REVIEWED,"Flipkart",P3_STORE),
  "vivo|t4x 5g":(8,128,18999,REVIEWED,"Flipkart","https://www.flipkart.com/b/p/itm017656bdd097b"),

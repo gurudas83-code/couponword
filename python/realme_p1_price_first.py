@@ -18,7 +18,7 @@ def supports(model, observation):
     return (model.get("model_key") == "realme|p1 5g"
             and model.get("listing") == LISTING
             and model.get("exact_variant") == "6/128 Feather Blue (RMX3870)"
-            and observation == (VARIANT, 13999, "2026-12-12", LISTING))
+            and observation == (VARIANT, 13999, "2026-12-20", LISTING))
 
 
 def detail(model, hub, sheet, sources, *, observation, image, alt, caption):
