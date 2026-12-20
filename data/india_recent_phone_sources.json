@@ -796,6 +796,51 @@
         "ingress_protection": "https://www.realme.com/in/realme-16t-5g",
         "durability": "https://www.realme.com/in/realme-16t-5g"
       }
+    },
+    {
+      "name": "vivo V70 FE",
+      "source": "https://www.vivo.com/in/products/param/v70-fe",
+      "evidence": "vivo India specifications page, checked 20 Dec 2026.",
+      "reviewed_on": "2026-12-20",
+      "api_probe_eligible": false,
+      "api_probe_note": "Added from owner store visit; not part of the approved one-time API probe.",
+      "reviewed_specs": {
+        "chipset": "MediaTek Dimensity 7360-Turbo; octa-core, 4 nm",
+        "display_type_description": "17.35 cm (6.83-inch) AMOLED, 2800 × 1260, 449 PPI",
+        "display_refresh_description": "Up to 120 Hz; 1900 nits local peak brightness",
+        "battery_capacity_description": "7000 mAh typical",
+        "charging_description": "90 W FlashCharge with vivo's original charger; actual speed varies",
+        "rear_camera_system": "200 MP main with OIS (f/1.88) + 8 MP ultra-wide (f/2.2)",
+        "front_camera_system": "50 MP, f/2.0",
+        "india_variant_description": "Maker-listed: 8 GB/128 GB (LPDDR5 RAM, UFS 3.1 storage)",
+        "memory_storage_description": "LPDDR5 RAM, UFS 3.1 storage; storage not expandable",
+        "operating_system": "OriginOS 6 based on Android 16",
+        "ingress_protection": "IP68 and IP69",
+        "dimensions": "163.70 × 76.20 × 7.59 mm (Monsoon Blue) or 7.69 mm (Northern Lights Purple)",
+        "weight": "200 g (Monsoon Blue), 202 g (Northern Lights Purple)",
+        "colour_options": "Monsoon Blue and Northern Lights Purple",
+        "sim": "Dual nano-SIM, dual 5G standby",
+        "wireless_connectivity": "Wi-Fi 2.4 GHz and 5 GHz; Bluetooth 5.4",
+        "nfc": "Supported",
+        "usb": "USB 2.0 with OTG",
+        "in_box": "Phone, quick start guide, USB cable, charger, eject tool, phone case, applied protective film and warranty card"
+      },
+      "detail_review": {
+        "variant_field": "india_variant_description",
+        "highlights": [
+          "rear_camera_system",
+          "battery_capacity_description",
+          "charging_description",
+          "display_type_description"
+        ],
+        "pros": "A 200 MP stabilized main camera, 7,000 mAh typical battery, 90 W charging and IP68/IP69 ratings stand out. NFC is listed for India.",
+        "limitations": "There is no telephoto camera, the ultra-wide is 8 MP with fixed focus, and storage cannot be expanded. USB is 2.0.",
+        "comparison_model": "vivo V80",
+        "comparison": "The V80 adds a dedicated 50 MP stabilized telephoto and a 7,200 mAh typical battery. The V70 FE has a 200 MP main camera and a larger 6.83-inch display.",
+        "question": "Does the vivo V70 FE have a telephoto camera?",
+        "answer": "No. vivo India lists a 200 MP main camera and an 8 MP ultra-wide.",
+        "historical_specs": false
+      }
     }
   ],
   "answers": [

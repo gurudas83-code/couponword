@@ -227,11 +227,11 @@ def run(root: Path):
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy A07 5G').some("
                         "item => item.card.model_key === 'samsung|galaxy a07 5g' && item.card.market_intake === true)"
                     ), width
-                    # Verify all 25 research additions actually appear after fetch.
+                    # Verify all 26 research additions actually appear after fetch.
                     page.wait_for_function(
                         "() => !!document.querySelector('#mobileResearchNew') && "
                         "!document.querySelector('#mobileResearchNew').hidden && "
-                        "document.querySelector('#mobileResearchNewCount').textContent.includes('25 recently added phones')",
+                        "document.querySelector('#mobileResearchNewCount').textContent.includes('26 recently added phones')",
                         timeout=20000,
                     )
                     assert page.locator("#mobileResearchNewGrid [data-mobile-model-card]").count() == 6, width
@@ -246,7 +246,7 @@ def run(root: Path):
                         "x => x.card.model_key === 'samsung|galaxy m36 5g').length === 1"
                     ), width
                     assert page.locator("#mobileResearchNewGrid a.research-model-name-link").count() == 6, width
-                    assert "25 recently added phones" in page.locator("#mobileResearchNewCount").inner_text(), width
+                    assert "26 recently added phones" in page.locator("#mobileResearchNewCount").inner_text(), width
                     if width == 390:
                         for name, key, slug in (
                             ("Infinix Smart 20 4G", "infinix|smart 20 4g", "infinix-smart-20-4g"),
@@ -797,7 +797,7 @@ def run(root: Path):
                     # One indexable editorial page lists the 15 added official sources,
                     # rather than manufacturing thin product SEO pages.
                     page.goto(url + "phones/new-india-mobiles/", wait_until="domcontentloaded", timeout=30000)
-                    assert page.locator(".cr-grid .cr-card").count() == 17, width
+                    assert page.locator(".cr-grid .cr-card").count() == 18, width
                     assert "Galaxy F70 5G" in page.locator("main").inner_text(), width
                     assert "REDMI 17C 5G" in page.locator("main").inner_text(), width
                     assert "P4s Lite" in page.locator("main").inner_text(), width
