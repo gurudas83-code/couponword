@@ -124,6 +124,9 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertIn(f'src="/assets/phone-photos/{slug}.webp"', content)
                     self.assertIn("In-store photo taken by Coupon World", content)
                     self.assertGreaterEqual(content.count('class="spec-source-mark"'), 12)
+                    from python.phone_public_price_checks import get
+                    if listing := get(card["model_key"]):
+                        self.assertIn(f'pid={listing[-1]}', content)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 if card["model_key"] == "motorola|signature 27":
@@ -151,7 +154,13 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     else:
                         if card["model_key"] not in OWNER_PHOTO_KEYS | {"vivo|v70 fe"}:
                             self.assertIn("AI-generated illustration · not a photo of this model", content)
-                        self.assertIn("Current price unavailable", content)
+                        from python.phone_public_price_checks import get
+                        if listing := get(card["model_key"]):
+                            self.assertIn(f'pid={listing[-1]}', content)
+                            self.assertIn('datetime="2026-12-20"', content)
+                            self.assertIn('Recorded price only', content)
+                        else:
+                            self.assertIn("Current price unavailable", content)
                 if card["model_key"] == "karbonn|rebel":
                     rows = re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', content)
                     for value in ("650 nits", "Android 16", "Bluetooth 5.0", "3.5 mm", "IP64",
