@@ -679,7 +679,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn('spec-source-mark', spec)
         for token in ("33 W charger", "18 W phone input"):
             self.assertIn(token, page)
-        for token in ("2026-12-12", "2026-12-05", "₹12,499", "₹13,499", "Airtel prepaid-locked",
+        for token in ("2026-12-20", "2026-12-05", "₹12,499", "₹13,499", "Airtel prepaid-locked",
                       "dedicated microSD slot", "itm413f09c80c1c9", 'id="box-and-protection"'):
             self.assertIn(token, page)
         self.assertNotIn('"@type": "Offer"', page)

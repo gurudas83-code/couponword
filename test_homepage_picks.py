@@ -107,6 +107,20 @@ class HomepageLayoutTests(HomepagePicksTests):
         older = with_fresh_price(card, {"a": (date(2026, 10, 1), -1, "Flipkart", 4, 128)})
         self.assertIs(older, card)
 
+    def test_exact_home_price_does_not_replace_recent_other_or_wrong_variant(self):
+        from python.homepage_picks import with_exact_home_listing
+        original = {"model_key": "vivo|t5x 5g", "research_budget_reference": {
+            "reference_price_inr": 27999, "retailer": "Flipkart", "checked_at": "2026-11-19",
+            "ram_gb": 6, "storage_gb": 128}}
+        updated = with_exact_home_listing(original)["research_budget_reference"]
+        self.assertEqual(updated["checked_at"], "2026-12-20")
+        self.assertEqual(updated["home_verified_color"], "Cosmic Green")
+        self.assertIn("pid=MOBHQC8ZMRCP62TS", updated["home_verified_source"])
+        self.assertNotIn("availability", updated)
+        for change in ({"checked_at": "2026-12-14"}, {"ram_gb": 8}, {"retailer": "Croma"}):
+            untouched = dict(original, research_budget_reference=dict(original["research_budget_reference"], **change))
+            self.assertIs(with_exact_home_listing(untouched), untouched)
+
     def test_check_dates_use_the_indian_calendar_day(self):
         from datetime import date
         from python.homepage_picks import india_day

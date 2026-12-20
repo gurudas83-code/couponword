@@ -35,37 +35,37 @@ ITEMS = {
                  "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=448",
                  "/phones/under-15000/moto-g45-5g/", 5000, 18, "included", checked="2026-12-20"),
     "p3": item("realme P3 5G", 8, 128, "Space Silver", 16999,
-               "realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8", REALME+"realme-p3-5g/specs", "", 6000, 45, "included"),
+               "realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8", REALME+"realme-p3-5g/specs", "", 6000, 45, "included", checked="2026-12-20"),
     "poco": item("POCO X7 Pro", 8, 256, "Obsidian Black", 23999,
                  "poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb?pid=MOBH7YZ9PPS9ZCNF",
                  "https://www.mi.com/global/product/poco-x7-pro/specs/", "/phones/poco-x7-pro/", 6550, 90, "listed", checked="2026-12-20"),
     "nothing": item("Nothing Phone (3a)", 8, 128, "White", 24999,
-                    "nothing-phone-3a-white-128-gb/p/itm49557c5a65f9c", NOTHING, "/phones/nothing-phone-3a/", 5000, 50, "separate"),
+                    "nothing-phone-3a-white-128-gb/p/itm49557c5a65f9c", NOTHING, "/phones/nothing-phone-3a/", 5000, 50, "separate", checked="2026-12-20"),
     "f16": item("Samsung Galaxy F16 5G", 8, 128, "Glam Green", 15499,
                 "samsung-galaxy-f16-5g-glam-green-128-gb/p/itm05d1354ab28a9",
-                SAMSUNG+"samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india", "", 5000, 25, "separate"),
+                SAMSUNG+"samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india", "", 5000, 25, "separate", checked="2026-12-20"),
     "vivo": item("vivo T4x 5G", 8, 128, "Pronto Purple", 18999,
                  "vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b",
-                 "https://www.vivo.com/in/products/param/t4x-5g", "/phones/vivo-t4x-5g/", 6500, 44, "included"),
+                 "https://www.vivo.com/in/products/param/t4x-5g", "/phones/vivo-t4x-5g/", 6500, 44, "included", checked="2026-12-20"),
     "f70e": item("Samsung Galaxy F70e 5G", 6, 128, "Spotlight Blue", 18999,
                  "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itm61c2a75f6c91f",
                  "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
-                 "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate"),
+                 "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate", checked="2026-12-20"),
     "samsung-f16": item("Samsung Galaxy F16 5G", 8, 128, "Glam Green", 15499,
                         "samsung-galaxy-f16-5g-glam-green-128-gb/p/itm05d1354ab28a9",
                         "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-green-128gb-sm-e166pzghins/",
-                        "", 5000, 25, "separate", checked="2026-12-13"),
+                        "", 5000, 25, "separate", checked="2026-12-20"),
     "samsung-f70e": item("Samsung Galaxy F70e 5G", 6, 128, "Spotlight Blue", 18999,
                          "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itm61c2a75f6c91f",
                          "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70e-5g-spotlight-blue-128gb-sm-e076bdbbins/",
-                         "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate", checked="2026-12-13"),
+                         "/phones/samsung-galaxy-f70e-5g/", 6000, 25, "separate", checked="2026-12-20"),
     "samsung-f36": item("Samsung Galaxy F36 5G", 6, 128, "Onyx Black", 23998,
                         "samsung-galaxy-f36-5g-black-128-gb/p/itm195a9802ad40d",
                         "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f36-5g-onyx-black-128gb-sm-e366bzkbins/",
-                        "/phones/samsung-galaxy-f36-5g/", 5000, 25, "separate", checked="2026-12-13"),
+                        "/phones/samsung-galaxy-f36-5g/", 5000, 25, "separate", checked="2026-12-20"),
     "p3pro": item("realme P3 Pro 5G", 8, 128, "Nebula Glow", 20999,
                   "realme-p3-pro-5g-nebula-glow-128-gb/p/itme2d563c696f88",
-                  REALME+"realme-p3-pro/specs", "", 6000, 80, "included"),
+                  REALME+"realme-p3-pro/specs", "", 6000, 80, "included", checked="2026-12-20"),
 }
 
 # Keys match card anchors; the two spec columns answer only this page's intent.
@@ -499,7 +499,7 @@ def render(query, hi, title, public_root):
         # This fee was displayed with the saved Flipkart observation, not a
         # permanent retailer rule. A replacement record must not inherit it.
         saved_f36 = (f36["price"], f36["checked"], f36["url"]) == (
-            23998, "2026-12-13",
+            23998, "2026-12-20",
             "https://www.flipkart.com/samsung-galaxy-f36-5g-black-128-gb/p/itm195a9802ad40d",
         )
         fit_example = ""
@@ -509,7 +509,7 @@ def render(query, hi, title, public_root):
             room = cap - base_with_fee
             example_extra = 900
             fit_example = (
-                f'13 दिसंबर की F36 लिस्टिंग में ₹{shown_fee:,} का Protect Promise शुल्क अलग दिखा था। '
+                f'20 दिसंबर की F36 लिस्टिंग में ₹{shown_fee:,} का Protect Promise शुल्क अलग दिखा था। '
                 f'अगर वही शुल्क लगे, तो ₹{f36["price"]:,} + ₹{shown_fee:,} = ₹{base_with_fee:,}। '
                 f'अडैप्टर और डिलीवरी के लिए मिलाकर ₹{room:,} बचेंगे। '
                 f'मिसाल के लिए, दोनों पर ₹{example_extra:,} लगें तो कुल ₹{base_with_fee + example_extra:,} होगा, बजट से बाहर। '
@@ -627,6 +627,7 @@ def render(query, hi, title, public_root):
         college_extras = (
             f'<section id="samsung-over-budget"><h2>{l("Why two older picks are out of this shortlist", "दो पुराने विकल्प अब इस सूची में क्यों नहीं हैं?")}</h2>'
             f'<p>{l("On 13 Dec 2026, Flipkart listed the exact Galaxy A36 5G 8/128 GB Dark Blue at ₹39,499 and the Galaxy F70 Pro 5G 6/128 GB Alpha Black at ₹37,999 before fees and discounts. Older references do not make those variants current under-budget picks.", "13 दिसंबर 2026 को Flipkart पर Galaxy A36 5G 8/128 GB Dark Blue ₹39,499 और Galaxy F70 Pro 5G 6/128 GB Alpha Black ₹37,999 दिखे। ये शुल्क और छूट से पहले के दाम हैं। पुरानी कीमतों के आधार पर इन्हें अभी बजट में न मानें।")}</p>'
+            f'<p>{l("Update, 20 Dec 2026: the same Dark Blue Galaxy A36 (8 GB / 128 GB) was listed at ₹29,999 before fees, still above ₹25,000.", "20 दिसंबर 2026 की नई जाँच: वही Dark Blue Galaxy A36 (8 GB / 128 GB) शुल्क से पहले ₹29,999 दिखा, यानी अब भी ₹25,000 से ऊपर।")}</p>'
             f'<p>{link(a36, l("A36 checked variant", "A36 का जाँचा वेरिएंट"), True)} · {link(f70pro, l("F70 Pro checked variant", "F70 Pro का जाँचा वेरिएंट"), True)}</p>'
             f'<p>{link(prefix + "/phones/under-25000/", l("₹25,000 guide and checkout calculator", "₹25,000 गाइड और चेकआउट कैलकुलेटर"))}</p></section>')
     if query == OIS_CAMERA:
@@ -707,7 +708,7 @@ def render(query, hi, title, public_root):
         quick_body = (
             '<p>All three exact India variants below have an AMOLED screen, 8 GB of physical RAM and optical image '
             'stabilization (OIS) on the main rear camera.</p>'
-            '<p><strong>Saved Flipkart prices, 10 Dec 2026:</strong> before delivery and any checkout fees. '
+            '<p><strong>Saved Flipkart prices:</strong> See the dated rows below. Before delivery and any checkout fees. '
             'These are not live offers.</p>'
             f'<ul id="combined-spec-picks">{"".join(picks)}</ul>'
         )

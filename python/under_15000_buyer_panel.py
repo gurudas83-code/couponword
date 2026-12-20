@@ -28,7 +28,7 @@ ROWS = (
      "Consider it if OIS and an AMOLED screen matter more than keeping money aside. The ₹14,999 reference is only ₹1 below the ceiling, before delivery or accessories; recheck checkout first.",
      "https://www.mi.com/global/product/poco-m7-pro-5g/specs/",
      "https://www.flipkart.com/x/p/itm59a079d57519a"),
-    ("poco-m7-5g", "POCO M7 5G", "6 GB / 128 GB · Satin Black", 12499, "2026-12-12",
+    ("poco-m7-5g", "POCO M7 5G", "6 GB / 128 GB · Satin Black", 12499, "2026-12-20",
      "Price checked on Flipkart; stock and delivery PIN not verified", "Large screen at a lower reference price",
      "Snapdragon 4 Gen 2", "6.88-inch HD+ LCD · up to 120 Hz", "Up to 600 nits listed; HBM not identified",
      "5,160 mAh · up to 18 W", "Charger included: 33 W adapter listed; phone charges at up to 18 W",

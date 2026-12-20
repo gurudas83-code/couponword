@@ -107,6 +107,17 @@ def transform(html, model, hindi=False, *, record=None, rival_records=None):
     if d.get("exact"):
         url,name=d["exact"]
         stores=stores.replace('</div>',sourced(P("Flipkart listing: ","Flipkart: ")[i]+name,url)+'</div>',1)
+    if model == "f05":
+        observation = P(
+            "Flipkart listing price: ₹6,499 for Twilight Blue, 4 GB / 64 GB. Stock and delivery PIN were not checked.",
+            "Flipkart की लिस्टिंग में Twilight Blue (4 GB / 64 GB) ₹6,499 दिखा। स्टॉक और डिलीवरी PIN की जाँच नहीं की।",
+        )[i]
+        checked = P("20 Dec 2026","20 दिसंबर 2026")[i]
+        source = R+"samsung-galaxy-f05-twilight-blue-64-gb/p/itm84a914081ab93?pid=MOBH4GTXZ9ZRQ3SU"
+        dated = f'<p class="mobile-fact-small">{observation} <time datetime="2026-12-20">{checked}</time> · {sourced(P("Exact listing","सही वेरिएंट की लिस्टिंग")[i],source)}</p>'
+        if '</section>' not in stores:
+            raise ValueError("Galaxy F05 retailer section not found")
+        stores = stores.rsplit('</section>',1)[0]+dated+'</section>'
     s=replace_once(html,retail,"")
     if 'id="buyer-variants"' in s:
         v=section(s,"buyer-variants")

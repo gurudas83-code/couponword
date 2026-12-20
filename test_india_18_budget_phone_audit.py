@@ -35,7 +35,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
                                          ("itm6bd5e3075275f", "itmfcda6248f1fdd")):
             self.assertIn(variant, row)
             self.assertIn(listing, row)
-        for amount, date in (("₹12,499", "2026-12-12"), ("₹13,499", "2026-12-05")):
+        for amount, date in (("₹12,499", "2026-12-20"), ("₹13,499", "2026-12-05")):
             self.assertEqual(page.count(amount), 1)
             record = next(line for line in section.splitlines() if amount in line)
             self.assertIn(f'datetime="{date}"', record)
