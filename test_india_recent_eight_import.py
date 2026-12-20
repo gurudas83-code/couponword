@@ -8,19 +8,22 @@ from pathlib import Path
 from python.india_recent_eight_import import APPROVED, MODE, build_recent, publish_recent
 
 
+OWNER_PHOTO_KEYS = {"oppo|f35 5g", "oppo|f35 pro 5g", "realme|16 5g", "realme|16t 5g", "oppo|find x10 pro max"}
+
+
 class RecentIndiaPhonesTests(unittest.TestCase):
     def test_exactly_eight_research_only_and_nonoverlapping(self):
         payload = build_recent()
         self.assertEqual(payload["mode"], MODE)
         self.assertEqual(payload["core_model_count_unchanged"], 232)
-        self.assertEqual(len(payload["model_cards"]), 15)
-        self.assertEqual(len(payload["records"]), 15)
+        self.assertEqual(len(payload["model_cards"]), 17)
+        self.assertEqual(len(payload["records"]), 17)
         self.assertEqual({c["brand"] + " " + c["model"] for c in payload["model_cards"]},
                          {"Motorola Signature 27", "Karbonn Rebel", "Karbonn Rebel Pro", "OPPO Find X10", "OPPO Find X10 Pro Max",
                           "OPPO F35 5G", "OPPO F35 Pro 5G", "vivo V80",
                           "vivo X500 Pro Max", "vivo X Fold6", "vivo S2 FE", "Samsung Galaxy F70 5G",
-                          "Redmi 17C 5G", "realme P4s Lite", "Redmi A5"})
-        self.assertEqual(len(APPROVED), 15)
+                          "Redmi 17C 5G", "realme P4s Lite", "Redmi A5", "realme 16 5G", "realme 16T 5G"})
+        self.assertEqual(len(APPROVED), 17)
         for card in payload["model_cards"]:
             self.assertEqual(card["status"], "RESEARCH_ONLY")
             self.assertEqual(set(card["specifications"]), set(card["available_specification_fields"]))
@@ -33,7 +36,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             self.assertTrue(all(field["source_url"] in allowed_sources
                                 for field in card["specifications"].values()))
             reviewed = {"motorola|signature 27": "2026-12-16",
-                        "samsung|galaxy f70 5g": "2026-12-01", "vivo|x500 pro max": "2026-12-03"}.get(card["model_key"], "2026-11-29")
+                        "samsung|galaxy f70 5g": "2026-12-01", "vivo|x500 pro max": "2026-12-03",
+                        "realme|16 5g": "2026-12-20", "realme|16t 5g": "2026-12-20"}.get(card["model_key"], "2026-11-29")
             self.assertTrue(all(field["checked_at"] == reviewed
                                 for field in card["specifications"].values()))
             self.assertEqual(card["research_checked_at"], reviewed)
@@ -73,13 +77,16 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             for model in ("Samsung Galaxy F70 5G", "REDMI 17C 5G", "realme P4s Lite"):
                 self.assertIn(model, html)
             self.assertIn('rel="canonical"', html)
-            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 13)
+            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 10)
+            self.assertEqual(html.count("In-store photo taken by Coupon World"), 5)
             for card in payload["model_cards"]:
                 if card["model_key"] in {"redmi|a5", "vivo|x500 pro max"}:
                     self.assertIn("Illustration · not a photo of this model", html)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 image = f"assets/phone-illustrations/recent-india-pairs/{slug}.webp"
+                if card["model_key"] in OWNER_PHOTO_KEYS:
+                    image = f"assets/phone-photos/{slug}.webp"
                 if card["model_key"] != "motorola|signature 27":
                     self.assertIn(f'src="/{image}"', html)
                     self.assertTrue((Path(folder) / image).is_file())
@@ -111,12 +118,18 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                                    'name="robots" content="noindex,follow"', "data-research-art"):
                         self.assertIn(marker, content)
                     self.assertNotIn("AI-generated illustration", content)
+                    slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
+                    self.assertIn(f'src="/assets/phone-photos/{slug}.webp"', content)
+                    self.assertIn("In-store photo taken by Coupon World", content)
                     self.assertGreaterEqual(content.count('class="spec-source-mark"'), 12)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 if card["model_key"] == "motorola|signature 27":
                     self.assertNotIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
                     self.assertNotIn("AI-generated illustration · not a photo of this model", content)
+                elif card["model_key"] in OWNER_PHOTO_KEYS:
+                    self.assertIn(f'src="/assets/phone-photos/{slug}.webp"', content)
+                    self.assertIn("In-store photo taken by Coupon World", content)
                 else:
                     self.assertIn(f'src="/assets/phone-illustrations/recent-india-pairs/{slug}.webp"', content)
                 if card["model_key"] == "vivo|x fold6":
@@ -131,7 +144,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         self.assertIn("₹1,34,999", content)
                         self.assertIn('datetime="2026-12-16"', content)
                     else:
-                        self.assertIn("AI-generated illustration · not a photo of this model", content)
+                        if card["model_key"] not in OWNER_PHOTO_KEYS:
+                            self.assertIn("AI-generated illustration · not a photo of this model", content)
                         self.assertIn("Current price unavailable", content)
                 if card["model_key"] == "karbonn|rebel":
                     rows = re.findall(r'<li><span>([^<]+)</span><strong>(.*?)</strong></li>', content)

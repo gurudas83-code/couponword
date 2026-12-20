@@ -240,6 +240,10 @@ def _load_verified_mobile_retailer_links(
     return result
 
 
+OWNER_PHOTO_PAGE = "https://coupon-world.in/guides/about-coupon-world/"
+OWNER_PHOTO_LICENSE = "Coupon World original photo"
+
+
 def _load_model_photos(
     root: Path, models: list[dict[str, Any]], *, intake: bool = False
 ) -> dict[str, dict[str, Any]]:
@@ -269,12 +273,19 @@ def _load_model_photos(
             raise ValueError(f"invalid local phone photo path: {asset}")
         if not (root / asset.lstrip("/")).is_file():
             raise ValueError(f"phone photo asset missing: {asset}")
-        if not photo["source"].startswith("https://commons.wikimedia.org/wiki/File:"):
-            raise ValueError(f"phone photo source missing: {key}")
-        if not photo["author"].strip() or photo["license"] not in {"CC BY 3.0", "CC BY 4.0", "CC BY-SA 4.0", "CC0"}:
-            raise ValueError(f"phone photo attribution or reuse license missing: {key}")
-        if not photo["license_url"].startswith("https://creativecommons.org/"):
-            raise ValueError(f"phone photo license URL missing: {key}")
+        if photo.get("owner_photo") is True:
+            # Photographs taken by the site owner (Coupon World) in a store.
+            if (photo["source"] != OWNER_PHOTO_PAGE or photo["license_url"] != OWNER_PHOTO_PAGE
+                    or photo["license"] != OWNER_PHOTO_LICENSE
+                    or not photo["author"].startswith("Coupon World")):
+                raise ValueError(f"owner phone photo attribution invalid: {key}")
+        else:
+            if not photo["source"].startswith("https://commons.wikimedia.org/wiki/File:"):
+                raise ValueError(f"phone photo source missing: {key}")
+            if not photo["author"].strip() or photo["license"] not in {"CC BY 3.0", "CC BY 4.0", "CC BY-SA 4.0", "CC0"}:
+                raise ValueError(f"phone photo attribution or reuse license missing: {key}")
+            if not photo["license_url"].startswith("https://creativecommons.org/"):
+                raise ValueError(f"phone photo license URL missing: {key}")
         if not all(isinstance(photo[axis], int) and photo[axis] > 0 for axis in ("width", "height")):
             raise ValueError(f"phone photo dimensions missing: {key}")
         if not alias:

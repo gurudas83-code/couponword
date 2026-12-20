@@ -3,6 +3,7 @@ from html import escape
 
 GENERIC_CAPTION = "Illustration · not a photo of this model"
 AI_CAPTION = "AI-generated illustration · not a photo of this model"
+PHOTO_CAPTION = "In-store photo taken by Coupon World · colour shown is one of the India options"
 PHONE_ART = "/assets/phone-illustrations/original-generic-phone.svg"
 TV_ART = "/assets/tv-illustrations/original-generic-tv.svg"
 EARBUD_ART = "/assets/earbuds/original-generic-earbuds.svg"

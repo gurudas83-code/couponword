@@ -1331,7 +1331,8 @@ class ResearchSeoTests(unittest.TestCase):
         page = (PUBLIC / "phones/samsung-galaxy-a37-5g/index.html").read_text(encoding="utf-8")
         hindi = (PUBLIC / "hi/phones/samsung-galaxy-a37-5g/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', 'Samsung Exynos 1480', 'CPU clock', '8 GB + 256 GB',
-                      '12 GB + 256 GB', 'Interim_Report.pdf#page=174', 'creativecommons.org/licenses/by/4.0',
+                      '12 GB + 256 GB', 'Interim_Report.pdf#page=174', 'Coupon World original photo',
+                      'src="/assets/phone-photos/samsung-galaxy-a37-5g.jpg"',
                       'href="/phones/samsung-galaxy-a36-5g/"'):
             self.assertIn(value, page)
         self.assertIn('Samsung Exynos 1480', hindi)
