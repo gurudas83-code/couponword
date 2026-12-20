@@ -61,7 +61,12 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 elif row["model_key"] == "motorola|signature 27":
                     self.assertIn("₹1,34,999", html)
                 else:
-                    self.assertIn("Current price unavailable", html)
+                    from python.phone_public_price_checks import get
+                    if listing := get(row["model_key"]):
+                        self.assertIn(f'pid={listing[-1]}', html)
+                        self.assertIn('datetime="2026-12-20"', html)
+                    else:
+                        self.assertIn("Current price unavailable", html)
                 if row["model_key"] == "karbonn|rebel":
                     amazon_cta = "Check Amazon price for Champagne (4 GB / 128 GB)"
                     self.assertIn('href="https://www.amazon.in/dp/B0HMRVGQLQ?tag=guru07cc-21"', html)
