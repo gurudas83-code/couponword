@@ -26,6 +26,18 @@ class HomepagePicksTests(unittest.TestCase):
         self.assertIn("not a ranking", self.block)
         self.assertIn("dated checks, not live prices", self.block)
 
+    def test_hindi_homepage_shortcuts_are_real_links_to_existing_pages(self):
+        home = (self.root / "index.html").read_text(encoding="utf-8")
+        sections = re.findall(r'<section[^>]+id="hindi-shortcuts"[^>]*>(.*?)</section>', home, re.S)
+        self.assertEqual(len(sections), 1)
+        self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', sections[0]), [
+            "/hi/phones/", "/hi/answers/", "/hi/guides/phone-budget-guides/",
+            "/hi/tvs/tv-size-calculator/",
+        ])
+        self.assertNotIn("CW_HOME_HINDI_SHORTCUTS", home)
+        for target in re.findall(r'href="([^"]+)"', sections[0]):
+            self.assertTrue((self.root / target.strip("/") / "index.html").is_file(), target)
+
     def test_tv_preview_keeps_all_selected_models_in_native_disclosure(self):
         from python.homepage_picks import tv_cards
         tvs = self.block.split("Gaming TVs for PS5 / Xbox", 1)[1]
