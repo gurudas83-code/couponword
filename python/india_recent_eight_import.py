@@ -111,6 +111,8 @@ APPROVED = {
     "REDMI 17C 5G": ("redmi", "17c 5g", "mi.com"),
     "Redmi A5": ("redmi", "a5", "mi.com"),
     "realme P4s Lite": ("realme", "p4s lite", "realme.com"),
+    "realme 16 5G": ("realme", "16 5g", "realme.com"),
+    "realme 16T 5G": ("realme", "16t 5g", "realme.com"),
 }
 
 # Brand spelling used by the primary research catalogue.
