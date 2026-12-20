@@ -86,6 +86,12 @@ def inject(output: Path) -> int:
         block = text_for(markup, tv=parts[0] == "tvs" or parts[:2] == ("hi", "tvs"))
         if "</footer>" in markup:
             head, _, tail = markup.rpartition("</footer>")
+            if "As an Amazon Associate" in block:
+                # The site disclaimer carries the Associate line; drop a bare repeat in the same footer.
+                start = head.rfind("<footer")
+                if start != -1:
+                    head = head[:start] + head[start:].replace(
+                        "<p>As an Amazon Associate I earn from qualifying purchases.</p>", "")
             markup = head + block + "</footer>" + tail
         elif "</body>" in markup:
             head, _, tail = markup.rpartition("</body>")

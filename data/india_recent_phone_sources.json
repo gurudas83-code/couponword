@@ -158,7 +158,8 @@
         "operating_system": "ColorOS 17.0",
         "colour_options": "Glacier Blue, Mist Grey and Glow Coral",
         "charging_description": "80 W SUPERVOOC wired; 50 W AIRVOOC wireless",
-        "india_manufacturer": "OPPO states the India model is made in India"
+        "india_manufacturer": "OPPO states the India model is made in India",
+        "in_box": "Handset, SUPERVOOC charger, USB Type-C cable, protective case, SIM ejector tool and documents (OPPO notes contents are subject to the actual product)"
       },
       "reviewed_on": "2026-11-29",
       "detail_review": {
@@ -200,7 +201,8 @@
         "weight": "About 233 g (Luna White) or 235 g (Titanium Grey)",
         "usb": "USB Type-C, USB 3.2 Gen 1",
         "video_recording": "Front video up to 4K at 60 fps",
-        "charging_description": "80 W SUPERVOOC wired; up to 50 W AIRVOOC wireless"
+        "charging_description": "80 W SUPERVOOC wired; up to 50 W AIRVOOC wireless",
+        "in_box": "Phone, charger, USB data cable, SIM ejector tool, protective case and quick guide (OPPO notes this may vary by market)"
       },
       "reviewed_on": "2026-11-29",
       "detail_review": {
@@ -482,7 +484,8 @@
         "usb": "USB Type-C, USB 2.0",
         "sim": "5G + 5G Dual SIM Dual Standby",
         "colour_options": "Stellar Green, Zen White and Titan Black",
-        "charging_description": "Up to 44 W"
+        "charging_description": "Up to 44 W",
+        "in_box": "Phone, USB cable, charger, eject tool, phone case, applied protective film, electronic quick start guide and warranty card"
       },
       "reviewed_on": "2026-11-29",
       "detail_review": {
@@ -568,7 +571,8 @@
         "wireless_connectivity": "Dual-band Wi-Fi and Bluetooth 5.4",
         "operating_system": "HyperOS 3",
         "colour_options": "Dark Night, Coffee Brew and Purple Dawn",
-        "5g_bands": "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n8/n40/n78"
+        "5g_bands": "SA n1/n3/n5/n8/n28/n40/n78; NSA n1/n3/n8/n40/n78",
+        "in_box": "Phone, adapter, USB Type-C cable, SIM eject tool, protective case, quick start guide, warranty card and safety information"
       },
       "detail_review": {
         "variant_field": "india_variant_description",
@@ -709,7 +713,11 @@
         "wireless_connectivity": "Wi-Fi 5 and Bluetooth 5.3",
         "nfc": "Unsupported on the India specifications",
         "usb": "USB Type-C with OTG",
-        "colour_options": "Air White and Air Black"
+        "colour_options": "Air White and Air Black",
+        "ingress_protection": "IP66, IP68, IP69 and IP69K (realme India product page; IEC 60529 lab tests)",
+        "audio": "Dual stereo speakers",
+        "in_box": "Phone, charger, USB data cable, SIM ejector tool, protective case and quick guide",
+        "sensors": "Proximity, ambient light, colour temperature, e-compass, accelerometer, gyroscope, in-display optical fingerprint sensor and infrared remote control"
       },
       "detail_review": {
         "variant_field": "india_variant_description",
@@ -719,7 +727,7 @@
           "charging_description",
           "front_camera_system"
         ],
-        "pros": "The AMOLED panel, 50 MP front camera and 60 W charging stand out at this level. A microSD slot is listed.",
+        "pros": "The AMOLED panel, 50 MP front camera and 60 W charging stand out at this level. realme India also lists IP66/IP68/IP69/IP69K ratings, dual stereo speakers, an IR remote sensor, a microSD slot and a rear selfie mirror next to the camera bar.",
         "limitations": "The second rear camera is a 2 MP monochrome sensor, so there is no ultrawide. NFC is not listed for India.",
         "comparison_model": "realme 16T 5G",
         "comparison": "The 16 5G has an FHD+ AMOLED screen, a 50 MP front camera and 60 W charging. The 16T 5G has a larger 8,000 mAh typical battery and a 144 Hz HD+ LCD.",
@@ -728,7 +736,12 @@
         "historical_specs": false
       },
       "api_probe_eligible": false,
-      "api_probe_note": "Added from owner store visit; not part of the approved one-time API probe."
+      "api_probe_note": "Added from owner store visit; not part of the approved one-time API probe.",
+      "store": "https://www.realme.com/in/realme-16-5g",
+      "spec_sources": {
+        "ingress_protection": "https://www.realme.com/in/realme-16-5g",
+        "audio": "https://www.realme.com/in/realme-16-5g"
+      }
     },
     {
       "name": "realme 16T 5G",
@@ -754,7 +767,11 @@
         "wireless_connectivity": "Wi-Fi 5 and Bluetooth 5.3",
         "nfc": "Unsupported on the India specifications",
         "usb": "USB Type-C with OTG",
-        "colour_options": "Aurora Green, Starlight Red and Starlight Black"
+        "colour_options": "Aurora Green, Starlight Red and Starlight Black",
+        "ingress_protection": "IP66, IP68, IP69 and IP69K (realme India product page; IEC 60529 lab tests)",
+        "durability": "Passed the MIL-STD-810H shock test, as stated by realme India",
+        "in_box": "Phone, charger, USB data cable, SIM ejector tool, protective case and quick guide (realme notes this may vary by market)",
+        "sensors": "Fingerprint, face recognition, proximity, ambient light, e-compass and accelerometer"
       },
       "detail_review": {
         "variant_field": "india_variant_description",
@@ -764,7 +781,7 @@
           "charging_description",
           "chipset"
         ],
-        "pros": "The 8,000 mAh typical battery and 144 Hz refresh rate are the main draws. A microSD slot is listed.",
+        "pros": "The 8,000 mAh typical battery and 144 Hz refresh rate are the main draws. realme India also lists IP66/IP68/IP69/IP69K ratings, a MIL-STD-810H shock test and a microSD slot.",
         "limitations": "The 6.8-inch screen is an HD+ LCD, not FHD+ or AMOLED. The second rear camera is a 2 MP monochrome sensor.",
         "comparison_model": "realme 16 5G",
         "comparison": "Choose the 16T for the bigger 8,000 mAh typical battery and 144 Hz screen. The 16 5G has a sharper FHD+ AMOLED display, a 50 MP front camera and 60 W charging.",
@@ -773,7 +790,12 @@
         "historical_specs": false
       },
       "api_probe_eligible": false,
-      "api_probe_note": "Added from owner store visit; not part of the approved one-time API probe."
+      "api_probe_note": "Added from owner store visit; not part of the approved one-time API probe.",
+      "store": "https://www.realme.com/in/realme-16t-5g",
+      "spec_sources": {
+        "ingress_protection": "https://www.realme.com/in/realme-16t-5g",
+        "durability": "https://www.realme.com/in/realme-16t-5g"
+      }
     }
   ],
   "answers": [
