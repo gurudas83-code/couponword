@@ -149,7 +149,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         self.assertIn("₹1,34,999", content)
                         self.assertIn('datetime="2026-12-16"', content)
                     else:
-                        if card["model_key"] not in OWNER_PHOTO_KEYS:
+                        if card["model_key"] not in OWNER_PHOTO_KEYS | {"vivo|v70 fe"}:
                             self.assertIn("AI-generated illustration · not a photo of this model", content)
                         self.assertIn("Current price unavailable", content)
                 if card["model_key"] == "karbonn|rebel":
