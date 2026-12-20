@@ -85,7 +85,7 @@ class CuratedAnswerTests(unittest.TestCase):
         self.assertIn('href="#pick-p3pro">realme P3 Pro 5G</a>', hi)
         p3 = hi.split('id="pick-p3pro"', 1)[1].split("</tr>", 1)[0]
         self.assertIn(ITEMS["p3pro"]["maker"], p3)
-        self.assertEqual(hi.count("· 2026-12-10"), 2)
+        self.assertNotIn("· 2026-12-10", hi)
         self.assertIn("₹23,999 · 2026-12-20", hi)
 
     def test_under25_5g_exact_india_band_example_in_both_languages(self):
@@ -236,7 +236,7 @@ class CuratedAnswerTests(unittest.TestCase):
             prices = ("₹15,499", "₹18,999", "₹23,998")
             for variant, price, date in zip(("f16", "f70e", "f36"), prices, dates):
                 row = markup.split(f'<tr id="pick-samsung-{variant}">', 1)[1].split("</tr>", 1)[0]
-                self.assertIn(f'{price} · 2026-12-13', row)
+                self.assertIn(f'{price} · 2026-12-20', row)
                 self.assertIn(date, row)
             self.assertIn("₹24,127", markup)
             self.assertIn("₹873", markup)
@@ -340,7 +340,7 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertEqual(hi.count(f'<a href="/hi/phones/{route}/">{name}</a>'), 2)
             self.assertTrue((PUBLIC / "hi" / "phones" / route / "index.html").is_file())
         for price in ("15,499", "16,999", "18,999"):
-            self.assertIn(f"₹{price} · 2026-12-10", hi)
+            self.assertIn(f"₹{price} · 2026-12-20", hi)
 
     def test_office_25k_has_exact_support_and_company_policy(self):
         for prefix in ("", "/hi"):
@@ -373,10 +373,10 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn("nothing.community/d/45348/8", html)
             self.assertIn("moto-g45-review-6645112", html)
             self.assertIn("₹11,999 · 2026-12-20", html)
-            self.assertIn("₹24,999 · 2026-12-10", html)
+            self.assertIn("₹24,999 · 2026-12-20", html)
             self.assertEqual(html.count("<details><summary>"), 3)
             self.assertNotIn("answer-requirements", html)
         ledger=json.loads((PUBLIC/'data/mobile_query_answer_coverage.json').read_text())['answers']
         row=next(x for x in ledger if x['route']=='/answers/phone-with-clean-ui-under-25000/')
         checked={r['key']:r['checked_at'] for r in row['editorial_variant_references']}
-        self.assertEqual(checked, {"nothing": "2026-12-10", "g45": "2026-12-20"})
+        self.assertEqual(checked, {"nothing": "2026-12-20", "g45": "2026-12-20"})

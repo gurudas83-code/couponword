@@ -1258,7 +1258,7 @@ def run(root: Path):
                             ) == {
                                 "realme-p1-5g": ["2026-12-20"],
                                 "poco-m7-pro-5g": ["2026-12-20", "2026-12-05"],
-                                "poco-m7-5g": ["2026-12-12", "2026-12-05"],
+                                "poco-m7-5g": ["2026-12-20", "2026-12-05"],
                             }[slug]
                             spec = page.locator("#india-phone-evidence-audit")
                             assert spec.get_attribute("open") is None

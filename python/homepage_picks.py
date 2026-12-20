@@ -28,6 +28,19 @@ RECENT_DEFAULT = '<p id="mobileResearchNewCount">Open a model to see its specifi
 RECENT_FEEDS = ("india_sales_eight_research", "india_recent_manufacturer_research")
 TV_PREVIEW_COUNT = 4
 
+# Exact public PDP base prices seen on 20 Dec. These are not stock, PIN,
+# checkout, fee or bank-offer checks, and do not enter the API-offer feed.
+HOME_LISTING_DAY = "2026-12-20"
+HOME_LISTINGS = {
+    "samsung|galaxy f05": (6499, 4, 64, "Twilight Blue", "samsung-galaxy-f05-twilight-blue-64-gb/p/itm84a914081ab93", "MOBH4GTXZ9ZRQ3SU"),
+    "oneplus|n6 lite": (17330, 4, 64, "Midnight Hype", "oneplus-n6-lite-midnight-hype-64-gb/p/itm5e0f509abf90e", "MOBHRHH6UVYFMRZM"),
+    "samsung|galaxy f70e 5g": (17999, 4, 128, "Spotlight Blue", "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6", "MOBHQGZQYHNBZHNW"),
+    "vivo|t5x 5g": (27999, 6, 128, "Cosmic Green", "vivo-t5x-5g-cosmic-green-128-gb/p/itm7da8aa253e72b", "MOBHQC8ZMRCP62TS"),
+    "samsung|galaxy f36 5g": (23980, 8, 128, "Black", "samsung-galaxy-f36-5g-black-128-gb/p/itma26d01a0d3111", "MOBHMWFXHYJFFFWG"),
+    "samsung|galaxy a56 5g": (33999, 8, 128, "Awesome Graphite", "samsung-galaxy-a56-5g-awesome-graphite-128-gb/p/itma154edda45b27", "MOBH9RNGBCNQMG9Z"),
+    "oneplus|13": (68768, 16, 512, "Black Eclipse", "oneplus-13-black-eclipse-512-gb/p/itmb4659fd2a037f", "MOBHAXYUZ7QPYKCQ"),
+}
+
 
 def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
@@ -111,6 +124,25 @@ def with_fresh_price(card: dict, fresh: dict) -> dict:
         reference_price_inr=-price, retailer=store, checked_at=day.isoformat(), ram_gb=ram, storage_gb=storage))
 
 
+def with_exact_home_listing(card: dict) -> dict:
+    """Replace a stale visible store/configuration reference, not recent offers."""
+    listing = HOME_LISTINGS.get(card["model_key"])
+    ref = card.get("research_budget_reference") or {}
+    if not listing or not ref:
+        return card
+    price, ram, storage, color, path, pid = listing
+    if (ref.get("retailer"), ref.get("ram_gb"), ref.get("storage_gb")) != ("Flipkart", ram, storage):
+        return card
+    day = checked_day(card)
+    if day > "2026-12-13":
+        return card
+    return dict(card, research_budget_reference={
+        "reference_price_inr": price, "retailer": "Flipkart", "checked_at": HOME_LISTING_DAY,
+        "ram_gb": ram, "storage_gb": storage, "home_verified_color": color,
+        "home_verified_source": f"https://www.flipkart.com/{path}?pid={pid}",
+    })
+
+
 def checked_day(card: dict) -> str:
     return re.search(r"\d{4}-\d{2}-\d{2}", str(card["research_budget_reference"]["checked_at"])).group(0)
 
@@ -162,10 +194,14 @@ def phone_card(card: dict, band: str = "") -> str:
     if spec(card, "rear_main_mp"):
         facts.append(f'{spec(card, "rear_main_mp")} MP main camera')
     badge = f'<span class="cw-pick-band">{esc(band)}</span>' if band else ""
+    source = ""
+    if ref.get("home_verified_source"):
+        source = (f'<small>{esc(ref["home_verified_color"])} · '
+                  f'<a href="{esc(ref["home_verified_source"])}">Exact Flipkart listing</a></small>')
     return (
         f'<article class="cw-pick">{badge}<h4><a href="/phones/{esc(slug)}/">{esc(name)}</a></h4>'
         f'<ul>{"".join(f"<li>{esc(f)}</li>" for f in facts)}</ul>'
-        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · price checked {esc(day)}</p>'
+        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · price checked {esc(day)}</p>{source}'
         f'<a class="cw-pick-cta" href="{esc(amazon_link(card))}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
         f'<a class="cw-pick-more" href="/phones/{esc(slug)}/">Full specifications</a></article>'
     )
@@ -254,7 +290,7 @@ def block(output: Path) -> str:
     catalogue = json.loads((output / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
     pages = {p.name for p in (output / "phones").iterdir() if (p / "index.html").exists()}
     fresh = freshest_prices(output)
-    groups = pick_phones([with_fresh_price(c, fresh) for c in catalogue["model_cards"]], pages)
+    groups = pick_phones([with_exact_home_listing(with_fresh_price(c, fresh)) for c in catalogue["model_cards"]], pages)
     phones = ('<h3>Phones by budget</h3><div class="cw-pick-grid">'
               + "".join(phone_card(c, label) for label, cards in groups for c in cards) + "</div>")
     sizes = [p.name for p in sorted((output / "tvs").glob("*-inch")) if (p / "index.html").exists()]
@@ -312,7 +348,7 @@ def comparison_section(output: Path) -> str:
     catalogue = json.loads((output / "data/mobile_research_catalogue.json").read_text(encoding="utf-8"))
     pages = {p.name for p in (output / "phones").iterdir() if (p / "index.html").exists()}
     fresh = freshest_prices(output)
-    for _, pair in pick_phones([with_fresh_price(c, fresh) for c in catalogue["model_cards"]], pages):
+    for _, pair in pick_phones([with_exact_home_listing(with_fresh_price(c, fresh)) for c in catalogue["model_cards"]], pages):
         if len(pair) == 2:
             names = [f'{c["brand"]} {c["model"]}' for c in pair]
             cards.append((*names, "/#mobileResearchSearch?q=" + quote_plus(" vs ".join(names)), "Specs side by side"))
