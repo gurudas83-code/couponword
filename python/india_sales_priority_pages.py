@@ -164,12 +164,13 @@ def _detail(row):
         body = body.replace('</h1>', '</h1>' + '<section id="buyer-verdict"><h2>Who should buy the Redmi 15A 5G?</h2>\n<p>Consider it for everyday 5G and a maker-published update policy in an entry-level phone. Xiaomi India lists four years of Android updates and six years of security updates. The 6.9-inch display is HD+, not Full HD+.</p>\n<h3 id="buyer-variants">Which India variant?</h3><p>The India options are 4 GB + 64 GB, 4 GB + 128 GB and 6 GB + 128 GB. Choose 128 GB if you want room for more offline media and the 6 GB variant if you regularly switch among apps.</p>\n<h3 id="buyer-comparison">What else should you compare?</h3><p>Compare the <a href="/phones/india-sales-coverage-2026/vivo-y21-5g/">vivo Y21 5G</a> if quicker top-ups are more important. vivo lists 44 W, compared with 15 W on the Redmi; these are supported powers, not recharge time tests.</p>\n<details><summary>Is 7.5 W the regular charging speed?</summary><p>No. Xiaomi lists up to 7.5 W for wired reverse charging another device. Its supported input and bundled adapter are both 15 W.</p></details>\n<p><a href="https://www.mi.com/in/product/redmi-15a-5g/specs/">India manufacturer specifications</a> · <a href="https://www.vivo.com/in/products/param/y21-5g">Comparison source</a>.</p></section>', 1)
     if row["repository_model_key"] == "oppo|reno16 5g":
         from python.phone_buyer_rollout import RENO16_NOTE, render as render_buyer
+        from python.phone_public_price_checks import listing_price
         buyer_content = render_buyer(RENO16_NOTE, title, [], sheet, "", model_key=row["repository_model_key"])
         prefix, rest = body.split('<h1>', 1)
         _, rest = rest.split('</h1>', 1)
         market = rest.split('<h2>Important model and sales limitations</h2>', 1)[1]
         body = (prefix + f'<h1>{esc(title)} India: Specs, Variants &amp; Buying Guide</h1>'
-                + buyer_content + '<h2>India market research and limitations</h2>'
+                + listing_price(row["repository_model_key"]) + buyer_content + '<h2>India market research and limitations</h2>'
                 + '<p>Omdia named this phone or its series among Q3 2026 shipment drivers. This is not a bestseller rank or proof that a specific variant sold.</p>'
                 + market)
     content=doc(title+(" India buying guide and market research" if row["repository_model_key"] == "oppo|reno16 5g" else " India model research"),

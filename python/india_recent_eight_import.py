@@ -625,6 +625,9 @@ def _detail_page(card: dict) -> str:
         editorial = ""
     if card.get("detail_review"):
         intro, editorial = _manufacturer_editorial(card, name)
+    from python.phone_public_price_checks import listing_price
+    if verified_listing := listing_price(card["model_key"]):
+        price_note = verified_listing
     if card["model_key"] == "redmi|a5":
         status, editorial = _redmi_a5_editorial(card)
         intro = '<p>Specifications verified for both India variants.</p>' + status
@@ -761,6 +764,11 @@ def _detail_page(card: dict) -> str:
         note = REGIONAL_BUYER_NOTES[key]
         retail = [part.removeprefix("<li>") for part in links.split("</li>") if part]
         guide = render_buyer(note, name, retail, sheet, "", model_key=key)
+        if verified_listing:
+            heading = "<h2>Check today’s price and stock</h2>"
+            if heading not in guide:
+                raise ValueError(f"Retailer heading missing for {key}")
+            guide = guide.replace(heading, heading + verified_listing, 1)
         checked = _human_date(card["research_checked_at"])
         body = (
             '<p class="cr-crumb"><a href="/">Home</a> / <a href="' + HUB
@@ -780,6 +788,7 @@ def _detail_page(card: dict) -> str:
         "reported launch price and how it differs from the Rebel Pro."
         if rebel else name + " specifications for India, each linked to the maker's own India page, "
         "with retailer search links" + ("; dated vivo Store and Flipkart prices." if fold6
+                                        else "; includes a dated exact Flipkart listing price." if verified_listing
                                         else ". No price is shown until one is verified.")
     )
     html = doc(name + (" India: Buying Advice, Variants & Specs" if key in {"oppo|f35 5g", "oppo|f35 pro 5g"} else " — manufacturer-source India specifications"),
