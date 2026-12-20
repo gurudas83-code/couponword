@@ -20,11 +20,11 @@ class NewMobileVisibleTests(unittest.TestCase):
         market = import_eight()
         recent = build_recent()
         self.assertEqual((len(core["model_cards"]), len(market["model_cards"]),
-                          len(recent["model_cards"])), (232, 8, 17))
+                          len(recent["model_cards"])), (232, 8, 18))
         keys = [c["model_key"] for group in (core, market, recent) for c in group["model_cards"]]
         self.assertEqual(len(keys), len(set(keys)))
-        self.assertEqual(len(keys), 257)
-        self.assertEqual(len(APPROVED), 17)
+        self.assertEqual(len(keys), 258)
+        self.assertEqual(len(APPROVED), 18)
         self.assertTrue(THREE.issubset({c["model_key"] for c in recent["model_cards"]}))
         for card in recent["model_cards"]:
             self.assertTrue(card["recent_source_intake"])
@@ -54,7 +54,7 @@ class NewMobileVisibleTests(unittest.TestCase):
             self.skipTest("Run after approved public build")
         payload = json.loads((public / "data" / PUBLIC_DATA_NAME).read_text(encoding="utf-8"))
         self.assertEqual(payload["mode"], MODE)
-        self.assertEqual(len(payload["model_cards"]), 17)
+        self.assertEqual(len(payload["model_cards"]), 18)
         home = (public / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('id="indiaPhoneSources"', home)
         self.assertIn('href="/phones/"', home)
@@ -80,7 +80,7 @@ class NewMobileVisibleTests(unittest.TestCase):
         self.assertEqual(len(parser.keys), 6)
         self.assertEqual(len(set(parser.keys)), 6)
         self.assertEqual(len(parser.links), 6)
-        self.assertIn('25 recently added phones', section)
+        self.assertIn('26 recently added phones', section)
         self.assertNotIn('CW_HOME_RECENT_CARDS', section)
         self.assertIn('href="/phones/all/"', home)
         self.assertNotIn('India phone repository: all 268 phones', home)
