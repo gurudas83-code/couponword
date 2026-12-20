@@ -13,14 +13,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "owner_photo_pages.json"
 CAPTION = "In-store photo taken by Coupon World · colour shown is one of the India options"
+CAPTION_HI = "यह फ़ोटो Coupon World ने स्टोर में ख़ुद ली है · दिखाया गया रंग भारत में मिलने वाले रंगों में से एक है"
 _ILLUSTRATION = re.compile(r'<figure><img src="/assets/new-mobile-art/[a-z0-9-]+\.svg"[^>]*><figcaption>[^<]*</figcaption></figure>')
 
 
-def figure(photo: str, name: str) -> str:
+def figure(photo: str, name: str, hindi: bool = False) -> str:
+    from PIL import Image
+    with Image.open(ROOT / photo.lstrip("/")) as im:
+        w, h = im.size
     return ('<figure class="cw-owner-photo" style="margin:1rem 0;max-width:560px">'
-            f'<img src="{escape(photo, quote=True)}" width="1200" height="1200" loading="lazy" decoding="async" '
-            f'style="width:100%;height:auto;display:block;border-radius:12px" alt="In-store photo of {escape(name, quote=True)}">'
-            f'<figcaption>{CAPTION}</figcaption></figure>')
+            f'<img src="{escape(photo, quote=True)}" width="{w}" height="{h}" loading="lazy" decoding="async" '
+            f'style="width:100%;height:auto;display:block;border-radius:12px" alt="'
+            + (f'{escape(name, quote=True)} की स्टोर में ली गई फ़ोटो' if hindi else f'In-store photo of {escape(name, quote=True)}')
+            + f'"><figcaption>{CAPTION_HI if hindi else CAPTION}</figcaption></figure>')
 
 
 def inject(output: Path) -> int:
@@ -34,7 +39,7 @@ def inject(output: Path) -> int:
         html = page.read_text(encoding="utf-8")
         if photo in html:
             continue
-        fig = figure(photo, row["name"])
+        fig = figure(photo, row["name"], hindi=bool(re.search(r'<html[^>]+lang="hi', html)))
         replace = row.get("replace_img")
         if replace:
             pattern = re.compile(r'<img src="' + re.escape(replace) + r'"[^>]*>')

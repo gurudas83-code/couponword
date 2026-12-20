@@ -18,7 +18,8 @@ class OwnerPhotoPagesTests(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             self.assertEqual(html.count('class="cw-owner-photo"'), 1, route)
             self.assertIn(row["photo"], html)
-            self.assertIn("In-store photo taken by Coupon World", html)
+            caption = "Coupon World ने स्टोर में ख़ुद ली है" if route.startswith("/hi/") else "In-store photo taken by Coupon World"
+            self.assertIn(caption, html)
             self.assertNotIn("/assets/new-mobile-art/", html.split('class="cw-owner-photo"')[1][:400])
 
 
