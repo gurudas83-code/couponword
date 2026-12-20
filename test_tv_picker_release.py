@@ -86,7 +86,7 @@ class TVPickerRelease(unittest.TestCase):
         from python.tv_picker import card
         observed = tv_dated_prices()
         self.assertEqual(observed["55C6K"]["price"], 61990)
-        self.assertEqual(observed["55C6K"]["date"], "2026-11-05")
+        self.assertEqual(observed["55C6K"]["date"], "2026-12-20")
         self.assertEqual(observed["OLED55G6PLA"]["price"], 214990)
         self.assertEqual(observed["OLED55G6PLA"]["date"], "2026-12-18")
         self.assertEqual(observed["OLED55C6PLA"]["price"], 147490)
@@ -95,7 +95,7 @@ class TVPickerRelease(unittest.TestCase):
         rows = {row.get("code"): row for row in load_50_rows()}
         priced = card(rows["55C6K"], 0, "en")
         self.assertIn('data-dated-price="61990"', priced)
-        self.assertIn('datetime="2026-11-05"', priced)
+        self.assertIn('datetime="2026-12-20"', priced)
         self.assertIn("₹1,47,490", card(rows["OLED55C6PLA"], 1, "en"))
         self.assertIn("bright", use_tags(rows["OLED55G6PLA"]))
         for lang in ("en", "hi"):
