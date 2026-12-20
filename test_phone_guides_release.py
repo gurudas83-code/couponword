@@ -65,6 +65,30 @@ class ReleaseTests(unittest.TestCase):
                 self.assertNotIn('href="/hi/#mobileResearchSearch"', camera if hindi else "")
                 self.assertIn("इस बजट में OIS वाला विकल्प दर्ज नहीं" if hindi else "No verified OIS option", camera)
 
+    def test_exact_budget_recheck_reclassifies_crossing_without_claiming_stock(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from python.phone_guides import budget_band_preview, budget_public_price
+        offer = {"retailer": "flipkart", "currency": "INR", "availability": "in_stock",
+                 "retailer_product_id": "MOBHQDF4A4MWA6EE", "observed_at": "2026-12-06T12:00:00+00:00"}
+        variant = {"ram_gb": 4, "storage_gb": 64, "color": "Deccan Grey"}
+        card = {"model_key": "lava|virat v1", "brand": "Lava", "model": "Virat V1"}
+        url = "https://www.flipkart.com/-/p/-?pid=MOBHQDF4A4MWA6EE"
+        rows = [(9999.0, offer, variant, card, url)]
+        price, checked, _ = budget_public_price(9999.0, offer, variant, url)
+        self.assertEqual(price, 10499.0)
+        self.assertNotIn("availability", checked)
+        self.assertEqual(offer["availability"], "in_stock")
+        for changed in (dict(offer, retailer="amazon"), dict(offer, observed_at="2026-12-19")):
+            self.assertIs(budget_public_price(9999.0, changed, variant, url)[1], changed)
+        self.assertIs(budget_public_price(9999.0, offer, dict(variant, color="Silver"), url)[1], offer)
+        with TemporaryDirectory() as tmp, patch("python.phone_guides._observed_phone_rows", return_value=rows):
+            self.assertNotIn("Virat V1", budget_band_preview(Path(tmp), {"slug": "phones-under-10000"}))
+            actual = budget_band_preview(Path(tmp), {"slug": "phones-under-15000"})
+            self.assertIn("₹10,499", actual)
+            self.assertIn('datetime="2026-12-20"', actual)
+            self.assertNotIn("in stock", actual.lower())
+
     def test_tag_replaces_only_amazon_india(self):
         u=amazon_link('https://www.amazon.in/s?k=phone&tag=old-21&tag=other-21')
         self.assertEqual(parse_qs(urlsplit(u).query)['tag'],['guru07cc-21'])
