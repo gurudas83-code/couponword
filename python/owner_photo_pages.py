@@ -17,10 +17,7 @@ CAPTION_HI = "यह फ़ोटो Coupon World ने स्टोर मे�
 _ILLUSTRATION = re.compile(r'<figure><img src="/assets/new-mobile-art/[a-z0-9-]+\.svg"[^>]*><figcaption>[^<]*</figcaption></figure>')
 
 
-def figure(photo: str, name: str, hindi: bool = False) -> str:
-    from PIL import Image
-    with Image.open(ROOT / photo.lstrip("/")) as im:
-        w, h = im.size
+def figure(photo: str, name: str, hindi: bool = False, w: int = 1200, h: int = 1200) -> str:
     return ('<figure class="cw-owner-photo" style="margin:1rem 0;max-width:560px">'
             f'<img src="{escape(photo, quote=True)}" width="{w}" height="{h}" loading="lazy" decoding="async" '
             f'style="width:100%;height:auto;display:block;border-radius:12px" alt="'
@@ -39,7 +36,7 @@ def inject(output: Path) -> int:
         html = page.read_text(encoding="utf-8")
         if photo in html:
             continue
-        fig = figure(photo, row["name"], hindi=bool(re.search(r'<html[^>]+lang="hi', html)))
+        fig = figure(photo, row["name"], w=row.get("width", 1200), h=row.get("height", 1200), hindi=bool(re.search(r'<html[^>]+lang="hi', html)))
         replace = row.get("replace_img")
         if replace:
             pattern = re.compile(r'<img src="' + re.escape(replace) + r'"[^>]*>')
