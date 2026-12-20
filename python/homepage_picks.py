@@ -357,6 +357,29 @@ def tidy_late_blocks(markup: str, output: Path) -> str:
     return markup.replace("<!-- CW_HOME_ANSWERS_LINK -->", answers, 1)
 
 
+HINDI_SHORTCUTS = (
+    ("/hi/phones/", "फ़ोन कैटलॉग"),
+    ("/hi/answers/", "खरीद के सवाल"),
+    ("/hi/guides/phone-budget-guides/", "बजट गाइड"),
+    ("/hi/tvs/tv-size-calculator/", "TV साइज़ कैलकुलेटर"),
+)
+
+
+def hindi_shortcuts(output: Path) -> str:
+    """Emit ordinary HTML links only after all their generated routes exist."""
+    for path, _ in HINDI_SHORTCUTS:
+        if not (output / path.strip("/") / "index.html").is_file():
+            raise RuntimeError(f"Missing homepage Hindi shortcut target: {path}")
+    links = "".join(
+        f'<li><a class="cw-chip-link" href="{path}" hreflang="hi-IN">{label}</a></li>'
+        for path, label in HINDI_SHORTCUTS
+    )
+    return ('<section class="cw-hindi-shortcuts" id="hindi-shortcuts" lang="hi" '
+            'aria-labelledby="hindi-shortcuts-title">'
+            '<h2 id="hindi-shortcuts-title">हिंदी में खोजें</h2>'
+            f'<ul>{links}</ul></section>')
+
+
 def inject(output: Path) -> None:
     index = output / "index.html"
     markup = index.read_text(encoding="utf-8")
@@ -386,7 +409,8 @@ def inject(output: Path) -> None:
         shortcut = f'<a href="{hindi_5g_guide}" lang="hi">₹30,000 से कम के 5G फ़ोन · हिंदी →</a>'
         markup = markup.replace(budget_group, budget_group + "\n            " + shortcut, 1)
     markup = tidy_late_blocks(markup, output)
-    for marker, content in (("<!-- CW_HOME_BRANDS -->", brand_row(output)),
+    for marker, content in (("<!-- CW_HOME_HINDI_SHORTCUTS -->", hindi_shortcuts(output)),
+                            ("<!-- CW_HOME_BRANDS -->", brand_row(output)),
                             ("<!-- CW_HOME_COMPARE -->", comparison_section(output)),
                             ("<!-- CW_HOME_UPCOMING -->", upcoming_row(output))):
         if markup.count(marker) != 1:
