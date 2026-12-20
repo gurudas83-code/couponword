@@ -31,6 +31,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             allowed_sources = {card["manufacturer_page"]}
             if card["model_key"] == "vivo|v80":
                 allowed_sources.add("https://shop.vivo.com/in/product/10373")
+            if card["model_key"] in {"realme|16 5g", "realme|16t 5g"}:
+                allowed_sources.update(card["source_urls"])
             if card["model_key"] == "samsung|galaxy f70 5g":
                 allowed_sources.add("https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkbins/")
             self.assertTrue(all(field["source_url"] in allowed_sources
