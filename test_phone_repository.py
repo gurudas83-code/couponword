@@ -75,6 +75,24 @@ class PhoneRepositoryTests(unittest.TestCase):
         self.assertEqual(asset[8:12], b"WEBP")
         self.assertLess(len(asset), 25_000)
 
+    def test_store_photos_match_exact_cards_and_resolve(self):
+        from python.phone_repository import OWNER_CARD_PHOTOS, OWNER_PHOTO_DETAIL_LINKS
+        self.assertEqual(len(OWNER_CARD_PHOTOS), 10)
+        for key, (asset, width, height) in OWNER_CARD_PHOTOS.items():
+            entry = self.directory["phones"][key]
+            marker = f'data-name="{entry["name"].casefold()}">'
+            card = self.html.split(marker, 1)[1].split("</article>", 1)[0]
+            path = f"/assets/phone-photos/{asset}"
+            self.assertEqual(self.html.count(f'src="{path}"'), 1)
+            self.assertIn(f'src="{path}"', card)
+            self.assertIn(f'width="{width}" height="{height}" loading="lazy"', card)
+            self.assertTrue((PUBLIC / path.lstrip("/")).is_file(), asset)
+            if key in OWNER_PHOTO_DETAIL_LINKS:
+                target = OWNER_PHOTO_DETAIL_LINKS[key][0]
+                self.assertIn(f'href="{target}"', card)
+                self.assertIn(path, (PUBLIC / target.strip("/") / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("oppo-a6x-5g.jpg", self.html)
+
     def test_reachable_indexable_and_not_a_ranking(self):
         self.assertIn('name="robots" content="index,follow', self.html)
         self.assertIn("https://coupon-world.in/phones/all/", (PUBLIC / "sitemap.xml").read_text(encoding="utf-8"))
