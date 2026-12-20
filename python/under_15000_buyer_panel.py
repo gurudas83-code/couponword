@@ -4,7 +4,7 @@ from html import escape
 # Price and listing dates are explicit; these are not checkout or bank-offer promises.
 # The retailer URLs refer to the indicated India options, not generic store searches.
 ROWS = (
-    ("moto-g45-5g", "Moto G45 5G", "8 GB / 128 GB · Brilliant Green", 11999, "2026-12-12",
+    ("moto-g45-5g", "Moto G45 5G", "8 GB / 128 GB · Brilliant Green", 11999, "2026-12-20",
      "Price checked on Flipkart; stock and delivery PIN not verified", "More physical RAM for less",
      "Snapdragon 6s Gen 3", "6.5-inch HD+ IPS LCD · 120 Hz", "Comparable HBM not stated",
      "5,000 mAh · up to 18 W", "Charger included: 20 W adapter and cable listed; case not confirmed",
@@ -12,7 +12,7 @@ ROWS = (
      "Consider it for 8 GB RAM and stereo speakers. The 120 Hz screen is still HD+, and this Motorola has a shorter published update commitment than many newer models.",
      "https://www.motorola.in/smartphones-moto-g-45-5g/p?skuId=536",
      "https://www.flipkart.com/motorola-g45-5g-brilliant-green-128-gb/p/itm4f3bbebe58a57"),
-    ("realme-p1-5g", "realme P1 5G", "6 GB / 128 GB · Feather Blue", 13999, "2026-12-12",
+    ("realme-p1-5g", "realme P1 5G", "6 GB / 128 GB · Feather Blue", 13999, "2026-12-20",
      "Price checked on Flipkart; stock and delivery PIN not verified", "AMOLED without using the full budget",
      "Dimensity 7050", "6.67-inch FHD+ AMOLED · up to 120 Hz", "2,000 nits local peak (realme); HBM not stated",
      "5,000 mAh typical · 45 W", "Charger included: 45 W adapter, cable, case and screen film listed",
