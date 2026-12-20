@@ -35,7 +35,13 @@ def inject(output: Path) -> int:
         if photo in html:
             continue
         fig = figure(photo, row["name"])
-        if _ILLUSTRATION.search(html):
+        replace = row.get("replace_img")
+        if replace:
+            pattern = re.compile(r'<img src="' + re.escape(replace) + r'"[^>]*>')
+            html, n = pattern.subn(fig.replace("\\", "\\\\"), html, count=1)
+            if not n:
+                raise ValueError("placeholder image not found for owner photo: " + route)
+        elif _ILLUSTRATION.search(html):
             html = _ILLUSTRATION.sub(fig, html, count=1)
         else:
             html, n = re.subn(r"(</h1>)", r"\1" + fig.replace("\\", "\\\\"), html, count=1)

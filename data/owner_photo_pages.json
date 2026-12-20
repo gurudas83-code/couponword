@@ -1,5 +1,11 @@
 {
-  "/phones/india-market-demand-q3-2026/oppo-reno16-5g/": {"photo": "/assets/phone-photos/oppo-reno16-5g.jpg", "name": "OPPO Reno16 5G"},
-  "/phones/under-15000/oppo-a6x-5g/": {"photo": "/assets/phone-photos/oppo-a6x-5g.jpg", "name": "OPPO A6x 5G"},
-  "/phones/india-sales-coverage-2026/oppo-a6x-5g/": {"photo": "/assets/phone-photos/oppo-a6x-5g.jpg", "name": "OPPO A6x 5G"}
+  "/phones/india-market-demand-q3-2026/oppo-reno16-5g/": {
+    "photo": "/assets/phone-photos/oppo-reno16-5g.jpg",
+    "name": "OPPO Reno16 5G"
+  },
+  "/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/": {
+    "photo": "/assets/phone-photos/realme-c83-5g.jpg",
+    "name": "realme C83 5G",
+    "replace_img": "../../assets/images/categories/mobiles.svg"
+  }
 }
