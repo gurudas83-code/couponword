@@ -1221,7 +1221,7 @@ def run(root: Path):
                             saved = page.locator("#g45-saved-store-price")
                             assert saved.get_attribute("open") is None and not saved.locator("p").is_visible()
                             saved.locator("summary").press("Enter")
-                            assert saved.locator('time[datetime="2026-12-12"]').is_visible()
+                            assert saved.locator('time[datetime="2026-12-20"]').is_visible()
                             assert "₹11,999" in saved.inner_text() and "not today’s price" in saved.inner_text()
                             assert page.locator("#g45-launch-prices").get_attribute("open") is None
                             assert page.locator("#box-and-protection").evaluate("(e) => e.parentElement.id") == "g45-ownership"
@@ -1255,7 +1255,7 @@ def run(root: Path):
                             )
                             assert prices.locator("time").evaluate_all(
                                 "(nodes)=>nodes.map(n=>n.dateTime)"
-                            ) == (["2026-12-12"] if slug == "realme-p1-5g" else ["2026-12-12", "2026-12-05"])
+                            ) == (["2026-12-20"] if slug == "realme-p1-5g" else ["2026-12-12", "2026-12-05"])
                             spec = page.locator("#india-phone-evidence-audit")
                             assert spec.get_attribute("open") is None
                             spec.locator(":scope > summary").press("Enter")
