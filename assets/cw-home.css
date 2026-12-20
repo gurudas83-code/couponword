@@ -202,3 +202,11 @@ body.cw-home .cw-disclaimer-who a{text-decoration:underline}
 .cw-brand-row a.cw-brand-all{color:#0b5f59;border-color:#0b736c}
 /* five across only where the amounts fit inside their buttons */
 @media(min-width:721px) and (max-width:1240px){body.cw-home .mobile-budget-chips{grid-template-columns:repeat(3,minmax(0,1fr))}body.cw-home .mobile-budget-chips .cw-chip-link{grid-column:span 1}body.cw-home .mobile-budget-chips .cw-chip-link+.cw-chip-link{grid-column:1/-1}}
+
+
+/* Permanent HTML shortcuts to Hindi buyer resources. */
+body.cw-home .cw-hindi-shortcuts{margin-block:1rem;padding:.75rem;border:1px solid #cbd9e7;border-radius:12px;background:#f1faf8;color:#183744}
+body.cw-home .cw-hindi-shortcuts h2{margin:0 0 .5rem;font-size:1.05rem;line-height:1.45;color:#183744}
+body.cw-home .cw-hindi-shortcuts ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+body.cw-home .cw-hindi-shortcuts .cw-chip-link{box-sizing:border-box;width:100%;padding:5px 7px;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+body.cw-home .cw-hindi-shortcuts .cw-chip-link:focus-visible{outline:2px solid #174075;outline-offset:2px}
