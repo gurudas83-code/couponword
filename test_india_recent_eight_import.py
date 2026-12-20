@@ -73,13 +73,16 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             for model in ("Samsung Galaxy F70 5G", "REDMI 17C 5G", "realme P4s Lite"):
                 self.assertIn(model, html)
             self.assertIn('rel="canonical"', html)
-            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 13)
+            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 11)
+            self.assertEqual(html.count("In-store photo taken by Coupon World"), 2)
             for card in payload["model_cards"]:
                 if card["model_key"] in {"redmi|a5", "vivo|x500 pro max"}:
                     self.assertIn("Illustration · not a photo of this model", html)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
                 image = f"assets/phone-illustrations/recent-india-pairs/{slug}.webp"
+                if card["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
+                    image = f"assets/phone-photos/{slug}.webp"
                 if card["model_key"] != "motorola|signature 27":
                     self.assertIn(f'src="/{image}"', html)
                     self.assertTrue((Path(folder) / image).is_file())
@@ -111,6 +114,9 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                                    'name="robots" content="noindex,follow"', "data-research-art"):
                         self.assertIn(marker, content)
                     self.assertNotIn("AI-generated illustration", content)
+                    slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
+                    self.assertIn(f'src="/assets/phone-photos/{slug}.webp"', content)
+                    self.assertIn("In-store photo taken by Coupon World", content)
                     self.assertGreaterEqual(content.count('class="spec-source-mark"'), 12)
                     continue
                 slug = card["detail_url"].rstrip("/").rsplit("/", 1)[-1]
