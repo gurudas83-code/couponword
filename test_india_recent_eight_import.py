@@ -8,7 +8,7 @@ from pathlib import Path
 from python.india_recent_eight_import import APPROVED, MODE, build_recent, publish_recent
 
 
-OWNER_PHOTO_KEYS = {"oppo|f35 5g", "oppo|f35 pro 5g", "realme|16 5g", "realme|16t 5g", "oppo|find x10 pro max"}
+OWNER_PHOTO_KEYS = {"oppo|f35 5g", "oppo|f35 pro 5g", "realme|16 5g", "realme|16t 5g", "oppo|find x10 pro max", "oppo|find x10"}
 
 
 class RecentIndiaPhonesTests(unittest.TestCase):
@@ -79,8 +79,8 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             for model in ("Samsung Galaxy F70 5G", "REDMI 17C 5G", "realme P4s Lite"):
                 self.assertIn(model, html)
             self.assertIn('rel="canonical"', html)
-            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 10)
-            self.assertEqual(html.count("In-store photo taken by Coupon World"), 5)
+            self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 9)
+            self.assertEqual(html.count("In-store photo taken by Coupon World"), 6)
             for card in payload["model_cards"]:
                 if card["model_key"] in {"redmi|a5", "vivo|x500 pro max", "vivo|v70 fe"}:
                     self.assertIn("Illustration · not a photo of this model", html)
