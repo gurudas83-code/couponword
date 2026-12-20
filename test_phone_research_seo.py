@@ -696,7 +696,7 @@ class ResearchSeoTests(unittest.TestCase):
         spec = page.split('id="india-phone-evidence-audit"', 1)[1].split("</details>", 1)[0]
         self.assertGreaterEqual(spec.count("spec-group-title"), 4)
         self.assertIn('spec-source-mark', spec)
-        for token in ("₹14,999", "2026-12-12", "₹16,999", "2026-12-05", "itm59a079d57519a",
+        for token in ("₹14,999", "2026-12-20", "₹16,999", "2026-12-05", "itm59a079d57519a",
                       "itmf2e9e7e09f237", "variant selector reference; above budget", "1080p at 30 fps",
                       "fields in the", "id=\"box-and-protection\"", "global POCO sheet"):
             self.assertIn(token, page)

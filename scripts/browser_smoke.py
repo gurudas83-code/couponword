@@ -1255,7 +1255,7 @@ def run(root: Path):
                             )
                             assert prices.locator("time").evaluate_all(
                                 "(nodes)=>nodes.map(n=>n.dateTime)"
-                            ) == (["2026-12-20"] if slug == "realme-p1-5g" else ["2026-12-12", "2026-12-05"])
+                            ) == (["2026-12-20"] if slug == "realme-p1-5g" else ["2026-12-20", "2026-12-05"])
                             spec = page.locator("#india-phone-evidence-audit")
                             assert spec.get_attribute("open") is None
                             spec.locator(":scope > summary").press("Enter")
