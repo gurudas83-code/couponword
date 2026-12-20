@@ -1,0 +1,46 @@
+"""Place Coupon World's own in-store phone photos on pages that lack a model photo.
+
+Photos are taken by the site owner in retail stores; captions say so. A generic
+illustration figure on the same page is replaced, never shown alongside.
+"""
+from __future__ import annotations
+
+import json
+import re
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "data" / "owner_photo_pages.json"
+CAPTION = "In-store photo taken by Coupon World · colour shown is one of the India options"
+_ILLUSTRATION = re.compile(r'<figure><img src="/assets/new-mobile-art/[a-z0-9-]+\.svg"[^>]*><figcaption>[^<]*</figcaption></figure>')
+
+
+def figure(photo: str, name: str) -> str:
+    return ('<figure class="cw-owner-photo" style="margin:1rem 0;max-width:560px">'
+            f'<img src="{escape(photo, quote=True)}" width="1200" height="1200" loading="lazy" decoding="async" '
+            f'style="width:100%;height:auto;display:block;border-radius:12px" alt="In-store photo of {escape(name, quote=True)}">'
+            f'<figcaption>{CAPTION}</figcaption></figure>')
+
+
+def inject(output: Path) -> int:
+    rows = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    done = 0
+    for route, row in rows.items():
+        page = output / route.strip("/") / "index.html"
+        photo = row["photo"]
+        if not page.is_file() or not (ROOT / photo.lstrip("/")).is_file():
+            raise ValueError("owner photo page or asset missing: " + route)
+        html = page.read_text(encoding="utf-8")
+        if photo in html:
+            continue
+        fig = figure(photo, row["name"])
+        if _ILLUSTRATION.search(html):
+            html = _ILLUSTRATION.sub(fig, html, count=1)
+        else:
+            html, n = re.subn(r"(</h1>)", r"\1" + fig.replace("\\", "\\\\"), html, count=1)
+            if not n:
+                raise ValueError("no h1 for owner photo: " + route)
+        page.write_text(html, encoding="utf-8")
+        done += 1
+    return done

@@ -31,5 +31,15 @@
     "height": 650,
     "resized": true,
     "title": "Front view of a store display"
+  },
+  "oppo|a6x 5g": {
+    "url": "/assets/phone-photos/oppo-a6x-5g.jpg",
+    "source": "https://coupon-world.in/guides/about-coupon-world/",
+    "author": "Coupon World (in-store photo, Dec 2026)",
+    "license": "Coupon World original photo",
+    "license_url": "https://coupon-world.in/guides/about-coupon-world/",
+    "owner_photo": true,
+    "width": 1200,
+    "height": 1200
   }
 }
