@@ -20,7 +20,7 @@ ROWS = (
      "Consider it for sharper small text and the included 45 W charger. It lacks an ultrawide; confirm the remaining software support before buying older stock.",
      "https://www.realme.com/in/realme-p1-5g/specs",
      "https://www.flipkart.com/realme-p1-5g-feather-blue-128-gb/p/itmae4447062b5b5"),
-    ("poco-m7-pro-5g", "POCO M7 Pro 5G", "6 GB / 128 GB · Lunar Dust", 14999, "2026-12-12",
+    ("poco-m7-pro-5g", "POCO M7 Pro 5G", "6 GB / 128 GB · Lunar Dust", 14999, "2026-12-20",
      "Price checked on Flipkart; stock and delivery PIN not verified", "OIS main camera and an AMOLED screen",
      "Dimensity 7025-Ultra", "6.67-inch FHD+ AMOLED · up to 120 Hz", "1,200 nits HBM; 2,100 peak (POCO global spec)",
      "5,110 mAh · up to 45 W", "Charger included: 45 W adapter, cable and case listed",
