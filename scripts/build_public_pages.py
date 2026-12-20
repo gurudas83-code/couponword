@@ -874,6 +874,8 @@ def build(output: Path) -> Path:
             page.write_text(updated, encoding="utf-8")
             rewritten_search_links += count
     print("Shareable phone search links:", rewritten_search_links, "use in-page fragments")
+    from python.owner_photo_pages import inject as inject_owner_photos
+    print("Owner in-store photos placed on pages:", inject_owner_photos(output))
     from python.footer_disclaimer import inject as inject_disclaimer
     print("Footer disclaimer added to pages:", inject_disclaimer(output))
     _validate_public_content(output)
