@@ -248,6 +248,42 @@ def _press_photo(model_key: str) -> str:
     )
 
 
+# Exact identity only. These ten assets are Coupon World's store photos,
+# not illustrations or retailer images. Keep the official Pixel asset separate.
+OWNER_CARD_PHOTOS = {
+    "oppo|f35 5g": ("oppo-f35-5g.webp", 1200, 1200),
+    "oppo|f35 pro 5g": ("oppo-f35-pro-5g.webp", 1200, 1200),
+    "oppo|find x10": ("oppo-find-x10.webp", 1200, 1200),
+    "oppo|find x10 pro max": ("oppo-find-x10-pro-max.webp", 1200, 1200),
+    "oppo|reno16 5g": ("oppo-reno16-5g.jpg", 1200, 1200),
+    "oppo|reno16c 5g": ("oppo-reno16c-5g.jpg", 1200, 1200),
+    "realme|16 5g": ("realme-16-5g.webp", 1200, 1200),
+    "realme|16t 5g": ("realme-16t-5g.webp", 1200, 1200),
+    "realme|c83 5g": ("realme-c83-5g.jpg", 1200, 1200),
+    "samsung|galaxy a37 5g": ("samsung-galaxy-a37-5g.jpg", 660, 880),
+}
+OWNER_PHOTO_DETAIL_LINKS = {
+    "oppo|reno16 5g": ("/phones/india-market-demand-q3-2026/oppo-reno16-5g/", "View this phone’s model page"),
+    "realme|c83 5g": ("/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/", "View the 4 GB / 64 GB product page"),
+}
+
+
+def _owner_card_photo(phone: dict) -> str:
+    for key in phone["keys"]:
+        if photo := OWNER_CARD_PHOTOS.get(key):
+            asset, width, height = photo
+            detail = OWNER_PHOTO_DETAIL_LINKS.get(key)
+            link = f' <a href="{esc(detail[0])}">{esc(detail[1])}</a>' if detail else ""
+            return (
+                '<figure class="repo-owner-photo" style="margin:.25rem 0">'
+                f'<img src="/assets/phone-photos/{esc(asset)}" alt="In-store photo of {esc(phone["name"])}" '
+                f'width="{width}" height="{height}" loading="lazy" decoding="async" '
+                'style="display:block;width:min(100%,10rem);height:auto">'
+                f'<figcaption>In-store photo by Coupon World.{link}</figcaption></figure>'
+            )
+    return ""
+
+
 def page(phones: list[dict]) -> str:
     brands: dict[str, list[dict]] = {}
     for phone in phones:
@@ -272,7 +308,7 @@ def page(phones: list[dict]) -> str:
                     f'<a class="repo-open" href="/?q={esc(re.sub(" ", "+", p["name"]))}#mobileResearchSearch">Open in phone search →</a>')
             old = "".join(f'<span id="{esc(a)}"></span>' for a in sorted(set(p["anchors"]) - {p["anchor"]}))
             rows.append(f'<article class="repo-phone" id="{esc(p["anchor"])}" data-name="{esc(p["name"].casefold())}">'
-                        f'{old}<h3>{title}</h3>{_press_photo(p["model_key"])}<ul class="repo-facts">{facts}</ul>{price}{more}</article>')
+                        f'{old}<h3>{title}</h3>{_press_photo(p["model_key"])}{_owner_card_photo(p)}<ul class="repo-facts">{facts}</ul>{price}{more}</article>')
         sections.append(f'<section class="repo-brand" id="brand-{slug(brand)}"><h2>{esc(brand)} '
                         f'<small>{len(items)} {"phone" if len(items) == 1 else "phones"}</small></h2><div class="repo-grid">{"".join(rows)}</div></section>')
     with_page = sum(1 for p in phones if p["url"])
