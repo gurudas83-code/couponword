@@ -123,6 +123,37 @@ def _observed_phone_rows(destination):
     return observed
 
 
+# Exact Flipkart public base price observations checked 20 December IST.
+# Used only in dated budget-band cards; never edits the stock/API archive.
+_BUDGET_PUBLIC_CHECKS = {
+    "MOBH9AS4FA5RUHSY": (13999, 4, 128, "Lit Violet"),
+    "MOBH9YKVEHBDSPCF": (15232, 4, 64, "Light Gray"),
+    "MOBHDEYCZHZJWCNH": (14935, 4, 64, "Blazing Black"),
+    "MOBHHH5TUZSFP75H": (17499, 4, 128, "Champagne Gold"),
+    "MOBHHTAUEZHBNGAQ": (16999, 4, 128, "Blitz Blue"),
+    "MOBHNSAGKCHVH7ST": (9299, 3, 64, "Kolar Gold"),
+    "MOBHPSCQMYZADJ7Z": (14479, 4, 64, "Regal Gold"),
+    "MOBHQDF4A4MWA6EE": (10499, 4, 64, "Deccan Grey"),
+    "MOBHQDFAP3AAZUFG": (14999, 6, 128, "Sikkim Midnight"),
+    "MOBHZGPPCXREAUTN": (13499, 4, 64, "Arya Blue"),
+}
+
+
+def budget_public_price(price, offer, row, link):
+    sku = str(offer.get("retailer_product_id", "")).strip()
+    listing = _BUDGET_PUBLIC_CHECKS.get(sku)
+    if not listing or str(offer.get("retailer", "")).casefold() != "flipkart":
+        return price, offer, link
+    observed = re.search(r"\d{4}-\d{2}-\d{2}", str(offer.get("observed_at", "")))
+    current, ram, storage, color = listing
+    if (not observed or observed.group() > "2026-12-13" or row.get("ram_gb") != ram
+            or row.get("storage_gb") != storage or str(row.get("color", "")).casefold() != color.casefold()):
+        return price, offer, link
+    original = dict(offer, observed_at="2026-12-20T21:02:00+05:30", price=current)
+    original.pop("availability", None)
+    return float(current), original, f"https://www.flipkart.com/-/p/-?pid={sku}"
+
+
 def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False):
     """Render only the matching price band at the guide's stable fragment."""
     from python.phone_research_pages import model_title, slug_for
@@ -134,6 +165,7 @@ def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False)
     prefix = "/hi" if hindi else ""
     candidates = []
     for price, offer, row, card, link in _observed_phone_rows(destination):
+        price, offer, link = budget_public_price(price, offer, row, link)
         if not floor <= price < cap or offer.get("currency") != "INR":
             continue
         if not all(type(row.get(k)) is int and row[k] > 0 for k in ("ram_gb", "storage_gb")):
