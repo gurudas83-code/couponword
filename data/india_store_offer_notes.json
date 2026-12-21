@@ -131,6 +131,28 @@
       "store": "Croma",
       "pin": "400049",
       "checked": "2026-12-21"
+    },
+    {
+      "kind": "phone",
+      "key": "samsung-galaxy-a36-5g",
+      "detail": "/phones/samsung-galaxy-a36-5g/",
+      "variant": "8 GB + 128 GB · Awesome Lavender",
+      "amount": 33999,
+      "url": "https://www.croma.com/samsung-galaxy-a36-5g-8gb-ram-128gb-awesome-lavender-/p/314448",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "tv",
+      "key": "75NU885",
+      "detail": "/tvs/lg-75nu885/",
+      "variant": "75″ · 75NU885BPLA",
+      "amount": 93490,
+      "url": "https://www.croma.com/lg-nanocell-ai-nu885-190-cm-75-inch-4k-ultra-hd-smart-webos-tv-with-intelligent-voice-recognition-2026-model-/p/323188",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
     }
   ],
   "bank": [

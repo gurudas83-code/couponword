@@ -1,0 +1,40 @@
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from python.indexed_route_prices import block, k14x, publish_indexed_price_references, tv75
+
+
+class IndexedPriceReferencesTest(unittest.TestCase):
+    def test_samsung_amounts_and_variants(self):
+        text = block(["Galaxy A36 5G", "Galaxy A56 5G"], True)
+        for word in ("₹29,999", "₹34,299", "₹32,999", "₹41,999", "₹33,999", "8 GB / 128 GB",
+                     "314448", "314442", "400049"):
+            self.assertIn(word, text)
+        self.assertIn("Amazon पर 8/128 खोजें</a>", text)
+        self.assertIn("कीमत सत्यापित नहीं", text)
+
+    def test_tv_and_phone_noncomparable_offers(self):
+        self.assertIn("₹93,490", tv75(False))
+        self.assertIn("75NU885BPLA", tv75(False))
+        self.assertIn("₹99,999", tv75(True))
+        self.assertIn("₹72,999", tv75(True))
+        self.assertNotIn("₹2,54,990", tv75(False))
+        self.assertIn("not the 4 GB / 64 GB listing", k14x(False))
+        self.assertIn("₹14,999", k14x(False))
+
+    def test_unrelated_route_and_crawl_flags_unchanged(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            def page(rel, body):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('<head><meta name="robots" content="noindex,follow"></head><main>' + body + '</main>')
+                return p
+            relevant = page("answers/galaxy-a36-vs-galaxy-a56/index.html", "Pair")
+            unrelated = page("answers/index.html", "Answers")
+            expected = unrelated.read_text()
+            self.assertEqual(publish_indexed_price_references(root), 1)
+            self.assertIn('content="noindex,follow"', relevant.read_text())
+            self.assertEqual(unrelated.read_text(), expected)
+            self.assertEqual(publish_indexed_price_references(root), 0)

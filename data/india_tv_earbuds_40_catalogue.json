@@ -4308,21 +4308,21 @@
         },
         "croma": {
           "price_inr": 7864,
-          "checked_at": "2026-12-19",
+          "checked_at": "2026-12-21",
           "observation_source_url": "https://www.croma.com/oneplus-buds-pro-3-tws-earbuds-with-adaptive-noise-cancellation-ip55-dust-resistant-fast-charging-midnight-opus-/p/310642",
           "retailer_research_url": "https://www.croma.com/oneplus-buds-pro-3-tws-earbuds-with-adaptive-noise-cancellation-ip55-dust-resistant-fast-charging-midnight-opus-/p/310642",
           "link_scope": "EXACT_MODEL_LISTING_RESEARCH_NOT_LIVE_OFFER",
           "price_status": "DATED_PUBLIC_LISTING_OBSERVATION",
-          "price_note": "OnePlus Buds Pro 3, Midnight Opus, product 310642. Listed price including tax. Availability varies by PIN.",
+          "price_note": "OnePlus Buds Pro 3, Midnight Opus, product 310642. Listed price including tax, observed for PIN 400049. Availability varies by PIN.",
           "stock_status": "UNKNOWN",
           "live_offer": false,
           "checkout_eligible": false,
           "exact_model_link_verified": true,
           "link_audit_status": "EXACT_MODEL_AND_COLOUR_CORROBORATED",
-          "link_audit_date": "2026-12-19",
+          "link_audit_date": "2026-12-21",
           "link_evidence_url": "https://www.croma.com/oneplus-buds-pro-3-tws-earbuds-with-adaptive-noise-cancellation-ip55-dust-resistant-fast-charging-midnight-opus-/p/310642",
           "price_variant": "Midnight Opus",
-          "delivery_note": "Croma showed no delivery to PIN 400049."
+          "delivery_note": "Delivery not confirmed in the 21 Dec listing check. On 19 Dec Croma showed no delivery to PIN 400049."
         }
       },
       "product_status": "RESEARCH_ONLY",

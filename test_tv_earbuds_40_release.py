@@ -112,7 +112,7 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
                 snippet = html.split('href="' + row["retailer_research_url"] + '"', 1)[1].split('<a ', 1)[0]
                 self.assertIn(value, snippet)
                 self.assertIn("Midnight Opus", snippet)
-                self.assertIn("21 Dec 2026" if store == "flipkart" else "19 Dec 2026", snippet)
+                self.assertIn("21 Dec 2026", snippet)
                 if store == "croma":
                     self.assertIn("no delivery to PIN 400049", snippet)
 
