@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @lru_cache(maxsize=1)
 def photos():
-    from python.phone_repository import OWNER_CARD_PHOTOS
+    from python.owner_phone_photos import load
     registry = {}
     for f in ("mobile_model_photos.json", "mobile_intake_model_photos.json"):
         for key, row in json.loads((ROOT / "data" / f).read_text(encoding="utf-8")).items():
@@ -19,8 +19,8 @@ def photos():
             if source.hostname == "commons.wikimedia.org" and licence.hostname == "creativecommons.org":
                 if all(k in row for k in ("url", "author", "license", "width", "height")):
                     registry[key] = row
-    for key, (file, width, height) in OWNER_CARD_PHOTOS.items():
-        registry[key] = dict(url="/assets/phone-photos/"+file, width=width, height=height, owner=True)
+    for key, row in load(ROOT).items():
+        registry[key] = dict(url=row["url"], width=row["width"], height=row["height"], owner=True)
     return registry
 
 

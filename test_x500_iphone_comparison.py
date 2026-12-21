@@ -37,6 +37,13 @@ class FlagshipComparisonPublisherTest(unittest.TestCase):
             comparison = (root / routes[2]).read_text(encoding="utf-8")
             self.assertIn('name="robots" content="index,follow"', vivo)
             self.assertIn("https://www.vivo.com/in/products/x500-pro", vivo)
+            vivo_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', vivo).group(1))
+            self.assertEqual(vivo_ld["@type"], "WebPage")
+            self.assertEqual(vivo_ld["url"], "https://coupon-world.in/phones/vivo-x500-pro/")
+            self.assertTrue({"offers", "review", "aggregateRating"}.isdisjoint(vivo_ld))
+            self.assertIn("₹1,49,999", vivo)
+            comparison_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', comparison).group(1))
+            self.assertEqual(comparison_ld["@type"], "Article")
             for value in ('id="buyer-comparison"', '64 MP stabilized telephoto', '12 GB + 256 GB',
                           '192 g Eternal Black', '197 g for Apex Orange', 'extender is sold separately',
                           'href="/phones/vivo-x200-pro/"', 'href="/phones/new-india-mobiles/vivo-x500-pro-max/"'):

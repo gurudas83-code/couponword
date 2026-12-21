@@ -442,16 +442,6 @@
     "width": 330,
     "height": 440
   },
-  "samsung|galaxy a37 5g": {
-    "url": "/assets/phone-photos/samsung-galaxy-a37-5g.jpg",
-    "source": "https://coupon-world.in/guides/about-coupon-world/",
-    "author": "Coupon World (in-store photo, 20 Dec 2026)",
-    "license": "Coupon World original photo",
-    "license_url": "https://coupon-world.in/guides/about-coupon-world/",
-    "owner_photo": true,
-    "width": 660,
-    "height": 880
-  },
   "samsung|galaxy a55 5g": {
     "url": "/assets/phone-photos/samsung-galaxy-a55-5g.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A55_5G_2024.jpg",
@@ -609,35 +599,5 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "width": 330,
     "height": 440
-  },
-  "oppo|reno16 5g": {
-    "url": "/assets/phone-photos/oppo-reno16-5g.jpg",
-    "source": "https://coupon-world.in/guides/about-coupon-world/",
-    "author": "Coupon World (in-store photo, Dec 2026)",
-    "license": "Coupon World original photo",
-    "license_url": "https://coupon-world.in/guides/about-coupon-world/",
-    "owner_photo": true,
-    "width": 1200,
-    "height": 1200
-  },
-  "oppo|reno16c 5g": {
-    "url": "/assets/phone-photos/oppo-reno16c-5g.jpg",
-    "source": "https://coupon-world.in/guides/about-coupon-world/",
-    "author": "Coupon World (in-store photo, Dec 2026)",
-    "license": "Coupon World original photo",
-    "license_url": "https://coupon-world.in/guides/about-coupon-world/",
-    "owner_photo": true,
-    "width": 1200,
-    "height": 1200
-  },
-  "realme|c83 5g": {
-    "url": "/assets/phone-photos/realme-c83-5g.jpg",
-    "source": "https://coupon-world.in/guides/about-coupon-world/",
-    "author": "Coupon World (in-store photo, Dec 2026)",
-    "license": "Coupon World original photo",
-    "license_url": "https://coupon-world.in/guides/about-coupon-world/",
-    "owner_photo": true,
-    "width": 1200,
-    "height": 1200
   }
 }

@@ -80,6 +80,16 @@ class MobileResearchInventoryVisibilityTests(unittest.TestCase):
     def test_public_images_require_explicit_rights_clearance(self):
         payload = build_public_catalogue(ROOT)
         registry = json.loads((ROOT / "data/mobile_model_photos.json").read_text(encoding="utf-8"))
+        from python.owner_phone_photos import ABOUT, catalogue_photos
+        owner = catalogue_photos(ROOT)
+        self.assertTrue(owner)
+        self.assertTrue(set(owner).isdisjoint(registry))
+        for record in owner.values():
+            self.assertTrue(record["owner_photo"])
+            self.assertEqual(record["license"], "Coupon World original photo")
+            self.assertEqual(record["source"], ABOUT)
+            self.assertTrue(record["author"].startswith("Coupon World"))
+        registry.update(owner)
         by_record = {}
         for card in payload["model_cards"]:
             photo = registry.get(card["model_key"])

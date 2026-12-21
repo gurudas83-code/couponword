@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from python.owner_phone_photos import load as load_owner_photos
 from python.product_artwork import AI_CAPTION, GENERIC_CAPTION, PHOTO_CAPTION
 from python.category_research_pages import SITE, doc, schema
 from python.new_mobile_media import url as research_art_url, publish_art, RIGHTS_NOTE
@@ -261,12 +262,11 @@ def build_recent() -> dict:
 def _review_views(card: dict, name: str, *, linked: bool = True) -> str:
     route = detail_route(card["model_key"])
     slug = route.rstrip("/").rsplit("/", 1)[-1]
-    photo = ROOT / f"assets/phone-photos/{slug}.webp"
-    if photo.is_file():
-        # Owner-taken in-store photographs (Coupon World's own images).
+    owner = load_owner_photos(ROOT).get(card["model_key"])
+    if owner:
         image = (
-            f'<img src="/assets/phone-photos/{slug}.webp" loading="lazy" decoding="async" '
-            f'width="1200" height="1200" style="width:100%;height:auto;display:block" '
+            f'<img src="{escape(owner["url"], quote=True)}" loading="lazy" decoding="async" '
+            f'width="{owner["width"]}" height="{owner["height"]}" style="width:100%;height:auto;display:block" '
             f'alt="In-store photo of {escape(name, quote=True)}">'
         )
         if linked:
@@ -840,10 +840,12 @@ def publish_recent(destination: Path) -> dict:
             target_image.parent.mkdir(parents=True, exist_ok=True)
             if (ROOT / relative).is_file():
                 copyfile(ROOT / relative, target_image)
-        photo_rel = Path("assets/phone-photos") / f"{slug}.webp"
-        if (ROOT / photo_rel).is_file() and not (destination / photo_rel).is_file():
-            (destination / photo_rel).parent.mkdir(parents=True, exist_ok=True)
-            copyfile(ROOT / photo_rel, destination / photo_rel)
+        owner = load_owner_photos(ROOT).get(card["model_key"])
+        if owner:
+            photo_rel = Path(owner["url"].lstrip("/"))
+            if not (destination / photo_rel).is_file():
+                (destination / photo_rel).parent.mkdir(parents=True, exist_ok=True)
+                copyfile(ROOT / photo_rel, destination / photo_rel)
     page.write_text(_hub(payload["model_cards"]), encoding="utf-8")
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns)

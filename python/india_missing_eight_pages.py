@@ -176,6 +176,11 @@ def _research_page(card: dict) -> str:
     image_html = ('<img src="' + esc(card["photo"]) + '" width="540" height="430" loading="lazy" alt="' +
                   esc(name) + ' verified product image">') if image_verified else (
                   '<img src="' + esc(card["research_art_url"]) + '" width="540" height="430" loading="lazy" alt="Generic smartphone illustration; not a photo of this model">')
+    # The old A6x duplicate must not show a substitute phone illustration.
+    if card["model_key"] == "oppo|a6x 5g" and not image_verified:
+        photo_block = '<p><a href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/">See photos of the A6x 5G on OPPO India</a>.</p>'
+    else:
+        photo_block = image_html if image_verified else f'<figure>{image_html}<figcaption>{GENERIC_CAPTION}</figcaption></figure>'
     retailer = next((row for row in card.get("retailer_search_links", []) if row.get("retailer") == "amazon"), None)
     affiliate_html = ('<a class="cr-button" href="' + esc(retailer["url"]) +
                       '" rel="sponsored nofollow noopener noreferrer" target="_blank">Search Amazon for this model</a>'
@@ -248,7 +253,7 @@ def _research_page(card: dict) -> str:
 <article class="cr-detail"><h1>{esc(name)}</h1>{buyer}
 <p class="cr-lead">Source-reviewed research model. {esc(card["market_reference"])}.
 This is not a certified exact retailer SKU, a live stock check or an independently tested recommendation.</p>
-{image_html if image_verified else f'<figure>{image_html}<figcaption>{GENERIC_CAPTION}</figcaption></figure>'}
+{photo_block}
 <h2>Manufacturer-linked specifications</h2>{sheet}
 {commerce}
 <h2>Check this model at retailers</h2><p>These three links open model-specific store searches.

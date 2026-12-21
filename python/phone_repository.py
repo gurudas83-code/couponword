@@ -8,6 +8,8 @@ which the research assistant uses to link a named phone to its entry.
 """
 from __future__ import annotations
 
+from python.owner_phone_photos import owner_assets
+
 import html
 import json
 import re
@@ -250,18 +252,7 @@ def _press_photo(model_key: str) -> str:
 
 # Exact identity only. These ten assets are Coupon World's store photos,
 # not illustrations or retailer images. Keep the official Pixel asset separate.
-OWNER_CARD_PHOTOS = {
-    "oppo|f35 5g": ("oppo-f35-5g.webp", 1200, 1200),
-    "oppo|f35 pro 5g": ("oppo-f35-pro-5g.webp", 1200, 1200),
-    "oppo|find x10": ("oppo-find-x10.webp", 1200, 1200),
-    "oppo|find x10 pro max": ("oppo-find-x10-pro-max.webp", 1200, 1200),
-    "oppo|reno16 5g": ("oppo-reno16-5g.jpg", 1200, 1200),
-    "oppo|reno16c 5g": ("oppo-reno16c-5g.jpg", 1200, 1200),
-    "realme|16 5g": ("realme-16-5g.webp", 1200, 1200),
-    "realme|16t 5g": ("realme-16t-5g.webp", 1200, 1200),
-    "realme|c83 5g": ("realme-c83-5g.jpg", 1200, 1200),
-    "samsung|galaxy a37 5g": ("samsung-galaxy-a37-5g.jpg", 660, 880),
-}
+OWNER_CARD_PHOTOS = owner_assets()
 OWNER_PHOTO_DETAIL_LINKS = {
     "oppo|reno16 5g": ("/phones/india-market-demand-q3-2026/oppo-reno16-5g/", "View this phone’s model page"),
     "realme|c83 5g": ("/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/", "View the 4 GB / 64 GB product page"),
