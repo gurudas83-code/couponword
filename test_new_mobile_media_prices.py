@@ -53,7 +53,11 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                     row["model_key"] in INDEXABLE_KEYS and "/india-sales-coverage-2026/" in row["detail_url"])
                 robots = "index,follow" if indexable else "noindex,follow"
                 self.assertIn(f'name="robots" content="{robots}"', html)
-                self.assertIn(row["research_art_url"], html)
+                if row["model_key"] == "oppo|a6x 5g":
+                    self.assertNotIn(row["research_art_url"], html)
+                    self.assertIn("See photos of the A6x 5G on OPPO India", html)
+                else:
+                    self.assertIn(row["research_art_url"], html)
                 if row["model_key"] in {"oppo|f35 5g", "oppo|f35 pro 5g"}:
                     self.assertIn("confirm current price, stock and seller warranty at the store", html)
                     self.assertIn("Retailer links open searches, not verified offers.", html)
