@@ -43,6 +43,10 @@ class AnswersTests(unittest.TestCase):
         self.assertIn('<td>6000 mAh</td><td>No</td><td>50 MP</td>', archive)
         self.assertNotIn("Not confirmed", archive)
         self.assertIn("Where we checked OIS", archive)
+        prices = page.split('id="cw-front-prices"', 1)[1].split("</section>", 1)[0]
+        for amount in ("₹18,999", "₹15,370", "₹16,999"):
+            self.assertIn(amount, prices)
+        self.assertNotRegex(prices, r"[\u0900-\u097F]")
         self.assertNotRegex(archive, r"[\u0900-\u097F]")
         names = re.findall(r'<th scope="row"><a[^>]*>([^<]+)</a></th>', archive)
         self.assertEqual(len(names), len(set(names)))

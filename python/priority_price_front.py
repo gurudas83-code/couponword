@@ -32,6 +32,10 @@ NARZO100L = ("realme NARZO 100 Lite 5G", "", [
     listing("Flipkart", "4 GB / 64 GB · रंग दुकान पर जाँचें", 15370,
             "https://www.flipkart.com/realme-narzo-100-lite-5g-frost-silver-64-gb/p/itm659398bfe469c"),
 ])
+NARZO100L_EN = ("realme NARZO 100 Lite 5G", "", [
+    listing("Flipkart", "4 GB / 64 GB · check colour with seller", 15370,
+            "https://www.flipkart.com/realme-narzo-100-lite-5g-frost-silver-64-gb/p/itm659398bfe469c"),
+])
 POCO = ("POCO X7 Pro 5G", "", [
     listing("Flipkart", "8 GB / 256 GB · Obsidian Black", 23999,
             "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb", "2026-12-20"),
@@ -169,6 +173,7 @@ def publish(output: Path) -> list[str]:
             records[prefix+route] = rows
     records.update({
         "hi/answers/phone-under-20k-camera-achha-but-battery-more-important/index.html": [T4X, NARZO100L, P3],
+        "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html": [T4X, NARZO100L_EN, P3],
         "answers/5g-mobile-under-25000/index.html": [POCO,M17E],
         "tvs/how-to-choose/index.html": tv_models(("55C6K",)),
         "seo/phones-under-10000.html": [LAVA],
