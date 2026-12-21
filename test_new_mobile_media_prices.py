@@ -64,7 +64,7 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                     from python.phone_public_price_checks import get
                     if listing := get(row["model_key"]):
                         self.assertIn(f'pid={listing[-1]}', html)
-                        self.assertIn('datetime="2026-12-20"', html)
+                        self.assertIn('datetime="2026-12-21"', html)
                     else:
                         self.assertIn("Current price unavailable", html)
                 if row["model_key"] == "karbonn|rebel":

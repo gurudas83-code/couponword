@@ -77,6 +77,19 @@ def load_catalogue():
                     raise ValueError("Invalid dated retailer reference")
                 if not info.get("checked_at") or not info.get("observation_source_url"):
                     raise ValueError("Unsubstantiated dated price reference")
+    # Refresh only the previously matched exact listing and same variant.
+    rechecks = json.loads(SOURCE.with_name("earbud_flipkart_price_rechecks.json").read_text(encoding="utf-8"))
+    for item in items:
+        if item.get("category") != "accessories" or not (check := rechecks.get(item["id"])):
+            continue
+        offer = item["retailers"]["flipkart"]
+        if (check["store"] != "flipkart" or offer["retailer_research_url"] != check["source"]
+                or not offer.get("exact_model_link_verified") or not offer.get("price_variant")
+                or type(check["price_inr"]) is not int or check["price_inr"] <= 0):
+            raise ValueError("Earbud recheck must match the existing variant and retailer")
+        if check["checked_on"] >= offer["checked_at"]:
+            offer.update(price_inr=check["price_inr"], checked_at=check["checked_on"],
+                         observation_source_url=check["source"], link_audit_date=check["checked_on"])
     apply_spec_review(items)
     apply_latest_oem_audit(items)
     return data

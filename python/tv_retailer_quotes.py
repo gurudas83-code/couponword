@@ -31,6 +31,7 @@ def retailer_quotes(row):
     slug = flipkart.get('slug', '')
     if re.fullmatch(r'itm[a-f0-9]+', flipkart.get('id', '')) and re.fullmatch(r'[a-z0-9-]+', slug):
         result['flipkart'] = f"https://www.flipkart.com/{slug}/p/{flipkart['id']}"
+        result["flipkart_compact"] = "https://www.flipkart.com/product/p/" + flipkart["id"]
         amount = flipkart.get('price')
         if type(amount) is int and amount > 0:
             result['flipkart_price'] = amount
