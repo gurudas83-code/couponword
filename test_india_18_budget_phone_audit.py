@@ -66,7 +66,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn("#compare-poco-c85-5g", page)
         self.assertNotIn('"@type": "Offer"', page)
 
-    def test_oppo_a6x_separates_exact_listing_links_from_dated_amazon_prices(self):
+    def test_oppo_a6x_preserves_exact_listing_links_without_manual_amazon_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
         prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
         table = prices.split("</table>", 1)[0]
@@ -79,10 +79,13 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertIn(variant, row)
             for link in links:
                 self.assertIn(link, row)
-        for amount in ("₹17,680", "₹17,999", "₹26,999"):
-            self.assertEqual(page.count(amount), 1)
-        self.assertIn('datetime="2026-12-13T08:34:00+05:30"', prices)
-        self.assertIn("not current checkout prices", prices)
+        for amount in ("₹17,680", "₹17,999"):
+            self.assertNotIn(amount, page)
+        self.assertNotIn("₹26,999", prices, "No manual Amazon amount in the legacy store block")
+        self.assertNotIn("Dated Amazon store prices", page)
+        self.assertIn("Check the exact variant at the store:", prices)
+        self.assertIn("total at checkout before buying", prices)
+        self.assertEqual(prices.count("tag=guru07cc-21"), 3)
         self.assertNotIn("₹12,999", page, "Do not show a market reference without a dated exact store variant")
         detail = page.split('id="source-linked-specs"', 1)[1].split("</div>\n<p>", 1)[0]
         for label in ("Display", "Chipset", "GPU", "Memory and storage", "Rear camera", "Front camera",

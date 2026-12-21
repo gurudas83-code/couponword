@@ -53,13 +53,12 @@ def transform(html: str) -> str:
 <li>You read a lot of small text on your phone and would rather have a sharper Full HD+ screen.</li>
 <li>You use your phone one-handed for long stretches and want something lighter. The A6x weighs about 212 g.</li>
 </ul></article></div></section>'''
-    # Preserve the exact seller/affiliate hrefs and the dated same-variant Amazon records.
+    # Preserve the exact seller and tagged affiliate links; prices are checked at the store.
     prices_new = prices.replace(title, "").replace(rank, "").replace(
         'aria-labelledby="oppo-a6x-title"', 'aria-labelledby="oppo-a6x-store-title"'
     ).replace('<h2>RAM, storage and store links</h2>', '<h2 id="oppo-a6x-store-title">India variants and store links</h2>'
     ).replace('class="a6x-store-list"', 'class="a6x-store-list cw-final-store-links"'
     ).replace('<p class="a6x-budget-note">', '<p class="a6x-budget-note cw-final-price-note">'
-    ).replace('Recorded Amazon prices, not current checkout prices:', 'Dated Amazon store prices, not current checkout prices:'
     ).replace('<p>At 128 GB you can choose 4 GB or 6 GB of physical RAM; choose the 6 GB version if you need rear 1080p at 60 fps.</p>', ''
     ).replace('<p class="a6x-budget-note cw-final-price-note">', '''
 <div class="cw-final-store-links"><a class="compare-button" href="https://www.flipkart.com/search?q=OPPO%20A6x%205G%20CPH2823">Search Flipkart for OPPO A6x 5G</a></div>

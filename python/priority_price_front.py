@@ -8,6 +8,7 @@ from python.front_price_photo import photo
 from python.homepage_store_prices import LINK_ONLY
 from python.indexed_route_prices import CANDIDATES
 from python.product_launch_prices import inr
+from python.phone_detail_prices import publish as publish_phone_details
 from python.product_store_offer_notes import load as store_notes, notes_html
 
 CSS = '<link rel="stylesheet" href="/assets/cw-front-prices.css?v=20261221">'
@@ -22,7 +23,7 @@ T4X = ("vivo T4x 5G", "", [
     listing("Flipkart", "8 GB / 128 GB · Pronto Purple", 18999,
             "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", "2026-12-20"),
     listing("vivo India", "8 GB / 128 GB · Pronto Purple", 19499,
-            "https://shop.vivo.com/in/product/10303?skuId=19139"),
+            "https://shop.vivo.com/in/product/10303?skuId=19139", condition="OEM listing marked out of stock"),
 ])
 P3 = ("realme P3 5G", "", [
     listing("Flipkart", "8 GB / 128 GB · Space Silver", 16999, CANDIDATES["realme P3 5G"][3][0][3]),
@@ -228,4 +229,4 @@ def publish(output: Path) -> list[str]:
                 r'(₹\d[\d,]*)', r'<strong class="cw-front-amount">\1</strong>', match[0]), s, flags=re.S)
         file.write_text(s.replace("</head>", CSS + "</head>", 1), encoding="utf-8")
         done.append(route)
-    return done
+    return done + publish_phone_details(output, CSS, exact_link_only)

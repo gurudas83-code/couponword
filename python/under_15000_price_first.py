@@ -319,15 +319,14 @@ def boltt_detail(model, checked, hub, compare, artwork_caption):
 
 OPPO_A6X = "oppo-a6x-5g"
 OPPO_A6X_TITLE = "OPPO A6x 5G price in India: variants and ₹15,000 budget check"
-OPPO_A6X_META = "Check OPPO A6x 5G India variants, dated Amazon prices, the 6,500 mAh battery and which RAM option records 1080p video at 60 fps."
+OPPO_A6X_META = "Check OPPO A6x 5G India variants, exact store links, the 6,500 mAh battery and which RAM option records 1080p video at 60 fps."
 
 
 def oppo_a6x_detail(model, checked, hub, compare):
-    """Keep the recorded specifications intact and separate price observations from checkout."""
+    """Keep the recorded specifications and exact retailer links without unsourced prices."""
     name = escape(model["name"])
     maker = escape(model["manufacturer"], quote=True)
     oppo_store = "https://www.oppo.com/in/product/a6x-5g.P.P1110110?sku=5011110388"
-    watch = "/seo/india-30-phone-price-watch.html#watch-oppo-a6x-5g"
     ice = "https://www.amazon.in/dp/B0HRPPWP4L?tag=guru07cc-21"
     olive = "https://www.amazon.in/dp/B0HRQ5FWTF?tag=guru07cc-21"
     ice6 = "https://www.amazon.in/dp/B0G3XH5M9M?tag=guru07cc-21"
@@ -358,7 +357,7 @@ def oppo_a6x_detail(model, checked, hub, compare):
 <tbody><tr><th scope="row">4 GB + 64 GB</th><td><a class="compare-button" href="{ice}" rel="sponsored nofollow">Amazon · Ice Blue</a><br><a class="compare-button" href="{olive}" rel="sponsored nofollow">Amazon · Olive Green</a></td></tr>
 <tr><th scope="row">4 GB + 128 GB</th><td><a class="compare-button" href="{oppo_store}">OPPO India · Ice Blue</a></td></tr>
 <tr><th scope="row">6 GB + 128 GB</th><td><a class="compare-button" href="{ice6}" rel="sponsored nofollow">Amazon · Ice Blue</a><br><a class="compare-button" href="{croma}">Croma · Ice Blue</a></td></tr></tbody></table></div>
-<p><strong>Recorded Amazon prices, not current checkout prices:</strong> <a href="{watch}"><time datetime="2026-12-13T08:34:00+05:30">13 Dec 2026 · 08:34 IST</time></a>. The 4/64 GB Ice Blue was ₹17,680 and the 4/64 GB Olive Green was ₹17,999; 6/128 GB Ice Blue was ₹26,999. All three recorded prices were above ₹15,000.</p>
+<p><strong>Check the exact variant at the store:</strong> Use the links above to check the current price and delivery for your PIN code. If your limit is ₹15,000, compare the total at checkout before buying.</p>
 <p>At 128 GB you can choose 4 GB or 6 GB of physical RAM; choose the 6 GB version if you need rear 1080p at 60 fps.</p>
 <details><summary>Earlier market reference</summary><p>₹{model["price_inr"]:,} dated market reference · checked {escape(checked)}. It is not a current price for an exact colour and configuration.</p></details></section>
 <section class="review-box" id="bank-offers"><h2>Bank offers and coupons</h2>
@@ -370,7 +369,7 @@ def oppo_a6x_detail(model, checked, hub, compare):
 <li>You want a charger and case included in the India pack, with up to 45 W SUPERVOOC supported by the phone.</li>
 <li>You use wired headphones and want a 3.5 mm jack.</li></ul></article>
 <article><h3>Skip or compare first if</h3><ul>
-<li>Your limit is ₹15,000, or you want a lighter phone or sharper small text: the dated Amazon records were above budget, the phone weighs about 212 g, and the screen is HD+.</li>
+<li>You want a lighter phone or sharper small text: the phone weighs about 212 g, and the screen is HD+.</li>
 <li>You need a published India software-update commitment. The advertised fluency test is not an update policy.</li></ul></article></div></section>
 <section class="review-box" id="specs"><h2>{name} key specifications</h2>
 <table id="price-first-specs"><caption>India model CPH2823</caption><tbody>

@@ -42,3 +42,35 @@ class PriorityPriceFrontTests(unittest.TestCase):
             self.assertIn('content="noindex,follow"', s)
             self.assertLess(s.index('id="cw-front-prices"'), s.index('<p>Lead'))
             self.assertEqual(publish(root), [])
+
+    def test_exact_detail_prices_separate_date_and_links(self):
+        from python.phone_detail_prices import load, render
+        data = load()
+        self.assertEqual(data["checked"], "2026-12-21")
+        en = render(data["phones"]["apple-iphone-17"], data["checked"], False)
+        for mark in ("₹99,900", "₹1,24,900", "256gb-black", "512gb-black", 'datetime="2026-12-21"'):
+            self.assertIn(mark, en)
+        self.assertNotIn("₹82,900", en)
+        hi = render(data["phones"]["samsung-galaxy-a56-5g"], data["checked"], True)
+        self.assertIn("लिंक जाँचा", hi)
+        self.assertNotIn("₹", hi)
+        self.assertIn("flipkart.com", hi)
+        t4x = render(data["phones"]["vivo-t4x-5g"], data["checked"], False, out_of_stock=True)
+        self.assertIn("₹19,499", t4x)
+        self.assertIn("out of stock", t4x)
+
+    def test_detail_publish_preserves_routes_and_ignores_mismatched_canonical(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            route = "hi/phones/apple-iphone-17/"
+            p = root / route / "index.html"
+            p.parent.mkdir(parents=True)
+            seed = '<head><link rel="canonical" href="https://coupon-world.in/{route}"><meta name="robots" content="index,follow"></head><main><h1>iPhone</h1><p>Launch ₹82,900</p></main>'
+            p.write_text(seed.format(route="phones/apple-iphone-17/"))
+            self.assertEqual(publish(root), [])
+            p.write_text(seed.format(route=route))
+            self.assertEqual(publish(root), [route])
+            html = p.read_text()
+            self.assertLess(html.index("₹99,900"), html.index("₹82,900"))
+            self.assertIn('content="index,follow"', html)
+            self.assertEqual(publish(root), [])

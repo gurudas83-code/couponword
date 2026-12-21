@@ -1,0 +1,89 @@
+"""Exact India phone prices for existing buyer pages; retail links are not price evidence."""
+from datetime import date
+from functools import lru_cache
+from html import escape
+from pathlib import Path
+import json
+import re
+from urllib.parse import urlsplit
+
+from python.product_launch_prices import inr
+
+DATA = Path(__file__).resolve().parents[1] / "data" / "india_phone_detail_prices.json"
+OEM = {
+    "Apple India": ("www.apple.com", "/in/shop/buy-iphone/iphone-17/"),
+    "OPPO India": ("www.oppo.com", "/in/product/a6x-5g."),
+    "vivo India": ("shop.vivo.com", "/in/product/"),
+    "OnePlus India": ("www.oneplus.in", "/oneplus-n6-lite"),
+    "Xiaomi India": ("www.mi.com", "/in/product/redmi-a7-pro-5g/"),
+    "Samsung India": ("www.samsung.com", "/in/smartphones/"),
+}
+LINKS = {"Flipkart": ("www.flipkart.com", "/"), "Reliance Digital": ("www.reliancedigital.in", "/product/")}
+SECTION = 'id="cw-dated-phone-prices"'
+
+@lru_cache(maxsize=1)
+def load():
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    date.fromisoformat(data["checked"])
+    if not set(data["out_of_stock"]) <= data["phones"].keys():
+        raise ValueError("Stock note must match an exact phone slug")
+    for slug, rows in data["phones"].items():
+        if not re.fullmatch(r"(?:under-15000/)?[a-z0-9-]+", slug) or not rows:
+            raise ValueError("Exact existing phone slug and listing needed")
+        sources = set()
+        for store, variant, amount, url in rows:
+            parsed = urlsplit(url)
+            allowed = (OEM if amount is not None else (OEM | LINKS)).get(store)
+            if (not allowed or parsed.scheme != "https" or parsed.netloc != allowed[0]
+                    or not parsed.path.startswith(allowed[1]) or parsed.fragment
+                    or not variant.strip() or url in sources
+                    or (amount is not None and (type(amount) is not int or not 0 < amount < 600000))):
+                raise ValueError(f"Unsafe phone price reference: {slug} {store}")
+            sources.add(url)
+    return data
+
+def render(rows, checked, hi, *, out_of_stock=False):
+    title = "स्टोर पर दर्ज कीमत" if hi else "Dated store price"
+    guard = ("भारत का वैरिएंट और जाँच की तारीख नीचे हैं। यह स्टॉक या चेकआउट की पुष्टि नहीं है। बैंक और एक्सचेंज अलग हैं।" if hi
+             else "Exact India variant and check date. This is not a stock or checkout guarantee. Bank and exchange benefits are separate.")
+    fallback = ("आज का प्रकाशित करने योग्य कीमत का प्रमाण नहीं मिला। दुकान पर सही वैरिएंट और उपलब्धता जाँचें।" if hi
+                else "No verified current price to publish for this model. Check the exact variant and stock at the store.")
+    if not any(r[2] is not None for r in rows):
+        title = "आज की कीमत: दुकान पर जाँचें" if hi else "Current price: check the store"
+        guard = fallback
+    if out_of_stock:
+        guard += (" जाँच के समय निर्माता के स्टोर पर स्टॉक नहीं था।" if hi else " The manufacturer listing was out of stock when checked.")
+    items = []
+    for store, variant, amount, url in rows:
+        money = f'<strong class="cw-front-amount">{inr(amount)}</strong> · ' if amount is not None else ""
+        caption = ("भाव जाँचा" if hi else "Price checked") if amount is not None else ("लिंक जाँचा" if hi else "Listing link checked")
+        items.append(f'<li>{money}<a href="{escape(url, quote=True)}">{escape(store)}</a>'
+                     f'<span class="cw-front-store-note">{escape(variant)} · {caption} '
+                     f'<time datetime="{checked}">{checked}</time></span></li>')
+    return (f'<section {SECTION} class="cw-front-prices" aria-labelledby="cw-dated-phone-prices-title">'
+            f'<h2 id="cw-dated-phone-prices-title">{title}</h2><p>{guard}</p>'
+            f'<ul class="cw-front-store-list">{"".join(items)}</ul></section>')
+
+def publish(output, css, unlicensed_links):
+    data = load()
+    touched = []
+    for slug, rows in data["phones"].items():
+        for prefix in ("", "hi/"):
+            route = f"{prefix}phones/{slug}/"
+            file = output / route / "index.html"
+            if not file.is_file():
+                continue
+            s = file.read_text(encoding="utf-8")
+            if SECTION in s or f'<link rel="canonical" href="https://coupon-world.in/{route}">' not in s:
+                continue
+            if re.search(r'<meta[^>]+http-equiv=["\']refresh', s, re.I):
+                continue
+            s, n = re.subn(r"</h1\s*>", lambda m: m[0]+render(rows, data["checked"], bool(prefix), out_of_stock=slug in data["out_of_stock"]), s, count=1, flags=re.I)
+            if not n:
+                continue
+            s = unlicensed_links(s, hi=bool(prefix))
+            if css not in s:
+                s = s.replace("</head>", css+"</head>", 1)
+            file.write_text(s, encoding="utf-8")
+            touched.append(route)
+    return touched
