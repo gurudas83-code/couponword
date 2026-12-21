@@ -60,9 +60,9 @@ def render(rows, checked, hi, *, out_of_stock=False):
         items.append(f'<li>{money}<a href="{escape(url, quote=True)}">{escape(store)}</a>'
                      f'<span class="cw-front-store-note">{escape(variant)} · {caption} '
                      f'<time datetime="{checked}">{checked}</time></span></li>')
-    return (f'<section {SECTION} class="cw-front-prices" aria-labelledby="cw-dated-phone-prices-title">'
+    return (f'<div {SECTION} role="region" class="cw-front-prices" aria-labelledby="cw-dated-phone-prices-title">'
             f'<h2 id="cw-dated-phone-prices-title">{title}</h2><p>{guard}</p>'
-            f'<ul class="cw-front-store-list">{"".join(items)}</ul></section>')
+            f'<ul class="cw-front-store-list">{"".join(items)}</ul></div>')
 
 def publish(output, css, unlicensed_links):
     data = load()
