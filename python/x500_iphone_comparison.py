@@ -101,7 +101,10 @@ def vivo_page(destination: Path) -> str:
 <section><h2>vivo X500 Pro technical specifications</h2>{sheet}</section>
 <section><h2>Official vivo sources</h2><ul><li><a href="{VIVO_PARAM}" target="_blank" rel="nofollow noopener">vivo India parameter/specification page ↗</a></li><li><a href="https://www.mediatek.com/products/smartphones/mediatek-dimensity-9600-pro" target="_blank" rel="nofollow noopener">MediaTek Dimensity 9600 Pro GPU specifications ↗</a></li><li><a href="{VIVO_URL}" target="_blank" rel="nofollow noopener">vivo India X500 Pro product page ↗</a></li><li><a href="{VIVO_STORE}" target="_blank" rel="nofollow sponsored noopener">vivo India e-Store listing ↗</a></li><li><a href="{VIVO_NEWS}" target="_blank" rel="nofollow noopener">vivo India sale announcement ↗</a></li></ul></section>
 <p><a href="{SITE}/compare/vivo-x500-pro-vs-iphone-18-pro/">Compare vivo X500 Pro vs iPhone 18 Pro ↗</a></p>"""
-    schema = {"@context": "https://schema.org", "@type": "Product", "name": "vivo X500 Pro", "brand": {"@type": "Brand", "name": "vivo"}, "url": SITE + route}
+    # Editorial model guide: no verified Offer, Review or AggregateRating.
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": "vivo X500 Pro",
+              "description": "India specifications and dated store price for the vivo X500 Pro.",
+              "url": SITE + route}
     return page("vivo X500 Pro Price in India & Full Specifications | Coupon World", "vivo X500 Pro India price ₹1,49,999, camera, ZEISS telephoto, display, battery, charging, OriginOS 7 and official manufacturer sources.", SITE + route, body, schema)
 
 

@@ -32,6 +32,7 @@ def transform(html: str) -> str:
 <section class="review-box cw-final-overview" aria-labelledby="oppo-a6x-title">
 {title}
 <p class="cw-final-identity">India model <strong>CPH2823</strong> · <strong>5G</strong> · <a href="{SPECS}">OPPO India specifications</a></p>
+<p class="cw-official-model-photos"><a href="{OPPO}">See photos of the A6x 5G on OPPO India</a>.</p>
 <p><strong>Verdict:</strong> Pick it for a big battery and a charger and case in the box, not for sharp small text on the HD+ screen.</p>
 <dl class="cw-final-highlights">
 <div><dt>Display</dt><dd>6.75-inch HD+ LCD, up to 120 Hz</dd></div>

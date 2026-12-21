@@ -66,6 +66,12 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertIn("#compare-poco-c85-5g", page)
         self.assertNotIn('"@type": "Offer"', page)
 
+    def test_oppo_a6x_links_to_exact_manufacturer_gallery_without_wrong_model_photo(self):
+        page = (Path(__file__).parent / "public/phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://www.oppo.com/in/smartphones/series-a/a6x-5g/">See photos of the A6x 5G on OPPO India', page)
+        self.assertNotIn("oppo-reno16-5g", page)
+        self.assertNotIn(AUDIT_IMAGE, page)
+
     def test_oppo_a6x_preserves_exact_listing_links_without_manual_amazon_prices(self):
         page = (Path(__file__).parent / "public/phones/under-15000/oppo-a6x-5g/index.html").read_text(encoding="utf-8")
         prices = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
