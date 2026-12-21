@@ -300,7 +300,7 @@ def page(phones: list[dict]) -> str:
             from python.phone_public_price_checks import CHECKED, listing_price
             if p["price_checked"] <= CHECKED:
                 for key in p["keys"]:
-                    if verified_listing := listing_price(key):
+                    if verified_listing := listing_price(key, catalogue=True):
                         price = verified_listing
                         break
             title = f'<a href="{esc(p["url"])}">{esc(p["name"])}</a>' if p["url"] else esc(p["name"])

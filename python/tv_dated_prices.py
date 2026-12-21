@@ -65,4 +65,13 @@ def tv_dated_prices():
             continue
         if code not in result or dated > result[code]["date"]:
             result[code] = dict(price=amount, date=dated, url=url, store=store)
+    # Same exact SKU references are shared with the model retailer rows.
+    from python.tv_retailer_quotes import retailer_quotes
+    from python.tv_50_live_page import load_50_rows
+    for model in load_50_rows():
+        code = model.get("code")
+        quote = retailer_quotes(model)
+        if quote.get("flipkart_price") and (code not in result or quote["date"] > result[code]["date"]):
+            result[code] = dict(price=quote["flipkart_price"], date=quote["date"],
+                                url=quote["flipkart_compact"], store="Flipkart")
     return result

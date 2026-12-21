@@ -86,17 +86,17 @@ class TVPickerRelease(unittest.TestCase):
         from python.tv_picker import card
         observed = tv_dated_prices()
         self.assertEqual(observed["55C6K"]["price"], 61990)
-        self.assertEqual(observed["55C6K"]["date"], "2026-12-20")
+        self.assertEqual(observed["55C6K"]["date"], "2026-12-21")
         self.assertEqual(observed["OLED55G6PLA"]["price"], 214990)
         self.assertEqual(observed["OLED55G6PLA"]["date"], "2026-12-18")
-        self.assertEqual(observed["OLED55C6PLA"]["price"], 147490)
-        self.assertEqual(observed["32S5K"]["price"], 19990)
+        self.assertEqual(observed["OLED55C6PLA"]["price"], 119990)
+        self.assertEqual(observed["32S5K"]["price"], 19991)
         self.assertNotIn("OLED55C6XLA", observed)
         rows = {row.get("code"): row for row in load_50_rows()}
         priced = card(rows["55C6K"], 0, "en")
         self.assertIn('data-dated-price="61990"', priced)
-        self.assertIn('datetime="2026-12-20"', priced)
-        self.assertIn("₹1,47,490", card(rows["OLED55C6PLA"], 1, "en"))
+        self.assertIn('datetime="2026-12-21"', priced)
+        self.assertIn("₹1,19,990", card(rows["OLED55C6PLA"], 1, "en"))
         self.assertIn("bright", use_tags(rows["OLED55G6PLA"]))
         for lang in ("en", "hi"):
             page = detail_page(rows["OLED55G6PLA"], list(rows.values()), "", lang)
@@ -167,7 +167,7 @@ class TVPickerRelease(unittest.TestCase):
             self.assertIn("eARC", row["hdmi"])
             self.assertIn(width, row["sans_stand"])
             self.assertFalse(native_refresh(row))
-        self.assertEqual(tv_dated_prices()["32HDGQMDDAQ"]["price"], 13699)
+        self.assertEqual(tv_dated_prices()["32HDGQMDDAQ"]["price"], 12999)
         with TemporaryDirectory() as folder:
             root = Path(folder)
             build(root)
@@ -186,7 +186,10 @@ class TVPickerRelease(unittest.TestCase):
             self.assertEqual(build(root), 64)
             target = root / "tvs/index.html"
             markup = target.read_text(encoding="utf-8")
-            self.assertLess(target.stat().st_size, 140_000)
+            # Exact retailer links add a small, compressible dated price row per TV.
+            import gzip
+            self.assertLess(target.stat().st_size, 145_000)
+            self.assertLess(len(gzip.compress(target.read_bytes())), 21_000)
             self.assertEqual(markup.count("<h1>"), 1)
             for name in ("size", "quality", "budget"):
                 self.assertIn(f'src="/assets/tv-videos/tv-guide-{name}.mp4"', markup)

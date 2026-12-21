@@ -527,7 +527,7 @@ def shopping_block(row, lang):
         if store in evidence:
             urls[store] = evidence[store]
     flipkart_price = ""
-    if "flipkart_price" in evidence and row.get("code") != "K-55XR35M2":
+    if "flipkart_price" in evidence:
         checked = evidence["date"]
         amount = format_tv_price(evidence["flipkart_price"])
         observation = T(lang, f"Flipkart public listing for {row['code']}: ₹{amount}. Not a checkout quote, stock check or PIN-specific offer.",

@@ -1,0 +1,34 @@
+{
+  "EB01": {
+    "id": "EB01",
+    "store": "flipkart",
+    "checked_on": "2026-12-21",
+    "product_pid": "ACCHF3U4H2JHXRUG",
+    "price_inr": 1999,
+    "source": "https://www.flipkart.com/oneplus-nord-buds-3r-tws-earbud-10min-charge-8hr-music-3d-audio-2-mic-call-bluetooth/p/itmfcd6c5deb57bf"
+  },
+  "EB05": {
+    "id": "EB05",
+    "store": "flipkart",
+    "checked_on": "2026-12-21",
+    "product_pid": "ACCHZ3ACGTWVGBYG",
+    "price_inr": 3499,
+    "source": "https://www.flipkart.com/oneplus-nord-buds-4-tws-earbuds-52db-real-time-anc-12mm-titanium-coated-drivers-bluetooth/p/itmc6c439c8d3bf7"
+  },
+  "EB06": {
+    "id": "EB06",
+    "store": "flipkart",
+    "checked_on": "2026-12-21",
+    "product_pid": "ACCHH98VEHBAHRYH",
+    "price_inr": 4699,
+    "source": "https://www.flipkart.com/oneplus-nord-buds-4-pro-tws-earbuds-upto-55db-real-time-anc-bluetooth/p/itmfb2d6b6ac46c9"
+  },
+  "EB12": {
+    "id": "EB12",
+    "store": "flipkart",
+    "checked_on": "2026-12-21",
+    "product_pid": "ACCH3AMSJEHBR8TF",
+    "price_inr": 12999,
+    "source": "https://www.flipkart.com/oneplus-buds-pro-3-midnight-opus-bluetooth-headset/p/itmb3b8258254e33"
+  }
+}

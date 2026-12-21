@@ -157,7 +157,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                         from python.phone_public_price_checks import get
                         if listing := get(card["model_key"]):
                             self.assertIn(f'pid={listing[-1]}', content)
-                            self.assertIn('datetime="2026-12-20"', content)
+                            self.assertIn('datetime="2026-12-21"', content)
                             self.assertIn('Recorded price only', content)
                         else:
                             self.assertIn("Current price unavailable", content)
