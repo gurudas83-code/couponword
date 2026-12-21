@@ -1786,7 +1786,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         body += f'<section class="answer-numbers" id="{compare_id}"><h2>फ़ोन की चार्जिंग क्षमता की तुलना</h2>{overview}</section>'
     elif battery_camera_hi and rows:
-        history = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link,
+        history = glance_table(rows, focus['cols'], battery_camera_20k_hi.table_spec(spec), model_title, battery_camera_link,
                                focus['sort'], hi, limit=len(rows), name_for=display_model_title,
                                format_cell=battery_camera_20k_hi.cell)
         history = re.sub(r"<caption>.*?</caption>",

@@ -157,8 +157,10 @@ class AnswersTests(unittest.TestCase):
         paths = re.findall(r'<th scope="row"><a href="([^"]+)">', archive)
         self.assertGreater(len(paths), 15)
         self.assertNotIn("–</td>", archive)
-        # Every phone has a battery and main-camera figure; only OIS may be unknown.
-        for battery, _, camera in re.findall(r"<td>([^<]*)</td><td>([^<]*)</td><td>([^<]*)</td>", archive):
+        self.assertIn("OIS कहाँ से जाँचा", archive)
+        self.assertNotIn("जानकारी नहीं मिली", archive)
+        for battery, ois, camera in re.findall(r"<td>([^<]*)</td><td>([^<]*)</td><td>([^<]*)</td>", archive):
+            self.assertEqual(ois, "नहीं")
             self.assertRegex(battery, r"^\d+ mAh$")
             self.assertRegex(camera, r"^\d+ MP$")
         prices = hi.split('id="cw-front-prices"', 1)[1].split("</section>", 1)[0]

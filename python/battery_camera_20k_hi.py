@@ -38,6 +38,23 @@ MAIN_CAMERA = {
 }
 NO_OIS = {"samsung|galaxy f16 5g": MAIN_CAMERA["samsung|galaxy f16 5g"][1]}
 
+# These makers do not list OIS. "No" comes from the named spec sheet or review,
+# so it is shown only in this table, never as a manufacturer-sourced value.
+OIS_CHECKED = (
+    (("oneplus|n6 lite",), "OnePlus N6 Lite", "Techorz", "https://techorz.in/mobile-phone/oneplus-n6-lite/"),
+    (("realme|narzo 100 lite 5g frost", "realme|narzo 100 lite 5g thunder"), "realme NARZO 100 Lite 5G", "Beebom",
+     "https://gadgets.beebom.com/mobile/realme-narzo-100-lite-4gb-128gb"),
+    (("iqoo|z11 lite 5g",), "iQOO Z11 Lite 5G", "91mobiles", "https://www.91mobiles.com/iqoo-z11-lite-price-in-india"),
+    (("oppo|k14x 5g",), "OPPO K14x 5G", "Beebom", "https://gadgets.beebom.com/mobile/oppo-k14x-5g-6gb-128gb"),
+    (("vivo|t4x", "vivo|t4x 5g"), "vivo T4x 5G", "91mobiles", "https://www.91mobiles.com/vivo-t4x-8gb-ram-price-in-india"),
+    (("lava|virat v1 5g",), "Lava Virat V1 5G", "Beebom रिव्यू", "https://gadgets.beebom.com/reviews/lava-virat-v1-5g-review"),
+    (("oppo|a5 5g",), "OPPO A5 5G", "Beebom", "https://gadgets.beebom.com/mobile/oppo-a5-5g-8gb-128gb"),
+    (("realme|p3",), "realme P3 5G", "91mobiles रिव्यू", "https://www.91mobiles.com/hub/realme-p3-review/"),
+    (("cmf|phone 1",), "CMF Phone 1", "GSMArena रिव्यू", "https://m.gsmarena.com/nothing_cmf_phone_1-review-2719p6.php"),
+    (("lava|bold n2",), "Lava Bold N2", "Beebom", "https://gadgets.beebom.com/mobile/lava-bold-n2"),
+    (("lava|virat v1",), "Lava Virat V1", "Beebom, सिर्फ़ EIS", "https://gadgets.beebom.com/mobile/lava-virat-v1"),
+)
+
 
 def _field(value, label, source, unit=""):
     return {"value": value, "label": label, "unit": unit, "source_url": source,
@@ -53,6 +70,16 @@ def with_verified_camera(card):
     if key in NO_OIS and not specs.get("ois"):
         specs["ois"] = _field("NO", "OIS", NO_OIS[key])
     return dict(card, specifications=specs)
+
+
+def table_spec(spec):
+    """Maker value first; the separately sourced OIS answer only in this table."""
+    checked = {key for keys, *_ in OIS_CHECKED for key in keys}
+
+    def read(card, *keys):
+        value = spec(card, *keys)
+        return "NO" if value is None and "ois" in keys and card.get("model_key") in checked else value
+    return read
 
 
 def cell(metric, value, hi=True):
@@ -78,6 +105,8 @@ def compare(section_id, history):
         f'<td>{escape(battery)}</td><td>{escape(camera)}</td></tr>'
         for name, url, battery, camera in PICKS
     )
+    checked = "".join(f'<li><a href="{escape(url, quote=True)}">{escape(name)}</a> ({escape(site)})</li>'
+                      for _, name, site, url in OIS_CHECKED)
     return (
         MOBILE_STYLE +
         f'<section class="answer-numbers" id="{escape(section_id, quote=True)}">'
@@ -90,14 +119,17 @@ def compare(section_id, history):
         '<thead><tr><th scope="col">फ़ोन</th><th scope="col">बैटरी, चार्जिंग, वज़न</th>'
         f'<th scope="col">कैमरा</th></tr></thead><tbody>{rows}</tbody></table></div>'
         '<details class="answer-price-archive" id="battery-camera-more"><summary>इस बजट के सभी फ़ोन देखें</summary>'
-        '<p>“जानकारी नहीं मिली” का मतलब है कि हमें OIS की पुष्टि नहीं मिली। इसे “नहीं” न समझें।</p>'
-        f'{history}</details></section>'
+        '<p>इस सूची के किसी फ़ोन के मुख्य कैमरे में OIS नहीं मिला।</p>'
+        f'{history}<h3>OIS कहाँ से जाँचा</h3>'
+        '<p>Samsung के फ़ोन में “नहीं” Samsung India के स्पेक्स से है। बाकी कंपनियाँ OIS के बारे में कुछ नहीं लिखतीं, '
+        'इसलिए उनके लिए इन स्पेक और रिव्यू पेज से जाँचा (21 दिसंबर 2026):</p>'
+        f'<ul>{checked}</ul></details></section>'
     )
 
 
 BUDGET = (
     '<section class="answer-step"><h2>₹20,000 से ऊपर कब जाएँ?</h2>'
-    '<p>तब, जब OIS वाला मुख्य कैमरा ज़रूरी हो। पहले '
+    '<p>तब, जब OIS वाला मुख्य कैमरा ज़रूरी हो, क्योंकि ऊपर के किसी फ़ोन में OIS नहीं है। पहले '
     '<a href="/hi/answers/ois-camera-phone-under-25000/">₹25,000 तक OIS वाले फ़ोन</a> देख लें। '
     'OIS हाथ हिलने का असर कम करता है, दौड़ते बच्चे की फ़ोटो साफ़ आने की गारंटी नहीं देता। '
     'सिर्फ़ ज़्यादा MP के लिए बजट न बढ़ाएँ।</p></section>'
@@ -122,7 +154,8 @@ FAQ = (
     '<p>सिर्फ़ MP से नहीं कह सकते। दिन की फ़ोटो या WhatsApp के लिए वह काफ़ी हो सकता है। '
     'अपनी रोज़ वाली फ़ोटो खींचकर तय करें।</p></details>'
     '<details><summary>क्या realme P3 5G में OIS है?</summary>'
-    '<p>realme के स्पेक्स पेज पर OIS नहीं लिखा है। वहाँ 1080p/60 fps वीडियो के लिए EIS लिखा है, जो सॉफ़्टवेयर से वीडियो का हिलना कम करता है। EIS और OIS एक चीज़ नहीं हैं।</p></details>'
+    '<p>नहीं। <a href="https://www.91mobiles.com/hub/realme-p3-review/">91mobiles के रिव्यू</a> में OIS न होना इसकी कमी बताया गया है। '
+    'realme 1080p/60 fps वीडियो के लिए EIS लिखता है, जो सॉफ़्टवेयर से हिलना कम करता है। EIS और OIS एक चीज़ नहीं हैं।</p></details>'
     '<details><summary>क्या तीनों के साथ चार्जर मिलता है?</summary>'
     '<p>तीनों कंपनियों की बॉक्स वाली सूची में चार्जर लिखा है। फिर भी बिल बनने से पहले उसी वेरिएंट के डिब्बे पर देख लें।</p></details>'
     '</section>'
