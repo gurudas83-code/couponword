@@ -58,7 +58,7 @@ class NewMobileVisibleTests(unittest.TestCase):
         home = (public / "index.html").read_text(encoding="utf-8")
         self.assertNotIn('id="indiaPhoneSources"', home)
         self.assertIn('href="/phones/"', home)
-        self.assertIn('Specs reviewed · Current prices not verified here', home)
+        self.assertIn('Specs reviewed · Store prices dated where verified', home)
         from html.parser import HTMLParser
 
         class RecentProbe(HTMLParser):

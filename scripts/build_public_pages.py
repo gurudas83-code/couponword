@@ -830,6 +830,10 @@ def build(output: Path) -> Path:
     # Homepage entry block: source-checked phones by budget and TVs by size.
     from python.homepage_picks import inject as inject_homepage_picks
     inject_homepage_picks(output)
+    home_file = output / "index.html"
+    home_html = home_file.read_text(encoding="utf-8")
+    if "data-cw-bank-expiry=" in home_html and "/assets/expire-bank-offers.js" not in home_html:
+        home_file.write_text(home_html.replace("</head>", '<script defer src="/assets/expire-bank-offers.js"></script></head>', 1), encoding="utf-8")
 
     from python.phone_final_pilot import apply as apply_phone_final_pilot
     apply_phone_final_pilot(output)

@@ -26,6 +26,7 @@ from build_multi_retailer_public import build_observation_snapshot, observation_
 from quickcommerce_flipkart_adapter import _tokens
 from python.category_research_pages import doc, esc
 from python.phone_research_pages import slug_for
+from python.homepage_store_prices import memory as home_memory, render as home_price_details
 from python.product_artwork import GENERIC_CAPTION as GENERIC_PHONE_CAPTION, PHONE_ART as GENERIC_PHONE_ART
 
 ROUTE = "/seo/india-30-phone-price-watch.html"
@@ -484,7 +485,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
     for row in rows:
         key = row["model_key"]
         offers = []
-        for retailer in PLATFORMS:
+        for retailer in ("Flipkart", "Croma"):
             checked, prices = displayable_prices(retailer, stores.get(key, {}).get(retailer, {}), now)
             if prices:
                 amount, url, variant = prices[0]
@@ -493,9 +494,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
             amount, retailer, url, variant, checked = min(offers, key=lambda offer: (offer[0], offer[1]))
             chosen.append((amount, key, retailer, url, variant, checked))
             stocked[key] = [offer[1] for offer in offers]
-    # A "lowest" price means little when a large store returned no match, so
-    # phones priced at both Amazon and Flipkart fill the tiles first.
-    chosen.sort(key=lambda item: (not {"Amazon", "Flipkart"} <= set(stocked[item[1]]), item[0], item[1]))
+    chosen.sort(key=lambda item: (len(stocked[item[1]]) < 2, item[0], item[1]))
     # Do not promote Amazon-derived comparison amounts on a new surface;
     # the affiliate programme requires an authorized pricing source.
     gaps = price_gap_rows(rows, cards, stores, now, platforms=("Flipkart", "Croma"))[:3]
@@ -516,8 +515,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
         # No licensed photo: show the facts, not a box of stand-in artwork.
         figure = "" if caption == GENERIC_PHONE_CAPTION else f'<figure>{image}<figcaption>{caption}</figcaption></figure>'
         target = ROUTE + "#watch-" + re.sub(r"[^a-z0-9]+", "-", key).strip("-")
-        found = stocked.get(key, [])
-        price_label = f"Lowest of {len(found)} stores" if len(found) > 1 else f"Only {retailer} had stock in our check"
+        price_label = "Dated store check"
         timing = f'{esc(retailer)} · <time datetime="{esc(checked.isoformat())}">{checked.strftime("%d %b %Y, %H:%M IST")}</time>'
         more = ""
         intent = "price_watch_lowest"
@@ -527,12 +525,25 @@ def render_home_watch(output, rows, cards, media, stores, now):
             more = (f'<p class="cw-watch-time" data-watch-gap="{esc(high[2].isoformat())}">Compared with ₹{high[0]:,} at {esc(high[1])} · '
                     f'<time datetime="{esc(high[2].isoformat())}">{high[2].strftime("%d %b %Y, %H:%M IST")}</time></p>')
             intent = "price_watch_matched_gap"
+        other = []
+        for store in ("Flipkart", "Croma"):
+            found_at, found = displayable_prices(store, (stores.get(key) or {}).get(store, {}), now)
+            other += [(store, config, int(amt), link, found_at.date().isoformat(), f"PIN {PINCODE}")
+                      for amt, link, config in found]
+        _, amazon = displayable_prices("Amazon", (stores.get(key) or {}).get("Amazon", {}), now)
+        scoped = home_memory(variant)
+        amazon_link = next((link for _, link, config in amazon if config.strip().casefold() == variant.strip().casefold()), "")
+        if not amazon_link:
+            amazon_link = amazon_search_url(name + " " + variant)
+        clean_slug = slug_for(cards[key])
+        evidence = home_price_details(key, variant=scoped or (), slug=clean_slug, route=f"/phones/{clean_slug}/",
+                                      amazon=amazon_link, primary=(retailer, amount), others=other, today=now.date())
         return (
             f'<article class="cw-watch-tile" data-watch-price-checked="{esc(checked.isoformat())}">'
             f'{figure}<div class="cw-watch-tile-copy"><span class="cw-watch-freshness" data-watch-status>{price_label}</span>'
             f'<h4><a href="{esc(target)}">{esc(name)}</a></h4><p>{esc(variant)}</p>'
             f'<p class="cw-watch-amount" data-watch-amount>₹{amount:,.0f}</p>'
-            f'<p class="cw-watch-time">{timing} · PIN {PINCODE}</p>{more}'
+            f'<p class="cw-watch-time">{timing} · PIN {PINCODE}</p>{more}{evidence}'
             f'<a class="btn btn-primary" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer" '
             f'data-analytics-intent="{intent}">Check price at {esc(retailer)} ↗</a>'
             f'<a class="cw-watch-specs" href="{esc(target)}">Specifications &amp; other stores →</a></div></article>'
@@ -552,6 +563,24 @@ def render_home_watch(output, rows, cards, media, stores, now):
                   "Store selling prices, not MRP, with no bank or exchange offer included. Other stores may be cheaper. In price order, not a quality ranking.",
                   [tile(key, amount, retailer, url, variant, checked)
                    for amount, key, retailer, url, variant, checked in highlights])
+    # Keep directly reviewed extra retailers findable when the rotating daily
+    # feed is empty, stale, or selects a different set of exact configurations.
+    shown = gap_keys | {key for _, key, *_ in highlights}
+    supplemental = []
+    for key, config in (("samsung|galaxy a37 5g", (8,128)),
+                        ("redmi|redmi a7", (3,64)),
+                        ("oppo|a6x 5g", (4,64))):
+        if key in shown or key not in cards:
+            continue
+        card, name = cards[key], phone_name(cards[key])
+        link = ROUTE + "#watch-" + re.sub(r"[^a-z0-9]+", "-", key).strip("-")
+        evidence = home_price_details(key, variant=config, slug=slug_for(card),
+                                      amazon=amazon_search_url(name), today=now.date())
+        if evidence:
+            supplemental.append(f'<article class="cw-watch-tile"><div class="cw-watch-tile-copy">'
+                                f'<h4><a href="{esc(link)}">{esc(name)}</a></h4><p>{config[0]} GB / {config[1]} GB</p>'
+                                + evidence + '</div></article>')
+    body += block("More retailer checks", "Dated public listings. Confirm delivery PIN before comparing totals.", supplemental)
     if not body:
         body = ('<p>No saved in-stock price check is within 36 hours for this build. '
                 'Open the price watch for dated store references and retailer links.</p>')
