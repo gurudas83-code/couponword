@@ -23,6 +23,24 @@ class IndexedPriceReferencesTest(unittest.TestCase):
         self.assertIn("not the 4 GB / 64 GB listing", k14x(False))
         self.assertIn("₹14,999", k14x(False))
 
+    def test_college_and_iqoo_evidence(self):
+        self.assertIn("₹17,999", block(["realme P3 5G"], False))
+        self.assertIn("119200484", block(["realme P3 5G"], False))
+        self.assertIn("₹19,499", block(["vivo T4x 5G"], True))
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            parts = ("answers/5g-mobile-under-20000/index.html", "hi/answers/5g-mobile-under-20000/index.html")
+            for rel, variant in zip(parts, ("4 GB RAM / 128 GB", "4 GB RAM / 64 GB")):
+                p = root / rel
+                p.parent.mkdir(parents=True)
+                p.write_text('<main><article class="answer-model"><h3>iQOO Z11 Lite 5G</h3><p>' + variant + '</p></article></main>')
+            self.assertEqual(publish_indexed_price_references(root), 1)
+            page = (root / parts[0]).read_text()
+            self.assertIn("₹19,999", page)
+            self.assertIn("out of stock", page)
+            self.assertNotIn("cw-indexed-iqoo-z11", (root / parts[1]).read_text())
+            self.assertEqual(publish_indexed_price_references(root), 0)
+
     def test_unrelated_route_and_crawl_flags_unchanged(self):
         with TemporaryDirectory() as d:
             root = Path(d)
