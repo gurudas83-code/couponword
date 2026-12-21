@@ -250,6 +250,9 @@ def _load_model_photos(
     """Load reviewed photos by exact catalogue model key."""
     filename = "mobile_intake_model_photos.json" if intake else "mobile_model_photos.json"
     photos = _read_json(root / "data" / filename)
+    if not intake:
+        from python.owner_phone_photos import catalogue_photos
+        photos.update(catalogue_photos(root))
     model_keys = {model["model_key"] for model in models}
     used_assets: set[str] = set()
     for key, photo in photos.items():
@@ -269,7 +272,7 @@ def _load_model_photos(
                 raise ValueError(f"invalid storage-only model photo alias: {key}")
         elif asset in used_assets:
             raise ValueError(f"duplicate model photo assignment: {key}")
-        if not re.fullmatch(r"/assets/phone-photos/[a-z0-9-]+\.(?:jpg|png)", asset):
+        if not re.fullmatch(r"/assets/phone-photos/[a-z0-9-]+\.(?:jpg|png|webp)", asset):
             raise ValueError(f"invalid local phone photo path: {asset}")
         if not (root / asset.lstrip("/")).is_file():
             raise ValueError(f"phone photo asset missing: {asset}")

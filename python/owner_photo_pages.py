@@ -5,13 +5,12 @@ illustration figure on the same page is replaced, never shown alongside.
 """
 from __future__ import annotations
 
-import json
 import re
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "data" / "owner_photo_pages.json"
+from python.owner_phone_photos import detail_assignments
 CAPTION = "In-store photo taken by Coupon World · colour shown is one of the India options"
 CAPTION_HI = "यह फ़ोटो Coupon World ने स्टोर में ख़ुद ली है · दिखाया गया रंग भारत में मिलने वाले रंगों में से एक है"
 _ILLUSTRATION = re.compile(r'<figure><img src="/assets/new-mobile-art/[a-z0-9-]+\.svg"[^>]*><figcaption>[^<]*</figcaption></figure>')
@@ -26,7 +25,7 @@ def figure(photo: str, name: str, hindi: bool = False, w: int = 1200, h: int = 1
 
 
 def inject(output: Path) -> int:
-    rows = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    rows = detail_assignments(ROOT)
     done = 0
     for route, row in rows.items():
         page = output / route.strip("/") / "index.html"

@@ -1,0 +1,81 @@
+{
+  "oppo|f35 5g": {
+    "url": "/assets/phone-photos/oppo-f35-5g.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "OPPO F35 5G"
+  },
+  "oppo|f35 pro 5g": {
+    "url": "/assets/phone-photos/oppo-f35-pro-5g.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "OPPO F35 Pro 5G"
+  },
+  "oppo|find x10": {
+    "url": "/assets/phone-photos/oppo-find-x10.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "OPPO Find X10"
+  },
+  "oppo|find x10 pro max": {
+    "url": "/assets/phone-photos/oppo-find-x10-pro-max.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "OPPO Find X10 Pro Max"
+  },
+  "oppo|reno16 5g": {
+    "url": "/assets/phone-photos/oppo-reno16-5g.jpg",
+    "width": 1200,
+    "height": 1200,
+    "name": "OPPO Reno16 5G",
+    "catalogue_photo": true,
+    "author": "Coupon World (in-store photo, Dec 2026)",
+    "detail_routes": {
+      "/phones/india-market-demand-q3-2026/oppo-reno16-5g/": {}
+    }
+  },
+  "oppo|reno16c 5g": {
+    "url": "/assets/phone-photos/oppo-reno16c-5g.jpg",
+    "width": 1200,
+    "height": 1200,
+    "name": "OPPO Reno16c 5G",
+    "catalogue_photo": true,
+    "author": "Coupon World (in-store photo, Dec 2026)"
+  },
+  "realme|16 5g": {
+    "url": "/assets/phone-photos/realme-16-5g.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "realme 16 5G"
+  },
+  "realme|16t 5g": {
+    "url": "/assets/phone-photos/realme-16t-5g.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "realme 16T 5G"
+  },
+  "realme|c83 5g": {
+    "url": "/assets/phone-photos/realme-c83-5g.jpg",
+    "width": 1200,
+    "height": 1200,
+    "name": "realme C83 5G",
+    "catalogue_photo": true,
+    "author": "Coupon World (in-store photo, Dec 2026)",
+    "detail_routes": {
+      "/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/": {
+        "replace_img": "../../assets/images/categories/mobiles.svg"
+      }
+    }
+  },
+  "samsung|galaxy a37 5g": {
+    "url": "/assets/phone-photos/samsung-galaxy-a37-5g.jpg",
+    "width": 660,
+    "height": 880,
+    "name": "Samsung Galaxy A37 5G",
+    "catalogue_photo": true,
+    "author": "Coupon World (in-store photo, 20 Dec 2026)",
+    "detail_routes": {
+      "/hi/phones/samsung-galaxy-a37-5g/": {}
+    }
+  }
+}

@@ -67,7 +67,11 @@ class EightMarketAdditionsTests(unittest.TestCase):
                 self.assertIn(f'name="robots" content="{robots}"', page)
                 if card["model_key"] in INDEXABLE_KEYS:
                     self.assertIn("https://coupon-world.in" + _route(card["model_key"]), sitemap)
-                self.assertIn("Generic smartphone illustration", page)
+                if card["model_key"] == "oppo|a6x 5g":
+                    self.assertNotIn("Generic smartphone illustration", page)
+                    self.assertIn("See photos of the A6x 5G on OPPO India", page)
+                else:
+                    self.assertIn("Generic smartphone illustration", page)
                 for site in ("Amazon", "Flipkart", "Croma"):
                     self.assertIn("Search " + site + " for this model", page)
                 # Grouped spec sheet: every shown row keeps its own source link.
