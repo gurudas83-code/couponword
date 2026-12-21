@@ -9,10 +9,11 @@ from python.india_recent_eight_import import SOURCE, build_recent, _attach_revie
 class BudgetIntakeEvidenceTests(unittest.TestCase):
     def test_a5_exact_physical_memory_and_non_live_reference(self):
         card = next(c for c in build_recent()['model_cards'] if c['model_key'] == 'redmi|a5')
-        ref = card['research_budget_reference']
-        self.assertEqual((ref['ram_gb'], ref['storage_gb'], ref['reference_price_inr']), (3, 64, 6999))
-        self.assertFalse(ref['live_offer'])
-        self.assertEqual(ref['ranking_weight'], 0)
+        ref = card['retailer_listing_reference']
+        self.assertEqual((ref['ram_gb'], ref['storage_gb']), (3, 64))
+        self.assertFalse(ref['public_price'])
+        self.assertNotIn('reference_price_inr', ref)
+        self.assertNotIn('research_budget_reference', card)
         self.assertFalse(card['india_identity_evidence']['purchase_eligible'])
         self.assertFalse(card['api_probe_eligible'])
 

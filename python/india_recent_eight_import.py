@@ -153,13 +153,16 @@ def _attach_reviewed_budget(card: dict, item: dict) -> None:
             not parsed.path.startswith("/pd/") or checked > date.today() or
             ref.get("stock_indication") != "ADD_TO_BASKET_SHOWN_PINCODE_UNVERIFIED"):
         raise ValueError("Unreviewed intake budget observation")
-    card["status_reason"] = "Manufacturer India physical RAM/storage documented; dated retailer reference only. Current checkout price, stock, delivery and photo rights unverified."
+    card["status_reason"] = "Manufacturer India physical RAM/storage documented; retailer link only. Current checkout price, stock, delivery and photo rights unverified."
     card["india_identity_evidence"] = {
         "status": "INDIA_EXACT_VARIANT_DOCUMENTED", "verified_variants": variants,
         "current_stock_verified": False, "current_price_verified": False, "purchase_eligible": False,
     }
-    card["research_budget_reference"] = dict(ref, ranking_weight=0, live_offer=False,
-        evidence_basis="DIRECT_RETAILER_PAGE_SNAPSHOT", delivery_status="NOT_VERIFIED")
+    # The matched BigBasket offer remains internal evidence only. Its public
+    # terms do not license price re-publication. No numeric quote in public feeds.
+    card["retailer_listing_reference"] = {key: ref[key] for key in
+        ("ram_gb", "storage_gb", "retailer", "source_url", "checked_at")}
+    card["retailer_listing_reference"]["public_price"] = False
 
 
 def build_recent() -> dict:
@@ -633,6 +636,9 @@ def _detail_page(card: dict) -> str:
         intro = '<p>Specifications verified for both India variants.</p>' + status
         dated_note = ""
         links = links.replace("Search Amazon for this model", "Check Latest Price on Amazon")
+        if link := card.get("retailer_listing_reference"):
+            links += (f'<li><a href="{escape(link["source_url"], quote=True)}" rel="nofollow noopener noreferrer">'
+                      'Check price at BigBasket · 3 GB / 64 GB</a></li>')
         price_note = (
             '<p><strong>Current price unavailable on this page.</strong> '
             'Check Amazon for the current price of the 3 GB RAM / 64 GB variant.</p>'
