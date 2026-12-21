@@ -884,6 +884,8 @@ def build(output: Path) -> Path:
     print("Owner in-store photos placed on pages:", inject_owner_photos(output))
     from python.footer_disclaimer import inject as inject_disclaimer
     print("Footer disclaimer added to pages:", inject_disclaimer(output))
+    from python.indexed_route_prices import publish_indexed_price_references
+    print("Indexed recommendation price references:", publish_indexed_price_references(output), "pages")
     _validate_public_content(output)
     return output
 

@@ -14,7 +14,7 @@ class StoreOfferNotes(unittest.TestCase):
         self.assertNotIn("₹5,000", note)  # Conflicting expired linked terms.
         self.assertEqual(notes_html("phone", "apple-iphone-17e"), "")
         self.assertEqual(notes_html("earbuds", "EB02"), "")
-        self.assertEqual(len([k for k, v in load().items() if v["prices"]]), 12)
+        self.assertEqual(len([k for k, v in load().items() if v["prices"]]), 14)
 
     def test_payment_and_scope_separate(self):
         note = notes_html("phone", "oneplus-nord-6", today=date(2026, 12, 21))
