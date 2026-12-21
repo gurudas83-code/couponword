@@ -12,11 +12,15 @@ from python.product_launch_prices import inr
 DATA = Path(__file__).resolve().parents[1] / "data" / "india_phone_detail_prices.json"
 OEM = {
     "Apple India": ("www.apple.com", "/in/shop/buy-iphone/iphone-17/"),
-    "OPPO India": ("www.oppo.com", "/in/product/a6x-5g."),
+    "OPPO India": ("www.oppo.com", "/in/product/"),
     "vivo India": ("shop.vivo.com", "/in/product/"),
     "OnePlus India": ("www.oneplus.in", "/oneplus-n6-lite"),
     "Xiaomi India": ("www.mi.com", "/in/product/redmi-a7-pro-5g/"),
     "Samsung India": ("www.samsung.com", "/in/smartphones/"),
+}
+OPPO_PATH = {
+    "under-15000/oppo-a6x-5g": "/in/product/a6x-5g.P.P1110110",
+    "new-india-mobiles/oppo-f35-pro-5g": "/in/product/f35-pro-5g.P.P1110180",
 }
 LINKS = {"Flipkart": ("www.flipkart.com", "/"), "Reliance Digital": ("www.reliancedigital.in", "/product/")}
 SECTION = 'id="cw-dated-phone-prices"'
@@ -28,18 +32,22 @@ def load():
     if not set(data["out_of_stock"]) <= data["phones"].keys():
         raise ValueError("Stock note must match an exact phone slug")
     for slug, rows in data["phones"].items():
-        if not re.fullmatch(r"(?:under-15000/)?[a-z0-9-]+", slug) or not rows:
+        if not re.fullmatch(r"(?:(?:under-15000|new-india-mobiles)/)?[a-z0-9-]+", slug) or not rows:
             raise ValueError("Exact existing phone slug and listing needed")
         sources = set()
         for store, variant, amount, url in rows:
             parsed = urlsplit(url)
             allowed = (OEM if amount is not None else (OEM | LINKS)).get(store)
+            selected_family = (slug == "new-india-mobiles/oppo-f35-pro-5g"
+                               and not parsed.query and variant.endswith("(select on store page)"))
+            signature = (url, variant)
             if (not allowed or parsed.scheme != "https" or parsed.netloc != allowed[0]
                     or not parsed.path.startswith(allowed[1]) or parsed.fragment
-                    or not variant.strip() or url in sources
+                    or (store == "OPPO India" and (parsed.path != OPPO_PATH.get(slug) or (not selected_family and not re.fullmatch(r"sku=\d+", parsed.query))))
+                    or not variant.strip() or signature in sources
                     or (amount is not None and (type(amount) is not int or not 0 < amount < 600000))):
                 raise ValueError(f"Unsafe phone price reference: {slug} {store}")
-            sources.add(url)
+            sources.add(signature)
     return data
 
 def render(rows, checked, hi, *, out_of_stock=False):

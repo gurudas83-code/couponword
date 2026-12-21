@@ -48,6 +48,9 @@ class PriorityPriceFrontTests(unittest.TestCase):
         data = load()
         self.assertEqual(data["checked"], "2026-12-21")
         en = render(data["phones"]["apple-iphone-17"], data["checked"], False)
+        f35 = render(data["phones"]["new-india-mobiles/oppo-f35-pro-5g"], data["checked"], False)
+        self.assertIn("₹54,999", f35)
+        self.assertIn("sku=5011110415", f35)
         for mark in ("₹99,900", "₹1,24,900", "256gb-black", "512gb-black", 'datetime="2026-12-21"'):
             self.assertIn(mark, en)
         self.assertNotIn("₹82,900", en)
