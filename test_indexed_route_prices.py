@@ -9,7 +9,7 @@ class IndexedPriceReferencesTest(unittest.TestCase):
     def test_samsung_amounts_and_variants(self):
         text = block(["Galaxy A36 5G", "Galaxy A56 5G"], True)
         for word in ("₹29,999", "₹34,299", "₹32,999", "₹41,999", "₹33,999", "8 GB / 128 GB",
-                     "314448", "314442", "400049"):
+                     "314448", "314442", "400049", "325048", "₹42,999", "Awesome Midnight Blue"):
             self.assertIn(word, text)
         self.assertIn("Amazon पर 8/128 खोजें</a>", text)
         self.assertIn("कीमत सत्यापित नहीं", text)
@@ -27,6 +27,13 @@ class IndexedPriceReferencesTest(unittest.TestCase):
         self.assertIn("₹17,999", block(["realme P3 5G"], False))
         self.assertIn("119200484", block(["realme P3 5G"], False))
         self.assertIn("₹19,499", block(["vivo T4x 5G"], True))
+        self.assertIn("₹16,999", block(["realme P3 5G"], False))
+        self.assertIn("itm69060f73d27e8", block(["realme P3 5G"], False))
+        self.assertIn("same-variant shop price not verified", block(["realme P3 5G"], False))
+        self.assertIn("314879", block(["vivo T4x 5G"], True))
+        self.assertNotIn("₹15,994", block(["vivo T4x 5G"], True))
+        self.assertIn("commission", block(["realme P3 5G"], False))
+
         with TemporaryDirectory() as d:
             root = Path(d)
             parts = ("answers/5g-mobile-under-20000/index.html", "hi/answers/5g-mobile-under-20000/index.html")

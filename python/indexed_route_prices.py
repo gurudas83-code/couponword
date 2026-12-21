@@ -17,7 +17,8 @@ CANDIDATES = {
         ("Flipkart", "Awesome Olive", 34299, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
     "vivo T4x 5G": ("vivo-t4x-5g", 14999, VIVO, (
         ("vivo India e-store", "Pronto Purple", 19499, "https://shop.vivo.com/in/product/10303?skuId=19139"),)),
-    "realme P3 5G": ("realme-p3-5g", 17999, REALME, ()),
+    "realme P3 5G": ("realme-p3-5g", 17999, REALME, (
+        ("Flipkart", "Space Silver", 16999, "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"),)),
 }
 SCOPED = ("galaxy-a36-vs-galaxy-a56", "25000-tak-8gb-ram-mobile-college-use",
           "5g-mobile-under-20000", "5g-mobile-under-25000", "5g-mobile-under-30000")
@@ -40,19 +41,26 @@ def block(models, hindi):
             note = (inr(amount) + ' · <time datetime="2026-12-21">21 Dec 2026</time>'
                     if amount else l("check store price", "दुकान पर दाम देखें"))
             cells.append(f'<li><a href="{escape(url, quote=True)}">{merchant}</a> · {escape(color)} · {note}</li>')
-        if _slug in ("samsung-galaxy-a36-5g", "samsung-galaxy-a56-5g"):
-            amazon_url = "https://www.amazon.in/s?" + urlencode({"k": "Samsung " + name + " 8GB 128GB", "tag": "guru07cc-21"})
-            cells.append(f'<li><a href="{escape(amazon_url)}" rel="sponsored nofollow">{l("Search Amazon for 8/128", "Amazon पर 8/128 खोजें")}</a> · {l("price not verified", "कीमत सत्यापित नहीं")}</li>')
+        search_name = ("Samsung " if _slug.startswith("samsung-") else "") + name
+        amazon_url = "https://www.amazon.in/s?" + urlencode({"k": search_name + " 8GB 128GB", "tag": "guru07cc-21"})
+        cells.append(f'<li><a href="{escape(amazon_url)}" rel="sponsored nofollow">{l("Search Amazon for 8/128", "Amazon पर 8/128 खोजें")}</a> · {l("price not verified", "कीमत सत्यापित नहीं")}</li>')
         if _slug == "samsung-galaxy-a56-5g":
+            cells.append('<li><a href="https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-midnight-blue-/p/325048">Croma · Awesome Midnight Blue</a> · ₹42,999 · '
+                         '<time datetime="2026-12-21">21 Dec 2026</time> · PIN 400049. '
+                         + l("Different colour from the Flipkart listing; confirm delivery.", "Flipkart की लिस्टिंग से रंग अलग है; डिलीवरी की पुष्टि करें।") + '</li>')
             cells.append(f'<li><a href="https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-lightgray-/p/314442">Croma · 8/128 Lightgray</a> · {l("listing discontinued; no price shown (21 Dec 2026)", "इस लिस्टिंग पर बिक्री बंद और कीमत नहीं दिखी (21 दिसंबर 2026)")}</li>')
+        if _slug == "vivo-t4x-5g":
+            cells.append('<li><a href="https://www.croma.com/vivo-t4x-5g-8gb-ram-128gb-pronto-purple-/p/314879">Croma · Pronto Purple</a> · '
+                         + l("retailer marked this listing discontinued; no visible price (21 Dec 2026).", "इस लिस्टिंग पर बिक्री बंद दिखी; कीमत नहीं दिखी (21 दिसंबर 2026)।") + '</li>')
+        if _slug == "realme-p3-5g":
+            cells.append('<li>' + l("Croma: same-variant shop price not verified (21 Dec 2026).", "Croma: इसी वेरिएंट की दुकान कीमत सत्यापित नहीं (21 दिसंबर 2026)।") + '</li>')
         extra = notes_html("phone", _slug, hindi=hindi) if name == "Galaxy A36 5G" else ""
         entries.append(f'<li><strong>{escape(name)} · 8 GB / 128 GB</strong><ul>{"".join(cells)}</ul>{extra}</li>')
     return ('<section id="cw-indexed-price-reference" aria-labelledby="cw-indexed-price-heading">'
             f'<h2 id="cw-indexed-price-heading">{l("Price references for these phone models","इन फ़ोन मॉडल की कीमत के स्रोत")}</h2>'
             f'<p>{l("Launch prices are historical. Dated store listings exclude bank offers; delivery, seller and checkout totals can vary.","लॉन्च की कीमत पुरानी है। तारीख़ के साथ दिए दुकान के दाम में बैंक ऑफ़र नहीं हैं। डिलीवरी, विक्रेता और अंतिम दाम बदल सकते हैं।")}</p>'
             f'<ul>{"".join(entries)}</ul>'
-            + (f'<small>{l("Amazon affiliate links; we may earn a commission.","Amazon एफ़िलिएट लिंक; हमें कमीशन मिल सकता है।")}</small>'
-               if any(name.startswith("Galaxy A") for name in models) else "") + '</section>')
+            + f'<small>{l("Amazon affiliate links; we may earn a commission.","Amazon एफ़िलिएट लिंक; हमें कमीशन मिल सकता है।")}</small>' + '</section>')
 
 
 def publish_indexed_price_references(root):
