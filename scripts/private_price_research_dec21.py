@@ -9,10 +9,15 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from urllib.error import HTTPError
 from urllib.request import Request,urlopen
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"python"))
+from quickcommerce_flipkart_adapter import QuickCommerceFlipkartConnector
 
 IST=ZoneInfo("Asia/Kolkata")
 BASE="https://api.quickcommerceapi.com"
@@ -45,7 +50,7 @@ def free_balance():
  return bal if type(bal) is int and bal>=0 else None
 def norm(s):return re.findall(r"[a-z0-9]+",str(s).casefold())
 def strict_candidate(raw,row):
- out={k:v for k,v in raw.items() if k in FIELDS and type(v) in (str,int,float,bool)}
+ out={k:v for k,v in raw.items() if k in FIELDS and type(v) in (str,int,float,bool) and (type(v) is not float or math.isfinite(v))}
  link=str(out.get("deeplink") or out.get("product_url") or out.get("url") or "")
  u=urlsplit(link)
  if u.scheme!="https" or u.hostname not in HOSTS[row["store"]] or u.username or u.password:return None
@@ -67,7 +72,6 @@ def strict_candidate(raw,row):
  return out
 def lookup(row):
  # Existing transport bounds all calls to exact one provider endpoint and PIN.
- from python.quickcommerce_flipkart_adapter import QuickCommerceFlipkartConnector
  c=QuickCommerceFlipkartConnector(pincode=PIN)
  endpoint,values=("item",{"item_id":row["item_id"]}) if row["store"]=="Croma" else ("search",{"q":row["query"]})
  try:
