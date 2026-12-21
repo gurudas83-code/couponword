@@ -45,7 +45,6 @@ class AnswersTests(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         self.assertGreater(len(names), 15)
         self.assertNotIn("more phones also match", archive)
-        self.assertNotIn("battery-camera-more", (PUBLIC / "hi" / route).read_text(encoding="utf-8"))
 
     def test_english_under20k_charging_separates_modes_and_box(self):
         path = "answers/fast-charging-phone-under-20000/index.html"
@@ -141,21 +140,32 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
-    def test_hindi_battery_first_uses_a_camera_acceptance_check_and_direct_links(self):
+    def test_hindi_battery_first_has_picks_filled_specs_and_direct_links(self):
         slug = "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
         self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें', hi)
+        self.assertIn('href="#answer-method">दुकान पर ऐसे जाँचें', hi)
+        self.assertNotIn("दुकान पर ऐसे जाँचें", en)
         method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        for phrase in ("सामान्य 1× कैमरा", "500 mAh", "घंटों का नहीं",
-                       "realme-narzo-100-lite-5g/specs", "products/param/t4x-5g"):
-            self.assertIn(phrase, method)
-        self.assertNotIn("एक ज़रूरी फ़ोटो", en)
-        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        self.assertEqual(len(paths), 15)
-        self.assertNotIn("–</td>", table)
-        self.assertIn("पुष्टि बाकी</td>", table)
+        self.assertIn("सामान्य 1× कैमरे", method)
+        section = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
+        picks, archive = section.split('id="battery-camera-more"', 1)
+        self.assertEqual(picks.count('<th scope="row">'), 3)
+        for phrase in ("7,000 mAh · 15 W", "6,500 mAh · 44 W", "6,000 mAh · 45 W",
+                       "realme-narzo-100-lite-5g/specs", "products/param/t4x-5g", "realme-p3-5g/specs"):
+            self.assertIn(phrase, picks)
+        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', archive)
+        self.assertGreater(len(paths), 15)
+        self.assertNotIn("–</td>", archive)
+        self.assertIn("OIS कहाँ से जाँचा", archive)
+        self.assertNotIn("जानकारी नहीं मिली", archive)
+        for battery, ois, camera in re.findall(r"<td>([^<]*)</td><td>([^<]*)</td><td>([^<]*)</td>", archive):
+            self.assertEqual(ois, "नहीं")
+            self.assertRegex(battery, r"^\d+ mAh$")
+            self.assertRegex(camera, r"^\d+ MP$")
+        prices = hi.split('id="cw-front-prices"', 1)[1].split("</section>", 1)[0]
+        for amount in ("₹18,999", "₹15,370", "₹16,999"):
+            self.assertIn(amount, prices)
         for dest in paths:
             url = urlsplit(dest)
             self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
