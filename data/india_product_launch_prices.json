@@ -1,0 +1,533 @@
+[
+  {
+    "model": "K-55XR35M2",
+    "brand": "Sony India",
+    "announced": "2026-05-11",
+    "source": "https://www.newsvoir.com/home/news/consumer-electronics/sony-introduces-bravia-3ii-with-xr-processor-and-120hz-refresh-rate-elevating-the-bravia-3-series-into-a-new-era-of-intelligent-picture-performance.html",
+    "routes": [
+      "/tvs/sony-k-55xr35m2/",
+      "/hi/tvs/sony-k-55xr35m2/"
+    ],
+    "variants": [
+      {
+        "label": "55″",
+        "inr": 99990
+      }
+    ]
+  },
+  {
+    "model": "K-55XR80M2",
+    "brand": "Sony India",
+    "announced": "2025-07-09",
+    "source": "https://www.newsvoir.com/release/sony-india-unveils-the-all-new-bravia-8-ii-qd-oled-series-redefining-cinematic-excellence-at-home-32524.html",
+    "routes": [
+      "/tvs/sony-k-55xr80m2/",
+      "/hi/tvs/sony-k-55xr80m2/"
+    ],
+    "variants": [
+      {
+        "label": "55″",
+        "inr": 246990
+      }
+    ]
+  },
+  {
+    "model": "K-43S20",
+    "brand": "Sony India",
+    "announced": "2024-06-18",
+    "source": "https://www.newsvoir.com/release/sony-india-launches-bravia-2-series-with-google-tv-and-enhanced-gaming-capabilities-28641.html/",
+    "routes": [
+      "/tvs/sony-k-43s20-bravia-2/",
+      "/hi/tvs/sony-k-43s20-bravia-2/"
+    ],
+    "variants": [
+      {
+        "label": "43″",
+        "inr": 46990
+      }
+    ]
+  },
+  {
+    "model": "K-55S25M2",
+    "brand": "Sony India",
+    "announced": "2025-07-04",
+    "source": "https://www.newsvoir.com/release/sony-india-unveils-a-new-era-of-immersive-4k-entertainment-with-bravia-2-ii-television-series-32481.html/",
+    "routes": [
+      "/tvs/sony-k-55s25m2/",
+      "/hi/tvs/sony-k-55s25m2/"
+    ],
+    "variants": [
+      {
+        "label": "55″",
+        "inr": 75990
+      }
+    ]
+  },
+  {
+    "model": "K-43S22M2",
+    "brand": "Sony India",
+    "announced": "2025-07-04",
+    "source": "https://www.newsvoir.com/release/sony-india-unveils-a-new-era-of-immersive-4k-entertainment-with-bravia-2-ii-television-series-32481.html/",
+    "routes": [
+      "/tvs/sony-k-43s22m2/",
+      "/hi/tvs/sony-k-43s22m2/"
+    ],
+    "variants": [
+      {
+        "label": "43″",
+        "inr": 47990
+      }
+    ]
+  },
+  {
+    "model": "Galaxy A56 5G",
+    "brand": "Samsung India",
+    "announced": "2025-03-03",
+    "source": "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability",
+    "routes": [
+      "/phones/samsung-galaxy-a56-5g/",
+      "/hi/phones/samsung-galaxy-a56-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8/128 GB",
+        "inr": 41999
+      },
+      {
+        "label": "8/256 GB",
+        "inr": 44999
+      },
+      {
+        "label": "12/256 GB",
+        "inr": 47999
+      }
+    ],
+    "phone_anchor": "samsung-galaxy-a56-5g"
+  },
+  {
+    "model": "Galaxy A36 5G",
+    "brand": "Samsung India",
+    "announced": "2025-03-03",
+    "source": "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability",
+    "routes": [
+      "/phones/samsung-galaxy-a36-5g/",
+      "/hi/phones/samsung-galaxy-a36-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8/128 GB",
+        "inr": 32999
+      },
+      {
+        "label": "8/256 GB",
+        "inr": 35999
+      },
+      {
+        "label": "12/256 GB",
+        "inr": 38999
+      }
+    ],
+    "phone_anchor": "samsung-galaxy-a36-5g"
+  },
+  {
+    "model": "iPhone 17",
+    "brand": "Apple India",
+    "announced": "2025-09-09",
+    "source": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/",
+    "routes": [
+      "/phones/apple-iphone-17/",
+      "/hi/phones/apple-iphone-17/"
+    ],
+    "variants": [
+      {
+        "label": "256 GB",
+        "inr": 82900
+      }
+    ],
+    "phone_anchor": "apple-iphone-17"
+  },
+  {
+    "model": "vivo Y31 5G",
+    "brand": "vivo India",
+    "announced": "2025-09-15",
+    "source": "https://vivonewsroom.in/press-release/vivo-unveils-the-all-new-y31-series-power-performance-and-durability-redefined/",
+    "routes": [
+      "/phones/india-sales-coverage-2026/vivo-y31-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4/128 GB",
+        "inr": 14999
+      },
+      {
+        "label": "6/128 GB",
+        "inr": 16499
+      }
+    ],
+    "phone_anchor": "vivo-y31-5g"
+  },
+  {
+    "model": "OPPO F35 5G",
+    "brand": "OPPO India",
+    "announced": "2026-10-05",
+    "source": "https://www.business-standard.com/amp/content/press-releases-ani/oppo-india-launches-f35-series-bringing-india-s-group-selfie-expert-to-a-new-generation-126100500730_1.html",
+    "routes": [
+      "/phones/new-india-mobiles/oppo-f35-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6/128 GB",
+        "inr": 38999
+      },
+      {
+        "label": "8/128 GB",
+        "inr": 42999
+      }
+    ],
+    "phone_anchor": "oppo-f35-5g"
+  },
+  {
+    "model": "OPPO F35 Pro 5G",
+    "brand": "OPPO India",
+    "announced": "2026-10-05",
+    "source": "https://www.business-standard.com/amp/content/press-releases-ani/oppo-india-launches-f35-series-bringing-india-s-group-selfie-expert-to-a-new-generation-126100500730_1.html",
+    "routes": [
+      "/phones/new-india-mobiles/oppo-f35-pro-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6/128 GB",
+        "inr": 45999
+      },
+      {
+        "label": "8/128 GB",
+        "inr": 49999
+      },
+      {
+        "label": "8/256 GB",
+        "inr": 54999
+      }
+    ],
+    "phone_anchor": "oppo-f35-pro-5g"
+  },
+  {
+    "model": "Motorola Signature 27",
+    "brand": "Motorola India",
+    "announced": "2026-12-09",
+    "source": "https://mail.bizwireexpress.com/showstorybwi.php?storyid=54819",
+    "routes": [
+      "/phones/new-india-mobiles/motorola-signature-27/"
+    ],
+    "variants": [
+      {
+        "label": "12/256 GB",
+        "inr": 134999
+      },
+      {
+        "label": "16/512 GB",
+        "inr": 149999
+      }
+    ],
+    "phone_anchor": "motorola-signature-27"
+  },
+  {
+    "model": "realme 16 5G",
+    "brand": "realme India",
+    "announced": "2026-04-02",
+    "source": "https://www.passionateinmarketing.com/realme-16-5g-first-sale-begins-april-6-with-the-slimmest-7000mah-battery-under-30k/",
+    "routes": [
+      "/phones/new-india-mobiles/realme-16-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8/128 GB",
+        "inr": 31999
+      },
+      {
+        "label": "8/256 GB",
+        "inr": 33999
+      },
+      {
+        "label": "12/256 GB",
+        "inr": 36999
+      }
+    ],
+    "phone_anchor": "realme-16-5g"
+  },
+  {
+    "model": "OnePlus Buds 3",
+    "brand": "OnePlus India",
+    "announced": "2024-01-23",
+    "source": "https://www.youtube.com/watch?v=F1IPylsD7CI",
+    "routes": [
+      "/accessories/oneplus-buds-3/"
+    ],
+    "variants": [
+      {
+        "label": "OnePlus Buds 3",
+        "inr": 5499
+      }
+    ]
+  },
+  {
+    "model": "Galaxy Buds3 Pro",
+    "brand": "Samsung India",
+    "announced": "2024-07-10",
+    "source": "https://news.samsung.com/in/samsung-unveils-next-chapter-of-galaxy-ai-with-the-launch-of-galaxy-z-fold6-z-flip6-in-india-pre-orders-also-open-for-galaxy-watch-ultra-buds3-pro",
+    "routes": [
+      "/accessories/earbuds-20/eb14/"
+    ],
+    "variants": [
+      {
+        "label": "Galaxy Buds3 Pro",
+        "inr": 19999
+      }
+    ]
+  },
+  {
+    "model": "AirPods 4 with ANC",
+    "brand": "Apple India",
+    "announced": "2024-09-09",
+    "source": "https://www.apple.com/in/newsroom/2024/09/apple-introduces-airpods-4-and-a-hearing-health-experience-with-airpods-pro-2/",
+    "routes": [
+      "/accessories/earbuds-20/eb15/"
+    ],
+    "variants": [
+      {
+        "label": "AirPods 4 with ANC",
+        "inr": 17900
+      }
+    ]
+  },
+  {
+    "model": "Apple iPhone 17 Pro",
+    "brand": "Apple India",
+    "announced": "2025-09-09",
+    "source": "https://www.apple.com/in/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+    "phone_anchor": "apple-iphone-17-pro",
+    "routes": [
+      "/phones/apple-iphone-17-pro/",
+      "/hi/phones/apple-iphone-17-pro/"
+    ],
+    "variants": [
+      {
+        "label": "256 GB",
+        "inr": 134900
+      }
+    ]
+  },
+  {
+    "model": "Apple iPhone 17 Pro Max",
+    "brand": "Apple India",
+    "announced": "2025-09-09",
+    "source": "https://www.apple.com/in/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+    "phone_anchor": "apple-iphone-17-pro-max",
+    "routes": [
+      "/phones/apple-iphone-17-pro-max/",
+      "/hi/phones/apple-iphone-17-pro-max/"
+    ],
+    "variants": [
+      {
+        "label": "256 GB",
+        "inr": 149900
+      }
+    ]
+  },
+  {
+    "model": "Apple iPhone 17e",
+    "brand": "Apple India",
+    "announced": "2026-03-02",
+    "source": "https://www.apple.com/in/newsroom/2026/03/apple-introduces-iphone-17e/",
+    "phone_anchor": "apple-iphone-17e",
+    "routes": [],
+    "variants": [
+      {
+        "label": "256 GB",
+        "inr": 64900
+      }
+    ]
+  },
+  {
+    "model": "Galaxy A06 5G",
+    "brand": "Samsung India",
+    "announced": "2025-02-19",
+    "source": "https://news.samsung.com/in/samsung-india-launches-galaxy-a06-5g-kaam-ka-5g-with-superfast-connectivity-powerful-performance-at-an-affordable-price",
+    "phone_anchor": "samsung-galaxy-a06-5g",
+    "routes": [
+      "/phones/samsung-galaxy-a06-5g/",
+      "/hi/phones/samsung-galaxy-a06-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 64 GB",
+        "inr": 10499
+      },
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 11499
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 12999
+      }
+    ]
+  },
+  {
+    "model": "Galaxy M35 5G",
+    "brand": "Samsung India",
+    "announced": "2024-07-17",
+    "source": "https://news.samsung.com/in/samsung-unveils-galaxy-m35-5g-with-segment-leading-monster-features-in-india",
+    "phone_anchor": "samsung-galaxy-m35-5g",
+    "routes": [
+      "/phones/under-15000/samsung-galaxy-m35-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 19999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 21499
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 24499
+      }
+    ]
+  },
+  {
+    "model": "vivo Y11 5G",
+    "brand": "vivo India",
+    "announced": "2026-03-25",
+    "source": "https://vivonewsroom.in/press-release/vivo-unveils-y21-5g-and-y11-5g-designed-for-endurance-with-long-lasting-battery-and-military-grade-durability/",
+    "phone_anchor": "vivo-y11-5g",
+    "routes": [
+      "/phones/india-sales-coverage-2026/vivo-y11-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 64 GB",
+        "inr": 14999
+      },
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 16999
+      }
+    ]
+  },
+  {
+    "model": "vivo Y21 5G",
+    "brand": "vivo India",
+    "announced": "2026-03-25",
+    "source": "https://vivonewsroom.in/press-release/vivo-unveils-y21-5g-and-y11-5g-designed-for-endurance-with-long-lasting-battery-and-military-grade-durability/",
+    "phone_anchor": "vivo-y21-5g",
+    "routes": [
+      "/phones/india-sales-coverage-2026/vivo-y21-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 18999
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 20999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 22999
+      }
+    ]
+  },
+  {
+    "model": "vivo V70 FE",
+    "brand": "vivo India",
+    "announced": "2026-04-02",
+    "source": "https://vivonewsroom.in/press-release/vivo-unveils-v70-fe-with-200mp-ultra-clear-imaging-advanced-ai-photography-suite-vivos-first-darkness-glow-technology1-starting-inr-37999/",
+    "phone_anchor": "vivo-v70-fe",
+    "routes": [
+      "/phones/new-india-mobiles/vivo-v70-fe/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 37999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 40999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 44999
+      }
+    ]
+  },
+  {
+    "model": "OPPO Reno16 5G",
+    "brand": "OPPO India",
+    "announced": "2026-07-02",
+    "source": "https://www.oppo.com/in/newsroom/press/oppo-india-elevates-photography-reno-16-series-aipotraitcamera/",
+    "phone_anchor": "oppo-reno16-5g",
+    "routes": [
+      "/phones/new-india-mobiles/oppo-reno16-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 61999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 67999
+      }
+    ]
+  },
+  {
+    "model": "OPPO Reno16c 5G",
+    "brand": "OPPO India",
+    "announced": "2026-07-02",
+    "source": "https://www.oppo.com/in/newsroom/press/oppo-india-elevates-photography-reno-16-series-aipotraitcamera/",
+    "phone_anchor": "oppo-reno16c-5g",
+    "routes": [],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 46999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 49999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 55999
+      }
+    ]
+  },
+  {
+    "model": "realme 16T 5G",
+    "brand": "realme India",
+    "announced": "2026-05-22",
+    "source": "https://www.passionateinmarketing.com/realme-launches-realme-16t-starting-at-inr-26999-alongside-realme-buds-air8-pro-and-realme-watch-s5/",
+    "phone_anchor": "realme-16t-5g",
+    "routes": [
+      "/phones/new-india-mobiles/realme-16t-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 29999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 31999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 34999
+      }
+    ]
+  }
+]

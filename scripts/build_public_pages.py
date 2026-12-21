@@ -788,6 +788,12 @@ def build(output: Path) -> Path:
           len(buyer_extras["rated_pages"]), "with source-backed IP ratings;",
           len(buyer_extras["archive_entries"]), "catalogue-only cards with evidence")
 
+    from python.product_launch_prices import publish_launch_prices
+    print("Source-verified India launch prices: updated", publish_launch_prices(output), "pages")
+
+    from python.product_store_offer_notes import publish_details_and_expiry
+    publish_details_and_expiry(output)
+
     # The source sitemap still lists historical catalogue URLs. Keep those
     # pages online, but do not encourage indexing without current offer proof.
     _prune_unverified_product_sitemap_entries(output)

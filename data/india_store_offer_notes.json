@@ -1,0 +1,660 @@
+{
+  "prices": [
+    {
+      "kind": "phone",
+      "key": "apple-iphone-17",
+      "detail": "/phones/apple-iphone-17/",
+      "variant": "256 GB · White",
+      "amount": 94990,
+      "url": "https://www.croma.com/apple-iphone-17-256gb-white-/p/324533",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "phone",
+      "key": "apple-iphone-17-pro-max",
+      "detail": "/phones/apple-iphone-17-pro-max/",
+      "variant": "256 GB · Cosmic Orange",
+      "amount": 132990,
+      "url": "https://www.croma.com/apple-iphone-17-pro-max-256gb-cosmic-orange-/p/317434",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "phone",
+      "key": "apple-iphone-18-pro",
+      "detail": "/phones/iphone-18-pro/",
+      "variant": "256 GB · Glacier",
+      "amount": 160990,
+      "url": "https://www.croma.com/apple-iphone-18-pro-256gb-glacier-/p/324736",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "phone",
+      "key": "apple-iphone-18-pro-max",
+      "detail": null,
+      "variant": "256 GB · Burgundy",
+      "amount": 179900,
+      "url": "https://www.croma.com/apple-iphone-18-pro-max-256gb-burgundy-/p/324772",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "phone",
+      "key": "vivo-y11-5g",
+      "detail": "/phones/india-sales-coverage-2026/vivo-y11-5g/",
+      "variant": "4 GB + 64 GB · Cosmic Gold",
+      "amount": 18999,
+      "url": "https://www.croma.com/vivo-y11-5g-4gb-ram-64gb-cosmic-gold-/p/322040",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "tv",
+      "key": "K-55XR35M2",
+      "detail": "/tvs/sony-k-55xr35m2/",
+      "variant": "55″ · K-55XR35M2",
+      "amount": 94990,
+      "url": "https://www.croma.com/sony-bravia-3-ii-139-cm-55-inch-led-4k-ultra-hd-smart-google-tv-with-voice-assistant-2026-model-/p/323239",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "tv",
+      "key": "K-55XR80M2",
+      "detail": "/tvs/sony-k-55xr80m2/",
+      "variant": "55″ · K-55XR80M2",
+      "amount": 251990,
+      "url": "https://www.croma.com/sony-bravia-8-ii-139-7-cm-55-inch-oled-4k-ultra-hd-smart-google-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316374",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "tv",
+      "key": "QA55QN80HAULXL",
+      "detail": "/tvs/samsung-qa55qn80haulxl/",
+      "variant": "55″ · QA55QN80HAULXL",
+      "amount": 99990,
+      "url": "https://www.croma.com/samsung-qn80h-138-cm-55-inch-qled-4k-ultra-hd-smart-tizen-tv-with-samsung-vision-ai-companion-2026-model-/p/322451",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "tv",
+      "key": "55C6K",
+      "detail": "/tvs/tcl-55c6k/",
+      "variant": "55″ · 55C6K",
+      "amount": 61990,
+      "url": "https://www.croma.com/tcl-c6k-139-7-cm-55-inch-qd-mini-led-4k-ultra-hd-smart-google-tv-with-google-voice-assistant-2025-model-/p/315575",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "earbuds",
+      "key": "EB01",
+      "detail": "/accessories/earbuds-20/eb01/",
+      "variant": "Aura Blue",
+      "amount": 1999,
+      "url": "https://www.croma.com/oneplus-nord-buds-3r-tws-earbuds-with-ai-call-noise-cancellation-ip55-dust-water-resistance-dual-device-connection-aura-blue-/p/318487",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "earbuds",
+      "key": "EB05",
+      "detail": "/accessories/earbuds-20/eb05/",
+      "variant": "E522A · Stellar Black",
+      "amount": 3499,
+      "url": "https://www.croma.com/oneplus-nord-buds-4-e522a-tws-earbuds-with-active-noise-cancellation-ip55-water-and-dust-resistant-ai-translate-stellar-black-/p/323631",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    },
+    {
+      "kind": "earbuds",
+      "key": "EB06",
+      "detail": "/accessories/earbuds-20/eb06/",
+      "variant": "Raven Black",
+      "amount": 4699,
+      "url": "https://www.croma.com/oneplus-nord-buds-4-pro-tws-earbuds-with-active-noise-cancellation-ip55-dust-and-water-resistance-ai-translation-raven-black-/p/325060",
+      "store": "Croma",
+      "pin": "400049",
+      "checked": "2026-12-21"
+    }
+  ],
+  "bank": [
+    {
+      "kind": "phone",
+      "key": "oneplus-15",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "12 GB + 256 GB",
+          "discount": 4000,
+          "minimum": 73099
+        },
+        {
+          "variant": "16 GB + 512 GB",
+          "discount": 4000,
+          "minimum": 79899
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-15r",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "12 GB + 256 GB",
+          "discount": 3000,
+          "minimum": 50999
+        },
+        {
+          "variant": "12 GB + 512 GB",
+          "discount": 3000,
+          "minimum": 55249
+        },
+        {
+          "variant": "16 GB + 512 GB",
+          "discount": 3000,
+          "minimum": 56949
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-13s",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "12 GB + 256 GB",
+          "discount": 3000,
+          "minimum": 45049
+        },
+        {
+          "variant": "12 GB + 512 GB",
+          "discount": 3000,
+          "minimum": 49299
+        },
+        {
+          "variant": "16 GB + 512 GB",
+          "discount": 3000,
+          "minimum": 59499
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-nord-6",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "8 GB + 256 GB",
+          "discount": 3000,
+          "minimum": 41649
+        },
+        {
+          "variant": "12 GB + 256 GB",
+          "discount": 3000,
+          "minimum": 43349
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-nord-ce-6-5g",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 33149
+        },
+        {
+          "variant": "8 GB + 256 GB",
+          "discount": 2000,
+          "minimum": 36549
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-nord-ce-6-lite-5g",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "6 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 24649
+        },
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 28049
+        },
+        {
+          "variant": "8 GB + 256 GB",
+          "discount": 2000,
+          "minimum": 31449
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-n6-5g",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "4 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 21249
+        },
+        {
+          "variant": "6 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 22949
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-n6x-5g",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "4 GB + 64 GB",
+          "discount": 2000,
+          "minimum": 17849
+        },
+        {
+          "variant": "4 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 19549
+        },
+        {
+          "variant": "6 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 21249
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "oneplus-n6-lite",
+      "detail": "/phones/oneplus-n6-lite/",
+      "issuer": "HDFC",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "4 GB + 64 GB",
+          "discount": 1000,
+          "minimum": 14449
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "redmi-note-15-5g",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/hdfc-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 28999
+        },
+        {
+          "variant": "8 GB + 256 GB",
+          "discount": 2000,
+          "minimum": 31999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "redmi-note-15-5g",
+      "detail": null,
+      "issuer": "ICICI",
+      "payment": "card-emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 28999
+        },
+        {
+          "variant": "8 GB + 256 GB",
+          "discount": 2000,
+          "minimum": 31999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "redmi-note-15-5g",
+      "detail": null,
+      "issuer": "ICICI",
+      "payment": "credit-full",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 1750,
+          "minimum": 28999
+        },
+        {
+          "variant": "8 GB + 256 GB",
+          "discount": 1750,
+          "minimum": 31999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "redmi-note-17-5g",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/hdfc-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "6 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 30999
+        },
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 33999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "redmi-note-17-5g",
+      "detail": null,
+      "issuer": "ICICI",
+      "payment": "card-emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "6 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 30999
+        },
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 2000,
+          "minimum": 33999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "redmi-note-17-5g",
+      "detail": null,
+      "issuer": "ICICI",
+      "payment": "credit-full",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "6 GB + 128 GB",
+          "discount": 1500,
+          "minimum": 30999
+        },
+        {
+          "variant": "8 GB + 128 GB",
+          "discount": 1500,
+          "minimum": 33999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "xiaomi-17-ultra",
+      "detail": null,
+      "issuer": "HDFC",
+      "payment": "emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/hdfc-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "16 GB + 512 GB",
+          "discount": 10000,
+          "minimum": 119999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "xiaomi-17-ultra",
+      "detail": null,
+      "issuer": "ICICI",
+      "payment": "card-emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "16 GB + 512 GB",
+          "discount": 10000,
+          "minimum": 119999
+        }
+      ]
+    },
+    {
+      "kind": "phone",
+      "key": "xiaomi-17-ultra",
+      "detail": null,
+      "issuer": "ICICI",
+      "payment": "credit-full",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "16 GB + 512 GB",
+          "discount": 8000,
+          "minimum": 119999
+        }
+      ]
+    },
+    {
+      "kind": "tv",
+      "key": "L55MC-IN",
+      "detail": "/tvs/xiaomi-l55mc-in/",
+      "issuer": "HDFC",
+      "payment": "emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/hdfc-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "55″ · L55MC-IN",
+          "discount": 5000,
+          "minimum": 49999
+        }
+      ]
+    },
+    {
+      "kind": "tv",
+      "key": "L55MC-IN",
+      "detail": "/tvs/xiaomi-l55mc-in/",
+      "issuer": "ICICI",
+      "payment": "card-emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "55″ · L55MC-IN",
+          "discount": 5000,
+          "minimum": 49999
+        }
+      ]
+    },
+    {
+      "kind": "tv",
+      "key": "L65MC-IN",
+      "detail": "/tvs/xiaomi-l65mc-in/",
+      "issuer": "HDFC",
+      "payment": "emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/hdfc-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "65″ · L65MC-IN",
+          "discount": 5000,
+          "minimum": 69999
+        }
+      ]
+    },
+    {
+      "kind": "tv",
+      "key": "L65MC-IN",
+      "detail": "/tvs/xiaomi-l65mc-in/",
+      "issuer": "ICICI",
+      "payment": "card-emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "65″ · L65MC-IN",
+          "discount": 5000,
+          "minimum": 69999
+        }
+      ]
+    },
+    {
+      "kind": "tv",
+      "key": "L75MC-IN",
+      "detail": "/tvs/xiaomi-l75mc-in/",
+      "issuer": "HDFC",
+      "payment": "emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/hdfc-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "75″ · L75MC-IN",
+          "discount": 10000,
+          "minimum": 89999
+        }
+      ]
+    },
+    {
+      "kind": "tv",
+      "key": "L75MC-IN",
+      "detail": "/tvs/xiaomi-l75mc-in/",
+      "issuer": "ICICI",
+      "payment": "card-emi",
+      "scope": "mi",
+      "url": "https://www.mi.com/in/support/terms/icici-bank-offers-nov26/",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "75″ · L75MC-IN",
+          "discount": 10000,
+          "minimum": 89999
+        }
+      ]
+    }
+  ]
+}

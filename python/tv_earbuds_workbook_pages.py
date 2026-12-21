@@ -398,6 +398,7 @@ def card(item):
     route = model_route(item)
     if item["category"] == "accessories":
         fields = [display_spec(field) for field in public_specs(item)]
+        from python.product_store_offer_notes import notes_html
         ident = item["id"].lower()
         facts = "".join(
             '<div><dt>' + esc(field["label"]) + '</dt><dd>' + esc(field["value"]) +
@@ -424,7 +425,7 @@ data-brand="{esc(item["brand"])}" data-type="{esc(item["product_type"])}" data-s
 <details class="cw-earbud-specs"><summary>Documented specifications · {len(fields)} facts</summary>
 <dl class="cw-full-earbud-facts">{facts or '<div><dt>Specifications</dt><dd>No exact-model specifications established from the sources reviewed.</dd></div>'}</dl></details>
 <div class="cw-store-title"><strong>Retailer links</strong> · Exact listing or store search as labelled</div>
-<ul class="cw-retailer-prices">{accessory_retailer_choices(item)}</ul>{observation_control(item)}
+<ul class="cw-retailer-prices">{accessory_retailer_choices(item)}</ul>{notes_html("earbuds", item["id"])}{observation_control(item)}
 <div class="cr-card-foot"><a href="{esc(route)}">Open individual model page</a>{source_button}<label class="cr-compare-label"><input type="checkbox" data-compare="{esc(ident)}"> Compare</label></div></article>'''
     fields = research_specifications(item)
     summary = "; ".join(str(f["label"]) + ": " + str(f["value"]) for f in fields)

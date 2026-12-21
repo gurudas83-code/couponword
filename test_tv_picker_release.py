@@ -22,6 +22,12 @@ class TVPickerRelease(unittest.TestCase):
                          f'<a href="{escape(obs["url"])}">{escape(obs["store"])}</a> · '
                          f'<time datetime="{obs["date"]}">{obs["date"]}</time></p>')
                 stripped = stripped.replace(entry, "")
+        # Allow only renderer-validated exact Croma rows, not arbitrary rupee numbers.
+        from python.product_store_offer_notes import load, notes_html
+        for (kind, code), row in load().items():
+            if kind == "tv" and row["prices"]:
+                for hindi in (False, True):
+                    stripped = stripped.replace(notes_html(kind, code, hindi=hindi, compact=True), "")
         # Rows of a dated price-check table: each names a retailer page and the check date.
         stripped = re.sub(r'<tr data-dated-price-row>(?:(?!</tr>).)*<a href="https://[^"]+"[^>]*>(?:(?!</tr>).)*<time datetime="\d{4}-\d{2}-\d{2}">(?:(?!</tr>).)*</tr>', "", stripped)
         for value, label in ((15000, "15,000"), (20000, "20,000"), (30000, "30,000"), (50000, "50,000"), (75000, "75,000"),

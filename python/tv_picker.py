@@ -299,7 +299,7 @@ def short_refresh(row, lang):
     return T(lang, "Native rate unconfirmed; see source", "नेटिव रेट की पुष्टि बाकी; स्रोत देखें")
 
 
-def card(row, index, lang="en"):
+def card(row, index, lang="en", *, show_store_notes=False):
     data = fields(row)
     urls = shop_urls(row)
     name = f'{row["brand"]} {row["model"]}'
@@ -329,6 +329,8 @@ def card(row, index, lang="en"):
     badges = "".join(f'<span>{esc(uses[key][0])}</span>' for key in tags[:2])
     spec_link = f' data-tv-spec="{dialog_id if dialog else "tv-shared-spec"}" aria-haspopup="dialog"' if lang == "en" else ""
     tone = (data["Panel"] or "LED").split()[-1].lower()
+    from python.product_store_offer_notes import notes_html
+    extra_prices = notes_html("tv", code, hindi=lang == "hi", compact=True) if show_store_notes else ""
     observation = tv_dated_prices().get(code)
     price_data = f' data-dated-price="{observation["price"]}"' if observation else ""
     price_copy = (f'<p class="tv-standout tv-dated-price">{T(lang, "Recorded price", "दर्ज कीमत")}: '
@@ -338,7 +340,7 @@ def card(row, index, lang="en"):
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'{price_data}>'
         f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
         + (f'<div class="badges">{pending}</div>' if pending else "") +
-        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}{price_copy}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
+        f'<h3><a href="{esc(path)}">{esc(name)}</a></h3>{code_html}{standout_html}{price_copy}{extra_prices}<div class="badges uses">{badges}</div><dl>{specs}</dl>'
         f'<div class="buy"><a class="primary" href="{esc(urls["amazon"])}" rel="sponsored nofollow">{store_cta("amazon", urls["amazon"], lang)} ↗</a>'
         f'</div><details class="tv-card-more"><summary>{T(lang, "More specs &amp; stores", "और जानकारी व दुकानें")}</summary>'
         f'{extra_specs}<div class="alt"><a href="{esc(urls["flipkart"])}" rel="sponsored nofollow">{store_cta("flipkart", urls["flipkart"], lang)} ↗</a>'
@@ -393,7 +395,7 @@ def size_collections(rows, lang):
         guide_url = localized(f"/tvs/{size}-inch/", lang)
         info = (f'<p><a href="{guide_url}">{T(lang, f"{size}-inch buying guide", f"{size} इंच खरीद गाइड")} →</a></p>'
                 if size in SIZE_GUIDES else "")
-        group_cards = "".join(card(row, i, lang) for i, row in items)
+        group_cards = "".join(card(row, i, lang, show_store_notes=True) for i, row in items)
         groups.append(f'''<details class="tv-size-group size-{size}" id="tv-size-{size}" data-tv-size="{size}">
 <summary><span class="tv-size-art"><b>{size}″</b></span>
 <span class="tv-size-copy"><strong>{T(lang, en, hi)}</strong><small>{esc(types)}</small>

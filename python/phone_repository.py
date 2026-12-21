@@ -289,6 +289,8 @@ def page(phones: list[dict]) -> str:
     for phone in phones:
         brands.setdefault(phone["brand"], []).append(phone)
     nav = "".join(f'<a href="#brand-{slug(b)}">{esc(b)} <small>{len(p)}</small></a>' for b, p in brands.items())
+    from python.product_store_offer_notes import notes_html
+    from python.product_launch_prices import catalogue_snippet
     sections = []
     for brand, items in brands.items():
         rows = []
@@ -308,7 +310,7 @@ def page(phones: list[dict]) -> str:
                     f'<a class="repo-open" href="/?q={esc(re.sub(" ", "+", p["name"]))}#mobileResearchSearch">Open in phone search →</a>')
             old = "".join(f'<span id="{esc(a)}"></span>' for a in sorted(set(p["anchors"]) - {p["anchor"]}))
             rows.append(f'<article class="repo-phone" id="{esc(p["anchor"])}" data-name="{esc(p["name"].casefold())}">'
-                        f'{old}<h3>{title}</h3>{_press_photo(p["model_key"])}{_owner_card_photo(p)}<ul class="repo-facts">{facts}</ul>{price}{more}</article>')
+                        f'{old}<h3>{title}</h3>{_press_photo(p["model_key"])}{_owner_card_photo(p)}<ul class="repo-facts">{facts}</ul>{price}{notes_html("phone", p["anchor"])}{catalogue_snippet(p["anchor"])}{more}</article>')
         sections.append(f'<section class="repo-brand" id="brand-{slug(brand)}"><h2>{esc(brand)} '
                         f'<small>{len(items)} {"phone" if len(items) == 1 else "phones"}</small></h2><div class="repo-grid">{"".join(rows)}</div></section>')
     with_page = sum(1 for p in phones if p["url"])
