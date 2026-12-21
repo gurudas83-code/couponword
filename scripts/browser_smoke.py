@@ -69,8 +69,12 @@ def run(root: Path):
                 more_gaming_tvs = static_home.locator(".cw-pick-more-tvs")
                 assert more_gaming_tvs.get_attribute("open") is None
                 assert more_gaming_tvs.locator("article:visible").count() == 0
-                more_gaming_tvs.locator("summary").click()
+                more_gaming_tvs.locator(":scope > summary").click()
                 assert more_gaming_tvs.locator("article:visible").count() > 0
+                price_note = more_gaming_tvs.locator("article .cw-home-store-evidence").first
+                price_note.locator(":scope > summary").click()
+                assert price_note.get_attribute("open") is not None
+                assert "Bank" in price_note.inner_text()
                 assert static_home.evaluate("document.documentElement.scrollWidth") <= 398
                 static_home.close()
 
