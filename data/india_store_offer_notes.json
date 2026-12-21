@@ -380,6 +380,24 @@
     },
     {
       "kind": "phone",
+      "key": "oneplus-n6-lite",
+      "detail": "/phones/oneplus-n6-lite/",
+      "issuer": "ICICI",
+      "payment": "credit-emi",
+      "scope": "oneplus",
+      "url": "https://www.oneplus.in/terms-and-conditions/all-bank-instant-discount",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "variants": [
+        {
+          "variant": "4 GB + 64 GB",
+          "discount": 1000,
+          "minimum": 14449
+        }
+      ]
+    },
+    {
+      "kind": "phone",
       "key": "redmi-note-15-5g",
       "detail": null,
       "issuer": "HDFC",

@@ -12,18 +12,18 @@
       [
         "Reliance Digital",
         "8/128 GB · Awesome Charcoal",
-        48999,
+        null,
         "https://www.reliancedigital.in/product/samsung-galaxy-a37-5g-128-gb-8-gb-ram-awesome-charcoal-mobile-phone-mnacdv-9995156",
         "2026-12-21",
-        ""
+        "Check the linked store for the price; no amount republished."
       ],
       [
         "BigBasket",
         "8/128 GB · Awesome Charcoal",
-        48999,
+        null,
         "https://www.bigbasket.com/pd/1200055255/samsung-galaxy-a37-5g-8gb-ram-128gb-awesome-charcoal/",
         "2026-12-21",
-        ""
+        "Check the linked store for the price; no amount republished."
       ],
       [
         "Vijay Sales",
@@ -36,10 +36,10 @@
       [
         "Croma",
         "8/128 GB · Awesome Charcoal",
-        48999,
+        null,
         "https://www.croma.com/samsung-galaxy-a37-5g-8gb-ram-128gb-awesome-charcoal-/p/322130",
         "2026-12-20",
-        "Delhi PIN 110001 at the saved price check"
+        "Check the linked store for the price; no amount republished."
       ]
     ]
   },
@@ -51,7 +51,7 @@
         null,
         "https://www.reliancedigital.in/product/oppo-a6x-5g-64-gb-4-gb-ram-ice-blue-mobile-phone-mio7ex-9660358",
         "2026-12-21",
-        "Exact listing; selling price not verified"
+        "Check the linked store for the price; no amount republished."
       ]
     ]
   },
@@ -60,10 +60,10 @@
       [
         "Reliance Digital",
         "4/64 GB · Neo Green",
-        15497,
+        null,
         "https://www.reliancedigital.in/product/oneplus-n6-lite-64-gb-4-gb-ram-neo-green-mobile-phone-muxq20-10759535",
         "2026-12-21",
-        "Different colour from Midnight Hype; delivery not checked"
+        "Check the linked store for the price; no amount republished."
       ],
       [
         "OnePlus India",
@@ -87,10 +87,10 @@
       [
         "Reliance Digital",
         "8/128 GB · Black",
-        23999,
+        null,
         "https://www.reliancedigital.in/product/samsung-f36-5g-128-gb-8-gb-ram-black-mobile-phone-mpqw4v-10129074",
         "2026-12-21",
-        ""
+        "Check the linked store for the price; no amount republished."
       ]
     ],
     "launch": [
@@ -115,10 +115,10 @@
       [
         "Croma",
         "8/128 GB · Awesome Midnight Blue",
-        42999,
+        null,
         "https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-midnight-blue-/p/325048",
         "2026-12-21",
-        "PIN 400049"
+        "Check the linked store for the price; no amount republished."
       ]
     ]
   },
@@ -203,10 +203,10 @@
       [
         "Reliance Digital",
         "OLED42C6PLA",
-        119990,
+        null,
         "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501",
         "2026-12-19",
-        "Not available online when checked; verify in-store"
+        "Check the linked store for the price; no amount republished."
       ]
     ]
   },
@@ -223,10 +223,68 @@
       [
         "Croma",
         "3/64 GB · Black",
-        14999,
+        null,
         "https://www.croma.com/redmi-a7-3gb-ram-64gb-black-/p/322533",
         "2026-12-20",
-        "Delhi PIN 110001 at the saved price check"
+        "Check the linked store for the price; no amount republished."
+      ],
+      [
+        "Flipkart",
+        "3/64 GB · Black",
+        null,
+        "https://www.flipkart.com/redmi-a7-black-64-gb/p/itmb3debaedac31e",
+        "2026-12-21",
+        "Check the linked store for the price; no amount republished."
+      ]
+    ]
+  },
+  "redmi|redmi 15a 5g": {
+    "stores": [
+      [
+        "Flipkart",
+        "4/128 GB · Ace Black",
+        null,
+        "https://www.flipkart.com/redmi-15a-ace-black-128-gb/p/itmff2a2b898d0cf?ov_redirect=true",
+        "2026-12-21",
+        "Check the linked store for the price; no amount republished."
+      ]
+    ]
+  },
+  "samsung|galaxy f70 5g": {
+    "stores": [
+      [
+        "Flipkart",
+        "4/128 GB · Vivid Violet",
+        null,
+        "https://www.flipkart.com/samsung-galaxy-f70-5g-vivid-violet-128-gb/p/itmcc1028703e31e",
+        "2026-12-21",
+        "Check the linked store for the price; no amount republished."
+      ]
+    ]
+  },
+  "vivo|x500 pro max": {
+    "stores": [
+      [
+        "vivo India",
+        "12/256 GB · Eternal Black",
+        164999,
+        "https://shop.vivo.com/in/product/10384",
+        "2026-12-21",
+        "Public list price; delivery PIN not checked"
+      ]
+    ],
+    "launch": [
+      [
+        "12/256 GB",
+        164999,
+        "https://vivonewsroom.in/press-release/vivo-x500-series-debuts-in-india-with-breakthrough-in-advanced-motion-imaging-capabilities/",
+        "Historical India launch amount · 26 Nov 2026"
+      ],
+      [
+        "12/512 GB",
+        179999,
+        "https://vivonewsroom.in/press-release/vivo-x500-series-debuts-in-india-with-breakthrough-in-advanced-motion-imaging-capabilities/",
+        "Historical India launch amount · 26 Nov 2026; not the Photography Kit"
       ]
     ]
   }

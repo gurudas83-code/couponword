@@ -14,11 +14,12 @@ FILE = Path(__file__).resolve().parents[1] / "data" / "homepage_store_prices.jso
 HOSTS = {
     "Flipkart": "www.flipkart.com", "Croma": "www.croma.com",
     "BigBasket": "www.bigbasket.com", "Reliance Digital": "www.reliancedigital.in",
-    "Vijay Sales": "www.vijaysales.com", "LG India": "www.lg.com", "OnePlus India": "www.oneplus.in",
+    "Vijay Sales": "www.vijaysales.com", "LG India": "www.lg.com", "OnePlus India": "www.oneplus.in", "vivo India": "shop.vivo.com",
 }
+LINK_ONLY = {"Amazon", "BigBasket", "Croma", "Reliance Digital", "Vijay Sales"}
 PATH_HINTS = {
     "Flipkart": "/p/", "Croma": "/p/", "BigBasket": "/pd/",
-    "Reliance Digital": "/product/", "Vijay Sales": "/p/", "LG India": "/in/tv-soundbars/", "OnePlus India": "/oneplus-n6-lite",
+    "Reliance Digital": "/product/", "Vijay Sales": "/p/", "LG India": "/in/tv-soundbars/", "OnePlus India": "/oneplus-n6-lite", "vivo India": "/in/product/",
 }
 
 
@@ -65,24 +66,31 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
     evidence = saved_notes().get(("tv" if tv else "phone", key[3:] if tv else slug), {})
     for r in evidence.get("prices", []):
         raw.append((r["store"], r["variant"], r["amount"], r["url"], r["checked"], f'PIN {r["pin"]}'))
-    kept, seen = [], set()
+    kept, visible, seen = [], [], set()
     quoted_stores = {primary[0]} if primary else set()
     for store, label, amount, url, day, status in sorted(raw, key=lambda r: r[4], reverse=True):
+        if store in LINK_ONLY:
+            amount = None
+            status = "Check the linked store; price not displayed here."
         if (store not in HOSTS or not matched(label) or date.fromisoformat(day) > today
                 or (store, amount) == primary or (store, str(amount), label.casefold()) in seen):
             continue
         seen.add((store, str(amount), label.casefold()))
         quoted_stores.add(store)
-        value = inr(amount) if amount is not None else "Price not confirmed"
+        value = inr(amount) if amount is not None else "Check price at store"
         extra = f" · {escape(status)}" if status else ""
-        kept.append(f'<li><a href="{escape(url)}">{escape(store)}</a> · {value} · {escape(label)} · '
-                    f'<time datetime="{day}">{day}</time>{extra}</li>')
+        if amount is not None:
+            visible.append(f'<li><strong class="cw-front-amount">{value}</strong> · <a href="{escape(url)}">{escape(store)}</a>'
+                           f'<span class="cw-front-store-note">{escape(label)} · <time datetime="{day}">{day}</time>{extra}</span></li>')
+        else:
+            kept.append(f'<li><a href="{escape(url)}">{escape(store)}</a> · {value} · {escape(label)} · '
+                        f'<time datetime="{day}">{day}</time>{extra}</li>')
 
     launch = list(record.get("launch", []))
     row = manufacturer_rows().get(route)
     if row and not launch:
         launch = [(v["label"], v["inr"], row["source"], "") for v in row["variants"]]
-    launch_lines = [f'<li><strong>India launch:</strong> {inr(amount)} · {escape(label)} · '
+    launch_lines = [f'<li><strong>India launch:</strong> <strong class="cw-front-amount">{inr(amount)}</strong> · {escape(label)} · '
                     f'<a href="{escape(url)}">Manufacturer announcement</a>'
                     + (f' · {escape(q)}' if q else "") + '</li>'
                     for label, amount, url, q in launch if matched(label)]
@@ -96,15 +104,20 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
                 continue
             from datetime import time, timedelta
             deadline = int(datetime.combine(date.fromisoformat(b["end"])+timedelta(days=1), time.min, IST).timestamp())
-            bank.append(f'<li data-cw-bank-expiry="{deadline}"><strong>Bank:</strong> {inr(v["discount"])} · '
+            exclusions = ""
+            if b["scope"] == "oneplus" and b["issuer"] == "HDFC":
+                exclusions = " · online 3-month EMI excluded"
+            if b["scope"] == "oneplus" and b["issuer"] == "ICICI":
+                exclusions = " · Amazon Pay ICICI and corporate/business cards excluded"
+            bank.append(f'<li data-cw-bank-expiry="{deadline}"><strong>Bank:</strong> <strong class="cw-front-amount">{inr(v["discount"])}</strong> · '
                         f'{escape(b["issuer"])} {escape(PAYMENT[b["payment"]][0])} · minimum {inr(v["minimum"])} '
-                        f'· brand terms apply; verify participating stores · through {b["end"]} IST · <a href="{escape(b["url"])}">Terms</a></li>')
+                        f'· verify participating stores · through {b["end"]} IST{exclusions} · <a href="{escape(b["url"])}">Terms</a></li>')
     exchange = [f'<li><strong>Exchange:</strong> <a href="{escape(url)}">{escape(store)} device quote</a> · '
                 f'Depends on the old model, condition and delivery PIN; no amount included. {escape(qualifier)}</li>'
                 for store, url, qualifier in record.get("exchange", [])]
     for merchant in ("Flipkart", "Croma"):
         if merchant not in quoted_stores:
-            kept.append(f"<li>{merchant}: no dated price verified for this configuration.</li>")
+            kept.append(f"<li>{merchant}: no price displayed for this configuration.</li>")
     if amazon:
         kept.append(f'<li><a href="{escape(amazon)}" rel="sponsored nofollow">Check price on Amazon</a> · price not verified here</li>')
     else:
@@ -115,6 +128,7 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
                  if bank else "<li>Bank offer: not verified here.</li>")
     if not exchange:
         exchange.append('<li>Exchange: no quote verified; check with the store for your old device.</li>')
-    return ('<details class="cw-home-store-evidence"><summary>Other store prices, launch &amp; offers</summary>'
+    front = '<ul class="cw-front-store-list" aria-label="Dated retailer prices">' + "".join(visible) + "</ul>" if visible else ""
+    return (front + '<details class="cw-home-store-evidence"><summary>Other store prices, launch &amp; offers</summary>'
             '<ul>' + "".join(kept+launch_lines) + bank_html + "".join(exchange) + '</ul>'
-            '<small>Dated listings, not checkout totals. Bank and exchange benefits are not subtracted.</small></details>')
+            '<small>Dated listings, not checkout totals. Choose one eligible bank offer; no stacking or automatic deduction.</small></details>')

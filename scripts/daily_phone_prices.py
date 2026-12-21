@@ -27,6 +27,7 @@ from quickcommerce_flipkart_adapter import _tokens
 from python.category_research_pages import doc, esc
 from python.phone_research_pages import slug_for
 from python.homepage_store_prices import memory as home_memory, render as home_price_details
+from python.front_price_photo import photo as front_photo
 from python.product_artwork import GENERIC_CAPTION as GENERIC_PHONE_CAPTION, PHONE_ART as GENERIC_PHONE_ART
 
 ROUTE = "/seo/india-30-phone-price-watch.html"
@@ -485,7 +486,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
     for row in rows:
         key = row["model_key"]
         offers = []
-        for retailer in ("Flipkart", "Croma"):
+        for retailer in ("Flipkart",):
             checked, prices = displayable_prices(retailer, stores.get(key, {}).get(retailer, {}), now)
             if prices:
                 amount, url, variant = prices[0]
@@ -497,7 +498,9 @@ def render_home_watch(output, rows, cards, media, stores, now):
     chosen.sort(key=lambda item: (len(stocked[item[1]]) < 2, item[0], item[1]))
     # Do not promote Amazon-derived comparison amounts on a new surface;
     # the affiliate programme requires an authorized pricing source.
-    gaps = price_gap_rows(rows, cards, stores, now, platforms=("Flipkart", "Croma"))[:3]
+    # Croma's published terms require written permission for publication
+    # from their site. Keep its exact outbound links, not headline amounts.
+    gaps = []
     gap_keys = {pair[1] for pair in gaps}
     remaining = [item for item in chosen if item[1] not in gap_keys]
     slots = 6 - len(gaps)
@@ -541,8 +544,8 @@ def render_home_watch(output, rows, cards, media, stores, now):
         return (
             f'<article class="cw-watch-tile" data-watch-price-checked="{esc(checked.isoformat())}">'
             f'{figure}<div class="cw-watch-tile-copy"><span class="cw-watch-freshness" data-watch-status>{price_label}</span>'
-            f'<h4><a href="{esc(target)}">{esc(name)}</a></h4><p>{esc(variant)}</p>'
-            f'<p class="cw-watch-amount" data-watch-amount>₹{amount:,.0f}</p>'
+            f'<h4><a href="{esc(target)}">{esc(name)}</a></h4>'
+            f'<p class="cw-watch-amount" data-watch-amount><strong class="cw-front-amount">₹{amount:,.0f}</strong></p><p>{esc(variant)}</p>'
             f'<p class="cw-watch-time">{timing} · PIN {PINCODE}</p>{more}{evidence}'
             f'<a class="btn btn-primary" href="{esc(url)}" target="_blank" rel="sponsored noopener noreferrer" '
             f'data-analytics-intent="{intent}">Check price at {esc(retailer)} ↗</a>'
@@ -579,7 +582,7 @@ def render_home_watch(output, rows, cards, media, stores, now):
         if evidence:
             supplemental.append(f'<article class="cw-watch-tile"><div class="cw-watch-tile-copy">'
                                 f'<h4><a href="{esc(link)}">{esc(name)}</a></h4><p>{config[0]} GB / {config[1]} GB</p>'
-                                + evidence + '</div></article>')
+                                + evidence + front_photo(key, name, root=output) + '</div></article>')
     body += block("More retailer checks", "Dated public listings. Confirm delivery PIN before comparing totals.", supplemental)
     if not body:
         body = ('<p>No saved in-stock price check is within 36 hours for this build. '
