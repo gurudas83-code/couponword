@@ -130,15 +130,15 @@ class HomepageSharedWatchTests(unittest.TestCase):
         cards = {key: {'brand': 'Samsung', 'model': 'Galaxy F16 5G'}}
         checked = now - timedelta(hours=2)
         store = {'checked_at': checked.isoformat(), 'offers': [{
-            'price': 12499, 'availability': 'in_stock', 'retailer_product_id': 'B0TEST1234',
-            'product_url': 'https://www.amazon.in/dp/B0TEST1234',
+            'price': 12499, 'availability': 'in_stock', 'retailer_product_id': 'MOB1234567890123',
+            'product_url': 'https://www.flipkart.com/phone/p/itma1b2c3d4e5f601?pid=MOB1234567890123',
             'variant': '4GB RAM / 128GB · Green',
         }]}
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder)
             home = output / 'index.html'
             home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
-            render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
+            render_home_watch(output, rows, cards, {}, {key: {'Flipkart': store}}, now)
             html = home.read_text(encoding="utf-8")
             self.assertIn('₹12,499', html)
             self.assertIn(checked.isoformat(), html)
@@ -147,10 +147,13 @@ class HomepageSharedWatchTests(unittest.TestCase):
             self.assertIn('not a quality ranking', html)
             self.assertIn('sponsored noopener noreferrer', html)
             self.assertIn('#watch-samsung-galaxy-f16-5g', html)
+            home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
+            render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
+            self.assertNotIn('₹12,499', home.read_text(encoding='utf-8'))
             for invalid in (now - timedelta(hours=37), now + timedelta(minutes=1)):
                 store['checked_at'] = invalid.isoformat()
                 home.write_text('<!-- HOMEPAGE_PRICE_WATCH -->')
-                render_home_watch(output, rows, cards, {}, {key: {'Amazon': store}}, now)
+                render_home_watch(output, rows, cards, {}, {key: {'Flipkart': store}}, now)
                 self.assertNotIn('₹12,499', home.read_text(encoding="utf-8"))
                 self.assertIn('No saved in-stock price check', home.read_text(encoding="utf-8"))
 
@@ -232,7 +235,7 @@ class SameVariantPriceGapTests(unittest.TestCase):
         keys = [f"example|model {index}" for index in range(8)]
         rows = [{"model_key": key} for key in keys]
         cards = {key: {"brand": "Example", "model": f"Model {index}"} for index, key in enumerate(keys)}
-        stores = {key: {"Amazon": self.saved("Amazon", amount, self.now)}
+        stores = {key: {"Croma": self.saved("Croma", amount, self.now)}
                   for key, amount in zip(keys, (9000, 12000, 15000, 16000, 17000, 23000, 28000, 31000))}
         with TemporaryDirectory() as temp:
             path = Path(temp)

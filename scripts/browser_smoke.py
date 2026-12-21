@@ -69,8 +69,12 @@ def run(root: Path):
                 more_gaming_tvs = static_home.locator(".cw-pick-more-tvs")
                 assert more_gaming_tvs.get_attribute("open") is None
                 assert more_gaming_tvs.locator("article:visible").count() == 0
-                more_gaming_tvs.locator("summary").click()
+                more_gaming_tvs.locator(":scope > summary").click()
                 assert more_gaming_tvs.locator("article:visible").count() > 0
+                price_note = more_gaming_tvs.locator("article .cw-home-store-evidence").first
+                price_note.locator(":scope > summary").click()
+                assert price_note.get_attribute("open") is not None
+                assert "Bank" in price_note.inner_text()
                 assert static_home.evaluate("document.documentElement.scrollWidth") <= 398
                 static_home.close()
 
@@ -264,10 +268,14 @@ def run(root: Path):
                                 assert page.locator("#mobileResearchResults .research-top3-result").count() == 0, name
                     recent_preview = page.locator("#mobileResearchNewGrid")
                     assert recent_preview.locator("article.cw-home-recent-brief").count() == 6, width
-                    assert recent_preview.locator("img, details, button").count() == 0, width
+                    assert recent_preview.locator("img, button").count() == 0, width
                     assert page.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').count() == 1, width
                     assert page.locator('#indiaPhoneSources').count() == 0, width
-                    assert "current prices not verified here" in page.locator("#mobileResearchNew").inner_text().lower(), width
+                    assert "store prices dated where verified" in page.locator("#mobileResearchNew").inner_text().lower(), width
+                    recent_offer = recent_preview.locator('article[data-mobile-model-card="realme|16 5g"] .cw-home-store-evidence')
+                    recent_offer.locator(":scope > summary").click()
+                    assert "₹34,499" in recent_offer.inner_text(), width
+                    recent_offer.locator(":scope > summary").click()
                     assert page.evaluate(
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy F70 5G').some("
                         "item => item.card.model_key === 'samsung|galaxy f70 5g' && item.card.market_intake === true)"

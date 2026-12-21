@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from python.phone_research_pages import model_title, slug_for
+from python.homepage_store_prices import render as home_price_details
 
 BANDS = (
     ("Up to ₹20,000", 0, 20000),
@@ -198,10 +199,12 @@ def phone_card(card: dict, band: str = "") -> str:
     if ref.get("home_verified_source"):
         source = (f'<small>{esc(ref["home_verified_color"])} · '
                   f'<a href="{esc(ref["home_verified_source"])}">Exact Flipkart listing</a></small>')
+    evidence = home_price_details(card["model_key"], variant=(ram, storage), slug=slug,
+                                  route=f"/phones/{slug}/", primary=(retailer, price))
     return (
         f'<article class="cw-pick">{badge}<h4><a href="/phones/{esc(slug)}/">{esc(name)}</a></h4>'
         f'<ul>{"".join(f"<li>{esc(f)}</li>" for f in facts)}</ul>'
-        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · price checked {esc(day)}</p>{source}'
+        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · price checked {esc(day)}</p>{source}{evidence}'
         f'<a class="cw-pick-cta" href="{esc(amazon_link(card))}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
         f'<a class="cw-pick-more" href="/phones/{esc(slug)}/">Full specifications</a></article>'
     )
@@ -245,11 +248,10 @@ def recent_phones(output: Path, *, today: date | None = None) -> tuple[str, int]
             value = value if len(value) <= 95 else value[:92].rstrip() + "…"
             fact = f'<p><strong>{label}:</strong> {esc(value)}</p>'
             break
-        availability = ('<p>Launch price: ₹1,34,999 (12 GB + 256 GB), checked 16 Dec 2026.</p>'
-                        if card["detail_url"] == "/phones/new-india-mobiles/motorola-signature-27/" else "")
         lines.append(
             f'<article class="mobile-research-result-card cw-home-recent-brief" data-mobile-model-card="{esc(card["model_key"])}">'
-            f'<h3><a class="research-model-name-link" href="{esc(card["detail_url"])}">{esc(model_title(card))}</a></h3>{fact}{availability}</article>'
+            f'<h3><a class="research-model-name-link" href="{esc(card["detail_url"])}">{esc(model_title(card))}</a></h3>{fact}'
+            + home_price_details(card["model_key"], route=card["detail_url"], slug=slug_for(card), amazon=amazon_link(card) or "", today=today) + "</article>"
         )
     return "".join(lines), len(cards)
 
@@ -257,6 +259,8 @@ def recent_phones(output: Path, *, today: date | None = None) -> tuple[str, int]
 def tv_cards() -> list[str]:
     from python.tv_50_live_page import load_50_rows
     from python.tv_picker import model_route, shop_urls, use_tags
+    from python.tv_retailer_quotes import retailer_quotes
+    from urllib.parse import urlsplit
     rows = [r for r in load_50_rows() if "gaming" in use_tags(r)]
     cards = []
     for r in rows:
@@ -264,10 +268,20 @@ def tv_cards() -> list[str]:
         # Same unit style as the rest of the site ("120 Hz"); values unchanged.
         refresh = re.sub(r"(\d)Hz\b", r"\1 Hz", str(r.get("refresh")))
         hdmi = re.sub(r"(\d)Hz\b", r"\1 Hz", str(r.get("hdmi", "")))
+        quote = retailer_quotes(r)
+        shops = shop_urls(r)
+        sources = [("Flipkart", r["code"], quote["flipkart_price"], quote["flipkart"], quote["date"], "Delivery not checked")] if quote.get("flipkart_price") else []
+        for store, label in (("flipkart", "Flipkart"), ("croma", "Croma")):
+            if store == "flipkart" and sources:
+                continue
+            if urlsplit(shops[store]).path.startswith("/search"):
+                continue
+            sources.append((label, r["code"], None, shops[store], datetime.now(timezone.utc).date().isoformat(), "Price not verified"))
+        evidence = home_price_details("tv:"+r["code"], route=model_route(r), others=sources)
         cards.append(
             f'<article class="cw-pick"><h4><a href="{esc(model_route(r))}">{esc(name)}</a></h4>'
             f'<ul><li>{esc(r["size"])}-inch</li><li>Native refresh {esc(refresh)}</li>'
-            f'<li>{esc(hdmi if hdmi.upper().startswith("HDMI") else "HDMI: " + hdmi)}</li></ul>'
+            f'<li>{esc(hdmi if hdmi.upper().startswith("HDMI") else "HDMI: " + hdmi)}</li></ul>{evidence}'
             f'<a class="cw-pick-cta" href="{esc(shop_urls(r)["amazon"])}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
             f'<a class="cw-pick-more" href="{esc(model_route(r))}">Full specifications</a></article>'
         )
@@ -279,7 +293,7 @@ STYLE = (
     ".cw-picks h3{margin:20px 0 10px;font-size:1.05rem}.cw-pick-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}"
     ".cw-pick{border:1px solid #dfe3ea;border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px}"
     ".cw-pick-band{align-self:flex-start;font-size:.75rem;font-weight:700;color:#0f766e;background:#e6f4f1;border-radius:999px;padding:2px 10px}.cw-pick h4{margin:0;font-size:1rem}.cw-pick ul{margin:0;padding-left:18px;font-size:.9rem}"
-    ".cw-pick-price{font-size:.82rem;color:#5b6473;margin:0}.cw-pick-cta{display:block;text-align:center;background:#0f766e;color:#fff;border-radius:8px;"
+    ".cw-home-store-evidence{margin:.25rem 0;overflow-wrap:anywhere;color:#243246}.cw-home-store-evidence summary{padding:.7rem 0;min-height:44px;cursor:pointer;font-weight:650}.cw-home-store-evidence li{margin:.25rem 0}.cw-pick-price{font-size:.82rem;color:#5b6473;margin:0}.cw-pick-cta{display:block;text-align:center;background:#0f766e;color:#fff;border-radius:8px;"
     "padding:10px 12px;font-weight:600;text-decoration:none;margin-top:auto}.cw-pick-more{font-size:.85rem;text-align:center}"
     ".cw-size-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.cw-size-row a{border:1px solid #0f766e;border-radius:999px;padding:6px 14px;"
     "text-decoration:none;color:#0f766e;font-weight:600}.cw-pick-more-tvs{margin:12px 0}.cw-pick-more-tvs>summary{cursor:pointer;font-weight:650;margin-bottom:10px}</style>"
@@ -307,7 +321,7 @@ def block(output: Path) -> str:
         '<p>Picked by a fixed rule, not a ranking. No one paid to be here.</p>'
         '<details class="cw-picks-how"><summary>How these are picked</summary><p class="cw-picks-rule">Phones with a manufacturer-verified spec sheet and a dated price check, '
         'up to two per budget, newest price checks first and then most documented specs; TVs that meet our documented gaming rule (native 120 Hz+ and HDMI 2.1 '
-        'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices; Amazon shows today\'s price.</p></details>'
+        'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices. Check your own PIN and retailer checkout.</p></details>'
         f'{phones}'
         '<h3>TVs: choose by screen size</h3>'
         f'<div class="cw-size-row">{size_row}</div>'

@@ -1,0 +1,233 @@
+{
+  "samsung|galaxy a37 5g": {
+    "stores": [
+      [
+        "Flipkart",
+        "8/128 GB · Awesome Charcoal",
+        45999,
+        "https://www.flipkart.com/-/p/-?pid=MOBHHENSZADTY7KP",
+        "2026-12-21",
+        ""
+      ],
+      [
+        "Reliance Digital",
+        "8/128 GB · Awesome Charcoal",
+        48999,
+        "https://www.reliancedigital.in/product/samsung-galaxy-a37-5g-128-gb-8-gb-ram-awesome-charcoal-mobile-phone-mnacdv-9995156",
+        "2026-12-21",
+        ""
+      ],
+      [
+        "BigBasket",
+        "8/128 GB · Awesome Charcoal",
+        48999,
+        "https://www.bigbasket.com/pd/1200055255/samsung-galaxy-a37-5g-8gb-ram-128gb-awesome-charcoal/",
+        "2026-12-21",
+        ""
+      ],
+      [
+        "Vijay Sales",
+        "8/128 GB · Awesome Charcoal",
+        null,
+        "https://www.vijaysales.com/p/255395/samsung-galaxy-a37-5g-awesome-charcoal-8gb-ram-128gb-storage-agentic-ai-triple-camera-with-nightography-video-2-days-battery-life-6-gen-os-upgrades-6-years-security-updates-ip68-7-4mm-sleek",
+        "2026-12-21",
+        "Exact product page; no visible amount verified"
+      ],
+      [
+        "Croma",
+        "8/128 GB · Awesome Charcoal",
+        48999,
+        "https://www.croma.com/samsung-galaxy-a37-5g-8gb-ram-128gb-awesome-charcoal-/p/322130",
+        "2026-12-20",
+        "Delhi PIN 110001 at the saved price check"
+      ]
+    ]
+  },
+  "oppo|a6x 5g": {
+    "stores": [
+      [
+        "Reliance Digital",
+        "4/64 GB · Ice Blue",
+        null,
+        "https://www.reliancedigital.in/product/oppo-a6x-5g-64-gb-4-gb-ram-ice-blue-mobile-phone-mio7ex-9660358",
+        "2026-12-21",
+        "Exact listing; selling price not verified"
+      ]
+    ]
+  },
+  "oneplus|n6 lite": {
+    "stores": [
+      [
+        "Reliance Digital",
+        "4/64 GB · Neo Green",
+        15497,
+        "https://www.reliancedigital.in/product/oneplus-n6-lite-64-gb-4-gb-ram-neo-green-mobile-phone-muxq20-10759535",
+        "2026-12-21",
+        "Different colour from Midnight Hype; delivery not checked"
+      ],
+      [
+        "OnePlus India",
+        "4/64 GB · Neo Green",
+        15499,
+        "https://www.oneplus.in/oneplus-n6-lite?sku=5011123528",
+        "2026-12-21",
+        "Manufacturer e-store amount before exchange; delivery not checked"
+      ]
+    ],
+    "exchange": [
+      [
+        "OnePlus India",
+        "https://www.oneplus.in/oneplus-n6-lite?sku=5011123528",
+        "OnePlus says exchange cannot be combined with instant bank discount."
+      ]
+    ]
+  },
+  "samsung|galaxy f36 5g": {
+    "stores": [
+      [
+        "Reliance Digital",
+        "8/128 GB · Black",
+        23999,
+        "https://www.reliancedigital.in/product/samsung-f36-5g-128-gb-8-gb-ram-black-mobile-phone-mpqw4v-10129074",
+        "2026-12-21",
+        ""
+      ]
+    ],
+    "launch": [
+      [
+        "8/128 GB",
+        17999,
+        "https://news.samsung.com/in/samsung-launches-galaxy-f36-5g-with-premium-leather-finish-segment-leading-camera-and-ai-innovations-in-india",
+        "Introductory amount, including the named ₹1,000 launch offer; no current discount assumed"
+      ]
+    ]
+  },
+  "samsung|galaxy a56 5g": {
+    "stores": [
+      [
+        "Flipkart",
+        "8/128 GB · Awesome Olive",
+        34299,
+        "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c",
+        "2026-12-21",
+        ""
+      ],
+      [
+        "Croma",
+        "8/128 GB · Awesome Midnight Blue",
+        42999,
+        "https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-midnight-blue-/p/325048",
+        "2026-12-21",
+        "PIN 400049"
+      ]
+    ]
+  },
+  "realme|16 5g": {
+    "stores": [
+      [
+        "Flipkart",
+        "8/128 GB · Air White",
+        34499,
+        "https://www.flipkart.com/-/p/-?pid=MOBHHM6T2WKRGYRP",
+        "2026-12-21",
+        ""
+      ]
+    ]
+  },
+  "realme|16t 5g": {
+    "stores": [
+      [
+        "Flipkart",
+        "8/128 GB · Starlight Black",
+        33999,
+        "https://www.flipkart.com/-/p/-?pid=MOBHN4XWWCX2WRHG",
+        "2026-12-21",
+        ""
+      ]
+    ]
+  },
+  "vivo|v70 fe": {
+    "stores": [
+      [
+        "Flipkart",
+        "8/128 GB · Monsoon Blue",
+        44999,
+        "https://www.flipkart.com/-/p/-?pid=MOBHZFFH8ZT8QZCR",
+        "2026-12-21",
+        ""
+      ]
+    ]
+  },
+  "motorola|signature 27": {
+    "stores": [
+      [
+        "Flipkart",
+        "12/256 GB · PANTONE Capulet Olive",
+        134999,
+        "https://www.flipkart.com/-/p/-?pid=MOBHTFFHAK7DAATQ",
+        "2026-12-21",
+        ""
+      ]
+    ]
+  },
+  "samsung|galaxy m17 5g": {
+    "launch": [
+      [
+        "4/128 GB",
+        12499,
+        "https://news.samsung.com/in/samsung-launches-galaxy-m17-5g-with-segment-first-ois-camera-enhanced-durability-ai-features-in-india",
+        "Net introductory price, including launch offer; not standard pricing"
+      ]
+    ]
+  },
+  "vivo|t5x 5g": {
+    "launch": [
+      [
+        "6/128 GB · Cyber Green / Star Silver",
+        18999,
+        "https://vivonewsroom.in/press-release/vivo-unveils-t5x-5g-with-segments-biggest-battery1-and-dimensity-7400-turbo-processor-starting-inr-18999/",
+        "Original launch colours; do not assume other editions have the same launch price"
+      ]
+    ]
+  },
+  "tv:OLED42C6PLA": {
+    "stores": [
+      [
+        "LG India",
+        "OLED42C6PLA",
+        125990,
+        "https://www.lg.com/in/tv-soundbars/oled-evo/oled42c6pla/",
+        "2026-12-19",
+        ""
+      ],
+      [
+        "Reliance Digital",
+        "OLED42C6PLA",
+        119990,
+        "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501",
+        "2026-12-19",
+        "Not available online when checked; verify in-store"
+      ]
+    ]
+  },
+  "redmi|redmi a7": {
+    "stores": [
+      [
+        "Vijay Sales",
+        "3/64 GB · Black",
+        null,
+        "https://www.vijaysales.com/p/256290/redmi-a7-4g-3gb-ram-64gb-storage-unisoc-t7250-5200-mah-battery-ip52-rating-black",
+        "2026-12-21",
+        "Exact product page; no visible amount verified"
+      ],
+      [
+        "Croma",
+        "3/64 GB · Black",
+        14999,
+        "https://www.croma.com/redmi-a7-3gb-ram-64gb-black-/p/322533",
+        "2026-12-20",
+        "Delhi PIN 110001 at the saved price check"
+      ]
+    ]
+  }
+}
