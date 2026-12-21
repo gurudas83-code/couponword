@@ -1200,6 +1200,9 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if battery_camera_en:
         from python import battery_camera_20k_en
         rows = [battery_camera_20k_en.with_verified_camera(card) for card in rows]
+    if battery_camera_hi:
+        from python import battery_camera_20k_hi
+        rows = [battery_camera_20k_hi.with_verified_camera(card) for card in rows]
 
     def battery_camera_link(card):
         name = model_title(card)
@@ -1210,6 +1213,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             "realme P3": "realme-p3", "CMF Phone 1": "cmf-phone-1",
             "Lava Bold N2": "lava-bold-n2", "Lava Virat V1": "lava-virat-v1",
             "Samsung Galaxy A06 5G Light": "samsung-galaxy-a06-5g-light",
+            "Samsung Galaxy F06 5G Bahama": "samsung-galaxy-f06-5g-bahama",
+            "Samsung Galaxy F16 5G": "samsung-galaxy-f16-5g",
         }
         anchor = archive.get(name)
         return _page_link(card, hi) or (f"/phones/all/#{anchor}" if anchor else None)
@@ -1512,9 +1517,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             direct = (f"नीचे के पुराने बजट रिकॉर्ड में सबसे ज़्यादा दर्ज क्षमता {top:g} W है ({shared} फ़ोन)। "
                       "ये घोषित वॉट हैं, चार्ज होने के समय का टेस्ट नहीं। बॉक्स के अडैप्टर की रेटिंग भी अलग से देखें।")
     if battery_camera_hi:
-        reviewed = "2026-12-14"
-        direct = ("बैटरी आपकी पहली ज़रूरत है तो बड़ी क्षमता वाले दो फ़ोन चुनें। फिर दोनों से वही फ़ोटो लें जो आप अक्सर लेते हैं। "
-                  "अगर बड़े बैटरी वाले फ़ोन की फ़ोटो आपके काम की है, तो सिर्फ़ ज़्यादा MP के लिए उसे छोड़ने की ज़रूरत नहीं।")
+        reviewed = battery_camera_20k_hi.REVIEWED
+        lead, direct = battery_camera_20k_hi.LEAD, battery_camera_20k_hi.DIRECT
     if camera_zoom_en:
         reviewed = "2026-12-17"
         lead = ("Start with the photo you take most. For a distant stage or portraits, compare a dedicated "
@@ -1611,7 +1615,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if charger_box_hi:
         quick_action = ' <a href="#answer-method">बॉक्स के दो उदाहरण देखें</a>।'
     if battery_camera_hi:
-        quick_action = ' <a href="#answer-method">एक ज़रूरी फ़ोटो से फैसला करें</a>।'
+        quick_action = ' <a href="#answer-method">दुकान पर ऐसे जाँचें</a>।'
     if camera_zoom_en:
         quick_action = ' <a href="#answer-method">Compare optical zoom, crop and ultrawide</a>.'
     if camera_zoom_hi:
@@ -1782,9 +1786,13 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         body += f'<section class="answer-numbers" id="{compare_id}"><h2>फ़ोन की चार्जिंग क्षमता की तुलना</h2>{overview}</section>'
     elif battery_camera_hi and rows:
-        overview = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link, focus['sort'], hi, name_for=display_model_title)
-        overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
-        body += f'<section class="answer-numbers" id="{compare_id}"><h2>बैटरी और मुख्य कैमरे की तुलना</h2>{overview}</section>'
+        history = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link,
+                               focus['sort'], hi, limit=len(rows), name_for=display_model_title,
+                               format_cell=battery_camera_20k_hi.cell)
+        history = re.sub(r"<caption>.*?</caption>",
+                         "<caption>पुराने बजट रिकॉर्ड वाले फ़ोन, बड़ी बैटरी पहले। ये आज के दाम नहीं हैं।</caption>",
+                         history, count=1)
+        body += battery_camera_20k_hi.compare(compare_id, history)
     elif simple_parents_hi and rows:
         overview = glance_table(rows, focus['cols'], spec, model_title, simple_parents_link, focus['sort'], hi)
         overview = re.sub(r'<caption>.*?</caption>',
@@ -1919,6 +1927,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                +overview+'</section>')
     if battery_camera_en:
         body += battery_camera_20k_en.BUDGET
+    elif battery_camera_hi:
+        body += battery_camera_20k_hi.BUDGET
     elif battery_priority:
         body += samsung_battery.next_step(hi)
     else:
@@ -2190,19 +2200,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                 'और 8 MP अल्ट्रावाइड दर्ज करता है। यह लेंस का प्रमाण है, हमारे कैमरा टेस्ट का नतीजा नहीं।</p></section>'
             )
         elif battery_camera_hi:
-            body += (
-                '<section id="answer-method"><h2>बैटरी पहले, लेकिन एक ज़रूरी फ़ोटो से फैसला करें</h2>'
-                '<p>रसीद, क्लास के नोट्स या घर की फ़ोटो: जो सबसे ज़्यादा लेते हैं, वही एक चीज़ दोनों फ़ोन से खींचें। '
-                'एक ही दूरी और रोशनी में सामान्य 1× कैमरा इस्तेमाल करें। फिर फ़ोटो में लिखावट या चेहरा ज़ूम करके देखें। '
-                'अगर दोनों आपके काम के हैं, तो समान इस्तेमाल में मापी गई बैटरी लाइफ़ को प्राथमिकता दें। '
-                'अगर एक फ़ोन आपकी रोज़ की फ़ोटो ठीक से नहीं लेता, तो सिर्फ़ बड़े mAh के लिए उसे न चुनें।</p>'
-                '<p><strong>इसी सूची से मिसाल:</strong> '
-                '<a href="https://www.realme.com/in/realme-narzo-100-lite-5g/specs">realme NARZO 100 Lite 5G</a> '
-                'में 7,000 mAh और 13 MP मुख्य कैमरा दर्ज है। '
-                '<a href="https://www.vivo.com/in/products/param/t4x-5g">vivo T4x 5G</a> '
-                'में 6,500 mAh और 50 MP मुख्य कैमरा दर्ज है। यह 500 mAh की क्षमता का फ़र्क है, चलने के घंटों का नहीं। '
-                'MP से भी यह तय नहीं होता कि आपकी फ़ोटो किसमें साफ़ आएगी।</p></section>'
-            )
+            body += battery_camera_20k_hi.METHOD
         elif charger_box_hi:
             body += (
                 '<section id="answer-method"><h2>फ़ोन के वॉट और बॉक्स के चार्जर का मिलान</h2>'
@@ -2287,6 +2285,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     faq = samsung_faq(hi) if samsung_pair else faq_html(focus,hi)
     if battery_camera_en:
         faq = battery_camera_20k_en.FAQ
+    if battery_camera_hi:
+        faq = battery_camera_20k_hi.FAQ
     if charger_box_en:
         from python import charging_20k_en
         faq = charging_20k_en.FAQ
@@ -2366,6 +2366,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             body += '</details>'
     body+='<section id="answer-checks"><h2>'+('पैसे देने से पहले' if hi else 'Before paying')+'</h2><p>'+('बैंक कार्ड, एक्सचेंज और मेंबरशिप वाली छूट शर्तों के साथ आती है, इसलिए बिना छूट वाली कीमत भी मिलाएँ। ऊपर की कोई भी कीमत तारीख़ वाली पुरानी जानकारी है, आज का ऑफ़र नहीं।' if hi else 'Bank-card, exchange and membership discounts come with conditions, so compare the price without them too. Any price above is a dated reference, not today\'s offer.')+'</p></section>'
     sources=[] if not hi and (norm(g["query"]) in BATTERY_CAPACITY_EN or same_capacity_en) else _relevant_sources(g,rows,focus)
+    if battery_camera_hi:
+        sources = battery_camera_20k_hi.SOURCES
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
                +''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in sources)+'</ul></section>')
@@ -2507,6 +2509,9 @@ def publish_answers(destination):
                     search_summary = ("Compare 6,000 to 7,000 mAh phones with dated India prices below ₹20,000. "
                                       "See camera and charging trade-offs for everyday use.")
                     latest = "2026-12-17"
+                if hi and buyer_query == "phone under 20k camera achha but battery more important":
+                    from python import battery_camera_20k_hi
+                    search_summary, latest = battery_camera_20k_hi.META, battery_camera_20k_hi.REVIEWED
                 if not hi and buyer_query == CHARGING_20K_EN:
                     search_summary = ("Compare 45 W phones with dated under-₹20,000 records. "
                                       "See the India box contents and how SUPERVOOC, PPS and USB-PD differ.")
