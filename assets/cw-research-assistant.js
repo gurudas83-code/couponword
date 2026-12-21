@@ -284,7 +284,7 @@
   var voiceLanguage=document.getElementById("cwAssistantLanguage");
   var notice=document.getElementById("cwAssistantNotice");
   if(!host||!chat||!form||!input||!parser)return;
-  var session=null,turn=0,pending=false,recognizer=null;
+  var session=null,lastProducts=[],turn=0,pending=false,recognizer=null;
   var categoryPromise=null;
   var answerCoveragePromise=null;
   var directoryPromise=null;
@@ -367,15 +367,16 @@
     });
     chat.appendChild(item);
     while(chat.children.length>13)chat.removeChild(chat.firstChild);
-    chat.scrollTop=chat.scrollHeight;
+    // Start reading a long answer at its first line, not its last link.
+    chat.scrollTop=role==="user"?chat.scrollHeight:item.offsetTop-chat.offsetTop-6;
     return item;
   }
-  function respond(paragraphs, links, cards) {
+  function respond(paragraphs, links, cards, spoken) {
     append("bot",paragraphs,links,cards);
     if(voiceToggle&&voiceToggle.checked&&root.speechSynthesis&&root.SpeechSynthesisUtterance) {
       root.speechSynthesis.cancel();
       var utterance=new root.SpeechSynthesisUtterance(paragraphs.concat((cards||[]).map(function(card){return card.name;})).join(". ").slice(0,450));
-      utterance.lang=voiceLanguage.value||"hi-IN";
+      utterance.lang=spoken||voiceLanguage.value||"hi-IN";
       root.speechSynthesis.speak(utterance);
     }
   }
@@ -475,11 +476,31 @@
     input.value="";
     append("user",[raw]);
     var local=++turn;
-    var request=parser.modulate(raw,session);
+    var greeting=/^(?:hi|hello|नमस्ते|हैलो|help|मदद|what can you do|क्या कर सकते हो)[?!. ]*$/i.test(raw);
+    var heard=raw;
+    // First ask the site's own knowledge: models, comparisons, technical words,
+    // questions about Coupon World. Budget searches continue to the finder below.
+    try {
+      var knowledge=greeting||!root.CouponWorldKnowledge?null:await root.CouponWorldKnowledge.load();
+      var known=knowledge&&knowledge.answer(raw,{products:lastProducts,hindi:!/^en/.test(voiceLanguage.value||"hi")});
+      if(known){
+        if(known.kind==="list"&&known.category){
+          var stores=selectResearch(await catalogue().catch(function(){return [];}),parser.modulate(raw,null),known.category);
+          stores.slice(0,2).forEach(function(record){known.links=known.links.concat(retailLinksForAnswer(record,record.brand+" "+record.model).filter(function(l){return l.affiliate;}));});
+        }
+        if(known.products.length)lastProducts=known.products;
+        if(local===turn)respond(known.paragraphs,known.links,known.cards,known.hindi?"hi-IN":"en-IN");
+        pending=false;
+        return;
+      }
+      if(knowledge)heard=knowledge.repair(raw);
+    } catch(_) { heard=raw; /* the finder below still works without the knowledge file */ }
+    lastProducts=[];
+    var request=parser.modulate(heard,session);
     session=request;
     try {
-      if(/^(?:hi|hello|नमस्ते|हैलो|help|मदद|what can you do|क्या कर सकते हो)[?!. ]*$/i.test(raw)) {
-        respond(["नमस्ते! मैं Coupon World की अपनी रिसर्च से मोबाइल, टीवी, ईयरबड्स और एक्सेसरीज़ के बारे में हिंदी या अंग्रेज़ी में जवाब देता हूँ।","उदाहरण: 'पंद्रह हजार में कैमरा फोन', '55 inch Xiaomi TV', या 'noise cancelling earbuds'। मैं लाइव कीमत या अनदेखी समीक्षा नहीं गढ़ता।"]);
+      if(greeting) {
+        respond(["नमस्ते! फ़ोन, टीवी या ईयरबड का नाम बोलिए, दो मॉडल का फ़र्क पूछिए, या कोई टेक्निकल शब्द, जैसे OIS या Mini-LED।","जैसे: 'Galaxy A56 की बैटरी', 'पंद्रह हजार में कैमरा फोन', '8 फ़ुट दूर से कितने इंच का टीवी'।"]);
       } else if(request.category==="phones") {
         var research=root.CouponWorldMobileResearch;
         if(!research||typeof research.search!=="function") {
@@ -508,7 +529,7 @@
             var phone=phoneReply(request,matches||[]);
             var directory=null;
             try { directory=await phoneDirectory(); } catch(_) { directory=null; }
-            var named=directory?findNamedPhones(raw+" "+(request.baseQuery||""),directory):[];
+            var named=directory?findNamedPhones(heard+" "+(request.baseQuery||""),directory):[];
             var identityGroups=classifyPhoneMatches(request,matches);
             var exactHit=!!(identityGroups.identity&&identityGroups.exact.length);
             if(named.length&&exactHit){
@@ -521,7 +542,7 @@
               phone={paragraphs:own.paragraphs,links:own.links.concat(phone.links||[]).slice(0,8)};
             } else if(!(matches&&matches.length)&&local===turn){
               // Nothing priced inside the budget: never stop at "not found".
-              var brand=answerBrand(raw+" "+(request.baseQuery||""));
+              var brand=answerBrand(heard+" "+(request.baseQuery||""));
               var extra=[],extraLinks=[];
               if(brand){
                 var brandMatches=research.search(brand+" phone").slice(0,3);
@@ -575,6 +596,10 @@
       pending=false;
     }
   }
+  // Fetch the knowledge file as soon as someone shows interest, not on page load.
+  function warm(){if(root.CouponWorldKnowledge)root.CouponWorldKnowledge.load().catch(function(){});}
+  input.addEventListener("focus",warm,{once:true});
+  microphone.addEventListener("click",warm,{once:true});
   form.addEventListener("submit",function(event){event.preventDefault();ask(input.value);});
   document.querySelectorAll("[data-cw-assistant-example]").forEach(function(button){
     button.addEventListener("click",function(){input.value=button.getAttribute("data-cw-assistant-example")||"";ask(input.value);});
@@ -591,10 +616,14 @@
         recognizer=new Recognition();
         recognizer.lang=voiceLanguage.value||"hi-IN";
         recognizer.interimResults=false;
-        recognizer.maxAlternatives=1;
+        recognizer.maxAlternatives=5;
         recognizer.onresult=function(e){
-          var words=e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript;
-          if(words){input.value=String(words).slice(0,240);ask(input.value);}
+          var options=Array.prototype.map.call((e.results&&e.results[0])||[],function(a){return String(a.transcript||"").trim();}).filter(Boolean);
+          if(!options.length)return;
+          var send=function(words){input.value=words.slice(0,240);ask(input.value);};
+          // Unclear speech gives several guesses; use the one that names something real.
+          if(options.length>1&&root.CouponWorldKnowledge)root.CouponWorldKnowledge.load().then(function(k){send(k.pick(options));},function(){send(options[0]);});
+          else send(options[0]);
         };
         recognizer.onerror=function(e){if(notice)notice.textContent="माइक से सुनना संभव नहीं हुआ ("+(e.error||"unknown")+"). आप लिखकर पूछ सकते हैं।";};
         recognizer.onend=function(){recognizer=null;microphone.setAttribute("aria-pressed","false");microphone.textContent="🎙 बोलें";};
@@ -606,6 +635,6 @@
       }
     });
   }
-  function reset(){session=null;}
+  function reset(){session=null;lastProducts=[];}
   root.CouponWorldAssistant={ask:ask,reset:reset};
 }(typeof window!=="undefined"?window:globalThis));

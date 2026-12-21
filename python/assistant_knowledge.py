@@ -1,0 +1,303 @@
+"""Everything the on-site assistant may say, collected from the finished build.
+
+Reads the pages and catalogues that were just published and writes one compact
+file, data/assistant_knowledge.json. The browser loads it only when someone
+uses the assistant. Unrecorded facts stay unrecorded: nothing is guessed here.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+
+from python.assistant_glossary import DIFFERENCES, SITE, entries as glossary_entries
+
+ROUTE = "data/assistant_knowledge.json"
+MODE = "PUBLISHED_FACTS_ONLY_V1"
+CATALOGUES = ("mobile_research_catalogue", "india_sales_eight_research",
+              "india_recent_manufacturer_research")
+DETAILS = re.compile(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", re.S)
+NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]+noindex', re.I)
+QUESTION = re.compile(r"(\?|？)\s*$")
+# Catalogue field -> short key used by the browser.
+FIELDS = {
+    "chipset": "chip", "gpu": "gpu", "display_type": "panel", "display_inches": "inch",
+    "display_refresh_max_hz": "hz", "display_resolution": "res", "rear_camera_system": "cams",
+    "rear_main_mp": "main", "rear_ultrawide_mp": "uw", "rear_telephoto_mp": "tele",
+    "front_mp": "front", "ois": "ois", "battery_mah_typical": "mah", "wired_charging_max_w": "w",
+    "ip_rating": "ip", "security_support_years": "sec", "os_upgrade_generations": "osup",
+    "operating_system": "os", "network_support": "net",
+}
+NUMERIC = {"inch", "hz", "main", "uw", "tele", "front", "mah", "w", "sec", "osup"}
+
+
+def text(markup: str) -> str:
+    plain = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", markup))).strip()
+    plain = re.sub(r"\s+([.,।;:)])", r"\1", plain).replace("( ", "(")
+    # Link captions such as "Original source" mean nothing once spoken.
+    plain = re.sub(r"\s*(?:Original source|Source|Box source|मूल स्रोत|स्रोत|बॉक्स का स्रोत)\s*[.।↗]*\s*$", "", plain)
+    return plain.replace(" ↗", "").strip()
+
+
+def page(output: Path, url: str) -> str:
+    route = url.split("#")[0].lstrip("/")
+    target = output / route / "index.html" if route.endswith("/") or not route else output / route
+    return target.read_text(encoding="utf-8") if target.is_file() else ""
+
+
+def hindi_url(output: Path, url: str) -> str:
+    return "/hi" + url if "#" not in url and page(output, "/hi" + url) else ""
+
+
+def _short(value: str, limit: int) -> str:
+    if len(value) <= limit:
+        return value
+    cut = value[:limit]
+    stop = max(cut.rfind(". "), cut.rfind("। "), cut.rfind("? "))
+    return cut[:stop + 1] if stop > limit * .4 else cut.rsplit(" ", 1)[0] + "…"
+
+
+def questions(markup: str) -> list[list[str]]:
+    rows, seen = [], set()
+    for question, answer in DETAILS.findall(markup):
+        # A trailing link caption ("Motorola India tray specifications") is not part of the answer.
+        answer = re.sub(r"([.।])\s*(?:<(?!a\b)[^>]*>\s*)*<a\b[^>]*href=\"https?://[^>]*>[^<]*</a>[.।\s]*((?:<[^>]*>\s*)*)$", r"\1", answer)
+        q, a = text(question), text(answer)
+        if not QUESTION.search(q) or len(a) < 15 or q in seen or len(q) > 170:
+            continue
+        seen.add(q)
+        rows.append([q, _short(a, 420)])
+    return rows
+
+
+def _verdict(markup: str) -> str:
+    match = re.search(r"<strong>(?:Verdict|फैसला|फ़ैसला):</strong>(.*?)</p>", markup, re.S)
+    return text(match.group(1)) if match else ""
+
+
+def _decisions(markup: str) -> list[list[str]]:
+    start = markup.find('class="cw-final-decisions"')
+    if start < 0:
+        return []
+    blocks = re.findall(r"<ul>(.*?)</ul>", markup[start:start + 5000], re.S)[:2]
+    return [[text(li) for li in re.findall(r"<li>(.*?)</li>", block, re.S)][:3] for block in blocks]
+
+
+def _highlights(markup: str) -> list[str]:
+    start = markup.find('class="cw-final-highlights"')
+    if start < 0:
+        return []
+    block = markup[start:markup.find("</dl>", start)]
+    pairs = re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", block, re.S)
+    return [f"{text(a)}: {text(b)}" for a, b in pairs]
+
+
+def _specifications(output: Path) -> dict[str, dict]:
+    cards = {}
+    for name in CATALOGUES:
+        feed = json.loads((output / "data" / f"{name}.json").read_text(encoding="utf-8"))
+        for card in feed["model_cards"]:
+            facts = {}
+            for field, short in FIELDS.items():
+                row = card.get("specifications", {}).get(field)
+                value = row.get("value") if isinstance(row, dict) else row
+                if value in (None, "", []):
+                    continue
+                if short in NUMERIC and not isinstance(value, (int, float)):
+                    number = re.fullmatch(r"\s*([\d.]+)\s*", str(value))
+                    if not number:
+                        continue
+                    value = float(number.group(1))
+                facts[short] = value if short in NUMERIC else str(value).strip()[:140].rstrip(".")
+            cards.setdefault(card["model_key"], facts)
+    return cards
+
+
+def _price(markup: str, observations: list, chooser: dict | None) -> list | None:
+    """[rupees, store, YYYY-MM-DD, variant] for the newest dated check, else None."""
+    start = markup.find('id="cw-dated-phone-prices"')
+    if start >= 0:
+        # This page has its own reviewed price block; never contradict it.
+        block = markup[start:markup.find("</div>", start)]
+        for item in re.findall(r"<li>(.*?)</li>", block, re.S):
+            amount, day = re.search(r"₹([\d,]+)", item), re.search(r'datetime="(\d{4}-\d\d-\d\d)', item)
+            store = re.search(r"<a [^>]*>(.*?)</a>", item, re.S)
+            if amount and day and store:
+                note = text(re.sub(r"<a .*?</a>", "", item, count=1, flags=re.S))
+                variant = re.search(r"\d+\s*GB(?:\s*(?:RAM)?\s*[/+]\s*\d+\s*(?:GB|TB))?", note)
+                return [int(amount.group(1).replace(",", "")), re.sub(r"[₹\d,:]+", "", text(store.group(1))).strip(),
+                        day.group(1), variant.group(0) if variant else ""]
+        return None
+    found = []
+    for variant in observations or []:
+        for offer in variant.get("offers", []):
+            if offer.get("price") and offer.get("availability") == "in_stock":
+                found.append([int(offer["price"]), str(offer["retailer"]).title(),
+                              str(offer["observed_at"])[:10], 
+                              re.sub(r"^RAM not stated / ", "", str(variant.get("variant") or "").split(" · ")[0])[:60]])
+    if chooser and chooser.get("price") and chooser.get("price_checked"):
+        found.append([int(chooser["price"]), chooser.get("retailer") or "", str(chooser["price_checked"])[:10], ""])
+    if not found:
+        return None
+    newest = max(row[2] for row in found)
+    return min((row for row in found if row[2] == newest), key=lambda row: row[0])
+
+
+def _sheet(markup: str) -> dict[str, str]:
+    """Every published specification row on a phone's own page."""
+    rows = {}
+    for label, value in re.findall(r"<li><span>(.*?)</span>\s*<strong>(.*?)</strong></li>", markup, re.S):
+        label, value = text(label), text(value)
+        value = re.sub(r",? as listed by [^.;]+", "", value).rstrip(". ")
+        if label and value and label not in rows and len(rows) < 45:
+            rows[label] = _short(value, 170)
+    return rows
+
+
+def _table(markup: str) -> dict[str, str]:
+    start = markup.find("<table")
+    tables = re.findall(r"<table[^>]*(?:spec-table|cr-compare-table|eb-table)[^>]*>(.*?)</table>", markup, re.S) if start >= 0 else []
+    rows = {}
+    body = re.sub(r"<thead.*?</thead>", "", tables[0], flags=re.S) if tables else ""
+    for label, value in re.findall(r"<tr><th[^>]*>(.*?)</th>\s*<td[^>]*>(.*?)</td>", body, re.S):
+        # Store rows belong to the page's own price table, not to specifications.
+        if text(label).lower() not in {"amazon", "flipkart", "croma"}:
+            rows[text(label)] = text(value)[:150]
+    return rows
+
+
+def _merge_questions(output: Path, url: str) -> dict:
+    result = {}
+    english, hindi = questions(page(output, url)), []
+    if hindi_url(output, url):
+        hindi = questions(page(output, "/hi" + url))
+    if english:
+        result["qe"] = english[:14]
+    if hindi:
+        result["qh"] = hindi[:14]
+    return result
+
+
+def collect(output: Path) -> dict:
+    data = output / "data"
+    directory = json.loads((data / "phone_directory.json").read_text(encoding="utf-8"))["phones"]
+    chooser = {row["name"]: row for row in json.loads((data / "phone_chooser.json").read_text(encoding="utf-8"))["phones"]}
+    observations = json.loads((data / "retailer_price_observations.json").read_text(encoding="utf-8"))["models"]
+    cards = _specifications(output)
+
+    phones = []
+    for key, entry in sorted(directory.items()):
+        url = entry["url"]
+        own = "#" not in url
+        markup = page(output, url) if own else ""
+        row = {"n": entry["name"], "b": entry["brand"], "u": url}
+        facts = cards.get(key)
+        if facts is None:
+            wanted = entry["name"].lower().replace(" 5g", "")
+            facts = next((v for k, v in cards.items() if k.replace("|", " ").replace(" 5g", "") == wanted), {})
+        if facts:
+            row["s"] = facts
+        price = _price(markup, observations.get(key, []), chooser.get(entry["name"]))
+        if price:
+            row["p"] = price
+        if own:
+            hindi = page(output, hindi_url(output, url)) if hindi_url(output, url) else ""
+            if hindi:
+                row["h"] = 1
+            for short, source in (("e", markup), ("i", hindi)):
+                if _verdict(source):
+                    row["v" + short] = _verdict(source)
+                if _highlights(source):
+                    row["l" + short] = _highlights(source)
+                if any(_decisions(source)):
+                    row["d" + short] = _decisions(source)
+            if _sheet(markup):
+                row["x"] = _sheet(markup)
+            row.update(_merge_questions(output, url))
+        phones.append(row)
+
+    # Two catalogue keys can name one phone; keep the fuller record.
+    unique: dict[str, dict] = {}
+    for row in phones:
+        name = re.sub(r"\s+", " ", row["n"].lower())
+        kept = unique.get(name)
+        if kept is None or len(json.dumps(row)) > len(json.dumps(kept)):
+            unique[name] = row
+    phones = list(unique.values())
+
+    index = json.loads((data / "home_search_index.json").read_text(encoding="utf-8"))
+    tvs = []
+    for item in index:
+        if item["k"] != "tv":
+            continue
+        markup = page(output, item["u"])
+        rows = _table(markup)
+        if not rows:
+            continue
+        tv = {"n": item["n"], "u": item["u"], "s": rows, "t": item.get("t", "")}
+        if hindi_url(output, item["u"]):
+            tv["h"] = 1
+        tv.update(_merge_questions(output, item["u"]))
+        tvs.append(tv)
+
+    buds = []
+    for path in sorted((output / "accessories").glob("**/index.html")):
+        route = "/" + path.parent.relative_to(output).as_posix() + "/"
+        if not re.search(r"/(?:eb\d+|oneplus-buds-3)/$", route):
+            continue
+        markup = path.read_text(encoding="utf-8")
+        name = text(re.search(r"<h1[^>]*>(.*?)</h1>", markup, re.S).group(1))
+        name = re.sub(r"\s*(?:specifications?|specs|:|—|-\s).*$", "", name, flags=re.I)
+        rows = _table(markup)
+        if rows:
+            buds.append({"n": name, "u": route, "s": rows, **_merge_questions(output, route)})
+
+    # General buying questions from guides, category hubs and answer pages.
+    general, seen = {"qe": [], "qh": []}, set()
+    globs = ("seo/*.html", "guides/*/index.html", "answers/*/index.html", "tvs/index.html",
+             "tvs/how-to-choose/index.html", "tvs/*-inch/index.html", "accessories/index.html")
+    for prefix, bucket in (("", "qe"), ("hi/", "qh")):
+        for pattern in globs:
+            for path in sorted(output.glob(prefix + pattern)):
+                markup = path.read_text(encoding="utf-8")
+                if not prefix and NOINDEX.search(markup):
+                    continue
+                url = "/" + path.relative_to(output).as_posix().removesuffix("index.html")
+                for q, a in questions(markup):
+                    if q in seen:
+                        continue
+                    seen.add(q)
+                    general[bucket].append([q, a, url])
+
+    terms = []
+    for term in glossary_entries():
+        if not page(output, term["u"]):
+            raise RuntimeError(f"Assistant glossary links a missing page: {term['u']}")
+        if hindi_url(output, term["u"]):
+            term["h"] = 1
+        terms.append(term)
+    return {
+        "mode": MODE,
+        "phones": phones, "tvs": tvs, "buds": buds, "terms": terms,
+        "diff": [[a, b, hi, en] for (a, b), (hi, en) in DIFFERENCES.items()],
+        "site": [{"id": i, "a": [x.strip().lower() for x in a.split(",")], "hi": hi, "en": en, "u": u}
+                 for i, a, hi, en, u in SITE],
+        "general": general,
+    }
+
+
+def publish(output: Path) -> dict:
+    knowledge = collect(output)
+    counts = {key: len(knowledge[key]) for key in ("phones", "tvs", "buds", "terms")}
+    counts["phones_with_facts"] = sum("s" in row or "le" in row for row in knowledge["phones"])
+    counts["questions"] = (sum(len(r.get(k, [])) for g in ("phones", "tvs", "buds") for r in knowledge[g] for k in ("qe", "qh"))
+                           + sum(map(len, knowledge["general"].values())))
+    floor = {"phones": 250, "phones_with_facts": 200, "tvs": 50, "buds": 18, "terms": 80, "questions": 500}
+    short = {k: counts[k] for k, need in floor.items() if counts[k] < need}
+    if short:
+        raise RuntimeError(f"Assistant knowledge lost published facts: {short}")
+    target = output / ROUTE
+    target.write_text(json.dumps(knowledge, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    counts["bytes"] = target.stat().st_size
+    return counts
