@@ -32,3 +32,5 @@ class HomepagePriceEvidence(unittest.TestCase):
         self.assertIn("₹2,46,990", cards[0])
         self.assertNotIn("₹2,46,990", cards[1])
         self.assertTrue(any("Not available online" in c for c in cards))
+        self.assertTrue(all("Other store prices, launch" in c for c in cards))
+        self.assertTrue(any("Flipkart: no dated price verified" in c for c in cards))

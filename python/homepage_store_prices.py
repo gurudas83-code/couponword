@@ -66,11 +66,13 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
     for r in evidence.get("prices", []):
         raw.append((r["store"], r["variant"], r["amount"], r["url"], r["checked"], f'PIN {r["pin"]}'))
     kept, seen = [], set()
+    quoted_stores = {primary[0]} if primary else set()
     for store, label, amount, url, day, status in sorted(raw, key=lambda r: r[4], reverse=True):
         if (store not in HOSTS or not matched(label) or date.fromisoformat(day) > today
                 or (store, amount) == primary or (store, str(amount), label.casefold()) in seen):
             continue
         seen.add((store, str(amount), label.casefold()))
+        quoted_stores.add(store)
         value = inr(amount) if amount is not None else "Price not confirmed"
         extra = f" · {escape(status)}" if status else ""
         kept.append(f'<li><a href="{escape(url)}">{escape(store)}</a> · {value} · {escape(label)} · '
@@ -100,10 +102,13 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
     exchange = [f'<li><strong>Exchange:</strong> <a href="{escape(url)}">{escape(store)} device quote</a> · '
                 f'Depends on the old model, condition and delivery PIN; no amount included. {escape(qualifier)}</li>'
                 for store, url, qualifier in record.get("exchange", [])]
-    if not any((kept, launch_lines, bank, exchange, amazon)):
-        return ""
+    for merchant in ("Flipkart", "Croma"):
+        if merchant not in quoted_stores:
+            kept.append(f"<li>{merchant}: no dated price verified for this configuration.</li>")
     if amazon:
         kept.append(f'<li><a href="{escape(amazon)}" rel="sponsored nofollow">Check price on Amazon</a> · price not verified here</li>')
+    else:
+        kept.append('<li>Amazon: check the retailer link; no price verified here.</li>')
     if not launch_lines:
         launch_lines.append('<li>India launch price for this configuration: not verified.</li>')
     bank_html = ('<li class="cw-conditional-bank"><ul>' + "".join(bank) + "</ul></li>"
