@@ -8,7 +8,7 @@ from python.front_price_photo import photo
 from python.homepage_store_prices import LINK_ONLY
 from python.indexed_route_prices import CANDIDATES
 from python.product_launch_prices import inr
-from python.product_store_offer_notes import load as store_notes
+from python.product_store_offer_notes import load as store_notes, notes_html
 
 CSS = '<link rel="stylesheet" href="/assets/cw-front-prices.css?v=20261221">'
 FRONT = 'id="cw-front-prices"'
@@ -185,6 +185,13 @@ def publish(output: Path) -> list[str]:
             continue
         if route in moves:
             s, block = move_existing(s, moves[route], dedicated=route.endswith("eb12/index.html"))
+            if route.endswith("/75-inch/index.html") and block:
+                hi = route.startswith("hi/")
+                offer = notes_html("tv", "L75MC-IN", hindi=hi)
+                if offer:
+                    title = "Xiaomi L75MC-IN: योग्य भुगतान पर ऑफर" if hi else "Xiaomi L75MC-IN: eligible payment offers"
+                    block = block[:-6] + f'<section><h2>{title}</h2>{offer}</section></div>'
+
         elif route in records:
             if not records[route]:
                 continue
@@ -199,6 +206,8 @@ def publish(output: Path) -> list[str]:
                 continue
         elif route != "index.html":
             continue
+        if "data-cw-bank-expiry=" in s and "/assets/expire-bank-offers.js" not in s:
+            s = s.replace("</head>", '<script defer src="/assets/expire-bank-offers.js"></script></head>', 1)
         if route != "index.html":
             s = exact_link_only(s, hi=route.startswith("hi/"))
             # Mark prices in the existing evidence sections too. Avoid wrapping

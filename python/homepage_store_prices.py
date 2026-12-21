@@ -104,9 +104,14 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
                 continue
             from datetime import time, timedelta
             deadline = int(datetime.combine(date.fromisoformat(b["end"])+timedelta(days=1), time.min, IST).timestamp())
+            exclusions = ""
+            if b["scope"] == "oneplus" and b["issuer"] == "HDFC":
+                exclusions = " · online 3-month EMI excluded"
+            if b["scope"] == "oneplus" and b["issuer"] == "ICICI":
+                exclusions = " · Amazon Pay ICICI and corporate/business cards excluded"
             bank.append(f'<li data-cw-bank-expiry="{deadline}"><strong>Bank:</strong> <strong class="cw-front-amount">{inr(v["discount"])}</strong> · '
                         f'{escape(b["issuer"])} {escape(PAYMENT[b["payment"]][0])} · minimum {inr(v["minimum"])} '
-                        f'· brand terms apply; verify participating stores · through {b["end"]} IST · <a href="{escape(b["url"])}">Terms</a></li>')
+                        f'· verify participating stores · through {b["end"]} IST{exclusions} · <a href="{escape(b["url"])}">Terms</a></li>')
     exchange = [f'<li><strong>Exchange:</strong> <a href="{escape(url)}">{escape(store)} device quote</a> · '
                 f'Depends on the old model, condition and delivery PIN; no amount included. {escape(qualifier)}</li>'
                 for store, url, qualifier in record.get("exchange", [])]
@@ -126,4 +131,4 @@ def render(key, *, variant=None, slug="", route="", amazon="", primary=None, oth
     front = '<ul class="cw-front-store-list" aria-label="Dated retailer prices">' + "".join(visible) + "</ul>" if visible else ""
     return (front + '<details class="cw-home-store-evidence"><summary>Other store prices, launch &amp; offers</summary>'
             '<ul>' + "".join(kept+launch_lines) + bank_html + "".join(exchange) + '</ul>'
-            '<small>Dated listings, not checkout totals. Bank and exchange benefits are not subtracted.</small></details>')
+            '<small>Dated listings, not checkout totals. Choose one eligible bank offer; no stacking or automatic deduction.</small></details>')

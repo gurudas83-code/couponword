@@ -128,11 +128,20 @@ assert.equal(vm.runInContext('submitMobileResearchIfApplicable("iPhone 13")', ro
     assert.match(budgetHtml, /Price-unknown phones appear separately below/,
       "Price unknown research must stay in a separate lane");
   }
-  // Manufacturer India evidence is linked without manufacturing extra winners.
+  // No filler slot: Redmi A5 still has exact official specs, but its
+  // previously published BigBasket price is now link-only under store terms.
+  const a5 = allCards.find(m => m.model_key === "redmi|a5");
+  assert(a5 && a5.india_identity_evidence.status === "INDIA_EXACT_VARIANT_DOCUMENTED");
+  assert.equal(a5.retailer_listing_reference.public_price, false);
+  assert.equal(a5.research_budget_reference, undefined,
+    "The BigBasket price must not leak into the ranking data or displayed price");
   for (const cap of [10000, 15000, 20000, 25000, 30000]) {
     research.submit("top 3 phones under " + cap);
-    assert.equal((element("mobileResearchResults").innerHTML.match(/class="research-top3-result"/g) || []).length, 3,
-      cap + " should now have three independently documented India variants");
+    const markup = element("mobileResearchResults").innerHTML;
+    const ranked = Array.from(markup.matchAll(/class="research-top3-result"[\s\S]*?data-mobile-model-card="([^"]+)"/g), m => m[1]);
+    assert.equal(ranked.length, cap === 10000 ? 2 : 3,
+      cap + " should show only policy-eligible dated variants");
+    assert(!ranked.includes("redmi|a5"), "Link-only A5 must not fill a priced Top 3 slot");
   }
   research.submit("top 3 phones under 30000");
   assert.match(element("mobileResearchResults").innerHTML, /data-mobile-model-card="vivo\|t5x 5g"/,
