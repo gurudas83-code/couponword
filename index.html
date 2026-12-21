@@ -40,9 +40,10 @@
   <script defer src="/app.js?v=plain-copy-20261217"></script>
   <script defer src="/mobile-research-preview.js?v=plain-copy-20261217"></script>
   <script defer src="/assets/cw-shopping-experience.js?v=price-watch-20261206"></script>
-  <link rel="stylesheet" href="/assets/cw-research-assistant.css?v=chat-budget-20261202">
+  <link rel="stylesheet" href="/assets/cw-research-assistant.css?v=knows-site-20261222">
   <script defer src="/assets/cw-query-parser.js?v=voice-names-20261207"></script>
-  <script defer src="/assets/cw-research-assistant.js?v=voice-names-20261207"></script>
+  <script defer src="/assets/cw-knowledge-answer.js?v=20261222"></script>
+  <script defer src="/assets/cw-research-assistant.js?v=knows-site-20261222"></script>
   <link rel="stylesheet" href="/assets/cw-home.css?v=20261220-hindi-links">
   <script defer src="/assets/cw-home-search.js?v=20261216c"></script>
   <link rel="stylesheet" href="/assets/retailer-observations.css?v=shopper-ux-20261118">
@@ -279,16 +280,18 @@
       <details class="cw-assistant" id="cwAssistant" aria-label="Ask Coupon World about products">
             <summary>Ask Coupon World · सवाल पूछें</summary>
             <div class="cw-assistant-messages" id="cwAssistantMessages" role="log" aria-live="polite" aria-relevant="additions text">
-              <div class="cw-assistant-message cw-assistant-bot"><strong>Coupon World research</strong><p>फोन, TV, earbuds या chargers के बारे में पूछें। मैं हमारी प्रकाशित रिसर्च से जवाब दूँगा और उसकी सीमाएँ बताऊँगा।</p></div>
+              <div class="cw-assistant-message cw-assistant-bot"><strong>Coupon World research</strong><p>फ़ोन, टीवी या ईयरबड का नाम, दो मॉडल का फ़र्क, या कोई टेक्निकल शब्द पूछें। शब्द साफ़ न निकले तब भी पूछें; जो पक्का पता नहीं होगा, वह साफ़ बता दूँगा।</p></div>
             </div>
             <div class="cw-assistant-examples" aria-label="Example questions">
               <button type="button" data-cw-assistant-example="camera phone under 20000">₹20k camera phone</button>
-              <button type="button" data-cw-assistant-example="55 inch Xiaomi TV">55-inch TV</button>
+              <button type="button" data-cw-assistant-example="Galaxy A36 और A56 में क्या फर्क है">A36 और A56 में फ़र्क</button>
+              <button type="button" data-cw-assistant-example="OIS क्या होता है">OIS क्या होता है?</button>
+              <button type="button" data-cw-assistant-example="8 फुट दूर से कितने इंच का टीवी">कितने इंच का TV?</button>
               <button type="button" data-cw-assistant-example="noise cancelling earbuds">Earbuds</button>
             </div>
             <form id="cwAssistantForm" class="cw-assistant-form" role="search">
               <label class="sr-only" for="cwAssistantInput">Ask about phones, TVs, earbuds, or accessories</label>
-              <input id="cwAssistantInput" name="question" type="text" maxlength="240" autocomplete="off" placeholder="बोलें या लिखें: 15 हजार में कैमरा फोन?" />
+              <input id="cwAssistantInput" name="question" type="text" maxlength="240" autocomplete="off" placeholder="बोलें या लिखें: A56 की बैटरी कितनी है?" />
               <button type="button" id="cwAssistantMic" aria-label="Speak question" aria-pressed="false">🎙 बोलें</button>
               <button type="submit">Ask</button>
             </form>

@@ -892,6 +892,9 @@ def build(output: Path) -> Path:
     print("Indexed recommendation price references:", publish_indexed_price_references(output), "pages")
     from python.priority_price_front import publish as publish_priority_price_front
     print("Priority prices surfaced:", len(publish_priority_price_front(output)), "pages")
+    # Last, so the assistant repeats exactly what the finished pages say.
+    from python.assistant_knowledge import publish as publish_assistant_knowledge
+    print("Assistant knowledge:", publish_assistant_knowledge(output))
     _validate_public_content(output)
     return output
 

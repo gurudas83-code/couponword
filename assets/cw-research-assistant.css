@@ -12,7 +12,7 @@
 .cw-assistant-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .cw-assistant-head strong{font-size:1rem}
 .cw-assistant-head span{font-size:.75rem;color:#526579}
-.cw-assistant-messages{display:grid;gap:9px;max-height:230px;overflow-y:auto;scrollbar-width:thin;margin:0 0 11px}
+.cw-assistant-messages{display:grid;gap:9px;max-height:min(56vh,420px);overflow-y:auto;scrollbar-width:thin;margin:0 0 11px}
 .cw-assistant-message{border-radius:12px;padding:10px 11px;font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}
 .cw-assistant-message strong{font-size:.8rem}
 .cw-assistant-message p{margin:6px 0 0}
@@ -34,7 +34,7 @@
   .cw-assistant{padding:11px}
   .cw-assistant-form input{flex-basis:100%}
   .cw-assistant-form button{flex:1}
-  .cw-assistant-messages{max-height:260px}
+  .cw-assistant-messages{max-height:min(56vh,420px)}
 }
 
 .cw-chat-phone { display: grid; gap: 3px; border: 1px solid #a7c7c4; border-radius: 8px; padding: 8px 10px; margin-block: 6px; }

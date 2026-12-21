@@ -1,0 +1,66 @@
+"use strict";
+/* The on-site assistant must recognise every published product and term, survive
+   unclear speech, and never invent an answer. Usage: node test_assistant_knowledge.cjs public */
+const fs = require("node:fs"), vm = require("node:vm"), path = require("node:path"), assert = require("node:assert/strict");
+const root = process.argv[2] || "public";
+const box = {console};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, "assets/cw-knowledge-answer.js"), "utf8"), box);
+const knowledge = JSON.parse(fs.readFileSync(path.join(root, "data/assistant_knowledge.json"), "utf8"));
+const engine = box.CouponWorldKnowledge.build(knowledge);
+const ask = (q, memory) => engine.answer(q, Object.assign({hindi: true}, memory));
+const names = (a) => (a && a.products || []).map((p) => p.row.n).join(" | ");
+const words = (a) => a ? a.paragraphs.join(" ") : "";
+
+function share(label, rows, question, right, floor) {
+  const bad = rows.filter((row) => !right(ask(question(row)), row));
+  assert(1 - bad.length / rows.length >= floor, `${label}: ${bad.length}/${rows.length} missed, e.g. ${bad.slice(0, 5).map((b) => b.n || b).join(", ")}`);
+}
+const named = (a, row) => !!a && a.products.some((p) => p.row.u === row.u);
+const stammer = (s) => s.split(" ").map((w) => /^[a-z]{4,}/i.test(w) ? `${w.slice(0, 2)} ${w.slice(0, 2)} ${w}` : w).join(" ");
+const slur = (s) => s.toLowerCase().replace(/s(?!h)/g, "t").replace(/r/g, "l");
+share("phone names", knowledge.phones, (p) => p.n + " ki battery", named, .97);
+share("stammered phone names", knowledge.phones, (p) => stammer(p.n) + " ki battery", named, .97);
+share("slurred phone names", knowledge.phones, (p) => slur(p.n) + " ki battery", named, .8);
+share("TV names", knowledge.tvs, (p) => p.n + " tv", named, .95);
+share("earbud names", knowledge.buds, (p) => p.n + " earbuds battery", named, .95);
+share("glossary words", knowledge.terms.flatMap((t) => t.a.filter((a) => !/^ip\d/.test(a)).map((a) => ({n: a, t}))),
+  (r) => r.n + " kya hota hai", (a, r) => words(a).includes(r.t.hi.slice(0, 40)), .97);
+share("questions about the site", knowledge.site.flatMap((s) => s.a), (q) => q, (a) => a && a.kind === "site", .98);
+
+// Real spoken questions, unclear ones included.
+assert.match(names(ask("सै सै सैमसंग ए छप्पन की बैटरी कितनी है")), /Galaxy A56/);
+assert.match(names(ask("तैमतंग गैलेक्ती ए छप्पन की बैटली")), /Galaxy A56/);
+assert.match(names(ask("लेडमी नोट चौदह की बैतली")), /Redmi Note 14/);
+assert.match(names(ask("वन प्लस तेरह और तेरह आर में कौन अच्छा है")), /OnePlus 13 \| OnePlus 13R/);
+assert.match(names(ask("redmi not 14 camra")), /Redmi Note 14/);
+assert.match(words(ask("एमोलेट क्या होता है")), /पिक्सल/);
+assert.match(words(ask("एच डी एम आई टू पॉइंट वन क्या है")), /PS5/);
+assert.match(words(ask("8 फुट दूर से कितने इंच का टीवी")), /55 इंच/);
+assert.equal(ask("oled aur qled me kya farak hai").kind, "difference");
+// A follow-up keeps the phone; a new name replaces it.
+const first = ask("Galaxy A56 का कैमरा");
+assert.match(names(ask("और इसकी बैटरी", {products: first.products})), /Galaxy A56/);
+const both = ask("Galaxy A36 और A56 में क्या फर्क है");
+assert.match(words(ask("और इनकी बैटरी", {products: both.products})), /A36[\s\S]*A56/);
+// Answer in the language that was asked.
+assert.equal(ask("what is OIS").hindi, false);
+assert.equal(ask("OIS kya hota hai").hindi, true);
+
+// Never invent: unknown models, unrecorded facts, off-topic and noise.
+assert.equal(ask("iphone 29 ki battery").kind, "missing");
+assert.match(words(ask("iphone 29 ki battery")), /दर्ज नहीं/);
+["आज मौसम कैसा है", "who is the prime minister", "लाल बत्ती अ ब स"].forEach((q) => assert.equal(ask(q).kind, "unknown", q));
+// Budget searches still go to the existing finder.
+["पंद्रह हजार में कैमरा फोन", "20000 me gaming phone", "camera phone under 20000"].forEach((q) => assert.equal(ask(q), null, q));
+// Words our own pages use are never "corrected" into something else.
+["qe", "qh"].forEach((k) => knowledge.general[k].forEach((r) => assert.equal(engine.understand(r[0]).fixed.length, 0, r[0])));
+// Speech gives several guesses: the one naming a real phone wins.
+assert.equal(engine.pick(["सब संग ए छप्पन", "samsung a56"]), "samsung a56");
+// Every link the assistant can give exists in this build.
+const missing = new Set();
+const visit = (u) => { const f = u.split("#")[0]; if (!fs.existsSync(path.join(root, f, f.endsWith("/") ? "index.html" : ""))) missing.add(u); };
+["phones", "tvs", "buds", "terms"].forEach((g) => knowledge[g].forEach((r) => { visit(r.u); if (r.h) visit("/hi" + r.u); }));
+knowledge.site.forEach((s) => visit(s.u));
+["/hi/tvs/tv-size-calculator/", "/tvs/tv-size-calculator/", "/tvs/how-to-choose/", "/accessories/earbuds-20/", "/hi/tvs/", "/phones/all/", "/hi/guides/smartphone-buying-guide/", "/hi/guides/earbuds-buying-guide/"].forEach(visit);
+assert.deepEqual([...missing], []);
+console.log("PASS assistant knowledge:", knowledge.phones.length, "phones,", knowledge.tvs.length, "TVs,", knowledge.buds.length, "earbuds,", knowledge.terms.length, "terms");
