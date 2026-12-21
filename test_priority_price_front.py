@@ -77,3 +77,16 @@ class PriorityPriceFrontTests(unittest.TestCase):
             self.assertLess(html.index("₹99,900"), html.index("₹82,900"))
             self.assertIn('content="index,follow"', html)
             self.assertEqual(publish(root), [])
+
+
+    def test_a56_exact_flipkart_link_first_and_no_republished_amount(self):
+        from python.phone_detail_prices import load, render
+        data = load()
+        rows = data["phones"]["samsung-galaxy-a56-5g"]
+        for language in (True, False):
+            block = render(rows, data["checked"], language, a56_olive=True)
+            self.assertIn("8/128 GB", block)
+            self.assertIn("Awesome Olive", block)
+            self.assertLess(block.index("itm5d5f3de005d84"), block.index("sm-a566ezgzins/"))
+            self.assertNotIn("₹", block)
+            self.assertIn("EMI", block)

@@ -50,7 +50,7 @@ def load():
             sources.add(signature)
     return data
 
-def render(rows, checked, hi, *, out_of_stock=False):
+def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False):
     title = "स्टोर पर दर्ज कीमत" if hi else "Dated store price"
     guard = ("भारत का वैरिएंट और जाँच की तारीख नीचे हैं। यह स्टॉक या चेकआउट की पुष्टि नहीं है। बैंक और एक्सचेंज अलग हैं।" if hi
              else "Exact India variant and check date. This is not a stock or checkout guarantee. Bank and exchange benefits are separate.")
@@ -59,6 +59,13 @@ def render(rows, checked, hi, *, out_of_stock=False):
     if not any(r[2] is not None for r in rows):
         title = "आज की कीमत: दुकान पर जाँचें" if hi else "Current price: check the store"
         guard = fallback
+    if a56_olive:
+        title = "Galaxy A56 8/128 GB: Flipkart पर कीमत देखें" if hi else "Galaxy A56 8/128 GB: check the Flipkart price"
+        guard = (
+            "नीचे Awesome Olive 8/128 GB की सीधी लिस्टिंग है। Flipkart पर अपना PIN डालकर सामान्य भाव, अतिरिक्त शुल्क और EMI या बैंक ऑफर अलग-अलग देखें। हमारे पेज पर Flipkart की लाइव रकम नहीं दिखाई जाती। Samsung India पर इसी वैरिएंट का खरीद भाव नहीं दिखा।"
+            if hi else
+            "Open the exact Awesome Olive 8/128 GB listing. On Flipkart, check the regular price, fees and any EMI or bank offer separately for your delivery PIN. We do not display a live Flipkart amount here. Samsung India did not show a purchase price for this selection."
+        )
     if out_of_stock:
         guard += (" जाँच के समय निर्माता के स्टोर पर स्टॉक नहीं था।" if hi else " The manufacturer listing was out of stock when checked.")
     items = []
@@ -86,7 +93,9 @@ def publish(output, css, unlicensed_links):
                 continue
             if re.search(r'<meta[^>]+http-equiv=["\']refresh', s, re.I):
                 continue
-            s, n = re.subn(r"</h1\s*>", lambda m: m[0]+render(rows, data["checked"], bool(prefix), out_of_stock=slug in data["out_of_stock"]), s, count=1, flags=re.I)
+            block = render(rows, data["checked"], bool(prefix), out_of_stock=slug in data["out_of_stock"],
+                           a56_olive=slug == "samsung-galaxy-a56-5g" and not any(r[2] is not None for r in rows))
+            s, n = re.subn(r"</h1\s*>", lambda m: m[0]+block, s, count=1, flags=re.I)
             if not n:
                 continue
             s = unlicensed_links(s, hi=bool(prefix))
