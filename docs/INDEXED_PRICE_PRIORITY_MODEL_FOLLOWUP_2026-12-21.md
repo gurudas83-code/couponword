@@ -1,0 +1,5 @@
+# Targeted phone follow-up, 21 Dec 2026
+- vivo T4x 5G 8+128 Pronto Purple vivo India SKU 19139 listed ₹19,499, delivery/checkout not confirmed. Existing exact dated Flipkart observations are not overwritten. The linked Flipkart page's SEO title and visible selected SKU may disagree: displayed selection and its specs, not a slug or title alone, are the exact variant evidence.
+- Realme P3 5G 8+128 launch ₹17,999 corroborated by contemporaneous launch coverage and realme India's regular price column, before price drop and bank benefit. Not used as a current store price or recommendation eligibility.
+- iQOO Z11 Lite 5G 4+128 Midnight Blue SKU 8477 listed ₹19,999 on iQOO India and marked out of stock there. Display is conditional on the guide actually including the matching configuration. No payable price, in-stock claim or substitute model.
+- No further first-party Croma or India launch evidence confirmed for remaining 75-inch gaps or EB12 on this pass. No new Amazon numbers, paid API, ranking or indexing changes.

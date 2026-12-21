@@ -8,12 +8,16 @@ from python.product_store_offer_notes import notes_html
 
 SAMSUNG = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
 VIVO = "https://vivonewsroom.in/press-release/vivo-t4x-the-ultimate-performance-all-rounder-now-on-sale-with-exciting-offers/"
+REALME = "https://www.realme.com/in/newsroom/realme-7th-anniversary-sale"
+REALME_LAUNCH = "https://telecom.economictimes.indiatimes.com/news/devices/realme-launches-ai-equipped-p3-5g-smartphone-series-price-starts-from-rs-16999/119200484"
 CANDIDATES = {
     "Galaxy A36 5G": ("samsung-galaxy-a36-5g", 32999, SAMSUNG, (
         ("Flipkart", "Dark Blue", 29999, "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056"),)),
     "Galaxy A56 5G": ("samsung-galaxy-a56-5g", 41999, SAMSUNG, (
         ("Flipkart", "Awesome Olive", 34299, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
-    "vivo T4x 5G": ("vivo-t4x-5g", 14999, VIVO, ()),
+    "vivo T4x 5G": ("vivo-t4x-5g", 14999, VIVO, (
+        ("vivo India e-store", "Pronto Purple", 19499, "https://shop.vivo.com/in/product/10303?skuId=19139"),)),
+    "realme P3 5G": ("realme-p3-5g", 17999, REALME, ()),
 }
 SCOPED = ("galaxy-a36-vs-galaxy-a56", "25000-tak-8gb-ram-mobile-college-use",
           "5g-mobile-under-20000", "5g-mobile-under-25000", "5g-mobile-under-30000")
@@ -30,6 +34,8 @@ def block(models, hindi):
     for name in models:
         _slug, launch, source, offers = CANDIDATES[name]
         cells = [f'<li><a href="{source}">{l("India launch price","भारत की लॉन्च कीमत")}: {inr(launch)}</a></li>']
+        if _slug == "realme-p3-5g":
+            cells.append(f'<li><a href="{REALME_LAUNCH}">{l("Launch-day price report · 19 Mar 2025", "लॉन्च के दिन की रिपोर्ट · 19 मार्च 2025")}</a>. {l("The brand source confirms the regular price, before discounts.", "ब्रांड के स्रोत में भी छूट से पहले यही नियमित भाव है।")}</li>')
         for merchant, color, amount, url in offers:
             note = (inr(amount) + ' · <time datetime="2026-12-21">21 Dec 2026</time>'
                     if amount else l("check store price", "दुकान पर दाम देखें"))
@@ -67,13 +73,34 @@ def publish_indexed_price_references(root):
                 # Match visible, linked model inventory rather than navigation
                 # to unrelated shopping pages; 8/128 must occur in that row.
                 names = [name for name, (slug, *_tail) in CANDIDATES.items()
-                         if name == "vivo T4x 5G" and re.search(
-                             r"<tr\b[^>]*>(?:(?!</tr>).)*" + re.escape(slug)
+                         if (name == "vivo T4x 5G" or
+                             (name == "realme P3 5G" and key == "25000-tak-8gb-ram-mobile-college-use"))
+                         and re.search(
+                             r"<tr\b[^>]*>(?:(?!</tr>).)*(?:" + re.escape(slug) + "|" + re.escape(name) + ")"
                              + r"(?:(?!</tr>).)*8\s*(?:GB(?:\s+physical)?)?\s*/\s*128\s*GB",
                              text, re.I | re.S)]
             if names and "</main>" in text:
                 page.write_text(text.replace("</main>", block(names, hindi) + "</main>", 1), encoding="utf-8")
                 count += 1
+    for prefix in ("answers", "hi/answers"):
+        hindi = prefix.startswith("hi/")
+        for budget in ("20000", "25000", "30000"):
+            if hindi and budget == "25000":
+                continue
+            page = root / prefix / f"5g-mobile-under-{budget}" / "index.html"
+            if not page.is_file():
+                continue
+            markup = page.read_text(encoding="utf-8")
+            if not re.search(r"<(tr|article)\b[^>]*>(?:(?!</\1>).)*iQOO Z11 Lite(?:(?!</\1>).)*4\s*(?:GB(?:\s+RAM)?)?\s*/\s*128\s*GB",
+                             markup, re.I | re.S):
+                continue
+            heading = localized("iQOO Z11 Lite 5G: maker listing", "iQOO Z11 Lite 5G: कंपनी की लिस्टिंग", hindi)
+            wording = localized("Listed price; out of stock when checked. Not a checkout price or a buyable recommendation.",
+                                "जाँच के समय लिस्टिंग पर स्टॉक नहीं था। यह चेकआउट का भाव या खरीदने की सिफारिश नहीं है।", hindi)
+            count += insert(page, f'<section id="cw-indexed-iqoo-z11"><h2>{heading}</h2>'
+                            '<p>4 GB / 128 GB · Midnight Blue · <a href="https://shop.iqoo.com/in/product/2077?skuId=8477">iQOO India</a>'
+                            f' · ₹19,999 · <time datetime="2026-12-21">21 Dec 2026</time>. {wording}</p></section>',
+                            marker='id="cw-indexed-iqoo-z11"')
     for route, hindi in (("compare/index.html", False), ("hi/compare/index.html", True)):
         page = root / route
         count += insert(page, block(["Galaxy A36 5G", "Galaxy A56 5G"], hindi))
