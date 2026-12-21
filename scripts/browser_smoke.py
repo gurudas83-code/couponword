@@ -826,13 +826,20 @@ def run(root: Path):
                     assert page.locator("a:has-text('Search Flipkart')").count() == 1, width
                     assert page.locator("a:has-text('Search Croma')").count() == 1, width
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
+                    # The merged market list opens the one list of all phones, which filters and compares.
                     page.goto(url + "phones/india-market-demand-q3-2026/", wait_until="domcontentloaded", timeout=30000)
-                    assert page.locator(".cr-grid .cr-card").count() == 10
-                    assert "does not rank these ten models by units sold" in page.locator("main").inner_text()
-                    assert "ten research entries" in page.locator("main").inner_text()
-                    assert page.locator("a[href*='galaxy-a07-5g/']").count() >= 1
+                    page.wait_for_url("**/phones/all/", timeout=15000)
+                    page.wait_for_function("() => document.querySelectorAll('.cwl-pick').length > 200", timeout=15000)
+                    page.select_option("#cwl-need", "battery")
+                    assert "phones found" in page.locator("#repo-count").inner_text(), width
+                    assert "need=battery" in page.url, width
+                    page.locator(".cwl-pick:visible input").nth(0).check()
+                    page.locator(".cwl-pick:visible input").nth(1).check()
+                    page.locator(".cwl-bar button", has_text="Compare").click()
+                    assert page.locator(".cwl-dialog tbody tr").count() >= 5, width
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     page.goto(url + "phones/india-market-demand-q3-2026/samsung-galaxy-a07-5g/", wait_until="domcontentloaded", timeout=30000)
+                    page.wait_for_url("**/india-sales-coverage-2026/samsung-galaxy-a07-5g/", timeout=15000)
                     assert "Galaxy A07 5G" in page.locator("h1").inner_text()
                     assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5
                     assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"

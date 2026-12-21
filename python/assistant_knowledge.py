@@ -185,6 +185,16 @@ def collect(output: Path) -> dict:
     chooser = {row["name"]: row for row in json.loads((data / "phone_chooser.json").read_text(encoding="utf-8"))["phones"]}
     observations = json.loads((data / "retailer_price_observations.json").read_text(encoding="utf-8"))["models"]
     cards = _specifications(output)
+    # The list of all phones carries the newest dated store check for each model.
+    listed = {}
+    for anchor, block in re.findall(r'<article class="repo-phone" id="([^"]+)".*?<p class="repo-price"[^>]*>(.*?)</p>',
+                                    re.sub(r"</article>", "</article>\n", page(output, "/phones/all/")).replace("\n", " \n")):
+        words = text(block)
+        amount, day = re.search(r"₹([\d,]+)", words), re.search(r"\d{4}-\d\d-\d\d", block)
+        store = re.search(r"\b(Flipkart|Amazon|Croma|Reliance Digital|Vijay Sales)\b", words)
+        variant = re.search(r"\d+ GB RAM / \d+ [GT]B", words)
+        if amount and day and store:
+            listed[anchor] = [int(amount.group(1).replace(",", "")), store.group(1), day.group(0), variant.group(0) if variant else ""]
 
     phones = []
     for key, entry in sorted(directory.items()):
@@ -199,6 +209,9 @@ def collect(output: Path) -> dict:
         if facts:
             row["s"] = facts
         price = _price(markup, observations.get(key, []), chooser.get(entry["name"]))
+        shown = listed.get(re.sub(r"[^a-z0-9]+", "-", entry["name"].lower()).strip("-"))
+        if shown and (not price or shown[2] >= price[2]) and not (price and 'id="cw-dated-phone-prices"' in markup):
+            price = shown
         if price:
             row["p"] = price
         if own:

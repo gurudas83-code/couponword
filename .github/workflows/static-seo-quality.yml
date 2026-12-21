@@ -73,6 +73,8 @@ jobs:
           node --check assets/cw-query-parser.js
           node --check assets/cw-research-assistant.js
           node --check assets/cw-knowledge-answer.js
+          node --check assets/cw-site-nav.js
+          node --check assets/cw-phone-list.js
           node --check test_cw_research_assistant.cjs
           node --check test_recommendation_cold_start.cjs
       - name: Test cold-start wait, late success and bounded API timeout without network

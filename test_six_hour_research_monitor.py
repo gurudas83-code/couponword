@@ -50,7 +50,7 @@ class SixHourResearchMonitorTests(unittest.TestCase):
     def test_catalogue_health_is_read_only_and_auditable(self):
         health = monitor.catalogue_health()
         self.assertEqual((health["mobile_models"], health["tv_models"], health["earbud_models"]),
-                         (232, 20, 20))
+                         (232, 22, 20))  # two Luxone TVs were added to the source file
         self.assertEqual(health["mobile_photos_with_existing_verified_references"], 58)
         self.assertEqual(health["specification_links_checked_live_by_this_agent"], 0)
 

@@ -248,21 +248,21 @@ def audit(root):
     require(market_hub.is_file(), "India Q3 2026 market coverage hub missing")
     market_details = list(sales_dir.glob("*/index.html")) if sales_dir.is_dir() else []
     require(len(market_details) == 10, f"Market-signal model research page count {len(market_details)} != 10")
-    if market_hub.is_file():
-        hub = market_hub.read_text(encoding="utf-8")
-        require("does not rank these ten models by units sold" in hub,
-                "National model-specific rankings falsely asserted")
-        require("ten research entries" in hub, "Market coverage overview missing")
-        require('href="/phones/india-market-demand-q3-2026/"' in (
-            root / "index.html").read_text(encoding="utf-8"),
-            "Market coverage has no internal homepage link")
-        require("https://coupon-world.in/phones/india-market-demand-q3-2026/" in (
-            root / "sitemap.xml").read_text(encoding="utf-8"),
-            "Market coverage hub missing from sitemap")
+    # Both market lists were merged into /phones/all/ (python/site_flow.py): the
+    # old addresses must forward there and stay out of the sitemap.
+    for merged_list in ("india-market-demand-q3-2026", "india-sales-coverage-2026"):
+        hub_file = root / "phones" / merged_list / "index.html"
+        hub = hub_file.read_text(encoding="utf-8") if hub_file.is_file() else ""
+        require('http-equiv="refresh"' in hub and 'url=/phones/all/"' in hub and 'content="noindex,follow"' in hub,
+                f"Merged phone list does not forward to /phones/all/: {merged_list}")
+        require(f"<loc>https://coupon-world.in/phones/{merged_list}/</loc>" not in sitemap_text,
+                f"Merged phone list still in sitemap: {merged_list}")
     for detail in market_details:
         content=detail.read_text(encoding="utf-8")
         require('name="robots" content="noindex,follow"' in content,
                 f"Unreviewed research detail escaped indexing gate: {detail}")
+        if 'http-equiv="refresh"' in content:
+            continue  # duplicate of another page for the same phone
         require("Manufacturer source" in content and "Omdia India Q3 2026 report" in content,
                 f"Research detail missing original evidence: {detail}")
         require('"@type": "Offer"' not in content and 'class="shop-button"' not in content,

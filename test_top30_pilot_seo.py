@@ -203,7 +203,7 @@ class Top30ResearchPublicationTests(unittest.TestCase):
             for route in ("/seo/camera-phone-buying-guide.html",
                           "/seo/gaming-phone-buying-guide.html",
                           "/seo/5g-phone-india-checklist.html"):
-                self.assertIn('href="' + route + '"', body)
+                self.assertIn('href="' + ("/hi" if path == TOP30_HI else "") + route + '"', body)
             self.assertIn("Redmi Note 15 5G", body)
             self.assertNotIn("Redmi Redmi Note 15 5G", body)
             self.assertIn('"dateModified": "2026-11-20"', body)

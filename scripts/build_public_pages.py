@@ -648,6 +648,10 @@ def build(output: Path) -> Path:
     for card in gpu_feed["model_cards"]:
         enrich_phone_graphics(card)
         enrich_phone_spec_completeness(card)
+        # Samsung India's product page lists 6000 mAh; an older launch note said 5000.
+        # One phone must not show two capacities, so the product page wins.
+        if card["model_key"].startswith("samsung|galaxy m17e"):
+            card["specifications"].pop("battery_and_charging", None)
     graphics_catalogue.write_text(json.dumps(gpu_feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _merge_authorized_offer_snapshot(output)
     _merge_one_time_phone_observations(output)
@@ -892,6 +896,10 @@ def build(output: Path) -> Path:
     print("Indexed recommendation price references:", publish_indexed_price_references(output), "pages")
     from python.priority_price_front import publish as publish_priority_price_front
     print("Priority prices surfaced:", len(publish_priority_price_front(output)), "pages")
+    # One menu, one phone list, no duplicate or dead-end page.
+    from python.site_flow import publish as publish_site_flow
+    print("Site flow:", publish_site_flow(output))
+    _write_discovery_release_manifest(output)
     # Last, so the assistant repeats exactly what the finished pages say.
     from python.assistant_knowledge import publish as publish_assistant_knowledge
     print("Assistant knowledge:", publish_assistant_knowledge(output))
