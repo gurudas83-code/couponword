@@ -36,8 +36,10 @@ def load():
  assert len({(r["key"],r["store"]) for r in q})==len(q)
  for r in q:
   assert r["store"] in HOSTS and r["category"] in ("phone","tv","earbud") and r["key"].strip()
-  if r["store"]=="Croma":assert re.fullmatch(r"\d{5,9}",r["item_id"])
-  else:assert r["query"].strip() and len(r["query"])<150
+  if "item_id" in r:
+   pattern={"Croma":r"\d{5,9}","Amazon":r"[A-Z0-9]{10}","Flipkart":r"[A-Z0-9]{13,16}"}[r["store"]]
+   assert re.fullmatch(pattern,r["item_id"])
+  else:assert r["store"]!="Croma" and r["query"].strip() and len(r["query"])<150
  return p
 def free_balance():
  key=os.environ.get("QUICKCOMMERCE_API_KEY")
@@ -58,6 +60,10 @@ def strict_candidate(raw,row):
  name=str(out.get("name") or out.get("title") or "")
  if not name or re.search(r"renewed|refurbish|pre.owned|open.box|compatible with|case for",name,re.I):return None
  if row["store"]=="Croma" and not u.path.rstrip("/").endswith("/p/"+row["item_id"]):return None
+ if "item_id" in row and row["store"]=="Amazon" and not re.search(r"/(?:dp|gp/product)/"+re.escape(row["item_id"])+r"(?:/|$)",u.path):return None
+ if "item_id" in row and row["store"]=="Flipkart":
+  from urllib.parse import parse_qs
+  if parse_qs(u.query).get("pid")!=[row["item_id"]]:return None
  code=row.get("code")
  if code and row["category"]=="tv":
   if not re.search(r"(?<![A-Za-z0-9])"+re.escape(code)+r"(?![A-Za-z0-9])",name,re.I):return None
@@ -73,7 +79,7 @@ def strict_candidate(raw,row):
 def lookup(row):
  # Existing transport bounds all calls to exact one provider endpoint and PIN.
  c=QuickCommerceFlipkartConnector(pincode=PIN)
- endpoint,values=("item",{"item_id":row["item_id"]}) if row["store"]=="Croma" else ("search",{"q":row["query"]})
+ endpoint,values=("item",{"item_id":row["item_id"]}) if "item_id" in row else ("search",{"q":row["query"]})
  try:
   payload,observed=c.fetch_observation(endpoint,row["store"],**values)
   if not isinstance(payload,dict) or payload.get("status")!="success":
