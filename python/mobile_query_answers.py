@@ -1569,7 +1569,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if battery_priority:
         direct, lead, reviewed = samsung_battery.DIRECT[int(hi)], samsung_battery.LEAD[int(hi)], "2026-12-13"
     if battery_camera_en:
-        reviewed = "2026-12-17"
+        reviewed = battery_camera_20k_en.REVIEWED
         lead, direct = battery_camera_20k_en.LEAD, battery_camera_20k_en.DIRECT
     if charger_box_en:
         reviewed = "2026-12-17"
@@ -1692,7 +1692,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                  + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
                  + '</section>')
     elif battery_camera_en and rows:
-        history = glance_table(rows, focus['cols'], spec, model_title, battery_camera_link,
+        from python.battery_camera_20k_hi import table_spec
+        history = glance_table(rows, focus['cols'], table_spec(spec), model_title, battery_camera_link,
                                focus['sort'], limit=len(rows), name_for=display_model_title,
                                format_cell=_camera_30k_en_cell)
         history = re.sub(r"<caption>.*?</caption>",
