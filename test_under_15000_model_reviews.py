@@ -107,10 +107,10 @@ class ReviewedBudgetPages(unittest.TestCase):
             from html import escape
             self.assertEqual(re.findall(r'<section class="review-box" id="([^"]+)"><h2>', detail),
                              ["prices", "bank-offers", "buyer-verdict", "specs", "buyer-comparison"])
-            self.assertLess(detail.index("₹17,680"), detail.index('id="buyer-verdict"'))
-            self.assertIn("08:34 IST", detail)
+            self.assertLess(detail.index("Check the exact variant at the store:"), detail.index('id="buyer-verdict"'))
+            self.assertNotIn("₹17,680", detail)
             self.assertIn("₹12,999 dated market reference", detail)
-            self.assertIn("above ₹15,000", detail)
+            self.assertIn("total at checkout before buying", detail)
             quick = detail.split('id="price-first-specs"', 1)[1].split("</table>", 1)[0]
             self.assertEqual(quick.count('<th scope="row">'), 6)
             for label, value in model["specs"].items():

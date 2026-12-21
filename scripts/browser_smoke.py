@@ -1149,8 +1149,10 @@ def run(root: Path):
                         const price = document.querySelector('#prices > .cw-final-price-note');
                         const variants = document.querySelector('#india-price-availability');
                         const ids = ['buyer-verdict','prices','bank-offers','specs','buyer-comparison','box-and-protection','buyer-faq'];
-                        return price.textContent.includes('₹17,680') && price.textContent.includes('above ₹15,000')
-                             && price.querySelector('time').dateTime === '2026-12-13T08:34:00+05:30'
+                        return price.textContent.includes('Check the exact variant at the store:')
+                             && !['₹17,680', '₹17,999', '₹26,999'].some(n => document.querySelector('#prices').textContent.includes(n))
+                             && document.querySelector('#cw-dated-phone-prices a[href*="5011110214"]').textContent === 'OPPO India'
+                             && variants.querySelectorAll('a[href*="tag=guru07cc-21"]').length === 3
                              && !!(variants.compareDocumentPosition(price) & Node.DOCUMENT_POSITION_FOLLOWING)
                              && !variants.textContent.includes('₹') && variants.querySelectorAll('a.compare-button').length === 5
                              && [...variants.querySelectorAll('a.compare-button')].every(a => a.getBoundingClientRect().height >= 44)

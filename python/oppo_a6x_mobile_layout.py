@@ -32,9 +32,9 @@ def apply(root: Path) -> None:
     if count != 3 or rows.count('class="compare-button"') != 5:
         raise ValueError("OPPO A6x variant links changed; recheck exact store destinations")
     markup = markup[:start] + rows + markup[end:]
-    match = re.search(r"<p><strong>Recorded Amazon prices, not current checkout prices:.*?</p>", markup, re.S)
+    match = re.search(r"<p><strong>Check the exact variant at the store:.*?</p>", markup, re.S)
     if match is None:
-        raise ValueError("OPPO A6x dated price paragraph moved; recheck the layout")
+        raise ValueError("OPPO A6x store-price guidance moved; recheck the layout")
     note = match[0].replace("<p>", '<p class="a6x-budget-note">', 1)
     markup = _replace_one(markup, match[0], note)
     target.write_text(markup, encoding="utf-8")

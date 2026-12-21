@@ -1,0 +1,140 @@
+{
+  "checked": "2026-12-21",
+  "phones": {
+    "apple-iphone-17": [
+      [
+        "Apple India",
+        "256 GB · Black",
+        99900,
+        "https://www.apple.com/in/shop/buy-iphone/iphone-17/6.3%22-display-256gb-black"
+      ],
+      [
+        "Apple India",
+        "512 GB · Black",
+        124900,
+        "https://www.apple.com/in/shop/buy-iphone/iphone-17/6.3%22-display-512gb-black"
+      ]
+    ],
+    "apple-iphone-17-pro": [
+      [
+        "Reliance Digital",
+        "256 GB · Cosmic Orange",
+        null,
+        "https://www.reliancedigital.in/product/apple-iphone-17-pro-256-gb-cosmic-orange-mff5yc-9388032"
+      ]
+    ],
+    "under-15000/oppo-a6x-5g": [
+      [
+        "OPPO India",
+        "4 GB / 64 GB · Ice Blue",
+        19999,
+        "https://www.oppo.com/in/product/a6x-5g.P.P1110110?sku=5011110210"
+      ],
+      [
+        "OPPO India",
+        "4 GB / 128 GB · Ice Blue",
+        23999,
+        "https://www.oppo.com/in/product/a6x-5g.P.P1110110?sku=5011110388"
+      ],
+      [
+        "OPPO India",
+        "6 GB / 128 GB · Olive Green",
+        26999,
+        "https://www.oppo.com/in/product/a6x-5g.P.P1110110?sku=5011110214"
+      ]
+    ],
+    "samsung-galaxy-a06-5g": [
+      [
+        "Samsung India",
+        "4 GB / 64 GB · Black · SM-A066BZKDINS",
+        null,
+        "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a06-5g-black-64gb-sm-a066bzkdins/buy/"
+      ]
+    ],
+    "samsung-galaxy-a56-5g": [
+      [
+        "Samsung India",
+        "8 GB / 128 GB · Awesome Olive",
+        null,
+        "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a56-5g-awesome-olive-128gb-sm-a566ezgains/buy/"
+      ],
+      [
+        "Flipkart",
+        "8 GB / 128 GB · Awesome Olive",
+        null,
+        "https://www.flipkart.com/samsung-galxy-a56-5g-awesome-olive-128-gb/p/itm5d5f3de005d84"
+      ]
+    ],
+    "samsung-galaxy-a37-5g": [
+      [
+        "Samsung India",
+        "8 GB / 128 GB · Awesome Charcoal · SM-A376EZADINS",
+        null,
+        "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-128gb-sm-a376ezadins/"
+      ]
+    ],
+    "vivo-t4x-5g": [
+      [
+        "vivo India",
+        "8 GB / 128 GB · Pronto Purple",
+        19499,
+        "https://shop.vivo.com/in/product/10303?skuId=19139"
+      ]
+    ],
+    "oneplus-n6-lite": [
+      [
+        "OnePlus India",
+        "4 GB / 64 GB · Neo Green",
+        15499,
+        "https://www.oneplus.in/oneplus-n6-lite?sku=5011123528"
+      ]
+    ],
+    "nothing-phone-3a": [
+      [
+        "Flipkart",
+        "8 GB / 128 GB · White",
+        null,
+        "https://www.flipkart.com/nothing-phone-3a/p/itm49557c5a65f9c"
+      ]
+    ],
+    "under-15000/redmi-a7-pro-5g": [
+      [
+        "Xiaomi India",
+        "4 GB / 64 GB · Black",
+        15999,
+        "https://www.mi.com/in/product/redmi-a7-pro-5g/buy/"
+      ]
+    ],
+    "vivo-x500-pro": [
+      [
+        "vivo India",
+        "12 GB / 256 GB · Eternal Black",
+        149999,
+        "https://shop.vivo.com/in/product/10383?skuId=19635"
+      ]
+    ],
+    "new-india-mobiles/oppo-f35-pro-5g": [
+      [
+        "OPPO India",
+        "6 GB / 128 GB · Twilight Brown (select on store page)",
+        45999,
+        "https://www.oppo.com/in/product/f35-pro-5g.P.P1110180"
+      ],
+      [
+        "OPPO India",
+        "8 GB / 128 GB · Twilight Brown (select on store page)",
+        49999,
+        "https://www.oppo.com/in/product/f35-pro-5g.P.P1110180"
+      ],
+      [
+        "OPPO India",
+        "8 GB / 256 GB · Twilight Brown",
+        54999,
+        "https://www.oppo.com/in/product/f35-pro-5g.P.P1110180?sku=5011110415"
+      ]
+    ]
+  },
+  "out_of_stock": [
+    "vivo-t4x-5g"
+  ]
+}
