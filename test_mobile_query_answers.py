@@ -430,7 +430,7 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
         paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
         self.assertEqual(len(paths), 15)
-        self.assertIn("/phones/all/#realme-narzo-100x-5g-midnight", paths)
+        self.assertIn("/hi/phones/all/#realme-narzo-100x-5g-midnight", paths)
         self.assertIn("9020 mAh", table)
         for dest in paths:
             url = urlsplit(dest)
@@ -454,7 +454,7 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
         paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
         self.assertEqual(len(paths), 15)
-        self.assertIn("/phones/all/#realme-narzo-100x-5g-midnight", paths)
+        self.assertIn("/hi/phones/all/#realme-narzo-100x-5g-midnight", paths)
         self.assertIn("8000 mAh", table)
         for dest in paths:
             url = urlsplit(dest)

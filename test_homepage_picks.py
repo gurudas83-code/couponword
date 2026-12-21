@@ -31,7 +31,7 @@ class HomepagePicksTests(unittest.TestCase):
         sections = re.findall(r'<section[^>]+id="hindi-shortcuts"[^>]*>(.*?)</section>', home, re.S)
         self.assertEqual(len(sections), 1)
         self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', sections[0]), [
-            "/hi/phones/", "/hi/answers/", "/hi/guides/phone-budget-guides/",
+            "/hi/phones/all/", "/hi/answers/", "/hi/guides/phone-budget-guides/",
             "/hi/tvs/tv-size-calculator/",
         ])
         self.assertNotIn("CW_HOME_HINDI_SHORTCUTS", home)

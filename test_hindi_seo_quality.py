@@ -53,7 +53,7 @@ class HindiSEOContracts(unittest.TestCase):
         cls.comparison_intake=json.loads(COMPARE_SOURCE.read_text(encoding="utf-8"))["pairs"]
         cls.routes=["/hi/seo/"+g["slug"]+".html" for g in cls.guides]
         cls.routes+=["/hi/phones/"+slug_for(card)+"/" for card in cls.phones]
-        cls.routes+=["/hi/guides/phone-budget-guides/","/hi/phones/","/hi/budgets/"]
+        cls.routes+=["/hi/guides/phone-budget-guides/","/hi/phones/","/hi/phones/all/","/hi/"]
         cls.routes+=["/hi/seo/top-30-phone-research-india.html", "/hi/guides/smartphone-buying-guide/"]
         coverage=json.loads((PUBLIC/"data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
         from python.crawl_focus import NOINDEX_ROUTES  # spam-risk duplicates are noindex after the answers build
@@ -118,8 +118,8 @@ class HindiSEOContracts(unittest.TestCase):
             self.assertIn("स्पेसिफिकेशन",get("/hi/phones/"+slug_for(card)+"/"))
 
     def test_03_unique_hindi_canonical_urls_and_single_h1(self):
-        self.assertEqual(len(self.routes),75+len(self.answer_routes))
-        self.assertEqual(len(set(self.routes)),75+len(self.answer_routes))
+        self.assertEqual(len(self.routes),76+len(self.answer_routes))
+        self.assertEqual(len(set(self.routes)),76+len(self.answer_routes))
         for route in self.routes:
             parsed=Parsed(get(route))
             self.assertEqual(parsed.lang,"hi-IN",route)
@@ -165,31 +165,25 @@ class HindiSEOContracts(unittest.TestCase):
             self.assertEqual(parsed.canonical,[SITE+route],route)
             self.assertIn('hreflang="en-IN" href="'+SITE+route.removeprefix("/hi")+'"',get(route))
 
-    def test_07_all_nineteen_budget_bands_exist_but_not_indexed(self):
+    def test_07_old_budget_pages_open_the_filtered_hindi_list(self):
         self.assertEqual(BUDGETS,tuple(range(10000,100001,5000)))
-        self.assertEqual(len(BUDGETS),19)
+        page=get("/hi/phones/all/")
         for amount in BUDGETS:
             route=f"/hi/budgets/{amount}/"
-            page=get(route)
-            self.assertIn('content="noindex,follow"',page)
+            old=get(route)
+            self.assertIn('content="noindex,follow"',old)
             self.assertNotIn(SITE+route,self.sitemap)
-            # Indian digit grouping: ₹1,00,000 (not ₹100,000).
-            indian=f"{amount:,}" if amount<100000 else f"{amount//100000},{amount%100000//1000:02d},{amount%1000:03d}"
-            self.assertIn(f"₹{indian}",page)
+            band=old.split('url=/hi/phones/all/#budget=',1)[1].split('"',1)[0]
+            low,high=map(int,band.split("-"))
+            self.assertTrue(low<amount<=high,band)
+            self.assertIn(f'<option value="{band}">',page)
 
-    def test_08_no_fabricated_top_three_or_live_offer(self):
-        for amount in BUDGETS:
-            page=get(f"/hi/budgets/{amount}/")
-            self.assertEqual(page.count("प्रमाणित Top-3 उपलब्ध नहीं"),3)
-            self.assertNotIn("Offer",page)
-            self.assertNotIn("AggregateRating",page)
-
-    def test_09_price_is_budget_only_not_performance_rank(self):
-        for amount in BUDGETS:
-            page=get(f"/hi/budgets/{amount}/")
-            self.assertIn("0%",page)
-            self.assertIn("पुराने",page)
-            self.assertNotIn('"@type": "Product"',page)
+    def test_08_hindi_list_makes_no_ranking_or_live_offer_claim(self):
+        page=get("/hi/phones/all/")
+        self.assertIn("यह रैंकिंग नहीं है",page)
+        self.assertIn("आज का दाम दुकान पर देखें",page)
+        self.assertNotIn('"Offer"',page)
+        self.assertNotIn("AggregateRating",page)
 
     def test_10_no_broken_internal_hindi_links(self):
         for route in self.routes:

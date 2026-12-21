@@ -86,11 +86,11 @@ class SearchTrustHygiene(unittest.TestCase):
         self.assertEqual(
             len([url for url in self.urls if url.startswith(ORIGIN + "/phones/")
                  and not url.startswith((ORIGIN + UNDER25_EN, under15))]),
-            62,  # curated model routes, market hubs, upcoming India phones, /phones/all/ and 3 vivo Y best-seller pages
+            60,  # curated model routes (two market lists now forward to /phones/all/), upcoming India phones, /phones/all/ and 3 vivo Y best-seller pages
         )
         self.assertIn(ORIGIN + "/phones/under-15000/", self.urls)
-        self.assertIn(ORIGIN + "/phones/india-market-demand-q3-2026/", self.urls)
-        self.assertIn(ORIGIN + "/phones/india-sales-coverage-2026/", self.urls)
+        self.assertNotIn(ORIGIN + "/phones/india-market-demand-q3-2026/", self.urls)
+        self.assertNotIn(ORIGIN + "/phones/india-sales-coverage-2026/", self.urls)
         self.assertIn(ORIGIN + "/phones/new-india-mobiles/", self.urls)
         self.assertIn(ORIGIN + "/phones/new-india-mobiles/motorola-signature-27/", self.urls)
         self.assertNotIn(ORIGIN + "/phones/motorola-signature-27/", self.urls)
