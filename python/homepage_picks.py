@@ -16,7 +16,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from python.phone_research_pages import model_title, slug_for
-from python.homepage_store_prices import render as home_price_details
+from python.homepage_store_prices import LINK_ONLY, render as home_price_details
+from python.front_price_photo import photo as front_photo
 
 BANDS = (
     ("Up to ₹20,000", 0, 20000),
@@ -92,7 +93,7 @@ def freshest_prices(output: Path) -> dict:
         memory = re.match(r"(\d+)GB RAM / (\d+)GB\b", str(variant or ""))
         day = india_day(offer.get("observed_at"))
         price, store = offer.get("price"), str(offer.get("retailer") or "").lower()
-        if (store not in ("flipkart", "croma") or offer.get("availability") != "in_stock" or not memory or not day
+        if (store != "flipkart" or offer.get("availability") != "in_stock" or not memory or not day
                 or offer.get("conditional_price") or type(price) not in (int, float) or price <= 0):
             return
         row = (day, -int(price), store.title(), int(memory.group(1)), int(memory.group(2)))
@@ -199,12 +200,15 @@ def phone_card(card: dict, band: str = "") -> str:
     if ref.get("home_verified_source"):
         source = (f'<small>{esc(ref["home_verified_color"])} · '
                   f'<a href="{esc(ref["home_verified_source"])}">Exact Flipkart listing</a></small>')
+    base = (f'<p class="cw-pick-price"><strong class="cw-front-amount">₹{price:,}</strong><span class="cw-front-store-note">{esc(variant.strip())} on {esc(retailer)} · price checked {esc(day)}</span></p>'
+            if retailer not in LINK_ONLY else "")
     evidence = home_price_details(card["model_key"], variant=(ram, storage), slug=slug,
                                   route=f"/phones/{slug}/", primary=(retailer, price))
     return (
         f'<article class="cw-pick">{badge}<h4><a href="/phones/{esc(slug)}/">{esc(name)}</a></h4>'
-        f'<ul>{"".join(f"<li>{esc(f)}</li>" for f in facts)}</ul>'
-        f'<p class="cw-pick-price">₹{price:,}{esc(variant)} on {esc(retailer)} · price checked {esc(day)}</p>{source}{evidence}'
+        f'{base}{source}{evidence}'
+        + front_photo(card["model_key"], name)
+        + f'<ul>{"".join(f"<li>{esc(f)}</li>" for f in facts)}</ul>'
         f'<a class="cw-pick-cta" href="{esc(amazon_link(card))}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
         f'<a class="cw-pick-more" href="/phones/{esc(slug)}/">Full specifications</a></article>'
     )
@@ -212,6 +216,7 @@ def phone_card(card: dict, band: str = "") -> str:
 
 def recent_phones(output: Path, *, today: date | None = None) -> tuple[str, int]:
     """Pre-render the same sourced intake, without a second client-side sort."""
+    from urllib.parse import urlencode
     today = today or datetime.now(timezone.utc).date()
     cutoff = today - timedelta(days=365)
     selected = {}
@@ -250,8 +255,9 @@ def recent_phones(output: Path, *, today: date | None = None) -> tuple[str, int]
             break
         lines.append(
             f'<article class="mobile-research-result-card cw-home-recent-brief" data-mobile-model-card="{esc(card["model_key"])}">'
-            f'<h3><a class="research-model-name-link" href="{esc(card["detail_url"])}">{esc(model_title(card))}</a></h3>{fact}'
-            + home_price_details(card["model_key"], route=card["detail_url"], slug=slug_for(card), amazon=amazon_link(card) or "", today=today) + "</article>"
+            f'<h3><a class="research-model-name-link" href="{esc(card["detail_url"])}">{esc(model_title(card))}</a></h3>'
+            + home_price_details(card["model_key"], route=card["detail_url"], slug=slug_for(card), amazon=amazon_link(card) or "https://www.amazon.in/s?" + urlencode({"k": model_title(card), "tag": "guru07cc-21"}), today=today)
+            + front_photo(card["model_key"], model_title(card), root=output) + fact + "</article>"
         )
     return "".join(lines), len(cards)
 
@@ -279,9 +285,9 @@ def tv_cards() -> list[str]:
             sources.append((label, r["code"], None, shops[store], datetime.now(timezone.utc).date().isoformat(), "Price not verified"))
         evidence = home_price_details("tv:"+r["code"], route=model_route(r), others=sources)
         cards.append(
-            f'<article class="cw-pick"><h4><a href="{esc(model_route(r))}">{esc(name)}</a></h4>'
+            f'<article class="cw-pick"><h4><a href="{esc(model_route(r))}">{esc(name)}</a></h4>{evidence}'
             f'<ul><li>{esc(r["size"])}-inch</li><li>Native refresh {esc(refresh)}</li>'
-            f'<li>{esc(hdmi if hdmi.upper().startswith("HDMI") else "HDMI: " + hdmi)}</li></ul>{evidence}'
+            f'<li>{esc(hdmi if hdmi.upper().startswith("HDMI") else "HDMI: " + hdmi)}</li></ul>'
             f'<a class="cw-pick-cta" href="{esc(shop_urls(r)["amazon"])}" rel="sponsored nofollow">Check today\'s price on Amazon ↗</a>'
             f'<a class="cw-pick-more" href="{esc(model_route(r))}">Full specifications</a></article>'
         )

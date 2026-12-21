@@ -890,6 +890,8 @@ def build(output: Path) -> Path:
     print("Footer disclaimer added to pages:", inject_disclaimer(output))
     from python.indexed_route_prices import publish_indexed_price_references
     print("Indexed recommendation price references:", publish_indexed_price_references(output), "pages")
+    from python.priority_price_front import publish as publish_priority_price_front
+    print("Priority prices surfaced:", len(publish_priority_price_front(output)), "pages")
     _validate_public_content(output)
     return output
 

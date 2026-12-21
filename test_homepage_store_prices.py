@@ -9,8 +9,9 @@ class HomepagePriceEvidence(unittest.TestCase):
     def test_a37_prices_never_transfer_across_variant_and_dates(self):
         key = "samsung|galaxy a37 5g"
         markup = render(key, variant=(8,128), today=DAY)
-        self.assertIn("BigBasket</a> · ₹48,999", markup)
-        self.assertIn("Vijay Sales</a> · Price not confirmed", markup)
+        self.assertIn("BigBasket</a> · Check price at store", markup)
+        self.assertNotIn("₹48,999", markup)
+        self.assertIn("Vijay Sales</a> · Check price at store", markup)
         self.assertNotIn("₹48,999", render(key, variant=(8,256), today=DAY))
         self.assertNotIn("BigBasket", render(key, variant=(8,128), today=date(2026,12,20)))
         self.assertEqual(memory("8GB RAM / 128GB · Black"), (8,128))
@@ -31,6 +32,6 @@ class HomepagePriceEvidence(unittest.TestCase):
         self.assertIn("₹2,19,991", cards[0])
         self.assertIn("₹2,46,990", cards[0])
         self.assertNotIn("₹2,46,990", cards[1])
-        self.assertTrue(any("Not available online" in c for c in cards))
+        self.assertTrue(any("Reliance Digital" in c and "₹1,19,990" not in c for c in cards))
         self.assertTrue(all("Other store prices, launch" in c for c in cards))
-        self.assertTrue(any("Flipkart: no dated price verified" in c for c in cards))
+        self.assertTrue(any("Flipkart: no price displayed" in c for c in cards))

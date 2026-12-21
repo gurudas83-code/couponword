@@ -54,12 +54,13 @@ class HomepagePicksTests(unittest.TestCase):
             self.assertRegex(tag, r'rel="[^"]*sponsored[^"]*"')
 
     def test_prices_are_dated_and_sourced(self):
-        prices = re.findall(r'<p class="cw-pick-price">([^<]*)</p>', self.block)
+        prices = re.findall(r'<p class="cw-pick-price">.*?</p>', self.block, re.S)
         self.assertTrue(prices)
         for line in prices:
-            self.assertIn(" GB + ", line, "price must name the RAM + storage variant it was checked for")
-            self.assertRegex(line, r"₹[\d,]+(?: for \d+ GB \+ \d+ GB)? on [A-Za-z ]+ · price checked \d{1,2} [A-Z][a-z]{2} \d{4}$")
-
+            self.assertIn(" GB + ", line)
+            self.assertRegex(line, r'<strong class="cw-front-amount">₹[\d,]+</strong>')
+            self.assertRegex(line, r'price checked \d{1,2} [A-Z][a-z]+ \d{4}</span>')
+    
     def test_internal_links_exist_and_no_fake_claims(self):
         for href in set(re.findall(r'href="(/(?:phones|tvs)/[^"]+/)"', self.block)):
             self.assertTrue((self.root / href.strip("/") / "index.html").exists(), href)

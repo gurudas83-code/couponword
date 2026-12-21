@@ -268,14 +268,15 @@ def run(root: Path):
                                 assert page.locator("#mobileResearchResults .research-top3-result").count() == 0, name
                     recent_preview = page.locator("#mobileResearchNewGrid")
                     assert recent_preview.locator("article.cw-home-recent-brief").count() == 6, width
-                    assert recent_preview.locator("img, button").count() == 0, width
+                    assert recent_preview.locator("button, img:not(.cw-front-photo img)").count() == 0, width
                     assert page.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').count() == 1, width
                     assert page.locator('#indiaPhoneSources').count() == 0, width
                     assert "store prices dated where verified" in page.locator("#mobileResearchNew").inner_text().lower(), width
-                    recent_offer = recent_preview.locator('article[data-mobile-model-card="realme|16 5g"] .cw-home-store-evidence')
-                    recent_offer.locator(":scope > summary").click()
-                    assert "₹34,499" in recent_offer.inner_text(), width
-                    recent_offer.locator(":scope > summary").click()
+                    recent_card = recent_preview.locator('article[data-mobile-model-card="realme|16 5g"]')
+                    assert recent_card.locator(".cw-front-photo img").get_attribute("src") == "/assets/phone-photos/realme-16-5g.webp", width
+                    assert "₹34,499" in recent_card.locator(".cw-front-store-list").inner_text(), width
+                    assert recent_card.locator(".cw-home-store-evidence").get_attribute("open") is None, width
+                    assert recent_card.locator(".cw-front-amount").first.evaluate("(el) => Number.parseFloat(getComputedStyle(el).fontSize)") >= 17, width
                     assert page.evaluate(
                         "() => window.CouponWorldMobileResearch.search('Samsung Galaxy F70 5G').some("
                         "item => item.card.model_key === 'samsung|galaxy f70 5g' && item.card.market_intake === true)"
