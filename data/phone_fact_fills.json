@@ -203,6 +203,339 @@
     "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
     "checked": "2026-12-22"
    }
+  },
+  "Samsung Galaxy S25 Plus": {
+   "mah": {
+    "value": 4900,
+    "source": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+    "checked": "2026-12-22"
+   },
+   "chip": {
+    "value": "Snapdragon 8 Elite for Galaxy",
+    "source": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP68",
+    "source": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+    "checked": "2026-12-22"
+   },
+   "sec": {
+    "value": 7,
+    "source": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy S24 Plus": {
+   "mah": {
+    "value": 4900,
+    "source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s24-plus-sm-s926bzkcins/",
+    "checked": "2026-12-22"
+   },
+   "main": {
+    "value": 50,
+    "source": "https://www.samsung.com/in/explore/brand/samsung-galaxy-s24-series-everything-you-need-to-know-about-ai-features-design-specs-camera-and-more/",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 12,
+    "source": "https://www.samsung.com/in/explore/brand/samsung-galaxy-s24-series-everything-you-need-to-know-about-ai-features-design-specs-camera-and-more/",
+    "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 45,
+    "source": "https://www.samsung.com/ae/support/mobile-devices/what-is-the-battery-capacity-and-its-speed-in-the-galaxy-s24-series/",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy S25 Edge": {
+   "mah": {
+    "value": 3900,
+    "source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP68",
+    "source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 12,
+    "source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s25-edge-titanium-silver-256gb-sm-s937bzsbins/",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy S26": {
+   "sec": {
+    "value": 7,
+    "source": "https://news.samsung.com/in/samsung-india-launches-its-most-advanced-ai-phone-the-galaxy-s26-series-pre-order-now-for-exciting-offers",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy M16 5G": {
+   "sec": {
+    "value": 6,
+    "source": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy M06 5G": {
+   "sec": {
+    "value": 4,
+    "source": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance",
+    "checked": "2026-12-22"
+   }
+  },
+  "Redmi 17 5G": {
+   "inch": {
+    "value": 6.9,
+    "source": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP64",
+    "source": "https://www.mi.com/in/product/redmi-17-5g/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "Redmi Note 13 Pro 5G": {
+   "front": {
+    "value": 16,
+    "source": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP54",
+    "source": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+    "checked": "2026-12-22"
+   },
+   "sec": {
+    "value": 4,
+    "source": "https://www.mi.com/in/product/redmi-note-13-pro-5g/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "Xiaomi 14 Civi": {
+   "front": {
+    "value": 32,
+    "source": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.mi.com/in/product/xiaomi-14-civi/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "Xiaomi 17 Ultra": {
+   "inch": {
+    "value": 6.9,
+    "source": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP68",
+    "source": "https://www.mi.com/in/product/xiaomi-17-ultra/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "OPPO A6x 5G": {
+   "front": {
+    "value": 5,
+    "source": "https://www.oppo.com/in/smartphones/series-a/a6x-5g/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "OnePlus Nord 6": {
+   "inch": {
+    "value": 6.78,
+    "source": "https://www.oneplus.in/nord-6",
+    "checked": "2026-12-22"
+   },
+   "sec": {
+    "value": 6,
+    "source": "https://www.oneplus.in/nord-6",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.oneplus.in/nord-6",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP66 / IP68 / IP69 / IP69K",
+    "source": "https://www.oneplus.in/nord-6",
+    "checked": "2026-12-22"
+   }
+  },
+  "OnePlus 15R": {
+   "ois": {
+    "value": "YES",
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.83,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 165,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "uw": {
+    "value": 8,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 32,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "main": {
+    "value": 50,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "mah": {
+    "value": 7400,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 80,
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "chip": {
+    "value": "Snapdragon 8 Gen 5",
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   },
+   "net": {
+    "value": "5G",
+    "source": "https://www.oneplus.in/15r/specs",
+    "checked": "2026-12-22"
+   }
+  },
+  "Infinix Note 60 Pro 5G": {
+   "hz": {
+    "value": 144,
+    "source": "https://infinixmobiles.in/products/launch-note-60-pro",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://infinixmobiles.in/products/launch-note-60-pro",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP64",
+    "source": "https://infinixmobiles.in/products/launch-note-60-pro",
+    "checked": "2026-12-22"
+   }
+  },
+  "realme C83 5G": {
+   "front": {
+    "value": 5,
+    "source": "https://www.realme.com/in/realme-c83/specs",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP64",
+    "source": "https://www.realme.com/in/realme-c83",
+    "checked": "2026-12-22"
+   }
+  },
+  "Infinix Hot 30i": {
+   "chip": {
+    "value": "MediaTek Helio G37",
+    "source": "https://infinixmobiles.in/products/hot-30i",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy S25": {
+   "sec": {
+    "value": 7,
+    "source": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+    "checked": "2026-12-22"
+   }
+  },
+  "Samsung Galaxy S25 Ultra": {
+   "sec": {
+    "value": 7,
+    "source": "https://news.samsung.com/in/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion",
+    "checked": "2026-12-22"
+   }
+  },
+  "OnePlus 15": {
+   "main": {
+    "value": 50,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "uw": {
+    "value": 50,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 32,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.78,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 165,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "mah": {
+    "value": 7300,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 120,
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "chip": {
+    "value": "Snapdragon 8 Elite Gen 5",
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   },
+   "net": {
+    "value": "5G",
+    "source": "https://www.oneplus.in/15/specs",
+    "checked": "2026-12-22"
+   }
   }
  },
  "tried": {
@@ -213,10 +546,6 @@
   "Nothing Phone (3)": {
    "checked": "2026-12-22",
    "note": "nothing.tech product page does not state wired charging"
-  },
-  "OnePlus 15": {
-   "checked": "2026-12-22",
-   "note": "oneplus.in page gave no specifications"
   },
   "iQOO Neo 9 Pro": {
    "checked": "2026-12-22",
@@ -241,6 +570,26 @@
   "POCO M8 Power 5G": {
    "checked": "2026-12-22",
    "note": "No POCO India page found"
+  },
+  "OnePlus N6 5G": {
+   "checked": "2026-12-22",
+   "note": "oneplus.in page does not state the screen size"
+  },
+  "Nothing Phone 4a Pro": {
+   "checked": "2026-12-22",
+   "note": "in.nothing.tech page does not state the front camera"
+  },
+  "Motorola Signature": {
+   "checked": "2026-12-22",
+   "note": "motorola.in page not readable"
+  },
+  "Samsung Galaxy Z Fold 8": {
+   "checked": "2026-12-22",
+   "note": "samsung.com/in page does not state charging watts or refresh rate in readable text"
+  },
+  "Lava Bold N2 Lite": {
+   "checked": "2026-12-22",
+   "note": "lavamobiles.com overview does not state refresh rate"
   }
  }
 }

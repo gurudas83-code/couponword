@@ -775,6 +775,9 @@ def build(output: Path) -> Path:
     publish_x500_iphone_comparison(output)
     from python.new_phone_intake import publish as publish_new_phones
     print("New phones from the intake file:", publish_new_phones(output))
+    from python.phone_fact_pages import publish_pages as publish_fact_pages, reserve_data_page
+    print("Phone pages from complete specifications:", publish_fact_pages(output))
+    reserve_data_page(output)
     from python.phone_repository import publish_repository
     publish_repository(output)
     # Search results use the same "one phone, one entry" list as /phones/all/.
@@ -908,6 +911,8 @@ def build(output: Path) -> Path:
     # Last, so the assistant repeats exactly what the finished pages say.
     from python.assistant_knowledge import publish as publish_assistant_knowledge
     print("Assistant knowledge:", publish_assistant_knowledge(output))
+    from python.phone_fact_pages import finish as finish_phone_pages
+    print("Phone pages measured against each other:", finish_phone_pages(output))
     _validate_public_content(output)
     return output
 

@@ -77,12 +77,12 @@ class AnswersTests(unittest.TestCase):
                       "/hi/phones/samsung-galaxy-m17-5g/", "/hi/phones/samsung-galaxy-m17e-5g/"):
             self.assertIn(token, method)
         table = page.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
-        for token in ('/hi/phones/model-specs/samsung-galaxy-f16-5g/',
-                      '/hi/phones/model-specs/samsung-galaxy-f06-5g-bahama/'):
+        for token in ('/hi/phones/samsung-galaxy-f16-5g/',
+                      '/hi/phones/samsung-galaxy-f06-5g/'):
             self.assertIn(token, table)
         self.assertIn("₹37,999: इस बजट से ऊपर", table)
         self.assertNotIn('mobileResearchSearch', table)
-        self.assertIn('/phones/all/#samsung-galaxy-a06-5g-light', page)
+        self.assertIn('/phones/samsung-galaxy-a06-5g/', page)
         self.assertNotIn("M17 या M17e?", (PUBLIC / f"answers/{slug}/index.html").read_text())
 
 
@@ -361,7 +361,7 @@ class AnswersTests(unittest.TestCase):
         table_links = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
         card_links = re.findall(r'<article class="answer-model"><h3><a href="([^"]+)">', cards)
         self.assertEqual(len(set(table_links)), 14)
-        self.assertEqual(len(set(card_links)), 15)
+        self.assertEqual(len(set(card_links)), 14)  # both Galaxy A06 5G cards lead to its one page
         for dest in table_links + card_links:
             path = urlsplit(dest)
             self.assertTrue(path.path.startswith(("/hi/phones/", "/phones/")), dest)

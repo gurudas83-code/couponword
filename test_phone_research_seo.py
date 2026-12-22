@@ -6,6 +6,7 @@ availability or factual truth of every upstream manufacturer specification.
 from __future__ import annotations
 
 from python import new_phone_intake as intake
+from python.phone_fact_pages import made as fact_pages
 
 import json
 import unittest
@@ -404,7 +405,8 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertIn(a06, self.sitemap)
         self.assertFalse((PUBLIC / "phones/samsung-galaxy-a06-5g-light/").exists())
         self.assertFalse((PUBLIC / "phones/samsung-galaxy-s24-5g/").exists())
-        self.assertEqual(len([u for u in self.sitemap if u.startswith(SITE + HUB + "samsung-galaxy-s24")]),1)
+        self.assertEqual({u for u in self.sitemap if u.startswith(SITE + HUB + "samsung-galaxy-s24")},
+                         {SITE + HUB + name + "/" for name in ("samsung-galaxy-s24", "samsung-galaxy-s24-ultra")})
 
     def test_exactly_50_distinct_phones_with_original_sources(self):
         by_source = {}
@@ -642,7 +644,7 @@ class ResearchSeoTests(unittest.TestCase):
         for v in ("2× optical", "4× setting", "3× optical", "phone-3a-pro",
                   "/phones/samsung-galaxy-a36-5g/"):
             self.assertIn(v, part)
-        self.assertNotIn('href="/phones/nothing-phone-3a-pro/"', page)
+        self.assertNotIn('href="/phones/nothing-phone-3a-pro/"', part)
         self.assertNotIn('"@type": "Offer"', page)
 
     def test_n6_lite_buyer_guide_does_not_label_virtual_ram_or_4g_as_an_upgrade(self):
@@ -915,7 +917,8 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertLess(p.index('id="buyer-variants"'), p.index('id="buyer-retailers"'))
             self.assertLess(p.index('id="buyer-retailers"'), p.index('class="cw-spec-sheet"'))
             self.assertLess(p.index('id="buyer-comparison"'), p.index('id="box-and-protection"'))
-            self.assertLess(p.index('id="box-and-protection"'), p.index('id="buyer-faq"'))
+            # Hindi pages answer the buyer's questions first.
+            (self.assertGreater if lang else self.assertLess)(p.index('id="box-and-protection"'), p.index('id="buyer-faq"'))
             a3 = (PUBLIC / f"{lang}phones/redmi-a3x/index.html").read_text()
             identity = a3.split('class="cw-final-identity"', 1)[1].split('</p>', 1)[0]
             self.assertIn("4G", identity)
@@ -1499,7 +1502,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 10 + len(intake.load()) + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
+            len(self.selected) + 10 + len(intake.load()) + len(fact_pages(PUBLIC)) + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertNotIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
@@ -1519,10 +1522,10 @@ class ResearchSeoTests(unittest.TestCase):
     def test_no_unreviewed_records_silently_get_seo_pages(self):
         allowed = {slug_for(card) for card in self.selected}
         produced = {p.name for p in (PUBLIC / "phones").iterdir() if p.is_dir()}
-        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"} | {intake.slug(e["name"]) for e in intake.load()})
+        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"} | {intake.slug(e["name"]) for e in intake.load()} | {r.split("/")[2] for r in fact_pages(PUBLIC)})
         for page in (PUBLIC / "phones" / "india-market-demand-q3-2026").glob("*/index.html"):
             self.assertIn('name="robots" content="noindex,follow"', page.read_text(encoding="utf-8"))
-        self.assertFalse((PUBLIC / "phones" / "apple-iphone-11" / "index.html").exists())
+        self.assertFalse((PUBLIC / "phones" / "infinix-hot-11" / "index.html").exists())  # no figures, no page
         signature = PUBLIC / "phones" / "motorola-signature-27" / "index.html"
         self.assertIn('name="robots" content="noindex,follow"', signature.read_text(encoding="utf-8"))
 

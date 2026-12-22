@@ -204,7 +204,7 @@ def badges(entries: list[dict], hi: bool = False) -> str:
         security = " ".join(str(e["value"]) for e in entries if group_for(e) == "software")
     years = re.search(r"(\d+|four|five|six|seven)\s+years?\s+(?:of\s+)?security|(\d+)\s*years?$", security, re.I)
     if years:
-        found.append(("yes", ("सिक्योरिटी अपडेट: " if hi else "Security updates: ") + (years.group(1) or years.group(2))
+        found.append(("yes", ("सिक्योरिटी अपडेट: " if hi else "Security updates: ") + ({"four": "4", "five": "5", "six": "6", "seven": "7"}.get(years.group(1).lower(), years.group(1)) if hi and years.group(1) else years.group(1) or years.group(2))
                       + (" साल" if hi else " years")))
     ois = _find(entries, ["ois"], re.compile(r"^(ois|optical (image )?stabili[sz]ation)$", re.I))
     if re.search(r"^yes\b|hardware optical|rear optical stabili[sz]ation on", ois, re.I):

@@ -283,6 +283,9 @@ def publish(destination: Path):
         canonical = re.findall(r'<link\s+rel="canonical"\s+href="([^"]+)"', page)
         if canonical != [SITE + route] or re.search(r'<meta\s+http-equiv="refresh"', page, re.I):
             continue
+        # Pages made from the phone's own facts state box and rating themselves.
+        if '<main id="main" class="pf ' in page:
+            continue
         if 'id="box-and-protection"' in page:
             continue
         cards = [item for items in groups.values() for item in items]
