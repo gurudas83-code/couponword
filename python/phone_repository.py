@@ -8,7 +8,7 @@ which the research assistant uses to link a named phone to its entry.
 """
 from __future__ import annotations
 
-from python.owner_phone_photos import owner_assets
+from python.owner_phone_photos import load as owner_photos, owner_assets
 
 import html
 import json
@@ -274,8 +274,7 @@ def _press_photo(model_key: str) -> str:
     )
 
 
-# Exact identity only. These ten assets are Coupon World's store photos,
-# not illustrations or retailer images. Keep the official Pixel asset separate.
+# Match Coupon World's photos by exact model. Keep the official Pixel asset separate.
 OWNER_CARD_PHOTOS = owner_assets()
 OWNER_PHOTO_DETAIL_LINKS = {
     "oppo|reno16 5g": ("/phones/india-market-demand-q3-2026/oppo-reno16-5g/", "View this phone’s model page"),
@@ -287,14 +286,20 @@ def _owner_card_photo(phone: dict) -> str:
     for key in phone["keys"]:
         if photo := OWNER_CARD_PHOTOS.get(key):
             asset, width, height = photo
+            row = owner_photos()[key]
+            alt, credit = phone["name"], "© Coupon World"
+            if row.get("in_store", True):
+                alt, credit = "In-store photo of " + alt, "In-store photo by Coupon World."
             detail = OWNER_PHOTO_DETAIL_LINKS.get(key)
             link = f' <a href="{esc(detail[0])}">{esc(detail[1])}</a>' if detail else ""
+            if row.get("closeups") and phone.get("url"):
+                link = f' · <a href="{esc(phone["url"])}#phone-photos">All photos</a>'
             return (
                 '<figure class="repo-owner-photo" style="margin:.25rem 0">'
-                f'<img src="/assets/phone-photos/{esc(asset)}" alt="In-store photo of {esc(phone["name"])}" '
+                f'<img src="/assets/phone-photos/{esc(asset)}" alt="{esc(alt)}" '
                 f'width="{width}" height="{height}" loading="lazy" decoding="async" '
                 'style="display:block;width:min(100%,10rem);height:auto">'
-                f'<figcaption>In-store photo by Coupon World.{link}</figcaption></figure>'
+                f'<figcaption>{credit}{link}</figcaption></figure>'
             )
     return ""
 

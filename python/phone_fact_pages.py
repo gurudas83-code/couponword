@@ -28,7 +28,7 @@ from python.phone_repository import FEEDS, SAME_PHONE, brand_name, phone_name, s
 
 SITE = "https://coupon-world.in"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
-CSS = '<link rel="stylesheet" href="/assets/cw-phone-fact.css?v=20261222">'
+CSS = '<link rel="stylesheet" href="/assets/cw-phone-fact.css?v=20261222b">'
 HEADLINE = ("chip", "inch", "hz", "mah", "main", "front")
 # Apple does not publish battery size, and states no refresh rate on 60 Hz iPhones.
 APPLE_SILENT = {"mah", "hz"}
@@ -157,6 +157,24 @@ def _titles(name: str, f: dict) -> tuple[str, str]:
     return (english if len(english) <= 65 else f"{name} specs in India", hindi if len(hindi) <= 65 else f"{name} के फ़ीचर और स्पेक्स")
 
 
+def _photo_html(name: str, photo: dict | None, hi: bool) -> str:
+    if not photo:
+        return ""
+    if photo.get("owner_photo") and photo.get("closeups"):
+        views = []
+        for image in (photo, *photo["closeups"]):
+            url = esc(image["url"])
+            alt = esc(name + " — " + image["alt_hi" if hi else "alt"])
+            views.append(f'<a href="{url}"><img src="{url}" width="{image["width"]}" height="{image["height"]}" '
+                         f'alt="{alt}" decoding="async"></a>')
+        caption = ("फ़ोटो बड़ी देखने के लिए उस पर टैप करें।" if hi else "Select a photo to enlarge it.")
+        return (f'<figure class="pf-photos" id="phone-photos"><div>{"".join(views)}</div>'
+                f'<figcaption>© {esc(photo["author"])} · {caption}</figcaption></figure>')
+    p = photo
+    return (f'<figure class="pf-photo"><img src="{esc(p["url"])}" width="{p["width"]}" height="{p["height"]}" alt="{esc(name)}" decoding="async">'
+            f'<figcaption>{"फ़ोटो" if hi else "Photo"}: <a href="{esc(p["source"])}" rel="nofollow noopener noreferrer">{esc(p["author"])}</a>, <a href="{esc(p.get("license_url") or p["source"])}" rel="nofollow noopener noreferrer">{esc(p["license"])}</a></figcaption></figure>')
+
+
 def publish_pages(root: Path) -> dict:
     """Write the pages, and return how many phones still wait for a figure."""
     from python.assistant_knowledge import _specifications
@@ -200,11 +218,7 @@ def publish_pages(root: Path) -> dict:
             entries = _entries(card, mine, hi)
             sources = list(dict.fromkeys(e["source"] for e in entries if e["source"]))
             sheet = render(entries, hi, show_tiles=False, show_badges=False)
-            photo = ""
-            if card["photo"]:
-                p = card["photo"]
-                photo = (f'<figure class="pf-photo"><img src="{esc(p["url"])}" width="{p["width"]}" height="{p["height"]}" alt="{esc(name)}" decoding="async">'
-                         f'<figcaption>{"फ़ोटो" if hi else "Photo"}: <a href="{esc(p["source"])}" rel="nofollow noopener noreferrer">{esc(p["author"])}</a>, <a href="{esc(p.get("license_url") or p["source"])}" rel="nofollow noopener noreferrer">{esc(p["license"])}</a></figcaption></figure>')
+            photo = _photo_html(name, card["photo"], hi)
             read = (f'<p class="pf-date">कंपनी के पेज से मिलान: <time datetime="{date}">{day(date, True)}</time>। हमने यह फ़ोन खुद चलाकर नहीं देखा है।</p>' if hi else
                     f'<p class="pf-date">Read on the maker’s pages, last on <time datetime="{date}">{day(date)}</time>. We have not used this phone ourselves.</p>')
             heading = title_hi if hi else title

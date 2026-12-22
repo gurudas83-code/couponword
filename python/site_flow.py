@@ -216,6 +216,7 @@ def _hindi_card(card: str, root: Path) -> str:
         return f'href="/hi{match.group(1)}"' if _file(root, "/hi" + match.group(1)).is_file() else match.group(0)
 
     card = re.sub(r'href="(/phones/[^"#]+)"', own, card)
+    card = card.replace('>All photos</a>', '>सभी फ़ोटो देखें</a>')
     card = card.replace("Specifications are being checked against the maker's page", "स्पेसिफिकेशन कंपनी के पेज से मिलाए जा रहे हैं")
     card = card.replace("Specifications are being checked against the maker’s page", "स्पेसिफिकेशन कंपनी के पेज से मिलाए जा रहे हैं")
     card = card.replace("Store listing:", "दुकान की लिस्टिंग:").replace("Before bank discounts; verify your PIN and checkout total.", "बैंक छूट से पहले का दाम; अपना PIN और कुल रकम जाँचें।")

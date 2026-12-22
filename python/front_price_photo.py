@@ -20,7 +20,8 @@ def photos():
                 if all(k in row for k in ("url", "author", "license", "width", "height")):
                     registry[key] = row
     for key, row in load(ROOT).items():
-        registry[key] = dict(url=row["url"], width=row["width"], height=row["height"], owner=True)
+        registry[key] = dict(url=row["url"], width=row["width"], height=row["height"],
+                             owner=True, in_store=row.get("in_store", True))
     return registry
 
 
@@ -30,7 +31,10 @@ def photo(key, label, *, hindi=False, root=ROOT):
     if not re.fullmatch(r"/assets/phone-photos/[a-z0-9.-]+\.(?:jpg|jpeg|webp|png)", url) or not (root / url.lstrip("/")).is_file():
         return ""
     if row.get("owner"):
-        credit = "Coupon World की असली स्टोर फ़ोटो" if hindi else "In-store photo by Coupon World"
+        if row["in_store"]:
+            credit = "Coupon World की असली स्टोर फ़ोटो" if hindi else "In-store photo by Coupon World"
+        else:
+            credit = "Coupon World की फ़ोटो" if hindi else "Photo by Coupon World"
     else:
         credit = (f'<a href="{escape(row["source"])}">{escape(row["author"])}</a> · '
                   f'<a href="{escape(row["license_url"])}">{escape(row["license"])}</a> · '

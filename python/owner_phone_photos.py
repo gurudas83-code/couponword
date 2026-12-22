@@ -14,14 +14,19 @@ def load(root: Path = ROOT) -> dict:
     rows = json.loads((root / REGISTRY).read_text(encoding="utf-8"))
     files, routes = set(), set()
     for key, row in rows.items():
-        path = row["url"]
-        if (not re.fullmatch(r"[a-z0-9+ -]+\|[a-z0-9+ -]+", key)
-                or not re.fullmatch(r"/assets/phone-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp)", path)
-                or path in files or not (root / path.lstrip("/")).is_file()
-                or not row["name"].strip()
-                or any(type(row[k]) is not int or row[k] <= 0 for k in ("width", "height"))):
+        if not re.fullmatch(r"[a-z0-9+ -]+\|[a-z0-9+ -]+", key) or not row["name"].strip():
             raise ValueError(f"Invalid owner phone photo: {key}")
-        files.add(path)
+        closeups = row.get("closeups", [])
+        if closeups and (len(closeups) != 2 or not row.get("catalogue_photo")):
+            raise ValueError(f"Expected two close-ups for a catalogue photo: {key}")
+        for image in [row, *closeups]:
+            path = image["url"]
+            if (not re.fullmatch(r"/assets/phone-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp)", path)
+                    or path in files or not (root / path.lstrip("/")).is_file()
+                    or any(type(image[k]) is not int or image[k] <= 0 for k in ("width", "height"))
+                    or (closeups and not all(image.get(k, "").strip() for k in ("alt", "alt_hi")))):
+                raise ValueError(f"Invalid owner phone photo: {key} {path}")
+            files.add(path)
         for route, opts in row.get("detail_routes", {}).items():
             if (not re.fullmatch(r"/(?:hi/)?(?:phones|products)/(?:[a-z0-9-]+/)+", route)
                     or route in routes or set(opts) - {"replace_img"}):
@@ -43,5 +48,6 @@ def detail_assignments(root: Path = ROOT) -> dict:
 def catalogue_photos(root: Path = ROOT) -> dict:
     return {k: {"url": row["url"], "source": ABOUT, "author": row.get("author", "Coupon World"),
                 "license": "Coupon World original photo", "license_url": ABOUT, "owner_photo": True,
-                "width": row["width"], "height": row["height"]}
+                "width": row["width"], "height": row["height"],
+                **{field: row[field] for field in ("alt", "alt_hi", "closeups") if field in row}}
             for k, row in load(root).items() if row.get("catalogue_photo")}
