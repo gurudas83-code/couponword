@@ -1,128 +1,40 @@
-name: Resolve one Samsung 43 inch check after HTTP 503, 22 Dec 2026
+name: Verify bilingual TV catalogue and pricing against repository assets
 on:
   push:
     branches: [dot/tv-store-check-20261222-once]
     paths: ['.github/workflows/tv-store-check-20261222.yml']
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  check:
-    if: github.repository == 'gurudas83-code/couponword' && github.run_attempt == 1 && github.event.before == '6aa00223890fe21aec518ef862ab6ee60a8e31bf'
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 6
     steps:
-      - name: Check one unresolved Flipkart PID after a 503
-        shell: bash
-        env:
-          QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
+      - name: Check out the reviewed price update
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c59dbd5dcc33352e7d5361651fa7e1366ed1c163'
+          persist-credentials: false
+      - name: Check bilingual prices, TV assets and store notes without API calls
         run: |
-          python3 -I - <<'PY'
-          """One read-only check per priced listing on the EN and HI TV index, 22 Dec IST."""
+          python3 -m unittest -v test_tv_picker_release test_tv_retailer_quotes test_product_store_offer_notes test_tv_delivery
+          python3 - <<'PY'
           import json
-          import math
-          import os
-          import re
-          import time
-          from datetime import datetime
-          from urllib.error import HTTPError
-          from urllib.parse import urlencode, urlsplit, parse_qs
-          from urllib.request import Request, build_opener, HTTPRedirectHandler
-          from zoneinfo import ZoneInfo
-
-          # Exact IDs from tv_retailer_quote_checks, tv_dated_price_checks and india_store_offer_notes.
-          targets = [["Flipkart","UA43UE81AFULXL","TVSHBCDQGHZKDQHN","110001"]]
-          assert len(targets) == 1
-          coords = {"110001": (28.6315, 77.2167), "400049": (19.105, 72.826)}
-          def now():
-              return datetime.now(ZoneInfo("Asia/Kolkata"))
-
-          class NoRedirect(HTTPRedirectHandler):
-              def redirect_request(self, *args):
-                  return None
-
-          def get(path):
-              request = Request("https://api.quickcommerceapi.com/v1/" + path, headers={
-                  "X-API-Key": os.environ["QUICKCOMMERCE_API_KEY"], "Accept": "application/json"})
-              with build_opener(NoRedirect).open(request, timeout=25) as response:
-                  return json.load(response)
-
-          def money(value):
-              if type(value) not in (str, float, int):
-                  return None
-              raw = re.sub(r"^(?:₹|INR)\s*", "", str(value).strip())
-              if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?", raw):
-                  return None
-              price = float(raw.replace(",", ""))
-              return price if math.isfinite(price) and 0 < price < 2000000 else None
-
-          def field(item, key):
-              return str(item.get(key))[:14] if str(item.get(key)).lower() in ("true","false","yes","no","0","1","in_stock","out_of_stock","none") else "other"
-
-          def product_info(item, platform, target):
-              link = urlsplit(str(item.get("deeplink") or ""))
-              pid = str(item.get("item_id") or item.get("id") or "")
-              if platform == "Flipkart":
-                  correct = link.hostname in ("www.flipkart.com", "flipkart.com") and parse_qs(link.query).get("pid") == [target]
-              elif platform == "Croma":
-                  correct = link.hostname in ("www.croma.com", "croma.com") and link.path.rstrip("/").endswith("/p/" + target)
-              else:
-                  correct = link.hostname in ("www.reliancedigital.in", "reliancedigital.in") and link.path.rstrip("/").endswith("/product/" + target)
-              return dict(id_ok=pid == target, link_ok=correct, price=money(item.get("price")),
-                          mrp=money(item.get("mrp")), stock=field(item, "available"), inventory=field(item, "inventory"), offer=money(item.get("offer_price")), selling=money(item.get("selling_price")), price_type=type(item.get("price")).__name__,
-                          inr=item.get("currency") in (None, "", "INR", "₹"),
-                          title=re.sub(r"[^a-zA-Z0-9 .()/-]", " ", str(item.get("name") or ""))[:110],
-                          observed=re.sub(r"[^0-9A-Za-z .:+/-]", "", str(item.get("fetched_at") or ""))[:35],
-                          conditional=any(item.get(k) for k in ("conditional_price", "is_conditional", "is_bank_offer", "exchange_required", "coupon_required", "card_required")))
-
-          def run():
-              if not os.getenv("QUICKCOMMERCE_API_KEY"):
-                  print("No paid provider configured")
-                  return
-              try:
-                  credits = get("credits")
-                  remaining = credits.get("summary", {}).get("total_available")
-              except Exception as e:
-                  print("Balance check unavailable", type(e).__name__, getattr(e, "code", None))
-                  return
-              if type(remaining) is not int or remaining < 1:
-                  print("No available credits confirmed. No billable calls.")
-                  return
-              print("Preflight passed. Sufficient for all listings:", remaining >= len(targets))
-              unparsed = {}
-              attempted = 0
-              for platform, code, item, pin in targets[:remaining]:
-                  if unparsed.get(platform, 0) >= 2:
-                      continue
-                  attempted += 1
-                  if now().date().isoformat() != "2026-12-22":
-                      break
-                  lat, lon = coords[pin]
-                  try:
-                      params = urlencode(dict(platform=platform, item_id=item, pincode=pin, lat=lat, lon=lon))
-                      result = get("item?" + params)
-                      data = result.get("data") or {}
-                      entries = data.get("items") or []
-                      # Only public listing fields for review. Never log tokens, response bodies or account data.
-                      row = dict(code=code, store=platform, checked=now().isoformat(timespec="seconds"),
-                                 ok=result.get("status") == "success" and data.get("platform") == platform,
-                                 requested_id_ok=str(data.get("item_id")) == item, count=len(entries),
-                                 items=[product_info(it, platform, item) for it in entries[:2]])
-                      if entries and not any(v.get("price") or v.get("offer") or v.get("selling") for v in row["items"]):
-                          unparsed[platform] = unparsed.get(platform, 0) + 1
-                          row['product_fields'] = [k for k in entries[0] if re.fullmatch(r'[a-z_]{2,30}',k)]
-                      print("TVROW", json.dumps(row), flush=True)
-                      if result.get("credits_remaining") == 0 or result.get("status") != "success":
-                          break
-                  except Exception as e:
-                      status = getattr(e, "code", None)
-                      print("TVERROR", code, platform, type(e).__name__, status, flush=True)
-                      if status in (401, 402, 403, 407, 423, 429):
-                          break
-                  time.sleep(1)
-              print("Attempted", attempted)
-              post = get("credits").get("summary", {}).get("total_available")
-              if type(post) is int and 0 <= remaining-post <= attempted:
-                  print("Credits used during this check:", remaining-post)
-
-          if __name__ == "__main__":
-              run()
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from python.tv_50_live_page import build
+          from python.tv_dated_prices import format_tv_price
+          with TemporaryDirectory() as d:
+              assert build(Path(d)) == 64
+              for lang,flag in (("tvs","Unavailable then"), ("hi/tvs","तब उपलब्ध नहीं था")):
+                  html=(Path(d)/lang/'index.html').read_text()
+                  assert html.count('class="tv50-card"')==64
+                  assert html.count('class="tv-standout tv-dated-price"')==22
+                  assert html.count('class="cw-extra-listing"')==5
+                  assert html.count('PIN 110001')==22
+                  assert html.count('PIN 400049')==5
+                  assert html.count(flag)==11
+                  assert html.count('datetime="2026-12-22"')==28
+                  assert '"dateModified": "2026-12-22"' in html
+                  print(lang, "64 TVs, 27 dated prices, 11 unavailable and updated footer confirmed")
           PY
