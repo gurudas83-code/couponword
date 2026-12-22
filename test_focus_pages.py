@@ -32,6 +32,16 @@ class Built(unittest.TestCase):
                 self.assertLess(markup.index('id="answer-first"'), markup.index('id="cw-front-prices"'), name)
             self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", markup).group(1)), 65, name)
 
+    def test_nothing_is_said_twice(self):
+        for name in PAGES:
+            markup = (PUBLIC / name).read_text("utf-8")
+            for old in ("Dated store prices first", "पहले दर्ज दुकान भाव", "<h2>Short answer</h2><p>The A56", 'class="answer-rail"', 'class="budget-lanes"', "Illustration · not a photo of this model." if name.startswith("hi/") else "4 models with prices"):
+                self.assertNotIn(old, markup, name)
+            if "galaxy-a36" in name:
+                launch = re.search(r'<section id="cw-indexed-price-reference".*?</section>', markup, re.S).group(0)
+                self.assertEqual(launch.count("₹"), 2, name)
+                self.assertNotIn("flipkart.com", launch, name)
+
     def test_home_pages_link_to_them(self):
         home = (PUBLIC / "index.html").read_text("utf-8") + (PUBLIC / "hi/index.html").read_text("utf-8")
         for name in PAGES:
