@@ -611,7 +611,7 @@ def open_data(root: Path, phones: list[dict]) -> int:
     newest = max([r["price_date"] for r in rows if r["price_date"]] + [i["checked"] for v in json.loads(FILLS.read_text("utf-8"))["phones"].values() for i in v.values()])
     use = "Free to quote and reuse with a link to the phone’s page on coupon-world.in. Prices are dated observations, not live offers."
     payload = {"name": "India phone specifications by Coupon World", "url": SITE + DATA_PAGE, "updated": newest, "use": use,
-               "blank_means": "The maker’s page did not state it, or it has not been found yet. It does not mean the phone lacks it.",
+               "blank_means": "A blank means the maker’s page did not state the figure, or we have not found it yet. It does not mean the phone lacks it.",
                "columns": dict(COLUMNS), "count": len(rows), "phones": rows}
     (root / "data/phones.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", "utf-8")
     sheet = io.StringIO()
