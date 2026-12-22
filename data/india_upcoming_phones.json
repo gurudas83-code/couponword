@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-02",
+  "reviewed_on": "2026-12-22",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
   "models": [
     {
@@ -46,12 +46,13 @@
       "model_key": "iqoo|16",
       "name": "iQOO 16",
       "brand": "iQOO",
-      "launch_date": null,
-      "launch_label": "India launch confirmed · date not announced",
-      "launch_window": "Date not announced",
+      "launch_date": "2027-01-07",
+      "launch_label": "India launch 7 Jan 2027",
+      "launch_window": "7 Jan 2027",
       "segment": "Flagship",
-      "summary": "iQOO's gaming-focused flagship. iQOO India has confirmed the chipset, the 2K 165 Hz screen and an Amazon India launch, but not the date yet.",
+      "summary": "iQOO's gaming-focused flagship. iQOO India has confirmed the chipset, the 2K 165 Hz screen and an Amazon India launch on 7 January 2027.",
       "confirmed": [
+        ["Launch date", "7 Jan 2027"],
         ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
         ["Display", "2K resolution, 165 Hz"],
         ["Software", "OriginOS 7"],
@@ -71,9 +72,10 @@
           ["Thickness / weight", "8.3–8.55 mm, 222.5–229.8 g (varies by colour)"]
         ]
       },
-      "pending": "India launch date, memory options, cameras and battery are not confirmed yet.",
-      "unknown": ["Launch date", "India RAM / storage options", "India cameras and battery", "India price"],
+      "pending": "India memory options, cameras and battery are not confirmed yet.",
+      "unknown": ["India RAM / storage options", "India cameras and battery", "India price"],
       "sources": [
+        ["iQOO India head sets 7 January launch for iQOO 16 and 16s (report)", "https://gadgets.beebom.com/news/iqoo-16-and-iqoo-16s-india-launch-date-revealed"],
         ["iQOO 16 China product page (official)", "https://www.vivo.com.cn/vivo/iqoo16/"],
         ["iQOO 16 Amazon India microsite (report)", "https://www.91mobiles.com/hub/iqoo-16-amazon-microsite-live-india/"],
         ["iQOO display confirmation (report)", "https://www.pcquest.com/smartphones/iqoo-16-india-launch-snapdragon-5ghz-display-price-12856798"]
@@ -83,20 +85,22 @@
       "model_key": "iqoo|16s",
       "name": "iQOO 16s",
       "brand": "iQOO",
-      "launch_date": null,
-      "launch_label": "India launch confirmed · date not announced",
-      "launch_window": "With iQOO 16 · date not announced",
+      "launch_date": "2027-01-07",
+      "launch_label": "India launch 7 Jan 2027",
+      "launch_window": "7 Jan 2027",
       "segment": "Upper mid-range",
-      "summary": "A lower-priced iQOO 16 sibling. iQOO India's CEO has said it will launch in India alongside the iQOO 16.",
+      "summary": "A lower-priced iQOO 16 sibling. iQOO India's CEO has said it will launch in India alongside the iQOO 16, on 7 January 2027.",
       "confirmed": [
+        ["Launch date", "7 Jan 2027"],
         ["India launch", "Alongside the iQOO 16"],
         ["Processor", "Snapdragon 8-series (exact chip not named)"],
         ["Battery", "Larger than 7000 mAh"],
         ["Software updates", "5 years of OS updates (iQOO 16 series)"]
       ],
-      "pending": "Exact chipset, display, cameras, memory options and the India launch date are not confirmed yet.",
-      "unknown": ["Launch date", "Exact chipset", "Display and cameras", "India RAM / storage options", "India price"],
+      "pending": "Exact chipset, display, cameras and memory options are not confirmed yet.",
+      "unknown": ["Exact chipset", "Display and cameras", "India RAM / storage options", "India price"],
       "sources": [
+        ["iQOO India head sets 7 January launch for iQOO 16 and 16s (report)", "https://gadgets.beebom.com/news/iqoo-16-and-iqoo-16s-india-launch-date-revealed"],
         ["iQOO India CEO confirms iQOO 16s (report)", "https://gadgets.beebom.com/news/iqoo-16s-india-launch-confirmed"]
       ]
     },
@@ -104,13 +108,17 @@
       "model_key": "xiaomi|18 pro",
       "name": "Xiaomi 18 Pro",
       "brand": "Xiaomi",
-      "launch_date": null,
-      "launch_label": "India launch confirmed for 2027",
-      "launch_window": "2027",
+      "launch_date": "2027-01-07",
+      "launch_label": "India launch 7 Jan 2027",
+      "launch_window": "7 Jan 2027",
       "segment": "Flagship",
-      "summary": "Xiaomi's Leica camera flagship with a second display on the back. Xiaomi India has teased it for 2027 in Velvet Red.",
+      "summary": "Xiaomi's Leica camera flagship with a second display on the back. Xiaomi India has set the launch for 7 January 2027.",
       "confirmed": [
-        ["India launch", "Xiaomi India says the 18 Pro is coming in 2027"],
+        ["Launch date", "7 Jan 2027"],
+        ["Processor", "Snapdragon 8 Elite Gen 6"],
+        ["Display", "6.4-inch main display, plus a back display"],
+        ["Rear cameras", "200 MP Leica main + 200 MP Leica telephoto + 50 MP ultrawide"],
+        ["Battery", "6000 mAh silicon-carbon"],
         ["Colour shown in India teaser", "Velvet Red"]
       ],
       "global_specs": {
@@ -127,9 +135,10 @@
           ["Colours", "White, Black, Velvet Red, Cosmic Blue"]
         ]
       },
-      "pending": "India date, price and India-model specifications are not confirmed yet. The 18 Pro Max is not confirmed for India.",
-      "unknown": ["Launch date", "India RAM / storage options", "India price", "Whether the 18 Pro Max comes to India"],
+      "pending": "India price, memory options and charging speed are not confirmed yet. The 18 Pro Max is not confirmed for India.",
+      "unknown": ["India RAM / storage options", "India price", "Whether the 18 Pro Max comes to India"],
       "sources": [
+        ["Xiaomi India 18 Pro launch page (official)", "https://www.mi.com/in/event/xiaomi-18-pro/"],
         ["Xiaomi 18 Pro global product page (official)", "https://www.mi.com/global/product/xiaomi-18-pro/"],
         ["Xiaomi India 2027 teaser in Velvet Red (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/xiaomi-18-pro-officially-teased-to-launch-in-india-in-2027-velvet-red-colour-option-showcased/"],
         ["Xiaomi India 2027 teaser (report)", "https://www.91mobiles.com/hub/xiaomi-18-pro-india-launch-confirmed-2027/"]
