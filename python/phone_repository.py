@@ -208,8 +208,10 @@ def collect(destination: Path) -> list[dict]:
         url = card.get("detail_url")
         if not url:
             guess = "/phones/" + slug(f'{card.get("brand")} {card.get("model")}') + "/"
-            if (destination / guess.strip("/") / "index.html").is_file():
-                url = guess
+            for guess in (guess, f"/phones/{slug(SAME_PHONE.get(name, name))}/"):
+                if (destination / guess.strip("/") / "index.html").is_file():
+                    url = guess
+                    break
         ref = card.get("research_budget_reference") or {}
         price = ref.get("reference_price_inr")
         checked = re.search(r"\d{4}-\d{2}-\d{2}", str(ref.get("checked_at") or ""))
@@ -339,7 +341,7 @@ def page(phones: list[dict]) -> str:
         '<label class="repo-search">Find a phone <input id="repo-query" type="search" placeholder="Galaxy A56, Redmi Note 14, iPhone 17" '
         'autocomplete="off"></label><p id="repo-count" class="repo-count" aria-live="polite"></p>'
         f'<nav class="repo-brands" aria-label="Brands">{nav}</nav>{"".join(sections)}'
-        '<p class="repo-note">This list is alphabetical by brand and model. It is not a ranking or a sales chart.</p>'
+        '<p class="repo-note">This list is alphabetical by brand and model. It is not a ranking or a sales chart. <a href="/phones/open-data/">Download this list as CSV or JSON</a>.</p>'
     )
     schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"India phone repository: all {len(phones)} phones",
               "url": SITE + ROUTE, "inLanguage": "en-IN",

@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from python.phone_research_pages import EDITORIAL_MODEL_KEYS, accepted_specs, eligible, slug_for
+from python.phone_fact_pages import made as fact_pages
 from python.phone_hindi_pages import BUDGETS, GUIDE_COPY
 from python.under25_seo_pages import HI as UNDER25_HI, CATEGORY_TEXT as UNDER25_CATEGORIES, valid_data as under25_data, pth as under25_path
 from python.mobile_seo_comparisons import HI as COMPARE_HI, SOURCE as COMPARE_SOURCE, path_for as compare_path
@@ -88,7 +89,7 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertIn("आख़िरी दस मिनट", html)
         self.assertIn("https://www.oneplus.in/12r/specs", html)
         self.assertIn("https://www.vivo.com/in/products/param/t5-5g", html)
-        self.assertIn("/phones/all/#oneplus-12r", html)
+        self.assertIn("/phones/oneplus-12r/", html)
         self.assertNotIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", get("/answers/gaming-phone-under-40000/"))
 
     def test_hindi_budget_gaming_explains_hz_without_reindexing(self):
@@ -99,7 +100,7 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertIn("चिपसेट, गेम सेटिंग, फिर Hz", body)
         self.assertIn("Smooth पर 60 FPS", body)
         self.assertIn("हमने इन फ़ोनों का FPS नहीं मापा", body)
-        self.assertIn("/hi/phones/model-specs/realme-p3/", body)
+        self.assertIn("/hi/phones/realme-p3/", body)
         self.assertNotIn("सबसे स्मूद स्क्रीन पहले", body)
         self.assertNotIn("चिपसेट, गेम सेटिंग, फिर Hz", get("/answers/gaming-phone-under-20k/"))
 
@@ -153,7 +154,7 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + COMPARE_HI)}, expected_compare)
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
-            {SITE + route for route in self.routes + self.tv_routes} | expected_under25 | expected_compare
+            {SITE + route for route in self.routes + self.tv_routes + fact_pages(PUBLIC, "/hi/phones/")} | expected_under25 | expected_compare
             | hindi_static_urls(),
         )
 

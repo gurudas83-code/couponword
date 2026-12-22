@@ -97,6 +97,11 @@ def forwards(root: Path, phones: list[dict]) -> dict[str, str]:
         old = re.search(r'http-equiv=["\']?refresh["\']?[^>]*url=([^"\'>]+)', _file(root, url.split("#")[0]).read_text("utf-8"), re.I)
         return html.unescape(old.group(1)).removeprefix(SITE) if old else url
 
+    # A short Hindi sheet gives way to the phone's full Hindi page.
+    full = {_key(p.parent.name): _route(root, p) for p in sorted((root / "hi/phones").glob("*/index.html"))}
+    for path in sorted((root / "hi/phones/model-specs").glob("*/index.html")):
+        if _key(path.parent.name) in full:
+            result[_route(root, path)] = full[_key(path.parent.name)]
     keep = {_key(row["n"]): settled(row["u"]) for row in phones}
     kept = set(keep.values())
     for folder in PHONE_FOLDERS:

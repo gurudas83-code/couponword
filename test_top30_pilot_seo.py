@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+from python.phone_fact_pages import made as fact_pages
 from python.phone_research_pages import EDITORIAL_MODEL_KEYS, eligible, model_title, slug_for
 from python.search_demand_pages import TOP30_EN, TOP30_HI
 
@@ -110,7 +111,7 @@ class Top30ResearchPublicationTests(unittest.TestCase):
                 if key in self.approved:
                     self.assertIn('href="' + detail + '"', body, key)
                     self.assertTrue((PUBLIC / detail.lstrip("/") / "index.html").is_file())
-                else:
+                elif detail not in fact_pages(PUBLIC, prefix):
                     self.assertNotIn('href="' + detail + '"', body, key)
                     self.assertNotIn(SITE + detail, self.index, key)
                 self.assertIn('href="/#mobileResearchSearch?q=', body)
