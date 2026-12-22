@@ -8,6 +8,28 @@ PUBLIC = ROOT / "public"
 
 
 class OwnerPhotoPagesTests(unittest.TestCase):
+    @unittest.skipUnless((PUBLIC / "phones/all/index.html").is_file(), "build public/ first")
+    def test_store_demo_photos_on_exact_models(self):
+        owners = load(ROOT)
+        for key, slug, detail_folders in (
+            ("realme|16x 5g", "realme-16x-5g", ("phones", "hi/phones")),
+            ("xiaomi redmi|redmi note 17 5g", "redmi-note-17-5g", ("phones",)),
+        ):
+            row = owners[key]
+            self.assertEqual(row["url"], f"/assets/phone-photos/{slug}.webp")
+            src = f'src="{row["url"]}"'
+            for folder in ("phones", "hi/phones"):
+                listing = (PUBLIC / folder / "all/index.html").read_text("utf-8")
+                card = listing.split(f'id="{slug}"', 1)[1].split("</article>", 1)[0]
+                self.assertEqual(listing.count(src), 1)
+                self.assertIn(src, card)
+            for folder in detail_folders:
+                detail = (PUBLIC / folder / slug / "index.html").read_text("utf-8")
+                self.assertEqual(detail.count(src), 1)
+                self.assertIn(f'href="{row["url"]}"', detail)
+                self.assertIn(row["alt_hi" if folder == "hi/phones" else "alt"], detail)
+                self.assertIn("© Coupon World", detail)
+
     def test_s25_ultra_owner_gallery(self):
         from python.front_price_photo import photo
         from python.owner_phone_photos import catalogue_photos
