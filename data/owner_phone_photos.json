@@ -77,5 +77,31 @@
     "detail_routes": {
       "/hi/phones/samsung-galaxy-a37-5g/": {}
     }
+  },
+  "samsung|galaxy s25 ultra": {
+    "name": "Samsung Galaxy S25 Ultra",
+    "url": "/assets/phone-photos/samsung-galaxy-s25-ultra-rear.webp",
+    "width": 736,
+    "height": 920,
+    "catalogue_photo": true,
+    "in_store": false,
+    "alt": "Rear view in a clear case with a white ring",
+    "alt_hi": "सफ़ेद रिंग वाले पारदर्शी कवर में फ़ोन का पिछला हिस्सा",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/samsung-galaxy-s25-ultra-cameras.webp",
+        "width": 612,
+        "height": 510,
+        "alt": "Rear cameras and flash",
+        "alt_hi": "पीछे के कैमरे और फ़्लैश"
+      },
+      {
+        "url": "/assets/phone-photos/samsung-galaxy-s25-ultra-display.webp",
+        "width": 612,
+        "height": 510,
+        "alt": "Top of the display with the centred selfie camera",
+        "alt_hi": "स्क्रीन का ऊपरी हिस्सा और बीच में सेल्फ़ी कैमरा"
+      }
+    ]
   }
 }

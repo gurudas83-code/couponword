@@ -86,6 +86,17 @@ def run(root: Path):
                 offline_feeds.close()
 
                 for width in (390, 768, 1440):
+                    gallery = browser.new_page(viewport={"width": width, "height": 900}, java_script_enabled=False)
+                    gallery.goto(url + "phones/samsung-galaxy-s25-ultra/#phone-photos")
+                    images = gallery.locator("#phone-photos img")
+                    assert images.count() == 3, width
+                    assert images.evaluate_all("""imgs => imgs.every(img => {
+                        const box = img.getBoundingClientRect();
+                        return img.complete && img.naturalWidth > 0 && img.closest('a').href === img.src
+                            && box.left >= 0 && box.right <= innerWidth && box.width > 100
+                            && Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .1;
+                    })"""), width
+                    gallery.close()
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     page_errors = []
                     page.on("pageerror", lambda error: page_errors.append(str(error)))

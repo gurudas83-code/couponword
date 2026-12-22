@@ -77,7 +77,8 @@ class PhoneRepositoryTests(unittest.TestCase):
 
     def test_store_photos_match_exact_cards_and_resolve(self):
         from python.phone_repository import OWNER_CARD_PHOTOS, OWNER_PHOTO_DETAIL_LINKS
-        self.assertEqual(len(OWNER_CARD_PHOTOS), 10)
+        self.assertEqual(len(OWNER_CARD_PHOTOS), 11)
+        self.assertIn("samsung|galaxy s25 ultra", OWNER_CARD_PHOTOS)
         for key, (asset, width, height) in OWNER_CARD_PHOTOS.items():
             entry = self.directory["phones"][key]
             marker = f'data-name="{entry["name"].casefold()}">'

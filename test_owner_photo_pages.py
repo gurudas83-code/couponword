@@ -1,4 +1,4 @@
-"""Owner in-store photos appear on their registered pages with an honest caption."""
+"""Owner photos appear on their registered pages with an accurate caption."""
 from python.owner_phone_photos import detail_assignments, load
 import unittest
 from pathlib import Path
@@ -8,6 +8,40 @@ PUBLIC = ROOT / "public"
 
 
 class OwnerPhotoPagesTests(unittest.TestCase):
+    def test_s25_ultra_owner_gallery(self):
+        from python.front_price_photo import photo
+        from python.owner_phone_photos import catalogue_photos
+        from python.phone_fact_pages import _photo_html
+        key = "samsung|galaxy s25 ultra"
+        row = catalogue_photos(ROOT)[key]
+        name = "Samsung Galaxy S25 Ultra"
+        self.assertEqual(row["url"], "/assets/phone-photos/samsung-galaxy-s25-ultra-rear.webp")
+        self.assertEqual(len(row["closeups"]), 2)
+        for hi in (False, True):
+            html = _photo_html(name, row, hi)
+            self.assertEqual(html.count("<img "), 3)
+            for view in (row, *row["closeups"]):
+                self.assertIn(view["alt_hi" if hi else "alt"], html)
+                self.assertIn(f'href="{view["url"]}"', html)
+            self.assertNotIn("स्टोर" if hi else "In-store", photo(key, name, hindi=hi))
+
+    @unittest.skipUnless((PUBLIC / "phones/all/index.html").is_file(), "build public/ first")
+    def test_s25_ultra_gallery_is_reachable_from_both_lists(self):
+        row = load(ROOT)["samsung|galaxy s25 ultra"]
+        route = "/phones/samsung-galaxy-s25-ultra/"
+        detail = (PUBLIC / route.strip("/") / "index.html").read_text("utf-8")
+        self.assertEqual(detail.count('id="phone-photos"'), 1)
+        self.assertNotIn("samsung-galaxy-s25-ultra.jpg", detail)
+        for view in (row, *row["closeups"]):
+            self.assertEqual(detail.count(f'src="{view["url"]}"'), 1)
+            self.assertTrue((PUBLIC / view["url"].lstrip("/")).is_file())
+        for folder, label in (("phones", "All photos"), ("hi/phones", "सभी फ़ोटो देखें")):
+            page = (PUBLIC / folder / "all/index.html").read_text("utf-8")
+            card = page.split('id="samsung-galaxy-s25-ultra"', 1)[1].split("</article>", 1)[0]
+            self.assertEqual(page.count(f'src="{row["url"]}"'), 1)
+            self.assertIn(f'src="{row["url"]}"', card)
+            self.assertIn(f'#phone-photos">{label}</a>', card)
+
     def test_single_model_asset_used_on_home_catalogue_and_detail(self):
         from python.front_price_photo import photos
         from python.phone_repository import OWNER_CARD_PHOTOS
