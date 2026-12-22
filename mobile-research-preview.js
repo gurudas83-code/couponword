@@ -245,7 +245,7 @@
   }
 
   function researchTitleLink(card) {
-    var name = escapeHtml(displayPhoneName(card));
+    var name = escapeHtml(phoneHeadingName(card));
     var href = String(card.detail_url || "");
     return ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(href))
       ? '<a class="research-model-name-link" href="' + escapeHtml(href) + '">' + name + '</a>' : name;
@@ -373,8 +373,8 @@
       '<div class="mobile-research-card-top"><span class="research-status inventory-status-' + escapeHtml(statusLabel.toLowerCase()) + '">' + escapeHtml(statusLabel) + '</span></div>' +
       researchPhoneImage(card) + '<h3>' +
        ((card.market_intake || card.source_audit_overlay) && /^\/phones\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?$/.test(String(card.detail_url || "")) ?
-        '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(displayPhoneName(card)) + '</a>' :
-        escapeHtml(displayPhoneName(card))) + '</h3>' + launch +
+        '<a class="research-model-name-link" href="' + escapeHtml(card.detail_url) + '">' + escapeHtml(phoneHeadingName(card)) + '</a>' :
+        escapeHtml(phoneHeadingName(card))) + '</h3>' + launch +
       (card.market_intake ? '<p class="mobile-research-gate">' + (card.reviewed_model_photo ? 'Licensed photo of this model. ' : 'Illustration, not a photo of this model. ') + 'Check today’s price at the store. ' + link(card.manufacturer_page || (card.source_urls || [])[0], "Manufacturer source") + '</p>' : '') +
       '<p class="mobile-research-variant">' + escapeHtml(counts || "Model research reference") + '</p>' +
       '<ul class="mobile-research-variant-list">' + (variantItems || "<li>Variant details are not specified in the source universe.</li>") + '</ul>' +
@@ -399,8 +399,10 @@
     });
     var matchingVariants = filtered.reduce(function (count, card) { return count + inventoryRowsForCard(card).length; }, 0);
     var isUnfiltered = !(inventoryQuery && inventoryQuery.value) && !(inventoryBrand && inventoryBrand.value) && !(inventoryRam && inventoryRam.value) && !(inventoryStorage && inventoryStorage.value) && !(inventoryStatus && inventoryStatus.value);
+    // One phone, one card, however many store rows describe it.
+    filtered = groupResearchMatches(filtered.map(function (card) { return {card: card, rows: []}; }), true).map(function (item) { return item.card; });
     if (inventoryCount) {
-      inventoryCount.textContent = isUnfiltered ? inventoryCards.length + " filterable phone records" :
+      inventoryCount.textContent = isUnfiltered ? filtered.length + " filterable phone records" :
         filtered.length + " matching phone entries · " + matchingVariants + " documented variants";
     }
     var visible = inventoryExpanded ? filtered : filtered.slice(0, INVENTORY_PAGE_SIZE);
@@ -1115,9 +1117,15 @@
     return brand + " " + model;
   }
 
+  // Name shown to a reader. The build marks store rows that repeat a listed
+  // phone (a colour, a memory size, a dropped "5G") with that phone's name.
+  function phoneHeadingName(card) {
+    return String(card.canonical_name || "") || displayPhoneName(card);
+  }
+
   function researchGroupKey(card) {
     // Display grouping only. No source row, price or variant is transferred.
-    var name = normalizeResearch(displayPhoneName(card))
+    var name = normalizeResearch(phoneHeadingName(card))
       .replace(/\s+(?:mobile\s+)?(?:moonlight|sapphire|frost|thunder|light|bahama|violet|velvet)(?:\s+(?:silver|black|blue))?$/, "")
       .replace(/\s+smartphone$/, "")
       .replace(/\s+\d+\s*gb(?:\s+ram)?/g, "").trim();
@@ -1126,7 +1134,7 @@
     return aliases[name] || name;
   }
 
-  function groupResearchMatches(matches) {
+  function groupResearchMatches(matches, preferMainRecord) {
     var seen = {}, result = [];
     matches.forEach(function (item) {
       var key = researchGroupKey(item.card);
@@ -1134,7 +1142,11 @@
         seen[key].group_size += 1;
         // Keep an entire better-supported record. Never transfer an alias's
         // price, physical variant or maker evidence onto another model record.
-        if (!hasResearchVerifiedEvidence(seen[key].card) && hasResearchVerifiedEvidence(item.card)) {
+        // Without a budget, a plain name search opens the phone's main record,
+        // not its 512 GB or single-colour store row.
+        var better = preferMainRecord ? seen[key].card.canonical_name && !item.card.canonical_name :
+          !hasResearchVerifiedEvidence(seen[key].card) && hasResearchVerifiedEvidence(item.card);
+        if (better) {
           seen[key].card = item.card;
           seen[key].rows = item.rows;
         }
@@ -1445,7 +1457,7 @@
         return (row.ram_gb != null ? row.ram_gb + 'GB' : 'RAM not stated') + ' / ' +
           (row.storage_gb != null ? row.storage_gb + 'GB' : 'storage not stated');
       });
-      return '<th scope="col">' + escapeHtml(displayPhoneName(selected.card)) +
+      return '<th scope="col">' + escapeHtml(phoneHeadingName(selected.card)) +
         '<br><small>' + escapeHtml(Array.from(new Set(variants)).join('; ') || 'Memory not confirmed') +
         '</small><br><small>' + totals[index] + '/' + fields.length + ' documented comparison fields</small></th>';
     }).join('');
@@ -1602,17 +1614,19 @@
     // Same model, brand, RAM/storage, 5G, OIS and feature constraints as
     // the budget-qualified search. ONLY the dated price-reference gate
     // is relaxed. These are NOT within-budget recommendations.
-    var leads = findResearchMatches(query, true).filter(function (item) {
+    // A phone priced under another store row is not "price unknown".
+    var priced = new Set(inventoryCards.filter(function (card) { return validResearchBudgetReference(card.research_budget_reference); }).map(researchGroupKey));
+    var leads = groupResearchMatches(findResearchMatches(query, true).filter(function (item) {
       var ref = item.card.research_budget_reference;
       // A model with a dated numeric reference belongs in budget checking,
       // not in the explicitly price-unknown lane (even when above the cap).
-      if (validResearchBudgetReference(ref)) return false;
+      if (validResearchBudgetReference(ref) || priced.has(researchGroupKey(item.card))) return false;
       var sourced = Object.values(item.card.specifications || {}).filter(function (field) {
         return field && field.value != null && String(field.value).trim() &&
           /^https:\/\//.test(String(field.source_url || ""));
       });
       return sourced.length >= 2;
-    }).slice(0, 4);
+    }), true).slice(0, 4);
     var identityOnly = /\b(?:samsung|oneplus|apple|iphone|pixel|redmi|xiaomi|poco|realme|vivo|oppo|motorola|nothing|iqoo|lava|tecno|infinix|honor|nokia|hmd)\b/i.test(String(query || "")) && !/\bexact\s+model\b/i.test(String(query || ""));
     var exactModelFound = leads.length === 1 && /\bexact\s+model\b/i.test(String(query || ""));
     var heading = exactModelFound ? 'Requested phone found · budget price unverified' :
@@ -1629,7 +1643,7 @@
           return field && field.value != null && /^https:\/\//.test(String(field.source_url || ""));
         });
         return '<article class="research-budget-related-item">' +
-          '<strong>' + escapeHtml(displayPhoneName(card)) + '</strong>' +
+          '<strong>' + escapeHtml(phoneHeadingName(card)) + '</strong>' +
           '<span class="research-budget-unknown-label">Price not verified</span>' +
           '<p>' + escapeHtml(card.status === "RESEARCH_ONLY" ? "Model research only" : "Source-backed specifications") +
           ' · ' + escapeHtml(card.research_checked_at || "check date unavailable") +
@@ -1816,7 +1830,7 @@
     var c = researchConstraints(lastSearchQuery);
     var wantsTopThree = isResearchTopThreeQuery(lastSearchQuery);
     var validBudget = !comparison && c.budget != null && (c.lower == null || c.lower <= c.budget);
-    matches = groupResearchMatches(matches);
+    matches = groupResearchMatches(matches, c.budget == null && c.ram == null && c.storage == null && !wantsTopThree);
     lastStrictMatchCount = matches.length;
     // Never broaden an explicit budget band into unrelated catalogue matches.
     // The price-unknown lane below is the only allowed additional context.
@@ -1920,7 +1934,7 @@
     if (!card || !detailSection || !detailContent) return;
     detailSection.hidden = false;
     detailSection.dataset.modelKey = modelKey;
-    if (detailTitle) detailTitle.textContent = displayPhoneName(card);
+    if (detailTitle) detailTitle.textContent = phoneHeadingName(card);
     detailContent.innerHTML = renderInventoryCard(card) + '<p class="mobile-research-gate">Research detail only · check current price and availability with retailers.</p>';
     var specifications = detailContent.querySelector("details.mobile-research-model-details");
     if (specifications) specifications.open = true;

@@ -17,9 +17,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 from python.assistant_knowledge import collect
+from python.phone_list_facts import complete, feed_rows
 
 SITE = "https://coupon-world.in"
-VERSION = "20261222"
+VERSION = "20261222b"
 CSS = f'<link rel="stylesheet" href="/assets/cw-site-nav.css?v={VERSION}">'
 JS = f'<script defer src="/assets/cw-site-nav.js?v={VERSION}"></script>'
 ALL, ALL_HI = "/phones/all/", "/hi/phones/all/"
@@ -80,9 +81,15 @@ def _is_forward(markup: str) -> bool:
     return bool(re.search(r"http-equiv=[\"']?refresh", markup, re.I))
 
 
+# A 4G and a 5G phone sold under one name: never share facts between them.
+SEPARATE_5G = {"lava-bold-n2-5g", "lava-virat-v1-5g"}
+
+
 def _key(name: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
     slug = re.sub(r"^(\w+)-\1-", r"\1-", slug)
+    if slug in SEPARATE_5G:
+        return slug
     return re.sub(r"-5g$", "", re.sub(r"-(?:midnight|frost|bahama)$", "", slug))
 
 
@@ -149,8 +156,9 @@ def _write_forward(root: Path, old: str, new: str) -> None:
 
 
 # --- one list of all phones -------------------------------------------------
-def _attributes(row: dict | None, card: str) -> str:
-    facts = (row or {}).get("s", {})
+def _attributes(row: dict | None, card: str, feed: list[tuple[str, str]] = ()) -> str:
+    printed = [(_plain(a), _plain(b)) for a, b in re.findall(r"<li><span>(.*?)</span>(.*?)</li>", card, re.S)]
+    facts = complete(row, printed, list(feed))
     values = {k: facts.get(k) for k in ("mah", "hz", "w", "inch", "chip", "main", "uw", "front", "ip", "sec")}
     if facts.get("ois"):
         values["ois"] = "1" if str(facts["ois"]).lower().startswith("yes") else "0" if str(facts["ois"]).lower().startswith("no") else None
@@ -242,6 +250,7 @@ def phone_lists(root: Path, phones: list[dict], detail: dict[str, str]) -> int:
     path = _file(root, ALL)
     markup = path.read_text("utf-8")
     facts = {_key(row["n"]): row for row in phones}
+    feed = feed_rows(root, _key)
     cards = 0
 
     def tag(match: re.Match) -> str:
@@ -253,7 +262,7 @@ def phone_lists(root: Path, phones: list[dict], detail: dict[str, str]) -> int:
         if page_url and 'class="repo-open" href="/#' in card:
             card = re.sub(r"<h3>([^<]+)</h3>", rf'<h3><a href="{page_url}">\1</a></h3>', card, count=1)
             card = re.sub(r'<a class="repo-open" href="/#[^"]*">[^<]*</a>', f'<a class="repo-open" href="{page_url}">Full specifications →</a>', card, count=1)
-        return card.replace(" data-name=", _attributes(row, card) + " data-name=", 1)
+        return card.replace(" data-name=", _attributes(row, card, feed.get(_key(match.group(1)), ())) + " data-name=", 1)
 
     markup = re.sub(r'<article class="repo-phone" id="([^"]+)".*?</article>', tag, markup, flags=re.S)
     if cards < 250:

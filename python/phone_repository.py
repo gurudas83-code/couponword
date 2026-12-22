@@ -45,6 +45,7 @@ SAME_PHONE = {
     "OnePlus 15R 16GB 512GB": "OnePlus 15R",
     "OPPO A3X 128GB": "OPPO A3X",
     "OPPO K13 Turbo": "OPPO K13 Turbo 5G",
+    "POCO M7 Pro": "POCO M7 Pro 5G",
     "POCO X7 Pro": "POCO X7 Pro 5G",
     "realme C61 6GB RAM": "realme C61",
     "realme narzo 100 Lite 5G Frost": "realme narzo 100 Lite 5G",
@@ -141,6 +142,26 @@ def key_specs(card: dict) -> list[tuple[str, str]]:
     elif network:
         out.append(("Network", "4G"))
     return [(label, re.sub(r"\s+", " ", value)[:60]) for label, value in out]
+
+
+def mark_same_phones(destination: Path) -> int:
+    """Tell the browser search which feed rows repeat a phone already listed."""
+    marked = 0
+    for name in FEEDS:
+        path = destination / "data" / name
+        if not path.is_file():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        changed = 0
+        for card in (payload.get("model_cards") or []) + (payload.get("current_review_cards") or []):
+            canonical = SAME_PHONE.get(phone_name(card))
+            if canonical:
+                card["canonical_name"] = canonical
+                changed += 1
+        if changed:
+            path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            marked += changed
+    return marked
 
 
 def _own_pages(destination: Path) -> list[dict]:

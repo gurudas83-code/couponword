@@ -88,7 +88,7 @@ class GuidePageTests(unittest.TestCase):
         self.assertIs(phones["Redmi 13 5G"]["facts"]["amoled"], False)
         self.assertIs(phones["Redmi Note 15 5G"]["facts"]["ois"], True)
         self.assertEqual(phones["Samsung Galaxy M16 5G"]["facts"]["refresh_hz"], 90)
-        self.assertIn("mi.com", phones["Redmi 13 5G"]["fact_sources"]["amoled"]["source"])
+        self.assertIn("mi.com", phones["Redmi 15C 5G"]["fact_sources"]["charging_w"]["source"])
         self.assertIn("security_years", phones["Apple iPhone 17e"]["unpublished"])
         self.assertIn("maker doesn&#x27;t publish", self.page.replace("maker doesn't publish", "maker doesn&#x27;t publish"))
 

@@ -68,6 +68,8 @@ html{scroll-padding-top:112px}
 .cwl-dialog table{border-collapse:collapse;width:100%;font-size:14px}
 .cwl-dialog th,.cwl-dialog td{border-bottom:1px solid #e1e9f1;padding:10px 8px;text-align:left;vertical-align:top;min-width:112px}
 .cwl-dialog tbody th{min-width:84px;color:#526579;font-weight:600}
+/* Two phones fit a small screen without sideways scrolling. */
+@media(max-width:520px){.cwl-dialog{padding:12px}.cwl-dialog table{font-size:13px}.cwl-dialog th,.cwl-dialog td{min-width:92px;padding:9px 6px;overflow-wrap:anywhere}.cwl-dialog tbody th,.cwl-dialog thead th:first-child{min-width:72px;overflow-wrap:normal}}
 .cwl-dialog .cwl-best{background:#e3f3f1;font-weight:700}
 .cwl-dialog button{min-height:44px;border:1px solid #cbd9e6;border-radius:10px;background:#fff;color:#17344e;font:600 14px/1 inherit;padding:0 16px;margin-top:12px}
 

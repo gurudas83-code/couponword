@@ -775,6 +775,9 @@ def build(output: Path) -> Path:
     publish_x500_iphone_comparison(output)
     from python.phone_repository import publish_repository
     publish_repository(output)
+    # Search results use the same "one phone, one entry" list as /phones/all/.
+    from python.phone_repository import mark_same_phones
+    print("Store rows folded into their phone:", mark_same_phones(output))
     link_existing_hindi_demand_specs(output)
     _render_verified_homepage_counts(output)
 

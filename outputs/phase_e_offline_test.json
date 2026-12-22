@@ -1,0 +1,127 @@
+{
+  "schema_version": "phase_e_offline_certification.v1",
+  "corpus": "/home/claude/couponword/data/mobile_query_corpus_1000.json",
+  "corpus_sha256": "677692de5123caeeec2acb203f936d1c84d47a6445362ac566832bea168a4bc6",
+  "total": 1,
+  "freeze": {
+    "catalogue_revision": null,
+    "max_candidates": 15,
+    "external_network": false,
+    "pipeline_import_error": null
+  },
+  "run_1": [
+    {
+      "id": "MQ0001",
+      "query": "exact model Galaxy F05 phone under 10000",
+      "split": null,
+      "status": "FIXTURE_GAP",
+      "reason": "No version-matching candidate snapshot",
+      "intent": {
+        "intent": "recommendation",
+        "category": "smartphone",
+        "exact_model": "galaxy f05",
+        "budget_min": null,
+        "budget_max": 10000,
+        "features": [],
+        "brands": [],
+        "compare": false,
+        "keywords": [
+          "exact",
+          "model",
+          "galaxy",
+          "f05",
+          "phone",
+          "under",
+          "10000"
+        ],
+        "user_profile": null,
+        "use_case": [],
+        "hard_constraints": [
+          "budget_max"
+        ],
+        "must_have": [],
+        "preferred": [],
+        "avoid": [],
+        "priority_weights": {
+          "budget": 24,
+          "battery": 14,
+          "display": 14,
+          "ease_of_use": 10,
+          "camera": 10,
+          "performance": 10,
+          "software_support": 10,
+          "connectivity": 8
+        },
+        "tv_requirements": {}
+      }
+    }
+  ],
+  "run_2": [
+    {
+      "id": "MQ0001",
+      "query": "exact model Galaxy F05 phone under 10000",
+      "split": null,
+      "status": "FIXTURE_GAP",
+      "reason": "No version-matching candidate snapshot",
+      "intent": {
+        "intent": "recommendation",
+        "category": "smartphone",
+        "exact_model": "galaxy f05",
+        "budget_min": null,
+        "budget_max": 10000,
+        "features": [],
+        "brands": [],
+        "compare": false,
+        "keywords": [
+          "exact",
+          "model",
+          "galaxy",
+          "f05",
+          "phone",
+          "under",
+          "10000"
+        ],
+        "user_profile": null,
+        "use_case": [],
+        "hard_constraints": [
+          "budget_max"
+        ],
+        "must_have": [],
+        "preferred": [],
+        "avoid": [],
+        "priority_weights": {
+          "budget": 24,
+          "battery": 14,
+          "display": 14,
+          "ease_of_use": 10,
+          "camera": 10,
+          "performance": 10,
+          "software_support": 10,
+          "connectivity": 8
+        },
+        "tv_requirements": {}
+      }
+    }
+  ],
+  "counts": {
+    "executed": 0,
+    "with_results": 0,
+    "incomplete": 0,
+    "technical_failure": 0,
+    "fixture_gap": 1,
+    "deterministic_matches": 0,
+    "deterministic_mismatches": 0
+  },
+  "mismatch_ids": [],
+  "quality_review_cases": [
+    {
+      "id": "MQ0001",
+      "query": "exact model Galaxy F05 phone under 10000",
+      "tags": [
+        "exact_model"
+      ],
+      "status": "PROPOSED"
+    }
+  ],
+  "quality_review_status": "PROPOSED_NOT_INDEPENDENTLY_APPROVED"
+}

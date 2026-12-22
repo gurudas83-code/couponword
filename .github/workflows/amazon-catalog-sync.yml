@@ -67,15 +67,16 @@ jobs:
           research_path = Path("data/india_tv_earbuds_40_catalogue.json")
           research = json.loads(research_path.read_text(encoding="utf-8"))
           models = research.get("records") or []
-          if len(models) != 40:
-              raise RuntimeError("Expected 40 TV/earbuds research records")
+          # New models may be added at any time; only a loss is a fault.
+          if len(models) < 40 or len({item.get("id") for item in models}) != len(models):
+              raise RuntimeError("TV/earbuds research records were lost or repeated")
           research_prices = {
               store: sum(bool(item.get("retailers", {}).get(store, {}).get("price_inr")) for item in models)
               for store in ("amazon", "flipkart", "croma")
           }
           research_tvs = sum(item.get("category") == "tvs" for item in models)
           research_earbuds = sum(item.get("category") == "accessories" for item in models)
-          if (research_tvs, research_earbuds) != (20, 20):
+          if research_tvs < 20 or research_earbuds < 20 or research_tvs + research_earbuds != len(models):
               raise RuntimeError("TV/earbuds research inventory is incomplete")
 
           report = {

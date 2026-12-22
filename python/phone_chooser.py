@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 from urllib.parse import quote, quote_plus, urlsplit
 
+from python.phone_list_facts import FIELD_LABELS, read
+
 FEEDS = (
     "mobile_research_catalogue.json",
     "india_18_budget_phone_research.json",
@@ -69,21 +71,22 @@ def facts(card: dict) -> dict:
             amoled = True
         elif re.search(r"\b(?:lcd|ips|tft)\b", display, re.I):
             amoled = False
-    hz = _int(r"(\d{2,3})(?:\s*Hz)?\b", refresh.split("|")[0]) if refresh else None
+    # Sentences are read by the same careful reader the all-phones list uses, so
+    # "15 W wireless" or an adapter rating is never taken as the wired speed.
+    stated = read([(label, _value(card, field)) for field, label in FIELD_LABELS.items() if _value(card, field)])
+    hz = _int(r"^\s*(\d{2,3})(?:\s*Hz)?\s*$", refresh.split("|")[0]) or stated.get("hz")
     if hz is not None and not 30 <= hz <= 240:
         hz = None
     mah = _int(r"(\d[\d,]{3,5})(?:\s*mAh)?", battery) if battery else None
     if mah is not None and not 1500 <= mah <= 12000:
         mah = None
-    watts = None
-    if charging:
-        first = charging.split("|")[0]
-        watts = _int(r"^(\d{1,3})$", first.strip()) or _int(r"(\d{1,3})\s*W\b", charging)
+    watts = _int(r"^(\d{1,3})$", charging.split("|")[0].strip()) or stated.get("w")
     ois_value = None
     if ois:
         ois_value = bool(re.match(r"\s*yes", ois, re.I)) if re.match(r"\s*(yes|no)", ois, re.I) else None
+    mah = mah or stated.get("mah")
     ip_match = re.search(r"\bIP(?:X)?\d{2}\b", ip) if ip else None
-    years = _int(r"^\s*(\d{1,2})\s*$", security) if security else None
+    years = _int(r"^\s*(\d{1,2})\s*$", security) if security else stated.get("sec")
     return {"five_g": five_g, "amoled": amoled, "refresh_hz": hz, "battery_mah": mah, "charging_w": watts,
             "ois": ois_value, "ip": ip_match.group(0) if ip_match else None, "security_years": years,
             "chipset": _chip(chip)}
@@ -143,6 +146,7 @@ def phone_name(card: dict) -> str:
 
 
 def collect(destination: Path) -> list[dict]:
+    from python.phone_repository import SAME_PHONE, phone_name as listed_name
     seen: dict[str, dict] = {}
     for name in FEEDS:
         path = destination / "data" / name
@@ -151,6 +155,7 @@ def collect(destination: Path) -> list[dict]:
         payload = json.loads(path.read_text(encoding="utf-8"))
         for card in (payload.get("model_cards") or []) + (payload.get("current_review_cards") or []):
             title = phone_name(card)
+            title = SAME_PHONE.get(listed_name(card)) or SAME_PHONE.get(title, title)  # one phone, one entry
             key = re.sub(r"\s+", " ", title.casefold())
             fact = facts(card)
             known = sum(v is not None for v in fact.values())
@@ -166,9 +171,19 @@ def collect(destination: Path) -> list[dict]:
                      "price": int(price) if isinstance(price, (int, float)) and price > 0 else None,
                      "price_checked": checked.group(0) if checked else None,
                      "retailer": ref.get("retailer") or None, "_known": known}
-            old = seen.get(key)
-            if old is None or (bool(entry["url"]), known, bool(entry["price"])) > (bool(old["url"]), old["_known"], bool(old["price"])):
+            other = seen.get(key)
+            if other is None:
                 seen[key] = entry
+                continue
+            rank = lambda p: (bool(p["url"]), p["_known"], bool(p["price"]))
+            kept, spare = (entry, other) if rank(entry) > rank(other) else (other, entry)
+            seen[key] = kept
+            # The row not kept may still hold a fact or a dated price.
+            for fact, value in spare["facts"].items():
+                if kept["facts"][fact] is None:
+                    kept["facts"][fact] = value
+            if not kept["price"] and spare["price"]:
+                kept.update({k: spare[k] for k in ("price", "price_checked", "retailer")})
     phones = [dict((k, v) for k, v in p.items() if k != "_known") for p in seen.values()
               if sum(v is not None for v in p["facts"].values()) >= 3]
     phones.sort(key=lambda p: p["name"].casefold())

@@ -2,6 +2,9 @@
   "schema": "phone_chooser_fact_checks_v1",
   "note": "Facts the phone feeds do not carry yet, checked by hand for the buying-guide checker. Each value has its source and the date it was read. 'not_published' marks a fact the maker does not publish, so it stays unknown with that reason.",
   "phones": {
+    "Redmi 15C 5G": {
+      "charging_w": {"value": 33, "detail": "33W charging support; 33W in-box charger", "source": "https://www.mi.com/in/product/redmi-15c-5g/specs/", "checked": "2026-12-22"}
+    },
     "Redmi 13 5G": {
       "amoled": {"value": false, "detail": "6.79-inch FHD+ 120 Hz LCD", "source": "https://mi.com/in/product/redmi-13-5g/faq", "checked": "2026-12-08"},
       "ois": {"value": false, "detail": "108 MP main camera without OIS", "source": "https://www.outlookbusiness.com/deeptech/tech/redmi-13-5g-review-a-budget-5g-smartphone-that-will-appeal-to-many", "checked": "2026-12-08"}
