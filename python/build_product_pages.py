@@ -560,7 +560,7 @@ def render(product, products):
     for term in ("Amazon India", "Amazon IN", "View on Amazon",
                  "Check latest price on Amazon", "Check price on Amazon",
                  "latest Amazon deals"):
-        description = description.replace(term, "the retailer")
+        description = description.replace("the " + term, "the retailer").replace(term, "the retailer")
     asin = clean(product.get("asin")).upper()
     image = clean(product.get("image"))
     link = clean(product.get("link"))

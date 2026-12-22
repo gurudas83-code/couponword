@@ -1476,12 +1476,12 @@ APPLE_MODEL_SUPPLEMENTS = {
         "network_support": "Dual 5G SIM support.",
     },
     "redmi|redmi note 15 5g": {
-        "display_type_description": "6.67-inch AMOLED display with up to 120Hz refresh rate.",
+        "display_type_description": "6.77-inch AMOLED display with up to 120Hz refresh rate.",
         "chipset": "Qualcomm Snapdragon 6 Gen 3 Mobile Platform.",
         "rear_camera_system": "108MP main and 8MP ultra-wide cameras.",
         "front_camera_system": "20MP front camera.",
         "battery_and_charging": "5520mAh typical battery with 45W TurboCharge.",
-        "durability": "IP66 splash and dust resistance.",
+        "durability": "IP65 and IP66 splash, water and dust resistance.",
     },
     "samsung|galaxy a06 5g": {
         "display_type_description": "6.7-inch HD+ PLS LCD display with up to 90Hz refresh rate.",

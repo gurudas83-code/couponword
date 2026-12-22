@@ -273,6 +273,7 @@ def tv_cards() -> list[str]:
         name = f'{r["brand"]} {r["model"]}'
         # Same unit style as the rest of the site ("120 Hz"); values unchanged.
         refresh = re.sub(r"(\d)Hz\b", r"\1 Hz", str(r.get("refresh")))
+        refresh = re.sub(r"(Hz) native\b", r"\1", refresh)  # the label already says "Native refresh"
         hdmi = re.sub(r"(\d)Hz\b", r"\1 Hz", str(r.get("hdmi", "")))
         quote = retailer_quotes(r)
         shops = shop_urls(r)
