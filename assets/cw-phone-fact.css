@@ -6,6 +6,9 @@
 .pf-price strong{font-size:1.25rem}
 .pf-photo{margin:1rem 0;max-width:220px}
 .pf-photo img{width:auto;max-width:100%;height:auto;max-height:260px;border-radius:8px}
+.pf-single{max-width:23rem;scroll-margin-top:6rem}
+.pf-single a,.pf-single img{display:block;width:100%;max-height:none;cursor:zoom-in}
+.pf-single figcaption{margin-top:5px}
 .pf-photos{max-width:36rem;margin:1rem 0;scroll-margin-top:6rem}
 .pf-photos div{display:grid;grid-template-columns:4fr 3fr;grid-template-rows:1fr 1fr;aspect-ratio:7/5;gap:8px}
 .pf-photos a{display:block;min-width:0;min-height:0;border-radius:10px}

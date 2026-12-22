@@ -28,7 +28,7 @@ from python.phone_repository import FEEDS, SAME_PHONE, brand_name, phone_name, s
 
 SITE = "https://coupon-world.in"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
-CSS = '<link rel="stylesheet" href="/assets/cw-phone-fact.css?v=20261222b">'
+CSS = '<link rel="stylesheet" href="/assets/cw-phone-fact.css?v=20261222c">'
 HEADLINE = ("chip", "inch", "hz", "mah", "main", "front")
 # Apple does not publish battery size, and states no refresh rate on 60 Hz iPhones.
 APPLE_SILENT = {"mah", "hz"}
@@ -160,13 +160,17 @@ def _titles(name: str, f: dict) -> tuple[str, str]:
 def _photo_html(name: str, photo: dict | None, hi: bool) -> str:
     if not photo:
         return ""
-    if photo.get("owner_photo") and photo.get("closeups"):
+    if photo.get("owner_photo") and photo.get("alt_hi" if hi else "alt"):
         views = []
-        for image in (photo, *photo["closeups"]):
+        for image in (photo, *photo.get("closeups", [])):
             url = esc(image["url"])
             alt = esc(name + " — " + image["alt_hi" if hi else "alt"])
             views.append(f'<a href="{url}"><img src="{url}" width="{image["width"]}" height="{image["height"]}" '
                          f'alt="{alt}" decoding="async"></a>')
+        if len(views) == 1:
+            caption = "बड़ा देखने के लिए फ़ोटो पर टैप करें।" if hi else "Select the photo to enlarge it."
+            return (f'<figure class="pf-photo pf-single" id="phone-photos">{views[0]}'
+                    f'<figcaption>© {esc(photo["author"])} · {caption}</figcaption></figure>')
         caption = ("फ़ोटो बड़ी देखने के लिए उस पर टैप करें।" if hi else "Select a photo to enlarge it.")
         return (f'<figure class="pf-photos" id="phone-photos"><div>{"".join(views)}</div>'
                 f'<figcaption>© {esc(photo["author"])} · {caption}</figcaption></figure>')
