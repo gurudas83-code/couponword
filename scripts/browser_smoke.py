@@ -821,7 +821,7 @@ def run(root: Path):
                     assert page.locator("img[src='/assets/phone-illustrations/recent-india-pairs/samsung-galaxy-f70-5g.webp']").count() == 1, width
                     assert "AI-generated" in page.locator(".cr-detail figcaption").inner_text(), width
                     assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5, width
-                    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow", width
+                    assert page.locator('meta[name="robots"]').get_attribute("content").startswith("index,follow"), width
                     assert page.locator("a:has-text('Search Amazon')").count() == 1, width
                     assert page.locator("a:has-text('Search Flipkart')").count() == 1, width
                     assert page.locator("a:has-text('Search Croma')").count() == 1, width
@@ -842,7 +842,7 @@ def run(root: Path):
                     page.wait_for_url("**/india-sales-coverage-2026/samsung-galaxy-a07-5g/", timeout=15000)
                     assert "Galaxy A07 5G" in page.locator("h1").inner_text()
                     assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5
-                    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,follow"
+                    assert page.locator('meta[name="robots"]').get_attribute("content").startswith("index,follow")
                     assert not page.locator(".shop-button,.purchase-cta").count()
                     for guide in ("compare/", "hi/compare/", "phones/under-25000/", "hi/phones/under-25000/"):
                         response=page.goto(url+guide, wait_until="domcontentloaded")

@@ -54,7 +54,8 @@ SPAM_RISK_ROUTES = (
     "/phones/under-15000/compare/",
 )
 NOINDEX_ROUTES = NOINDEX_ROUTES + SPAM_RISK_ROUTES
-NOINDEX_PATTERNS = (re.compile(r"^/accessories/earbuds-20/eb\d+/$"),)
+# eb12 stays indexable: Google had already indexed it (owner's Valid export, 18 Dec 2026).
+NOINDEX_PATTERNS = (re.compile(r"^/accessories/earbuds-20/eb(?!12/)\d+/$"),)
 
 HOLD_HINDI_FROM_SITEMAP = False  # off: site contracts keep /hi/ in the sitemap
 HINDI_SITEMAP_KEEP = ("/hi/", "/hi/compare/")

@@ -14,7 +14,9 @@ class PublicationPolicyTests(unittest.TestCase):
         routes=json.loads(RETIRED.read_text(encoding="utf-8"))['routes']
         self.assertEqual(len(routes),977)
         routes=[r for r in routes if not r.startswith('/answers/') and not r.startswith('/hi/answers/')]
-        self.assertTrue(all(not route_file(PUBLIC,r).exists() for r in routes))
+        # An address with a true successor forwards to it; the rest stay a real 404.
+        from python.index_focus import SUCCESSORS
+        self.assertTrue(all(not route_file(PUBLIC,r).exists() for r in routes if r not in SUCCESSORS))
         text=(PUBLIC/'404.html').read_text(encoding="utf-8")
         self.assertIn('noindex,follow',text)
         self.assertNotIn('refresh',text.lower())

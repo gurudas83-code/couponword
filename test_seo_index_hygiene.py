@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from python import new_phone_intake as intake
 from python.phone_fact_pages import made as fact_pages
+from python.index_focus import released
 
 import json
 import re
@@ -89,7 +90,7 @@ class SearchTrustHygiene(unittest.TestCase):
         self.assertEqual(
             len([url for url in self.urls if url.startswith(ORIGIN + "/phones/")
                  and not url.startswith((ORIGIN + UNDER25_EN, under15))]),
-            60 + len(intake.load()) + len(fact_pages(PUBLIC)),  # curated model routes (two market lists now forward to /phones/all/), upcoming India phones, /phones/all/ and 3 vivo Y best-seller pages
+            60 + len(intake.load()) + len(fact_pages(PUBLIC)) + len(released(self.urls)),  # curated model routes (two market lists now forward to /phones/all/), upcoming India phones, /phones/all/ and 3 vivo Y best-seller pages
         )
         self.assertIn(ORIGIN + "/phones/under-15000/", self.urls)
         self.assertNotIn(ORIGIN + "/phones/india-market-demand-q3-2026/", self.urls)
@@ -106,12 +107,19 @@ class SearchTrustHygiene(unittest.TestCase):
         # Only the reviewed technical subset is public; legacy lifestyle,
         # fashion, toys and home products are intentionally retired.
         canonical_products = products
-        self.assertEqual(len(products), 65)  # reviewed technical products only
-        self.assertEqual(len(canonical_products), 65)
+        from python.index_focus import SUCCESSORS
+        renamed = {old.strip("/").split("/")[1] for old in SUCCESSORS if old.startswith("/products/")}
+        canonical_products = [p for p in products if p.parent.name not in renamed]
+        self.assertEqual(len(canonical_products), 65)  # reviewed technical products only
         indexed = set(self.urls)
         for file in canonical_products:
             page = file.read_text(encoding="utf-8")
             canonical = ORIGIN + "/products/" + file.parent.name + "/"
+            forward = re.search(r'http-equiv="refresh" content="0; url=(/phones/[^"#]+)"', page)
+            if forward:  # the phone has a page of its own; the listing leads there
+                self.assertNotIn(canonical, indexed)
+                self.assertIn(ORIGIN + forward.group(1), indexed)
+                continue
             indexed_by_robots = "noindex" not in robots_instruction(page)
             self.assertEqual(
                 canonical in indexed, indexed_by_robots,

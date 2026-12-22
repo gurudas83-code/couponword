@@ -112,7 +112,7 @@ jobs:
           CW_OUTSIDE_TOP30_SNAPSHOT: ${{ runner.temp }}/outside-top30-prices.json
         run: python scripts/build_public_pages.py --output public
       - name: Verify curated consumer-tech catalogue and legacy-page retirement
-        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus test_shopper_names test_browse_more test_price_consistency test_phone_list_facts test_new_phone_intake test_phone_fact_pages
+        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus test_shopper_names test_browse_more test_price_consistency test_phone_list_facts test_new_phone_intake test_phone_fact_pages test_index_focus
       - name: Validate nineteen model illustrations, full specification routes and API-price gates
         run: python -m unittest -q test_new_mobile_media_prices
       - name: Verify new India mobiles, official sources and searchable hub
@@ -288,6 +288,9 @@ jobs:
               "/google54faf165096b5622.html": (b"google-site-verification: google54faf165096b5622.html",),
               "/accessories/": (b"oneplus-buds-3/", b"Apple 20W USB-C Power Adapter"),
               "/accessories/earbuds-20/": (b"Nord Buds 4 Pro", b"20 wireless earbuds"),
+              "/seo/best-earbuds-under-2000.html": (b'http-equiv="refresh"', b"url=/guides/earbuds-buying-guide/"),
+              "/phones/new-india-mobiles/oppo-find-x10/": (b"index,follow,max-snippet", b"spec-source-mark"),
+              "/seo/phone-display-buying-guide.html": (b'id="site-data"',),
               "/tvs/india-20/": (b'http-equiv="refresh"', b"noindex,follow", b'url=/tvs/"'),
               "/accessories/earbuds-20/eb06/": (b"Amazon, Flipkart and Croma", b"noindex,follow", b"data-spec-review="),
               "/tvs/india-20/tv06/": (b'http-equiv="refresh"', b"noindex,follow", b"url=/tvs/samsung-qa55qn80haulxl/"),
@@ -350,7 +353,7 @@ jobs:
               "/hi/answers/phone-under-25000-with-amoled-ois-and-8gb-ram/",
               "/compare/apple-iphone-17-vs-apple-iphone-16/",
               "/phones/under-25000/best-camera/", "/phones/under-25000/poco-x7-pro-5g/",
-              "/seo/best-earbuds-under-2000.html",
+              "/seo/best-smartwatch-under-5000.html",
           )
           for path in retired:
               if path in reviewed_answers:

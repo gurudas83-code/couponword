@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from python import new_phone_intake as intake
 from python.phone_fact_pages import made as fact_pages
+from python.index_focus import released
 
 import json
 import unittest
@@ -361,7 +362,7 @@ class ResearchSeoTests(unittest.TestCase):
         page = (PUBLIC / "phones/new-india-mobiles/vivo-s2-fe/index.html").read_text(encoding="utf-8")
         for value in ('id="buyer-comparison"', '10,000 mAh typical', '9,800 mAh rated', '44 W', '90 W',
                       '6 GB + 128 GB', '8 GB + 128 GB', 'variant only', 'href="/phones/vivo-t5-pro-5g/"',
-                      'name="robots" content="noindex,follow"'):
+                      'name="robots" content="index,follow,'):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 
@@ -979,17 +980,17 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_market_redmi_redmi_a7_adds_scoped_buyer_help(self):
         page = kept_page('phones/india-market-demand-q3-2026/redmi-redmi-a7/')
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', 'Redmi A7']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', 'Redmi A7']:
             self.assertIn(value, page)
 
     def test_market_samsung_galaxy_a07_5g_adds_scoped_buyer_help(self):
         page = kept_page('phones/india-market-demand-q3-2026/samsung-galaxy-a07-5g/')
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,000 mAh typical', '120 Hz', '6 GB + 128 GB', 'SM-A076B']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', '6,000 mAh typical', '120 Hz', '6 GB + 128 GB', 'SM-A076B']:
             self.assertIn(value, page)
 
     def test_market_samsung_galaxy_a17_5g_adds_scoped_buyer_help(self):
         page = kept_page('phones/india-market-demand-q3-2026/samsung-galaxy-a17-5g/')
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '90 Hz', 'A17 5G']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', '90 Hz', 'A17 5G']:
             self.assertIn(value, page)
 
     def test_market_samsung_galaxy_a27_5g_adds_scoped_buyer_help(self):
@@ -1009,37 +1010,37 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_sales_redmi_redmi_15a_5g_adds_scoped_buyer_help(self):
         page = (PUBLIC / 'phones/india-sales-coverage-2026/redmi-redmi-15a-5g/index.html').read_text(encoding="utf-8")
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,300 mAh typical', '6 GB + 128 GB', '15 W in-box charger', '3 GB + 64 GB']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', '6,300 mAh typical', '6 GB + 128 GB', '15 W in-box charger', '3 GB + 64 GB']:
             self.assertIn(value, page)
 
     def test_sales_redmi_redmi_a7_adds_scoped_buyer_help(self):
         page = (PUBLIC / 'phones/india-sales-coverage-2026/redmi-redmi-a7/index.html').read_text(encoding="utf-8")
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '3 GB of physical RAM', '120 Hz', '15 W in-box charger', '4 GB + 128 GB']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', '3 GB of physical RAM', '120 Hz', '15 W in-box charger', '4 GB + 128 GB']:
             self.assertIn(value, page)
 
     def test_sales_samsung_galaxy_a07_5g_adds_scoped_buyer_help(self):
         page = (PUBLIC / 'phones/india-sales-coverage-2026/samsung-galaxy-a07-5g/index.html').read_text(encoding="utf-8")
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', '6,000 mAh typical', 'HD+ LCD', '4 GB + 128 GB', '6 GB + 128 GB']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', '6,000 mAh typical', 'HD+ LCD', '4 GB + 128 GB', '6 GB + 128 GB']:
             self.assertIn(value, page)
 
     def test_sales_samsung_galaxy_a17_5g_adds_scoped_buyer_help(self):
         page = (PUBLIC / 'phones/india-sales-coverage-2026/samsung-galaxy-a17-5g/index.html').read_text(encoding="utf-8")
-        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'noindex,follow', 'optical stabilization on the main camera', '90 Hz', '6 GB + 128 GB', '8 GB + 256 GB']:
+        for value in ['id="buyer-verdict"', 'id="buyer-comparison"', 'content="index,follow,', 'optical stabilization on the main camera', '90 Hz', '6 GB + 128 GB', '8 GB + 256 GB']:
             self.assertIn(value, page)
 
     def test_market_poco_x8_5g_makes_variant_scope_clear(self):
         page = (PUBLIC / 'phones/india-market-demand-q3-2026/poco-x8-5g/index.html').read_text(encoding="utf-8")
-        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '9,000 mAh', '8,340 mAh', '6 GB + 128 GB', '8 GB + 256 GB', '6,550 mAh']:
+        for value in ['buyer-verdict', 'buyer-comparison', 'content="index,follow,', '9,000 mAh', '8,340 mAh', '6 GB + 128 GB', '8 GB + 256 GB', '6,550 mAh']:
             self.assertIn(value, page)
 
     def test_recent_karbonn_rebel_makes_variant_scope_clear(self):
         page = (PUBLIC / 'phones/new-india-mobiles/karbonn-rebel/index.html').read_text(encoding="utf-8")
-        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '7,000 mAh', '18 W charging', '6,000 mAh', '120 Hz']:
+        for value in ['buyer-verdict', 'buyer-comparison', 'content="index,follow,', '7,000 mAh', '18 W charging', '6,000 mAh', '120 Hz']:
             self.assertIn(value, page)
 
     def test_recent_karbonn_rebel_pro_makes_variant_scope_clear(self):
         page = (PUBLIC / 'phones/new-india-mobiles/karbonn-rebel-pro/index.html').read_text(encoding="utf-8")
-        for value in ['buyer-verdict', 'buyer-comparison', 'noindex,follow', '120 Hz screen', '20 W charging', '6,000 mAh', 'handset weight confirmed']:
+        for value in ['buyer-verdict', 'buyer-comparison', 'content="index,follow,', '120 Hz screen', '20 W charging', '6,000 mAh', 'handset weight confirmed']:
             self.assertIn(value, page)
 
     def test_recent_motorola_signature_27_makes_variant_scope_clear(self):
@@ -1112,7 +1113,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_remaining_market_redmi_redmi_15a_5g(self):
         page = kept_page('phones/india-market-demand-q3-2026/redmi-redmi-15a-5g/')
-        for value in ('six years of security updates', 'noindex,follow', 'https://www.mi.com/in/product/redmi-15a-5g/specs/'):
+        for value in ('six years of security updates', 'content="index,follow,', 'https://www.mi.com/in/product/redmi-15a-5g/specs/'):
             self.assertIn(value, page)
 
     def test_remaining_sales_oppo_a6x_5g(self):
@@ -1122,7 +1123,7 @@ class ResearchSeoTests(unittest.TestCase):
 
     def test_remaining_recent_realme_p4s_lite(self):
         page = (PUBLIC / 'phones/new-india-mobiles/realme-p4s-lite/index.html').read_text(encoding="utf-8")
-        for value in ('6,820 mAh rated', 'noindex,follow', 'id="buyer-comparison"', 'https://www.realme.com/in/realme-p4s-lite/specs', 'https://infinixmobiles.in/products/smart-20'):
+        for value in ('6,820 mAh rated', 'content="index,follow,', 'id="buyer-comparison"', 'https://www.realme.com/in/realme-p4s-lite/specs', 'https://infinixmobiles.in/products/smart-20'):
             self.assertIn(value, page)
 
     def test_oneplus_12_buying_guide_keeps_india_zooms_and_variants_distinct(self):
@@ -1438,7 +1439,7 @@ class ResearchSeoTests(unittest.TestCase):
                     self.assertNotIn("Check today’s price and stock", page)
                 if slug.endswith("oppo-reno16-5g"):
                     for existing in ("6700 mAh typical", "Omdia India Q3 2026 report",
-                                     'name="robots" content="noindex,follow"'):
+                                     'name="robots" content="index,follow,'):
                         self.assertIn(existing, page)
 
     def test_six_more_guides_keep_exact_model_scope(self):
@@ -1502,19 +1503,19 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 10 + len(intake.load()) + len(fact_pages(PUBLIC)) + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
+            len(self.selected) + 10 + len(intake.load()) + len(fact_pages(PUBLIC)) + len(expected_under25) + len(released(self.sitemap)),  # Motorola Signature 27 + 3 vivo Y best-seller details
         )
-        self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
+        self.assertTrue(all(url.removeprefix(SITE) in released(self.sitemap) for url in self.sitemap if url.startswith(market) and url != market))
         self.assertNotIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
         self.assertIn(SITE + "/phones/new-india-mobiles/", self.sitemap)
         from python.india_missing_eight_pages import INDEXABLE_KEYS, _route as coverage_route
         allowed = {SITE + "/phones/india-sales-coverage-2026/"} | {SITE + coverage_route(k) for k in INDEXABLE_KEYS}
-        self.assertFalse(any(url.startswith(SITE + "/phones/india-sales-coverage-2026/") and url not in allowed for url in self.sitemap))
+        self.assertFalse(any(url.startswith(SITE + "/phones/india-sales-coverage-2026/") and url not in allowed and url.removeprefix(SITE) not in released(self.sitemap) for url in self.sitemap))
 
     def test_outdated_thin_mobile_page_consolidates_into_real_guide(self):
         old_url = SITE + "/seo/best-mobile-under-15000.html"
         target_url = SITE + "/seo/phones-under-15000.html"
-        self.assertFalse((PUBLIC / "seo/best-mobile-under-15000.html").exists())
+        self.assertIn('content="0; url=/phones/under-15000/"', (PUBLIC / "seo/best-mobile-under-15000.html").read_text(encoding="utf-8"))
         self.assertNotIn(old_url, self.sitemap)
         self.assertIn(target_url, self.sitemap)
         self.assertTrue((PUBLIC / "seo/phones-under-15000.html").is_file())
@@ -1524,7 +1525,9 @@ class ResearchSeoTests(unittest.TestCase):
         produced = {p.name for p in (PUBLIC / "phones").iterdir() if p.is_dir()}
         self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"} | {intake.slug(e["name"]) for e in intake.load()} | {r.split("/")[2] for r in fact_pages(PUBLIC)})
         for page in (PUBLIC / "phones" / "india-market-demand-q3-2026").glob("*/index.html"):
-            self.assertIn('name="robots" content="noindex,follow"', page.read_text(encoding="utf-8"))
+            route = f"/phones/india-market-demand-q3-2026/{page.parent.name}/"
+            wanted = "index,follow," if route in released(self.sitemap) else 'noindex,follow"'
+            self.assertIn('name="robots" content="' + wanted, page.read_text(encoding="utf-8"))
         self.assertFalse((PUBLIC / "phones" / "infinix-hot-11" / "index.html").exists())  # no figures, no page
         signature = PUBLIC / "phones" / "motorola-signature-27" / "index.html"
         self.assertIn('name="robots" content="noindex,follow"', signature.read_text(encoding="utf-8"))
