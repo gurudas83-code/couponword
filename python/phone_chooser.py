@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote, quote_plus, urlsplit
 
-from python.phone_list_facts import FIELD_LABELS, read
+from python.phone_list_facts import FIELD_LABELS, _key, hand_checked, read
 
 FEEDS = (
     "mobile_research_catalogue.json",
@@ -184,6 +184,20 @@ def collect(destination: Path) -> list[dict]:
                     kept["facts"][fact] = value
             if not kept["price"] and spare["price"]:
                 kept.update({k: spare[k] for k in ("price", "price_checked", "retailer")})
+    same = {"mah": "battery_mah", "w": "charging_w", "hz": "refresh_hz", "ip": "ip", "sec": "security_years", "chip": "chipset"}
+    checked = hand_checked()
+    for phone in seen.values():
+        found = checked.get(_key(phone["name"]), {})
+        extra = {same[k]: v for k, v in found.items() if k in same}
+        if "ois" in found:
+            extra["ois"] = found["ois"] == "YES"
+        if "panel" in found:
+            extra["amoled"] = "oled" in found["panel"].lower()
+        if "net" in found:
+            extra["five_g"] = "5G" in found["net"]
+        for fact, value in extra.items():
+            if phone["facts"][fact] is None:
+                phone["facts"][fact] = value
     phones = [dict((k, v) for k, v in p.items() if k != "_known") for p in seen.values()
               if sum(v is not None for v in p["facts"].values()) >= 3]
     phones.sort(key=lambda p: p["name"].casefold())

@@ -122,6 +122,10 @@ def _inches(rows):
         match = re.search(r"\b(\d\.\d{1,2})\s*(?:″|\"|-?\s*inch)", value)
         if match and 4 <= float(match.group(1)) <= 8.5 and "cover" not in value.lower():
             return float(match.group(1))
+        # India pages often give the screen only in centimetres.
+        match = re.search(r"\b(\d{2}\.\d{1,2})\s*cm\b", value)
+        if match and 12 <= float(match.group(1)) <= 21 and "cover" not in value.lower():
+            return round(float(match.group(1)) / 2.54, 2)
     return None
 
 
@@ -134,7 +138,7 @@ def _main_camera(rows):
 
 
 def _front_camera(rows):
-    for value in _rows(rows, r"front camera(?: system| detail)?"):
+    for value in _rows(rows, r"front cameras?(?: system| detail)?"):
         match = re.search(MEGAPIXELS, value, re.I)
         if match and 1 <= float(match.group(1)) <= 60 and not HEDGED.search(value[:match.end()]):
             return float(match.group(1))
@@ -191,6 +195,35 @@ def feed_rows(root: Path, key_of) -> dict[str, list[tuple[str, str]]]:
                 if value not in (None, "", []):
                     rows.append((label, str(value)))
     return result
+
+
+FILLS = Path(__file__).resolve().parents[1] / "data/phone_fact_fills.json"
+STORES = ("amazon.in", "flipkart.com", "croma.com")
+MAKERS = ("samsung.com", "apple.com", "mi.com", "po.co", "poco.in", "oneplus.in", "oneplus.com", "oppo.com", "vivo.com", "iqoo.com", "realme.com",
+          "motorola.in", "motorola.com", "motorolanews.com", "nothing.tech", "google.com", "lavamobiles.com", "infinixmobiles.in", "infinixmobility.com",
+          "tecno-mobile.com", "tecno-mobile.in", "hmd.com", "honor.com", "karbonnr-bel.com", "boltt.com", "mivi.in", "aiplusphones.com")
+
+
+def hand_checked() -> dict[str, dict]:
+    """Blanks filled by hand from a maker or exact store page, keyed by phone."""
+    from urllib.parse import urlsplit
+
+    result = {}
+    for name, items in json.loads(FILLS.read_text("utf-8"))["phones"].items():
+        for field, item in items.items():
+            host = urlsplit(item["source"]).hostname or ""
+            if not item["source"].startswith("https://") or not any(host == h or host.endswith("." + h) for h in STORES + MAKERS):
+                raise ValueError(f"{name}: {field} needs a maker, Amazon, Flipkart or Croma source")
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d", item["checked"]):
+                raise ValueError(f"{name}: {field} needs a check date")
+        result[_key(name)] = {field: item["value"] for field, item in items.items()}
+    return result
+
+
+def fill_sources() -> dict[str, str]:
+    """The page each hand-filled phone was read from."""
+    phones = json.loads(FILLS.read_text("utf-8"))["phones"]
+    return {_key(name): next(iter(items.values()))["source"] for name, items in phones.items() if items}
 
 
 def complete(row: dict | None, card_rows: list[tuple[str, str]], feed: list[tuple[str, str]]) -> dict:
