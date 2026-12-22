@@ -17,10 +17,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 from python.assistant_knowledge import collect
-from python.phone_list_facts import _key, complete, feed_rows
+from python.phone_list_facts import _key, complete, feed_rows, fill_sources
 
 SITE = "https://coupon-world.in"
-VERSION = "20261222c"
+VERSION = "20261222d"
 CSS = f'<link rel="stylesheet" href="/assets/cw-site-nav.css?v={VERSION}">'
 JS = f'<script defer src="/assets/cw-site-nav.js?v={VERSION}"></script>'
 ALL, ALL_HI = "/phones/all/", "/hi/phones/all/"
@@ -180,7 +180,7 @@ def _tools(hindi: bool) -> str:
 
 
 def _hindi_card(card: str, root: Path) -> str:
-    for en, hi in (("Processor", "प्रोसेसर"), ("Display", "स्क्रीन"), ("Battery", "बैटरी"), ("Main camera", "मुख्य कैमरा"), ("Network", "नेटवर्क")):
+    for en, hi in (("Processor", "प्रोसेसर"), ("Display", "स्क्रीन"), ("Battery", "बैटरी"), ("Main camera", "मुख्य कैमरा"), ("Network", "नेटवर्क"), ("Source", "स्रोत")):
         card = card.replace(f"<span>{en}</span>", f"<span>{hi}</span>")
     card = re.sub(r"(\d) ?-?inch\b", r"\1 इंच", card)
     card = re.sub(r"<details.*?</details>|<p class=\"cw-launch-price\">.*?</p>", "", card, flags=re.S)
@@ -234,6 +234,30 @@ def adopt_pages(root: Path, phones: list[dict]) -> dict[str, str]:
     return detail
 
 
+def _headline_facts(card: str, row: dict | None, source: str) -> str:
+    """Show every known headline fact on the card, in one order, with its source if added by hand."""
+    facts, block = (row or {}).get("s", {}), re.search(r'<ul class="repo-facts">(.*?)</ul>', card, re.S)
+    if not block or not facts:
+        return card
+    shown = dict(re.findall(r"<li><span>(.*?)</span>\s*(.*?)</li>", block.group(1), re.S))
+    number = lambda v: f"{float(v):g}"
+    size = f'{number(facts["inch"])} inch' if facts.get("inch") else ""
+    rate = f'{number(facts["hz"])} Hz' if facts.get("hz") else ""
+    ready = {"Processor": esc(str(facts.get("chip") or "")), "Display": ", ".join(filter(None, [size, rate])) if size else "",
+             "Battery": f'{int(facts["mah"]):,} mAh' if facts.get("mah") else "", "Main camera": f'{number(facts["main"])} MP' if facts.get("main") else "",
+             "Network": "5G" if "5G" in str(facts.get("net") or "") else ""}
+    if "Processor speed" in shown:
+        ready.pop("Processor")
+    order = ["Processor", "Processor speed", "Display", "Battery", "Main camera", "Network"]
+    lines = {**{k: v for k, v in ready.items() if v}, **shown}
+    if set(lines) <= {"Network"}:  # "5G" in a name is not a specification sheet
+        return card
+    items = "".join(f"<li><span>{k}</span> {lines[k]}</li>" for k in sorted(lines, key=lambda k: order.index(k) if k in order else 9))
+    if source:
+        items += f'<li><span>Source</span> <a href="{esc(source)}" rel="nofollow noopener noreferrer">{esc(urlsplit(source).hostname.removeprefix("www."))}</a></li>'
+    return card.replace(block.group(0), f'<ul class="repo-facts">{items}</ul>', 1)
+
+
 def _newest_price(card: str, row: dict | None) -> str:
     """Show the newest recorded price, the same one the assistant gives."""
     known = (row or {}).get("p")
@@ -257,7 +281,7 @@ def phone_lists(root: Path, phones: list[dict], detail: dict[str, str]) -> int:
     path = _file(root, ALL)
     markup = path.read_text("utf-8")
     facts = {_key(row["n"]): row for row in phones}
-    feed = feed_rows(root, _key)
+    feed, sources = feed_rows(root, _key), fill_sources()
     cards = 0
 
     def tag(match: re.Match) -> str:
@@ -269,10 +293,17 @@ def phone_lists(root: Path, phones: list[dict], detail: dict[str, str]) -> int:
         if page_url and 'class="repo-open" href="/#' in card:
             card = re.sub(r"<h3>([^<]+)</h3>", rf'<h3><a href="{page_url}">\1</a></h3>', card, count=1)
             card = re.sub(r'<a class="repo-open" href="/#[^"]*">[^<]*</a>', f'<a class="repo-open" href="{page_url}">Full specifications →</a>', card, count=1)
-        card = _newest_price(card, row)
+        card = _headline_facts(_newest_price(card, row), row, sources.get(_key(match.group(1)), ""))
         return card.replace(" data-name=", _attributes(row, card, feed.get(_key(match.group(1)), ())) + " data-name=", 1)
 
     markup = re.sub(r'<article class="repo-phone" id="([^"]+)".*?</article>', tag, markup, flags=re.S)
+    # The homepage total follows the finished list.
+    described = cards - markup.count("Specifications are being checked")
+    home = _file(root, "/")
+    text, found = re.subn(r"(<strong>)\d+(</strong><span>With sourced specifications</span>)", rf"\g<1>{described}\2", home.read_text("utf-8"))
+    if found != 1:
+        raise RuntimeError("Homepage specification total not found")
+    home.write_text(text, "utf-8")
     if cards < 250:
         raise RuntimeError(f"All-phones list lost cards: {cards}")
     note = re.search(r"<p id='ip-reading-note'>.*?</p>", markup, re.S)

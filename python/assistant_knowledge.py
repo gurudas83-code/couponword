@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 from python.new_phone_intake import launches
-from python.phone_list_facts import _key, complete, feed_rows
+from python.phone_list_facts import _key, complete, feed_rows, hand_checked
 from python.assistant_glossary import DIFFERENCES, SITE, entries as glossary_entries
 
 ROUTE = "data/assistant_knowledge.json"
@@ -264,10 +264,12 @@ def collect(output: Path) -> dict:
     phones = list(unique.values())
     # What a page or feed states in words counts as known: "6,000 mAh typical"
     # answers a battery question, a filter and a comparison alike.
-    feed, printed = feed_rows(output, _key), _list_rows(output)
+    feed, printed, checked = feed_rows(output, _key), _list_rows(output), hand_checked()
     for row in phones:
         key = _key(row["n"])
         facts = complete(row, printed.get(key, {}).get("facts", []), feed.get(key, []))
+        for field, value in checked.get(key, {}).items():
+            facts.setdefault(field, value)
         network = facts.get("net") or ("5G" if re.search(r"\b5G\b", row["n"]) else "")
         if network:
             facts["net"] = network

@@ -29,6 +29,16 @@ class ReaderTests(unittest.TestCase):
                     ("Optical stabilization", "Lists OIS; the hands-on reports no OIS"), ("Rear ultrawide", "No dedicated ultrawide; 2 MP depth")):
             self.assertEqual(read([row]), {}, row)
 
+    def test_centimetres_become_inches(self):
+        self.assertEqual(read([("Display", "16.69 cm AMOLED; FHD+ 2372 × 1080")])["inch"], 6.57)
+        self.assertNotIn("inch", read([("Display", "13.84 cm cover display")]))
+
+    def test_hand_filled_facts_name_a_maker_or_store_page(self):
+        from python.phone_list_facts import FILLS, READERS, hand_checked
+        self.assertTrue(hand_checked())
+        for name, items in json.loads(FILLS.read_text("utf-8"))["phones"].items():
+            self.assertLessEqual(set(items), set(READERS) | {"net", "panel"}, name)
+
     def test_a_recorded_number_is_never_replaced(self):
         self.assertEqual(complete({"s": {"mah": 5000}, "x": {"Battery": "6000 mAh"}}, [], [])["mah"], 5000)
 
@@ -46,6 +56,13 @@ class PublishedTests(unittest.TestCase):
                 shown = re.search(r"<span>(?:Battery|बैटरी)</span>\s*([\d,]{4,6})\s*mAh", body)
                 if shown:
                     self.assertIn("data-mah=", tag, tag[:200])
+
+    def test_hand_filled_facts_are_published(self):
+        from python.phone_list_facts import FILLS
+        known = {_key(p["n"]): p.get("s", {}) for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+        for name, items in json.loads(FILLS.read_text("utf-8"))["phones"].items():
+            self.assertIn(_key(name), known, name)
+            self.assertLessEqual(set(items), set(known[_key(name)]), name)
 
     def test_phone_checker_has_each_phone_once_with_a_real_refresh_rate(self):
         phones = json.loads((PUBLIC / "data/phone_chooser.json").read_text("utf-8"))["phones"]

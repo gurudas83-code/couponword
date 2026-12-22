@@ -1,0 +1,246 @@
+{
+ "how_to": "Facts read by hand from the maker's page (or, where the maker is silent, the exact Amazon, Flipkart or Croma listing) to fill a blank. A recorded fact is never replaced. 'tried' lists phones whose source did not state the missing facts, so they are not looked up again for 30 days.",
+ "phones": {
+  "OnePlus Nord CE 6 5G": {
+   "main": {
+    "value": 50,
+    "source": "https://www.oneplus.in/nord-ce6",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.oneplus.in/nord-ce6",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 32,
+    "source": "https://www.oneplus.in/nord-ce6",
+    "checked": "2026-12-22"
+   }
+  },
+  "OnePlus Nord CE 6 Lite 5G": {
+   "inch": {
+    "value": 6.72,
+    "source": "https://www.oneplus.in/nord-ce6-lite",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 8,
+    "source": "https://www.oneplus.in/nord-ce6-lite",
+    "checked": "2026-12-22"
+   }
+  },
+  "OnePlus Nord 5": {
+   "chip": {
+    "value": "Snapdragon 8s Gen 3",
+    "source": "https://www.oneplus.in/nord-5",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.oneplus.in/nord-5",
+    "checked": "2026-12-22"
+   }
+  },
+  "Redmi Turbo 5": {
+   "inch": {
+    "value": 6.59,
+    "source": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+    "checked": "2026-12-22"
+   },
+   "main": {
+    "value": 50,
+    "source": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 20,
+    "source": "https://www.mi.com/in/product/redmi-turbo-5/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "Redmi Note 17 5G": {
+   "inch": {
+    "value": 6.99,
+    "source": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 8,
+    "source": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
+    "checked": "2026-12-22"
+   }
+  },
+  "iQOO Z9 5G": {
+   "w": {
+    "value": 44,
+    "source": "https://www.iqoo.com/in/products/param/z9_5g",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 16,
+    "source": "https://www.iqoo.com/in/products/param/z9_5g",
+    "checked": "2026-12-22"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.iqoo.com/in/products/param/z9_5g",
+    "checked": "2026-12-22"
+   }
+  },
+  "realme P4x": {
+   "main": {
+    "value": 50,
+    "source": "https://www.realme.com/in/realme-p4x-5g/specs",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 8,
+    "source": "https://www.realme.com/in/realme-p4x-5g/specs",
+    "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP64",
+    "source": "https://www.realme.com/in/realme-p4x-5g/specs",
+    "checked": "2026-12-22"
+   }
+  },
+  "Lava Yuva 5G": {
+   "chip": {
+    "value": "UNISOC T750",
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.53,
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "panel": {
+    "value": "IPS LCD",
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 90,
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "main": {
+    "value": 50,
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 8,
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "mah": {
+    "value": 5000,
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 18,
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   },
+   "net": {
+    "value": "5G",
+    "source": "https://www.lavamobiles.com/smartphones/yuva-5g",
+    "checked": "2026-12-22"
+   }
+  },
+  "Lava Blaze Duo 3": {
+   "chip": {
+    "value": "MediaTek Dimensity 7060",
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.67,
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "panel": {
+    "value": "AMOLED",
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 120,
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "main": {
+    "value": 50,
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 8,
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "mah": {
+    "value": 5000,
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 33,
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   },
+   "net": {
+    "value": "5G",
+    "source": "https://www.lavamobiles.com/smartphones/blaze-duo-3",
+    "checked": "2026-12-22"
+   }
+  }
+ },
+ "tried": {
+  "Nothing Phone 4b": {
+   "checked": "2026-12-22",
+   "note": "in.nothing.tech product page does not state chip, charging or front camera"
+  },
+  "Nothing Phone (3)": {
+   "checked": "2026-12-22",
+   "note": "nothing.tech product page does not state wired charging"
+  },
+  "OnePlus 15": {
+   "checked": "2026-12-22",
+   "note": "oneplus.in page gave no specifications"
+  },
+  "iQOO Neo 9 Pro": {
+   "checked": "2026-12-22",
+   "note": "iqoo.com parameter page does not state refresh rate or front camera"
+  },
+  "iQOO 15": {
+   "checked": "2026-12-22",
+   "note": "iqoo.com parameter page does not state refresh rate"
+  },
+  "Motorola Edge 50 Ultra": {
+   "checked": "2026-12-22",
+   "note": "Motorola support page not readable"
+  },
+  "Motorola Edge 50 Fusion": {
+   "checked": "2026-12-22",
+   "note": "Motorola support page not readable"
+  },
+  "POCO X8 Power 5G": {
+   "checked": "2026-12-22",
+   "note": "No POCO India page found; Flipkart listing not readable"
+  },
+  "POCO M8 Power 5G": {
+   "checked": "2026-12-22",
+   "note": "No POCO India page found"
+  }
+ }
+}
