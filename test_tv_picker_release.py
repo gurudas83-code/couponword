@@ -18,9 +18,12 @@ class TVPickerRelease(unittest.TestCase):
         stripped = markup
         for obs in tv_dated_prices().values():
             for label in ("Recorded price", "दर्ज कीमत"):
+                suffix = f' · PIN {obs["pin"]}' if obs.get("pin") else ""
+                if obs.get("available_at_check") is False:
+                    suffix += " · Unavailable then" if label == "Recorded price" else " · तब उपलब्ध नहीं था"
                 entry = (f'<p class="tv-standout tv-dated-price">{label}: ₹{format_tv_price(obs["price"])} · '
                          f'<a href="{escape(obs["url"])}">{escape(obs["store"])}</a> · '
-                         f'<time datetime="{obs["date"]}">{obs["date"]}</time></p>')
+                         f'<time datetime="{obs["date"]}">{obs["date"]}</time>{suffix}</p>')
                 stripped = stripped.replace(entry, "")
         # Allow only renderer-validated exact Croma rows, not arbitrary rupee numbers.
         from python.product_store_offer_notes import load, notes_html
@@ -91,19 +94,32 @@ class TVPickerRelease(unittest.TestCase):
         from python.tv_dated_prices import format_tv_price, tv_dated_prices
         from python.tv_picker import card
         observed = tv_dated_prices()
-        self.assertEqual(observed["55C6K"]["price"], 61990)
-        self.assertEqual(observed["55C6K"]["date"], "2026-12-21")
+        self.assertEqual(observed["55C6K"]["price"], 60499)
+        self.assertEqual(observed["55C6K"]["date"], "2026-12-22")
         self.assertEqual(observed["OLED55G6PLA"]["price"], 214990)
-        self.assertEqual(observed["OLED55G6PLA"]["date"], "2026-12-18")
-        self.assertEqual(observed["OLED55C6PLA"]["price"], 119990)
+        self.assertEqual(observed["OLED55G6PLA"]["date"], "2026-12-22")
+        self.assertEqual(observed["OLED55C6PLA"]["price"], 135990)
         self.assertEqual(observed["32S5K"]["price"], 19991)
         self.assertNotIn("OLED55C6XLA", observed)
         rows = {row.get("code"): row for row in load_50_rows()}
         priced = card(rows["55C6K"], 0, "en")
-        self.assertIn('data-dated-price="61990"', priced)
-        self.assertIn('datetime="2026-12-21"', priced)
-        self.assertIn("₹1,19,990", card(rows["OLED55C6PLA"], 1, "en"))
+        self.assertIn('data-dated-price="60499"', priced)
+        self.assertIn('datetime="2026-12-22"', priced)
+        self.assertIn("₹1,35,990", card(rows["OLED55C6PLA"], 1, "en"))
         self.assertIn("bright", use_tags(rows["OLED55G6PLA"]))
+        self.assertIn("PIN 110001 · Unavailable then", priced)
+        self.assertIn("?pid=TVSHCHSGGB8Q5YVW", priced)
+        self.assertNotIn("Unavailable then", card(rows["OLED55G6PLA"], 0, "en"))
+        for lang, label in (("en", "Unavailable then"), ("hi", "तब उपलब्ध नहीं था")):
+            tcl = card(rows["55C6K"], 0, lang, show_store_notes=True)
+            self.assertIn("₹60,499", tcl)
+            self.assertIn("₹61,990", tcl)
+            self.assertIn(f"PIN 110001 · {label}", tcl)
+            self.assertIn(f"PIN 400049 · {label}", tcl)
+            sony = card(rows["K-55XR35M2"], 0, lang, show_store_notes=True)
+            self.assertEqual(sony.count(label), 1)
+            self.assertIn(f"PIN 110001 · {label}", sony)
+            self.assertIn("PIN 400049</p>", sony)
         for lang in ("en", "hi"):
             page = detail_page(rows["OLED55G6PLA"], list(rows.values()), "", lang)
             self.assertIn('name="robots" content="noindex,follow"', page)

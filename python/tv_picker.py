@@ -4,7 +4,7 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 from python.product_artwork import GENERIC_CAPTION, TV_ART as TV_THUMB_ART, artwork_figure
-from python.tv_dated_prices import format_tv_price, tv_dated_prices
+from python.tv_dated_prices import format_tv_price, price_context, tv_dated_prices
 from python.tv_compact_research import CHECKED as COMPACT_CHECKED
 from python.tv_50_live_page import (
     REVIEWED_CODES, XIAOMI_REVIEW, compatibility_block, category_records,
@@ -335,7 +335,7 @@ def card(row, index, lang="en", *, show_store_notes=False):
     price_data = f' data-dated-price="{observation["price"]}"' if observation else ""
     price_copy = (f'<p class="tv-standout tv-dated-price">{T(lang, "Recorded price", "दर्ज कीमत")}: '
                   f'₹{format_tv_price(observation["price"])} · <a href="{esc(observation["url"])}">{esc(observation["store"])}</a> · '
-                  f'<time datetime="{observation["date"]}">{observation["date"]}</time></p>') if observation else ""
+                  f'<time datetime="{observation["date"]}">{observation["date"]}</time>{price_context(observation, lang == "hi")}</p>') if observation else ""
     return (
         f'<article class="tv50-card" data-size="{esc(row["size"])}" data-panel="{panel_key(row)}" data-use="{esc(" ".join(tags))}" data-hz="{native_refresh(row) or ""}" data-compare-record=\'{compare}\'{price_data}>'
         f'<div class="tv-thumb t-{esc(tone)}"><b>{esc(row["size"])}″</b><i>{esc(data["Panel"])}</i></div>'
@@ -479,7 +479,7 @@ def page(rows, updated, lang="en"):
 <section id="picker" aria-labelledby="catalogue-heading">
 <p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
 <h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
-<p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
+<p class="grid-note">{T(lang, "Open a size to see its TVs and compare 2–3 picks. QuickCommerce prices can vary by PIN. Confirm stock and price at the store. Store links may earn us a commission at no extra cost to you.", "साइज़ खोलकर उसके TV देखें और 2–3 मॉडल की तुलना करें। QuickCommerce के दाम PIN के हिसाब से बदल सकते हैं। दुकान पर दाम और स्टॉक जाँचें। दुकान के लिंक से हमें कमीशन मिल सकता है, आपकी कीमत नहीं बढ़ती।")}</p>
 {tv_graphic_note(lang)}
 <div id="tv-filter-status" class="tv-filter-status" hidden><p id="tv-count" role="status"></p><a href="#panel-picker">{T(lang, "Change panel ↓", "पैनल बदलें ↓")}</a><button type="button" id="tv-budget-clear" hidden>{T(lang, "Clear budget only", "सिर्फ बजट हटाएँ")}</button><button type="reset" form="tv-picker">{T(lang, "Clear filters", "फ़िल्टर हटाएँ")}</button></div>
 <div id="grid" class="tv-size-groups">{size_collections(rows, lang)}</div>
@@ -532,8 +532,9 @@ def shopping_block(row, lang):
     if "flipkart_price" in evidence:
         checked = evidence["date"]
         amount = format_tv_price(evidence["flipkart_price"])
-        observation = T(lang, f"Flipkart public listing for {row['code']}: ₹{amount}. Not a checkout quote, stock check or PIN-specific offer.",
-                        f"{row['code']} की Flipkart लिस्टिंग: ₹{amount}। यह चेकआउट का दाम, स्टॉक या आपके PIN का ऑफ़र नहीं है।")
+        context = price_context(evidence, lang == "hi")
+        observation = T(lang, f"Flipkart listing for {row['code']}: ₹{amount}{context}. Confirm availability and the final price at checkout.",
+                        f"{row['code']} की Flipkart लिस्टिंग: ₹{amount}{context}। खरीदने से पहले स्टॉक और अंतिम दाम जाँचें।")
         flipkart_price = f'<p class="tv-retail-observation"><time datetime="{esc(checked)}">{esc(checked)}</time> · {esc(observation)}</p>'
     return (
         '<section id="tv-detail-retailers" style="margin-block:20px">'

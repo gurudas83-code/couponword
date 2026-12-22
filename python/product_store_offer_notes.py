@@ -87,18 +87,21 @@ def notes_html(kind, key, *, hindi=False, today=None, compact=False):
     for r in card["prices"]:
         if date.fromisoformat(r["checked"]) > today:
             continue
+        unavailable = ""
+        if kind == "tv" and r.get("available_at_check") is False:
+            unavailable = t(" · Unavailable then", " · तब उपलब्ध नहीं था")
         if compact:
             listings.append(
                 f'<p class="cw-extra-listing">{inr(r["amount"])} · '
                 f'<a href="{esc(r["url"])}">{esc(r["store"])}</a> · '
-                f'<time datetime="{r["checked"]}">{r["checked"]}</time> · PIN {r["pin"]}</p>'
+                f'<time datetime="{r["checked"]}">{r["checked"]}</time> · PIN {r["pin"]}{unavailable}</p>'
             )
             continue
         listings.append(
             f'<p class="cw-extra-listing"><strong>{t("Store listing", "दुकान की लिस्टिंग")}: '
             f'{inr(r["amount"])}</strong> · {esc(r["variant"])} · '
             f'<a href="{esc(r["url"])}">{esc(r["store"])}</a> · '
-            f'<time datetime="{r["checked"]}">{r["checked"]}</time> · PIN {r["pin"]}. '
+            f'<time datetime="{r["checked"]}">{r["checked"]}</time> · PIN {r["pin"]}{unavailable}. '
             f'{t("Before bank discounts; verify your PIN and checkout total.", "बैंक छूट से पहले। अपना PIN और चेकआउट का कुल जाँचें।")}</p>'
         )
     if compact:

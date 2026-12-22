@@ -2,6 +2,7 @@
 from datetime import date
 from functools import lru_cache
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -16,6 +17,17 @@ def format_tv_price(amount):
         groups.append(prefix[-2:])
         prefix = prefix[:-2]
     return ",".join(reversed(groups))
+
+
+def price_context(observation, hindi=False):
+    """Distinguish a recorded amount from availability at a particular delivery PIN."""
+    pin = observation.get("pin")
+    if not isinstance(pin, str) or not re.fullmatch(r"[1-9][0-9]{5}", pin):
+        return ""
+    suffix = f" · PIN {pin}"
+    if observation.get("available_at_check") is False:
+        suffix += " · तब उपलब्ध नहीं था" if hindi else " · Unavailable then"
+    return suffix
 
 
 @lru_cache(maxsize=1)
@@ -42,7 +54,7 @@ def tv_dated_prices():
                 continue
             if code not in result or dated > result[code]["date"]:
                 result[code] = dict(price=amount, date=dated, url=url, store=retailer.capitalize())
-    # These are exact-model public listing checks, with no location-specific or live checkout claims.
+    # Preserve the location and availability of each dated observation.
     manual = source.with_name("tv_dated_price_checks.json")
     for obs in json.loads(manual.read_text(encoding="utf-8"))["observations"]:
         code, amount, dated = (obs.get(key) for key in ("model_code", "price_inr", "date"))
@@ -64,7 +76,8 @@ def tv_dated_prices():
         except (ValueError, TypeError):
             continue
         if code not in result or dated > result[code]["date"]:
-            result[code] = dict(price=amount, date=dated, url=url, store=store)
+            result[code] = dict(price=amount, date=dated, url=url, store=store,
+                                pin=obs.get("pin"), available_at_check=obs.get("available_at_check"))
     # Same exact SKU references are shared with the model retailer rows.
     from python.tv_retailer_quotes import retailer_quotes
     from python.tv_50_live_page import load_50_rows
@@ -73,5 +86,6 @@ def tv_dated_prices():
         quote = retailer_quotes(model)
         if quote.get("flipkart_price") and (code not in result or quote["date"] > result[code]["date"]):
             result[code] = dict(price=quote["flipkart_price"], date=quote["date"],
-                                url=quote["flipkart_compact"], store="Flipkart")
+                                url=quote["flipkart_compact"], store="Flipkart",
+                                pin=quote.get("pin"), available_at_check=quote.get("available_at_check"))
     return result

@@ -1,13 +1,17 @@
 {
-  "note": "Public exact model product page prices checked one-by-one. These are dated observations, not stock, PIN-specific delivery, or checked-out totals.",
+  "note": "Exact-model dated listing prices. Provider and PIN are recorded for API checks. Stock may change and checkout totals can differ.",
   "observations": [
     {
       "model_code": "OLED55G6PLA",
       "price_inr": 214990,
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "store": "Reliance Digital",
       "url": "https://www.reliancedigital.in/product/lg-139-cm-55-inches-oled-evo-ai-tv-g6-with-alpha-11-gen3-ai-processor-4k-vrr-165hz-hyper-radiant-rgb-tech-dolby-vision-atmos-flex-connect-2026-black-oled55g6pla-mq6ji7-10141504",
-      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT",
+      "pin": "110001",
+      "available_at_check": true,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:49:18+05:30"
     },
     {
       "model_code": "L55MC-FSMIN",
@@ -20,10 +24,14 @@
     {
       "model_code": "OLED42C6PLA",
       "price_inr": 119990,
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "store": "Reliance Digital",
       "url": "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501",
-      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT"
+      "status": "EXACT_MODEL_PUBLIC_LISTING_NOT_CHECKOUT",
+      "pin": "110001",
+      "available_at_check": false,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:50:05+05:30"
     },
     {
       "model_code": "32S5K",
