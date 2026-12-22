@@ -27,8 +27,12 @@ class CrawlFocusTests(unittest.TestCase):
     def test_earbud_stubs_noindex_hub_indexed(self):
         stubs = list((PUBLIC / "accessories/earbuds-20").glob("eb*/index.html"))
         for page in stubs:
+            if page.parent.name == "eb12":  # already indexed by Google; must stay indexable
+                self.assertNotIn("noindex", re.search(r'<meta[^>]*name="robots"[^>]*>', page.read_text(encoding="utf-8")).group(0))
+                self.assertIn(crawl_focus.SITE + "/accessories/earbuds-20/eb12/<", self.sitemap)
+                continue
             self.assertRegex(page.read_text(encoding="utf-8"), r'name="robots" content="noindex,follow"')
-        self.assertFalse(re.search(r"/accessories/earbuds-20/eb\d+/<", self.sitemap))
+        self.assertFalse(re.search(r"/accessories/earbuds-20/eb(?!12/)\d+/<", self.sitemap))
         self.assertIn(crawl_focus.SITE + "/accessories/earbuds-20/<", self.sitemap)
 
 

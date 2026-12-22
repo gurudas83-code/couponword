@@ -146,6 +146,10 @@ def made(root: Path, prefix: str = "/phones/") -> list[str]:
 
 def _titles(name: str, f: dict) -> tuple[str, str]:
     """The three figures people search for, as this phone has them."""
+    if not f.get("mah") and f.get("inch") and chip_name(f.get("chip")):
+        bits = [f'{num(f["inch"])}″', chip_name(f["chip"]), f'{num(f["main"])} MP']  # Apple states no mAh
+        if len(f"{name} specs in India: {', '.join(bits)}") <= 65:
+            return f"{name} specs in India: {', '.join(bits)}", f"{name} के फ़ीचर: {', '.join(bits)}"
     bits = [f'{int(f["mah"]):,} mAh' if f.get("mah") else "", f'{num(f["w"])} W' if f.get("w") else "", f'{num(f["hz"])} Hz' if f.get("hz") else "", f'{num(f["main"])} MP']
     bits = [b for b in bits if b][:3]
     english = f"{name} specs in India: {', '.join(bits)}"
@@ -345,6 +349,12 @@ def alternatives(row: dict, phones: list[dict]) -> list[dict]:
     return chosen
 
 
+def _plain_difference(row: dict, other: dict, hi: bool) -> str:
+    """No clear gain either way is not "equal": say what does differ."""
+    words = _differs(row, other, hi)
+    return words[:1].upper() + words[1:]
+
+
 def _reason(row: dict, other: dict, hi: bool) -> str:
     """The clearest recorded gain of the other phone, and what it costs."""
     a, b, gains, losses = row["s"], other["s"], [], []
@@ -360,15 +370,22 @@ def _reason(row: dict, other: dict, hi: bool) -> str:
         (gains if less > 0 else losses).append((1, text))
     pick = lambda rows, n: (" और " if hi else " and ").join(t for _, t in sorted(rows, reverse=True)[:n])
     if hi:
-        return (f"फ़ायदा: {pick(gains, 2)}। " if gains else "") + (f"नुकसान: {pick(losses, 1)}।" if losses else "") or "काग़ज़ पर दोनों लगभग बराबर हैं।"
-    return (f"You gain: {pick(gains, 2)}. " if gains else "") + (f"You give up: {pick(losses, 1)}." if losses else "") or "Close to equal on paper."
+        return (f"फ़ायदा: {pick(gains, 2)}। " if gains else "") + (f"नुकसान: {pick(losses, 1)}।" if losses else "") or _plain_difference(row, other, True)
+    return (f"You gain: {pick(gains, 2)}. " if gains else "") + (f"You give up: {pick(losses, 1)}." if losses else "") or _plain_difference(row, other, False)
 
 
 def siblings(row: dict, phones: list[dict]) -> list[dict]:
     """Models of one family, such as S25, S25 Plus and S25 Ultra."""
     base = lambda name: re.sub(r"(?:\s+(?:5G|4G|Pro|Max|Plus|Ultra|Lite|FE|Air|XL|Turbo|Edge|Power))+$", "", name)
     family = [p for p in phones if p is not row and p.get("s") and "#" not in p["u"] and p["b"] == row["b"] and base(p["n"]) == base(row["n"])]
-    return sorted(family, key=lambda p: p["n"])[:2] if re.search(r"\d", base(row["n"])) else []
+    family = sorted(family, key=lambda p: p["n"])[:2] if re.search(r"\d", base(row["n"])) else []
+    # The model a year older or newer, such as 16e and 17e, is the other choice buyers weigh.
+    count = re.search(r"\d+", row["n"])
+    for step in (-1, 1):
+        if count and len(family) < 2:
+            near = f'{row["n"][:count.start()]}{int(count.group(0)) + step}{row["n"][count.end():]}'
+            family += [p for p in phones if p["n"] == near and p.get("s") and "#" not in p["u"]][:1]
+    return family
 
 
 def _differs(row: dict, other: dict, hi: bool) -> str:

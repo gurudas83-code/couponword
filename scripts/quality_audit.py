@@ -259,7 +259,10 @@ def audit(root):
                 f"Merged phone list still in sitemap: {merged_list}")
     for detail in market_details:
         content=detail.read_text(encoding="utf-8")
-        require('name="robots" content="noindex,follow"' in content,
+        # Released only by python/index_focus.py: full sourced sheet, only page of its phone, in the sitemap.
+        released = ('content="index,follow' in content and content.count('class="spec-source-mark"') >= 6
+                    and f"https://coupon-world.in/{detail.parent.relative_to(root).as_posix()}/<" in sitemap_text)
+        require('name="robots" content="noindex,follow"' in content or released,
                 f"Unreviewed research detail escaped indexing gate: {detail}")
         if 'http-equiv="refresh"' in content:
             continue  # duplicate of another page for the same phone

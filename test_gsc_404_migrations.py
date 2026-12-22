@@ -32,8 +32,12 @@ class GSC404MigrationTests(unittest.TestCase):
             "keyboard-case-for-samsung-galaxy-tab-a11-tab-a9-plus-11-folio-cover-sm-2",
             "boat-airdopes-311-pro-tws-earbuds-32",
         })
+        from python.index_focus import SUCCESSORS
         for slug in GSC_RETIRED_PRODUCT_404_ROUTES:
-            self.assertFalse((PUBLIC / "products" / slug).exists(), slug)
+            if f"/products/{slug}/" in SUCCESSORS:  # the same item under its newer address
+                self.assertIn("http-equiv=\"refresh\"", (PUBLIC / "products" / slug / "index.html").read_text(encoding="utf-8"))
+            else:
+                self.assertFalse((PUBLIC / "products" / slug).exists(), slug)
             self.assertNotIn(ORIGIN + "/products/" + slug + "/", self.public_urls)
 
     def test_sitemap_retains_only_valid_urls_and_technical_product_routes_stay_bounded(self):
@@ -45,7 +49,7 @@ class GSC404MigrationTests(unittest.TestCase):
                           if inspect_url(PUBLIC, url) != "OK"}, {})
         self.assertEqual(
             len(list((PUBLIC / "products").glob("*/index.html"))),
-            65,
+            65 + 3,  # and three older addresses that forward
         )
 
 

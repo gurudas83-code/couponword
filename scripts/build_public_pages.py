@@ -913,6 +913,10 @@ def build(output: Path) -> Path:
     print("Assistant knowledge:", publish_assistant_knowledge(output))
     from python.phone_fact_pages import finish as finish_phone_pages
     print("Phone pages measured against each other:", finish_phone_pages(output))
+    # Answers Search Console's "not indexed" reasons; needs the finished pages.
+    from python.index_focus import publish as publish_index_focus
+    print("Index focus:", publish_index_focus(output))
+    _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output
 
