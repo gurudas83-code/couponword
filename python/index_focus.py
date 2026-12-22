@@ -461,5 +461,7 @@ def date_sitemap(root: Path) -> int:
 
 def publish(root: Path) -> dict:
     phones = [p for p in json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"] if p.get("s")]
+    from python.charger_box_page import fill as fill_charger_page
+    print("Charger in the box:", fill_charger_page(root))
     return {"topic_tables": topic_tables(root, phones), "forwards": move_addresses(root, phones), "accessories": accessory_links(root),
             "hindi_home": hindi_home_phones(root, phones), "released": len(release_phone_pages(root, phones)), "dated": date_sitemap(root)}

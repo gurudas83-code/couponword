@@ -778,6 +778,8 @@ def build(output: Path) -> Path:
     from python.phone_fact_pages import publish_pages as publish_fact_pages, reserve_data_page
     print("Phone pages from complete specifications:", publish_fact_pages(output))
     reserve_data_page(output)
+    from python.charger_box_page import reserve as reserve_charger_page
+    reserve_charger_page(output)
     from python.phone_repository import publish_repository
     publish_repository(output)
     # Search results use the same "one phone, one entry" list as /phones/all/.

@@ -375,7 +375,7 @@ def hindi_home(root: Path) -> None:
             f"<h2>बजट से फ़ोन</h2>{grid(budgets)}"
             f'<h2>ज़रूरत से फ़ोन</h2>{grid([("बड़ी बैटरी", ALL_HI + "#need=battery&sort=mah"), ("तेज़ चार्जिंग", ALL_HI + "#need=fast&sort=w"), ("OIS कैमरा", ALL_HI + "#need=ois"), ("पानी से बचाव", ALL_HI + "#need=water"), ("लंबे अपडेट", ALL_HI + "#need=updates"), ("दो फ़ोन की तुलना", "/hi/compare/")])}'
             f'<h2>टीवी</h2>{grid([("सभी टीवी", "/hi/tvs/"), ("32 इंच", "/hi/tvs/32-inch/"), ("43 इंच", "/hi/tvs/43-inch/"), ("55 इंच", "/hi/tvs/55-inch/"), ("65 इंच", "/hi/tvs/65-inch/"), ("कितने इंच का टीवी?", "/hi/tvs/tv-size-calculator/")])}'
-            f'<h2>गाइड और सवाल-जवाब</h2>{grid([("स्मार्टफोन कैसे चुनें", "/hi/guides/smartphone-buying-guide/"), ("बजट वाली गाइड", "/hi/guides/phone-budget-guides/"), ("ईयरबड्स गाइड", "/hi/guides/earbuds-buying-guide/"), ("खरीद के सवाल", "/hi/answers/")])}</main>')
+            f'<h2>गाइड और सवाल-जवाब</h2>{grid([("डिब्बे में चार्जर मिलेगा?", "/hi/guides/charger-in-box/"), ("स्मार्टफोन कैसे चुनें", "/hi/guides/smartphone-buying-guide/"), ("बजट वाली गाइड", "/hi/guides/phone-budget-guides/"), ("ईयरबड्स गाइड", "/hi/guides/earbuds-buying-guide/"), ("खरीद के सवाल", "/hi/answers/")])}</main>')
     footer = re.search(r"<footer.*?</footer>", shell, re.S).group(0)
     _file(root, "/hi/").write_text(f'{head}<body data-cw-theme="navy-mint"><a class="skip" href="#content">मुख्य सामग्री पर जाएँ</a>{body}{footer}</body></html>\n', "utf-8")
 
@@ -570,6 +570,9 @@ def plain_words(route: str, markup: str) -> str:
         tv = ('<a class="guide" href="/tvs/how-to-choose/"><h2>TV Buying Guide</h2><p>Match screen size to your room, then check panel type, '
               'native refresh rate, HDMI ports and sound.</p><strong>Read the guide →</strong></a>')
         markup = re.sub(r'<a class="guide"\s+href="[^"]*">\s*<h2>Wireless Audio Buying Guide</h2>.*?</a>', tv, markup, count=1, flags=re.S)
+        box = ('<a class="guide" href="/guides/charger-in-box/"><h2>Charger in the box?</h2><p>Which phones come with a charger in India, '
+               'and which need one bought separately.</p><strong>See the list →</strong></a>')
+        markup = re.sub(r'(<a class="guide"\s)', lambda m: box + m.group(1), markup, count=1)
     if route in ("/compare/", "/hi/compare/"):
         line = (f'<p><a href="{ALL_HI}"><strong>कोई भी दो या तीन फ़ोन चुनकर तुलना करें →</strong></a></p>' if route.startswith("/hi/")
                 else f'<p><a href="{ALL}"><strong>Pick any two or three phones and compare them →</strong></a></p>')
