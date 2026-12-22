@@ -1,0 +1,26 @@
+{
+  "how_to": "Add one object to 'phones' for each phone launched in India. The page, both lists, search, filters, comparison and voice answers are made from it. Copy figures with units from the maker's India page; leave out anything the maker does not state.",
+  "example": {
+    "name": "Brand Model 5G",
+    "brand": "Brand",
+    "maker_url": "https://www.brand.com/in/model/specs/",
+    "checked_on": "2026-12-22",
+    "launch_date": "2026-12-20",
+    "specs": {
+      "Processor": "Chip name",
+      "Display": "6.7-inch AMOLED, 2400 × 1080, 120 Hz",
+      "Battery": "6000 mAh typical",
+      "Main camera": "50 MP with OIS",
+      "Rear cameras": "50 MP main + 8 MP ultrawide",
+      "Rear ultrawide": "8 MP",
+      "Optical stabilization": "OIS on the main camera",
+      "Front camera": "16 MP",
+      "Wired charging": "Up to 45 W",
+      "Ingress protection": "IP65",
+      "Network": "5G",
+      "Software / security support": "Android 16; 4 years of security updates",
+      "In the box": "Phone, cable, 45 W adapter"
+    }
+  },
+  "phones": []
+}

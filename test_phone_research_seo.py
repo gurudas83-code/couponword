@@ -5,6 +5,8 @@ availability or factual truth of every upstream manufacturer specification.
 """
 from __future__ import annotations
 
+from python import new_phone_intake as intake
+
 import json
 import unittest
 from html.parser import HTMLParser
@@ -1497,7 +1499,7 @@ class ResearchSeoTests(unittest.TestCase):
         self.assertEqual({url for url in self.sitemap if url.startswith(under15)}, expected_under15)
         self.assertEqual(
             len([url for url in self.sitemap if url.startswith(SITE + HUB) and not url.startswith(under15)]),
-            len(self.selected) + 10 + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
+            len(self.selected) + 10 + len(intake.load()) + len(expected_under25),  # Motorola Signature 27 + 3 vivo Y best-seller details
         )
         self.assertFalse(any(url.startswith(market) and url != market for url in self.sitemap))
         self.assertNotIn(SITE + "/phones/india-sales-coverage-2026/", self.sitemap)
@@ -1517,7 +1519,7 @@ class ResearchSeoTests(unittest.TestCase):
     def test_no_unreviewed_records_silently_get_seo_pages(self):
         allowed = {slug_for(card) for card in self.selected}
         produced = {p.name for p in (PUBLIC / "phones").iterdir() if p.is_dir()}
-        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"})
+        self.assertEqual(produced, allowed | {"india-market-demand-q3-2026", "india-sales-coverage-2026", "new-india-mobiles", "motorola-signature-27", "under-25000", "under-15000", "upcoming-india", "vivo-x500-pro", "iphone-18-pro", "all"} | {intake.slug(e["name"]) for e in intake.load()})
         for page in (PUBLIC / "phones" / "india-market-demand-q3-2026").glob("*/index.html"):
             self.assertIn('name="robots" content="noindex,follow"', page.read_text(encoding="utf-8"))
         self.assertFalse((PUBLIC / "phones" / "apple-iphone-11" / "index.html").exists())

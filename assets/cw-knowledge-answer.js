@@ -22,7 +22,7 @@
     phone:"फोन मोबाइल स्मार्टफोन मोबाईल mobile smartphone phones mobiles fone phon", tv:"टीवी टेलीविजन टेलिविजन television tvs tivi teevee", earbuds:"ईयरबड्स ईयरबड इयरबड्स इयरबड एयरबड्स earbud earphones earphone headphones headphone ईयरफोन इयरफोन हेडफोन", buds:"बड्स बड bud", charger:"चार्जर adapter एडाप्टर", watch:"वॉच घड़ी smartwatch स्मार्टवॉच", laptop:"लैपटॉप", tablet:"टैबलेट टेबलेट tab", fridge:"फ्रिज",
     battery:"बैटरी बैट्री बेटरी batery battry batry betri", charging:"चार्जिंग charge चार्ज", camera:"कैमरा कैमरे कैमेरा camra kamra cemera kaimra photo फोटो photography picture तस्वीर", selfie:"सेल्फी", front:"फ्रंट", display:"डिस्प्ले स्क्रीन screen disply skrin", processor:"प्रोसेसर prosesar procesor chip चिप चिपसेट chipset", ram:"रैम", storage:"स्टोरेज memory मेमोरी", price:"कीमत दाम rate रेट प्राइस भाव kimat keemat daam dam prise", update:"अपडेट updates अपडेट्स", speaker:"स्पीकर speakers", sound:"साउंड आवाज़ awaz awaaz", gaming:"गेमिंग गेम game games गेम्स खेलने", weight:"वजन wajan vajan भारी", colour:"रंग कलर color colors colours rang", network:"नेटवर्क signal सिग्नल", design:"डिजाइन डिज़ाइन", size:"साइज़ साइज आकार saiz", port:"पोर्ट ports", box:"बॉक्स डिब्बे डिब्बा", sim:"सिम", android:"एंड्रॉयड एंड्रॉइड", zoom:"ज़ूम जूम", wireless:"वायरलेस", mic:"माइक microphone", jack:"जैक",
     inch:"इंच inches इन्च", feet:"फुट फीट फ़ुट foot ft", metre:"मीटर meter meters", door:"दूर दूरी distance duri", hour:"घंटे घंटा ghante ghanta hours",
-    difference:"फर्क अंतर फ़र्क fark farak antar diff", compare:"तुलना मुकाबला comparison muqabla tulna vs versus बनाम वर्सेस", better:"बेहतर behtar", meaning:"मतलब अर्थ matlab mtlb arth means", best:"बेस्ट सबसे sabse", biggest:"बड़ी बड़ा बड़े badi bada bade zyada ज्यादा सर्वाधिक highest largest most", cheapest:"सस्ता सस्ती सस्ते sasta sasti cheap", buy:"kharid खरीद खरीदूं खरीदना खरीदें लेना लूं लूँ kharidu kharidna lena lun lu", good:"अच्छा अच्छी अच्छे acha accha achha achi acchi",
+    difference:"फर्क अंतर फ़र्क fark farak antar diff", compare:"तुलना मुकाबला comparison muqabla tulna vs versus बनाम वर्सेस", better:"बेहतर behtar", meaning:"मतलब अर्थ matlab mtlb arth means", best:"बेस्ट सबसे sabse", cheapest:"सस्ता सस्ती सस्ते sasta sasti saste cheap lowest", fast:"tez तेज़ तेज teji fastest", biggest:"बड़ी बड़ा बड़े badi bada bade zyada ज्यादा सर्वाधिक highest largest most", cheapest:"सस्ता सस्ती सस्ते sasta sasti cheap", buy:"kharid खरीद खरीदूं खरीदना खरीदें लेना लूं लूँ kharidu kharidna lena lun lu", good:"अच्छा अच्छी अच्छे acha accha achha achi acchi",
     waterproof:"वॉटरप्रूफ वाटरप्रूफ watarproof", water:"पानी paani pani", android_:""
   };
   delete WORDS.android_;
@@ -183,7 +183,9 @@
       // "one plus" -> oneplus, "real me" -> realme, "i phone" -> iphone, "gorilla glass" stays.
       var text = " " + out.join(" ") + " ";
       text = text.replace(/ (?:one|1|वन) plus /g, " oneplus ").replace(/ real me /g, " realme ").replace(/ i phone /g, " iphone ").replace(/ ear (?:bud|buds|phone) /g, " earbuds ").replace(/ red ?mi /g, " redmi ").replace(/ i ?qoo /g, " iqoo ")
-        .replace(/ ip (\d\d) /g, " ip$1 ").replace(/ (\d) (?:g|जी) /g, " $1g ").replace(/ ([48]) (?:k|के) /g, " $1k ")
+        .replace(/ ip (\d\d) /g, " ip$1 ")
+        // "se" is also Hindi for "from": a phone only right after iPhone and before a question word.
+        .replace(/ iphone (?:se|एसई) (?:(?:2022|3) (?:iphone se 3 )?|(?=(?:ka|ki|ke|me|mein|का|की|के|में|मे|battery|camera|price) )|$)/g, " iphone se3 ").replace(/ (\d) (?:g|जी) /g, " $1g ").replace(/ ([48]) (?:k|के) /g, " $1k ")
         .replace(/ (?:refresh|रिफ्रेश|रिफ़्रेश) (?:price|lite|late|let|रेट|लेट) /g, " refresh hz ")
         .replace(/ earbuds jack /g, " jack ").replace(/ (?:storage|sd|एसडी|microsd|माइक्रो) (?:card|कार्ड) /g, " microsd ").replace(/ (?:frame|फ्रेम) price /g, " fps ").replace(/ (?:hz) hz /g, " hz ");
       text = text.replace(/ ([a-z]{1,2}) (\d{1,3}[a-z]?)(?= )(?! (?:gb|tb|mah|hz|inch|mp|w|watt|feet|metre|हजार|hajar|hazar|thousand|k|lakh|लाख|साल|saal|year) )/g, function (m, a, b) { return /^(?:in|at|of|to|me|se|ka|ki|ke|ko|rs|is|on|or|tv|hd|mp|gb|vs|by|up|mi|lg|vw|do|pe|ya|i|ii)$/.test(a) ? m : " " + a + b; });
@@ -353,7 +355,7 @@
     var SHEET = [
       [/ (nfc) /, "NFC", "NFC", /^nfc$/i, /\bnfc\b/i], [/ (esim|sim) /, "SIM", "SIM", /^sim|^sim slots/i, /\be?sim\b/i], [/ (microsd|expandable) /, "मेमोरी कार्ड", "memory card", /expan|sim slots/i, /micro ?sd|memory.card/i],
       [/ (jack|3\.5) /, "हेडफ़ोन जैक", "headphone jack", /headphone/i, /3\.5|headphone|jack/i], [/ (weight|gram|gm) /, "वज़न", "weight", /^weight$/i, /\d ?g\b/i], [/ (fingerprint|फिंगरप्रिंट) /, "फ़िंगरप्रिंट", "fingerprint reader", /fingerprint/i, /fingerprint/i],
-      [/ (box|डिब्बे) /, "डिब्बे में", "in the box", /in box|box/i, /in the .*box/i], [/ (speaker|sound|stereo) /, "स्पीकर", "speakers", /speaker/i, /speaker/i], [/ (nits|brightness|ब्राइटनेस|निट्स|sunlight|धूप|dhoop) /, "चमक", "brightness", /brightness/i, /nits/i],
+      [/ (box|डिब्बे) /, "डिब्बे के सामान", "what is in the box", /in box|box/i, /in the .*box/i], [/ (speaker|sound|stereo) /, "स्पीकर", "speakers", /speaker/i, /speaker/i], [/ (nits|brightness|ब्राइटनेस|निट्स|sunlight|धूप|dhoop) /, "चमक", "brightness", /brightness/i, /nits/i],
       [/ (wireless|वायरलेस|qi|qi2|magsafe) /, "वायरलेस चार्जिंग", "wireless charging", /wireless charging/i, /wireless|qi2|magsafe/i], [/ (ufs|emmc) /, "स्टोरेज की किस्म", "storage type", /storage (technology|type)/i, /ufs|emmc/i],
       [/ (ram) /, "RAM", "RAM", /physical ram|india memory|ram and storage|india versions/i, /\d ?gb/i], [/ (storage|128|256|512|variant|variants) /, "स्टोरेज", "storage", /storage options|india memory|ram and storage|india versions|physical ram/i, null],
       [/ (video|4k|वीडियो) /, "वीडियो", "video", /video/i, /4k|1080p/i], [/ (wifi|wi) /, "Wi-Fi", "Wi-Fi", /^wi-?fi/i, /wi-?fi/i], [/ (bluetooth|ब्लूटूथ) /, "Bluetooth", "Bluetooth", /^bluetooth/i, /bluetooth|\bbt ?\d/i],
@@ -596,8 +598,8 @@
       }), links: show.map(function (x) { return link(x.row, hi); }).concat([{label: hi ? (kind === "tv" ? "सभी टीवी" : "सभी ईयरबड्स") : (kind === "tv" ? "All TVs" : "All earbuds"), url: kind === "tv" ? (hi ? "/hi/tvs/" : "/tvs/") : "/accessories/earbuds-20/"}]), products: []};
     }
     /* "Which phone has the biggest battery", "IP69 phones", "7000 mAh phone". */
-    function filterPhones(q, hi) {
-      var t = q.text, tests = [], sort = null, label = [];
+    function filterPhones(q, hi, cap) {
+      var t = q.text, tests = [], sort = null, label = [], up = false;
       var brand = q.tokens.filter(function (w) { return FAMILY.test(w); })[0];
       var m = t.match(/ (\d{4,5}) mah /); if (m) { tests.push(function (r) { return fact(r, "mah") >= Number(m[1]); }); label.push(num(m[1]) + (hi ? " mAh या बड़ी बैटरी" : " mAh or bigger battery")); sort = "mah"; }
       var ip = t.match(/ ip(\d\d) /); if (ip) { tests.push(function (r) { return new RegExp("IP" + ip[1]).test(fact(r, "ip") || ""); }); label.push("IP" + ip[1]); }
@@ -611,15 +613,43 @@
         if (/ (battery|mah) /.test(t) && / biggest /.test(t)) { sort = "mah"; label.push(hi ? "सबसे बड़ी बैटरी (mAh)" : "biggest battery (mAh)"); }
         else if (/ (charging|fast) /.test(t)) { sort = "w"; label.push(hi ? "सबसे तेज़ चार्जिंग (W)" : "fastest charging (W)"); }
         else if (/ update /.test(t)) { sort = "sec"; label.push(hi ? "सबसे लंबे सिक्योरिटी अपडेट" : "longest security updates"); }
+        else if (/ (hz|refresh|smooth) /.test(t)) { sort = "hz"; label.push(hi ? "सबसे ज़्यादा रिफ्रेश रेट (Hz)" : "highest refresh rate (Hz)"); }
         if (sort) tests.push(function (r) { return fact(r, sort) > 0; });
       }
-      if (!tests.length) return null;
+      var cheapest = / cheapest /.test(t);
+      // "samsung ke kitne phone", "vivo ke phone dikhao": a brand alone is a list too.
+      var brandOnly = !tests.length && !cheapest && !cap && brand && !/ (?:best|camera|gaming|battery|display) /.test(t) && / (?:kitne|kitni|कितने|कितनी|list|लिस्ट|sabhi|sare|saare|सभी|सारे|dikhao|दिखाओ|how many|all) /.test(t);
+      var everything = !tests.length && !cheapest && !cap && !brand && has(q, "phone") && / (?:kitne|कितने|how many) /.test(t);
+      if (!tests.length && !cheapest && !brandOnly && !everything) return null;
+      if (/ (5g) /.test(t)) { tests.push(function (r) { return /5g/i.test(fact(r, "net") || ""); }); label.push("5G"); }
+      if (cheapest) { tests.push(function (r) { return !!r.p; }); sort = "price"; up = true; label.push(hi ? "सबसे कम देखा गया दाम" : "lowest price seen"); }
+      if (cap) { tests.push(function (r) { return r.p && r.p[0] <= cap; }); label.push(hi ? rupees(cap) + " तक" : "up to " + rupees(cap)); }
+      if (brand) { var shown = phones.filter(function (x) { return x.family.indexOf(brand) >= 0; })[0]; if (shown) label.unshift(shown.row.b); }
+      if (everything) label.push(hi ? "सभी फ़ोन" : "All phones");
+      var value = function (r) { return sort === "price" ? r.p[0] : fact(r, sort); };
       var rows = phones.filter(function (x) { return (!brand || x.family.indexOf(brand) >= 0) && tests.every(function (f) { return f(x.row); }); });
       if (!rows.length) return {kind: "list", paragraphs: [hi ? label.join(", ") + " वाला कोई फ़ोन हमारे रिकॉर्ड में नहीं मिला। हो सकता है ऐसा फ़ोन हो, पर उसका आँकड़ा यहाँ दर्ज नहीं है।" : "No phone in our records has " + label.join(", ") + ". One may exist, but we have not recorded it."], cards: [], links: [{label: hi ? "सभी फ़ोन" : "All phones", url: "/phones/all/"}], products: []};
-      rows = rows.slice().sort(function (a, b) { return (sort ? fact(b.row, sort) - fact(a.row, sort) : 0) || Number(b.row.u.indexOf("#") < 0) - Number(a.row.u.indexOf("#") < 0); });
+      rows = rows.slice().sort(function (a, b) { return (sort ? (value(b.row) - value(a.row)) * (up ? -1 : 1) : 0) || (cap && a.row.p && b.row.p ? a.row.p[0] - b.row.p[0] : 0) || Number(b.row.u.indexOf("#") < 0) - Number(a.row.u.indexOf("#") < 0); });
       var show = rows.slice(0, 5);
-      return {kind: "list", paragraphs: [hi ? label.join(", ") + ": हमारे रिकॉर्ड में " + rows.length + " फ़ोन। " + (sort ? "सबसे ज़्यादा वाले पहले:" : "कुछ नाम:") : label.join(", ") + ": " + rows.length + " phones in our records. " + (sort ? "Highest first:" : "Some of them:")],
+      return {kind: "list", paragraphs: [hi ? label.join(", ") + ": हमारे रिकॉर्ड में " + rows.length + " फ़ोन। " + (up || cap ? "दाम साथ लिखी तारीख के हैं, आज का दाम स्टोर पर देखें। " : "") + (up ? "सस्ते पहले:" : sort ? "सबसे ज़्यादा वाले पहले:" : "कुछ नाम:") : label.join(", ") + ": " + rows.length + " phones in our records. " + (up || cap ? "Prices are from the date shown; check today's price at the store. " : "") + (up ? "Cheapest first:" : sort ? "Highest first:" : "Some of them:")],
         cards: show.map(function (x) { return {name: x.row.n, feature: [power(x.row, hi), screen(x.row, hi), fact(x.row, "ip")].filter(Boolean).join(" · "), price: price(x.row, hi) || (hi ? "दाम: स्टोर पर देखें" : "Price: check the store")}; }), links: show.map(function (x) { return link(x.row, hi); }), products: []};
+    }
+    /* "Which phone is new", "upcoming phones": only launches the makers confirmed. */
+    function news(q, hi) {
+      if (!/ (?:naya|naye|nayi|नया|नये|नए|नयी|new|latest|upcoming|launch|launched|लॉन्च|लांच) /.test(q.text) && !/ (?:aane|आने) (?:wala|wale|वाला|वाले) /.test(q.text)) return null;
+      var brand = q.tokens.filter(function (t) { return FAMILY.test(t); })[0];
+      var rows = (knowledge.news || []).filter(function (r) { return !brand || fold(r.n).indexOf(brand) >= 0; });
+      if (!rows.length) return null;
+      var today = new Date().toISOString().slice(0, 10), out = rows.filter(function (r) { return r.d && r.d <= today; }).slice(0, 4), soon = rows.filter(function (r) { return !r.d || r.d > today; }).slice(0, 4), p = [];
+      if (out.length) p.push((hi ? "हाल में भारत में लॉन्च: " : "Recently launched in India: ") + out.map(function (r) { return r.n + " (" + date(r.d, hi) + ")"; }).join(", ") + (hi ? "।" : "."));
+      if (soon.length) p.push((hi ? "आने वाले, कंपनी ने पक्का किया है: " : "Coming, confirmed by the maker: ") + soon.map(function (r) { return r.n + " (" + (r.d ? date(r.d, hi) : /^\d{4}$/.test(r.w) ? r.w : hi ? "तारीख नहीं बताई" : "date not announced") + ")"; }).join(", ") + (hi ? "।" : "."));
+      return {kind: "news", paragraphs: p, cards: [], links: [{label: hi ? "नए और आने वाले फ़ोन" : "New and upcoming phones", url: "/phones/upcoming-india/"}].concat(out.map(function (r) { return {label: r.n, url: r.u}; }).filter(function (l) { return l.url !== "/phones/upcoming-india/"; })), products: []};
+    }
+    function spokenBudget(text) {
+      var m = text.match(/ (\d+(?:\.\d+)?) (हजार|hajar|hazar|hazaar|thousand|k|lakh|लाख) /);
+      if (m) return Number(m[1]) * (/lakh|लाख/.test(m[2]) ? 100000 : 1000);
+      m = text.match(/ (\d{2,3})k /); if (m) return Number(m[1]) * 1000;
+      m = text.replace(/ \d{4,5} mah /g, " ").match(/ (\d{4,6}) /); return m ? Number(m[1]) : 0;
     }
     function missing(q, hi) {
       // A model name was clearly said, but the site has no such model.
@@ -659,6 +689,14 @@
       var direct = bare ? null : [closest(bank, asked, .8), closest(bank, clean, .8)].filter(Boolean).sort(function (a, b) { return b.score - a.score; })[0];
       if (direct && direct.count >= 2 && !(named(q, phones).length + named(q, buds).length)) return done({kind: "guide", paragraphs: [direct.row[1]], cards: [], links: [{label: direct.row[0], url: direct.row[2]}], products: []});
 
+      // A budget with a measurable wish ("15000 में सबसे बड़ी बैटरी") is a list, not a guess.
+      var free = !budWord && !tvWord && !meaning && !named(q, phones).length;
+      if (free) {
+        var fresh = !budget && news(q, hi); if (fresh) return done(fresh);
+        var picked = budget || / (?:cheapest|kitne|कितने|sabhi|सभी|list|dikhao|दिखाओ|how many|all) /.test(text) ? filterPhones(q, hi, budget ? spokenBudget(text) : 0) : null;
+        if (picked) return done(picked);
+      }
+
       // 2. TV size by distance.
       var size = tvSize(q, hi); if (size) return done(size);
 
@@ -686,13 +724,13 @@
         if (buds.indexOf(one) >= 0 || tvs.indexOf(one) >= 0) return done(table(one, q, hi));
         var note = heardAs(q, [one], hi);
         if (list.leftover && list.leftover.length) note = [hi ? "\"" + list.leftover.join(" ") + "\" वाला मॉडल हमारी साइट पर नहीं है; सबसे पास " + one.row.n + " है।" : "The \"" + list.leftover.join(" ") + "\" version is not on our site; the closest is " + one.row.n + "."];
-        var fields = fieldsIn(q, [one]), faq = ownQuestion(one, q, hi, fields.length ? .78 : .5);
+        var fields = fieldsIn(q, [one]), plain = fields.length === 1 && fields[0][0] === "camera" && bag(q.raw).filter(function (w) { return one.tokens.indexOf(w) < 0; }).join() === "camera", faq = plain ? null : ownQuestion(one, q, hi, fields.length ? .78 : .5);
         if (faq) return done({kind: "faq", paragraphs: note.concat([one.row.n + " · " + faq.row[0], faq.row[1]]), cards: [], links: [link(one.row, hi)], products: [one]});
         var extra = SHEET.filter(function (f) { return f[0].test(q.text); }).slice(0, 2);
         if (extra.length && !fields.some(function (f) { return /^(price|front|uw|tele|ois)$/.test(f[0]); })) {
           var said = extra.map(function (f) {
             var v = sheet(one.row, f[3], f[4]);
-            return v ? one.row.n + ": " + f[hi ? 1 : 2] + " — " + v + (hi ? "।" : ".") : hi ? one.row.n + " में " + f[1] + " की जानकारी हमारे स्रोत में दर्ज नहीं है, इसलिए पक्का नहीं कहूँगा।" : "Our source does not record " + f[2] + " for " + one.row.n + ", so I cannot confirm it.";
+            return v ? one.row.n + ": " + f[hi ? 1 : 2] + " — " + v + (hi ? "।" : ".") : hi ? one.row.n + " के लिए " + f[1] + " की जानकारी हमारे स्रोत में दर्ज नहीं है, इसलिए पक्का नहीं कहूँगा।" : "Our source does not record " + f[2] + " for " + one.row.n + ", so I cannot confirm it.";
           });
           return done({kind: "spec", paragraphs: note.concat(said), cards: [], links: [link(one.row, hi)], products: [one]});
         }

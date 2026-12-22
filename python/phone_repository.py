@@ -166,7 +166,8 @@ def mark_same_phones(destination: Path) -> int:
 
 def _own_pages(destination: Path) -> list[dict]:
     """Published phone pages that the feeds do not carry, so none is left out."""
-    rows = list(STANDALONE)
+    from python.new_phone_intake import rows as new_phone_rows
+    rows = list(STANDALONE) + new_phone_rows()
     for model in json.loads(UNDER_15000.read_text(encoding="utf-8"))["models"]:
         name = re.sub(r"^moto g", "Moto G", model["name"]).replace("power", "Power")
         specs = model.get("specs") or {}

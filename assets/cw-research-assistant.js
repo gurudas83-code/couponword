@@ -335,6 +335,7 @@
   function niceLabel(label){var k=fold(String(label||"").replace(/_/g," "));return NICE[k]||label;}
   function displayName(card){
     var brand=String(card.brand||""),model=String(card.model||"");
+    if(card.canonical_name)return String(card.canonical_name);
     if(card.audit_display_name)return String(card.audit_display_name);
     return fold(model).indexOf(fold(brand)+" ")===0?model:(brand+" "+model).trim();
   }
@@ -423,7 +424,7 @@
           var card=item.card, ref=card.research_budget_reference;
           var fields=resultFields(card,request.query,2);
           var day=String(ref.checked_at).match(/\d{4}-\d{2}-\d{2}/);
-          return {name:[card.brand,card.model].join(" "),
+          return {name:displayName(card),
             feature:fields.map(function(field){return field.value;}).join(" · "),
             price:"₹"+ref.reference_price_inr.toLocaleString("en-IN")+" · "+ref.retailer+" पर "+(day?day[0]:ref.checked_at)+" को देखा गया"};
         }),
@@ -450,7 +451,7 @@
     var shopping=root.CouponWorldMobileResearch;
     visible.forEach(function(item) {
       var card=item.card||{}, fields=resultFields(card,request.query,2);
-      var name=((card.brand||"")+" "+(card.model||"")).trim();
+      var name=displayName(card);
       var isExact=!groups.identity||groups.exact.indexOf(item)>=0;
       paragraphs.push((groups.identity?(isExact?"सटीक मॉडल — ":"संबंधित विकल्प (अलग मॉडल) — "):"")+name+
         (fields.length?" — "+fields.map(function(f){return f.label+": "+f.value;}).join("; "):" — स्रोत-समर्थित विस्तृत विवरण अभी उपलब्ध नहीं है।"));
