@@ -1,4 +1,4 @@
-name: Read TV listing amounts including numeric strings, 22 Dec 2026
+name: Resolve one Samsung 43 inch check after HTTP 503, 22 Dec 2026
 on:
   push:
     branches: [dot/tv-store-check-20261222-once]
@@ -6,11 +6,11 @@ on:
 permissions: {}
 jobs:
   check:
-    if: github.repository == 'gurudas83-code/couponword' && github.run_attempt == 1 && github.event.before == '07a94ddd36f981e50d66ebb363b5d59d6b082b60'
+    if: github.repository == 'gurudas83-code/couponword' && github.run_attempt == 1 && github.event.before == '6aa00223890fe21aec518ef862ab6ee60a8e31bf'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check up to 27 distinct India TV listings using existing credits
+      - name: Check one unresolved Flipkart PID after a 503
         shell: bash
         env:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
@@ -29,36 +29,8 @@ jobs:
           from zoneinfo import ZoneInfo
 
           # Exact IDs from tv_retailer_quote_checks, tv_dated_price_checks and india_store_offer_notes.
-          targets = [
-              ["Flipkart","L55MC-IN","TVSHHNMYKPZEPHSF","110001"],
-              ["Flipkart","L55MC-FSMIN","TVSHNKCNFXBZQMCJ","110001"],
-              ["Flipkart","QA55QN80HAULXL","TVSHZHFPGMZM3SWC","110001"],
-              ["Flipkart","K-55XR80M2","TVSHBYPVBZYRE9ZU","110001"],
-              ["Flipkart","UA43UE81AFULXL","TVSHBCDQGHZKDQHN","110001"],
-              ["Flipkart","QA55QEF6AULXL","TVSHECAJ2HVHBMYH","110001"],
-              ["Flipkart","55C6K","TVSHCHSGGB8Q5YVW","110001"],
-              ["Flipkart","55P6L","TVSHM58EHYTMJ5QZ","110001"],
-              ["Flipkart","OLED55C6PLA","TVSHRC6FGFAU4HZB","110001"],
-              ["RelianceDigital","OLED55G6PLA","lg-139-cm-55-inches-oled-evo-ai-tv-g6-with-alpha-11-gen3-ai-processor-4k-vrr-165hz-hyper-radiant-rgb-tech-dolby-vision-atmos-flex-connect-2026-black-oled55g6pla-mq6ji7-10141504","110001"],
-              ["Flipkart","UA32H4500FUXXL","TVSHBCHTKTHN5GSM","110001"],
-              ["Flipkart","L43MB-AFIN","TVSHBPGHNUMXKUXZ","110001"],
-              ["Flipkart","QA55QN90FAULXL","TVSHBWJEFDJGFYAC","110001"],
-              ["Flipkart","L55MB-APIN","TVSHA75EDRTTY8QR","110001"],
-              ["Flipkart","UA55M2EHAULXL","TVSHMH5GTEE83U68","110001"],
-              ["Flipkart","K-55S25M2","TVSHJSSQ9AYHFGHJ","110001"],
-              ["Flipkart","K-55XR35M2","TVSHZH8DZMXYFDFP","110001"],
-              ["Flipkart","K-43S22M2","TVSHBYPVUQVUZHPT","110001"],
-              ["Flipkart","32HDGQMDDAQ","TVSHC5F6TMNNUVXM","110001"],
-              ["Flipkart","55E75Q","TVSHF74KVH8UYJXG","110001"],
-              ["Flipkart","32S5K","TVSHEZRY6ERGPPHJ","110001"],
-              ["RelianceDigital","OLED42C6PLA","lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501","110001"],
-              ["Croma","K-55XR35M2","323239","400049"],
-              ["Croma","K-55XR80M2","316374","400049"],
-              ["Croma","QA55QN80HAULXL","322451","400049"],
-              ["Croma","55C6K","315575","400049"],
-              ["Croma","75NU885","323188","400049"],
-          ]
-          assert len(targets) == len({(p, i) for p, c, i, pin in targets}) == 27
+          targets = [["Flipkart","UA43UE81AFULXL","TVSHBCDQGHZKDQHN","110001"]]
+          assert len(targets) == 1
           coords = {"110001": (28.6315, 77.2167), "400049": (19.105, 72.826)}
           def now():
               return datetime.now(ZoneInfo("Asia/Kolkata"))
