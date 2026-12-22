@@ -307,7 +307,20 @@ def build(output_root=None):
 
     rows = load_50_rows()
     destination = Path(output_root) if output_root else ROOT / "public"
-    updated = COMPACT_CHECKED
+    from datetime import datetime
+    from python.product_store_offer_notes import IST, load as store_notes
+    from python.tv_dated_prices import tv_dated_prices
+
+    # Keep both hub footers and dateModified aligned with the displayed checks.
+    today = datetime.now(IST).date().isoformat()
+    prices, notes = tv_dated_prices(), store_notes()
+    dates = [COMPACT_CHECKED, *(entry["checked"] for entry in SPEC_OVERRIDES)]
+    for row in rows:
+        code = row.get("code")
+        if code in prices:
+            dates.append(prices[code]["date"])
+        dates.extend(item["checked"] for item in notes.get(("tv", code), {}).get("prices", []))
+    updated = max(day for day in dates if day <= today)
     for lang in LANGS:
         publish_details(destination, rows, lang)
         publish_sizes(destination, rows, lang)

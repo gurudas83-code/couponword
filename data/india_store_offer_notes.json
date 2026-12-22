@@ -64,7 +64,10 @@
       "url": "https://www.croma.com/sony-bravia-3-ii-139-cm-55-inch-led-4k-ultra-hd-smart-google-tv-with-voice-assistant-2026-model-/p/323239",
       "store": "Croma",
       "pin": "400049",
-      "checked": "2026-12-21"
+      "checked": "2026-12-22",
+      "available_at_check": true,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:50:07+05:30"
     },
     {
       "kind": "tv",
@@ -75,18 +78,24 @@
       "url": "https://www.croma.com/sony-bravia-8-ii-139-7-cm-55-inch-oled-4k-ultra-hd-smart-google-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316374",
       "store": "Croma",
       "pin": "400049",
-      "checked": "2026-12-21"
+      "checked": "2026-12-22",
+      "available_at_check": false,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:50:09+05:30"
     },
     {
       "kind": "tv",
       "key": "QA55QN80HAULXL",
       "detail": "/tvs/samsung-qa55qn80haulxl/",
       "variant": "55″ · QA55QN80HAULXL",
-      "amount": 99990,
+      "amount": 94890,
       "url": "https://www.croma.com/samsung-qn80h-138-cm-55-inch-qled-4k-ultra-hd-smart-tizen-tv-with-samsung-vision-ai-companion-2026-model-/p/322451",
       "store": "Croma",
       "pin": "400049",
-      "checked": "2026-12-21"
+      "checked": "2026-12-22",
+      "available_at_check": false,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:50:12+05:30"
     },
     {
       "kind": "tv",
@@ -97,7 +106,10 @@
       "url": "https://www.croma.com/tcl-c6k-139-7-cm-55-inch-qd-mini-led-4k-ultra-hd-smart-google-tv-with-google-voice-assistant-2025-model-/p/315575",
       "store": "Croma",
       "pin": "400049",
-      "checked": "2026-12-21"
+      "checked": "2026-12-22",
+      "available_at_check": false,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:50:14+05:30"
     },
     {
       "kind": "earbuds",
@@ -152,7 +164,10 @@
       "url": "https://www.croma.com/lg-nanocell-ai-nu885-190-cm-75-inch-4k-ultra-hd-smart-webos-tv-with-intelligent-voice-recognition-2026-model-/p/323188",
       "store": "Croma",
       "pin": "400049",
-      "checked": "2026-12-21"
+      "checked": "2026-12-22",
+      "available_at_check": true,
+      "provider": "QuickCommerce",
+      "observed_at": "2026-12-22T11:50:17+05:30"
     }
   ],
   "bank": [
