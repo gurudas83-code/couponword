@@ -469,6 +469,16 @@
     "value": "MediaTek Helio G37",
     "source": "https://infinixmobiles.in/products/hot-30i",
     "checked": "2026-12-22"
+   },
+   "w": {
+    "value": 10,
+    "source": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895",
+    "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 90,
+    "source": "https://www.flipkart.com/infinix-hot-30i-glacier-blue-128-gb/p/itm8b42a43b35895",
+    "checked": "2026-12-22"
    }
   },
   "Samsung Galaxy S25": {
@@ -536,6 +546,57 @@
     "source": "https://www.oneplus.in/15/specs",
     "checked": "2026-12-22"
    }
+  },
+  "Infinix Hot 11": {
+   "mah": {
+    "value": 5200,
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.6,
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   },
+   "main": {
+    "value": 13,
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   },
+   "front": {
+    "value": 8,
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   },
+   "chip": {
+    "value": "MediaTek Helio G70",
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   },
+   "panel": {
+    "value": "IPS LCD",
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   },
+   "net": {
+    "value": "4G",
+    "source": "https://www.flipkart.com/infinix-hot-11-emerald-green-64-gb/p/itmd3fa090280783",
+    "checked": "2026-12-22"
+   }
+  },
+  "Ai+ Nova 2 5G": {
+   "inch": {
+    "value": 6.745,
+    "source": "https://www.flipkart.com/ai-nova-2-5g-blue-128-gb/p/itm149ae9e602599",
+    "checked": "2026-12-22"
+   }
+  },
+  "Boltt ACE 5G": {
+   "sec": {
+    "value": 4,
+    "source": "https://boltt.com/products/ace-5g",
+    "checked": "2026-12-22"
+   }
   }
  },
  "tried": {
@@ -590,6 +651,26 @@
   "Lava Bold N2 Lite": {
    "checked": "2026-12-22",
    "note": "lavamobiles.com overview does not state refresh rate"
+  },
+  "Infinix Hot 11": {
+   "checked": "2026-12-22",
+   "note": "Flipkart listing says only quick charging and gives no watts or refresh rate"
+  },
+  "Ai+ Nova 2 5G": {
+   "checked": "2026-12-22",
+   "note": "Charging differs by variant (10 W or 18 W) and Flipkart says 10 W, so it is left blank"
+  },
+  "Samsung Galaxy M04": {
+   "checked": "2026-12-22",
+   "note": "samsung.com/in pages and the Flipkart listing do not state charging watts or refresh rate"
+  },
+  "Samsung Galaxy M14 4G": {
+   "checked": "2026-12-22",
+   "note": "samsung.com/in support page has no specifications; Flipkart listing mixes in the 5G model's facts"
+  },
+  "Boltt ACE 5G": {
+   "checked": "2026-12-22",
+   "note": "boltt.com does not state charging watts"
   }
  }
 }

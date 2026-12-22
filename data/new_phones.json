@@ -22,5 +22,27 @@
       "In the box": "Phone, cable, 45 W adapter"
     }
   },
-  "phones": []
+  "phones": [
+    {
+      "name": "vivo V80 FE",
+      "brand": "vivo",
+      "maker_url": "https://www.vivo.com/in/products/param/v80-fe",
+      "checked_on": "2026-12-22",
+      "specs": {
+        "Processor": "MediaTek Dimensity 7400-Turbo",
+        "Display": "6.59-inch AMOLED, 2750 × 1260, up to 120 Hz",
+        "Battery": "7000 mAh typical",
+        "Main camera": "50 MP ZEISS with OIS",
+        "Rear cameras": "50 MP main + 50 MP ultrawide",
+        "Rear ultrawide": "50 MP",
+        "Optical stabilization": "OIS on the main camera",
+        "Front camera": "50 MP",
+        "Wired charging": "Up to 90 W",
+        "Ingress protection": "IP68 / IP69",
+        "Network": "5G",
+        "Software / security support": "OriginOS 7.0 on Android 17; 6 years of security updates",
+        "In the box": "Phone, charger, USB cable, eject tool, phone case, protective film (applied), warranty card"
+      }
+    }
+  ]
 }
