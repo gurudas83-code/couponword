@@ -23,6 +23,58 @@ class CheckLogicTests(unittest.TestCase):
         self.assertFalse(check_result("updates", {"security_years": 3}))
 
 
+class BudgetExampleTests(unittest.TestCase):
+    """₹21,000 P3 vs P3 Pro example: dated record when the listing exists, hidden otherwise."""
+
+    def items(self, **changes):
+        from python.smartphone_buying_guide import EXAMPLE
+        items = {k: dict(v, checked="2026-12-10") for k, v in EXAMPLE.items()}
+        for key, fields in changes.items():
+            if fields is None:
+                items.pop(key)
+            else:
+                items[key].update(fields)
+        return items
+
+    def test_current_record_shows_dated_example_in_both_languages(self):
+        from python.smartphone_buying_guide import budget_example
+        for hi in (False, True):
+            html = budget_example(hi, self.items())
+            self.assertIn('id="budget-example"', html)
+            self.assertIn("₹16,999", html)
+            self.assertIn("₹20,999", html)
+            self.assertEqual(html.count('<time datetime="2026-12-10">2026-12-10</time>'), 2)
+            self.assertIn("8 GB / 128 GB · Space Silver", html)
+            self.assertIn("8 GB / 128 GB · Nebula Glow", html)
+            self.assertNotIn("32", re.sub(r"<[^>]+>", " ", html))
+        hi_html = budget_example(True, self.items())
+        self.assertIn("₹21,000 का बजट: P3 और P3 Pro में किसे चुनें?", hi_html)
+        self.assertEqual(hi_html.count("realme ने सूचीबद्ध नहीं किया"), 3)  # P3 OIS + both ultrawide cells
+        self.assertNotIn("अल्ट्रावाइड नहीं है", hi_html)
+        self.assertIn("realme ने किसी में भी अल्ट्रावाइड सूचीबद्ध नहीं किया", hi_html)
+        en_html = budget_example(False, self.items())
+        self.assertIn("Not listed by realme (second lens is 2 MP)", en_html)
+        self.assertIn("does not freeze a moving subject", en_html)
+
+    def test_newer_price_keeps_the_older_dated_record(self):
+        from python.smartphone_buying_guide import budget_example
+        html = budget_example(False, self.items(p3={"price": 15499, "checked": "2027-01-05"},
+                                                p3pro={"price": 22999, "checked": "2027-01-05"}))
+        self.assertIn("₹16,999", html)
+        self.assertIn("₹20,999", html)
+        self.assertIn("older record, not today&#39;s price", html)
+        self.assertNotIn("₹22,999", html)
+        self.assertNotIn("2027-01-05", html)
+
+    def test_missing_or_changed_listing_hides_only_the_example(self):
+        from python.smartphone_buying_guide import budget_example
+        for changes in ({"p3pro": None}, {"p3": {"variant": "Comet Grey"}}, {"p3pro": {"ram": 12}},
+                        {"p3": {"url": "https://www.flipkart.com/other/p/itm0"}}):
+            for hi in (False, True):
+                self.assertEqual(budget_example(hi, self.items(**changes)), "", changes)
+        self.assertEqual(budget_example(False, "not a dict"), "")
+
+
 @unittest.skipUnless((PUBLIC / "guides/smartphone-buying-guide/index.html").is_file(), "build public/ first")
 class GuidePageTests(unittest.TestCase):
     def setUp(self):
@@ -102,6 +154,32 @@ class GuidePageTests(unittest.TestCase):
     def test_homepage_links_to_checker(self):
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/guides/smartphone-buying-guide/#chooser"', home)
+
+
+@unittest.skipUnless((PUBLIC / "data/phone_chooser.json").is_file(), "build public/ first")
+class BudgetExamplePageTests(unittest.TestCase):
+    """The whole EN/HI page still renders when the example record is missing; only the example goes."""
+
+    def test_built_pages_carry_the_dated_example(self):
+        for route in ("guides/smartphone-buying-guide", "hi/guides/smartphone-buying-guide"):
+            page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count('id="budget-example"'), 1, route)
+            self.assertLess(page.index('id="chooser"'), page.index('id="budget-example"'))
+            self.assertLess(page.index('id="budget-example"'), page.index('<section id="specs">'))
+
+    def test_page_renders_without_example_when_record_missing(self):
+        from unittest import mock
+        from python import curated_answer_guides
+        from python.smartphone_buying_guide import page
+        phones = json.loads((PUBLIC / "data/phone_chooser.json").read_text(encoding="utf-8"))["phones"]
+        items = {k: v for k, v in curated_answer_guides.ITEMS.items() if k != "p3pro"}
+        with mock.patch.object(curated_answer_guides, "ITEMS", items):
+            for hi in (False, True):
+                html = page(phones, PUBLIC, hi=hi)
+                self.assertNotIn('id="budget-example"', html)
+                self.assertIn('id="chooser"', html)
+                self.assertIn('<section id="specs">', html)
+                self.assertIn('id="faq"', html)
 
 
 if __name__ == "__main__":
