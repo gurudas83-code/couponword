@@ -1,4 +1,4 @@
-name: Check displayed TV listing prices once, 22 Dec 2026
+name: Read TV listing amounts including numeric strings, 22 Dec 2026
 on:
   push:
     branches: [dot/tv-store-check-20261222-once]
@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   check:
-    if: github.repository == 'gurudas83-code/couponword' && github.run_attempt == 1 && github.event.before == '8081483d885c065daa7165d5474cff5e60cefbd7'
+    if: github.repository == 'gurudas83-code/couponword' && github.run_attempt == 1 && github.event.before == '07a94ddd36f981e50d66ebb363b5d59d6b082b60'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -74,7 +74,16 @@ jobs:
                   return json.load(response)
 
           def money(value):
-              return value if type(value) in (int, float) and math.isfinite(value) and 0 < value < 2000000 else None
+              if type(value) not in (str, float, int):
+                  return None
+              raw = re.sub(r"^(?:₹|INR)\s*", "", str(value).strip())
+              if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?", raw):
+                  return None
+              price = float(raw.replace(",", ""))
+              return price if math.isfinite(price) and 0 < price < 2000000 else None
+
+          def field(item, key):
+              return str(item.get(key))[:14] if str(item.get(key)).lower() in ("true","false","yes","no","0","1","in_stock","out_of_stock","none") else "other"
 
           def product_info(item, platform, target):
               link = urlsplit(str(item.get("deeplink") or ""))
@@ -86,11 +95,11 @@ jobs:
               else:
                   correct = link.hostname in ("www.reliancedigital.in", "reliancedigital.in") and link.path.rstrip("/").endswith("/product/" + target)
               return dict(id_ok=pid == target, link_ok=correct, price=money(item.get("price")),
-                          mrp=money(item.get("mrp")), stock=item.get("available") is True,
+                          mrp=money(item.get("mrp")), stock=field(item, "available"), inventory=field(item, "inventory"), offer=money(item.get("offer_price")), selling=money(item.get("selling_price")), price_type=type(item.get("price")).__name__,
                           inr=item.get("currency") in (None, "", "INR", "₹"),
                           title=re.sub(r"[^a-zA-Z0-9 .()/-]", " ", str(item.get("name") or ""))[:110],
                           observed=re.sub(r"[^0-9A-Za-z .:+/-]", "", str(item.get("fetched_at") or ""))[:35],
-                          conditional=any(item.get(k) for k in ("conditional_price", "is_conditional", "is_bank_offer", "exchange_required")))
+                          conditional=any(item.get(k) for k in ("conditional_price", "is_conditional", "is_bank_offer", "exchange_required", "coupon_required", "card_required")))
 
           def run():
               if not os.getenv("QUICKCOMMERCE_API_KEY"):
@@ -106,7 +115,12 @@ jobs:
                   print("No available credits confirmed. No billable calls.")
                   return
               print("Preflight passed. Sufficient for all listings:", remaining >= len(targets))
+              unparsed = {}
+              attempted = 0
               for platform, code, item, pin in targets[:remaining]:
+                  if unparsed.get(platform, 0) >= 2:
+                      continue
+                  attempted += 1
                   if now().date().isoformat() != "2026-12-22":
                       break
                   lat, lon = coords[pin]
@@ -120,6 +134,9 @@ jobs:
                                  ok=result.get("status") == "success" and data.get("platform") == platform,
                                  requested_id_ok=str(data.get("item_id")) == item, count=len(entries),
                                  items=[product_info(it, platform, item) for it in entries[:2]])
+                      if entries and not any(v.get("price") or v.get("offer") or v.get("selling") for v in row["items"]):
+                          unparsed[platform] = unparsed.get(platform, 0) + 1
+                          row['product_fields'] = [k for k in entries[0] if re.fullmatch(r'[a-z_]{2,30}',k)]
                       print("TVROW", json.dumps(row), flush=True)
                       if result.get("credits_remaining") == 0 or result.get("status") != "success":
                           break
@@ -129,6 +146,10 @@ jobs:
                       if status in (401, 402, 403, 407, 423, 429):
                           break
                   time.sleep(1)
+              print("Attempted", attempted)
+              post = get("credits").get("summary", {}).get("total_available")
+              if type(post) is int and 0 <= remaining-post <= attempted:
+                  print("Credits used during this check:", remaining-post)
 
           if __name__ == "__main__":
               run()
