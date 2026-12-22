@@ -1,0 +1,266 @@
+"""Answer-first tops for the six pages with a real chance in search.
+
+Google showed the whole site 33 times in 87 days (Search Console, to 18 Dec
+2026). These pages hold something others lack: lab runtimes explained in
+Hindi, an honest account of why TV distance advice disagrees, and a measured
+A36/A56 verdict. Each opened with a price block; the answer now comes first
+and the prices sit lower, unchanged. Figures come from the recorded lab data
+and dated prices at build time.
+"""
+from __future__ import annotations
+
+import html
+import json
+import math
+import re
+from pathlib import Path
+
+from python.index_focus import REVISED, _table
+from python.phone_fact_pages import CSS, day, rupees
+
+esc = lambda v: html.escape(str(v), quote=True)
+EVIDENCE = Path(__file__).resolve().parents[1] / "data/mobile_independent_test_evidence.json"
+LG = "https://www.lg.com/in/magazine/55-vs-65-vs-75-tv-size-guide/"
+SAMSUNG = "https://www.samsung.com/uk/tvs/tv-buying-guide/what-size-tv-should-i-get/"
+BAJAJ = "https://www.bajajfinserv.in/bmall/televisions/75-inch-tv"
+LINK = lambda url, text: f'<a href="{url}" rel="nofollow noopener noreferrer">{text}</a>'
+
+
+def _file(root: Path, route: str) -> Path:
+    path = root / route.lstrip("/")
+    return path / "index.html" if route.endswith("/") else path
+
+
+# A comparison must fit a phone: the last column is usually the answer.
+STYLE = ("<style>#answer-first .pf-table{min-width:0;width:100%;table-layout:fixed}#answer-first .pf-table th,#answer-first .pf-table td{white-space:normal;overflow-wrap:anywhere;hyphens:none}"
+         "@media(max-width:600px){#answer-first .pf-table{font-size:.86rem}#answer-first .pf-table th,#answer-first .pf-table td{padding:.5rem .35rem}.tvguide .hero-stage,.tvguide .hero-triad{display:none}}"
+         "#home-questions{max-width:1120px;margin:1.5rem auto;padding:0 16px}#home-questions a{text-decoration:underline;line-height:2}</style>")
+
+
+def _block(heading: str, body: str) -> str:
+    return f'<section class="cw-topic" id="answer-first"><h2>{esc(heading)}</h2>{body}</section>'
+
+
+def retitle(markup: str, title: str, description: str, h1: str) -> str:
+    """New title, description and headline everywhere the old ones were repeated."""
+    old_title = re.search(r"<title>(.*?)</title>", markup, re.S).group(1)
+    old_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", markup, re.S).group(1)
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", old_h1)).strip()
+    markup = markup.replace(old_title, esc(title)).replace(f">{old_h1}</h1>", f">{esc(h1)}</h1>", 1)
+    if len(plain) > 12:
+        markup = markup.replace(plain, esc(h1))
+    markup = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?title" content=")[^"]*', lambda m: m.group(1) + esc(title), markup)
+    markup = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*', lambda m: m.group(1) + esc(description), markup)
+    markup = re.sub(r'("dateModified"\s*:\s*")[^"]*', lambda m: m.group(1) + max(REVISED, m.group(0)[-10:]), markup)
+    markup = re.sub(r"(<h1[^>]*>).*?</h1>", lambda m: m.group(1) + esc(h1) + "</h1>", markup, count=1, flags=re.S)
+    return markup.replace("</head>", ("" if CSS in markup else CSS) + STYLE + "</head>", 1)
+
+
+def lower_prices(markup: str, before: str) -> str:
+    """Move the price block, untouched, to just before a later landmark."""
+    found = (re.search(r'<div id="cw-front-prices".*?</section></div>(?=<p class="byline")', markup, re.S)
+             or re.search(r'<section id="cw-front-prices".*?</section>', markup, re.S))
+    if not found:
+        return markup
+    rest = markup[:found.start()] + markup[found.end():]
+    at = re.search(before, rest)
+    if not at or at.start() < found.start():
+        raise RuntimeError(f"No later place for the price block: {before}")
+    return rest[:at.start()] + found.group(0) + rest[at.start():]
+
+
+def after_h1(markup: str, block: str) -> str:
+    return markup.replace("</h1>", "</h1>" + block, 1)
+
+
+# --- TV distance ------------------------------------------------------------
+
+WIDTH = 16 / math.hypot(16, 9)  # screen width as a share of the diagonal
+
+
+def angle(diagonal: float, feet: float) -> int:
+    """How many degrees of the view a screen fills."""
+    return round(2 * math.degrees(math.atan(diagonal * WIDTH / 2 / (feet * 12))))
+
+
+def distance(diagonal: float, degrees: float) -> float:
+    """Feet from the screen at which it fills this many degrees."""
+    return round(diagonal * WIDTH / 2 / math.tan(math.radians(degrees / 2)) / 12, 1)
+
+
+def _feet(diagonal: float, hi: bool) -> list[str]:
+    ft = "फ़ुट" if hi else "ft"
+    return [f'{diagonal}{" इंच" if hi else "-inch"}', *(f"{distance(diagonal, a):g} {ft}" for a in (40, 32, 26))]
+
+
+def _distance_table(hi: bool, sizes) -> str:
+    head = (["TV", "सिनेमा जैसा (40°)", "रोज़ का TV (32°)", "आराम से (26°)"] if hi else ["TV", "Cinema feel (40°)", "Everyday TV (32°)", "Relaxed (26°)"])
+    return _table(head, [_feet(s, hi) for s in sizes], "TV से दूरी" if hi else "Viewing distance by TV size")
+
+
+def tv75(root: Path, hi: bool) -> None:
+    path = _file(root, "/hi/tvs/75-inch/" if hi else "/tvs/75-inch/")
+    markup = path.read_text("utf-8")
+    if hi:
+        title, h1 = "75 इंच TV कितनी दूरी से देखें? कमरे का साइज़ और मॉडल", "75 इंच TV के लिए कितनी दूरी चाहिए?"
+        description = "75 इंच TV के लिए 9 से 12 फ़ुट दूरी ज़्यादातर घरों में ठीक है। Samsung 7.5 और Bajaj 12–14 फ़ुट क्यों कहते हैं, और भारत के 4 मॉडल।"
+        body = (f"<p><strong>ज़्यादातर घरों में 9 से 12 फ़ुट।</strong> यह दूरी सोफ़े से स्क्रीन तक की है, दीवार से दीवार तक की नहीं। 9 फ़ुट से कम जगह हो तो 55 या 65 इंच देखें।</p>"
+                f"<h3>हर कंपनी अलग दूरी क्यों बताती है?</h3><p>{LINK(SAMSUNG, 'Samsung')} 7.5 फ़ुट कहता है, {LINK(LG, 'LG India')} 2.8 से 3.5 मीटर (करीब 9 से 11.5 फ़ुट), और {LINK(BAJAJ, 'Bajaj Finserv')} 12 से 14 फ़ुट। "
+                f"तीनों अलग एहसास की बात कर रहे हैं। 7.5 फ़ुट पर 75 इंच की स्क्रीन आपकी नज़र का {angle(75, 7.5)}° घेरती है, जैसे सिनेमा में। 12 फ़ुट पर वही स्क्रीन {angle(75, 12)}° घेरती है, जो समाचार और सीरियल के लिए आरामदेह है।</p>"
+                "<ul><li><strong>ज़्यादातर 4K फ़िल्में और गेम:</strong> 8 से 9 फ़ुट भी चलेगा।</li><li><strong>DTH, केबल और पुराने वीडियो:</strong> 10 फ़ुट या ज़्यादा रखें। पास से कम क्वालिटी वाला वीडियो धुंधला दिखता है।</li></ul>"
+                + _distance_table(True, (55, 65, 75)) + "<p>टेबल का हिसाब हमारा है: स्क्रीन की चौड़ाई और नज़र के कोण से निकाला गया। अपनी पसंद से थोड़ा आगे-पीछे कर सकते हैं।</p>"
+                '<p>खरीदने से पहले दरवाज़ा, लिफ़्ट और सीढ़ी भी नाप लें: स्क्रीन ही करीब 166 सेमी चौड़ी है, डिब्बा उससे बड़ा आता है।</p>')
+        markup = markup.replace("करीब 12 फ़ुट या उससे ज़्यादा दूरी पर 75 इंच से शुरुआत करें। नीचे 4 मॉडल हैं;", "नीचे 4 मॉडल हैं;")
+        landmark, heading = r"<h2>75 इंच के मॉडल</h2>", "सीधा जवाब"
+    else:
+        title, h1 = "75-inch TV viewing distance in feet, and models in India", "How far should you sit from a 75-inch TV?"
+        description = "Sit 9 to 12 ft from a 75-inch TV in most Indian homes. Why Samsung says 7.5 ft and Bajaj 12–14 ft, a distance table, and 4 models with prices."
+        body = (f"<p><strong>About 9 to 12 ft suits most homes.</strong> Measure from the sofa to the screen, not wall to wall. With less than 9 ft, look at 55 or 65 inches.</p>"
+                f"<h3>Why does every site give a different number?</h3><p>{LINK(SAMSUNG, 'Samsung')} says 7.5 ft, {LINK(LG, 'LG India')} says 2.8 to 3.5 m (about 9 to 11.5 ft) and {LINK(BAJAJ, 'Bajaj Finserv')} says 12 to 14 ft. "
+                f"They are describing different feelings. At 7.5 ft a 75-inch screen fills {angle(75, 7.5)}° of your view, like a cinema seat. At 12 ft it fills {angle(75, 12)}°, which is easier for news and serials.</p>"
+                "<ul><li><strong>Mostly 4K films and games:</strong> 8 to 9 ft works.</li><li><strong>DTH, cable and older videos:</strong> keep 10 ft or more. Low-quality video looks soft up close.</li></ul>"
+                + _distance_table(False, (55, 65, 75)) + "<p>The table is our own arithmetic from screen width and viewing angle. Move a little either way to taste.</p>"
+                "<p>Measure the door, lift and stairs too: the screen alone is about 166 cm wide, and the carton is bigger.</p>")
+        markup = markup.replace("Start with 75 inch at about 12 ft or more. Below are 4 models;", "Below are 4 models;")
+        landmark, heading = r"<h2>75-inch models</h2>", "Short answer"
+    markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body))
+    path.write_text(markup, "utf-8")
+
+
+def tv_choose(root: Path) -> None:
+    path = _file(root, "/tvs/how-to-choose/")
+    markup = path.read_text("utf-8")
+    title, h1 = "What size TV for my room? Distance in feet, LED vs QLED", "What size TV should you buy for your room?"
+    description = "6 ft away: 43 inch. 8 ft: 50–55. 10 ft: 65. 12 ft: 75. Then match the panel to your room’s light. A TV size table in feet for Indian homes."
+    body = ("<p><strong>Measure from the sofa to the wall where the TV goes.</strong> At 6 ft take 43 inches, at 8 ft 50 to 55, at 10 ft 65, at 12 ft 75. That is the relaxed end. If you watch mostly 4K films, one size bigger is fine.</p>"
+            + _distance_table(False, (43, 50, 55, 65, 75))
+            + f"<p>Brands disagree because they assume different viewing. {LINK(SAMSUNG, 'Samsung')} uses a cinema-like 40° view, so it puts a 55-inch TV at 5.5 ft. {LINK(LG, 'LG India')} says 1.8 to 2.3 m for 55 inches, about 6 to 7.5 ft. The table is our own arithmetic from screen width and angle.</p>"
+            "<ul><li><strong>Sun on the screen, lights on:</strong> QLED or Mini LED, and check reflections in the shop.</li><li><strong>Films at night, lights off:</strong> OLED has the deepest black.</li>"
+            "<li><strong>DTH and news all day:</strong> a good 4K LED is enough; spend the difference on size or sound.</li></ul>"
+            '<p><a href="/tvs/43-inch/">43-inch TVs</a> · <a href="/tvs/55-inch/">55-inch TVs</a> · <a href="/tvs/65-inch/">65-inch TVs</a> · <a href="/tvs/75-inch/">75-inch distance and models</a> · <a href="/tvs/tv-size-calculator/">Try your own room</a></p>')
+    markup = lower_prices(retitle(markup, title, description, h1), r'<section id="tv-finder"')
+    lead = "See the science, feel the difference, and decide with confidence. Size, light, technology and comfort—one guided experience."
+    if lead not in markup:
+        raise RuntimeError("TV guide banner changed; update focus_pages.tv_choose")
+    markup = markup.replace(lead, "6 ft away: 43 inches. 8 ft: 50 to 55. 10 ft: 65. 12 ft: 75. Films in 4K? Go one size up.", 1)
+    hero = re.search(r'<section class="world-hero">', markup)
+    # The headline sits inside a decorative banner, so the answer goes right under the banner.
+    at = markup.index('<div class="world-strap">', hero.end())
+    path.write_text(markup[:at] + _block("Size by distance", body) + markup[at:], "utf-8")
+
+
+# --- Galaxy A36 or A56 ------------------------------------------------------
+
+def _tests() -> dict[str, dict]:
+    models = {m["model_key"]: m["metrics"] for m in json.loads(EVIDENCE.read_text("utf-8"))["models"]}
+    out = {}
+    for short, key in (("a36", "samsung|galaxy a36 5g"), ("a56", "samsung|galaxy a56 5g")):
+        row = {}
+        for m in models[key]:
+            if m["protocol"] == "Notebookcheck Wi-Fi v1.3":
+                hours, minutes = map(int, re.match(r"(\d+)h (\d+)m", m["value"]).groups())
+                row["run"], row["url"] = hours * 60 + minutes, m["source_url"]
+            elif m["label"].startswith("Genshin"):
+                row["fps"] = float(m["value"])
+        out[short] = row
+    return out
+
+
+def _front_price(markup: str, name: str) -> tuple[int, str] | None:
+    """Price and day of the 8/128 version shown in the page's own price block."""
+    block = re.search(r'<section id="cw-front-prices".*?</section>', markup, re.S)
+    card = re.search(rf"<h3>[^<]*{name}[^<]*</h3>(.*?)(?=<h3>|</section>)", block.group(0), re.S) if block else None
+    found = re.search(r'cw-front-amount">₹([\d,]+)<.*?8 GB / 128 GB.*?datetime="(\d{4}-\d\d-\d\d)', card.group(1), re.S) if card else None
+    return (int(found.group(1).replace(",", "")), found.group(2)) if found else None
+
+
+def a36_a56(root: Path, hi: bool) -> None:
+    path = _file(root, ("/hi" if hi else "") + "/answers/galaxy-a36-vs-galaxy-a56/")
+    markup, t = path.read_text("utf-8"), _tests()
+    low, high = _front_price(markup, "A36"), _front_price(markup, "A56")
+    gap = t["a56"]["run"] - t["a36"]["run"]
+    clock = lambda m: f"{m // 60} घंटे {m % 60} मिनट" if hi else f"{m // 60} h {m % 60} min"
+    fps = lambda k: f'{t[k]["fps"]:g}'
+    known = bool(low and high and high[0] > low[0])
+    more = rupees(high[0] - low[0]) if known else ""
+    if hi:
+        title, h1 = "Samsung A36 vs A56: कौन सा लें? बैटरी, गेम और दाम का फ़र्क", "Samsung Galaxy A36 या A56: कौन सा लें?"
+        description = f"एक ही लैब टेस्ट में A56 की बैटरी {clock(gap)} ज़्यादा चली और गेम में फ़्रेम रेट लगभग दोगुना रहा। किसे A56 लेना चाहिए और किसका काम A36 से चल जाएगा।"
+        price = (f"<p>एक जैसे 8 GB / 128 GB वेरिएंट में A36 {rupees(low[0])} और A56 {rupees(high[0])} का दिखा, यानी A56 {more} महँगा (Flipkart, {day(max(low[1], high[1]), True)} को देखा)।</p>" if known else "")
+        body = (f"<p><strong>{'दाम का फ़र्क ' + more + ' के आसपास है तो A56 लें।' if known else 'दाम का फ़र्क थोड़ा हो तो A56 लें।'}</strong> लैब टेस्ट में उसकी बैटरी ज़्यादा चली और गेम कहीं बेहतर चला। बजट तंग है और काम कॉल, WhatsApp और वीडियो का है, तो A36 काफ़ी है।</p>{price}"
+                + _table(["क्या देखा", "Galaxy A36", "Galaxy A56"], [["Wi-Fi पर लगातार ब्राउज़िंग", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, सबसे ऊँची ग्राफ़िक्स", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
+                                                                      ["अल्ट्रावाइड कैमरा", "8 MP", "<strong>12 MP</strong>"], ["सिक्योरिटी अपडेट", "6 साल", "6 साल"], ["चार्जिंग", "45 W तक", "45 W तक"]], "A36 और A56 का फ़र्क")
+                + f"<p>बैटरी और गेम के नतीजे Notebookcheck के टेस्ट से हैं ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')})। उन्होंने यूरोप वाले यूनिट जाँचे और A36 का वेरिएंट 6 GB RAM वाला था, इसलिए भारत के फ़ोन में थोड़ा फ़र्क आ सकता है। हमने ये फ़ोन खुद नहीं चलाए।</p>"
+                "<ul><li><strong>A56 लें अगर:</strong> गेम खेलते हैं, दिन भर बाहर रहते हैं, या ग्रुप फ़ोटो ज़्यादा लेते हैं।</li><li><strong>A36 लें अगर:</strong> बचे पैसे से चार्जर और कवर लेना है। "
+                '<a href="/hi/guides/charger-in-box/">दोनों के डिब्बे में चार्जर नहीं आता</a>।</li></ul>')
+        landmark, heading = r'<section[^>]*>\s*<h2>पैसे देने से पहले</h2>', "सीधी बात"
+    else:
+        title, h1 = "Samsung Galaxy A36 vs A56: which should you buy in India?", "Samsung Galaxy A36 or A56: which should you buy?"
+        description = f"In the same lab test the A56 ran {clock(gap)} longer and nearly doubled the A36’s game frame rate. Who should pay more for it, and who is fine with the A36."
+        price = (f"<p>For the same 8 GB / 128 GB version we saw the A36 at {rupees(low[0])} and the A56 at {rupees(high[0])}, so the A56 cost {more} more (Flipkart, {day(max(low[1], high[1]))}).</p>" if known else "")
+        body = (f"<p><strong>{'Buy the A56 if the gap is around ' + more + '.' if known else 'Buy the A56 if the price gap is small.'}</strong> It lasted longer and ran games far better in lab tests. If money is tight and you mostly call, chat and watch videos, the A36 is enough.</p>{price}"
+                + _table(["What was checked", "Galaxy A36", "Galaxy A56"], [["Non-stop Wi-Fi browsing", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, highest graphics", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
+                                                                          ["Ultrawide camera", "8 MP", "<strong>12 MP</strong>"], ["Security updates", "6 years", "6 years"], ["Charging", "up to 45 W", "up to 45 W"]], "Galaxy A36 and A56 compared")
+                + f"<p>Battery and game results are from Notebookcheck’s tests ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')}). They used European units, and their A36 had 6 GB of RAM, so an Indian phone may differ a little. We have not used these phones ourselves.</p>"
+                "<ul><li><strong>Choose the A56 if</strong> you play games, are out all day, or take many group photos.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
+                '<a href="/guides/charger-in-box/">Neither has a charger in the box</a>.</li></ul>')
+        landmark, heading = r"<section[^>]*>\s*<h2>Before paying</h2>", "The short version"
+    markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body))
+    path.write_text(markup, "utf-8")
+
+
+# --- battery hours in Hindi -------------------------------------------------
+
+VOLT = 3.87
+# Average draw in watts: browsing from the page's own lab table, the rest rough, as its calculator says.
+USES = (("इंटरनेट चलाना (Wi-Fi)", .93, 1.31), ("वीडियो देखना", 1.0, 1.8), ("Maps से रास्ता देखना", 1.5, 3.0), ("भारी गेम", 3.0, 6.0))
+
+
+def hours(mah: int, low: float, high: float) -> str:
+    energy = mah * VOLT / 1000
+    return f"{round(energy / high)}–{round(energy / low)} घंटे"
+
+
+def battery(root: Path) -> None:
+    path = _file(root, "/hi/seo/battery-mah-vs-real-runtime.html")
+    markup = path.read_text("utf-8")
+    for low, high in ((USES[0][1], USES[0][2]),):
+        if f'data-lo="{low}" data-hi="{high}"' not in markup:
+            raise RuntimeError("Battery page draw figures changed; update focus_pages.USES")
+    title, h1 = "5000 mAh बैटरी कितने घंटे चलती है? 6000 और 7000 से तुलना", "5000 mAh बैटरी कितने घंटे चलती है?"
+    description = "5000 mAh बैटरी लगातार इंटरनेट पर करीब 15 से 21 घंटे चलती है, भारी गेम में 3 से 6 घंटे। 6000 और 7000 mAh का हिसाब, लैब टेस्ट और कैलकुलेटर।"
+    sizes = (5000, 6000, 7000)
+    body = (f"<p><strong>लगातार इंटरनेट चलाएँ तो करीब {hours(5000, *USES[0][1:])}, भारी गेम खेलें तो {hours(5000, *USES[3][1:])}।</strong> आम दिन में फ़ोन ज़्यादातर समय जेब में रहता है, इसलिए एक चार्ज में दिन निकल जाना आम बात है।</p>"
+            + _table(["काम", *(f"{s} mAh" for s in sizes)], [[n, *(hours(s, lo, hi) for s in sizes)] for n, lo, hi in USES], "बैटरी कितने घंटे चलेगी")
+            + "<p>पहली लाइन छह फ़ोनों के लैब टेस्ट से निकली है। बाकी तीन मोटा अनुमान हैं, टेस्ट नहीं। घंटे लगातार इस्तेमाल के हैं, फ़ुल चार्ज से बंद होने तक।</p>"
+            "<h3>5000 लें या 6000 mAh?</h3><p>फ़ोन एक जैसे हों तो 6000 mAh करीब 20% ज़्यादा चलेगा। पर अलग फ़ोन में यह उल्टा भी हो सकता है: नीचे के टेस्ट में 5,000 mAh वाला Galaxy A56, 6,000 mAh वाले POCO X7 Pro से थोड़ा ज़्यादा चला। इसलिए mAh के साथ उसी मॉडल का बैटरी टेस्ट देखें।</p>")
+    path.write_text(after_h1(retitle(markup, title, description, h1), _block("सीधा जवाब", body)), "utf-8")
+
+
+# --- links from the two home pages ------------------------------------------
+
+def home_links(root: Path) -> None:
+    english = (("/answers/galaxy-a36-vs-galaxy-a56/", "Galaxy A36 or A56: which should you buy?"), ("/guides/charger-in-box/", "Which phones come with a charger?"),
+               ("/tvs/how-to-choose/", "What size TV for my room?"), ("/tvs/75-inch/", "How far to sit from a 75-inch TV"))
+    hindi = (("/hi/seo/battery-mah-vs-real-runtime.html", "5000 mAh बैटरी कितने घंटे चलती है?"), ("/hi/answers/galaxy-a36-vs-galaxy-a56/", "Samsung A36 या A56: कौन सा लें?"),
+             ("/hi/guides/charger-in-box/", "किस फ़ोन के डिब्बे में चार्जर मिलता है?"), ("/hi/tvs/75-inch/", "75 इंच TV कितनी दूरी से देखें?"))
+    items = lambda rows, lang="": "".join(f'<li><a href="{u}"{lang}>{esc(n)}</a></li>' for u, n in rows)
+    for route, block in (("/", f'<section class="cw-topic" id="home-questions" aria-labelledby="homeQuestionsTitle"><h2 id="homeQuestionsTitle">Questions we can answer</h2><ul>{items(english)}{items(hindi[:1], " lang=" + chr(34) + "hi" + chr(34))}</ul></section>'),
+                         ("/hi/", f'<section class="cw-topic" id="home-questions"><h2>इन सवालों के जवाब</h2><ul>{items(hindi)}</ul></section>')):
+        path = _file(root, route)
+        markup = path.read_text("utf-8")
+        mark = markup.find('id="homeGuidesTitle"') if route == "/" else markup.find("</main>")
+        at = markup.rfind("<section", 0, mark) if route == "/" else mark
+        if mark < 0 or at < 0:
+            raise RuntimeError(f"No place for the question links on {route}")
+        path.write_text((markup[:at] + block + markup[at:]).replace("</head>", STYLE + "</head>", 1), "utf-8")
+
+
+def publish(root: Path) -> int:
+    for hi in (False, True):
+        tv75(root, hi)
+        a36_a56(root, hi)
+    tv_choose(root)
+    battery(root)
+    home_links(root)
+    return 6
