@@ -135,7 +135,7 @@ DIFFERENCES = {
 
 # Questions about Coupon World itself.
 SITE = (
-    ("about", "coupon world kya hai,site kya hai,website kya hai,साइट क्या है,वेबसाइट क्या है,what is coupon world,coupon world kaun,kis cheez ki website,kis cheej ki site,tum kaun ho,aap kaun ho,who are you,कूपन वर्ल्ड क्या है,यह साइट क्या है,ये साइट क्या है,तुम कौन हो,आप कौन हो,about this site",
+    ("about", "kisne banayi,kisne banaya,kisne banai,kiski website,kiski site,who made this,who owns,who runs,किसने बनाई,किसने बनाया,किसकी वेबसाइट,किसकी साइट,coupon world kya hai,site kya hai,website kya hai,साइट क्या है,वेबसाइट क्या है,what is coupon world,coupon world kaun,kis cheez ki website,kis cheej ki site,tum kaun ho,aap kaun ho,who are you,कूपन वर्ल्ड क्या है,यह साइट क्या है,ये साइट क्या है,तुम कौन हो,आप कौन हो,about this site",
      "Coupon World भारत के लिए फ़ोन, टीवी और ईयरबड्स की खरीद रिसर्च वाली साइट है। हम कंपनी के पेज से स्पेसिफिकेशन लेते हैं, स्रोत का लिंक देते हैं और दाम के साथ जाँच की तारीख लिखते हैं। आप किसी मॉडल का नाम, बजट या कोई टेक्निकल शब्द पूछ सकते हैं।",
      "Coupon World is a buying-research site for phones, TVs and earbuds in India. Specifications come from the makers' pages with a source link, and every price carries the date it was checked. Ask about a model, a budget or a technical word.",
      "/guides/about-coupon-world/"),

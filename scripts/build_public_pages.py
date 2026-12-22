@@ -773,6 +773,8 @@ def build(output: Path) -> Path:
     # One place that lists every researched phone (and the assistant's name -> page map).
     from python.x500_iphone_comparison import publish as publish_x500_iphone_comparison
     publish_x500_iphone_comparison(output)
+    from python.new_phone_intake import publish as publish_new_phones
+    print("New phones from the intake file:", publish_new_phones(output))
     from python.phone_repository import publish_repository
     publish_repository(output)
     # Search results use the same "one phone, one entry" list as /phones/all/.

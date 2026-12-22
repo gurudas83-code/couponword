@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from python.new_phone_intake import launches
+from python.phone_list_facts import _key, complete, feed_rows
 from python.assistant_glossary import DIFFERENCES, SITE, entries as glossary_entries
 
 ROUTE = "data/assistant_knowledge.json"
@@ -179,6 +181,27 @@ def _merge_questions(output: Path, url: str) -> dict:
     return result
 
 
+def _list_rows(output: Path) -> dict[str, dict]:
+    """Headline facts and box contents printed on the list of all phones."""
+    rows = {}
+    for anchor, card in re.findall(r'<article class="repo-phone"[^>]*\bid="([^"]+)"[^>]*>(.*?)</article>', page(output, "/phones/all/"), re.S):
+        box = re.search(r"<p>\s*In the box:(.*?)</p>", card, re.S)
+        rows[_key(anchor)] = {
+            "facts": [(text(a), text(b)) for a, b in re.findall(r"<li><span>(.*?)</span>(.*?)</li>", card, re.S)],
+            "box": re.sub(r"[.\s]*(?:Source|Box source)?[.\s]*$", "", text(box.group(1)))[:220] if box else ""}
+    return rows
+
+
+def _news() -> list[dict]:
+    """Phones launched or confirmed for India, newest first, then the undated ones."""
+    path = Path(__file__).resolve().parents[1] / "data/india_upcoming_phones.json"
+    rows = [{"n": m["name"], "d": m.get("launch_date") or "", "w": m.get("launch_window") or "", "u": "/phones/upcoming-india/"}
+            for m in json.loads(path.read_text(encoding="utf-8"))["models"]]
+    known = {_key(row["n"]) for row in rows}
+    rows += [dict(row, w="") for row in launches() if _key(row["n"]) not in known]
+    return sorted(rows, key=lambda row: row["d"], reverse=True)
+
+
 def collect(output: Path) -> dict:
     data = output / "data"
     directory = json.loads((data / "phone_directory.json").read_text(encoding="utf-8"))["phones"]
@@ -204,13 +227,14 @@ def collect(output: Path) -> dict:
         row = {"n": entry["name"], "b": entry["brand"], "u": url}
         facts = cards.get(key)
         if facts is None:
-            wanted = entry["name"].lower().replace(" 5g", "")
-            facts = next((v for k, v in cards.items() if k.replace("|", " ").replace(" 5g", "") == wanted), {})
+            wanted = _key(entry["name"])
+            facts = next((v for k, v in cards.items() if _key(k.replace("|", " ")) == wanted), {})
         if facts:
             row["s"] = facts
         price = _price(markup, observations.get(key, []), chooser.get(entry["name"]))
-        shown = listed.get(re.sub(r"[^a-z0-9]+", "-", entry["name"].lower()).strip("-"))
-        if shown and (not price or shown[2] >= price[2]) and not (price and 'id="cw-dated-phone-prices"' in markup):
+        shown = listed.get(re.sub(r"[^a-z0-9]+", "-", entry["name"].lower().replace("+", " plus ")).strip("-"))
+        # One rule everywhere: the newest check, and the lowest price of that day.
+        if shown and (not price or (shown[2], -shown[0]) > (price[2], -price[0])):
             price = shown
         if price:
             row["p"] = price
@@ -238,6 +262,20 @@ def collect(output: Path) -> dict:
         if kept is None or len(json.dumps(row)) > len(json.dumps(kept)):
             unique[name] = row
     phones = list(unique.values())
+    # What a page or feed states in words counts as known: "6,000 mAh typical"
+    # answers a battery question, a filter and a comparison alike.
+    feed, printed = feed_rows(output, _key), _list_rows(output)
+    for row in phones:
+        key = _key(row["n"])
+        facts = complete(row, printed.get(key, {}).get("facts", []), feed.get(key, []))
+        network = facts.get("net") or ("5G" if re.search(r"\b5G\b", row["n"]) else "")
+        if network:
+            facts["net"] = network
+        if facts:
+            row["s"] = facts
+        box = printed.get(key, {}).get("box")
+        if box and not any("box" in label.lower() for label in row.get("x", {})):
+            row.setdefault("x", {})["In the box"] = box
 
     index = json.loads((data / "home_search_index.json").read_text(encoding="utf-8"))
     tvs = []
@@ -297,6 +335,7 @@ def collect(output: Path) -> dict:
         "site": [{"id": i, "a": [x.strip().lower() for x in a.split(",")], "hi": hi, "en": en, "u": u}
                  for i, a, hi, en, u in SITE],
         "general": general,
+        "news": _news(),
     }
 
 

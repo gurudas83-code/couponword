@@ -31,6 +31,18 @@ MEGAPIXELS = r"(?<![\d.])(\d{1,3}(?:\.\d+)?)\s*MP\b"
 YEARS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 
 
+# A 4G and a 5G phone sold under one name: never share facts between them.
+SEPARATE_5G = {"lava-bold-n2-5g", "lava-virat-v1-5g"}
+
+
+def _key(name: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
+    slug = re.sub(r"^(\w+)-\1-", r"\1-", slug)
+    if slug in SEPARATE_5G:
+        return slug
+    return re.sub(r"-5g$", "", re.sub(r"-(?:midnight|frost|bahama)$", "", slug))
+
+
 def _rows(rows: list[tuple[str, str]], label: str) -> list[str]:
     return [value for name, value in rows if re.fullmatch(label, name.replace("ⓘ", "").strip(), re.I)]
 
@@ -144,6 +156,7 @@ def _ultrawide(rows):
 def _chip(rows):
     for value in _rows(rows, r"processor|chipset"):
         name = re.split(r"[,;(]", value)[0].strip().rstrip(".")
+        name = re.sub(r"\s+(?:Octa-core )?Processor$", "", name)
         if re.search(r"[A-Za-z]{3}", name) and not HEDGED.search(name) and len(name) <= 48:
             return name
     return None

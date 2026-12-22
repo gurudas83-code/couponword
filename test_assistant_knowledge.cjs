@@ -54,6 +54,21 @@ assert.match(words(ask("iphone 29 ki battery")), /दर्ज नहीं/);
 ["पंद्रह हजार में कैमरा फोन", "20000 me gaming phone", "camera phone under 20000"].forEach((q) => assert.equal(ask(q), null, q));
 // Words our own pages use are never "corrected" into something else.
 ["qe", "qh"].forEach((k) => knowledge.general[k].forEach((r) => assert.equal(engine.understand(r[0]).fixed.length, 0, r[0])));
+// A fact printed anywhere on the list of all phones is known to the assistant.
+const list = fs.readFileSync(path.join(root, "phones/all/index.html"), "utf8"), shown = {};
+for (const m of list.matchAll(/<article class="repo-phone"([^>]*)>.*?<h3>(?:<a[^>]*>)?([^<]+)/gs)) shown[m[2].replace(/&amp;/g, "&")] = Object.fromEntries([...m[1].matchAll(/data-(mah|w|hz)="(\d+)"/g)].map((a) => [a[1], a[2]]));
+[["mah", "ki battery kitni hai", (v) => Number(v).toLocaleString("en-IN")], ["w", "ki charging kitne watt ki hai", (v) => v + " W"], ["hz", "ka refresh rate kitna hai", (v) => v + " Hz"]].forEach(([key, question, value]) =>
+  share("known " + key, knowledge.phones.filter((p) => shown[p.n] && shown[p.n][key]), (p) => p.n + " " + question, (a, p) => named(a, p) && words(a).includes(value(shown[p.n][key])), .99));
+// Budget with a measurable wish, cheapest, brand and launch questions are answered from records.
+const cheap = ask("15000 ke andar sabse badi battery");
+assert.equal(cheap.kind, "list"); assert.match(words(cheap), /15,000/); assert(cheap.cards.length > 2);
+assert(ask("sabse sasta 5G phone").cards[0].price.includes("₹"));
+assert.match(words(ask("samsung ke kitne phone hain")), /Samsung/);
+assert.equal(ask("naya phone kaun sa aaya hai").kind, "news");
+assert.equal(ask("iphone se accha phone kaun sa hai"), null);
+assert.match(names(ask("iphone se ki battery")), /iPhone SE/);
+assert.match(words(ask("Lava Bold N2 5G ka processor")), /T8200/);
+assert.match(words(ask("Lava Bold N2 ki battery")), /5,000/);
 // Speech gives several guesses: the one naming a real phone wins.
 assert.equal(engine.pick(["सब संग ए छप्पन", "samsung a56"]), "samsung a56");
 // Every link the assistant can give exists in this build.

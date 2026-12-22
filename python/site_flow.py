@@ -17,10 +17,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 from python.assistant_knowledge import collect
-from python.phone_list_facts import complete, feed_rows
+from python.phone_list_facts import _key, complete, feed_rows
 
 SITE = "https://coupon-world.in"
-VERSION = "20261222b"
+VERSION = "20261222c"
 CSS = f'<link rel="stylesheet" href="/assets/cw-site-nav.css?v={VERSION}">'
 JS = f'<script defer src="/assets/cw-site-nav.js?v={VERSION}"></script>'
 ALL, ALL_HI = "/phones/all/", "/hi/phones/all/"
@@ -79,18 +79,6 @@ def _plain(markup: str) -> str:
 
 def _is_forward(markup: str) -> bool:
     return bool(re.search(r"http-equiv=[\"']?refresh", markup, re.I))
-
-
-# A 4G and a 5G phone sold under one name: never share facts between them.
-SEPARATE_5G = {"lava-bold-n2-5g", "lava-virat-v1-5g"}
-
-
-def _key(name: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
-    slug = re.sub(r"^(\w+)-\1-", r"\1-", slug)
-    if slug in SEPARATE_5G:
-        return slug
-    return re.sub(r"-5g$", "", re.sub(r"-(?:midnight|frost|bahama)$", "", slug))
 
 
 def _anchors(root: Path) -> dict[str, str]:
@@ -246,6 +234,25 @@ def adopt_pages(root: Path, phones: list[dict]) -> dict[str, str]:
     return detail
 
 
+def _newest_price(card: str, row: dict | None) -> str:
+    """Show the newest recorded price, the same one the assistant gives."""
+    known = (row or {}).get("p")
+    if not known:
+        return card
+    amount, store, day, variant = known
+    old = re.search(r'<p class="repo-price"([^>]*)>(.*?)</p>', card, re.S)
+    if old:
+        seen, dated = re.search(r"₹([\d,]+)", _plain(old.group(2))), re.search(r"\d{4}-\d\d-\d\d", old.group(2))
+        if seen and dated and (dated.group(0), -int(seen.group(1).replace(",", ""))) >= (day, -amount):
+            return card
+    digits = str(amount)
+    shown = digits if len(digits) < 4 else re.sub(r"(?<=\d)(?=(?:\d\d)+$)", ",", digits[:-3]) + "," + digits[-3:]
+    text = " · ".join(filter(None, [f"<strong>₹{shown}</strong>", esc(variant), esc(store), f'<time datetime="{day}">{day}</time>',
+                                    "Recorded price only. Confirm stock, delivery PIN and final total at the store."]))
+    fresh = f'<p class="repo-price"{old.group(1) if old else ""}>{text}</p>'
+    return card.replace(old.group(0), fresh, 1) if old else re.sub(r'(<a class="repo-open")', lambda m: fresh + m.group(1), card, count=1)
+
+
 def phone_lists(root: Path, phones: list[dict], detail: dict[str, str]) -> int:
     path = _file(root, ALL)
     markup = path.read_text("utf-8")
@@ -262,6 +269,7 @@ def phone_lists(root: Path, phones: list[dict], detail: dict[str, str]) -> int:
         if page_url and 'class="repo-open" href="/#' in card:
             card = re.sub(r"<h3>([^<]+)</h3>", rf'<h3><a href="{page_url}">\1</a></h3>', card, count=1)
             card = re.sub(r'<a class="repo-open" href="/#[^"]*">[^<]*</a>', f'<a class="repo-open" href="{page_url}">Full specifications →</a>', card, count=1)
+        card = _newest_price(card, row)
         return card.replace(" data-name=", _attributes(row, card, feed.get(_key(match.group(1)), ())) + " data-name=", 1)
 
     markup = re.sub(r'<article class="repo-phone" id="([^"]+)".*?</article>', tag, markup, flags=re.S)
