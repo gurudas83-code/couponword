@@ -160,7 +160,7 @@ def earbuds(root: Path) -> None:
             + f"<p>{names(no_anc)} do not cancel noise while you listen; their noise reduction is only for calls. All figures are the makers’ claims, not our tests.</p>")
     # Counts of our own fields and how-to steps held the answer below the first screen.
     markup = re.sub(r'<div class="cw-earbud-metrics">.*?</div>\s*<p class="cw-buying-steps">.*?</p>', "", markup, count=1, flags=re.S)
-    markup = retitle(markup, "20 earbuds in India compared: real battery with ANC on", "20 wireless earbuds sold in India, compared by battery with noise cancelling on, IP rating and codecs. See which have no real ANC. Maker figures, each linked.",
+    markup = retitle(markup, "20 earbuds in India compared: battery with ANC on", "20 wireless earbuds sold in India, compared by battery with noise cancelling on, IP rating and codecs. See which have no real ANC. Maker figures, each linked.",
                      "Which wireless earbuds should you buy?")
     markup = price_heading(lower_prices(markup, r'<nav class="cw-earbud-index"'), False)
     path.write_text(_after_hero(markup, _block("Pick by need", body)), "utf-8")
