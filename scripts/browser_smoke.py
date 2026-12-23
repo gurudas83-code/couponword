@@ -1369,16 +1369,16 @@ def run(root: Path):
                     more = page.locator("#ranking-more-phones summary")
                     more.press("Enter")
                     assert page.locator("#quality-ranking tbody tr:visible").count() == 24
-                    score = page.locator('button.cw-score-info[popovertarget="quality-score-8"]')
+                    score = page.locator('button.cw-score-info[popovertarget="quality-score-11"]')
                     score.press("Enter")
-                    panel = page.locator("#quality-score-8:popover-open")
+                    panel = page.locator("#quality-score-11:popover-open")
                     assert panel.locator("dt").count() == 9
                     assert "6.25 / 10.00" in panel.inner_text()
                     page.keyboard.press("Escape")
                     assert panel.count() == 0
                     more.press("Enter")
                     assert page.locator("#quality-ranking tbody tr:visible").count() == 5
-                    assert page.locator("#coupon-world-conclusion .cw-pick-price").count() == 2
+                    assert page.locator("#top-picks .cw-pick .cw-pick-price").count() == 5
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                     print(f"PASS {width}px English ₹30,000 rankings, hidden rows and score popup")
 

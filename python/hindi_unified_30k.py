@@ -4,6 +4,7 @@ from html import escape as esc
 import re
 from urllib.parse import urlsplit
 
+from python import under_30k_picks as picks
 from python.fiveg_30000_evidence import FLIPKART, OBSERVED, VERIFIED_CELLS, link
 
 # Editorial chipset classes, not benchmark scores. Everything uses the same
@@ -20,6 +21,22 @@ OVERRIDES = {
     ("realme|p3", "display_resolution"): "2400 x 1080",
     ("realme|p3", "rear_main_mp"): 50,
     ("oppo|reno12", "wired_charging_max_w"): 80,
+    # Read on the makers' India pages on 23 Dec 2026: poco.in/x7pro-spec,
+    # mi.com/in/product/redmi-note-15-5g, iqoo.com/in/products/z11x and vivo's India launch release.
+    ("poco|x7 pro", "security_support_years"): 4,
+    ("redmi|redmi note 15 5g", "security_support_years"): 6,
+    ("redmi|redmi note 15 5g", "ois"): "yes",
+    ("iqoo|z11x", "security_support_years"): 4,
+    ("vivo|t4x 5g", "security_support_years"): 3,
+    # Camera facts already on each phone's own page (phone_spec_completeness_reviews.json).
+    ("samsung|galaxy m47 5g", "rear_ultrawide_mp"): 5,
+    ("samsung|galaxy m17 5g", "rear_ultrawide_mp"): 5,
+    ("samsung|galaxy f16 5g", "rear_ultrawide_mp"): 5,
+    ("samsung|galaxy f16 5g", "rear_main_mp"): 50,
+    ("samsung|galaxy f16 5g", "ois"): "no",
+    ("realme|p4x", "rear_main_mp"): 50,
+    ("vivo|t5x 5g", "ois"): "no",
+    ("nothing|phone 2a", "ois"): "yes",
 }
 NAMES = {"poco|x7 pro": "POCO X7 Pro 5G", "realme|p3": "realme P3 5G",
          "realme|p4x": "realme P4x 5G", "vivo|t4x 5g": "vivo T4x 5G"}
@@ -27,6 +44,9 @@ NAMES = {"poco|x7 pro": "POCO X7 Pro 5G", "realme|p3": "realme P3 5G",
 
 def price_observation(card):
     key = card["model_key"]
+    newer = picks.checked(key)
+    if newer:
+        return newer
     if key in OBSERVED:
         amount, ram, storage, colour, path = OBSERVED[key]
         url = (FLIPKART + "realme-narzo-100x-5g-flash-orange-128-gb/p/itm66836fc8ecc5e"
@@ -50,8 +70,8 @@ def price_observation(card):
     return amount, ram, storage, "", when[0], shop, url
 
 
-def score_components(card, observation, maker_url, *, hi=True):
-    t = lambda hindi, english: hindi if hi else english
+def confirmed(card, maker_url):
+    """Reader for facts that the maker's own page supports."""
     key = card["model_key"]
     specs = card.get("specifications") or {}
 
@@ -64,6 +84,13 @@ def score_components(card, observation, maker_url, *, hi=True):
             return VERIFIED_CELLS[key, metric][0]
         fact = specs.get(field) or {}
         return fact.get("value") if maker_url(fact.get("source_url")) else None
+
+    return val
+
+
+def score_components(card, observation, maker_url, *, hi=True):
+    t = lambda hindi, english: hindi if hi else english
+    val = confirmed(card, maker_url)
 
     def number(field):
         v = val(field)
@@ -138,9 +165,8 @@ def display_date(value):
     return value
 
 
-def price_html(observed):
-    amount, _, _, _, date, shop, url = observed
-    return link(url, f"₹{amount:,}", retail=True) + f'<small class="cw-dated-store">{esc(shop)}<br>{esc(display_date(date))}</small>'
+def price_html(observed, hi=True, key=""):
+    return picks.store_cell(observed, hi=hi, key=key)
 
 
 STYLES = """
@@ -193,7 +219,7 @@ def recommendation(ranked):
     return next((row for row in ranked if row[1]["model_key"] == "poco|x7 pro"), ranked[0])
 
 
-def ranking_table(ranked, *, name_for, phone_url, hi=True):
+def ranking_table(ranked, *, name_for, phone_url, maker_url, hi=True):
     t = lambda hindi, english: hindi if hi else english
     winner_key = recommendation(ranked)[1]["model_key"]
     lines = []
@@ -212,7 +238,7 @@ def ranking_table(ranked, *, name_for, phone_url, hi=True):
         colour_note = f" · {esc(colour)}" if colour else ""
         lines.append(
             f'<tr{row_class}><td>{order}</td><th scope="row">{link(phone_url(card), title)}'
-            f'<small>{ram}/{storage} GB{colour_note}</small> {choice}</th><td>{price_html(observed)}</td>'
+            f'<small>{ram}/{storage} GB{colour_note}</small> {choice}{picks.skip_reasons(card, observed, confirmed(card, maker_url), hi=hi)}</th><td>{price_html(observed, hi, card["model_key"])}</td>'
             f'<td><strong class="cw-mark">{mark(total)}/10</strong> <button type="button" class="cw-score-info"'
             f' popovertarget="{pid}" aria-label="{esc(title, quote=True)}: {t("स्कोर का हिसाब", "score breakdown")}">ⓘ</button>'
             f'<div popover id="{pid}" class="cw-score-panel" role="region" aria-label="{esc(title, quote=True)}{t(" का स्कोर", " score")}">'
@@ -224,7 +250,7 @@ def ranking_table(ranked, *, name_for, phone_url, hi=True):
         return (
             f'<table class="cw-unified-table" aria-label="{label}">'
             f'<thead><tr><th scope="col">{t("रैंक", "Rank")}</th><th scope="col">{t("फ़ोन और वेरिएंट", "Phone and variant")}</th>'
-            f'<th scope="col">{t("दर्ज दाम", "Recorded price")}</th><th scope="col">{t("कुल अंक", "Score")}</th></tr></thead><tbody>'
+            f'<th scope="col">{t("दाम", "Price")}</th><th scope="col">{t("कुल अंक", "Score")}</th></tr></thead><tbody>'
             + "".join(entries) + '</tbody></table>'
         )
 
@@ -243,9 +269,9 @@ def ranking_table(ranked, *, name_for, phone_url, hi=True):
 
 
 def above_budget(above, *, name_for, phone_url, hi=True):
-    rows = [f'<li>{link(phone_url(card), name(card, name_for))} · {price_html(obs)}</li>'
+    rows = [f'<li>{link(phone_url(card), name(card, name_for))} · {price_html(obs, hi)}</li>'
             for card, obs in above]
-    return (f'<div id="above-budget"><h3>{"बजट से ऊपर" if hi else "Above budget"}</h3><ul>' + "".join(rows) + '</ul></div>') if rows else ""
+    return (f'<div id="above-budget"><h3>{"पिछली जाँच में बजट से ऊपर" if hi else "Above budget at our last check"}</h3><ul>' + "".join(rows) + '</ul></div>') if rows else ""
 
 
 def quick_answer(ranked, name_for, *, hi=True):
@@ -253,7 +279,7 @@ def quick_answer(ranked, name_for, *, hi=True):
         return ""
     def brief(row):
         total, card, observation, _ = row
-        return f'{name(card, name_for)} ({mark(total)}/10 · ₹{observation[0]:,})'
+        return f'{name(card, name_for)} ({mark(total)}/10{" · " + shown if (shown := picks.amount(observation)) else ""})'
     budget = next((row for row in ranked if row[1]["model_key"] == "realme|p3"), None)
     result = f'इस सूची में {brief(ranked[0])} सबसे आगे है।' if hi else f'{brief(ranked[0])} leads this ranking.'
     if budget and budget is not ranked[0]:
@@ -261,26 +287,5 @@ def quick_answer(ranked, name_for, *, hi=True):
     return result
 
 
-def conclusion(ranked, *, name_for, phone_url, hi=True):
-    def pick(card, observed):
-        amount, _, _, _, date, shop, url = observed
-        model = link(phone_url(card), name(card, name_for))
-        return (f'<strong>{model}</strong> <span class="cw-pick-price">({link(url, f"₹{amount:,}", retail=True)}'
-                f' · {esc(shop)} · {esc(display_date(date))})</span>')
-
-    _, winner, price, _ = recommendation(ranked)
-    overall = (f'<p><strong>तेज़ परफॉर्मेंस:</strong> {pick(winner, price)}। '
-               '1.5K AMOLED और 90 W चार्जिंग इसकी खासियत हैं।</p>'
-               if winner["model_key"] == "poco|x7 pro" else f'<p>{pick(winner, price)}।</p>')
-    budget = next((row for row in ranked if row[1]["model_key"] == "realme|p3"), None)
-    if not hi:
-        overall = (f'<p><strong>For faster performance:</strong> {pick(winner, price)}. '
-                   'It also has a 1.5K AMOLED screen and up to 90 W charging.</p>'
-                   if winner["model_key"] == "poco|x7 pro" else f'<p>{pick(winner, price)}.</p>')
-        value = (f'<p><strong>For a lower budget:</strong> {pick(budget[1], budget[2])}. '
-                 'Spend less and still get an AMOLED screen and a 6,000 mAh battery.</p>') if budget else ""
-        return '<section id="coupon-world-conclusion"><h2>Coupon World recommendations</h2>' + overall + value + '</section>'
-    value = "" if not budget else (f'<p><strong>कम बजट:</strong> {pick(budget[1], budget[2])}। '
-                                   'कम खर्च में AMOLED स्क्रीन और 6,000 mAh की बैटरी।</p>')
-    return ('<section id="coupon-world-conclusion"><h2>Coupon World की सिफ़ारिश</h2>'
-            + overall + value + '</section>')
+def top_picks(ranked, *, name_for, phone_url, hi=True):
+    return picks.picks_html(ranked, name=lambda card: name(card, name_for), phone_url=phone_url, hi=hi)

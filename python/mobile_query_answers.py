@@ -1015,7 +1015,9 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
         return ''
     head=('बजट और पसंद बदलने पर क्या बदलता है' if hi else 'What changes if you bend the conditions')
     note=('ये गिनतियाँ तारीख़ वाली पुरानी कीमतों पर आधारित हैं, आज के ऑफ़र पर नहीं।' if hi else 'These counts use dated price references, not today\'s offers.')
-    return f'<section class="answer-step"><h2>{head}</h2><ul>'+''.join(f'<li>{esc(x)}</li>' for x in out)+f'</ul><p>{note}</p>{budget_extra}</section>'
+    if budget_extra:
+        note=''  # the ₹30,000 page shows no counts here
+    return f'<section class="answer-step"><h2>{head}</h2><ul>'+''.join(f'<li>{esc(x)}</li>' for x in out)+f'</ul>'+(f'<p>{note}</p>' if note else '')+f'{budget_extra}</section>'
 
 def amoled_decision_guide(rows, hi):
     """Help readers choose between phones that already meet the screen requirements."""
@@ -1436,7 +1438,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     target_query = norm(g["query"]) == TARGET_5G_30000
     samsung_pair = norm(g["query"]) == "samsung galaxy a36 vs galaxy a56" or set(g.get("pair", ())) == {"samsung|galaxy a36 5g", "samsung|galaxy a56 5g"}
-    reviewed = "2026-12-13" if target_query or samsung_pair else REVIEWED
+    reviewed = "2026-12-23" if target_query else "2026-12-13" if samsung_pair else REVIEWED
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
@@ -1679,17 +1681,24 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                                                                maker_url=maker_url, name_for=display_model_title))
     budget_extra = ""
     if target_query and rows and ranked:
+        # The answer and the picks come first; the page menu follows them.
+        quick = body[body.index('<section id="answer-quick"'):]
+        body = body[:-len(quick)]
+        opening = body[:body.index('<p class="answer-lead">')]
+        body = (opening + quick + unified_30k.top_picks(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
+                + body[len(opening):])
         budget_extra = unified_30k.above_budget(above, name_for=display_model_title, phone_url=score_phone, hi=hi)
         heading = "₹30,000 से कम: फ़ोनों की रैंकिंग" if hi else "Phone rankings under ₹30,000"
-        ranking_note = ("दाम सिर्फ़ ₹30,000 की सीमा के लिए है, अंक देने के लिए नहीं। पुरानी और नई जाँच साथ हैं; "
-                        "तारीख़ दाम के नीचे है। ⓘ में आठ हिस्सों के अंक और उनका आधार देखें। "
-                        "अपुष्ट स्पेक के अंक नहीं जोड़े हैं; यह फ़ोन टेस्ट का नतीजा नहीं है।" if hi else
-                        "Price determines eligibility under ₹30,000, not the score. Each price shows its check date. "
-                        "Select ⓘ to see the eight scoring factors and their evidence. Unconfirmed specs earn no points; "
+        ranking_note = ("अंक दाम से नहीं, स्पेक्स से मिलते हैं। दाम तभी लिखा है जब पिछले सात दिन में देखा हो; "
+                        "बाकी के लिए दुकान का लिंक है। सब फ़ोन पिछली जाँच में ₹30,000 से कम थे। ⓘ में आठ हिस्सों के अंक और उनका आधार देखें। "
+                        "अपुष्ट स्पेक के अंक नहीं जोड़े हैं, इसलिए ऊपर की कोई पसंद यहाँ नीचे भी हो सकती है; यह फ़ोन टेस्ट का नतीजा नहीं है।" if hi else
+                        "The score comes from specifications, not price. An amount appears only if we saw it in the last seven days; "
+                        "otherwise the link opens the store page. Every phone here was under ₹30,000 at our last check. "
+                        "Select ⓘ to see the eight scoring factors and their evidence. Unconfirmed specs earn no points, so a pick above can rank lower here; "
                         "these scores are not hands-on test results.")
         body += (f'<section class="answer-numbers" id="{compare_id}"><h2>{heading}</h2>'
                  f'<p>{ranking_note}</p>'
-                 + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
+                 + unified_30k.ranking_table(ranked, name_for=display_model_title, phone_url=score_phone, maker_url=maker_url, hi=hi)
                  + '</section>')
     elif battery_camera_en and rows:
         from python.battery_camera_20k_hi import table_spec
@@ -2372,8 +2381,6 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
     if sources:
         body+=(f'<section><h2>{"इस जवाब के लिए देखे गए स्रोत" if hi else "Background sources for this answer"}</h2><ul>'
                +''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a></li>' for label,url in sources)+'</ul></section>')
-    if target_query and rows and ranked:
-        body += unified_30k.conclusion(ranked, name_for=display_model_title, phone_url=score_phone, hi=hi)
     if existing:
         body+=f'<p><a href="{("/hi" if hi else "")+existing}">{"इस बजट की पूरी गाइड पढ़ें" if hi else "Read the established budget guide"}</a></p>'
     return body
@@ -2492,11 +2499,11 @@ def publish_answers(destination):
                 if hi and buyer_query == "phone for bgmi under 30000":
                     search_summary = "₹30,000 तक BGMI फ़ोन चुनें: स्क्रीन के Hz, गेम में 90 FPS का विकल्प और लंबे मैच में मापा FPS अलग-अलग जाँचें।"
                 if hi and buyer_query == TARGET_5G_30000:
-                    search_summary = ("₹30,000 से कम के 5G फ़ोन: realme NARZO 100x और POCO X7 Pro की बैटरी, स्क्रीन और 13 दिसंबर को दर्ज कीमतें देखें। कम बजट के विकल्प भी तुलना में हैं।")
+                    search_summary = ("₹30,000 से कम में 5 साफ़ पसंद: तेज़ चिप, छह साल के अपडेट, बड़ी बैटरी, पानी से बचाव और कम बजट। हर फ़ोन किसे नहीं लेना चाहिए, ये भी जानें।")
                 if not hi and buyer_query == TARGET_5G_30000:
-                    search_summary = ("Compare 24 Indian 5G phone variants under ₹30,000. See dated retailer prices, score breakdowns, "
-                                      "and Coupon World’s performance and lower-budget picks.")
-                latest=student.REVIEWED if student_focus else ("2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/5g-mobile-under-25000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
+                    search_summary = ("Five clear picks under ₹30,000: fast chip, six years of updates, big battery, water rating and small budget. "
+                                      "Plus who should skip each of 24 phones.")
+                latest=student.REVIEWED if student_focus else ("2026-12-23" if route(g) == "/answers/5g-mobile-under-30000/" else "2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/5g-mobile-under-25000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
                 if gaming_focus:
                     search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi
                                     else "Compare gaming phones under ₹30,000 by chipset, GPU, physical RAM, exact dated prices and sustained gaming tests.")

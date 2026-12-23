@@ -52,8 +52,15 @@ class AuditRoutes(unittest.TestCase):
         self.assertNotIn("Galaxy F70 Pro 5G", comparison)
         rows = re.findall(r'<tr(?: class="[^"]+")?><td>.*?</tr>', comparison, re.S)
         self.assertEqual(len(rows), 24)
-        self.assertEqual(comparison.count("13 Dec 2026"), 7)
-        self.assertEqual(comparison.count("03 Nov 2026"), 17)
+        # An amount needs a check from the last seven days; otherwise a store link.
+        from python.under_30k_picks import fresh
+        for row in rows:
+            cell = re.search(r'<td>(<a href="https://[^"]+"[^>]*>([^<]+)</a><small class="cw-dated-store">(.*?)</small>)</td>', row)
+            if "₹" in cell.group(2):
+                self.assertTrue(fresh(cell.group(3).split("<br>")[1]), cell.group(1))
+            else:
+                self.assertEqual(cell.group(2), "यहाँ दाम देखें")
+        self.assertNotIn("Nov 2026", comparison)
         self.assertEqual(comparison.count('class="cw-recommended-row"'), 1)
         self.assertEqual(comparison.count('class="cw-budget-pick-row"'), 1)
         budget = re.search(r'<tr class="cw-budget-pick-row">.*?</tr>', remaining, re.S).group()
@@ -66,10 +73,9 @@ class AuditRoutes(unittest.TestCase):
             self.assertTrue(href.startswith(("/hi/phones/", "/phones/")))
             self.assertNotIn("#", href)
             self.assertIn(f'<link rel="canonical" href="https://coupon-world.in{href}"', read(href))
-            self.assertRegex(row, r'<a href="https://www\.(?:flipkart\.com|reliancedigital\.in|amazon\.in)/[^"]+"[^>]*>₹[\d,]+</a>')
+            self.assertRegex(row, r'<a href="https://www\.(?:flipkart\.com|reliancedigital\.in|amazon\.in)/[^"]+"[^>]*>(?:₹[\d,]+|यहाँ दाम देखें)</a>')
         above = re.search(r'<div id="above-budget">.*?</div>', hi, re.S).group()
         self.assertIn("Galaxy F70 Pro 5G", above)
-        self.assertIn("₹37,999", above)
         self.assertIn("बजट से ऊपर", above)
         reno = read("/hi/phones/model-specs/oppo-reno12/")
         self.assertIn("80 W SUPERVOOC", reno)
@@ -88,7 +94,7 @@ class AuditRoutes(unittest.TestCase):
             # Same model, same retailer, price and date, same eight factors and points.
             for pattern in (r'<td>([0-9]+)</td>',
                             r'<th scope="row"><a href="[^"]+"[^>]*>([^<]+)</a><small>([^<]+)</small>',
-                            r'<td>(<a href="https://.*?</small>)</td>',
+                            r'<td><a href="(https://[^"]+)"',
                             r'<strong class="cw-mark">([^<]+)</strong>',
                             r'<dd>([\d.]+) / ([\d.]+)</dd>'):
                 before, after = re.findall(pattern, hi_row), re.findall(pattern, en_row)
@@ -96,14 +102,16 @@ class AuditRoutes(unittest.TestCase):
                 self.assertEqual(before, after, pattern)
             dest = re.search(r'<th scope="row"><a href="([^"]+)"', en_row).group(1)
             self.assertTrue(dest.startswith(("/hi/phones/", "/phones/")))
-            self.assertIn(f'<link rel="canonical" href="https://coupon-world.in{dest}"', read(dest))
+            page, _, anchor = dest.partition("#")
+            self.assertIn(f'<link rel="canonical" href="https://coupon-world.in{page}"', read(page))
+            if anchor:
+                self.assertIn(f'id="{anchor}"', read(page))
         en_above = re.search(r'<div id="above-budget">.*?</div>', en, re.S).group()
         self.assertIn("Galaxy F70 Pro 5G", en_above)
-        self.assertIn("₹37,999", en_above)
         self.assertIn("Above budget", en_above)
-        self.assertIn("POCO X7 Pro 5G (8.70/10 · ₹23,999) leads this ranking.", en)
-        self.assertIn("realme P3 5G (6.25/10 · ₹16,999)", en)
-        self.assertIn('id="coupon-world-conclusion"', en)
+        self.assertIn("POCO X7 Pro 5G (9.40/10", en)
+        self.assertIn("realme P3 5G (6.25/10", en)
+        self.assertIn('id="top-picks"', en)
         self.assertNotIn('class="buyer-decision-rail"', en)
         related = en.split('id="related-heading"', 1)[1].split("</aside>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', related),
@@ -112,32 +120,27 @@ class AuditRoutes(unittest.TestCase):
     def test_hindi_30k_quick_answer_and_nav_show_actual_ranked_picks(self):
         s = read(ROUTES[3])
         quick = s.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("POCO X7 Pro 5G (8.70/10 · ₹23,999)", quick)
-        self.assertIn("realme P3 5G (6.25/10 · ₹16,999)", quick)
+        self.assertIn("POCO X7 Pro 5G (9.40/10", quick)
+        self.assertIn("realme P3 5G (6.25/10", quick)
         self.assertIn('href="#answer-compare">सभी 24 फ़ोनों की रैंकिंग देखें', quick)
         self.assertIn('href="#answer-compare"><strong>फ़ोनों की रैंकिंग</strong>', s)
         self.assertIn('href="#answer-compare">रैंकिंग</a>', s)
         self.assertEqual(s.count('id="answer-compare"'), 1)
-        c = s.split('id="coupon-world-conclusion"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(c.count('<span class="cw-pick-price">('), 2)
-        self.assertEqual(c.count('13 Dec 2026)</span>'), 2)
+        self.assertLess(s.index('id="answer-quick"'), s.index('id="top-picks"'))
+        self.assertLess(s.index('id="top-picks"'), s.index('id="answer-compare"'))
 
     def test_hindi_30k_conclusion_links_exact_internal_model_page(self):
         s = read(ROUTES[3])
         self.assertIn("<h1>₹30,000 से कम के बेस्ट 5G फ़ोन: कीमत और तुलना</h1>", s)
-        conclusion = s.split('id="coupon-world-conclusion"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('href="/hi/phones/poco-x7-pro/"', conclusion)
-        self.assertIn("₹23,999", conclusion)
-        self.assertIn("13 Dec 2026", conclusion)
-        self.assertIn('href="/hi/phones/model-specs/realme-p3/"', conclusion)
-        self.assertIn("₹16,999", conclusion)
-        self.assertEqual(conclusion.count("13 Dec 2026"), 2)
-        self.assertIn("MOBH7YZ9PPS9ZCNF", conclusion)
+        picks = s.split('id="top-picks"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(picks.count('class="cw-pick"'), 5)
+        self.assertEqual(picks.count("न लें अगर"), 5)
+        self.assertIn('href="/hi/phones/poco-x7-pro/"', picks)
+        self.assertIn('href="/hi/phones/realme-p3/"', picks)
         self.assertNotIn('class="buyer-decision-rail"', s)
         related = s.split('id="related-heading"', 1)[1].split("</aside>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', related),
                          ["/hi/seo/phones-under-20000.html", "/hi/answers/5g-mobile-under-25000/"])
-        self.assertLess(s.index('id="coupon-world-conclusion"'), s.index('id="related-heading"'))
         self.assertIn('name="robots" content="noindex,follow"', read("/hi/phones/model-specs/realme-p3/"))
 
     def test_hindi_rating_breakdowns_are_clickable_and_sum_to_the_displayed_total(self):
