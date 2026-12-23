@@ -16,6 +16,8 @@ NOINDEX = re.compile(r'<meta[^>]+name="robots"[^>]+noindex', re.I)
 REFRESH = re.compile(r'http-equiv=["\']?refresh', re.I)
 # Exact pages published outside the phone directory feed.
 STANDALONE = (("vivo X500 Pro", "/phones/vivo-x500-pro/"),)
+# Earbuds whose own page answers more than the shared list does.
+OWN_PAGE = {"OnePlus Buds Pro 3": "/accessories/earbuds-20/eb12/"}
 EXTRA_TERMS = ((re.compile(r"\b(?:fold|flip|razr)", re.I), "foldable folding"),)
 
 
@@ -59,7 +61,7 @@ def entries(output: Path) -> list[dict]:
         noise = " ".join(str(s["value"]) for s in row["specifications"] if "ANC" in s["label"])
         terms = "noise cancelling anc" if noise and not re.search(r"\bno\b", noise, re.I) else ""
         url = "/accessories/earbuds-20/" if kind == "earbuds" and row["model"] in page else "/accessories/"
-        add(name, url, kind, terms)
+        add(name, OWN_PAGE.get(name, url), kind, terms)
 
     for pattern in GUIDE_GLOBS:
         for path in sorted(output.glob(pattern)):

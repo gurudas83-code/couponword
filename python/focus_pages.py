@@ -193,12 +193,23 @@ def _tests() -> dict[str, dict]:
     return out
 
 
-def _front_price(markup: str, name: str) -> tuple[int, str] | None:
-    """Price and day of the 8/128 version shown in the page's own price block."""
+def _front_price(markup: str, name: str) -> tuple[int, str, str] | None:
+    """Price, date and colour from one exact 8/128 Flipkart row recorded as in stock."""
     block = re.search(r'<section id="cw-front-prices".*?</section>', markup, re.S)
     card = re.search(rf"<h3>[^<]*{name}[^<]*</h3>(.*?)(?=<h3>|</section>)", block.group(0), re.S) if block else None
-    found = re.search(r'cw-front-amount">₹([\d,]+)<.*?8 GB / 128 GB.*?datetime="(\d{4}-\d\d-\d\d)', card.group(1), re.S) if card else None
-    return (int(found.group(1).replace(",", "")), found.group(2)) if found else None
+    if not card:
+        return None
+    for row in card.group(1).split("</li>"):
+        found = re.search(
+            r'cw-front-amount">₹([\d,]+)</strong>\s*·\s*'
+            r'<a href="https://(?:www\.)?flipkart\.com/[^"]+"[^>]*>Flipkart</a>'
+            r'<span class="cw-front-store-note">8 GB / 128 GB · (?!check |रंग )([^<·]*[^<·\s]) · '
+            r'<time datetime="(\d{4}-\d\d-\d\d)">[^<]*</time> · In stock when checked(?: · |</span>)',
+            row,
+        )
+        if found:
+            return int(found.group(1).replace(",", "")), found.group(3), found.group(2)
+    return None
 
 
 def a36_a56(root: Path, hi: bool) -> None:
@@ -208,29 +219,28 @@ def a36_a56(root: Path, hi: bool) -> None:
     gap = t["a56"]["run"] - t["a36"]["run"]
     clock = lambda m: f"{m // 60} घंटे {m % 60} मिनट" if hi else f"{m // 60} h {m % 60} min"
     fps = lambda k: f'{t[k]["fps"]:g}'
-    known = bool(low and high and high[0] > low[0])
+    known = bool(low and high and low[1] == high[1] and high[0] > low[0])
     more = rupees(high[0] - low[0]) if known else ""
-    near = known and high[0] - low[0] <= 5000
     if hi:
         title, h1 = "Samsung A36 vs A56: कौन सा लें? बैटरी, गेम और दाम का फ़र्क", "Samsung Galaxy A36 या A56: कौन सा लें?"
-        description = f"एक ही लैब टेस्ट में A56 की बैटरी {clock(gap)} ज़्यादा चली और गेम में फ़्रेम रेट लगभग दोगुना रहा। किसे A56 लेना चाहिए और किसका काम A36 से चल जाएगा।"
-        price = (f"<p>एक जैसे 8 GB / 128 GB वेरिएंट में A36 {rupees(low[0])} और A56 {rupees(high[0])} का दिखा, यानी A56 {more} महँगा (Flipkart, {day(max(low[1], high[1]), True)} को देखा)। रंग और दिन बदलने पर दाम थोड़ा अलग मिल सकता है।</p>" if known else "")
-        body = (f"<p><strong>{'₹5,000 तक ज़्यादा दे सकते हैं तो A56 लें।' if near else 'दाम का फ़र्क थोड़ा हो तो A56 लें।'}</strong> लैब टेस्ट में उसकी बैटरी ज़्यादा चली और गेम कहीं बेहतर चला। बजट तंग है और काम कॉल, WhatsApp और वीडियो का है, तो A36 काफ़ी है।</p>{price}"
+        description = f"Notebookcheck की समान Wi-Fi टेस्ट विधि में A56 की बैटरी {clock(gap)} ज़्यादा चली और गेम में फ़्रेम रेट लगभग दोगुना रहा। किसे A56 लेना चाहिए और किसका काम A36 से चल जाएगा।"
+        price = (f"<p>एक जैसे 8 GB / 128 GB वेरिएंट में A36 ({low[2]}) {rupees(low[0])} और A56 ({high[2]}) {rupees(high[0])} का दिखा, यानी A56 {more} महँगा (Flipkart, {day(max(low[1], high[1]), True)} को देखा)। रंग और दिन बदलने पर दाम थोड़ा अलग मिल सकता है। ये दर्ज लिस्टिंग दाम हैं, आज का चेकआउट नहीं।</p>" if known else "")
+        body = (f"<p><strong>A56 पर ज़्यादा खर्च तभी करें जब भारी गेम या अल्ट्रावाइड कैमरा आपके काम का हो।</strong> कॉल, WhatsApp और वीडियो के लिए A36 से शुरू करें। सिर्फ़ बैटरी के लिए ज़्यादा देने से पहले अपने उपयोग जैसा टेस्ट देखें।</p>{price}"
                 + _table(["क्या देखा", "Galaxy A36", "Galaxy A56"], [["Wi-Fi पर लगातार ब्राउज़िंग", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, सबसे ऊँची ग्राफ़िक्स", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
                                                                       ["अल्ट्रावाइड कैमरा", "8 MP", "<strong>12 MP</strong>"], ["सिक्योरिटी अपडेट", "6 साल", "6 साल"], ["चार्जिंग", "45 W तक", "45 W तक"]], "A36 और A56 का फ़र्क")
                 + f"<p>बैटरी और गेम के नतीजे Notebookcheck के टेस्ट से हैं ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')})। उन्होंने यूरोप वाले यूनिट जाँचे और A36 का वेरिएंट 6 GB RAM वाला था, इसलिए भारत के फ़ोन में थोड़ा फ़र्क आ सकता है। हमने ये फ़ोन खुद नहीं चलाए।</p>"
-                "<ul><li><strong>A56 लें अगर:</strong> गेम खेलते हैं, दिन भर बाहर रहते हैं, या ग्रुप फ़ोटो ज़्यादा लेते हैं।</li><li><strong>A36 लें अगर:</strong> बचे पैसे से चार्जर और कवर लेना है। "
+                "<ul><li><strong>A56 लें अगर:</strong> भारी गेम खेलते हैं या अक्सर वाइड ग्रुप फ़ोटो लेते हैं।</li><li><strong>A36 लें अगर:</strong> बचे पैसे से चार्जर और कवर लेना है। "
                 '<a href="/hi/guides/charger-in-box/">दोनों के डिब्बे में चार्जर नहीं आता</a>।</li></ul>')
         landmark, heading = r'<section[^>]*>\s*<h2>पैसे देने से पहले</h2>', "सीधी बात"
     else:
         title, h1 = "Samsung Galaxy A36 vs A56: which should you buy in India?", "Samsung Galaxy A36 or A56: which should you buy?"
-        description = f"In the same lab test the A56 ran {clock(gap)} longer and nearly doubled the A36’s game frame rate. Who should pay more for it, and who is fine with the A36."
-        price = (f"<p>For the same 8 GB / 128 GB version we saw the A36 at {rupees(low[0])} and the A56 at {rupees(high[0])}, so the A56 cost {more} more (Flipkart, {day(max(low[1], high[1]))}). Another colour or day can cost a little less or more.</p>" if known else "")
-        body = (f"<p><strong>{'Buy the A56 if you can pay up to ₹5,000 more.' if near else 'Buy the A56 if the price gap is small.'}</strong> It lasted longer and ran games far better in lab tests. If money is tight and you mostly call, chat and watch videos, the A36 is enough.</p>{price}"
+        description = f"In Notebookcheck’s matched Wi-Fi test protocol, the A56 ran {clock(gap)} longer and nearly doubled the A36’s game frame rate. Who should pay more for it, and who is fine with the A36."
+        price = (f"<p>For the same 8 GB / 128 GB version we saw the A36 ({low[2]}) at {rupees(low[0])} and the A56 ({high[2]}) at {rupees(high[0])}, so the A56 cost {more} more (Flipkart, {day(max(low[1], high[1]))}). Colours and dates can change the price. These are recorded listing prices, not today’s checkout total.</p>" if known else "")
+        body = (f"<p><strong>Pay extra for the A56 if demanding games or its ultrawide camera matter to you.</strong> Start with the A36 for calls, messaging and video. If battery life alone matters, compare a test that matches your usage before paying more.</p>{price}"
                 + _table(["What was checked", "Galaxy A36", "Galaxy A56"], [["Non-stop Wi-Fi browsing", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, highest graphics", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
                                                                           ["Ultrawide camera", "8 MP", "<strong>12 MP</strong>"], ["Security updates", "6 years", "6 years"], ["Charging", "up to 45 W", "up to 45 W"]], "Galaxy A36 and A56 compared")
                 + f"<p>Battery and game results are from Notebookcheck’s tests ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')}). They used European units, and their A36 had 6 GB of RAM, so an Indian phone may differ a little. We have not used these phones ourselves.</p>"
-                "<ul><li><strong>Choose the A56 if</strong> you play games, are out all day, or take many group photos.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
+                "<ul><li><strong>Choose the A56 if</strong> you play demanding games or often take wide group photos.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
                 '<a href="/guides/charger-in-box/">Neither has a charger in the box</a>.</li></ul>')
         landmark, heading = r"<section[^>]*>\s*<h2>Before paying</h2>", "The short version"
     markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body))
@@ -290,7 +300,8 @@ def battery(root: Path) -> None:
 
 def home_links(root: Path) -> None:
     english = (("/answers/galaxy-a36-vs-galaxy-a56/", "Galaxy A36 or A56: which should you buy?"), ("/guides/charger-in-box/", "Which phones come with a charger?"),
-               ("/tvs/how-to-choose/", "What size TV for my room?"), ("/tvs/75-inch/", "How far to sit from a 75-inch TV"))
+               ("/tvs/how-to-choose/", "What size TV for my room?"), ("/tvs/75-inch/", "How far to sit from a 75-inch TV"),
+               ("/accessories/earbuds-20/eb12/", "OnePlus Buds Pro 3: what works with your phone?"))
     hindi = (("/hi/seo/battery-mah-vs-real-runtime.html", "5000 mAh बैटरी कितने घंटे चलती है?"), ("/hi/answers/galaxy-a36-vs-galaxy-a56/", "Samsung A36 या A56: कौन सा लें?"),
              ("/hi/guides/charger-in-box/", "किस फ़ोन के डिब्बे में चार्जर मिलता है?"), ("/hi/tvs/75-inch/", "75 इंच TV कितनी दूरी से देखें?"))
     items = lambda rows, lang="": "".join(f'<li><a href="{u}"{lang}>{esc(n)}</a></li>' for u, n in rows)
@@ -298,7 +309,7 @@ def home_links(root: Path) -> None:
                          ("/hi/", f'<section class="cw-topic" id="home-questions"><h2>इन सवालों के जवाब</h2><ul>{items(hindi)}</ul></section>')):
         path = _file(root, route)
         markup = path.read_text("utf-8")
-        mark = markup.find('id="homeGuidesTitle"') if route == "/" else markup.find("</main>")
+        mark = markup.find('id="researchCategoriesTitle"') if route == "/" else markup.find("</main>")
         at = markup.rfind("<section", 0, mark) if route == "/" else mark
         if mark < 0 or at < 0:
             raise RuntimeError(f"No place for the question links on {route}")
