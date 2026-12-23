@@ -14,7 +14,7 @@ from python.tv_50_live_page import (
 SITE = "https://coupon-world.in"
 SIZE_GUIDES = {
     32: ("करीब 5 फ़ुट की दूरी से शुरू करें।", "क्या 32 इंच TV छोटे बेडरूम में ठीक है?", "छोटे कमरे में स्क्रीन और स्टैंड की चौड़ाई नापें। पास से बैठते हैं तो रेज़ोल्यूशन भी देखें।"),
-    42: ("42 इंच TV 4 से 6 फ़ुट की दूरी के लिए सही है — बेडरूम, स्टडी या डेस्क पर मॉनिटर की तरह।", "42 और 43 इंच TV में क्या फ़र्क़ है?", "स्क्रीन लगभग बराबर है, पर बाज़ार अलग है। भारत में 42 इंच लगभग सिर्फ़ LG OLED में मिलता है, और यह एक लाख से ऊपर है (ऊपर तारीख़ वाली दाम जाँच देखें)। 43 इंच में LED और QLED हैं, जो इससे कहीं सस्ते हैं — 43 इंच गाइड में तुलना करें। OLED में गहरा काला रंग और 120 Hz गेमिंग मिलती है; सिर्फ़ टीवी चैनल और OTT के लिए 43 इंच काफ़ी है।"),
+    42: ("42 इंच OLED TV तभी चुनें जब आपकी बैठने की जगह और इस्तेमाल उसके पक्ष में हों: PS5 और फ़िल्मों के लिए बढ़िया विकल्प, पर दिनभर Excel या PDF के लिए पहले 31.5 इंच 4K मॉनिटर से मिलाएँ।", "42 और 43 इंच TV में क्या फ़र्क़ है?", "एक इंच का अंतर छोटा है; पैनल और उपयोग का अंतर बड़ा हो सकता है। यहाँ दिए 42 इंच LG OLED को सामान्य OTT/DTH के लिए 43 इंच LED/QLED विकल्पों से मिलाएँ। 4K 120 Hz चाहिए तो सही मॉडल पर HDMI इनपुट की पुष्टि करें।"),
     43: ("करीब 6 फ़ुट की दूरी पर 40–43 इंच से शुरुआत करें।", "43 इंच में Full HD और 4K कैसे चुनें?", "पास से देखते हैं या 4K स्ट्रीमिंग करते हैं तो 4K लें। सामान्य HD चैनलों के लिए अपस्केलिंग की क्वालिटी भी देखें।"),
     55: ("करीब 8 फ़ुट पर 50–55 इंच से शुरुआत करें।", "55 इंच में गेमिंग के लिए क्या देखें?", "कंसोल के लिए नेटिव रिफ़्रेश रेट और HDMI पर 4K 120 Hz इनपुट की पुष्टि करें।"),
     65: ("करीब 10 फ़ुट पर 65 इंच से शुरुआत करें।", "65 इंच TV लगाते समय क्या नापें?", "दीवार या स्टैंड की चौड़ाई, माउंट के लिए जगह और डिलीवरी का रास्ता नापें।"),
@@ -32,9 +32,9 @@ SIZE_CHECKS = {
     32: ("32 इंच में HD (1366×768) आम है। पास से टेक्स्ट पढ़ते हैं या मॉनिटर की तरह इस्तेमाल करेंगे तो Full HD की तुलना करें।",
          "स्मार्ट OS में आपके OTT ऐप (Hotstar, Prime Video, YouTube) हैं या नहीं, यह जाँचें।",
          "दीवार पर लगाना हो तो ब्रैकेट डिब्बे में है या अलग से खरीदना है, यह दुकान से पूछें।"),
-    42: ("दूरी: 4 फ़ुट (1.3 मीटर) पर 42 इंच आँखों के सामने ~40° भरता है, यानी सिनेमा जैसा; 6 फ़ुट पर ~28°। 7 फ़ुट से दूर बैठते हैं तो यह छोटा लगेगा — 48 या 55 इंच देखें।",
-         "नेटिव रिफ़्रेश (120 Hz) और VRR की अधिकतम दर (144 या 165 Hz) अलग चीज़ें हैं। PS5 के लिए 4K 120 Hz काफ़ी है; 144/165 Hz का फ़ायदा PC गेमिंग में है।",
-         "स्टैंड के साथ चौड़ाई 93.2 सेमी और गहराई 17 सेमी है (LG के आँकड़े); टेबल इससे बड़ी हो। 42 इंच स्क्रीन का तिरछा माप है, स्टैंड का नहीं।"),
+    42: ("बिस्तर से देखते हैं तो अपनी सीट से छोटे सबटाइटल और DTH स्कोर पढ़कर देखें। डेस्क पर आँख से स्क्रीन की दूरी अलग से नापें।",
+         "नेटिव 120 Hz और VRR की अधिकतम दर अलग हैं। PS5 पर समर्थित गेम के लिए 4K 120 Hz जाँचें; 144/165 Hz केवल संगत PC सेटअप की वजह से मायने रखता है।",
+         "कैबिनेट में TV की कुल चौड़ाई नापें। खुली मेज़ पर स्टैंड के पूरे आधार और वज़न की क्षमता अलग से जाँचें।"),
     43: ("43 इंच में 4K और Full HD दोनों मिलते हैं; 6 फ़ुट से पास बैठते हैं तो 4K का फ़र्क़ दिखता है।",
          "कम से कम 2 HDMI पोर्ट देखें — सेट-टॉप बॉक्स और साउंडबार/कंसोल दोनों के लिए।",
          "स्पीकर के वॉट से ज़्यादा ज़रूरी है कि आवाज़ साफ़ हो; छोटे कमरे में 20–24 W आम तौर पर काफ़ी है।"),
@@ -939,6 +939,80 @@ def size32_grid(matches, lang):
 </script>'''
 
 
+def desk42_hindi():
+    """Exact India SKUs: body opening and stand support are different measurements."""
+    return """
+    <section id="tv-42-desk" aria-labelledby="tv-42-desk-title">
+      <h2 id="tv-42-desk-title">42″ OLED, 48″ OLED या 4K मॉनिटर? अपनी मेज़ पर जाँचें</h2>
+      <p><strong>48″ सस्ता दिखे, तब भी नाप पहले लें।</strong> 100 सेमी की <em>दो रुकावटों के बीच की जगह</em> में 42″ C6 के बाद 6.8 सेमी बचते हैं, लेकिन 48″ C6 के लिए 7.1 सेमी कम पड़ते हैं। 100 सेमी की <em>खुली मेज़</em> से अकेले यह फैसला नहीं होता: 48″ का स्टैंड 47 सेमी चौड़ा है।</p>
+      <svg viewBox="0 0 440 150" width="440" height="150" style="max-width:100%;height:auto;display:block" role="img" aria-labelledby="tv-42-diagram">
+        <title id="tv-42-diagram">100 सेमी की बंद जगह के मुकाबले LG 42 इंच की कुल चौड़ाई 93.2 सेमी और 48 इंच की 107.1 सेमी</title>
+        <rect x="24" y="12" width="350" height="128" rx="8" fill="#eaf1ec" stroke="#486356" stroke-dasharray="5 4"/>
+        <text x="36" y="39" fill="#123c31" font-size="15">100 सेमी की बंद जगह</text>
+        <rect x="24" y="51" width="326.2" height="30" rx="5" fill="#17614f"/>
+        <text x="36" y="71" fill="white" font-size="15">42″ · 93.2 सेमी</text>
+        <rect x="24" y="94" width="374.85" height="30" rx="5" fill="#923b2f"/>
+        <text x="36" y="114" fill="white" font-size="15">48″ · 107.1 सेमी</text>
+      </svg>
+      <p><small>Coupon World का माप-चित्र, असली प्रोडक्ट फ़ोटो नहीं।</small></p>
+      <ul>
+        <li><strong><a href="https://www.lg.com/in/tv-soundbars/oled-evo/oled42c6pla/">42″ C6 · OLED42C6PLA</a>:</strong> स्टैंड सहित कुल 93.2 × 57.7 × 17.0 सेमी (चौ × ऊँ × ग); आधार 71.8 × 17.0 सेमी; 10.1 किग्रा।</li>
+        <li><strong><a href="https://www.lg.com/in/tv-soundbars/oled-evo/oled48c6pla/">48″ C6 · OLED48C6PLA</a>:</strong> स्टैंड सहित कुल 107.1 × 67.5 × 23.0 सेमी; आधार 47.0 × 23.0 सेमी; 16.7 किग्रा।</li>
+      </ul>
+      <form id="tv42-form" hidden>
+        <label for="tv42-slot">रुकावटों के बीच खाली चौड़ाई (सेमी; खुली हो तो खाली छोड़ें)</label><br>
+        <input id="tv42-slot" type="number" min="1" max="600" step="0.1" inputmode="decimal" value="100"><br>
+        <label for="tv42-width">मेज़ की खाली चौड़ाई (सेमी)</label><br>
+        <input id="tv42-width" type="number" min="1" max="600" step="0.1" required inputmode="decimal" value="100"><br>
+        <label for="tv42-depth">मेज़ की खाली गहराई (सेमी)</label><br>
+        <input id="tv42-depth" type="number" min="1" max="500" step="0.1" required inputmode="decimal" value="60"><br>
+        <label for="tv42-eye">अपनी सीट पर आँख से स्क्रीन तक दूरी (सेमी)</label><br>
+        <input id="tv42-eye" type="number" min="10" max="1000" step="0.1" required inputmode="decimal" value="75"><br>
+        <button type="submit">42″ और 48″ का नाप मिलाएँ</button>
+      </form>
+      <div id="tv42-result" aria-live="polite" aria-atomic="true"></div>
+      <p><small>ये सिर्फ़ माप हैं। केबल, वेंटिलेशन, बाहर निकला हिस्सा, मेज़ की वज़न क्षमता और स्टैंड की सुरक्षा अलग से जाँचें। देखने का कोण आराम की गारंटी नहीं है।</small></p>
+      <h3>दुकान में अपना 90 सेकंड का टेस्ट</h3>
+      <ol>
+        <li><strong>30 सेकंड:</strong> Excel, PDF या कोड रोज़ की स्केलिंग पर खोलकर बीच और किनारे के अक्षर पढ़ें। दिनभर यही काम है तो <a href="https://www.lg.com/in/monitors/uhd-4k-5k/32un650-w/">31.5″ 4K IPS</a> साथ में आज़माएँ; यह PS5 120 Hz की सिफारिश नहीं है।</li>
+        <li><strong>30 सेकंड:</strong> घर वाली दूरी और रोशनी में छोटे सबटाइटल पढ़ें। स्क्रीन के कोने देखने के लिए बार-बार सिर घुमाना पड़ता है तो छोटा स्क्रीन भी देखें।</li>
+        <li><strong>30 सेकंड:</strong> PS5 पर समर्थित गेम और <a href="https://www.playstation.com/en-in/support/hardware/ps5-4k-resolution-guide/">Video Output</a> में 120 Hz जाँचें। सिर्फ़ PS5 के लिए 165 Hz का प्रीमियम न दें। PC हो तो GPU/डॉक और HDMI की अपनी सीमा जाँचें।</li>
+      </ol>
+      <p>एक ही टास्कबार या शीट घंटों खुली रहती है तो OLED की स्थायी छाप (burn-in) और भारत की वारंटी की शर्त लिखित में पूछें। <a href="/hi/tvs/43-inch/">सामान्य OTT/DTH के लिए 43″ विकल्प देखें</a>। नीचे के पुराने दाम को आज का ऑफ़र न समझें।</p>
+    </section>
+    <script>
+    (() => {
+      const form = document.getElementById("tv42-form");
+      const by = key => document.getElementById("tv42-" + key);
+      const delta = (have, need) => Math.round((have - need) * 10) / 10;
+      const status = v => v < 0 ? Math.abs(v) + " सेमी कम" : v === 0 ? "कोई अतिरिक्त जगह नहीं" : v + " सेमी बचते हैं";
+      const output = by("result");
+      form.addEventListener("input", () => output.replaceChildren());
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.checkValidity()) return;
+        const slot = by("slot").valueAsNumber;
+        const width = by("width").valueAsNumber;
+        const depth = by("depth").valueAsNumber;
+        const eye = by("eye").valueAsNumber;
+        if (![width, depth, eye].every(Number.isFinite)) return;
+        const list = document.createElement("ul");
+        for (const [size, chassis, feet, deep] of [[42,93.2,71.8,17],[48,107.1,47,23]]) {
+          const angle = Math.round(360 / Math.PI * Math.atan(size * 2.54 * 16 / Math.hypot(16, 9) / (2 * eye)));
+          const line = document.createElement("li");
+          const opening = Number.isFinite(slot) ? "बंद जगह में " + status(delta(slot, chassis)) : "बंद जगह नहीं जाँची";
+          line.textContent = size + "″ · " + opening + " · आधार के लिए चौड़ाई में " + status(delta(width, feet)) +
+            ", गहराई में " + status(delta(depth, deep)) + " · सामने का कोण लगभग " + angle + "°।";
+          list.append(line);
+        }
+        output.replaceChildren(list);
+      });
+      form.hidden = false;
+    })();
+    </script>
+    """
+
+
 def publish_sizes(destination, rows, lang="en"):
     guides = SIZE_GUIDES if lang == "hi" else SIZE_GUIDES_EN
     for size, (intro, question, answer) in guides.items():
@@ -972,7 +1046,7 @@ def publish_sizes(destination, rows, lang="en"):
             body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
                     f'<p><a href="/hi/tvs/tv-size-calculator/">कमरे का साइज़ जाँचें</a> · <a href="/hi/tvs/?size={size}#picker">यह साइज़ TV चुनने वाले टूल में खोलें</a> · <a href="/tvs/how-to-choose/">TV खरीदने की गाइड (English)</a></p>'
-                    f'{quick}<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। वेंटिलेशन और माउंट की जगह के लिए उसी मॉडल का मैनुअल देखें।</p>'
+                    f'{desk42_hindi() if size == 42 and any(r.get("code") == "OLED42C6PLA" for r in matches) else ""}{quick}<h2>{size} इंच स्क्रीन कितनी बड़ी होती है</h2><p>16:9 की {size} इंच स्क्रीन लगभग {width} सेमी चौड़ी और {height} सेमी ऊँची होती है (फ़्रेम और स्टैंड अलग)। वेंटिलेशन और माउंट की जगह के लिए उसी मॉडल का मैनुअल देखें।</p>'
                     f'<h2>{size} इंच TV खरीदने से पहले क्या देखें</h2><ul>{checks}</ul>'
                     f'<h2>{size} इंच के मॉडल</h2>')
             foot = ('<p><small>एफ़िलिएट लिंक — हमें कमीशन मिल सकता है, आपकी कीमत वही रहती है। कीमत तभी दिखाई जाती है जब तारीख़ और दुकान का स्रोत दर्ज हो।</small></p>'
