@@ -61,7 +61,7 @@ jobs:
       - name: Verify published 11-model hub and 251-model discovery
         run: python -m unittest -q test_india_recent_eight_import test_new_mobile_visibility test_budget_intake_evidence
       - name: Validate built technical product routes (not just source fixtures)
-        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_phone_list_facts test_new_phone_intake test_phone_fact_pages test_index_focus test_phone_link_targets test_under_30k_picks test_answer_card_trim test_gaming_chip_order test_charger_box_page test_focus_pages
+        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_phone_list_facts test_new_phone_intake test_phone_fact_pages test_index_focus test_phone_link_targets test_under_30k_picks test_budget_picks test_answer_card_trim test_gaming_chip_order test_charger_box_page test_focus_pages
       - name: Verify six GSC 404 routes with two exact migrations and four intentional retirements
         run: python -m unittest -q test_gsc_404_migrations
       - name: Validate generated sitemap, robots and homepage metadata

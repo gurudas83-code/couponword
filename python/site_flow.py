@@ -20,7 +20,7 @@ from python.assistant_knowledge import collect
 from python.phone_list_facts import _key, complete, feed_rows, fill_sources
 
 SITE = "https://coupon-world.in"
-VERSION = "20261223b"
+VERSION = "20261223e"
 CSS = f'<link rel="stylesheet" href="/assets/cw-site-nav.css?v={VERSION}">'
 JS = f'<script defer src="/assets/cw-site-nav.js?v={VERSION}"></script>'
 ALL, ALL_HI = "/phones/all/", "/hi/phones/all/"

@@ -465,6 +465,10 @@ def publish(root: Path) -> dict:
     print("Answer-first pages:", publish_focus_pages(root))
     from python.charger_box_page import fill as fill_charger_page
     print("Charger in the box:", fill_charger_page(root))
+    from python.budget_picks import publish as publish_budget_picks
+    print("Budget pages with named picks:", publish_budget_picks(root))
+    from python.price_moves_page import fill as fill_price_page
+    print("Launch against current price, phones:", fill_price_page(root))
     from python.phone_link_targets import publish as fix_phone_links
     print("Phone links:", fix_phone_links(root))
     from python.answer_card_trim import publish as trim_answer_cards
