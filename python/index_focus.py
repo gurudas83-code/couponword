@@ -473,5 +473,7 @@ def publish(root: Path) -> dict:
     print("Phone links:", fix_phone_links(root))
     from python.answer_card_trim import publish as trim_answer_cards
     trim_answer_cards(root)
+    from python.hindi_buyer_pages import publish as publish_hindi_buyer_pages
+    print("Hindi buyer pages:", len(publish_hindi_buyer_pages(root)))
     return {"topic_tables": topic_tables(root, phones), "forwards": move_addresses(root, phones), "accessories": accessory_links(root),
             "hindi_home": hindi_home_phones(root, phones), "released": len(release_phone_pages(root, phones)), "dated": date_sitemap(root)}
