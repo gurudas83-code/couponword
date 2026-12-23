@@ -467,5 +467,7 @@ def publish(root: Path) -> dict:
     print("Charger in the box:", fill_charger_page(root))
     from python.phone_link_targets import publish as fix_phone_links
     print("Phone links:", fix_phone_links(root))
+    from python.answer_card_trim import publish as trim_answer_cards
+    trim_answer_cards(root)
     return {"topic_tables": topic_tables(root, phones), "forwards": move_addresses(root, phones), "accessories": accessory_links(root),
             "hindi_home": hindi_home_phones(root, phones), "released": len(release_phone_pages(root, phones)), "dated": date_sitemap(root)}

@@ -689,7 +689,7 @@ def constraints(g,hi):
     if g["lower"] is not None:fields.append(("न्यूनतम बजट" if hi else "Lowest price considered",f'₹{g["lower"]:,}'))
     for key,en,hn in [("brands","Brand scope (subject to preferences/exclusions)","ब्रांड दायरा"),("must","Mandatory requirements","अनिवार्य शर्तें"),("preferred","Preferences; not proven superiority","पसंद; श्रेष्ठता प्रमाणित नहीं"),("avoid","Not wanted","ये नहीं चाहिए"),("target","Reference model","मूल मॉडल"),("persona","Use case","उपयोग"),("qualifier","Additional question","अतिरिक्त जरूरत")]:
         value=g[key]
-        if key=="brands" and value and g.get("avoid") and set(value if isinstance(value,list) else [value])<=set(g["avoid"] if isinstance(g["avoid"],list) else [g["avoid"]]):
+        if key=="brands" and value and g.get("avoid") and {brand_key(x) for x in (value if isinstance(value,list) else [value])}<={brand_key(x.removeprefix("brand_")) for x in (g["avoid"] if isinstance(g["avoid"],list) else [g["avoid"]])}:
             continue
         if value:fields.append((hn if hi else en, ", ".join(readable(x) for x in value) if isinstance(value,list) else readable(value)))
     if g.get('pair'):fields.append(('तुलना के मॉडल' if hi else 'Explicit comparison models',', '.join(readable(x) for x in g['pair'])))
@@ -1006,7 +1006,8 @@ def _budget_step(g,rows,cards,hi, *, budget_extra=""):
         out.append("₹35,000 तक तभी बढ़ाएँ जब उससे किसी अलग भारतीय वेरिएंट में आपकी ज़रूरी सुविधा मिले। पहले उसी वेरिएंट की बिना शर्त कीमत मिलाएँ।" if hi
                    else "Stretch to ₹35,000 only if a different India variant adds a feature you need. Check its unconditional price before stretching.")
     if avoided:
-        full=candidates(dict(g,avoid=[x for x in g['avoid'] if not x.startswith('brand_')]),cards)
+        # Without brands=[] the avoided brand becomes the only one allowed.
+        full=candidates(dict(g,brands=[],avoid=[x for x in g['avoid'] if not x.startswith('brand_')]),cards)
         lost=len(full)-len(rows)
         brand=avoided[0][6:].title()
         out.append(f"{brand} हटाने से {lost} फोन बाहर होते हैं; बाकी {len(rows)} फोन नीचे हैं।" if hi
