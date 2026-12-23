@@ -268,7 +268,7 @@ jobs:
           from urllib.error import HTTPError
           origin = "https://coupon-world.in"
           targets = {
-              "/compare/": (b"How to compare two phones", b"Galaxy A36", b"Galaxy A56"),
+              "/compare/": (b"Compare two phones", b"Galaxy A36", b"Galaxy A56"),
               "/hi/compare/": (b"Galaxy A36", b"Galaxy A56", b"hi-IN"),
               "/phones/under-25000/": (b'id="u25-buyer-guide"', b'id="u25-poco"', b'data-budget="25000"', b'class="cw-u25-research-order"'),
               "/seo/top-30-phone-research-india.html": (b"30 smartphones to research before buying in India", b"POCO X7 Pro", b"Samsung Galaxy A56"),
