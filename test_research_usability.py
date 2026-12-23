@@ -78,6 +78,8 @@ class UsabilityTests(unittest.TestCase):
                     section = match.group()
                     self.assertIn(f'data-budget-floor="{low}" data-budget-cap="{high}"', section)
                     other_section = 'id="budget-lanes-title"' if 'id="budget-lanes-title"' in content else '<h2>Shortlist comparison</h2>'
+                    if high == 10000:  # its month-old second price list was removed; the checklist follows instead
+                        other_section = 'id="browse-more"'
                     if prefix == "/hi" and high == 30000:
                         self.assertEqual(section.count("<table>"), 1)
                         self.assertIn('id="hi-budget-30-category"', content)

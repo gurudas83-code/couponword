@@ -155,7 +155,7 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
             {SITE + route for route in self.routes + self.tv_routes + fact_pages(PUBLIC, "/hi/phones/")} | expected_under25 | expected_compare
-            | hindi_static_urls() | {SITE + "/hi/guides/charger-in-box/"},
+            | hindi_static_urls() | {SITE + "/hi/guides/charger-in-box/", SITE + "/hi/guides/phone-price-now-or-wait/"},
         )
 
     def test_06b_hindi_tv_pages_are_hindi_with_english_twins(self):

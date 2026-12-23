@@ -1,0 +1,207 @@
+"""Clear picks at the top of the budget pages Google already indexes.
+
+The under-30,000 page got named picks, a "skip it if" line and the seven-day
+price rule first. This gives the 10,000, 20,000, 25,000 and college pages the
+same, each with its own phones and its own reasons. Every figure in a pick is
+compared with the phone's recorded specifications by test_budget_picks.py.
+"""
+from __future__ import annotations
+
+import json
+import re
+from html import escape
+from pathlib import Path
+
+from python.focus_pages import _file, after_h1, lower_prices, price_heading, retitle
+from python.front_price_photo import photo
+from python.phone_fact_pages import day
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS
+from python.under_30k_picks import CSS, checked, store_cell
+
+REVIEWED = "2026-12-23"
+MORE_CSS = """<style>#top-picks .cw-front-photo{float:right;width:6.5rem;margin:0 0 .4rem .8rem}#top-picks .cw-front-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:7rem;border-radius:.45rem}
+#top-picks .cw-pick{overflow:hidden}#top-picks>p,#top-picks .cw-pick p{color:#142d38}#top-picks .cw-pick .cw-role{color:#1d5a45}#top-picks .cw-pick a{color:#0b5f59}#top-picks .cw-front-photo figcaption{color:#42555c;font-size:.7rem}</style>"""
+
+# Phone name on the site -> price key.
+PHONES = {
+    "realme P3": "realme|p3", "POCO M7 Pro 5G": "poco|m7 pro", "vivo T4x 5G": "vivo|t4x 5g", "Samsung Galaxy M17e 5G": "samsung|galaxy m17e 5g",
+    "Samsung Galaxy F16 5G": "samsung|galaxy f16 5g", "Nothing Phone (3a)": "nothing|phone 3a", "POCO X7 Pro 5G": "poco|x7 pro", "realme P4x": "realme|p4x",
+    "Infinix Hot 70 Pro 5G": "infinix|hot 70 pro 5g", "OnePlus N6 5G": "oneplus|n6 5g", "Lava Bold N2 Lite": "lava|bold n2 lite",
+}
+# A recorded store price can outlive the stock. Every pick was still listed for
+# sale on this day; check that again before adding a phone or moving the date.
+ON_SALE = "2026-12-23"
+
+# The one pick that is openly above its page's limit.
+STRETCH = {(10000, "Samsung Galaxy F16 5G"): 1.3}
+
+# (phone, role, why, skip), each text as (English, Hindi).
+UNDER_20 = (
+    ("realme P3", ("AMOLED screen and a big battery", "AMOLED स्क्रीन और बड़ी बैटरी"),
+     ("AMOLED 120 Hz screen, Snapdragon 6 Gen 4 chip and a 6000 mAh battery with 45 W charging. The version we checked has 8 GB of RAM.",
+      "AMOLED 120 Hz स्क्रीन, Snapdragon 6 Gen 4 चिप और 45 W चार्जिंग वाली 6000 mAh बैटरी। हमने जो वेरिएंट देखा उसमें 8 GB RAM है।"),
+     ("you need a promised number of update years; we could not confirm it for this phone.", "आपको पक्के अपडेट के साल चाहिए; इस फ़ोन के लिए हमें यह पक्का नहीं मिला।")),
+    ("POCO M7 Pro 5G", ("Photos in low light", "कम रोशनी में फ़ोटो"),
+     ("The 50 MP camera has OIS, which steadies the shot when light is low. You also get an AMOLED screen and 45 W charging.",
+      "50 MP कैमरे में OIS है, जो कम रोशनी में हाथ हिलने का असर घटाता है। AMOLED स्क्रीन और 45 W चार्जिंग भी है।"),
+     ("you are away from a charger all day; 5110 mAh is the smaller side here.", "आप पूरे दिन चार्जर से दूर रहते हैं; 5110 mAh की बैटरी यहाँ छोटी तरफ़ है।")),
+    ("vivo T4x 5G", ("Quick chip and long battery", "तेज़ चिप और लंबी बैटरी"),
+     ("Dimensity 7300 chip, 6500 mAh battery and 44 W charging. Many phones at this price use the slower Dimensity 6300.",
+      "Dimensity 7300 चिप, 6500 mAh बैटरी और 44 W चार्जिंग। इस दाम के कई फ़ोन में इससे धीमी Dimensity 6300 मिलती है।"),
+     ("you want an AMOLED screen (this one is LCD) or security updates beyond 3 years.", "आपको AMOLED स्क्रीन चाहिए (इसमें LCD है) या 3 साल से ज़्यादा security update चाहिए।")),
+    ("Samsung Galaxy M17e 5G", ("Long updates with a bigger battery", "लंबे अपडेट, साथ में बड़ी बैटरी"),
+     ("Launched with 6 years of security updates, and its 6000 mAh battery is larger than the F16’s below.",
+      "लॉन्च से 6 साल के security update, और 6000 mAh की बैटरी नीचे वाले F16 से बड़ी है।"),
+     ("you watch a lot of video; the screen is LCD and only 720p.", "आप वीडियो बहुत देखते हैं; स्क्रीन LCD है और सिर्फ़ 720p।")),
+    ("Samsung Galaxy F16 5G", ("Lowest price, six years of updates", "सबसे कम दाम, छह साल अपडेट"),
+     ("Six years of security updates from launch and an AMOLED screen, at the lowest price of these five.",
+      "लॉन्च से छह साल के security update और AMOLED स्क्रीन, इन पाँचों में सबसे कम दाम पर।"),
+     ("you play heavy games or keep many apps open; the version we checked has 4 GB of RAM.", "आप भारी गेम खेलते हैं या कई ऐप साथ चलाते हैं; हमने जो वेरिएंट देखा उसमें 4 GB RAM है।")),
+)
+UNDER_25 = (
+    ("Nothing Phone (3a)", ("Best all-rounder on paper", "काग़ज़ पर सबसे संतुलित"),
+     ("AMOLED screen, OIS camera, 50 W charging and 6 years of security updates. In Notebookcheck’s Wi-Fi test its 5000 mAh battery ran 20 h 33 min (their 12/256 GB unit).",
+      "AMOLED स्क्रीन, OIS कैमरा, 50 W चार्जिंग और 6 साल के security update। Notebookcheck के Wi-Fi टेस्ट में इसकी 5000 mAh बैटरी 20 घंटे 33 मिनट चली (उनका 12/256 GB यूनिट)।"),
+     ("the phone may fall in water; IP64 covers splashes, not a dip.", "फ़ोन पानी में गिर सकता है; IP64 छींटों के लिए है, डूबने के लिए नहीं।")),
+    ("POCO X7 Pro 5G", ("Games", "गेम"),
+     ("Dimensity 8400-Ultra, the fastest chip on this page, with a 6550 mAh battery and 90 W charging.",
+      "Dimensity 8400-Ultra, इस पेज की सबसे तेज़ चिप, साथ में 6550 mAh बैटरी और 90 W चार्जिंग।"),
+     ("you want security updates beyond 4 years.", "आपको 4 साल से ज़्यादा security update चाहिए।")),
+    ("Infinix Hot 70 Pro 5G", ("Safer around water", "पानी से ज़्यादा बचाव"),
+     ("An IP68 rating for dips as well as rain, with a 6000 mAh battery and 45 W charging.",
+      "IP68 रेटिंग, यानी पानी से अच्छा बचाव, साथ में 6000 mAh बैटरी और 45 W चार्जिंग।"),
+     ("you want an AMOLED screen; this one is LCD.", "आपको AMOLED स्क्रीन चाहिए; इसमें LCD है।")),
+    ("realme P4x", ("Big battery with a quick chip", "बड़ी बैटरी, तेज़ चिप"),
+     ("7000 mAh battery, 45 W charging and a Dimensity 7400 Ultra chip with a 144 Hz screen.",
+      "7000 mAh बैटरी, 45 W चार्जिंग और Dimensity 7400 Ultra चिप, साथ में 144 Hz स्क्रीन।"),
+     ("you want an AMOLED screen, or more than the 6 GB of RAM in the version we checked.", "आपको AMOLED स्क्रीन चाहिए, या हमारे देखे वेरिएंट की 6 GB से ज़्यादा RAM।")),
+    ("OnePlus N6 5G", ("Largest battery", "सबसे बड़ी बैटरी"),
+     ("8000 mAh, the largest battery on this page, with 45 W charging and an IP65 rating.",
+      "8000 mAh, इस पेज की सबसे बड़ी बैटरी, साथ में 45 W चार्जिंग और IP65 रेटिंग।"),
+     ("you keep many apps open; the version we checked has 4 GB of RAM.", "आप कई ऐप साथ चलाते हैं; हमने जो वेरिएंट देखा उसमें 4 GB RAM है।")),
+)
+COLLEGE = (
+    ("Nothing Phone (3a)", ("Lasts the whole degree", "पूरी डिग्री तक चले"),
+     ("A degree takes three or four years, and this one gets 6 years of security updates from launch. AMOLED screen and OIS camera for notes on the board.",
+      "डिग्री तीन-चार साल की होती है, और इसमें लॉन्च से 6 साल के security update हैं। AMOLED स्क्रीन है, और बोर्ड की फ़ोटो के लिए OIS कैमरा।"),
+     ("₹25,000 has to cover a cover and earphones too.", "₹25,000 में ही कवर और ईयरफ़ोन भी लेने हैं।")),
+    ("realme P3", ("Save money for other things", "बाकी खर्च के लिए पैसे बचें"),
+     ("8 GB of RAM, an AMOLED screen that is easy to read, and a 6000 mAh battery, well under the budget.",
+      "8 GB RAM, पढ़ने में आसान AMOLED स्क्रीन और 6000 mAh बैटरी, बजट से काफ़ी कम में।"),
+     ("you save many lectures offline; the version we checked has 128 GB.", "आप बहुत से लेक्चर फ़ोन में रखते हैं; हमने जो वेरिएंट देखा उसमें 128 GB है।")),
+    ("vivo T4x 5G", ("Long days away from a charger", "पूरे दिन चार्जर से दूर"),
+     ("6500 mAh battery, a quicker Dimensity 7300 chip and 8 GB of RAM in the version we checked.",
+      "6500 mAh बैटरी, तेज़ Dimensity 7300 चिप और हमारे देखे वेरिएंट में 8 GB RAM।"),
+     ("you will keep it past 3 years; its security updates run for 3 years from launch.", "आप इसे 3 साल से ज़्यादा चलाएँगे; इसके security update लॉन्च से 3 साल तक हैं।")),
+    ("POCO X7 Pro 5G", ("Study in the day, games at night", "दिन में पढ़ाई, रात में गेम"),
+     ("The fastest chip here (Dimensity 8400-Ultra), 256 GB of storage in the version we checked and 90 W charging between classes.",
+      "यहाँ सबसे तेज़ चिप (Dimensity 8400-Ultra), हमारे देखे वेरिएंट में 256 GB जगह और क्लास के बीच 90 W की चार्जिंग।"),
+     ("you do not play games; the realme P3 costs much less.", "आप गेम नहीं खेलते; realme P3 काफ़ी सस्ता है।")),
+)
+UNDER_10 = (
+    ("Lava Bold N2 Lite", ("Within the budget: calls, WhatsApp and UPI", "बजट के अंदर: कॉल, WhatsApp और UPI"),
+     ("A simple phone with a 5000 mAh battery and 64 GB of storage in the version we checked.",
+      "सीधा-सादा फ़ोन, 5000 mAh बैटरी और हमारे देखे वेरिएंट में 64 GB जगह।"),
+     ("you use many apps or play games; it has 3 GB of RAM and charges at 10 W.", "आप कई ऐप या गेम चलाते हैं; इसमें 3 GB RAM है और चार्जिंग 10 W की है।")),
+    ("Samsung Galaxy F16 5G", ("If you can add about ₹2,500", "अगर करीब ₹2,500 और जोड़ सकें"),
+     ("5G, an AMOLED screen and 6 years of security updates from launch. For a phone you will keep for years, this is the better use of money.",
+      "5G, AMOLED स्क्रीन और लॉन्च से 6 साल के security update। फ़ोन कई साल चलाना है तो पैसा यहाँ लगाना बेहतर है।"),
+     ("₹10,000 is your firm limit.", "₹10,000 आपकी पक्की सीमा है।")),
+)
+
+# route: (cap, picks, title, description, h1, place the price block moves to), texts as (English, Hindi)
+PAGES = {
+    "/answers/5g-mobile-under-20000/": (20000, UNDER_20,
+        ("5G phones under ₹20,000: 5 picks and who should skip them", "₹20,000 से कम के 5G फ़ोन: 5 पसंद, और किसे नहीं लेना चाहिए"),
+        ("Five 5G phones under ₹20,000 for five needs: AMOLED, low-light photos, speed, battery and long updates. Each says who should not buy it.",
+         "पाँच ज़रूरतों के लिए पाँच 5G फ़ोन: AMOLED स्क्रीन, कम रोशनी की फ़ोटो, तेज़ चिप, बड़ी बैटरी और लंबे अपडेट। हर फ़ोन के साथ लिखा है कि किसे नहीं लेना चाहिए।"),
+        ("Which 5G phone should you buy under ₹20,000?", "₹20,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
+    "/answers/5g-mobile-under-25000/": (25000, UNDER_25,
+        ("5G phones under ₹25,000: 5 picks and who should skip them", "₹25,000 से कम के 5G फ़ोन: 5 पसंद, और किसे नहीं लेना चाहिए"),
+        ("Five 5G phones under ₹25,000: an all-rounder, one for games, one for water, one quick with a big battery, one with 8000 mAh. And who should skip each.",
+         "₹25,000 से कम के पाँच 5G फ़ोन: सबसे संतुलित, गेम के लिए, पानी से बचाव, तेज़ चिप के साथ बड़ी बैटरी और 8000 mAh बैटरी। साथ में किसे कौन सा नहीं लेना चाहिए।"),
+        ("Which 5G phone should you buy under ₹25,000?", "₹25,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
+    "/answers/25000-tak-8gb-ram-mobile-college-use/": (25000, COLLEGE,
+        ("College phones under ₹25,000 with 8 GB RAM: 4 picks", "कॉलेज के लिए ₹25,000 तक के 8 GB RAM फ़ोन: 4 पसंद"),
+        ("Four 8 GB RAM phones for college under ₹25,000: one that outlasts the degree, one that saves money, one for long days and one for games.",
+         "कॉलेज के लिए ₹25,000 तक के चार 8 GB RAM फ़ोन: जो पूरी डिग्री चले, जो पैसे बचाए, जिसकी बैटरी लंबी चले और जो गेम भी चलाए।"),
+        ("Which 8 GB RAM phone is right for college under ₹25,000?", "कॉलेज के लिए ₹25,000 तक कौन सा 8 GB RAM फ़ोन लें?"), r'<section id="answer-checks"'),
+    "/seo/phones-under-10000.html": (10000, UNDER_10,
+        ("Phones under ₹10,000 in India: what is left, and when to stretch", "₹10,000 से कम के फ़ोन: अब क्या बचा है, और कब बजट बढ़ाएँ"),
+        ("Little is left under ₹10,000 in India. One phone that still fits, and why about ₹2,500 more gets you 5G and six years of updates.",
+         "₹10,000 से कम में अब कम ही फ़ोन बचे हैं। एक फ़ोन जो बजट में आता है, और करीब ₹2,500 जोड़ने पर 5G और छह साल के अपडेट क्यों मिलते हैं।"),
+        ("Which phone should you buy under ₹10,000?", "₹10,000 से कम में कौन सा फ़ोन लें?"), r'<section class="decision-support"'),
+}
+
+
+def seen(key: str) -> tuple:
+    """(price, RAM, storage, colour, date, store, link) from the newest check on file."""
+    own = checked(key)
+    price, ram, storage, colour, pid = (CHECKS.get(key) or CATALOGUE_CHECKS[key]) if not own else (None,) * 5
+    return own or (price, ram, storage, colour.split(" · ")[0], CHECKED, "Flipkart", f"https://www.flipkart.com/-/p/-?pid={pid}")
+
+
+def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
+    phones = {p["n"]: p for p in json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+    n, cards = int(hi), []
+    for name, role, why, skip in picks:
+        key, url = PHONES[name], phones[name]["u"]
+        observed = seen(key)
+        if observed[0] >= cap * STRETCH.get((cap, name), 1):
+            raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
+        if hi and "#" not in url and _file(root, "/hi" + url).is_file():
+            url = "/hi" + url
+        cards.append(
+            f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
+            f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
+            f'<div class="cw-pick-price">{store_cell(observed, hi=hi, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
+            f'<p>{escape(why[n])}</p><p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
+    limit, sale = f"₹{cap:,}", day(ON_SALE, hi)
+    if cap == 10000:
+        head = "सीधी बात" if hi else "The short version"
+        note = (f"₹10,000 से कम में अब कम ही फ़ोन बचे हैं। {sale} को हमें इस बजट में स्टॉक वाला कोई 5G फ़ोन नहीं मिला। पुरानी लिस्टों में जो सस्ते 5G फ़ोन दिखते हैं, उनमें से कई अब बिकते नहीं। नीचे एक फ़ोन बजट के अंदर है और एक थोड़ा ऊपर। हमने इन्हें ख़ुद चलाकर नहीं देखा।" if hi else
+                f"Little is left under ₹10,000. On {sale} we could not find a 5G phone in stock within it, and many cheap 5G phones on older lists are sold out. Below is one phone inside the budget and one just above it. We have not used either ourselves.")
+    else:
+        head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
+        note = (f"हर फ़ोन अलग ज़रूरत के लिए है, और {sale} को बिक्री की लिस्ट में था। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद स्पेक्स से है। लिंक से आज का दाम, स्टॉक और विक्रेता देखें और {limit} से कम हो तभी लें।" if hi else
+                f"Each one suits a different need and was still listed for sale on {sale}. We have not used these phones ourselves; the picks come from specifications. Open the link for today’s price, stock and seller, and buy only if it is still under {limit}.")
+    wait = ('<p><a href="/hi/guides/phone-price-now-or-wait/">दाम बढ़ रहे हैं: फ़ोन अभी लें या रुकें?</a></p>' if hi else
+            '<p><a href="/guides/phone-price-now-or-wait/">Prices are rising: buy now or wait?</a></p>')
+    return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}{wait}</section>'
+
+
+def _cut(markup: str, pattern: str) -> str:
+    return re.sub(pattern, "", markup, count=1, flags=re.S)
+
+
+def publish(root: Path) -> int:
+    done = 0
+    for route, (cap, picks, titles, descriptions, heads, landmark) in PAGES.items():
+        for hi in (False, True):
+            path = _file(root, ("/hi" if hi else "") + route)
+            if not path.is_file():
+                raise RuntimeError(f"Budget page is missing: {route}")
+            n = int(hi)
+            markup = retitle(path.read_text("utf-8"), titles[n], descriptions[n], heads[n])
+            if 'id="cw-front-prices"' in markup:
+                markup = price_heading(lower_prices(markup, landmark), hi)
+            # The picks are the short answer now: drop the old one, its lead and the menu to it.
+            markup = _cut(markup, r'<p class="answer-lead">.*?</p>')
+            markup = _cut(markup, r'<section class="answer-rail".*?</section>')
+            markup = markup.replace('<a href="#answer-quick">', '<a href="#top-picks">')
+            if "under-20000" in route or "10000" in route:
+                markup = _cut(markup, r'<section[^>]*class="quick-answer"[^>]*>.*?</section>')
+            elif "under-25000" in route:
+                markup = re.sub(r'(id="answer-quick"[^>]*><h2>).*?</h2>', lambda m: m.group(1) + ("अपने नेटवर्क के 5G बैंड देखें" if hi else "Check your network’s 5G bands") + "</h2>", markup, count=1)
+            if "10000" in route:
+                markup = _cut(markup, r'<p class="lead">.*?</p>')
+                # Month-old amounts for a phone whose newest price is above the limit.
+                markup = _cut(markup, r'<section class="budget-lanes" aria-labelledby="budget-lanes-title".*?</section>')
+                markup = re.sub(r'<article class="budget-lane-card"(?:(?!</article>).)*Lava Virat V1(?:(?!</article>).)*</article>', "", markup, flags=re.S)
+            shown = day(REVIEWED, hi)
+            markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?)\d{1,2} [^\s<]+ 20\d\d', lambda m: m.group(1) + shown, markup, count=1, flags=re.S)
+            markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + REVIEWED, markup, count=1, flags=re.S)
+            markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + REVIEWED, markup)
+            path.write_text(after_h1(markup, section(root, cap, picks, hi=hi)), "utf-8")
+            done += 1
+    return done

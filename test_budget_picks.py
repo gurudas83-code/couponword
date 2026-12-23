@@ -1,0 +1,83 @@
+"""Named picks on the budget pages, and the buy-now-or-wait page, say only what is on file."""
+import json
+import re
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from python import budget_picks as picks
+from python import price_moves_page as moves
+
+PUBLIC = Path(__file__).resolve().parent / "public"
+BUILT = (PUBLIC / "guides/phone-price-now-or-wait/index.html").is_file()
+
+
+def page(route, hi):
+    path = PUBLIC / (("hi/" if hi else "") + route.lstrip("/"))
+    return (path / "index.html" if route.endswith("/") else path).read_text("utf-8")
+
+
+class Data(unittest.TestCase):
+    def test_every_pick_is_under_its_budget(self):
+        for route, (cap, rows, *_rest) in picks.PAGES.items():
+            for name, *_ in rows:
+                price, _ram, _storage, _colour, seen, _store, url = picks.seen(picks.PHONES[name])
+                self.assertLess(price, cap * picks.STRETCH.get((cap, name), 1), f"{name} on {route}")
+                self.assertTrue(url.startswith("https://www."), name)
+                self.assertLessEqual(date.fromisoformat(seen), date.today() + timedelta(1))
+
+    def test_college_picks_have_eight_gb(self):
+        for name, *_ in picks.COLLEGE:
+            self.assertGreaterEqual(picks.seen(picks.PHONES[name])[1], 8, name)
+
+    def test_price_page_compares_known_pairs(self):
+        rows = moves.rows()
+        self.assertGreaterEqual(len(rows), 10)
+        self.assertEqual(len({r["name"] for r in rows}), len(rows))
+        for r in rows:
+            self.assertTrue(r["launch_url"].startswith("https://") and r["now_url"].startswith("https://"), r["name"])
+
+
+@unittest.skipUnless(BUILT, "build public/ first")
+class Built(unittest.TestCase):
+    def test_figures_match_the_recorded_specifications(self):
+        phones = {p["n"]: p for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+        for _cap, rows, *_rest in picks.PAGES.values():
+            for name, _role, why, skip in rows:
+                spec = phones[name]["s"]
+                for text in why + skip:
+                    for found in re.findall(r"(\d{4}) mAh", text):
+                        self.assertEqual(int(found), int(spec["mah"]), name)
+                    for found in re.findall(r"(\d+) W\b", text):
+                        self.assertEqual(int(found), int(spec["w"]), name)
+                    for found in re.findall(r"IP\d\d", text):
+                        self.assertIn(found, spec["ip"], name)
+                    for found in re.findall(r"(\d) (?:years of security|साल के security|update years from)", text):
+                        self.assertEqual(int(found), spec["sec"], name)
+                if "OIS" in why[0]:
+                    self.assertEqual(spec["ois"], "YES", name)
+                if "AMOLED" in why[0]:
+                    self.assertIn("AMOLED", spec["panel"], name)
+
+    def test_picks_come_first_in_both_languages(self):
+        for route, (_cap, rows, titles, *_rest) in picks.PAGES.items():
+            for hi in (False, True):
+                markup = page(route, hi)
+                self.assertEqual(re.findall(r'data-pick="([^"]+)"', markup), [r[0] for r in rows], route)
+                self.assertEqual(markup.count("<h1"), 1)
+                self.assertLessEqual(len(titles[int(hi)]), 65)
+                if 'id="cw-front-prices"' in markup:
+                    self.assertLess(markup.index('id="top-picks"'), markup.index('id="cw-front-prices"'), route)
+                self.assertNotIn('class="answer-rail"', markup)
+        self.assertNotIn("₹9,749", page("/seo/phones-under-10000.html", False))
+
+    def test_price_page_is_filled_and_linked(self):
+        for hi in (False, True):
+            markup = page(moves.ROUTE, hi)
+            self.assertNotIn("<!--pm:body-->", markup)
+            self.assertEqual(markup.count('scope="row"'), len(moves.rows()))
+            self.assertIn(moves.ROUTE, page("/", hi))
+
+
+if __name__ == "__main__":
+    unittest.main()

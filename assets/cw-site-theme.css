@@ -1,7 +1,7 @@
 /* Shared navy/mint treatment for generated buying guides and research pages. */
 body[data-cw-theme]{background:#f4f7fb;color:#172d46;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
 body[data-cw-theme] h1,body[data-cw-theme] h2,body[data-cw-theme] h3{color:#142d49;letter-spacing:-.025em}
-body[data-cw-theme] a{color:#0b736c;text-underline-offset:3px}
+:where(body[data-cw-theme]) a{color:#0b736c;text-underline-offset:3px}
 body[data-cw-theme] header,body[data-cw-theme] .cr-header{background:#fff;border-color:#d8e3ee}
 body[data-cw-theme] header a,body[data-cw-theme] .cr-logo{color:#17344e}
 body[data-cw-theme] .cr-hero{background:linear-gradient(115deg,#e2f6f1,#edf3fb);border-color:#cfdfeb;border-radius:22px}

@@ -119,7 +119,7 @@ STYLE = """<style>
 .bat-bar{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;font-size:.8rem;margin:9px 0}
 .bat-bar i{display:block;height:18px;border-radius:9px;background:linear-gradient(90deg,#2f7a55,#7cc58f)}
 .bat-bar span{color:#4b6450}.bat-bar strong{text-align:right}
-.bat-bar em{font-style:normal;color:#7a8d76;font-size:.72rem;display:block}
+.bat-bar em{font-style:normal;color:#52624d;font-size:.72rem;display:block}
 .bat-table{width:100%;min-width:680px;border-collapse:collapse;font-size:.8rem;background:#fff;border-radius:12px;overflow:hidden}
 .bat-table th,.bat-table td{padding:10px 9px;border-bottom:1px solid #e2e9db;text-align:left;vertical-align:top}
 .bat-table th{background:#edf2e6;font-size:.72rem;letter-spacing:.03em}
@@ -131,17 +131,17 @@ STYLE = """<style>
 .bat-out{margin-top:16px;background:#173d2f;color:#fff;border-radius:14px;padding:16px 18px}
 .bat-out b{font-size:1.7rem;color:#ffd66b}.bat-out small{display:block;color:#cfe0c8;margin-top:6px;line-height:1.6}
 .bat-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;list-style:none}
-.bat-reasons li{background:#fff;border:1px solid #d9e3d1;border-radius:14px;padding:16px 18px;font-size:.86rem;color:#50664f}
+.bat-reasons li{background:#fff;border:1px solid #d9e3d1;border-radius:14px;padding:16px 18px;font-size:.86rem;color:#36483a}
 .bat-reasons strong{display:block;color:#193e32;font-size:.95rem;margin-bottom:4px}
 .bat-check{padding-left:0;list-style:none}.bat-check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid #e2e9db;font-size:.9rem}
 .bat-check li:before{content:"✓";position:absolute;left:4px;top:7px;color:#2f7a55;font-weight:800}
 .bat-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;list-style:none}
 .bat-big li{background:#fff;border:1px solid #d9e3d1;border-radius:13px;padding:14px}
 .bat-big b{display:block;font-size:1.25rem;color:#2f7a55}.bat-big a{font-weight:650;text-decoration:none}
-.bat-big small{display:block;color:#6c7c67;font-size:.72rem;margin-top:4px}
+.bat-big small{display:block;color:#52624d;font-size:.72rem;margin-top:4px}
 .bat-faq details{background:#fff;border:1px solid #d9e3d1;border-radius:12px;padding:12px 16px;margin:10px 0}
 .bat-faq summary{cursor:pointer;font-weight:650}
-.bat-src{font-size:.75rem;color:#6c7c67}
+.bat-src{font-size:.75rem;color:#52624d}
 @media(max-width:760px){.bat-hero,.bat-reasons,.bat-big{grid-template-columns:1fr}.bat-bar{grid-template-columns:112px 1fr 64px}}
 </style>"""
 

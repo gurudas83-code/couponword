@@ -86,3 +86,23 @@ body .cwh-grid a:hover{border-color:#0b736c}
 body a.cwg-share{display:flex;width:max-content;max-width:100%;min-height:44px;align-items:center;box-sizing:border-box;margin:12px 0;padding:8px 18px;border-radius:999px;background:#0b6b45;color:#fff!important;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;grid-column:1/-1}
 body a.cwg-share:hover{background:#08563a;color:#fff}
 @media print{body a.cwg-share{display:none}}
+
+/* Readable text: link and note colours that were lost on dark or tinted boxes. */
+body .cw-front-prices.cw-front-prices :is(p,li,small,strong,span,time,h2,h3){color:#122f3d}
+body .cw-front-prices.cw-front-prices a{color:#12435b}
+body[data-cw-theme] .amoled-jumps a{color:#fff}
+body .eb-hero .cw-launch-price a,body .hero .map-limit a{color:#bbfff0}
+@media(prefers-color-scheme:dark){body .answer-live-price :is(p,td,th,caption,small){color:#e3f1ea}body .answer-live-price a:not(.live-price-button){color:#9fe3c6}}
+/* Every page has a light background, so a phone in dark mode must not lighten the text. */
+:root:has(body[data-cw-theme]){color-scheme:light}
+@media(prefers-color-scheme:dark){body .phone-watch-allspecs summary{color:#0b5f45}body .phone-watch-allspecs dd a{color:#4b5b53}}
+body[data-cw-theme] a:is(.compare-button,.cta,.btn:not(.secondary)){color:#fff}
+body[data-cw-theme] a:is(.cta,.btn:not(.secondary)){background:#0b5f59}
+body .hero .cw-launch-price a{color:#bbfff0}
+body .mobile-fact-small{color:#33463a;opacity:1}
+body .mobile-fact-small a{color:#0b5f59}
+body .hub-na{color:#5b6b5f}
+body .u15 footer small,body footer>small{color:inherit}
+body :is(.ck-yes,.ck-no,.ck-unk) small{opacity:1}
+body .cw-tv-visual .cw-tv-visual-caption{color:#1f2d3a}
+@media(prefers-color-scheme:dark){body .cw-tv-visual .cw-tv-visual-caption{color:#dbe3ee}}

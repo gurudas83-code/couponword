@@ -780,6 +780,8 @@ def build(output: Path) -> Path:
     reserve_data_page(output)
     from python.charger_box_page import reserve as reserve_charger_page
     reserve_charger_page(output)
+    from python.price_moves_page import reserve as reserve_price_page
+    reserve_price_page(output)
     from python.phone_repository import publish_repository
     publish_repository(output)
     # Search results use the same "one phone, one entry" list as /phones/all/.
@@ -881,7 +883,7 @@ def build(output: Path) -> Path:
             continue
         markup = page.read_text(encoding="utf-8")
         if "</head>" in markup and re.search(r"<body\b", markup):
-            markup = markup.replace("</head>", '<link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261125"></head>', 1)
+            markup = markup.replace("</head>", '<link rel="stylesheet" href="/assets/cw-site-theme.css?v=20261223"></head>', 1)
             markup = re.sub(r"<body\b", '<body data-cw-theme="navy-mint"', markup, count=1)
             page.write_text(markup, encoding="utf-8")
     # Site-wide search / AI-search baseline (OG image, titles, descriptions, JSON-LD, llms.txt).
