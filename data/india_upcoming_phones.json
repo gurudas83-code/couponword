@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-22",
+  "reviewed_on": "2026-12-23",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
   "models": [
     {
@@ -142,6 +142,26 @@
         ["Xiaomi 18 Pro global product page (official)", "https://www.mi.com/global/product/xiaomi-18-pro/"],
         ["Xiaomi India 2027 teaser in Velvet Red (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/xiaomi-18-pro-officially-teased-to-launch-in-india-in-2027-velvet-red-colour-option-showcased/"],
         ["Xiaomi India 2027 teaser (report)", "https://www.91mobiles.com/hub/xiaomi-18-pro-india-launch-confirmed-2027/"]
+      ]
+    },
+    {
+      "model_key": "redmi|note 17 aura edition 5g",
+      "name": "Redmi Note 17 Aura Edition 5G",
+      "brand": "Redmi",
+      "launch_date": "2027-01-05",
+      "launch_label": "India launch 5 Jan 2027",
+      "launch_window": "5 Jan 2027",
+      "summary": "A new Redmi Note 17 model with a vegan leather back. Xiaomi India's launch page shows 5 January and two colours, green and red.",
+      "confirmed": [
+        ["Launch date", "5 Jan 2027"],
+        ["Colours", "Green, Red"],
+        ["Back finish", "Vegan leather"]
+      ],
+      "pending": "Processor, display, cameras, battery and memory options are not confirmed yet.",
+      "unknown": ["Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["Xiaomi India Redmi Note 17 Aura Edition 5G launch page (official)", "https://www.mi.com/in/event/redmi-note-17-aura-edition-5g/"],
+        ["Redmi Note 17 Aura Edition 5G India launch date (report)", "https://themobileindian.com/news/redmi-note-17-aura-edition-5g-india-launch-date-confirmed"]
       ]
     }
   ]

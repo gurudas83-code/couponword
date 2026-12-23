@@ -40,6 +40,11 @@
     "value": "YES",
     "source": "https://www.oneplus.in/nord-5",
     "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.83,
+    "source": "https://www.croma.com/oneplus-nord-5-5g-8gb-ram-256gb-phantom-grey-/p/316470",
+    "checked": "2026-12-23"
    }
   },
   "Redmi Turbo 5": {
@@ -597,6 +602,44 @@
     "source": "https://boltt.com/products/ace-5g",
     "checked": "2026-12-22"
    }
+  },
+  "Redmi A7 Pro 5G": {
+   "w": {
+    "value": 15,
+    "source": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+    "checked": "2026-12-23"
+   },
+   "sec": {
+    "value": 6,
+    "source": "https://www.mi.com/in/product/redmi-a7-pro-5g/specs/",
+    "checked": "2026-12-23"
+   }
+  },
+  "Mivi One 5G": {
+   "w": {
+    "value": 18,
+    "source": "https://www.mivi.in/mivi-one",
+    "checked": "2026-12-23"
+   },
+   "ip": {
+    "value": "IP64",
+    "source": "https://www.mivi.in/mivi-one",
+    "checked": "2026-12-23"
+   }
+  },
+  "Infinix Smart 8": {
+   "front": {
+    "value": 8,
+    "source": "https://www.flipkart.com/infinix-smart-8-rainbow-blue-64-gb/p/itmb5696a34ad441",
+    "checked": "2026-12-23"
+   }
+  },
+  "OPPO A17": {
+   "ip": {
+    "value": "IPX4",
+    "source": "https://www.croma.com/oppo-a17-4gb-ram-64gb-sunlight-orange-/p/263302",
+    "checked": "2026-12-23"
+   }
   }
  },
  "tried": {
@@ -671,6 +714,14 @@
   "Boltt ACE 5G": {
    "checked": "2026-12-22",
    "note": "boltt.com does not state charging watts"
+  },
+  "OPPO A17": {
+   "checked": "2026-12-23",
+   "note": "OPPO India page does not state charging watts; Croma's '10 Watts Maximum Power Support' does not say whether it is the phone or the charger"
+  },
+  "Moto G37 Power": {
+   "checked": "2026-12-23",
+   "note": "Motorola India press page gives both 33 W and 30 W, so charging watts are left blank; support page not readable"
   }
  }
 }
