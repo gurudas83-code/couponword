@@ -1,6 +1,8 @@
 """Ten independent quality contracts for the Hindi phone SEO publication layer."""
 from __future__ import annotations
 
+from python.hindi_buyer_pages import PAGES as HINDI_BUYER_PAGES
+
 import json
 import unittest
 from html.parser import HTMLParser
@@ -149,13 +151,13 @@ class HindiSEOContracts(unittest.TestCase):
         for route in self.routes:
             self.assertIn(SITE+route,self.sitemap,route)
         expected_under25 = {SITE + UNDER25_HI}
-        expected_compare = {SITE + COMPARE_HI}
+        expected_compare = {SITE + COMPARE_HI} | {SITE + r for r in HINDI_BUYER_PAGES if r.startswith(COMPARE_HI)}
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + UNDER25_HI)}, expected_under25)
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + COMPARE_HI)}, expected_compare)
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
             {SITE + route for route in self.routes + self.tv_routes + fact_pages(PUBLIC, "/hi/phones/")} | expected_under25 | expected_compare
-            | hindi_static_urls() | {SITE + "/hi/guides/charger-in-box/", SITE + "/hi/guides/phone-price-now-or-wait/"},
+            | hindi_static_urls() | {SITE + r for r in HINDI_BUYER_PAGES} | {SITE + "/hi/guides/charger-in-box/", SITE + "/hi/guides/phone-price-now-or-wait/"},
         )
 
     def test_06b_hindi_tv_pages_are_hindi_with_english_twins(self):

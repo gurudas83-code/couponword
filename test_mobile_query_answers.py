@@ -102,25 +102,16 @@ class AnswersTests(unittest.TestCase):
         hi = (PUBLIC / "hi" / "answers" / slug / "index.html").read_text(encoding="utf-8")
         en = (PUBLIC / "answers" / slug / "index.html").read_text(encoding="utf-8")
         self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">तीन छोटी जाँचें देखें', hi)
-        self.assertIn("पुष्टि बाकी</td>", hi)
-        self.assertIn("दर्ज बैटरी क्षमता के क्रम में पहले 15 रिकॉर्ड", hi)
-
-        compare = hi.split('id="answer-compare"', 1)[1].split('</section>', 1)[0]
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', compare)
-        self.assertEqual(len(paths), 15)
-        for destination in paths:
-            url = urlsplit(destination)
-            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), destination)
-            spec_page = (PUBLIC / url.path.lstrip("/") / "index.html").read_text(encoding="utf-8")
-            if url.fragment:
-                self.assertIn(f'id="{url.fragment}"', spec_page)
+        # Rewritten 23 Dec 2026: three named phones replaced a battery-size list led by gaming phones.
+        self.assertNotIn("10001 mAh", hi)
+        self.assertEqual(hi.count('<article class="cw-pick"'), 3)
+        self.assertEqual(hi.split('id="shop-checks"', 1)[1].split('</section>', 1)[0].count("<li>"), 3)
         method = hi.split('id="answer-method"', 1)[1].split('</section>', 1)[0]
-        self.assertEqual(method.count("<li>"), 3)
+        self.assertEqual(method.count("<li>"), 5)
         self.assertIn("support.google.com/accessibility/answer/11183305", method)
         self.assertIn("support.google.com/contacts/answer/7280886", method)
         self.assertIn("support.google.com/android/answer/9319337", method)
-        self.assertIn("/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/", method)
+        self.assertIn("/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/", hi)
         self.assertNotIn("9319337", en)
         self.assertIn('rel="canonical" href="' + SITE + "/hi/answers/" + slug + '/"', hi)
 
