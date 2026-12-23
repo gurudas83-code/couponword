@@ -52,3 +52,17 @@
   }
   opener.addEventListener("click", open);
 })();
+
+/* "Send on WhatsApp" under the page title. The visitor picks who gets it; nothing is sent by the page itself. */
+(function () {
+  "use strict";
+  var h1 = document.querySelector("main h1") || document.querySelector("h1"), path = location.pathname;
+  if (!h1 || path === "/" || path === "/hi/" || /about-coupon-world/.test(path) || document.querySelector(".cwg-share")) return;
+  var hi = document.documentElement.lang.slice(0, 2) === "hi", canonical = document.querySelector('link[rel="canonical"]');
+  var url = (canonical ? canonical.href : location.origin + path) + "?utm_source=whatsapp&utm_medium=share";
+  var title = h1.textContent.replace(/\s+/g, " ").trim(), a = document.createElement("a");
+  a.className = "cwg-share"; a.target = "_blank"; a.rel = "noopener nofollow";
+  a.href = "https://wa.me/?text=" + encodeURIComponent(title + "\n" + url);
+  a.textContent = hi ? "WhatsApp पर भेजें" : "Send on WhatsApp";
+  h1.insertAdjacentElement("afterend", a);
+})();
