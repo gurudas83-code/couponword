@@ -168,7 +168,6 @@ def publish(output: Path) -> list[str]:
             "answers/galaxy-a36-vs-galaxy-a56/index.html": pair,
             "answers/25000-tak-8gb-ram-mobile-college-use/index.html": [P3,T4X,POCO],
             "answers/5g-mobile-under-20000/index.html": [P3,T4X],
-            "answers/5g-mobile-under-30000/index.html": [POCO,M17E,T4X],
             "tvs/index.html": tv_models(("K-55XR35M2","55C6K","K-55XR80M2")),
         }.items():
             records[prefix+route] = rows

@@ -21,7 +21,7 @@ CANDIDATES = {
         ("Flipkart", "Space Silver", 16999, "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"),)),
 }
 SCOPED = ("galaxy-a36-vs-galaxy-a56", "25000-tak-8gb-ram-mobile-college-use",
-          "5g-mobile-under-20000", "5g-mobile-under-25000", "5g-mobile-under-30000")
+          "5g-mobile-under-20000", "5g-mobile-under-25000")
 
 
 def localized(en, hi, hindi):
@@ -92,7 +92,7 @@ def publish_indexed_price_references(root):
                 count += 1
     for prefix in ("answers", "hi/answers"):
         hindi = prefix.startswith("hi/")
-        for budget in ("20000", "25000", "30000"):
+        for budget in ("20000", "25000"):
             if hindi and budget == "25000":
                 continue
             page = root / prefix / f"5g-mobile-under-{budget}" / "index.html"
