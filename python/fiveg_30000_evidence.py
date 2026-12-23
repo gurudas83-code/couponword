@@ -39,6 +39,7 @@ VERIFIED_CELLS = {
     ("samsung|galaxy f70e 5g", "panel"): ("PLS LCD", F70E),
     # OPPO India launch release spec table: "3 years of OS updates and 4 years of security updates".
     ("oppo|reno12", "security"): (4, RENO12_LAUNCH),
+    ("nothing|phone 3a", "chip"): ("Qualcomm Snapdragon 7s Gen 3", "https://nothing.community/en/d/27793-phone-3a-and-3a-pro-are-here"),
 }
 
 
