@@ -51,6 +51,7 @@ METRICS = {
 SORT_PHRASE = {
     "battery": ("documented battery capacity (largest first)", "निर्माता की बताई बैटरी क्षमता (बड़ी पहले)"),
     "charging": ("documented wired charging watts (highest first)", "निर्माता के बताए चार्जिंग वॉट (ज़्यादा पहले)"),
+    "tier": ("our chip class (stronger first), then refresh rate", "हमारे चिप वर्ग (तेज़ पहले), फिर Hz"),
     "refresh": ("documented refresh rate (highest first)", "निर्माता का बताया रिफ्रेश रेट (ज़्यादा पहले)"),
     "screen_asc": ("screen size (smallest first)", "स्क्रीन साइज़ (छोटी पहले)"),
     "screen": ("screen size (largest first)", "स्क्रीन साइज़ (बड़ी पहले)"),
@@ -222,9 +223,9 @@ FOCUS = {
     "क्या फ़ास्ट चार्जिंग से बैटरी ख़राब होती है?",
     "फोन गर्मी संभालते हैं और भरने के पास स्पीड कम कर देते हैं। गर्म कमरे में गेम खेलते हुए चार्ज करने से बचें; ज़्यादातर लोगों के लिए फ़र्क छोटा है।")]),
  "gaming phone under 30000": _f(
-  "For gaming up to ₹30,000, the chipset matters most, but chip names don't sort neatly, so this page leads with the display's refresh rate, then charging speed for quick top-ups between matches, with the chipset beside them. Use the chipset names to look up sustained-performance tests before you buy.",
+  "For gaming up to ₹30,000, the chipset matters most, but chip names don't sort neatly, so this page groups them into classes of our own, stronger first, with refresh rate and charging beside them. Use the chipset names to look up sustained-performance tests before you buy.",
   "₹30,000 तक गेमिंग के लिए चिपसेट सबसे अहम है, पर चिप के नाम सीधे क्रम में नहीं आते, इसलिए यह पेज डिस्प्ले के रिफ्रेश रेट से, फिर मैचों के बीच जल्दी चार्ज के लिए चार्जिंग स्पीड से शुरू करता है, और बगल में चिपसेट दिखाता है। खरीदने से पहले चिपसेट के नाम से लंबे गेमिंग टेस्ट देखें।",
-  ["refresh", "charging"], ["chip", "refresh", "charging", "panel"], ["refresh", "charging", "panel"],
+  ["tier", "refresh"], ["chip", "refresh", "charging", "panel"], ["refresh", "charging", "panel"],
   [("Does a 144 Hz screen mean 144 FPS in games?",
     "No. The game itself decides the frame-rate options a phone gets. The screen only sets the upper limit.",
     "क्या 144 Hz स्क्रीन का मतलब गेम में 144 FPS है?",
@@ -234,9 +235,9 @@ FOCUS = {
     "गर्म होने का क्या?",
     "स्पेक शीट यह नहीं बता सकती। उसी चिपसेट का किसी स्वतंत्र रिव्यूअर का 30 मिनट का गेमिंग टेस्ट देखें।")]),
  "gaming phone under 20k": _f(
-  "Gaming under ₹20,000 means compromises, so this page keeps it simple: smoothest screens first, with battery and charging next to them because long sessions drain both.",
-  "₹20,000 से कम में गेमिंग का मतलब है कुछ समझौते, इसलिए यह पेज सीधा रखता है: सबसे स्मूद स्क्रीन पहले, और बगल में बैटरी व चार्जिंग, क्योंकि लंबे सेशन दोनों को खाते हैं।",
-  ["refresh", "battery"], ["refresh", "chip", "battery", "charging"], ["refresh", "battery", "charging"],
+  "Under ₹20,000 the chip decides more than the screen: a 144 Hz panel on a basic 5G chip still plays like a basic phone. So stronger chips come first here, with refresh rate and battery beside them.",
+  "₹20,000 से कम में स्क्रीन से ज़्यादा चिप मायने रखती है: साधारण चिप के साथ 144 Hz स्क्रीन भी गेम तेज़ नहीं कर देती। इसलिए यहाँ तेज़ चिप वाले फोन पहले हैं, और साथ में Hz व बैटरी।",
+  ["tier", "refresh"], ["refresh", "chip", "battery", "charging"], ["refresh", "battery", "charging"],
   [("Can a ₹20,000 phone run BGMI or Free Fire?",
     "Most can run them; the question is at what settings and for how long before it heats up. Check a long-session test for the chipset.",
     "क्या ₹20,000 का फोन BGMI या Free Fire चला सकता है?",
@@ -246,9 +247,9 @@ FOCUS = {
     "क्या गेमिंग के लिए ज़्यादा RAM बेहतर है?",
     "एक हद तक। ज़्यादातर गेम के लिए 6 से 8 GB फिज़िकल RAM काफ़ी है; उसके बाद चिपसेट ज़्यादा मायने रखता है।")]),
  "phone for bgmi under 25000": _f(
-  "BGMI decides which graphics and frame-rate options each phone gets, and that list changes with game updates, so no spec sheet can promise 90 or 120 FPS. This page shows the hardware that helps (refresh rate, chipset, battery) and leaves the in-game check to you.",
-  "हर फोन को कौन-से ग्राफ़िक्स और फ्रेम-रेट विकल्प मिलेंगे, यह BGMI खुद तय करता है, और गेम अपडेट के साथ यह बदलता है। इसलिए कोई स्पेक शीट 90 या 120 FPS का वादा नहीं कर सकती। यह पेज मदद करने वाला हार्डवेयर (रिफ्रेश रेट, चिपसेट, बैटरी) दिखाता है और गेम के अंदर की जाँच आप पर छोड़ता है।",
-  ["refresh", "battery"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery", "charging"],
+  "BGMI decides which graphics and frame-rate options each phone gets, and that list changes with game updates, so no spec sheet can promise 90 or 120 FPS. This page puts phones with stronger chips first, shows the refresh rate and battery beside them, and leaves the in-game check to you.",
+  "हर फोन को कौन-से ग्राफ़िक्स और फ्रेम-रेट विकल्प मिलेंगे, यह BGMI खुद तय करता है, और गेम अपडेट के साथ यह बदलता है। इसलिए कोई स्पेक शीट 90 या 120 FPS का वादा नहीं कर सकती। यह पेज तेज़ चिप वाले फोन पहले रखता है, साथ में Hz और बैटरी दिखाता है, और गेम के अंदर की जाँच आप पर छोड़ता है।",
+  ["tier", "refresh"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery", "charging"],
   [("How do I check the FPS options before buying?",
     "Ask a friend or the shop to open BGMI on the exact model and look at the frame-rate setting. Online videos of the same model and game version also help.",
     "ख़रीदने से पहले FPS विकल्प कैसे जाँचें?",
@@ -498,9 +499,9 @@ FOCUS = {
     "क्या यहाँ 120 Hz AMOLED का ज़्यादा दाम सही है?",
     "अगर बहुत स्क्रॉल और वीडियो देखते हैं, तो स्मूद और चटख स्क्रीन रोज़ महसूस होती है। बैटरी ज़्यादा ज़रूरी हो, तो 90 Hz AMOLED कम दाम में ज़्यादा चल सकता है।")]),
  "gaming phone under 40000": _f(
-  "For gaming under ₹40,000, the chip and sustained refresh rate matter most, with battery and charging close behind for long sessions. This page lists phones by refresh rate, then chipset — but a fast chip or 120 Hz panel does not prove 120 FPS in BGMI; check a real sustained session.",
-  "₹40,000 से कम में गेमिंग के लिए चिप और टिकाऊ रिफ्रेश रेट सबसे ज़रूरी हैं, लंबे सत्र के लिए बैटरी और चार्जिंग इसके ठीक बाद। यह पेज फोन को रिफ्रेश रेट, फिर चिपसेट से दिखाता है — पर तेज़ चिप या 120 Hz पैनल BGMI में 120 FPS सिद्ध नहीं करता; असली लंबा सत्र जाँचें।",
-  ["refresh", "chip"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery"],
+  "What does ₹30,000 to ₹40,000 add for gaming? In our records, mainly a stronger chip such as the OnePlus 12R's Snapdragon 8 Gen 2. Phones are grouped by chip class here, not by screen Hz. A stronger chip still does not prove 120 FPS in BGMI, so watch a full-length test before paying more.",
+  "₹30,000 से ₹40,000 जाने पर गेमिंग में क्या बढ़ता है? हमारे रिकॉर्ड में मुख्य फ़र्क चिप का है, जैसे OnePlus 12R में Snapdragon 8 Gen 2। यहाँ फोन स्क्रीन के Hz से नहीं, चिप के वर्ग से लगे हैं। तेज़ चिप से भी BGMI में 120 FPS पक्का नहीं होता, इसलिए लंबा टेस्ट देखें।",
+  ["tier", "refresh"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery"],
   [("Does a 120 Hz screen mean 120 FPS in BGMI?",
     "No. The game, its graphics preset and the phone's thermal limits decide the real frame rate. A 120 Hz panel is necessary for 120 FPS but doesn't guarantee it.",
     "क्या 120 Hz स्क्रीन का मतलब BGMI में 120 FPS है?",
@@ -510,9 +511,9 @@ FOCUS = {
     "लंबे गेम के लिए चिप या कूलिंग — क्या ज़्यादा ज़रूरी?",
     "दोनों। मज़बूत चिप ऊपरी सीमा तय करता है; कूलिंग तय करती है कि throttle से पहले कितनी देर टिकता है। सिर्फ़ पीक बेंचमार्क नहीं, लंबे सत्र का टेस्ट देखें।")]),
  "phone for bgmi under 30000": _f(
-  "BGMI runs well on many phones under ₹30,000, but smoothness depends on the chip, the refresh rate it can sustain, and cooling for long matches. This page lists phones by refresh rate, then chipset; confirm BGMI's own graphics and FPS options for the exact model.",
-  "BGMI ₹30,000 से कम के कई फोन पर अच्छा चलता है, पर स्मूदनेस चिप, टिकाऊ रिफ्रेश रेट और लंबे मैच की कूलिंग पर निर्भर है। यह पेज फोन को रिफ्रेश रेट, फिर चिपसेट से दिखाता है; सटीक मॉडल के लिए BGMI के ग्राफिक्स और FPS विकल्प जाँचें।",
-  ["refresh", "chip"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery"],
+  "For BGMI, do not pick a phone by its 144 Hz sticker. Several 144 Hz phones under ₹30,000 use the basic Dimensity 6300, while phones listed at 120 Hz have far stronger chips. This page puts the stronger chips first. BGMI itself decides which FPS options each model gets, so check its graphics menu.",
+  "BGMI के लिए सिर्फ़ 144 Hz देखकर फोन न चुनें। ₹30,000 से कम के कई 144 Hz फोन में साधारण Dimensity 6300 है, जबकि 120 Hz वाले कुछ फोन की चिप कहीं तेज़ है। यहाँ तेज़ चिप वाले फोन पहले हैं। कौन-सा FPS मिलेगा, यह BGMI तय करता है, इसलिए उसका ग्राफ़िक्स मेनू देखें।",
+  ["tier", "refresh"], ["chip", "refresh", "battery", "charging"], ["refresh", "battery"],
   [("Which BGMI setting should I check in the shop?",
     "Open BGMI's graphics menu and see the highest FPS option the phone unlocks (Smooth+Extreme, HDR+Ultra, etc.). The unlocked options tell you more than the spec sheet.",
     "दुकान में BGMI की कौन-सी सेटिंग देखूँ?",
@@ -777,6 +778,25 @@ def fmt(metric, value, hi=False):
     return f"{shown} {kind}"
 
 
+# Our grouping of chips for gaming pages. It is not a benchmark or an FPS claim.
+# A chip that is not listed here sorts last rather than being guessed.
+CHIP_CLASSES = (
+    (r"8 gen 2|8s gen [34]|8 gen 3|8 elite", 7),
+    (r"\b84[05]0", 6),
+    (r"\b8[23]\d0\b", 5),
+    (r"\b7500|(?<!\d)7 gen 4", 4),
+    (r"\b7400|7s gen 3|tensor g2", 3),
+    (r"\b7[23]00|6 gen 4", 2),
+    (r"\b7100|6 gen 3|exynos 1330", 1),
+    (r"\b63[06]0", 0),
+)
+
+
+def chip_class(chip):
+    text = str(chip or "").casefold()
+    return next((rank for pattern, rank in CHIP_CLASSES if re.search(pattern, text)), None)
+
+
 def sort_rows(rows, sort, spec, model_title, preferred_brands=()):
     """Order rows by documented values for this question. Missing values go last."""
     brands = {b.casefold() for b in preferred_brands}
@@ -786,6 +806,10 @@ def sort_rows(rows, sort, spec, model_title, preferred_brands=()):
         for metric in sort:
             if metric == "brand":
                 parts.append(0 if str(card.get("brand", "")).casefold() in brands else 1)
+                continue
+            if metric == "tier":
+                rank = chip_class(metric_value(card, "chip", spec))
+                parts.append(float("inf") if rank is None else -rank)
                 continue
             asc = metric.endswith("_asc")
             name = metric.removesuffix("_asc")

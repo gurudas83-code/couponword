@@ -891,7 +891,8 @@ def _relevant_sources(g,rows,focus):
     return list(dict.fromkeys(picked))
 
 def _first_metric(focus):
-    return next((m.removesuffix('_asc') for m in focus['sort'] if m!='brand'),'battery')
+    first=next((m.removesuffix('_asc') for m in focus['sort'] if m!='brand'),'battery')
+    return 'chip' if first=='tier' else first
 
 def _within_budget(rows):
     """Rows whose newest dated price is still inside the asked budget."""
@@ -965,6 +966,12 @@ def _direct_line(g,rows,focus,hi):
                 f"We found {n} dated variant records across {distinct} model names; these are not current checkout prices. "
                 "The listed update years are the maker’s original promise, not the years remaining from the day you buy. "
                 "Check the exact India model’s support end date before paying.")
+    if focus['sort'][0] == 'tier':
+        if hi:
+            return (f"चिप के हिसाब से सबसे आगे: {joined}। हमारे रिकॉर्ड में {n} फोन इस बजट में आते हैं। "
+                    "चिप के वर्ग हमने बनाए हैं; यह बेंचमार्क या हमारा गेम टेस्ट नहीं है।")
+        return (f"Strongest chips first: {joined}. {n} phones in our records fit this budget. "
+                "The chip classes are our own grouping, not a benchmark or a game test we ran.")
     if hi:
         return caveat+f"हमारे रिकॉर्ड में {n} फोन इस सवाल पर खरे उतरते हैं। {phrase} के क्रम में पहले तीन हैं: {joined}। यह किसी स्पेक का क्रम है, हमारा टेस्ट किया हुआ विजेता नहीं।"
     return caveat+f"{n} phones in our records fit this question. Sorted by {phrase}, the first three are {joined}. That's an order by one documented spec, not a winner we tested."
@@ -1439,7 +1446,7 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
 
     target_query = norm(g["query"]) == TARGET_5G_30000
     samsung_pair = norm(g["query"]) == "samsung galaxy a36 vs galaxy a56" or set(g.get("pair", ())) == {"samsung|galaxy a36 5g", "samsung|galaxy a56 5g"}
-    reviewed = "2026-12-23" if target_query else "2026-12-13" if samsung_pair else REVIEWED
+    reviewed = "2026-12-23" if target_query or focus["sort"][0] == "tier" else "2026-12-13" if samsung_pair else REVIEWED
     expanded=FULL_COMPARISONS.get(norm(g['query']))
     guide=expanded or (('charging', charging_decision_guide) if charging else None)
     lead=focus['lead'][int(hi)]
@@ -1475,25 +1482,25 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
                   "look for a test that includes standby. For maps or hotspot use, compare battery drain in that task. "
                   "If short charging breaks matter most, look for measured 20–80% charging times.")
     if gaming_budget_hi:
-        reviewed = "2026-12-15"
+        reviewed = "2026-12-23"
         lead = ("₹20,000 से कम में गेमिंग फ़ोन चाहिए? पहले चिपसेट देखें, फिर अपने गेम में मिलने वाली सेटिंग। "
                 "स्क्रीन का 120 या 144 Hz उसके बाद देखें।")
-        direct = ("नीचे के बजट रिकॉर्ड पुराने हैं। टेबल ज़्यादा Hz से शुरू होती है ताकि स्क्रीन मिलाना आसान हो; "
-                  "पहली पंक्ति का फ़ोन सबसे तेज़ गेमिंग फ़ोन साबित नहीं होता।")
+        direct = ("नीचे तेज़ चिप वाले फ़ोन पहले हैं, फिर ज़्यादा Hz वाले। चिप के वर्ग हमने बनाए हैं, यह गेम टेस्ट नहीं है। "
+                  "बजट के रिकॉर्ड पुराने हैं।")
     if gaming_upgrade_hi:
-        reviewed = "2026-12-15"
+        reviewed = "2026-12-23"
         lead = ("गेमिंग के लिए ₹40,000 तक खर्च करने से पहले तय करें कि ज़्यादा पैसे में क्या चाहिए: "
                 "मैच के आख़िर तक कम अटकना या उतने ही FPS पर बेहतर ग्राफ़िक्स।")
         direct = ("₹30,000 के अंदर कोई फ़ोन आपकी पसंद की सेटिंग पर पूरा मैच ठीक चला देता है, तो सिर्फ़ 144 Hz के लिए "
-                  "बजट बढ़ाने की ज़रूरत नहीं। नीचे स्क्रीन के Hz का क्रम है, गेमिंग की रैंकिंग नहीं। "
+                  "बजट बढ़ाने की ज़रूरत नहीं। नीचे तेज़ चिप वाले फ़ोन पहले हैं; यह हमारा गेम टेस्ट नहीं है। "
                   "बजट का आधार पुराने दाम हैं।")
     if bgmi_hz_hi:
-        reviewed = "2026-12-15"
+        reviewed = "2026-12-23"
         lead = ("BGMI के लिए ₹30,000 तक खर्च कर रहे हैं? स्क्रीन का Hz देखकर फ़ोन मत चुनें। "
                 "पहले उसी मॉडल पर देखें कि आप जिस ग्राफ़िक्स सेटिंग पर खेलते हैं, उस पर कौन-सा FPS मिलता है।")
         direct = ("अगर आपको Smooth पर 90 FPS चाहिए, तो पहले BGMI में 90 FPS का विकल्प देखें। "
-                  "फिर उसी सेटिंग पर मैच के आख़िरी हिस्से का टेस्ट देखें। नीचे की सूची स्क्रीन के Hz के क्रम में है, "
-                  "BGMI की रैंकिंग नहीं। बजट के रिकॉर्ड पुराने हैं।")
+                  "फिर उसी सेटिंग पर मैच के आख़िरी हिस्से का टेस्ट देखें। नीचे तेज़ चिप वाले फ़ोन पहले हैं; "
+                  "यह BGMI का टेस्ट नहीं है। बजट के रिकॉर्ड पुराने हैं।")
     if timed_topup_hi and rows:
         direct = direct.replace(
             f"हमारे रिकॉर्ड में {len(rows)} फोन इस सवाल पर खरे उतरते हैं।",
@@ -1917,8 +1924,8 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
             overview = re.sub(r'>(—|–|-)</td>', '>पुष्टि बाकी</td>', overview)
         if gaming_budget_hi or gaming_upgrade_hi or bgmi_hz_hi:
             overview = re.sub(r"<caption>.*?</caption>",
-                              "<caption>पुराने बजट रिकॉर्ड, स्क्रीन के दर्ज Hz के क्रम में। "
-                              "यह गेमिंग रैंकिंग या आज के दामों की सूची नहीं है।</caption>", overview, count=1)
+                              "<caption>तेज़ चिप वाले पहले, फिर ज़्यादा Hz वाले। चिप के वर्ग हमारे हैं, गेम टेस्ट नहीं। "
+                              "बजट के रिकॉर्ड पुराने हैं, आज के दाम नहीं।</caption>", overview, count=1)
             overview = re.sub(r">(—|–|-)</td>", ">पुष्टि बाकी</td>", overview)
             overview = re.sub(r"<p>\d+ और फोन भी शर्तें पूरी करते हैं; पूरी सूची सवालों की कवरेज पेज पर है।</p>",
                               '<p>बाकी रिकॉर्ड की गिनती <a href="/hi/answers/coverage/">कवरेज पेज</a> पर देखें।</p>',
@@ -2386,6 +2393,16 @@ def focused_body(g,rows,cards,hi,focus,title,existing):
         body+=f'<p><a href="{("/hi" if hi else "")+existing}">{"इस बजट की पूरी गाइड पढ़ें" if hi else "Read the established budget guide"}</a></p>'
     return body
 
+GAMING_CHIP_META = {
+    "phone for bgmi under 30000": (
+        "BGMI phones under ₹30,000 with the stronger chips first, not the highest Hz. Battery and refresh rate beside each, and the two in-game checks to make.",
+        "₹30,000 तक BGMI के लिए तेज़ चिप वाले फ़ोन पहले, सिर्फ़ 144 Hz वाले नहीं। गेम में 90 FPS का विकल्प और लंबे मैच का टेस्ट कैसे देखें।"),
+    "gaming phone under 40000": (
+        "What does ₹30,000 to ₹40,000 add for gaming? Phones grouped by chip, with refresh rate and battery, and when the extra money is worth it.",
+        "₹30,000 से ₹40,000 जाने पर गेमिंग में क्या बढ़ता है? चिप के हिसाब से फ़ोन, Hz और बैटरी के साथ, और ज़्यादा पैसे कब दें।"),
+}
+
+
 def publish_answers(destination):
     global _PUBLIC_ROOT
     dest=Path(destination)
@@ -2505,6 +2522,9 @@ def publish_answers(destination):
                     search_summary = ("Five clear picks under ₹30,000: fast chip, six years of updates, big battery, water rating and small budget. "
                                       "Plus who should skip each of 24 phones.")
                 latest=student.REVIEWED if student_focus else ("2026-12-23" if route(g) == "/answers/5g-mobile-under-30000/" else "2026-12-13" if route(g) in ("/answers/5g-mobile-under-30000/", "/answers/5g-mobile-under-25000/", "/answers/galaxy-a36-vs-galaxy-a56/") else REVIEWED)
+                chip_meta = GAMING_CHIP_META.get(buyer_query)
+                if chip_meta:
+                    search_summary, latest = chip_meta[int(hi)], "2026-12-23"
                 if gaming_focus:
                     search_summary=("₹30,000 से कम के गेमिंग फ़ोन चिपसेट, GPU, असली RAM, तारीख़ वाले दाम और लंबे गेमिंग टेस्ट से तुलना करें।" if hi
                                     else "Compare gaming phones under ₹30,000 by chipset, GPU, physical RAM, exact dated prices and sustained gaming tests.")
