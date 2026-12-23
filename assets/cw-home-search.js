@@ -105,7 +105,18 @@
     return rows;
   }
 
-  var core = {guidesFor: guidesFor, fold: fold, correct: correct, vocabulary: vocabulary, category: category, range: range, find: find, keywords: keywords};
+  // "A36 या A56", "S25 or S26": two model names with "or" between them is a comparison.
+  function versus(query) {
+    return String(query || "").replace(/([a-z]+\s?\d{1,3}[a-z+]*(?:\s+(?:5g|pro|plus|ultra|lite|fe|max))*)\s+(?:या|ya|or)\s+(?=(?:[a-z]+\s+){0,3}[a-z]*\d{1,3})/gi, "$1 vs ");
+  }
+  // The TV sizes closest to one we do not list, nearest first.
+  function nearestTvs(index, size, limit) {
+    return index.filter(function (x) { return x.k === "tv" && /\b\d+ inch\b/.test(x.t || ""); })
+      .map(function (x) { return {item: x, gap: Math.abs(Number(x.t.match(/\b(\d+) inch\b/)[1]) - size)}; })
+      .sort(function (a, b) { return a.gap - b.gap; }).slice(0, limit).map(function (x) { return x.item; });
+  }
+
+  var core = {versus: versus, nearestTvs: nearestTvs, guidesFor: guidesFor, fold: fold, correct: correct, vocabulary: vocabulary, category: category, range: range, find: find, keywords: keywords};
   root.CouponWorldHomeSearch = core;
   if (typeof document === "undefined") return;
 
@@ -115,7 +126,7 @@
   var index = null, vocab = {}, loading = null, active = -1, shown = [], replaying = false, turn = 0;
 
   function load() {
-    if (!loading) loading = fetch("/data/home_search_index.json?v=20261216", {credentials: "same-origin"})
+    if (!loading) loading = fetch("/data/home_search_index.json?v=20261223", {credentials: "same-origin"})
       .then(function (r) { if (!r.ok) throw Error("index"); return r.json(); })
       .then(function (rows) { index = rows; vocab = vocabulary(rows); })
       .catch(function () { loading = null; });
@@ -210,9 +221,11 @@
   function matches() { return document.querySelectorAll("#mobileResearchResults [data-mobile-model-card]").length; }
 
   function other(kind, query) {
-    var size = kind === "tv" && (fold(query).match(/\b(32|40|42|43|50|55|65|75|85)\b/) || [])[1];
+    var size = kind === "tv" && (fold(query).match(/\b(\d{2,3}) ?inch\b/) || fold(query).match(/\b(32|40|42|43|48|50|55|65|75|85|98|100)\b/) || [])[1];
     var rows = find(index, query, kind, 8), exact = rows.length > 0;
     if (!rows.length && size) rows = find(index, size + " inch", "tv", 8);
+    var missing = size && !rows.length;
+    if (missing) rows = nearestTvs(index, Number(size), 4);
     if (!rows.length) rows = index.filter(function (x) { return x.k === kind; }).slice(0, 6);
     var label = {tv: "TVs", earbuds: "earbuds", accessory: "chargers and power banks"}[kind];
     var more = [];
@@ -222,7 +235,7 @@
     } else more.push({label: kind === "earbuds" ? "Compare 20 earbuds" : "All chargers and power banks", url: kind === "earbuds" ? "/accessories/earbuds-20/" : "/accessories/"});
     var specific = keywords(query).length > 0;
     resetPhones();
-    say(exact || !specific ? "Our " + label : "No exact match. These are our " + label,
+    say(missing ? "We do not list a " + size + "-inch TV yet. Closest sizes" : exact || !specific ? "Our " + label : "No exact match. These are our " + label,
       "Open one to see its specifications and sources. Check today’s price at the store.", rows, more);
     reveal();
   }
@@ -230,7 +243,7 @@
   function run(raw) {
     var id = ++turn, research = root.CouponWorldMobileResearch;
     close();
-    var q = String(raw || "").trim();
+    var q = versus(raw).trim();
     if (!q) { clearAnswer(); input.focus(); return; }
     clearAnswer();
     var parser = root.CouponWorldQueryParser, compare = /\b(?:vs\.?|versus|compare)\b/i.test(q);
@@ -267,6 +280,8 @@
     // Names the phone catalogue knows by page but not by brand word ("s26 ultra").
     if (named.length && !research.isResearchQuery(next)) next = named.length === 1 ? named[0].n : next + " phone";
     phones(next);
+    var pair = compare && index ? find(index, q, "guide", 1) : [];
+    if (pair.length) { say("We have compared these two", "", pair); return; }
     var notes = [];
     if (fixed) notes.push("Showing results for “" + fixed + "”.");
     var budget = /\b(?:under|between|below|within)\b/i.test(next);

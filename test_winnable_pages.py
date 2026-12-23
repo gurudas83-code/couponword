@@ -1,0 +1,46 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+PUBLIC = Path(__file__).resolve().parent / "public"
+EB12 = PUBLIC / "accessories/earbuds-20/eb12/index.html"
+
+
+@unittest.skipUnless(EB12.is_file(), "build public/ first")
+class Built(unittest.TestCase):
+    def test_buds_page_answers_by_phone_before_the_spec_table(self):
+        markup = EB12.read_text("utf-8")
+        self.assertEqual(markup.count("<h1"), 1)
+        self.assertEqual(markup.count('id="phone-fit"'), 1)
+        self.assertLess(markup.index('id="phone-fit"'), markup.index("Specifications and original sources"))
+        self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", markup).group(1)), 65)
+        for fact in ("LHDC 4.0 or later", "OxygenOS 15.0.1", "iPhones do not get it", "5 hours", "One review disagrees"):
+            self.assertIn(fact, markup)
+        self.assertNotIn("specifications in India</h1>", markup)
+
+    def test_answers_are_linked_from_pages_about_the_same_product(self):
+        for route, target in (("phones/samsung-galaxy-a55-5g", "/answers/galaxy-a36-vs-galaxy-a56/"), ("hi/phones/samsung-galaxy-a55-5g", "/hi/answers/galaxy-a36-vs-galaxy-a56/"),
+                              ("phones/oneplus-13", "/accessories/earbuds-20/eb12/")):
+            self.assertEqual((PUBLIC / route / "index.html").read_text("utf-8").count(f'href="{target}"'), 1, route)
+
+    def test_search_opens_the_buds_page_and_questions_come_early(self):
+        rows = json.loads((PUBLIC / "data/home_search_index.json").read_text("utf-8"))
+        self.assertIn("/accessories/earbuds-20/eb12/", [r["u"] for r in rows if r["n"] == "OnePlus Buds Pro 3"])
+        home = (PUBLIC / "index.html").read_text("utf-8")
+        self.assertLess(home.index('id="home-questions"'), home.index('id="researchCategoriesTitle"'))
+
+    def test_indexed_hubs_answer_before_prices(self):
+        for name in ("compare/index.html", "hi/compare/index.html", "tvs/index.html", "hi/tvs/index.html", "accessories/earbuds-20/index.html",
+                     "seo/gaming-phone-buying-guide.html", "guides/index.html"):
+            markup = (PUBLIC / name).read_text("utf-8")
+            self.assertEqual(markup.count('id="answer-first"'), 1, name)
+            self.assertEqual(markup.count("<h1"), 1, name)
+            self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", markup).group(1)), 65, name)
+            self.assertEqual(len(re.findall(r'<meta name="description"', markup)), 1, name)
+            if 'id="cw-front-prices"' in markup:
+                self.assertLess(markup.index('id="answer-first"'), markup.index('id="cw-front-prices"'), name)
+
+
+if __name__ == "__main__":
+    unittest.main()

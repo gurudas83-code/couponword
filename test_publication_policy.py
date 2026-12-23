@@ -55,7 +55,8 @@ class PublicationPolicyTests(unittest.TestCase):
             self.assertIn("Samsung Galaxy A36 5G", page)
             self.assertIn("Samsung Galaxy A56 5G", page)
             self.assertIn(language, page)
-            self.assertEqual(page.count('<th scope="row">'), 12)
+            facts = page[page.index('id="manufacturer-evidence"'):]
+            self.assertEqual(facts[:facts.index("</section>")].count('<th scope="row">'), 12)
             self.assertGreaterEqual(page.count('target="_blank"'), 20)
             self.assertIn("https://news.samsung.com/in/", page)
             self.assertIn("https://www.samsung.com/in/", page)

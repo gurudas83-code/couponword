@@ -10,6 +10,36 @@ PAGES = ("tvs/75-inch/index.html", "hi/tvs/75-inch/index.html", "tvs/how-to-choo
          "hi/answers/galaxy-a36-vs-galaxy-a56/index.html", "hi/seo/battery-mah-vs-real-runtime.html")
 
 
+class PairedPriceEvidenceTest(unittest.TestCase):
+    def test_only_a_single_exact_flipkart_row_is_read(self):
+        from python.focus_pages import _front_price
+        def render(rows):
+            return '<section id="cw-front-prices"><h3>A36</h3><ul>' + rows + '</ul></section>'
+        def row(store, url, variant, date, price):
+            number = f'<strong class="cw-front-amount">₹{price}</strong> · ' if price else ""
+            return (f'<li>{number}<a href="{url}">{store}</a><span class="cw-front-store-note">'
+                    f'{variant} · Blue · <time datetime="{date}">{date}</time> · In stock when checked</span></li>')
+        wrong_variant = row("Flipkart", "https://www.flipkart.com/x", "12 GB / 256 GB", "2026-12-22", "40,000")
+        wrong_seller = row("Croma", "https://www.croma.com/x", "8 GB / 128 GB", "2026-12-22", "20,000")
+        right = row("Flipkart", "https://www.flipkart.com/x", "8 GB / 128 GB", "2026-12-21", "29,999")
+        link_only = row("Flipkart", "https://www.flipkart.com/x", "8 GB / 128 GB", "2026-12-21", "")
+        self.assertEqual(_front_price(render(wrong_seller + wrong_variant + right), "A36"), (29999, "2026-12-21", "Blue"))
+        self.assertIsNone(_front_price(render(wrong_variant + wrong_seller + link_only), "A36"))
+
+    def test_gap_needs_named_colour_and_recorded_stock(self):
+        from python.focus_pages import _front_price
+        from python.priority_price_front import listing, price_rows
+        def read(variant, condition):
+            row = listing("Flipkart", variant, 29999, "https://www.flipkart.com/x", "2026-12-23", condition)
+            return _front_price('<section id="cw-front-prices"><h3>A36</h3><ul>' + price_rows([row]) + '</ul></section>', "A36")
+        stock = "In stock when checked"
+        self.assertIsNone(read("8 GB / 128 GB · Dark Blue", ""))
+        self.assertIsNone(read("8 GB / 128 GB · Dark Blue", "Out of stock"))
+        self.assertIsNone(read("8 GB / 128 GB", stock))
+        self.assertIsNone(read("8 GB / 128 GB · check colour with seller", stock))
+        self.assertEqual(read("8 GB / 128 GB · Dark Blue", stock), (29999, "2026-12-23", "Dark Blue"))
+
+
 class Sums(unittest.TestCase):
     def test_geometry_matches_the_published_40_degree_rule(self):
         self.assertAlmostEqual(distance(75, 40), 7.5, delta=.1)  # Samsung: 7.5 ft

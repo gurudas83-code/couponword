@@ -24,4 +24,8 @@ assert.equal(S.find(index, "foldable phone", "phone")[0].u, "/d");
 assert.equal(S.find(index, "55 inch tv", "tv")[0].u, "/e");
 assert.equal(S.find(index, "zzqq", "phone").length, 0);
 assert.equal(S.guidesFor(index, "waterproof phone")[0].u, "/g");
+for (const [asked, read] of [["Galaxy A36 या A56", "Galaxy A36 vs A56"], ["s25 or s26 ultra", "s25 vs s26 ultra"], ["iPhone 16 ya iPhone 17", "iPhone 16 vs iPhone 17"],
+  ["samsung or oneplus under 30000", "samsung or oneplus under 30000"], ["8 or 12 gb ram", "8 or 12 gb ram"], ["phone under 20000 or 25000", "phone under 20000 or 25000"]]) assert.equal(S.versus(asked), read);
+const sizes = [{n: "A", u: "/42", k: "tv", t: "42 inch oled"}, {n: "B", u: "/55", k: "tv", t: "55 inch led"}, {n: "C", u: "/75", k: "tv", t: "75 inch led"}];
+assert.deepEqual(S.nearestTvs(sizes, 48, 2).map((x) => x.u), ["/42", "/55"]);
 console.log("home search: ok");
