@@ -118,7 +118,10 @@ class HomepageLayoutTests(HomepagePicksTests):
         self.assertEqual(updated["home_verified_color"], "Cosmic Green")
         self.assertIn("pid=MOBHQC8ZMRCP62TS", updated["home_verified_source"])
         self.assertNotIn("availability", updated)
-        for change in ({"checked_at": "2026-12-14"}, {"ram_gb": 8}, {"retailer": "Croma"}):
+        for day, expected in (("2026-12-22", "2026-12-24"), ("2026-12-25", "2026-12-25")):
+            dated = {**original, "research_budget_reference": {**original["research_budget_reference"], "checked_at": day}}
+            self.assertEqual(with_exact_home_listing(dated)["research_budget_reference"]["checked_at"], expected)
+        for change in ({"checked_at": "2026-12-25"}, {"ram_gb": 8}, {"retailer": "Croma"}):
             untouched = dict(original, research_budget_reference=dict(original["research_budget_reference"], **change))
             self.assertIs(with_exact_home_listing(untouched), untouched)
 
