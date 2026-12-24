@@ -71,6 +71,9 @@ class OwnerPhotoPagesTests(unittest.TestCase):
         self.assertEqual(len(row["closeups"]), 1)
         self.assertEqual(owner_assets(ROOT)["apple|iphone 17"][0], Path(row["url"]).name)
         for folder in ("phones", "hi/phones"):
+            listing = (PUBLIC / folder / "all/index.html").read_text("utf-8")
+            card = listing.split('id="apple-iphone-17"', 1)[1].split("</article>", 1)[0]
+            self.assertIn(f'src="{row["url"]}"', card)
             page = (PUBLIC / folder / "apple-iphone-17/index.html").read_text("utf-8")
             self.assertEqual(page.count('id="phone-photos"'), 1)
             self.assertNotIn('src="/assets/phone-photos/apple-iphone-17.jpg"', page)
