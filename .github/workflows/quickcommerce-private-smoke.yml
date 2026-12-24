@@ -5,12 +5,16 @@ on:
       category:
         description: "Research audit scope (mobiles first; all includes 20 TVs and 20 earbuds)"
         type: choice
-        options: [mobiles, tvs, earbuds, all]
+        options: [mobiles, tvs, earbuds, all, indexed-pages]
         default: mobiles
       max_calls:
         description: "Hard cap on billed searches (0 is offline)"
         type: number
         default: 0
+      start:
+        description: "indexed-pages only: number of the first product to check"
+        type: number
+        default: 1
 permissions:
   contents: read
 concurrency:
@@ -29,14 +33,22 @@ jobs:
           python-version: "3.12"
       - name: Validate adapter and bounded audit without API credits
         run: python -m unittest -v test_quickcommerce_flipkart_adapter test_quickcommerce_catalogue_audit
+      - name: Check the products on the indexed pages (log only)
+        if: inputs.category == 'indexed-pages'
+        env:
+          QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
+          START: ${{ inputs.start }}
+          MAX_CALLS: ${{ inputs.max_calls }}
+        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS"
       - name: Run bounded research audit (no public writes or automatic retries)
+        if: inputs.category != 'indexed-pages'
         env:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
           CATEGORY: ${{ inputs.category || 'all' }}
           MAX_CALLS: ${{ inputs.max_calls }}
         run: python scripts/quickcommerce_catalogue_audit.py --live --category "$CATEGORY" --max-calls "$MAX_CALLS"
       - name: Preserve observations for review
-        if: always()
+        if: always() && inputs.category != 'indexed-pages'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: quickcommerce-research-observations-${{ github.run_id }}-${{ github.run_attempt }}
