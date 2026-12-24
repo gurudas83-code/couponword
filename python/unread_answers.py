@@ -46,7 +46,15 @@ LAB = {  # 91mobiles' own PCMark run, 100% to 20%, read 24 Dec 2026: minutes, pa
     "vivo T5 Pro 5G": (9020, "18 h 39 min", NINE1 + "vivo-t5-pro-price-in-india?ty=benchmark-scores"),
     "POCO X8 5G": (9000, "18 h 27 min", NINE1 + "poco-x8-5g-price-in-india"),
     "OPPO K13 Turbo 5G": (7000, "12.4 h", NINE1 + "reviews/oppo-k13-turbo-5g-review/"),
+    "OnePlus Nord 5": (6800, "11 h 50 min", NINE1 + "oneplus-nord-5-price-in-india?ty=benchmark-scores"),
     "POCO X7 Pro 5G": (6550, "14 h 53 min", NINE1 + "poco-x7-pro-price-in-india"),
+}
+
+# Looked for in the same lab's own pages and shown there as "N/A". A page may say
+# "we found no result" only for a phone listed here, with the day and place we looked.
+NOT_TESTED = {
+    "vivo T5x 5G": ("2026-12-24", NINE1 + "compare/vivo/T5x/vs/OnePlus/N6+5G.html"),
+    "Samsung Galaxy M17e 5G": ("2026-12-24", NINE1 + "compare/Samsung/Galaxy+M17/vs/Samsung/Galaxy+M17e+5G.html"),
 }
 
 # Reused picks: the same phone gets the same words only where the need is the same.
@@ -68,7 +76,7 @@ N3 = ("Nothing Phone (3a)", ("Longest updates for less money", "कम पैस
 EDGE = ("Motorola Edge 60 Fusion", ("Light in the hand, rated against water", "हाथ में हल्का, पानी से बचाव की रेटिंग"),
         ("IP68 and IP69 rated, 180 g, OIS and 68 W charging. The version we checked has 256 GB of storage.",
          "IP68 और IP69 रेटिंग, 180 ग्राम वज़न, OIS और 68 W चार्जिंग। हमारे देखे वेरिएंट में 256 GB जगह है।"),
-        ("you want the longest updates; it has 4 years of security updates against 6 on the Nothing.", "आपको सबसे लंबे अपडेट चाहिए; इसमें 4 साल के security update हैं, Nothing में 6।"))
+        ("you are away from a charger all day; it ran 11 h 2 min in 91mobiles’ test, which is short.", "आप दिन भर चार्जर से दूर रहते हैं; 91mobiles के टेस्ट में यह 11 घंटे 2 मिनट चला, जो कम है।"))
 K13 = ("OPPO K13 Turbo 5G", ("Long gaming sessions", "देर तक गेमिंग"),
        ("A built-in cooling fan, the quick Dimensity 8450 chip and an AMOLED screen, with a 7000 mAh battery and 80 W charging.",
         "अंदर ही ठंडा करने वाला पंखा, तेज़ Dimensity 8450 चिप और AMOLED स्क्रीन, साथ में 7000 mAh बैटरी और 80 W चार्जिंग।"),
@@ -91,7 +99,7 @@ Z10X = ("iQOO Z10x 5G", ("Most battery for the least money", "सबसे क�
 A17 = ("Samsung Galaxy A17 5G", ("Slim, light and supported longest", "पतला, हल्का और सबसे लंबे अपडेट"),
        ("192 g and 7.5 mm thick, with OIS and 6 years of security updates from launch. Its battery is 5000 mAh.",
         "192 ग्राम और 7.5 mm पतला, साथ में OIS और लॉन्च से 6 साल के security update। बैटरी 5000 mAh की है।"),
-       ("you top up in short breaks; it charges at 25 W.", "आप बीच-बीच में जल्दी चार्ज करते हैं; इसकी चार्जिंग 25 W की है।"))
+       ("you are out all day; it ran only 9 h 59 min in 91mobiles’ test and charges at 25 W.", "आप दिन भर बाहर रहते हैं; 91mobiles के टेस्ट में यह सिर्फ़ 9 घंटे 59 मिनट चला और चार्जिंग 25 W की है।"))
 P4X = ("realme P4x", ("Best mix of hours and speed", "बैटरी और तेज़ी का सबसे अच्छा मेल"),
        ("7000 mAh battery, 45 W charging and a Dimensity 7400 Ultra chip. It ran within an hour of the 8000 mAh OnePlus in the test below.",
         "7000 mAh बैटरी, 45 W चार्जिंग और Dimensity 7400 Ultra चिप। नीचे के टेस्ट में यह 8000 mAh वाले OnePlus से एक घंटे से भी कम पीछे रहा।"),
@@ -282,9 +290,10 @@ T5P = ("vivo T5 Pro 5G", ("Biggest battery with water protection", "सबसे
 NORD5 = ("OnePlus Nord 5", ("Power and long updates", "ताक़त और लंबे अपडेट"),
          ("Snapdragon 8s Gen 3 chip, a 6800 mAh battery with 80 W charging and 6 years of security updates from launch.",
           "Snapdragon 8s Gen 3 चिप, 80 W चार्जिंग वाली 6800 mAh बैटरी और लॉन्च से 6 साल के security update।"),
-         ("hours matter more than speed; the others here have bigger batteries.", "तेज़ी से ज़्यादा घंटे ज़रूरी हैं; यहाँ बाकी फ़ोन की बैटरी बड़ी है।"))
+         ("hours matter more than speed; it ran the shortest of these four in 91mobiles’ test.", "तेज़ी से ज़्यादा घंटे ज़रूरी हैं; 91mobiles के टेस्ट में इन चारों में यह सबसे कम चला।"))
 P4XB = (P4X[0], ("Save money, lose little battery", "पैसे बचाएँ, बैटरी में थोड़ा ही फ़र्क"),
         ("7000 mAh battery, 45 W charging and a Dimensity 7400 Ultra chip.", "7000 mAh बैटरी, 45 W चार्जिंग और Dimensity 7400 Ultra चिप।"), P4X[3])
+N6B = (N6[0], ("Long hours for less money", "कम पैसे में लंबे घंटे"), N6[2], N6[3])
 K13B = (K13[0], ("Fast chip with a cooling fan", "तेज़ चिप, साथ में पंखा"), K13[2], K13[3])
 A56 = ("Samsung Galaxy A56 5G", ("Group photos and long updates", "ग्रुप फ़ोटो और लंबे अपडेट"),
        ("A 12 MP ultrawide next to the 50 MP main camera with OIS, and 6 years of security updates from launch.",
@@ -298,7 +307,7 @@ EDGECAM = ("Motorola Edge 60 Fusion", ("Travel and rainy days", "घूमना
            ("A 13 MP ultrawide and a 32 MP front camera, OIS on the main one, and a body rated IP68 and IP69.",
             "13 MP अल्ट्रावाइड और 32 MP सेल्फ़ी कैमरा, मुख्य कैमरे में OIS, और IP68 व IP69 रेटिंग।"),
            ("you want a zoom lens; it has no telephoto camera.", "आपको ज़ूम लेंस चाहिए; इसमें टेलीफ़ोटो कैमरा नहीं है।"))
-NORD5C = ("OnePlus Nord 5", ("Selfies and video calls", "सेल्फ़ी और वीडियो कॉल"),
+NORD5C = ("OnePlus Nord 5", ("Best all-round, and for selfies", "हर तरह की फ़ोटो और सेल्फ़ी"),
           ("A 50 MP front camera and a 50 MP main camera with OIS, on a quick Snapdragon 8s Gen 3 chip.",
            "50 MP सेल्फ़ी कैमरा और OIS वाला 50 MP मुख्य कैमरा, तेज़ Snapdragon 8s Gen 3 चिप पर।"),
           ("you want zoom; it has no telephoto camera.", "आपको ज़ूम चाहिए; इसमें टेलीफ़ोटो कैमरा नहीं है।"))
@@ -319,29 +328,29 @@ RN13P = ("Redmi Note 13 Pro 5G", ("Cropping in later", "बाद में क�
 A17C = (A17[0], ("For parents who need years of support", "माता-पिता के लिए, लंबे अपडेट के साथ"),
         ("A 50 MP camera with OIS and 6 years of security updates from launch.", "OIS वाला 50 MP कैमरा और लॉन्च से 6 साल के security update।"),
         ("you want speed; its Exynos 1330 chip is a basic one.", "आपको तेज़ी चाहिए; इसकी Exynos 1330 चिप साधारण है।"))
-M7C = (M7[0], M7[1], M7[2], ("you take group photos indoors; it has no ultrawide camera.", "आप कमरे में ग्रुप फ़ोटो लेते हैं; इसमें अल्ट्रावाइड कैमरा नहीं है।"))
+M7C = (M7[0], ("Good daylight photos for the least money", "सबसे कम पैसे में दिन की अच्छी फ़ोटो"), M7[2], ("you shoot mostly at night; 91mobiles found it struggles in low light even with OIS.", "आप ज़्यादातर रात में फ़ोटो लेते हैं; 91mobiles के मुताबिक OIS होने पर भी यह कम रोशनी में कमज़ोर है।"))
 CMF1 = ("CMF Phone 1", ("Cleanest screen, quick enough", "सबसे साफ़ स्क्रीन, काम भर की तेज़ी"),
         ("Runs Nothing OS, with an AMOLED screen and a Dimensity 7300 chip.", "Nothing OS चलता है, साथ में AMOLED स्क्रीन और Dimensity 7300 चिप।"),
         ("you will keep it long; it is a 2024 phone launched with 3 years of security updates.", "आप लंबे समय चलाएँगे; यह 2024 का फ़ोन है और लॉन्च से 3 साल के security update थे।"))
 G45 = ("Moto G45 5G", ("Simple phone, least money", "सीधा-सादा फ़ोन, सबसे कम दाम"),
-       ("Motorola keeps close to plain Android. The version we checked has 8 GB of RAM and 128 GB of storage.",
-        "Motorola सादे Android के करीब रहता है। हमारे देखे वेरिएंट में 8 GB RAM और 128 GB जगह है।"),
+       ("91mobiles called its software uncluttered, though it came with 45 apps. The version we checked has 8 GB of RAM and 128 GB of storage.",
+        "91mobiles ने इसके सॉफ़्टवेयर को साफ़-सुथरा कहा, हालाँकि इसमें 45 ऐप पहले से थे। हमारे देखे वेरिएंट में 8 GB RAM और 128 GB जगह है।"),
        ("you read a lot; the screen is only HD+, so small text looks softer.", "आप बहुत पढ़ते हैं; स्क्रीन सिर्फ़ HD+ है, छोटे अक्षर कम साफ़ दिखते हैं।"))
 F16 = ("Samsung Galaxy F16 5G", ("Some extra apps, but the longest support", "कुछ फ़ालतू ऐप, पर सबसे लंबे अपडेट"),
        ("6 years of security updates from launch and an AMOLED screen. Remove the extra apps once and you are done.",
         "लॉन्च से 6 साल के security update और AMOLED स्क्रीन। फ़ालतू ऐप एक बार हटा दें, काम ख़त्म।"),
        ("you keep many apps open; the version we checked has 4 GB of RAM.", "आप कई ऐप साथ चलाते हैं; हमारे देखे वेरिएंट में 4 GB RAM है।"))
-X7F = (X7[0], ("Fastest measured refill here", "यहाँ मापी गई सबसे तेज़ चार्जिंग"),
+X7F = (X7[0], ("Fast refill with a bigger battery", "तेज़ चार्जिंग, बैटरी भी बड़ी"),
        ("90 W charging on a 6550 mAh battery. 91mobiles timed 20% to 100% at 34 minutes.", "6550 mAh बैटरी पर 90 W चार्जिंग। 91mobiles ने 20% से 100% तक 34 मिनट मापे।"), X7[3])
-CE4F = (CE4C[0], ("Highest watts for the money", "इस दाम में सबसे ज़्यादा वॉट"),
-        ("100 W charging on a 5500 mAh battery, with an AMOLED screen and OIS.", "5500 mAh बैटरी पर 100 W चार्जिंग, साथ में AMOLED स्क्रीन और OIS।"), CE4C[3])
+CE4F = (CE4C[0], ("Same speed for less money", "कम पैसे में उतनी ही तेज़ी"),
+        ("100 W charging on a 5500 mAh battery. 91mobiles timed 20% to 100% at 35 minutes.", "5500 mAh बैटरी पर 100 W चार्जिंग। 91mobiles ने 20% से 100% तक 35 मिनट मापे।"), CE4C[3])
 RN13F = (RN13P[0], ("Fast charging and more storage", "तेज़ चार्जिंग और ज़्यादा जगह"),
          ("67 W charging, a 5100 mAh battery and 256 GB of storage in the version we checked.", "67 W चार्जिंग, 5100 mAh बैटरी और हमारे देखे वेरिएंट में 256 GB जगह।"), RN13P[3])
 P3F = (P3[0], ("Cheapest, fast enough overnight", "सबसे सस्ता, रात की चार्जिंग के लिए काफ़ी"), P3[2],
        ("you charge in ten-minute breaks; 45 W is the slowest here.", "आप दस-दस मिनट में चार्ज करते हैं; यहाँ 45 W सबसे धीमी है।"))
-F6 = ("POCO F6 5G", ("Fast charging for a gamer", "गेम खेलने वाले के लिए तेज़ चार्जिंग"),
-      ("90 W charging on a 5000 mAh battery and the strong Snapdragon 8s Gen 3 chip.", "5000 mAh बैटरी पर 90 W चार्जिंग और ताक़तवर Snapdragon 8s Gen 3 चिप।"),
-      ("you want long hours; 5000 mAh is the smallest battery on this page.", "आपको लंबे घंटे चाहिए; 5000 mAh इस पेज की सबसे छोटी बैटरी है।"))
+F6 = ("POCO F6 5G", ("Shortest measured time here", "यहाँ मापा गया सबसे कम समय"),
+      ("90 W charging on a 5000 mAh battery. 91mobiles timed 20% to 100% at 32 minutes.", "5000 mAh बैटरी पर 90 W चार्जिंग। 91mobiles ने 20% से 100% तक 32 मिनट मापे।"),
+      ("you want long hours; it ran 11 h 42 min in 91mobiles’ battery test, about three hours less than the POCO X7 Pro.", "आपको लंबे घंटे चाहिए; 91mobiles के बैटरी टेस्ट में यह 11 घंटे 42 मिनट चला, POCO X7 Pro से करीब तीन घंटे कम।"))
 EDGEF = (EDGE[0], ("Fast charging in a light body", "हल्के फ़ोन में तेज़ चार्जिंग"),
          ("68 W charging on a 5500 mAh battery, at 180 g, rated IP68 and IP69.", "5500 mAh बैटरी पर 68 W चार्जिंग, 180 ग्राम वज़न, IP68 और IP69 रेटिंग।"), ("you want updates beyond 4 years; its security updates stop there.", "आपको 4 साल से ज़्यादा अपडेट चाहिए; इसके security update वहीं तक हैं।"))
 P3K = (P3[0], ("Spills, for less money", "पानी गिरने का डर, कम पैसे"),
@@ -380,22 +389,22 @@ def hours35(hi: bool) -> str:
 BESIDES = tuple(
     [("realme P4s", "Dimensity 7400 Ultra", w[0], w[1]), ("vivo T5 Pro", "Snapdragon 7s Gen 4", w[2], w[3]),
      ("POCO X8", "Snapdragon 6s Gen 4", w[4], w[1]), ("OnePlus Nord 5", "Snapdragon 8s Gen 3", w[5], w[6])]
-    for w in (("50 MP, 8 MP ultrawide, 16 MP front", "Not confirmed", "50 MP, 32 MP front", "5 years", "50 MP, 16 MP front", "50 MP, 50 MP front", "6 years"),
-              ("50 MP, 8 MP अल्ट्रावाइड, 16 MP सेल्फ़ी", "पक्का नहीं मिला", "50 MP, 32 MP सेल्फ़ी", "5 साल", "50 MP, 16 MP सेल्फ़ी", "50 MP, 50 MP सेल्फ़ी", "6 साल")))
+    for w in (("50 MP, 8 MP ultrawide, 16 MP front", "Not confirmed", "50 MP, 32 MP front", "5 years", "50 MP, 16 MP front", "50 MP, 8 MP ultrawide, 50 MP front", "6 years"),
+              ("50 MP, 8 MP अल्ट्रावाइड, 16 MP सेल्फ़ी", "पक्का नहीं मिला", "50 MP, 32 MP सेल्फ़ी", "5 साल", "50 MP, 16 MP सेल्फ़ी", "50 MP, 8 MP अल्ट्रावाइड, 50 MP सेल्फ़ी", "6 साल")))
 
 
 def hours50(hi: bool) -> str:
-    t = lab_table(("realme P4s 5G", "vivo T5 Pro 5G", "POCO X8 5G"), hi)
+    t = lab_table(("realme P4s 5G", "vivo T5 Pro 5G", "POCO X8 5G", "OnePlus Nord 5"), hi)
     if hi:
         return ('<h2>mAh ज़्यादा, फिर भी घंटे कम</h2>' + t +
-                '<p><strong>इससे क्या समझें:</strong> इन तीनों में सबसे छोटी बैटरी realme P4s की है, पर वही सबसे लंबा चला। सिर्फ़ बैटरी के लिए ₹35,000 से ऊपर जाने की वजह हमें नहीं मिली।</p>'
+                '<p><strong>इससे क्या समझें:</strong> vivo और POCO की बैटरी बड़ी है, फिर भी realme P4s सबसे लंबा चला। OnePlus उससे आठ घंटे से भी ज़्यादा पहले रुक गया। सिर्फ़ बैटरी के लिए ₹35,000 से ऊपर जाने की वजह हमें नहीं मिली।</p>'
                 "<h2>बैटरी के अलावा क्या मिलता है?</h2>" + table(("फ़ोन और चिप", "कैमरे", "Security update"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[1]], "कंपनियों के बताए आँकड़े। अपडेट लॉन्च से गिने हैं।")
-                + '<p>यानी vivo में पक्के पाँच साल के अपडेट मिलते हैं, और OnePlus में तेज़ी और काग़ज़ पर बेहतर सेल्फ़ी कैमरा। बैटरी के घंटों में realme से आगे कोई नहीं है। OnePlus Nord 5 का इसी टेस्ट का नतीजा हमने नहीं लिखा, क्योंकि उसका मूल पेज हम जाँच नहीं पाए।</p>'
+                + '<p>यानी vivo में पक्के पाँच साल के अपडेट मिलते हैं, और OnePlus में तेज़ी और काग़ज़ पर बेहतर सेल्फ़ी कैमरा। बैटरी के घंटों में realme से आगे कोई नहीं है।</p>'
                 '<p><a href="/hi/answers/best-battery-phone-under-35000/">₹35,000 से कम की पसंद देखें</a>।</p>')
     return ('<h2>More mAh, fewer hours</h2>' + t +
-            '<p><strong>What this tells you:</strong> the realme P4s has the smallest battery of these three and still ran longest. We found no reason to go past ₹35,000 for battery alone.</p>'
+            '<p><strong>What this tells you:</strong> the realme P4s ran longest although the vivo and POCO have bigger batteries. The OnePlus stopped more than eight hours earlier. We found no reason to go past ₹35,000 for battery alone.</p>'
             "<h2>What do you get besides battery?</h2>" + table(("Phone and chip", "Cameras", "Security updates"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[0]], "Maker figures. Updates count from launch.")
-            + '<p>So the vivo adds a promised five years of updates, and the OnePlus adds speed and a better selfie camera on paper. Neither adds battery hours over the realme. We give no hours for the OnePlus Nord 5 because we could not check the original result.</p>'
+            + '<p>So the vivo adds a promised five years of updates, and the OnePlus adds speed and a better selfie camera on paper. Neither adds battery hours over the realme.</p>'
             '<p><a href="/answers/best-battery-phone-under-35000/">See our picks under ₹35,000</a>.</p>')
 
 
@@ -412,12 +421,22 @@ DCW = "https://www.digitalcameraworld.com/uk/tech/android-phones/nothing-phone-3
 CAM91 = NINE1 + "reviews/best-camera-phones-under-rs-30000/"
 
 
+BLIND, A56G = NINE1 + "hub/oneplus-nord-5-blind-camera-comparison-winner-analysis/", "https://www.gsmarena.com/samsung_galaxy_a56-review-2812p5.php"
+REVIEWS40 = (
+    '<h2>What people chose when names were hidden</h2><ul>'
+    f'<li>In {LINK(BLIND, "91mobiles’ blind comparison")} readers preferred the OnePlus Nord 5 in four of five scenes, against the Motorola Edge 60 Pro, realme 15 Pro and Nothing Phone (3a) Pro. The Nothing won the ultrawide scene.</li>'
+    f'<li>{LINK(A56G, "GSMArena")} praised the Galaxy A56’s selfies but found its ultrawide photos far from ideal, so compare a group shot in the shop before paying extra for it.</li></ul>',
+    '<h2>नाम छुपाकर दिखाया तो लोगों ने क्या चुना</h2><ul>'
+    f'<li>{LINK(BLIND, "91mobiles की तुलना")} में पाठकों ने पाँच में से चार फ़ोटो में OnePlus Nord 5 को चुना। सामने Motorola Edge 60 Pro, realme 15 Pro और Nothing Phone (3a) Pro थे। अल्ट्रावाइड में Nothing जीता।</li>'
+    f'<li>{LINK(A56G, "GSMArena")} को Galaxy A56 की सेल्फ़ी अच्छी लगी, पर अल्ट्रावाइड फ़ोटो कमज़ोर। इसलिए ज़्यादा पैसा देने से पहले दुकान पर ग्रुप फ़ोटो मिलाएँ।</li></ul>')
+
+
 def cam40(hi: bool) -> str:
     if hi:
-        return ('<h2>₹30,000 या ₹40,000: कैमरे में क्या बढ़ता है?</h2>' + table(("फ़ोटो", "क्या देखें", "फ़ोन"), (
+        return (REVIEWS40[1] + '<h2>₹30,000 या ₹40,000: कैमरे में क्या बढ़ता है?</h2>' + table(("फ़ोटो", "क्या देखें", "फ़ोन"), (
                 ("दूर का मंच, पोर्ट्रेट", "अलग टेलीफ़ोटो", "Nothing Phone (3a)"), ("छोटे कमरे में ग्रुप", "अल्ट्रावाइड", "Galaxy A56 (12 MP), Edge 60 Fusion (13 MP)"), ("सेल्फ़ी, वीडियो कॉल", "सामने का कैमरा", "OnePlus Nord 5 (50 MP)")),
                 "MP कंपनियों के बताए हैं। ज़्यादा MP का मतलब अच्छी फ़ोटो नहीं होता।") + '<p>यानी ज़ूम के लिए ₹30,000 से ऊपर जाने की ज़रूरत नहीं है। <a href="/hi/answers/camera-sabse-acha-under-30k/">₹30,000 से कम के कैमरा फ़ोन</a> देखें।</p>' + PHOTO_TEST[1])
-    return ('<h2>₹30,000 or ₹40,000: what improves?</h2>' + table(("Your photos", "Look for", "Phone"), (
+    return (REVIEWS40[0] + '<h2>₹30,000 or ₹40,000: what improves?</h2>' + table(("Your photos", "Look for", "Phone"), (
             ("A distant stage, portraits", "A separate telephoto", "Nothing Phone (3a)"), ("Groups in a small room", "An ultrawide", "Galaxy A56 (12 MP), Edge 60 Fusion (13 MP)"), ("Selfies, video calls", "The front camera", "OnePlus Nord 5 (50 MP)")),
             "Megapixels are maker figures. More of them does not mean better photos.") + '<p>So you do not need to pass ₹30,000 for zoom. See <a href="/answers/camera-sabse-acha-under-30k/">camera phones under ₹30,000</a>.</p>' + PHOTO_TEST[0])
 
@@ -436,10 +455,10 @@ def cam30(hi: bool) -> str:
 
 def cam20(hi: bool) -> str:
     if hi:
-        return ('<h2>50 MP लिखा है, पर OIS है या नहीं?</h2><p>₹20,000 से कम में लगभग हर डिब्बे पर 50 MP लिखा होता है। कम रोशनी में असली फ़र्क OIS से पड़ता है: लेंस आपके हाथ के कंपन को सँभालता है। ऊपर के चारों फ़ोन में मुख्य कैमरे में OIS है।</p>'
+        return ('<h2>50 MP लिखा है, पर OIS है या नहीं?</h2><p>₹20,000 से कम में लगभग हर डिब्बे पर 50 MP लिखा होता है। कम रोशनी में OIS मदद करता है: लेंस आपके हाथ के कंपन को सँभालता है। ऊपर के चारों फ़ोन में मुख्य कैमरे में OIS है। पर इससे रात की फ़ोटो अच्छी आएगी, इसकी गारंटी नहीं, इसलिए नीचे वाली फ़ोटो ज़रूर लेकर देखें।</p>'
                 '<p><strong>दुकान पर जाँचें:</strong> कैमरा खोलकर 2× करें और हाथ हल्का हिलाएँ। तस्वीर तैरती हुई, धीरे चले तो OIS काम कर रहा है। झटके से हिले तो शायद नहीं है। "EIS" या "AI stabilisation" लिखा हो तो वह OIS नहीं है।</p>' + PHOTO_TEST[1]
                 + '<p>थोड़ा बजट बढ़ा सकते हैं? <a href="/hi/answers/camera-sabse-acha-under-30k/">₹30,000 से कम में असली ज़ूम वाला फ़ोन</a> भी मिलता है।</p>')
-    return ('<h2>The box says 50 MP. Does it have OIS?</h2><p>Nearly every box under ₹20,000 says 50 MP. In low light the real difference is OIS, where the lens moves to cancel your hand shake. All four picks above have it on the main camera.</p>'
+    return ('<h2>The box says 50 MP. Does it have OIS?</h2><p>Nearly every box under ₹20,000 says 50 MP. OIS helps in dim light: the lens moves to cancel your hand shake. All four picks above have it on the main camera. It is not a promise of good night photos, though, so take the test shots below.</p>'
             '<p><strong>Check in the shop:</strong> open the camera, go to 2× and move your hand slightly. If the picture floats and lags a little, OIS is working. If it jerks with your hand, it probably has none. “EIS” or “AI stabilisation” is not OIS.</p>' + PHOTO_TEST[0]
             + '<p>Can you spend a little more? Under ₹30,000 you can get <a href="/answers/camera-sabse-acha-under-30k/">a phone with real zoom</a>.</p>')
 
@@ -450,25 +469,34 @@ def clean(hi: bool) -> str:
         return ('<h2>कोई भी फ़ोन 10 मिनट में साफ़ करें</h2><ol><li><strong>पहली बार चालू करते समय:</strong> "recommended apps", "personalised ads" और lock-screen magazine वाले निशान हटा दें। आधा काम यहीं हो जाता है।</li>'
                 '<li><strong>Settings → Apps:</strong> जो ऐप आपने नहीं डाला, उसे Uninstall करें। Uninstall न मिले तो Disable करें।</li><li><strong>Settings → Notifications:</strong> ब्राउज़र, ऐप स्टोर और थीम ऐप की notification बंद करें। ज़्यादातर विज्ञापन यहीं से आते हैं।</li>'
                 '<li><strong>होम स्क्रीन:</strong> "Hot Apps" या "Hot Games" वाला फ़ोल्डर हो तो उसे बंद करें।</li></ol>'
-                f'<p>इसलिए अच्छा फ़ोन सिर्फ़ फ़ालतू ऐप की वजह से न छोड़ें। {LINK(msp, "MySmartPrice")} ने realme P3 में फ़ालतू ऐप की शिकायत की है और साफ़ सॉफ़्टवेयर के लिए CMF Phone 1 बताया है, पर realme की बैटरी बड़ी है।</p>'
+                f'<p>{LINK("https://www.gsmarena.com/nothing_cmf_phone_1-review-2719p4.php", "GSMArena")} को CMF Phone 1 में Google के ऐप के अलावा कोई फ़ालतू ऐप नहीं मिला, इसीलिए वह इस पेज पर सबसे ऊपर है।</p><p>फिर भी अच्छा फ़ोन सिर्फ़ फ़ालतू ऐप की वजह से न छोड़ें। {LINK(msp, "MySmartPrice")} ने realme P3 में फ़ालतू ऐप की शिकायत की है और साफ़ सॉफ़्टवेयर के लिए CMF Phone 1 बताया है, पर realme की बैटरी बड़ी है।</p>'
                 '<p><strong>ध्यान रखें:</strong> सुरक्षा के अपडेट साफ़ स्क्रीन से ज़्यादा ज़रूरी हैं, ख़ासकर UPI और बैंक ऐप के लिए।</p>')
     return ('<h2>Clean up any phone in ten minutes</h2><ol><li><strong>At first start:</strong> untick “recommended apps”, “personalised ads” and the lock-screen magazine. That is half the job.</li>'
             '<li><strong>Settings → Apps:</strong> uninstall what you did not choose. If there is no Uninstall button, use Disable.</li><li><strong>Settings → Notifications:</strong> switch off the browser, app store and themes app. Many of the ads arrive that way.</li>'
             '<li><strong>Home screen:</strong> turn off any “Hot Apps” or “Hot Games” folder.</li></ol>'
-            f'<p>So do not reject a good phone over extra apps alone. {LINK(msp, "MySmartPrice")} complains about them on the realme P3 and suggests the CMF Phone 1 for cleaner software, but the realme has the bigger battery.</p>'
+            f'<p>{LINK("https://www.gsmarena.com/nothing_cmf_phone_1-review-2719p4.php", "GSMArena")} found no bloatware on the CMF Phone 1 beyond Google’s own apps, which is why it leads this page.</p><p>Still, do not reject a good phone over extra apps alone. {LINK(msp, "MySmartPrice")} complains about them on the realme P3 and suggests the CMF Phone 1 for cleaner software, but the realme has the bigger battery.</p>'
             '<p><strong>Keep in mind:</strong> security updates matter more than a tidy screen, above all for UPI and bank apps.</p>')
 
 
-MINUTES = (("POCO X7 Pro", "6,550 mAh", "90 W", "34 min", NINE1 + "poco-x7-pro-price-in-india"),
-           ("realme P3 Pro", "6,000 mAh", "80 W", "39 min", NINE1 + "bengali/list-of-fastest-charging-phones-under-rs-30000-in-bengali/"),
-           ("OPPO K13 Turbo", "7,000 mAh", "80 W", "60 min", NINE1 + "reviews/oppo-k13-turbo-5g-review/"),
-           ("POCO X8", "9,000 mAh", "67 W", "75 min", NINE1 + "poco-x8-5g-price-in-india"),
-           ("realme P4x", "7,000 mAh", "45 W", "85 min", NINE1 + "realme-p4x-price-in-india"))
+def _n(name, mah, watts, time, page):
+    return name, (f"{mah:,} mAh", f"{watts} W", time, NINE1 + page)
+
+
+MINUTES = dict((
+    _n("POCO F6", 5000, 90, "32 min", "poco-f6-price-in-india"),
+    _n("POCO X7 Pro", 6550, 90, "34 min", "poco-x7-pro-price-in-india"),
+    _n("OnePlus Nord CE4", 5500, 100, "35 min", "oneplus-nord-ce-4-5g-price-in-india"),
+    _n("realme P3 Pro", 6000, 80, "39 min", "bengali/list-of-fastest-charging-phones-under-rs-30000-in-bengali/"),
+    _n("Motorola Edge 60 Fusion", 5500, 68, "44 min", "motorola-edge-60-fusion-price-in-india"),
+    _n("OPPO K13 Turbo", 7000, 80, "60 min", "reviews/oppo-k13-turbo-5g-review/"),
+    _n("realme P4x", 7000, 45, "85 min", "realme-p4x-price-in-india"),
+))
+F25, F30 = ("POCO X7 Pro", "OnePlus Nord CE4", "realme P3 Pro", "realme P4x"), ("POCO F6", "POCO X7 Pro", "Motorola Edge 60 Fusion", "OPPO K13 Turbo")
 K13_SPECS = "https://www.oppo.com/in/smartphones/series-k/k13-turbo/specs/"
 
 
-def minutes(hi: bool) -> str:
-    rows = [(n, b, w, LINK(u, m)) for n, b, w, m, u in MINUTES]
+def minutes(names, hi: bool) -> str:
+    rows = [(n, MINUTES[n][0], MINUTES[n][1], LINK(MINUTES[n][3], MINUTES[n][2])) for n in names]
     if hi:
         return table(("फ़ोन", "बैटरी", "वॉट", "20% से 100%"), rows, "91mobiles के मापे हुए समय। मिनट छूने पर उनका पेज खुलेगा।")
     return table(("Phone", "Battery", "Watts", "20% to 100%"), rows, "Times measured by 91mobiles. Each one links to its page.")
@@ -476,10 +504,10 @@ def minutes(hi: bool) -> str:
 
 def fast25(hi: bool) -> str:
     if hi:
-        return ('<h2>वॉट नहीं, मिनट देखें</h2>' + minutes(True) + '<p><strong>इससे क्या समझें:</strong> सिर्फ़ वॉट से समय का पता नहीं चलता। दो फ़ोन पर 80 W लिखा है, पर एक को 39 मिनट लगे और बड़ी बैटरी वाले दूसरे को 60। 45 W पर 85 मिनट लगे। Nord CE4 और Redmi Note 13 Pro का इसी तरह मापा समय हमें नहीं मिला।</p>'
+        return ('<h2>वॉट नहीं, मिनट देखें</h2>' + minutes(F25, True) + f'<p><strong>इससे क्या समझें:</strong> 100 W, 90 W से तेज़ नहीं निकला। 80 W से 100 W के बीच फ़र्क पाँच मिनट का है, पर 45 W पर समय दोगुने से ज़्यादा लगता है। Redmi Note 13 Pro को {LINK("https://www.gsmarena.com/xiaomi_redmi_note_13_pro_5g-review-2660p3.php", "GSMArena")} ने ख़ाली से फ़ुल 42 मिनट में मापा, वह अलग टेस्ट है।</p>'
                 '<h2>किसे ज़्यादा पैसा देना चाहिए?</h2><p>रात में चार्ज करते हैं तो किसी को नहीं। सुबह तैयार होते-होते या दुकान पर ग्राहकों के बीच चार्ज करते हैं तो 67 W या उससे ऊपर लें।</p>'
                 '<p><strong>गर्मी का ध्यान रखें:</strong> कवर उतारकर चार्ज करें और धूप या बिस्तर पर न रखें। फ़ोन गरम होगा तो अपने आप धीमा चार्ज करेगा।</p>')
-    return ('<h2>Look at minutes, not watts</h2>' + minutes(False) + '<p><strong>What this tells you:</strong> watts alone do not tell you the time. Two phones say 80 W, yet one took 39 minutes and the other, with a bigger battery, took 60. At 45 W the wait was 85. We found no time measured this way for the Nord CE4 or Redmi Note 13 Pro.</p>'
+    return ('<h2>Look at minutes, not watts</h2>' + minutes(F25, False) + f'<p><strong>What this tells you:</strong> 100 W was no faster than 90 W. Between 80 W and 100 W the gap is five minutes; at 45 W the wait more than doubles. For the Redmi Note 13 Pro, {LINK("https://www.gsmarena.com/xiaomi_redmi_note_13_pro_5g-review-2660p3.php", "GSMArena")} measured 42 minutes from empty to full, a different test.</p>'
             '<h2>Who should pay more?</h2><p>Nobody who charges overnight. If you charge while getting ready, or between customers in a shop, take 67 W or more.</p>'
             '<p><strong>Watch the heat:</strong> take the case off while charging and keep the phone away from sun and bedding. A hot phone slows its own charging.</p>')
 
@@ -489,12 +517,12 @@ def fast30(hi: bool) -> str:
         return ('<h2>पुराना 65 W चार्जर चलेगा?</h2><p>चलेगा, पर शायद धीमा। हर कंपनी की तेज़ चार्जिंग की अपनी भाषा होती है। '
                 f'{LINK(K13_SPECS, "OPPO India")} के मुताबिक K13 Turbo अपने SUPERVOOC चार्जर से 80 W तक लेता है, PPS चार्जर से 33 W और साधारण USB PD चार्जर से सिर्फ़ 13.5 W।</p>'
                 '<p>इसलिए घर में एक ही चार्जर से सब फ़ोन चलाने हैं तो डिब्बे वाला चार्जर सँभालकर रखें, और दूसरा लेना हो तो उसी कंपनी का लें। केबल भी डिब्बे वाली ही लगाएँ।</p>'
-                '<h2>कितने मिनट लगते हैं?</h2>' + minutes(True) + '<p>बड़ी बैटरी को ज़्यादा समय लगता है, चाहे वॉट ठीक हों। POCO F6 और Edge 60 Fusion का इसी तरह मापा समय हमें नहीं मिला।</p>'
+                '<h2>कितने मिनट लगते हैं?</h2>' + minutes(F30, True) + '<p>बड़ी बैटरी को ज़्यादा समय लगता है, चाहे वॉट ज़्यादा हों: OPPO को POCO F6 से करीब दोगुना समय लगा, पर वह 2,000 mAh ज़्यादा भी भरता है।</p>'
                 '<p>बजट ₹25,000 है? <a href="/hi/answers/fast-charging-phone-under-25000/">वहाँ की पसंद देखें</a>।</p>')
     return ('<h2>Will your old 65 W charger work?</h2><p>Yes, but perhaps slowly. Each brand has its own fast-charging language. '
             f'{LINK(K13_SPECS, "OPPO India")} says the K13 Turbo takes up to 80 W from its SUPERVOOC charger, 33 W from a PPS one and only 13.5 W from a plain USB PD one.</p>'
             '<p>So if one charger serves the whole house, look after the one in the box. Buy a second from the same brand, and use the cable that came with the phone.</p>'
-            '<h2>How many minutes does it take?</h2>' + minutes(False) + '<p>A bigger battery takes longer even at decent wattage. We found no time measured this way for the POCO F6 or Edge 60 Fusion.</p>'
+            '<h2>How many minutes does it take?</h2>' + minutes(F30, False) + '<p>A bigger battery takes longer even at high wattage: the OPPO needs almost twice as long as the POCO F6, but it also fills 2,000 mAh more.</p>'
             '<p>Is ₹25,000 your limit? <a href="/answers/fast-charging-phone-under-25000/">See our picks there</a>.</p>')
 
 
@@ -536,7 +564,7 @@ PAGES.update({
          "छोटे बच्चों वाले घर के लिए ₹25,000 से कम के चार फ़ोन। पानी, गिरने और खरोंच से क्या बचाता है, और प्लान समय पर क्यों लें।"),
         ("Which phone suits a home with small children under ₹25,000?", "छोटे बच्चों वाले घर के लिए ₹25,000 से कम में कौन सा फ़ोन लें?"),
         ("If spills are the worry, take the realme P3. If falls are the worry, no phone here is safe by itself, so keep money for a tough case and a screen plan.", "पानी का डर है तो realme P3 लें। गिरने का डर है तो यहाँ कोई फ़ोन अपने आप सुरक्षित नहीं है, इसलिए मज़बूत कवर और स्क्रीन प्लान के पैसे बचाकर रखें।")),
-    "/answers/best-battery-phone-under-35000/": (35000, (P4S, P4XB, N6, T5X), hours35,
+    "/answers/best-battery-phone-under-35000/": (35000, (P4S, P4XB, N6B, T5X), hours35,
         ("Best battery phones under ₹35,000: 4 picks with tested hours", "₹35,000 से कम के बैटरी फ़ोन: 4 पसंद, टेस्ट के घंटों के साथ"),
         ("Four phones under ₹35,000 for long battery life, how many hours they ran in one lab’s test, and when the cheaper one is enough.",
          "₹35,000 से कम के लंबी बैटरी वाले चार फ़ोन, एक ही लैब के टेस्ट में कितने घंटे चले, और सस्ता फ़ोन कब काफ़ी है।"),
@@ -544,22 +572,22 @@ PAGES.update({
         ("The realme P4s. It ran 20 h 30 min in 91mobiles’ battery test, longer than phones with bigger batteries. If one charge a day is fine, the cheaper realme P4x is enough.", "realme P4s की। 91mobiles के बैटरी टेस्ट में यह 20 घंटे 30 मिनट चला, बड़ी बैटरी वाले फ़ोन से भी ज़्यादा। दिन में एक बार चार्ज करना ठीक है तो सस्ता realme P4x काफ़ी है।")),
     "/answers/best-battery-phone-under-50000/": (50000, (P4S, T5P, X8, NORD5), hours50,
         ("Battery phones under ₹50,000: why ₹35,000 may be enough", "₹50,000 से कम के बैटरी फ़ोन: ₹35,000 क्यों काफ़ी हो सकता है"),
-        ("Four battery phones under ₹50,000. In one lab’s test the smallest of three batteries ran longest. See what more money buys and who should skip each.",
-         "₹50,000 से कम के चार बैटरी फ़ोन। एक लैब के टेस्ट में तीन में से सबसे छोटी बैटरी सबसे लंबी चली। जानें कि ज़्यादा पैसे में क्या मिलता है।"),
+        ("Four battery phones under ₹50,000. In one lab’s test an 8,000 mAh phone outlasted 9,000 mAh ones. See what more money buys and who should skip each.",
+         "₹50,000 से कम के चार बैटरी फ़ोन। एक लैब के टेस्ट में 8,000 mAh वाला फ़ोन 9,000 mAh वालों से लंबा चला। जानें कि ज़्यादा पैसे में क्या मिलता है।"),
         ("Which battery phone should you buy under ₹50,000?", "₹50,000 से कम में बैटरी के लिए कौन सा फ़ोन लें?"),
         ("For battery alone, stop at the realme P4s and keep the rest of your money. If speed and long updates matter more than hours, the OnePlus Nord 5 cost even less when we checked.", "सिर्फ़ बैटरी चाहिए तो realme P4s पर रुकें और बाकी पैसे बचाएँ। घंटों से ज़्यादा तेज़ी और लंबे अपडेट ज़रूरी हैं तो OnePlus Nord 5 देखें, जो हमारी जाँच में इससे भी सस्ता था।")),
-    "/answers/best-camera-phone-under-40000/": (40000, (N3C, A56, NORD5C, EDGECAM), cam40,
+    "/answers/best-camera-phone-under-40000/": (40000, (NORD5C, N3C, A56, EDGECAM), cam40,
         ("Camera phones under ₹40,000: 4 picks by the photos you take", "₹40,000 से कम के कैमरा फ़ोन: आपकी फ़ोटो के हिसाब से 4 पसंद"),
         ("Pick by the photos you take: portraits, groups, selfies or travel. Four phones under ₹40,000 and three test shots to try in the shop.",
          "अपनी फ़ोटो के हिसाब से चुनें: पोर्ट्रेट, ग्रुप, सेल्फ़ी या सफ़र। ₹40,000 से कम के चार फ़ोन और दुकान पर लेने वाली तीन फ़ोटो।"),
         ("Which camera phone should you buy under ₹40,000?", "₹40,000 से कम में कौन सा कैमरा फ़ोन लें?"),
-        ("Zoom and portraits: Nothing Phone (3a). Group photos: Samsung Galaxy A56. Selfies: OnePlus Nord 5. The cheapest of these is not the weakest, so choose by the photo you take most.", "ज़ूम और पोर्ट्रेट के लिए Nothing Phone (3a), ग्रुप फ़ोटो के लिए Samsung Galaxy A56, सेल्फ़ी के लिए OnePlus Nord 5। सबसे ज़्यादा जो फ़ोटो लेते हैं, उसी के हिसाब से चुनें।")),
+        ("Start with the OnePlus Nord 5, which readers preferred in a blind photo comparison. For zoom and portraits take the Nothing Phone (3a), which cost less and has a real 2× camera.", "पहले OnePlus Nord 5 देखें, जिसे नाम छुपाकर हुई फ़ोटो तुलना में पाठकों ने ज़्यादा चुना। ज़ूम और पोर्ट्रेट के लिए Nothing Phone (3a) लें, जो सस्ता था और जिसमें असली 2× कैमरा है।")),
     "/answers/camera-mast-hona-chahiye-20k-tak/": (20000, (M7C, CE4C, RN13P, A17C), cam20,
         ("Camera phones under ₹20,000 with OIS: 4 picks", "₹20,000 से कम के OIS वाले कैमरा फ़ोन: 4 पसंद"),
         ("Four phones under ₹20,000 whose main camera has OIS, how to check OIS in the shop, and three photos to take before you pay.",
          "₹20,000 से कम के चार फ़ोन जिनके मुख्य कैमरे में OIS है, दुकान पर OIS कैसे जाँचें, और पैसे देने से पहले कौन सी तीन फ़ोटो लें।"),
         ("Which phone under ₹20,000 takes good photos?", "₹20,000 से कम में अच्छी फ़ोटो किस फ़ोन से आती है?"),
-        ("Look for OIS, not megapixels. The POCO M7 Pro costs least with it. The OnePlus Nord CE4 adds an ultrawide camera for group photos in small rooms.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। OnePlus Nord CE4 में ग्रुप फ़ोटो के लिए अल्ट्रावाइड कैमरा भी है।")),
+        ("Look for OIS, not megapixels. The POCO M7 Pro costs least with it and suits daylight photos. The OnePlus Nord CE4 adds an ultrawide camera for group photos in small rooms.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। OnePlus Nord CE4 में ग्रुप फ़ोटो के लिए अल्ट्रावाइड कैमरा भी है।")),
     "/answers/camera-sabse-acha-under-30k/": (30000, (N3C, RN15, EDGECAM, X7V), cam30,
         ("Best camera phones under ₹30,000: 4 picks for zoom, day, video", "₹30,000 से कम के अच्छे कैमरा फ़ोन: ज़ूम, दिन, वीडियो की 4 पसंद"),
         ("Four camera phones under ₹30,000 for zoom, daylight, travel and video, what reviewers found, and three photos to take in the shop.",
@@ -577,13 +605,13 @@ PAGES.update({
         ("Four fast-charging phones under ₹25,000, measured minutes from 20% to 100%, and who does not need to pay for more watts.",
          "₹25,000 से कम के चार फास्ट चार्जिंग फ़ोन, 20% से 100% तक मापे गए मिनट, और किसे ज़्यादा वॉट पर पैसा नहीं लगाना चाहिए।"),
         ("Which phone charges fastest under ₹25,000?", "₹25,000 से कम में सबसे तेज़ कौन सा फ़ोन चार्ज होता है?"),
-        ("The POCO X7 Pro is the fastest we found a measured time for: 34 minutes from 20% to 100%. If you charge overnight, take the cheaper realme P3.", "जिनका मापा हुआ समय मिला, उनमें POCO X7 Pro सबसे तेज़ है: 20% से 100% तक 34 मिनट। रात में चार्ज करते हैं तो सस्ता realme P3 लें।")),
+        ("The POCO X7 Pro and OnePlus Nord CE4 are level: 34 and 35 minutes from 20% to 100%. The OnePlus cost less when we checked. If you charge overnight, the realme P3 is enough.", "POCO X7 Pro और OnePlus Nord CE4 लगभग बराबर हैं: 20% से 100% तक 34 और 35 मिनट। हमारी जाँच में OnePlus सस्ता था। रात में चार्ज करते हैं तो realme P3 काफ़ी है।")),
     "/answers/fast-charging-phone-under-30000/": (30000, (X7F, K13B, EDGEF, F6), fast30,
         ("Fast-charging phones under ₹30,000, and will your charger work?", "₹30,000 से कम के फास्ट चार्जिंग फ़ोन, और पुराना चार्जर चलेगा?"),
         ("Four fast-charging phones under ₹30,000, how long a refill takes, and why your old 65 W charger may fill them slowly.",
          "₹30,000 से कम के चार फास्ट चार्जिंग फ़ोन, चार्ज होने में कितना समय लगता है, और पुराना 65 W चार्जर धीमा क्यों पड़ सकता है।"),
         ("Which fast-charging phone should you buy under ₹30,000?", "₹30,000 से कम में कौन सा फास्ट चार्जिंग फ़ोन लें?"),
-        ("The POCO X7 Pro, which filled from 20% to 100% in 34 minutes in 91mobiles’ test. If you want a lighter phone that is rated against water, take the Motorola Edge 60 Fusion.", "POCO X7 Pro, जो 91mobiles के टेस्ट में 34 मिनट में 20% से 100% हुआ। हल्का और पानी से बचाव की रेटिंग वाला चाहिए तो Motorola Edge 60 Fusion लें। रात में चार्ज करते हैं तो सबसे तेज़ वाला लेना ज़रूरी नहीं।")),
+        ("The POCO X7 Pro. The POCO F6 was two minutes quicker in 91mobiles’ test, but the X7 Pro has the bigger battery and cost less. If you want a lighter phone that is rated against water, take the Motorola Edge 60 Fusion.", "POCO X7 Pro। 91mobiles के टेस्ट में POCO F6 दो मिनट तेज़ था, पर X7 Pro की बैटरी बड़ी है और दाम कम था। हल्का और पानी से बचाव की रेटिंग वाला चाहिए तो Motorola Edge 60 Fusion लें। रात में चार्ज करते हैं तो सबसे तेज़ वाला लेना ज़रूरी नहीं।")),
 })
 SECOND = tuple(PAGES)[6:]
 
