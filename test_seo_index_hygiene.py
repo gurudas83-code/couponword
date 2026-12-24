@@ -52,8 +52,7 @@ class SearchTrustHygiene(unittest.TestCase):
             self.assertNotIn("?q=", url)
 
     def test_comparison_shortcuts_point_to_existing_sections(self):
-        pairs = (("5000mah-battery-phone-under-20000", "battery-compare", 1),
-                 ("fast-charging-phone-under-30000", "charging-compare", 2))
+        pairs = (("5000mah-battery-phone-under-20000", "battery-compare", 1),)
         for lang in ("", "hi/"):
             for slug, target, least in pairs:
                 markup = (PUBLIC / f"{lang}answers/{slug}/index.html").read_text()

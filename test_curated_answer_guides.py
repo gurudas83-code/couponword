@@ -103,35 +103,6 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn('name="robots" content="index,follow', body)
             self.assertIn(f'rel="canonical" href="https://coupon-world.in{route}"', body)
 
-    def test_household_durability_keeps_water_drop_and_warranty_separate(self):
-        for prefix in ("", "/hi"):
-            route = f"{prefix}/answers/bachon-wale-ghar-ke-liye-mazboot-phone-under-25000/"
-            body = (PUBLIC / route.strip("/") / "index.html").read_text()
-            self.assertIn(f'rel="canonical" href="https://coupon-world.in{route}"', body)
-            self.assertIn('id="household-protection-check"', body)
-            self.assertIn('id="answer-faq"', body)
-            compare = body.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-            self.assertEqual(compare.count('<tr><th scope="row">'), 4)
-            for value in ("IP66 / IP68 / IP69", "IP64", "₹16,999", "13 Dec 2026", "2026-11-03",
-                          "₹17,420", "₹18,999", "₹24,999", "itm69060f73d27e8"):
-                self.assertIn(value, compare)
-            for href in re.findall(r'href="(/[^"]+)"', compare):
-                self.assertTrue((PUBLIC / href.strip("/") / "index.html").is_file(), href)
-            self.assertNotIn("data-live-price-check=", body)
-            self.assertNotIn("largest first", body)
-
-            if prefix == "/hi":
-                aid = body.split('id="household-protection-check"', 1)[1].split("</section>", 1)[0]
-                self.assertEqual(aid.count("<li>"), 3)
-                for label in ("पानी के छींटे:", "गिरना:", "खरोंच:"):
-                    self.assertIn(label, aid)
-                checks = body.split('id="answer-checks"', 1)[1].split("</section>", 1)[0]
-                self.assertIn("https://www.realme.com/in/realme-p3-5g/specs", checks)
-                self.assertIn("तभी उसका खर्च जोड़ें", checks)
-                self.assertIn("स्क्रीन टूटना कवर है या नहीं", checks)
-            else:
-                self.assertIn("Add the cost of the exact-model case", body)
-
     def test_hindi_college_model_names_open_specs(self):
         base = "answers/25000-tak-8gb-ram-mobile-college-use/index.html"
         hi = (PUBLIC / "hi" / base).read_text()
@@ -168,23 +139,6 @@ class CuratedAnswerTests(unittest.TestCase):
                 self.assertIn('class="answer-price-archive"', html)
                 self.assertNotIn("data-live-price-check=", top)
                 self.assertNotIn('"@type":"Offer"', html)
-
-    def test_fast_charging_25k_has_dated_exact_box_pairs(self):
-        for pref in ("", "hi/"):
-            route = pref + "answers/fast-charging-phone-under-25000/index.html"
-            s = (PUBLIC / route).read_text()
-            short = s.split("data-charging-25k>", 1)[1].split("</table>", 1)[0]
-            self.assertEqual(short.count('<th scope="row">'), 3)
-            for fact in ("₹20,999", "₹23,999", "₹16,999", "80 W SUPERVOOC", "90 W HyperCharge", "6,550 mAh"):
-                self.assertIn(fact, short)
-            self.assertIn("MOBH7YZ9PPS9ZCNF", short)
-            self.assertIn("itme2d563c696f88", short)
-            self.assertIn("itm69060f73d27e8", short)
-            self.assertNotIn("Lava Agni 4", short)
-            self.assertNotIn("data-live-price-check=", short)
-            self.assertIn('class="answer-price-archive"', s)
-            self.assertIn("20%", s)
-            self.assertIn("80%", s)
 
     def test_hindi_compact_guide_prioritizes_width_and_exact_specs(self):
         hi = (PUBLIC / "hi/answers/40000-tak-compact-phone-mobile-daily-use/index.html").read_text()

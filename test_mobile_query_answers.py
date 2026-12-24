@@ -115,29 +115,6 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("9319337", en)
         self.assertIn('rel="canonical" href="' + SITE + "/hi/answers/" + slug + '/"', hi)
 
-    def test_hindi_camera_30k_has_same_light_photo_check_and_exact_links(self):
-        slug = "answers/camera-sabse-acha-under-30k/index.html"
-        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
-        self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">कम रोशनी में दो फ़ोटो', hi)
-        self.assertNotIn("ART174642", en)
-        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(method.count("<li>"), 2)
-        for phrase in ("1×", "रोशनी और दूरी एक जैसी", "स्थिर चीज़", "चलता हुआ व्यक्ति", "ART174642", "9708795"):
-            self.assertIn(phrase, method)
-        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        self.assertEqual(len(paths), 15)
-        self.assertIn("पुष्टि बाकी</td>", table)
-        self.assertNotIn("–</td>", table)
-        for dest in paths:
-            url = urlsplit(dest)
-            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
-            page = (PUBLIC / url.path.lstrip("/") / "index.html")
-            self.assertTrue(page.is_file(), dest)
-            if url.fragment:
-                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
-
     def test_hindi_battery_first_has_picks_filled_specs_and_direct_links(self):
         slug = "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html"
         hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
@@ -171,44 +148,6 @@ class AnswersTests(unittest.TestCase):
             self.assertTrue(page.is_file(), dest)
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
-
-    def test_hindi_camera_40k_adds_zoom_decision_without_an_english_change(self):
-        slug = "answers/best-camera-phone-under-40000/index.html"
-        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
-        self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">ज़ूम या चौड़ा फ़्रेम: कैसे चुनें?', hi)
-        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        for phrase in ("2× ऑप्टिकल ज़ूम", "8 MP अल्ट्रावाइड", "हमारे कैमरा टेस्ट का नतीजा नहीं",
-                       "https://in.nothing.tech/products/phone-3a"):
-            self.assertIn(phrase, method)
-        self.assertNotIn("ज़ूम या चौड़ा फ़्रेम", en)
-        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        self.assertEqual(len(paths), 15)
-        self.assertNotIn("–</td>", table)
-        self.assertIn("पुष्टि बाकी</td>", table)
-        for dest in paths:
-            url = urlsplit(dest)
-            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
-            page = PUBLIC / url.path.lstrip("/") / "index.html"
-            self.assertTrue(page.is_file(), dest)
-            if url.fragment:
-                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
-
-    def test_english_camera_40k_adds_verified_ois_and_zoom_tradeoffs(self):
-        page = (PUBLIC / "answers/best-camera-phone-under-40000/index.html").read_text(encoding="utf-8")
-        self.assertEqual(page.count('id="answer-method"'), 1)
-        self.assertIn("separate 2× optical", page)
-        self.assertIn("3× in-sensor zoom", page)
-        self.assertIn('id="camera-more"', page)
-        table = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn("–</td>", table)
-        for model in ("Redmi Note 15 5G", "Google Pixel 7a", "OnePlus 12R", "Lava Agni 4"):
-            row = next(row for row in table.split("</tr>") if model in row)
-            self.assertIn(">Yes</td>", row, model)
-        result = re.search(r"(\d+) distinct models .*?; (\d+) have", table)
-        self.assertEqual(int(result[1]), table.count('<th scope="row">'))
-        self.assertEqual(int(result[2]), table.count(">Yes</td>"))
 
     def test_hindi_battery_20k_uses_full_checkout_cost(self):
         path = "answers/6000mah-battery-phone-under-20000/index.html"
@@ -270,39 +209,6 @@ class AnswersTests(unittest.TestCase):
             if url.fragment:
                 self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
-    def test_english_25k_charging_labels_dated_prices_and_rated_watts(self):
-        page = (PUBLIC / "answers/fast-charging-phone-under-25000/index.html").read_text(encoding="utf-8")
-        answer = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("13 December 2026 Flipkart check", answer)
-        self.assertIn("current delivered price", answer)
-        compare = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("Maker-rated wired charging", compare)
-        self.assertIn("output rating, not a measurement", compare)
-        self.assertIn("similar temperatures", compare)
-        self.assertIn("Older specification records, not a price shortlist", compare)
-
-    def test_hindi_25k_charging_checks_existing_charger_and_links_exact_records(self):
-        path = "answers/fast-charging-phone-under-25000/index.html"
-        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
-        self.assertIn('href="#answer-method">घर का चार्जर चलेगा? पहले ये देखें', hi)
-        self.assertNotIn("निर्माता स्रोत</a> ·", en)
-        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        for phrase in ("KA-528013", "USB PD संगतता", "realme-p3-pro/specs", "80 W अडैप्टर", "स्पीड नहीं मापी"):
-            self.assertIn(phrase, method)
-        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        cards = re.findall(r'<article class="answer-model"><h3><a href="([^"]+)">', hi)
-        self.assertEqual(len(paths), 18)
-        self.assertEqual(len(cards), 6)
-        self.assertIn("/hi/phones/under-25000/#u25-p3pro", paths)
-        for path in paths + cards:
-            target = urlsplit(path)
-            self.assertTrue(target.path.startswith(("/hi/phones/", "/phones/")), path)
-            page = PUBLIC / target.path.lstrip("/") / "index.html"
-            self.assertTrue(page.is_file(), path)
-            if target.fragment:
-                self.assertIn(f'id="{target.fragment}"', page.read_text(encoding="utf-8"))
-
     def test_english_ip_guides_distinguish_immersion_and_jet_tests(self):
         for slug, phrase in (("paani-se-bachne-wala-phone-under-30000", "Splashes or immersion?"),
                              ("ip68-phone-under-50000", "Compare the immersion limits")):
@@ -333,31 +239,6 @@ class AnswersTests(unittest.TestCase):
                 if path_.fragment:
                     self.assertIn(f'id="{path_.fragment}"', target.read_text(encoding="utf-8"))
 
-    def test_hindi_charging_30k_compares_the_same_topup_window(self):
-        from urllib.parse import urlsplit
-        path = "answers/fast-charging-phone-under-30000/index.html"
-        hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
-        self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">एक जैसे 20% से 80%', hi)
-        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        for value in ("15 मिनट का ब्रेक", "20% से 80%", "कमरे का तापमान", "KA-528016", "ग्लोबल POCO X7 Pro",
-                      "6,550 mAh", "7,000 mAh", "हमने चार्जिंग समय नहीं मापा"):
-            self.assertIn(value, method)
-        self.assertNotIn("KA-528016", en)
-        table = hi.split('id="charging-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
-        self.assertNotIn("mobileResearchSearch", table)
-        self.assertNotRegex(table, r'>(—|–|-)</td>')
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        self.assertGreaterEqual(len(set(paths)), 30)
-        for dest in paths:
-            target = urlsplit(dest)
-            self.assertTrue(target.path.startswith(("/hi/phones/", "/phones/")), dest)
-            local = PUBLIC / target.path.lstrip("/") / "index.html"
-            self.assertTrue(local.is_file(), dest)
-            if target.fragment:
-                self.assertIn(f'id="{target.fragment}"', local.read_text(encoding="utf-8"))
-
     def test_hindi_ois_30k_has_walking_video_check_and_direct_spec_links(self):
         path = "answers/ois-camera-phone-under-30000/index.html"
         hi, en = ((PUBLIC / prefix / path).read_text(encoding="utf-8") for prefix in ("hi", ""))
@@ -377,54 +258,6 @@ class AnswersTests(unittest.TestCase):
             self.assertTrue((PUBLIC / dest.lstrip("/") / "index.html").is_file(), dest)
             self.assertIn(f'<h3><a href="{dest}">', hi)
         self.assertNotIn("कम रोशनी और चलती चीज़ों के लिए आमतौर पर हाँ", hi)
-
-    def test_hindi_battery_50k_checks_service_without_implying_stock(self):
-        slug = "answers/best-battery-phone-under-50000/index.html"
-        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
-        self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">सर्विस सेंटर से क्या पूछें?', hi)
-        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        for phrase in ("vivo.com/in/support/accessory", "realme.com/in/support/spare-parts-price",
-                       "लगाने का शुल्क", "टैक्स", "भविष्य की उपलब्धता पक्की होना नहीं"):
-            self.assertIn(phrase, method)
-        self.assertNotIn("spare-parts-price", en)
-        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        self.assertEqual(len(paths), 15)
-        self.assertIn("/hi/phones/all/#realme-narzo-100x-5g-midnight", paths)
-        self.assertIn("9020 mAh", table)
-        for dest in paths:
-            url = urlsplit(dest)
-            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
-            page = PUBLIC / url.path.lstrip("/") / "index.html"
-            self.assertTrue(page.is_file(), dest)
-            if url.fragment:
-                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
-
-    def test_hindi_battery_35k_uses_workload_and_preserves_exact_records(self):
-        slug = "answers/best-battery-phone-under-35000/index.html"
-        hi, en = ((PUBLIC / prefix / slug).read_text(encoding="utf-8") for prefix in ("hi", ""))
-        self.assertEqual(hi.count('id="answer-method"'), 1)
-        self.assertIn('href="#answer-method">अपने काम के हिसाब से बैटरी जाँचें', hi)
-        method = hi.split('id="answer-method"', 1)[1].split("</section>", 1)[0]
-        for phrase in ("स्क्रीन चमक", "उसी लैपटॉप", "स्क्रीन बंद", "शुरुआती चार्ज",
-                       "छोटी जाँच से पूरे दिन के घंटे न निकालें", "answer/6090612"):
-            self.assertIn(phrase, method)
-        self.assertNotIn("अपने दिन का सबसे भारी काम", en)
-        table = hi.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn("सबसे तेज़ वायर्ड चार्जिंग", table)
-        paths = re.findall(r'<th scope="row"><a href="([^"]+)">', table)
-        self.assertEqual(len(paths), 15)
-        self.assertIn("/hi/phones/all/#realme-narzo-100x-5g-midnight", paths)
-        self.assertIn("8000 mAh", table)
-        for dest in paths:
-            url = urlsplit(dest)
-            self.assertTrue(url.path.startswith(("/hi/phones/", "/phones/")), dest)
-            page = PUBLIC / url.path.lstrip("/") / "index.html"
-            self.assertTrue(page.is_file(), dest)
-            if url.fragment:
-                self.assertIn(f'id="{url.fragment}"', page.read_text(encoding="utf-8"))
 
     def test_all_historical_wordings_and_benchmarks_accounted_for(self):
         old=historical_groups()
@@ -459,45 +292,6 @@ class AnswersTests(unittest.TestCase):
         self.assertLessEqual(len(list((PUBLIC/'answers').iterdir())),53)
         self.assertLessEqual(len(list((PUBLIC/'hi/answers').iterdir())),53)
 
-    def test_english_camera_shortlist_uses_newer_exact_price_and_oem_ois(self):
-        page = (PUBLIC / "answers/camera-sabse-acha-under-30k/index.html").read_text(encoding="utf-8")
-        comparison = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        import re
-        for model in ("Redmi Note 15 5G", "Lava Agni 4", "Nothing Phone (2a)", "Nothing Phone (3a)"):
-            matching = [row for row in re.findall(r"<tr>.*?</tr>", comparison) if model in row]
-            self.assertTrue(matching, model)
-            self.assertIn("<td>Yes</td>", matching[0], model)
-        self.assertNotIn("Galaxy F70 Pro 5G", page)
-        self.assertNotIn("above this budget", comparison)
-        self.assertIn("OIS helps with hand shake, not a moving subject", page)
-        self.assertIn("Up to 15 documented models", comparison)
-        self.assertIn('class="camera-30k"', page)
-        self.assertIn("Show 17 more documented models", comparison)
-        self.assertEqual(len(re.findall(r'<tr><th scope="row">', comparison)), 32)
-        self.assertNotRegex(comparison, r"<td>[—–-]</td>")
-        for name, status in (("OPPO K13 Turbo", "Yes"), ("Galaxy A06 5G", "No"),
-                             ("CMF Phone 1", "Not confirmed"), ("iQOO Z11x", "Not confirmed")):
-            matching = [row for row in re.findall(r"<tr>.*?</tr>", comparison)
-                        if name.lower() in row.lower()]
-            self.assertTrue(matching, name)
-            self.assertIn(f"<td>{status}</td>", matching[0], name)
-
-    def test_english_under_20k_camera_discloses_ois_and_links_to_real_next_step(self):
-        page = (PUBLIC / "answers/camera-mast-hona-chahiye-20k-tak/index.html").read_text(encoding="utf-8")
-        quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
-        comparison = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("None of these 17 documented models", quick)
-        self.assertNotIn("Sorted by OIS", quick)
-        self.assertEqual(len(re.findall(r'<tr><th scope="row">', comparison)), 17)
-        self.assertNotRegex(comparison, r"<td>[—–-]</td>")
-        matching = [row for row in re.findall(r"<tr>.*?</tr>", comparison) if "Galaxy A06 5G" in row]
-        self.assertEqual(len(matching), 1)
-        self.assertIn("<td>No</td>", matching[0])
-        self.assertIn("Three shots to compare before buying", page)
-        faq = page.split('id="answer-faq"', 1)[1].split("</div>", 1)[0]
-        self.assertIn('href="/answers/ois-camera-phone-under-25000/"', faq)
-        self.assertNotIn("what ₹5,000 more adds", faq)
-
     def test_english_ois_30k_shortlist_is_strict_and_does_not_promise_frozen_motion(self):
         page = (PUBLIC / "answers/ois-camera-phone-under-30000/index.html").read_text(encoding="utf-8")
         quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
@@ -510,27 +304,6 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("Highest-resolution", compare)
         self.assertIn("It cannot stop a child or pet from moving", page)
         self.assertIn("Electronic stabilisation is not confirmation", page)
-
-    def test_english_charging_30k_counts_unique_budget_models_and_separates_context(self):
-        page = (PUBLIC / "answers/fast-charging-phone-under-30000/index.html").read_text(encoding="utf-8")
-        quick = page.split('id="answer-quick"', 1)[1].split("</section>", 1)[0]
-        comparison = page.split('id="charging-compare"', 1)[1].split("</section>", 1)[0]
-        top, other = comparison.split('id="charging-more"', 1)
-        count = re.search(r"(\d+) of (\d+) documented models", quick)
-        rows = lambda html: re.findall(r'<tr><th scope="row">.*?</tr>', html)
-        self.assertEqual(int(count.group(1)), len(rows(top)))
-        self.assertEqual(int(count.group(2)), len(rows(comparison)))
-        self.assertNotIn("F70 Pro", comparison)
-        self.assertIn("₹37,999", page)
-        for name, watts, group in (("OPPO Reno12", 80, top), ("Nothing Phone (3a)", 50, other)):
-            pair = [row for row in rows(group) if name in row]
-            self.assertEqual(len(pair), 1)
-            self.assertIn(f"<td>{watts} W</td>", pair[0])
-        self.assertIn("Not confirmed", other)
-        self.assertIn("20% to 80%", page)
-        self.assertIn("13.5 W with USB PD", page)
-        self.assertNotIn("35 matching phones", page)
-        self.assertNotIn("Galaxy M17 5G Mobile Sapphire", comparison)
 
     def test_english_hub_retains_answer_directory_and_quick_answers(self):
         from html.parser import HTMLParser
@@ -568,14 +341,6 @@ class AnswersTests(unittest.TestCase):
         self.assertEqual(candidates(g,[base]),[])
         ref['reference_price_inr']=19999;ref['stock_indication']='OUT_OF_STOCK'
         self.assertEqual(candidates(g,[base]),[])
-
-    def test_battery_answer_exposes_exact_variant_live_price_checks(self):
-        page=(PUBLIC/'answers'/'best-battery-phone-under-35000'/'index.html').read_text(encoding='utf-8')
-        self.assertEqual(page.count('data-live-price-check="'), 6)
-        self.assertIn('https://couponword.onrender.com/api/price-observation', (ROOT/'assets'/'answer-live-price.js').read_text(encoding='utf-8'))
-        self.assertIn('/assets/answer-live-price.js', page)
-        self.assertIn('/assets/answer-live-price.css', page)
-        self.assertNotIn('reference_price_inr', page)
 
     def test_brand_exclusions_and_soft_preferences_remain_distinct(self):
         g=parsed_group('Redmi nahi chahiye phone under 20000','T')

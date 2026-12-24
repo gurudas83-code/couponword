@@ -25,10 +25,34 @@ class Data(unittest.TestCase):
         for mah in (3561, 5000, 6500, 7000):
             self.assertLess(float(ua.refills(mah)), 20000 / mah)
 
+    def test_charging_minutes_are_sorted_and_linked(self):
+        for names in (ua.F25, ua.F30):
+            times = [int(ua.MINUTES[n][2].split()[0]) for n in names]
+            self.assertEqual(times, sorted(times))
+        for _mah, _watts, _time, url in ua.MINUTES.values():
+            self.assertTrue(url.startswith("https://www.91mobiles.com/"))
+
+    def test_battery_picks_have_a_result_or_a_recorded_search(self):
+        for route, (_cap, picks, *_rest) in ua.PAGES.items():
+            if re.search("best-battery|[67]000mah", route):
+                for name, *_ in picks:
+                    self.assertTrue(name in ua.LAB or name in ua.NOT_TESTED, f"{name} on {route}")
+        self.assertFalse(set(ua.LAB) & set(ua.NOT_TESTED))
+
+    def test_longest_claims_agree_with_the_lab(self):
+        def minutes(name):
+            text = ua.LAB[name][1]
+            return float(text.split()[0]) * 60 + (int(text.split()[2]) if "min" in text else 0)
+        for route, (_cap, picks, *_rest) in ua.PAGES.items():
+            tested = [p for p in picks if p[0] in ua.LAB]
+            for name, role, *_ in tested:
+                if "Longest" in role[0] and "runtime" in role[0]:
+                    self.assertEqual(minutes(name), max(minutes(p[0]) for p in tested), f"{name} on {route}")
+
     def test_lab_hours_come_from_one_lab(self):
         for _mah, hours, url in ua.LAB.values():
             self.assertTrue(url.startswith("https://www.91mobiles.com/"))
-            self.assertRegex(hours, r"^\d+ h \d+ min$")
+            self.assertRegex(hours, r"^(\d+ h \d+ min|\d+\.\d h)$")
 
 
 @unittest.skipUnless(BUILT, "build public/ first")
@@ -40,7 +64,11 @@ class Built(unittest.TestCase):
     def test_figures_match_the_recorded_specifications(self):
         for _cap, picks, *_rest in ua.PAGES.values():
             for name, _role, why, _skip in picks:
-                spec, facts = self.phones[name]["s"], self.phones[name].get("x") or {}
+                spec, facts = dict(self.phones[name]["s"]), self.phones[name].get("x") or {}
+                for (phone, field), (value, url) in ua.MAKER_FACTS.items():
+                    if phone == name:
+                        self.assertTrue(url.startswith("https://www."))
+                        spec[field] = value
                 for text in why:
                     for found in re.findall(r"(\d{4}) mAh", text):
                         if "8000 mAh OnePlus" in text or "8000 mAh वाले OnePlus" in text:
@@ -57,6 +85,8 @@ class Built(unittest.TestCase):
                         self.assertIn(found, str(facts.get("Weight")), name)
                 if "OIS" in why[0]:
                     self.assertEqual(spec["ois"], "YES", name)
+                for found in re.findall(r"(\d+) MP ultrawide", why[0]):
+                    self.assertEqual(int(found), spec["uw"], name)
                 if "AMOLED" in why[0]:
                     self.assertRegex(spec["panel"], "AMOLED|OLED", name)
 
@@ -72,7 +102,27 @@ class Built(unittest.TestCase):
                 self.assertEqual(order, sorted(order))
                 self.assertNotIn("in our records", markup.split('id="top-picks"')[0])
 
-    def test_every_internal_link_on_the_ten_pages_opens(self):
+    def test_extras_repeat_recorded_specifications(self):
+        for name, chip, cameras, years in ua.BESIDES[0]:
+            spec = next(p["s"] for n, p in self.phones.items() if n.replace(" 5G", "") == name)
+            self.assertIn(chip, spec["chip"])
+            self.assertIn(f'{int(spec["front"])} MP front', cameras)
+            self.assertIn(chip.split()[0], ("Dimensity", "Snapdragon"))
+            self.assertEqual(years, f'{spec["sec"]} years' if spec.get("sec") else "Not confirmed")
+
+    def test_no_result_is_claimed_only_after_a_recorded_search(self):
+        for route in ua.PAGES:
+            for said in re.findall(r"found no (?:result|time)[^.]*", page(route)):
+                self.assertTrue(any(n.removesuffix(" 5G").removeprefix("Samsung ").removeprefix("Galaxy ") in said for n in ua.NOT_TESTED), said)
+
+    def test_gaming_page_shows_the_fan_comparison_after_its_picks(self):
+        for hi in (False, True):
+            markup = page("/answers/gaming-phone-under-30000/", hi)
+            self.assertLess(markup.index('id="answer-quick"'), markup.index('id="answer-extra"'))
+            for value in ("95.6", "114.6", "40.5°C", "35.6°C"):
+                self.assertIn(value, markup)
+
+    def test_every_internal_link_on_these_pages_opens(self):
         pages = [page(r, hi) for r in ua.PAGES for hi in (False, True)] + [page(r) for r in ua.ACCESSORIES]
         for markup in pages:
             for link in re.findall(r'href="(/[^"#?]*)"', markup.split("<main", 1)[1].split("</main>", 1)[0]):
