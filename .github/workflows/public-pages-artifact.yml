@@ -10,9 +10,10 @@ on:
       refresh_top30:
         description: "Collect today's Top 30 retailer prices before deploying"
         type: boolean
-        default: true
+        default: false
   schedule:
-    # Start the daily price refresh at 17:00 IST (11:30 UTC).
+    # Rebuild daily at 17:00 IST (11:30 UTC) so prices past their age limit are
+    # hidden. This makes no paid call: the daily Top 30 collection is stopped.
     - cron: "30 11 * * *"
   push:
     branches:
@@ -58,15 +59,12 @@ jobs:
       - name: Restore and refresh the daily India phone watch
         env:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
-          COLLECT: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Activate daily India 30-phone price watch')) }}
+          COLLECT: ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) }}
         run: |
           args=()
-          # A normal deployment after 17:00 IST can recover a missed schedule.
-          # The collector skips a date already attempted in the saved snapshot.
-          # A source-only push must still be deployable when the optional paid
-          # price-refresh credential is unavailable. Scheduled/manual refreshes
-          # remain strict; push recovery is attempted only when the key exists.
-          if [[ "$COLLECT" == "true" || ("$GITHUB_EVENT_NAME" == "push" && "$(TZ=Asia/Kolkata date +%H)" -ge 17 && -n "$QUICKCOMMERCE_API_KEY") ]]; then
+          # Paid calls run only when the owner starts this workflow by hand and
+          # ticks refresh_top30. Pushes and the daily rebuild never collect.
+          if [[ "$COLLECT" == "true" ]]; then
             if [[ -z "$QUICKCOMMERCE_API_KEY" ]]; then
               echo "::error::QUICKCOMMERCE_API_KEY is missing; today's prices could not be checked."
               exit 1
@@ -112,7 +110,7 @@ jobs:
           CW_OUTSIDE_TOP30_SNAPSHOT: ${{ runner.temp }}/outside-top30-prices.json
         run: python scripts/build_public_pages.py --output public
       - name: Verify curated consumer-tech catalogue and legacy-page retirement
-        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus test_shopper_names test_browse_more test_price_consistency test_phone_list_facts test_new_phone_intake test_phone_fact_pages test_index_focus test_phone_link_targets test_under_30k_picks test_budget_picks test_unread_answers test_answer_card_trim test_gaming_chip_order test_charger_box_page test_focus_pages test_winnable_pages test_hindi_buyer_pages
+        run: python -m unittest -q test_technical_niche_publication test_seo_index_hygiene test_crawl_focus test_shopper_names test_browse_more test_price_consistency test_phone_list_facts test_new_phone_intake test_phone_fact_pages test_index_focus test_phone_link_targets test_under_30k_picks test_budget_picks test_unread_answers test_paid_calls_by_hand test_answer_card_trim test_gaming_chip_order test_charger_box_page test_focus_pages test_winnable_pages test_hindi_buyer_pages
       - name: Validate nineteen model illustrations, full specification routes and API-price gates
         run: python -m unittest -q test_new_mobile_media_prices
       - name: Verify new India mobiles, official sources and searchable hub

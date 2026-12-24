@@ -1,11 +1,9 @@
-name: Daily Top-30 QuickCommerce price refresh
+name: Top-30 QuickCommerce price refresh (by hand)
 
 run-name: Top-30 QuickCommerce price refresh (${{ github.event_name }})
 
 on:
-  # 17:00 IST = 11:30 UTC. GitHub Actions may start a few minutes late.
-  schedule:
-    - cron: "30 11 * * *"
+  # No schedule: each run spends 30 paid calls, so the owner starts it by hand.
   workflow_dispatch:
     inputs:
       pincode:

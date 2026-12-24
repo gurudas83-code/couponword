@@ -122,7 +122,7 @@ def collect(previous, rows, cards, client, now, pause=time.sleep):
         except (URLError, TimeoutError, ValueError, OSError) as error:
             previous["stores"][key].setdefault(platform, {})["last_attempt"] = "provider_error"
             previous["run_status"] = "partial"
-            if isinstance(error, HTTPError) and error.code in (401, 403, 429):
+            if isinstance(error, HTTPError) and error.code in (401, 402, 403, 429):
                 break
             pause(1)
             continue
