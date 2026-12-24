@@ -18,6 +18,11 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+if __package__:
+    from .tv_room_checks_smoke import check_room_tools
+else:
+    from tv_room_checks_smoke import check_room_tools
+
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -1489,6 +1494,7 @@ def run(root: Path):
                     assert page.locator('#tv-picker select[name="size"]').input_value() == "55"
                     assert tv_visible.count() > 0
                     assert not budget_only_reset.is_visible()
+                    check_room_tools(page, url, width)
                     assert not page_errors, f"{width}px uncaught JS errors: {page_errors}"
                     results.append({"width": width, "search": "PASS", "full_budget_opt_in": "PASS", "exact_variant": "PASS",
                                     "comparison": "PASS", "engine_handoff": "PASS",

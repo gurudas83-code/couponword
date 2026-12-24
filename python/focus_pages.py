@@ -121,6 +121,7 @@ def _distance_table(hi: bool, sizes) -> str:
 
 
 def tv75(root: Path, hi: bool) -> None:
+    from python import tv_buying_checks
     path = _file(root, "/hi/tvs/75-inch/" if hi else "/tvs/75-inch/")
     markup = path.read_text("utf-8")
     if hi:
@@ -133,7 +134,7 @@ def tv75(root: Path, hi: bool) -> None:
                 + _distance_table(True, (55, 65, 75)) + "<p>टेबल का हिसाब हमारा है: स्क्रीन की चौड़ाई और नज़र के कोण से निकाला गया। अपनी पसंद से थोड़ा आगे-पीछे कर सकते हैं।</p>"
                 )
         markup = swap(markup, "करीब 12 फ़ुट या उससे ज़्यादा दूरी पर 75 इंच से शुरुआत करें। नीचे 4 मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।",
-                      "नीचे 4 मॉडल हैं। जानकारी कंपनी या दुकान के पेज से ली गई है। “जाँच बाकी” का मतलब है कि भारत वाले सही मॉडल की पुष्टि कंपनी के पेज से अभी नहीं हुई।")
+                      "नीचे चार मॉडल हैं। खरीदते समय बिल पर पूरा मॉडल कोड मिलाएँ।")
         markup = swap(markup, "Illustration · not a photo of this model.", "यह चित्र है, मॉडल की फ़ोटो नहीं।")
         landmark, heading = r"<h2>75 इंच के मॉडल</h2>", "सीधा जवाब"
     else:
@@ -146,10 +147,10 @@ def tv75(root: Path, hi: bool) -> None:
                 + _distance_table(False, (55, 65, 75)) + "<p>The table is our own arithmetic from screen width and viewing angle. Move a little either way to taste.</p>"
                 )
         markup = swap(markup, "Start with 75 inch at about 12 ft or more. Below are 4 models; every spec comes from a maker or retailer source, and unconfirmed fields are left out.",
-                      "Below are 4 models. Specs come from a maker or store page. “Not yet verified” means we have not confirmed the exact India model on the maker’s page yet.")
+                      "Check the full model suffix on the invoice against the four listings below.")
         landmark, heading = r"<h2>75-inch models</h2>", "Short answer"
-    markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body))
-    path.write_text(markup, "utf-8")
+    markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body) + tv_buying_checks.large_tv(hi))
+    path.write_text(tv_buying_checks.assets(markup), "utf-8")
 
 
 def tv_choose(root: Path) -> None:
@@ -157,12 +158,12 @@ def tv_choose(root: Path) -> None:
     markup = path.read_text("utf-8")
     title, h1 = "What size TV for my room? Distance in feet, LED vs QLED", "What size TV should you buy for your room?"
     description = "6 ft away: 43 inch. 8 ft: 50–55. 10 ft: 65. 12 ft: 75. Then match the panel to your room’s light. A TV size table in feet for Indian homes."
-    body = ("<p><strong>Measure from the sofa to the wall where the TV goes.</strong> Then find your distance in the table. The sizes in the banner above sit near the relaxed column. If you watch mostly 4K films, use the cinema column.</p>"
+    body = ("<p><strong>Measure from your eyes at the sofa to the front of the screen.</strong> Then find your distance in the table. The sizes in the banner above sit near the relaxed column. If you watch mostly 4K films, use the cinema column.</p>"
             + _distance_table(False, (43, 50, 55, 65, 75))
             + f"<p>Brands disagree because they assume different viewing. {LINK(SAMSUNG, 'Samsung UK')} uses a cinema-like 40° view, so it puts a 55-inch TV at 5.5 ft. {LINK(LG, 'LG India')} says 1.8 to 2.3 m for 55 inches, about 6 to 7.5 ft. The table is our own arithmetic from screen width and angle.</p>"
             "<ul><li><strong>Sun on the screen, lights on:</strong> QLED or Mini LED, and check reflections in the shop.</li><li><strong>Films at night, lights off:</strong> OLED has the deepest black.</li>"
             "<li><strong>DTH and news all day:</strong> a good 4K LED is enough; spend the difference on size or sound.</li></ul>"
-            '<p><a href="/tvs/43-inch/">43-inch TVs</a> · <a href="/tvs/55-inch/">55-inch TVs</a> · <a href="/tvs/65-inch/">65-inch TVs</a> · <a href="/tvs/75-inch/">75-inch distance and models</a> · <a href="/tvs/tv-size-calculator/">Try your own room</a></p>')
+            '<p><a href="/tvs/43-inch/">43-inch TVs</a> · <a href="/tvs/55-inch/">55-inch TVs</a> · <a href="/tvs/65-inch/">65-inch TVs</a> · <a href="/tvs/75-inch/">75-inch distance and models</a> · <a href="/tvs/tv-size-calculator/">Try your own room</a> · <a href="#tv-demo">Showroom checks</a> · <a href="#tv-bill">Five-year costs</a></p>')
     markup = lower_prices(retitle(markup, title, description, h1), r'<section id="tv-finder"')
     markup = reviewed(price_heading(markup, False))
     markup = swap(markup, "<strong>Short answer:</strong> pick the size from your viewing distance first (about 43 inch at 6 ft, 50–55 inch at 8 ft, 65 inch at 10 ft). For daytime", "<strong>After size, check the panel.</strong> For daytime")
