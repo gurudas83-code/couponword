@@ -13,11 +13,19 @@ class Built(unittest.TestCase):
         markup = EB12.read_text("utf-8")
         self.assertEqual(markup.count("<h1"), 1)
         self.assertEqual(markup.count('id="phone-fit"'), 1)
-        self.assertLess(markup.index('id="phone-fit"'), markup.index("Specifications and original sources"))
+        self.assertLess(markup.index('id="phone-fit"'), markup.index("<h2>Specifications</h2>"))
         self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", markup).group(1)), 65)
-        for fact in ("LHDC 4.0 or later", "OxygenOS 15.0.1", "iPhones do not get it", "5 hours", "One review disagrees"):
+        for fact in ("LHDC 4.0 or later", "OxygenOS 15.0.1", "iPhones do not get it", "21.5 h", "Reviewers differ on Hi-Res", "25.5 h", "not the case"):
             self.assertIn(fact, markup)
-        self.assertNotIn("specifications in India</h1>", markup)
+        for stale in ("specifications in India</h1>", "data-price-observations", "Verified product on", "Manufacturer source", "43 hours on the box"):
+            self.assertNotIn(stale, markup)
+
+    def test_earbud_spec_tables_fit_a_phone_screen(self):
+        # category-research.css gives these tables min-width:540px, which cut the values off.
+        for page in (PUBLIC / "accessories/earbuds-20").glob("eb*/index.html"):
+            markup = page.read_text("utf-8")
+            if "eb-table" in markup:
+                self.assertIn(".eb-table{min-width:0}", markup, page)
 
     def test_answers_are_linked_from_pages_about_the_same_product(self):
         for route, target in (("phones/samsung-galaxy-a55-5g", "/answers/galaxy-a36-vs-galaxy-a56/"), ("hi/phones/samsung-galaxy-a55-5g", "/hi/answers/galaxy-a36-vs-galaxy-a56/"),

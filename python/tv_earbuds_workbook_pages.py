@@ -686,7 +686,7 @@ EARBUD_STYLE = """<style>
 .eb-tile strong{display:block;font-size:1.12rem;color:#10283a;margin-top:4px}
 .eb-tile.eb-missing strong{color:#5b6b71;font-weight:500;font-size:.95rem}
 .eb-table th[scope=row]{width:32%}.eb-src{font-size:.85rem}.eb-src small{display:block;color:#5d7176}
-@media(max-width:640px){.eb-table thead{display:none}.eb-table tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #d6e4e1}
+@media(max-width:640px){.eb-table{min-width:0}.eb-table thead{display:none}.eb-table tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #d6e4e1}
 .eb-table th[scope=row],.eb-table td{width:auto;border:0}.eb-table td.eb-src{grid-column:1/-1;padding-top:0}}
 .eb-video{max-width:860px;margin:22px auto 8px}.eb-video video{display:block;width:100%;height:auto;border-radius:18px;background:#071319;box-shadow:0 14px 34px #0b2a3240}
 .eb-video figcaption{font-size:.8rem;opacity:.8;margin-top:6px;text-align:center}

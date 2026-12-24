@@ -12,16 +12,18 @@ import re
 from pathlib import Path
 
 from python.focus_pages import LINK, _file, esc, retitle
+from python.index_focus import _table
 
 MAKER = "https://www.oneplus.in/oneplus-buds-pro-3"
 SPECS = MAKER + "/specs"
 TOMS = "https://www.tomsguide.com/au/reviews/oneplus-buds-pro-3"
 GSMA = "https://m.gsmarena.com/oneplus_buds_pro_3_review-amp-64208.php"
-CHECKED = "2026-12-23"
+UPDATED = "2026-12-24"
 EB12 = "/accessories/earbuds-20/eb12/"
 CSS = """<style>.cw-fit{margin:22px 0}.cw-fit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .cw-fit-card{background:#fff;border:1px solid #d6e4e1;border-radius:14px;padding:14px 16px;color:#10283a}.cw-fit-card h3{margin:0 0 .4em}
-.cw-fit-card ul{margin:0;padding-left:1.1em}.cw-fit-card li{margin:.35em 0}.cw-related{margin:22px 0}</style>"""
+.cw-fit-card ul{margin:0;padding-left:1.1em}.cw-fit-card li{margin:.35em 0}.cw-related{margin:22px 0}
+.eb-page .pf-table{min-width:0;width:100%;table-layout:fixed}.eb-page .pf-table th,.eb-page .pf-table td{white-space:normal;overflow-wrap:anywhere}</style>"""
 
 PHONES = (
     ("OnePlus phone", ("Hi-Res requires a phone with LHDC 4.0 or later. From Android 12, compatible OnePlus phones can enable it in their earbuds settings.",
@@ -36,28 +38,65 @@ PHONES = (
 )
 
 
+FACTS = (
+    ("Noise cancelling", "Adaptive, up to 50 dB claimed"),
+    ("Codecs", "LHDC 5.0, AAC, SBC"),
+    ("Bluetooth", "5.4; connects to two devices at once"),
+    ("Drivers", "11 mm + 6 mm"),
+    ("Microphones", "3, plus a bone sensor for your voice"),
+    ("Water and dust", "IP55 for the earbuds, not the case"),
+    ("Charging time", "70 min by cable, 2 h 30 min wireless"),
+    ("Weight", "5.28 g each earbud, 61.13 g with case"),
+    ("Ear tips in the box", "XS, S, M, L"),
+    ("Colours", "Midnight Opus, Lunar Radiance, Sapphire Blue"),
+)
+
+
+def _sub(pattern: str, new: str, markup: str) -> str:
+    markup, n = re.subn(pattern, lambda _: new, markup, count=1, flags=re.S)
+    if not n:
+        raise RuntimeError(f"Buds Pro 3 page changed: {pattern[:50]}")
+    return markup
+
+
 def buds(root: Path) -> None:
     path = _file(root, EB12)
     markup = path.read_text("utf-8")
     markup = retitle(markup, "OnePlus Buds Pro 3 with iPhone or Android: what works?",
                      "What the OnePlus Buds Pro 3 can do with a OnePlus phone, another Android phone or an iPhone: Hi-Res, Spatial Audio, game mode and battery, from OnePlus India.",
                      "OnePlus Buds Pro 3: what works with your phone?")
-    markup = re.sub(r'<p class="eb-answer">.*?</p>',
-                    '<p class="eb-answer"><strong>Short answer:</strong> noise cancelling has no phone requirement listed. Hi-Res sound does: it needs an Android phone with LHDC 4.0 or later, and iPhones do not get it. '
-                    'If your phone lacks LHDC, buy these for noise cancelling and fit, not for Hi-Res.</p>', markup, count=1, flags=re.S)
+    markup = _sub(r'<p class="eb-byline">.*?</p>', f'<p class="eb-byline">Updated <time datetime="{UPDATED}">24 Dec 2026</time> · Facts from OnePlus India, read 23 Dec</p>', markup)
+    markup = _sub(r'<p class="eb-answer">.*?</p>',
+                  '<p class="eb-answer"><strong>Short answer:</strong> OnePlus lists no phone limit for noise cancelling. Hi-Res sound is different: it needs an Android phone with LHDC 4.0 or later, and iPhones do not get it. '
+                  'Without LHDC, buy these for noise cancelling and fit, not for Hi-Res.</p>', markup)
     cards = "".join(f'<div class="cw-fit-card"><h3>{esc(n)}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in items)}</ul></div>' for n, items in PHONES)
+    battery = _table(["Noise cancelling and codec", "Buds alone", "With case"],
+                     [["Off, AAC", "10 h", "43 h"], ["On, AAC", "6 h", "25.5 h"], ["On, LHDC", "5 h", "21.5 h"], ["Calls, noise cancelling on", "4 h", "17 h"]], "OnePlus battery figures")
     block = (f'<section class="cw-fit" id="phone-fit"><h2>Find your phone</h2><div class="cw-fit-grid">{cards}</div>'
-             f'<p>From {LINK(MAKER, "OnePlus India’s product page")}, read on <time datetime="{CHECKED}">23 Dec 2026</time>. One review disagrees: {LINK(TOMS, "Tom’s Guide")} says phones from other brands lose the Hi-Res mode, '
-             'so check your exact phone model in the app or ask for a demo before paying. Do not assume opened earbuds can be returned.</p>'
-             '<h3>How long one charge lasts</h3><ul><li>Noise cancelling off, AAC: 10 hours</li><li>Noise cancelling on, AAC: 6 hours</li><li>Noise cancelling on, LHDC: 5 hours</li></ul>'
-             f'<p>These are {LINK(SPECS, "OnePlus figures")} at 50% volume. The 43 hours on the box counts the case, with noise cancelling off. {LINK(GSMA, "GSMArena")} measured 8 h 47 min on LHDC with noise cancelling off.</p></section>')
-    # Prices opened the page; they now follow the answer, unchanged.
-    prices = re.search(r'<div id="cw-front-prices".*?(?=<p class="eb-byline">)', markup, re.S)
-    if not prices:
+             f'<p>Source: {LINK(MAKER, "OnePlus India’s product page")}. Reviewers differ on Hi-Res with other brands: {LINK(GSMA, "GSMArena")} found the switch in the HeyMelody app, while {LINK(TOMS, "Tom’s Guide")} says those phones lose it. '
+             'Tom’s Guide also heard no difference with it on, so do not pay extra for Hi-Res.</p>'
+             f'<h2>How long one charge lasts</h2>{battery}'
+             f'<p>{LINK(SPECS, "OnePlus figures")}; music was measured at 50% volume. The 43-hour claim needs the case and noise cancelling off. GSMArena measured 8 h 47 min on LHDC with noise cancelling off.</p></section>')
+    # Prices opened the page; they now follow the answer.
+    found = re.search(r'<div id="cw-front-prices".*?(?=<p class="eb-byline">)', markup, re.S)
+    if not found:
         raise RuntimeError("Buds Pro 3 price block not found")
-    markup = markup.replace(prices.group(0), "", 1)
+    markup = markup.replace(found.group(0), "", 1)
+    prices = (found.group(0).replace("Verified product on ", "See it on ").replace("<h2>Prices on Amazon, Flipkart and Croma</h2>", "<h2>Price and stores</h2>")
+              .replace('aria-label="Dated quoted references"', 'aria-label="Stores"'))
     at = markup.index("</section>", markup.index('<p class="eb-answer">')) + len("</section>")
-    markup = markup[:at] + block + prices.group(0) + markup[at:]
+    markup = markup[:at] + block + prices + markup[at:]
+    # The saved-check panel held November prices for unnamed colours, and the tiles repeated the table.
+    markup = _sub(r'<div class="api-price-observations">.*?</div></div>', "", markup)
+    markup = _sub(r'<div class="eb-tiles">.*?</div></div>(?=\s*<section>)', "", markup)
+    specs = _table(["Spec", "OnePlus Buds Pro 3"], [[esc(k), esc(v)] for k, v in FACTS], "OnePlus Buds Pro 3 specifications")
+    markup = _sub(r"<section><h2>Specifications and original sources</h2>.*?</section>",
+                  f'<section><h2>Specifications</h2><p>From {LINK(SPECS, "OnePlus India’s spec sheet")}; the IP55 limit is on its {LINK(MAKER, "product page")}. We have not tested these earbuds ourselves.</p>{specs}</section>', markup)
+    markup = _sub(r"<section><h2>What to check on this model</h2>.*?</section>",
+                  "<section><h2>Before you pay</h2><ul><li>Look for LHDC in your phone’s own specifications. GSMArena notes that most Android phones will use AAC instead.</li>"
+                  "<li>GSMArena found the treble too bright; the equaliser in the app can lower it. Listen first if you can.</li>"
+                  "<li>Ask about returns before opening the box, and check the India warranty.</li></ul></section>", markup)
+    markup = markup.replace('"@type": "WebPage", "name": "OnePlus Buds Pro 3"', f'"@type": "WebPage", "dateModified": "{UPDATED}", "name": "OnePlus Buds Pro 3: what works with your phone?"', 1)
     path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
 
 
