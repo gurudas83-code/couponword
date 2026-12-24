@@ -8,7 +8,7 @@ from python.indexed_route_prices import block, k14x, publish_indexed_price_refer
 class IndexedPriceReferencesTest(unittest.TestCase):
     def test_samsung_amounts_and_variants(self):
         text = block(["Galaxy A36 5G", "Galaxy A56 5G"], True)
-        for word in ("₹29,999", "₹34,299", "₹32,999", "₹41,999", "₹33,999", "8 GB / 128 GB",
+        for word in ("₹29,999", "₹34,247", "₹32,999", "₹41,999", "₹33,999", "8 GB / 128 GB",
                      "314448", "314442", "400049", "325048", "₹42,999", "Awesome Midnight Blue"):
             self.assertIn(word, text)
         self.assertIn("Amazon पर 8/128 खोजें</a>", text)
@@ -17,7 +17,9 @@ class IndexedPriceReferencesTest(unittest.TestCase):
     def test_tv_and_phone_noncomparable_offers(self):
         self.assertIn("₹93,490", tv75(False))
         self.assertIn("75NU885BPLA", tv75(False))
-        self.assertIn("₹99,999", tv75(True))
+        self.assertIn("₹98,843", tv75(True))
+        self.assertIn("₹69,999", tv75(True))
+        self.assertIn("24 Dec 2026", tv75(True))
         self.assertIn("₹72,999", tv75(True))
         self.assertNotIn("₹2,54,990", tv75(False))
         self.assertIn("not the 4 GB / 64 GB listing", k14x(False))

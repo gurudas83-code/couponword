@@ -114,7 +114,7 @@ class HomepageLayoutTests(HomepagePicksTests):
             "reference_price_inr": 27999, "retailer": "Flipkart", "checked_at": "2026-11-19",
             "ram_gb": 6, "storage_gb": 128}}
         updated = with_exact_home_listing(original)["research_budget_reference"]
-        self.assertEqual(updated["checked_at"], "2026-12-20")
+        self.assertEqual(updated["checked_at"], "2026-12-24")
         self.assertEqual(updated["home_verified_color"], "Cosmic Green")
         self.assertIn("pid=MOBHQC8ZMRCP62TS", updated["home_verified_source"])
         self.assertNotIn("availability", updated)

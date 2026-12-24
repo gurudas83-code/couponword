@@ -15,7 +15,7 @@ from pathlib import Path
 from python.focus_pages import _file, after_h1, lower_prices, price_heading, retitle
 from python.front_price_photo import photo
 from python.phone_fact_pages import day
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, checked_on
 from python.under_30k_picks import CSS, checked, store_cell
 
 REVIEWED = "2026-12-23"
@@ -138,7 +138,7 @@ def seen(key: str) -> tuple:
     """(price, RAM, storage, colour, date, store, link) from the newest check on file."""
     own = checked(key)
     price, ram, storage, colour, pid = (CHECKS.get(key) or CATALOGUE_CHECKS[key]) if not own else (None,) * 5
-    return own or (price, ram, storage, colour.split(" · ")[0], CHECKED, "Flipkart", f"https://www.flipkart.com/-/p/-?pid={pid}")
+    return own or (price, ram, storage, colour.split(" · ")[0], checked_on(key), "Flipkart", f"https://www.flipkart.com/-/p/-?pid={pid}")
 
 
 def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
@@ -154,7 +154,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         cards.append(
             f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
-            f'<div class="cw-pick-price">{store_cell(observed, hi=hi, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
+            f'<div class="cw-pick-price">{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
             f'<p>{escape(why[n])}</p><p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
     limit, sale = f"₹{cap:,}", day(ON_SALE, hi)
     if cap == 10000:

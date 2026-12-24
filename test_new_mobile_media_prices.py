@@ -65,10 +65,10 @@ class NewMobileMediaAndPricesTests(unittest.TestCase):
                 elif row["model_key"] == "motorola|signature 27":
                     self.assertIn("₹1,34,999", html)
                 else:
-                    from python.phone_public_price_checks import get
+                    from python.phone_public_price_checks import checked_on, get
                     if listing := get(row["model_key"]):
                         self.assertIn(f'pid={listing[-1]}', html)
-                        self.assertIn('datetime="2026-12-21"', html)
+                        self.assertIn(f'datetime="{checked_on(row["model_key"])}"', html)
                     else:
                         self.assertIn("Current price unavailable", html)
                 if row["model_key"] == "karbonn|rebel":

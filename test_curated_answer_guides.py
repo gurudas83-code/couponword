@@ -85,7 +85,7 @@ class CuratedAnswerTests(unittest.TestCase):
         p3 = hi.split('id="pick-p3pro"', 1)[1].split("</tr>", 1)[0]
         self.assertIn(ITEMS["p3pro"]["maker"], p3)
         self.assertNotIn("· 2026-12-10", hi)
-        self.assertIn("₹23,999 · 2026-12-20", hi)
+        self.assertIn("₹23,999 · 2026-12-24", hi)
 
     def test_under25_5g_exact_india_band_example_in_both_languages(self):
         for prefix in ("", "/hi"):
@@ -318,10 +318,10 @@ class CuratedAnswerTests(unittest.TestCase):
             self.assertIn("nothing.community/d/45348/8", html)
             self.assertIn("moto-g45-review-6645112", html)
             self.assertIn("₹11,999 · 2026-12-20", html)
-            self.assertIn("₹24,999 · 2026-12-20", html)
+            self.assertIn("₹24,999 · 2026-12-24", html)
             self.assertEqual(html.count("<details><summary>"), 3)
             self.assertNotIn("answer-requirements", html)
         ledger=json.loads((PUBLIC/'data/mobile_query_answer_coverage.json').read_text())['answers']
         row=next(x for x in ledger if x['route']=='/answers/phone-with-clean-ui-under-25000/')
         checked={r['key']:r['checked_at'] for r in row['editorial_variant_references']}
-        self.assertEqual(checked, {"nothing": "2026-12-20", "g45": "2026-12-20"})
+        self.assertEqual(checked, {"nothing": "2026-12-24", "g45": "2026-12-20"})

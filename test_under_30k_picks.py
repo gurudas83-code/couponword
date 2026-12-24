@@ -26,8 +26,16 @@ class Under30kPicksTests(unittest.TestCase):
     def test_store_checks_are_complete_and_under_budget(self):
         for key, row in picks.load()["checks"].items():
             self.assertTrue(5000 < row["price"] < 30000, key)
-            self.assertRegex(row["url"], r"^https://www\.(flipkart\.com/.+/p/itm|reliancedigital\.in/product/)")
+            self.assertRegex(row["url"], r"^https://www\.(flipkart\.com/(.+/p/itm|-/p/-\?pid=MOB[A-Z0-9]{13}$)|reliancedigital\.in/product/)")
             self.assertLessEqual(date.fromisoformat(row["date"]), date.today() + timedelta(1))
+
+    def test_stock_note_follows_its_own_check_day(self):
+        seen = (23999, 8, 256, "Black", "2026-12-24", "Flipkart", "https://www.flipkart.com/x/p/itm1")
+        day = date(2026, 12, 25)
+        self.assertIn("Not in stock for PIN 110001 then", picks.store_cell(seen, hi=False, key="poco|x7 pro", today=day))
+        self.assertIn("PIN 110001 पर तब स्टॉक नहीं था", picks.store_cell(seen, hi=True, key="poco|x7 pro", today=day))
+        self.assertNotIn("PIN", picks.store_cell(seen, hi=False, key="vivo|t4x 5g", today=day))
+        self.assertNotIn("PIN", picks.store_cell(SEEN, hi=False, key="poco|x7 pro", today=day))
 
     def test_missing_facts_are_never_called_a_fault(self):
         card = {"model_key": "x|y"}

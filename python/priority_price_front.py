@@ -6,7 +6,7 @@ from urllib.parse import urlencode
 
 from python.front_price_photo import photo
 from python.homepage_store_prices import LINK_ONLY
-from python.indexed_route_prices import CANDIDATES
+from python.indexed_route_prices import CANDIDATES, seen_on
 from python.product_launch_prices import inr
 from python.phone_detail_prices import publish as publish_phone_details
 from python.product_store_offer_notes import load as store_notes, notes_html
@@ -14,6 +14,8 @@ from python.product_store_offer_notes import load as store_notes, notes_html
 CSS = '<link rel="stylesheet" href="/assets/cw-front-prices.css?v=20261221">'
 FRONT = 'id="cw-front-prices"'
 DAY = '2026-12-21'
+RECHECK = '2026-12-24'
+AWAY = 'PIN 110001: not in stock then'
 
 # Store label, exact colour/variant, amount, listing URL, check date.
 def listing(store, variant, amount, url, day=DAY, condition=""):
@@ -21,12 +23,12 @@ def listing(store, variant, amount, url, day=DAY, condition=""):
 
 T4X = ("vivo T4x 5G", "", [
     listing("Flipkart", "8 GB / 128 GB · Pronto Purple", 18999,
-            "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", "2026-12-20"),
+            "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", RECHECK),
     listing("vivo India", "8 GB / 128 GB · Pronto Purple", 19499,
             "https://shop.vivo.com/in/product/10303?skuId=19139", condition="OEM listing marked out of stock"),
 ])
 P3 = ("realme P3 5G", "", [
-    listing("Flipkart", "8 GB / 128 GB · Space Silver", 16999, CANDIDATES["realme P3 5G"][3][0][3]),
+    listing("Flipkart", "8 GB / 128 GB · Space Silver", 16999, CANDIDATES["realme P3 5G"][3][0][3], RECHECK, AWAY),
 ])
 # The page title and its URL disagree on colour, so the colour is left to the buyer.
 NARZO100L = ("realme NARZO 100 Lite 5G", "", [
@@ -39,7 +41,7 @@ NARZO100L_EN = ("realme NARZO 100 Lite 5G", "", [
 ])
 POCO = ("POCO X7 Pro 5G", "", [
     listing("Flipkart", "8 GB / 256 GB · Obsidian Black", 23999,
-            "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb", "2026-12-20"),
+            "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb", RECHECK, AWAY),
 ])
 M17E = ("Samsung Galaxy M17e 5G", "", [
     listing("Flipkart", "6 GB / 128 GB · Blitz Blue", None,
@@ -47,7 +49,7 @@ M17E = ("Samsung Galaxy M17e 5G", "", [
 ])
 LAVA = ("Lava Bold N2 Lite", "", [
     listing("Flipkart", "3 GB / 64 GB · Kolar Gold", 9299,
-            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", "2026-12-20"),
+            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", RECHECK),
 ])
 EB12 = ("OnePlus Buds Pro 3 · Midnight Opus", "", [
     listing("Flipkart", "Midnight Opus", 12999,
@@ -60,7 +62,7 @@ EB12 = ("OnePlus Buds Pro 3 · Midnight Opus", "", [
 
 def samsung(name):
     slug, _, _, evidence = CANDIDATES[name.removeprefix("Samsung ")]
-    rows = [listing(store, "8 GB / 128 GB · " + color, amount, url)
+    rows = [listing(store, "8 GB / 128 GB · " + color, amount, url, seen_on(url))
             for store, color, amount, url in evidence]
     if slug == "samsung-galaxy-a36-5g":
         rows += notes("phone", slug)
