@@ -121,5 +121,30 @@
         "alt_hi": "स्क्रीन का ऊपरी हिस्सा और बीच में सेल्फ़ी कैमरा"
       }
     ]
+  },
+  "apple|iphone 17": {
+    "name": "Apple iPhone 17",
+    "url": "/assets/phone-photos/apple-iphone-17-owner-rear.webp",
+    "width": 900,
+    "height": 900,
+    "catalogue_photo": true,
+    "in_store": false,
+    "alt": "Lavender back and the two rear cameras",
+    "alt_hi": "लैवेंडर रंग का पिछला हिस्सा और दोनों रियर कैमरे",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/apple-iphone-17-owner-camera.webp",
+        "width": 750,
+        "height": 750,
+        "alt": "Close-up of the two rear cameras and flash",
+        "alt_hi": "दोनों रियर कैमरों और फ़्लैश की पास से ली गई फ़ोटो"
+      }
+    ],
+    "detail_routes": {
+      "/phones/apple-iphone-17/": {
+        "replace_img": "/assets/phone-photos/apple-iphone-17-owner-rear.webp"
+      },
+      "/hi/phones/apple-iphone-17/": {}
+    }
   }
 }

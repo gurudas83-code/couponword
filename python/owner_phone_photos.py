@@ -17,8 +17,8 @@ def load(root: Path = ROOT) -> dict:
         if not re.fullmatch(r"[a-z0-9+ -]+\|[a-z0-9+ -]+", key) or not row["name"].strip():
             raise ValueError(f"Invalid owner phone photo: {key}")
         closeups = row.get("closeups", [])
-        if closeups and (len(closeups) != 2 or not row.get("catalogue_photo")):
-            raise ValueError(f"Expected two close-ups for a catalogue photo: {key}")
+        if closeups and (len(closeups) not in (1, 2) or not row.get("catalogue_photo")):
+            raise ValueError(f"Expected one or two close-ups for a catalogue photo: {key}")
         for image in [row, *closeups]:
             path = image["url"]
             if (not re.fullmatch(r"/assets/phone-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp)", path)
@@ -41,7 +41,7 @@ def owner_assets(root: Path = ROOT) -> dict:
 
 
 def detail_assignments(root: Path = ROOT) -> dict:
-    return {route: {"photo": row["url"], "name": row["name"], "width": row["width"], "height": row["height"], **opts}
+    return {route: {"photo": row["url"], "name": row["name"], "width": row["width"], "height": row["height"], **{k: row[k] for k in ("alt", "alt_hi", "closeups") if k in row}, **opts}
             for row in load(root).values() for route, opts in row.get("detail_routes", {}).items()}
 
 
