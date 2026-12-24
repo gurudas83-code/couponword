@@ -35,6 +35,21 @@ def check_compact_a37(page, url, width):
     assert page.locator(".a37-tap").count() == 5
     assert page.locator(".a37-facts dd:visible").count() == 4
     assert not page.locator(".a37-panel:visible").count()
+    assert page.locator(".cwg-share").count() == 1
+    assert page.locator(".a37-nav .a37-tap").evaluate_all("""tabs => tabs.every(el => {
+        const label = el.querySelector("span").getBoundingClientRect();
+        const box = el.getBoundingClientRect();
+        return Math.abs(label.top + label.height / 2 - box.top - box.height / 2) < 2 &&
+            getComputedStyle(el).borderWidth === getComputedStyle(tabs[0]).borderWidth;
+    })"""), width
+    if page.locator(".a37-cost strong").inner_text() == "₹48,999":
+        assert page.locator(".a37-gap").inner_text() == "₹7,000 above launch"
+    page.locator(".a37-buy").click()
+    page.locator("#a37-prices").wait_for(state="visible")
+    assert page.locator(".a37-prices a").first.inner_text().startswith("Buy at ")
+    assert page.locator(".a37-cost").get_attribute("aria-expanded") == "true"
+    page.locator("#a37-prices .a37-close").click()
+    page.locator("#a37-prices").wait_for(state="hidden")
     assert page.locator(".a37-photo img").evaluate("img => img.naturalWidth > 0")
     page.locator(".a37-photo").click()
     page.locator(".a37-zoom button").click()
@@ -51,9 +66,12 @@ def check_compact_a37(page, url, width):
             assert panel.locator(".a37-prices strong").first.inner_text() == page.locator(".a37-cost strong").inner_text()
         elif key == "specs":
             assert panel.locator(".spec-source-mark:visible").count() >= 40
+            assert panel.locator(".spec-source-mark").first.bounding_box()["height"] >= 44
             assert panel.locator("#specifications").is_visible()
         elif key == "issues":
             assert panel.locator("details").count() == 5
+            assert panel.locator(".a37-tip:visible").count() == 5
+            assert panel.locator(".a37-kind:visible").count() == 5
             panel.locator("summary").first.click()
             assert panel.locator("details[open] p").first.is_visible()
         elif key == "questions":
@@ -70,9 +88,17 @@ def check_compact_a37(page, url, width):
             assert panel.locator(".a37-question:visible").count() == 5
         else:
             assert panel.locator("#buyer-comparison").is_visible()
+            assert panel.locator(".a37-rival h4").count() == 3
+            assert panel.locator('.a37-guides a[href="/phones/samsung-galaxy-a06-5g/"]').count() == 0
         panel.locator(".a37-close").click()
         panel.wait_for(state="hidden")
-    print(f"PASS {width}px Galaxy A37 photo, prices, specs, issues, FAQ search and comparison")
+    page.goto(url + "phones/samsung-galaxy-a37-5g/#a37-issues")
+    page.locator("#a37-issues.a37-open").wait_for(state="visible")
+    assert page.locator(".a37-panel:visible").count() == 1
+    assert page.locator('.a37-nav [aria-expanded=true]').get_attribute("href") == "#a37-issues"
+    page.reload()
+    page.locator("#a37-issues.a37-open").wait_for(state="visible")
+    print(f"PASS {width}px Galaxy A37 buying actions, prices, full specs, fixes, FAQ search, alternatives and direct links")
 
 
 def run(root: Path):
@@ -155,6 +181,10 @@ def run(root: Path):
                     gallery.goto(url + "phones/samsung-galaxy-a37-5g/#specifications")
                     assert gallery.locator("#specifications").is_visible(), width
                     assert gallery.locator(".a37-panel:visible").count() == 1
+                    gallery.goto(url + "phones/samsung-galaxy-a37-5g/#a37-issues")
+                    assert gallery.locator("#a37-issues").is_visible()
+                    assert gallery.locator("#a37-issues details").count() == 5
+                    assert gallery.locator(".a37-question").count() == 13
                     gallery.close()
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     page_errors = []

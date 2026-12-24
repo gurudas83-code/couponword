@@ -4,6 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from html.parser import HTMLParser
@@ -28,7 +29,23 @@ HEAT_THREAD = "https://r2.community.samsung.com/t5/Galaxy-A/My-new-A37-Phone-is-
 DRAIN_THREAD = "https://r2.community.samsung.com/t5/Samsung-Health/Battry-drain-Problem-galaxy-a37/m-p/22474345"
 CHARGE = "https://www.samsung.com/us/support/answer/ANS10010499/"
 WARRANTY = "https://www.samsung.com/in/support/warranty/"
+URL = "https://coupon-world.in/phones/samsung-galaxy-a37-5g/"
+CHARGE_IN = "https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/"
 CHECK_DAY = date(2026, 12, 24)
+LAUNCH_PRICE = 41999
+# Model, capacity, colour, unconditional list price, retailer and evidence, decision point.
+RIVALS = (
+    ("A36", 128, "Awesome Black", 33999, "Croma",
+     "https://www.croma.com/l/samsung-galaxy-a36-128gb-5g-0aoz00a.html",
+     "Consider the A36 if 45 W charging matters and its IP67 rating meets your needs."),
+    ("A56", 128, "Awesome Olive", 44999, "Reliance Digital",
+     "https://www.reliancedigital.in/product/samsung-galaxy-a56-5g-128-gb-8-gb-ram-awesome-olive-mobile-phone-mewjbf-9347810",
+     "For group shots, compare the A56’s 12 MP ultrawide with the A37’s 8 MP camera. The A56 is rated IP67."),
+    ("A57", 256, "Awesome Navy", 63999, "Reliance Digital",
+     "https://www.reliancedigital.in/product/samsung-galaxy-a57-5g-256-gb-8-gb-ram-awesome-navy-mobile-phone-mnacdr-9995150",
+     "This A57 has double the storage. Compare it with the 256 GB A37 before paying extra."),
+)
+
 # Only the exact India 8/128 GB Awesome Charcoal listings belong in this comparison.
 PRODUCTS = {
     "Amazon": ("B0GS1FKBS9", "https://www.amazon.in/dp/B0GS1FKBS9?tag=guru07cc-21"),
@@ -76,23 +93,30 @@ def offers(snapshot, now):
     return sorted(rows, key=lambda r: (-r[0].toordinal(), r[1]))
 
 
+def price_gap(price, reference, label):
+    diff = price - reference
+    if not diff:
+        return f"Same as {label}"
+    return f'₹{abs(diff):,} {"above" if diff > 0 else "below"} {label}'
+
+
 def price_panel(rows, searches):
-    d, amount, vendor, _, pin = rows[0]
-    diff = amount - 41999
-    change = f'₹{abs(diff):,} {"above" if diff > 0 else "below"}' if diff else "the same as"
+    _, amount, vendor, _, _ = rows[0]
+    change = price_gap(amount, LAUNCH_PRICE, "the launch price")
     choices = []
     for day, price, name, url, location in rows:
         where = f" · {location}" if location else ""
-        choices.append(f'<li>{link(url, name + " ↗", True)}<strong>₹{price:,}</strong>'
+        choices.append(f'<li>{link(url, "Buy at " + name + " ↗", True)}<strong>₹{price:,}</strong>'
                        f'<small>Checked {stamp(day)}{where}</small></li>')
     links = [link(url, name + " ↗", True) for name, (_, url) in PRODUCTS.items()
              if name not in {r[2] for r in rows}]
     return f"""<section id="buyer-retailers"><h3>8 GB + 128 GB · Awesome Charcoal</h3>
-<p>Match <strong>SM-A376EZADINS</strong> and your delivery PIN. The first price is the lowest from the most recent day shown.</p>
+<p>Check <strong>SM-A376EZADINS</strong> and your delivery PIN at the store. These prices exclude exchange and card offers.</p>
 <div id="cw-dated-phone-prices" aria-labelledby="cw-dated-phone-prices-title">
 <h4 id="cw-dated-phone-prices-title">Store prices in India</h4>
 <ul class="a37-prices">{''.join(choices)}</ul></div>
-<p>The {vendor} listing was <strong>{change}</strong> the launch price of ₹41,999 for the same memory configuration. Compare the total before exchange or card discounts.</p>
+<p>The {vendor} price is <strong>{change.lower()}</strong> of ₹{LAUNCH_PRICE:,}.</p>
+<p><a href="#buyer-comparison">Compare A36, A56 and A57 prices →</a></p>
 {('<p>Check another store · ' + ' · '.join(links) + '</p>') if links else ''}
 <p class="a37-hint">Some stores open a different colour or the 256 GB option. Check the selected memory before comparing prices.</p>
 <details><summary>Launch record and store searches</summary>
@@ -101,23 +125,40 @@ def price_panel(rows, searches):
 {searches}</details></section>"""
 
 
+# Each issue has a visible first step. Keep its full answer and sources in the initial HTML.
+ISSUES = (
+    ("heat", "Owner question", "Why does my A37 heat up during setup or charging?",
+     "Pause heavy apps and let the phone cool.",
+     "Disconnect the charger if the phone gets hot. Let it cool naturally and check the cable and adapter before reconnecting. Contact Samsung if the warning returns.",
+     ((HEAT_THREAD, "Owner discussion"), (HEAT, "Samsung India guidance"))),
+    ("drain", "Owner question", "Why is the battery draining so fast after setup?",
+     "Check background use in Settings → Battery.",
+     "App restoration can temporarily increase consumption. Compare another day after setup finishes. Restricting a messaging app can delay alerts.",
+     ((DRAIN_THREAD, "Owner discussion"), (DRAIN, "Samsung India battery help"))),
+    ("zoom", "Camera review", "Why do zoomed photos lose detail?",
+     "Try the main camera at 1× in daylight.",
+     "The A37 has a main, an ultrawide and a macro camera. Its 10× zoom is digital. The phone has no dedicated telephoto lens.",
+     ((SPEC, "Samsung camera details"), (LAB, "Notebookcheck tests"))),
+    ("gaming", "Review finding", "Why do games feel less smooth than scrolling?",
+     "Lower the graphics setting and compare the same scene.",
+     "The display can refresh at 120 Hz. The game and processor determine how many frames it can produce. The 91mobiles review favoured the A37 for everyday use over demanding games.",
+     ((REVIEW, "91mobiles review"), (LAB, "Notebookcheck tests"))),
+    ("charging", "Samsung guidance", "Do I need a 5 A cable for 45 W charging?",
+     "Check the adapter and USB-C cable together.",
+     "Use a compatible 45 W Super Fast Charging 2.0 adapter. Samsung India uses a 5 A cable as its reference and also lists support for 3 A cables on some newer devices. Samsung’s A37 guide does not say every A37 requires a 5 A cable. Check compatibility before replacing yours. Charging slows as the battery fills.",
+     ((CHARGE_IN, "Samsung India cable guide"), (CHARGE, "A37 charging guide"), (SAMSUNG, "Box contents"))),
+)
+
+
 def issues():
-    return f"""<p>These are questions from owners and observations from reviews. Individual reports cannot tell us how common a problem is.</p>
-<details><summary>The phone feels hot during setup or charging</summary>
-<p>Pause games, camera use and downloads. If the phone gets hot while charging, disconnect it and let it cool naturally. Check the cable and charger before trying again. If the warning recurs, contact Samsung support.</p>
-<p>{link(HEAT_THREAD,"Owner question")} · {link(HEAT,"Samsung India guidance")}</p></details>
-<details><summary>The battery drains quickly after switching phones</summary>
-<p>Initial setup and app restoration can temporarily increase consumption. Open Settings → Battery and look for high background use. Compare another day after setup finishes. Restricting a messaging app can delay alerts.</p>
-<p>{link(DRAIN_THREAD,"Owner question")} · {link(DRAIN,"Samsung India battery help")}</p></details>
-<details><summary>Zoomed pictures lose detail</summary>
-<p>The A37 has a main, an ultrawide and a macro camera. Its 10× zoom is digital. Try the main camera at 1× in daylight before judging sharpness. If a dedicated zoom lens matters, this model lacks one.</p>
-<p>{link(SPEC,"Samsung camera specifications")} · {link(LAB,"Notebookcheck camera tests")}</p></details>
-<details><summary>Games feel less smooth than scrolling</summary>
-<p>The screen can refresh at 120 Hz. Games set their own frame rates. Try the same game for 15 minutes at your usual graphics setting and check whether it stays smooth. 91mobiles found the A37 better suited to everyday use than demanding workloads.</p>
-<p>{link(REVIEW,"91mobiles India review")} · {link(LAB,"Notebookcheck performance tests")}</p></details>
-<details><summary>Charging takes longer than expected</summary>
-<p>45 W is the peak supported power. Check the adapter and cable for Super Fast Charging 2.0 compatibility. The wall adapter is sold separately. Compare charging progress at a similar starting percentage with the display off.</p>
-<p>{link(CHARGE,"Charging support")} · {link(SAMSUNG,"Box contents")}</p></details>"""
+    cards = ['<p>Owner questions describe individual experiences. They do not show how common a problem is.</p>']
+    for key, kind, title, tip, answer, refs in ISSUES:
+        sources = " ".join(link(*x) for x in refs)
+        cards.append(f'<details id="a37-{key}"><summary><span class="a37-kind">{kind}</span>'
+                     f'<span>{escape(title)}</span><span class="a37-tip">{escape(tip)}</span></summary>'
+                     f'<p>{escape(answer)}</p><p class="a37-refs">{sources}</p></details>')
+    return "".join(cards)
+
 
 GLOBAL = "https://news.samsung.com/global/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-at-awesome-price"
 
@@ -165,20 +206,32 @@ FAQ = (
 )
 
 
+def faq_schema():
+    # A single linked FAQ node. Its text is produced from exactly the same records as the visible answers.
+    pairs = [(key, q, tip + " " + answer) for key, _, q, tip, answer, _ in ISSUES]
+    pairs += [(f"faq-{i}", q, answer) for i, (q, answer, _) in enumerate(FAQ, 1)]
+    node = {"@context": "https://schema.org", "@type": "FAQPage", "@id": URL + "#buyer-faq",
+            "url": URL, "inLanguage": "en-IN", "name": "Galaxy A37 5G questions and fixes",
+            "mainEntity": [{"@type": "Question", "name": q, "url": URL + "#a37-" + key,
+                            "acceptedAnswer": {"@type": "Answer", "text": answer}}
+                           for key, q, answer in pairs]}
+    return '<script type="application/ld+json">' + json.dumps(node, ensure_ascii=False).replace("<", "\\u003c") + '</script>'
+
+
 def questions():
-    def item(row):
-        question, answer, refs = row
+    def item(entry):
+        number, (question, answer, refs) = entry
         sources = " · ".join(link(*x) for x in refs)
-        return (f'<details class="a37-question"><summary>{escape(question)}</summary>'
+        return (f'<details class="a37-question" id="a37-faq-{number}"><summary>{escape(question)}</summary>'
                 f'<p>{escape(answer)}</p><p class="a37-refs">{sources}</p></details>')
     return f"""<section id="buyer-faq"><h3>Questions &amp; answers from the internet</h3>
 <p>We grouped questions from online owner discussions, product pages and reviews to help you decide. Open a question to see our answer and its sources.</p>
 <label class="a37-search" hidden>Search all {len(FAQ)} questions
 <input type="search" placeholder="Try charger, eSIM or camera" autocomplete="off" id="a37-query"></label>
 <p class="a37-count" role="status"></p>
-<div class="a37-first">{''.join(map(item, FAQ[:5]))}</div>
+<div class="a37-first">{''.join(map(item, enumerate(FAQ[:5], 1)))}</div>
 <details class="a37-more"><summary>Show {len(FAQ)-5} more questions</summary>
-{''.join(map(item, FAQ[5:]))}</details></section>"""
+{''.join(map(item, enumerate(FAQ[5:], 6)))}</details></section>"""
 
 
 class MainTree(HTMLParser):
@@ -249,8 +302,34 @@ def complete_specs(sheet):
             f'{link(MODELS,"Memory options")}</p>' + markup(sheet))
 
 
-def chooser():
+def alternatives(row):
+    day, price = row[:2]
+    previous_series = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
+    parts = ['<section id="buyer-comparison"><h3>Compare three Galaxy models</h3>',
+             f'<p>Store listings checked on {stamp(CHECK_DAY)}. Confirm the colour, stock and price at your PIN.</p>']
+    for model, storage, colour, value, store, src, reason in RIVALS:
+        path = f"/phones/samsung-galaxy-{model.lower()}-5g/"
+        # Only compare like memory on the same day. A57 India starts at 256 GB.
+        gap = price_gap(value, price, "the A37") if day == CHECK_DAY and storage == 128 else ""
+        detail = gap or ("Different storage" if storage != 128 else "Check fresh prices")
+        spec = MODELS if model == "A57" else previous_series
+        parts.append(f'<article class="a37-rival"><h4>{link(path, "Galaxy " + model + " 5G")} (₹{value:,})</h4>'
+                     f'<p>8 GB + {storage} GB · {colour}</p><strong>{detail}</strong>'
+                     f'<p>{reason}</p><div class="a37-refs">{link(src, store + " price ↗", True)} '
+                     f'{link(spec, "Samsung specifications ↗")}</div></article>')
+    return "".join(parts) + "</section>"
+
+
+def chooser(row):
+    date_seen, amount, vendor = row[:3]
+    decision = ("Compare before buying" if amount > LAUNCH_PRICE else "Check the final total")
+    advice = (f'At ₹{amount:,}, the A37 costs ₹{amount - LAUNCH_PRICE:,} more than at launch. '
+              if amount > LAUNCH_PRICE else f'The A37 listing is ₹{amount:,}. ')
+    if date_seen == CHECK_DAY and amount > RIVALS[1][3]:
+        advice += f'The A56 with the same memory was ₹{amount - RIVALS[1][3]:,} less. Choose the A37 if its IP68 rating matters more to you. '
     return f"""<section id="buyer-verdict" class="cw-decision-lens"><h3>Who should buy it?</h3>
+<p class="a37-hint"><strong>{decision}.</strong> {advice}<a href="#buyer-comparison">Check A36, A56 and A57 prices</a> before you pay.</p>
+<p class="a37-refs">{vendor} · 8 GB + 128 GB · {stamp(date_seen)} <a href="#a37-prices">View stores</a></p>
 <p><strong>Buy it if</strong> you want a bright AMOLED display, a stabilised main camera and a long update window. <strong>Skip it if</strong> you need a memory card or optical zoom.</p>
 <p>{link(REVIEW, "91mobiles")} found the main camera reliable for everyday photos. {link(LAB, "Notebookcheck")} saw weaker performance from the secondary cameras. Its overseas model uses a different memory configuration.</p></section>
 <section id="buyer-variants"><h3>Which version fits your use?</h3>
@@ -263,6 +342,8 @@ def chooser():
 
 # All small line icons are inline so opening a section needs no asset request.
 PATHS = {
+    "bag": "M4 7h16l1 14H3L4 7Z M8 10V6a4 4 0 0 1 8 0v4",
+    "share": "M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z M21 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z M8.5 10.5l7-4M8.5 13.5l7 4",
     "Camera": "M3 7h4l2-3h6l2 3h4v13H3Z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
     "Battery": "M3 6h16v12H3Z M22 10v4 M11 8l-3 5h5l-2 3",
     "RAM": "M5 5h14v14H5Z M9 9h6v6H9Z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
@@ -282,6 +363,7 @@ def icon(name):
 def hero(rows):
     day, value, store, _, pin = rows[0]
     stamp_text = stamp(day)
+    share = quote("Samsung Galaxy A37 5G\n" + URL + "?utm_source=whatsapp&utm_medium=share", safe="")
     stats = (("Camera", "50 MP", "Main · OIS"), ("Battery", "5,000 mAh", "45 W wired"),
              ("RAM", "8 GB", "Physical"), ("Storage", "128 GB", "105 GB free"))
     tiles = "".join(f'<div><dt>{icon(k)}{k}</dt><dd>{v}<small>{s}</small></dd></div>' for k,v,s in stats)
@@ -291,12 +373,17 @@ def hero(rows):
 alt="Samsung Galaxy A37 5G on a shop display, photographed by Coupon World"><span>{icon('zoom')}</span></a>
 <figcaption><a href="https://coupon-world.in/guides/about-coupon-world/">Coupon World original photo</a></figcaption></figure>
 <div class="a37-name"><p>India · SM-A376E</p><h1>Samsung Galaxy A37 5G</h1>
-<p>6.7″ Super AMOLED · 120 Hz · Exynos 1480</p></div>
+<p>6.7″ Super AMOLED · 120 Hz · Exynos 1480</p>
+<div class="a37-actions">
+<a class="a37-buy" href="#a37-prices" aria-controls="a37-prices">{icon("bag")}View prices &amp; buy</a>
+<a class="cwg-share" href="https://wa.me/?text={share}" aria-label="Share on WhatsApp" title="Share on WhatsApp" target="_blank" rel="noopener nofollow">{icon("share")}<span>WhatsApp</span></a>
+</div></div>
 <div class="a37-money">
-<div class="a37-initial"><span>India launch price</span><strong>₹41,999</strong>
+<div class="a37-initial"><span>India launch price</span><strong>₹{LAUNCH_PRICE:,}</strong>
 <small><a href="{NEWS}">26 March 2026</a> · 8 GB + 128 GB</small></div>
 <a class="a37-tap a37-cost" href="#a37-prices" aria-controls="a37-prices">
-<span data-check-day="{day}">Check today’s price</span><strong>₹{value:,}</strong>
+<span data-check-day="{day}">Checked price</span><strong>₹{value:,}</strong>
+<small class="a37-gap">{price_gap(value, LAUNCH_PRICE, "launch")}</small>
 <small>{store} · {stamp_text}{' · '+pin if pin else ''}</small></a>
 </div></div>
 <dl class="a37-facts" aria-label="Key specifications for the 8 GB and 128 GB version">{tiles}</dl>"""
@@ -334,9 +421,13 @@ def render(old, rows):
         anchor.tail = None
         links.append(markup(anchor))
     prices = price_panel(rows, "<p>" + " · ".join(links) + "</p>")
-    comparison = take("buyer-comparison")
-    for el in comparison.findall("./h2"):
-        el.tag = "h3"
+    take("buyer-comparison")
+    comparison = alternatives(rows[0])
+    # Replace the alphabetical model cards with the priced, sourced alternatives above.
+    for section in main.findall(".//section"):
+        if section.find('./div[@class="mobile-fact-grid"]') is not None and section.find("./h2") is not None:
+            if "related" in "".join(section.find("./h2").itertext()).lower():
+                parents[section].remove(section)
     box = take("box-and-protection")
     for block in list(main.iter()):
         classes = block.get("class", "").split()
@@ -349,12 +440,12 @@ def render(old, rows):
         feedback += markup(el)
         parents[el].remove(el)
     more = "".join(markup(x) for x in main if x.tag != "nav" and (len(x) or (x.text or "").strip()))
-    more = f'<details class="a37-guides"><summary>Related phones, guides and tools</summary>{more}</details>'
+    more = f'<details class="a37-guides"><summary>More guides and tools</summary>{more}</details>'
     content = [
         ("specs", "Full specifications", specs + '<p><a href="#box-and-protection">Box contents and IP68 protection</a></p>'),
         ("issues", "Issues & fixes", issues()),
         ("questions", "Questions & answers", questions() + feedback),
-        ("choose", "Compare & choose", chooser() + markup(comparison) + markup(box) + more),
+        ("choose", "Compare & choose", chooser(rows[0]) + comparison + markup(box) + more),
     ]
     controls = "".join(f'<a class="a37-tap" href="#a37-{key}" aria-controls="a37-{key}">{icon(key)}<span>{escape(label)}</span></a>'
                        for key, label, _ in content)
@@ -374,9 +465,9 @@ def publish(root: Path):
     match = re.search(r'<main\b[^>]*>.*?</main>', old, re.S)
     main = render(match[0], rows)
     changed = old[:match.start()] + main + old[match.end():]
-    resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261224">'
-                 '<script defer src="/assets/a37-buyer.js?v=20261224"></script>')
-    changed = changed.replace('</head>', resources + '</head>', 1)
+    resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261224b">'
+                 '<script defer src="/assets/a37-buyer.js?v=20261224b"></script>')
+    changed = changed.replace('</head>', resources + faq_schema() + '</head>', 1)
     changed = changed.replace('<body ', '<body data-a37="compact" ', 1)
     # A single disclosure also covers direct retailer links in the price panel.
     changed = re.sub(r'<p class="cw-disclaimer">.*?</p>',
