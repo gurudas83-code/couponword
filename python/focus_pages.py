@@ -216,30 +216,30 @@ def a36_a56(root: Path, hi: bool) -> None:
     path = _file(root, ("/hi" if hi else "") + "/answers/galaxy-a36-vs-galaxy-a56/")
     markup, t = path.read_text("utf-8"), _tests()
     low, high = _front_price(markup, "A36"), _front_price(markup, "A56")
-    gap = t["a56"]["run"] - t["a36"]["run"]
+    india_review = "https://www.gadgets360.com/mobiles/reviews/samsung-galaxy-a56-a36-review-9012820"
     clock = lambda m: f"{m // 60} घंटे {m % 60} मिनट" if hi else f"{m // 60} h {m % 60} min"
     fps = lambda k: f'{t[k]["fps"]:g}'
     known = bool(low and high and low[1] == high[1] and high[0] > low[0])
     more = rupees(high[0] - low[0]) if known else ""
     if hi:
         title, h1 = "Samsung A36 vs A56: कौन सा लें? बैटरी, गेम और दाम का फ़र्क", "Samsung Galaxy A36 या A56: कौन सा लें?"
-        description = f"Notebookcheck की समान Wi-Fi टेस्ट विधि में A56 की बैटरी {clock(gap)} ज़्यादा चली और गेम में फ़्रेम रेट लगभग दोगुना रहा। किसे A56 लेना चाहिए और किसका काम A36 से चल जाएगा।"
+        description = "Galaxy A36 और A56: गेम, अल्ट्रावाइड और अलग बैटरी टेस्ट देखकर तय करें कि A56 पर ज़्यादा खर्च करना सही है या नहीं।"
         price = (f"<p>एक जैसे 8 GB / 128 GB वेरिएंट में A36 ({low[2]}) {rupees(low[0])} और A56 ({high[2]}) {rupees(high[0])} का दिखा, यानी A56 {more} महँगा (Flipkart, {day(max(low[1], high[1]), True)} को देखा)। रंग और दिन बदलने पर दाम थोड़ा अलग मिल सकता है। ये दर्ज लिस्टिंग दाम हैं, आज का चेकआउट नहीं।</p>" if known else "")
         body = (f"<p><strong>A56 पर ज़्यादा खर्च तभी करें जब भारी गेम या अल्ट्रावाइड कैमरा आपके काम का हो।</strong> कॉल, WhatsApp और वीडियो के लिए A36 से शुरू करें। सिर्फ़ बैटरी के लिए ज़्यादा देने से पहले अपने उपयोग जैसा टेस्ट देखें।</p>{price}"
                 + _table(["क्या देखा", "Galaxy A36", "Galaxy A56"], [["Wi-Fi पर लगातार ब्राउज़िंग", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, सबसे ऊँची ग्राफ़िक्स", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
-                                                                      ["अल्ट्रावाइड कैमरा", "8 MP", "<strong>12 MP</strong>"], ["सिक्योरिटी अपडेट", "6 साल", "6 साल"], ["चार्जिंग", "45 W तक", "45 W तक"]], "A36 और A56 का फ़र्क")
-                + f"<p>बैटरी और गेम के नतीजे Notebookcheck के टेस्ट से हैं ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')})। उन्होंने यूरोप वाले यूनिट जाँचे और A36 का वेरिएंट 6 GB RAM वाला था, इसलिए भारत के फ़ोन में थोड़ा फ़र्क आ सकता है। हमने ये फ़ोन खुद नहीं चलाए।</p>"
+                                                                      ["Gadgets 360: PCMark Work 3.0", "12 घंटे 2 मिनट", "12 घंटे 13 मिनट"], ["अल्ट्रावाइड कैमरा", "8 MP", "<strong>12 MP</strong>"], ["सिक्योरिटी अपडेट", "6 साल", "6 साल"], ["चार्जिंग", "45 W तक", "45 W तक"]], "A36 और A56 का फ़र्क")
+                + f"<p>बैटरी और गेम के नतीजे Notebookcheck के टेस्ट से हैं ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')})। उन्होंने यूरोप वाले यूनिट जाँचे और A36 का वेरिएंट 6 GB RAM वाला था, इसलिए इसे भारत के यूनिट का नतीजा न मानें। {LINK(india_review, 'Gadgets 360')} के PCMark टेस्ट में सिर्फ़ 11 मिनट का अंतर था। काम और टेस्ट अलग हैं, इसलिए इन नतीजों से अपने फ़ोन का बैकअप तय न करें।</p>"
                 "<ul><li><strong>A56 लें अगर:</strong> भारी गेम खेलते हैं या अक्सर वाइड ग्रुप फ़ोटो लेते हैं।</li><li><strong>A36 लें अगर:</strong> बचे पैसे से चार्जर और कवर लेना है। "
                 '<a href="/hi/guides/charger-in-box/">दोनों के डिब्बे में चार्जर नहीं आता</a>।</li></ul>')
         landmark, heading = r'<section[^>]*>\s*<h2>पैसे देने से पहले</h2>', "सीधी बात"
     else:
         title, h1 = "Samsung Galaxy A36 vs A56: which should you buy in India?", "Samsung Galaxy A36 or A56: which should you buy?"
-        description = f"In Notebookcheck’s matched Wi-Fi test protocol, the A56 ran {clock(gap)} longer and nearly doubled the A36’s game frame rate. Who should pay more for it, and who is fine with the A36."
+        description = "Compare the Galaxy A36 and A56 for gaming, ultrawide photos and battery under different tests. See when the A56 is worth paying extra for."
         price = (f"<p>For the same 8 GB / 128 GB version we saw the A36 ({low[2]}) at {rupees(low[0])} and the A56 ({high[2]}) at {rupees(high[0])}, so the A56 cost {more} more (Flipkart, {day(max(low[1], high[1]))}). Colours and dates can change the price. These are recorded listing prices, not today’s checkout total.</p>" if known else "")
         body = (f"<p><strong>Pay extra for the A56 if demanding games or its ultrawide camera matter to you.</strong> Start with the A36 for calls, messaging and video. If battery life alone matters, compare a test that matches your usage before paying more.</p>{price}"
                 + _table(["What was checked", "Galaxy A36", "Galaxy A56"], [["Non-stop Wi-Fi browsing", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, highest graphics", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
-                                                                          ["Ultrawide camera", "8 MP", "<strong>12 MP</strong>"], ["Security updates", "6 years", "6 years"], ["Charging", "up to 45 W", "up to 45 W"]], "Galaxy A36 and A56 compared")
-                + f"<p>Battery and game results are from Notebookcheck’s tests ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')}). They used European units, and their A36 had 6 GB of RAM, so an Indian phone may differ a little. We have not used these phones ourselves.</p>"
+                                                                          ["Gadgets 360: PCMark Work 3.0", "12 h 2 min", "12 h 13 min"], ["Ultrawide camera", "8 MP", "<strong>12 MP</strong>"], ["Security updates", "6 years", "6 years"], ["Charging", "up to 45 W", "up to 45 W"]], "Galaxy A36 and A56 compared")
+                + f"<p>Battery and game results are from Notebookcheck’s tests ({LINK(t['a36']['url'], 'A36')}, {LINK(t['a56']['url'], 'A56')}). They used European units, and their A36 had 6 GB of RAM, so do not treat those numbers as India-unit results. In {LINK(india_review, 'Gadgets 360')}’s PCMark workload the gap was only 11 minutes. Different tests are not a prediction of your battery life.</p>"
                 "<ul><li><strong>Choose the A56 if</strong> you play demanding games or often take wide group photos.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
                 '<a href="/guides/charger-in-box/">Neither has a charger in the box</a>.</li></ul>')
         landmark, heading = r"<section[^>]*>\s*<h2>Before paying</h2>", "The short version"

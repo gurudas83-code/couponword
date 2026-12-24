@@ -12,6 +12,25 @@ from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh
 
 
 class TVPickerRelease(unittest.TestCase):
+    def test_42_inch_desk_decision_is_hindi_only_and_separates_body_from_stand(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            build(root)
+            hi = (root / "hi/tvs/42-inch/index.html").read_text(encoding="utf-8")
+            self.assertLess(hi.index('id="tv-42-desk"'), hi.index("data-dated-price-row"))
+            for expected in ("93.2 × 57.7 × 17.0", "71.8 × 17.0", "107.1 × 67.5 × 23.0",
+                             "47.0 × 23.0", "7.1 सेमी कम", 'aria-live="polite"'):
+                self.assertIn(expected, hi)
+            self.assertEqual(hi.count('id="tv42-form"'), 1)
+            self.assertIn('rel="canonical" href="https://coupon-world.in/hi/tvs/42-inch/"', hi)
+            en = (root / "tvs/42-inch/index.html").read_text(encoding="utf-8")
+            self.assertNotIn("tv-42-desk", en)
+            self.assertNotIn("about 106 cm", en)
+            self.assertNotIn("लगभग 106 सेमी", hi)
+            self.assertIn("107.1 cm", en)
+            self.assertIn('id="tv42-open-desk"', hi)
+            self.assertNotIn("tv-42-desk", (root / "hi/tvs/43-inch/index.html").read_text(encoding="utf-8"))
+
     def assert_no_unattributed_prices(self, markup):
         from python.tv_dated_prices import format_tv_price, tv_dated_prices
         from html import escape

@@ -24,7 +24,7 @@ CSS = """<style>.cw-fit{margin:22px 0}.cw-fit-grid{display:grid;grid-template-co
 .cw-fit-card ul{margin:0;padding-left:1.1em}.cw-fit-card li{margin:.35em 0}.cw-related{margin:22px 0}</style>"""
 
 PHONES = (
-    ("OnePlus phone", ("Hi-Res sound (LHDC) from Android 12, in the phone’s own earbuds settings.",
+    ("OnePlus phone", ("Hi-Res requires a phone with LHDC 4.0 or later. From Android 12, compatible OnePlus phones can enable it in their earbuds settings.",
                        "Spatial Audio and Golden Sound from Android 11.",
                        "94 ms game mode and AI Translation on select models only; translation also needs OxygenOS 15.0.1 or later.")),
     ("Other Android phone", ("Hi-Res only if the phone supports LHDC 4.0 or later, set through the HeyMelody app. Look for LHDC in your phone’s specifications.",
@@ -48,7 +48,7 @@ def buds(root: Path) -> None:
     cards = "".join(f'<div class="cw-fit-card"><h3>{esc(n)}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in items)}</ul></div>' for n, items in PHONES)
     block = (f'<section class="cw-fit" id="phone-fit"><h2>Find your phone</h2><div class="cw-fit-grid">{cards}</div>'
              f'<p>From {LINK(MAKER, "OnePlus India’s product page")}, read on <time datetime="{CHECKED}">23 Dec 2026</time>. One review disagrees: {LINK(TOMS, "Tom’s Guide")} says phones from other brands lose the Hi-Res mode, '
-             'so try it within the store’s return period if it matters to you.</p>'
+             'so check your exact phone model in the app or ask for a demo before paying. Do not assume opened earbuds can be returned.</p>'
              '<h3>How long one charge lasts</h3><ul><li>Noise cancelling off, AAC: 10 hours</li><li>Noise cancelling on, AAC: 6 hours</li><li>Noise cancelling on, LHDC: 5 hours</li></ul>'
              f'<p>These are {LINK(SPECS, "OnePlus figures")} at 50% volume. The 43 hours on the box counts the case, with noise cancelling off. {LINK(GSMA, "GSMArena")} measured 8 h 47 min on LHDC with noise cancelling off.</p></section>')
     # Prices opened the page; they now follow the answer, unchanged.
