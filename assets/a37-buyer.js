@@ -5,8 +5,9 @@
 
   // Keep ordinary links usable without script and support Back, Forward and old fragment URLs.
   const tabs = Array.from(root.querySelectorAll('.a37-tap'));
+  const buy = root.querySelector('.a37-buy');
   const panels = root.querySelectorAll('.a37-panel');
-  let current;
+  let current, opener;
   function selectSection() {
     let id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch { /* Leave malformed fragments alone. */ }
@@ -15,11 +16,17 @@
     const prior = current;
     current = tabs.find(a => panel && a.getAttribute('aria-controls') === panel.id);
     for (const tab of tabs) tab.setAttribute('aria-expanded', String(tab === current));
+    buy.setAttribute('aria-expanded', String(panel?.id === 'a37-prices'));
     for (const p of panels) {
       p.hidden = p !== panel;
       p.classList.toggle('a37-open', p === panel);
     }
     if (panel) {
+      if (opener?.getAttribute('aria-controls') !== panel.id) opener = current;
+      if (target.closest('.a37-question') && search.value) {
+        search.value = '';
+        filter();
+      }
       const sheet = panel.querySelector('.cw-spec-sheet > details');
       if (sheet) sheet.open = true;
       for (let el = target; el && el !== panel; el = el.parentElement) {
@@ -28,28 +35,31 @@
       panel.querySelector('h2').focus({preventScroll: true});
       target.scrollIntoView({block: 'start'});
     } else if (prior && (!id || id === 'a37-overview')) {
-      prior.focus({preventScroll: true});
+      (opener || prior).focus({preventScroll: true});
+      opener = null;
       root.querySelector('#a37-overview').scrollIntoView({block: 'start'});
     }
   }
-  for (const a of tabs) {
+  for (const a of [...tabs, buy]) {
     a.addEventListener('click', event => {
-      if (a !== current || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      opener = a;
+      if (a === buy && location.hash === a.hash) {
+        event.preventDefault();
+        selectSection();
+        return;
+      }
+      if (a !== current) return;
       event.preventDefault();
       location.hash = 'a37-overview';
     });
   }
-  window.addEventListener('hashchange', selectSection);
-  selectSection();
 
   // Compare calendar dates in India even when the reader is in another time zone.
   const label = root.querySelector('[data-check-day]');
-  const prefix = document.createTextNode('');
-  label.parentElement.querySelector('small').prepend(prefix);
   function priceLabel() {
     const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Kolkata'}).format(new Date());
-    label.textContent = today === label.dataset.checkDay ? 'Today’s price' : 'Check today’s price';
-    prefix.data = today === label.dataset.checkDay ? '' : 'Last seen · ';
+    label.textContent = today === label.dataset.checkDay ? 'Today’s price' : 'Last checked price';
   }
   priceLabel();
   window.addEventListener('pageshow', priceLabel);
@@ -82,6 +92,8 @@
   search.closest('label').hidden = false;
   search.addEventListener('input', filter);
   if (search.value) filter();
+  window.addEventListener('hashchange', selectSection);
+  selectSection();
 
   const photo = root.querySelector('.a37-photo');
   if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
