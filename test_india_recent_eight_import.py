@@ -124,7 +124,7 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     self.assertIn(f'src="/assets/phone-photos/{slug}.webp"', content)
                     self.assertIn("In-store photo taken by Coupon World", content)
                     self.assertGreaterEqual(content.count('class="spec-source-mark"'), 12)
-                    from python.phone_public_price_checks import get
+                    from python.phone_public_price_checks import checked_on, get
                     if listing := get(card["model_key"]):
                         self.assertIn(f'pid={listing[-1]}', content)
                     continue
@@ -154,10 +154,10 @@ class RecentIndiaPhonesTests(unittest.TestCase):
                     else:
                         if card["model_key"] not in OWNER_PHOTO_KEYS | {"vivo|v70 fe"}:
                             self.assertIn("AI-generated illustration · not a photo of this model", content)
-                        from python.phone_public_price_checks import get
+                        from python.phone_public_price_checks import checked_on, get
                         if listing := get(card["model_key"]):
                             self.assertIn(f'pid={listing[-1]}', content)
-                            self.assertIn('datetime="2026-12-21"', content)
+                            self.assertIn(f'datetime="{checked_on(card["model_key"])}"', content)
                             self.assertIn('Recorded price only', content)
                         else:
                             self.assertIn("Current price unavailable", content)

@@ -1,12 +1,17 @@
 {
   "note": "Exact variants seen on store pages for the under-30,000 5G page. An amount is shown only for seven days after its check date; after that, and for phones not listed here, the page links to the store instead.",
   "checks": {
-    "poco|x7 pro": {"price": 23999, "ram": 8, "storage": 256, "variant": "Obsidian Black", "date": "2026-12-20", "store": "Flipkart", "url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"},
-    "realme|p3": {"price": 16999, "ram": 8, "storage": 128, "variant": "Space Silver", "date": "2026-12-21", "store": "Flipkart", "url": "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"},
+    "poco|x7 pro": {"price": 23999, "ram": 8, "storage": 256, "variant": "Obsidian Black", "date": "2026-12-24", "store": "Flipkart", "url": "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb"},
+    "samsung|galaxy m47 5g": {"price": 27138, "ram": 6, "storage": 128, "variant": "Blaze Blue", "date": "2026-12-24", "store": "Flipkart", "url": "https://www.flipkart.com/-/p/-?pid=MOBHZWBVT3NUCCPP"},
+    "realme|p3": {"price": 16999, "ram": 8, "storage": 128, "variant": "Space Silver", "date": "2026-12-24", "store": "Flipkart", "url": "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"},
     "realme|p4x": {"price": 23999, "ram": 6, "storage": 128, "variant": "Lake Green", "date": "2026-12-23", "store": "Reliance Digital", "url": "https://www.reliancedigital.in/product/realme-p4x-5g-128-gb-6-gb-ram-lake-green-mobile-phone-mjcr44-9698590"},
     "vivo|t5x 5g": {"price": 27999, "ram": 6, "storage": 128, "variant": "Cosmic Green", "date": "2026-12-23", "store": "Reliance Digital", "url": "https://www.reliancedigital.in/product/vivo-t5x-5g-128-gb-6-gb-ram-cosmic-green-mobile-phone-mvf4hk-10789147"},
-    "vivo|t4x 5g": {"price": 18999, "ram": 8, "storage": 128, "variant": "Pronto Purple", "date": "2026-12-20", "store": "Flipkart", "url": "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b"},
+    "vivo|t4x 5g": {"price": 18999, "ram": 8, "storage": 128, "variant": "Pronto Purple", "date": "2026-12-24", "store": "Flipkart", "url": "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b"},
     "realme|narzo 100 lite 5g frost": {"price": 15370, "ram": 4, "storage": 64, "variant": "", "date": "2026-12-21", "store": "Flipkart", "url": "https://www.flipkart.com/realme-narzo-100-lite-5g-frost-silver-64-gb/p/itm659398bfe469c"}
+  },
+  "not_at_pin": {
+    "pin": "110001", "date": "2026-12-24",
+    "keys": ["poco|x7 pro", "realme|p3", "poco|m7 pro", "samsung|galaxy f16 5g"]
   },
   "unavailable": {
     "oppo|k13 turbo": {"date": "2026-12-23", "store": "Reliance Digital"}

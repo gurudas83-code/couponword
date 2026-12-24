@@ -30,16 +30,17 @@ RECENT_DEFAULT = '<p id="mobileResearchNewCount">Open a model to see its specifi
 RECENT_FEEDS = ("india_sales_eight_research", "india_recent_manufacturer_research")
 TV_PREVIEW_COUNT = 4
 
-# Exact public PDP base prices seen on 20 Dec. These are not stock, PIN,
+# Exact public listing prices seen on 24 Dec. These are not stock, PIN,
 # checkout, fee or bank-offer checks, and do not enter the API-offer feed.
-HOME_LISTING_DAY = "2026-12-20"
+HOME_LISTING_DAY = "2026-12-24"
+HOME_LISTING_DAYS = {"samsung|galaxy f05": "2026-12-20"}  # not seen again since
 HOME_LISTINGS = {
     "samsung|galaxy f05": (6499, 4, 64, "Twilight Blue", "samsung-galaxy-f05-twilight-blue-64-gb/p/itm84a914081ab93", "MOBH4GTXZ9ZRQ3SU"),
-    "oneplus|n6 lite": (17330, 4, 64, "Midnight Hype", "oneplus-n6-lite-midnight-hype-64-gb/p/itm5e0f509abf90e", "MOBHRHH6UVYFMRZM"),
+    "oneplus|n6 lite": (16988, 4, 64, "Midnight Hype", "oneplus-n6-lite-midnight-hype-64-gb/p/itm5e0f509abf90e", "MOBHRHH6UVYFMRZM"),
     "samsung|galaxy f70e 5g": (17999, 4, 128, "Spotlight Blue", "samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6", "MOBHQGZQYHNBZHNW"),
     "vivo|t5x 5g": (27999, 6, 128, "Cosmic Green", "vivo-t5x-5g-cosmic-green-128-gb/p/itm7da8aa253e72b", "MOBHQC8ZMRCP62TS"),
-    "samsung|galaxy f36 5g": (23980, 8, 128, "Black", "samsung-galaxy-f36-5g-black-128-gb/p/itma26d01a0d3111", "MOBHMWFXHYJFFFWG"),
-    "samsung|galaxy a56 5g": (33999, 8, 128, "Awesome Graphite", "samsung-galaxy-a56-5g-awesome-graphite-128-gb/p/itma154edda45b27", "MOBH9RNGBCNQMG9Z"),
+    "samsung|galaxy f36 5g": (24499, 8, 128, "Black", "samsung-galaxy-f36-5g-black-128-gb/p/itma26d01a0d3111", "MOBHMWFXHYJFFFWG"),
+    "samsung|galaxy a56 5g": (34247, 8, 128, "Awesome Olive", "samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c", "MOBH9RNG5SA9ADHS"),
     "oneplus|13": (68768, 16, 512, "Black Eclipse", "oneplus-13-black-eclipse-512-gb/p/itmb4659fd2a037f", "MOBHAXYUZ7QPYKCQ"),
 }
 
@@ -139,7 +140,7 @@ def with_exact_home_listing(card: dict) -> dict:
     if day > "2026-12-13":
         return card
     return dict(card, research_budget_reference={
-        "reference_price_inr": price, "retailer": "Flipkart", "checked_at": HOME_LISTING_DAY,
+        "reference_price_inr": price, "retailer": "Flipkart", "checked_at": HOME_LISTING_DAYS.get(card["model_key"], HOME_LISTING_DAY),
         "ram_gb": ram, "storage_gb": storage, "home_verified_color": color,
         "home_verified_source": f"https://www.flipkart.com/{path}?pid={pid}",
     })

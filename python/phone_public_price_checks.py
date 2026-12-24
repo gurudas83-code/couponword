@@ -2,6 +2,18 @@
 from html import escape
 
 CHECKED = "2026-12-21"
+# Same listing seen again later: the newer day is printed beside its amount.
+RECHECKED = dict.fromkeys((
+    "realme|16 5g", "realme|16t 5g", "vivo|v70 fe", "motorola|signature 27", "vivo|t5x 5g", "samsung|galaxy m17e 5g",
+    "samsung|galaxy f70e 5g", "samsung|galaxy a37 5g", "samsung|galaxy a36 5g", "samsung|galaxy a56 5g", "oneplus|n6 lite",
+    "oneplus|n6 5g", "oneplus|13", "infinix|hot 70 pro 5g", "lava|bold n2 lite", "nothing|phone 3a", "poco|m7 pro",
+    "poco|x7 pro 5g", "samsung|galaxy f16 5g"), "2026-12-24")
+
+
+def checked_on(key):
+    return RECHECKED.get(key, CHECKED)
+
+
 # Model -> (price INR, RAM GB, storage GB, colour, exact Flipkart PID).
 CHECKS = {
     'realme|16 5g': (34499, 8, 128, 'Air White', 'MOBHHM6T2WKRGYRP'),
@@ -29,14 +41,14 @@ CATALOGUE_CHECKS = {
     'tecno|spark 50 5g': (25221, 4, 128, 'Gold', 'MOBHSQ5WGFFRZN8H'),
     'tecno|pova 8 pro 5g': (49999, 8, 256, 'Arc White', 'MOBHQFDZTHKKVGKG'),
     'tecno|pova 8 5g': (29999, 6, 128, '16 Bit White', 'MOBHNR66ZZRFCWSY'),
-    'samsung|galaxy m17e 5g': (16999, 4, 128, 'Blitz Blue', 'MOBHHTAUEZHBNGAQ'),
+    'samsung|galaxy m17e 5g': (16896, 4, 128, 'Blitz Blue', 'MOBHHTAUEZHBNGAQ'),
     'samsung|galaxy m17 5g': (25482, 8, 128, 'Moonlight Silver', 'MOBHGU9DZKPV3UDT'),
     'samsung|galaxy m06 5g': (14935, 4, 64, 'Blazing Black', 'MOBHDEYCZHZJWCNH'),
     'samsung|galaxy f70e 5g': (17999, 4, 128, 'Limelight Green', 'MOBHQGZQZ7SXPAGZ'),
     'samsung|galaxy f70 pro 5g': (41999, 8, 128, 'Alpha Black', 'MOBHZ8YSUXXHYGBR'),
     'samsung|galaxy f36 5g': (23998, 6, 128, 'Black', 'MOBHMWFXYYAJFTZJ'),
     'samsung|galaxy f06 5g': (15999, 6, 128, 'Lit Violet', 'MOBHMGHHQMGZKM5S'),
-    'samsung|galaxy a56 5g': (37985, 8, 256, 'Light Violet', 'MOBHQBEMYH3JXSCX'),
+    'samsung|galaxy a56 5g': (38490, 8, 256, 'Light Violet', 'MOBHQBEMYH3JXSCX'),
     'samsung|galaxy a37 5g': (45999, 8, 128, 'Awesome Charcoal', 'MOBHHENSZADTY7KP'),
     'samsung|galaxy a36 5g': (29999, 8, 128, 'Awesome Lavender', 'MOBHRGKEMKNPSZ8N'),
     'samsung|galaxy a27 5g': (39999, 8, 128, 'Light Green', 'MOBHZB64RAJSFCSY'),
@@ -57,8 +69,8 @@ CATALOGUE_CHECKS = {
     'oppo|a5 5g': (17999, 8, 128, 'Aurora Green', 'MOBHDYAYHR9FYADN'),
     'oneplus|nord ce4': (19991, 8, 128, 'Dark Chrome', 'MOBGZNH6QUUVZGZN'),
     'oneplus|nord 6': (56998, 12, 256, 'Fresh Mint', 'MOBHMBWWXW6KTQB8'),
-    'oneplus|n6 lite': (17330, 4, 64, 'Midnight Hype', 'MOBHRHH6UVYFMRZM'),
-    'oneplus|n6 5g': (23450, 4, 128, 'Fresh Mint', 'MOBHZVFJZJS8EE7G'),
+    'oneplus|n6 lite': (16988, 4, 64, 'Midnight Hype', 'MOBHRHH6UVYFMRZM'),
+    'oneplus|n6 5g': (23340, 4, 128, 'Fresh Mint', 'MOBHZVFJZJS8EE7G'),
     'apple|iphone 15': (69999, None, 128, 'Blue', 'MOBHQV9YZGYG64U7'),
     'apple|iphone 16 plus': (89900, None, 256, 'Pink', 'MOBH4DQFMHVMB3FH'),
     'apple|iphone 17': (114100, None, 512, 'White', 'MOBHQV9YZWZXBZFU'),
@@ -161,5 +173,5 @@ def listing_price(key, *, catalogue=False):
     return (f'<p class="repo-price" data-cw-dated-phone-price="{escape(key, quote=True)}">'
             f'<strong>₹{rupees}</strong> · {memory} · {escape(colour)} · '
             f'<a rel="nofollow noopener noreferrer" href="https://www.flipkart.com/-/p/-?pid={pid}">Flipkart listing</a> · '
-            f'<time datetime="{CHECKED}">21 Dec 2026</time> · '
+            f'<time datetime="{checked_on(key)}">{int(checked_on(key)[-2:])} Dec 2026</time> · '
             'Recorded price only. Confirm stock, delivery PIN and final total on Flipkart.</p>')

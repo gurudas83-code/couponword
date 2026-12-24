@@ -16,11 +16,11 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from python.charger_box_page import _file, _table
-from python.indexed_route_prices import CANDIDATES
+from python.indexed_route_prices import CANDIDATES, seen_on
 from python.phone_detail_prices import load as detail_prices
 from python.phone_fact_pages import NS, SITE, _shell, day, host, rupees
 from python.phone_guides import _BUDGET_PUBLIC_CHECKS
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS, checked_on
 from python.product_launch_prices import load_prices
 from python.under_30k_picks import checked
 
@@ -58,7 +58,7 @@ def rows() -> list[dict]:
             if _memory(variant["label"]) == (ram, storage):
                 out.append({"name": ("Samsung " if model.startswith("Galaxy") else "") + model, "memory": f"{ram}/{storage} GB", "year": int(launch["announced"][:4]),
                             "launch": variant["inr"], "launch_url": launch["source"], "now": price, "store": "Flipkart",
-                            "now_url": f"https://www.flipkart.com/-/p/-?pid={pid}", "date": CHECKED})
+                            "now_url": f"https://www.flipkart.com/-/p/-?pid={pid}", "date": checked_on(key)})
     a06 = launches["Galaxy A06 5G"]
     price, ram, storage, _colour = _BUDGET_PUBLIC_CHECKS[A06_PID]
     out.append({"name": "Samsung Galaxy A06 5G", "memory": f"{ram}/{storage} GB", "year": 2025, "launch": next(v["inr"] for v in a06["variants"] if _memory(v["label"]) == (ram, storage)),
@@ -67,7 +67,7 @@ def rows() -> list[dict]:
         if model == "Galaxy A36 5G":
             continue
         store, _colour, price, url = offers[0]
-        seen, own = "2026-12-21", checked("vivo|t4x 5g") if model == "vivo T4x 5G" else None
+        seen, own = seen_on(url), checked("vivo|t4x 5g") if model == "vivo T4x 5G" else None
         if own:  # vivo's own shop had this one out of stock
             price, seen, store, url = own[0], own[4], own[5], own[6]
         out.append({"name": ("Samsung " if model.startswith("Galaxy") else "") + model, "memory": "8/128 GB", "year": LAUNCH_YEAR[model],

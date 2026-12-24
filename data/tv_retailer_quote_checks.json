@@ -1,21 +1,18 @@
 {
   "checked_on": "2026-12-22",
-  "scope": "Indian model, screen size and exact Flipkart PID checked via QuickCommerce. Amounts are dated listings. No Amazon prices.",
+  "scope": "Indian model, screen size and exact Flipkart listing. Checked via QuickCommerce at PIN 110001, or on the public Flipkart page without a PIN where the provider says so. Amounts are dated listings. No Amazon prices.",
   "models": {
     "K-55XR35M2": {
       "size": 55,
       "amazon_asin": "B0GY3TMJCT",
       "flipkart": {
         "id": "itm5d91716ac363c",
-        "price": 79899,
+        "price": 78791,
         "slug": "sony-139-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-bravia-3ii-ai-xr-powered",
         "product_pid": "TVSHZH8DZMXYFDFP"
       },
-      "checked_on": "2026-12-22",
-      "pin": "110001",
-      "available_at_check": false,
-      "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:42+05:30"
+      "checked_on": "2026-12-24",
+      "provider": "Flipkart page"
     },
     "55C6K": {
       "size": 55,
@@ -25,25 +22,22 @@
         "slug": "tcl-c6k-139-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-512-local-dimming-zones-high-hdr-brightness-144-hz-native-refresh-rate-dolby-vision-iq-46-w-onkyo-2-1-ch-hi-fi-system-imax-enhanced",
         "product_pid": "TVSHCHSGGB8Q5YVW"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": false,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:08+05:30"
+      "observed_at": "2026-12-24T21:32:00+05:30"
     },
     "QA55QN80HAULXL": {
       "size": 55,
       "flipkart": {
         "id": "itm6d385dce5f90e",
-        "price": 82999,
+        "price": 84781,
         "slug": "samsung-qn80h-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv-2026-vision-ai",
         "product_pid": "TVSHZHFPGMZM3SWC"
       },
-      "checked_on": "2026-12-22",
-      "pin": "110001",
-      "available_at_check": true,
-      "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:48:36+05:30"
+      "checked_on": "2026-12-24",
+      "provider": "Flipkart page"
     },
     "K-55XR80M2": {
       "size": 55,
@@ -53,11 +47,11 @@
         "slug": "sony-bravia-8-ii-138-8-cm-55-inch-oled-ultra-hd-4k-smart-google-tv",
         "product_pid": "TVSHBYPVBZYRE9ZU"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:48:41+05:30"
+      "observed_at": "2026-12-24T21:29:00+05:30"
     },
     "L55MC-IN": {
       "size": 55,
@@ -67,11 +61,11 @@
         "slug": "xiaomi-s-series-138-68-cm-55-inch-ultra-hd-4k-mini-led-smart-google-tv-2026-flagship-backlight-technology-high-1200-nits-brightness-upto-512-local-dimming-zones-34w-quad-dolby-audio-quantum-dot-magiq-visionmi",
         "product_pid": "TVSHHNMYKPZEPHSF"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
-      "available_at_check": false,
+      "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:48:25+05:30"
+      "observed_at": "2026-12-24T21:32:00+05:30"
     },
     "32HDGQMDDAQ": {
       "size": 32,
@@ -81,11 +75,8 @@
         "slug": "motorola-80-cm-32-inch-qled-hd-ready-smart-google-tv",
         "product_pid": "TVSHC5F6TMNNUVXM"
       },
-      "checked_on": "2026-12-22",
-      "pin": "110001",
-      "available_at_check": false,
-      "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:49+05:30"
+      "checked_on": "2026-12-24",
+      "provider": "Flipkart page"
     },
     "K-55S25M2": {
       "size": 55,
@@ -95,40 +86,40 @@
         "slug": "sony-bravia-2-139-cm-55-inch-ultra-hd-4k-led-smart-google-tv-resolution-4k-3840-x-2160-refresh-rate-60-hertz-connectivity-4-hdmi-ports-connect-set-top-box-blu-ray-players-gaming-console-usb-hard-drives-other-devices-sound-20-watts-output-2ch-open-baffle-speaker-dts-digital-surround-dts-x-dolby-atmos-audio-features-watchlist-assistant-google-cast-game-menu-allm-earc-hdmi-2-1-compatible-additional-apple-airplay-homekit-alexa-energy-rating-star-annual-consumption-186-76-kwh-display-processor-x1-live-color-x-reality-pro-motionflow-xr-200-hdr10-hlg",
         "product_pid": "TVSHJSSQ9AYHFGHJ"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": false,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:39+05:30"
+      "observed_at": "2026-12-24T21:33:00+05:30"
     },
     "UA55M2EHAULXL": {
       "size": 55,
       "flipkart": {
-        "price": 46999,
+        "price": 49250,
         "id": "itm17d71c7ea19ba",
         "slug": "samsung-vision-ai-138-cm-55-inch-ultra-hd-4k-mini-led-smart-tizen-tv-2026-companion-30w-powerful-speakers-hdr-pure-spectrum-color-4k-upscaling-booster-knox-security-150-free-channels-dynamic-sound-pack",
         "product_pid": "TVSHMH5GTEE83U68"
       },
       "amazon_asin": "B0GXV5313B",
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:35+05:30"
+      "observed_at": "2026-12-24T21:33:00+05:30"
     },
     "L55MC-FSMIN": {
       "size": 55,
       "flipkart": {
-        "price": 44999,
+        "price": 46991,
         "id": "itmfbcf48455d0b2",
         "slug": "xiaomi-fx-series-138-4-cm-55-inch-ultra-hd-4k-mini-led-smart-fire-tv-2026-qled-technology-alexa-built-in-quantum-dot-filter-dlg-120hz-hdr-10-32-gb-storage-dolby-audio-premium-metallic-finish-design-film-maker-mode-mi",
         "product_pid": "TVSHNKCNFXBZQMCJ"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:48:31+05:30"
+      "observed_at": "2026-12-24T21:32:00+05:30"
     },
     "QA55QEF6AULXL": {
       "size": 55,
@@ -138,95 +129,89 @@
         "slug": "samsung-138-cm-55-inch-qled-ultra-hd-4k-smart-tizen-tv-vision-ai-100-color-volume-quantum-dot-real-sheet-hdr-pantone-validated-4k-upscaling-knox-security-100-free-channels",
         "product_pid": "TVSHECAJ2HVHBMYH"
       },
-      "checked_on": "2026-12-22",
-      "pin": "110001",
-      "available_at_check": false,
-      "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:00+05:30"
+      "checked_on": "2026-12-24",
+      "provider": "Flipkart page"
     },
     "OLED55C6PLA": {
       "size": 55,
       "flipkart": {
-        "price": 135990,
+        "price": 129491,
         "id": "itm9c0e38fb14d1b",
         "slug": "lg-139-cm-55-inch-oled-ultra-hd-4k-smart-webos-tv-2026",
         "product_pid": "TVSHRC6FGFAU4HZB"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:15+05:30"
+      "observed_at": "2026-12-24T21:33:00+05:30"
     },
     "L55MB-APIN": {
       "size": 55,
       "flipkart": {
-        "price": 43999,
+        "price": 43991,
         "id": "itm89eea231e000a",
         "slug": "xiaomi-x-pro-cinemagiqled-138-cm-55-inch-qled-ultra-hd-4k-smart-google-tv-dolby-vision-hdr-10-32-gb-storage-34w-audio-sound-film-maker-mode-120-hz-game-booster-mi",
         "product_pid": "TVSHA75EDRTTY8QR"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:31+05:30"
+      "observed_at": "2026-12-24T21:33:00+05:30"
     },
     "55P6L": {
       "size": 55,
       "flipkart": {
-        "price": 38473,
+        "price": 32999,
         "id": "itmce6cdbb288f2d",
         "slug": "tcl-p6l-138-cm-55-inch-ultra-hd-4k-led-smart-google-tv-2026-memc-dolby-vision-atmos-aipq-processor-game-master-hva-panel-metallic-bezel-less",
         "product_pid": "TVSHM58EHYTMJ5QZ"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:11+05:30"
+      "observed_at": "2026-12-24T21:32:00+05:30"
     },
     "55E75Q": {
       "size": 55,
       "flipkart": {
-        "price": 39990,
+        "price": 40989,
         "id": "itm9f1e48ea2781f",
         "slug": "hisense-55e75q-139-cm-55-inch-qled-ultra-hd-4k-smart-vidaa-tv",
         "product_pid": "TVSHF74KVH8UYJXG"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
-      "available_at_check": true,
+      "available_at_check": false,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:53+05:30"
+      "observed_at": "2026-12-24T21:33:00+05:30"
     },
     "UA32H4500FUXXL": {
       "size": 32,
       "flipkart": {
-        "price": 17900,
+        "price": 16490,
         "id": "itm46f9a52992ace",
         "slug": "samsung-80-cm-32-inch-hd-ready-led-smart-tizen-tv-voice-assistance-remote-control-100-free-channels-hdr-10-support-purcolor-knox-security-digital-tuner-object-tracking-sound-lite-adaptive-q-symphony",
         "product_pid": "TVSHBCHTKTHN5GSM"
       },
-      "checked_on": "2026-12-22",
-      "pin": "110001",
-      "available_at_check": true,
-      "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:21+05:30"
+      "checked_on": "2026-12-24",
+      "provider": "Flipkart page"
     },
     "32S5K": {
       "size": 32,
       "flipkart": {
-        "price": 19991,
+        "price": 18571,
         "id": "itm2453a7a7965fe",
         "slug": "tcl-s5k-2025-79-97-cm-32-inch-qled-full-hd-smart-google-tv-24-w-dolby-audio-assitant-chromecast-slim-design-hdr-10",
         "product_pid": "TVSHEZRY6ERGPPHJ"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
-      "available_at_check": true,
+      "available_at_check": false,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:50:02+05:30"
+      "observed_at": "2026-12-24T21:32:00+05:30"
     },
     "K-43S22M2": {
       "size": 43,
@@ -250,11 +235,8 @@
         "slug": "samsung-crystal-4k-vista-108-cm-43-inch-ultra-hd-4k-led-smart-tizen-tv-upscaling-hdr-10-purcolor-slim-look-knox-security-100-free-channels-voice-ready-smartthings-app-universal-gestures",
         "product_pid": "TVSHBCDQGHZKDQHN"
       },
-      "checked_on": "2026-12-22",
-      "pin": "110001",
-      "available_at_check": false,
-      "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:50:52+05:30"
+      "checked_on": "2026-12-24",
+      "provider": "Flipkart page"
     },
     "QA55QN90FAULXL": {
       "size": 55,
@@ -264,11 +246,11 @@
         "slug": "samsung-mini-led-138-cm-55-inch-ultra-hd-4k-neo-qled-smart-tizen-tv",
         "product_pid": "TVSHBWJEFDJGFYAC"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:28+05:30"
+      "observed_at": "2026-12-24T21:33:00+05:30"
     },
     "L43MB-AFIN": {
       "size": 43,
@@ -278,11 +260,11 @@
         "slug": "xiaomi-series-108-cm-43-inch-full-hd-led-smart-google-tv-200-free-channels-hdr-10-dolby-audio-premium-metal-bezel-less-design-dts-x-virtual-mi",
         "product_pid": "TVSHBPGHNUMXKUXZ"
       },
-      "checked_on": "2026-12-22",
+      "checked_on": "2026-12-24",
       "pin": "110001",
       "available_at_check": true,
       "provider": "QuickCommerce",
-      "observed_at": "2026-12-22T11:49:25+05:30"
+      "observed_at": "2026-12-24T21:32:00+05:30"
     }
   }
 }

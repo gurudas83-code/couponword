@@ -14,12 +14,29 @@ CANDIDATES = {
     "Galaxy A36 5G": ("samsung-galaxy-a36-5g", 32999, SAMSUNG, (
         ("Flipkart", "Dark Blue", 29999, "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056"),)),
     "Galaxy A56 5G": ("samsung-galaxy-a56-5g", 41999, SAMSUNG, (
-        ("Flipkart", "Awesome Olive", 34299, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
+        ("Flipkart", "Awesome Olive", 34247, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
     "vivo T4x 5G": ("vivo-t4x-5g", 14999, VIVO, (
         ("vivo India e-store", "Pronto Purple", 19499, "https://shop.vivo.com/in/product/10303?skuId=19139"),)),
     "realme P3 5G": ("realme-p3-5g", 17999, REALME, (
         ("Flipkart", "Space Silver", 16999, "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"),)),
 }
+# Listings seen again after the first check on 21 Dec 2026.
+SEEN_AGAIN = dict.fromkeys((
+    "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056",
+    "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c",
+    "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8",
+    "https://www.flipkart.com/product/p/itmba6549a957d84", "https://www.flipkart.com/product/p/itm09d67ebe5ea27"), "2026-12-24")
+
+
+def seen_on(url):
+    return SEEN_AGAIN.get(url, "2026-12-21")
+
+
+def stamp(url):
+    seen = seen_on(url)
+    return f'<time datetime="{seen}">{int(seen[-2:])} Dec 2026</time>'
+
+
 SCOPED = ("galaxy-a36-vs-galaxy-a56", "25000-tak-8gb-ram-mobile-college-use",
           "5g-mobile-under-20000", "5g-mobile-under-25000")
 
@@ -38,7 +55,7 @@ def block(models, hindi):
         if _slug == "realme-p3-5g":
             cells.append(f'<li><a href="{REALME_LAUNCH}">{l("Launch-day price report · 19 Mar 2025", "लॉन्च के दिन की रिपोर्ट · 19 मार्च 2025")}</a>. {l("The brand source confirms the regular price, before discounts.", "ब्रांड के स्रोत में भी छूट से पहले यही नियमित भाव है।")}</li>')
         for merchant, color, amount, url in offers:
-            note = (inr(amount) + ' · <time datetime="2026-12-21">21 Dec 2026</time>'
+            note = (inr(amount) + ' · ' + stamp(url)
                     if amount else l("check store price", "दुकान पर दाम देखें"))
             cells.append(f'<li><a href="{escape(url, quote=True)}">{merchant}</a> · {escape(color)} · {note}</li>')
         search_name = ("Samsung " if _slug.startswith("samsung-") else "") + name
@@ -161,19 +178,18 @@ def k14x(hindi):
 def tv75(hindi):
     evidence = (
         ("Xiaomi L75MC-IN", (
-            ("Flipkart", 99999, "https://www.flipkart.com/product/p/itmba6549a957d84"),
+            ("Flipkart", 98843, "https://www.flipkart.com/product/p/itmba6549a957d84"),
             ("Xiaomi India", 99999, "https://www.mi.com/in/product/xiaomi-tv-s-mini-led-series/buy/?gid=4224101095"),
         )),
         ("Xiaomi L75MB-APIN", (
-            ("Flipkart", 72999, "https://www.flipkart.com/product/p/itm09d67ebe5ea27"),
+            ("Flipkart", 69999, "https://www.flipkart.com/product/p/itm09d67ebe5ea27"),
             ("Reliance Digital", 72999, "https://www.reliancedigital.in/product/xiaomi-1905-cm-75-inch-ultra-hd4k-x-pro-series-qled-google-tv-l75mb-apin-msr65b-10409332"),
         )),
         ("LG 75NU885BPLA", ()),
     )
     lines = []
     for name, offers in evidence:
-        rows = "".join(f'<li><a href="{escape(u)}">{store}</a> · {inr(amount)} · '
-                       '<time datetime="2026-12-21">21 Dec 2026</time></li>' for store, amount, u in offers)
+        rows = "".join(f'<li><a href="{escape(u)}">{store}</a> · {inr(amount)} · {stamp(u)}</li>' for store, amount, u in offers)
         extra = notes_html("tv", "75NU885", hindi=hindi) if not offers else ""
         lines.append(f'<li><strong>{name}</strong>' + (f'<ul>{rows}</ul>' if rows else "") + extra + '</li>')
     lines.append('<li><strong>TCL 75V6B</strong> · '
