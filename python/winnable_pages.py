@@ -83,7 +83,7 @@ def buds(root: Path) -> None:
         raise RuntimeError("Buds Pro 3 price block not found")
     markup = markup.replace(found.group(0), "", 1)
     prices = (found.group(0).replace("Verified product on ", "See it on ").replace("<h2>Prices on Amazon, Flipkart and Croma</h2>", "<h2>Price and stores</h2>")
-              .replace('aria-label="Dated quoted references"', 'aria-label="Stores"'))
+              .replace("<p>Prices can change after the dates shown.", "<p>Exact listings on Amazon, Flipkart and Croma. Prices can change after the dates shown.", 1))
     at = markup.index("</section>", markup.index('<p class="eb-answer">')) + len("</section>")
     markup = markup[:at] + block + prices + markup[at:]
     # The saved-check panel held November prices for unnamed colours, and the tiles repeated the table.
