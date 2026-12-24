@@ -1,0 +1,94 @@
+"""The rewritten answers say only what is on file, and stay useful in both languages."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+from python import budget_picks, unread_answers as ua
+
+PUBLIC = Path(__file__).resolve().parent / "public"
+BUILT = (PUBLIC / "answers/6000mah-battery-phone-under-20000/index.html").is_file()
+
+
+def page(route, hi=False):
+    return (PUBLIC / (("hi" if hi else "") + route).strip("/") / "index.html").read_text("utf-8")
+
+
+class Data(unittest.TestCase):
+    def test_every_pick_fits_its_budget(self):
+        for route, (cap, picks, *_rest) in ua.PAGES.items():
+            for name, *_ in picks:
+                self.assertLess(budget_picks.seen(ua.KEYS[name])[0], cap, f"{name} on {route}")
+
+    def test_power_bank_estimate_stays_below_the_simple_division(self):
+        self.assertEqual(ua.refills(5000), "2.8")
+        for mah in (3561, 5000, 6500, 7000):
+            self.assertLess(float(ua.refills(mah)), 20000 / mah)
+
+    def test_lab_hours_come_from_one_lab(self):
+        for _mah, hours, url in ua.LAB.values():
+            self.assertTrue(url.startswith("https://www.91mobiles.com/"))
+            self.assertRegex(hours, r"^\d+ h \d+ min$")
+
+
+@unittest.skipUnless(BUILT, "build public/ first")
+class Built(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.phones = {p["n"]: p for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+
+    def test_figures_match_the_recorded_specifications(self):
+        for _cap, picks, *_rest in ua.PAGES.values():
+            for name, _role, why, _skip in picks:
+                spec, facts = self.phones[name]["s"], self.phones[name].get("x") or {}
+                for text in why:
+                    for found in re.findall(r"(\d{4}) mAh", text):
+                        if "8000 mAh OnePlus" in text or "8000 mAh वाले OnePlus" in text:
+                            self.assertIn(int(found), (int(spec["mah"]), 8000), name)
+                        else:
+                            self.assertEqual(int(found), int(spec["mah"]), name)
+                    for found in re.findall(r"(\d+) W\b", text):
+                        self.assertEqual(int(found), int(spec["w"]), name)
+                    for found in re.findall(r"IP\d\d", text):
+                        self.assertIn(found, spec["ip"], name)
+                    for found in re.findall(r"(\d) (?:years of security|साल के security)", text):
+                        self.assertEqual(int(found), spec["sec"], name)
+                    for found in re.findall(r"(\d{3}) (?:g\b|ग्राम)", text):
+                        self.assertIn(found, str(facts.get("Weight")), name)
+                if "OIS" in why[0]:
+                    self.assertEqual(spec["ois"], "YES", name)
+                if "AMOLED" in why[0]:
+                    self.assertRegex(spec["panel"], "AMOLED|OLED", name)
+
+    def test_answer_then_picks_then_the_extra(self):
+        for route, (_cap, picks, _extra, titles, _desc, heads, _short) in ua.PAGES.items():
+            for hi in (False, True):
+                markup, n = page(route, hi), int(hi)
+                self.assertIn(f"<title>{titles[n]}</title>", markup)
+                self.assertLessEqual(len(titles[n]), 65)
+                self.assertEqual(re.findall(r"<h1[^>]*>(.*?)</h1>", markup), [heads[n]])
+                self.assertEqual(re.findall(r'data-pick="([^"]+)"', markup), [p[0] for p in picks], route)
+                order = [markup.index(f'id="{i}"') for i in ("answer-quick", "top-picks", "answer-extra", "answer-checks")]
+                self.assertEqual(order, sorted(order))
+                self.assertNotIn("in our records", markup.split('id="top-picks"')[0])
+
+    def test_every_internal_link_on_the_ten_pages_opens(self):
+        pages = [page(r, hi) for r in ua.PAGES for hi in (False, True)] + [page(r) for r in ua.ACCESSORIES]
+        for markup in pages:
+            for link in re.findall(r'href="(/[^"#?]*)"', markup.split("<main", 1)[1].split("</main>", 1)[0]):
+                target = PUBLIC / link.strip("/")
+                self.assertTrue(target.is_file() or (target / "index.html").is_file(), link)
+            for anchor in re.findall(r'href="#([^"]+)"', markup.split("<main", 1)[1]):
+                self.assertIn(f'id="{anchor}"', markup)
+
+    def test_accessories_answer_before_the_specifications(self):
+        for route in ua.ACCESSORIES:
+            markup = page(route)
+            self.assertLess(markup.index('id="fit"'), markup.index("maker specifications"))
+            self.assertIn("We have not tested this product ourselves", markup)
+        self.assertIn("40 W or more", page("/accessories/apple-20w-usb-c-adapter/"))
+        self.assertIn("74 Wh", page("/accessories/xiaomi-power-bank-4i-20000-33w/"))
+
+
+if __name__ == "__main__":
+    unittest.main()

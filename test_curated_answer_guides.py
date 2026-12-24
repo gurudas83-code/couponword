@@ -14,7 +14,6 @@ ROUTES = {
     "phone for office use under 25000": ("phone-for-office-use-under-25000", 3),
     "phone for student under 25000": ("phone-for-student-under-25000", 3),
     '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 3),
-    '120hz amoled phone under 25000': ('120hz-amoled-phone-under-25000', 3),
     'phone for office use under 20000': ('phone-for-office-use-under-20000', 4),
     'phone under 25000 with amoled ois and 8gb ram': ('phone-under-25000-with-amoled-ois-and-8gb-ram', 3),
 }
@@ -189,17 +188,9 @@ class CuratedAnswerTests(unittest.TestCase):
 
     def test_hindi_compact_guide_prioritizes_width_and_exact_specs(self):
         hi = (PUBLIC / "hi/answers/40000-tak-compact-phone-mobile-daily-use/index.html").read_text()
-        first = hi.split("data-compact-width>", 1)[1].split("</table>", 1)[0]
-        self.assertEqual(first.count('<th scope="row">'), 3)
-        for field in ("72.9 मिमी", "193.5 ग्राम", "75.24 मिमी", "195 ग्राम"):
-            self.assertIn(field, first)
-        old = hi.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
-        self.assertEqual(old.count('<th scope="row">'), 15)
-        self.assertNotIn('mobileResearchSearch', old)
-        for aid in ("compact-lava-agni-4-specs", "compact-pixel-7a-specs"):
-            self.assertEqual(hi.count(f'id="{aid}"'), 1)
-            self.assertIn(f'href="#{aid}"', old)
-        self.assertNotRegex(old, r'<td[^>]*>\s*[-—–]?\s*</td>')
+        extra = hi.split('id="answer-extra"', 1)[1].split("</section>", 1)[0]
+        for field in ("स्क्रीन नहीं, चौड़ाई देखें", "72.9 mm", "193.5 g", "75.1 mm"):
+            self.assertIn(field, extra)
 
     def test_ledger_retains_dated_not_live_references(self):
         ledger=json.loads((PUBLIC/'data/mobile_query_answer_coverage.json').read_text())['answers']

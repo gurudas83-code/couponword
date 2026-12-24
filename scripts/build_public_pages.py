@@ -921,6 +921,8 @@ def build(output: Path) -> Path:
     print("Indexed hubs that answer first:", publish_indexed_tops(output))
     from python.winnable_pages import publish as publish_winnable_pages
     print("Narrow buyer questions:", publish_winnable_pages(output))
+    from python.unread_answers import publish as publish_unread_answers
+    print("Answers Google has not opened yet:", publish_unread_answers(output))
     # Answers Search Console's "not indexed" reasons; needs the finished pages.
     from python.index_focus import publish as publish_index_focus
     print("Index focus:", publish_index_focus(output))
