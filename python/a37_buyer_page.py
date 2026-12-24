@@ -212,12 +212,8 @@ def markup(node):
 def complete_specs(sheet):
     """Use the production spec ledger and preserve every original evidence link."""
     outer = sheet.find('.//div[@class="cw-spec-sheet"]')
-    # The outer control already expands the full sheet. Keep the inner group structure.
-    for details in outer.findall('./details'):
-        inner = details.find('./div[@class="spec-sheet"]')
-        if inner is not None:
-            outer.insert(list(outer).index(details), inner)
-            outer.remove(details)
+    # Keep the native disclosure usable on browsers without JavaScript.
+    outer.find('./details/summary').text = "Hardware, software and connectivity"
     extras = {
         "performance": [("Storage available", "105 GB on the 128 GB version before your own files")],
         "display": [("Panel", "6.7-inch Super AMOLED, 16 million colours")],
@@ -355,10 +351,10 @@ def render(old, rows):
     more = "".join(markup(x) for x in main if x.tag != "nav" and (len(x) or (x.text or "").strip()))
     more = f'<details class="a37-guides"><summary>Related phones, guides and tools</summary>{more}</details>'
     content = [
-        ("specs", "Full specifications", specs + markup(box)),
+        ("specs", "Full specifications", specs + '<p><a href="#box-and-protection">Box contents and IP68 protection</a></p>'),
         ("issues", "Issues & fixes", issues()),
         ("questions", "Questions & answers", questions() + feedback),
-        ("choose", "Compare & choose", chooser() + markup(comparison) + more),
+        ("choose", "Compare & choose", chooser() + markup(comparison) + markup(box) + more),
     ]
     controls = "".join(f'<a class="a37-tap" href="#a37-{key}" aria-controls="a37-{key}">{icon(key)}<span>{escape(label)}</span></a>'
                        for key, label, _ in content)

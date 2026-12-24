@@ -20,6 +20,8 @@
       p.classList.toggle('a37-open', p === panel);
     }
     if (panel) {
+      const sheet = panel.querySelector('.cw-spec-sheet > details');
+      if (sheet) sheet.open = true;
       for (let el = target; el && el !== panel; el = el.parentElement) {
         if (el.tagName === 'DETAILS') el.open = true;
       }

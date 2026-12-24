@@ -50,7 +50,7 @@ def check_compact_a37(page, url, width):
             assert panel.locator(".a37-prices a").count() >= 2
             assert panel.locator(".a37-prices strong").first.inner_text() == page.locator(".a37-cost strong").inner_text()
         elif key == "specs":
-            assert panel.locator(".spec-source-mark").count() >= 40
+            assert panel.locator(".spec-source-mark:visible").count() >= 40
             assert panel.locator("#specifications").is_visible()
         elif key == "issues":
             assert panel.locator("details").count() == 5
