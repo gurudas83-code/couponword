@@ -28,6 +28,53 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
+def check_compact_a37(page, url, width):
+    """Check the generated A37 guide, including hash navigation and collapsed questions."""
+    page.goto(url + "phones/samsung-galaxy-a37-5g/")
+    page.wait_for_selector(".a37-tap[aria-expanded=false]")
+    assert page.locator(".a37-tap").count() == 5
+    assert page.locator(".a37-facts dd:visible").count() == 4
+    assert not page.locator(".a37-panel:visible").count()
+    assert page.locator(".a37-photo img").evaluate("img => img.naturalWidth > 0")
+    page.locator(".a37-photo").click()
+    page.locator(".a37-zoom button").click()
+
+    for key in ("prices", "specs", "issues", "questions", "choose"):
+        page.locator(f'.a37-tap[aria-controls="a37-{key}"]').click()
+        panel = page.locator("#a37-" + key)
+        panel.wait_for(state="visible")
+        assert page.locator(".a37-panel:visible").count() == 1
+        assert page.locator(".a37-facts dd:visible").count() == 4
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, (key, width)
+        if key == "prices":
+            assert panel.locator(".a37-prices a").count() >= 2
+            assert panel.locator(".a37-prices strong").first.inner_text() == page.locator(".a37-cost strong").inner_text()
+        elif key == "specs":
+            assert panel.locator(".spec-source-mark").count() >= 40
+            assert panel.locator("#specifications").is_visible()
+        elif key == "issues":
+            assert panel.locator("details").count() == 5
+            panel.locator("summary").first.click()
+            assert panel.locator("details[open] p").first.is_visible()
+        elif key == "questions":
+            assert panel.locator(".a37-question:visible").count() == 5
+            assert panel.locator(".a37-question").count() == 13
+            search = panel.locator("#a37-query")
+            search.fill("SWIMMING")
+            assert panel.locator(".a37-question:visible").count() == 1
+            panel.locator(".a37-question:visible > summary").click()
+            assert panel.locator(".a37-question:visible .a37-refs a").first.is_visible()
+            search.fill("zzzzzzz")
+            assert "No matches" in panel.locator(".a37-count").inner_text()
+            search.fill("")
+            assert panel.locator(".a37-question:visible").count() == 5
+        else:
+            assert panel.locator("#buyer-comparison").is_visible()
+        panel.locator(".a37-close").click()
+        panel.wait_for(state="hidden")
+    print(f"PASS {width}px Galaxy A37 photo, prices, specs, issues, FAQ search and comparison")
+
+
 def run(root: Path):
     root = root.resolve()
     if not (root / "index.html").is_file():
@@ -105,6 +152,9 @@ def run(root: Path):
                                 && box.left >= 0 && box.right <= innerWidth && box.width > 100
                                 && Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .1;
                         })"""), (route, width)
+                    gallery.goto(url + "phones/samsung-galaxy-a37-5g/#specifications")
+                    assert gallery.locator("#specifications").is_visible(), width
+                    assert gallery.locator(".a37-panel:visible").count() == 1
                     gallery.close()
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     page_errors = []
@@ -1495,6 +1545,7 @@ def run(root: Path):
                     assert tv_visible.count() > 0
                     assert not budget_only_reset.is_visible()
                     check_room_tools(page, url, width)
+                    check_compact_a37(page, url, width)
                     assert not page_errors, f"{width}px uncaught JS errors: {page_errors}"
                     results.append({"width": width, "search": "PASS", "full_budget_opt_in": "PASS", "exact_variant": "PASS",
                                     "comparison": "PASS", "engine_handoff": "PASS",

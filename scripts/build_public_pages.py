@@ -923,6 +923,8 @@ def build(output: Path) -> Path:
     print("Narrow buyer questions:", publish_winnable_pages(output))
     from python.unread_answers import publish as publish_unread_answers
     print("Answers Google has not opened yet:", publish_unread_answers(output))
+    from python.a37_buyer_page import publish as publish_a37
+    publish_a37(output)
     # Answers Search Console's "not indexed" reasons; needs the finished pages.
     from python.index_focus import publish as publish_index_focus
     print("Index focus:", publish_index_focus(output))
