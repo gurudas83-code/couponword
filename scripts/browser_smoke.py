@@ -695,6 +695,20 @@ def run(root: Path):
                         ), width
                     pro_choice.click()
                     assert not output.is_visible(), width
+                    # The 42-inch shelf opening and desk support are different tests.
+                    page.goto(url + "hi/tvs/42-inch/", wait_until="domcontentloaded", timeout=30000)
+                    desk = page.locator("#tv-42-desk")
+                    assert desk.is_visible(), width
+                    form = desk.locator("#tv42-form")
+                    result = desk.locator("#tv42-result")
+                    form.locator("button").press("Enter")
+                    assert "6.8 सेमी" in result.inner_text() and "7.1 सेमी कम" in result.inner_text(), width
+                    form.locator("#tv42-slot").fill("")
+                    form.locator("#tv42-depth").fill("20")
+                    assert not result.inner_text(), width
+                    form.locator("button").press("Enter")
+                    assert "बंद जगह नहीं जाँची" in result.inner_text() and "3 सेमी कम" in result.inner_text(), width
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     # New editorial formats also work at both mobile and desktop widths.
                     for guide_route, marker in (
                         ("phones/new-india-mobiles/oppo-f35-5g/", "expandable storage"),
