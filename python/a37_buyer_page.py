@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
-from lxml import html
+from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
 
 ROUTE = "phones/samsung-galaxy-a37-5g/index.html"
 KEY = "samsung|galaxy a37 5g"
@@ -180,17 +181,43 @@ def questions():
 {''.join(map(item, FAQ[5:]))}</details></section>"""
 
 
+class MainTree(HTMLParser):
+    """Read the site's own generated, explicitly closed HTML using only the standard library."""
+    VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+    def __init__(self, source):
+        super().__init__()
+        self.tree = ET.TreeBuilder()
+        self.feed(source)
+        self.close()
+        self.root = self.tree.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.tree.start(tag, {name: value or "" for name, value in attrs})
+        if tag in self.VOID:
+            self.tree.end(tag)
+
+    def handle_endtag(self, tag):
+        if tag not in self.VOID:
+            self.tree.end(tag)
+
+    def handle_data(self, value):
+        self.tree.data(value)
+
+
 def markup(node):
-    return html.tostring(node, method="html", encoding="unicode", with_tail=False)
+    return ET.tostring(node, method="html", encoding="unicode")
 
 
 def complete_specs(sheet):
     """Use the production spec ledger and preserve every original evidence link."""
-    outer = sheet.xpath('.//div[@class="cw-spec-sheet"]')[0]
-    for details in outer.xpath('.//details[./div[@class="spec-sheet"]]'):
-        for summary in details.xpath('./summary'):
-            summary.drop_tree()
-        details.drop_tag()
+    outer = sheet.find('.//div[@class="cw-spec-sheet"]')
+    # The outer control already expands the full sheet. Keep the inner group structure.
+    for details in outer.findall('./details'):
+        inner = details.find('./div[@class="spec-sheet"]')
+        if inner is not None:
+            outer.insert(list(outer).index(details), inner)
+            outer.remove(details)
     extras = {
         "performance": [("Storage available", "105 GB on the 128 GB version before your own files")],
         "display": [("Panel", "6.7-inch Super AMOLED, 16 million colours")],
@@ -204,19 +231,23 @@ def complete_specs(sheet):
         "build": [("Front glass", "Corning Gorilla Glass Victus+"), ("Water and dust rating", "IP68 under laboratory conditions")],
     }
     for group, rows in extras.items():
-        ul = outer.xpath(f'.//section[contains(@class,"spec-group-{group}")]/ul')[0]
-        present = {x.text_content().strip().casefold() for x in ul.xpath('./li/span')}
+        section = next(s for s in outer.iter("section") if "spec-group-" + group in s.get("class", "").split())
+        ul = section.find("./ul")
+        present = {x.text.strip().casefold() for x in ul.findall('./li/span') if x.text}
         for title, value in rows:
             if title.casefold() in present:
                 continue
             ref = NEWS if title == "At launch" else SPEC
-            ul.append(html.fragment_fromstring(f'<li><span>{escape(title)}</span><strong>{escape(value)} '
-                      f'<a class="spec-source-mark" href="{ref}" aria-label="Samsung source for {escape(title)}" '
-                      'target="_blank" rel="noopener noreferrer">↗</a></strong></li>'))
-    for row in outer.xpath('.//li[span[text()="Reviewed India configuration"]]/strong'):
+            row = ET.SubElement(ul, "li")
+            ET.SubElement(row, "span").text = title
+            strong = ET.SubElement(row, "strong")
+            strong.text = value + " "
+            ET.SubElement(strong, "a", {"class": "spec-source-mark", "href": ref,
+                "aria-label": "Samsung source for " + title, "target": "_blank", "rel": "noopener noreferrer"}).text = "↗"
+    for row in outer.findall('.//li[span="Reviewed India configuration"]/strong'):
         row.text = "8 GB RAM and 128 GB storage on SM-A376EZADINS. "
-    for title in sheet.xpath('./h2'):
-        title.drop_tree()
+    for title in sheet.findall('./h2'):
+        sheet.remove(title)
     return (f'<p>India model SM-A376EZADINS. Each arrow opens the source for that row. '
             f'{link(SPEC,"Samsung India specifications")} · {link(NEWS,"Launch software")} · '
             f'{link(MODELS,"Memory options")}</p>' + markup(sheet))
@@ -284,31 +315,44 @@ def panel(key, title, body):
 
 def render(old, rows):
     # Transform only the generated main. Site navigation, metadata and structured data stay intact.
-    main = html.fromstring(old)
-    def take(identifier):
-        el = main.get_element_by_id(identifier)
-        el.getparent().remove(el)
-        return el
+    main = MainTree(old).root
+    parents = {child: parent for parent in main.iter() for child in parent}
 
-    photo = main.xpath(f'.//figure[.//img[@src="{PHOTO}"]]')[0]
-    if "Coupon World original photo" not in photo.text_content():
+    def take(identifier):
+        node = main.find(f'.//*[@id="{identifier}"]')
+        if node is None:
+            raise ValueError("A37 missing section " + identifier)
+        parents[node].remove(node)
+        return node
+
+    photo = main.find(f'.//figure//img[@src="{PHOTO}"]')
+    if photo is None or "Coupon World original photo" not in old:
         raise ValueError("A37 requires the cleared owner photograph")
-    photo.drop_tree()
+    while photo.tag != "figure":
+        photo = parents[photo]
+    parents[photo].remove(photo)
     specs = complete_specs(take("specifications"))
     options = take("buyer-retailers")
-    searches = " · ".join(markup(x) for x in options.xpath(".//a"))
-    prices = price_panel(rows, f"<p>{searches}</p>")
+    links = []
+    for anchor in options.iter("a"):
+        anchor.tail = None
+        links.append(markup(anchor))
+    prices = price_panel(rows, "<p>" + " · ".join(links) + "</p>")
     comparison = take("buyer-comparison")
-    for el in comparison.xpath("./h2"):
+    for el in comparison.findall("./h2"):
         el.tag = "h3"
     box = take("box-and-protection")
-    for block in main.xpath('.//section[contains(@class, "cw-final-overview")] | .//*[@id="buyer-verdict" or @id="buyer-variants" or @id="buyer-faq"] | .//div[@class="eyebrow"]'):
-        block.drop_tree()
+    for block in list(main.iter()):
+        classes = block.get("class", "").split()
+        if ("cw-final-overview" in classes or "eyebrow" in classes
+                or block.get("id") in {"buyer-verdict", "buyer-variants", "buyer-faq"}):
+            parents[block].remove(block)
     # Keep comparison, discovery, feedback and answer links functional inside the relevant panels.
-    feedback = "".join(markup(x) for x in main.xpath('.//section[@data-page-feedback]'))
-    for el in main.xpath('.//section[@data-page-feedback]'):
-        el.drop_tree()
-    more = "".join(markup(x) for x in main if x.tag != "nav" and (x.text_content().strip() or len(x)))
+    feedback = ""
+    for el in main.findall('.//section[@data-page-feedback]'):
+        feedback += markup(el)
+        parents[el].remove(el)
+    more = "".join(markup(x) for x in main if x.tag != "nav" and (len(x) or (x.text or "").strip()))
     more = f'<details class="a37-guides"><summary>Related phones, guides and tools</summary>{more}</details>'
     content = [
         ("specs", "Full specifications", specs + markup(box)),
