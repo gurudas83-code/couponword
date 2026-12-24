@@ -294,6 +294,16 @@
     "value": 4,
     "source": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance",
     "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 90,
+    "source": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-green-64gb-sm-m066blgdins/",
+    "checked": "2026-12-24"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m06-5g-green-64gb-sm-m066blgdins/",
+    "checked": "2026-12-24"
    }
   },
   "Redmi 17 5G": {
@@ -639,6 +649,76 @@
     "value": "IPX4",
     "source": "https://www.croma.com/oppo-a17-4gb-ram-64gb-sunlight-orange-/p/263302",
     "checked": "2026-12-23"
+   }
+  },
+  "iQOO 15R": {
+   "hz": {
+    "value": 144,
+    "source": "https://www.iqoo.com/in/products/iqoo15r",
+    "checked": "2026-12-24"
+   },
+   "ip": {
+    "value": "IP68 / IP69",
+    "source": "https://www.iqoo.com/in/products/iqoo15r",
+    "checked": "2026-12-24"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.iqoo.com/in/products/iqoo15r",
+    "checked": "2026-12-24"
+   },
+   "sec": {
+    "value": 6,
+    "source": "https://www.iqoo.com/in/products/iqoo15r",
+    "checked": "2026-12-24"
+   }
+  },
+  "iQOO Z11 5G": {
+   "hz": {
+    "value": 144,
+    "source": "https://www.iqoo.com/in/products/z11",
+    "checked": "2026-12-24"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.iqoo.com/in/products/z11",
+    "checked": "2026-12-24"
+   }
+  },
+  "iQOO Z11 Lite 5G": {
+   "hz": {
+    "value": 120,
+    "source": "https://www.iqoo.com/in/products/z11-Lite-44w",
+    "checked": "2026-12-24"
+   },
+   "ip": {
+    "value": "IP65",
+    "source": "https://www.iqoo.com/in/products/z11-Lite-44w",
+    "checked": "2026-12-24"
+   }
+  },
+  "iQOO Z11x": {
+   "hz": {
+    "value": 120,
+    "source": "https://www.iqoo.com/in/products/z11x",
+    "checked": "2026-12-24"
+   },
+   "ip": {
+    "value": "IP68 / IP69",
+    "source": "https://www.iqoo.com/in/products/z11x",
+    "checked": "2026-12-24"
+   },
+   "sec": {
+    "value": 4,
+    "source": "https://www.iqoo.com/in/products/z11x",
+    "checked": "2026-12-24"
+   }
+  },
+  "realme 14x 5G": {
+   "w": {
+    "value": 45,
+    "source": "https://www.croma.com/realme-14x-5g-6gb-ram-128gb-crystal-black-/p/312421",
+    "checked": "2026-12-24"
    }
   }
  },

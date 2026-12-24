@@ -163,6 +163,46 @@
         ["Xiaomi India Redmi Note 17 Aura Edition 5G launch page (official)", "https://www.mi.com/in/event/redmi-note-17-aura-edition-5g/"],
         ["Redmi Note 17 Aura Edition 5G India launch date (report)", "https://themobileindian.com/news/redmi-note-17-aura-edition-5g-india-launch-date-confirmed"]
       ]
+    },
+    {
+      "model_key": "oppo|reno17",
+      "name": "OPPO Reno17",
+      "brand": "OPPO",
+      "launch_label": "India launch date not announced yet",
+      "launch_window": "Date not announced",
+      "summary": "OPPO India has opened its Reno17 Series launch page and shown the design of the Reno17. It has not announced the launch date yet.",
+      "confirmed": [
+        ["India launch", "Confirmed; date not announced"],
+        ["Colours", "Wonder Blue, Moonlight White, Cozy Brown"],
+        ["Water and dust rating", "IP66, IP68, IP69 and IP69K, stated for the Reno17 Series"],
+        ["Frame", "Aluminium"]
+      ],
+      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet.",
+      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
+        ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
+        ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"]
+      ]
+    },
+    {
+      "model_key": "oppo|reno17c",
+      "name": "OPPO Reno17c",
+      "brand": "OPPO",
+      "launch_label": "India launch date not announced yet",
+      "launch_window": "Date not announced",
+      "summary": "The second phone in OPPO's Reno17 Series for India. OPPO has shown its Wonder Blue version with a 3D floating cat design, but has not announced the launch date yet.",
+      "confirmed": [
+        ["India launch", "Confirmed as part of the Reno17 Series; date not announced"],
+        ["Colour shown", "Wonder Blue, with a 3D floating cat design"]
+      ],
+      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet.",
+      "unknown": ["Water and dust rating for this model", "India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
+        ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
+        ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"]
+      ]
     }
   ]
 }
