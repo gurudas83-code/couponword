@@ -136,11 +136,11 @@ def with_exact_home_listing(card: dict) -> dict:
     price, ram, storage, color, path, pid = listing
     if (ref.get("retailer"), ref.get("ram_gb"), ref.get("storage_gb")) != ("Flipkart", ram, storage):
         return card
-    day = checked_day(card)
-    if day > "2026-12-13":
+    seen_on = HOME_LISTING_DAYS.get(card["model_key"], HOME_LISTING_DAY)
+    if checked_day(card) >= seen_on:  # the card already has this check or a newer one
         return card
     return dict(card, research_budget_reference={
-        "reference_price_inr": price, "retailer": "Flipkart", "checked_at": HOME_LISTING_DAYS.get(card["model_key"], HOME_LISTING_DAY),
+        "reference_price_inr": price, "retailer": "Flipkart", "checked_at": seen_on,
         "ram_gb": ram, "storage_gb": storage, "home_verified_color": color,
         "home_verified_source": f"https://www.flipkart.com/{path}?pid={pid}",
     })
