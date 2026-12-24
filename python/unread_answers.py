@@ -389,12 +389,12 @@ def hours50(hi: bool) -> str:
     if hi:
         return ('<h2>mAh ज़्यादा, फिर भी घंटे कम</h2>' + t +
                 '<p><strong>इससे क्या समझें:</strong> इन तीनों में सबसे छोटी बैटरी realme P4s की है, पर वही सबसे लंबा चला। सिर्फ़ बैटरी के लिए ₹35,000 से ऊपर जाने की वजह हमें नहीं मिली।</p>'
-                "<h2>बैटरी के अलावा क्या मिलता है?</h2>" + table(("फ़ोन", "चिप", "कैमरे", "Security update"), BESIDES[1], "कंपनियों के बताए आँकड़े। अपडेट लॉन्च से गिने हैं।")
+                "<h2>बैटरी के अलावा क्या मिलता है?</h2>" + table(("फ़ोन और चिप", "कैमरे", "Security update"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[1]], "कंपनियों के बताए आँकड़े। अपडेट लॉन्च से गिने हैं।")
                 + '<p>यानी vivo में पक्के पाँच साल के अपडेट मिलते हैं, और OnePlus में तेज़ी और काग़ज़ पर बेहतर सेल्फ़ी कैमरा। बैटरी के घंटों में realme से आगे कोई नहीं है। OnePlus Nord 5 का इसी टेस्ट का नतीजा हमने नहीं लिखा, क्योंकि उसका मूल पेज हम जाँच नहीं पाए।</p>'
                 '<p><a href="/hi/answers/best-battery-phone-under-35000/">₹35,000 से कम की पसंद देखें</a>।</p>')
     return ('<h2>More mAh, fewer hours</h2>' + t +
             '<p><strong>What this tells you:</strong> the realme P4s has the smallest battery of these three and still ran longest. We found no reason to go past ₹35,000 for battery alone.</p>'
-            "<h2>What do you get besides battery?</h2>" + table(("Phone", "Chip", "Cameras", "Security updates"), BESIDES[0], "Maker figures. Updates count from launch.")
+            "<h2>What do you get besides battery?</h2>" + table(("Phone and chip", "Cameras", "Security updates"), [(f"{n}<br><small>{c}</small>", m, y) for n, c, m, y in BESIDES[0]], "Maker figures. Updates count from launch.")
             + '<p>So the vivo adds a promised five years of updates, and the OnePlus adds speed and a better selfie camera on paper. Neither adds battery hours over the realme. We give no hours for the OnePlus Nord 5 because we could not check the original result.</p>'
             '<p><a href="/answers/best-battery-phone-under-35000/">See our picks under ₹35,000</a>.</p>')
 
