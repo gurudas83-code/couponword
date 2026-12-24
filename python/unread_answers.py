@@ -18,7 +18,8 @@ from python import budget_picks as bp
 from python.focus_pages import LINK, _file, esc, retitle
 from python.front_price_photo import photo
 from python.phone_fact_pages import day
-from python.under_30k_picks import CSS as PICK_CSS, store_cell
+from python.under_30k_picks import CSS as PICK_CSS
+from python import unread_answers_design as design
 
 REVIEWED = "2026-12-24"
 CSS = """<style>.cw-ua{margin:24px 0}.cw-ua table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;background:#fff;color:#10283a}
@@ -631,7 +632,7 @@ KEEP_LIST = {r for r in PAGES if "mah-battery" in r or "best-battery" in r}
 
 def cards(root: Path, cap: int, picks, hi: bool) -> str:
     phones = {p["n"]: p for p in json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
-    n, out = int(hi), []
+    n, out, gaps = int(hi), [], design.launch_gaps()
     for name, role, why, skip in picks:
         key, url = KEYS[name], phones[name]["u"]
         seen = bp.seen(key)
@@ -639,10 +640,11 @@ def cards(root: Path, cap: int, picks, hi: bool) -> str:
             raise RuntimeError(f"{name} now costs {seen[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
             url = "/hi" + url
+        price, buy = design.price_row(name, seen, gaps, hi)
         out.append(f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{esc(role[n])}</p>'
                    f'<h3><a href="{escape(url, quote=True)}">{esc(name)}</a></h3>'
-                   f'<div class="cw-pick-price">{store_cell(seen, hi=hi)}<small>{seen[1]}/{seen[2]} GB</small></div>'
-                   f'<p>{esc(why[n])}</p><p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {esc(skip[n])}</p></article>')
+                   f'{price}'
+                   f'<p>{esc(why[n])}</p><p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {esc(skip[n])}</p>{buy}</article>')
     head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('three', 'four', 'five')[len(picks) - 3]} picks"
     return PICK_CSS + bp.MORE_CSS + f'<section id="top-picks"><h2>{head}</h2>{"".join(out)}</section>'
 
@@ -712,7 +714,7 @@ BUDS3 = "https://www.oneplus.in/oneplus-buds-3/specs"
 def phone_links(root: Path, watts: int) -> str:
     rows = json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]
     hit = [p for p in rows if p["n"].startswith("Samsung Galaxy") and p["s"].get("w") == watts and "#" not in p["u"]]
-    return ", ".join(f'<a href="{p["u"]}">{esc(p["n"].removeprefix("Samsung "))}</a>' for p in hit)
+    return '<ul class="cw-phones">' + "".join(f'<li><a href="{p["u"]}">{esc(p["n"].removeprefix("Samsung "))}</a></li>' for p in hit) + "</ul>"
 
 
 def apple(root: Path) -> tuple:
@@ -733,8 +735,8 @@ def samsung(root: Path) -> tuple:
     return ("Samsung 25W charger (EP-T2510): which Galaxy phones suit it?", "Galaxy phones that charge at up to 25W and get full use of the EP-T2510, those that take 45W, and the cable you must add.",
             "Samsung 25W charger: is it right for your Galaxy?",
             "the right buy if your Galaxy charges at up to 25 W. If yours takes 45 W, this one works but charges slower. No cable comes in the box.",
-            f'<h2>Galaxy phones that top out at 25 W</h2><p>A 45 W adapter will not make these faster, so 25 W is all you need: {phone_links(root, 25)}.</p>'
-            f'<h2>Galaxy phones that take 45 W</h2><p>These charge on 25 W too, only slower at the start: {phone_links(root, 45)}.</p>'
+            f'<h2>Galaxy phones that top out at 25 W</h2><p>A 45 W adapter will not make these faster, so 25 W is all you need.</p>{phone_links(root, 25)}'
+            f'<h2>Galaxy phones that take 45 W</h2><p>These charge on 25 W too, only slower at the start.</p>{phone_links(root, 45)}'
             f'<p>How much slower? {LINK("https://www.sammobile.com/news/samsung-galaxy-a56-a36-45w-charging/", "Samsung’s figure for the A56 and A36")}, reported by SamMobile, is 68 minutes to full with 45 W. '
             f'{LINK("https://www.gsmarena.com/samsung_galaxy_a56-review-2812p3.php", "GSMArena")} timed the A56 at 73 minutes on a 45 W charger. We found no lab time for the A56 on this 25 W adapter. If you charge overnight, save the money.</p>'
             '<h2>Before you order</h2><ul><li>Add a USB-C to USB-C cable if you do not have one.</li><li>Not a Samsung owner? It uses the USB PD and PPS standards, so many other phones charge on it, but OnePlus, realme, OPPO, vivo and Xiaomi phones may not reach their own advertised speed.</li>'
@@ -835,4 +837,5 @@ def related(root: Path) -> int:
 
 
 def publish(root: Path) -> dict:
-    return {"answers": answers(root), "gaming": gaming(root), "accessories": accessories(root), "links added": related(root)}
+    return {"answers": answers(root), "gaming": gaming(root), "accessories": accessories(root), "links added": related(root),
+            "designed": design.publish(root, PAGES, ACCESSORIES)}

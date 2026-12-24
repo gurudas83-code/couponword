@@ -2,9 +2,10 @@
 import json
 import re
 import unittest
+from datetime import date
 from pathlib import Path
 
-from python import budget_picks, unread_answers as ua
+from python import budget_picks, unread_answers as ua, unread_answers_design as design
 
 PUBLIC = Path(__file__).resolve().parent / "public"
 BUILT = (PUBLIC / "answers/6000mah-battery-phone-under-20000/index.html").is_file()
@@ -138,6 +139,39 @@ class Built(unittest.TestCase):
             self.assertIn("We have not tested this product ourselves", markup)
         self.assertIn("40 W or more", page("/accessories/apple-20w-usb-c-adapter/"))
         self.assertIn("74 Wh", page("/accessories/xiaomi-power-bank-4i-20000-33w/"))
+
+    def test_buying_comes_before_sharing_on_all_twenty_answers(self):
+        gaming = "/answers/gaming-phone-under-30000/"
+        pages = [("/hi" if hi else "") + r for r in (*ua.PAGES, gaming) for hi in (False, True)] + list(ua.ACCESSORIES)
+        self.assertEqual(len(pages), 36)
+        for route in pages:
+            markup = page(route)
+            self.assertEqual(markup.count('class="cwg-share"'), 1, route)
+            self.assertEqual(markup.count('class="cw-go"'), 1, route)
+            self.assertLess(markup.index('class="cw-go"'), markup.index('class="cwg-share"'), route)
+            self.assertIn(design.SHEET, markup)
+        for route, (_cap, picks, *_rest) in ua.PAGES.items():
+            for hi in (False, True):
+                self.assertEqual(page(route, hi).count('class="cw-buy"'), len(picks), route)
+        for route in ua.ACCESSORIES:
+            self.assertIn("open a search, not a checked listing", page(route))
+
+
+class LaunchGap(unittest.TestCase):
+    ROW = {"phone": {"launch": 14999, "now": 18999, "memory": "8/128 GB", "date": "2026-12-20", "store": "Flipkart", "launch_url": "https://www.vivo.com/in"}}
+
+    def row(self, today="2026-12-24", hi=False, **change):
+        seen = dict(price=18999, ram=8, storage=128, colour="", when="2026-12-20", store="Flipkart", url="https://www.flipkart.com/x") | change
+        return design.price_row("Phone 5G", tuple(seen.values()), self.ROW, hi, date.fromisoformat(today))[0]
+
+    def test_gap_needs_the_same_memory_day_store_and_a_fresh_price(self):
+        self.assertIn("₹4,000 above launch", self.row())
+        self.assertIn("लॉन्च से ₹4,000 महँगा", self.row(hi=True))
+        for change in ({"storage": 256}, {"store": "Croma"}, {"when": "2026-12-21"}, {"price": 17999}):
+            self.assertNotIn("launch", self.row(**change))
+        old = self.row(today="2027-01-10")
+        self.assertNotIn("₹", old)
+        self.assertNotIn("launch", old)
 
 
 if __name__ == "__main__":
