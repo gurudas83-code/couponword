@@ -28,7 +28,7 @@ class Data(unittest.TestCase):
     def test_lab_hours_come_from_one_lab(self):
         for _mah, hours, url in ua.LAB.values():
             self.assertTrue(url.startswith("https://www.91mobiles.com/"))
-            self.assertRegex(hours, r"^\d+ h \d+ min$")
+            self.assertRegex(hours, r"^(\d+ h \d+ min|\d+\.\d h)$")
 
 
 @unittest.skipUnless(BUILT, "build public/ first")
@@ -77,6 +77,13 @@ class Built(unittest.TestCase):
                 order = [markup.index(f'id="{i}"') for i in ("answer-quick", "top-picks", "answer-extra", "answer-checks")]
                 self.assertEqual(order, sorted(order))
                 self.assertNotIn("in our records", markup.split('id="top-picks"')[0])
+
+    def test_extras_repeat_recorded_specifications(self):
+        for name, chip, cameras, years in ua.BESIDES[0]:
+            spec = next(p["s"] for n, p in self.phones.items() if n.replace(" 5G", "") == name)
+            self.assertIn(chip, spec["chip"])
+            self.assertIn(f'{int(spec["front"])} MP front', cameras)
+            self.assertEqual(years, f'{spec["sec"]} years' if spec.get("sec") else "Not confirmed")
 
     def test_gaming_page_shows_the_fan_comparison_after_its_picks(self):
         for hi in (False, True):
