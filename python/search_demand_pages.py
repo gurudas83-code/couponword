@@ -158,6 +158,9 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
 
     pilot = json.loads(TOP30_FILE.read_text(encoding="utf-8"))
     photo_records = json.loads((ROOT / "data/mobile_model_photos.json").read_text(encoding="utf-8"))
+    from python.owner_phone_photos import ABOUT, catalogue_photos
+    if iphone_17_photo := catalogue_photos(ROOT).get("apple|iphone 17"):
+        photo_records["apple|iphone 17"] = iphone_17_photo
     catalogue = json.loads(
         (destination / "data/mobile_research_catalogue.json").read_text(encoding="utf-8")
     )
@@ -287,13 +290,16 @@ def publish_top30_research_hubs(destination: Path) -> list[str]:
                 license_url = str(photo.get("license_url") or "")
                 photo_author = str(photo.get("author") or "").strip()
                 photo_license = str(photo.get("license") or "").strip()
+                owner_rights = (photo.get("owner_photo") is True and photo_source == ABOUT
+                                and license_url == ABOUT and photo_license == "Coupon World original photo")
+                commons_rights = (photo_source.startswith("https://commons.wikimedia.org/wiki/File:")
+                                  and license_url.startswith("https://creativecommons.org/licenses/"))
                 # Model-matched local assets only. Fail closed when attribution,
                 # license or the actual image asset is missing.
                 if (photo_path.startswith("/assets/phone-photos/")
                         and ".." not in photo_path
                         and (ROOT / photo_path.lstrip("/")).is_file()
-                        and photo_source.startswith("https://commons.wikimedia.org/wiki/File:")
-                        and license_url.startswith("https://creativecommons.org/licenses/")
+                        and (owner_rights or commons_rights)
                         and photo_author and photo_license
                         and isinstance(photo.get("width"), int)
                         and isinstance(photo.get("height"), int)

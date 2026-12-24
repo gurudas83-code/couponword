@@ -64,6 +64,26 @@ class OwnerPhotoPagesTests(unittest.TestCase):
             self.assertIn(f'src="{row["url"]}"', card)
             self.assertIn(f'#phone-photos">{label}</a>', card)
 
+    @unittest.skipUnless((PUBLIC / "phones/all/index.html").is_file(), "build public/ first")
+    def test_iphone_17_owner_gallery_in_both_languages(self):
+        from python.owner_phone_photos import owner_assets
+        row = load(ROOT)["apple|iphone 17"]
+        self.assertEqual(len(row["closeups"]), 1)
+        self.assertEqual(owner_assets(ROOT)["apple|iphone 17"][0], Path(row["url"]).name)
+        for folder in ("phones", "hi/phones"):
+            listing = (PUBLIC / folder / "all/index.html").read_text("utf-8")
+            card = listing.split('id="apple-iphone-17"', 1)[1].split("</article>", 1)[0]
+            self.assertIn(f'src="{row["url"]}"', card)
+            page = (PUBLIC / folder / "apple-iphone-17/index.html").read_text("utf-8")
+            self.assertEqual(page.count('id="phone-photos"'), 1)
+            self.assertNotIn('src="/assets/phone-photos/apple-iphone-17.jpg"', page)
+            for view in (row, *row["closeups"]):
+                self.assertEqual(page.count(f'src="{view["url"]}"'), 1)
+                self.assertIn(view["alt_hi" if folder.startswith("hi/") else "alt"], page)
+                self.assertTrue((PUBLIC / view["url"].lstrip("/")).is_file())
+            for other in (PUBLIC / folder).glob("apple-iphone-17-*/index.html"):
+                self.assertNotIn(row["url"], other.read_text("utf-8"), str(other))
+
     def test_single_model_asset_used_on_home_catalogue_and_detail(self):
         from python.front_price_photo import photos
         from python.phone_repository import OWNER_CARD_PHOTOS
@@ -98,6 +118,9 @@ class OwnerPhotoPagesTests(unittest.TestCase):
             if not page.is_file():
                 self.skipTest("public build not present")
             html = page.read_text(encoding="utf-8")
+            if row.get("closeups"):
+                self.assertEqual(html.count('id="phone-photos"'), 1, route)
+                continue
             self.assertEqual(html.count('class="cw-owner-photo"'), 1, route)
             self.assertIn(row["photo"], html)
             caption = "Coupon World ने स्टोर में ख़ुद ली है" if route.startswith("/hi/") else "In-store photo taken by Coupon World"

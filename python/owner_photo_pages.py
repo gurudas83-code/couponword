@@ -24,6 +24,23 @@ def figure(photo: str, name: str, hindi: bool = False, w: int = 1200, h: int = 1
             + f'"><figcaption>{CAPTION_HI if hindi else CAPTION}</figcaption></figure>')
 
 
+def gallery(row: dict, hindi: bool) -> str:
+    """Lightweight original photos, with click-through access at full size."""
+    views = []
+    for image in (dict(row, url=row["photo"]), *row["closeups"]):
+        url = escape(image["url"], quote=True)
+        alt = escape(row["name"] + " — " + image["alt_hi" if hindi else "alt"], quote=True)
+        views.append(
+            f'<a href="{url}"><img src="{url}" alt="{alt}" width="{image["width"]}" '
+            f'height="{image["height"]}" loading="lazy" decoding="async" '
+            'style="display:block;width:100%;height:auto;border-radius:12px"></a>'
+        )
+    label = "बड़ा देखने के लिए फ़ोटो पर टैप करें।" if hindi else "Select a photo to enlarge it."
+    return ('<figure id="phone-photos" class="cw-owner-gallery" style="margin:1rem 0;max-width:36rem;scroll-margin-top:6rem">'
+            '<div style="display:grid;grid-template-columns:3fr 2fr;gap:8px;align-items:start">'
+            + "".join(views) + f'</div><figcaption>© Coupon World · {label}</figcaption></figure>')
+
+
 def inject(output: Path) -> int:
     rows = detail_assignments(ROOT)
     done = 0
@@ -33,15 +50,24 @@ def inject(output: Path) -> int:
         if not page.is_file() or not (ROOT / photo.lstrip("/")).is_file():
             raise ValueError("owner photo page or asset missing: " + route)
         html = page.read_text(encoding="utf-8")
-        if photo in html:
+        marker = 'id="phone-photos"' if row.get("closeups") else photo
+        if marker in html:
             continue
-        fig = figure(photo, row["name"], w=row.get("width", 1200), h=row.get("height", 1200), hindi=bool(re.search(r'<html[^>]+lang="hi', html)))
+        hindi = bool(re.search(r'<html[^>]+lang="hi', html))
+        fig = gallery(row, hindi) if row.get("closeups") else figure(photo, row["name"], w=row["width"], h=row["height"], hindi=hindi)
         replace = row.get("replace_img")
         if replace:
             pattern = re.compile(r'<img src="' + re.escape(replace) + r'"[^>]*>')
-            html, n = pattern.subn(fig.replace("\\", "\\\\"), html, count=1)
+            if row.get("closeups"):
+                pattern = re.compile(r'<figure[^>]*>\s*' + pattern.pattern + r'(?:(?!</figure>).)*</figure>', re.DOTALL)
+            html, n = pattern.subn(lambda _: fig, html, count=1)
             if not n:
                 raise ValueError("placeholder image not found for owner photo: " + route)
+        elif row.get("closeups"):
+            # Keep the price and verdict hero in place when the route has no old figure.
+            html, n = re.subn(r'(<section id="buyer-variants")', lambda m: fig + m[1], html, count=1)
+            if not n:
+                raise ValueError("no variants anchor for owner gallery: " + route)
         elif _ILLUSTRATION.search(html):
             html = _ILLUSTRATION.sub(fig, html, count=1)
         else:
