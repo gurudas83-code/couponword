@@ -30,6 +30,11 @@ DRAIN_THREAD = "https://r2.community.samsung.com/t5/Samsung-Health/Battry-drain-
 CHARGE = "https://www.samsung.com/us/support/answer/ANS10010499/"
 WARRANTY = "https://www.samsung.com/in/support/warranty/"
 URL = "https://coupon-world.in/phones/samsung-galaxy-a37-5g/"
+TITLE = "Samsung Galaxy A37 5G India: Price, Specs, Issues & Buying Advice"
+DESCRIPTION = ("Compare Galaxy A37 5G prices in India. See how much of 128 GB is free, check eSIM and charger "
+               "details, and troubleshoot heating during setup or slow charging.")
+PHOTO_ALT = "Samsung Galaxy A37 5G on a shop display"
+PHOTO_URL = "https://coupon-world.in" + PHOTO
 CHARGE_IN = "https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/"
 CHECK_DAY = date(2026, 12, 24)
 LAUNCH_PRICE = 41999
@@ -143,7 +148,7 @@ ISSUES = (
      "Lower the graphics setting and compare the same scene.",
      "The display can refresh at 120 Hz. The game and processor determine how many frames it can produce. The 91mobiles review favoured the A37 for everyday use over demanding games.",
      ((REVIEW, "91mobiles review"), (LAB, "Notebookcheck tests"))),
-    ("charging", "Samsung guidance", "Do I need a 5 A cable for 45 W charging?",
+    ("charging", "Samsung guidance", "Why is charging slow, and do I need a 5 A cable for 45 W?",
      "Check the adapter and USB-C cable together.",
      "Use a compatible 45 W Super Fast Charging 2.0 adapter. Samsung India uses a 5 A cable as its reference and also lists support for 3 A cables on some newer devices. Samsung’s A37 guide does not say every A37 requires a 5 A cable. Check compatibility before replacing yours. Charging slows as the battery fills.",
      ((CHARGE_IN, "Samsung India cable guide"), (CHARGE, "A37 charging guide"), (SAMSUNG, "Box contents"))),
@@ -164,13 +169,13 @@ GLOBAL = "https://news.samsung.com/global/samsung-unveils-galaxy-a57-5g-and-gala
 
 # Original answers. Community discussions supply questions, never defect rates.
 FAQ = (
-    ("Is 128 GB enough, or should I buy 256 GB?",
+    ("How much storage is free on the 128 GB Galaxy A37 5G?",
      "Samsung lists 105 GB of available storage on the 128 GB model. Check how much your current phone uses. If it already holds 90 GB, that leaves about 15 GB before new downloads. There is no microSD slot.",
      ((SPEC, "Samsung India"), (LAB, "Storage review"))),
-    ("Does the box include a 45 W charger?",
+    ("Does the Galaxy A37 5G come with a charger in India?",
      "No. Samsung lists the phone, a data cable and a SIM ejector. Factor in a compatible wall adapter if you do not have one. Charging power can reach 45 W with compatible equipment.",
      ((SAMSUNG, "Box contents"), (CHARGE, "Charging requirements"))),
-    ("Can I use two SIMs or an eSIM in India?",
+    ("Does the Galaxy A37 5G support eSIM or two physical SIMs in India?",
      "Samsung lists two physical nano-SIM slots on the Indian SM-A376EZADINS. Its specifications do not list eSIM. Check this exact model before moving an eSIM-only plan.",
      ((SPEC, "India SIM details"),)),
     ("How long will Samsung support this phone?",
@@ -370,7 +375,7 @@ def hero(rows):
     return f"""<div class="a37-top" id="a37-overview">
 <figure id="phone-photos"><a class="a37-photo" href="{PHOTO}" aria-label="Enlarge the Galaxy A37 5G photo">
 <img src="{PHOTO}" width="660" height="880" fetchpriority="high" decoding="async"
-alt="Samsung Galaxy A37 5G on a shop display, photographed by Coupon World"><span>{icon('zoom')}</span></a>
+alt="{PHOTO_ALT}"><span>{icon('zoom')}</span></a>
 <figcaption><a href="https://coupon-world.in/guides/about-coupon-world/">Coupon World original photo</a></figcaption></figure>
 <div class="a37-name"><p>India · SM-A376E</p><h1>Samsung Galaxy A37 5G</h1>
 <p>6.7″ Super AMOLED · 120 Hz · Exynos 1480</p>
@@ -397,7 +402,7 @@ def panel(key, title, body):
 
 
 def render(old, rows):
-    # Transform only the generated main. Site navigation, metadata and structured data stay intact.
+    # Build the compact main from the existing model-specific evidence.
     main = MainTree(old).root
     parents = {child: parent for parent in main.iter() for child in parent}
 
@@ -455,6 +460,35 @@ def render(old, rows):
             f'{panel("prices", "Prices & stores", prices)}{panels}</main>')
 
 
+def search_metadata(head):
+    """Keep the HTML, share cards and existing WebPage node in sync without changing the canonical."""
+    head = re.sub(r'<title>.*?</title>', f'<title>{escape(TITLE)}</title>', head, count=1, flags=re.S)
+    fields = {"description": DESCRIPTION}
+    for network in ("og", "twitter"):
+        fields.update({network + ":title": TITLE, network + ":description": DESCRIPTION,
+                       network + ":image": PHOTO_URL, network + ":image:alt": PHOTO_ALT})
+
+    def meta(match):
+        field = match.group(2)
+        if field not in fields:
+            return match.group(0)
+        return match.group(1) + escape(fields[field], quote=True) + '"'
+
+    head = re.sub(r'(<meta (?:name|property)="([^"]+)" content=")[^"]*"', meta, head)
+    if 'name="twitter:image:alt"' not in head:
+        head += f'<meta name="twitter:image:alt" content="{PHOTO_ALT}">'
+
+    def graph(match):
+        node = json.loads(match.group(1))
+        for item in node.get("@graph", [node]):
+            if item.get("@type") == "WebPage" and item.get("url") == URL:
+                item.update(name=TITLE, description=DESCRIPTION, image=PHOTO_URL)
+        encoded = json.dumps(node, ensure_ascii=False).replace("<", "\\u003c")
+        return f'<script type="application/ld+json">{encoded}</script>'
+
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', graph, head, flags=re.S)
+
+
 def publish(root: Path):
     target = root / ROUTE
     old = target.read_text("utf-8")
@@ -467,7 +501,8 @@ def publish(root: Path):
     changed = old[:match.start()] + main + old[match.end():]
     resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261224b">'
                  '<script defer src="/assets/a37-buyer.js?v=20261224b"></script>')
-    changed = changed.replace('</head>', resources + faq_schema() + '</head>', 1)
+    head, end, body = changed.partition('</head>')
+    changed = search_metadata(head) + resources + faq_schema() + end + body
     changed = changed.replace('<body ', '<body data-a37="compact" ', 1)
     # A single disclosure also covers direct retailer links in the price panel.
     changed = re.sub(r'<p class="cw-disclaimer">.*?</p>',
