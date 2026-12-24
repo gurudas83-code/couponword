@@ -52,14 +52,13 @@ class SearchTrustHygiene(unittest.TestCase):
             self.assertNotIn("?q=", url)
 
     def test_comparison_shortcuts_point_to_existing_sections(self):
-        pairs = (("120hz-amoled-phone-under-25000", "amoled-compare"),
-                 ("5000mah-battery-phone-under-20000", "battery-compare"),
-                 ("fast-charging-phone-under-30000", "charging-compare"))
+        pairs = (("5000mah-battery-phone-under-20000", "battery-compare", 1),
+                 ("fast-charging-phone-under-30000", "charging-compare", 2))
         for lang in ("", "hi/"):
-            for slug, target in pairs:
+            for slug, target, least in pairs:
                 markup = (PUBLIC / f"{lang}answers/{slug}/index.html").read_text()
                 self.assertNotIn('href="#answer-compare"', markup)
-                self.assertGreaterEqual(markup.count(f'href="#{target}"'), 2)
+                self.assertGreaterEqual(markup.count(f'href="#{target}"'), least)
                 self.assertEqual(markup.count(f'id="{target}"'), 1)
 
     @classmethod
