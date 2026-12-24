@@ -1,0 +1,68 @@
+/* Scoped to the in-page TV tools; avoid changing the existing catalogue controls. */
+body .tv-room {
+  --tr-ink:#102d48; --tr-green:#08655c; --tr-rule:#cbdde3;
+  color:var(--tr-ink);background:white;border:1px solid var(--tr-rule);
+  border-radius:20px;padding:clamp(15px,3vw,30px);margin:20px auto;
+  max-width:1120px;min-width:0;line-height:1.6;font-size:16px;overflow-wrap:anywhere;
+  box-shadow:0 6px 20px #17334d08;
+}
+.tv-room,.tv-room * {box-sizing:border-box}
+.tv-room [hidden] {display:none!important}
+.tv-room,.tv-room [id] {scroll-margin-top:84px}
+body .tv-room :is(h2,h3,p) {color:var(--tr-ink);text-align:left;margin:0 0 .65em;max-width:none}
+body .tv-room h2 {font-size:clamp(1.27rem,2.8vw,1.76rem);line-height:1.25;font-weight:800;letter-spacing:-.02em}
+body .tv-room h3 {font-size:1.07rem;line-height:1.4;font-weight:750}
+body .tv-room .tr-top {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;color:var(--tr-green);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.tv-room .tr-top time {font-weight:550;color:#496273;letter-spacing:0;text-transform:none}
+body .tv-room a {color:var(--tr-green);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+body .tv-room a:hover {color:#143550;text-decoration-thickness:2px}
+body .tv-room :is(a,summary,input,select,button):focus-visible {outline:3px solid #0c8172;outline-offset:3px}
+.tv-room :is(.tr-pair,.tr-angles,.tr-fields) {display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.tv-room .tr-pair {grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+.tv-room .tr-pair>div,.tv-room .tr-angles>div {padding:16px;border:1px solid #d5e4eb;background:#f5f9fb;border-radius:14px;min-width:0}
+.tv-room .tr-pair>div p:last-child,.tv-room .tr-story p:last-child {margin-bottom:0}
+.tv-room .tr-profile {display:flex;height:132px;justify-content:center;align-items:flex-end;margin-bottom:19px}
+.tv-room .tr-profile b {position:relative;display:grid;place-items:center;aspect-ratio:16/9;
+  width:var(--body);max-width:calc(220px * var(--factor,1));border-radius:5px;border:4px solid #183347;
+  font-size:1.55rem;color:#fff;background:linear-gradient(135deg,#112b4b,#105465)}
+.tv-room .tr-profile b:after {content:"";position:absolute;height:6px;background:#0f9480;width:var(--base);left:50%;transform:translateX(-50%);bottom:-12px;border-radius:2px}
+.tv-room .tr-set:first-child .tr-profile {--factor:.87}
+.tv-room .tr-angles {grid-template-columns:repeat(3,1fr);gap:8px}
+.tv-room .tr-angles>div {display:grid;align-content:start;padding:clamp(6px,1.7vw,16px);font-size:.95rem}
+.tv-room .tr-angles b {font-size:1.65rem;color:#14344f;line-height:1.5}
+.tv-room .tr-angles small {font-size:.88rem;color:#8a430f}
+.tv-room .tr-angles + p {margin-top:1rem}
+body .tv-room :is(.tr-small,.tr-note) {font-size:.94rem;color:#385364}
+body .tv-room .tr-note {padding:14px 17px;background:#edf9f6;border-left:4px solid #127667;border-radius:0 12px 12px 0;margin:16px 0 24px}
+body .tv-room details {border:1px solid var(--tr-rule);border-radius:12px;margin:8px 0;padding:0;background:white}
+body .tv-room details[open] {border-color:#90c7bc}
+body .tv-room summary {cursor:pointer;font-size:1rem;line-height:1.55;padding:12px 15px;border-radius:11px;font-weight:750;background:#f2f7fa;color:#163750}
+body .tv-room summary::marker {color:#0c7466}
+body .tv-room details[open] summary {color:#09584e;background:#e1f5ef;border-radius:11px 11px 0 0}
+.tv-room .tr-story {padding:16px}
+body .tv-room .tr-foot {display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:15px;padding-top:10px;border-top:1px solid var(--tr-rule)}
+.tv-room .tr-foot a {display:inline-flex;align-items:center;min-height:40px;font-size:.95rem}
+.tv-room .tr-fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,169px),1fr));margin:10px 0}
+body .tv-room form.tr-tool {display:block;margin:16px 0;padding:clamp(12px,2.3vw,22px);background:#f2f7fa;border:1px solid #d1e2e8;border-radius:16px;min-width:0}
+.tv-room .tr-tool fieldset {padding:12px 14px;min-width:0;border:1px solid #b6cfd7;border-radius:12px;margin:10px 0}
+.tv-room .tr-tool legend {padding:0 5px;font-weight:750;font-size:1rem}
+body .tv-room form.tr-tool label {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4px;color:#173953;font-weight:650;font-size:.95rem;min-width:0;line-height:1.45;margin:0}
+body .tv-room form.tr-tool fieldset>label+label {margin-top:10px}
+body .tv-room form.tr-tool :is(input[type=number],select) {background:white;color:#122f49;font-size:16px;font-family:inherit;min-height:46px;
+  border:1px solid #7897a7;border-radius:9px;padding:9px;min-width:0;width:100%;max-width:100%;margin:0}
+body .tv-room form.tr-tool button {width:auto;max-width:100%;min-height:46px;white-space:normal;padding:10px 18px;background:#086559;color:white;cursor:pointer;border:none;border-radius:10px;font:inherit;font-weight:700;margin:6px 0}
+body .tv-room form.tr-tool button:hover {background:#0a493f}
+body .tv-room form.tr-tool output {display:block;color:#084f48;background:#dcf4eb;border-radius:12px;white-space:pre-line;margin-top:10px;padding:14px;font-weight:650;line-height:1.7;font-size:1rem}
+body .tv-room form.tr-check label {flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:12px;padding:12px 0;font-weight:400;line-height:1.55;border-bottom:1px solid #cddfe5;cursor:pointer}
+body .tv-room form.tr-check input {accent-color:#086559;width:21px;height:21px;min-height:0;flex:0 0 21px;margin:2px 0}
+body .tv-room form.tr-check b {display:block;color:#14334e}
+.tv-room .tr-count {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}
+.tv-room .tr-count progress {accent-color:#087568;flex:1 1 130px;min-width:0}
+body .tv-room form.tr-check output {padding:2px 0;margin:0;background:transparent}
+@media(max-width:620px){
+  .tv-room .tr-pair {grid-template-columns:1fr}
+  .tv-room .tr-angles {grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))}
+  body .tv-room form.tr-tool button {width:100%}
+  .tv-room .tr-fields {grid-template-columns:1fr}
+}

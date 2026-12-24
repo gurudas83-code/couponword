@@ -1,0 +1,103 @@
+"""Exercise the seven existing TV routes against the built Pages artifact in Chromium."""
+
+PAGES = {
+    "tvs/": "#tv-watch", "hi/tvs/": "#tv-watch",
+    "tvs/42-inch/": "#tv-desk", "tvs/how-to-choose/": "#tv-demo",
+    "tvs/75-inch/": "#tv-lift", "hi/tvs/75-inch/": "#tv-lift",
+    "hi/tvs/tv-size-calculator/": "#tv-angle",
+}
+
+
+def check_controls(page, path):
+    hi = path.startswith("hi/")
+    if path.endswith("75-inch/"):
+        f = page.locator('form[data-room="lift"]')
+        out = f.locator('output')
+        for key, x in dict(door=85, doorH=198, cabin=135, depth=175, ceiling=210).items():
+            f.locator(f'[name="{key}"]').fill(str(x))
+        f.locator("button").click()
+        assert "7 " in out.inner_text(), out.inner_text()
+        f.locator('[name="depth"]').fill("183")
+        assert ("बहुत कम" if hi else "Very little") in out.inner_text()
+        f.locator('[name="depth"]').fill("210")
+        assert "28 " in out.inner_text()
+        f.locator('select').select_option("other")
+        assert "28 " not in out.inner_text()
+        for name, x in [("length", 190), ("high", 120), ("thick", 22)]:
+            f.locator(f'[name="{name}"]').fill(str(x))
+        assert "20 " in out.inner_text()
+        f.locator('[name="door"]').fill("15")
+        assert ("चौड़ाई" if hi else "opening width") in out.inner_text()
+        f.locator('[name="door"]').fill("")
+        assert "7 " not in out.inner_text()
+        page.locator("#tv-75-choices summary").first.click()
+    elif path.endswith("42-inch/"):
+        f = page.locator('form[data-room="desk"]')
+        out = f.locator("output")
+        assert "13.2 cm" in out.inner_text() and "27.1 cm" in out.inner_text(), out.inner_text()
+        f.locator('[name="width"]').fill("140")
+        f.locator('[name="height"]').fill("70")
+        assert "7.5 cm" in out.inner_text()
+        f.locator('select').select_option("desk")
+        assert not f.locator('[name="height"]').is_visible()
+        f.locator('[name="width"]').fill("80")
+        f.locator('[name="depth"]').fill("18")
+        assert "5 cm short" in out.inner_text() and "wider furniture" in out.inner_text()
+        f.locator('[name="depth"]').fill("-1")
+        assert "valid numbers" in out.inner_text()
+    elif path.endswith("how-to-choose/"):
+        demo = page.locator("#tv-demo")
+        for box in demo.locator('input[type=checkbox]').all():
+            box.check()
+        assert "5 of 5" in demo.locator("output").inner_text()
+        demo.locator('button').click()
+        page.wait_for_function("document.querySelector('#tv-demo progress').value === 0")
+        bill = page.locator('#tv-bill')
+        for name, v in dict(Aprice=50000, Aextra=1000, Aunits=120, Bprice=49000, Bextra=0, Bunits=200, tariff=8).items():
+            bill.locator(f'[name="{name}"]').fill(str(v))
+        bill.locator("button").click()
+        out = bill.locator("output")
+        assert "TV A costs ₹1,200 less" in out.inner_text(), out.inner_text()
+        bill.locator('[name="tariff"]').fill("0")
+        assert "TV B costs ₹2,000 less" in out.inner_text()
+        bill.locator('[name="tariff"]').fill("5")
+        assert "equal" in out.inner_text()
+        bill.locator('[name="Bextra"]').fill("")
+        assert "equal" not in out.inner_text()
+    elif path.endswith("tv-size-calculator/"):
+        display = page.locator('#recommended')
+        assert "55" in display.inner_text()
+        assert page.locator('[data-angle="75"]').inner_text() == "38°"
+        page.locator('#wallW').fill('3')
+        assert display.inner_text() == "—" and not page.locator("#room").is_visible()
+        page.locator('#wallW').fill('4')
+        assert "32" in display.inner_text()
+        page.locator('#wallW').fill('20')
+        assert display.inner_text() == "—"
+        page.locator('#wallW').fill('10')
+        page.locator('#distance').fill('10')
+        assert "65" in display.inner_text()
+        assert page.locator('[data-angle="75"]').inner_text() == "30°"
+        page.locator('#distance').fill('')
+        assert display.inner_text() == "—"
+        page.locator('#distance').fill('8')
+    else:
+        page.locator("#tv-watch summary").last.click()
+        page.locator("#tv-watch details").last.locator(".tr-link").click()
+        page.wait_for_selector('#tv-compare:not([hidden])', timeout=4000)
+        text = page.locator("#tv-compare").inner_text()
+        assert "C6K" in text and "XR80M2" in text, text[:200]
+
+
+def check_room_tools(page, url, width):
+    for path, section in PAGES.items():
+        page.goto(url + path, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_selector(section, timeout=5000)
+        assert page.locator("h1").count() == 1, path
+        assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coupon-world.in/" + path, path
+        assert "noindex" not in page.locator('meta[name="robots"]').get_attribute("content"), path
+        check_controls(page, path)
+        overflow = page.locator(".tv-room").evaluate_all(
+            "els => els.filter(e => e.scrollWidth > e.clientWidth + 2).map(e => e.id)")
+        assert not overflow, (width, path, overflow)
+    print(f"PASS {width}px TV routes, room geometry, showroom checklist, power costs and comparison")

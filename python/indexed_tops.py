@@ -101,6 +101,7 @@ def gaming(root: Path) -> None:
 
 def tv_hub(root: Path, hi: bool) -> None:
     from python.tv_50_live_page import load_50_rows
+    from python import tv_buying_checks
     count = Counter(int(r["size"]) for r in load_50_rows())
     pre = "/hi" if hi else ""
     path = _file(root, pre + "/tvs/")
@@ -131,7 +132,8 @@ def tv_hub(root: Path, hi: bool) -> None:
     h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", markup, re.S).group(1)).strip()
     assert old_title and "64" in old_title, "TV hub title changed"
     markup = price_heading(lower_prices(retitle(markup, title, text, h1), landmark), hi)
-    path.write_text(_after_hero(markup, _block(head, body)), "utf-8")
+    markup = _after_hero(markup, _block(head, body) + tv_buying_checks.hub(hi))
+    path.write_text(tv_buying_checks.assets(markup, interactive=False), "utf-8")
 
 
 def earbuds(root: Path) -> None:

@@ -52,9 +52,9 @@ SIZE_CHECKS_EN = {
     32: ("HD (1366×768) is common at 32 inches. Compare Full HD if you sit close or read text on the TV.",
          "Check that the smart OS has your OTT apps (Hotstar, Prime Video, YouTube).",
          "If you will wall-mount it, ask the retailer whether the bracket is in the box."),
-    42: ("Distance: at 4 ft (1.3 m) a 42-inch screen fills about 40° of your view, cinema-like; at 6 ft about 28°. Sit farther than 7 ft and it will look small — compare 48 or 55 inch.",
-         "Native refresh (120 Hz) and the maximum VRR figure (144 or 165 Hz) are different things. 4K 120 Hz is enough for a PS5; 144/165 Hz helps PC gaming.",
-         "With the stand it is 93.2 cm wide and 17 cm deep (LG figures); your table should be larger. 42 inches is the screen diagonal, not the stand width."),
+    42: ("At 4 ft (1.22 m) a 42-inch screen fills about 42° of your view. At 6 ft it fills about 29°. Beyond 7 ft, compare 48 or 55 inches.",
+         "Check the full India suffix on an older C3, C4 or C5. Ask for a dated invoice and panel coverage in writing.",
+         "If the desk is close, test your own document and game menus from the chair before committing to a TV."),
     43: ("43-inch TVs come in both 4K and Full HD; closer than 6 ft, 4K is visibly sharper.",
          "Look for at least 2 HDMI ports — one for the set-top box, one for a soundbar or console.",
          "Clear sound matters more than speaker watts; 20–24 W is usually enough for a small room."),
@@ -309,6 +309,19 @@ def card(row, index, lang="en", *, show_store_notes=False):
     dialog_id = f"tv-spec-{index}"
     pending = (f'<span class="pending">{T(lang, "Not yet verified", "जाँच बाकी")}</span>'
                if row.get("status") == "Review required" or not clean(row.get("official")) else "")
+    # Source labels keep a retailer listing distinct from maker confirmation.
+    if int(row["size"]) == 75:
+        from python import tv_buying_checks
+        proof = {"75NU885": ("LG India · 75NU885BPLA", tv_buying_checks.LG75),
+                 "75V6B": ("Croma · 75V6B", tv_buying_checks.TCL_RETAIL),
+                 "L75MB-APIN": ("Reliance Digital · L75MB-APIN", tv_buying_checks.MI_RETAIL)}.get(row.get("code"))
+        if proof:
+            # Keep the catalogue compact. The size page carries the full evidence.
+            if show_store_notes:
+                source_label = esc(proof[0].split(" · ")[0])
+                pending = f'<a href="{localized("/tvs/75-inch/", lang)}#tv-75-choices">{source_label}</a>'
+            else:
+                pending = tv_buying_checks.source(proof[1], proof[0])
     existing = REVIEWED_CODES.get((row["brand"], row.get("code")))
     dialog = spec_popup(dialog_id, name, existing, row.get("code")) if lang == "en" and (existing or row.get("code") in XIAOMI_REVIEW) else ""
     # Single-quoted attribute: JSON double quotes need no entity escaping, which keeps the hub under its size budget.
@@ -1065,6 +1078,11 @@ def publish_sizes(destination, rows, lang="en"):
             )
         checks = "".join(f"<li>{esc(item)}</li>" for item in check_items)
         quick = compare_55_examples(matches, lang) if size == 55 else compare_42_prices(matches, lang) if size == 42 else ""
+        if lang == "en" and size == 42:
+            from python import tv_buying_checks
+            quick = tv_buying_checks.desk() + quick
+            title = "42-inch OLED TV in India: desk fit, prices and 48-inch comparison"
+            description = "Compare LG 42-inch OLED TVs in India. Check the 42 and 48-inch C6 against your cabinet or desk, then compare dated prices, sound and gaming."
         if lang == "hi":
             body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'
@@ -1086,6 +1104,9 @@ def publish_sizes(destination, rows, lang="en"):
                     f'<h2>Frequently asked questions</h2>{visible_faq}<nav aria-label="Other sizes">Other sizes: {others}</nav>'
                     '<footer><p>Coupon World takes part in affiliate programmes, including Amazon Associates. As an Amazon Associate I earn from qualifying purchases.</p></footer>')
         grid = size32_grid(matches, lang) if size == 32 else f'<div class="tv-grid">{"".join(card(row, 900 + i, lang) for i, row in enumerate(matches))}</div>'
-        target.write_text(head(title, description, path, schema, noindex=len(matches) < 3, lang=lang, base_path=base) +
+        header = head(title, description, path, schema, noindex=len(matches) < 3, lang=lang, base_path=base)
+        if lang == "en" and size == 42:
+            header = tv_buying_checks.assets(header)
+        target.write_text(header +
             f'<body><main class="tv-shell"><nav><a href="/">Coupon World</a> · <a href="{localized("/tvs/", lang)}">{T(lang, "Compare all TVs", "सभी TV की तुलना करें")}</a> · {lang_switch(base, lang)}</nav>'
             + body + tv_graphic_note(lang) + grid + foot + '</main></body></html>', encoding="utf-8")
