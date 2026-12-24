@@ -136,8 +136,9 @@ class TVPickerRelease(unittest.TestCase):
             self.assertIn(f"PIN 110001 · {label}", tcl)
             self.assertIn(f"PIN 400049 · {label}", tcl)
             sony = card(rows["K-55XR35M2"], 0, lang, show_store_notes=True)
-            self.assertEqual(sony.count(label), 1)
-            self.assertIn(f"PIN 110001 · {label}", sony)
+            # Last seen on the public page without a PIN, so no PIN claim is made.
+            self.assertEqual(sony.count(label), 0)
+            self.assertNotIn("PIN 110001", sony)
             self.assertIn("PIN 400049</p>", sony)
         for lang in ("en", "hi"):
             page = detail_page(rows["OLED55G6PLA"], list(rows.values()), "", lang)
