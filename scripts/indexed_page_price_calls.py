@@ -64,7 +64,7 @@ def run(client, start: int, limit: int, pause=time.sleep) -> int:
             pause(2)
             continue
         failed = 0
-        hits = [x for x in items if isinstance(x, dict) and matches(str(x.get("name")), words)]
+        hits = [x for x in items if isinstance(x, dict) and matches(f"{x.get('name')} {x.get('quantity')}", words)]
         print(f"ASK {number} {query} | {len(items)} listings, {len(hits)} match | {seen[:16]}", flush=True)
         for x in hits or items[:4]:
             print("  " + ("HIT " if hits else "OTHER ") + json.dumps(
