@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One hand-started, capped price check for the products on the indexed pages.
 
-One Flipkart search per product at PIN 110001. Prints the matching listings to
+One Flipkart or Amazon search per product at PIN 110001. Prints the matching listings to
 the run log for review; it writes nothing to the site or the catalogue.
 """
 from __future__ import annotations
@@ -48,12 +48,12 @@ def matches(title: str, words: str) -> bool:
     return bool(re.search(r"(?<![a-z0-9])" + re.escape(words) if words[0].isalpha() else re.escape(words), title.lower()))
 
 
-def run(client, start: int, limit: int, pause=time.sleep) -> int:
+def run(client, start: int, limit: int, pause=time.sleep, platform: str = "Flipkart") -> int:
     calls = failed = 0
     for number, (query, words) in list(enumerate(TARGETS, 1))[start - 1:start - 1 + limit]:
         calls += 1
         try:
-            payload, seen = client.search(query)
+            payload, seen = client.fetch_observation("search", platform, q=query)
             items = payload["data"]["products"]
         except Exception as error:  # one failure is reported; two in a row or a refusal stop the run
             code = error.code if isinstance(error, HTTPError) else ""
@@ -65,7 +65,7 @@ def run(client, start: int, limit: int, pause=time.sleep) -> int:
             continue
         failed = 0
         hits = [x for x in items if isinstance(x, dict) and matches(f"{x.get('name')} {x.get('quantity')}", words)]
-        print(f"ASK {number} {query} | {len(items)} listings, {len(hits)} match | {seen[:16]}", flush=True)
+        print(f"ASK {number} {platform} {query} | {len(items)} listings, {len(hits)} match | {seen[:16]}", flush=True)
         for x in hits or items[:4]:
             print("  " + ("HIT " if hits else "OTHER ") + json.dumps(
                 [x.get("id"), x.get("name"), x.get("quantity"), x.get("offer_price"), x.get("available")], ensure_ascii=False), flush=True)
@@ -78,7 +78,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--max-calls", type=int, required=True)
+    parser.add_argument("--platform", choices=("Flipkart", "Amazon"), default="Flipkart")
     args = parser.parse_args()
     if not (1 <= args.start <= len(TARGETS) and 1 <= args.max_calls <= len(TARGETS)):
         parser.error(f"start and max-calls must be 1..{len(TARGETS)}")
-    run(QuickCommerceFlipkartConnector(pincode="110001"), args.start, args.max_calls)
+    run(QuickCommerceFlipkartConnector(pincode="110001"), args.start, args.max_calls, platform=args.platform)
