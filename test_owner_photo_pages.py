@@ -106,6 +106,9 @@ class OwnerPhotoPagesTests(unittest.TestCase):
             ("samsung|galaxy a27 5g", "samsung-galaxy-a27-5g", ("phones/samsung-galaxy-a27-5g", "hi/phones/samsung-galaxy-a27-5g")),
             ("samsung|galaxy a17 5g", "samsung-galaxy-a17-5g", ("phones/india-sales-coverage-2026/samsung-galaxy-a17-5g",)),
             ("page|vivo-v80-fe", "vivo-v80-fe", ("phones/vivo-v80-fe",)),
+            ("motorola|signature 27", "motorola-signature-27", ("phones/new-india-mobiles/motorola-signature-27",)),
+            ("page|redmi-note-17-pro-5g", "redmi-note-17-pro-5g", ("phones/redmi-note-17-pro-5g",)),
+            ("page|redmi-note-17-pro-max-5g", "redmi-note-17-pro-max-5g", ("phones/redmi-note-17-pro-max-5g",)),
         ):
             row = owners[key]
             for page in pages:

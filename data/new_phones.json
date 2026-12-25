@@ -1,5 +1,5 @@
 {
-  "how_to": "Add one object to 'phones' for each phone launched in India. The page, both lists, search, filters, comparison and voice answers are made from it. Copy figures with units from the maker's India page; leave out anything the maker does not state.",
+  "how_to": "Add one object to 'phones' for each phone launched in India. The page, both lists, search, filters, comparison and voice answers are made from it. Copy figures with units from the maker's India page; leave out anything the maker does not state. Optional for a fuller page: buy, skip, versions, faqs (question, answer, source page) and sources (specification label to page, when a figure is not on the maker's page).",
   "example": {
     "name": "Brand Model 5G",
     "brand": "Brand",
@@ -42,7 +42,331 @@
         "Network": "5G",
         "Software / security support": "OriginOS 7.0 on Android 17; 6 years of security updates",
         "In the box": "Phone, charger, USB cable, eject tool, phone case, protective film (applied), warranty card"
-      }
+      },
+      "buy": [
+        "You want a big battery in a 6.59-inch phone: 7,000 mAh with 90 W charging.",
+        "You take a lot of selfies and group photos: the front and ultrawide cameras are both 50 MP."
+      ],
+      "skip": [
+        "You need a zoom camera. vivo lists a main camera and an ultrawide on the back.",
+        "You are choosing for speed alone. Compare the processor with other phones at this price first."
+      ],
+      "faqs": [
+        [
+          "Is the charger in the box?",
+          "Yes. vivo India lists the phone, charger, USB cable, a case and an applied screen film.",
+          "https://www.vivo.com/in/products/param/v80-fe"
+        ],
+        [
+          "Does the vivo V80 FE have a zoom camera?",
+          "No separate telephoto is listed. The back has a 50 MP main camera and a 50 MP ultrawide.",
+          "https://www.vivo.com/in/products/param/v80-fe"
+        ],
+        [
+          "How long will it get updates?",
+          "vivo India lists six years of security updates.",
+          "https://www.vivo.com/in/products/param/v80-fe"
+        ]
+      ]
+    },
+    {
+      "name": "Redmi Note 17 Pro 5G",
+      "brand": "Redmi",
+      "maker_url": "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/",
+      "checked_on": "2026-12-25",
+      "launch_date": "2026-09-15",
+      "specs": {
+        "Processor": "Snapdragon 6s Gen 4",
+        "Display": "6.83-inch flat AMOLED, 2772 × 1280, up to 120 Hz",
+        "Peak brightness": "3500 nits",
+        "Battery": "9000 mAh typical",
+        "Main camera": "50 MP with OIS",
+        "Rear cameras": "50 MP main + 8 MP ultrawide",
+        "Rear ultrawide": "8 MP",
+        "Optical stabilization": "OIS on the main camera",
+        "Rear video": "Up to 1080p at 30 fps",
+        "Front camera": "16 MP",
+        "Wired charging": "Up to 67 W",
+        "Reverse charging": "Up to 22.5 W, wired",
+        "Ingress protection": "IP66 / IP68 / IP69 / IP69K",
+        "RAM and storage": "8 GB + 128 GB; 8 GB + 256 GB",
+        "RAM type": "LPDDR4X",
+        "Storage type": "UFS 2.2 on 128 GB; UFS 3.1 on 256 GB",
+        "Network": "5G",
+        "Wi-Fi and Bluetooth": "Dual-band Wi-Fi 5; Bluetooth 5.1",
+        "Fingerprint": "Optical, in the display",
+        "Size and weight": "163.45 × 78.27 × 8.6 mm; 226 g",
+        "Colours": "Purple Vibe, Cloud Blue, Stealth Black",
+        "Software / security support": "HyperOS 3 on Android 16; 6 years of security updates",
+        "In the box": "Phone, 67 W adapter, USB-C cable, SIM tool, protective case, quick start guide with warranty card"
+      },
+      "sources": {
+        "Software / security support": "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html"
+      },
+      "buy": [
+        "You want a very large battery: 9,000 mAh, with the 67 W charger in the box.",
+        "You want high water and dust ratings and a flat 120 Hz AMOLED screen."
+      ],
+      "skip": [
+        "You record a lot of video. Xiaomi lists rear video only up to 1080p at 30 fps.",
+        "You want a light phone. This one weighs 226 g."
+      ],
+      "versions": {
+        "list": [
+          "8 GB + 128 GB: launched at ₹36,999",
+          "8 GB + 256 GB: launched at ₹39,999"
+        ],
+        "note": "The 256 GB version also has faster UFS 3.1 storage; the 128 GB version uses UFS 2.2. These are September 2026 launch prices, not today’s price.",
+        "source": "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html"
+      },
+      "faqs": [
+        [
+          "Can the Redmi Note 17 Pro record 4K video?",
+          "Not according to Xiaomi India’s specification page. It lists rear and front video up to 1080p at 30 fps.",
+          "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+        ],
+        [
+          "Is the charger in the box?",
+          "Yes. Xiaomi lists a 67 W adapter and a USB-C cable for this phone.",
+          "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+        ],
+        [
+          "Is the battery 9,000 mAh or 8,340 mAh?",
+          "Xiaomi India’s specification section states 9,000 mAh typical. The 8,340 mAh figure still appears in that page’s summary text.",
+          "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+        ],
+        [
+          "How long will it get updates?",
+          "Digit reported four years of Android updates and six years of security updates at the India launch.",
+          "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html"
+        ]
+      ]
+    },
+    {
+      "name": "Redmi Note 17 Pro Max 5G",
+      "brand": "Redmi",
+      "maker_url": "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/",
+      "checked_on": "2026-12-25",
+      "launch_date": "2026-09-15",
+      "specs": {
+        "Processor": "Snapdragon 6 Gen 5",
+        "Display": "6.83-inch flat AMOLED, 2772 × 1280, up to 120 Hz",
+        "Peak brightness": "3500 nits",
+        "Battery": "10000 mAh typical",
+        "Main camera": "50 MP with OIS",
+        "Rear cameras": "50 MP main + 8 MP ultrawide",
+        "Rear ultrawide": "8 MP",
+        "Optical stabilization": "OIS on the main camera",
+        "Rear video": "Up to 4K at 30 fps",
+        "Front camera": "32 MP",
+        "Wired charging": "Up to 100 W",
+        "Reverse charging": "Up to 27 W, wired",
+        "Ingress protection": "IP66 / IP68 / IP69 / IP69K",
+        "RAM and storage": "8 GB + 256 GB; 12 GB + 256 GB",
+        "RAM type": "LPDDR5X",
+        "Storage type": "UFS 4.1",
+        "Network": "5G",
+        "Wi-Fi and Bluetooth": "Dual-band Wi-Fi 5; Bluetooth 6.0",
+        "Fingerprint": "In the display",
+        "Size and weight": "163.44 × 78.27 × 8.57 to 8.65 mm; 229 g",
+        "Colours": "Stealth Black, Matcha Green, Secret Sunrise",
+        "Software / security support": "HyperOS 3 on Android 16; 6 years of security updates",
+        "In the box": "Phone, 100 W adapter, USB-C cable, SIM tool, protective case, quick start guide with warranty card"
+      },
+      "sources": {
+        "Software / security support": "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html",
+        "RAM and storage": "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html"
+      },
+      "buy": [
+        "Battery size matters most: 10,000 mAh with a 100 W charger in the box.",
+        "You want 4K video from both the front and rear cameras, which the Note 17 Pro does not list."
+      ],
+      "skip": [
+        "You need a zoom camera. The second rear camera is an 8 MP ultrawide.",
+        "You want a light phone. This one weighs 229 g."
+      ],
+      "versions": {
+        "list": [
+          "8 GB + 256 GB: launched at ₹49,999",
+          "12 GB + 256 GB: launched at ₹55,999"
+        ],
+        "note": "Both have the same storage, so the extra money buys RAM only. These are September 2026 launch prices, not today’s price.",
+        "source": "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html"
+      },
+      "faqs": [
+        [
+          "Redmi Note 17 Pro or Pro Max: what is different?",
+          "The Pro Max has the Snapdragon 6 Gen 5, a 10,000 mAh battery, 100 W charging, a 32 MP selfie camera and 4K video. The Pro has the Snapdragon 6s Gen 4, 9,000 mAh, 67 W, 16 MP and 1080p video.",
+          "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+        ],
+        [
+          "Is the 100 W charger in the box?",
+          "Yes. Xiaomi India lists the adapter in the pack. Actual charging speed varies.",
+          "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+        ],
+        [
+          "Does it have a zoom camera?",
+          "No. Xiaomi lists a 50 MP main camera and an 8 MP ultrawide on the back.",
+          "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+        ],
+        [
+          "How long will it get updates?",
+          "Digit reported four years of Android updates and six years of security updates at the India launch.",
+          "https://www.digit.in/news/mobile-phones/redmi-note-17-pro-and-redmi-note-17-pro-max-launched-in-india-check-price-specs-offers-and-more.html"
+        ]
+      ]
+    },
+    {
+      "name": "OPPO Find X9 Ultra",
+      "brand": "OPPO",
+      "maker_url": "https://www.oppo.com/in/smartphones/series-find-x/find-x9-ultra/specs/",
+      "checked_on": "2026-12-25",
+      "launch_date": "2026-05-21",
+      "specs": {
+        "Processor": "Snapdragon 8 Elite Gen 5",
+        "Graphics": "Adreno 840",
+        "Display": "6.82-inch AMOLED, 3168 × 1440, up to 120 Hz",
+        "Battery": "7050 mAh typical",
+        "Main camera": "200 MP with OIS",
+        "Rear cameras": "200 MP main + 200 MP telephoto + 50 MP ultra-telephoto + 50 MP ultrawide",
+        "Rear ultrawide": "50 MP",
+        "Telephoto cameras": "200 MP f/2.2 with OIS; 50 MP f/3.5 with OIS",
+        "Optical stabilization": "OIS on the main and both telephoto cameras",
+        "Rear video": "Up to 8K at 30 fps; 4K up to 120 fps",
+        "Front camera": "50 MP",
+        "Wired charging": "Up to 100 W",
+        "Wireless charging": "Up to 50 W",
+        "Ingress protection": "IP66 / IP68 / IP69",
+        "RAM and storage": "12 GB + 512 GB",
+        "RAM type": "LPDDR5X",
+        "Storage type": "UFS 4.1",
+        "Memory card slot": "No",
+        "SIM": "Nano-SIM + eSIM",
+        "Network": "5G",
+        "Wi-Fi and Bluetooth": "Wi-Fi 7; Bluetooth 6.0",
+        "Size and weight": "163.2 × 77.0 × 8.7 mm, 235 g (Canyon Orange); 9.1 mm, 236 g (Tundra Umber)",
+        "Colours": "Canyon Orange, Tundra Umber",
+        "Software / security support": "ColorOS 16; 6 years of security updates",
+        "In the box": "Phone, charger, USB cable, SIM tool, protective case, quick guide"
+      },
+      "sources": {
+        "Display": "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/",
+        "Ingress protection": "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/",
+        "Software / security support": "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/"
+      },
+      "buy": [
+        "Zoom photos matter to you: it has two separate telephoto cameras, both with OIS.",
+        "You want fast wired and wireless charging in a flagship: 100 W and 50 W."
+      ],
+      "skip": [
+        "You want a choice of cheaper storage. India gets only 12 GB + 512 GB.",
+        "You want a light phone. It weighs about 235 g."
+      ],
+      "versions": {
+        "list": [
+          "12 GB + 512 GB: the only India version"
+        ],
+        "source": "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/"
+      },
+      "faqs": [
+        [
+          "Is the charger in the box?",
+          "OPPO India lists a charger and a USB cable in the pack.",
+          "https://www.oppo.com/in/smartphones/series-find-x/find-x9-ultra/specs/"
+        ],
+        [
+          "Is the screen 120 Hz or 144 Hz?",
+          "OPPO India lists 1 to 120 Hz for normal use. It reaches 144 Hz only in some games.",
+          "https://www.oppo.com/in/smartphones/series-find-x/find-x9-ultra/specs/"
+        ],
+        [
+          "Does it take a memory card?",
+          "No. OPPO lists 512 GB of storage and no microSD slot.",
+          "https://www.oppo.com/in/smartphones/series-find-x/find-x9-ultra/specs/"
+        ],
+        [
+          "Does it support eSIM?",
+          "Yes. OPPO India lists one Nano-SIM plus eSIM.",
+          "https://www.oppo.com/in/smartphones/series-find-x/find-x9-ultra/specs/"
+        ],
+        [
+          "How long will it get updates?",
+          "OPPO India promises five years of OS updates and six years of security updates.",
+          "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/"
+        ]
+      ]
+    },
+    {
+      "name": "POCO X8 Pro",
+      "brand": "POCO",
+      "maker_url": "https://www.mi.com/global/product/poco-x8-pro/specs/",
+      "checked_on": "2026-12-25",
+      "launch_date": "2026-03-17",
+      "specs": {
+        "Processor": "MediaTek Dimensity 8500-Ultra",
+        "Graphics": "Mali-G720 MC8",
+        "Display": "6.59-inch AMOLED, 2756 × 1268, up to 120 Hz",
+        "Display protection": "Corning Gorilla Glass 7i",
+        "Peak brightness": "3500 nits",
+        "Battery": "6500 mAh typical",
+        "Main camera": "50 MP with OIS",
+        "Rear cameras": "50 MP main + 8 MP ultrawide",
+        "Rear ultrawide": "8 MP",
+        "Optical stabilization": "OIS on the main camera",
+        "Front camera": "20 MP",
+        "Wired charging": "Up to 100 W",
+        "Reverse charging": "Up to 27 W, wired",
+        "Ingress protection": "IP68",
+        "RAM and storage": "8 GB + 256 GB; 12 GB + 256 GB",
+        "RAM type": "LPDDR5X",
+        "Storage type": "UFS 4.1",
+        "Network": "5G",
+        "SIM": "Dual Nano-SIM",
+        "Size and weight": "157.53 × 75.19 × 8.38 mm; 201.47 g",
+        "Software / security support": "HyperOS 3 on Android 16; 6 years of security updates"
+      },
+      "sources": {
+        "RAM and storage": "https://techlomedia.in/2026/03/poco-x8-pro-with-1-5k-amoled-display-dimensity-8500-ultra-and-6500mah-battery-launched-in-india-121809/",
+        "Software / security support": "https://techlomedia.in/2026/03/poco-x8-pro-with-1-5k-amoled-display-dimensity-8500-ultra-and-6500mah-battery-launched-in-india-121809/"
+      },
+      "buy": [
+        "You want a smaller phone with a fast chip: 6.59 inches with the Dimensity 8500-Ultra.",
+        "You want quick storage and charging: UFS 4.1 and up to 100 W."
+      ],
+      "skip": [
+        "You need a zoom camera. The second rear camera is an 8 MP ultrawide.",
+        "You want more than 256 GB. The India versions stop there."
+      ],
+      "versions": {
+        "list": [
+          "8 GB + 256 GB: launched at ₹32,999",
+          "12 GB + 256 GB: launched at ₹35,999"
+        ],
+        "note": "POCO’s global page also shows 512 GB versions that were not part of the India launch. These are March 2026 launch prices, not today’s price.",
+        "source": "https://techlomedia.in/2026/03/poco-x8-pro-with-1-5k-amoled-display-dimensity-8500-ultra-and-6500mah-battery-launched-in-india-121809/"
+      },
+      "faqs": [
+        [
+          "How is it different from the POCO X8 Pro Max?",
+          "The X8 Pro is the smaller one, with a 6.59-inch screen and the Dimensity 8500-Ultra. Check the exact name before you pay, because stores list both.",
+          "https://www.mi.com/global/product/poco-x8-pro/specs/"
+        ],
+        [
+          "Is the POCO X8 Pro waterproof?",
+          "No phone is fully waterproof. POCO lists IP68, tested in fresh water up to 1.5 m for up to 30 minutes.",
+          "https://www.mi.com/global/product/poco-x8-pro/specs/"
+        ],
+        [
+          "Is the charger in the box?",
+          "POCO’s global page lists an adapter but says box contents differ by region. Check the India listing before you buy.",
+          "https://www.mi.com/global/product/poco-x8-pro/specs/"
+        ],
+        [
+          "How long will it get updates?",
+          "Techlomedia reported four years of Android updates and six years of security updates at the India launch.",
+          "https://techlomedia.in/2026/03/poco-x8-pro-with-1-5k-amoled-display-dimensity-8500-ultra-and-6500mah-battery-launched-in-india-121809/"
+        ]
+      ]
     }
   ]
 }

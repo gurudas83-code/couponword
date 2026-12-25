@@ -63,6 +63,10 @@ def load(path: Path | None = None) -> list[dict]:
             raise ValueError(f"{name}: missing {', '.join(absent)}")
         if not {"mah", "chip", "main"} <= set(read(list(specs.items()))):
             raise ValueError(f"{name}: write figures with units, such as 6000 mAh and 50 MP")
+        pages = [*(entry.get("sources") or {}).values(), *(u for _, _, u in entry.get("faqs") or [])]
+        pages += [entry["versions"]["source"]] if entry.get("versions") else []
+        if any(urlsplit(u).scheme != "https" or not urlsplit(u).hostname for u in pages) or set(entry.get("sources") or {}) - set(specs):
+            raise ValueError(f"{name}: give an https page for each extra source, against a listed specification")
         if slug(name) in seen:
             raise ValueError(f"{name}: entered twice")
         seen.add(slug(name))
@@ -73,6 +77,30 @@ def rows() -> list[tuple[str, str, str, list[tuple[str, str]]]]:
     """(name, brand, page, headline facts) for the list of all phones."""
     return [(e["name"], e["brand"], route(e), [(k, str(e["specs"][k])) for k in REQUIRED]
              + ([("Network", e["specs"]["Network"])] if e["specs"].get("Network") else [])) for e in load()]
+
+
+def _source_label(entry: dict, url: str) -> str:
+    return "Maker's page" if url == entry["maker_url"] else (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def _advice(entry: dict) -> str:
+    """Optional buying advice, India versions and answers. Every answer names the page it came from."""
+    esc, name, out = html.escape, html.escape(entry["name"]), []
+    if entry.get("buy") and entry.get("skip"):
+        lists = "".join(f'<article><h3>{title}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in entry[key])}</ul></article>'
+                        for title, key in (("Buy it if", "buy"), ("Skip it if", "skip")))
+        out.append(f'<section id="buyer-verdict" class="cw-decision-lens"><h2>Who should buy the {name}, and who should skip it?</h2>'
+                   f'<div class="cw-final-decisions">{lists}</div></section>')
+    if versions := entry.get("versions"):
+        items = "".join(f"<li>{esc(v)}</li>" for v in versions["list"])
+        note = f'<p>{esc(versions["note"])}</p>' if versions.get("note") else ""
+        out.append(f'<section id="buyer-variants"><h2>India versions</h2><ul>{items}</ul>{note}'
+                   f'<p><a href="{esc(versions["source"])}" target="_blank" rel="nofollow noopener">{esc(_source_label(entry, versions["source"]))}</a></p></section>')
+    if entry.get("faqs"):
+        items = "".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)} <a href="{esc(u)}" target="_blank" rel="nofollow noopener">'
+                        f'{esc(_source_label(entry, u))}</a>.</p></details>' for q, a, u in entry["faqs"])
+        out.append(f'<section id="buyer-faq"><h2>Questions buyers ask</h2>{items}</section>')
+    return "".join(out)
 
 
 def launches() -> list[dict]:
@@ -95,14 +123,15 @@ def publish(output: Path) -> int:
         if target.exists():
             raise ValueError(f"{name} already has a page; edit that phone instead")
         specs, esc = entry["specs"], html.escape
-        sheet = render([{"key": "", "label": k, "value": v, "source": entry["maker_url"], "source_label": "Maker's page"}
-                        for k, v in specs.items()])
+        used = entry.get("sources") or {}
+        sheet = render([{"key": "", "label": k, "value": v, "source": used.get(k, entry["maker_url"]),
+                         "source_label": _source_label(entry, used.get(k, entry["maker_url"]))} for k, v in specs.items()])
         launch = f'<p>India launch: <time datetime="{entry["launch_date"]}">{entry["launch_date"]}</time></p>' if entry.get("launch_date") else ""
         body = (f'<article class="hero"><h1>{esc(name)} specifications in India</h1>'
                 f'<p>{esc(name)}: {esc(str(specs["Display"]))}, {esc(str(specs["Processor"]))}, {esc(str(specs["Battery"]))} and {esc(str(specs["Main camera"]))}.</p>{launch}'
                 f'<p>Read on <a href="{esc(entry["maker_url"])}" target="_blank" rel="nofollow noopener">the maker’s page</a> on '
                 f'<time datetime="{entry["checked_on"]}">{entry["checked_on"]}</time>. We have not tested this phone, and we show no price until one is checked at a store.</p></article>'
-                f'<section><h2>{esc(name)} full specifications</h2>{sheet}</section>'
+                f'{_advice(entry)}<section><h2>{esc(name)} full specifications</h2>{sheet}</section>'
                 f'<section><h2>Before you buy</h2><p>Check the exact RAM and storage, the box contents, the seller and the final price for your PIN code on the store page.</p>'
                 f'<p><a href="/phones/all/#{slug(name)}">Compare {esc(name)} with other phones</a></p></section>')
         description = f'{name} specifications for India from the maker: {specs["Processor"]}, {specs["Battery"]}, {specs["Main camera"]}.'[:155]
