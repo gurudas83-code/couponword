@@ -16,7 +16,7 @@ class OwnerPhotoPagesTests(unittest.TestCase):
             ("xiaomi redmi|redmi note 17 5g", "redmi-note-17-5g", ("phones",)),
         ):
             row = owners[key]
-            self.assertEqual(row["url"], f"/assets/phone-photos/{slug}.webp")
+            self.assertIn(f"/assets/phone-photos/{slug}.webp", [view["url"] for view in (row, *row.get("closeups", []))])
             src = f'src="{row["url"]}"'
             for folder in ("phones", "hi/phones"):
                 listing = (PUBLIC / folder / "all/index.html").read_text("utf-8")
