@@ -259,8 +259,8 @@ def lang_switch(path, lang):
     return f'<a class="lang-switch" href="{target}" hreflang="{other}" lang="{other}">{T(lang, "हिंदी में पढ़ें", "Read in English")}</a>'
 
 
-def head(title, description, canonical, schema=None, *, noindex=False, lang="hi", base_path=None):
-    structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c") if schema else ""
+def head(title, description, canonical, schema=None, *, noindex=False, lang="hi", base_path=None, compact_schema=False):
+    structured = json.dumps(schema, ensure_ascii=False, separators=(",", ":") if compact_schema else None).replace("<", "\\u003c") if schema else ""
     alternates = ""
     if base_path:
         alternates = (f'<link rel="alternate" hreflang="en-IN" href="{SITE}{base_path}">'
@@ -366,7 +366,7 @@ def card(row, index, lang="en", *, show_store_notes=False):
 def research_payload():
     """Machine-readable reviewed records that scripts/quality_audit.py verifies on the hub."""
     records = category_records()
-    payload = json.dumps({"category": "tvs", "records": records}, ensure_ascii=False).replace("<", "\\u003c").replace("&", "\\u0026")
+    payload = json.dumps({"category": "tvs", "records": records}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("&", "\\u0026")
     anchors = "".join(f'<span data-model="{esc(record["slug"])}" hidden></span>' for record in records)
     return anchors + f'<script type="application/json" id="cr-payload">{payload}</script>' + compatibility_block(records)
 
@@ -449,6 +449,20 @@ def gaming_quick_table(rows):
             f'<tbody>{lines}</tbody></table></div></section>')
 
 
+def room_size_example():
+    return ('<section class="tv-tools" aria-labelledby="tv-seven-foot">'
+            '<h2 id="tv-seven-foot">43 or 55 inches at 7 feet?</h2>'
+            '<p>Start with 55 inches for a bigger picture: about 32° of your view versus 25° for 43 inches. '
+            'For DTH, try your usual channel on both from the same seat.</p>'
+            '<ul><li><strong>100 cm cabinet opening:</strong> 55-inch screen alone is about 122 cm wide, so it cannot fit. '
+            'A 43-inch screen is about 95 cm; check the full body, stand and clearance.</li>'
+            '<li><strong>Budget:</strong> Add confirmed delivery and fitting to each TV quote. '
+            'If only the 43-inch fits that total, do not judge by the TV price alone.</li></ul>'
+            '<p><a href="/tvs/43-inch/">43-inch TVs</a> · <a href="/tvs/55-inch/">55-inch TVs</a> · '
+            '<a href="/tvs/tv-size-calculator/">Other distances</a> · '
+            '<a href="https://www.rtings.com/tv/reviews/by-size/size-to-distance-relationship">Angle method</a></p></section>')
+
+
 def page(rows, updated, lang="en"):
     hub = localized("/tvs/", lang)
     uses = USES if lang == "hi" else USES_EN
@@ -479,7 +493,7 @@ def page(rows, updated, lang="en"):
     calc, guide = localized("/tvs/tv-size-calculator/", lang), "/tvs/how-to-choose/"
     extra = research_payload() if lang == "en" else ""
     panel_buttons, panel_options = panel_choices(rows, lang)
-    return head(title, description, hub, schema, lang=lang, base_path="/tvs/") + f'''<body><main class="tv-shell tv-studio">
+    return head(title, description, hub, schema, lang=lang, base_path="/tvs/", compact_schema=(lang == "en")) + f'''<body><main class="tv-shell tv-studio">
 <nav class="tv-top-nav"><a href="/">Coupon World</a> · <a href="{calc}">{T(lang, "TV size calculator", "TV साइज़ कैलकुलेटर")}</a> · <a href="{guide}">{T(lang, "TV buying guide", "TV खरीद गाइड (English)")}</a> · {lang_switch("/tvs/", lang)}</nav>
 <section class="hero tv-studio-hero"><div class="tv-studio-copy">
 <p class="tv-kicker">{T(lang, "COUPON WORLD / TV CATALOGUE", "COUPON WORLD / TV कैटलॉग")}</p>
@@ -488,7 +502,7 @@ def page(rows, updated, lang="en"):
 <nav class="actions"><a href="#picker">{T(lang, "Browse by screen size", "स्क्रीन साइज़ से देखें")}</a><a href="#panel-picker">{T(lang, "Browse by panel", "पैनल से देखें")}</a></nav>
 <div class="tv-hero-meta"><span>{count} {T(lang, "models", "मॉडल")}</span><span>32″–100″</span><a href="{calc}">{T(lang, "Size calculator ↗", "साइज़ कैलकुलेटर ↗")}</a></div>
 </div>{TV_ART_HI if lang == "hi" else TV_ART}</section>
-{gaming_quick_table(rows) if lang == "en" else ""}
+{(room_size_example() + chr(10) + gaming_quick_table(rows)) if lang == "en" else ""}
 <section id="picker" aria-labelledby="catalogue-heading">
 <p class="tv-kicker">{T(lang, "THE TV COLLECTION", "TV कलेक्शन")}</p>
 <h2 id="catalogue-heading" tabindex="-1">{T(lang, "Choose your exact screen size", "स्क्रीन का एक्ज़ैक्ट साइज़ चुनें")}</h2>
