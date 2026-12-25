@@ -40,6 +40,7 @@ TARGETS = (
     ("Xiaomi S Mini LED 75 L75MC-IN", "l75mc"), ("Xiaomi 75 inch L75MB-APIN", "l75mb"),
     ("OnePlus Nord Buds 3r", "nord buds 3r"), ("realme Buds Air 8", "buds air 8"), ("OnePlus Buds 4", "buds 4"),
     ("OnePlus Buds 3", "buds 3"), ("realme NARZO 100 Lite 5G", "narzo 100 lite"),
+    ("Samsung Galaxy A17 5G 6GB 128GB", "a17"), ("Redmi 15 5G 8GB 256GB", "redmi 15 5g"), ("iQOO Z10x 5G 6GB 128GB", "z10x"),
 )
 PAID_STOP = (401, 402, 403, 429)
 
