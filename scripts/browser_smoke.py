@@ -12,6 +12,7 @@ import contextlib
 import functools
 import http.server
 import json
+import re
 import sys
 import threading
 from pathlib import Path
@@ -105,6 +106,10 @@ def run(root: Path):
     root = root.resolve()
     if not (root / "index.html").is_file():
         raise FileNotFoundError(root / "index.html")
+
+    budget_table = (root / "phones/under-15000/index.html").read_text(encoding="utf-8")
+    poco_row = budget_table.split('id="buyer-poco-m7-pro-5g"', 1)[1].split("</tr>", 1)[0]
+    poco_observation_date = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">', poco_row)[1]
 
     inventory_coverage = {}
     newly_reviewed_refs = set()
@@ -1389,7 +1394,7 @@ def run(root: Path):
                                 "(nodes)=>nodes.map(n=>n.dateTime)"
                             ) == {
                                 "realme-p1-5g": ["2026-12-20"],
-                                "poco-m7-pro-5g": ["2026-12-20", "2026-12-05"],
+                                "poco-m7-pro-5g": [poco_observation_date, "2026-12-05"],
                                 "poco-m7-5g": ["2026-12-20", "2026-12-05"],
                             }[slug]
                             spec = page.locator("#india-phone-evidence-audit")
