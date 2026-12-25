@@ -164,5 +164,45 @@
       },
       "/hi/phones/apple-iphone-17/": {}
     }
+  },
+  "samsung|galaxy a27 5g": {
+    "url": "/assets/phone-photos/samsung-galaxy-a27-5g-store.webp",
+    "width": 860,
+    "height": 1500,
+    "name": "Samsung Galaxy A27 5G",
+    "catalogue_photo": true,
+    "author": "Coupon World (in-store photo, 25 Dec 2026)",
+    "detail_routes": {
+      "/hi/phones/samsung-galaxy-a27-5g/": {}
+    }
+  },
+  "samsung|galaxy a17 5g": {
+    "url": "/assets/phone-photos/samsung-galaxy-a17-5g-store.webp",
+    "width": 860,
+    "height": 1596,
+    "name": "Samsung Galaxy A17 5G",
+    "detail_routes": {
+      "/phones/india-sales-coverage-2026/samsung-galaxy-a17-5g/": {}
+    }
+  },
+  "page|vivo-v80-fe": {
+    "url": "/assets/phone-photos/vivo-v80-fe.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "vivo V80 FE",
+    "alt": "Red back with two rear cameras, held in hand at a store",
+    "alt_hi": "स्टोर में हाथ में पकड़ा फ़ोन, लाल पिछला हिस्सा और दो रियर कैमरे",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/vivo-v80-fe-front.webp",
+        "width": 1000,
+        "height": 1335,
+        "alt": "Front of a store demo phone with the screen on",
+        "alt_hi": "स्टोर का डेमो फ़ोन, सामने की चालू स्क्रीन"
+      }
+    ],
+    "detail_routes": {
+      "/phones/vivo-v80-fe/": {}
+    }
   }
 }

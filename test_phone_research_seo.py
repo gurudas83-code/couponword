@@ -934,8 +934,8 @@ class ResearchSeoTests(unittest.TestCase):
             self.assertNotIn("/assets/phone-illustrations/original-generic-phone.svg", a3)
         a27 = (PUBLIC / "phones/samsung-galaxy-a27-5g/index.html").read_text()
         self.assertIn("itmd163cb888aa71", a27)
-        self.assertIn("samsung-galaxy-a27-5g.jpg", a27)
-        self.assertIn("JGBlue1509", a27)
+        self.assertIn("samsung-galaxy-a27-5g-store.webp", a27)
+        self.assertNotIn("JGBlue1509", a27)
 
     def test_redmi_a3x_buyer_block_keeps_india_language_parity(self):
         for prefix in ("", "hi/"):
@@ -1350,7 +1350,7 @@ class ResearchSeoTests(unittest.TestCase):
         for value in ('id="buyer-comparison"', 'MicroSD up to 2 TB', '4,860 mAh rated minimum',
                       'initial global launch', '6 GB + 128 GB', '8 GB + 256 GB',
                       'href="/phones/samsung-galaxy-a36-5g/"', 'href="/phones/samsung-galaxy-a35-5g/"',
-                      'Samsung+Galaxy+A27+5G+8GB+RAM+256GB+storage', 'creativecommons.org/licenses/by/4.0'):
+                      'Samsung+Galaxy+A27+5G+8GB+RAM+256GB+storage', 'Coupon World original photo'):
             self.assertIn(value, page)
         self.assertNotIn('"@type": "Offer"', page)
 

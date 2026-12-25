@@ -17,8 +17,8 @@ def load(root: Path = ROOT) -> dict:
         if not re.fullmatch(r"[a-z0-9+ -]+\|[a-z0-9+ -]+", key) or not row["name"].strip():
             raise ValueError(f"Invalid owner phone photo: {key}")
         closeups = row.get("closeups", [])
-        if closeups and (len(closeups) not in (1, 2) or not (row.get("catalogue_photo") or row.get("recent_page"))):
-            raise ValueError(f"Expected one or two close-ups for a catalogue or recent-phone photo: {key}")
+        if closeups and (len(closeups) not in (1, 2) or not (row.get("catalogue_photo") or row.get("recent_page") or row.get("detail_routes"))):
+            raise ValueError(f"Expected one or two close-ups for a photo that has a page: {key}")
         for image in [row, *closeups]:
             path = image["url"]
             if (not re.fullmatch(r"/assets/phone-photos/[a-z0-9-]+\.(?:jpg|jpeg|png|webp)", path)

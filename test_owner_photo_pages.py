@@ -99,6 +99,27 @@ class OwnerPhotoPagesTests(unittest.TestCase):
         for html in PUBLIC.rglob("*.html"):
             self.assertNotIn("recent-india-pairs/vivo-s2-fe", html.read_text("utf-8"), str(html))
 
+    @unittest.skipUnless((PUBLIC / "phones/all/index.html").is_file(), "build public/ first")
+    def test_christmas_store_photos_on_their_own_phones(self):
+        owners = load(ROOT)
+        for key, anchor, pages in (
+            ("samsung|galaxy a27 5g", "samsung-galaxy-a27-5g", ("phones/samsung-galaxy-a27-5g", "hi/phones/samsung-galaxy-a27-5g")),
+            ("samsung|galaxy a17 5g", "samsung-galaxy-a17-5g", ("phones/india-sales-coverage-2026/samsung-galaxy-a17-5g",)),
+            ("page|vivo-v80-fe", "vivo-v80-fe", ("phones/vivo-v80-fe",)),
+        ):
+            row = owners[key]
+            for page in pages:
+                html = (PUBLIC / page / "index.html").read_text("utf-8")
+                self.assertEqual(html.count('id="phone-photos"'), 1, page)
+                self.assertNotIn("/assets/new-mobile-art/", html, page)
+                for view in (row, *row.get("closeups", [])):
+                    self.assertEqual(html.count(f'src="{view["url"]}"'), 1, page)
+            for folder in ("phones", "hi/phones"):
+                listing = (PUBLIC / folder / "all/index.html").read_text("utf-8")
+                card = listing.split(f'id="{anchor}"', 1)[1].split("</article>", 1)[0]
+                self.assertIn(f'src="{row["url"]}"', card)
+                self.assertEqual(listing.count(f'src="{row["url"]}"'), 1)
+
     def test_single_model_asset_used_on_home_catalogue_and_detail(self):
         from python.front_price_photo import photos
         from python.phone_repository import OWNER_CARD_PHOTOS
