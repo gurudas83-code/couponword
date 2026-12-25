@@ -1,0 +1,216 @@
+/* Phone pages with the compact layout. Generated blocks use pc-; the Galaxy A37 page keeps its own sheet. */
+body[data-pc] {color-scheme:light; background:#fff; color:#0c0d10; margin:0; --line:#d9e0e9; --blue:#175ed4}
+body[data-pc] main.pc-page, body[data-pc] footer {
+  box-sizing:border-box; max-width:1010px; width:100%; margin:0 auto; padding:clamp(14px,3.1vw,32px);
+  font:normal 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; color:#0c0d10; background:white;
+  text-align:left; overflow-wrap:anywhere; box-shadow:none; border:0; border-radius:0;
+}
+body[data-pc] main.pc-page * {box-sizing:border-box; min-width:0}
+body[data-pc] :is(main,footer) :is(h1,h2,h3,h4,strong,p,small,span,dt,dd,li,label,a,summary,time,figcaption,svg) {color:#0c0d10}
+body[data-pc] main.pc-page [hidden] {display:none!important}
+body[data-pc] main.pc-page :is(a,button,input,summary):focus-visible {outline:3px solid #1253c5;outline-offset:4px}
+body[data-pc] main.pc-page :is(a,button,summary,input) {touch-action:manipulation}
+body[data-pc] :is(main,footer) a {text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+body[data-pc] main.pc-page :is(.pc-tap,.pc-photo,.pc-close){text-decoration:none}
+body[data-pc] main.pc-page :is(.pc-top,.pc-panel,[id]) {scroll-margin-top:12px}
+/* Scope the header, main action and secondary share link to this pilot. */
+body[data-pc] .cwg-bar .cwg-s,body[data-pc] .cwg-logo b {background:var(--blue);border-color:var(--blue);color:white}
+body[data-pc] .cwg-nav a[aria-current],body[data-pc] .cwg-nav a:hover {color:#103f81;background:#edf4ff;border-color:var(--blue)}
+body[data-pc] .cwg-crumbs a,body[data-pc] .cwg-bar .cwg-logo {color:#112340;text-decoration-color:var(--blue)}
+body[data-pc] .cwg-bar a:focus-visible {outline-color:var(--blue)}
+body[data-pc] main.pc-page .pc-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+body[data-pc] main.pc-page .pc-actions a {box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;width:fit-content;max-width:100%;border-radius:11px;text-decoration:none;line-height:1.28}
+body[data-pc] main.pc-page .pc-buy {background:var(--blue);color:#fff;padding:11px 18px;font-size:16px;font-weight:690}
+body[data-pc] main.pc-page .pc-buy:hover {background:#1149a7}
+body[data-pc] main.pc-page .pc-buy svg {color:inherit;width:20px;height:20px;flex:none}
+body[data-pc] main.pc-page .cwg-share {min-width:44px;background:white;border:1px solid #c7d2e4;color:#112340!important;padding:9px 11px;font-size:13px;font-weight:550}
+body[data-pc] main.pc-page .cwg-share svg {width:17px;height:17px}
+body[data-pc] main.pc-page .cwg-share:hover {background:#f0f6ff}
+body[data-pc] main.pc-page .pc-gap {font-size:14px;font-weight:670}
+main.pc-page .pc-top {display:grid; grid-template-columns:clamp(170px,22vw,208px) minmax(0,1fr); gap:17px clamp(22px,4vw,46px); align-items:center}
+main.pc-page #phone-photos {grid-row:1/3; margin:0; background:none; padding:0; box-shadow:none; border:0; width:100%; max-width:none}
+main.pc-page #phone-photos .pc-photo {display:block; position:relative; overflow:hidden; border-radius:16px; cursor:zoom-in; background:#fff; border:1px solid var(--line)}
+main.pc-page #phone-photos img {width:100%; height:auto; max-height:none; border-radius:0; display:block; margin:0; aspect-ratio:3/4; object-fit:contain}
+main.pc-page #phone-photos figcaption {margin:6px 0 0; font-size:13px; text-align:center; line-height:1.4}
+main.pc-page .pc-photo span {display:grid;place-items:center;position:absolute;bottom:8px;right:8px;width:33px;height:33px;background:#fff;border-radius:50%}
+main.pc-page .pc-photo svg {width:19px;height:19px}
+main.pc-page .pc-name {align-self:end}
+main.pc-page .pc-name p {font-size:clamp(14px,1.5vw,17px); line-height:1.45; margin:0; font-weight:500}
+main.pc-page .pc-name p:first-child {font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.1em}
+main.pc-page .pc-name h1 {font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.043em;font-weight:780;margin:8px 0 10px}
+main.pc-page .pc-money {display:grid;grid-template-columns:0.95fr 1.16fr;gap:14px;align-self:start}
+main.pc-page .pc-money > * {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.35;gap:4px; padding:17px 19px; border-radius:15px}
+main.pc-page .pc-initial {border:1px solid var(--line)}
+main.pc-page .pc-money span {font-weight:670;font-size:16px}
+main.pc-page .pc-money strong {font-weight:780;font-variant-numeric:tabular-nums;font-size:clamp(25px,2.8vw,32px);letter-spacing:-.035em}
+main.pc-page .pc-money small {font-size:13px;font-weight:480}
+main.pc-page .pc-tap {border:1px solid var(--blue);border-radius:13px;cursor:pointer;background:white;position:relative;min-height:62px;transition:box-shadow .15s ease}
+main.pc-page .pc-tap::after {content:"+";font-size:23px;line-height:1;font-weight:450;position:absolute;right:14px;top:calc(50% - 12px);color:var(--blue)}
+main.pc-page .pc-cost::after {top:15px}
+main.pc-page .pc-cost span {padding-right:24px}
+main.pc-page .pc-tap[aria-expanded="true"]::after {content:"−"}
+main.pc-page .pc-tap:hover {background:#f4f8ff}
+main.pc-page .pc-tap[aria-expanded="true"] {background:#eef5ff;box-shadow:inset 0 0 0 1.5px var(--blue)}
+main.pc-page .pc-facts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 18px;border:1px solid var(--line);border-radius:15px;padding:17px 0;background:white}
+main.pc-page .pc-facts div {display:grid;align-content:center;justify-items:center;gap:6px;padding:0 6px;text-align:center}
+main.pc-page .pc-facts div + div {border-left:1px solid var(--line)}
+main.pc-page .pc-facts dt {font-size:14px;font-weight:560;display:flex;align-items:center;gap:7px}
+main.pc-page .pc-facts dd {margin:0;font-weight:740;font-size:clamp(19px,2.1vw,24px);line-height:1.3;letter-spacing:-.035em}
+main.pc-page .pc-facts small {display:block;font-size:13px;font-weight:450;letter-spacing:0;margin-top:4px}
+main.pc-page .pc-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:transparent;position:static;margin:0;padding:0;border:0}
+main.pc-page .pc-nav .pc-tap {display:flex;gap:14px;align-items:center;justify-content:flex-start;text-align:left;font-size:18px;font-weight:680;line-height:1.3;padding:17px 40px 17px 18px;letter-spacing:-.015em}
+main.pc-page .pc-nav svg {flex:none}
+main.pc-page .pc-nav .pc-tap span {margin:0;padding:0;align-self:center;line-height:1.3}
+main.pc-page .pc-nav .pc-tap::after {position:static;display:grid;align-items:center;flex:none;line-height:1;margin-left:auto}
+main.pc-page .pc-nav .pc-tap {padding-right:15px}
+
+/* Without JavaScript the same links open sections and preserve incoming deep links. */
+@supports selector(:has(:target)) {
+  main.pc-page .pc-panel:not(:target):not(:has(:target)):not(.pc-open) {display:none}
+}
+main.pc-page .pc-panel {padding:clamp(14px,3vw,28px);border-radius:16px;margin:20px 0 0;background:#fff;border:1px solid #bccce0;box-shadow:none}
+main.pc-page .pc-head {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+main.pc-page .pc-head h2 {font-size:clamp(21px,2.75vw,30px);line-height:1.15;margin:0;outline:none;letter-spacing:-.035em}
+main.pc-page .pc-close {flex:none;display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:620;padding:0 12px;border:1px solid var(--blue);border-radius:10px}
+main.pc-page .pc-back {display:inline-block;margin-top:16px;font-weight:590;padding-block:10px}
+main.pc-page .pc-panel :is(section,article,.cw-spec-sheet,.spec-sheet,.cw-decision-lens,.spec-group,.mobile-fact-card) {background:#fff;box-shadow:none;max-width:100%;min-width:0}
+main.pc-page .pc-panel section {margin:12px 0 0}
+main.pc-page .pc-panel h3 {font-size:1.12rem;line-height:1.32;letter-spacing:-.015em;margin:12px 0 6px}
+main.pc-page .pc-panel h4 {margin:18px 0 8px}
+main.pc-page .pc-panel p {margin:8px 0 14px;line-height:1.55}
+main.pc-page .pc-panel details {margin:10px 0;border:1px solid var(--line);background:white;padding:0 14px;border-radius:11px}
+main.pc-page .pc-panel summary {padding:14px 0;font-weight:650;cursor:pointer;line-height:1.4}
+main.pc-page .pc-panel summary::marker {color:var(--blue)}
+main.pc-page .pc-panel details[open]>summary {border-bottom:1px solid var(--line)}
+main.pc-page .pc-panel .pc-refs {font-size:14px}
+main.pc-page .pc-panel .pc-more {border-color:var(--blue)}
+main.pc-page .pc-search {display:block;font-size:14px;font-weight:660;margin-top:20px}
+main.pc-page .pc-search input {display:block;box-sizing:border-box;width:100%;padding:11px 13px;margin:6px 0 0;border:1px solid #7f91a9;border-radius:10px;font:400 16px/1.4 system-ui;color:#080b10;background:white}
+main.pc-page .pc-panel .pc-count:empty {display:none}
+main.pc-page .pc-prices {margin:4px 0 16px;padding:0;list-style:none}
+main.pc-page .pc-prices li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:13px 0;border-bottom:1px solid var(--line)}
+main.pc-page .pc-prices li a {font-weight:630;line-height:1.5}
+main.pc-page .pc-prices li strong {font-size:1.2rem;font-variant-numeric:tabular-nums}
+main.pc-page .pc-prices li small {grid-column:1/-1;font-size:13px}
+main.pc-page .pc-panel .pc-hint {border-left:3px solid var(--blue);padding:6px 13px}
+main.pc-page .pc-variants dt {font-weight:700}
+main.pc-page .pc-variants dd {margin:4px 0 13px}
+main.pc-page .pc-panel .spec-sheet {display:block}
+main.pc-page .pc-panel .spec-group {padding:12px;border:1px solid var(--line);border-radius:12px}
+main.pc-page .pc-panel .spec-group-title {background:#fff;font-weight:720;margin-top:0}
+main.pc-page .pc-panel .spec-rows {margin:0;padding:0}
+main.pc-page .pc-panel .spec-rows li {display:grid;grid-template-columns:32% 1fr;align-items:start;gap:10px;line-height:1.4;padding:10px 2px;font-size:15px;text-align:left;background:white}
+main.pc-page .pc-panel .spec-rows li strong {font-weight:600;text-align:left}
+main.pc-page .pc-panel a:not(.pc-close) {display:inline-flex;align-items:center;min-height:44px;max-width:100%;vertical-align:middle}
+main.pc-page .pc-panel .spec-source-mark {justify-content:center;min-width:44px;padding:4px;font-size:18px}
+main.pc-page .pc-panel .spec-rows li {align-items:center}
+main.pc-page .pc-panel .spec-rows li strong {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 44px;gap:4px}
+main.pc-page .pc-refs {display:flex;flex-wrap:wrap;column-gap:16px;align-items:center}
+main.pc-page .pc-panel .pc-refs {margin-block:4px 8px}
+main.pc-page .pc-prices li a {width:fit-content;justify-content:center;box-sizing:border-box;background:var(--blue);color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:670}
+main.pc-page .pc-prices li a:hover {background:#1149a7}
+main.pc-page .pc-panel .pc-rival {margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:6px 14px}
+main.pc-page .pc-rival h4,main.pc-page .pc-rival p {margin:2px 0 6px}
+main.pc-page .pc-rival h4 {font-size:17px}
+body[data-pc] footer {margin:0 auto;padding-top:0;line-height:1.5;font-size:13px}
+body[data-pc] footer p {margin:6px auto;max-width:none;font-size:inherit;line-height:1.5}
+body[data-pc] footer p:first-child {border-top:1px solid #dce3ec;padding-top:13px}
+.pc-zoom {border:0;padding:0;background:#fff;color:#080b10;border-radius:16px;max-width:92vw;max-height:94dvh}
+.pc-zoom::backdrop {background:#0c1123c7}
+.pc-zoom img {display:block;max-width:90vw;max-height:78dvh;width:auto;height:auto}
+.pc-zoom button {cursor:pointer;color:black;background:white;border:1px solid var(--blue);border-radius:10px;min-height:42px;font:600 15px system-ui;margin:8px auto;display:block;padding:6px 16px}
+@media (max-width:695px) {
+  body[data-pc] main.pc-page {padding:14px 14px 19px}
+  main.pc-page .pc-top {grid-template-columns:minmax(86px,30%) minmax(0,1fr);gap:12px}
+  main.pc-page #phone-photos {grid-row:1}
+  main.pc-page #phone-photos figcaption {font-size:13px;line-height:1.25}
+  body[data-pc] main.pc-page .pc-actions {gap:6px;margin-top:9px}
+  body[data-pc] main.pc-page .pc-buy {font-size:14px;gap:6px;padding:10px 11px}
+  body[data-pc] main.pc-page .cwg-share span {display:none}
+  body[data-pc] main.pc-page .pc-gap {font-size:13px}
+  main.pc-page .pc-panel .pc-prices li a {font-size:14px;padding:8px 10px}
+  main.pc-page .pc-panel .pc-prices li strong {font-size:17px}
+  main.pc-page .pc-facts dd small {font-size:13px;line-height:1.2}
+  main.pc-page .pc-photo span {width:25px;height:25px;right:5px;bottom:5px}
+  main.pc-page .pc-photo svg {width:15px;height:15px}
+  main.pc-page .pc-name {align-self:center}
+  main.pc-page .pc-name h1 {font-size:clamp(24px,6.9vw,34px);margin:6px 0 9px;text-wrap:balance}
+  main.pc-page .pc-name p:first-child {font-size:13px}
+  main.pc-page .pc-name p {font-size:14px}
+  main.pc-page .pc-money {grid-column:1/-1;grid-template-columns:1fr 1.13fr;gap:8px}
+  main.pc-page .pc-money>* {padding:12px 10px;gap:4px;border-radius:11px;justify-content:flex-start}
+  main.pc-page .pc-money span {font-size:clamp(13px,3.4vw,15px)}
+  main.pc-page .pc-money small {font-size:13px}
+  main.pc-page .pc-money strong {font-size:clamp(22px,6.1vw,27px)}
+  main.pc-page .pc-cost span {padding-right:15px}
+  main.pc-page .pc-cost::after {top:9px;right:7px;font-size:19px}
+  main.pc-page .pc-facts {margin:12px 0;padding:12px 0}
+  main.pc-page .pc-facts div {padding:0 2px}
+  main.pc-page .pc-facts dd {font-size:clamp(13px,3.65vw,18px);white-space:nowrap;letter-spacing:-.035em}
+  main.pc-page .pc-facts dt {flex-direction:column;gap:5px;font-size:13px}
+  main.pc-page .pc-facts small {font-size:13px;white-space:normal}
+  main.pc-page .pc-facts svg {width:21px;height:21px}
+  main.pc-page .pc-nav {gap:9px}
+  main.pc-page .pc-nav .pc-tap {padding:12px 11px;gap:7px;min-height:67px;font-size:clamp(14px,3.95vw,17px)}
+  main.pc-page .pc-nav .pc-tap::after {font-size:19px}
+  main.pc-page .pc-nav svg {width:19px;height:19px}
+  main.pc-page .pc-panel .spec-rows li {grid-template-columns:39% 1fr;font-size:14px}
+  main.pc-page .pc-panel details {padding:0 11px}
+}
+@media(max-width:430px){
+  main.pc-page .pc-nav .pc-tap {display:flex;text-wrap:balance;padding-left:12px}
+  main.pc-page .pc-nav .pc-tap svg {display:none}
+  main.pc-page .pc-panel .spec-rows li {grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:359px){
+  main.pc-page .pc-facts {grid-template-columns:1fr 1fr;row-gap:15px}
+  body[data-pc] main.pc-page .pc-actions .pc-buy {padding:9px;font-size:13px}
+  body[data-pc] main.pc-page .pc-buy svg {display:none}
+  main.pc-page .pc-panel .pc-prices li {grid-template-columns:minmax(0,1fr)}
+  main.pc-page .pc-panel .pc-prices li a {width:100%}
+  main.pc-page .pc-facts dd {font-size:16px}
+  main.pc-page .pc-facts div:nth-child(3) {border-left:0}
+  main.pc-page .pc-nav .pc-tap {font-size:13px;padding-left:9px}
+}
+@media print{
+  body[data-pc] main.pc-page .pc-panel[hidden],body[data-pc] main.pc-page section.pc-panel {display:block!important}
+  body[data-pc] main.pc-page .pc-actions,main.pc-page .pc-nav,main.pc-page .pc-close,main.pc-page .pc-back,main.pc-page .pc-search {display:none!important}
+}
+main.pc-page .pc-prices li small b {color:var(--ink,#0b1220);font-weight:670}
+main.pc-page .pc-prices li:first-child small b {color:#0a6b3d}
+main.pc-page .pc-cost .pc-others {display:block}
+main.pc-page .pc-prices .pc-see {font-weight:670}
+/* Pages differ: some phones have no cleared photo, no launch record or fewer recorded facts. */
+main.pc-page .pc-top.pc-plain {grid-template-columns:minmax(0,1fr)}
+main.pc-page .pc-money.pc-m1 {grid-template-columns:minmax(0,1fr)}
+main.pc-page .pc-facts.pc-n3 {grid-template-columns:repeat(3,minmax(0,1fr))}
+main.pc-page .pc-facts.pc-n2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+main.pc-page .pc-nav.pc-n3 .pc-tap:last-child {grid-column:1/-1}
+main.pc-page .pc-money .pc-ask {font-size:clamp(18px,2vw,21px);letter-spacing:-.01em}
+main.pc-page #phone-photos img {max-height:420px}
+main.pc-page .pc-panel :is(h1,h2):not([id$="-heading"]) {font-size:1.12rem;line-height:1.35;letter-spacing:-.015em;margin:20px 0 6px;color:#0c0d10}
+main.pc-page .pc-panel :is(ul,ol) {padding-left:1.15rem;margin:8px 0 14px}
+main.pc-page .pc-panel .spec-rows {padding:0}
+main.pc-page .pc-panel li {margin:5px 0;line-height:1.5}
+main.pc-page .pc-panel :is(img,video) {max-width:100%;height:auto}
+main.pc-page .pc-panel table {width:100%;border-collapse:collapse;font-size:15px}
+main.pc-page .pc-panel :is(td,th) {border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;background:#fff}
+main.pc-page .pc-panel :is(p,li,td,small,summary) a:not(.pc-close,.pc-back) {display:inline;min-height:0;padding-block:3px}
+main.pc-page .pc-panel .spec-rows .spec-source-mark {display:inline-flex}
+main.pc-page .pc-panel :is(section,article,div,details,aside) {border-color:var(--line)}
+main.pc-page .pc-panel > :is(section,article,div:not(.pc-head)) {padding-inline:0;border:0}
+body[data-pc] footer, body[data-pc] footer :is(div,section,nav) {background:#fff!important;color:#0c0d10}
+body[data-pc] footer :is(p,a,small,strong,span,li) {color:#0c0d10!important;font-size:13px}
+body[data-pc] footer {border:0;box-shadow:none;padding-bottom:24px}
+main.pc-page .pc-panel table {display:block;overflow-x:auto}
+main.pc-page .pc-panel :is(td,th) {overflow-wrap:normal;word-break:normal;hyphens:none;min-width:5.4rem}
+main.pc-page .pc-prices li {margin:0}
+main.pc-page .pc-panel .pc-prices {padding:0}
+main.pc-page .pc-prices li small {color:#0c0d10}
+main.pc-page .pc-panel :is(.cw-spec-guide,.mobile-fact-note,.pf-note) {background:#f4f8ff;border-color:var(--line)}
+main.pc-page .pc-panel :is(.cw-spec-guide-link,.compare-button,.cmf-variant-link) {background:var(--blue);color:#fff}
+main.pc-page .pc-notes section:first-of-type {margin-top:0}
+main.pc-page .spec-tile-sep {display:none}
+main.pc-page .pc-thumbs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+main.pc-page #phone-photos .pc-thumbs .pc-photo {border-radius:10px}
+main.pc-page #phone-photos .pc-thumbs img {aspect-ratio:1;object-fit:cover}

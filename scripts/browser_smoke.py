@@ -17,7 +17,7 @@ import sys
 import threading
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 if __package__:
     from .tv_room_checks_smoke import check_room_tools
@@ -102,6 +102,56 @@ def check_compact_a37(page, url, width):
     print(f"PASS {width}px Galaxy A37 buying actions, prices, full specs, fixes, FAQ search, alternatives and direct links")
 
 
+def open_phone_panels(page):
+    """Phone pages keep their sections in closed panels. Open them all so the detailed checks below can read every one."""
+    script = """() => {
+        if (!document.querySelector('main.pc-page')) return;
+        document.querySelectorAll('.pc-panel').forEach(p => { p.hidden = false; p.classList.add('pc-open'); });
+        document.querySelectorAll('.pc-notes').forEach(d => { d.open = true; });
+    }"""
+    try:
+        page.evaluate(script)
+    except PlaywrightError as error:  # a retired address is forwarding to its new page
+        if "Execution context was destroyed" not in str(error):
+            raise
+        page.wait_for_load_state("domcontentloaded")
+        page.evaluate(script)
+
+
+def check_compact_phones(page, url, width):
+    """What a visitor meets: a short overview, one panel at a time, working deep links and no sideways scroll."""
+    for route, lang in (("phones/samsung-galaxy-a36-5g/", "en"), ("hi/phones/samsung-galaxy-a36-5g/", "hi"),
+                        ("phones/apple-iphone-15-plus/", "en"), ("phones/under-15000/cmf-phone-1/", "en"),
+                        ("phones/new-india-mobiles/oppo-f35-5g/", "en"), ("phones/iphone-18-pro/", "en")):
+        page.goto(url + route, wait_until="domcontentloaded")
+        page.wait_for_selector(".pc-tap[aria-expanded=false]")
+        assert not page.locator(".pc-panel:visible").count(), (route, width)
+        assert page.locator("main h1:visible").count() == 1, (route, width)
+        assert page.locator(".pc-facts dd:visible").count() == 4, (route, width)
+        page.locator(".pc-buy").click()
+        page.locator("#pc-prices").wait_for(state="visible")
+        assert page.locator("#pc-prices .pc-prices a").count() >= 2, (route, width)
+        amounts = page.locator(".pc-prices li").filter(has=page.locator("strong"))
+        assert not amounts.filter(has=page.locator('a[href*="amazon.in"]')).count(), (route, width)
+        if amounts.count():
+            assert amounts.first.locator("strong").inner_text() == page.locator(".pc-cost strong").inner_text(), (route, width)
+        for tap in page.locator(".pc-nav .pc-tap").all():
+            tap.click()
+            key = tap.get_attribute("aria-controls")
+            page.locator("#" + key).wait_for(state="visible")
+            assert page.locator(".pc-panel:visible").count() == 1, (route, key, width)
+            assert tap.get_attribute("aria-expanded") == "true", (route, key, width)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (route, key, width)
+            if key == "pc-specs":
+                assert page.locator("#pc-specs .spec-rows li:visible").count() >= 8, (route, width)
+            page.locator(f"#{key} .pc-close").click()
+            page.locator("#" + key).wait_for(state="hidden")
+    page.goto(url + "phones/samsung-galaxy-a36-5g/#buyer-faq", wait_until="domcontentloaded")
+    page.locator("#buyer-faq").wait_for(state="visible")
+    assert page.locator(".pc-panel:visible").count() == 1, width
+    print(f"PASS {width}px compact phone pages: overview, prices, every panel and an old deep link")
+
+
 def run(root: Path):
     root = root.resolve()
     if not (root / "index.html").is_file():
@@ -180,8 +230,8 @@ def run(root: Path):
                         assert images.evaluate_all("""imgs => imgs.every(img => {
                             const box = img.getBoundingClientRect();
                             return img.complete && img.naturalWidth > 0 && img.closest('a').href === img.src
-                                && box.left >= 0 && box.right <= innerWidth && box.width > 100
-                                && Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .1;
+                                && box.left >= 0 && box.right <= innerWidth && box.width >= 40
+                                && ['contain', 'cover'].includes(getComputedStyle(img).objectFit);
                         })"""), (route, width)
                     gallery.goto(url + "phones/samsung-galaxy-a37-5g/#specifications")
                     assert gallery.locator("#specifications").is_visible(), width
@@ -192,6 +242,14 @@ def run(root: Path):
                     assert gallery.locator(".a37-question").count() == 13
                     gallery.close()
                     page = browser.new_page(viewport={"width": width, "height": 900})
+                    check_compact_phones(page, url, width)
+                    visit = page.goto
+
+                    def goto_with_open_panels(*args, visit=visit, page=page, **kwargs):
+                        response = visit(*args, **kwargs)
+                        open_phone_panels(page)
+                        return response
+                    page.goto = goto_with_open_panels
                     page_errors = []
                     page.on("pageerror", lambda error: page_errors.append(str(error)))
                     # Tracking, not the application, is excluded from deterministic QA.
@@ -938,12 +996,12 @@ def run(root: Path):
                     assert "Samsung Galaxy F70 5G" in page.locator("h1").inner_text(), width
                     assert "Current price unavailable" in page.locator("main").inner_text(), width
                     assert page.locator("img[src='/assets/phone-illustrations/recent-india-pairs/samsung-galaxy-f70-5g.webp']").count() == 1, width
-                    assert "AI-generated" in page.locator(".cr-detail figcaption").inner_text(), width
+                    assert "AI-generated" in page.locator("main figcaption").inner_text(), width
                     assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5, width
                     assert page.locator('meta[name="robots"]').get_attribute("content").startswith("index,follow"), width
-                    assert page.locator("a:has-text('Search Amazon')").count() == 1, width
-                    assert page.locator("a:has-text('Search Flipkart')").count() == 1, width
-                    assert page.locator("a:has-text('Search Croma')").count() == 1, width
+                    assert page.locator(".pc-notes a:has-text('Search Amazon')").count() == 1, width
+                    assert page.locator(".pc-notes a:has-text('Search Flipkart')").count() == 1, width
+                    assert page.locator(".pc-notes a:has-text('Search Croma')").count() == 1, width
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     # The merged market list opens the one list of all phones, which filters and compares.
                     page.goto(url + "phones/india-market-demand-q3-2026/", wait_until="domcontentloaded", timeout=30000)
@@ -1163,6 +1221,8 @@ def run(root: Path):
                             no_js.close()
                     label = "Illustration · not a photo of this model"
                     audit_cards.first.locator("h4 a").click()
+                    page.wait_for_load_state("domcontentloaded")
+                    open_phone_panels(page)
                     if page.url.endswith(tuple("/phones/under-15000/" + slug + "/" for slug in (
                         "moto-g45-5g", "realme-p1-5g", "poco-m7-5g", "poco-m7-pro-5g",
                         "lava-virat-v1-5g", "moto-g34-5g", "iqoo-z10x-5g", "cmf-phone-1",
@@ -1171,7 +1231,7 @@ def run(root: Path):
                         "infinix-note-40x-5g",
                     ))):
                         detail_visual = page.locator("main .cw-final-overview")
-                        assert detail_visual.locator("h1").is_visible(), width
+                        assert page.locator("main h1").is_visible(), width
                         assert detail_visual.locator(".cw-final-highlights dt").count() >= 4, width
                         assert page.locator('main img[src*="india-budget-audit-3d"]').count() == 0, width
                         assert page.get_by_text(label, exact=True).count() == 0, width
@@ -1220,7 +1280,7 @@ def run(root: Path):
                         "links => links.length === 4 && links.every(link => link.getBoundingClientRect().height >= 44)"
                     )
                     assert page.locator("#buyer-verdict").evaluate(
-                        "(el) => el.nextElementSibling.id === 'prices'"
+                        "(el) => !!(el.compareDocumentPosition(document.getElementById('prices')) & Node.DOCUMENT_POSITION_FOLLOWING)"
                     )
                     archive = page.locator("#prices .boltt-history")
                     assert archive.get_attribute("open") is None
@@ -1246,7 +1306,7 @@ def run(root: Path):
                     ):
                         page.goto(url + "phones/under-15000/" + slug + "/", wait_until="domcontentloaded")
                         hero = page.locator("main .cw-final-overview")
-                        assert hero.locator("#" + title_id).is_visible(), (slug, width)
+                        assert page.locator("main h1#" + title_id).is_visible(), (slug, width)
                         assert claim in hero.inner_text(), (slug, width)
                         assert hero.locator(".cw-final-highlights dt").count() >= 4, (slug, width)
                         assert page.locator('main img[src*="india-budget-audit-3d"]').count() == 0, (slug, width)
@@ -1257,7 +1317,7 @@ def run(root: Path):
                             const bg = getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number);
                             const lum = c => c.slice(0,3).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
                                 .reduce((n,v,i)=>n+v*[0.2126,0.7152,0.0722][i],0);
-                            return [el.querySelector('h1'),el.querySelector('p')].every(t=>{
+                            return [el.querySelector('p strong'),el.querySelector('p')].every(t=>{
                                 const x=lum(rgb(t)),y=lum(bg);
                                 return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)>=4.5;
                             });
@@ -1300,7 +1360,7 @@ def run(root: Path):
                         assert page.locator(".cw-final-overview .cw-final-highlights dt").count() >= 4
                         assert page.locator("#buyer-verdict li").count() == 4
                         assert page.locator("#buyer-verdict").evaluate(
-                            "(el) => el.nextElementSibling.id === 'prices'"
+                            "(el) => !!(el.compareDocumentPosition(document.getElementById('prices')) & Node.DOCUMENT_POSITION_FOLLOWING)"
                         )
                         assert page.evaluate("document.documentElement.scrollWidth") <= width + 8
                         assert page.locator("#prices a.compare-button").evaluate_all(
