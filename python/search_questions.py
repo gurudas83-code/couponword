@@ -19,7 +19,7 @@ from python.phone_fact_pages import chip_name, day, num, rupees
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/search_questions.json"
 MAX_PRICE_AGE = 30  # days
-STYLE = ('<style>#cw-asked{margin:1rem 0}#cw-asked details{border:1px solid #cbd8ea;border-radius:10px;margin:.5rem 0;padding:.65rem .8rem;background:#fff}'
+STYLE = ('<style>#cw-asked{margin-block:1rem}#cw-asked details{border:1px solid #cbd8ea;border-radius:10px;margin:.5rem 0;padding:.65rem .8rem;background:#fff}'
          '#cw-asked summary{cursor:pointer;font-weight:700;color:#10294b}#cw-asked p{margin:.5rem 0 0;color:#203a5c}#cw-asked .cw-asked-from{font-size:.85rem;color:#52657f}#cw-asked .cw-asked-phones{display:flex;flex-wrap:wrap;gap:.5rem}#cw-asked .cw-asked-phones a{border:1px solid #cbd8ea;border-radius:10px;background:#fff;padding:.6rem .8rem;min-height:44px;box-sizing:border-box}</style>')
 TEXT = {False: ("Questions people search most", "From Google’s search suggestions in India, read on {}. The ones suggested first come first.", "Specifications on this page"),
         True: ("लोग सबसे ज़्यादा क्या पूछते हैं", "Google के भारत वाले सर्च सुझावों से, {} को देखे गए। जो पहले सुझाए गए, वे पहले हैं।", "इसी पेज के स्पेसिफिकेशन")}
