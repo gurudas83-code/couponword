@@ -79,6 +79,25 @@ class PriorityPriceFrontTests(unittest.TestCase):
             self.assertEqual(publish(root), [])
 
 
+    def test_direct_rechecks_leave_older_store_date_intact(self):
+        from python.phone_detail_prices import DIRECT_RECHECKS, load, render
+        data = load()
+        for slug, observation in DIRECT_RECHECKS.items():
+            old = data["phones"].get(slug, [])
+            for hi in (False, True):
+                block = render(old, data["checked"], hi, recheck=observation,
+                               out_of_stock=slug == "vivo-t4x-5g",
+                               f16=slug == "samsung-galaxy-f16-5g")
+                self.assertIn(observation[2], block)
+                self.assertIn(f'datetime="{observation[3]}"', block)
+                self.assertIn(f"₹{observation[1]:,}", block)
+                if old:
+                    self.assertIn('datetime="2026-12-21"', block)
+                    self.assertLess(block.index("₹18,999"), block.index("₹19,499"))
+                if slug == "samsung-galaxy-f16-5g":
+                    self.assertIn("USB-C", block)
+                    self.assertIn("samsung-launches-galaxy-f16-5g", block)
+
     def test_a56_exact_flipkart_link_first_and_no_republished_amount(self):
         from python.phone_detail_prices import load, render
         data = load()

@@ -25,6 +25,23 @@ OPPO_PATH = {
 LINKS = {"Flipkart": ("www.flipkart.com", "/"), "Reliance Digital": ("www.reliancedigital.in", "/product/")}
 SECTION = 'id="cw-dated-phone-prices"'
 
+# Dated public product-page observations, not checkout, PIN or stock claims.
+# Keep the separate date of any older OEM row when adding a retailer check.
+DIRECT_RECHECKS = {
+    "samsung-galaxy-f16-5g": (
+        "4 GB / 128 GB · Vibing Blue", 12499,
+        "https://www.flipkart.com/hi/samsung-galaxy-f16-5g-vibing-blue-128-gb/p/itm21ffc210450ff", "2026-12-25"),
+    "samsung-galaxy-f70e-5g": (
+        "4 GB / 128 GB · Spotlight Blue", 17999,
+        "https://1.www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?ov_redirect=true", "2026-12-25"),
+    "vivo-t4x-5g": (
+        "8 GB / 128 GB · Pronto Purple", 18999,
+        "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", "2026-12-25"),
+}
+
+F16_UPDATE = "https://news.samsung.com/in/samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india"
+
+
 @lru_cache(maxsize=1)
 def load():
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -50,13 +67,13 @@ def load():
             sources.add(signature)
     return data
 
-def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False):
+def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False, recheck=None, f16=False):
     title = "स्टोर पर दर्ज कीमत" if hi else "Dated store price"
     guard = ("भारत का वैरिएंट और जाँच की तारीख नीचे हैं। यह स्टॉक या चेकआउट की पुष्टि नहीं है। बैंक और एक्सचेंज अलग हैं।" if hi
              else "Exact India variant and check date. This is not a stock or checkout guarantee. Bank and exchange benefits are separate.")
     fallback = ("आज का प्रकाशित करने योग्य कीमत का प्रमाण नहीं मिला। दुकान पर सही वैरिएंट और उपलब्धता जाँचें।" if hi
                 else "No verified current price to publish for this model. Check the exact variant and stock at the store.")
-    if not any(r[2] is not None for r in rows):
+    if not recheck and not any(r[2] is not None for r in rows):
         title = "आज की कीमत: दुकान पर जाँचें" if hi else "Current price: check the store"
         guard = fallback
     if a56_olive:
@@ -69,20 +86,41 @@ def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False):
     if out_of_stock:
         guard += (" जाँच के समय निर्माता के स्टोर पर स्टॉक नहीं था।" if hi else " The manufacturer listing was out of stock when checked.")
     items = []
-    for store, variant, amount, url in rows:
+    if recheck:
+        variant, amount, url, cutoff = recheck
+        parsed = urlsplit(url)
+        if (parsed.scheme != "https" or parsed.netloc not in {"www.flipkart.com", "1.www.flipkart.com"}
+                or not re.fullmatch(r"/(?:hi/)?[a-z0-9-]+/p/itm[a-f0-9]+", parsed.path)
+                or parsed.query not in {"", "ov_redirect=true"} or parsed.fragment
+                or not variant or type(amount) is not int or not 0 < amount < 600000):
+            raise ValueError("Expected a reviewed Flipkart product detail listing")
+        date.fromisoformat(cutoff)
+    combined = [("Flipkart", *recheck)] if recheck else []
+    combined.extend((*row, checked) for row in rows)
+    for store, variant, amount, url, day in combined:
         money = f'<strong class="cw-front-amount">{inr(amount)}</strong> · ' if amount is not None else ""
         caption = ("भाव जाँचा" if hi else "Price checked") if amount is not None else ("लिंक जाँचा" if hi else "Listing link checked")
         items.append(f'<li>{money}<a href="{escape(url, quote=True)}">{escape(store)}</a>'
                      f'<span class="cw-front-store-note">{escape(variant)} · {caption} '
-                     f'<time datetime="{checked}">{checked}</time></span></li>')
+                     f'<time datetime="{day}">{day}</time></span></li>')
+    extras = ""
+    if f16 and recheck:
+        box = ("बॉक्स में USB-C केबल है; वॉल चार्जर सूची में नहीं है।" if hi
+               else "The box lists a USB-C cable, not a wall charger.")
+        updates = ("Samsung ने लॉन्च पर छह Android अपग्रेड और छह साल के सुरक्षा अपडेट बताए।" if hi
+                   else "At launch Samsung announced six Android upgrades and six years of security updates.")
+        label = "स्रोत" if hi else "Source"
+        extras = (f'<p>{box} <a href="{escape(recheck[2], quote=True)}">{label}</a></p>'
+                  f'<p>{updates} <a href="{F16_UPDATE}">{label}</a></p>')
     return (f'<div {SECTION} role="region" class="cw-front-prices" aria-labelledby="cw-dated-phone-prices-title">'
             f'<h2 id="cw-dated-phone-prices-title">{title}</h2><p>{guard}</p>'
-            f'<ul class="cw-front-store-list">{"".join(items)}</ul></div>')
+            f'<ul class="cw-front-store-list">{"".join(items)}</ul>{extras}</div>')
 
 def publish(output, css, unlicensed_links):
     data = load()
     touched = []
-    for slug, rows in data["phones"].items():
+    for slug in dict.fromkeys((*data["phones"], *DIRECT_RECHECKS)):
+        rows = data["phones"].get(slug, [])
         for prefix in ("", "hi/"):
             route = f"{prefix}phones/{slug}/"
             file = output / route / "index.html"
@@ -94,7 +132,8 @@ def publish(output, css, unlicensed_links):
             if re.search(r'<meta[^>]+http-equiv=["\']refresh', s, re.I):
                 continue
             block = render(rows, data["checked"], bool(prefix), out_of_stock=slug in data["out_of_stock"],
-                           a56_olive=slug == "samsung-galaxy-a56-5g" and not any(r[2] is not None for r in rows))
+                           a56_olive=slug == "samsung-galaxy-a56-5g" and not any(r[2] is not None for r in rows),
+                           recheck=DIRECT_RECHECKS.get(slug), f16=slug == "samsung-galaxy-f16-5g")
             s, n = re.subn(r"</h1\s*>", lambda m: m[0]+block, s, count=1, flags=re.I)
             if not n:
                 continue

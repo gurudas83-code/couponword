@@ -77,7 +77,10 @@ M = {
  buy=[P("You want the larger battery on paper than the F36 and you rarely need a quick full charge.","F36 से बड़ी बताई बैटरी चाहिए और बहुत जल्दी फुल चार्ज कम जरूरी है।"),P("You want 128 GB without paying for more RAM just to get more storage.","128 GB चाहिए और उसके लिए ज़्यादा RAM खरीदना नहीं चाहते।")],
  skip=[P("You read fine text often and want the F36’s FHD+ AMOLED instead of HD+ LCD.","छोटे अक्षर ज्यादा पढ़ते हैं और HD+ LCD की जगह F36 का FHD+ AMOLED चाहिए।"),P("You take group shots and need a dedicated ultrawide camera.","ग्रुप फोटो के लिए अलग अल्ट्रावाइड चाहिए।")],
  rivals=[("f36-5g",P("Compare for the FHD+ AMOLED and main-camera OIS.","FHD+ AMOLED और मुख्य कैमरे के OIS के लिए देखें।")),("under-15000/iqoo-z10-lite-5g",P("Compare if you prefer a 15 W bundled charger and similar stated battery capacity.","लगभग उतनी ही बताई बैटरी के साथ बॉक्स में 15 W चार्जर चाहिए तो देखें।"))],
- box=(F70E,NOBOX),ip=("IP54",IP54),
+ box=(R70E,P("The Spotlight Blue 4 GB / 128 GB box list includes a USB-C cable but no wall charger.",
+            "Spotlight Blue 4 GB / 128 GB की बॉक्स सूची में USB-C केबल है, वॉल चार्जर नहीं।")),ip=("IP54",IP54),
+ update=(P("Samsung announced six years of OS and security updates at launch.",
+           "Samsung ने लॉन्च पर छह साल के OS और सुरक्षा अपडेट बताए।"),N70E),
  faqs=[(P("Does 6 GB RAM give more storage?","क्या 6 GB RAM से स्टोरेज बढ़ता है?"),P("No. Both the 4 GB and 6 GB variants have 128 GB. Only physical RAM differs.","नहीं। 4 और 6 GB दोनों में 128 GB है। सिर्फ़ असली RAM का फर्क है।"),N70E),(P("Does IP54 mean waterproof?","क्या IP54 वॉटरप्रूफ है?"),P("No. The rating is for dust and splashes, not immersion.","नहीं। यह धूल और छींटों के लिए है, पानी में डुबाने के लिए नहीं।"),F70E),(P("Does the second camera take ultrawide photos?","क्या दूसरा कैमरा अल्ट्रावाइड फोटो लेता है?"),P("Samsung lists a 50 MP main and a 2 MP secondary, not an ultrawide.","Samsung 50 MP मुख्य और 2 MP दूसरा कैमरा बताता है, अल्ट्रावाइड नहीं।"),F70E)]),
 }
 
