@@ -199,6 +199,8 @@ def feed_rows(root: Path, key_of) -> dict[str, list[tuple[str, str]]]:
 
 FILLS = Path(__file__).resolve().parents[1] / "data/phone_fact_fills.json"
 STORES = ("amazon.in", "flipkart.com", "croma.com")
+# Named outlets, used only where the maker and the stores are silent.
+OUTLETS = ("deccanherald.com", "notebookcheck.net", "fonearena.com", "gsmarena.com", "91mobiles.com", "androidauthority.com")
 MAKERS = ("samsung.com", "apple.com", "mi.com", "po.co", "poco.in", "oneplus.in", "oneplus.com", "oppo.com", "vivo.com", "iqoo.com", "realme.com",
           "motorola.in", "motorola.com", "motorolanews.com", "nothing.tech", "google.com", "lavamobiles.com", "infinixmobiles.in", "infinixmobility.com",
           "tecno-mobile.com", "tecno-mobile.in", "hmd.com", "honor.com", "karbonnr-bel.com", "boltt.com", "mivi.in", "aiplusphones.com")
@@ -212,8 +214,8 @@ def hand_checked() -> dict[str, dict]:
     for name, items in json.loads(FILLS.read_text("utf-8"))["phones"].items():
         for field, item in items.items():
             host = urlsplit(item["source"]).hostname or ""
-            if not item["source"].startswith("https://") or not any(host == h or host.endswith("." + h) for h in STORES + MAKERS):
-                raise ValueError(f"{name}: {field} needs a maker, Amazon, Flipkart or Croma source")
+            if not item["source"].startswith("https://") or not any(host == h or host.endswith("." + h) for h in STORES + MAKERS + OUTLETS):
+                raise ValueError(f"{name}: {field} needs a maker, store or named outlet source")
             if not re.fullmatch(r"\d{4}-\d\d-\d\d", item["checked"]):
                 raise ValueError(f"{name}: {field} needs a check date")
         result[_key(name)] = {field: item["value"] for field, item in items.items()}

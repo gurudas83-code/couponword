@@ -1,5 +1,5 @@
 {
- "how_to": "Facts read by hand from the maker's page (or, where the maker is silent, the exact Amazon, Flipkart or Croma listing) to fill a blank. A recorded fact is never replaced. 'tried' lists phones whose source did not state the missing facts, so they are not looked up again for 30 days.",
+ "how_to": "Facts read by hand from the maker's page (or, where the maker is silent, the exact Amazon, Flipkart or Croma listing, then a named news outlet) to fill a blank. A recorded fact is never replaced. 'tried' lists phones whose source did not state the missing facts, so they are not looked up again for 30 days.",
  "phones": {
   "OnePlus Nord CE 6 5G": {
    "main": {
@@ -84,6 +84,16 @@
     "value": 8,
     "source": "https://www.mi.com/in/product/redmi-note-17-5g/specs/",
     "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP65",
+    "source": "https://www.deccanherald.com/amp/story/technology%2Fredmi-note-17-with-snapdragon-4-gen-4-soc-8000mah-battery-launched-in-india-4101505",
+    "checked": "2026-12-25"
+   },
+   "sec": {
+    "value": 6,
+    "source": "https://www.deccanherald.com/amp/story/technology%2Fredmi-note-17-with-snapdragon-4-gen-4-soc-8000mah-battery-launched-in-india-4101505",
+    "checked": "2026-12-25"
    }
   },
   "iQOO Z9 5G": {
@@ -744,6 +754,54 @@
     "value": 45,
     "source": "https://www.croma.com/realme-14x-5g-6gb-ram-128gb-crystal-black-/p/312421",
     "checked": "2026-12-24"
+   }
+  },
+  "OPPO K13 5G": {
+   "ip": {
+    "value": "IP65",
+    "source": "https://www.notebookcheck.net/Oppo-K13-5G-Oppo-s-new-affordable-smartphone-arrives-with-a-large-7-000-mAh-battery.1002543.0.html",
+    "checked": "2026-12-25"
+   },
+   "sec": {
+    "value": 3,
+    "source": "https://www.notebookcheck.net/Oppo-K13-5G-Oppo-s-new-affordable-smartphone-arrives-with-a-large-7-000-mAh-battery.1002543.0.html",
+    "checked": "2026-12-25"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.fonearena.com/blog/451693/oppo-k13-review.html",
+    "checked": "2026-12-25"
+   }
+  },
+  "realme P4 Power": {
+   "ip": {
+    "value": "IP66, IP68, IP69",
+    "source": "https://www.fonearena.com/blog/474996/realme-p4-power-review.html",
+    "checked": "2026-12-25"
+   },
+   "sec": {
+    "value": 4,
+    "source": "https://www.fonearena.com/blog/474996/realme-p4-power-review.html",
+    "checked": "2026-12-25"
+   }
+  },
+  "vivo X300 Ultra": {
+   "ois": {
+    "value": "YES",
+    "source": "https://www.91mobiles.com/hub/vivo-x300-ultra-launched-india-price-specifications/amp/",
+    "checked": "2026-12-25"
+   },
+   "sec": {
+    "value": 7,
+    "source": "https://www.91mobiles.com/hub/vivo-x300-ultra-launched-india-price-specifications/amp/",
+    "checked": "2026-12-25"
+   }
+  },
+  "Google Pixel 11 Pro": {
+   "w": {
+    "value": 30,
+    "source": "https://androidauthority.com/google-pixel-11-extreme-charging-mode-3697738/",
+    "checked": "2026-12-25"
    }
   }
  },

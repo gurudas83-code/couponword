@@ -8,6 +8,25 @@ RECHECKED = dict.fromkeys((
     "samsung|galaxy f70e 5g", "samsung|galaxy a37 5g", "samsung|galaxy a36 5g", "samsung|galaxy a56 5g", "oneplus|n6 lite",
     "oneplus|n6 5g", "oneplus|13", "infinix|hot 70 pro 5g", "lava|bold n2 lite", "nothing|phone 3a", "poco|m7 pro",
     "poco|x7 pro 5g", "samsung|galaxy f16 5g"), "2026-12-24") | {"redmi|15 5g": "2026-12-25", "iqoo|z10x 5g": "2026-12-25"}
+# First seen in the search for phones that showed no price.
+RECHECKED |= dict.fromkeys((
+    'realme|c61 6gb ram', 'realme|narzo 80 lite 4g see', 'realme|p3 ultra', 'redmi|15c 5g',
+    'redmi|redmi 15a 5g', 'redmi|redmi a7', 'samsung|galaxy a07 5g', 'samsung|galaxy f22',
+    'samsung|galaxy m47 5g', 'samsung|galaxy m36 5g mobile velvet', 'samsung|galaxy s24 5g', 'samsung|galaxy s24 plus',
+    'samsung|galaxy s24 ultra', 'samsung|galaxy s25', 'samsung|galaxy s25 edge', 'samsung|galaxy s25 plus',
+    'samsung|galaxy s25 ultra', 'samsung|galaxy s26', 'samsung|galaxy s26 fe', 'samsung|galaxy s26 ultra',
+    'samsung|galaxy z fold 8', 'tecno|camon 50 ultra', 'vivo|s2 5g', 'vivo|x fold6',
+    'vivo|y31 5g', 'xiaomi redmi|redmi 17 5g', 'xiaomi redmi|redmi note 17 5g', 'xiaomi redmi|redmi turbo 5',
+    'xiaomi|14 civi', 'xiaomi|17 ultra', 'apple|iphone 15 plus 256gb', 'apple|iphone 16 pro max',
+    'apple|iphone 16e 256gb', 'apple|iphone 17e 512gb', 'page|infinix-note-50x-5g', 'infinix|note 60 pro 5g',
+    'iqoo|15', 'iqoo|15r', 'iqoo|z10r', 'oneplus|15r 16gb 512gb',
+    'oneplus|n6x 5g', 'oneplus|nord ce 6 5g', 'oneplus|nord ce 6 lite 5g', 'oppo|f31',
+    'oppo|f31 pro plus', 'oppo|find x9 5g', 'oppo|k13 5g', 'oppo|reno 11 pro',
+    'page|iqoo-z10-lite-5g', 'page|oppo-find-x9-ultra', 'page|poco-x8-pro', 'page|redmi-note-17-pro-5g',
+    'page|redmi-note-17-pro-max-5g', 'page|vivo-v80-fe', 'poco|f7', 'realme|13 pro plus',
+    'realme|p4s lite', 'redmi|17c 5g', 'samsung|galaxy f70 5g', 'vivo|s2 fe',
+    'vivo|v80', 'vivo|x500 pro max',
+), "2026-12-25")
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
@@ -26,6 +45,12 @@ CHECKS = {
     'oppo|find x10 pro max': (199999, 12, 512, 'Titanium Grey', 'MOBHS77JU7ZRZNVC'),
     'oppo|f35 5g': (42999, 8, 128, 'Wave Blue', 'MOBHRHZHXUBVTAPU'),
     'oppo|f35 pro 5g': (54999, 8, 256, 'Twilight Brown', 'MOBHRHZHDUUEHGGS'),
+    'realme|p4s lite': (13999, 4, 64, 'Nebula Black', 'MOBHQZZGSGB5WZP9'),
+    'redmi|17c 5g': (20495, 4, 128, 'Purple Dawn', 'MOBHS2SWVEKBQYQA'),
+    'samsung|galaxy f70 5g': (19999, 4, 128, 'Vivid Violet', 'MOBHRV4XYK4GZGHQ'),
+    'vivo|s2 fe': (38999, 6, 128, 'Zen White', 'MOBHR8G9NUTWGZ8H'),
+    'vivo|v80': (62999, 8, 128, 'Sunrise Anthem', 'MOBHR8J2FRP7VRYG'),
+    'vivo|x500 pro max': (164999, 12, 256, 'Eternal Black', 'MOBHST4KFJCKURT5'),
 }
 
 # Listings that are published on the exact catalogue card only.
@@ -155,6 +180,83 @@ CATALOGUE_CHECKS = {
     'samsung|galaxy f16 5g': (12499, 4, 128, 'Bling Black', 'MOBH9ASGZWYBDPUD'),
     'samsung|galaxy m04': (10399, 4, 128, 'Dark Blue', 'MOBGMB5DNAGA9FTR'),
     'samsung|galaxy m14 4g': (8529, 4, 64, 'Arctic Blue', 'MOBGYYZJ8ZUBWGJH'),
+    'realme|c61 6gb ram': (7249, 4, 64, 'Marble Black', 'MOBHFRKRAHPWY9JA'),
+    'realme|narzo 80 lite 4g see': (12870, 4, 64, 'Beach Gold', 'MOBHEGXGZDHGFH2P'),
+    'realme|p3 ultra': (28999, 8, 256, 'Neptune Blue', 'MOBHAYKEBGFUXNQV'),
+    'redmi|15c 5g': (17100, 4, 128, 'Dusk Purple', 'MOBHGGZ2SC2RPWAZ'),
+    'redmi|redmi 15a 5g': (18499, 4, 64, 'Awesome Blue', 'MOBHPDZDKGGUSPZH'),
+    'redmi|redmi a7': (14999, 3, 64, 'Sky Blue', 'MOBHN3M5ZNWMM7Q8'),
+    'samsung|galaxy a07 5g': (17499, 4, 128, 'Light Green', 'MOBHJXB2U5ZJMWZZ'),
+    'samsung|galaxy f22': (14999, 4, 64, 'Denim Black', 'MOBG43UGC3PYCBZF'),
+    'samsung|galaxy m47 5g': (27133, 6, 128, 'Blaze Blue', 'MOBHZWBVT3NUCCPP'),
+    'samsung|galaxy m36 5g mobile velvet': (25591, 8, 128, 'Serene Green', 'MOBHEYY2FM76JHHA'),
+    'samsung|galaxy s24 5g': (55999, 8, 256, 'Onyx Black', 'MOBHDVFKVGGGHBDX'),
+    'samsung|galaxy s24 plus': (59999, 12, 256, 'Onyx Black', 'MOBGX2F3HVJYNHUV'),
+    'samsung|galaxy s24 ultra': (119999, 12, 256, 'Titanium Black', 'MOBGX2F3QGZYYZAK'),
+    'samsung|galaxy s25': (57999, 12, 128, 'Silver Shadow', 'MOBHQDMKYG8JCE4R'),
+    'samsung|galaxy s25 edge': (89999, 12, 256, 'Titanium Jetblack', 'MOBHBXJHFGGJFW5C'),
+    'samsung|galaxy s25 plus': (68499, 12, 256, 'Silver Shadow', 'MOBH8K8UJTZZN7WZ'),
+    'samsung|galaxy s25 ultra': (88789, 12, 256, 'Titanium Silverblue', 'MOBH8K8U5FWQWD6G'),
+    'samsung|galaxy s26': (87999, 12, 256, 'Cobalt Violet', 'MOBHHY6NMMNMTZWM'),
+    'samsung|galaxy s26 fe': (79999, 8, 256, 'Pistachio', 'MOBHQK9BTAPAY2ET'),
+    'samsung|galaxy s26 ultra': (129999, 12, 256, 'Cobalt Violet', 'MOBHKGAPUXRHVXHZ'),
+    'samsung|galaxy z fold 8': (179999, 12, 256, 'Cream', 'MOBHQCHFQNXCWRM6'),
+    'tecno|camon 50 ultra': (49133, 8, 256, 'Misty Purple', 'MOBHQCD9FG6GRGFF'),
+    'vivo|s2 5g': (42999, 8, 128, 'Silk White', 'MOBHPGG9YF8Q3ZF3'),
+    'vivo|x fold6': (219999, 12, 512, 'Nebula Teal', 'MOBHRAZJ2XGRKVYF'),
+    'vivo|y31 5g': (26999, 4, 128, 'Diamond Green', 'MOBHFMUHJDKZMEGE'),
+    'xiaomi redmi|redmi 17 5g': (24628, 6, 128, 'Absolute Black', 'MOBHR3Y8ZGDKKBQZ'),
+    'xiaomi redmi|redmi note 17 5g': (26390, 6, 128, 'Dark Night', 'MOBHQ8VUYJKJTRNV'),
+    'xiaomi redmi|redmi turbo 5': (44989, 8, 256, 'Nitro Blue', 'MOBHZHQEGZJFKXRX'),
+    'xiaomi|14 civi': (54999, 8, 256, 'Matcha Green', 'MOBHFGU7DP9WMCHS'),
+    'xiaomi|17 ultra': (127978, 16, 512, 'Black', 'MOBHNYF3FHWFZW9U'),
+    'apple|iphone 15 plus 256gb': (69900, None, 128, 'Black', 'MOBGTAGPNRQA7CS3'),
+    'apple|iphone 16 pro max': (134900, None, 256, 'Black Titanium', 'MOBH4DQFNXH8SZ9D'),
+    'apple|iphone 16e 256gb': (69900, None, 256, 'Black', 'MOBH9JVHVW84WHJB'),
+    'apple|iphone 17e 512gb': (79900, None, 256, 'Black', 'MOBHQV9YJXJ4BGD3'),
+    'page|infinix-note-50x-5g': (13499, 6, 128, 'Sea Breeze Green', 'MOBHAYMDEZH8RUM8'),
+    'infinix|note 60 pro 5g': (35999, 8, 128, 'Solar Orange', 'MOBHHVE2RRGGD6H5'),
+    'iqoo|15': (94990, 16, 512, 'Legend', 'MOBHGFAZNFZNF9XA'),
+    'iqoo|15r': (59644, 8, 256, 'Triumph Silver', 'MOBHHY4ADUVBCEEY'),
+    'iqoo|z10r': (34990, 8, 128, 'Aquamarine', 'MOBHEHZHBJRZYH5A'),
+    'oneplus|15r 16gb 512gb': (64999, 12, 256, 'Mint Breeze', 'MOBHGUTYS9R3NQRT'),
+    'oneplus|n6x 5g': (18575, 4, 64, 'Ice Blue', 'MOBHPTHNMYMBZBGD'),
+    'oneplus|nord ce 6 5g': (37950, 8, 128, 'Lunar Pearl', 'MOBHN82GBZSGMDE4'),
+    'oneplus|nord ce 6 lite 5g': (27978, 6, 128, 'Vivid Mint', 'MOBHN8CVXZNTVTKZ'),
+    'oppo|f31': (34999, 8, 128, 'Cloud Green', 'MOBHFKPTY5YHJ2UV'),
+    'oppo|f31 pro plus': (32999, 8, 256, 'Gemstone Blue', 'MOBHFKPUGY2K9VH5'),
+    'oppo|find x9 5g': (79999, 12, 256, 'Titanium Gray', 'MOBHKZVXT93DXHMP'),
+    'oppo|k13 5g': (21999, 8, 128, 'Icy Purple', 'MOBHB392H7TZ4ZKJ'),
+    'oppo|reno 11 pro': (44999, 12, 256, 'Rock Grey', 'MOBGWU4CKWXGZFWC'),
+    'page|iqoo-z10-lite-5g': (16348, 4, 64, 'Titanium Blue', 'MOBHJZJAT8ZUFYAG'),
+    'page|oppo-find-x9-ultra': (169999, 12, 512, 'Tundra Umber', 'MOBHN7ZWPSTMNWUR'),
+    'page|poco-x8-pro': (39999, 8, 256, 'Black', 'MOBHMGG5WYZAECZY'),
+    'page|redmi-note-17-pro-5g': (35999, 8, 128, 'Purple Vibe', 'MOBHRBYZRHJKRGSF'),
+    'page|redmi-note-17-pro-max-5g': (49890, 8, 256, 'Green', 'MOBHRGH8VTHCAKZ9'),
+    'page|vivo-v80-fe': (52999, 8, 128, 'Canyon Red', 'MOBHTPMYRHZGNX5B'),
+    'poco|f7': (35999, 12, 256, 'Cyber Silver Edition', 'MOBHCY2UKRWAA6TH'),
+    'realme|13 pro plus': (36999, 8, 256, 'Monet Purple', 'MOBH3WFFYYCHVDTG'),
+}
+
+# Listings that were sold out when seen. Their last listed amount is history, never a price to buy at.
+SOLD_OUT_ON = "2026-12-25"
+SOLD_OUT = {
+    'apple|iphone 11': (43900, None, 64, 'Green', 'MOBFWQ6BHPMG29QM'),
+    'apple|iphone se 2022 iphone se 3': (52600, None, 128, 'Midnight', 'MOBGC9K3PXUFPSJG'),
+    'infinix|gt 30 pro': (31999, 8, 256, 'Dark Flare', 'MOBHC645WDP8VHJX'),
+    'motorola|edge 50 pro': (32999, 12, 256, 'Black', 'MOBHDFKQJZQN2GZ9'),
+    'motorola|moto g86 power': (17999, 8, 128, 'Pantone Cosmic Sky', 'MOBHC7FHZRZWZMSE'),
+    'oneplus|13r': (37628, 12, 256, 'Astral Trail', 'MOBH8EVKZHTE7A32'),
+    'oneplus|15': (72499, 12, 256, 'Ultra Violet', 'MOBHHNYZFMWZTHFS'),
+    'oneplus|nord 4': (24999, 8, 128, 'Oasis Green', 'MOBH4QTPDMFY6E6G'),
+    'oppo|k12x': (16999, 6, 128, 'Breeze Blue', 'MOBH2Q4PN6FWZCGV'),
+    'realme|12 pro plus': (21999, 8, 128, 'Submarine Blue', 'MOBGWH8SR7MRR68W'),
+    'realme|p4 pro': (28999, 8, 128, 'Birch Wood', 'MOBHERXKZCGAA4QC'),
+    'redmi|a5': (7812, 3, 64, 'Jaisalmer Gold', 'MOBHB2HGH5DCFNWZ'),
+    'redmi|note 13 pro plus 5g': (20384, 8, 256, 'Fusion Black', 'MOBGZF9PYJW9ZVFC'),
+    'samsung|galaxy a17 5g': (19499, 6, 128, 'Gray', 'MOBHGVECQ9QKK8DG'),
+    'tecno|pova curve 5g': (15999, 6, 128, 'Magic Silver', 'MOBHBYG3VVJCBXGP'),
+    'vivo|v40 pro': (49991, 8, 256, 'Ganges Blue', 'MOBH33ZXUGH8SA84'),
 }
 
 def get(key):
@@ -175,3 +277,13 @@ def listing_price(key, *, catalogue=False):
             f'<a rel="nofollow noopener noreferrer" href="https://www.flipkart.com/-/p/-?pid={pid}">Flipkart listing</a> · '
             f'<time datetime="{checked_on(key)}">{int(checked_on(key)[-2:])} Dec 2026</time> · '
             'Recorded price only. Confirm stock, delivery PIN and final total on Flipkart.</p>')
+
+
+def sold_line(key):
+    """The last listed amount of a sold-out phone, never offered as a price to buy at."""
+    price, ram, storage, colour, pid = SOLD_OUT[key]
+    from python.product_launch_prices import inr
+    memory = f"{ram} GB RAM / {storage} GB" if ram is not None else f"{storage} GB storage"
+    return (f'<p class="repo-gone">Sold out: last listed at <strong>{inr(price)}</strong> · {memory} · {escape(colour)} · '
+            f'<a rel="nofollow noopener noreferrer" href="https://www.flipkart.com/-/p/-?pid={pid}">Flipkart listing</a> · '
+            f'<time datetime="{SOLD_OUT_ON}">25 Dec 2026</time></p>')

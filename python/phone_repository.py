@@ -319,12 +319,14 @@ def page(phones: list[dict]) -> str:
                 "<li>Specifications are being checked against the maker's page</li>"
             price = (f'<p class="repo-price">₹{p["price"]:,.0f} seen at {esc(p["retailer"])} on {esc(p["price_checked"])} '
                      f'<small>(dated, not today\'s price)</small></p>') if p["price"] else ""
-            from python.phone_public_price_checks import CHECKED, listing_price
+            from python.phone_public_price_checks import CHECKED, SOLD_OUT, listing_price, sold_line
             if p["price_checked"] <= CHECKED:
                 for key in p["keys"]:
                     if verified_listing := listing_price(key, catalogue=True):
                         price = verified_listing
                         break
+            if not price:
+                price = next((sold_line(key) for key in p["keys"] if key in SOLD_OUT), "")
             title = f'<a href="{esc(p["url"])}">{esc(p["name"])}</a>' if p["url"] else esc(p["name"])
             more = (f'<a class="repo-open" href="{esc(p["url"])}">Full specifications →</a>' if p["url"] else
                     f'<a class="repo-open" href="/?q={esc(re.sub(" ", "+", p["name"]))}#mobileResearchSearch">Open in phone search →</a>')

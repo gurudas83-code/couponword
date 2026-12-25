@@ -31,14 +31,14 @@ TEXT = {
     False: {"prices": "Prices & stores", "notes": "Price records and offers", "specs": "Full specifications", "advice": "Should you buy it?",
             "questions": "Questions & answers", "choose": "Compare & more", "buy": "View prices & buy",
             "share": "Share on WhatsApp", "close": "Close", "back": "↑ Back to phone overview", "explore": "Explore this phone",
-            "launch": "India launch price", "checked": "Last checked price", "look": "Price today", "ask": "See stores",
+            "launch": "India launch price", "checked": "Last checked price", "look": "Price today", "ask": "See stores", "gone": "Last listed price", "sold": "Sold out at {}",
             "facts": "Key specifications", "zoom": "Enlarge the photo", "above": "{} above launch", "below": "{} below launch", "same": "Same as launch",
             "Camera": "Camera", "Battery": "Battery", "RAM": "RAM", "Storage": "Storage", "Screen": "Screen", "Selfie": "Selfie", "Water": "Dust & water",
             "main": "Main", "wired": "{} W wired", "physical": "Physical", "variant": "This version", "rating": "Lab rating", "front": "Front", "india": "India"},
     True: {"prices": "दाम और दुकानें", "notes": "दामों का रिकॉर्ड, वेरिएंट और ऑफ़र", "specs": "सारे स्पेसिफिकेशन", "advice": "लें या नहीं?",
            "questions": "सवाल-जवाब", "choose": "तुलना और बाकी", "buy": "दाम देखें",
            "share": "WhatsApp पर भेजें", "close": "बंद करें", "back": "↑ ऊपर जाएँ", "explore": "इस फ़ोन के बारे में",
-           "launch": "भारत में लॉन्च कीमत", "checked": "पिछली बार देखा दाम", "look": "आज का दाम", "ask": "दुकान पर देखें",
+           "launch": "भारत में लॉन्च कीमत", "checked": "पिछली बार देखा दाम", "look": "आज का दाम", "ask": "दुकान पर देखें", "gone": "आख़िरी लिस्टेड दाम", "sold": "{} पर स्टॉक ख़त्म",
            "facts": "मुख्य स्पेसिफिकेशन", "zoom": "फ़ोटो बड़ी करें", "above": "लॉन्च से {} ज़्यादा", "below": "लॉन्च से {} कम", "same": "लॉन्च जितना ही",
            "Camera": "कैमरा", "Battery": "बैटरी", "RAM": "RAM", "Storage": "स्टोरेज", "Screen": "स्क्रीन", "Selfie": "सेल्फ़ी", "Water": "धूल-पानी",
            "main": "मुख्य", "wired": "{} W चार्जिंग", "physical": "असली RAM", "variant": "यह वेरिएंट", "rating": "लैब रेटिंग", "front": "सामने", "india": "भारत"},
@@ -181,15 +181,23 @@ def short_day(value: str, hi: bool) -> str:
     return day(value, True) if hi else f"{date.fromisoformat(value):%-d %b %Y}"
 
 
-def money(row: dict, first, hi: bool, t: dict) -> str:
+def money(row: dict, first, hi: bool, t: dict, extra: dict | None = None) -> str:
     """Launch price beside the newest dated price. Amazon amounts are never shown here."""
+    extra, when = extra or {}, ""
+    if item := extra.get("launch"):
+        # Match the version priced beside it, else the first version sold.
+        beside = (row.get("p") or ["", "", "", ""])[3] or (f'{extra["sold"][1]} GB / {extra["sold"][2]} GB' if extra.get("sold") else "")
+        if not first:
+            chosen = next((x for x in item["variants"] if same_version(x["label"].replace("/", " GB / ") if re.match(r"\d+/\d", x["label"]) else x["label"], beside)), item["variants"][0])
+            first = chosen["inr"], chosen["label"], item["source"]
+        when = f'<small><time datetime="{item["announced"]}">{short_day(item["announced"], hi)}</time></small>'
     parts, price = [], row.get("p")
     if price and price[1] == "Amazon":
         price = None
     if first:
         amount, version, url = first
         parts.append(f'<div class="pc-initial"><span>{t["launch"]}</span><strong>{rupees(amount)}</strong>'
-                     f'<small><a href="{escape(url, quote=True)}" rel="nofollow noopener noreferrer">{escape(version)}</a></small></div>')
+                     f'<small><a href="{escape(url, quote=True)}" rel="nofollow noopener noreferrer">{escape(version)}</a></small>{when}</div>')
     opened = '<a class="pc-tap pc-cost" href="#pc-prices" aria-controls="pc-prices">'
     if price:
         amount, store, seen, variant = price
@@ -201,6 +209,11 @@ def money(row: dict, first, hi: bool, t: dict) -> str:
         parts.append(f'{opened}<span data-check-day="{seen}">{t["checked"]}</span><strong>{rupees(amount)}</strong>{gap}'
                      f'<small>{escape(store)} · <time datetime="{seen}">{short_day(seen, hi)}</time></small>'
                      + (f"<small>{escape(shown)}</small>" if shown else "") + "</a>")
+    elif extra.get("sold"):
+        amount, ram, storage, _, _, seen = extra["sold"]
+        version = f"{ram} GB + {storage} GB" if ram else f"{storage} GB"
+        parts.append(f'{opened}<span>{t["gone"]}</span><strong>{rupees(amount)}</strong>'
+                     f'<small>{t["sold"].format("Flipkart")} · <time datetime="{seen}">{short_day(seen, hi)}</time></small><small>{version}</small></a>')
     else:
         parts.append(f'{opened}<span>{t["look"]}</span><strong class="pc-ask">{t["ask"]}</strong></a>')
     return f'<div class="pc-money pc-m{len(parts)}">{"".join(parts)}</div>'
@@ -217,7 +230,7 @@ def fits(url: str, variant: str) -> bool:
     return not named or not wanted or wanted[-1] in named
 
 
-def buttons(row: dict, nodes: list, hi: bool) -> str:
+def buttons(row: dict, nodes: list, hi: bool, extra: dict | None = None) -> str:
     """One button a store, from links already on the page. Only the dated price shown above gets an amount."""
     links = [a.get("href", "") for node in nodes for a in node.iter("a")]
     price, find, items = row.get("p") or ["", "", "", ""], quote(row["n"]), []
@@ -228,6 +241,10 @@ def buttons(row: dict, nodes: list, hi: bool) -> str:
         if store == price[1]:
             exacts = [u for u in exacts if fits(u, price[3] or "")]
         product = next(iter(exacts), "")
+        # The very listing that was priced, when the page itself only links to a search.
+        listing = (extra or {}).get("listing")
+        if not product and store == "Flipkart" == price[1] and listing and listing[0] == price[0]:
+            product = listing[1]
         url = product or next((u for u in own if not re.search(exact, u)), "") or fallback.get(store, "")
         if not url:
             continue
@@ -271,7 +288,7 @@ def panel(key: str, title: str, body: str, t: dict) -> str:
             f'{body}<a href="#pc-overview" class="pc-back">{t["back"]}</a></section>')
 
 
-def render(old: str, row: dict, route: str, hi: bool) -> str:
+def render(old: str, row: dict, route: str, hi: bool, extra: dict | None = None) -> str:
     t, name = TEXT[hi], row["n"]
     main = MainTree(old).root
     parents = {child: parent for parent in main.iter() for child in parent}
@@ -300,7 +317,7 @@ def render(old: str, row: dict, route: str, hi: bool) -> str:
     first = launch([x for group in pieces.values() for x in group], (row.get("p") or ["", "", "", ""])[3] or "")
     bodies = {k: "".join(map(markup, v)) for k, v in pieces.items()}
     kept = bodies["prices"]
-    bodies["prices"] = buttons(row, pieces["prices"], hi) + offer_box(row, hi)
+    bodies["prices"] = buttons(row, pieces["prices"], hi, extra) + offer_box(row, hi)
     if kept:
         bodies["prices"] += f'<details class="pc-notes"><summary>{t["notes"]}</summary>{kept}</details>'
     order = ("advice", "specs", "questions", "choose") if hi else ("specs", "advice", "questions", "choose")
@@ -315,7 +332,7 @@ def render(old: str, row: dict, route: str, hi: bool) -> str:
            f'<h1{heading_id}>{escape(name)}</h1>' + (f"<p>{escape(line)}</p>" if line else "") +
            f'<div class="pc-actions"><a class="pc-buy" href="#pc-prices" aria-controls="pc-prices">{icon("bag")}{t["buy"]}</a>'
            f'<a class="cwg-share" href="https://wa.me/?text={share}" aria-label="{t["share"]}" title="{t["share"]}" target="_blank" rel="noopener nofollow">{icon("share")}<span>WhatsApp</span></a></div></div>'
-           f'{money(row, first, hi, t)}</div>')
+           f'{money(row, first, hi, t, extra)}</div>')
     attrs = dict(main.attrib)
     attrs["id"] = attrs.get("id") or "content"
     attrs["class"] = (attrs.get("class", "") + " pc-page").strip()
@@ -333,7 +350,8 @@ def publish(root: Path) -> int:
     rows = json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]
     by_route = {row["u"]: row for row in rows}
     rows += [by_route[known] | {"n": name, "u": route} for route, (name, known) in SAME_PHONE.items() if known in by_route and route not in by_route]
-    done = 0
+    from python.phone_page_consistency import price_extras
+    extras, done = price_extras(root), 0
     for row in rows:
         if "#" in row["u"]:
             continue
@@ -346,7 +364,7 @@ def publish(root: Path) -> int:
             found = re.search(r"<main\b[^>]*>.*?</main>", page, re.S)
             if not found or 'id="pc-overview"' in page or 'http-equiv="refresh"' in page:
                 continue
-            page = page[:found.start()] + render(found[0], row, route, hi) + page[found.end():]
+            page = page[:found.start()] + render(found[0], row, route, hi, extras.get(row["u"])) + page[found.end():]
             page = page.replace("</head>", RESOURCES + "</head>", 1)
             page = re.sub(r"<body\b", '<body data-pc="1"', page, count=1)
             path.write_text(page, "utf-8")
