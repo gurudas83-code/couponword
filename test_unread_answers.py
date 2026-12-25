@@ -21,6 +21,13 @@ class Data(unittest.TestCase):
             for name, *_ in picks:
                 self.assertLess(budget_picks.seen(ua.KEYS[name])[0], cap, f"{name} on {route}")
 
+    def test_phones_gone_from_the_shelf_are_not_picks(self):
+        # 25 Dec 2026: no Galaxy A17 on Flipkart; the Redmi 15 and Z10x in stock cost ₹26,999.
+        gone = {"Samsung Galaxy A17 5G", "Redmi 15 5G", "iQOO Z10x 5G"}
+        for route, (cap, picks, *_rest) in ua.PAGES.items():
+            if cap <= 30000:
+                self.assertFalse(gone & {p[0] for p in picks}, route)
+
     def test_power_bank_estimate_stays_below_the_simple_division(self):
         self.assertEqual(ua.refills(5000), "2.8")
         for mah in (3561, 5000, 6500, 7000):

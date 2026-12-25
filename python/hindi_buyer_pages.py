@@ -25,6 +25,7 @@ from python.phone_fact_pages import CSS as FACT_CSS, day, rupees
 from python.under_30k_picks import CSS as PICK_CSS, amount, store_cell
 
 REVIEWED = "2026-12-23"
+REVISED = {"/hi/answers/simple-phone-with-good-battery-for-parents/": "2026-12-25"}  # A17 removed: none on Flipkart
 PARENTS = "/hi/answers/simple-phone-with-good-battery-for-parents/"
 SHELL = "/hi/answers/galaxy-a36-vs-galaxy-a56/"
 NBC = "https://www.notebookcheck.net/"
@@ -35,7 +36,6 @@ F16_SOURCE = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f16-5g-gree
 PHONES = {  # short name: (name on the site, price key)
     "F16": ("Samsung Galaxy F16 5G", "samsung|galaxy f16 5g"),
     "M17e": ("Samsung Galaxy M17e 5G", "samsung|galaxy m17e 5g"),
-    "A17": ("Samsung Galaxy A17 5G", "samsung|galaxy a17 5g"),
     "3a": ("Nothing Phone (3a)", "nothing|phone 3a"),
     "X7 Pro": ("POCO X7 Pro 5G", "poco|x7 pro"),
     "P3": ("realme P3", "realme|p3"),
@@ -46,10 +46,8 @@ PHONES = {  # short name: (name on the site, price key)
 PARENT_PICKS = (
     ("F16", "सबसे कम खर्च में", "6.7 इंच की Full HD+ AMOLED स्क्रीन पर अक्षर साफ़ दिखते हैं। Samsung India इसके लिए 31 अक्टूबर 2030 तक सिक्योरिटी अपडेट लिखता है, और UPI चलाने वाले फ़ोन में यह काम की चीज़ है।",
      "वे दिन भर वीडियो देखते हैं या चार्ज करना भूल जाते हैं। 5000 mAh ठीक है, पर M17e की बैटरी इससे बड़ी है।"),
-    ("M17e", "चार्ज करना भूल जाते हैं तो", "6000 mAh की बैटरी, और सिक्योरिटी अपडेट 31 जनवरी 2032 तक, यानी इन तीनों में सबसे देर तक। पुराने तार वाले ईयरफ़ोन भी सीधे लग जाते हैं।",
+    ("M17e", "चार्ज करना भूल जाते हैं तो", "6000 mAh की बैटरी, और सिक्योरिटी अपडेट 31 जनवरी 2032 तक, यानी F16 से 15 महीने ज़्यादा। पुराने तार वाले ईयरफ़ोन भी सीधे लग जाते हैं।",
      "उनकी नज़र कमज़ोर है और वे छोटे अक्षर पढ़ते हैं। स्क्रीन बड़ी है पर 720p है, F16 जितनी साफ़ नहीं।"),
-    ("A17", "नाती-पोतों की फ़ोटो खींचनी हो तो", "मुख्य कैमरे में OIS है, जो हाथ थोड़ा हिलने पर भी फ़ोटो संभाल लेता है। स्क्रीन AMOLED है और 192 ग्राम का वज़न M17e से थोड़ा कम है।",
-     "काम सिर्फ़ कॉल, WhatsApp और UPI का है। तब F16 में ही काम हो जाएगा।"),
 )
 
 
@@ -71,7 +69,7 @@ def _card(root: Path, row: dict, short: str, role: str, text: str, today=None) -
     observed = seen(key)
     return (f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=True, root=root)}<p class="cw-role">{role}</p>'
             f'<h3><a href="{escape(_url(root, row), quote=True)}">{escape(name)}</a></h3>'
-            f'<div class="cw-pick-price">{store_cell(observed, hi=True, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>{text}</article>')
+            f'<div class="cw-pick-price">{store_cell(observed, hi=True, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>{text}</article>')
 
 
 def price_line(one: str, two: str, today=None) -> str:
@@ -105,16 +103,15 @@ def _related(links) -> str:
 def parents_main(root: Path, phones: dict, today=None) -> str:
     cards = "".join(_card(root, phones[s], s, role, f"<p>{why}</p><p><strong>न लें अगर</strong> {skip}</p>", today) for s, role, why, skip in PARENT_PICKS)
     table = _table(["फ़ोन", "स्क्रीन", "बैटरी", "सिक्योरिटी अपडेट"],
-                   [["Galaxy F16", "Full HD+ AMOLED", "5000 mAh", "31 अक्टूबर 2030 तक"], ["Galaxy M17e", "720p LCD", "<strong>6000 mAh</strong>", "<strong>31 जनवरी 2032 तक</strong>"],
-                    ["Galaxy A17", "Full HD+ AMOLED", "5000 mAh", "लॉन्च से 6 साल"]], "तीनों फ़ोन की तुलना")
+                   [["Galaxy F16", "Full HD+ AMOLED", "5000 mAh", "31 अक्टूबर 2030 तक"], ["Galaxy M17e", "720p LCD", "<strong>6000 mAh</strong>", "<strong>31 जनवरी 2032 तक</strong>"]], "दोनों फ़ोन की तुलना")
     return (
         _section("सीधी बात", "<p><strong>ज़्यादातर मम्मी-पापा के लिए Galaxy F16 5G काफ़ी है।</strong> स्क्रीन साफ़ है और सिक्योरिटी अपडेट 2030 तक हैं। वे चार्ज करना भूल जाते हैं तो बड़ी बैटरी वाला Galaxy M17e 5G लें।</p>"
                  "<p>यहाँ सबसे तेज़ फ़ोन नहीं ढूँढे गए। देखा यह गया कि अक्षर साफ़ दिखें, बैटरी दिन भर चले और फ़ोन कई साल सुरक्षित रहे।</p>", "answer-first")
-        + f'<section id="top-picks"><h2>हमारी 3 पसंद</h2>{cards}</section>'
-        + _section("तीनों एक साथ देखें", table)
+        + f'<section id="top-picks"><h2>हमारी 2 पसंद</h2>{cards}</section>'
+        + _section("दोनों एक साथ देखें", table)
         + _section("दुकान में मम्मी-पापा से ये 3 काम करवाएँ", "<ol><li><strong>एक मैसेज पढ़वाएँ।</strong> अक्षर बड़े करके WhatsApp खोलें और फ़ोन उनके हाथ में दें। वे बिना चश्मा ढूँढे पढ़ पाएँ तो स्क्रीन ठीक है।</li>"
                    "<li><strong>आपको कॉल लगवाएँ।</strong> कान पर आवाज़ साफ़ आ रही है या नहीं, यह स्पेक्स में नहीं लिखा होता।</li>"
-                   "<li><strong>एक हाथ से पकड़वाएँ।</strong> ये तीनों 6.7 इंच के बड़े फ़ोन हैं। हाथ छोटा हो या काँपता हो तो पीछे पकड़ वाला कवर साथ लें।</li></ol>", "shop-checks")
+                   "<li><strong>एक हाथ से पकड़वाएँ।</strong> ये दोनों 6.7 इंच के बड़े फ़ोन हैं। हाथ छोटा हो या काँपता हो तो पीछे पकड़ वाला कवर साथ लें।</li></ol>", "shop-checks")
         + _section("घर लाकर ये 5 सेटिंग कर दें", "<ul><li>सेटिंग में <a href=\"https://support.google.com/accessibility/answer/11183305\">अक्षर और स्क्रीन, दोनों का साइज़</a> बढ़ाएँ।</li><li>घर वालों के नंबर <a href=\"https://support.google.com/contacts/answer/7280886\">पसंदीदा में डालें</a> या होम स्क्रीन पर लगा दें।</li>"
                    "<li>उनसे पूछकर <a href=\"https://support.google.com/android/answer/9319337\">इमरजेंसी नंबर जोड़ें</a>, जो फ़ोन लॉक होने पर भी दिखे।</li><li>WhatsApp में फ़ोटो-वीडियो का अपने आप डाउनलोड बंद करें, ताकि फ़ोन जल्दी न भरे।</li>"
                    "<li>UPI ऐप में रोज़ की सीमा कम रखें और समझाएँ कि पैसे <em>पाने</em> के लिए PIN कभी नहीं डालना पड़ता।</li></ul><p>सेटिंग का नाम हर फ़ोन में थोड़ा अलग हो सकता है।</p>", "answer-method")
@@ -122,7 +119,7 @@ def parents_main(root: Path, phones: dict, today=None) -> str:
                 ("सिक्योरिटी अपडेट इतने ज़रूरी क्यों हैं?", "UPI और बैंक के ऐप इसी फ़ोन पर चलते हैं। अपडेट उन कमियों को बंद करते हैं जिनसे फ़ोन में सेंध लग सकती है। गिनती लॉन्च से होती है, आपके खरीदने के दिन से नहीं।"),
                 ("₹10,000 से कम में कुछ मिलेगा?", 'कम ही फ़ोन बचे हैं। <a href="/hi/seo/phones-under-10000.html">₹10,000 से कम वाला पेज</a> देखें, वहाँ लिखा है कि थोड़ा बजट कब बढ़ाना चाहिए।'),
                 ("क्या चार्जर अलग से लेना पड़ेगा?", 'कई नए फ़ोन के डिब्बे में चार्जर नहीं आता। <a href="/hi/guides/charger-in-box/">किस फ़ोन में चार्जर मिलता है, यहाँ देखें</a>।')))
-        + _sources(((F16_SOURCE, "Samsung India: Galaxy F16 5G"), (_url(root, phones["M17e"]), "Galaxy M17e 5G के स्पेक्स और स्रोत"), (_url(root, phones["A17"]), "Galaxy A17 5G के स्पेक्स और स्रोत")))
+        + _sources(((F16_SOURCE, "Samsung India: Galaxy F16 5G"), (_url(root, phones["M17e"]), "Galaxy M17e 5G के स्पेक्स और स्रोत")))
         + _related((("/hi/compare/galaxy-f16-vs-galaxy-m17e/", "Galaxy F16 या M17e: दोनों की पूरी तुलना"), ("/hi/answers/long-software-updates-phone-under-18000-parents-ke-liye/", "₹18,000 तक लंबे अपडेट वाले फ़ोन"),
                     ("/hi/seo/battery-mah-vs-real-runtime.html", "5000 mAh बैटरी कितने घंटे चलती है?"))))
 
@@ -195,8 +192,8 @@ def _schema(route: str, title: str, h1: str) -> str:
     folder, label = ("/hi/compare/", "तुलना") if "/compare/" in route else ("/hi/answers/", "सवाल-जवाब")
     crumbs = (("होम", SITE + "/hi/"), (label, SITE + folder), (h1, url))
     org = {"@type": "Organization", "name": "Coupon World"}
-    graph = [{"@type": "WebPage", "name": title, "url": url, "inLanguage": "hi-IN", "dateModified": REVIEWED, "isPartOf": {"@type": "WebSite", "name": "Coupon World", "url": SITE + "/"}},
-             {"@type": "Article", "headline": title, "url": url, "inLanguage": "hi-IN", "dateModified": REVIEWED, "author": org, "publisher": org, "mainEntityOfPage": url},
+    graph = [{"@type": "WebPage", "name": title, "url": url, "inLanguage": "hi-IN", "dateModified": REVISED.get(route, REVIEWED), "isPartOf": {"@type": "WebSite", "name": "Coupon World", "url": SITE + "/"}},
+             {"@type": "Article", "headline": title, "url": url, "inLanguage": "hi-IN", "dateModified": REVISED.get(route, REVIEWED), "author": org, "publisher": org, "mainEntityOfPage": url},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(crumbs, 1)]}]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
 
@@ -220,7 +217,8 @@ def page(shell: str, route: str, title: str, description: str, h1: str, body: st
     # Same phone-width rule as #answer-first: the last column must be visible without scrolling.
     style += "<style>.cw-topic .pf-table{min-width:0;width:100%;table-layout:fixed}.cw-topic .pf-table :is(th,td){white-space:normal;overflow-wrap:anywhere}@media(max-width:600px){.cw-topic .pf-table{font-size:.86rem}.cw-topic .pf-table :is(th,td){padding:.5rem .35rem}}</style>"
     markup = markup.replace("</head>", style + _schema(route, title, h1) + "</head>", 1)
-    byline = f'<p class="byline">Coupon World संपादकीय रिसर्च · समीक्षा <time datetime="{REVIEWED}">{day(REVIEWED, True)}</time></p>'
+    reviewed = REVISED.get(route, REVIEWED)
+    byline = f'<p class="byline">Coupon World संपादकीय रिसर्च · समीक्षा <time datetime="{reviewed}">{day(reviewed, True)}</time></p>'
     markup, m = re.subn(r'(<main id="main">).*?</main>', lambda x: f'{x.group(1)}<h1>{escape(h1)}</h1>{byline}{body}</main>', markup, count=1, flags=re.S)
     if not (n and k and m):
         raise RuntimeError(f"Hindi page template changed; cannot build {route}")

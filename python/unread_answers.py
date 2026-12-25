@@ -22,12 +22,15 @@ from python.under_30k_picks import CSS as PICK_CSS
 from python import unread_answers_design as design
 
 REVIEWED = "2026-12-24"
+# Picks changed after the first review: three phones were sold out or far above budget.
+REVISED = dict.fromkeys(("/answers/5000mah-battery-phone-under-20000/", "/answers/6000mah-battery-phone-under-20000/",
+                         "/answers/7000mah-battery-phone-under-30000/", "/answers/camera-mast-hona-chahiye-20k-tak/"), "2026-12-25")
 CSS = """<style>.cw-ua{margin:24px 0}.cw-ua table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;background:#fff;color:#10283a}
 .cw-ua th,.cw-ua td{padding:.55rem .5rem;border:1px solid #d6e4e1;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font-size:.95rem}
 .cw-ua thead th{background:#e8f3f0;color:#10283a}.cw-ua caption{text-align:left;padding:0 0 .5rem;font-size:.9rem}
 .cw-ua-all{margin:20px 0}.cw-ua-all summary{cursor:pointer;font-weight:700;padding:.6rem 0}</style>"""
 
-KEYS = {**bp.PHONES, "Redmi 15 5G": "redmi|15 5g", "iQOO Z10x 5G": "iqoo|z10x 5g", "Samsung Galaxy A17 5G": "samsung|galaxy a17 5g",
+KEYS = {**bp.PHONES, "OnePlus N6 Lite": "oneplus|n6 lite",
         "Motorola Edge 60 Fusion": "motorola|edge 60 fusion", "OPPO K13 Turbo 5G": "oppo|k13 turbo 5g", "Samsung Galaxy A36 5G": "samsung|galaxy a36 5g",
         "realme 16 5G": "realme|16 5g", "Redmi Note 13 5G": "redmi|note 13 5g", "vivo T5x 5G": "vivo|t5x 5g",
         "realme P4s 5G": "realme|p4s 5g", "POCO X8 5G": "poco|x8 5g", "vivo T5 Pro 5G": "vivo|t5 pro 5g", "OnePlus Nord 5": "oneplus|nord 5",
@@ -40,6 +43,7 @@ LAB = {  # 91mobiles' own PCMark run, 100% to 20%, read 24 Dec 2026: minutes, pa
     "vivo T4x 5G": (6500, "14 h 11 min", NINE1 + "vivo-t4x-price-in-india?ty=benchmark-scores"),
     "iQOO Z10x 5G": (6500, "14 h 21 min", NINE1 + "iqoo-z10x-price-in-india?ty=benchmark-scores"),
     "Redmi 15 5G": (7000, "14 h 54 min", NINE1 + "reviews/redmi-15-5g-review/"),
+    "Samsung Galaxy F70e 5G": (6000, "12 h 51 min", NINE1 + "samsung-galaxy-f70e-price-in-india?ty=benchmark-scores"),  # read 25 Dec 2026
     "realme P4x": (7000, "17 h 38 min", NINE1 + "realme-p4x-price-in-india?ty=benchmark-scores"),
     "realme P4R 5G": (8000, "15 h 55 min", NINE1 + "reviews/top-5-battery-life-phones-under-rs-30000-november-2026/"),
     "OnePlus N6 5G": (8000, "18 h 17 min", NINE1 + "oneplus-n6-5g-price-in-india?ty=benchmark-scores"),
@@ -86,21 +90,13 @@ T4X = ("vivo T4x 5G", ("Best balance of speed and hours", "तेज़ी औ�
        ("6500 mAh battery, 44 W charging and a Dimensity 7300 chip. The version we checked has 8 GB of RAM.",
         "6500 mAh बैटरी, 44 W चार्जिंग और Dimensity 7300 चिप। हमारे देखे वेरिएंट में 8 GB RAM है।"),
        ("you want an AMOLED screen; this one is LCD.", "आपको AMOLED स्क्रीन चाहिए; इसमें LCD है।"))
-R15 = ("Redmi 15 5G", ("Biggest battery and most storage", "सबसे बड़ी बैटरी, सबसे ज़्यादा जगह"),
-       ("7000 mAh battery and, in the version we checked, 8 GB of RAM with 256 GB of storage.",
-        "7000 mAh बैटरी और हमारे देखे वेरिएंट में 8 GB RAM के साथ 256 GB जगह।"),
-       ("you use the phone with one hand; it is 217 g with a 6.9-inch screen.", "आप एक हाथ से फ़ोन चलाते हैं; यह 217 ग्राम का है और स्क्रीन 6.9 इंच की।"))
 M17E = ("Samsung Galaxy M17e 5G", ("For parents who keep a phone for years", "माता-पिता के लिए, जो फ़ोन सालों चलाते हैं"),
         ("6000 mAh battery and 6 years of security updates from launch.", "6000 mAh बैटरी और लॉन्च से 6 साल के security update।"),
         ("you want speed; the version we checked has 4 GB of RAM and it charges at 25 W.", "आपको तेज़ी चाहिए; हमारे देखे वेरिएंट में 4 GB RAM है और चार्जिंग 25 W की है।"))
-Z10X = ("iQOO Z10x 5G", ("Most battery for the least money", "सबसे कम पैसे में ज़्यादा बैटरी"),
-        ("6500 mAh battery, 44 W charging and the same Dimensity 7300 chip as the vivo T4x.",
-         "6500 mAh बैटरी, 44 W चार्जिंग और वही Dimensity 7300 चिप जो vivo T4x में है।"),
-        ("you will keep it past 3 years; its security updates run for 3 years from launch.", "आप इसे 3 साल से ज़्यादा चलाएँगे; इसके security update लॉन्च से 3 साल तक हैं।"))
-A17 = ("Samsung Galaxy A17 5G", ("Slim, light and supported longest", "पतला, हल्का और सबसे लंबे अपडेट"),
-       ("192 g and 7.5 mm thick, with OIS and 6 years of security updates from launch. Its battery is 5000 mAh.",
-        "192 ग्राम और 7.5 mm पतला, साथ में OIS और लॉन्च से 6 साल के security update। बैटरी 5000 mAh की है।"),
-       ("you are out all day; it ran only 9 h 59 min in 91mobiles’ test and charges at 25 W.", "आप दिन भर बाहर रहते हैं; 91mobiles के टेस्ट में यह सिर्फ़ 9 घंटे 59 मिनट चला और चार्जिंग 25 W की है।"))
+N6L = ("OnePlus N6 Lite", ("Most battery for calls and WhatsApp", "कॉल और WhatsApp के लिए सबसे बड़ी बैटरी"),
+       ("7000 mAh battery, the largest on this page, and a separate slot for a memory card.", "7000 mAh बैटरी, जो इस पेज पर सबसे बड़ी है, और मेमोरी कार्ड के लिए अलग जगह।"),
+       ("you want 5G or quick charging; it is a 4G phone, charges at 15 W, and the version we checked has 64 GB.", "आपको 5G या तेज़ चार्जिंग चाहिए; यह 4G फ़ोन है, चार्जिंग 15 W की है और हमारे देखे वेरिएंट में 64 GB जगह है।"))
+M7S = (M7[0], ("Lighter, with steadier photos", "हल्का, हाथ हिलने पर भी साफ़ फ़ोटो"), M7[2], M7[3])
 P4X = ("realme P4x", ("Best mix of hours and speed", "बैटरी और तेज़ी का सबसे अच्छा मेल"),
        ("7000 mAh battery, 45 W charging and a Dimensity 7400 Ultra chip. It ran within an hour of the 8000 mAh OnePlus in the test below.",
         "7000 mAh बैटरी, 45 W चार्जिंग और Dimensity 7400 Ultra चिप। नीचे के टेस्ट में यह 8000 mAh वाले OnePlus से एक घंटे से भी कम पीछे रहा।"),
@@ -197,28 +193,30 @@ def compact(hi: bool) -> str:
 
 
 def five(hi: bool) -> str:
-    rows = [("POCO M7 Pro 5G", "5,110 mAh", "45 W", "190 g"), ("Samsung Galaxy A17 5G", "5,000 mAh", "25 W", "192 g"),
-            ("vivo T4x 5G", "6,500 mAh", "44 W", "204–208 g"), ("Redmi 15 5G", "7,000 mAh", "33 W", "217 g")]
+    rows = [("POCO M7 Pro 5G", "5,110 mAh", "45 W", "190 g"), ("Samsung Galaxy M17e 5G", "6,000 mAh", "25 W", "199 g"),
+            ("vivo T4x 5G", "6,500 mAh", "44 W", "204–208 g"), ("OnePlus N6 Lite", "7,000 mAh", "15 W", "215 g")]
     if hi:
         return ('<h2>क्या 5,000 mAh काफ़ी है?</h2><p>हाँ, अगर आप दिन में एक बार चार्ज कर लेते हैं। ₹20,000 से कम में अब लगभग हर फ़ोन में इतनी बैटरी है, इसलिए सिर्फ़ इसे देखकर फ़ोन न चुनें। गेम, हॉटस्पॉट, कमज़ोर नेटवर्क या दिन भर बाहर का काम हो तो 6,000 mAh या उससे ऊपर जाएँ।</p>'
                 + table(("फ़ोन", "बैटरी", "चार्जिंग", "वज़न"), rows, "कंपनियों के बताए आँकड़े। बड़ी बैटरी के साथ वज़न भी बढ़ता है।")
-                + '<p>POCO से Redmi पर जाने में बैटरी 1,890 mAh बढ़ती है और वज़न 27 ग्राम। लंबी कॉल करने वाले को यह वज़न महसूस होगा।</p>'
+                + '<p>POCO से OnePlus पर जाने में बैटरी 1,890 mAh बढ़ती है और वज़न 25 ग्राम। लंबी कॉल करने वाले को यह वज़न महसूस होगा।</p>'
                 '<p>ज़्यादा बैटरी ही चाहिए? <a href="/hi/answers/6000mah-battery-phone-under-20000/">₹20,000 से कम के 6,000 mAh+ फ़ोन और उनके टेस्ट के घंटे</a> देखें।</p>')
     return ('<h2>Is 5,000 mAh enough?</h2><p>Yes, if you can charge once a day. Almost every phone under ₹20,000 has that much now, so it is no reason to choose one. Go to 6,000 mAh or more if you play games, share a hotspot, live with weak signal or work outdoors all day.</p>'
             + table(("Phone", "Battery", "Charging", "Weight"), rows, "Maker figures. A bigger battery also means a heavier phone.")
-            + '<p>Going from the POCO to the Redmi adds 1,890 mAh and 27 g. Anyone who makes long calls will feel that weight.</p>'
+            + '<p>Going from the POCO to the OnePlus adds 1,890 mAh and 25 g. Anyone who makes long calls will feel that weight.</p>'
             '<p>Need more battery? See <a href="/answers/6000mah-battery-phone-under-20000/">phones with 6,000 mAh or more under ₹20,000, with test hours</a>.</p>')
 
 
 def six(hi: bool) -> str:
-    t = lab_table(("realme P3", "vivo T4x 5G", "iQOO Z10x 5G", "Redmi 15 5G"), hi)
+    t = lab_table(("realme P3", "Samsung Galaxy F70e 5G", "vivo T4x 5G", "iQOO Z10x 5G", "Redmi 15 5G"), hi)
     if hi:
         return ('<h2>किसकी बैटरी सच में ज़्यादा चली?</h2>' + t +
-                '<p><strong>इससे क्या समझें:</strong> Redmi में iQOO से 500 mAh ज़्यादा है, पर वह सिर्फ़ 33 मिनट ज़्यादा चला। realme P3 सबसे पहले 20% पर पहुँचा, पर इन चारों में AMOLED स्क्रीन उसी में है। इसलिए 6,000 mAh के बाद स्क्रीन, RAM और अपडेट देखकर चुनें।</p>'
-                '<p>Samsung M17e का इसी टेस्ट का नतीजा हमें नहीं मिला।</p><p>बजट बढ़ा सकते हैं? <a href="/hi/answers/7000mah-battery-phone-under-30000/">₹30,000 से कम के 7,000 mAh+ फ़ोन</a> देखें।</p>')
+                '<p><strong>इससे क्या समझें:</strong> Redmi में iQOO से 500 mAh ज़्यादा है, पर वह सिर्फ़ 33 मिनट ज़्यादा चला। realme P3 सबसे पहले 20% पर पहुँचा, पर इन पाँचों में AMOLED स्क्रीन उसी में है। इसलिए 6,000 mAh के बाद स्क्रीन, RAM और अपडेट देखकर चुनें।</p>'
+                '<p>Samsung M17e का इसी टेस्ट का नतीजा हमें नहीं मिला। Galaxy F70e की चिप और बैटरी उसके जैसी ही है, इसलिए उसका समय एक अंदाज़ा देता है।</p>'
+                '<p><strong>iQOO Z10x और Redmi 15 अब पसंद में क्यों नहीं?</strong> 25 दिसंबर 2026 को Flipkart पर Z10x (6/128 GB) और Redmi 15 (8/256 GB) स्टॉक में ₹26,999 के मिले, जो इस बजट से ऊपर है।</p><p>बजट बढ़ा सकते हैं? <a href="/hi/answers/7000mah-battery-phone-under-30000/">₹30,000 से कम के 7,000 mAh+ फ़ोन</a> देखें।</p>')
     return ('<h2>Which one really lasted longer?</h2>' + t +
-            '<p><strong>What this tells you:</strong> the Redmi has 500 mAh more than the iQOO but ran only 33 minutes longer. The realme P3 reached 20% first, yet it is the only one of these four with an AMOLED screen. Past 6,000 mAh, choose by screen, RAM and updates.</p>'
-            '<p>We found no result from this test for the Samsung M17e.</p><p>Can you spend more? See <a href="/answers/7000mah-battery-phone-under-30000/">phones with 7,000 mAh or more under ₹30,000</a>.</p>')
+            '<p><strong>What this tells you:</strong> the Redmi has 500 mAh more than the iQOO but ran only 33 minutes longer. The realme P3 reached 20% first, yet it is the only one of these five with an AMOLED screen. Past 6,000 mAh, choose by screen, RAM and updates.</p>'
+            '<p>We found no result from this test for the Samsung M17e. The Galaxy F70e has the same chip and battery size, so its time is a rough guide.</p>'
+            '<p><strong>Why are the iQOO Z10x and Redmi 15 no longer picks?</strong> On 25 December 2026 the Z10x (6/128 GB) and Redmi 15 (8/256 GB) in stock on Flipkart cost ₹26,999 each, above this budget.</p><p>Can you spend more? See <a href="/answers/7000mah-battery-phone-under-30000/">phones with 7,000 mAh or more under ₹30,000</a>.</p>')
 
 
 def seven(hi: bool) -> str:
@@ -256,22 +254,22 @@ PAGES = {
          "₹40,000 से कम में सच में छोटा फ़ोन मिलना मुश्किल है। चार हल्के फ़ोन, चौड़ाई की टेबल, और अपने हाथ के लिए सही माप कैसे निकालें।"),
         ("Which phone under ₹40,000 is easiest to hold?", "₹40,000 से कम में हाथ में सबसे आसान फ़ोन कौन सा है?"),
         ("No pick here is truly small; all have screens above 6.5 inches. The Redmi Note 13 5G is the lightest at 174 g. The realme 16 has the smallest screen.", "यहाँ कोई फ़ोन सच में छोटा नहीं है; सबकी स्क्रीन 6.5 इंच से बड़ी है। इनमें Redmi Note 13 5G सबसे हल्का है, 174 ग्राम। सबसे छोटी स्क्रीन realme 16 की है।")),
-    "/answers/5000mah-battery-phone-under-20000/": (20000, (M7, A17, T4X, R15), five,
+    "/answers/5000mah-battery-phone-under-20000/": (20000, (M17E, T4X, N6L, M7S), five,
         ("Is 5000 mAh enough? 4 battery phones under ₹20,000", "क्या 5000 mAh काफ़ी है? ₹20,000 से कम के 4 फ़ोन"),
         ("When 5000 mAh is enough, when to go bigger, and what the extra battery weighs. Four phones under ₹20,000 and who should skip each.",
          "5000 mAh कब काफ़ी है, कब बड़ी बैटरी लें, और उससे वज़न कितना बढ़ता है। ₹20,000 से कम के चार फ़ोन, और किसे कौन सा नहीं लेना चाहिए।"),
         ("Is a 5000 mAh phone enough under ₹20,000?", "₹20,000 से कम में 5000 mAh का फ़ोन काफ़ी है?"),
-        ("For one charge a day, yes. Pick the POCO M7 Pro for photos or the Galaxy A17 for long updates. If you are out all day, take the vivo T4x or Redmi 15.", "दिन में एक बार चार्ज करते हैं तो हाँ। फ़ोटो के लिए POCO M7 Pro, लंबे अपडेट के लिए Galaxy A17 लें। दिन भर बाहर रहते हैं तो vivo T4x या Redmi 15।")),
-    "/answers/6000mah-battery-phone-under-20000/": (20000, (T4X, Z10X, R15, P3, M17E), six,
-        ("6000 mAh phones under ₹20,000: 5 picks with tested hours", "₹20,000 से कम के 6000 mAh फ़ोन: 5 पसंद, टेस्ट के घंटों के साथ"),
-        ("Five phones with 6000 mAh or more under ₹20,000, how long four of them ran in one lab’s test, and who should skip each.",
-         "₹20,000 से कम के 6000 mAh या बड़ी बैटरी वाले पाँच फ़ोन, एक ही लैब के टेस्ट में चार फ़ोन कितने घंटे चले, और किसे कौन सा नहीं लेना चाहिए।"),
+        ("For one charge a day, yes. But several phones in this budget now give you 6000 mAh or more. Pick the Samsung Galaxy M17e for long updates or the vivo T4x for speed.", "दिन में एक बार चार्ज करते हैं तो हाँ। पर इस बजट के कई फ़ोन अब 6000 mAh या उससे बड़ी बैटरी देते हैं। लंबे अपडेट के लिए Samsung Galaxy M17e और तेज़ी के लिए vivo T4x लें।")),
+    "/answers/6000mah-battery-phone-under-20000/": (20000, (T4X, M17E, P3), six,
+        ("6000 mAh phones under ₹20,000: 3 picks and tested hours", "₹20,000 से कम के 6000 mAh फ़ोन: 3 पसंद और टेस्ट के घंटे"),
+        ("Three phones with 6000 mAh or more under ₹20,000, how long five big-battery phones ran in one lab’s test, and who should skip each pick.",
+         "₹20,000 से कम के 6000 mAh या बड़ी बैटरी वाले तीन फ़ोन, एक ही लैब के टेस्ट में पाँच फ़ोन कितने घंटे चले, और किसे कौन सा नहीं लेना चाहिए।"),
         ("Which 6000 mAh phone should you buy under ₹20,000?", "₹20,000 से कम में कौन सा 6000 mAh फ़ोन लें?"),
-        ("The vivo T4x suits most people. The iQOO Z10x costs less and ran just as long in the same lab’s test. Take the realme P3 if an AMOLED screen matters more than hours.", "ज़्यादातर लोगों के लिए vivo T4x ठीक है। iQOO Z10x सस्ता है और उसी लैब के टेस्ट में उतना ही चला। घंटों से ज़्यादा AMOLED स्क्रीन ज़रूरी है तो realme P3 लें।")),
-    "/answers/7000mah-battery-phone-under-30000/": (30000, (P4X, N6, K13, T5X, R15), seven,
+        ("The vivo T4x suits most people. The Samsung Galaxy M17e costs less and gets updates for longer. Take the realme P3 if an AMOLED screen matters more than hours.", "ज़्यादातर लोगों के लिए vivo T4x ठीक है। Samsung Galaxy M17e सस्ता है और उसमें अपडेट ज़्यादा साल मिलते हैं। घंटों से ज़्यादा AMOLED स्क्रीन ज़रूरी है तो realme P3 लें।")),
+    "/answers/7000mah-battery-phone-under-30000/": (30000, (P4X, N6, K13, T5X), seven,
         ("7000 mAh phones under ₹30,000: why 8000 mAh can last less", "₹30,000 से कम के 7000 mAh फ़ोन: 8000 mAh भी कम क्यों चल सकता है"),
-        ("Five phones with 7000 mAh or more under ₹30,000. In one lab’s test an 8000 mAh phone stopped before a 7000 mAh one. See which, and who should skip each.",
-         "₹30,000 से कम के 7000 mAh या बड़ी बैटरी वाले पाँच फ़ोन। एक लैब के टेस्ट में 8000 mAh वाला फ़ोन 7000 mAh वाले से पहले रुका। जानें कौन सा।"),
+        ("Four phones with 7000 mAh or more under ₹30,000. In one lab’s test an 8000 mAh phone stopped before a 7000 mAh one. See which, and who should skip each.",
+         "₹30,000 से कम के 7000 mAh या बड़ी बैटरी वाले चार फ़ोन। एक लैब के टेस्ट में 8000 mAh वाला फ़ोन 7000 mAh वाले से पहले रुका। जानें कौन सा।"),
         ("Which 7000 mAh phone should you buy under ₹30,000?", "₹30,000 से कम में कौन सा 7000 mAh फ़ोन लें?"),
         ("The realme P4x is the best all-round choice. Take the OnePlus N6 for the longest runtime. The OPPO K13 Turbo has an AMOLED screen but ran the shortest.", "सबसे संतुलित realme P4x है। सबसे लंबी बैटरी के लिए OnePlus N6 लें। OPPO K13 Turbo में AMOLED स्क्रीन है, पर वह सबसे कम चला।")),
 }
@@ -326,9 +324,6 @@ RN13P = ("Redmi Note 13 Pro 5G", ("Cropping in later", "बाद में क�
          ("A 200 MP main camera with OIS, which leaves more to work with when you crop, and an 8 MP ultrawide.",
           "OIS वाला 200 MP मुख्य कैमरा, इसलिए फ़ोटो काटने पर भी बारीकी बचती है, और 8 MP अल्ट्रावाइड।"),
          ("you want a recent phone; it came out in January 2024.", "आपको नया फ़ोन चाहिए; यह जनवरी 2024 में आया था।"))
-A17C = (A17[0], ("For parents who need years of support", "माता-पिता के लिए, लंबे अपडेट के साथ"),
-        ("A 50 MP camera with OIS and 6 years of security updates from launch.", "OIS वाला 50 MP कैमरा और लॉन्च से 6 साल के security update।"),
-        ("you want speed; its Exynos 1330 chip is a basic one.", "आपको तेज़ी चाहिए; इसकी Exynos 1330 चिप साधारण है।"))
 M7C = (M7[0], ("Good daylight photos for the least money", "सबसे कम पैसे में दिन की अच्छी फ़ोटो"), M7[2], ("you shoot mostly at night; 91mobiles found it struggles in low light even with OIS.", "आप ज़्यादातर रात में फ़ोटो लेते हैं; 91mobiles के मुताबिक OIS होने पर भी यह कम रोशनी में कमज़ोर है।"))
 CMF1 = ("CMF Phone 1", ("Cleanest screen, quick enough", "सबसे साफ़ स्क्रीन, काम भर की तेज़ी"),
         ("Runs Nothing OS, with an AMOLED screen and a Dimensity 7300 chip.", "Nothing OS चलता है, साथ में AMOLED स्क्रीन और Dimensity 7300 चिप।"),
@@ -456,10 +451,10 @@ def cam30(hi: bool) -> str:
 
 def cam20(hi: bool) -> str:
     if hi:
-        return ('<h2>50 MP लिखा है, पर OIS है या नहीं?</h2><p>₹20,000 से कम में लगभग हर डिब्बे पर 50 MP लिखा होता है। कम रोशनी में OIS मदद करता है: लेंस आपके हाथ के कंपन को सँभालता है। ऊपर के चारों फ़ोन में मुख्य कैमरे में OIS है। पर इससे रात की फ़ोटो अच्छी आएगी, इसकी गारंटी नहीं, इसलिए नीचे वाली फ़ोटो ज़रूर लेकर देखें।</p>'
+        return ('<h2>50 MP लिखा है, पर OIS है या नहीं?</h2><p>₹20,000 से कम में लगभग हर डिब्बे पर 50 MP लिखा होता है। कम रोशनी में OIS मदद करता है: लेंस आपके हाथ के कंपन को सँभालता है। ऊपर के तीनों फ़ोन में मुख्य कैमरे में OIS है। पर इससे रात की फ़ोटो अच्छी आएगी, इसकी गारंटी नहीं, इसलिए नीचे वाली फ़ोटो ज़रूर लेकर देखें।</p>'
                 '<p><strong>दुकान पर जाँचें:</strong> कैमरा खोलकर 2× करें और हाथ हल्का हिलाएँ। तस्वीर तैरती हुई, धीरे चले तो OIS काम कर रहा है। झटके से हिले तो शायद नहीं है। "EIS" या "AI stabilisation" लिखा हो तो वह OIS नहीं है।</p>' + PHOTO_TEST[1]
                 + '<p>थोड़ा बजट बढ़ा सकते हैं? <a href="/hi/answers/camera-sabse-acha-under-30k/">₹30,000 से कम में असली ज़ूम वाला फ़ोन</a> भी मिलता है।</p>')
-    return ('<h2>The box says 50 MP. Does it have OIS?</h2><p>Nearly every box under ₹20,000 says 50 MP. OIS helps in dim light: the lens moves to cancel your hand shake. All four picks above have it on the main camera. It is not a promise of good night photos, though, so take the test shots below.</p>'
+    return ('<h2>The box says 50 MP. Does it have OIS?</h2><p>Nearly every box under ₹20,000 says 50 MP. OIS helps in dim light: the lens moves to cancel your hand shake. All three picks above have it on the main camera. It is not a promise of good night photos, though, so take the test shots below.</p>'
             '<p><strong>Check in the shop:</strong> open the camera, go to 2× and move your hand slightly. If the picture floats and lags a little, OIS is working. If it jerks with your hand, it probably has none. “EIS” or “AI stabilisation” is not OIS.</p>' + PHOTO_TEST[0]
             + '<p>Can you spend a little more? Under ₹30,000 you can get <a href="/answers/camera-sabse-acha-under-30k/">a phone with real zoom</a>.</p>')
 
@@ -583,10 +578,10 @@ PAGES.update({
          "अपनी फ़ोटो के हिसाब से चुनें: पोर्ट्रेट, ग्रुप, सेल्फ़ी या सफ़र। ₹40,000 से कम के चार फ़ोन और दुकान पर लेने वाली तीन फ़ोटो।"),
         ("Which camera phone should you buy under ₹40,000?", "₹40,000 से कम में कौन सा कैमरा फ़ोन लें?"),
         ("Start with the OnePlus Nord 5, which readers preferred in a blind photo comparison. For zoom and portraits take the Nothing Phone (3a), which cost less and has a real 2× camera.", "पहले OnePlus Nord 5 देखें, जिसे नाम छुपाकर हुई फ़ोटो तुलना में पाठकों ने ज़्यादा चुना। ज़ूम और पोर्ट्रेट के लिए Nothing Phone (3a) लें, जो सस्ता था और जिसमें असली 2× कैमरा है।")),
-    "/answers/camera-mast-hona-chahiye-20k-tak/": (20000, (M7C, CE4C, RN13P, A17C), cam20,
-        ("Camera phones under ₹20,000 with OIS: 4 picks", "₹20,000 से कम के OIS वाले कैमरा फ़ोन: 4 पसंद"),
-        ("Four phones under ₹20,000 whose main camera has OIS, how to check OIS in the shop, and three photos to take before you pay.",
-         "₹20,000 से कम के चार फ़ोन जिनके मुख्य कैमरे में OIS है, दुकान पर OIS कैसे जाँचें, और पैसे देने से पहले कौन सी तीन फ़ोटो लें।"),
+    "/answers/camera-mast-hona-chahiye-20k-tak/": (20000, (M7C, CE4C, RN13P), cam20,
+        ("Camera phones under ₹20,000 with OIS: 3 picks", "₹20,000 से कम के OIS वाले कैमरा फ़ोन: 3 पसंद"),
+        ("Three phones under ₹20,000 whose main camera has OIS, how to check OIS in the shop, and three photos to take before you pay.",
+         "₹20,000 से कम के तीन फ़ोन जिनके मुख्य कैमरे में OIS है, दुकान पर OIS कैसे जाँचें, और पैसे देने से पहले कौन सी तीन फ़ोटो लें।"),
         ("Which phone under ₹20,000 takes good photos?", "₹20,000 से कम में अच्छी फ़ोटो किस फ़ोन से आती है?"),
         ("Look for OIS, not megapixels. The POCO M7 Pro costs least with it and suits daylight photos. The OnePlus Nord CE4 adds an ultrawide camera for group photos in small rooms.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। OnePlus Nord CE4 में ग्रुप फ़ोटो के लिए अल्ट्रावाइड कैमरा भी है।")),
     "/answers/camera-sabse-acha-under-30k/": (30000, (N3C, RN15, EDGECAM, X7V), cam30,
@@ -640,7 +635,7 @@ def cards(root: Path, cap: int, picks, hi: bool) -> str:
             raise RuntimeError(f"{name} now costs {seen[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
             url = "/hi" + url
-        price, buy = design.price_row(name, seen, gaps, hi)
+        price, buy = design.price_row(name, seen, gaps, hi, key=KEYS[name])
         out.append(f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{esc(role[n])}</p>'
                    f'<h3><a href="{escape(url, quote=True)}">{esc(name)}</a></h3>'
                    f'{price}'
@@ -664,13 +659,14 @@ def answers(root: Path) -> int:
     for route, (cap, picks, extra, titles, descriptions, heads, short) in PAGES.items():
         for hi in (False, True):
             path, n = _file(root, ("/hi" if hi else "") + route), int(hi)
+            reviewed = REVISED.get(route, REVIEWED)
             markup = retitle(path.read_text("utf-8"), titles[n], descriptions[n], heads[n])
             markup = re.sub(r"<title>.*?</title>", lambda m: f"<title>{esc(titles[n])}</title>", markup, count=1, flags=re.S)
             for prop, text in (("title", titles[n]), ("description", descriptions[n])):
                 markup = re.sub(rf'(<meta (?:name|property)="(?:og:|twitter:)?{prop}" content=")[^"]*', lambda m, t=text: m.group(1) + esc(t), markup)
             start, end = markup.index("</h1>") + 5, markup.index('<aside class="answer-related"')
-            by = (f'<p class="byline">Coupon World · <time datetime="{REVIEWED}">{day(REVIEWED, True)}</time> को जाँचा</p>' if hi else
-                  f'<p class="byline">Coupon World · Reviewed <time datetime="{REVIEWED}">{day(REVIEWED, False)}</time></p>')
+            by = (f'<p class="byline">Coupon World · <time datetime="{reviewed}">{day(reviewed, True)}</time> को जाँचा</p>' if hi else
+                  f'<p class="byline">Coupon World · Reviewed <time datetime="{reviewed}">{day(reviewed, False)}</time></p>')
             old = markup[start:end]
             keep = ""
             if route in KEEP_LIST:  # the full list stays, folded, for readers who want every match
@@ -697,7 +693,7 @@ def answers(root: Path) -> int:
             body = (by + f'<section id="answer-quick" class="quick-answer"><h2>{"सीधा जवाब" if hi else "Short answer"}</h2><p>{esc(short[n])}</p></section>' + jump
                     + cards(root, cap, picks, hi) + f'<section class="cw-ua" id="answer-extra">{extra(hi)}</section>' + keep + before_paying(cap, hi))
             markup = markup[:start] + body + markup[end:]
-            markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + REVIEWED, markup)
+            markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + reviewed, markup)
             path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
             done += 1
     return done

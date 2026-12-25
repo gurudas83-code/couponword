@@ -10,7 +10,7 @@ from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
-from python.under_30k_picks import amount
+from python.under_30k_picks import amount, pin_note
 
 SITE = "https://coupon-world.in"
 SHEET = "/assets/answer-buyer.css?v=20261224"
@@ -34,7 +34,7 @@ def launch_gaps() -> dict:
     return {_plain(r["name"]): r for r in rows()}
 
 
-def price_row(name: str, seen: tuple, gaps: dict, hi: bool, today=None) -> tuple[str, str]:
+def price_row(name: str, seen: tuple, gaps: dict, hi: bool, today=None, key: str = "") -> tuple[str, str]:
     """(dated price line, store button). An amount older than seven days is not repeated."""
     from python.phone_fact_pages import day
     price, ram, storage, _colour, when, store, url = seen
@@ -46,7 +46,7 @@ def price_row(name: str, seen: tuple, gaps: dict, hi: bool, today=None) -> tuple
             words = (f"लॉन्च से ₹{abs(change):,} {'महँगा' if change > 0 else 'सस्ता'}" if hi else
                      f"₹{abs(change):,} {'above' if change > 0 else 'below'} launch")
             gap = (f'<small class="cw-gap"><a href="{escape(row["launch_url"], quote=True)}" rel="nofollow noopener noreferrer">{words}</a></small>')
-    line = ((f"<strong>{text}</strong><small>{memory} · {escape(store)}, {day(when, hi)}</small>" if text else f"<small>{memory}</small>") + gap)
+    line = ((f"<strong>{text}</strong><small>{memory} · {escape(store)}, {day(when, hi)}{pin_note(key, when, hi)}</small>" if text else f"<small>{memory}</small>") + gap)
     label = f"{store} पर आज का दाम देखें" if hi else f"Check today’s price on {store}"
     return (f'<div class="cw-pick-price">{line}</div>',
             f'<a class="cw-buy" href="{escape(url, quote=True)}" rel="sponsored nofollow noreferrer">{escape(label)}</a>')

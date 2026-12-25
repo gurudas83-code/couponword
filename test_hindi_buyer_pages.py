@@ -51,14 +51,14 @@ class Built(unittest.TestCase):
 
     def test_recorded_specs_still_say_the_same(self):
         s = self.specs
-        self.assertEqual([s[k]["mah"] for k in ("F16", "M17e", "A17", "3a", "X7 Pro", "P3", "T4x")], [5000, 6000, 5000, 5000, 6550, 6000, 6500])
+        self.assertEqual([s[k]["mah"] for k in ("F16", "M17e", "3a", "X7 Pro", "P3", "T4x")], [5000, 6000, 5000, 6550, 6000, 6500])
         self.assertEqual([s[k]["w"] for k in ("F16", "M17e", "3a", "X7 Pro", "P3", "T4x")], [25, 25, 50, 90, 45, 44])
         self.assertEqual([s[k]["front"] for k in ("F16", "M17e", "3a", "X7 Pro", "P3", "T4x")], [13, 8, 32, 20, 16, 8])
         self.assertEqual([s[k]["hz"] for k in ("F16", "M17e", "3a", "X7 Pro", "P3", "T4x")], [90, 120, 120, 120, 120, 120])
-        self.assertEqual([s[k].get("sec") for k in ("F16", "M17e", "A17", "3a", "X7 Pro", "P3", "T4x")], [6, 6, 6, 6, 4, None, 3])
-        self.assertEqual([s[k]["inch"] for k in ("F16", "M17e", "A17", "3a", "X7 Pro", "P3", "T4x")], [6.7, 6.7, 6.7, 6.77, 6.67, 6.67, 6.72])
+        self.assertEqual([s[k].get("sec") for k in ("F16", "M17e", "3a", "X7 Pro", "P3", "T4x")], [6, 6, 6, 4, None, 3])
+        self.assertEqual([s[k]["inch"] for k in ("F16", "M17e", "3a", "X7 Pro", "P3", "T4x")], [6.7, 6.7, 6.77, 6.67, 6.67, 6.72])
         self.assertEqual(s["F16"]["chip"], s["M17e"]["chip"])
-        self.assertEqual((s["M17e"]["res"], s["A17"]["ois"], s["3a"]["ip"]), ("720x1600".replace("x", " x "), "YES", "IP64"))
+        self.assertEqual((s["M17e"]["res"], s["3a"]["ip"]), ("720x1600".replace("x", " x "), "IP64"))
         self.assertIn("FHD+", self.facts["F16"]["Display details"])
         self.assertEqual(self.facts["M17e"]["Security update policy"], "31 January 2032")
         self.assertIn("Not supported", self.facts["T4x"]["Storage expansion"])
