@@ -183,3 +183,6 @@ body[data-a37] footer.page-shell p:first-child {border-top:1px solid #dce3ec;pad
   body[data-a37] #content .a37-panel[hidden],body[data-a37] #content section.a37-panel {display:block!important}
   body[data-a37] #content .a37-actions,#content .a37-nav,#content .a37-close,#content .a37-back,#content .a37-search {display:none!important}
 }
+#content .a37-prices li small b {color:var(--ink,#0b1220);font-weight:670}
+#content .a37-prices li:first-child small b {color:#0a6b3d}
+#content .a37-cost .a37-others {display:block}

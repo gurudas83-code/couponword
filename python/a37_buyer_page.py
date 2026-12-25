@@ -38,13 +38,16 @@ PHOTO_URL = "https://coupon-world.in" + PHOTO
 CHARGE_IN = "https://www.samsung.com/in/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/"
 CHECK_DAY = date(2026, 12, 24)
 LAUNCH_PRICE = 41999
+ONLINE_DAY = date(2026, 12, 25)
+# The same Flipkart listing on CHECK_DAY, so rivals are compared at one store on one day.
+FLIPKART_ON_CHECK_DAY = 45999
 # Model, capacity, colour, unconditional list price, retailer and evidence, decision point.
 RIVALS = (
-    ("A36", 128, "Awesome Black", 33999, "Croma",
-     "https://www.croma.com/l/samsung-galaxy-a36-128gb-5g-0aoz00a.html",
+    ("A36", 128, "Dark Blue", 29999, "Flipkart",
+     "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056",
      "Consider the A36 if 45 W charging matters and its IP67 rating meets your needs."),
-    ("A56", 128, "Awesome Olive", 44999, "Reliance Digital",
-     "https://www.reliancedigital.in/product/samsung-galaxy-a56-5g-128-gb-8-gb-ram-awesome-olive-mobile-phone-mewjbf-9347810",
+    ("A56", 128, "Awesome Olive", 34247, "Flipkart",
+     "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c",
      "For group shots, compare the A56’s 12 MP ultrawide with the A37’s 8 MP camera. The A56 is rated IP67."),
     ("A57", 256, "Awesome Navy", 63999, "Reliance Digital",
      "https://www.reliancedigital.in/product/samsung-galaxy-a57-5g-256-gb-8-gb-ram-awesome-navy-mobile-phone-mnacdr-9995150",
@@ -53,7 +56,7 @@ RIVALS = (
 
 # Only the exact India 8/128 GB Awesome Charcoal listings belong in this comparison.
 PRODUCTS = {
-    "Amazon": ("B0GS1FKBS9", "https://www.amazon.in/dp/B0GS1FKBS9?tag=guru07cc-21"),
+    "Amazon": ("B0H951MQKH", "https://www.amazon.in/dp/B0H951MQKH?tag=guru07cc-21"),
     "Flipkart": ("MOBHHENSZADTY7KP", "https://www.flipkart.com/-/p/-?pid=MOBHHENSZADTY7KP"),
     "Croma": ("322130", "https://www.croma.com/samsung-galaxy-a37-5g-8gb-ram-128gb-awesome-charcoal-/p/322130"),
 }
@@ -69,9 +72,11 @@ def stamp(day):
 
 
 def offers(snapshot, now):
-    """Keep the two manual observations dated. A later build alone never refreshes them."""
+    """Keep the four reviewed observations dated. A later build alone never refreshes them."""
     rows = [(CHECK_DAY, 48999, "Samsung India", SAMSUNG, ""),
-            (CHECK_DAY, 48999, "Reliance Digital", RELIANCE, "")]
+            (CHECK_DAY, 48999, "Reliance Digital", RELIANCE, ""),
+            (ONLINE_DAY, 39999, "Amazon", PRODUCTS["Amazon"][1], "PIN 110001"),
+            (ONLINE_DAY, 45999, "Flipkart", PRODUCTS["Flipkart"][1], "PIN 110001")]
     saved = snapshot.get("stores", {}).get(KEY, {})
     for store, (pid, url) in PRODUCTS.items():
         candidates = []
@@ -94,7 +99,11 @@ def offers(snapshot, now):
                 candidates.append((when, int(amount)))
         if candidates:
             when, value = max(candidates)
-            rows.append((when.astimezone(IST).date(), value, store, url, "PIN 110001"))
+            day = when.astimezone(IST).date()
+            kept = next((x for x in rows if x[2] == store), None)
+            if kept and kept[0] > day:
+                continue
+            rows = [x for x in rows if x[2] != store] + [(day, value, store, url, "PIN 110001")]
     return sorted(rows, key=lambda r: (-r[0].toordinal(), r[1]))
 
 
@@ -106,24 +115,23 @@ def price_gap(price, reference, label):
 
 
 def price_panel(rows, searches):
-    _, amount, vendor, _, _ = rows[0]
-    change = price_gap(amount, LAUNCH_PRICE, "the launch price")
+    low = min(price for _, price, *_ in rows)
     choices = []
     for day, price, name, url, location in rows:
         where = f" · {location}" if location else ""
+        note = "Lowest price we found" if price == low else f"₹{price - low:,} more than the lowest"
         choices.append(f'<li>{link(url, "Buy at " + name + " ↗", True)}<strong>₹{price:,}</strong>'
-                       f'<small>Checked {stamp(day)}{where}</small></li>')
+                       f'<small><b>{note}</b> · Checked {stamp(day)}{where}</small></li>')
     links = [link(url, name + " ↗", True) for name, (_, url) in PRODUCTS.items()
              if name not in {r[2] for r in rows}]
-    return f"""<section id="buyer-retailers"><h3>8 GB + 128 GB · Awesome Charcoal</h3>
-<p>Check <strong>SM-A376EZADINS</strong> and your delivery PIN at the store. These prices exclude exchange and card offers.</p>
+    return f"""<section id="buyer-retailers"><h3>Same phone, {len(rows)} stores: 8 GB + 128 GB · Awesome Charcoal</h3>
+<p>Prices exclude exchange and card offers. The launch price was ₹{LAUNCH_PRICE:,}.</p>
 <div id="cw-dated-phone-prices" aria-labelledby="cw-dated-phone-prices-title">
 <h4 id="cw-dated-phone-prices-title">Store prices in India</h4>
 <ul class="a37-prices">{''.join(choices)}</ul></div>
-<p>The {vendor} price is <strong>{change.lower()}</strong> of ₹{LAUNCH_PRICE:,}.</p>
+<p class="a37-hint"><strong>Before you pay:</strong> select 8 GB + 128 GB, enter your PIN and check the seller’s name and warranty. Amazon and Flipkart can switch to another colour, memory size or seller.</p>
 <p><a href="#buyer-comparison">Compare A36, A56 and A57 prices →</a></p>
-{('<p>Check another store · ' + ' · '.join(links) + '</p>') if links else ''}
-<p class="a37-hint">Some stores open a different colour or the 256 GB option. Check the selected memory before comparing prices.</p>
+{('<p>No price checked here · ' + ' · '.join(links) + '</p>') if links else ''}
 <details><summary>Launch record and store searches</summary>
 <p>Samsung India published its announcement on {link(NEWS, "26 March 2026")}. {link(LAUNCH, "Mint")} reported the 8 GB + 128 GB price of ₹41,999. {link(SALE, "Gadgets 360")} confirmed the sale price on 10 April.</p>
 <p>{link(SPEC,"Samsung India model page")} · {link(MODELS,"India variants")}</p>
@@ -307,15 +315,14 @@ def complete_specs(sheet):
             f'{link(MODELS,"Memory options")}</p>' + markup(sheet))
 
 
-def alternatives(row):
-    day, price = row[:2]
+def alternatives():
     previous_series = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-galaxy-a36-5g-featuring-awesome-intelligence-all-new-design-and-enhanced-durability"
     parts = ['<section id="buyer-comparison"><h3>Compare three Galaxy models</h3>',
              f'<p>Store listings checked on {stamp(CHECK_DAY)}. Confirm the colour, stock and price at your PIN.</p>']
     for model, storage, colour, value, store, src, reason in RIVALS:
         path = f"/phones/samsung-galaxy-{model.lower()}-5g/"
-        # Only compare like memory on the same day. A57 India starts at 256 GB.
-        gap = price_gap(value, price, "the A37") if day == CHECK_DAY and storage == 128 else ""
+        # Only compare like memory at one store on one day. A57 India starts at 256 GB.
+        gap = price_gap(value, FLIPKART_ON_CHECK_DAY, "the A37 on Flipkart") if store == "Flipkart" and storage == 128 else ""
         detail = gap or ("Different storage" if storage != 128 else "Check fresh prices")
         spec = MODELS if model == "A57" else previous_series
         parts.append(f'<article class="a37-rival"><h4>{link(path, "Galaxy " + model + " 5G")} (₹{value:,})</h4>'
@@ -327,11 +334,12 @@ def alternatives(row):
 
 def chooser(row):
     date_seen, amount, vendor = row[:3]
-    decision = ("Compare before buying" if amount > LAUNCH_PRICE else "Check the final total")
-    advice = (f'At ₹{amount:,}, the A37 costs ₹{amount - LAUNCH_PRICE:,} more than at launch. '
-              if amount > LAUNCH_PRICE else f'The A37 listing is ₹{amount:,}. ')
-    if date_seen == CHECK_DAY and amount > RIVALS[1][3]:
-        advice += f'The A56 with the same memory was ₹{amount - RIVALS[1][3]:,} less. Choose the A37 if its IP68 rating matters more to you. '
+    decision = "Compare before buying"
+    advice = (f'The lowest A37 price we found was ₹{amount:,} at {vendor}, '
+              f'{price_gap(amount, LAUNCH_PRICE, "the launch price")}. ')
+    if FLIPKART_ON_CHECK_DAY > RIVALS[1][3]:
+        advice += (f'On Flipkart, the A56 with the same memory was ₹{FLIPKART_ON_CHECK_DAY - RIVALS[1][3]:,} less than the A37. '
+                   'Choose the A37 if its IP68 rating matters more to you. ')
     return f"""<section id="buyer-verdict" class="cw-decision-lens"><h3>Who should buy it?</h3>
 <p class="a37-hint"><strong>{decision}.</strong> {advice}<a href="#buyer-comparison">Check A36, A56 and A57 prices</a> before you pay.</p>
 <p class="a37-refs">{vendor} · 8 GB + 128 GB · {stamp(date_seen)} <a href="#a37-prices">View stores</a></p>
@@ -368,6 +376,7 @@ def icon(name):
 def hero(rows):
     day, value, store, _, pin = rows[0]
     stamp_text = stamp(day)
+    others = " · ".join(f"{x[2]} ₹{x[1]:,}" for x in rows[1:3])
     share = quote("Samsung Galaxy A37 5G\n" + URL + "?utm_source=whatsapp&utm_medium=share", safe="")
     stats = (("Camera", "50 MP", "Main · OIS"), ("Battery", "5,000 mAh", "45 W wired"),
              ("RAM", "8 GB", "Physical"), ("Storage", "128 GB", "105 GB free"))
@@ -387,9 +396,10 @@ alt="{PHOTO_ALT}"><span>{icon('zoom')}</span></a>
 <div class="a37-initial"><span>India launch price</span><strong>₹{LAUNCH_PRICE:,}</strong>
 <small><a href="{NEWS}">26 March 2026</a> · 8 GB + 128 GB</small></div>
 <a class="a37-tap a37-cost" href="#a37-prices" aria-controls="a37-prices">
-<span data-check-day="{day}">Checked price</span><strong>₹{value:,}</strong>
+<span data-check-day="{day}">Lowest checked price</span><strong>₹{value:,}</strong>
 <small class="a37-gap">{price_gap(value, LAUNCH_PRICE, "launch")}</small>
-<small>{store} · {stamp_text}{' · '+pin if pin else ''}</small></a>
+<small>{store} · {stamp_text}{' · '+pin if pin else ''}</small>
+<small class="a37-others">{others}</small></a>
 </div></div>
 <dl class="a37-facts" aria-label="Key specifications for the 8 GB and 128 GB version">{tiles}</dl>"""
 
@@ -427,7 +437,7 @@ def render(old, rows):
         links.append(markup(anchor))
     prices = price_panel(rows, "<p>" + " · ".join(links) + "</p>")
     take("buyer-comparison")
-    comparison = alternatives(rows[0])
+    comparison = alternatives()
     # Replace the alphabetical model cards with the priced, sourced alternatives above.
     for section in main.findall(".//section"):
         if section.find('./div[@class="mobile-fact-grid"]') is not None and section.find("./h2") is not None:
@@ -499,8 +509,8 @@ def publish(root: Path):
     match = re.search(r'<main\b[^>]*>.*?</main>', old, re.S)
     main = render(match[0], rows)
     changed = old[:match.start()] + main + old[match.end():]
-    resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261224b">'
-                 '<script defer src="/assets/a37-buyer.js?v=20261224b"></script>')
+    resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261225a">'
+                 '<script defer src="/assets/a37-buyer.js?v=20261225a"></script>')
     head, end, body = changed.partition('</head>')
     changed = search_metadata(head) + resources + faq_schema() + end + body
     changed = changed.replace('<body ', '<body data-a37="compact" ', 1)
