@@ -11,6 +11,15 @@ on:
         description: "Hard cap on billed searches (0 is offline)"
         type: number
         default: 0
+      platform:
+        description: "indexed-pages only: store to search"
+        type: choice
+        options: [Flipkart, Amazon]
+        default: Flipkart
+      item:
+        description: "indexed-pages only: check this one listing ID (1 call)"
+        type: string
+        default: ""
       start:
         description: "indexed-pages only: number of the first product to check"
         type: number
@@ -39,7 +48,9 @@ jobs:
           QUICKCOMMERCE_API_KEY: ${{ secrets.QUICKCOMMERCE_API_KEY }}
           START: ${{ inputs.start }}
           MAX_CALLS: ${{ inputs.max_calls }}
-        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS"
+          STORE: ${{ inputs.platform }}
+          ITEM: ${{ inputs.item }}
+        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS" --platform "$STORE" --item "$ITEM"
       - name: Run bounded research audit (no public writes or automatic retries)
         if: inputs.category != 'indexed-pages'
         env:
