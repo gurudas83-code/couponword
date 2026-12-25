@@ -32,7 +32,7 @@ def _file(root: Path, route: str) -> Path:
 
 
 # A comparison must fit a phone: the last column is usually the answer.
-STYLE = ("<style>#answer-first .pf-table{min-width:0;width:100%;table-layout:fixed}#answer-first .pf-table th,#answer-first .pf-table td{white-space:normal;overflow-wrap:anywhere;hyphens:none}"
+STYLE = ("<style>#a36-heating .pf-table{min-width:0;width:100%;table-layout:fixed}#a36-heating .pf-table th,#a36-heating .pf-table td{white-space:normal;overflow-wrap:anywhere}#answer-first .pf-table{min-width:0;width:100%;table-layout:fixed}#answer-first .pf-table th,#answer-first .pf-table td{white-space:normal;overflow-wrap:anywhere;hyphens:none}"
          "@media(max-width:600px){#answer-first .pf-table{font-size:.86rem}#answer-first .pf-table th,#answer-first .pf-table td{padding:.5rem .35rem}.tvguide .hero-stage,.tvguide .hero-triad{display:none}}"
          "#home-questions{max-width:1120px;margin:1.5rem auto;padding:0 16px}#home-questions a{text-decoration:underline;line-height:2}</style>")
 
@@ -81,14 +81,14 @@ def price_heading(markup: str, hi: bool) -> str:
     return swap(markup, "पहले दर्ज दुकान भाव देखें" if hi else "Dated store prices first", "दुकानों पर देखे गए दाम" if hi else "Store prices we saw")
 
 
-def reviewed(markup: str, hi: bool = False) -> str:
+def reviewed(markup: str, hi: bool = False, on: str = REVISED) -> str:
     """The visible review date must match the date given to search engines."""
     def newer(m):
-        return m.group(1) + day(REVISED, hi)
+        return m.group(1) + day(on, hi)
     markup, n = re.subn(r'(<p class="(?:byline|mb-meta|meta)"[^>]*>(?:(?!</p>).)*?)\d{1,2} [^\s<]+ 20\d\d', newer, markup, count=1, flags=re.S)
     if not n:
         raise RuntimeError("Review date not found")
-    return re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + REVISED, markup, count=1, flags=re.S)
+    return re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + on, markup, count=1, flags=re.S)
 
 
 def after_h1(markup: str, block: str) -> str:
@@ -213,6 +213,43 @@ def _front_price(markup: str, name: str) -> tuple[int, str, str] | None:
     return None
 
 
+# Read 25 Dec 2026. Highest outer temperature on either side during 3DMark, in a 22 °C room; both European units.
+A36_A56_REVIEWED = "2026-12-25"
+HEAT = {"a36": 43.5, "a56": 49.0}
+HEAT_TEST = {"a36": "https://www.notebookcheck.net/Samsung-Galaxy-A36-5G-review-The-affordable-smartphone-focuses-on-security-a-premium-feel.1013221.0.html",
+             "a56": "https://www.notebookcheck.net/Loads-of-innovations-in-the-premium-mid-range-Samsung-Galaxy-A56-5G-review.1020512.0.html"}
+HEAT_OWNERS = "https://r2.community.samsung.com/t5/Galaxy-A/Overheating/m-p/19783301"
+HEAT_OWNERS_2 = "https://r2.community.samsung.com/t5/Galaxy-A/A36-heating-issue/td-p/18708604"
+PUBG_TEST = "https://androidauthority.com/samsung-galaxy-a36-review-3542757/"
+A36_INDIA = "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a36-5g-awesome-black-128gb-sm-a366ezkjins/"
+
+
+def heat_and_quick_answers(hi: bool) -> str:
+    """Questions buyers type about the A36: does it heat up, wireless charging, water, SIMs."""
+    a, b = HEAT["a36"], HEAT["a56"]
+    if hi:
+        return ('<section class="cw-topic" id="a36-heating"><h2>क्या Samsung A36 गर्म होता है?</h2>'
+                "<p><strong>हाँ, भारी काम में गर्म होता है। पर गर्मी से बचने के लिए A56 लेना सही वजह नहीं है, क्योंकि लैब टेस्ट में A56 उससे भी ज़्यादा गर्म हुआ।</strong></p>"
+                + _table(["3DMark का भारी टेस्ट, कमरा 22 °C", "Galaxy A36", "Galaxy A56"], [["बाहर से सबसे ज़्यादा गर्मी", f"<strong>{a:g} °C</strong>", f"{b:g} °C"], ["लगातार चलाने पर स्पीड कितनी टिकी", "99.4%", "95.4%"]], "A36 और A56 कितने गर्म हुए")
+                + f"<p>ये नतीजे Notebookcheck के हैं ({LINK(HEAT_TEST['a36'], 'A36')}, {LINK(HEAT_TEST['a56'], 'A56')}) और फ़ोन यूरोप वाले थे। गर्मी के मौसम में आपका फ़ोन इससे ज़्यादा गर्म लग सकता है।</p>"
+                f"<p><strong>लोग क्या बता रहे हैं?</strong> Samsung के फ़ोरम पर कुछ A36 वालों ने आम इस्तेमाल में भी {LINK(HEAT_OWNERS_2, '41')} से {LINK(HEAT_OWNERS, '42 °C')} तक गर्म होने की शिकायत लिखी है। वहीं {LINK(PUBG_TEST, 'Android Authority')} ने 40 मिनट PUBG Mobile (HD, 60 fps) खेला और उन्हें ज़्यादा गर्मी नहीं मिली। यानी हर फ़ोन में ऐसा हो, यह पक्का नहीं है।</p>"
+                "<p><strong>नया A36 गर्म हो रहा है तो:</strong> पहले फ़ोन का अपडेट करें, चार्ज करते समय न चलाएँ और ब्राइटनेस कम करके देखें। हल्के काम में भी गर्म रहे तो रिटर्न की तारीख निकलने से पहले Samsung सर्विस सेंटर में दिखाएँ।</p>"
+                "<h3>A36 के बारे में छोटे सवाल</h3><ul>"
+                f"<li><strong>वायरलेस चार्जिंग?</strong> {LINK(PUBG_TEST, 'नहीं है')}। केबल से 45 W तक चार्ज होता है।</li>"
+                f"<li><strong>पानी में चलेगा?</strong> {LINK(A36_INDIA, 'IP67 है')}: साफ़ पानी में 1 मीटर तक, 30 मिनट। स्विमिंग पूल और समुद्र में न ले जाएँ।</li>"
+                f"<li><strong>दो सिम?</strong> हाँ, {LINK(A36_INDIA, 'Samsung India')} दो नैनो सिम बताता है।</li></ul></section>")
+    return ('<section class="cw-topic" id="a36-heating"><h2>Does the Samsung A36 heat up?</h2>'
+            "<p><strong>Yes, under heavy load. But heat is not a reason to pay more for the A56: in the same lab’s test, the A56 got hotter.</strong></p>"
+            + _table(["3DMark stress test, 22 °C room", "Galaxy A36", "Galaxy A56"], [["Hottest point outside", f"<strong>{a:g} °C</strong>", f"{b:g} °C"], ["Speed kept over repeated runs", "99.4%", "95.4%"]], "How hot the A36 and A56 got")
+            + f"<p>Both results are from Notebookcheck ({LINK(HEAT_TEST['a36'], 'A36')}, {LINK(HEAT_TEST['a56'], 'A56')}), on European units. In an Indian summer either phone can feel hotter than this.</p>"
+            f"<p><strong>What owners say:</strong> on Samsung’s own forum, some A36 owners report {LINK(HEAT_OWNERS_2, '41')} to {LINK(HEAT_OWNERS, '42 °C')} even in ordinary use. {LINK(PUBG_TEST, 'Android Authority')} played PUBG Mobile for 40 minutes (HD, 60 fps) and saw no overheating. So it is a real complaint, but not proof that every unit does it.</p>"
+            "<p><strong>If your new A36 runs hot:</strong> install updates, don’t use it while charging and lower the brightness. If it stays hot with light use, take it to a Samsung service centre before the return window closes.</p>"
+            "<h3>Quick answers about the A36</h3><ul>"
+            f"<li><strong>Wireless charging?</strong> {LINK(PUBG_TEST, 'No')}. It charges by cable at up to 45 W.</li>"
+            f"<li><strong>Waterproof?</strong> It is {LINK(A36_INDIA, 'rated IP67')}: up to 1 metre of fresh water for 30 minutes. Keep it out of pools and the sea.</li>"
+            f"<li><strong>Dual SIM?</strong> Yes, {LINK(A36_INDIA, 'Samsung India')} lists two nano-SIMs.</li></ul></section>")
+
+
 def a36_a56(root: Path, hi: bool) -> None:
     path = _file(root, ("/hi" if hi else "") + "/answers/galaxy-a36-vs-galaxy-a56/")
     markup, t = path.read_text("utf-8"), _tests()
@@ -224,7 +261,7 @@ def a36_a56(root: Path, hi: bool) -> None:
     more = rupees(high[0] - low[0]) if known else ""
     if hi:
         title, h1 = "Samsung Galaxy A36 vs A56: A56 पर ज़्यादा खर्च करें?", "Samsung Galaxy A36 या A56: कौन सा लें?"
-        description = "1× और अल्ट्रावाइड 4K वीडियो में A36 और A56 का फ़र्क समझें। कैमरा, गेमिंग और बैटरी टेस्ट से तय करें कि A56 पर ज़्यादा खर्च करें या नहीं।"
+        description = "1× और अल्ट्रावाइड 4K वीडियो में A36 और A56 का फ़र्क समझें। कैमरा, गेमिंग, गर्म होने और बैटरी के टेस्ट से तय करें कि A56 पर ज़्यादा खर्च करें या नहीं।"
         price = (f"<p>एक जैसे 8 GB / 128 GB वेरिएंट में A36 ({low[2]}) {rupees(low[0])} और A56 ({high[2]}) {rupees(high[0])} का दिखा, यानी A56 {more} महँगा (Flipkart, {day(max(low[1], high[1]), True)} को देखा)। रंग और दिन बदलने पर दाम थोड़ा अलग मिल सकता है। ये दर्ज लिस्टिंग दाम हैं, आज का चेकआउट नहीं।</p>" if known else "")
         body = (f"<p><strong>A56 पर ज़्यादा खर्च तभी करें जब भारी गेम या अल्ट्रावाइड कैमरा आपके काम का हो।</strong> कॉल, WhatsApp और वीडियो देखने के लिए A36 से शुरू करें। सिर्फ़ बैटरी के लिए ज़्यादा देने से पहले अपने उपयोग जैसा टेस्ट देखें।</p>{price}"
                 + "<p><strong>शादी या घर के अंदर ग्रुप वीडियो बनाते हैं?</strong> 1× मुख्य कैमरे से दोनों 4K/30 fps रिकॉर्ड करते हैं। फ़्रेम में सबको लेने के लिए अल्ट्रावाइड पर जाएँ, तो A56 4K/30 fps रिकॉर्ड करता है; A36 का अल्ट्रावाइड 1080p तक है। अगर आप ज़्यादातर 1× पर शूट करते हैं, तो केवल 4K के लिए A56 पर ज़्यादा देने की ज़रूरत नहीं।</p>"
@@ -237,7 +274,7 @@ def a36_a56(root: Path, hi: bool) -> None:
         landmark, heading = r'<section[^>]*>\s*<h2>पैसे देने से पहले</h2>', "सीधी बात"
     else:
         title, h1 = "Samsung Galaxy A36 vs A56: which should you buy in India?", "Samsung Galaxy A36 or A56: which should you buy?"
-        description = "Compare the Galaxy A36 and A56 for gaming, ultrawide photos and battery under different tests. See when the A56 is worth paying extra for."
+        description = "Galaxy A36 vs A56 on gaming, heating, ultrawide photos and battery tests, with dated India prices. See when the A56 is worth paying extra for."
         price = (f"<p>For the same 8 GB / 128 GB version we saw the A36 ({low[2]}) at {rupees(low[0])} and the A56 ({high[2]}) at {rupees(high[0])}, so the A56 cost {more} more (Flipkart, {day(max(low[1], high[1]))}). Colours and dates can change the price. These are recorded listing prices, not today’s checkout total.</p>" if known else "")
         body = (f"<p><strong>Pay extra for the A56 if demanding games or its ultrawide camera matter to you.</strong> Start with the A36 for calls, messaging and video. If battery life alone matters, compare a test that matches your usage before paying more.</p>{price}"
                 + _table(["What was checked", "Galaxy A36", "Galaxy A56"], [["Non-stop Wi-Fi browsing", clock(t["a36"]["run"]), f'<strong>{clock(t["a56"]["run"])}</strong>'], ["Genshin Impact, highest graphics", f'{fps("a36")} fps', f'<strong>{fps("a56")} fps</strong>'],
@@ -246,8 +283,9 @@ def a36_a56(root: Path, hi: bool) -> None:
                 "<ul><li><strong>Choose the A56 if</strong> you play demanding games or often take wide group photos.</li><li><strong>Choose the A36 if</strong> you would rather spend the difference on a charger and case. "
                 '<a href="/guides/charger-in-box/">Neither has a charger in the box</a>.</li></ul>')
         landmark, heading = r"<section[^>]*>\s*<h2>Before paying</h2>", "The short version"
-    markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body))
-    path.write_text(_say_once(price_heading(reviewed(markup, hi), hi), hi), "utf-8")
+    markup = after_h1(lower_prices(retitle(markup, title, description, h1), landmark), _block(heading, body) + heat_and_quick_answers(hi))
+    markup = re.sub(r'("dateModified"\s*:\s*")[^"]*', lambda m: m.group(1) + A36_A56_REVIEWED, markup)
+    path.write_text(_say_once(price_heading(reviewed(markup, hi, A36_A56_REVIEWED), hi), hi), "utf-8")
 
 
 def _say_once(markup: str, hi: bool) -> str:

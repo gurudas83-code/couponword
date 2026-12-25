@@ -72,6 +72,17 @@ class Built(unittest.TestCase):
                 self.assertEqual(launch.count("₹"), 2, name)
                 self.assertNotIn("flipkart.com", launch, name)
 
+    def test_heating_answer_shows_both_phones_and_owner_reports(self):
+        for name in PAGES:
+            if "galaxy-a36" not in name:
+                continue
+            markup = (PUBLIC / name).read_text("utf-8")
+            block = re.search(r'<section class="cw-topic" id="a36-heating">.*?</section>', markup, re.S).group(0)
+            for needed in ("43.5 °C", "49 °C", "22 °C", "notebookcheck.net", "r2.community.samsung.com"):
+                self.assertIn(needed, block, name)
+            self.assertIn('"dateModified":"2026-12-25"', markup.replace('": "', '":"'), name)
+            self.assertLess(markup.index('id="answer-first"'), markup.index('id="a36-heating"'), name)
+
     def test_home_pages_link_to_them(self):
         home = (PUBLIC / "index.html").read_text("utf-8") + (PUBLIC / "hi/index.html").read_text("utf-8")
         for name in PAGES:
