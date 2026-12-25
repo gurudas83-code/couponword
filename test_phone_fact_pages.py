@@ -70,7 +70,7 @@ class Published(unittest.TestCase):
     def test_pages_do_not_read_alike(self):
         def shingles(markup):
             # Buttons, fact tiles, panel titles and store rows are the same controls on every phone page; compare the writing.
-            markup = re.sub(r'<nav class="pc-nav.*?</nav>|<div class="pc-head">.*?</div>|<a [^>]*class="pc-back">.*?</a>|<ul class="pc-prices">.*?</ul>|<p class="pc-hint">.*?</p>|<div class="pc-actions">.*?</div>|<div class="pc-money.*?</div>|<dl class="pc-facts.*?</dl>', " ", markup, flags=re.S)
+            markup = re.sub(r'<nav class="pc-nav.*?</nav>|<div class="pc-head">.*?</div>|<a [^>]*class="pc-back">.*?</a>|<ul class="pc-prices">.*?</ul>|<p class="pc-hint">.*?</p>|<div role="group" class="pc-offers.*?</div>|<div class="pc-actions">.*?</div>|<div class="pc-money.*?</div>|<dl class="pc-facts.*?</dl>', " ", markup, flags=re.S)
             words = re.findall(r"[\w\u0900-\u097f]+", re.sub(r"<[^>]+>", " ", markup[markup.index("<h1"):markup.index("</main>")]).lower())
             return set(zip(words, words[1:], words[2:], words[3:], words[4:]))
         for hindi in (False, True):

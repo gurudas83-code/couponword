@@ -1,9 +1,11 @@
 """Contracts for the short, tap-to-open phone layout. Run after the public build."""
 import re
 import unittest
+from datetime import date
 from pathlib import Path
 
 from python import compact_phone_pages as compact
+from python.phone_offer_box import box
 
 PUBLIC = Path(__file__).resolve().parent / "public"
 ROW = {"n": "Test Phone 5G", "b": "Test", "u": "/phones/test/", "s": {"main": 50, "mah": 5000, "inch": 6.7},
@@ -39,6 +41,33 @@ class Layout(unittest.TestCase):
         self.assertNotIn("None", page)
 
 
+class OfferBox(unittest.TestCase):
+    N6 = {"n": "OnePlus N6 Lite", "p": [16988, "Flipkart", "2026-12-24", "4 GB RAM / 64 GB"]}
+
+    def test_dated_bank_offer_has_its_limits(self):
+        for hi in (False, True):
+            shown = box(self.N6, hi, date(2026, 12, 25))
+            for value in ("HDFC", "ICICI", "₹1,000", "₹14,449", "2026-12-31", "Flipkart"):
+                self.assertIn(value, shown)
+
+    def test_offer_and_sale_leave_after_their_last_day(self):
+        self.assertNotIn("HDFC", box(self.N6, False, date(2027, 1, 1)))
+        plain = {"n": "Test Phone", "p": [20999, "Flipkart", "2026-12-21", ""]}
+        self.assertIn("Year End Sale", box(plain, False, date(2026, 12, 30)))
+        self.assertNotIn("Year End Sale", box(plain, False, date(2026, 12, 31)))
+
+    def test_no_amount_is_made_up_and_no_empty_copy_button(self):
+        shown = box({"n": "Test Phone", "p": [20999, "Flipkart", "2026-12-21", ""]}, False, date(2026, 12, 25))
+        self.assertNotIn("₹", shown)
+        self.assertNotIn("%", shown)
+        self.assertNotIn("<button", shown)
+        self.assertIn("no working code", shown)
+
+    def test_a_price_below_the_minimum_is_pointed_out(self):
+        row = {"n": "Redmi Note 15 5G", "p": [22903, "Flipkart", "2026-12-21", "8 GB RAM / 256 GB"]}
+        self.assertIn("₹22,903 we saw on Flipkart is below that minimum", box(row, False, date(2026, 12, 25)))
+
+
 @unittest.skipUnless((PUBLIC / "data/assistant_knowledge.json").is_file(), "build public/ first")
 class Published(unittest.TestCase):
     @classmethod
@@ -70,6 +99,13 @@ class Published(unittest.TestCase):
                 if "amazon.in" in row:
                     self.assertNotIn("₹", row, path)
             self.assertNotRegex(markup.split('class="pc-tap pc-cost"')[1].split("</a>")[0], r"Amazon", path)
+
+    def test_every_page_has_one_offer_box(self):
+        saving = [p for p, m in self.pages.items() if 'pc-offers pc-saves' in m]
+        for path, markup in self.pages.items():
+            self.assertEqual(markup.count('class="pc-offers'), 1, path)
+        if date.today() <= date(2026, 12, 31):
+            self.assertGreater(len(saving), 9)
 
     def test_only_real_photos_lead_the_page(self):
         for path, markup in self.pages.items():

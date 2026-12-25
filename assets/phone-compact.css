@@ -214,3 +214,11 @@ main.pc-page .spec-tile-sep {display:none}
 main.pc-page .pc-thumbs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 main.pc-page #phone-photos .pc-thumbs .pc-photo {border-radius:10px}
 main.pc-page #phone-photos .pc-thumbs img {aspect-ratio:1;object-fit:cover}
+
+/* Coupons and bank offers: green edge only where a dated saving is on file. */
+main.pc-page .pc-panel .pc-offers{margin:1rem 0!important;padding:.9rem 1rem!important;border:1px solid #cfd9e6!important;border-left:4px solid #1657d5;border-radius:12px;background:#f6f9ff}
+main.pc-page .pc-panel .pc-offers.pc-saves{border-left-color:#12824c!important;background:#eefaf3}
+main.pc-page .pc-panel .pc-offers h3{margin:0 0 .5rem!important;font-size:1rem;line-height:1.35}
+main.pc-page .pc-panel .pc-offers p,main.pc-page .pc-panel .pc-offers li{margin:.45rem 0 0!important;font-size:.95rem;line-height:1.5}
+main.pc-page .pc-panel .pc-offers ul{margin:.6rem 0!important;padding:0!important;list-style:none}
+main.pc-page .pc-panel .pc-offers.pc-saves li{padding:.5rem .7rem!important;border-radius:8px;background:#fff;border:1px solid #bfe3cf!important}
