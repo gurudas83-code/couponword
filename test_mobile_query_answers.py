@@ -102,9 +102,9 @@ class AnswersTests(unittest.TestCase):
         hi = (PUBLIC / "hi" / "answers" / slug / "index.html").read_text(encoding="utf-8")
         en = (PUBLIC / "answers" / slug / "index.html").read_text(encoding="utf-8")
         self.assertEqual(hi.count('id="answer-method"'), 1)
-        # Rewritten 23 Dec 2026: three named phones replaced a battery-size list led by gaming phones.
+        # Rewritten 23 Dec 2026: named phones replaced a battery-size list led by gaming phones; the A17 left on 25 Dec, unavailable.
         self.assertNotIn("10001 mAh", hi)
-        self.assertEqual(hi.count('<article class="cw-pick"'), 3)
+        self.assertEqual(hi.count('<article class="cw-pick"'), 2)
         self.assertEqual(hi.split('id="shop-checks"', 1)[1].split('</section>', 1)[0].count("<li>"), 3)
         method = hi.split('id="answer-method"', 1)[1].split('</section>', 1)[0]
         self.assertEqual(method.count("<li>"), 5)

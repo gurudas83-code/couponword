@@ -7,7 +7,8 @@ RECHECKED = dict.fromkeys((
     "realme|16 5g", "realme|16t 5g", "vivo|v70 fe", "motorola|signature 27", "vivo|t5x 5g", "samsung|galaxy m17e 5g",
     "samsung|galaxy f70e 5g", "samsung|galaxy a37 5g", "samsung|galaxy a36 5g", "samsung|galaxy a56 5g", "oneplus|n6 lite",
     "oneplus|n6 5g", "oneplus|13", "infinix|hot 70 pro 5g", "lava|bold n2 lite", "nothing|phone 3a", "poco|m7 pro",
-    "poco|x7 pro 5g", "samsung|galaxy f16 5g"), "2026-12-24")
+    "poco|x7 pro 5g", "samsung|galaxy f16 5g"), "2026-12-24") | {"redmi|15 5g": "2026-12-25", "iqoo|z10x 5g": "2026-12-25"}
+# Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
 def checked_on(key):
@@ -94,7 +95,7 @@ CATALOGUE_CHECKS = {
     'infinix|smart 8 hd': (6999, None, 64, 'Crystal Green', 'MOBHY9R9QYTYJZ92'),
     'iqoo|neo 10': (45999, 8, 256, 'AlpineWhite', 'MOBHN8BGXJ7TAW3T'),
     'iqoo|neo 9 pro': (40999, 12, 256, 'Conqueror Black', 'MOBGYQYZJ5GW6JAD'),
-    'iqoo|z10x 5g': (14000, 6, 128, 'Titanium', 'MOBHBGRGMARH9ZGT'),
+    'iqoo|z10x 5g': (26999, 6, 128, 'Ultramarine', 'MOBHBGRM8G8RCGR5'),
     'iqoo|z11 5g': (37948, 8, 128, 'Aurora Green', 'MOBHQHUWZYMTCPHJ'),
     'iqoo|z11 lite 5g': (16987, 4, 64, 'Solar Flame', 'MOBHRXY3KHERCRN7'),
     'iqoo|z9 5g': (18951, 8, 256, 'Brushed Green', 'MOBGZYZRNM766B5F'),
@@ -142,13 +143,12 @@ CATALOGUE_CHECKS = {
     'realme|gt 7 pro': (69999, 12, 256, 'Grey', 'MOBH6YFWFBYCGASF'),
     'realme|p1 5g': (13999, 6, 128, 'Feather Blue', 'MOBH4GSKATGPQSAU'),
     'redmi|13 5g': (13995, 8, 128, 'Black Diamond', 'MOBH45GGMG8SJY2B'),
-    'redmi|15 5g': (15999, 8, 256, 'Frosted White', 'MOBHFH94XMPDASMJ'),
+    'redmi|15 5g': (26999, 8, 256, 'Sandy Purple', 'MOBHFH95JHYG8ZPN'),
     'redmi|a3': (7749, 4, 128, 'Lake Blue', 'MOBGZF9PUUFNFFFT'),
     'redmi|a3x': (8995, 4, 128, 'Starry White', 'MOBH22XZ9EXWYTKQ'),
     'redmi|note 13 pro 5g': (19999, 8, 256, 'Scarlet Red', 'MOBH8BW3HTZMERGS'),
     'redmi|note 14 5g': (28000, 8, 256, 'Crimson Art', 'MOBHJH4KYVWVMDKZ'),
     'samsung|galaxy a16 5g': (13047, 6, 128, 'Light Green', 'MOBH92AD5DJ3RM6B'),
-    'samsung|galaxy a17 5g': (19499, 6, 128, 'Gray', 'MOBHGVECQ9QKK8DG'),
     'samsung|galaxy a35 5g': (20999, 8, 256, 'Awesome Iceblue', 'MOBGYT2HYAAHS3ZR'),
     'samsung|galaxy a55 5g': (31999, 12, 256, 'Awesome Navy', 'MOBGYT2HY8JZCSPW'),
     'samsung|galaxy f05': (6499, 4, 64, 'Twilight Blue', 'MOBH4GTXZ9ZRQ3SU'),

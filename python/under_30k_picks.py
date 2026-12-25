@@ -86,6 +86,15 @@ def amount(observed, today: date | None = None) -> str:
     return f"₹{observed[0]:,}" if fresh(observed[4], today) else ""
 
 
+def pin_note(key: str, seen: str, hi: bool) -> str:
+    """Said beside a dated price whose listing could not be delivered to the PIN we checked."""
+    away = load()["not_at_pin"]
+    if key not in away["keys"] or seen != away["date"]:
+        return ""
+    return (f"<br>PIN {away['pin']} पर तब स्टॉक नहीं था; अपने PIN पर देख लें" if hi else
+            f"<br>Not in stock for PIN {away['pin']} then; check your PIN")
+
+
 def store_cell(observed, *, hi: bool, key: str = "", today: date | None = None) -> str:
     price, _, _, _, seen, store, url = observed
     text = amount(observed, today)
@@ -93,10 +102,8 @@ def store_cell(observed, *, hi: bool, key: str = "", today: date | None = None) 
     gone = load()["unavailable"].get(key)
     if not text and gone and fresh(gone["date"], today):
         note = f"{escape(gone['store'])}<br>" + ("ऑनलाइन स्टॉक नहीं था, " if hi else "out of stock online, ") + readable(gone["date"])
-    away = load()["not_at_pin"]
-    if text and key in away["keys"] and seen == away["date"]:
-        note += (f"<br>PIN {away['pin']} पर तब स्टॉक नहीं था; अपने PIN पर देख लें" if hi else
-                 f"<br>Not in stock for PIN {away['pin']} then; check your PIN")
+    if text:
+        note += pin_note(key, seen, hi)
     label = text or ("यहाँ दाम देखें" if hi else "Check price here")
     return (f'<a href="{escape(url, quote=True)}" rel="sponsored nofollow noreferrer">{label}</a>'
             f'<small class="cw-dated-store">{note}</small>')
