@@ -16,6 +16,11 @@
     "value": 32,
     "source": "https://www.oneplus.in/nord-ce6",
     "checked": "2026-12-22"
+   },
+   "inch": {
+    "value": 6.78,
+    "source": "https://www.croma.com/oneplus-nord-ce6-5g-8gb-ram-128gb-pitch-black-/p/323007",
+    "checked": "2026-12-25"
    }
   },
   "OnePlus Nord CE 6 Lite 5G": {
@@ -280,6 +285,16 @@
     "value": 7,
     "source": "https://news.samsung.com/in/samsung-india-launches-its-most-advanced-ai-phone-the-galaxy-s26-series-pre-order-now-for-exciting-offers",
     "checked": "2026-12-22"
+   },
+   "chip": {
+    "value": "Exynos 2600",
+    "source": "https://www.samsung.com/in/smartphones/galaxy-s26/",
+    "checked": "2026-12-25"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-black-512gb-sm-s942bzkqins/",
+    "checked": "2026-12-25"
    }
   },
   "Samsung Galaxy M16 5G": {
@@ -287,6 +302,16 @@
     "value": 6,
     "source": "https://news.samsung.com/in/samsung-launches-galaxy-m16-5g-and-galaxy-m06-5g-in-india-with-refreshed-design-and-monster-performance",
     "checked": "2026-12-22"
+   },
+   "hz": {
+    "value": 90,
+    "source": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-light-green-128gb-sm-m166plggins/",
+    "checked": "2026-12-25"
+   },
+   "ois": {
+    "value": "NO",
+    "source": "https://www.samsung.com/in/smartphones/galaxy-m/galaxy-m16-5g-light-green-128gb-sm-m166plggins/",
+    "checked": "2026-12-25"
    }
   },
   "Samsung Galaxy M06 5G": {
@@ -802,6 +827,10 @@
   "Moto G37 Power": {
    "checked": "2026-12-23",
    "note": "Motorola India press page gives both 33 W and 30 W, so charging watts are left blank; support page not readable"
+  },
+  "Samsung Galaxy S26": {
+   "checked": "2026-12-25",
+   "note": "samsung.com/in and Samsung India newsroom give only the 25 W adapter rating, not the phone's charging watts"
   }
  }
 }
