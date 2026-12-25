@@ -933,6 +933,8 @@ def build(output: Path) -> Path:
     from python.phone_detail_prices import publish_direct_rechecks
     from python.priority_price_front import CSS as front_price_css
     print("Exact detail price rechecks:", len(publish_direct_rechecks(output, front_price_css)))
+    from python.search_questions import publish as publish_search_questions
+    print("Most-searched questions answered:", publish_search_questions(output))
     # Last: the same short, tap-to-open layout on every phone page.
     from python.compact_phone_pages import publish as publish_compact_phones
     print("Phone pages in the compact layout:", publish_compact_phones(output))

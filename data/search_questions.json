@@ -1,0 +1,1749 @@
+{
+ "seen": "2026-12-25",
+ "source": "Google search suggestions for India, read on 25 December 2026",
+ "chips": {
+  "Samsung Galaxy S26 Ultra": "Snapdragon 8 Elite Gen 5 for Galaxy"
+ },
+ "phones": {
+  "/phones/samsung-galaxy-a27-5g/": {
+   "vs": [
+    "Motorola Edge 70 Fusion",
+    "Samsung Galaxy A36 5G",
+    "Samsung Galaxy A37 5G",
+    "Samsung Galaxy A17 5G"
+   ],
+   "en": [
+    [
+     "Is the Samsung A27 5G a good phone?",
+     "It suits you if you keep a phone for years: Samsung promises six OS upgrades and six years of security updates. It is weaker on charging speed, at 25 W, and its ultrawide camera is only 5 MP.",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "Is the Samsung A27 5G good for gaming?",
+     "Fine for casual games. It has the Snapdragon 6 Gen 3, a mid-range chip. We have not tested frame rates on it, so try your own game on a demo unit first.",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "Does the Samsung A27 have wireless charging?",
+     "Samsung India does not list it. The specification gives wired charging at up to 25 W.",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "Does the Samsung A27 support eSIM?",
+     "Samsung India lists two nano-SIMs and does not mention eSIM for this model.",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "Does the Samsung A27 have stereo speakers?",
+     "No. Samsung India’s sheet says stereo is not supported.",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "Can the Samsung A27 record 4K video?",
+     "Yes, up to 4K at 30 fps, according to Samsung India.",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ]
+   ],
+   "hi": [
+    [
+     "Samsung A27 5G कैसा फ़ोन है?",
+     "लंबे समय तक चलाना है तो ठीक है: Samsung छह OS अपग्रेड और छह साल के सिक्योरिटी अपडेट देता है। कमज़ोरी यह है कि चार्जिंग 25 W ही है और अल्ट्रावाइड कैमरा सिर्फ़ 5 MP का है।",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "क्या Samsung A27 5G गेमिंग के लिए अच्छा है?",
+     "हल्के गेम के लिए ठीक है। इसमें Snapdragon 6 Gen 3 है, जो बीच के दर्जे का चिप है। हमने इसका FPS नहीं नापा, इसलिए दुकान पर अपना गेम चलाकर देखें।",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "क्या Samsung A27 में वायरलेस चार्जिंग है?",
+     "Samsung India इसका ज़िक्र नहीं करता। शीट में सिर्फ़ 25 W तक की तार वाली चार्जिंग लिखी है।",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "क्या Samsung A27 में eSIM चलता है?",
+     "Samsung India दो नैनो-SIM बताता है, इस मॉडल में eSIM का ज़िक्र नहीं है।",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "क्या Samsung A27 में स्टीरियो स्पीकर हैं?",
+     "नहीं। Samsung India की शीट में स्टीरियो सपोर्ट नहीं है।",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ],
+    [
+     "क्या Samsung A27 में 4K वीडियो बनता है?",
+     "हाँ, Samsung India के मुताबिक़ 4K, 30 fps तक।",
+     "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a27-5g-black-128gb-sm-a276bzkgins/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-06-30",
+    "sale": "2026-07-03",
+    "prices": [
+     [
+      "6 GB + 128 GB",
+      31999
+     ],
+     [
+      "8 GB + 128 GB",
+      34999
+     ],
+     [
+      "8 GB + 256 GB",
+      40499
+     ]
+    ],
+    "source": "https://www.gsmarena.com/samsung_galaxy_a27_india_price_sale_date-news-73503.php"
+   }
+  },
+  "/phones/india-sales-coverage-2026/samsung-galaxy-a17-5g/": {
+   "vs": [
+    "Samsung Galaxy M36 5G",
+    "Samsung Galaxy M17 5G",
+    "Samsung Galaxy A36 5G",
+    "Samsung Galaxy A27 5G"
+   ],
+   "en": [
+    [
+     "Is the Samsung A17 5G a good phone?",
+     "Good for calls, video and long software support: six OS generations and six years of security updates. Skip it if speed matters, because the Exynos 1330 is an entry-level chip and the screen runs at 90 Hz.",
+     ""
+    ],
+    [
+     "Is the Samsung A17 5G good for gaming?",
+     "Not for heavy games. In 91mobiles’ Geekbench multi-core listing it scores 2,240, against 6,520 for the OnePlus Nord 6. Keep to light games or low settings.",
+     "https://www.91mobiles.com/compare/Samsung/Galaxy+A17/vs/OnePlus/Nord+6.html"
+    ],
+    [
+     "Does the Samsung A17 have wireless charging?",
+     "It is not listed. Samsung gives wired charging at up to 25 W.",
+     ""
+    ],
+    [
+     "Is the Samsung A17 5G dual SIM, and does it take a memory card?",
+     "It takes two nano-SIMs, or one SIM and a microSD card up to 2 TB. The second slot is shared, so you cannot use all three together.",
+     ""
+    ],
+    [
+     "Is the Samsung A17 5G waterproof?",
+     "No. Its IP54 rating covers dust and splashes, not dropping it in water.",
+     ""
+    ],
+    [
+     "Why does a Samsung A17 5G lag or hang?",
+     "Little free storage, a pending update or too many apps are the usual causes. Restart it, install updates and keep several GB free. If a new phone still hangs with few apps, show it to a Samsung service centre while you can still return it.",
+     ""
+    ]
+   ],
+   "launch": {
+    "announced": "2025-08-29",
+    "sale": "2025-08-29",
+    "prices": [
+     [
+      "6 GB + 128 GB",
+      18999
+     ],
+     [
+      "8 GB + 128 GB",
+      20499
+     ],
+     [
+      "8 GB + 256 GB",
+      23499
+     ]
+    ],
+    "source": "https://www.sammobile.com/news/galaxy-a17-5g-launched-india-in-box-surprise/"
+   }
+  },
+  "/phones/vivo-v80-fe/": {
+   "vs": [
+    "vivo V80",
+    "OPPO F35 Pro 5G",
+    "Samsung Galaxy A57 5G",
+    "OnePlus Nord 6"
+   ],
+   "en": [
+    [
+     "Is the vivo V80 FE good or bad?",
+     "It is strong on battery, water protection and selfies: 7,000 mAh with 90 W charging, IP68 and IP69, and a 50 MP front camera. It is weaker for zoom photos, because there is no telephoto camera.",
+     "https://www.vivo.com/in/products/param/v80-fe"
+    ],
+    [
+     "Is the vivo V80 FE good for gaming?",
+     "It should handle popular games, but it is not a gaming phone. It uses the Dimensity 7400-Turbo, and 91mobiles recorded an AnTuTu score of 1,042,617. We have not measured frame rates.",
+     "https://www.91mobiles.com/vivo-v80-fe-5g-price-in-india"
+    ],
+    [
+     "Does the vivo V80 FE have wireless charging?",
+     "No. NanoReview’s sheet lists wired and reverse charging, but no wireless charging.",
+     "https://nanoreview.net/en/phone/vivo-v80-fe"
+    ],
+    [
+     "Is the vivo V80 FE waterproof?",
+     "It is rated IP68 and IP69 in lab tests. That helps with rain and accidents. It is not a promise for swimming, and water damage is usually outside a phone’s warranty.",
+     "https://www.vivo.com/in/products/param/v80-fe"
+    ],
+    [
+     "Does the vivo V80 FE have NFC and a memory card slot?",
+     "91mobiles lists NFC. NanoReview lists no memory card slot, so choose 256 GB if you keep many videos.",
+     "https://www.91mobiles.com/vivo-v80-fe-5g-price-in-india"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-12-17",
+    "sale": "2026-12-23",
+    "prices": [
+     [
+      "8 GB + 128 GB",
+      52999
+     ],
+     [
+      "8 GB + 256 GB",
+      59999
+     ]
+    ],
+    "source": "https://techenclave.com/news/items/vivo-v80-fe-goes-on-sale-in-india-on-23-december-from-52-999"
+   }
+  },
+  "/phones/new-india-mobiles/vivo-s2-fe/": {
+   "vs": [
+    "vivo T5 Pro 5G",
+    "OPPO F35 5G",
+    "Motorola Edge 70 Fusion",
+    "vivo T5x 5G"
+   ],
+   "en": [
+    [
+     "Is the vivo S2 FE worth buying?",
+     "Yes, if battery life comes first: it has 10,000 mAh and an IP68 and IP69 rating. Skip it for photos and storage. There is no ultrawide camera, and every version has 128 GB with no card slot.",
+     "https://www.vivo.com/in/products/param/s2-fe"
+    ],
+    [
+     "Is the vivo S2 FE good for gaming?",
+     "Only for casual games. The Dimensity 7300e is a mid-range chip, and we have not measured frame rates on it.",
+     "https://www.vivo.com/in/products/param/s2-fe"
+    ],
+    [
+     "Does the vivo S2 FE support wireless charging?",
+     "vivo India lists 44 W wired charging and no wireless charging.",
+     "https://www.vivo.com/in/products/param/s2-fe"
+    ],
+    [
+     "Is the vivo S2 FE dual SIM?",
+     "Yes. It takes two physical nano-SIMs with 5G on both.",
+     "https://www.vivo.com/in/products/param/s2-fe"
+    ],
+    [
+     "Is the vivo S2 FE waterproof?",
+     "It is rated IP68 and IP69 under vivo’s lab tests. Treat that as protection from accidents, not as permission to swim with it.",
+     "https://www.vivo.com/in/products/param/s2-fe"
+    ],
+    [
+     "Does the vivo S2 FE have NFC?",
+     "No. vivo India says NFC is not supported, so tap-to-pay will not work.",
+     "https://www.vivo.com/in/products/param/s2-fe"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-10-06",
+    "sale": "2026-10-20",
+    "prices": [
+     [
+      "6 GB + 128 GB",
+      38999
+     ],
+     [
+      "8 GB + 128 GB",
+      42999
+     ]
+    ],
+    "source": "https://www.gizbot.com/mobile/news/vivo-s2-fe-with-10000mah-battery-mediatek-dimensity-7300e-amoled-display-launched-india-014-128981.html"
+   }
+  },
+  "/phones/redmi-note-17-5g/": {
+   "vs": [
+    "Redmi Note 15 5G",
+    "Motorola Edge 70 Fusion",
+    "Samsung Galaxy A17 5G",
+    "Redmi Note 17 Pro 5G"
+   ],
+   "en": [
+    [
+     "Is the Redmi Note 17 5G waterproof?",
+     "No. The Free Press Journal review gives it IP65, which covers dust and water splashes, not dropping it in water.",
+     "https://www.freepressjournal.in/tech/redmi-note-17-5g-review-big-battery-bigger-compromises"
+    ],
+    [
+     "Is the Redmi Note 17 5G a good phone?",
+     "It is a battery phone: 8,000 mAh and a huge 6.99-inch screen. Smartprix praised the battery and called performance its big problem, so do not buy it for speed.",
+     "https://www.smartprix.com/bytes/redmi-note-17-5g-review-with-pros-and-cons/"
+    ],
+    [
+     "Is the Redmi Note 17 5G good for gaming?",
+     "Not really. The Free Press Journal found BGMI and Call of Duty playable at around 40 to 45 fps on medium settings, with frame drops above that.",
+     "https://www.freepressjournal.in/tech/redmi-note-17-5g-review-big-battery-bigger-compromises"
+    ],
+    [
+     "Does the Redmi Note 17 support wireless charging?",
+     "Xiaomi India does not list it. You get 45 W wired charging, and the 45 W charger is in the box.",
+     "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+    ],
+    [
+     "Does the Redmi Note 17 have NFC?",
+     "No. Notebookcheck reports that the Indian version leaves out NFC, although the Chinese version has it.",
+     "https://www.notebookcheck.net/Xiaomi-launches-Redmi-Note-17-5G-with-8-000mAh-battery-in-India.1361302.0.html"
+    ],
+    [
+     "Does the Redmi Note 17 5G take a memory card?",
+     "Yes. Xiaomi India shows a combined SIM and microSD slot.",
+     "https://www.mi.com/in/product/redmi-note-17-5g/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-08-06",
+    "sale": "2026-08-12",
+    "prices": [
+     [
+      "6 GB + 128 GB",
+      27999
+     ],
+     [
+      "8 GB + 128 GB",
+      30999
+     ]
+    ],
+    "source": "https://www.latestly.com/technology/redmi-note-17-5g-goes-official-in-india-check-price-specifications-sale-date-and-launch-offers-7547804.html/amp"
+   },
+   "launch_first": true
+  },
+  "/phones/redmi-note-17-pro-5g/": {
+   "vs": [
+    "Redmi Note 17 Pro Max 5G",
+    "Samsung Galaxy A56 5G",
+    "Motorola Edge 70 Fusion",
+    "Redmi Turbo 5"
+   ],
+   "en": [
+    [
+     "Is the Redmi Note 17 Pro a good phone?",
+     "Yes for battery life. 91mobiles rated it 8/10 and called its battery life the best yet under ₹40,000. It is less suited to video, which stops at 1080p.",
+     "https://www.91mobiles.com/reviews/redmi-note-17-pro-review/"
+    ],
+    [
+     "Is the Redmi Note 17 Pro waterproof?",
+     "It carries IP66, IP68, IP69 and IP69K ratings from lab tests. That is strong protection from accidents, but not a warranty for water damage.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+    ],
+    [
+     "Is the Redmi Note 17 Pro good for gaming?",
+     "It is average. 91mobiles recorded an AnTuTu score of 949,300 and could not capture clean frame rates. For raw speed, its reviewer suggested other phones.",
+     "https://www.91mobiles.com/reviews/redmi-note-17-pro-review/"
+    ],
+    [
+     "Does the Redmi Note 17 Pro support wireless charging?",
+     "Xiaomi India does not list it. Charging is 67 W by cable.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+    ],
+    [
+     "Does the Redmi Note 17 Pro have eSIM or NFC in India?",
+     "Neither is mentioned on Xiaomi India’s specification page. Ask the seller to show you before you rely on either.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+    ],
+    [
+     "Is the Redmi Note 17 Pro display curved?",
+     "No. Xiaomi lists a flat AMOLED screen.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+    ],
+    [
+     "Does the Redmi Note 17 Pro have an SD card slot?",
+     "None is listed, so pick 256 GB if you store a lot.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-5g/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-09-15",
+    "sale": "",
+    "prices": [
+     [
+      "8 GB + 128 GB",
+      36999
+     ],
+     [
+      "8 GB + 256 GB",
+      39999
+     ]
+    ],
+    "source": "https://themobileindian.com/news/redmi-note-17-pro-5g-redmi-note-17-pro-max-5g-launched-in-india"
+   }
+  },
+  "/phones/redmi-note-17-pro-max-5g/": {
+   "vs": [
+    "OPPO F35 Pro 5G",
+    "OnePlus Nord 6",
+    "Redmi Turbo 5"
+   ],
+   "en": [
+    [
+     "Is the Redmi Note 17 Pro Max a good phone?",
+     "It is a good pick for endurance: 10,000 mAh, 100 W charging and high water ratings. Compare rivals first if gaming speed or zoom photos matter more to you.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+    ],
+    [
+     "Does the Redmi Note 17 Pro Max support wireless charging?",
+     "Xiaomi India does not list it. Charging is up to 100 W by cable.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+    ],
+    [
+     "Is the Redmi Note 17 Pro Max waterproof?",
+     "It has IP66, IP68, IP69 and IP69K lab ratings. Use them as protection from accidents, not for swimming.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+    ],
+    [
+     "Does the Redmi Note 17 Pro Max support eSIM?",
+     "eSIM is not mentioned on Xiaomi India’s specification page.",
+     "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-09-15",
+    "sale": "2026-09-23",
+    "prices": [
+     [
+      "8 GB + 256 GB",
+      49999
+     ],
+     [
+      "12 GB + 256 GB",
+      55999
+     ]
+    ],
+    "source": "https://themobileindian.com/news/redmi-note-17-pro-5g-redmi-note-17-pro-max-5g-launched-in-india"
+   }
+  },
+  "/phones/new-india-mobiles/motorola-signature-27/": {
+   "vs": [
+    "Samsung Galaxy S26 Ultra",
+    "Apple iPhone 18 Pro Max"
+   ],
+   "en": [
+    [
+     "Is the Motorola Signature 27 a good phone?",
+     "It stands out for photos of moving subjects, a 7,000 mAh battery and a bright screen. Reviewers were less happy with selfies, and it slows down under long, heavy load.",
+     "https://www.91mobiles.com/reviews/motorola-signature-27-review/"
+    ],
+    [
+     "Is the Motorola Signature 27 good for gaming?",
+     "It is very fast in short sessions: Digit saw 117 to 118 fps in Call of Duty: Mobile. In its CPU stress run, speed fell to 40% of the peak.",
+     "https://www.digit.in/reviews/mobile-phones/motorola-signature-27-review-a-flagship-with-an-exceptional-display-and-versatile-cameras.html"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-12-09",
+    "sale": "2026-12-16",
+    "prices": [
+     [
+      "12 GB + 256 GB",
+      134999
+     ],
+     [
+      "16 GB + 512 GB",
+      149999
+     ]
+    ],
+    "source": "https://mail.bizwireexpress.com/showstorybwi.php?storyid=54819"
+   }
+  },
+  "/phones/apple-iphone-18-pro-max/": {
+   "vs": [
+    "Samsung Galaxy S26 Ultra",
+    "Apple iPhone 17 Pro Max"
+   ],
+   "en": [
+    [
+     "Does the iPhone 18 Pro Max have a SIM card slot in India?",
+     "Yes. The India model takes one nano-SIM plus eSIM. The US model is eSIM only, so check before buying one abroad.",
+     "https://support.apple.com/en-in/148591"
+    ],
+    [
+     "Is the iPhone 18 Pro Max dual SIM?",
+     "Yes: a nano-SIM with an eSIM, or two eSIMs. It does not take two physical SIMs in India.",
+     "https://support.apple.com/en-in/148591"
+    ],
+    [
+     "Is the iPhone 18 Pro Max waterproof?",
+     "It is rated IP68 for splash, water and dust. Apple’s liquid damage terms still apply, so do not swim with it.",
+     "https://www.apple.com/in/iphone-18-pro/specs/"
+    ],
+    [
+     "Does the iPhone 18 Pro Max have a fingerprint sensor?",
+     "No. It unlocks with Face ID or your passcode.",
+     "https://www.apple.com/in/iphone-18-pro/specs/"
+    ],
+    [
+     "Does the iPhone 18 Pro Max come with a charger?",
+     "No. Apple says fast-charge adapters are available separately. A 60 W or higher adapter with Adjustable Voltage Supply gives the fastest charge.",
+     "https://support.apple.com/en-in/148591"
+    ],
+    [
+     "How fast is wireless charging on the iPhone 18 Pro Max?",
+     "Up to 25 W with MagSafe.",
+     "https://www.apple.com/in/iphone-18-pro/specs/"
+    ]
+   ],
+   "hi": [
+    [
+     "भारत वाले iPhone 18 Pro Max में SIM स्लॉट है?",
+     "हाँ, एक नैनो-SIM और साथ में eSIM। अमेरिका वाला मॉडल सिर्फ़ eSIM पर चलता है, इसलिए बाहर से मँगाने से पहले देख लें।",
+     "https://support.apple.com/en-in/148591"
+    ],
+    [
+     "क्या iPhone 18 Pro Max में दो SIM चलते हैं?",
+     "हाँ: एक नैनो-SIM और एक eSIM, या दो eSIM। भारत वाले में दो असली SIM कार्ड साथ नहीं लगते।",
+     "https://support.apple.com/en-in/148591"
+    ],
+    [
+     "क्या iPhone 18 Pro Max वॉटरप्रूफ़ है?",
+     "इसकी IP68 रेटिंग है, यानी छींटे और पानी से बचाव। पानी से हुई खराबी पर Apple की शर्तें लागू रहती हैं, इसलिए तैरते समय साथ न रखें।",
+     "https://www.apple.com/in/iphone-18-pro/specs/"
+    ],
+    [
+     "क्या iPhone 18 Pro Max में फिंगरप्रिंट है?",
+     "नहीं। यह Face ID या पासकोड से खुलता है।",
+     "https://www.apple.com/in/iphone-18-pro/specs/"
+    ],
+    [
+     "क्या iPhone 18 Pro Max के साथ चार्जर मिलता है?",
+     "नहीं। Apple फ़ास्ट चार्जर अलग से बेचता है।",
+     "https://support.apple.com/en-in/148591"
+    ],
+    [
+     "iPhone 18 Pro Max में वायरलेस चार्जिंग कितनी तेज़ है?",
+     "MagSafe से 25 W तक।",
+     "https://www.apple.com/in/iphone-18-pro/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-09-09",
+    "sale": "2026-09-18",
+    "prices": [
+     [
+      "256 GB",
+      179900
+     ],
+     [
+      "512 GB",
+      204900
+     ],
+     [
+      "1 TB",
+      254900
+     ],
+     [
+      "2 TB",
+      329900
+     ]
+    ],
+    "source": "https://www.businesstoday.in/technology/news/story/iphone-18-pro-pro-max-duo-price-in-india-check-all-storage-variants-554449-2026-09-10"
+   }
+  },
+  "/phones/samsung-galaxy-s26-ultra/": {
+   "vs": [
+    "Apple iPhone 18 Pro Max",
+    "Apple iPhone 17 Pro Max"
+   ],
+   "en": [
+    [
+     "Does the Samsung S26 Ultra have wireless charging?",
+     "Yes, up to 25 W. Wireless PowerShare can also charge earbuds or a watch from the back of the phone.",
+     "https://www.phonearena.com/news/galaxy-s26-battery-charging_id174967"
+    ],
+    [
+     "Is the Samsung S26 Ultra good for gaming?",
+     "Yes. 91mobiles picked it as the best ultra-premium gaming phone in its 2026 tests.",
+     "https://www.91mobiles.com/reviews/best-gaming-phones-in-india/"
+    ],
+    [
+     "Is the Samsung S26 Ultra waterproof?",
+     "It is rated IP68 in Samsung’s dust and fresh-water lab conditions. Keep it out of pools and the sea.",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ],
+    [
+     "Is the Samsung S26 Ultra dual SIM?",
+     "Yes. Samsung India lists two nano-SIMs, one nano-SIM plus eSIM, or two eSIMs.",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ],
+    [
+     "Does the Samsung S26 Ultra have an SD card slot?",
+     "No card slot is listed. Choose the storage you need at the start.",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ],
+    [
+     "Does the Samsung S26 Ultra support a 60 W charger?",
+     "Yes, up to 60 W by cable. The charger is not in the box, so buy a compatible one separately.",
+     "https://www.smartprix.com/mobiles/samsung-galaxy-s26-ultra-ppd1n43i34jv"
+    ]
+   ],
+   "hi": [
+    [
+     "क्या Samsung S26 Ultra में वायरलेस चार्जिंग है?",
+     "हाँ, 25 W तक। Wireless PowerShare से फ़ोन के पीछे रखकर ईयरबड्स या घड़ी भी चार्ज होती है।",
+     "https://www.phonearena.com/news/galaxy-s26-battery-charging_id174967"
+    ],
+    [
+     "क्या Samsung S26 Ultra गेमिंग के लिए अच्छा है?",
+     "हाँ। 91mobiles ने 2026 के टेस्ट में इसे सबसे अच्छा प्रीमियम गेमिंग फ़ोन चुना।",
+     "https://www.91mobiles.com/reviews/best-gaming-phones-in-india/"
+    ],
+    [
+     "क्या Samsung S26 Ultra वॉटरप्रूफ़ है?",
+     "Samsung की लैब शर्तों में IP68 रेटिंग है। पूल और समुद्र के पानी से दूर रखें।",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ],
+    [
+     "क्या Samsung S26 Ultra में दो SIM चलते हैं?",
+     "हाँ। दो नैनो-SIM, या एक नैनो-SIM और eSIM, या दो eSIM।",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ],
+    [
+     "क्या Samsung S26 Ultra में मेमोरी कार्ड लगता है?",
+     "कार्ड स्लॉट नहीं बताया गया है। स्टोरेज शुरू में ही सोचकर लें।",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ],
+    [
+     "क्या S26 Ultra में 60 W चार्जर चलता है?",
+     "हाँ, सही चार्जर के साथ तार से 60 W तक।",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-02-25",
+    "sale": "2026-03-10",
+    "prices": [
+     [
+      "12 GB + 256 GB",
+      139999
+     ]
+    ],
+    "source": "https://gadgets.beebom.com/mobile/samsung-galaxy-s26-ultra"
+   },
+   "vs_first": true
+  },
+  "/phones/apple-iphone-17/": {
+   "vs": [
+    "Apple iPhone 17 Pro",
+    "Samsung Galaxy S26"
+   ],
+   "en": [
+    [
+     "Is the iPhone 17 waterproof?",
+     "It is rated IP68, which covers splashes and a drop in water in lab conditions. It is not meant for swimming.",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ],
+    [
+     "Does the iPhone 17 support 120 fps in BGMI?",
+     "Yes. Digit lists it among the phones with native 120 fps support in BGMI.",
+     "https://www.digit.in/features/mobile-phones/best-phones-for-playing-bgmi-in-2026-iqoo-15-oneplus-15-and-more.html"
+    ],
+    [
+     "Does the iPhone 17 have wireless charging?",
+     "Yes, up to 25 W with MagSafe or Qi2.",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ],
+    [
+     "Does the iPhone 17 have a fingerprint sensor?",
+     "No. It uses Face ID.",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ],
+    [
+     "Is the iPhone 17 worth buying in 2026?",
+     "It still makes sense if you want a compact iPhone with a 120 Hz screen and two 48 MP rear cameras. Look at the Pro if you need a dedicated zoom lens.",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ]
+   ],
+   "hi": [
+    [
+     "क्या iPhone 17 वॉटरप्रूफ़ है?",
+     "इसकी IP68 रेटिंग है: छींटे और पानी में गिरने से लैब जितना बचाव। तैरने के लिए नहीं है।",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ],
+    [
+     "क्या iPhone 17 में BGMI 120 fps पर चलता है?",
+     "हाँ। Digit इसे BGMI में असली 120 fps वाले फ़ोन में गिनता है।",
+     "https://www.digit.in/features/mobile-phones/best-phones-for-playing-bgmi-in-2026-iqoo-15-oneplus-15-and-more.html"
+    ],
+    [
+     "क्या iPhone 17 में वायरलेस चार्जिंग है?",
+     "हाँ, MagSafe या Qi2 से 25 W तक।",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ],
+    [
+     "क्या iPhone 17 में फिंगरप्रिंट है?",
+     "नहीं, इसमें Face ID है।",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ],
+    [
+     "क्या 2026 में iPhone 17 लेना सही है?",
+     "छोटे साइज़ का iPhone, 120 Hz स्क्रीन और दो 48 MP कैमरे चाहिए तो हाँ। अलग ज़ूम लेंस चाहिए तो Pro देखें।",
+     "https://www.apple.com/in/iphone-17/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2025-09-09",
+    "sale": "2025-09-19",
+    "prices": [
+     [
+      "256 GB",
+      82900
+     ]
+    ],
+    "source": "https://www.apple.com/in/newsroom/2025/09/apple-introduces-iphone-17/"
+   }
+  },
+  "/phones/new-india-mobiles/vivo-v80/": {
+   "vs": [
+    "vivo V80 FE",
+    "OPPO Reno16 5G"
+   ],
+   "en": [
+    [
+     "Does the vivo V80 have wireless charging?",
+     "vivo India lists wired charging at up to 90 W and does not list wireless charging.",
+     "https://www.vivo.com/in/products/param/v80"
+    ],
+    [
+     "Is the vivo V80 a good phone?",
+     "Its strengths are the 50 MP zoom camera with OIS, a 7,200 mAh battery and IP68 and IP69 ratings. The ultrawide is only 8 MP.",
+     "https://www.vivo.com/in/products/param/v80"
+    ],
+    [
+     "Is the vivo V80 a flagship phone?",
+     "No. The Snapdragon 7 Gen 4 is an upper mid-range chip. vivo’s X series is its flagship line.",
+     "https://www.vivo.com/in/products/param/v80"
+    ],
+    [
+     "Is the vivo V80 good for gaming?",
+     "It should run popular games, but we have not measured frame rates. Do not read the 144 Hz screen as 144 fps in games.",
+     "https://www.vivo.com/in/products/param/v80"
+    ],
+    [
+     "Is the vivo V80 waterproof or not?",
+     "It is rated IP68 and IP69 in vivo’s lab tests. That is protection from accidents, not for swimming.",
+     "https://www.vivo.com/in/products/param/v80"
+    ],
+    [
+     "Does the vivo V80 support eSIM?",
+     "Yes. vivo India lists two SIMs, one SIM plus eSIM, or two eSIMs. Your operator must support eSIM.",
+     "https://www.vivo.com/in/products/param/v80"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-10-06",
+    "sale": "2026-10-13",
+    "prices": [
+     [
+      "8 GB + 128 GB",
+      62999
+     ],
+     [
+      "8 GB + 256 GB",
+      69999
+     ],
+     [
+      "8 GB + 512 GB",
+      79999
+     ]
+    ],
+    "source": "https://www.gizbot.com/mobile/news/vivo-v80-vs-v70-snapdragon-7-gen-4-144hz-oled-display-zeiss-cameras-7200mah-battery-128979.html"
+   }
+  },
+  "/phones/under-15000/redmi-15c-5g/": {
+   "vs": [
+    "Redmi 15 5G",
+    "Redmi 17C 5G",
+    "Samsung Galaxy M17 5G",
+    "Samsung Galaxy A07 5G"
+   ],
+   "en": [
+    [
+     "Is the Redmi 15C 5G a good phone?",
+     "Good for basic use with a large screen and long battery life. The 6.9-inch panel is only HD+, so small text looks softer than on a Full HD screen.",
+     ""
+    ],
+    [
+     "Is the Redmi 15C 5G good for gaming?",
+     "Only for light games. The Dimensity 6300 is a budget chip.",
+     ""
+    ],
+    [
+     "Is the Redmi 15C 5G waterproof?",
+     "No. IP64 covers dust and splashes only.",
+     ""
+    ],
+    [
+     "Is the Redmi 15C 5G laggy?",
+     "It can feel slow with 4 GB of RAM and many apps open. Take the 6 GB or 8 GB version if you can, and keep some storage free.",
+     ""
+    ],
+    [
+     "Is the Redmi 15C 4G or 5G?",
+     "This page is about the 5G model. Check that the box and the invoice say 5G.",
+     ""
+    ]
+   ],
+   "launch": {
+    "announced": "2025-12-03",
+    "sale": "2025-12-11",
+    "prices": [
+     [
+      "4 GB + 128 GB",
+      12499
+     ],
+     [
+      "6 GB + 128 GB",
+      13999
+     ],
+     [
+      "8 GB + 128 GB",
+      15499
+     ]
+    ],
+    "source": "https://www.business-standard.com/amp/technology/gadgets/xiaomi-redmi-15c-5g-launched-price-in-india-specs-availability-125120300574_1.html"
+   }
+  },
+  "/phones/oneplus-nord-6/": {
+   "vs": [
+    "Samsung Galaxy A57 5G",
+    "Redmi Note 17 Pro Max 5G"
+   ],
+   "en": [
+    [
+     "Does the OnePlus Nord 6 support wireless charging?",
+     "No. It charges by cable at up to 80 W.",
+     "https://www.fonearena.com/blog/479340/oneplus-nord-6-review.html"
+    ],
+    [
+     "Is the OnePlus Nord 6 worth buying?",
+     "91mobiles rated it 8.4/10, with performance scoring highest. It warned that the phone runs slightly warm during gaming.",
+     "https://www.91mobiles.com/reviews/oneplus-nord-6-review"
+    ],
+    [
+     "Does the OnePlus Nord 6 support 120 fps in BGMI?",
+     "Yes, and more. 91mobiles reached 165 fps in BGMI with Pro Gamer Mode and Adaptive Frame Booster turned on.",
+     "https://www.91mobiles.com/reviews/oneplus-nord-6-review"
+    ],
+    [
+     "Does the OnePlus Nord 6 support eSIM?",
+     "No. It takes two physical nano-SIMs.",
+     "https://www.91mobiles.com/hub/oneplus-nord-6-launched-india-price-specifications-sale-date/"
+    ],
+    [
+     "Is the OnePlus Nord 6 waterproof?",
+     "OnePlus lists IP66, IP68, IP69 and IP69K. These are lab ratings and not a warranty for water damage.",
+     "https://www.oneplus.in/nord-6/specs"
+    ],
+    [
+     "Does the OnePlus Nord 6 have an IR blaster?",
+     "Yes, OnePlus lists an infrared blaster, so it can work as a remote.",
+     "https://www.oneplus.in/nord-6/specs"
+    ],
+    [
+     "Is a charger included with the OnePlus Nord 6?",
+     "Yes. Fone Arena’s India box had the 80 W charger, a cable and a case.",
+     "https://www.fonearena.com/blog/479340/oneplus-nord-6-review.html"
+    ],
+    [
+     "Does the OnePlus Nord 6 have a telephoto lens?",
+     "No. It has a 50 MP main camera and an 8 MP ultrawide.",
+     "https://www.oneplus.in/nord-6/specs"
+    ]
+   ],
+   "hi": [
+    [
+     "क्या OnePlus Nord 6 में वायरलेस चार्जिंग है?",
+     "नहीं। तार से 80 W तक चार्ज होता है।",
+     "https://www.fonearena.com/blog/479340/oneplus-nord-6-review.html"
+    ],
+    [
+     "क्या OnePlus Nord 6 लेना चाहिए?",
+     "91mobiles ने इसे 8.4/10 दिए और सबसे ज़्यादा नंबर परफ़ॉर्मेंस को मिले। गेमिंग में थोड़ा गर्म होने की बात भी लिखी।",
+     "https://www.91mobiles.com/reviews/oneplus-nord-6-review"
+    ],
+    [
+     "क्या Nord 6 में BGMI 120 fps पर चलता है?",
+     "हाँ, उससे ज़्यादा भी। 91mobiles को Pro Gamer Mode और Adaptive Frame Booster चालू करके 165 fps मिला।",
+     "https://www.91mobiles.com/reviews/oneplus-nord-6-review"
+    ],
+    [
+     "क्या OnePlus Nord 6 में eSIM है?",
+     "नहीं। इसमें दो असली नैनो-SIM लगते हैं।",
+     "https://www.91mobiles.com/hub/oneplus-nord-6-launched-india-price-specifications-sale-date/"
+    ],
+    [
+     "क्या OnePlus Nord 6 वॉटरप्रूफ़ है?",
+     "OnePlus IP66, IP68, IP69 और IP69K बताता है। यह लैब की रेटिंग है, पानी से खराबी की वारंटी नहीं।",
+     "https://www.oneplus.in/nord-6/specs"
+    ],
+    [
+     "क्या OnePlus Nord 6 के साथ चार्जर मिलता है?",
+     "हाँ। Fone Arena के भारत वाले डिब्बे में 80 W चार्जर, केबल और कवर था।",
+     "https://www.fonearena.com/blog/479340/oneplus-nord-6-review.html"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-04-07",
+    "sale": "2026-04-09",
+    "prices": [
+     [
+      "8 GB + 256 GB",
+      38999
+     ],
+     [
+      "12 GB + 256 GB",
+      41999
+     ]
+    ],
+    "source": "https://www.91mobiles.com/hub/oneplus-nord-6-launched-india-price-specifications-sale-date/"
+   },
+   "launch_first": true
+  },
+  "/phones/vivo-x500-pro/": {
+   "vs": [
+    "Apple iPhone 18 Pro",
+    "OPPO Find X10",
+    "Samsung Galaxy S26 Ultra",
+    "vivo X300 Ultra"
+   ],
+   "en": [
+    [
+     "Is the vivo X500 Pro worth buying?",
+     "Consider it if you want a serious camera in a small phone: 6.36 inches, 192 g, with a 64 MP zoom camera. India gets one memory version, 12 GB + 256 GB, with no card slot.",
+     ""
+    ],
+    [
+     "Is the vivo X500 Pro good for gaming?",
+     "It has a flagship Dimensity 9600 Pro chip. We have not measured how it behaves in long sessions, and small phones have less room to spread heat.",
+     ""
+    ],
+    [
+     "Does the vivo X500 Pro have wireless charging?",
+     "Yes. vivo lists 40 W wireless and 90 W wired charging.",
+     ""
+    ]
+   ],
+   "launch": {
+    "announced": "",
+    "sale": "2026-12-03",
+    "prices": [],
+    "source": ""
+   },
+   "vs_first": true
+  },
+  "/phones/oppo-find-x9-ultra/": {
+   "vs": [
+    "vivo X300 Ultra",
+    "Samsung Galaxy S26 Ultra"
+   ],
+   "en": [
+    [
+     "Is the OPPO Find X9 Ultra worth it?",
+     "91mobiles rated it 8.5/10. Its case is the camera set: two 200 MP cameras plus a separate long zoom. If you rarely zoom, a cheaper flagship gives you most of the rest.",
+     "https://www.91mobiles.com/oppo-find-x9-ultra-price-in-india"
+    ],
+    [
+     "Is the OPPO Find X9 Ultra waterproof?",
+     "OPPO India states IP66, IP68 and IP69. These are lab ratings, so avoid swimming with it.",
+     "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/"
+    ],
+    [
+     "Is the OPPO Find X9 Ultra good for gaming?",
+     "Yes. After 30 minutes of gaming, 91mobiles recorded 7,148 in 3DMark Wild Life Extreme, against 7,487 for the Galaxy S26 Ultra.",
+     "https://www.91mobiles.com/vivo-x300-ultra-price-in-india"
+    ],
+    [
+     "Does the OPPO Find X9 Ultra have wireless charging?",
+     "Yes, up to 50 W. Wired charging goes up to 100 W.",
+     "https://www.oppo.com/in/smartphones/series-find-x/find-x9-ultra/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-05-21",
+    "sale": "",
+    "prices": [
+     [
+      "12 GB + 512 GB",
+      169999
+     ]
+    ],
+    "source": "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/"
+   },
+   "vs_first": true
+  },
+  "/phones/vivo-x300-ultra/": {
+   "vs": [
+    "Samsung Galaxy S26 Ultra",
+    "OPPO Find X9 Ultra"
+   ],
+   "en": [
+    [
+     "Is the vivo X300 Ultra good for gaming?",
+     "Yes, though it is not the fastest. After 30 minutes of gaming, 91mobiles recorded 6,450 in 3DMark Wild Life Extreme, against 7,487 for the Galaxy S26 Ultra.",
+     "https://www.91mobiles.com/vivo-x300-ultra-price-in-india"
+    ],
+    [
+     "Is the vivo X300 Ultra worth buying?",
+     "91mobiles rated it 8.7/10. It makes sense if photography is your main reason to buy: it has 200 MP main and 200 MP zoom cameras.",
+     "https://www.91mobiles.com/vivo-x300-ultra-price-in-india"
+    ],
+    [
+     "Is the vivo X300 Ultra waterproof?",
+     "It has IP68 and IP69 lab ratings. That is not a promise for swimming.",
+     "https://www.vivo.com/in/products/param/x300-ultra"
+    ],
+    [
+     "Does the vivo X300 Ultra have wireless charging?",
+     "Yes, 40 W wireless and 100 W wired.",
+     "https://www.91mobiles.com/hub/vivo-x300-ultra-launched-india-price-specifications/"
+    ],
+    [
+     "Does the vivo X300 Ultra support eSIM?",
+     "91mobiles lists eSIM for the India phone. Confirm it with your operator before you switch.",
+     "https://www.91mobiles.com/hub/vivo-x300-ultra-launched-india-price-specifications/"
+    ]
+   ],
+   "hi": [
+    [
+     "क्या vivo X300 Ultra गेमिंग के लिए अच्छा है?",
+     "हाँ, पर सबसे तेज़ नहीं। 30 मिनट गेमिंग के बाद 91mobiles के 3DMark टेस्ट में इसे 6,450 मिले, Galaxy S26 Ultra को 7,487।",
+     "https://www.91mobiles.com/vivo-x300-ultra-price-in-india"
+    ],
+    [
+     "क्या vivo X300 Ultra लेना चाहिए?",
+     "91mobiles ने 8.7/10 दिए। फ़ोटो ही सबसे ज़रूरी हैं तो देखें: 200 MP का मुख्य और 200 MP का ज़ूम कैमरा है।",
+     "https://www.91mobiles.com/vivo-x300-ultra-price-in-india"
+    ],
+    [
+     "क्या vivo X300 Ultra वॉटरप्रूफ़ है?",
+     "IP68 और IP69 की लैब रेटिंग है। तैरते समय साथ रखने के लिए नहीं है।",
+     "https://www.vivo.com/in/products/param/x300-ultra"
+    ],
+    [
+     "क्या vivo X300 Ultra में वायरलेस चार्जिंग है?",
+     "हाँ, 40 W वायरलेस और 100 W तार से।",
+     "https://www.91mobiles.com/hub/vivo-x300-ultra-launched-india-price-specifications/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-05-06",
+    "sale": "2026-05-14",
+    "prices": [
+     [
+      "16 GB + 512 GB",
+      159999
+     ]
+    ],
+    "source": "https://www.etvbharat.com/en/technology/vivo-x300-ultra-and-x300-fe-launched-in-india-price-specifications-offers-enn26050603627"
+   },
+   "vs_first": true
+  },
+  "/phones/google-pixel-11-pro/": {
+   "vs": [
+    "Apple iPhone 17 Pro",
+    "Apple iPhone 18 Pro",
+    "Google Pixel 11",
+    "Samsung Galaxy S26 Ultra"
+   ],
+   "en": [
+    [
+     "Is the Pixel 11 Pro worth it?",
+     "91mobiles rated it 8.4/10 and liked its AI features and clean software. You also get seven years of security updates and a 5× zoom camera.",
+     "https://www.91mobiles.com/google-pixel-11-pro-price-in-india"
+    ],
+    [
+     "Is the Pixel 11 Pro dual SIM?",
+     "Yes: one nano-SIM and one eSIM. It does not take two physical SIMs.",
+     "https://www.fonearena.com/blog/489452/google-pixel-11-pixel-11-pro-pixel-11-pro-xl-price-india-specifications.html"
+    ],
+    [
+     "Is the Pixel 11 Pro good for gaming?",
+     "It runs games, but Google builds the Tensor G6 around AI rather than top gaming speed. We have no measured frame rates for this model.",
+     "https://www.fonearena.com/blog/489452/google-pixel-11-pixel-11-pro-pixel-11-pro-xl-price-india-specifications.html"
+    ],
+    [
+     "Is the Pixel 11 Pro waterproof?",
+     "It is rated IP68 for dust and water in lab tests. Do not swim with it.",
+     "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+    ],
+    [
+     "Does the Pixel 11 Pro come with a charger?",
+     "No. Google says the fast charger is sold separately; use a 30 W or higher USB-C PPS charger.",
+     "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+    ],
+    [
+     "Does the Pixel 11 Pro have wireless charging?",
+     "Yes, up to 25 W with Pixelsnap (Qi2.2).",
+     "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+    ]
+   ],
+   "hi": [
+    [
+     "क्या Pixel 11 Pro लेना चाहिए?",
+     "91mobiles ने 8.4/10 दिए और AI फ़ीचर व साफ़ सॉफ़्टवेयर की तारीफ़ की। सात साल के सिक्योरिटी अपडेट और 5× ज़ूम भी है।",
+     "https://www.91mobiles.com/google-pixel-11-pro-price-in-india"
+    ],
+    [
+     "क्या Pixel 11 Pro में दो SIM चलते हैं?",
+     "हाँ: एक नैनो-SIM और एक eSIM। दो असली SIM कार्ड नहीं लगते।",
+     "https://www.fonearena.com/blog/489452/google-pixel-11-pixel-11-pro-pixel-11-pro-xl-price-india-specifications.html"
+    ],
+    [
+     "क्या Pixel 11 Pro गेमिंग के लिए अच्छा है?",
+     "गेम चल जाते हैं, पर Tensor G6 का ज़ोर AI पर है, सबसे तेज़ गेमिंग पर नहीं। इस मॉडल का नापा हुआ FPS हमारे पास नहीं है।",
+     "https://www.fonearena.com/blog/489452/google-pixel-11-pixel-11-pro-pixel-11-pro-xl-price-india-specifications.html"
+    ],
+    [
+     "क्या Pixel 11 Pro वॉटरप्रूफ़ है?",
+     "लैब में IP68 रेटिंग है। तैरते समय साथ न रखें।",
+     "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+    ],
+    [
+     "क्या Pixel 11 Pro के साथ चार्जर मिलता है?",
+     "नहीं। Google चार्जर अलग बेचता है; 30 W या ज़्यादा का USB-C PPS चार्जर लें।",
+     "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+    ],
+    [
+     "क्या Pixel 11 Pro में वायरलेस चार्जिंग है?",
+     "हाँ, Pixelsnap (Qi2.2) से 25 W तक।",
+     "https://store.google.com/in/product/pixel_11_pro_specs?hl=en-IN"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-08-12",
+    "sale": "",
+    "prices": [],
+    "source": "https://www.fonearena.com/blog/489452/google-pixel-11-pixel-11-pro-pixel-11-pro-xl-price-india-specifications.html"
+   },
+   "vs_first": true
+  },
+  "/phones/poco-x8-pro/": {
+   "vs": [
+    "Redmi Turbo 5"
+   ],
+   "en": [
+    [
+     "Are the POCO X8 Pro and Redmi Turbo 5 the same phone?",
+     "They are close relatives but sold separately. Both list the Dimensity 8500-Ultra, a 6.59-inch screen and 100 W charging. The batteries differ: 6,500 mAh in the POCO and 7,540 mAh in the Redmi.",
+     "https://www.mi.com/global/product/poco-x8-pro/specs/"
+    ],
+    [
+     "Is the POCO X8 Pro good for gaming?",
+     "The Dimensity 8500-Ultra is a fast chip for the price, and it is aimed at gamers. We have not measured frame rates, so check a review that names your game.",
+     "https://www.latestly.com/technology/poco-x8-pro-price-in-india-specifications-and-features-7358028.html"
+    ],
+    [
+     "Is the POCO X8 Pro a good phone?",
+     "It suits people who want speed in a smaller body: 6.59 inches with 100 W charging. The weak spot is the 8 MP ultrawide, with no zoom camera.",
+     "https://www.mi.com/global/product/poco-x8-pro/specs/"
+    ],
+    [
+     "Does the POCO X8 Pro have wireless charging?",
+     "POCO’s specification page does not list it.",
+     "https://www.mi.com/global/product/poco-x8-pro/specs/"
+    ],
+    [
+     "Does the POCO X8 Pro have NFC and an IR blaster?",
+     "POCO’s global page lists both, and adds that NFC may vary by market. Check the India listing.",
+     "https://www.mi.com/global/product/poco-x8-pro/specs/"
+    ],
+    [
+     "Is the POCO X8 Pro a compact phone?",
+     "It is smaller than most: 6.59 inches and about 201 g. It is still not a small phone like a 6.3-inch model.",
+     "https://www.mi.com/global/product/poco-x8-pro/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-03-17",
+    "sale": "",
+    "prices": [
+     [
+      "8 GB + 256 GB",
+      32999
+     ],
+     [
+      "12 GB + 256 GB",
+      35999
+     ]
+    ],
+    "source": ""
+   },
+   "launch_first": true
+  },
+  "/phones/samsung-galaxy-s25-ultra/": {
+   "vs": [
+    "Apple iPhone 17 Pro",
+    "Samsung Galaxy S26 Ultra",
+    "Apple iPhone 17"
+   ],
+   "en": [
+    [
+     "Is the Samsung S25 Ultra worth buying in 2026?",
+     "It can be, at a clearly lower price than the S26 Ultra. You still get a 200 MP main camera, the S Pen and seven years of security updates from launch.",
+     "https://m.gsmarena.com/compare.php3/samsung_galaxy_s25_ultra-review-2793.php"
+    ],
+    [
+     "Is the Samsung S25 Ultra waterproof?",
+     "It is rated IP68. That is a lab rating, not cover for water damage.",
+     "https://m.gsmarena.com/compare.php3/samsung_galaxy_s25_ultra-review-2793.php"
+    ],
+    [
+     "Is the Samsung S25 Ultra dual SIM, and does it support eSIM?",
+     "Yes to both. GSMArena lists two nano-SIMs plus eSIM on the international model, with two active at a time.",
+     "https://m.gsmarena.com/_galaxy_s25_ultra-13322.php"
+    ],
+    [
+     "Does the Samsung S25 Ultra have wireless charging?",
+     "Yes, and it can also charge earbuds or a watch from its back with Wireless PowerShare.",
+     "https://www.samsungmobilepress.com/media-assets/galaxy-s25-ultra?tab=specs"
+    ],
+    [
+     "Does the Samsung S25 Ultra come with a charger?",
+     "No. The box has the phone, a cable and a SIM tool. Samsung sells the 45 W adapter separately.",
+     "https://www.fonearena.com/blog/447157/samsung-galaxy-s25-ultra-review.html"
+    ],
+    [
+     "Does the Samsung S25 Ultra have an SD card slot?",
+     "No. Choose the storage you need when you buy.",
+     "https://www.91mobiles.com/samsung-galaxy-s25-ultra-price-in-india"
+    ],
+    [
+     "Does the Samsung S25 Ultra have a privacy display?",
+     "No. Privacy Display is a feature of the S26 Ultra.",
+     "https://www.samsung.com/in/business/smartphones/galaxy-s/galaxy-s26-ultra-black-256gb-sm-s948bzkbins/"
+    ]
+   ],
+   "launch": {
+    "announced": "2025-01-22",
+    "sale": "2025-02-07",
+    "prices": [
+     [
+      "12 GB + 256 GB",
+      129999
+     ],
+     [
+      "12 GB + 512 GB",
+      141999
+     ],
+     [
+      "12 GB + 1 TB",
+      165999
+     ]
+    ],
+    "source": "https://www.gizbot.com/mobile/news/samsung-galaxy-s25-galaxy-s25-galaxy-s25-ultra-prices-india-announced-check-offers-availability-108453.html"
+   },
+   "vs_first": true
+  },
+  "/phones/realme-p4-power/": {
+   "vs": [
+    "Motorola Edge 70 Fusion",
+    "realme P4 Pro",
+    "vivo T5 Pro 5G"
+   ],
+   "en": [
+    [
+     "Is the realme P4 Power a good phone?",
+     "It is one of the safest picks for battery life, with 10,001 mAh and 80 W charging. Reviewers called its performance solid rather than fast.",
+     "https://www.yankodesign.com/?p=607226"
+    ],
+    [
+     "Does the realme P4 Power have a curved display?",
+     "Yes, the edges are curved. If you prefer a flat screen, see it in a shop first.",
+     "https://www.fonearena.com/blog/474996/realme-p4-power-review.html"
+    ],
+    [
+     "Is the realme P4 Power good for gaming?",
+     "realme claims BGMI at 90 fps. That is the maker’s own figure, and the Dimensity 7400 Ultra is a mid-range chip.",
+     "https://www.realme.com/in/realme-p4-power-5g"
+    ],
+    [
+     "Is the realme P4 Power waterproof?",
+     "GSMArena lists IP69 and immersion up to 1.5 m for 30 minutes. It is a lab rating, not a warranty.",
+     "https://m.gsmarena.com/realme_p4_power-ampp-14451.php"
+    ],
+    [
+     "Is a charger included with the realme P4 Power?",
+     "Yes. Fone Arena found an 80 W charger and a clear case in the India box.",
+     "https://www.fonearena.com/blog/474996/realme-p4-power-review.html"
+    ],
+    [
+     "Does the realme P4 Power take a memory card?",
+     "No. GSMArena lists two nano-SIMs and no card slot.",
+     "https://m.gsmarena.com/realme_p4_power-ampp-14451.php"
+    ]
+   ],
+   "hi": [
+    [
+     "realme P4 Power कैसा फ़ोन है?",
+     "बैटरी के लिए बढ़िया है: 10,001 mAh और 80 W चार्जिंग। रिव्यू में परफ़ॉर्मेंस ठीक बताई गई, बहुत तेज़ नहीं।",
+     "https://www.yankodesign.com/?p=607226"
+    ],
+    [
+     "क्या realme P4 Power की स्क्रीन मुड़ी हुई है?",
+     "हाँ, किनारे कर्व्ड हैं। फ़्लैट स्क्रीन पसंद है तो पहले दुकान पर देख लें।",
+     "https://www.fonearena.com/blog/474996/realme-p4-power-review.html"
+    ],
+    [
+     "क्या realme P4 Power गेमिंग के लिए अच्छा है?",
+     "realme BGMI में 90 fps का दावा करता है। यह कंपनी का अपना आँकड़ा है, और Dimensity 7400 Ultra बीच के दर्जे का चिप है।",
+     "https://www.realme.com/in/realme-p4-power-5g"
+    ],
+    [
+     "क्या realme P4 Power वॉटरप्रूफ़ है?",
+     "GSMArena IP69 और 1.5 मीटर पानी में 30 मिनट तक बताता है। यह लैब की रेटिंग है, वारंटी नहीं।",
+     "https://m.gsmarena.com/realme_p4_power-ampp-14451.php"
+    ],
+    [
+     "क्या realme P4 Power के साथ चार्जर मिलता है?",
+     "हाँ। Fone Arena के भारत वाले डिब्बे में 80 W चार्जर और कवर था।",
+     "https://www.fonearena.com/blog/474996/realme-p4-power-review.html"
+    ],
+    [
+     "क्या realme P4 Power में मेमोरी कार्ड लगता है?",
+     "नहीं। दो नैनो-SIM लगते हैं, कार्ड स्लॉट नहीं है।",
+     "https://m.gsmarena.com/realme_p4_power-ampp-14451.php"
+    ]
+   ],
+   "launch": {
+    "announced": "2026-01-29",
+    "sale": "2026-02-05",
+    "prices": [
+     [
+      "8 GB + 128 GB",
+      25999
+     ],
+     [
+      "8 GB + 256 GB",
+      27999
+     ],
+     [
+      "12 GB + 256 GB",
+      30999
+     ]
+    ],
+    "source": "https://www.businesstoday.in/technology/news/story/realme-p4-power-sale-in-india-begins-check-price-offers-features-and-more-514827-2026-02-05"
+   }
+  },
+  "/phones/new-india-mobiles/samsung-galaxy-f70-5g/": {
+   "vs": [
+    "Samsung Galaxy M17 5G",
+    "Samsung Galaxy A17 5G"
+   ],
+   "en": [
+    [
+     "How is the Samsung F70 5G?",
+     "A simple 5G phone with an AMOLED screen and optical stabilisation on the camera. The Exynos 1330 and 4 GB base version are made for everyday apps, not heavy use.",
+     ""
+    ],
+    [
+     "Is the Samsung F70 5G good for gaming?",
+     "Only for light games. It uses the same Exynos 1330 as the Galaxy A17 5G.",
+     ""
+    ],
+    [
+     "Is the Samsung F70 5G waterproof?",
+     "Samsung India publishes no IP rating for this model, so keep it away from water.",
+     ""
+    ],
+    [
+     "Does the Samsung F70 5G come with a charger?",
+     "No. Samsung says the charger is sold separately. It charges at up to 25 W.",
+     ""
+    ],
+    [
+     "Does the Samsung F70 5G have NFC?",
+     "Yes, Samsung India lists NFC for the 4 GB + 128 GB model.",
+     ""
+    ]
+   ],
+   "launch": {
+    "announced": "2026-10-19",
+    "sale": "2026-10-20",
+    "prices": [
+     [
+      "4 GB + 128 GB",
+      19999
+     ],
+     [
+      "6 GB + 128 GB",
+      22999
+     ]
+    ],
+    "source": "https://www.pcquest.com/smartphones/samsung-galaxy-f70-5g-price-india-launch-offers-12690178/amp"
+   },
+   "launch_first": true
+  },
+  "/phones/oppo-k13-5g/": {
+   "vs": [
+    "vivo T5x 5G",
+    "Motorola Edge 60 Fusion",
+    "OPPO K13 Turbo 5G",
+    "OPPO K14x 5G"
+   ],
+   "en": [
+    [
+     "Is the OPPO K13 5G a good phone?",
+     "91mobiles rated it 8.1/10 for battery life, fast charging and heat control. It marked down low-light photos and the number of pre-installed apps.",
+     "https://www.91mobiles.com/index.php/oppo-k13-price-in-india"
+    ],
+    [
+     "Is the OPPO K13 5G good for gaming?",
+     "Yes for its class. Fone Arena could play Call of Duty, BGMI and Genshin Impact, and used the HDR Extreme setting in BGMI.",
+     "https://www.fonearena.com/blog/451693/oppo-k13-review.html"
+    ],
+    [
+     "Does the OPPO K13 5G support wireless charging?",
+     "It is not listed. Charging is 80 W by cable.",
+     "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+    ],
+    [
+     "Is a charger included with the OPPO K13 5G?",
+     "Yes. OPPO India lists a charger, cable and case in the box.",
+     "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+    ],
+    [
+     "Does the OPPO K13 5G have NFC?",
+     "No, according to Fone Arena’s review. It does have an IR blaster to control a TV or AC.",
+     "https://www.fonearena.com/blog/451693/oppo-k13-review.html"
+    ],
+    [
+     "Does the OPPO K13 5G have an AMOLED display?",
+     "Yes, a 6.67-inch 120 Hz AMOLED.",
+     "https://www.oppo.com/in/smartphones/series-k/k13-5g/specs/"
+    ]
+   ],
+   "launch": {
+    "announced": "2025-04-21",
+    "sale": "2025-04-25",
+    "prices": [
+     [
+      "8 GB + 128 GB",
+      17999
+     ],
+     [
+      "8 GB + 256 GB",
+      19999
+     ]
+    ],
+    "source": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/"
+   }
+  }
+ },
+ "pages": {
+  "/tvs/75-inch/": [
+   [
+    "Is a 75-inch TV too big for a living room?",
+    "Not if you sit about 9 to 10 ft away. At 9.5 ft it fills around 32° of your view, a normal TV feel. In a small room where you sit under 7.5 ft away, choose 65 or 55 inches.",
+    ""
+   ],
+   [
+    "Is a 75-inch TV good for a bedroom?",
+    "Usually it is too much. Most people watch from the bed at 6 to 8 ft, where a 50 or 55-inch screen is easier on the eyes.",
+    ""
+   ],
+   [
+    "What are the dimensions of a 75-inch TV in feet?",
+    "The screen is about 5.4 ft wide and 3.1 ft tall. The frame and stand add a little more, so check the model’s own size.",
+    ""
+   ]
+  ],
+  "/hi/tvs/75-inch/": [
+   [
+    "75 इंच TV की लंबाई-चौड़ाई कितनी होती है?",
+    "स्क्रीन लगभग 166 सेमी चौड़ी और 93 सेमी ऊँची होती है, यानी क़रीब 5.4 × 3.1 फ़ुट। फ़्रेम और स्टैंड अलग से जुड़ते हैं।",
+    ""
+   ],
+   [
+    "क्या 75 इंच TV लिविंग रूम के लिए बहुत बड़ा है?",
+    "9 से 10 फ़ुट दूर बैठते हैं तो नहीं। 7.5 फ़ुट से पास बैठते हैं तो 55 या 65 इंच लें।",
+    ""
+   ],
+   [
+    "क्या 75 इंच TV बेडरूम में ठीक रहेगा?",
+    "आम तौर पर नहीं। बेड से 6 से 8 फ़ुट की दूरी पर 50 या 55 इंच ज़्यादा आराम देता है।",
+    ""
+   ]
+  ],
+  "/tvs/42-inch/": [
+   [
+    "What are the dimensions of a 42-inch TV?",
+    "The screen is about 93 cm wide and 52 cm tall, or roughly 3.1 × 1.7 ft. The frame and stand add a little more.",
+    ""
+   ],
+   [
+    "Is there a low-price 42-inch TV?",
+    "Most lower-priced TVs in India are sold as 43-inch. The 42-inch models we list are all LG OLEDs, which cost more. See the 43-inch list if price comes first.",
+    ""
+   ],
+   [
+    "Is a 42-inch TV big enough for a living room?",
+    "Only if you sit close, up to about 6 ft. Beyond 7 ft, look at 48, 50 or 55 inches.",
+    ""
+   ]
+  ],
+  "/tvs/": [
+   [
+    "Which TV is best: QLED, OLED or Mini LED?",
+    "It depends on your room. For a bright room, look at QLED or Mini LED. For films at night with the lights off, OLED has the deepest black. For DTH and news all day, a good 4K LED is enough.",
+    ""
+   ],
+   [
+    "Which TV is best, LG or Samsung?",
+    "Neither brand wins at every price. Compare two exact models on panel type, refresh rate, ports and service near you, and watch the same channel on both in the shop.",
+    ""
+   ],
+   [
+    "Which TV is best for a PS5?",
+    "Look for a 120 Hz panel and an HDMI 2.1 port that accepts 4K at 120 Hz, plus a low-lag game mode. Check the exact model, because sizes in one series can differ.",
+    ""
+   ],
+   [
+    "Is Android TV or Google TV better?",
+    "Google TV is a newer home screen that runs on Android TV, so most apps are the same. Pick the TV for its picture and speed first.",
+    ""
+   ]
+  ],
+  "/hi/tvs/": [
+   [
+    "कितने इंच का TV लेना चाहिए?",
+    "बैठने की दूरी नापें: 6 फ़ुट पर 43 इंच, 8 फ़ुट पर 50 या 55 इंच, 10 फ़ुट पर 65 इंच और 12 फ़ुट पर 75 इंच अच्छी शुरुआत है।",
+    ""
+   ],
+   [
+    "QLED, OLED या Mini LED में कौन सा अच्छा है?",
+    "कमरे में धूप आती है तो QLED या Mini LED। रात में लाइट बंद करके फ़िल्में देखते हैं तो OLED। दिन भर DTH और न्यूज़ के लिए अच्छा 4K LED काफ़ी है।",
+    ""
+   ],
+   [
+    "LG या Samsung, कौन सा TV लें?",
+    "हर दाम पर एक ही कंपनी आगे नहीं होती। दोनों का सही मॉडल लेकर पैनल, रिफ़्रेश रेट, पोर्ट और पास की सर्विस मिलाएँ।",
+    ""
+   ]
+  ],
+  "/tvs/how-to-choose/": [
+   [
+    "What TV size is right for 8, 10 or 12 feet?",
+    "As a starting point: 50 or 55 inches at 8 ft, 65 inches at 10 ft and 75 inches at 12 ft. Go one size up if you mostly watch 4K films.",
+    ""
+   ],
+   [
+    "Is QLED better than OLED for home use?",
+    "QLED suits bright rooms and long daytime use. OLED suits dark rooms and films. Your room decides more than the label.",
+    ""
+   ],
+   [
+    "What is the difference between QLED and Mini LED?",
+    "QLED describes the colour layer. Mini LED describes the light behind the screen, split into many small zones for better contrast. One TV can have both.",
+    ""
+   ],
+   [
+    "Which TV is best for a PS5?",
+    "Look for a 120 Hz panel and an HDMI 2.1 port that accepts 4K at 120 Hz, plus a low-lag game mode. Check the exact model, because sizes in one series can differ.",
+    ""
+   ],
+   [
+    "Is Android TV or Google TV better?",
+    "Google TV is a newer home screen that runs on Android TV, so most apps are the same. Pick the TV for its picture and speed first.",
+    ""
+   ]
+  ],
+  "/hi/tvs/tv-size-calculator/": [
+   [
+    "10 फ़ुट की दूरी पर कितने इंच का TV लें?",
+    "लगभग 65 इंच। फ़िल्में ज़्यादा देखते हैं और दीवार पर जगह है तो एक साइज़ बड़ा भी चलेगा।",
+    ""
+   ],
+   [
+    "12 फ़ुट की दूरी पर कितने इंच का TV लें?",
+    "कैलकुलेटर 85 इंच तक बताता है। बजट या दीवार छोटी हो तो 75 इंच से शुरू करें।",
+    ""
+   ],
+   [
+    "8 फ़ुट की दूरी पर कितने इंच का TV सही है?",
+    "लगभग 55 इंच।",
+    ""
+   ],
+   [
+    "सबसे बड़ा TV कितने इंच का आता है?",
+    "हमारी लिस्ट में 100 इंच तक के TV हैं। इतना बड़ा TV लेने से पहले दरवाज़ा, लिफ़्ट और दीवार ज़रूर नाप लें।",
+    ""
+   ]
+  ],
+  "/answers/galaxy-a36-vs-galaxy-a56/": [
+   [
+    "Samsung A36 vs A56: which camera is better?",
+    "Both have a 50 MP main camera with OIS, so normal photos start equal on paper. The A56 has a 12 MP ultrawide against 8 MP, which helps in group and travel photos.",
+    ""
+   ],
+   [
+    "Is the Samsung A36 good for gaming?",
+    "Not for heavy games. Notebookcheck measured 24 fps in Genshin Impact at the highest graphics, against 47.3 fps on the A56. Lower settings help.",
+    ""
+   ]
+  ],
+  "/hi/answers/galaxy-a36-vs-galaxy-a56/": [
+   [
+    "Samsung A36 और A56 में कौन सा बेहतर है?",
+    "भारी गेम और चौड़ी ग्रुप फ़ोटो के लिए A56। कॉल, मैसेज और वीडियो के लिए A36 काफ़ी है, और पैसे भी बचते हैं।",
+    ""
+   ],
+   [
+    "A36 और A56 में किसका कैमरा अच्छा है?",
+    "मुख्य कैमरा दोनों में 50 MP, OIS के साथ है। अल्ट्रावाइड A56 में 12 MP का है और A36 में 8 MP का।",
+    ""
+   ],
+   [
+    "क्या Samsung A36 गेमिंग के लिए अच्छा है?",
+    "भारी गेम के लिए नहीं। Notebookcheck के टेस्ट में Genshin Impact सबसे ऊँची सेटिंग पर A36 में 24 fps और A56 में 47.3 fps चला।",
+    ""
+   ]
+  ],
+  "/seo/phones-under-10000.html": [
+   [
+    "Which 5G phone can I buy under ₹10,000?",
+    "On 23 December 2026 we could not find one in stock within that budget. The nearest we list is the Galaxy F16 5G, at ₹12,499 on 24 December.",
+    ""
+   ],
+   [
+    "Which is the best Samsung phone under ₹10,000?",
+    "If you can add about ₹2,500, the Galaxy F16 5G is the better use of money: 5G, an AMOLED screen and six years of security updates from launch. Check stock for your PIN code.",
+    ""
+   ],
+   [
+    "Should I spend ₹15,000 instead of ₹10,000?",
+    "If you will keep the phone for more than two years, yes. The extra money brings 5G, more RAM and longer updates.",
+    ""
+   ]
+  ],
+  "/seo/gaming-phone-buying-guide.html": [
+   [
+    "Which phone is best for gaming, iPhone or Samsung?",
+    "Both can be. Digit lists the iPhone 17 among phones with native 120 fps in BGMI, and 91mobiles picked the Galaxy S26 Ultra as its best ultra-premium gaming phone. Choose by your game and budget.",
+    "https://www.91mobiles.com/reviews/best-gaming-phones-in-india/"
+   ],
+   [
+    "Which phones support 120 fps in BGMI?",
+    "Digit’s 2026 list names the iQOO 15, OnePlus 15, iQOO 15R, iPhone 17 and POCO X8 Pro Max.",
+    "https://www.digit.in/features/mobile-phones/best-phones-for-playing-bgmi-in-2026-iqoo-15-oneplus-15-and-more.html"
+   ],
+   [
+    "Which phone is good for both gaming and battery life?",
+    "Look at the OnePlus Nord 6. It has a 9,000 mAh battery, and 91mobiles reached 165 fps in BGMI on it.",
+    "https://www.91mobiles.com/reviews/oneplus-nord-6-review"
+   ]
+  ],
+  "/answers/25000-tak-8gb-ram-mobile-college-use/": [
+   [
+    "Is 8 GB RAM enough for gaming on a phone?",
+    "Yes for most games. The processor and cooling decide the frame rate more than going from 8 GB to 12 GB.",
+    ""
+   ],
+   [
+    "Which phone is best for a college student under ₹20,000?",
+    "Put 8 GB of real RAM, 128 GB of storage, a 5,000 mAh or larger battery and long updates first. Our under ₹20,000 page lists phones by those points.",
+    "/answers/5g-mobile-under-20000/"
+   ]
+  ],
+  "/hi/answers/25000-tak-8gb-ram-mobile-college-use/": [
+   [
+    "क्या फ़ोन में गेमिंग के लिए 8 GB RAM काफ़ी है?",
+    "ज़्यादातर गेम के लिए हाँ। FPS पर असर प्रोसेसर और कूलिंग का ज़्यादा होता है, 8 से 12 GB RAM का कम।",
+    ""
+   ],
+   [
+    "कॉलेज के लिए ₹20,000 तक कौन सा फ़ोन लें?",
+    "पहले 8 GB असली RAM, 128 GB स्टोरेज, 5,000 mAh या बड़ी बैटरी और लंबे अपडेट देखें। ₹20,000 तक की लिस्ट अलग पेज पर है।",
+    "/hi/answers/5g-mobile-under-20000/"
+   ]
+  ],
+  "/hi/seo/battery-mah-vs-real-runtime.html": [
+   [
+    "5000 mAh बैटरी कितने घंटे चलती है?",
+    "एक जवाब नहीं है। Notebookcheck के Wi-Fi ब्राउज़िंग टेस्ट में 5,000 mAh वाला Galaxy A36 14 घंटे 48 मिनट चला और 5,000 mAh वाला A56 19 घंटे 59 मिनट।",
+    "https://www.notebookcheck.net/Samsung-Galaxy-A36-5G-review-The-affordable-smartphone-focuses-on-security-a-premium-feel.1013221.0.html"
+   ],
+   [
+    "6000 mAh बैटरी कितने दिन चलती है?",
+    "हल्के इस्तेमाल में लगभग डेढ़ से दो दिन, गेम और वीडियो ज़्यादा हों तो एक दिन के आसपास। यह हमारा अंदाज़ा है, नाप नहीं। स्क्रीन और नेटवर्क का असर बड़ा होता है।",
+    ""
+   ],
+   [
+    "5000 mAh बैटरी कितनी देर में चार्ज होती है?",
+    "चार्जर के वॉट पर निर्भर है। 25 W पर डेढ़ घंटे के आसपास और 80 W या उससे ऊपर लगभग एक घंटे या कम मानकर चलें (यह अंदाज़ा है)। अपने मॉडल का टेस्ट ज़रूर देखें।",
+    ""
+   ]
+  ],
+  "/accessories/": [
+   [
+    "How many times can a 20,000 mAh power bank charge a phone?",
+    "About two to three times for a phone with a 5,000 mAh battery. Some energy is lost as heat and in changing the voltage, so expect roughly 60 to 65% of the printed figure.",
+    ""
+   ],
+   [
+    "Which phone charger is best?",
+    "The one that supports your phone’s own fast-charging standard. Check the phone’s wattage first, then buy a BIS-marked charger from the phone maker or a known brand, with a cable rated for it.",
+    ""
+   ]
+  ],
+  "/accessories/earbuds-20/": [
+   [
+    "Are earbuds bad for your ears?",
+    "Loud sound is the risk, not the earbuds themselves. The World Health Organization says 80 dB is safe for up to 40 hours a week, and advises keeping volume at 60% or less. If you notice ringing or muffled hearing, stop and see a doctor.",
+    "https://who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+   ],
+   [
+    "Are earbuds and AirPods the same thing?",
+    "AirPods are Apple’s earbuds. Other earbuds do the same job, but some features work only within one brand’s phones.",
+    ""
+   ],
+   [
+    "Do I need noise cancellation in earbuds?",
+    "It helps most on buses, trains and flights, where the noise is steady. For quiet rooms and calls, fit and microphone quality matter more.",
+    ""
+   ]
+  ],
+  "/accessories/earbuds-20/eb12/": [
+   [
+    "Are the OnePlus Buds Pro 3 waterproof?",
+    "The earbuds are rated IP55 for dust and water jets. The case is not covered, and neither is for swimming.",
+    "https://www.oneplus.in/oneplus-buds-pro-3"
+   ],
+   [
+    "Do the OnePlus Buds Pro 3 support wireless charging?",
+    "Yes. OnePlus gives about 2 h 30 min by wireless charging and 70 min by cable.",
+    "https://www.oneplus.in/oneplus-buds-pro-3"
+   ],
+   [
+    "Do the OnePlus Buds Pro 3 work with an iPhone?",
+    "Yes for calls, music and noise cancelling. Hi-Res sound needs an Android phone with LHDC 4.0 or later, so an iPhone does not get it.",
+    "https://www.oneplus.in/oneplus-buds-pro-3"
+   ],
+   [
+    "Can the OnePlus Buds Pro 3 connect to two devices?",
+    "Yes, OnePlus lists two devices at once.",
+    "https://www.oneplus.in/oneplus-buds-pro-3"
+   ]
+  ],
+  "/compare/": [
+   [
+    "How do I compare two phones side by side?",
+    "Pick two models above. Match the RAM and storage first, then read the chip, battery, cameras and update years. Leave the price for last, on the same version.",
+    ""
+   ]
+  ],
+  "/hi/compare/": [
+   [
+    "दो फ़ोन आमने-सामने कैसे मिलाएँ?",
+    "ऊपर दो मॉडल चुनें। पहले RAM और स्टोरेज एक जैसी रखें, फिर चिप, बैटरी, कैमरा और अपडेट के साल देखें। दाम सबसे आख़िर में, उसी वेरिएंट का।",
+    ""
+   ]
+  ]
+ }
+}
