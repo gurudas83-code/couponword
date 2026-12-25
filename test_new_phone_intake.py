@@ -47,6 +47,19 @@ class IntakeTests(unittest.TestCase):
             for page in lists:
                 self.assertIn(f'id="{intake.slug(entry["name"])}"', page)
 
+    def test_extra_pages_must_be_https_and_match_a_specification(self):
+        base = dict(EXAMPLE, checked_on="2026-12-01")
+        for change in ({"sources": {"Battery": "http://x.com"}}, {"sources": {"Not listed": "https://x.com/a"}}, {"faqs": [["Q?", "A.", "x"]]}):
+            with self.assertRaises(ValueError, msg=str(change)):
+                load(dict(base, **change))
+
+    @unittest.skipUnless((PUBLIC / "data/assistant_knowledge.json").is_file(), "build public/ first")
+    def test_advice_versions_and_answers_reach_the_page(self):
+        for entry in intake.load():
+            page = (PUBLIC / intake.route(entry).strip("/") / "index.html").read_text("utf-8")
+            for key, anchor in (("buy", "buyer-verdict"), ("versions", "buyer-variants"), ("faqs", "buyer-faq")):
+                self.assertEqual(page.count(f'id="{anchor}"'), int(key in entry), entry["name"])
+
     @unittest.skipUnless((PUBLIC / "data/assistant_knowledge.json").is_file(), "build public/ first")
     def test_assistant_and_list_say_the_same_price(self):
         from python.site_flow import _key

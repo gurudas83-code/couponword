@@ -529,5 +529,20 @@
         "inr": 34999
       }
     ]
+  },
+  {
+    "model": "OPPO Find X9 Ultra",
+    "brand": "OPPO",
+    "routes": [
+      "/phones/oppo-find-x9-ultra/"
+    ],
+    "announced": "2026-05-21",
+    "source": "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-india-launch-find-x9-ultra-find-x9s/",
+    "variants": [
+      {
+        "label": "12 GB + 512 GB",
+        "inr": 169999
+      }
+    ]
   }
 ]

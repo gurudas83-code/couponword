@@ -220,5 +220,56 @@
     "detail_routes": {
       "/phones/vivo-v80-fe/": {}
     }
+  },
+  "motorola|signature 27": {
+    "url": "/assets/phone-photos/motorola-signature-27-rear.webp",
+    "width": 1200,
+    "height": 1252,
+    "alt": "Textured back with four rear cameras at a store",
+    "alt_hi": "स्टोर में फ़ोन का टेक्सचर वाला पिछला हिस्सा और चार रियर कैमरे",
+    "name": "Motorola Signature 27",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/motorola-signature-27-front.webp",
+        "width": 900,
+        "height": 1201,
+        "alt": "Front of a store demo phone with the screen on",
+        "alt_hi": "स्टोर का डेमो फ़ोन, सामने की चालू स्क्रीन"
+      }
+    ],
+    "detail_routes": {
+      "/phones/new-india-mobiles/motorola-signature-27/": {}
+    }
+  },
+  "page|redmi-note-17-pro-5g": {
+    "url": "/assets/phone-photos/redmi-note-17-pro-5g.webp",
+    "width": 1060,
+    "height": 1025,
+    "alt": "Lilac back with the camera panel, held in hand at a store",
+    "alt_hi": "स्टोर में हाथ में पकड़ा फ़ोन, हल्का बैंगनी पिछला हिस्सा और कैमरा पैनल",
+    "name": "Redmi Note 17 Pro 5G",
+    "detail_routes": {
+      "/phones/redmi-note-17-pro-5g/": {}
+    }
+  },
+  "page|redmi-note-17-pro-max-5g": {
+    "url": "/assets/phone-photos/redmi-note-17-pro-max-5g.webp",
+    "width": 1200,
+    "height": 1200,
+    "alt": "Pale back with the camera panel, held in hand at a store",
+    "alt_hi": "स्टोर में हाथ में पकड़ा फ़ोन, हल्के रंग का पिछला हिस्सा और कैमरा पैनल",
+    "name": "Redmi Note 17 Pro Max 5G",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/redmi-note-17-pro-max-5g-front.webp",
+        "width": 840,
+        "height": 1320,
+        "alt": "Front of a store demo phone with the screen on",
+        "alt_hi": "स्टोर का डेमो फ़ोन, सामने की चालू स्क्रीन"
+      }
+    ],
+    "detail_routes": {
+      "/phones/redmi-note-17-pro-max-5g/": {}
+    }
   }
 }
