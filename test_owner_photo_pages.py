@@ -84,6 +84,21 @@ class OwnerPhotoPagesTests(unittest.TestCase):
             for other in (PUBLIC / folder).glob("apple-iphone-17-*/index.html"):
                 self.assertNotIn(row["url"], other.read_text("utf-8"), str(other))
 
+    @unittest.skipUnless((PUBLIC / "phones/all/index.html").is_file(), "build public/ first")
+    def test_vivo_s2_fe_store_photos_replace_the_drawing_everywhere(self):
+        row = load(ROOT)["vivo|s2 fe"]
+        page = (PUBLIC / "phones/new-india-mobiles/vivo-s2-fe/index.html").read_text("utf-8")
+        self.assertEqual(page.count('id="phone-photos"'), 1)
+        for view in (row, *row["closeups"]):
+            self.assertEqual(page.count(f'src="{view["url"]}"'), 1)
+            self.assertIn("In-store photo of vivo S2 FE — " + view["alt"], page)
+            self.assertTrue((PUBLIC / view["url"].lstrip("/")).is_file())
+        for path in ("phones/new-india-mobiles", "phones/all", "hi/phones/all"):
+            listing = (PUBLIC / path / "index.html").read_text("utf-8")
+            self.assertEqual(listing.count(f'src="{row["url"]}"'), 1, path)
+        for html in PUBLIC.rglob("*.html"):
+            self.assertNotIn("recent-india-pairs/vivo-s2-fe", html.read_text("utf-8"), str(html))
+
     def test_single_model_asset_used_on_home_catalogue_and_detail(self):
         from python.front_price_photo import photos
         from python.phone_repository import OWNER_CARD_PHOTOS

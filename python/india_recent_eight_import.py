@@ -263,6 +263,17 @@ def _review_views(card: dict, name: str, *, linked: bool = True) -> str:
     route = detail_route(card["model_key"])
     slug = route.rstrip("/").rsplit("/", 1)[-1]
     owner = load_owner_photos(ROOT).get(card["model_key"])
+    if owner and owner.get("closeups") and not linked:
+        # The phone's own page shows every view; the list keeps one linked photo.
+        views = "".join(
+            f'<a href="{escape(view["url"], quote=True)}"><img src="{escape(view["url"], quote=True)}" '
+            f'width="{view["width"]}" height="{view["height"]}" decoding="async" '
+            f'style="width:100%;height:auto;display:block" '
+            f'alt="In-store photo of {escape(name + " — " + view["alt"], quote=True)}"></a>'
+            for view in (owner, *owner["closeups"]))
+        return ('<figure id="phone-photos" style="margin:0 0 1rem">'
+                '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' + views +
+                '</div><figcaption>' + PHOTO_CAPTION + '</figcaption></figure>')
     if owner:
         image = (
             f'<img src="{escape(owner["url"], quote=True)}" loading="lazy" decoding="async" '
@@ -842,10 +853,11 @@ def publish_recent(destination: Path) -> dict:
                 copyfile(ROOT / relative, target_image)
         owner = load_owner_photos(ROOT).get(card["model_key"])
         if owner:
-            photo_rel = Path(owner["url"].lstrip("/"))
-            if not (destination / photo_rel).is_file():
-                (destination / photo_rel).parent.mkdir(parents=True, exist_ok=True)
-                copyfile(ROOT / photo_rel, destination / photo_rel)
+            for view in (owner, *owner.get("closeups", [])):
+                photo_rel = Path(view["url"].lstrip("/"))
+                if not (destination / photo_rel).is_file():
+                    (destination / photo_rel).parent.mkdir(parents=True, exist_ok=True)
+                    copyfile(ROOT / photo_rel, destination / photo_rel)
     page.write_text(_hub(payload["model_cards"]), encoding="utf-8")
     ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns)

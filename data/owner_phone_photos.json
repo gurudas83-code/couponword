@@ -85,6 +85,24 @@
     "alt": "Phone on a store stand showing the IP65 dust and water resistance demo",
     "alt_hi": "स्टोर के स्टैंड पर फ़ोन, स्क्रीन पर धूल और पानी से बचाव की IP65 रेटिंग"
   },
+  "vivo|s2 fe": {
+    "url": "/assets/phone-photos/vivo-s2-fe.webp",
+    "width": 1200,
+    "height": 1200,
+    "name": "vivo S2 FE",
+    "recent_page": true,
+    "alt": "Green back with two rear cameras, held in hand at a store",
+    "alt_hi": "स्टोर में हाथ में पकड़ा फ़ोन, हरा पिछला हिस्सा और दो रियर कैमरे",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/vivo-s2-fe-front.webp",
+        "width": 1200,
+        "height": 1200,
+        "alt": "Front of a store demo phone with the screen on",
+        "alt_hi": "स्टोर का डेमो फ़ोन, सामने की चालू स्क्रीन"
+      }
+    ]
+  },
   "samsung|galaxy a37 5g": {
     "url": "/assets/phone-photos/samsung-galaxy-a37-5g.jpg",
     "width": 660,
