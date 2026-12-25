@@ -47,7 +47,7 @@ TEXT = {
 MARKS = (
     ("prices", r"buyer-retailers|^prices\b|india-price-availability|bank-offers|store-notes|front-prices|dated-phone-prices|launch-price|pf-price|indexed-price"),
     ("specs", r"specifications|\bspecs\b|spec-sheet|pf-all|pf-missing|pf-date|evidence-audit|spec-guide"),
-    ("questions", r"buyer-faq|pf-ask|charger-in-box|box-and-protection|ownership"),
+    ("questions", r"cw-asked|buyer-faq|pf-ask|charger-in-box|box-and-protection|ownership"),
     ("advice", r"buyer-verdict|buyer-variants|decision-lens|pf-good|pf-two|pf-box|cw-standout|final-overview|before-you-pay"),
     ("choose", r"buyer-comparison|browse-more|pf-near|pf-family|cw-related|feedback"),
 )
@@ -295,6 +295,8 @@ def render(old: str, row: dict, route: str, hi: bool) -> str:
             if "eyebrow" in node.get("class", ""):
                 continue
             pieces[place(node)].append(node)
+    # What people search most comes before the page's other questions.
+    pieces["questions"].sort(key=lambda node: node.get("id") != "cw-asked")
     first = launch([x for group in pieces.values() for x in group], (row.get("p") or ["", "", "", ""])[3] or "")
     bodies = {k: "".join(map(markup, v)) for k, v in pieces.items()}
     kept = bodies["prices"]
