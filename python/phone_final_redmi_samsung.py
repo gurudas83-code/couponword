@@ -160,7 +160,7 @@ def transform(markup, slug, hindi=False):
     launch = ""
     if slug=="samsung-galaxy-a27-5g":
         launch = f'<p class="mobile-fact-small">{sourced("India launch announcement", A27L)}: <time datetime="2026-06-30">30 Jun 2026</time>; first sale 3 Jul.</p>'
-        figure = grab(r'<figure><img src="/assets/phone-photos/samsung-galaxy-a27-5g.jpg".*?</figure>',s)
+        figure = grab(r'<figure><img src="/assets/phone-photos/samsung-galaxy-a27-5g-store.webp".*?</figure>',s)
         s = replace_once(s,h1,hero)
         s = replace_once(s,figure,figure+decision+variants+stores+launch)
     else:

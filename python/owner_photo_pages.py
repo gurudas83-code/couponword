@@ -66,8 +66,10 @@ def inject(output: Path) -> int:
         elif row.get("closeups"):
             # Keep the price and verdict hero in place when the route has no old figure.
             html, n = re.subn(r'(<section id="buyer-variants")', lambda m: fig + m[1], html, count=1)
+            if not n:  # A newly added phone's page has no variants section.
+                html, n = re.subn(r"(</h1>)", lambda m: m[1] + fig, html, count=1)
             if not n:
-                raise ValueError("no variants anchor for owner gallery: " + route)
+                raise ValueError("no place for owner gallery: " + route)
         elif _ILLUSTRATION.search(html):
             html = _ILLUSTRATION.sub(fig, html, count=1)
         else:
