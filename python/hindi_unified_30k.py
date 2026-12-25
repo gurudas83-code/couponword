@@ -284,6 +284,25 @@ def quick_answer(ranked, name_for, *, hi=True):
     result = f'इस सूची में {brief(ranked[0])} सबसे आगे है।' if hi else f'{brief(ranked[0])} leads this ranking.'
     if budget and budget is not ranked[0]:
         result += f' कम बजट में हमारी पसंद {brief(budget)} है।' if hi else f' Our lower-budget pick is {brief(budget)}.'
+    if hi:
+        result = (
+            "भारी गेम खेलते हैं तो गेम वाले विकल्प से शुरू करें; कॉल, WhatsApp और YouTube के लिए "
+            "सबसे तेज़ चिप ज़रूरी नहीं। कई साल चलाना है तो लॉन्च से बचे सुरक्षा अपडेट देखें। "
+            "कैमरा पहले है तो दुकान में उसी रोशनी में फ़ोटो और चलता हुआ वीडियो मिलाएँ; सिर्फ़ MP देखकर न चुनें। "
+            + result
+        )
+        away = picks.load()["not_at_pin"]
+        candidates = [ranked[0], budget] if budget and budget is not ranked[0] else [ranked[0]]
+        unavailable = [
+            name(row[1], name_for) for row in candidates
+            if row[1]["model_key"] in away["keys"] and row[2][4] == away["date"]
+            and picks.fresh(away["date"])
+        ]
+        if unavailable:
+            result += (
+                f' {", ".join(unavailable)} का उस लिस्टिंग में PIN {away["pin"]} पर '
+                f'{picks.readable(away["date"])} को स्टॉक नहीं था। अपने PIN पर स्टॉक और कुल दाम देखकर ही चुनें।'
+            )
     return result
 
 
