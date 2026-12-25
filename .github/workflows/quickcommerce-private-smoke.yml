@@ -16,6 +16,10 @@ on:
         type: choice
         options: [Flipkart, Amazon]
         default: Flipkart
+      item:
+        description: "indexed-pages only: check this one listing ID (1 call)"
+        type: string
+        default: ""
       start:
         description: "indexed-pages only: number of the first product to check"
         type: number
@@ -45,7 +49,8 @@ jobs:
           START: ${{ inputs.start }}
           MAX_CALLS: ${{ inputs.max_calls }}
           STORE: ${{ inputs.platform }}
-        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS" --platform "$STORE"
+          ITEM: ${{ inputs.item }}
+        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS" --platform "$STORE" --item "$ITEM"
       - name: Run bounded research audit (no public writes or automatic retries)
         if: inputs.category != 'indexed-pages'
         env:

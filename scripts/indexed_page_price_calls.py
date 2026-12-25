@@ -74,12 +74,32 @@ def run(client, start: int, limit: int, pause=time.sleep, platform: str = "Flipk
     return calls
 
 
+def show_item(client, platform: str, item_id: str) -> None:
+    """One call for one exact listing; prints its short text fields for review."""
+    payload, seen = client.fetch_observation("item", platform, item_id=item_id)
+    data = payload.get("data", payload)
+    item = data.get("product", data) if isinstance(data, dict) else {}
+    fields = {k: (v if not isinstance(v, str) else v[:220]) for k, v in item.items()
+              if isinstance(v, (str, int, float, bool)) and "image" not in k.lower()}
+    nested = sorted(k for k, v in item.items() if isinstance(v, (dict, list)))
+    print(f"ITEM {platform} {item_id} | {seen[:16]} | " + json.dumps(fields, ensure_ascii=False), flush=True)
+    for k in nested:
+        if "image" not in k.lower():
+            print(f"  NEST {k} " + json.dumps(item[k], ensure_ascii=False)[:500], flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--max-calls", type=int, required=True)
     parser.add_argument("--platform", choices=("Flipkart", "Amazon"), default="Flipkart")
+    parser.add_argument("--item", default="", help="check this one listing ID instead of searching")
     args = parser.parse_args()
+    if args.item:
+        if not re.fullmatch(r"[A-Z0-9]{10,16}", args.item):
+            parser.error("item must be a store listing ID")
+        show_item(QuickCommerceFlipkartConnector(pincode="110001"), args.platform, args.item)
+        raise SystemExit
     if not (1 <= args.start <= len(TARGETS) and 1 <= args.max_calls <= len(TARGETS)):
         parser.error(f"start and max-calls must be 1..{len(TARGETS)}")
     run(QuickCommerceFlipkartConnector(pincode="110001"), args.start, args.max_calls, platform=args.platform)
