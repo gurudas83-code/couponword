@@ -44,7 +44,7 @@ class AnswersTests(unittest.TestCase):
         self.assertNotIn("Not confirmed", archive)
         self.assertIn("Where we checked OIS", archive)
         prices = page.split('id="cw-front-prices"', 1)[1].split("</section>", 1)[0]
-        for amount in ("₹18,999", "₹15,370", "₹16,999"):
+        for amount in ("₹18,999", "₹15,140", "₹16,999"):
             self.assertIn(amount, prices)
         self.assertNotRegex(prices, r"[\u0900-\u097F]")
         self.assertNotRegex(archive, r"[\u0900-\u097F]")
@@ -139,7 +139,7 @@ class AnswersTests(unittest.TestCase):
             self.assertRegex(battery, r"^\d+ mAh$")
             self.assertRegex(camera, r"^\d+ MP$")
         prices = hi.split('id="cw-front-prices"', 1)[1].split("</section>", 1)[0]
-        for amount in ("₹18,999", "₹15,370", "₹16,999"):
+        for amount in ("₹18,999", "₹15,140", "₹16,999"):
             self.assertIn(amount, prices)
         for dest in paths:
             url = urlsplit(dest)

@@ -21,6 +21,20 @@ class PriorityPriceFrontTests(unittest.TestCase):
         for t in ("₹7,864", "₹42,999", "<img src=\"https:"):
             self.assertNotIn(t, block)
 
+    def test_amazon_opens_the_exact_listing_without_an_amount(self):
+        for hi in (False, True):
+            block = card_block([samsung("Samsung Galaxy A36 5G"), EB12], hi=hi, output=ROOT)
+            self.assertIn("/dp/B0HJ1YVT1V?tag=guru07cc-21", block)
+            for item in re.findall(r"<li class=\"cw-front-offer\">.*?</li>", block):
+                if "amazon.in" in item:
+                    self.assertNotIn("₹", item)
+
+    def test_lowest_tag_compares_one_memory_version(self):
+        from python.priority_price_front import OEM_OUT, gaps, listing
+        a, b = (listing("Flipkart", "4 GB / 128 GB · Blue", 100, "u1"), listing("vivo India", "4 GB / 128 GB · Red", 120, "u2"))
+        c, d = (listing("Flipkart", "4 GB / 64 GB · Blue", 80, "u3"), listing("vivo India", "4 GB / 128 GB · Red", 70, "u4", condition=OEM_OUT))
+        self.assertEqual(gaps([a, b, c, d]), {a: 0, b: 20})
+
     def test_link_only_keeps_other_prices_and_product_links(self):
         croma = 'https://www.croma.com/example/p/310642'
         old = ('<p class="cw-extra-listing"><strong>Store listing: ₹7,864</strong> · Midnight Opus · '

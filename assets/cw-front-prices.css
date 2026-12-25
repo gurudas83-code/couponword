@@ -16,3 +16,14 @@
 .cw-front-prices .cw-front-grid h3{margin:0 0 .4rem}
 @media(max-width:640px){.cw-watch-tile>.cw-watch-tile-copy:only-child{grid-column:1/-1}}
 .eb-price{font-size:clamp(1.14rem,3vw,1.46rem);font-weight:800;font-variant-numeric:tabular-nums}
+.cw-front-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
+.cw-front-head .cw-front-photo{margin:0;flex:0 0 auto}.cw-front-head .cw-front-photo img{height:4.6rem;width:auto}
+.cw-front-prices .cw-front-head h3{margin:0;font-size:1.15rem}
+.cw-front-store-list>.cw-front-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .7rem;padding:.6rem 0;margin:0}
+.cw-front-prices .cw-front-offer>a{grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;background:#1a5fd0;color:#fff!important;font-weight:700;text-decoration:none;border-radius:.6rem;padding:.55rem .85rem;min-height:44px;box-sizing:border-box}
+.cw-front-prices .cw-front-offer>a:hover{background:#1149a7}
+.cw-front-prices .cw-front-offer>.cw-front-amount{grid-column:2;grid-row:1;font-size:1.35rem}
+.cw-front-offer>.cw-front-tag,.cw-front-offer>.cw-front-store-note{grid-column:1/-1}
+.cw-front-offer>.cw-front-tag{grid-row:2;font-size:.85rem;color:#122f3d}.cw-front-offer>.cw-front-low{color:#0a6b3d}
+.cw-front-more{font-size:.9rem}.cw-front-foot{display:block;margin-top:.3rem;color:#3f5460}
+.cw-front-offer>.cw-front-see{grid-column:2;grid-row:1;font-weight:700;color:#12435b}

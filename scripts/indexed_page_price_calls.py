@@ -39,7 +39,7 @@ TARGETS = (
     ("Sony BRAVIA 3 II K-55XR35M2", "55xr35m2"), ("Hisense 55E75Q", "55e75q"),
     ("Xiaomi S Mini LED 75 L75MC-IN", "l75mc"), ("Xiaomi 75 inch L75MB-APIN", "l75mb"),
     ("OnePlus Nord Buds 3r", "nord buds 3r"), ("realme Buds Air 8", "buds air 8"), ("OnePlus Buds 4", "buds 4"),
-    ("OnePlus Buds 3", "buds 3"),
+    ("OnePlus Buds 3", "buds 3"), ("realme NARZO 100 Lite 5G", "narzo 100 lite"),
 )
 PAID_STOP = (401, 402, 403, 429)
 
@@ -48,9 +48,10 @@ def matches(title: str, words: str) -> bool:
     return bool(re.search(r"(?<![a-z0-9])" + re.escape(words) if words[0].isalpha() else re.escape(words), title.lower()))
 
 
-def run(client, start: int, limit: int, pause=time.sleep, platform: str = "Flipkart") -> int:
+def run(client, start: int, limit: int, pause=time.sleep, platform: str = "Flipkart", picks=()) -> int:
     calls = failed = 0
-    for number, (query, words) in list(enumerate(TARGETS, 1))[start - 1:start - 1 + limit]:
+    for number, (query, words) in ([(n, TARGETS[n - 1]) for n in picks][:limit]
+                                     or list(enumerate(TARGETS, 1))[start - 1:start - 1 + limit]):
         calls += 1
         try:
             payload, seen = client.fetch_observation("search", platform, q=query)
@@ -94,6 +95,7 @@ if __name__ == "__main__":
     parser.add_argument("--max-calls", type=int, required=True)
     parser.add_argument("--platform", choices=("Flipkart", "Amazon"), default="Flipkart")
     parser.add_argument("--item", default="", help="check this one listing ID instead of searching")
+    parser.add_argument("--picks", default="", help="comma-separated product numbers instead of a range")
     args = parser.parse_args()
     if args.item:
         if not re.fullmatch(r"[A-Z0-9]{10,16}", args.item):
@@ -102,4 +104,5 @@ if __name__ == "__main__":
         raise SystemExit
     if not (1 <= args.start <= len(TARGETS) and 1 <= args.max_calls <= len(TARGETS)):
         parser.error(f"start and max-calls must be 1..{len(TARGETS)}")
-    run(QuickCommerceFlipkartConnector(pincode="110001"), args.start, args.max_calls, platform=args.platform)
+    run(QuickCommerceFlipkartConnector(pincode="110001"), args.start, args.max_calls, platform=args.platform,
+        picks=[int(n) for n in args.picks.split(",") if n.strip()])

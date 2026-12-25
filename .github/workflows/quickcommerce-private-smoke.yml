@@ -20,6 +20,10 @@ on:
         description: "indexed-pages only: check this one listing ID (1 call)"
         type: string
         default: ""
+      picks:
+        description: "indexed-pages only: product numbers, comma separated"
+        type: string
+        default: ""
       start:
         description: "indexed-pages only: number of the first product to check"
         type: number
@@ -50,7 +54,8 @@ jobs:
           MAX_CALLS: ${{ inputs.max_calls }}
           STORE: ${{ inputs.platform }}
           ITEM: ${{ inputs.item }}
-        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS" --platform "$STORE" --item "$ITEM"
+          PICKS: ${{ inputs.picks }}
+        run: python scripts/indexed_page_price_calls.py --start "$START" --max-calls "$MAX_CALLS" --platform "$STORE" --item "$ITEM" --picks "$PICKS"
       - name: Run bounded research audit (no public writes or automatic retries)
         if: inputs.category != 'indexed-pages'
         env:

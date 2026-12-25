@@ -72,13 +72,18 @@ def stamp(day):
 
 
 def offers(snapshot, now):
-    """Keep the four reviewed observations dated. A later build alone never refreshes them."""
+    """Keep the reviewed observations dated. A later build alone never refreshes them.
+
+    Amazon is linked without an amount: its programme rules allow a price here only
+    when Amazon serves it or it comes from Amazon's own API.
+    """
     rows = [(CHECK_DAY, 48999, "Samsung India", SAMSUNG, ""),
             (CHECK_DAY, 48999, "Reliance Digital", RELIANCE, ""),
-            (ONLINE_DAY, 39999, "Amazon", PRODUCTS["Amazon"][1], "PIN 110001"),
             (ONLINE_DAY, 45999, "Flipkart", PRODUCTS["Flipkart"][1], "PIN 110001")]
     saved = snapshot.get("stores", {}).get(KEY, {})
     for store, (pid, url) in PRODUCTS.items():
+        if store == "Amazon":
+            continue
         candidates = []
         for item in saved.get(store, {}).get("offers", []):
             if (str(item.get("retailer_product_id")) != pid or item.get("availability") != "in_stock"
@@ -119,12 +124,14 @@ def price_panel(rows, searches):
     choices = []
     for day, price, name, url, location in rows:
         where = f" · {location}" if location else ""
-        note = "Lowest price we found" if price == low else f"₹{price - low:,} more than the lowest"
+        note = "Lowest price shown here" if price == low else f"₹{price - low:,} more than {rows[0][2]}"
         choices.append(f'<li>{link(url, "Buy at " + name + " ↗", True)}<strong>₹{price:,}</strong>'
                        f'<small><b>{note}</b> · Checked {stamp(day)}{where}</small></li>')
+    choices.insert(1, f'<li>{link(PRODUCTS["Amazon"][1], "Buy at Amazon ↗", True)}<span class="a37-see">See price</span>'
+                      '<small><b>Current price on Amazon</b> · opens this memory and colour</small></li>')
     links = [link(url, name + " ↗", True) for name, (_, url) in PRODUCTS.items()
-             if name not in {r[2] for r in rows}]
-    return f"""<section id="buyer-retailers"><h3>Same phone, {len(rows)} stores: 8 GB + 128 GB · Awesome Charcoal</h3>
+             if name != "Amazon" and name not in {r[2] for r in rows}]
+    return f"""<section id="buyer-retailers"><h3>Same phone, {len(rows) + 1} stores: 8 GB + 128 GB · Awesome Charcoal</h3>
 <p>Prices exclude exchange and card offers. The launch price was ₹{LAUNCH_PRICE:,}.</p>
 <div id="cw-dated-phone-prices" aria-labelledby="cw-dated-phone-prices-title">
 <h4 id="cw-dated-phone-prices-title">Store prices in India</h4>
@@ -335,7 +342,7 @@ def alternatives():
 def chooser(row):
     date_seen, amount, vendor = row[:3]
     decision = "Compare before buying"
-    advice = (f'The lowest A37 price we found was ₹{amount:,} at {vendor}, '
+    advice = (f'The A37 was ₹{amount:,} at {vendor}, '
               f'{price_gap(amount, LAUNCH_PRICE, "the launch price")}. ')
     if FLIPKART_ON_CHECK_DAY > RIVALS[1][3]:
         advice += (f'On Flipkart, the A56 with the same memory was ₹{FLIPKART_ON_CHECK_DAY - RIVALS[1][3]:,} less than the A37. '
@@ -376,7 +383,7 @@ def icon(name):
 def hero(rows):
     day, value, store, _, pin = rows[0]
     stamp_text = stamp(day)
-    others = " · ".join(f"{x[2]} ₹{x[1]:,}" for x in rows[1:3])
+    others = " · ".join(f"{x[2]} ₹{x[1]:,}" for x in rows[1:2]) + " · Amazon: see price"
     share = quote("Samsung Galaxy A37 5G\n" + URL + "?utm_source=whatsapp&utm_medium=share", safe="")
     stats = (("Camera", "50 MP", "Main · OIS"), ("Battery", "5,000 mAh", "45 W wired"),
              ("RAM", "8 GB", "Physical"), ("Storage", "128 GB", "105 GB free"))
@@ -396,7 +403,7 @@ alt="{PHOTO_ALT}"><span>{icon('zoom')}</span></a>
 <div class="a37-initial"><span>India launch price</span><strong>₹{LAUNCH_PRICE:,}</strong>
 <small><a href="{NEWS}">26 March 2026</a> · 8 GB + 128 GB</small></div>
 <a class="a37-tap a37-cost" href="#a37-prices" aria-controls="a37-prices">
-<span data-check-day="{day}">Lowest checked price</span><strong>₹{value:,}</strong>
+<span data-check-day="{day}">Checked price</span><strong>₹{value:,}</strong>
 <small class="a37-gap">{price_gap(value, LAUNCH_PRICE, "launch")}</small>
 <small>{store} · {stamp_text}{' · '+pin if pin else ''}</small>
 <small class="a37-others">{others}</small></a>
@@ -509,8 +516,8 @@ def publish(root: Path):
     match = re.search(r'<main\b[^>]*>.*?</main>', old, re.S)
     main = render(match[0], rows)
     changed = old[:match.start()] + main + old[match.end():]
-    resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261225a">'
-                 '<script defer src="/assets/a37-buyer.js?v=20261225a"></script>')
+    resources = ('<link rel="stylesheet" href="/assets/a37-buyer.css?v=20261225b">'
+                 '<script defer src="/assets/a37-buyer.js?v=20261225b"></script>')
     head, end, body = changed.partition('</head>')
     changed = search_metadata(head) + resources + faq_schema() + end + body
     changed = changed.replace('<body ', '<body data-a37="compact" ', 1)

@@ -10,11 +10,25 @@ SAMSUNG = "https://news.samsung.com/in/samsung-india-launches-galaxy-a56-5g-gala
 VIVO = "https://vivonewsroom.in/press-release/vivo-t4x-the-ultimate-performance-all-rounder-now-on-sale-with-exciting-offers/"
 REALME = "https://www.realme.com/in/newsroom/realme-7th-anniversary-sale"
 REALME_LAUNCH = "https://telecom.economictimes.indiatimes.com/news/devices/realme-launches-ai-equipped-p3-5g-smartphone-series-price-starts-from-rs-16999/119200484"
+# Exact 8 GB + 128 GB Amazon listings. No amounts: Amazon's programme rules allow a
+# price on our pages only when Amazon serves it or it comes from Amazon's own API.
+AMAZON_DAY = "2026-12-25"
+AMAZON = {
+    "Galaxy A36 5G": ("Dark Blue", "B0HJ1YVT1V"),
+    "Galaxy A56 5G": ("Awesome Midnight Blue", "B0H1X5XP25"),
+    "realme P3 5G": ("Space Silver", "B0F1TH6L1Q"),
+}
+
+
+def amazon_url(asin):
+    return f"https://www.amazon.in/dp/{asin}?tag=guru07cc-21"
+
+
 CANDIDATES = {
     "Galaxy A36 5G": ("samsung-galaxy-a36-5g", 32999, SAMSUNG, (
         ("Flipkart", "Dark Blue", 29999, "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056"),)),
     "Galaxy A56 5G": ("samsung-galaxy-a56-5g", 41999, SAMSUNG, (
-        ("Flipkart", "Awesome Olive", 34247, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
+        ("Flipkart", "Awesome Olive", 34239, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
     "vivo T4x 5G": ("vivo-t4x-5g", 14999, VIVO, (
         ("vivo India e-store", "Pronto Purple", 19499, "https://shop.vivo.com/in/product/10303?skuId=19139"),)),
     "realme P3 5G": ("realme-p3-5g", 17999, REALME, (
@@ -25,7 +39,9 @@ SEEN_AGAIN = dict.fromkeys((
     "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056",
     "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c",
     "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8",
-    "https://www.flipkart.com/product/p/itmba6549a957d84", "https://www.flipkart.com/product/p/itm09d67ebe5ea27"), "2026-12-24")
+), "2026-12-25")
+SEEN_AGAIN.update(dict.fromkeys((
+    "https://www.flipkart.com/product/p/itmba6549a957d84", "https://www.flipkart.com/product/p/itm09d67ebe5ea27"), "2026-12-24"))
 
 
 def seen_on(url):
@@ -59,8 +75,12 @@ def block(models, hindi):
                     if amount else l("check store price", "दुकान पर दाम देखें"))
             cells.append(f'<li><a href="{escape(url, quote=True)}">{merchant}</a> · {escape(color)} · {note}</li>')
         search_name = ("Samsung " if _slug.startswith("samsung-") else "") + name
-        amazon_url = "https://www.amazon.in/s?" + urlencode({"k": search_name + " 8GB 128GB", "tag": "guru07cc-21"})
-        cells.append(f'<li><a href="{escape(amazon_url)}" rel="sponsored nofollow">{l("Search Amazon for 8/128", "Amazon पर 8/128 खोजें")}</a> · {l("price not verified", "कीमत सत्यापित नहीं")}</li>')
+        search = "https://www.amazon.in/s?" + urlencode({"k": search_name + " 8GB 128GB", "tag": "guru07cc-21"})
+        if name in AMAZON:
+            colour, asin = AMAZON[name]
+            cells.append(f'<li><a href="{escape(amazon_url(asin))}" rel="sponsored nofollow">Amazon</a> · {escape(colour)} · {l("check the price on Amazon", "दाम Amazon पर देखें")}</li>')
+        else:
+            cells.append(f'<li><a href="{escape(search)}" rel="sponsored nofollow">{l("Search Amazon for 8/128", "Amazon पर 8/128 खोजें")}</a> · {l("price not verified", "कीमत सत्यापित नहीं")}</li>')
         if _slug == "samsung-galaxy-a56-5g":
             cells.append('<li><a href="https://www.croma.com/samsung-galaxy-a56-5g-8gb-ram-128gb-awesome-midnight-blue-/p/325048">Croma · Awesome Midnight Blue</a> · ₹42,999 · '
                          '<time datetime="2026-12-21">21 Dec 2026</time> · PIN 400049. '
