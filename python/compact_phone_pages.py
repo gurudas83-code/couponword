@@ -16,8 +16,9 @@ from xml.etree import ElementTree as ET
 
 from python.a37_buyer_page import PATHS as A37_PATHS, ROUTE as A37, MainTree, markup
 from python.phone_fact_pages import day, rupees
+from python.phone_offer_box import box as offer_box
 
-VERSION = "20261225a"
+VERSION = "20261225b"
 RESOURCES = (f'<link rel="stylesheet" href="/assets/phone-compact.css?v={VERSION}">'
              f'<script defer src="/assets/phone-compact.js?v={VERSION}"></script>')
 PATHS = A37_PATHS | {
@@ -297,7 +298,7 @@ def render(old: str, row: dict, route: str, hi: bool) -> str:
     first = launch([x for group in pieces.values() for x in group], (row.get("p") or ["", "", "", ""])[3] or "")
     bodies = {k: "".join(map(markup, v)) for k, v in pieces.items()}
     kept = bodies["prices"]
-    bodies["prices"] = buttons(row, pieces["prices"], hi)
+    bodies["prices"] = buttons(row, pieces["prices"], hi) + offer_box(row, hi)
     if kept:
         bodies["prices"] += f'<details class="pc-notes"><summary>{t["notes"]}</summary>{kept}</details>'
     order = ("advice", "specs", "questions", "choose") if hi else ("specs", "advice", "questions", "choose")

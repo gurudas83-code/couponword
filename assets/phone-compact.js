@@ -88,3 +88,16 @@
     });
   }
 })();
+// A page kept open or cached past an offer's last day must not go on showing it.
+(function () {
+  function expire() {
+    document.querySelectorAll(".pc-offers [data-cw-bank-expiry]").forEach(function (row) {
+      if (Number(row.dataset.cwBankExpiry) > Date.now() / 1000) return;
+      var box = row.closest(".pc-offers");
+      row.remove();
+      if (box.classList.contains("pc-saves") && !box.querySelector("li")) box.remove();
+    });
+  }
+  expire();
+  window.addEventListener("pageshow", expire);
+})();
