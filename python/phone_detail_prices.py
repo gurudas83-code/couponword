@@ -119,8 +119,7 @@ def render(rows, checked, hi, *, out_of_stock=False, a56_olive=False, recheck=No
 def publish(output, css, unlicensed_links):
     data = load()
     touched = []
-    for slug in dict.fromkeys((*data["phones"], *DIRECT_RECHECKS)):
-        rows = data["phones"].get(slug, [])
+    for slug, rows in data["phones"].items():
         for prefix in ("", "hi/"):
             route = f"{prefix}phones/{slug}/"
             file = output / route / "index.html"
@@ -132,8 +131,7 @@ def publish(output, css, unlicensed_links):
             if re.search(r'<meta[^>]+http-equiv=["\']refresh', s, re.I):
                 continue
             block = render(rows, data["checked"], bool(prefix), out_of_stock=slug in data["out_of_stock"],
-                           a56_olive=slug == "samsung-galaxy-a56-5g" and not any(r[2] is not None for r in rows),
-                           recheck=DIRECT_RECHECKS.get(slug), f16=slug == "samsung-galaxy-f16-5g")
+                           a56_olive=slug == "samsung-galaxy-a56-5g" and not any(r[2] is not None for r in rows))
             s, n = re.subn(r"</h1\s*>", lambda m: m[0]+block, s, count=1, flags=re.I)
             if not n:
                 continue
@@ -141,5 +139,37 @@ def publish(output, css, unlicensed_links):
             if css not in s:
                 s = s.replace("</head>", css+"</head>", 1)
             file.write_text(s, encoding="utf-8")
+            touched.append(route)
+    return touched
+
+
+def publish_direct_rechecks(output, css):
+    """Update the three exact detail pages without re-ranking related guides."""
+    data = load()
+    touched = []
+    old_section = re.compile(r'<div ' + SECTION + r'[^>]*>.*?</div>', re.S)
+    for slug, observation in DIRECT_RECHECKS.items():
+        for prefix in ("", "hi/"):
+            route = f"{prefix}phones/{slug}/"
+            page = output / route / "index.html"
+            if not page.is_file():
+                continue
+            html = page.read_text(encoding="utf-8")
+            if f'<link rel="canonical" href="https://coupon-world.in/{route}">' not in html:
+                continue
+            block = render(data["phones"].get(slug, []), data["checked"], bool(prefix),
+                           out_of_stock=slug in data["out_of_stock"], recheck=observation,
+                           f16=slug == "samsung-galaxy-f16-5g")
+            if block in html:
+                continue
+            if old_section.search(html):
+                updated = old_section.sub(lambda _: block, html, count=1)
+            else:
+                updated, count = re.subn(r"</h1\s*>", lambda m: m[0] + block, html, count=1, flags=re.I)
+                if not count:
+                    raise ValueError("Missing heading on exact detail route: " + route)
+            if css not in updated:
+                updated = updated.replace("</head>", css + "</head>", 1)
+            page.write_text(updated, encoding="utf-8")
             touched.append(route)
     return touched

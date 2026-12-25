@@ -929,6 +929,10 @@ def build(output: Path) -> Path:
     from python.index_focus import publish as publish_index_focus
     print("Index focus:", publish_index_focus(output))
     _write_discovery_release_manifest(output)
+    # Dated exact-PDP display does not change recommendation/rank inputs.
+    from python.phone_detail_prices import publish_direct_rechecks
+    from python.priority_price_front import CSS as front_price_css
+    print("Exact detail price rechecks:", len(publish_direct_rechecks(output, front_price_css)))
     _validate_public_content(output)
     return output
 
