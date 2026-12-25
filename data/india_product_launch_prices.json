@@ -544,5 +544,772 @@
         "inr": 169999
       }
     ]
+  },
+  {
+    "model": "Samsung Galaxy A27 5G",
+    "brand": "News report",
+    "announced": "2026-06-30",
+    "source": "https://www.gsmarena.com/samsung_galaxy_a27_india_price_sale_date-news-73503.php",
+    "routes": [
+      "/phones/samsung-galaxy-a27-5g/",
+      "/hi/phones/samsung-galaxy-a27-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 31999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 34999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 40499
+      }
+    ]
+  },
+  {
+    "model": "Samsung Galaxy A17 5G",
+    "brand": "News report",
+    "announced": "2025-08-29",
+    "source": "https://www.sammobile.com/news/galaxy-a17-5g-launched-india-in-box-surprise/",
+    "routes": [
+      "/phones/india-sales-coverage-2026/samsung-galaxy-a17-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 18999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 20499
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 23499
+      }
+    ]
+  },
+  {
+    "model": "vivo V80 FE",
+    "brand": "News report",
+    "announced": "2026-12-17",
+    "source": "https://techenclave.com/news/items/vivo-v80-fe-goes-on-sale-in-india-on-23-december-from-52-999",
+    "routes": [
+      "/phones/vivo-v80-fe/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 52999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 59999
+      }
+    ]
+  },
+  {
+    "model": "vivo S2 FE",
+    "brand": "News report",
+    "announced": "2026-10-06",
+    "source": "https://www.gizbot.com/mobile/news/vivo-s2-fe-with-10000mah-battery-mediatek-dimensity-7300e-amoled-display-launched-india-014-128981.html",
+    "routes": [
+      "/phones/new-india-mobiles/vivo-s2-fe/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 38999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 42999
+      }
+    ]
+  },
+  {
+    "model": "Redmi Note 17 5G",
+    "brand": "News report",
+    "announced": "2026-08-06",
+    "source": "https://www.latestly.com/technology/redmi-note-17-5g-goes-official-in-india-check-price-specifications-sale-date-and-launch-offers-7547804.html/amp",
+    "routes": [
+      "/phones/redmi-note-17-5g/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 27999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 30999
+      }
+    ]
+  },
+  {
+    "model": "Redmi Note 17 Pro 5G",
+    "brand": "News report",
+    "announced": "2026-09-15",
+    "source": "https://themobileindian.com/news/redmi-note-17-pro-5g-redmi-note-17-pro-max-5g-launched-in-india",
+    "routes": [
+      "/phones/redmi-note-17-pro-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 36999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 39999
+      }
+    ]
+  },
+  {
+    "model": "Redmi Note 17 Pro Max 5G",
+    "brand": "News report",
+    "announced": "2026-09-15",
+    "source": "https://themobileindian.com/news/redmi-note-17-pro-5g-redmi-note-17-pro-max-5g-launched-in-india",
+    "routes": [
+      "/phones/redmi-note-17-pro-max-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 49999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 55999
+      }
+    ]
+  },
+  {
+    "model": "Apple iPhone 18 Pro Max",
+    "brand": "News report",
+    "announced": "2026-09-09",
+    "source": "https://www.businesstoday.in/technology/news/story/iphone-18-pro-pro-max-duo-price-in-india-check-all-storage-variants-554449-2026-09-10",
+    "routes": [
+      "/phones/apple-iphone-18-pro-max/",
+      "/hi/phones/apple-iphone-18-pro-max/"
+    ],
+    "variants": [
+      {
+        "label": "256 GB",
+        "inr": 179900
+      },
+      {
+        "label": "512 GB",
+        "inr": 204900
+      },
+      {
+        "label": "1 TB",
+        "inr": 254900
+      },
+      {
+        "label": "2 TB",
+        "inr": 329900
+      }
+    ]
+  },
+  {
+    "model": "Samsung Galaxy S26 Ultra",
+    "brand": "News report",
+    "announced": "2026-02-25",
+    "source": "https://gadgets.beebom.com/mobile/samsung-galaxy-s26-ultra",
+    "routes": [
+      "/phones/samsung-galaxy-s26-ultra/",
+      "/hi/phones/samsung-galaxy-s26-ultra/"
+    ],
+    "variants": [
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 139999
+      }
+    ]
+  },
+  {
+    "model": "vivo V80",
+    "brand": "News report",
+    "announced": "2026-10-06",
+    "source": "https://www.gizbot.com/mobile/news/vivo-v80-vs-v70-snapdragon-7-gen-4-144hz-oled-display-zeiss-cameras-7200mah-battery-128979.html",
+    "routes": [
+      "/phones/new-india-mobiles/vivo-v80/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 62999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 69999
+      },
+      {
+        "label": "8 GB + 512 GB",
+        "inr": 79999
+      }
+    ]
+  },
+  {
+    "model": "Redmi 15C 5G",
+    "brand": "News report",
+    "announced": "2025-12-03",
+    "source": "https://www.business-standard.com/amp/technology/gadgets/xiaomi-redmi-15c-5g-launched-price-in-india-specs-availability-125120300574_1.html",
+    "routes": [
+      "/phones/under-15000/redmi-15c-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 12499
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 13999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 15499
+      }
+    ]
+  },
+  {
+    "model": "OnePlus Nord 6",
+    "brand": "News report",
+    "announced": "2026-04-07",
+    "source": "https://www.91mobiles.com/hub/oneplus-nord-6-launched-india-price-specifications-sale-date/",
+    "routes": [
+      "/phones/oneplus-nord-6/",
+      "/hi/phones/oneplus-nord-6/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 38999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 41999
+      }
+    ]
+  },
+  {
+    "model": "vivo X300 Ultra",
+    "brand": "News report",
+    "announced": "2026-05-06",
+    "source": "https://www.etvbharat.com/en/technology/vivo-x300-ultra-and-x300-fe-launched-in-india-price-specifications-offers-enn26050603627",
+    "routes": [
+      "/phones/vivo-x300-ultra/",
+      "/hi/phones/vivo-x300-ultra/"
+    ],
+    "variants": [
+      {
+        "label": "16 GB + 512 GB",
+        "inr": 159999
+      }
+    ]
+  },
+  {
+    "model": "POCO X8 Pro",
+    "brand": "News report",
+    "announced": "2026-03-17",
+    "source": "https://techlomedia.in/2026/03/poco-x8-pro-with-1-5k-amoled-display-dimensity-8500-ultra-and-6500mah-battery-launched-in-india-121809/",
+    "routes": [
+      "/phones/poco-x8-pro/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 32999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 35999
+      }
+    ]
+  },
+  {
+    "model": "Samsung Galaxy S25 Ultra",
+    "brand": "News report",
+    "announced": "2025-01-22",
+    "source": "https://www.gizbot.com/mobile/news/samsung-galaxy-s25-galaxy-s25-galaxy-s25-ultra-prices-india-announced-check-offers-availability-108453.html",
+    "routes": [
+      "/phones/samsung-galaxy-s25-ultra/"
+    ],
+    "variants": [
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 129999
+      },
+      {
+        "label": "12 GB + 512 GB",
+        "inr": 141999
+      },
+      {
+        "label": "12 GB + 1 TB",
+        "inr": 165999
+      }
+    ]
+  },
+  {
+    "model": "realme P4 Power",
+    "brand": "News report",
+    "announced": "2026-01-29",
+    "source": "https://www.businesstoday.in/technology/news/story/realme-p4-power-sale-in-india-begins-check-price-offers-features-and-more-514827-2026-02-05",
+    "routes": [
+      "/phones/realme-p4-power/",
+      "/hi/phones/realme-p4-power/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 25999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 27999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 30999
+      }
+    ]
+  },
+  {
+    "model": "Samsung Galaxy F70 5G",
+    "brand": "News report",
+    "announced": "2026-10-19",
+    "source": "https://www.pcquest.com/smartphones/samsung-galaxy-f70-5g-price-india-launch-offers-12690178/amp",
+    "routes": [
+      "/phones/new-india-mobiles/samsung-galaxy-f70-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 19999
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 22999
+      }
+    ]
+  },
+  {
+    "model": "OPPO K13 5G",
+    "brand": "News report",
+    "announced": "2025-04-21",
+    "source": "https://www.oppo.com/in/newsroom/press/oppo-launches-k13-overpowered-performance-17999/",
+    "routes": [
+      "/phones/oppo-k13-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 17999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 19999
+      }
+    ]
+  },
+  {
+    "model": "Apple iPhone 13",
+    "brand": "News report",
+    "announced": "2021-09-14",
+    "source": "https://www.deccanherald.com/technology/apple-iphone-13-13-pro-series-now-available-for-purchase-in-india-1033706.html",
+    "routes": [
+      "/phones/apple-iphone-13/"
+    ],
+    "variants": [
+      {
+        "label": "128 GB",
+        "inr": 79900
+      },
+      {
+        "label": "256 GB",
+        "inr": 89900
+      },
+      {
+        "label": "512 GB",
+        "inr": 109900
+      }
+    ]
+  },
+  {
+    "model": "Apple iPhone 16",
+    "brand": "News report",
+    "announced": "2024-09-09",
+    "source": "https://www.fonearena.com/blog/434626/apple-iphone-16-price-india-specifications.html",
+    "routes": [
+      "/phones/apple-iphone-16/",
+      "/hi/phones/apple-iphone-16/"
+    ],
+    "variants": [
+      {
+        "label": "128 GB",
+        "inr": 79900
+      },
+      {
+        "label": "256 GB",
+        "inr": 89900
+      },
+      {
+        "label": "512 GB",
+        "inr": 109900
+      }
+    ]
+  },
+  {
+    "model": "Google Pixel 8a",
+    "brand": "News report",
+    "announced": "2024-05-07",
+    "source": "https://us.smartprix.com/bytes/google-pixel-9a-prices-tipped",
+    "routes": [
+      "/phones/google-pixel-8a/",
+      "/hi/phones/google-pixel-8a/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 52999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 59999
+      }
+    ]
+  },
+  {
+    "model": "Google Pixel 9a",
+    "brand": "News report",
+    "announced": "2025-03-19",
+    "source": "https://blog.google/intl/en-in/products/hardware/pixel-9a-is-available-now/",
+    "routes": [
+      "/phones/google-pixel-9a/",
+      "/hi/phones/google-pixel-9a/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 49999
+      }
+    ]
+  },
+  {
+    "model": "Motorola Edge 60 Pro",
+    "brand": "News report",
+    "announced": "2025-04-30",
+    "source": "https://www.fonearena.com/blog/452614/motorola-edge-60-pro-price-india-specifications.html",
+    "routes": [
+      "/phones/motorola-edge-60-pro/",
+      "/hi/phones/motorola-edge-60-pro/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 29999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 33999
+      }
+    ]
+  },
+  {
+    "model": "Motorola Edge 70",
+    "brand": "News report",
+    "announced": "2025-12-15",
+    "source": "https://gadgets.beebom.com/news/motorola-edge-70-launched-in-india",
+    "routes": [
+      "/phones/motorola-edge-70/",
+      "/hi/phones/motorola-edge-70/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 29999
+      }
+    ]
+  },
+  {
+    "model": "Nothing Phone (2a) Plus",
+    "brand": "News report",
+    "announced": "2024-07-31",
+    "source": "https://www.smartprix.com/bytes/nothing-phone-2a-plus-launched-in-india/",
+    "routes": [
+      "/phones/nothing-phone-2a-plus/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 27999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 29999
+      }
+    ]
+  },
+  {
+    "model": "Nothing Phone (3a) Pro",
+    "brand": "News report",
+    "announced": "2025-03-04",
+    "source": "https://www.business-standard.com/technology/tech-news/nothing-launches-phone-3a-series-watch-unboxing-check-price-offers-more-125030400774_1.html",
+    "routes": [
+      "/phones/nothing-phone-3a-pro/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 29999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 31999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 33999
+      }
+    ]
+  },
+  {
+    "model": "OPPO A6c 4G",
+    "brand": "News report",
+    "announced": "2026-05-25",
+    "source": "https://gadgets.beebom.com/news/oppo-a6c-4g-launched-in-india-key-specifications-pricing-availability",
+    "routes": [
+      "/phones/oppo-a6c-4g/",
+      "/hi/phones/oppo-a6c-4g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 64 GB",
+        "inr": 13999
+      },
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 16999
+      }
+    ]
+  },
+  {
+    "model": "POCO X6 Pro 5G",
+    "brand": "News report",
+    "announced": "2024-01-11",
+    "source": "https://www.business-standard.com/technology/tech-news/poco-x6-5g-series-goes-on-sale-with-introductory-offers-check-details-here-124011600221_1.html",
+    "routes": [
+      "/phones/poco-x6-pro-5g/",
+      "/hi/phones/poco-x6-pro-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 26999
+      },
+      {
+        "label": "12 GB + 512 GB",
+        "inr": 28999
+      }
+    ]
+  },
+  {
+    "model": "realme GT 6T",
+    "brand": "News report",
+    "announced": "2024-05-22",
+    "source": "https://www.mysmartprice.com/gear/mobiles/mobiles-news/realme-gt-6t-launched-india",
+    "routes": [
+      "/phones/realme-gt-6t/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 30999
+      },
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 32999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 35999
+      }
+    ]
+  },
+  {
+    "model": "Samsung Galaxy A57 5G",
+    "brand": "News report",
+    "announced": "2026-03-25",
+    "source": "https://www.91mobiles.com/hub/samsung-galaxy-a57-a37-launched-india-price-specifications/",
+    "routes": [
+      "/phones/samsung-galaxy-a57-5g/",
+      "/hi/phones/samsung-galaxy-a57-5g/"
+    ],
+    "variants": [
+      {
+        "label": "8 GB + 256 GB",
+        "inr": 56999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 62499
+      }
+    ]
+  },
+  {
+    "model": "Samsung Galaxy M16 5G",
+    "brand": "News report",
+    "announced": "2025-02-27",
+    "source": "https://www.indiatvnews.com/technology/gadgets/samsung-shocks-xiaomi-and-oppo-launches-two-new-affordable-smartphones-with-mediatek-processors-2025-02-27-978237",
+    "routes": [
+      "/phones/samsung-galaxy-m16-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 12499
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 13999
+      },
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 15499
+      }
+    ]
+  },
+  {
+    "model": "vivo X200 FE",
+    "brand": "News report",
+    "announced": "2025-07-14",
+    "source": "https://m.gsmarena.com/vivo_x_fold5_and_x200_fe_make_their_way_to_india_-news-68614.php",
+    "routes": [
+      "/phones/vivo-x200-fe/"
+    ],
+    "variants": [
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 54999
+      },
+      {
+        "label": "16 GB + 512 GB",
+        "inr": 59999
+      }
+    ]
+  },
+  {
+    "model": "Xiaomi 14",
+    "brand": "News report",
+    "announced": "2024-03-07",
+    "source": "https://m.gsmarena.com/xiaomi_14_series_lands_in_india_starting_at_inr_69999-news-61911.php",
+    "routes": [
+      "/phones/xiaomi-14/",
+      "/hi/phones/xiaomi-14/"
+    ],
+    "variants": [
+      {
+        "label": "12 GB + 512 GB",
+        "inr": 69999
+      }
+    ]
+  },
+  {
+    "model": "Xiaomi 14 Ultra",
+    "brand": "News report",
+    "announced": "2024-03-07",
+    "source": "https://www.businessinsider.in/tech/mobile/news/xiaomi-14-and-xiaomi-14-ultra-with-snapdragon-8-gen-3-launched-in-india/articleshow/108304169.cms",
+    "routes": [
+      "/phones/xiaomi-14-ultra/",
+      "/hi/phones/xiaomi-14-ultra/"
+    ],
+    "variants": [
+      {
+        "label": "16 GB + 512 GB",
+        "inr": 99999
+      }
+    ]
+  },
+  {
+    "model": "Karbonn Rebel",
+    "brand": "News report",
+    "announced": "2026-11-02",
+    "source": "https://www.91mobiles.com/hub/karbonn-rebel-pro-launched-india-price-specifications/",
+    "routes": [
+      "/phones/new-india-mobiles/karbonn-rebel/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 11999
+      }
+    ]
+  },
+  {
+    "model": "Karbonn Rebel Pro",
+    "brand": "News report",
+    "announced": "2026-11-02",
+    "source": "https://www.91mobiles.com/hub/karbonn-rebel-pro-launched-india-price-specifications/",
+    "routes": [
+      "/phones/new-india-mobiles/karbonn-rebel-pro/"
+    ],
+    "variants": [
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 12499
+      }
+    ]
+  },
+  {
+    "model": "Lava Shark 2 5G",
+    "brand": "News report",
+    "announced": "2026-05-26",
+    "source": "https://telecomtalk.info/lava-shark-2-5g-launched-in-india/1007962/",
+    "routes": [
+      "/phones/under-15000/lava-shark-2-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 64 GB",
+        "inr": 11999
+      }
+    ]
+  },
+  {
+    "model": "Motorola Edge 50 Fusion",
+    "brand": "News report",
+    "announced": "2024-05-16",
+    "source": "https://business-standard.com/technology/gadgets/motorola-edge-50-fusion-with-qualcomm-snapdragon-7s-gen-2-launched-details-124051601100_1.html",
+    "routes": [],
+    "variants": [
+      {
+        "label": "8 GB + 128 GB",
+        "inr": 22999
+      },
+      {
+        "label": "12 GB + 256 GB",
+        "inr": 24999
+      }
+    ],
+    "phone_anchor": "motorola-edge-50-fusion"
+  },
+  {
+    "model": "Motorola Edge 50 Ultra",
+    "brand": "News report",
+    "announced": "2024-06-18",
+    "source": "https://m.gsmarena.com/motorola_edge_50_ultra_india_launch-news-63329.php",
+    "routes": [],
+    "variants": [
+      {
+        "label": "12 GB + 512 GB",
+        "inr": 59999
+      }
+    ],
+    "phone_anchor": "motorola-edge-50-ultra"
   }
 ]

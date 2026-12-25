@@ -15,7 +15,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from python.phone_fact_pages import chip_name, day, num, rupees
+from python.phone_public_price_checks import SOLD_OUT, SOLD_OUT_ON
 
+SOLD = {"Samsung Galaxy A17 5G": SOLD_OUT["samsung|galaxy a17 5g"]}
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/search_questions.json"
 MAX_PRICE_AGE = 30  # days
@@ -75,6 +77,11 @@ def _launch(row: dict, launch: dict, first: bool, hi: bool) -> list[list[str]]:
         variant = f" ({' + '.join(' '.join(x) for x in sizes)})" if sizes else ""
         parts.append(f"हमने आख़िरी बार {seen[1]} पर {rupees(seen[0])}{variant} देखा, {day(seen[2], hi)} को." if hi else
                      f"We last saw {rupees(seen[0])}{variant} at {seen[1]} on {day(seen[2], hi)}.")
+    elif sold := SOLD.get(name):
+        amount, ram, storage = sold[:3]
+        version = f"{ram} GB + {storage} GB" if ram else f"{storage} GB"
+        parts.append(f"Flipkart पर आख़िरी बार {rupees(amount)} ({version}) लिखा था, पर {day(SOLD_OUT_ON, hi)} को स्टॉक ख़त्म था." if hi else
+                     f"Flipkart last listed it at {rupees(amount)} ({version}), but it was sold out on {day(SOLD_OUT_ON)}.")
     parts.append("दाम बदलते रहते हैं, इसलिए ख़रीदने से पहले ऊपर दिए स्टोर लिंक खोलकर देखें." if hi else "Prices change, so open the store links on this page before you buy.")
     price = [f"भारत में {name} का दाम कितना है?" if hi else f"What is the price of the {name} in India?", " ".join(parts).replace(".", "।") if hi else " ".join(parts), launch["source"]]
     out = [price] if len(parts) > 1 else []

@@ -994,7 +994,7 @@ def run(root: Path):
                     new_model = "phones/new-india-mobiles/samsung-galaxy-f70-5g/"
                     page.goto(url + new_model, wait_until="domcontentloaded", timeout=30000)
                     assert "Samsung Galaxy F70 5G" in page.locator("h1").inner_text(), width
-                    assert "Current price unavailable" in page.locator("main").inner_text(), width
+                    assert "₹19,999" in page.locator(".pc-money").inner_text(), width
                     assert page.locator("img[src='/assets/phone-illustrations/recent-india-pairs/samsung-galaxy-f70-5g.webp']").count() == 1, width
                     assert "AI-generated" in page.locator("main figcaption").inner_text(), width
                     assert page.locator(".cw-spec-sheet .spec-rows li").count() >= 5, width
