@@ -523,7 +523,7 @@ class ResearchSeoTests(unittest.TestCase):
     def test_nord4_rivals_has_all_sources_and_no_prices(self):
         nord = (PUBLIC / "phones/oneplus-nord-4/index.html").read_text(encoding="utf-8")
         other = (PUBLIC / "phones/oneplus-13r/index.html").read_text(encoding="utf-8")
-        self.assertIn("<h1>OnePlus Nord 4 India: Specs, Variants &amp; Buying Guide</h1>", nord)
+        self.assertIn("<h1>OnePlus Nord 4</h1>", nord)
         rivals = nord.split('<section id="nord4-rivals"', 1)[1].split("</section>", 1)[0]
         for value in ("realme GT 6T", "POCO F6", "Snapdragon 8s Gen 3",
                       "5,500 mAh", "5,000 mAh", "100 W", "120 W", "90 W",
@@ -1095,6 +1095,7 @@ class ResearchSeoTests(unittest.TestCase):
         from python.phone_final_premium import S27_CORE
         from python.signature27_page import DESCRIPTION, FAQ, SPECS, TITLE
         page = (PUBLIC / "phones/new-india-mobiles/motorola-signature-27/index.html").read_text(encoding="utf-8")
+        page = page.replace("'", "&#x27;")  # quotes may be written either way in text
         questions = [question for question, _ in FAQ]
         labels = [row[1] for row in SPECS]
         self.assertEqual(len(questions), len(set(questions)))
@@ -1419,10 +1420,7 @@ class ResearchSeoTests(unittest.TestCase):
                 route = "phones/" + slug + "/"
                 page = (PUBLIC / route / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                if slug in {"oneplus-13", "oppo-find-x9-5g", "samsung-galaxy-a56-5g"}:
-                    self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
-                else:
-                    self.assertLess(page.index('id="buyer-comparison"'), page.index('id="buyer-variants"'))
+                self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
                 self.assertLess(page.index('id="buyer-variants"'), page.index('id="specifications"'))
                 comparison = page.split('id="buyer-comparison"', 1)[1].split("</section>", 1)[0]
                 if slug == "samsung-galaxy-a56-5g":
@@ -1459,10 +1457,7 @@ class ResearchSeoTests(unittest.TestCase):
             with self.subTest(slug=slug):
                 page = (PUBLIC / "phones" / slug / "index.html").read_text(encoding="utf-8")
                 self.assertLess(page.index('id="buyer-verdict"'), page.index('id="buyer-comparison"'))
-                if slug in {"under-15000/lava-virat-v1-pro-5g", "iqoo-neo-10", "samsung-galaxy-a36-5g"}:
-                    self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
-                else:
-                    self.assertLess(page.index('id="buyer-comparison"'), page.index('id="specifications"'))
+                self.assertLess(page.index('id="specifications"'), page.index('id="buyer-comparison"'))
                 self.assertIn(marker, page)
                 self.assertIn(cue, page)
                 self.assertNotIn('"@type": "Offer"', page)

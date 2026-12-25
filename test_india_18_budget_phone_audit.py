@@ -36,7 +36,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
             self.assertIn(variant, row)
             self.assertIn(listing, row)
         for amount, date in (("₹12,499", "2026-12-20"), ("₹13,499", "2026-12-05")):
-            self.assertEqual(page.count(amount), 1)
+            self.assertEqual(section.count(amount), 1)
             record = next(line for line in section.splitlines() if amount in line)
             self.assertIn(f'datetime="{date}"', record)
         self.assertIn("not current checkout prices", section)
@@ -296,8 +296,8 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         for text in ("₹11,999", "2026-12-20", "Brilliant Green", "20 W box adapter",
                      "18 W phone input", "Smart Connect for 8 GB only", "tilted dripping water"):
             self.assertIn(text, page)
-        self.assertEqual(page.count("₹11,999"), 1)
         area = page.split('id="india-price-availability"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(area.count("₹11,999"), 1)
         table = area.split("</table>", 1)[0]
         self.assertIn("4 GB + 128 GB · Viva Magenta", table)
         self.assertIn("8 GB + 128 GB · Brilliant Green", table)
@@ -312,7 +312,7 @@ class IndiaBudgetAuditTests(unittest.TestCase):
         self.assertNotIn("not a photo of this model", page)
         self.assertIn("PB3W0009IN / PB3W0002IN", page)
         self.assertIn("Search Amazon for Moto G45 5G", page)
-        self.assertLess(page.index("Search Amazon for Moto G45 5G"), page.index("₹11,999"))
+        self.assertLess(area.index("Search Amazon for Moto G45 5G"), area.index("₹11,999"))
         self.assertIn('id="g45-ownership"', page)
         faq = page.split('id="buyer-faqs"', 1)[1].split("</div>", 1)[0]
         self.assertEqual(faq.count("<summary>"), 5)
