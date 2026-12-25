@@ -223,7 +223,7 @@ def run(root: Path):
                     for route, expected in (("phones/samsung-galaxy-s25-ultra", 3),
                                             ("phones/realme-16x-5g", 1),
                                             ("hi/phones/realme-16x-5g", 1),
-                                            ("phones/redmi-note-17-5g", 1)):
+                                            ("phones/redmi-note-17-5g", 3)):
                         gallery.goto(url + route + "/#phone-photos")
                         images = gallery.locator("#phone-photos img")
                         assert images.count() == expected, (route, width)
