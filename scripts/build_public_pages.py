@@ -935,6 +935,8 @@ def build(output: Path) -> Path:
     print("Exact detail price rechecks:", len(publish_direct_rechecks(output, front_price_css)))
     from python.search_questions import publish as publish_search_questions
     print("Most-searched questions answered:", publish_search_questions(output))
+    from python.phone_page_consistency import publish as publish_phone_consistency
+    print("Phone pages with contradicting lines corrected:", publish_phone_consistency(output))
     # Last: the same short, tap-to-open layout on every phone page.
     from python.compact_phone_pages import publish as publish_compact_phones
     print("Phone pages in the compact layout:", publish_compact_phones(output))

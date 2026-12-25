@@ -49,7 +49,7 @@ jobs:
       - name: Build the official public artifact
         run: python scripts/build_public_pages.py --output public
       - name: Verify shared owner photo identities and editorial model schema
-        run: python -m unittest -q test_owner_photo_pages test_search_questions test_phone_repository test_x500_iphone_comparison
+        run: python -m unittest -q test_owner_photo_pages test_search_questions test_phone_page_consistency test_phone_repository test_x500_iphone_comparison
       - name: Verify exact-model audit facts remain detail-only
         run: python -m unittest -q test_phone_spec_completeness_reviews
       - name: Verify product illustration disclosure across catalogues
