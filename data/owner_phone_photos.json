@@ -77,13 +77,29 @@
     }
   },
   "xiaomi redmi|redmi note 17 5g": {
-    "url": "/assets/phone-photos/redmi-note-17-5g.webp",
-    "width": 1536,
-    "height": 1536,
+    "url": "/assets/phone-photos/redmi-note-17-5g-rear.webp",
+    "width": 1085,
+    "height": 910,
     "name": "REDMI Note 17 5G",
     "catalogue_photo": true,
-    "alt": "Phone on a store stand showing the IP65 dust and water resistance demo",
-    "alt_hi": "स्टोर के स्टैंड पर फ़ोन, स्क्रीन पर धूल और पानी से बचाव की IP65 रेटिंग"
+    "alt": "Light blue back with the camera panel, held at a store",
+    "alt_hi": "स्टोर में हाथ में पकड़ा फ़ोन, हल्का नीला पिछला हिस्सा और कैमरा पैनल",
+    "closeups": [
+      {
+        "url": "/assets/phone-photos/redmi-note-17-5g-front.webp",
+        "width": 900,
+        "height": 1474,
+        "alt": "Front of a store demo phone showing the 8,000 mAh battery and 45 W charging",
+        "alt_hi": "स्टोर का डेमो फ़ोन, स्क्रीन पर 8,000 mAh बैटरी और 45 W चार्जिंग"
+      },
+      {
+        "url": "/assets/phone-photos/redmi-note-17-5g.webp",
+        "width": 1536,
+        "height": 1536,
+        "alt": "Phone on a store stand showing the IP65 dust and water resistance demo",
+        "alt_hi": "स्टोर के स्टैंड पर फ़ोन, स्क्रीन पर धूल और पानी से बचाव की IP65 रेटिंग"
+      }
+    ]
   },
   "vivo|s2 fe": {
     "url": "/assets/phone-photos/vivo-s2-fe.webp",
