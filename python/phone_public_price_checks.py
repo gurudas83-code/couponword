@@ -7,7 +7,7 @@ RECHECKED = dict.fromkeys((
     "realme|16 5g", "realme|16t 5g", "vivo|v70 fe", "motorola|signature 27", "vivo|t5x 5g", "samsung|galaxy m17e 5g",
     "samsung|galaxy f70e 5g", "samsung|galaxy a37 5g", "samsung|galaxy a36 5g", "samsung|galaxy a56 5g", "oneplus|n6 lite",
     "oneplus|n6 5g", "oneplus|13", "infinix|hot 70 pro 5g", "lava|bold n2 lite", "nothing|phone 3a", "poco|m7 pro",
-    "poco|x7 pro 5g", "samsung|galaxy f16 5g"), "2026-12-24") | {"redmi|15 5g": "2026-12-25", "iqoo|z10x 5g": "2026-12-25"}
+    "poco|x7 pro 5g", "samsung|galaxy f16 5g"), "2026-12-24") | {"redmi|15 5g": "2026-12-25", "iqoo|z10x 5g": "2026-12-25", "vivo|s2 fe": "2026-12-26"}
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
@@ -21,6 +21,7 @@ CHECKS = {
     'realme|16t 5g': (33999, 8, 128, 'Starlight Black', 'MOBHN4XWWCX2WRHG'),
     'oppo|reno16 5g': (79999, 12, 256, 'Stellar Purple', 'MOBHZMBR6KNRJYZV'),
     'oppo|reno16c 5g': (62999, 12, 256, 'Stellar Purple', 'MOBHZMBR6AGMEDDZ'),
+    'vivo|s2 fe': (38999, 6, 128, 'Stellar Green', 'MOBHR8G9CECNFCDY'),
     'vivo|v70 fe': (44999, 8, 128, 'Monsoon Blue', 'MOBHZFFH8ZT8QZCR'),
     'oppo|find x10': (169999, 12, 512, 'Glacier Blue', 'MOBHS77JUMPTUX7P'),
     'oppo|find x10 pro max': (199999, 12, 512, 'Titanium Grey', 'MOBHS77JU7ZRZNVC'),
