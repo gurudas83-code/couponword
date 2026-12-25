@@ -6,54 +6,66 @@ from urllib.parse import urlencode
 
 from python.front_price_photo import photo
 from python.homepage_store_prices import LINK_ONLY
-from python.indexed_route_prices import CANDIDATES, seen_on
+from python.indexed_route_prices import AMAZON, AMAZON_DAY, CANDIDATES, amazon_url, seen_on
 from python.product_launch_prices import inr
 from python.phone_detail_prices import publish as publish_phone_details
 from python.product_store_offer_notes import load as store_notes, notes_html
 
-CSS = '<link rel="stylesheet" href="/assets/cw-front-prices.css?v=20261221">'
+CSS = '<link rel="stylesheet" href="/assets/cw-front-prices.css?v=20261225">'
 FRONT = 'id="cw-front-prices"'
 DAY = '2026-12-21'
-RECHECK = '2026-12-24'
-AWAY = 'PIN 110001: not in stock then'
+RECHECK = '2026-12-25'
+API_DAY = '2026-12-24'
+AWAY = 'Not in stock for PIN 110001 on 24 Dec'
+STOCK = 'In stock when checked'
+OEM_OUT = 'OEM listing marked out of stock'
+HINDI = {AWAY: 'PIN 110001 पर 24 दिसंबर को स्टॉक नहीं था', STOCK: 'जाँच के समय स्टॉक में था',
+         OEM_OUT: 'कंपनी की लिस्टिंग पर स्टॉक नहीं था'}
 
 # Store label, exact colour/variant, amount, listing URL, check date.
 def listing(store, variant, amount, url, day=DAY, condition=""):
     return store, variant, amount, url, day, condition
 
+
+def amazon(variant, asin):
+    """The exact Amazon listing, without an amount (see AMAZON in indexed_route_prices)."""
+    return listing("Amazon", variant, None, amazon_url(asin), AMAZON_DAY)
+
+
 T4X = ("vivo T4x 5G", "", [
     listing("Flipkart", "8 GB / 128 GB · Pronto Purple", 18999,
             "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", RECHECK),
     listing("vivo India", "8 GB / 128 GB · Pronto Purple", 19499,
-            "https://shop.vivo.com/in/product/10303?skuId=19139", condition="OEM listing marked out of stock"),
+            "https://shop.vivo.com/in/product/10303?skuId=19139", condition=OEM_OUT),
 ])
 P3 = ("realme P3 5G", "", [
     listing("Flipkart", "8 GB / 128 GB · Space Silver", 16999, CANDIDATES["realme P3 5G"][3][0][3], RECHECK, AWAY),
+    amazon("8 GB / 128 GB · Space Silver", AMAZON["realme P3 5G"][1]),
 ])
-# The page title and its URL disagree on colour, so the colour is left to the buyer.
 NARZO100L = ("realme NARZO 100 Lite 5G", "", [
-    listing("Flipkart", "4 GB / 64 GB · रंग दुकान पर जाँचें", 15370,
-            "https://www.flipkart.com/realme-narzo-100-lite-5g-frost-silver-64-gb/p/itm659398bfe469c"),
-])
-NARZO100L_EN = ("realme NARZO 100 Lite 5G", "", [
-    listing("Flipkart", "4 GB / 64 GB · check colour with seller", 15370,
-            "https://www.flipkart.com/realme-narzo-100-lite-5g-frost-silver-64-gb/p/itm659398bfe469c"),
+    listing("Flipkart", "4 GB / 64 GB · Frost Silver", 15140, "https://www.flipkart.com/-/p/-?pid=MOBHMZ3SPJZGNYQR", RECHECK, "PIN 110001"),
+    listing("Flipkart", "4 GB / 128 GB · Frost Silver", 16670, "https://www.flipkart.com/-/p/-?pid=MOBHMZ3UF6EHPUSW", RECHECK, "PIN 110001"),
+    amazon("4 GB / 128 GB · Frost Silver", "B0GTRHJYYF"),
 ])
 POCO = ("POCO X7 Pro 5G", "", [
     listing("Flipkart", "8 GB / 256 GB · Obsidian Black", 23999,
             "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb", RECHECK, AWAY),
+    amazon("8 GB / 256 GB · Nebula Green", "B0DT9TGGTT"),
 ])
 M17E = ("Samsung Galaxy M17e 5G", "", [
-    listing("Flipkart", "6 GB / 128 GB · Blitz Blue", None,
-            "https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae"),
+    listing("Flipkart", "6 GB / 128 GB · Blitz Blue", 19364,
+            "https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae", RECHECK),
+    amazon("6 GB / 128 GB · Vibe Violet", "B0GN1NNYXF"),
 ])
 LAVA = ("Lava Bold N2 Lite", "", [
     listing("Flipkart", "3 GB / 64 GB · Kolar Gold", 9299,
-            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", RECHECK),
+            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", API_DAY),
+    amazon("3 GB / 64 GB · Kolar Gold", "B0GPXTY8V5"),
 ])
 EB12 = ("OnePlus Buds Pro 3 · Midnight Opus", "", [
     listing("Flipkart", "Midnight Opus", 12999,
-            "https://www.flipkart.com/oneplus-buds-pro-3-midnight-opus-bluetooth-headset/p/itmb3b8258254e33"),
+            "https://www.flipkart.com/oneplus-buds-pro-3-midnight-opus-bluetooth-headset/p/itmb3b8258254e33", RECHECK),
+    amazon("Colour not named: choose Midnight Opus", "B0DBHX75C4"),
     listing("Croma", "Midnight Opus · 310642", 7864,
             "https://www.croma.com/oneplus-buds-pro-3-tws-earbuds-with-adaptive-noise-cancellation-ip55-dust-resistant-fast-charging-midnight-opus-/p/310642"),
 ])
@@ -62,8 +74,10 @@ EB12 = ("OnePlus Buds Pro 3 · Midnight Opus", "", [
 
 def samsung(name):
     slug, _, _, evidence = CANDIDATES[name.removeprefix("Samsung ")]
-    rows = [listing(store, "8 GB / 128 GB · " + color, amount, url, seen_on(url))
+    rows = [listing(store, "8 GB / 128 GB · " + color, amount, url, seen_on(url), STOCK)
             for store, color, amount, url in evidence]
+    colour, asin = AMAZON[name.removeprefix("Samsung ")]
+    rows.append(amazon("8 GB / 128 GB · " + colour, asin))
     if slug == "samsung-galaxy-a36-5g":
         rows += notes("phone", slug)
     else:
@@ -75,6 +89,9 @@ def samsung(name):
 def notes(kind, key):
     return [listing(r["store"], r["variant"], r["amount"], r["url"], r["checked"], "PIN " + r["pin"])
             for r in store_notes().get((kind, key), {}).get("prices", [])]
+
+
+TV_AMAZON = {"K-55XR80M2": "B0F7XBHN9V", "K-55XR35M2": "B0GY3TMJCT"}
 
 
 def tv_models(codes):
@@ -90,37 +107,91 @@ def tv_models(codes):
         offers = []
         if direct.get("flipkart_price"):
             offers.append(listing("Flipkart", code, direct["flipkart_price"], direct["flipkart"], direct["date"]))
+        if code in TV_AMAZON:
+            offers.append(amazon(code, TV_AMAZON[code]))
         offers.extend(notes("tv", code))
         if offers:
             prices.append((f'{row["brand"]} · {code}', "", offers))
     return prices
 
 
-def price_rows(rows):
-    return "".join(
-        (f'<li><strong class="cw-front-amount">{inr(value)}</strong> · '
-         if value is not None and store not in LINK_ONLY else "<li>")
-        + f'<a href="{escape(url)}">{escape(store)}</a>'
-        + f'<span class="cw-front-store-note">{escape(variant)} · <time datetime="{day}">{day}</time>'
-        + (" · Check store" if value is None or store in LINK_ONLY else "")
-        + (f' · {escape(condition)}' if condition else "") + '</span></li>'
-        for store, variant, value, url, day, condition in rows)
+def shown(row):
+    return row[2] is not None and row[0] not in LINK_ONLY
+
+
+def gaps(rows):
+    """Compare only the same memory version, and never against a listing that was out of stock."""
+    groups = {}
+    for row in rows:
+        if shown(row) and row[5] != OEM_OUT:
+            groups.setdefault(row[1].split(" · ")[0] if " GB" in row[1] else "", []).append(row)
+    marks = {}
+    for same in groups.values():
+        if len(same) > 1:
+            low = min(r[2] for r in same)
+            for r in same:
+                marks[r] = r[2] - low
+            if all(marks[r] == 0 for r in same):
+                marks.update(dict.fromkeys(same, None))
+    return marks
+
+
+def shop_day(day, hi):
+    return f'{int(day[-2:])} {"दिसंबर" if hi else "Dec"} {day[:4]}' if day[5:7] == "12" else day
+
+
+def price_rows(rows, hi=False):
+    marks, out = gaps(rows), []
+    for row in sorted(filter(shown, rows), key=lambda r: r[2]):
+        store, variant, value, url, day, condition = row
+        tag = ""
+        if row in marks:
+            gap = marks[row]
+            text = (("दोनों दुकानों पर एक ही दाम" if hi else "Same price at both stores") if gap is None else
+                    ("यहाँ दिए दामों में सबसे कम" if hi else "Lowest price shown here") if gap == 0 else
+                    (f"सबसे कम से {inr(gap)} ज़्यादा" if hi else f"{inr(gap)} more than the lowest shown"))
+            tag = f'<b class="cw-front-tag{" cw-front-low" if not gap else ""}">{text}</b>'
+        note = HINDI.get(condition, condition) if hi else condition
+        out.append(f'<li class="cw-front-offer"><strong class="cw-front-amount">{inr(value)}</strong>'
+                   f'<a href="{escape(url)}">{escape(store)} ↗</a>'
+                   f'<span class="cw-front-store-note">{escape(variant)} · <time datetime="{day}">{shop_day(day, hi)}</time>'
+                   + (f' · {escape(note)}' if note else "") + f'</span>{tag}</li>')
+    for store, variant, value, url, *_ in rows:
+        if store == "Amazon" and value is None:
+            see, note = (("दाम देखें", "ताज़ा दाम Amazon पर") if hi else ("See price", "Current price on Amazon"))
+            out.append(f'<li class="cw-front-offer"><span class="cw-front-see">{see}</span>'
+                       f'<a href="{escape(url)}" rel="sponsored nofollow noopener">{escape(store)} ↗</a>'
+                       f'<span class="cw-front-store-note">{escape(variant)} · {note}</span></li>')
+    return "".join(out)
+
+
+def other_stores(rows, hi):
+    links = " · ".join(f'<a href="{escape(url)}">{escape(store)} ↗</a> ({escape(variant.split(" · ")[-1])})'
+                       for store, variant, _, url, *_ in (r for r in rows if not shown(r) and r[0] != "Amazon"))
+    return f'<p class="cw-front-more">{"दाम दुकान पर देखें" if hi else "Check the price at"}: {links}</p>' if links else ""
 
 
 def card_block(records, *, hi, output, reference=""):
     label = "पहले दर्ज दुकान भाव देखें" if hi else "Dated store prices first"
-    guard = ("सही वैरिएंट और तारीख देखें। ये चेकआउट के भाव या स्टॉक की पुष्टि नहीं हैं। बैंक और एक्सचेंज अलग हैं।"
-             if hi else "Exact variants and check dates below. Not a checkout or stock guarantee; bank and exchange are separate.")
+    guard = ("सही वैरिएंट और तारीख देखें। दाम में बैंक और एक्सचेंज ऑफ़र नहीं जुड़े। पैसे देने से पहले अपना PIN, विक्रेता और वारंटी देख लें।"
+             if hi else "Exact variants and check dates below. Bank and exchange offers are not included. Check your PIN, the seller and warranty before you pay.")
     cards = []
     for name, key, rows in records:
         if not rows:
             continue
-        amazon = "https://www.amazon.in/s?" + urlencode({"k": name, "tag": "guru07cc-21"})
-        cards.append(f'<li><h3>{escape(name)}</h3><ul class="cw-front-store-list">{price_rows(rows)}</ul>'
-                     + (photo(key, name, hindi=hi, root=output) if key else "")
-                     + f'<small><a href="{escape(amazon)}" rel="sponsored nofollow">'
-                     + ("Amazon पर मॉडल खोजें; कीमत की पुष्टि नहीं" if hi else "Search the model on Amazon; no price verified")
-                     + "</a></small></li>")
+        search = "https://www.amazon.in/s?" + urlencode({"k": name, "tag": "guru07cc-21"})
+        picture, credit = photo(key, name, hindi=hi, root=output) if key else "", ""
+        if picture:
+            credit = re.search(r"<figcaption>(.*?)</figcaption>", picture, re.S)[1]
+            picture = re.sub(r"<figcaption>.*?</figcaption>", "", picture, flags=re.S)
+        foot = [] if any(r[0] == "Amazon" for r in rows) else [
+            f'<a href="{escape(search)}" rel="sponsored nofollow">'
+            + ("Amazon पर मॉडल खोजें; कीमत की पुष्टि नहीं" if hi else "Search the model on Amazon; no price verified") + "</a>"]
+        if credit:
+            foot.append(("फ़ोटो: " if hi else "Photo: ") + credit)
+        cards.append(f'<li><div class="cw-front-head">{picture}<h3>{escape(name)}</h3></div>'
+                     f'<ul class="cw-front-store-list">{price_rows(rows, hi)}</ul>{other_stores(rows, hi)}'
+                     + "".join(f'<small class="cw-front-foot">{x}</small>' for x in foot) + "</li>")
     more = (f'<p><a href="#{reference}">' + ("लॉन्च कीमत और बाकी स्रोत" if hi else "Launch prices and more source notes") + "</a></p>") if reference else ""
     affiliate = "Amazon लिंक पर खरीद से कमीशन मिल सकता है।" if hi else "We may earn from qualifying Amazon purchases."
     return (f'<section {FRONT} class="cw-front-prices" aria-labelledby="cw-front-price-title">'
@@ -175,7 +246,7 @@ def publish(output: Path) -> list[str]:
             records[prefix+route] = rows
     records.update({
         "hi/answers/phone-under-20k-camera-achha-but-battery-more-important/index.html": [T4X, NARZO100L, P3],
-        "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html": [T4X, NARZO100L_EN, P3],
+        "answers/phone-under-20k-camera-achha-but-battery-more-important/index.html": [T4X, NARZO100L, P3],
         "answers/5g-mobile-under-25000/index.html": [POCO,M17E],
         "tvs/how-to-choose/index.html": tv_models(("55C6K",)),
         "seo/phones-under-10000.html": [LAVA],

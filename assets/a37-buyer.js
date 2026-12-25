@@ -59,7 +59,7 @@
   const label = root.querySelector('[data-check-day]');
   function priceLabel() {
     const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Kolkata'}).format(new Date());
-    label.textContent = today === label.dataset.checkDay ? 'Lowest we found today' : 'Lowest checked price';
+    label.textContent = today === label.dataset.checkDay ? 'Price checked today' : 'Last checked price';
   }
   priceLabel();
   window.addEventListener('pageshow', priceLabel);

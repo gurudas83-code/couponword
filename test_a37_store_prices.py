@@ -1,4 +1,4 @@
-"""Galaxy A37: both online stores are shown, dated, and never replaced by an older check."""
+"""Galaxy A37: dated store prices, and an Amazon link that never carries an amount."""
 import unittest
 from datetime import datetime
 
@@ -16,18 +16,16 @@ def saved(price, when):
 class A37StorePricesTest(unittest.TestCase):
     def test_four_stores_lowest_first(self):
         rows = a37.offers({}, NOW)
-        self.assertEqual([(r[2], r[1]) for r in rows], [("Amazon", 39999), ("Flipkart", 45999),
-                                                        ("Reliance Digital", 48999), ("Samsung India", 48999)][:2]
-                         + [(r[2], r[1]) for r in rows[2:]])
+        self.assertEqual([(r[2], r[1]) for r in rows], [("Flipkart", 45999), ("Samsung India", 48999), ("Reliance Digital", 48999)])
         panel = a37.price_panel(rows, "")
-        self.assertEqual(panel.count("Lowest price we found"), 1)
-        self.assertIn("₹6,000 more than the lowest", panel)
+        self.assertEqual(panel.count("Lowest price shown here"), 1)
+        self.assertIn("₹3,000 more than Flipkart", panel)
         self.assertIn("/dp/B0H951MQKH?tag=guru07cc-21", panel)
 
-    def test_newer_check_replaces_and_older_does_not(self):
-        for when, expected in (("2026-12-26T10:00:00+05:30", 41000), ("2026-12-24T10:00:00+05:30", 39999)):
-            rows = [r for r in a37.offers(saved(41000, when), NOW) if r[2] == "Amazon"]
-            self.assertEqual([r[1] for r in rows], [expected])
+    def test_an_amazon_amount_is_never_published(self):
+        rows = a37.offers(saved(41000, "2026-12-26T10:00:00+05:30"), NOW)
+        self.assertNotIn("Amazon", {r[2] for r in rows})
+        self.assertNotIn("₹41,000", a37.price_panel(rows, ""))
 
 
 if __name__ == "__main__":

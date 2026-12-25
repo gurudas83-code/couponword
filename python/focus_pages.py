@@ -202,10 +202,10 @@ def _front_price(markup: str, name: str) -> tuple[int, str, str] | None:
         return None
     for row in card.group(1).split("</li>"):
         found = re.search(
-            r'cw-front-amount">₹([\d,]+)</strong>\s*·\s*'
-            r'<a href="https://(?:www\.)?flipkart\.com/[^"]+"[^>]*>Flipkart</a>'
+            r'cw-front-amount">₹([\d,]+)</strong>\s*(?:·\s*)?'
+            r'<a href="https://(?:www\.)?flipkart\.com/[^"]+"[^>]*>Flipkart(?: ↗)?</a>'
             r'<span class="cw-front-store-note">8 GB / 128 GB · (?!check |रंग )([^<·]*[^<·\s]) · '
-            r'<time datetime="(\d{4}-\d\d-\d\d)">[^<]*</time> · In stock when checked(?: · |</span>)',
+            r'<time datetime="(\d{4}-\d\d-\d\d)">[^<]*</time> · (?:In stock when checked|जाँच के समय स्टॉक में था)(?: · |</span>)',
             row,
         )
         if found:
