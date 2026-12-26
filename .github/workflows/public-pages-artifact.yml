@@ -114,7 +114,7 @@ jobs:
       - name: Validate nineteen model illustrations, full specification routes and API-price gates
         run: python -m unittest -q test_new_mobile_media_prices
       - name: Verify new India mobiles, official sources and searchable hub
-        run: python -m unittest -q test_india_recent_eight_import test_new_mobile_visibility
+        run: python -m unittest -q test_india_recent_eight_import test_new_mobile_visibility test_upcoming_india_phones
       - name: Check public research and budget contracts
         run: python scripts/quality_audit.py --root public --report quality-audit.json
       - name: Verify accessories and TV evidence, pages and comparison script
