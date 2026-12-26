@@ -1093,7 +1093,15 @@ def run(root: Path):
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     page.locator('main a[href="/phones/upcoming-india/"]').click()
                     page.wait_for_url("**/phones/upcoming-india/")
-                    assert "India launch status checked" in page.locator("main").inner_text(), width
+                    assert "Already launched in 2026" in page.locator("main").inner_text(), width
+                    first = page.locator(".uc-card h3 a").first
+                    first.click()
+                    pamphlet = page.locator("dialog.uc-pamphlet[open]")
+                    assert pamphlet.locator("h2").inner_text() == first.inner_text(), width
+                    assert pamphlet.locator(".uc-sources a").count() >= 1, width
+                    page.keyboard.press("Escape")
+                    pamphlet.wait_for(state="hidden")
+                    assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     assert "₹" not in page.locator("main").inner_text(), width
                     # Reproduce the full-catalogue view shown in the narrow-card bug.
                     page.goto(url + "#mobileResearchCatalogue", wait_until="domcontentloaded")
