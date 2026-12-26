@@ -266,6 +266,11 @@
     "value": 45,
     "source": "https://www.samsung.com/ae/support/mobile-devices/what-is-the-battery-capacity-and-its-speed-in-the-galaxy-s24-series/",
     "checked": "2026-12-22"
+   },
+   "chip": {
+    "value": "Exynos 2400",
+    "source": "https://www.croma.com/samsung-galaxy-s24-plus-5g-12gb-ram-256gb-onyx-black-/p/303861",
+    "checked": "2026-12-26"
    }
   },
   "Samsung Galaxy S25 Edge": {
@@ -803,6 +808,40 @@
     "source": "https://androidauthority.com/google-pixel-11-extreme-charging-mode-3697738/",
     "checked": "2026-12-25"
    }
+  },
+  "iQOO Z10 Lite 5G": {
+   "w": {
+    "value": 15,
+    "source": "https://www.iqoo.com/in/products/param/z10-lite",
+    "checked": "2026-12-26"
+   },
+   "sec": {
+    "value": 3,
+    "source": "https://www.iqoo.com/in/products/z10-lite",
+    "checked": "2026-12-26"
+   }
+  },
+  "iQOO Z10R": {
+   "hz": {
+    "value": 120,
+    "source": "https://www.iqoo.com/in/products/z10r-5g",
+    "checked": "2026-12-26"
+   },
+   "ip": {
+    "value": "IP68 / IP69",
+    "source": "https://www.iqoo.com/in/products/z10r-5g",
+    "checked": "2026-12-26"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.iqoo.com/in/products/z10r-5g",
+    "checked": "2026-12-26"
+   },
+   "sec": {
+    "value": 3,
+    "source": "https://www.iqoo.com/in/products/z10r-5g",
+    "checked": "2026-12-26"
+   }
   }
  },
  "tried": {
@@ -889,6 +928,14 @@
   "Samsung Galaxy S26": {
    "checked": "2026-12-25",
    "note": "samsung.com/in and Samsung India newsroom give only the 25 W adapter rating, not the phone's charging watts"
+  },
+  "Samsung Galaxy S25 Edge": {
+   "checked": "2026-12-26",
+   "note": "Croma and Flipkart listings do not state charging watts; Croma says only fast charging"
+  },
+  "Samsung Galaxy S25 Plus": {
+   "checked": "2026-12-26",
+   "note": "Samsung India newsroom gives only a charging result with the 45 W adapter, not the phone's charging watts; Croma does not state watts"
   }
  }
 }

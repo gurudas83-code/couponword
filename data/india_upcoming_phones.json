@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-23",
+  "reviewed_on": "2026-12-26",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
   "models": [
     {
@@ -202,6 +202,65 @@
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
         ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"]
+      ]
+    },
+    {
+      "model_key": "realme|17 ultra",
+      "name": "realme 17 Ultra",
+      "brand": "realme",
+      "launch_label": "India launch date not announced yet",
+      "launch_window": "Date not announced",
+      "summary": "realme's first Ultra phone in its number series, with a cooling fan built in. realme India has shown the design and lists the phone on its website, but has not announced the launch date yet.",
+      "confirmed": [
+        ["India launch", "Confirmed; date not announced"],
+        ["Colours", "Ultra Red, Ultra Silver"],
+        ["Cooling", "Built-in fan"],
+        ["Frame", "Metal"]
+      ],
+      "pending": "realme India has not published the launch date, processor, cameras, battery or memory options yet.",
+      "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["realme India website, New Launch menu (official)", "https://www.realme.com/in/"],
+        ["realme 17 Ultra India design teaser (report)", "https://www.fonearena.com/blog/498786/realme-17-ultra-active-cooling-fan-design-teaser-india.html"],
+        ["realme 17 Ultra India launch confirmed (report)", "https://www.91mobiles.com/hub/realme-17-ultra-india-launch-confirmed/"]
+      ]
+    },
+    {
+      "model_key": "lava|virat v2 5g",
+      "name": "Lava Virat V2 5G",
+      "brand": "Lava",
+      "launch_label": "India launch in January 2027",
+      "launch_window": "January 2027",
+      "summary": "A new 5G phone in Lava's Virat series. Lava has said it will launch in January 2027 and be sold on Flipkart. The exact date is not announced yet.",
+      "confirmed": [
+        ["Launch month", "January 2027"],
+        ["Network", "5G"],
+        ["Where to buy", "Flipkart"]
+      ],
+      "pending": "Lava has not announced the exact launch date or price yet.",
+      "unknown": ["Exact launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["Lava's January 2027 launch announcement (report)", "https://www.91mobiles.com/hub/lava-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-virat-v2-5g-india-launch-announced/"],
+        ["Lava's five-phone launch plan (report)", "https://www.mymobileindia.com/lava-to-launch-five-smartphones-in-india-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-and-virat-v2-5g/"]
+      ]
+    },
+    {
+      "model_key": "lava|virat v2 power",
+      "name": "Lava Virat V2 Power",
+      "brand": "Lava",
+      "launch_label": "India launch in January 2027",
+      "launch_window": "January 2027",
+      "summary": "A new 4G phone in Lava's Virat series. Lava has said it will launch in January 2027 and be sold on Flipkart. The exact date is not announced yet.",
+      "confirmed": [
+        ["Launch month", "January 2027"],
+        ["Network", "4G"],
+        ["Where to buy", "Flipkart"]
+      ],
+      "pending": "Lava has not announced the exact launch date or price yet.",
+      "unknown": ["Exact launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "sources": [
+        ["Lava's January 2027 launch announcement (report)", "https://www.91mobiles.com/hub/lava-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-virat-v2-5g-india-launch-announced/"],
+        ["Lava's five-phone launch plan (report)", "https://www.mymobileindia.com/lava-to-launch-five-smartphones-in-india-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-and-virat-v2-5g/"]
       ]
     }
   ]
