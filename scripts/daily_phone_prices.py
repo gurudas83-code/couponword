@@ -684,9 +684,9 @@ def render_upcoming_card(model, launched):
     missing_html = f'<p class="uc-missing">Not confirmed yet: {", ".join(missing)}</p>' if missing else ""
     segment = f'<span class="uc-chip">{esc(model["segment"])}</span>' if model.get("segment") else ""
     return (
-        f'<article class="uc-card" id="upcoming-{anchor}" data-brand="{esc(_anchor(model["brand"].lower()))}">'
+        f'<article class="uc-card" id="upcoming-{anchor}">'
         f'<div class="uc-card-head">{_date_block(model)}<div class="uc-title">'
-        f'<p class="uc-brand">{esc(model["brand"])}</p>'
+        f'<p class="uc-brand">{esc(model.get("brand", ""))}</p>'
         f'<h3><a href="#details-{anchor}" data-uc-open="details-{anchor}">{esc(model["name"])}</a></h3>'
         f'<span class="uc-badge{" is-launched" if launched else ""}">{esc(status)}</span>{segment}</div></div>'
         f'<dl class="uc-facts" aria-label="{esc(model["name"])} key details">{facts}</dl>{missing_html}'
@@ -728,11 +728,10 @@ def render_upcoming_pamphlet(model, launched):
     else:
         price, full = PRICE_PENDING, ""
     return (
-        f'<dialog class="uc-pamphlet" id="details-{anchor}" aria-labelledby="details-{anchor}-title" '
-        f'data-brand="{esc(_anchor(model["brand"].lower()))}">'
+        f'<dialog class="uc-pamphlet" id="details-{anchor}" aria-labelledby="details-{anchor}-title">'
         f'<a class="uc-close" href="#upcoming-{anchor}" data-uc-close aria-label="Close {esc(name)} details">✕</a>'
         '<div class="uc-cover"><div class="uc-cover-text">'
-        f'<p class="uc-brand">{esc(model["brand"])}</p><h2 id="details-{anchor}-title">{esc(name)}</h2>'
+        f'<p class="uc-brand">{esc(model.get("brand", ""))}</p><h2 id="details-{anchor}-title">{esc(name)}</h2>'
         f'<p class="uc-when"><span>{label}</span><strong>{esc(when)}</strong>{count}</p>{segment}</div>'
         f'<figure class="uc-figure"><img src="{GENERIC_PHONE_ART}" alt="" width="220" height="220" loading="lazy" decoding="async">'
         f'<figcaption>{GENERIC_PHONE_CAPTION}</figcaption></figure></div>'
