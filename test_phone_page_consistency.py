@@ -37,6 +37,28 @@ class PhonePageConsistencyTests(unittest.TestCase):
             self.assertFalse("still appears in that page" in page, route)
             self.assertFalse(row.get("p") and "Current price unavailable" in page, route)
 
+    def test_exact_refresh_keeps_featured_price_with_its_own_pid(self):
+        from python.phone_detail_prices import compact_rechecks
+        checks = compact_rechecks()
+        checked = set()
+        for route, row, page in self.pages:
+            primary = route.removeprefix("/hi")
+            if primary not in checks:
+                continue
+            (amount, store, seen, variant), url, facts = checks[primary]
+            if row.get("p") and row["p"][2] > seen:  # a later source supersedes the saved observation
+                continue
+            checked.add(primary)
+            hero = page.split('class="pc-money', 1)[1].split('class="pc-nav', 1)[0]
+            stores = page.split('<ul class="pc-prices">', 1)[1].split('</ul>', 1)[0]
+            self.assertIn(f'data-check-day="{seen}"', hero, route)
+            self.assertIn(f'₹{amount:,}', hero, route)
+            self.assertIn(variant, hero, route)
+            self.assertIn(url, stores, route)
+            self.assertIn(f'₹{amount:,}', stores, route)
+            self.assertEqual(page.count('data-recheck-fact="1"'), len(facts), route)
+        self.assertTrue(checked)
+
     def test_hindi_a27_does_not_doubt_its_own_updates(self):
         page = next(p for r, _, p in self.pages if r == "/hi/phones/samsung-galaxy-a27-5g/")
         self.assertNotIn("पक्की नहीं हुईं", page)

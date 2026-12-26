@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from python.product_launch_prices import inr
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "india_phone_detail_prices.json"
+RECHECK_DATA = DATA.with_name("phone_detail_rechecks.json")
 OEM = {
     "Apple India": ("www.apple.com", "/in/shop/buy-iphone/iphone-17/"),
     "OPPO India": ("www.oppo.com", "/in/product/"),
@@ -173,3 +174,33 @@ def publish_direct_rechecks(output, css):
             page.write_text(updated, encoding="utf-8")
             touched.append(route)
     return touched
+
+
+@lru_cache(maxsize=1)
+def compact_rechecks():
+    """Exact selected-PID listing checks for the corresponding detail page only."""
+    records = json.loads(RECHECK_DATA.read_text(encoding="utf-8"))
+    result = {}
+    for key, item in records.items():
+        pid = item["pid"]
+        url = f"https://www.flipkart.com/-/p/-?pid={pid}"
+        if (not re.fullmatch(r"(?:[a-z0-9-]+/)*[a-z0-9-]+", key)
+                or not re.fullmatch(r"MOB[A-Z0-9]{13}", pid)
+                or item["url"] != url or type(item["amount"]) is not int
+                or not 0 < item["amount"] < 600000):
+            raise ValueError(f"Unsafe exact phone observation: {key}")
+        date.fromisoformat(item["date"])
+        variant = f'{item["ram"]} GB / {item["storage"]} GB · {item["colour"]}'
+        facts = []
+        for field in ("box", "updates"):
+            if field not in item:
+                continue
+            en, hi, source = item[field]
+            parsed = urlsplit(source)
+            if (not en.strip() or not hi.strip() or parsed.scheme != "https"
+                    or parsed.netloc not in {"www.realme.com", "www.oppo.com", "www.mi.com", "www.flipkart.com"}
+                    or (parsed.netloc == "www.flipkart.com" and source != url)):
+                raise ValueError(f"Unverified fact reference: {key}/{field}")
+            facts.append((en, hi, source))
+        result[f"/phones/{key}/"] = ((item["amount"], "Flipkart", item["date"], variant), url, facts)
+    return result

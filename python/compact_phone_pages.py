@@ -245,6 +245,9 @@ def buttons(row: dict, nodes: list, hi: bool, extra: dict | None = None) -> str:
         listing = (extra or {}).get("listing")
         if not product and store == "Flipkart" == price[1] and listing and listing[0] == price[0]:
             product = listing[1]
+        verified_url = (extra or {}).get("exact_recheck_url")
+        if store == price[1] == "Flipkart" and verified_url:
+            product = verified_url
         url = product or next((u for u in own if not re.search(exact, u)), "") or fallback.get(store, "")
         if not url:
             continue
@@ -318,6 +321,17 @@ def render(old: str, row: dict, route: str, hi: bool, extra: dict | None = None)
     bodies = {k: "".join(map(markup, v)) for k, v in pieces.items()}
     kept = bodies["prices"]
     bodies["prices"] = buttons(row, pieces["prices"], hi, extra) + offer_box(row, hi)
+    if (extra or {}).get("exact_recheck_url"):
+        caveat = ("यह लिस्टिंग का दर्ज भाव है; चेकआउट, PIN, शुल्क और ऑफ़र अलग से जाँचें।" if hi
+                  else "This is the recorded listing price. Check your PIN, fees, offers and final total at the store.")
+        bodies["prices"] += f'<p class="pc-hint">{caveat}</p>'
+    if facts := (extra or {}).get("recheck_facts"):
+        source_label = "स्रोत" if hi else "Source"
+        bodies["specs"] = "".join(
+            f'<p data-recheck-fact="1">{escape(local if hi else english)} '
+            f'<a href="{escape(source, quote=True)}">{source_label}</a></p>'
+            for english, local, source in facts
+        ) + bodies["specs"]
     if kept:
         bodies["prices"] += f'<details class="pc-notes"><summary>{t["notes"]}</summary>{kept}</details>'
     order = ("advice", "specs", "questions", "choose") if hi else ("specs", "advice", "questions", "choose")
@@ -351,7 +365,9 @@ def publish(root: Path) -> int:
     by_route = {row["u"]: row for row in rows}
     rows += [by_route[known] | {"n": name, "u": route} for route, (name, known) in SAME_PHONE.items() if known in by_route and route not in by_route]
     from python.phone_page_consistency import price_extras
+    from python.phone_detail_prices import compact_rechecks
     extras, done = price_extras(root), 0
+    rechecks = compact_rechecks()
     for row in rows:
         if "#" in row["u"]:
             continue
@@ -364,7 +380,15 @@ def publish(root: Path) -> int:
             found = re.search(r"<main\b[^>]*>.*?</main>", page, re.S)
             if not found or 'id="pc-overview"' in page or 'http-equiv="refresh"' in page:
                 continue
-            page = page[:found.start()] + render(found[0], row, route, hi, extras.get(row["u"])) + page[found.end():]
+            selected, extra = row, extras.get(row["u"])
+            if observation := rechecks.get(row["u"]):
+                price, source, facts = observation
+                extra = {**(extra or {}), "recheck_facts": facts}
+                old_price = row.get("p")
+                if not old_price or price[2] >= old_price[2]:
+                    selected = {**row, "p": price}
+                    extra["exact_recheck_url"] = source
+            page = page[:found.start()] + render(found[0], selected, route, hi, extra) + page[found.end():]
             page = page.replace("</head>", RESOURCES + "</head>", 1)
             page = re.sub(r"<body\b", '<body data-pc="1"', page, count=1)
             path.write_text(page, "utf-8")
