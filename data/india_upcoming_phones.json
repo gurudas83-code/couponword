@@ -33,14 +33,15 @@
           ["Updates", "7 OS updates, up to 7 years of security updates from global launch"]
         ]
       },
-      "pending": "Open the full phone page for the dated India price, offers and specifications.",
+      "pending": "The full phone page has the dated India price, store offers and complete specifications.",
       "unknown": ["India 5G band list", "India SAR value"],
       "sources": [
         ["Motorola global product page (official)", "https://www.motorola.com/us/en/motorola-signature/motorola-signature-2027"],
         ["Motorola.in listing (official)", "https://www.motorola.in/smartphones-motorola-signature-27/p?skuId=780"],
         ["Motorola India launch date and chipset teaser (report)", "https://www.thetechoutlook.com/new-release/gadgets-release/mobile/motorola-signature-27-india-launch-set-for-december-9-snapdragon-8-elite-extreme-gen-6-chipset-and-two-colour-options-confirmed/"],
         ["Motorola.in display and variant listing (report)", "https://www.pcquest.com/smartphones/motorola-signature-27-india-launch-date-price-specifications-12839779"]
-      ]
+      ],
+      "page": "/phones/new-india-mobiles/motorola-signature-27/"
     },
     {
       "model_key": "iqoo|16",
@@ -50,12 +51,17 @@
       "launch_label": "India launch 7 Jan 2027",
       "launch_window": "7 Jan 2027",
       "segment": "Flagship",
-      "summary": "iQOO's gaming-focused flagship. iQOO India has confirmed the chipset, the 2K 165 Hz screen and an Amazon India launch on 7 January 2027.",
+      "summary": "iQOO's gaming-focused flagship. iQOO India has confirmed the chipset, the 2K 165 Hz screen, three 50 MP rear cameras and an Amazon India launch on 7 January 2027.",
       "confirmed": [
         ["Launch date", "7 Jan 2027"],
-        ["Processor", "Snapdragon 8 Elite Extreme Gen 6"],
-        ["Display", "2K resolution, 165 Hz"],
+        ["Processor", "Snapdragon 8 Elite Extreme Gen 6 (2 nm)"],
+        ["Gaming chip", "iQOO Supercomputing Chip Q4"],
+        ["Display", "2K resolution, 165 Hz, Samsung M16 panel"],
+        ["Rear cameras", "50 MP main + 50 MP Sony 3x periscope + 50 MP ultrawide"],
+        ["Battery", "8100 mAh"],
         ["Software", "OriginOS 7"],
+        ["Software updates", "5 years of OS updates, 7 years of security updates from the India launch"],
+        ["Colours", "Matrix, Alpha"],
         ["Where to buy", "Amazon India"]
       ],
       "global_specs": {
@@ -72,10 +78,12 @@
           ["Thickness / weight", "8.3–8.55 mm, 222.5–229.8 g (varies by colour)"]
         ]
       },
-      "pending": "India memory options, cameras and battery are not confirmed yet.",
-      "unknown": ["India RAM / storage options", "India cameras and battery", "India price"],
+      "pending": "iQOO India has not published the memory options, charging speed or price yet.",
+      "unknown": ["India RAM / storage options", "Charging speed", "Front camera", "Water and dust rating", "India price"],
       "sources": [
+        ["iQOO India iQOO 16 page (official)", "https://shop.iqoo.com/in/sp/iqoo16"],
         ["iQOO India head sets 7 January launch for iQOO 16 and 16s (report)", "https://gadgets.beebom.com/news/iqoo-16-and-iqoo-16s-india-launch-date-revealed"],
+        ["iQOO 16 and 16s India cameras, battery and software (report)", "https://theopenpress.in/article/iqoo-16-india-launch-january-7-triple-50mp-camera-8100mah-battery"],
         ["iQOO 16 China product page (official)", "https://www.vivo.com.cn/vivo/iqoo16/"],
         ["iQOO 16 Amazon India microsite (report)", "https://www.91mobiles.com/hub/iqoo-16-amazon-microsite-live-india/"],
         ["iQOO display confirmation (report)", "https://www.pcquest.com/smartphones/iqoo-16-india-launch-snapdragon-5ghz-display-price-12856798"]
@@ -89,19 +97,26 @@
       "launch_label": "India launch 7 Jan 2027",
       "launch_window": "7 Jan 2027",
       "segment": "Upper mid-range",
-      "summary": "A lower-priced iQOO 16 sibling. iQOO India's CEO has said it will launch in India alongside the iQOO 16, on 7 January 2027.",
+      "summary": "A smaller, lower-priced iQOO 16 sibling with a 3x periscope camera. It launches in India alongside the iQOO 16 on 7 January 2027.",
       "confirmed": [
         ["Launch date", "7 Jan 2027"],
-        ["India launch", "Alongside the iQOO 16"],
-        ["Processor", "Snapdragon 8-series (exact chip not named)"],
-        ["Battery", "Larger than 7000 mAh"],
-        ["Software updates", "5 years of OS updates (iQOO 16 series)"]
+        ["Processor", "Snapdragon 8s Gen 4"],
+        ["Rear cameras", "50 MP main + 50 MP Sony 3x periscope + 8 MP ultrawide"],
+        ["Zoom", "3x optical, 6x lossless, up to 100x digital"],
+        ["Battery", "7650 mAh typical"],
+        ["Thickness", "7.99 mm"],
+        ["Software", "OriginOS 7"],
+        ["Software updates", "5 years of OS updates, 7 years of security updates from the India launch"],
+        ["Colours", "Vector, Sigma"],
+        ["Where to buy", "Amazon India"]
       ],
-      "pending": "Exact chipset, display, cameras and memory options are not confirmed yet.",
-      "unknown": ["Exact chipset", "Display and cameras", "India RAM / storage options", "India price"],
+      "pending": "iQOO India's page does not state the screen size, charging speed, memory options or price yet.",
+      "unknown": ["Display size and refresh rate", "Charging speed", "India RAM / storage options", "Water and dust rating", "India price"],
       "sources": [
+        ["iQOO India iQOO 16s page (official)", "https://shop.iqoo.com/in/sp/iqoo16s"],
         ["iQOO India head sets 7 January launch for iQOO 16 and 16s (report)", "https://gadgets.beebom.com/news/iqoo-16-and-iqoo-16s-india-launch-date-revealed"],
-        ["iQOO India CEO confirms iQOO 16s (report)", "https://gadgets.beebom.com/news/iqoo-16s-india-launch-confirmed"]
+        ["iQOO India CEO confirms iQOO 16s (report)", "https://gadgets.beebom.com/news/iqoo-16s-india-launch-confirmed"],
+        ["iQOO 16 and 16s India cameras, battery and software (report)", "https://theopenpress.in/article/iqoo-16-india-launch-january-7-triple-50mp-camera-8100mah-battery"]
       ]
     },
     {
@@ -116,9 +131,10 @@
       "confirmed": [
         ["Launch date", "7 Jan 2027"],
         ["Processor", "Snapdragon 8 Elite Gen 6"],
-        ["Display", "6.4-inch main display, plus a back display"],
+        ["Display", "6.4-inch privacy display, plus a rear display (LTPO, 1–120 Hz)"],
         ["Rear cameras", "200 MP Leica main + 200 MP Leica telephoto + 50 MP ultrawide"],
         ["Battery", "6000 mAh silicon-carbon"],
+        ["Screen protection", "Corning Gorilla Glass Victus 2"],
         ["Colour shown in India teaser", "Velvet Red"]
       ],
       "global_specs": {
@@ -151,17 +167,20 @@
       "launch_date": "2027-01-05",
       "launch_label": "India launch 5 Jan 2027",
       "launch_window": "5 Jan 2027",
-      "summary": "A new Redmi Note 17 model with a vegan leather back. Xiaomi India's launch page shows 5 January and two colours, green and red.",
+      "summary": "A new Redmi Note 17 model with a vegan leather back and a 108 MP main camera. Xiaomi India's launch page shows 5 January and two colours, green and red.",
       "confirmed": [
         ["Launch date", "5 Jan 2027"],
+        ["Main camera", "108 MP (printed on the camera module)"],
         ["Colours", "Green, Red"],
-        ["Back finish", "Vegan leather"]
+        ["Back finish", "Vegan leather"],
+        ["Where to buy", "Amazon India"]
       ],
-      "pending": "Processor, display, cameras, battery and memory options are not confirmed yet.",
-      "unknown": ["Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "pending": "Processor, display, battery and memory options are not confirmed yet.",
+      "unknown": ["Processor", "Display", "Ultrawide and front camera", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["Xiaomi India Redmi Note 17 Aura Edition 5G launch page (official)", "https://www.mi.com/in/event/redmi-note-17-aura-edition-5g/"],
-        ["Redmi Note 17 Aura Edition 5G India launch date (report)", "https://themobileindian.com/news/redmi-note-17-aura-edition-5g-india-launch-date-confirmed"]
+        ["Redmi Note 17 Aura Edition 5G India launch date (report)", "https://themobileindian.com/news/redmi-note-17-aura-edition-5g-india-launch-date-confirmed"],
+        ["Redmi Note 17 Aura Edition camera and Amazon listing (report)", "https://www.gizbot.com/mobile/news/redmi-note-17-aura-edition-launches-in-india-on-january-5-check-design-camera-and-expected-specs-130651.html"]
       ]
     },
     {
@@ -170,19 +189,21 @@
       "brand": "OPPO",
       "launch_label": "India launch date not announced yet",
       "launch_window": "Date not announced",
-      "summary": "OPPO India has opened its Reno17 Series launch page and shown the design of the Reno17. It has not announced the launch date yet.",
+      "summary": "OPPO India has opened pre-booking for the Reno17 Series and shown the design of the Reno17. It has not announced the launch date yet.",
       "confirmed": [
         ["India launch", "Confirmed; date not announced"],
         ["Colours", "Wonder Blue, Moonlight White, Cozy Brown"],
         ["Water and dust rating", "IP66, IP68, IP69 and IP69K, stated for the Reno17 Series"],
-        ["Frame", "Aluminium"]
+        ["Frame", "Aluminium"],
+        ["Pre-booking", "Open on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet.",
+      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet. Amazon's pre-reservation window is reported to stay open until 7 January 2027, which is not an announced launch date.",
       "unknown": ["India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
-        ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"]
+        ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
+        ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"]
       ]
     },
     {
@@ -194,14 +215,16 @@
       "summary": "The second phone in OPPO's Reno17 Series for India. OPPO has shown its Wonder Blue version with a 3D floating cat design, but has not announced the launch date yet.",
       "confirmed": [
         ["India launch", "Confirmed as part of the Reno17 Series; date not announced"],
-        ["Colour shown", "Wonder Blue, with a 3D floating cat design"]
+        ["Colour shown", "Wonder Blue, with a 3D floating cat design"],
+        ["Pre-booking", "Open for the Reno17 Series on the OPPO India store and Amazon"]
       ],
-      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet.",
+      "pending": "OPPO India has not published the launch date, processor, cameras, battery or memory options yet. Amazon's pre-reservation window is reported to stay open until 7 January 2027, which is not an announced launch date.",
       "unknown": ["Water and dust rating for this model", "India launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
       "sources": [
         ["OPPO India Reno17 Series launch page (official)", "https://www.oppo.com/in/store/events/reno17_series_launch"],
         ["OPPO India Reno17 Series pre-launch pack terms (official)", "https://www.oppo.com/in/store/events/terms-and-conditions-of-reno17-series-5g-privilege-pack"],
-        ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"]
+        ["OPPO India announcement of the Reno17 Series design (report)", "https://www.mobilityindia.com/oppo-introduces-reno17-series-bringing-industry-first-3d-holoverse-technology-to-smartphone-design/"],
+        ["Reno17 Series pre-reservation on Amazon (report)", "https://gadgets.beebom.com/news/oppo-reno-17-reno-17c-launch-date-in-india-revealed"]
       ]
     },
     {
@@ -231,14 +254,15 @@
       "brand": "Lava",
       "launch_label": "India launch in January 2027",
       "launch_window": "January 2027",
-      "summary": "A new 5G phone in Lava's Virat series. Lava has said it will launch in January 2027 and be sold on Flipkart. The exact date is not announced yet.",
+      "summary": "A new 5G phone in Lava's Virat series with a 6000 mAh battery. Lava has said it will launch in January 2027 and be sold on Flipkart. The exact date is not announced yet.",
       "confirmed": [
         ["Launch month", "January 2027"],
         ["Network", "5G"],
+        ["Battery", "6000 mAh"],
         ["Where to buy", "Flipkart"]
       ],
       "pending": "Lava has not announced the exact launch date or price yet.",
-      "unknown": ["Exact launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "unknown": ["Exact launch date", "Processor", "Display and cameras", "Charging speed", "India RAM / storage options", "India price"],
       "sources": [
         ["Lava's January 2027 launch announcement (report)", "https://www.91mobiles.com/hub/lava-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-virat-v2-5g-india-launch-announced/"],
         ["Lava's five-phone launch plan (report)", "https://www.mymobileindia.com/lava-to-launch-five-smartphones-in-india-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-and-virat-v2-5g/"]
@@ -250,14 +274,16 @@
       "brand": "Lava",
       "launch_label": "India launch in January 2027",
       "launch_window": "January 2027",
-      "summary": "A new 4G phone in Lava's Virat series. Lava has said it will launch in January 2027 and be sold on Flipkart. The exact date is not announced yet.",
+      "summary": "A new 4G phone in Lava's Virat series with a 7000 mAh battery. Lava has said it will launch in January 2027 and be sold on Flipkart. The exact date is not announced yet.",
       "confirmed": [
         ["Launch month", "January 2027"],
         ["Network", "4G"],
+        ["Battery", "7000 mAh"],
+        ["Charging", "18 W wired"],
         ["Where to buy", "Flipkart"]
       ],
       "pending": "Lava has not announced the exact launch date or price yet.",
-      "unknown": ["Exact launch date", "Processor", "Display and cameras", "Battery and charging", "India RAM / storage options", "India price"],
+      "unknown": ["Exact launch date", "Processor", "Display and cameras", "India RAM / storage options", "India price"],
       "sources": [
         ["Lava's January 2027 launch announcement (report)", "https://www.91mobiles.com/hub/lava-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-virat-v2-5g-india-launch-announced/"],
         ["Lava's five-phone launch plan (report)", "https://www.mymobileindia.com/lava-to-launch-five-smartphones-in-india-bold-n4-pro-bold-n4-5g-shark-3-5g-virat-v2-power-and-virat-v2-5g/"]

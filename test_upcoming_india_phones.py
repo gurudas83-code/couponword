@@ -1,5 +1,6 @@
 """Upcoming India phones: confirmed-only data, no prices, automatic move to 'Launched'."""
 import json
+import re
 import sys
 import unittest
 from datetime import datetime
@@ -29,14 +30,36 @@ class UpcomingIndiaPhonesTest(unittest.TestCase):
             self.assertNotIn("₹", json.dumps(model, ensure_ascii=False))
         page = self.render("2026-12-01")
         self.assertNotIn("₹", page)
-        self.assertEqual(page.count("To be provided soon"), 2 * len(self.data["models"]))
+        # Only models without their own dated price page say the price is still to come.
+        self.assertEqual(page.count("Announced at launch"), sum("page" not in m for m in self.data["models"]))
         self.assertIn("Illustration · not a photo of this model", page)
+
+    def test_every_phone_name_opens_a_complete_pamphlet(self):
+        page = self.render("2026-12-26")
+        ids = re.findall(r'<dialog class="uc-pamphlet" id="(details-[a-z0-9-]+)"', page)
+        self.assertEqual(len(ids), len(self.data["models"]))
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(set(re.findall(r'data-uc-open="([^"]+)"', page)), set(ids))
+        for model in self.data["models"]:
+            block = page.split(f'id="details-{watch._anchor(model["model_key"])}"', 1)[1].split("</dialog>", 1)[0]
+            shown = [v for k, v in model["confirmed"] if k not in watch._DATE_LABELS]
+            shown += [v for _, v in (model.get("global_specs") or {}).get("rows", [])] + model.get("unknown", [])
+            for value in shown + [url for _, url in model["sources"]]:
+                self.assertIn(watch.esc(value), block, model["name"])
+
+    def test_schema_and_title_list_only_phones_still_to_launch(self):
+        day = datetime(2026, 12, 26).date()
+        names = [row["name"] for row in watch.render_upcoming_schema(self.data, day)["itemListElement"]]
+        self.assertNotIn("Motorola Signature 27", names)
+        self.assertEqual(len(names), len(self.data["models"]) - 1)
+        self.assertIn("January 2027", watch.upcoming_title(self.data, day))
+        self.assertNotIn("(", watch.upcoming_title(self.data, datetime(2027, 6, 1).date()))
 
     def test_model_moves_to_launched_after_its_date(self):
         before = self.render("2026-12-08")
         after = self.render("2026-12-09")
         self.assertNotIn("Launched in India · December 2026", before)
-        self.assertIn("Upcoming · India launch 9 Dec 2026", before)
+        self.assertIn("Upcoming · 9 Dec 2026", before)
         self.assertIn("Launched in India · December 2026", after)
         self.assertIn("Launched · 9 Dec 2026", after)
 

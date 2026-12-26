@@ -603,7 +603,15 @@ def render_home_watch(output, rows, cards, media, stores, now):
     home.write_text(html.replace(marker, section), encoding="utf-8")
 
 
-TO_BE_PROVIDED = "To be provided soon"
+PRICE_PENDING = "Announced at launch"
+UPCOMING_FACTS = (  # label on the box, matching data labels
+    ("Processor", {"Processor"}),
+    ("Display", {"Display"}),
+    ("Camera", {"Rear cameras", "Main camera"}),
+    ("Battery", {"Battery"}),
+)
+# Launch date is already the headline of the box and the pamphlet.
+_DATE_LABELS = {"Launch date", "Launch month", "India launch"}
 
 
 def _launch_day(model):
@@ -629,106 +637,178 @@ def _source_rows(model):
     return "".join(rows)
 
 
+def _fact(model, labels):
+    """Return (value, from_abroad): the India-confirmed value first, else the launched foreign model's."""
+    for label, value in model["confirmed"]:
+        if label in labels:
+            return value, False
+    for label, value in (model.get("global_specs") or {}).get("rows", []):
+        if label in labels:
+            return value, True
+    return None, False
+
+
+def _fact_html(model, labels):
+    value, abroad = _fact(model, labels)
+    if value is None:
+        return '<span class="uc-muted">Not confirmed</span>'
+    return esc(value) + ('<sup title="From the launched global or China model">†</sup>' if abroad else "")
+
+
+def _date_block(model):
+    day = _launch_day(model)
+    if day:
+        return (f'<time class="uc-date" datetime="{day.isoformat()}"><b>{day.day}</b>'
+                f'<span>{day.strftime("%b")}</span><small>{day.year}</small></time>')
+    month = re.fullmatch(r"([A-Z][a-z]{2})[a-z]* (\d{4})", model.get("launch_window", ""))
+    if month:
+        return f'<span class="uc-date is-month"><b>{month[1]}</b><small>{month[2]}</small></span>'
+    return '<span class="uc-date is-open"><b>TBA</b><small>Date</small></span>'
+
+
+def _spec_boxes(rows):
+    return "".join(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>' for label, value in rows)
+
+
 def render_upcoming_card(model, launched):
-    key = model["model_key"]
+    """One compact box per phone. Its name opens the full pamphlet."""
+    anchor = _anchor(model["model_key"])
+    day = _launch_day(model)
+    status = f"Launched · {_day_label(day)}" if launched else f'Upcoming · {model.get("launch_window") or model["launch_label"]}'
+    known = [(label, _fact_html(model, labels)) for label, labels in UPCOMING_FACTS if _fact(model, labels)[0]]
+    # A phone with little announced shows what its maker did confirm, not a wall of empty boxes.
+    main = set().union(*(labels for _, labels in UPCOMING_FACTS))
+    known += [(esc(label), esc(value)) for label, value in model["confirmed"] if label not in main | _DATE_LABELS]
+    facts = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in known[:4])
+    missing = [label.lower() for label, labels in UPCOMING_FACTS if _fact(model, labels)[0] is None]
+    missing_html = f'<p class="uc-missing">Not confirmed yet: {", ".join(missing)}</p>' if missing else ""
+    segment = f'<span class="uc-chip">{esc(model["segment"])}</span>' if model.get("segment") else ""
+    return (
+        f'<article class="uc-card" id="upcoming-{anchor}" data-brand="{esc(_anchor(model["brand"].lower()))}">'
+        f'<div class="uc-card-head">{_date_block(model)}<div class="uc-title">'
+        f'<p class="uc-brand">{esc(model["brand"])}</p>'
+        f'<h3><a href="#details-{anchor}" data-uc-open="details-{anchor}">{esc(model["name"])}</a></h3>'
+        f'<span class="uc-badge{" is-launched" if launched else ""}">{esc(status)}</span>{segment}</div></div>'
+        f'<dl class="uc-facts" aria-label="{esc(model["name"])} key details">{facts}</dl>{missing_html}'
+        f'<span class="uc-open" aria-hidden="true">See full details</span></article>'
+    )
+
+
+def render_upcoming_pamphlet(model, launched):
+    """Everything known about one phone, as a dialog that also works as a plain #link without JavaScript."""
     name = model["name"]
-    anchor = _anchor(key)
+    anchor = _anchor(model["model_key"])
     day = _launch_day(model)
     if launched:
-        badge = f'<span class="uc-badge is-launched">Launched · {esc(_day_label(day))}</span>'
+        when, label = _day_label(day), "Launched in India"
+    elif day:
+        when, label = _day_label(day), "India launch"
     else:
-        badge = f'<span class="uc-badge">Upcoming · {esc(model["launch_label"])}</span>'
+        when, label = model.get("launch_window") or model["launch_label"], "India launch"
+    count = (f'<span class="uc-count" data-uc-launch="{day.isoformat()}" hidden></span>' if day and not launched else "")
     segment = f'<span class="uc-chip">{esc(model["segment"])}</span>' if model.get("segment") else ""
-    summary = f'<p class="uc-summary">{esc(model["summary"])}</p>' if model.get("summary") else ""
-    confirmed = "".join(
-        f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>' for label, value in model["confirmed"]
-    )
+    confirmed = [row for row in model["confirmed"] if row[0] not in _DATE_LABELS]
     global_specs = model.get("global_specs")
     global_html = ""
     if global_specs:
-        rows = "".join(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>' for label, value in global_specs["rows"])
         src_label, src_url = global_specs["source"]
         global_html = (
-            '<details class="uc-global"><summary><span>Full specs of the launched model</span>'
-            f'<small>{esc(global_specs["label"])} · the India model may differ</small></summary>'
-            f'<dl class="uc-specs">{rows}</dl>'
-            f'<p class="uc-fine">Source: <a href="{esc(src_url)}" rel="noopener" target="_blank">{esc(src_label)}</a>. '
-            'These are not India-confirmed specifications.</p></details>'
+            '<section class="uc-block is-abroad"><h3>Specs of the model sold abroad</h3>'
+            f'<p class="uc-fine">{esc(global_specs["label"])}. The India model may differ, so these are not India-confirmed.</p>'
+            f'<dl class="uc-specs">{_spec_boxes(global_specs["rows"])}</dl>'
+            f'<p class="uc-fine">Source: <a href="{esc(src_url)}" rel="noopener" target="_blank">{esc(src_label)}</a></p></section>'
         )
-    unknown = "".join(f'<li>{esc(item)}</li>' for item in model.get("unknown", []))
-    unknown_html = (f'<div class="uc-unknown"><h4>Not confirmed for India yet</h4><ul>{unknown}</ul></div>') if unknown else ""
+    unknown = "".join(f"<li>{esc(item)}</li>" for item in model.get("unknown", []))
+    unknown_html = (f'<section class="uc-block"><h3>Not confirmed for India yet</h3><ul class="uc-unknown">{unknown}</ul></section>'
+                    if unknown else "")
+    page = model.get("page")
+    if page:
+        price = f'<a href="{esc(page)}">See the dated India price</a>'
+        full = f'<a class="uc-btn" href="{esc(page)}">Open the full {esc(name)} page</a>'
+    else:
+        price, full = PRICE_PENDING, ""
     return (
-        f'<article class="uc-card" id="upcoming-{anchor}">'
-        '<div class="uc-card-head">'
-        f'<figure class="uc-figure"><img src="{GENERIC_PHONE_ART}" '
-        f'alt="" width="220" height="220" loading="lazy" decoding="async"><figcaption>{GENERIC_PHONE_CAPTION}</figcaption></figure>'
-        f'<div class="uc-title">{badge}<h3>{esc(name)}</h3>{segment}{summary}</div></div>'
-        f'<h4 class="uc-label">Confirmed for India so far:</h4>'
-        f'<dl class="uc-specs uc-confirmed" aria-label="{esc(name)} confirmed details">{confirmed}</dl>'
-        '<dl class="uc-commerce">'
-        f'<div><dt>Price</dt><dd>{TO_BE_PROVIDED}</dd></div>'
-        f'<div><dt>Inventory / stock</dt><dd>{TO_BE_PROVIDED}</dd></div></dl>'
-        f'{global_html}{unknown_html}'
-        f'<p class="uc-pending">{esc(model["pending"])}</p>'
-        f'<div class="uc-sources"><h4>Sources</h4><ul>{_source_rows(model)}</ul></div></article>'
+        f'<dialog class="uc-pamphlet" id="details-{anchor}" aria-labelledby="details-{anchor}-title" '
+        f'data-brand="{esc(_anchor(model["brand"].lower()))}">'
+        f'<a class="uc-close" href="#upcoming-{anchor}" data-uc-close aria-label="Close {esc(name)} details">✕</a>'
+        '<div class="uc-cover"><div class="uc-cover-text">'
+        f'<p class="uc-brand">{esc(model["brand"])}</p><h2 id="details-{anchor}-title">{esc(name)}</h2>'
+        f'<p class="uc-when"><span>{label}</span><strong>{esc(when)}</strong>{count}</p>{segment}</div>'
+        f'<figure class="uc-figure"><img src="{GENERIC_PHONE_ART}" alt="" width="220" height="220" loading="lazy" decoding="async">'
+        f'<figcaption>{GENERIC_PHONE_CAPTION}</figcaption></figure></div>'
+        f'<div class="uc-body"><p class="uc-summary">{esc(model.get("summary", ""))}</p>'
+        '<section class="uc-block is-confirmed"><h3>Confirmed for India</h3>'
+        f'<dl class="uc-specs">{_spec_boxes(confirmed)}<div class="is-price"><dt>India price</dt><dd>{price}</dd></div></dl></section>'
+        f'{global_html}{unknown_html}<p class="uc-pending">{esc(model["pending"])}</p>'
+        f'<section class="uc-block"><h3>Sources</h3><ul class="uc-sources">{_source_rows(model)}</ul></section>'
+        f'<div class="uc-actions">{full}<button type="button" class="uc-btn is-plain" data-uc-print>Print or save as PDF</button>'
+        f'<button type="button" class="uc-btn is-plain" data-uc-share="{esc(name)}">Share</button></div></div></dialog>'
     )
 
 
-def _glance_value(model, labels):
-    for label, value in model["confirmed"]:
-        if label in labels:
-            return esc(value)
-    for label, value in (model.get("global_specs") or {}).get("rows", []):
-        if label in labels:
-            return esc(value) + '<sup title="From the launched global or China model">†</sup>'
-    return '<span class="uc-muted">Not confirmed</span>'
-
-
-def render_upcoming_page(upcoming, reviewed, now):
-    """Upcoming models first; once the launch date passes a model moves to a 'Launched in <month>' section."""
-    today = now.date()
+def _upcoming_groups(upcoming, today):
+    """Split into (waiting, launched). Exact dates first, then a known month, then no date; ties keep the reviewed order."""
     models = upcoming["models"]
     launched = [m for m in models if _launch_day(m) and _launch_day(m) <= today]
-    # Dated launches first, soonest first; undated ones keep the reviewed order in the data file.
     waiting = sorted((m for m in models if m not in launched),
-                     key=lambda m: (_launch_day(m) is None, _launch_day(m) or today, models.index(m)))
+                     key=lambda m: (_launch_day(m) is None, _launch_day(m) or today,
+                                    m.get("launch_window") == "Date not announced", models.index(m)))
+    return waiting, launched
+
+
+def upcoming_title(upcoming, today):
+    """Name the month of the next dated launch, so the title never promises a month with nothing in it."""
+    dated = [m for m in _upcoming_groups(upcoming, today)[0] if _launch_day(m)]
+    month = f' ({_launch_day(dated[0]).strftime("%B %Y")})' if dated else ""
+    return f"Upcoming Phones in India{month}: Launch Dates and Specs"
+
+
+def render_upcoming_page(upcoming, reviewed, now, output=None):
+    """Upcoming models first; once the launch date passes a model moves to a 'Launched in <month>' section."""
+    today = now.date()
+    waiting, launched = _upcoming_groups(upcoming, today)
     reviewed_on = _day_label(datetime.fromisoformat(upcoming["reviewed_on"]))
     dated = [m for m in waiting if _launch_day(m)]
     next_up = (f'<strong>{esc(dated[0]["name"])}</strong><span>{esc(_day_label(_launch_day(dated[0])))}</span>'
                if dated else '<strong>No date announced</strong><span>Watching for dates</span>')
     page = (
         '<header class="uc-hero"><p class="uc-kicker">India · launch tracker</p>'
-        '<h1>Upcoming Phones in India · New Arrivals</h1>'
-        '<p>We list a phone as upcoming only when its manufacturer confirms an India launch. '
-        'Each card shows the details confirmed for India so far, and separately the maker’s own specs for the model already sold abroad. '
-        'Price and stock are added after the India launch, once a matching in-stock listing is verified.</p>'
+        f'<h1>{esc(upcoming_title(upcoming, today))}</h1>'
+        '<p>Only phones whose maker has confirmed an India launch. Tap a phone’s name to open its full details: '
+        'what is confirmed for India, the specs of the model sold abroad, what is still unknown, and every source.</p>'
         '<dl class="uc-stats">'
         f'<div><dt>Upcoming</dt><dd><strong>{len(waiting)}</strong><span>India-confirmed phones</span></dd></div>'
         f'<div><dt>Next launch</dt><dd>{next_up}</dd></div>'
         f'<div><dt>Last reviewed</dt><dd><strong>{esc(reviewed_on)}</strong><span>Sources re-checked</span></dd></div></dl></header>'
     )
     if waiting:
+        slots = {}
+        for model in waiting:
+            slots.setdefault(model.get("launch_window") or model["launch_label"], []).append(model)
         steps = "".join(
-            f'<li><span class="uc-when">{esc(model.get("launch_window") or model["launch_label"])}</span>'
-            f'<a href="#upcoming-{_anchor(model["model_key"])}">{esc(model["name"])}</a></li>'
-            for model in waiting
+            f'<li>{_date_block(items[0])}<div><p class="uc-when-label">{esc(slot)}</p><p>'
+            + "".join(f'<a href="#details-{_anchor(m["model_key"])}" data-uc-open="details-{_anchor(m["model_key"])}">{esc(m["name"])}</a>'
+                      for m in items) + '</p></div></li>'
+            for slot, items in slots.items()
         )
-        page += f'<nav class="uc-timeline" aria-label="Launch timeline"><h2>Launch timeline</h2><ol>{steps}</ol></nav>'
+        page += f'<nav class="uc-timeline" aria-label="Launch calendar"><h2>Launch calendar</h2><ol>{steps}</ol></nav>'
         page += ('<section class="uc-section" id="upcoming" aria-labelledby="upcoming-title">'
                  f'<h2 id="upcoming-title">Upcoming in India <small>({len(waiting)})</small></h2>'
-                 '<div class="uc-grid">' + "".join(render_upcoming_card(m, False) for m in waiting) + '</div></section>')
-        rows = "".join(
-            f'<tr><th scope="row"><a href="#upcoming-{_anchor(m["model_key"])}">{esc(m["name"])}</a></th>'
-            f'<td>{esc(m.get("launch_window") or m["launch_label"])}</td>'
-            f'<td>{_glance_value(m, {"Processor"})}</td><td>{_glance_value(m, {"Display"})}</td>'
-            f'<td>{_glance_value(m, {"Battery"})}</td><td>{_glance_value(m, {"Charging"})}</td></tr>'
-            for m in waiting
-        )
-        page += ('<section class="uc-section uc-glance" aria-labelledby="glance-title"><h2 id="glance-title">At a glance</h2>'
-                 '<div class="table-wrap"><table><thead><tr><th>Phone</th><th>India launch</th><th>Processor</th>'
-                 '<th>Display</th><th>Battery</th><th>Charging</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+                 '<div class="uc-grid">' + "".join(render_upcoming_card(m, False) for m in waiting) + '</div>'
                  '<p class="uc-fine">† From the maker’s page for the model already launched abroad; the India model may differ. '
                  'Unmarked values are confirmed for India.</p></section>')
+        rows = "".join(
+            f'<tr><th scope="row"><a href="#details-{_anchor(m["model_key"])}" data-uc-open="details-{_anchor(m["model_key"])}">{esc(m["name"])}</a></th>'
+            f'<td>{esc(m.get("launch_window") or m["launch_label"])}</td>'
+            + "".join(f'<td>{_fact_html(m, labels)}</td>' for _, labels in UPCOMING_FACTS)
+            + f'<td>{_fact_html(m, {"Charging"})}</td><td>{_fact_html(m, {"Where to buy"})}</td></tr>'
+            for m in waiting
+        )
+        page += ('<section class="uc-section uc-glance" aria-labelledby="glance-title"><h2 id="glance-title">Compare upcoming phones</h2>'
+                 '<div class="table-wrap" tabindex="0" role="region" aria-labelledby="glance-title"><table><thead><tr>'
+                 + "".join(f'<th scope="col">{label}</th>' for label in
+                           ("Phone", "India launch", *(name for name, _ in UPCOMING_FACTS), "Charging", "Where to buy"))
+                 + '</tr></thead><tbody>' + rows + '</tbody></table></div></section>')
     else:
         page += '<p>No confirmed upcoming models are listed right now.</p>'
     by_month = {}
@@ -739,31 +819,40 @@ def render_upcoming_page(upcoming, reviewed, now):
         page += (f'<section class="uc-section" id="{section_id}" aria-labelledby="{section_id}-title">'
                  f'<h2 id="{section_id}-title">Launched in India · {esc(month)} <small>({len(items)})</small></h2>'
                  '<div class="uc-grid">' + "".join(render_upcoming_card(m, True) for m in items) + '</div></section>')
+
+    def reviewed_name(row):
+        slug = _anchor(row["name"].lower())
+        if output is not None and (Path(output) / "phones" / slug / "index.html").is_file():
+            return f'<a href="/phones/{slug}/">{esc(row["name"])}</a>'
+        return esc(row["name"])
+
     entries = "".join(
-        f'<li><strong>{esc(row["name"])}</strong><span>{esc(row["note"])}</span>'
-        f'<a href="{esc(row["source"])}">Official source</a></li>'
+        f'<li><strong>{reviewed_name(row)}</strong><span>{esc(row["note"])}</span>'
+        f'<a class="uc-fine" href="{esc(row["source"])}" rel="noopener">Official source</a></li>'
         for row in reviewed
     )
     page += (
-        '<section class="uc-section uc-checked"><h2>India launch status checked</h2>'
-        '<p>These models already launched in 2026 and have been removed from the price watch selection.</p>'
-        f'<ul>{entries}</ul><p><a class="uc-more" href="{ROUTE}">See the India Top 30 phone price watch →</a></p></section>'
+        '<section class="uc-section uc-checked"><h2>Already launched in 2026</h2>'
+        '<p>Searching for one of these? They are no longer upcoming in India.</p>'
+        f'<ul>{entries}</ul><p class="uc-links"><a class="uc-more" href="/phones/new-india-mobiles/">New phones in India</a>'
+        f'<a class="uc-more" href="{ROUTE}">India Top 30 phone prices</a></p></section>'
     )
-    return page, bool(models)
+    page += "".join(render_upcoming_pamphlet(m, m in launched) for m in waiting + launched)
+    return page, bool(upcoming["models"])
 
 
-def render_upcoming_schema(upcoming):
+def render_upcoming_schema(upcoming, today):
+    waiting, _ = _upcoming_groups(upcoming, today)
     return {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Upcoming phones in India",
         "itemListElement": [
             {"@type": "ListItem", "position": index, "name": model["name"],
-             "url": "https://coupon-world.in" + UPCOMING_ROUTE + "#upcoming-" + re.sub(r"[^a-z0-9]+", "-", model["model_key"]).strip("-")}
-            for index, model in enumerate(upcoming["models"], 1)
+             "url": "https://coupon-world.in" + UPCOMING_ROUTE + "#details-" + _anchor(model["model_key"])}
+            for index, model in enumerate(waiting, 1)
         ],
     }
-
 
 
 def _gap_timestamp(raw):
@@ -1060,16 +1149,17 @@ def publish(output, snapshot_path=None):
     upcoming = json.loads((ROOT / "data/india_upcoming_phones.json").read_text(encoding="utf-8"))
     if {row["model_key"] for row in upcoming["models"]} & ({row["model_key"] for row in rows} | {row["model_key"] for row in reviewed}):
         raise ValueError("Upcoming phones cannot also appear in the price watch or launch review")
-    launch_page, has_upcoming = render_upcoming_page(upcoming, reviewed, now)
+    launch_page, has_upcoming = render_upcoming_page(upcoming, reviewed, now, output)
     target = output / UPCOMING_ROUTE.lstrip("/") / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    html = doc("Upcoming Phones in India · New Arrivals",
-               "Manufacturer-confirmed upcoming phones for India, with launch dates and the specifications confirmed so far.",
-               UPCOMING_ROUTE, launch_page, render_upcoming_schema(upcoming))
+    html = doc(upcoming_title(upcoming, now.date()),
+               "Phones confirmed for India, with launch dates, processor, display, camera and battery. "
+               "See what each maker has confirmed and what is still unknown.",
+               UPCOMING_ROUTE, launch_page, render_upcoming_schema(upcoming, now.date()))
     if not has_upcoming:
         # With nothing tracked, the page is only a status note: keep it out of the index.
         html = html.replace('name="robots" content="index,follow"', 'name="robots" content="noindex,follow"', 1)
-    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/upcoming-india.css?v=tracker-v1">\n</head>'), encoding="utf-8")
+    target.write_text(html.replace("</head>", '<link rel="stylesheet" href="/assets/upcoming-india.css?v=pamphlet-v1"><script defer src="/assets/upcoming-india.js?v=pamphlet-v1"></script>\n</head>'), encoding="utf-8")
 
     # The price watch is indexable, linked from the homepage and a useful entry
     # point. Keep it in the generated sitemap so the indexability audit does not
