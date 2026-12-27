@@ -46,7 +46,7 @@ def page(title: str, description: str, canonical: str, body: str, schema: dict) 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta name="robots" content="index,follow"><link rel="canonical" href="{e(canonical)}">
-<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":"))}</script>{STYLE}</head>
 <body><header class="top"><div class="wrap"><a href="{SITE}/">Coupon World</a> · <a href="{SITE}/phones/">Phones</a> · <a href="{SITE}/compare/">Compare</a></div></header>
 <main class="wrap">{body}</main><footer class="wrap"><p><a href="{SITE}/">Coupon World</a> · Source-linked research; prices and availability can change.</p></footer></body></html>"""

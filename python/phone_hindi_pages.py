@@ -211,7 +211,7 @@ def doc(title: str, desc: str, path: str, en_path: str, main: str,
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
-<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228">
 <script type="application/ld+json">{jsonld}</script>{faq_jsonld}</head>
 <body><a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header><nav aria-label="मुख्य नेविगेशन"><a class="brand" href="/">Coupon World</a>

@@ -69,7 +69,9 @@ class PublicProductArtwork(unittest.TestCase):
                     self.assertNotIn(PHONE_ART, content)
                     self.assertIn('class="cw-final-highlights"', content)
                 else:
-                    self.assertIn(GENERIC_CAPTION, content)
+                    # Hindi pages say the same thing in Hindi, as visible text.
+                    hindi = "समझाने वाली तस्वीर · इस मॉडल की असली फ़ोटो नहीं"
+                    self.assertIn(hindi if route.startswith("hi/") else GENERIC_CAPTION, content)
                 parser = ArtworkMarkup()
                 parser.feed(content)
                 for path in set(parser.images):

@@ -726,8 +726,8 @@
     if (tiles.length < 2) return "";
     return '<div class="spec-tiles">' + tiles.map(function (t) {
       return '<div class="spec-tile"><span class="spec-tile-label">' + specIcon(t[0]) + escapeHtml(t[1]) + '</span>' +
-        '<strong title="' + escapeHtml(t[2]) + '">' + escapeHtml(specShort(t[2], 24)) + '</strong>' +
-        (t[3] ? '<small title="' + escapeHtml(t[3]) + '">' + escapeHtml(specTileNote(t[0], specShort(t[3], 30))) + '</small>' : '') + '</div>';
+        '<strong title="' + escapeHtml(t[2]) + '">' + escapeHtml(specShort(t[2], 48)) + '</strong>' +
+        (t[3] ? '<small title="' + escapeHtml(t[3]) + '">' + escapeHtml(specTileNote(t[0], specShort(t[3], 60))) + '</small>' : '') + '</div>';
     }).join("") + '</div>';
   }
   function specBadges(entries) {
