@@ -24,9 +24,9 @@ RECHECKED |= dict.fromkeys((
     'oppo|f31 pro plus', 'oppo|find x9 5g', 'oppo|k13 5g', 'oppo|reno 11 pro',
     'page|iqoo-z10-lite-5g', 'page|oppo-find-x9-ultra', 'page|poco-x8-pro', 'page|redmi-note-17-pro-5g',
     'page|redmi-note-17-pro-max-5g', 'page|vivo-v80-fe', 'poco|f7', 'realme|13 pro plus',
-    'realme|p4s lite', 'redmi|17c 5g', 'samsung|galaxy f70 5g', 'vivo|s2 fe',
+    'realme|p4s lite', 'redmi|17c 5g', 'samsung|galaxy f70 5g',
     'vivo|v80', 'vivo|x500 pro max',
-), "2026-12-25")
+), "2026-12-25") | {"vivo|s2 fe": "2026-12-26"}
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 

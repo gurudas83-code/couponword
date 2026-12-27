@@ -78,6 +78,10 @@ class RecentIndiaPhonesTests(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             for model in ("Samsung Galaxy F70 5G", "REDMI 17C 5G", "realme P4s Lite"):
                 self.assertIn(model, html)
+            from python.phone_public_price_checks import get as recorded
+            for card in payload["model_cards"]:
+                if (listing := recorded(card["model_key"])) and card["model_key"] != "motorola|signature 27":
+                    self.assertIn(f'pid={listing[-1]}', html, card["model_key"])
             self.assertIn('rel="canonical"', html)
             self.assertEqual(html.count("AI-generated illustration · not a photo of this model"), 7)
             self.assertEqual(html.count("In-store photo taken by Coupon World"), 8)
