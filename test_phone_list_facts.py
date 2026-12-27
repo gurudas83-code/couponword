@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from python.phone_list_facts import complete, read
-from python.site_flow import _key
+from python.site_flow import _headline_facts, _key
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
@@ -41,6 +41,14 @@ class ReaderTests(unittest.TestCase):
 
     def test_a_recorded_number_is_never_replaced(self):
         self.assertEqual(complete({"s": {"mah": 5000}, "x": {"Battery": "6000 mAh"}}, [], [])["mah"], 5000)
+
+    def test_an_amazon_source_is_tagged_and_marked_sponsored(self):
+        card = '<ul class="repo-facts"><li><span>Battery</span> 6,000 mAh</li></ul>'
+        row = {"s": {"mah": 6000}}
+        amazon = _headline_facts(card, row, "https://www.amazon.in/dp/B0HMRW4MT9")
+        self.assertIn('href="https://www.amazon.in/dp/B0HMRW4MT9?tag=guru07cc-21" rel="sponsored nofollow noopener noreferrer">amazon.in</a>', amazon)
+        maker = _headline_facts(card, row, "https://www.samsung.com/in/x/")
+        self.assertIn('href="https://www.samsung.com/in/x/" rel="nofollow noopener noreferrer">samsung.com</a>', maker)
 
     def test_4g_and_5g_phones_with_one_name_stay_apart(self):
         self.assertNotEqual(_key("Lava Bold N2"), _key("Lava Bold N2 5G"))
