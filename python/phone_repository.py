@@ -402,6 +402,7 @@ CSS = """.repo{max-width:1180px;margin:0 auto;padding:1.25rem}
 .repo-facts span{color:#5b6b78;display:inline-block;min-width:92px}
 .repo-price{font-size:.85rem;margin:0;color:#1f6b3a}
 .repo-price small{color:#5b6b78}
+.repo-gone{font-size:.85rem;line-height:1.5;margin:0;color:#5b4636}
 .repo-open{margin-top:auto;font-weight:600;font-size:.9rem}
 .repo-note{margin-top:2rem;color:#5b6b78}
 """

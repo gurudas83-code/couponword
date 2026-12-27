@@ -205,6 +205,8 @@ def _hindi_card(card: str, root: Path) -> str:
         return '<p class="repo-price">' + " · ".join(filter(None, parts)) + "। आज का दाम दुकान पर देखें।</p>"
 
     card = re.sub(r'<p class="repo-price".*?</p>', price, card, flags=re.S)
+    card = (card.replace("Sold out: last listed at", "अभी बिक चुका है। पिछली बार लिखा दाम:").replace(" GB storage ·", " GB स्टोरेज ·")
+            .replace(">Flipkart listing</a>", ">Flipkart</a>").replace("25 Dec 2026</time></p>", "25 दिसंबर 2026</time></p>"))
 
     # Phones that so far have only a short Hindi sheet.
     name = re.search(r'id="([^"]+)"', card).group(1)

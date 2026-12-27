@@ -333,7 +333,7 @@ def _hub(cards: list[dict]) -> str:
         '<p class="cr-crumb"><a href="/">Home</a> / <a href="/phones/">Phones</a> / New India research</p>'
         '<section class="cr-hero"><p class="cr-eyebrow">INDIA SMARTPHONE RESEARCH · NOVEMBER 2026</p>'
         f'<h1>{len(cards)} additional India smartphones — official manufacturer sources</h1>'
-        '<p>These are additional model-family research records beyond the original 232 phones, '
+        '<p>Phones added after our first list, '
         'with model-by-model specifications, buying notes, comparisons and retailer links.</p>'
         '<p>Manufacturer-stated specifications are linked to their evidence pages. '
         'Coverage varies by model; missing details must not be inferred. No independent '

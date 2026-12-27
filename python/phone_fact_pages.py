@@ -134,7 +134,7 @@ def _shell(hi: bool, route: str, twin: str, title: str, description: str, body: 
     note = ("As an Amazon Associate I earn from qualifying purchases." if not hi else "Amazon Associate के तौर पर योग्य ख़रीद से हमें कमाई होती है। As an Amazon Associate I earn from qualifying purchases.")
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">'
-            f'<link rel="canonical" href="{SITE + route}">{alternates}<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">{CSS}'
+            f'<link rel="canonical" href="{SITE + route}">{alternates}<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228">{CSS}'
             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script></head>'
             f'<body><main id="main" class="pf {"pf-hi" if hi else "pf-en"}">{body}</main><footer class="pf-foot"><p>{note}</p></footer></body></html>')
 
@@ -275,7 +275,7 @@ UP = {"mah": ("A bigger battery than most: {v} mAh, more than {k} of the other {
 DOWN = {"mah": ("The battery is on the small side at {v} mAh: {k} of the other {n} phones {where} carry more.", "बैटरी {v} mAh की है; {where} {n} में से {k} फ़ोनों में इससे बड़ी मिलती है।"),
         "w": ("Charging tops out at {v} W, while {k} of {n} others {where} accept more.", "चार्जिंग {v} W पर रुक जाती है; {where} {n} में से {k} फ़ोन इससे ज़्यादा लेते हैं।"),
         "hz": ("At {v} Hz the screen is less smooth on paper than {k} of the {n} others {where}.", "स्क्रीन {v} Hz की है, जबकि {where} {n} में से {k} फ़ोनों में इससे ज़्यादा है।"),
-        "front": ("The selfie camera is {v} MP; {k} of {n} phones {where} list a higher count.", "सेल्फी कैमरा {v} MP का ही है; {where} {n} में से {k} फ़ोनों में ज़्यादा MP हैं।"),
+        "front": ("The selfie camera is {v} MP; {k} of {n} phones {where} have a higher count.", "सेल्फी कैमरा {v} MP का ही है; {where} {n} में से {k} फ़ोनों में ज़्यादा MP हैं।"),
         "sec": ("Security updates are promised for {v} years, and {k} of {n} phones {where} do better.", "सिक्योरिटी अपडेट {v} साल का है; {where} {n} में से {k} फ़ोन इससे ज़्यादा देते हैं।")}
 
 

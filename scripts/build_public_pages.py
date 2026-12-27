@@ -943,6 +943,8 @@ def build(output: Path) -> Path:
     # The homepage in the same tap-to-open boxes, once all its parts are final.
     from python.home_boxes import publish as publish_home_boxes
     print("Homepage boxes:", publish_home_boxes(output))
+    from python.page_tidy import publish as tidy_pages
+    print("Pages tidied:", tidy_pages(output))
     _validate_public_content(output)
     return output
 

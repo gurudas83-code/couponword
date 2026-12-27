@@ -478,7 +478,7 @@ def html_doc(title: str, description: str, path: str, body: str, structured: dic
 <script defer src="/assets/discovery-analytics.js?v=20261104"></script>
 <link rel="stylesheet" href="/assets/phone-guides.css?v=compact-catalogue-20261205">
 <link rel="stylesheet" href="/assets/page-feedback.css?v=20261112">
-<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261207">
+<link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228">
 <link rel="stylesheet" href="/assets/cw-phone-guide.css?v=20261208">
 {hub_assets}
 <style>

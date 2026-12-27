@@ -943,6 +943,14 @@
   "Samsung Galaxy S25 Plus": {
    "checked": "2026-12-26",
    "note": "Samsung India newsroom gives only a charging result with the 45 W adapter, not the phone's charging watts; Croma does not state watts"
+  },
+  "Lava Virat V1": {
+   "checked": "2026-12-27",
+   "note": "lavamobiles.com did not open; the Flipkart listing does not state the refresh rate"
+  },
+  "Lava Virat V1 Pro 5G": {
+   "checked": "2026-12-27",
+   "note": "lavamobiles.com did not open; the Flipkart listing says only quick charging and gives no watts"
   }
  }
 }

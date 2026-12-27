@@ -146,6 +146,16 @@ def _price(markup: str, observations: list, chooser: dict | None) -> list | None
     return min((row for row in found if row[2] == newest), key=lambda row: row[0])
 
 
+def _store_checks() -> dict[str, list]:
+    """Dated store checks kept for the 5G answers, so lists and phone pages never show an older amount than those answers."""
+    from python.fiveg_30000_evidence import OBSERVED
+    saved = json.loads((Path(__file__).resolve().parents[1] / "data/under_30000_store_checks.json").read_text(encoding="utf-8"))
+    away = set(saved["not_at_pin"]["keys"]) | set(saved["unavailable"])
+    found = {key: [price, "Flipkart", "2026-12-13", f"{ram} GB RAM / {storage} GB"] for key, (price, ram, storage, *_) in OBSERVED.items() if key not in away}
+    found |= {key: [c["price"], c["store"], c["date"], f'{c["ram"]} GB RAM / {c["storage"]} GB'] for key, c in saved["checks"].items() if key not in away}
+    return found
+
+
 def _sheet(markup: str) -> dict[str, str]:
     """Every published specification row on a phone's own page."""
     rows = {}
@@ -219,7 +229,7 @@ def collect(output: Path) -> dict:
         if amount and day and store:
             listed[anchor] = [int(amount.group(1).replace(",", "")), store.group(1), day.group(0), variant.group(0) if variant else ""]
 
-    phones = []
+    phones, checks = [], _store_checks()
     for key, entry in sorted(directory.items()):
         url = entry["url"]
         own = "#" not in url
@@ -234,8 +244,9 @@ def collect(output: Path) -> dict:
         price = _price(markup, observations.get(key, []), chooser.get(entry["name"]))
         shown = listed.get(re.sub(r"[^a-z0-9]+", "-", entry["name"].lower().replace("+", " plus ")).strip("-"))
         # One rule everywhere: the newest check, and the lowest price of that day.
-        if shown and (not price or (shown[2], -shown[0]) > (price[2], -price[0])):
-            price = shown
+        for other in (shown, checks.get(key)):
+            if other and (not price or (other[2], -other[0]) > (price[2], -price[0])):
+                price = other
         if price:
             row["p"] = price
         if own:

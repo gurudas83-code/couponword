@@ -11,7 +11,7 @@ import html
 import re
 from urllib.parse import urlsplit
 
-CSS_HREF = "/assets/cw-spec-sheet.css?v=20261207"
+CSS_HREF = "/assets/cw-spec-sheet.css?v=20261228"
 
 GROUPS = (
     ("performance", "Performance", "परफ़ॉर्मेंस",
@@ -171,10 +171,10 @@ def tiles(entries: list[dict], hi: bool = False, *, extra_tiles=()) -> str:
         return ""
     out = []
     for gid, label, main, note in rows:
-        small = f'<small title="{esc(note)}">{esc(_note(gid, _short(note, 30), hi))}</small>' if note else ""
+        small = f'<small title="{esc(note)}">{esc(_note(gid, _short(note, 60), hi))}</small>' if note else ""
         separator = '<span class="spec-tile-sep" aria-hidden="true"> · </span>' if note else ""
         out.append(f'<div class="spec-tile"><span class="spec-tile-label">{icon(gid)}{esc(label)}</span>'
-                   f'<strong title="{esc(main)}">{esc(_short(main, 24))}</strong>{separator}{small}</div>')
+                   f'<strong title="{esc(main)}">{esc(_short(main, 48))}</strong>{separator}{small}</div>')
     grid_class = "spec-tiles spec-tiles-balanced" if extra_tiles else "spec-tiles"
     return f'<div class="{grid_class}">' + "".join(out) + "</div>"
 
