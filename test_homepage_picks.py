@@ -96,6 +96,21 @@ class HomepageLayoutTests(HomepagePicksTests):
         self.assertEqual(self.page.count('class="cw-disclaimer"'), 1)
         self.assertRegex(self.page, r'<p class="cw-disclaimer">[^\n]*?</p></footer>')
 
+    def test_hindi_homepage_has_the_same_boxes_and_keeps_its_links(self):
+        from python.home_boxes import BOXES_HI
+        page = (self.root / "hi/index.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'class="hb-tap" href="#([^"]+)"', page), [f"box-{key}" for key, *_ in BOXES_HI])
+        self.assertEqual(re.findall(r'<section class="hb-panel" id="([^"]+)"', page), [f"box-{key}" for key, *_ in BOXES_HI])
+        ids = re.findall(r'\sid="([^"]+)"', page)
+        self.assertEqual(len(ids), len(set(ids)), "repeated id")
+        self.assertLess(page.index('class="cwh-find"'), page.index('id="home-boxes"'))
+        for target in set(re.findall(r'href="(/[^"#?]*)', page)) - {"/"}:
+            path = self.root / target.strip("/")
+            self.assertTrue(path.is_file() or (path / "index.html").is_file(), target)
+        for route in ("/hi/phones/all/#budget=0-10000", "/hi/tvs/tv-size-calculator/", "/hi/guides/charger-in-box/", "/hi/answers/", "/hi/compare/"):
+            self.assertIn(f'href="{route}"', page)
+        self.assertRegex(page, r'<p class="cw-disclaimer">[^\n]*?As an Amazon Associate I earn from qualifying purchases\.</p></footer>')
+
     def test_offer_box_lists_only_running_offers(self):
         from datetime import date
         from python.home_boxes import bank_offers
@@ -105,6 +120,9 @@ class HomepageLayoutTests(HomepagePicksTests):
         self.assertRegex(running, r'<li data-cw-bank-expiry="\d+">')
         self.assertNotIn("No Offer Phone", running)
         self.assertNotIn("<li", bank_offers(phones, date(2027, 6, 1)))
+        self.assertNotIn("<li", bank_offers(phones, date(2027, 6, 1), True))
+        hindi = bank_offers(phones, date(2026, 12, 27), True)
+        self.assertEqual(re.findall(r"₹[\d,]+", hindi), re.findall(r"₹[\d,]+", running))
 
     def test_late_blocks_are_folded_into_guides(self):
         self.assertNotIn("cw-comparison-guide-entry", self.page)
