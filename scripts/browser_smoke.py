@@ -154,11 +154,11 @@ def check_compact_phones(page, url, width):
     print(f"PASS {width}px compact phone pages: overview, prices, every panel and an old deep link")
 
 
-def check_home_boxes(page, url, width):
-    """The homepage as a visitor meets it: search on top, one box open at a time, disclaimer last."""
+def check_home_boxes(page, url, width, last="box-hindi", search="#heroSearch"):
+    """A homepage as a visitor meets it: search on top, one box open at a time, disclaimer last."""
     page.goto(url, wait_until="domcontentloaded")
     page.wait_for_selector(".hb-tap[aria-expanded=false]")
-    assert page.locator("#heroSearch").is_visible(), width
+    assert page.locator(search).is_visible(), width
     assert not page.locator(".hb-panel:visible").count(), width
     assert page.locator(".hb-tap").count() == 8, width
     for tap in page.locator(".hb-tap").all():
@@ -174,13 +174,13 @@ def check_home_boxes(page, url, width):
         page.locator(f"#{key} .hb-close").click()
         page.locator("#" + key).wait_for(state="hidden")
     page.go_back()
-    page.locator("#box-hindi").wait_for(state="visible")
+    page.locator("#" + last).wait_for(state="visible")
     page.goto("about:blank")
     page.goto(url + "#home-questions", wait_until="domcontentloaded")
     page.locator("#home-questions a").first.wait_for(state="visible")
     assert page.locator(".hb-panel:visible").count() == 1, width
     assert page.locator("footer > :last-child").get_attribute("class") == "cw-disclaimer", width
-    print(f"PASS {width}px homepage boxes: search first, each box, Back, a direct link and the disclaimer last")
+    print(f"PASS {width}px homepage boxes ({last}): search first, each box, Back, a direct link and the disclaimer last")
 
 
 def run(root: Path):
@@ -278,6 +278,7 @@ def run(root: Path):
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     check_compact_phones(page, url, width)
                     check_home_boxes(page, url, width)
+                    check_home_boxes(page, url + "hi/", width, last="box-video", search=".cwh-find input")
                     visit = page.goto
 
                     def goto_with_open_panels(*args, visit=visit, page=page, **kwargs):
