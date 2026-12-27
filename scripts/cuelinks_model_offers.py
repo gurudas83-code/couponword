@@ -289,7 +289,7 @@ def offer_section(rows: list[dict], today: date, hindi: bool) -> str:
     )
 
 
-def publish_model_offers(output: Path, *, today: date | None = None, get=api_get) -> dict:
+def publish_model_offers(output: Path, *, today: date | None = None, get=api_get, directory=False) -> dict:
     """Build-only publishing: the already-scheduled Pages workflow owns refreshes."""
     today = today or datetime.now(ZoneInfo("Asia/Kolkata")).date()
     key = os.environ.get("CUELINKS_API_KEY")
@@ -303,9 +303,10 @@ def publish_model_offers(output: Path, *, today: date | None = None, get=api_get
     campaign = {}
     unmatched = []
     state = "no_credentials"
+    feed = []
     if key:
         try:
-            rows = fetch_live_offers(key, today, get)
+            rows = feed = fetch_live_offers(key, today, get)
             state = "complete"
             stats["feed_offers"] = len(rows)
         except (URLError, TimeoutError, ValueError, OSError):
@@ -348,6 +349,13 @@ def publish_model_offers(output: Path, *, today: date | None = None, get=api_get
             metadata.feed(html)
             if any("noindex" in re.split(r"[,\s]+", directive) for directive in metadata.robots):
                 stats["updated_noindex_pages"] += 1
+    if directory:
+        from scripts.cuelinks_coupon_directory import publish
+        phone_ids = {row["id"] for matches in grouped.values() for row in matches}
+        n, deferred = publish(output, [row for row in feed if row["id"] not in phone_ids],
+                              today, state, campaign,
+                              lambda cid: get(key, f"/campaigns/{cid}").get("data") or {})
+        stats.update(coupon_directory_offers=n, coupon_campaign_checks_deferred=deferred)
     report = {"status": state, "date_ist": today.isoformat(), **stats,
               "matched_models": sorted(grouped), "unattached_offer_ids": unmatched}
     print("CUELINKS MODEL OFFERS:", json.dumps(report, ensure_ascii=False))

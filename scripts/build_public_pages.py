@@ -835,7 +835,7 @@ def build(output: Path) -> Path:
     # Attach only current, exact-model Cuelinks offers to existing pages;
     # canonical URLs and deliberately held noindex pages remain unchanged.
     from scripts.cuelinks_model_offers import publish_model_offers
-    publish_model_offers(output)
+    publish_model_offers(output, directory=True)
 
     from python.budget_answers_front import publish as publish_budget_answers
     print("Research shortlist coverage:", publish_budget_answers(output))
