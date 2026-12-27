@@ -103,8 +103,10 @@ def check_compact_a37(page, url, width):
 
 
 def open_phone_panels(page):
-    """Phone pages keep their sections in closed panels. Open them all so the detailed checks below can read every one."""
+    """Phone pages and the homepage keep their sections in closed panels. Open them all so the detailed checks below can read every one."""
     script = """() => {
+        document.querySelectorAll('.hb-panel').forEach(p => p.classList.add('hb-open'));
+        document.querySelectorAll('.hb-set').forEach(d => { d.open = true; });
         if (!document.querySelector('main.pc-page')) return;
         document.querySelectorAll('.pc-panel').forEach(p => { p.hidden = false; p.classList.add('pc-open'); });
         document.querySelectorAll('.pc-notes').forEach(d => { d.open = true; });
@@ -152,6 +154,35 @@ def check_compact_phones(page, url, width):
     print(f"PASS {width}px compact phone pages: overview, prices, every panel and an old deep link")
 
 
+def check_home_boxes(page, url, width):
+    """The homepage as a visitor meets it: search on top, one box open at a time, disclaimer last."""
+    page.goto(url, wait_until="domcontentloaded")
+    page.wait_for_selector(".hb-tap[aria-expanded=false]")
+    assert page.locator("#heroSearch").is_visible(), width
+    assert not page.locator(".hb-panel:visible").count(), width
+    assert page.locator(".hb-tap").count() == 8, width
+    for tap in page.locator(".hb-tap").all():
+        key = tap.get_attribute("aria-controls")
+        tap.click()
+        page.locator("#" + key).wait_for(state="visible")
+        assert page.locator(".hb-panel:visible").count() == 1, (key, width)
+        assert tap.get_attribute("aria-expanded") == "true", (key, width)
+        for group in page.locator(f"#{key} .hb-set > summary").all():
+            group.click()
+        assert page.locator(f"#{key} .hb-set:not([open])").count() == 0, (key, width)
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (key, width)
+        page.locator(f"#{key} .hb-close").click()
+        page.locator("#" + key).wait_for(state="hidden")
+    page.go_back()
+    page.locator("#box-hindi").wait_for(state="visible")
+    page.goto("about:blank")
+    page.goto(url + "#home-questions", wait_until="domcontentloaded")
+    page.locator("#home-questions a").first.wait_for(state="visible")
+    assert page.locator(".hb-panel:visible").count() == 1, width
+    assert page.locator("footer > :last-child").get_attribute("class") == "cw-disclaimer", width
+    print(f"PASS {width}px homepage boxes: search first, each box, Back, a direct link and the disclaimer last")
+
+
 def run(root: Path):
     root = root.resolve()
     if not (root / "index.html").is_file():
@@ -190,6 +221,8 @@ def run(root: Path):
             try:
                 static_home = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844})
                 static_home.goto(url, wait_until="domcontentloaded", timeout=30000)
+                assert static_home.locator(".hb-panel:visible").count() == 8
+                static_home.get_by_text("New and coming soon", exact=True).click()
                 assert static_home.locator("#mobileResearchNew").is_visible()
                 recent_links = static_home.locator("#mobileResearchNewGrid h3 a")
                 assert recent_links.count() == 6
@@ -214,6 +247,7 @@ def run(root: Path):
                 offline_feeds = browser.new_page(viewport={"width": 390, "height": 844})
                 offline_feeds.route("**/data/*research*.json*", lambda route: route.abort())
                 offline_feeds.goto(url, wait_until="domcontentloaded", timeout=30000)
+                open_phone_panels(offline_feeds)
                 assert offline_feeds.locator("#mobileResearchNewGrid h3 a:visible").count() == 6
                 assert offline_feeds.locator('#mobileResearchNew a[href="/phones/new-india-mobiles/"]').is_visible()
                 offline_feeds.close()
@@ -243,6 +277,7 @@ def run(root: Path):
                     gallery.close()
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     check_compact_phones(page, url, width)
+                    check_home_boxes(page, url, width)
                     visit = page.goto
 
                     def goto_with_open_panels(*args, visit=visit, page=page, **kwargs):
@@ -1101,6 +1136,8 @@ def run(root: Path):
                     assert pamphlet.locator(".uc-sources a").count() >= 1, width
                     page.keyboard.press("Escape")
                     pamphlet.wait_for(state="hidden")
+                    # Closing steps Back in history; let that finish or it cancels the next page load.
+                    page.wait_for_function("() => !(history.state && history.state.ucPamphlet)")
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     assert "₹" not in page.locator("main").inner_text(), width
                     # Reproduce the full-catalogue view shown in the narrow-card bug.

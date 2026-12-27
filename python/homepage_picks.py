@@ -313,7 +313,7 @@ def block(output: Path) -> str:
     pages = {p.name for p in (output / "phones").iterdir() if (p / "index.html").exists()}
     fresh = freshest_prices(output)
     groups = pick_phones([with_exact_home_listing(with_fresh_price(c, fresh)) for c in catalogue["model_cards"]], pages)
-    phones = ('<h3>Phones by budget</h3><div class="cw-pick-grid">'
+    phones = ('<div class="cw-pick-grid">'
               + "".join(phone_card(c, label) for label, cards in groups for c in cards) + "</div>")
     sizes = [p.name for p in sorted((output / "tvs").glob("*-inch")) if (p / "index.html").exists()]
     size_row = "".join(f'<a href="/tvs/{esc(s)}/">{esc(s.split("-")[0])}″ TVs</a>' for s in
@@ -325,18 +325,16 @@ def block(output: Path) -> str:
     return (
         STYLE
         + '<section class="container cw-picks" id="startHere" aria-labelledby="startHereTitle">'
-        '<h2 id="startHereTitle">Start here: source-checked phones and TVs</h2>'
-        '<p>Picked by a fixed rule, not a ranking. No one paid to be here.</p>'
+        '<h2 id="startHereTitle">Phones by budget</h2>'
         '<details class="cw-picks-how"><summary>How these are picked</summary><p class="cw-picks-rule">Phones with a manufacturer-verified spec sheet and a dated price check, '
         'up to two per budget, newest price checks first and then most documented specs; TVs that meet our documented gaming rule (native 120 Hz+ and HDMI 2.1 '
         'or a 4K 120 Hz input). This is not a ranking and no one paid for placement. Prices below are dated checks, not live prices. Check your own PIN and retailer checkout.</p></details>'
-        f'{phones}'
-        '<h3>TVs: choose by screen size</h3>'
+        f'{phones}</section>'
+        '<section class="container cw-picks" id="homeTvs" aria-labelledby="homeTvsTitle">'
+        '<h2 id="homeTvsTitle">TVs: choose by screen size</h2>'
         f'<div class="cw-size-row">{size_row}</div>'
         f'<h3>Gaming TVs for PS5 / Xbox</h3><div class="cw-pick-grid">{"".join(first)}</div>{more}'
         '<p><a href="/tvs/">Open the full TV catalogue →</a></p>'
-        '<p class="cw-picks-rule">As an Amazon Associate I earn from qualifying purchases. '
-        '<a href="/guides/about-coupon-world/">How we research and earn</a></p>'
         "</section>"
     )
 

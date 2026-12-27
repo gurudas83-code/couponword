@@ -12,17 +12,23 @@ class HomepagePicksTests(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         cls.root = build(Path(cls.folder.name) / "public")
         markup = (cls.root / "index.html").read_text(encoding="utf-8")
-        start = markup.index('id="startHere"')
-        cls.block = markup[start:markup.index("</section>", start)]
+        parts = []
+        for name in ("startHere", "homeTvs"):
+            start = markup.index(f'id="{name}"')
+            parts.append(markup[start:markup.index("</section>", start)])
+        cls.block = "".join(parts)
+        cls.footer = markup[markup.index("<footer"):markup.index("</footer>")]
 
     @classmethod
     def tearDownClass(cls):
         cls.folder.cleanup()
 
     def test_block_has_phones_tvs_and_disclosure(self):
-        self.assertIn("Start here: source-checked phones and TVs", self.block)
+        self.assertIn("Phones by budget", self.block)
+        self.assertIn("TVs: choose by screen size", self.block)
         self.assertGreaterEqual(self.block.count('class="cw-pick"'), 6)
-        self.assertIn("As an Amazon Associate I earn from qualifying purchases.", self.block)
+        # One disclosure, last on the page.
+        self.assertIn("As an Amazon Associate I earn from qualifying purchases.</p>", self.footer)
         self.assertIn("not a ranking", self.block)
         self.assertIn("dated checks, not live prices", self.block)
 
@@ -74,12 +80,31 @@ class HomepageLayoutTests(HomepagePicksTests):
         self.page = (self.root / "index.html").read_text(encoding="utf-8")
 
     def test_sections_follow_the_buying_order(self):
-        order = ["top", "mobileResearchSearch", "researchCategories", "cwAssistant", "cwHomeWatchTitle", "startHere",
-                 "homeCompare", "mobileResearchNew", "homeGuides", "howToShop", "why-us"]
+        order = ["top", "mobileResearchSearch", "home-boxes", "box-phones", "researchCategories", "startHere", "mobileResearchNew",
+                 "box-tvs", "homeTvs", "box-audio", "box-offers", "cwHomeWatchTitle", "box-compare", "homeCompare",
+                 "box-questions", "cwAssistant", "home-questions", "cw-asked", "box-guides", "homeGuides", "howToShop", "why-us",
+                 "box-hindi", "hindi-shortcuts"]
         places = [self.page.index(f'id="{name}"') for name in order]
         self.assertEqual(places, sorted(places))
         ids = re.findall(r'\sid="([^"]+)"', self.page)
         self.assertEqual(len(ids), len(set(ids)), "repeated id")
+
+    def test_each_box_has_one_button_and_the_disclaimer_is_last(self):
+        from python.home_boxes import BOXES
+        self.assertEqual(re.findall(r'class="hb-tap" href="#([^"]+)"', self.page), [f"box-{key}" for key, *_ in BOXES])
+        self.assertEqual(re.findall(r'<section class="hb-panel" id="([^"]+)"', self.page), [f"box-{key}" for key, *_ in BOXES])
+        self.assertEqual(self.page.count('class="cw-disclaimer"'), 1)
+        self.assertRegex(self.page, r'<p class="cw-disclaimer">[^\n]*?</p></footer>')
+
+    def test_offer_box_lists_only_running_offers(self):
+        from datetime import date
+        from python.home_boxes import bank_offers
+        phones = [{"n": "OnePlus 15", "u": "/phones/oneplus-15/"}, {"n": "No Offer Phone", "u": "/x/"}]
+        running = bank_offers(phones, date(2026, 12, 27))
+        self.assertIn('href="/phones/oneplus-15/"', running)
+        self.assertRegex(running, r'<li data-cw-bank-expiry="\d+">')
+        self.assertNotIn("No Offer Phone", running)
+        self.assertNotIn("<li", bank_offers(phones, date(2027, 6, 1)))
 
     def test_late_blocks_are_folded_into_guides(self):
         self.assertNotIn("cw-comparison-guide-entry", self.page)

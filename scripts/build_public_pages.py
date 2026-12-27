@@ -940,6 +940,9 @@ def build(output: Path) -> Path:
     # Last: the same short, tap-to-open layout on every phone page.
     from python.compact_phone_pages import publish as publish_compact_phones
     print("Phone pages in the compact layout:", publish_compact_phones(output))
+    # The homepage in the same tap-to-open boxes, once all its parts are final.
+    from python.home_boxes import publish as publish_home_boxes
+    print("Homepage boxes:", publish_home_boxes(output))
     _validate_public_content(output)
     return output
 
