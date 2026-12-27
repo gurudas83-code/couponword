@@ -36,7 +36,10 @@ class Built(unittest.TestCase):
         rows = json.loads((PUBLIC / "data/home_search_index.json").read_text("utf-8"))
         self.assertIn("/accessories/earbuds-20/eb12/", [r["u"] for r in rows if r["n"] == "OnePlus Buds Pro 3"])
         home = (PUBLIC / "index.html").read_text("utf-8")
-        self.assertLess(home.index('id="home-questions"'), home.index('id="researchCategoriesTitle"'))
+        # The questions have their own box, reached from a button above every box.
+        self.assertLess(home.index('href="#box-questions"'), home.index('id="researchCategoriesTitle"'))
+        self.assertLess(home.index('id="box-questions"'), home.index('id="home-questions"'))
+        self.assertLess(home.index('id="home-questions"'), home.index('id="box-guides"'))
 
     def test_indexed_hubs_answer_before_prices(self):
         for name in ("compare/index.html", "hi/compare/index.html", "tvs/index.html", "hi/tvs/index.html", "accessories/earbuds-20/index.html",
