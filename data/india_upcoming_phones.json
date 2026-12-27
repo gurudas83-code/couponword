@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-26",
+  "reviewed_on": "2026-12-27",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
   "models": [
     {
@@ -42,6 +42,27 @@
         ["Motorola.in display and variant listing (report)", "https://www.pcquest.com/smartphones/motorola-signature-27-india-launch-date-price-specifications-12839779"]
       ],
       "page": "/phones/new-india-mobiles/motorola-signature-27/"
+    },
+    {
+      "model_key": "nothing|phone 4c",
+      "name": "Nothing Phone (4c)",
+      "brand": "Nothing",
+      "launch_date": "2026-12-28",
+      "launch_label": "India launch 28 Dec 2026",
+      "launch_window": "28 Dec 2026",
+      "summary": "Nothing India has announced the Phone (4c) for 28 December. Its teaser shows a white back with a fine dotted texture and two rear cameras.",
+      "confirmed": [
+        ["Launch date", "28 Dec 2026"],
+        ["Rear cameras", "Two, as shown in the official teaser"],
+        ["Colour shown", "White"]
+      ],
+      "pending": "Nothing has not published the processor, display, battery, camera details or memory options yet.",
+      "unknown": ["Processor", "Display", "Camera resolution", "Battery and charging", "India RAM / storage options", "Where to buy", "India price"],
+      "sources": [
+        ["Nothing India teaser with the launch date and design (report)", "https://www.91mobiles.com/hub/nothing-phone-4c-india-launch-december-28/"],
+        ["Nothing India teaser wording, colour and cameras (report)", "https://www.businesstoday.in/technology/news/story/nothing-phone-4c-india-launch-confirmed-for-december-28-first-look-reveals-a-new-design-575562-2026-12-24"],
+        ["Nothing India launch confirmation (report)", "https://9to5google.com/2026/12/24/nothing-phone-4c-official-teaser-date/"]
+      ]
     },
     {
       "model_key": "iqoo|16",

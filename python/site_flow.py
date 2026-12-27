@@ -18,6 +18,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from python.assistant_knowledge import collect
 from python.phone_list_facts import _key, complete, feed_rows, fill_sources
+from python.retailer_link_registry import affiliate_url
 
 SITE = "https://coupon-world.in"
 VERSION = "20261223e"
@@ -260,7 +261,11 @@ def _headline_facts(card: str, row: dict | None, source: str) -> str:
         return card
     items = "".join(f"<li><span>{k}</span> {lines[k]}</li>" for k in sorted(lines, key=lambda k: order.index(k) if k in order else 9))
     if source:
-        items += f'<li><span>Source</span> <a href="{esc(source)}" rel="nofollow noopener noreferrer">{esc(urlsplit(source).hostname.removeprefix("www."))}</a></li>'
+        host = urlsplit(source).hostname.removeprefix("www.")
+        # An Amazon page is a paid link wherever it appears, so it carries our tag and says so.
+        amazon = host == "amazon.in"
+        link, rel = (affiliate_url(source, "amazon"), "sponsored nofollow noopener noreferrer") if amazon else (source, "nofollow noopener noreferrer")
+        items += f'<li><span>Source</span> <a href="{esc(link)}" rel="{rel}">{esc(host)}</a></li>'
     return card.replace(block.group(0), f'<ul class="repo-facts">{items}</ul>', 1)
 
 

@@ -51,8 +51,14 @@ class UpcomingIndiaPhonesTest(unittest.TestCase):
         day = datetime(2026, 12, 26).date()
         names = [row["name"] for row in watch.render_upcoming_schema(self.data, day)["itemListElement"]]
         self.assertNotIn("Motorola Signature 27", names)
-        self.assertEqual(len(names), len(self.data["models"]) - 1)
-        self.assertIn("January 2027", watch.upcoming_title(self.data, day))
+        launched = [m for m in self.data["models"] if m.get("launch_date", "9999") <= day.isoformat()]
+        self.assertEqual(len(names), len(self.data["models"]) - len(launched))
+        # The title names the month of the nearest launch still to come, whatever is on the list.
+        ahead = min(m["launch_date"] for m in self.data["models"] if m.get("launch_date", "") > day.isoformat())
+        self.assertIn(f"({datetime.fromisoformat(ahead):%B %Y})", watch.upcoming_title(self.data, day))
+        two = {"models": [{"launch_date": "2027-01-05"}, {"launch_date": "2026-12-28"}]}
+        self.assertIn("(December 2026)", watch.upcoming_title(two, day))
+        self.assertIn("(January 2027)", watch.upcoming_title(two, datetime(2026, 12, 28).date()))
         self.assertNotIn("(", watch.upcoming_title(self.data, datetime(2027, 6, 1).date()))
 
     def test_model_moves_to_launched_after_its_date(self):
