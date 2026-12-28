@@ -139,10 +139,8 @@ def new_questions(pg: Page) -> str:
 
 def say_once(markup: str, pg: Page) -> str:
     """"Not tested" stays beside the picks and in the site footer; AI help stays in the footer."""
-    for line in pg.t((" We did not test whether these phones keep every app open.", " The shortlist is research-based, not a hands-on ranking.",
-                      "<p>Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. As an Amazon Associate I earn from qualifying purchases.</p>"),
-                     (" हर ऐप खुला रहेगा, इसका हमने परीक्षण नहीं किया।", " यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।",
-                      "<p>सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। As an Amazon Associate I earn from qualifying purchases.</p>")):
+    for line in pg.t((" We did not test whether these phones keep every app open.", " The shortlist is research-based, not a hands-on ranking."),
+                     (" हर ऐप खुला रहेगा, इसका हमने परीक्षण नहीं किया।", " यह रिसर्च पर आधारित सूची है, हैंड्स-ऑन रैंकिंग नहीं।")):
         if markup.count(line) != 1:
             raise RuntimeError(f"college page disclaimer moved: {line[:60]}")
         markup = markup.replace(line, "")

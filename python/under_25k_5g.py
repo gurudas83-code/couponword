@@ -175,8 +175,7 @@ def tidy(markup: str, hi: bool) -> str:
     if not hi:
         markup = _drop(markup, r'<section id="cw-indexed-k14x-launch"')
     # The operator question is answered phone by phone above; the site notice below already covers AI help and testing.
-    for gone in (r"<details><summary>(?:Do all these phones support my operator|क्या ये सभी फोन मेरे ऑपरेटर)(?:(?!</details>).)*</details>",
-                 r"<p>(?:Prepared with AI assistance from saved|सहेजी गई निर्माता-स्रोत रिसर्च से AI)(?:(?!</p>).)*</p>"):
+    for gone in (r"<details><summary>(?:Do all these phones support my operator|क्या ये सभी फोन मेरे ऑपरेटर)(?:(?!</details>).)*</details>",):
         markup, count = re.subn(gone, "", markup, count=1, flags=re.S)
         if not count:
             raise RuntimeError(f"The under-25,000 5G page changed; not found: {gone}")

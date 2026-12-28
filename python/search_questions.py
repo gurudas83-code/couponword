@@ -25,6 +25,45 @@ TEXT = {False: ("Questions people search most", "From Google’s search suggesti
         True: ("लोग सबसे ज़्यादा क्या पूछते हैं", "Google के भारत वाले सर्च सुझावों से, {} को देखे गए। जो पहले सुझाए गए, वे पहले हैं।", "इसी पेज के स्पेसिफिकेशन")}
 
 
+PHONES_HEAD = "Answers by phone model"
+# Shown on /answers/. Each question is answered, in these words, on the page it opens.
+HUB_QUESTIONS = (("Which 5G phone under ₹20,000 has the best camera?", "/answers/5g-mobile-under-20000/"),
+                 ("Which phone under ₹25,000 has the biggest battery?", "/answers/5g-mobile-under-25000/"),
+                 ("Which phone is best for a college student under ₹20,000?", "/answers/25000-tak-8gb-ram-mobile-college-use/"),
+                 ("Which phones support 120 fps in BGMI?", "/seo/gaming-phone-buying-guide.html"),
+                 ("Samsung A36 vs A56: which camera is better?", "/answers/galaxy-a36-vs-galaxy-a56/"))
+
+
+def hub_questions(root: Path) -> str:
+    rows = []
+    for question, url in HUB_QUESTIONS:
+        path = root / url.strip("/")
+        page = (path / "index.html" if url.endswith("/") else path).read_text("utf-8")
+        if f"<summary>{escape(question)}</summary>" in page:  # a stale price can drop a question
+            rows.append(f'<li><a href="{url}">{escape(question)}</a></li>')
+    return f'<section id="hub-questions" aria-labelledby="hub-questions-title"><h2 id="hub-questions-title">Common phone questions</h2><ul>{"".join(rows)}</ul></section>' if rows else ""
+
+
+def name_links_after_pages(root: Path) -> int:
+    """The hub names each answer by that page's own headline, so rewritten pages keep one clear subject each."""
+    done = 0
+    for prefix in ("", "/hi"):
+        path = root / f"{prefix}/answers/index.html".lstrip("/")
+        markup = path.read_text("utf-8")
+
+        def rename(match: re.Match) -> str:
+            nonlocal done
+            page = (root / match[1].strip("/") / "index.html").read_text("utf-8")
+            head = re.sub(r"<[^>]+>", "", re.search(r"<h1\b[^>]*>(.*?)</h1>", page, re.S)[1]).strip()
+            if head == match[2]:
+                return match[0]
+            done += 1
+            return f'<li data-terms="{match[2]}"><a href="{match[1]}">{head}</a></li>'
+
+        path.write_text(re.sub(rf'<li><a href="({prefix}/answers/[^"/]+/)">([^<]+)</a></li>', rename, markup), "utf-8")
+    return done
+
+
 def load() -> dict:
     data = json.loads(SOURCE.read_text("utf-8"))
     date.fromisoformat(data["seen"])
@@ -118,6 +157,8 @@ def _budget(limit: int, rows: list[dict], today: date, hi: bool) -> list[list[st
 
 def _section(items, seen: str, hi: bool, phone: bool, links: str = "", home: str = "") -> str:
     head, note, own = TEXT[hi]
+    if not items:
+        head = PHONES_HEAD
     rows = []
     for question, answer, url in items:
         if url:
@@ -127,7 +168,7 @@ def _section(items, seen: str, hi: bool, phone: bool, links: str = "", home: str
             source = f'<a href="#pc-specs">{own}</a>' if phone else ""
         rows.append(f"<details><summary>{escape(question)}</summary><p>{escape(answer)}{' ' + source if source else ''}</p></details>")
     return (f'<section id="cw-asked"{" " + home if home else ""} aria-labelledby="cw-asked-title"><h2 id="cw-asked-title">{head}</h2>'
-            f'<p class="cw-asked-from">{note.format(day(seen, hi)) if rows else "Pick a phone to see its answers, most searched first."}</p>{"".join(rows)}{links}</section>')
+            f'<p class="cw-asked-from">{note.format(day(seen, hi)) if rows else "Pick a phone to see what people ask about it."}</p>{"".join(rows)}{links}</section>')
 
 
 def _place(markup: str, block: str, phone: bool) -> str:
@@ -189,4 +230,7 @@ def publish(root: Path, today: date | None = None) -> dict:
     links = '<p class="cw-asked-phones">' + "".join(f'<a href="{r}#pc-questions">{escape(by_route[r]["n"])}</a>' for r in data["phones"]) + "</p>"
     for route in ("/", "/answers/", "/guides/"):
         write(route, [], False, False, links)
+    done["renamed"] = name_links_after_pages(root)
+    hub = root / "answers/index.html"
+    hub.write_text(hub.read_text("utf-8").replace('<section id="cw-asked"', hub_questions(root) + '<section id="cw-asked"', 1), "utf-8")
     return done

@@ -102,6 +102,10 @@ def nav() -> str:
 
 def doc(title: str, description: str, route: str, body: str, schema: dict, data: str = "") -> str:
     canonical = SITE + route
+    # Accessory pages get the same caution once, from the site-wide footer.
+    caveat = "" if route.startswith("/accessories/") else (
+        "<p>Manufacturer-source research for India. Confirm the exact model, availability, current price and warranty at the retailer. "
+        "No commissioned testing or product ownership is claimed.</p>\n")
     schema_txt = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -121,8 +125,7 @@ def doc(title: str, description: str, route: str, body: str, schema: dict, data:
 {nav()}
 <main class="cr-shell" id="content">{body}</main>
 <footer class="cr-footer"><p><a href="/">Coupon World</a> · <a href="/phones/">Phones</a> · <a href="/accessories/">Accessories</a> · <a href="/tvs/">TVs</a> · <a href="/guides/about-coupon-world/">About &amp; affiliate disclosure</a></p>
-<p>Manufacturer-source research for India. Confirm the exact model, availability, current price and warranty at the retailer. No commissioned testing or product ownership is claimed.</p>
-<p>As an Amazon Associate I earn from qualifying purchases.</p></footer>
+{caveat}<p>As an Amazon Associate I earn from qualifying purchases.</p></footer>
 {data}
 </body></html>'''
 

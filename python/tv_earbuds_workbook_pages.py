@@ -270,6 +270,13 @@ def public_specs(item):
         unique = [field for field in unique if _spec_key(field) != "connection"]
     return unique
 
+def card_specs(item):
+    """Card rows without a playback summary that only repeats the battery rows above it."""
+    fields = [display_spec(field) for field in public_specs(item)]
+    figures = lambda text: set(re.findall(r"\d+(?:\.\d+)?(?= ?h)", text))
+    battery = set().union(*(figures(f["value"]) for f in fields if re.match(r"(?:Battery with case|Earbuds alone), ANC", f["label"])), set())
+    return [f for f in fields if not ("playback" in f["label"].casefold() and figures(f["value"]) and figures(f["value"]) <= battery)]
+
 def dated_reference(item):
     for store in ("flipkart", "croma"):
         info = item["retailers"].get(store, {})
@@ -319,7 +326,7 @@ def earbud_table(items):
             for label in labels:
                 if label.casefold() in fields:
                     return esc(fields[label.casefold()])
-            return "Not confirmed"
+            return "—"
         title = (cell("ANC type / status") if not fields.get("claimed max anc db") else
                  cell("ANC type / status") + " · up to " + cell("Claimed max ANC dB"))
         rows.append('<tr><th scope="row"><a href="#' + esc(item["id"].lower()) + '">' + esc(display_name(item)) +
@@ -327,7 +334,7 @@ def earbud_table(items):
                     '</td><td>' + cell("Buds+case ANC on (h)") + '</td><td>' + cell("Buds+case ANC off (h)") +
                     '</td><td>' + cell("IP rating") + '</td></tr>')
     return ('<div class="cw-table-wrap" role="region" tabindex="0" aria-label="Scrollable comparison table"><table class="cw-earbud-table">'
-            '<caption>Maker maximums, not lab results. Compare mode and fit; see the individual cards for the test conditions.</caption>'
+            '<caption>Maker maximums, not lab results. Compare mode and fit; see the individual cards for the test conditions. — means the maker’s page we read does not say.</caption>'
             '<thead><tr><th scope="col">Model</th><th scope="col">Listening ANC</th><th scope="col">Buds only · ANC on</th>'
             '<th scope="col">With case · ANC on</th><th scope="col">With case · ANC off</th><th scope="col">IP rating</th></tr></thead>'
             '<tbody>' + "".join(rows) + '</tbody></table></div>')
@@ -397,7 +404,7 @@ def earbud_buyer_questions():
 def card(item):
     route = model_route(item)
     if item["category"] == "accessories":
-        fields = [display_spec(field) for field in public_specs(item)]
+        fields = card_specs(item)
         from python.product_store_offer_notes import notes_html
         ident = item["id"].lower()
         facts = "".join(

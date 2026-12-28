@@ -18,7 +18,7 @@
     for (const [heading, items] of groups) {
       let hits = 0;
       for (const item of items.children) {
-        const words = normalize(heading.textContent + ' ' + item.textContent);
+        const words = normalize(heading.textContent + ' ' + item.textContent + ' ' + (item.dataset.terms || ''));
         item.hidden = !terms.every(term => words.includes(term));
         if (!item.hidden) hits++;
       }

@@ -252,7 +252,6 @@ def publish(output: Path) -> list[str]:
         "tvs/how-to-choose/index.html": tv_models(("55C6K",)),
         "seo/phones-under-10000.html": [LAVA],
         "seo/gaming-phone-buying-guide.html": [pair[0]],
-        "accessories/earbuds-20/index.html": [EB12],
     })
     moves = {"tvs/75-inch/index.html": "cw-indexed-tv75-prices",
              "hi/tvs/75-inch/index.html": "cw-indexed-tv75-prices",

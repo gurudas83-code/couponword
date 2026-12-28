@@ -837,7 +837,7 @@ def meta_description(title, rows, hi=False):
             options+=[core+tail,core]
     return next((o for o in options if len(o)<=160),options[-1])
 
-def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed=REVIEWED):
+def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed=REVIEWED,collection=None):
     other=path.removeprefix('/hi') if hi else '/hi'+path
     canon=SITE+(canonical or path)
     robots="index,follow,max-image-preview:large" if indexed else "noindex,follow"
@@ -853,6 +853,10 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
     ]}
     article={"@type":"Article","headline":title,"url":canon,"dateModified":reviewed,"author":{"@type":"Organization","name":"Coupon World"},"publisher":{"@type":"Organization","name":"Coupon World"},"mainEntityOfPage":canon}
     graph={"@context":"https://schema.org","@graph":[schema,article,breadcrumb]}
+    if collection:  # a directory of answers is a collection, not an article
+        schema.update({"@type":"CollectionPage","mainEntity":{"@type":"ItemList","numberOfItems":len(collection),
+                       "itemListElement":[{"@type":"ListItem","position":n,"url":SITE+url} for n,url in enumerate(collection,1)]}})
+        graph["@graph"]=[schema,breadcrumb]
     breadcrumb_html=f'<nav class="answer-breadcrumbs" aria-label="Breadcrumb"><a href="/">{esc(crumb_home)}</a> <span aria-hidden="true">›</span> <a href="{HI if hi else EN}">{esc(crumb_answers)}</a> <span aria-hidden="true">›</span> <span>{esc(crumb_current)}</span></nav>'
     camera_mobile = not hi and path in {"/answers/camera-sabse-acha-under-30k/",
                                         "/answers/camera-mast-hona-chahiye-20k-tak/",
@@ -882,7 +886,7 @@ def document(title,body,path,hi,indexed,canonical=None,description=None,reviewed
                    '<li><a href="/seo/phones-under-20000.html">Phones under ₹20,000</a></li>'
                    '<li><a href="/answers/5g-mobile-under-25000/">5G phones under ₹25,000</a></li>'
                    '</ul></aside>')
-    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script>{page_css}</head>{page_body}<a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer><p><a href="/guides/about-coupon-world/">{"हमारी रिसर्च और सुधार के बारे में" if hi else "About our research and corrections"}</a> · <a href="{"/hi" if hi else ""}/seo/phone-research-evidence-method.html">{"प्रमाण का तरीका" if hi else "Evidence method"}</a></p><p>{"सहेजी गई निर्माता-स्रोत रिसर्च से AI की मदद से तैयार। फोन हाथ से टेस्ट नहीं किए गए और कोई मौजूदा ऑफर प्रमाणित नहीं है। " if hi else "Prepared with AI assistance from saved manufacturer-source research. No hands-on testing or current offer is certified. "}As an Amazon Associate I earn from qualifying purchases.</p></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Coupon World</title><meta name="description" content="{esc(description or (title+" — "+("निर्माता स्रोत वाले तथ्य, ज़रूरी शर्तें, तारीख़ वाला बजट प्रमाण और इससे क्या पक्का नहीं होता।" if hi else "sourced facts, exact requirements, dated budget evidence and the limits of what can be concluded.")))}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="{lang}" href="{esc(SITE+path)}"><link rel="alternate" hreflang="{"en-IN" if hi else "hi-IN"}" href="{esc(SITE+other)}"><link rel="stylesheet" href="/assets/phone-guides.css"><link rel="stylesheet" href="/assets/query-answers.css"><link rel="stylesheet" href="/assets/answer-live-price.css"><link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228"><script type="application/ld+json">{json.dumps(graph,ensure_ascii=False).replace('<','\\u003c')}</script>{page_css}</head>{page_body}<a class="skip" href="#main">{"मुख्य सामग्री" if hi else "Skip to content"}</a><header><nav aria-label="Main navigation"><a href="/">Coupon World</a><a href="{HI if hi else EN}">{"मोबाइल सवाल" if hi else "Phone questions"}</a><a href="/phones/">{"फोन" if hi else "Phones"}</a><a href="/compare/">{"तुलना" if hi else "Compare"}</a><a href="/guides/">{"गाइड" if hi else "Guides"}</a><a href="{other}">{"English" if hi else "हिंदी"}</a></nav></header><main id="main"><p class="eyebrow">{"COUPON WORLD / स्रोत-आधारित जवाब" if hi else "COUPON WORLD / SOURCE-LINKED ANSWERS"}</p>{breadcrumb_html}{body}{related}</main><footer></footer><script src="/assets/answer-live-price.js" defer></script></body></html>'''
 
 def _page_link(card,hi):
     return phone_page(card,hi)
@@ -2584,7 +2588,7 @@ def publish_answers(destination):
             + ''.join(f'<li><a href="{x["hindi_route"] if hi else x["route"]}">{esc(_answer_label(x,hi))}</a></li>' for x in groups[key])
             + '</ul>' for key in HUB_TOPICS if key in groups)
         count=sum(len(v) for v in groups.values())
-        title='मोबाइल खरीदने के सवाल और स्रोत-आधारित जवाब' if hi else 'Phone buying questions, answered with evidence'
+        title='मोबाइल खरीदने के सवाल और स्रोत-आधारित जवाब' if hi else 'Which mobile phone should you buy in India?'
         if hi:
             intro=(f'<p>किसी ठोस सवाल से शुरू करें। यहाँ {count} सवालों के जवाब हैं; हर जवाब में ज़रूरी शर्तें, पसंद, तारीख़ वाले बजट प्रमाण और अनजानी बातें साफ़ लिखी हैं। '
                    'ये जवाब लाइव कीमत, जाँचा हुआ सबसे अच्छा फोन या सर्च वॉल्यूम का दावा नहीं करते।</p>'
@@ -2600,7 +2604,7 @@ def publish_answers(destination):
                    + '</nav><form id="cw-answer-search" role="search" hidden><label for="cw-answer-query">Find a buying question</label>'
                    '<input type="search" id="cw-answer-query" placeholder="Try 30k 5G, battery or OIS" autocomplete="off" aria-controls="cw-answer-links">'
                    '<span id="cw-answer-count" role="status" aria-atomic="true"></span></form>'
-                   '<script defer src="/assets/cw-answer-filter.js"></script>'
+                   '<script defer src="/assets/cw-answer-filter.js?v=20261228"></script>'
                    '<section id="cw-answer-starters" aria-labelledby="cw-answer-starters-title"><h2 id="cw-answer-starters-title">Quick answers before you shortlist</h2>'
                    '<div class="cw-answer-starter-grid">'
                    '<article><h3>What should I check first on a budget?</h3><p>Match the exact India RAM and storage variant. Compare the amount you would actually pay, including a charger if needed, not an old price or a card offer you cannot use.</p><a href="#answers-use">Choose by who will use it</a></article>'
@@ -2613,11 +2617,12 @@ def publish_answers(destination):
                 + ''.join(f'<li><a href="{x["route"]}">{esc(_answer_label(x, False))}</a></li>' for x in groups[key])
                 + '</ul>' for key in HUB_TOPICS if key in groups) + '</div>'
             method=('<section id="answers-method"><h2>How to read our evidence</h2>'
-                    '<p>We separate must-have specs from nice-to-haves. Manufacturer documents support the specs; prices, where available, are dated retailer observations, not live checkout quotes. We do not claim hands-on testing.</p>'
+                    '<p>We separate must-have specs from nice-to-haves. Manufacturer documents support the specs; prices, where available, are dated retailer observations, not live checkout quotes.</p>'
                     '<p>If two phones cannot be verified against the must-haves, or an existing guide serves the same question, we record the gap instead of publishing another shortlist.</p>'
                     '<p><a href="/guides/smartphone-buying-guide/">Understand phone specs</a> · <a href="/phones/">Browse source-linked phones</a> · <a href="/compare/">Compare exact models</a></p></section>')
         body=f'<h1>{title}</h1>{intro}{sections}{method}<p><a href="{HI if hi else EN}coverage/">{"सवालों की कवरेज और प्रमाण की कमियाँ" if hi else "Question coverage and evidence gaps"}</a></p>'
-        save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True,description=(f'भारत में फोन खरीदने के {count} आम सवालों के सीधे जवाब: ज़रूरी शर्तें, निर्माता स्रोत वाले स्पेक्स और तारीख़ वाले बजट प्रमाण। लाइव कीमत या रैंकिंग का दावा नहीं।' if hi else f'Plain answers to {count} common phone buying questions in India: must-haves, maker-sourced specs and dated budget checks. No live prices or rankings claimed.')))
+        save(dest,HI if hi else EN,document(title,body,HI if hi else EN,hi,True,description=(f'भारत में फोन खरीदने के {count} आम सवालों के सीधे जवाब: ज़रूरी शर्तें, निर्माता स्रोत वाले स्पेक्स और तारीख़ वाले बजट प्रमाण। लाइव कीमत या रैंकिंग का दावा नहीं।' if hi else f'Choose a phone by budget, camera, battery, gaming or brand: {count} buying guides for India with picks, maker specs and dated store prices.'),
+                                                  reviewed='2026-12-28',collection=[x['hindi_route'] if hi else x['route'] for key in HUB_TOPICS for x in groups.get(key,[])]))
         table=''.join((f'<tr><td><a href="{x["hindi_route"] if hi else x["route"]}">{esc(x["question"])}</a></td>' if x["indexable"] else f'<tr><td>{esc(x["question"])}</td>') + f'<td>{len(x["matched_model_keys"])}</td><td>{("समीक्षित रिसर्च जवाब" if hi else "Reviewed research answer") if x["indexable"] else ("प्रमाण की कमी या मौजूदा गाइड" if hi else "Evidence gap or existing guide")}</td></tr>' for x in ledger)
         if hi:
             body=('<h1>सवालों की कवरेज और प्रमाण की कमियाँ</h1><p>यह सूची उन सभी खरीद-सवालों की है जिन पर हमने काम किया। जिस सवाल के लिए कम से कम दो फोन हर ज़रूरी शर्त निर्माता के दस्तावेज़ों से पूरी करते हैं, उसका जवाब-पेज है। बाकी सवालों के लिए अभी पूरा प्रमाण नहीं है, या कोई मौजूदा गाइड उन्हें पहले से कवर करती है। यह सूची सर्च में कितनी बार पूछा गया, इसका आँकड़ा नहीं है।</p>'
@@ -2642,7 +2647,7 @@ def publish_answers(destination):
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )
     link_answers_from_phone_pages(dest,cards,ledger)
-    homepage=dest/'index.html';text=homepage.read_text(encoding='utf-8');text=text.replace('</main>','<section class="container"><h2><a href="/answers/">Phone buying questions, answered with evidence</a></h2><p>Exact requirements, documented alternatives and clearly explained evidence gaps.</p></section></main>');homepage.write_text(text, encoding='utf-8')
+    homepage=dest/'index.html';text=homepage.read_text(encoding='utf-8');text=text.replace('</main>','<section class="container"><h2><a href="/answers/">Which mobile phone should you buy in India?</a></h2><p>Exact requirements, documented alternatives and clearly explained evidence gaps.</p></section></main>');homepage.write_text(text, encoding='utf-8')
     print(f'Question answers: {len(ledger)} EN/HI groups; {report["indexable_groups"]} indexable, {report["noindex_groups"]} held noindex')
     return report
 
