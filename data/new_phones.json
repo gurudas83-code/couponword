@@ -367,64 +367,6 @@
           "https://techlomedia.in/2026/03/poco-x8-pro-with-1-5k-amoled-display-dimensity-8500-ultra-and-6500mah-battery-launched-in-india-121809/"
         ]
       ]
-    },
-    {
-      "name": "Nothing Phone (4c)",
-      "brand": "Nothing",
-      "maker_url": "https://in.nothing.tech/products/phone-4c?Color=Blue",
-      "checked_on": "2026-12-28",
-      "launch_date": "2026-12-28",
-      "specs": {
-        "Processor": "MediaTek Dimensity 6300",
-        "Display": "6.67-inch LCD, 1600 × 720, 120 Hz",
-        "Outdoor brightness": "550 nits",
-        "Battery": "5200 mAh",
-        "Main camera": "50 MP",
-        "Rear cameras": "50 MP main + 5 MP ultrawide",
-        "Rear ultrawide": "5 MP",
-        "Front camera": "8 MP",
-        "Wired charging": "18 W",
-        "Reverse charging": "7.5 W, wired",
-        "Ingress protection": "IP52",
-        "RAM and storage": "4 GB + 128 GB; storage expandable up to 2 TB by microSD",
-        "Network": "5G",
-        "Wi-Fi and Bluetooth": "Dual-band Wi-Fi 5; Bluetooth 5.4",
-        "Fingerprint": "On the side",
-        "Audio": "Stereo speakers; 3.5 mm headphone jack",
-        "Size and weight": "166.0 × 76.6 × 8.2 mm; 186 g",
-        "Colours": "White, Black, Blue",
-        "Software / security support": "Nothing OS 4.1c on Android 16; 2 years of Android updates and 4 years of security updates",
-        "In the box": "Phone, USB-C cable, applied screen protector, clear case, SIM tool, safety information and warranty card"
-      },
-      "sources": {
-        "Rear cameras": "https://www.flipkart.com/nothing-phone-4c-white-128-gb/p/itm8a7954d604246",
-        "Rear ultrawide": "https://www.flipkart.com/nothing-phone-4c-white-128-gb/p/itm8a7954d604246"
-      },
-      "buy": [
-        "You want a headphone jack and a memory card slot: Nothing lists both, with cards up to 2 TB.",
-        "You want a smooth 120 Hz screen with stereo speakers."
-      ],
-      "skip": [
-        "You keep many apps open. Nothing lists only one version, with 4 GB of RAM.",
-        "You want a sharp Full HD screen. This one is 1600 × 720."
-      ],
-      "faqs": [
-        [
-          "Is a charger in the box?",
-          "No charger is listed. Nothing lists the phone, a USB-C cable, a clear case, an applied screen protector and a SIM tool.",
-          "https://in.nothing.tech/products/phone-4c?Color=Blue"
-        ],
-        [
-          "Is the Nothing Phone (4c) waterproof?",
-          "Nothing does not call it waterproof. It lists an IP52 rating for water and dust resistance.",
-          "https://in.nothing.tech/products/phone-4c?Color=Blue"
-        ],
-        [
-          "How long will it get updates?",
-          "Nothing lists two years of Android updates and four years of security updates, counted from when the phone first went on sale.",
-          "https://in.nothing.tech/products/phone-4c?Color=Blue"
-        ]
-      ]
     }
   ]
 }
