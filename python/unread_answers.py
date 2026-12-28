@@ -808,7 +808,7 @@ def accessories(root: Path) -> int:
         facts = re.search(r'<h2>Specifications and evidence</h2>.*?</dl>\s*<p>.*?</p>', markup, re.S)
         meta = re.search(r'<div class="cr-meta">.*?</div>', markup, re.S)
         end = markup.index("<section><h2>Continue researching</h2>")
-        by = f'<p>We have not tested this product ourselves. No live price is shown; check price and warranty with the seller. Reviewed <time datetime="{REVIEWED}">{day(REVIEWED, False)}</time>.</p>'
+        by = f'<p>We have not tested this product ourselves. Check today’s price and the warranty with the seller. Reviewed <time datetime="{REVIEWED}">{day(REVIEWED, False)}</time>.</p>'
         block = f'<section class="cw-ua" id="fit">{body}</section>' + facts.group(0).replace("Specifications and evidence", f"{name}: maker specifications") + by
         markup = markup[:meta.start()] + block + markup[end:]
         path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")

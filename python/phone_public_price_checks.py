@@ -32,6 +32,7 @@ RECHECKED |= dict.fromkeys((
     'apple|iphone 15', 'apple|iphone 15 plus 256gb', 'apple|iphone 16 plus', 'apple|iphone 16 pro max',
     'apple|iphone 16e 256gb', 'apple|iphone 17 pro', 'apple|iphone 17 pro max', 'apple|iphone 17e 512gb',
     'apple|iphone 18 pro', 'apple|iphone 18 pro max', 'cmf|phone 1', 'google|pixel 10', 'google|pixel 10a', 'google|pixel 11',
+    'realme|c61 6gb ram', 'redmi|a3x', 'samsung|galaxy f05',
     'google|pixel 11 pro', 'lava|virat v1', 'infinix|hot 70 pro 5g', 'infinix|note 40 5g', 'infinix|smart 20 4g', 'iqoo|z11 lite 5g',
     'lava|bold n2 5g', 'lava|bold n2 lite', 'lava|virat v1 5g', 'lava|virat v1 pro 5g', 'motorola|moto g45 5g',
     'motorola|signature 27', 'nothing|phone 3a', 'oneplus|13', 'oneplus|15r 16gb 512gb', 'oneplus|n6 5g', 'oneplus|n6 lite',
@@ -142,7 +143,6 @@ CATALOGUE_CHECKS = {
     'lava|virat v1': (10499, 4, 64, 'Himalayan Silver', 'MOBHZ7KNHMYUSZBW'),
     'lava|virat v1 5g': (13499, 4, 64, 'Sonar Gold', 'MOBHZGPPZAGBEKG3'),
     'lava|virat v1 pro 5g': (14999, 6, 128, 'Sikkim Midnight', 'MOBHQDFAP3AAZUFG'),
-    'lava|yuva 5g 128gb': (8699, 4, 128, 'Mystic Green', 'MOBHFHEZBRZQV34H'),
     'motorola|edge 70 fusion': (41999, 12, 512, 'Pantone COUNTRY AIR', 'MOBHNSA6ZRCZPWZE'),
     'motorola|edge 70 max': (64999, 12, 256, 'PANTONE Ice Melt', 'MOBHMJQAYGYPFMWX'),
     'motorola|moto g34 5g': (11999, 4, 128, 'Ocean Green', 'MOBGUFK49KDBZUMC'),
@@ -155,8 +155,6 @@ CATALOGUE_CHECKS = {
     'oneplus|13': (68768, 16, 512, 'Black Eclipse', 'MOBHAXYUZ7QPYKCQ'),
     'oppo|a17': (8398, 4, 64, 'Lake Blue', 'MOBGMPHKWBPVCDW6'),
     'oppo|a38': (9999, 4, 128, 'Glowing Gold', 'MOBGT3SHRFF8JBAD'),
-    'oppo|a3x 128gb': (8901, 4, 128, 'Nebula Red', 'MOBH5XVQYXQNPZZ9'),
-    'oppo|a5x': (9999, 4, 128, 'Laser White', 'MOBHEQNGPNBKGGQD'),
     'page|boltt-ace-5g': (14499, 6, 128, 'Midnight Black', 'MOBHPP59KHGRQGZK'),
     'page|mivi-one-5g': (14999, 4, 128, 'Green', 'MOBHR3ZPGHBTGAUG'),
     'page|moto-g37-power': (21999, 4, 128, 'PANTONE Capri', 'MOBHHVFYHG7QUTDZ'),
@@ -240,6 +238,9 @@ CATALOGUE_CHECKS = {
 # Listings that were sold out when seen. Their last listed amount is history, never a price to buy at.
 SOLD_OUT_ON = "2026-12-25"
 SOLD_OUT = {
+    'oppo|a5x': (9999, 4, 128, 'Laser White', 'MOBHEQNGPNBKGGQD'),
+    'oppo|a3x 128gb': (8901, 4, 128, 'Nebula Red', 'MOBH5XVQYXQNPZZ9'),
+    'lava|yuva 5g 128gb': (8699, 4, 128, 'Mystic Green', 'MOBHFHEZBRZQV34H'),
     'redmi|15 5g': (15590, 8, 256, 'Sandy Purple', 'MOBHFH95JHYG8ZPN'),
     'infinix|hot 11': (9999, 4, 64, 'Silver Wave', 'MOBG6TKYQMHCSWDF'),
     'infinix|hot 30i': (8399, 4, 64, 'Diamond White', 'MOBGNPK4PTXGANTP'),
@@ -279,6 +280,9 @@ SOLD_OUT = {
 
 # Seen sold out on a later day than SOLD_OUT_ON.
 SOLD_OUT_LATER = dict.fromkeys((
+    'oppo|a5x',
+    'oppo|a3x 128gb',
+    'lava|yuva 5g 128gb',
     'redmi|15 5g',
     'infinix|hot 11', 'infinix|hot 30i', 'infinix|hot 50 5g', 'oneplus|nord ce4', 'redmi|note 13 pro 5g',
     'motorola|edge 60 fusion', 'redmi|note 13 5g', 'iqoo|z9 5g', 'samsung|galaxy a35 5g', 'oneplus|12', 'oneplus|12r',

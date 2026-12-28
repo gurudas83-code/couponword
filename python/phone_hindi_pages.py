@@ -32,18 +32,18 @@ BUDGETS = tuple(range(10000, 100001, 5000))
 # existing vetted English subjects. Never auto-translate manufacturer values.
 GUIDE_COPY = {
  "phones-under-10000": ("₹10,000 तक का फोन कैसे चुनें", [
-  ("रोज़मर्रा की ज़रूरत", "कॉल, संदेश, डिजिटल भुगतान, पढ़ाई और नेविगेशन के लिए फोन लेते समय पहले अपनी ज़रूरी ऐप्स की सूची बनाएं। कम कीमत वाला फोन तभी उपयोगी है जब आवश्यक ऐप्स ठीक से चलें, स्क्रीन पढ़ने योग्य हो और पर्याप्त वास्तविक स्टोरेज उपलब्ध हो।"),
-  ("सही मेमोरी समझें", "विक्रेता के विज्ञापन में लिखी कुल RAM वास्तविक भौतिक RAM और वर्चुअल RAM का जोड़ हो सकती है। निर्माता के भारत वाले मॉडल की RAM, स्टोरेज, 4G/5G नेटवर्क, चार्जर और वारंटी को वास्तविक लिस्टिंग से मिलाएं।"),
-  ("बजट की वास्तविक सीमा", "हमारा शॉर्टकट ₹10,000 से कम के सभी दस्तावेज़ित पुराने मूल्य-संदर्भ शामिल करता है। इसे आज की बिक्री कीमत न मानें। किसी फोन का परिणाम न दिखना उसकी बाजार में अनुपलब्धता का प्रमाण नहीं है।")]),
- "phones-under-15000": ("₹15,000 के अंदर Best Phones in India (2026): Camera, Battery और 5G Picks", [
+  ("“8 GB RAM” लिखा है, पर असली कितनी है?", "सस्ते फ़ोन में अक्सर असली RAM और वर्चुअल RAM जोड़कर बड़ा नंबर लिखा जाता है। वर्चुअल RAM असल में स्टोरेज का हिस्सा है और असली RAM से धीमी होती है। लिस्टिंग में 4 GB + 4 GB लिखा हो तो उसे 4 GB ही मानें। इस बजट में 4 GB असली RAM वाला फ़ोन लें।"),
+  ("4G फ़ोन लेना ठीक है?", "कॉल, WhatsApp, UPI और वीडियो 4G पर चल जाते हैं। 5G फ़ोन तब लें जब आपके इलाके में 5G अच्छा आता हो और फ़ोन कई साल चलाना हो।"),
+  ("कितनी जगह चाहिए?", "64 GB में से कुछ जगह फ़ोन का अपना सिस्टम ले लेता है। WhatsApp पर बहुत फ़ोटो और वीडियो आते हैं तो 128 GB लें, या देखें कि फ़ोन में मेमोरी कार्ड लगता है या नहीं।")]),
+ "phones-under-15000": ("₹15,000 तक के फ़ोन: कैमरा, बैटरी और 5G", [
   ("Problem पहले समझो", "Phone बार-बार charge करना पड़ता है, apps switch करते समय slow लगता है या storage जल्दी भर जाती है? पहले अपनी सबसे बड़ी need तय करो। सिर्फ़ बड़ी battery या ज्यादा megapixels का मतलब बेहतर real-world experience नहीं होता।"),
   ("Same variant compare करो", "हर seller पर एक ही RAM और storage वाला exact variant compare करो। Bank offer, exchange और membership discount को normal price मत मानो—इनसे final payment बदल सकता है।"),
   ("Old price को live price मत समझो", "यहाँ दिखाई गई पुरानी price सिर्फ़ research reference है। आज का price, stock, delivery और warranty checkout से पहले seller page पर verify करो।")]),
- "phones-under-20000": ("Best Phones Under ₹20,000 in India (2026): Camera, Battery, Gaming और 5G", [
+ "phones-under-20000": ("₹20,000 तक के फ़ोन: कैमरा, बैटरी, गेम और 5G", [
   ("अपनी priority पहले तय करो", "एक ही phone camera, gaming और battery में हर user के लिए best नहीं होगा। पहले तय करो कि आपकी priority camera, performance, battery, display या software updates में क्या है।"),
   ("Exact model और variant check करो", "4G, 5G, Pro और normal version अलग phones हो सकते हैं। Model number, processor और India में मिलने वाला exact RAM/storage variant seller और manufacturer page पर match करो।"),
   ("Price snapshot को live offer मत समझो", "यहाँ दिखाई गई पुरानी prices research reference हैं, आज का guaranteed deal नहीं। Bank discount, sale price, stock, delivery और warranty checkout से पहले verify करो।")]),
- "phones-under-30000": ("₹30,000 के अंदर Best Phones in India (2026): Camera, Battery, Gaming और 5G", [
+ "phones-under-30000": ("₹30,000 तक के फ़ोन: कैमरा, बैटरी, गेम और 5G", [
   ("अपनी priority पहले तय करो", "₹30,000 budget में camera, gaming और battery के लिए अलग-अलग strong options मिल सकते हैं। पहले अपनी primary need चुनो, फिर उसी हिसाब से shortlist बनाओ।"),
   ("Real tests और exact variant check करो", "Camera के लिए low-light photos और video samples, gaming के लिए long-session heat/FPS और battery के लिए comparable runtime test देखो। साथ में India वाला exact RAM/storage variant verify करो।"),
   ("Price snapshot को live offer मत समझो", "यहाँ दी गई पुरानी prices research reference हैं, guaranteed checkout price नहीं। Sale, bank discount, exchange, stock, delivery और warranty payment से पहले seller page पर check करो।")]),

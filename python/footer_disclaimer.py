@@ -19,6 +19,13 @@ EARBUD_PRICES_EN = ABOUT_EN + (
     'at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>'
 )
 
+ACCESSORY_EN = ABOUT_EN + (
+    '<p class="cw-disclaimer"><strong>Disclaimer:</strong> Specifications come from the maker\'s own pages. We have not tested these '
+    'products ourselves. A dated price is not a live price, and Search links are not checked offers: match the exact model, seller and warranty '
+    'before you buy. Some links are affiliate links; we may earn a small commission at no extra cost to you. '
+    'As an Amazon Associate I earn from qualifying purchases.</p>'
+)
+
 EN = ABOUT_EN + (
     '<p class="cw-disclaimer"><strong>Disclaimer:</strong> Specifications come from each maker\'s '
     "official pages, or from the exact model's Amazon, Flipkart or Croma listing where the maker "
@@ -67,11 +74,13 @@ TV_HI = (
 )
 
 
-def text_for(markup: str, *, tv: bool = False) -> str:
+def text_for(markup: str, *, tv: bool = False, accessory: bool = False) -> str:
     if tv:
         return TV_HI if _HINDI.search(markup) else TV_EN
     if 'class="eb-price"' in markup and not _HINDI.search(markup):
         return EARBUD_PRICES_EN
+    if accessory and not _HINDI.search(markup):
+        return ACCESSORY_EN
     return HI if _HINDI.search(markup) else EN
 
 
@@ -83,7 +92,8 @@ def inject(output: Path) -> int:
         if MARK in markup or not _CANONICAL.search(markup) or _REFRESH.search(markup):
             continue
         parts = page.relative_to(output).parts
-        block = text_for(markup, tv=parts[0] == "tvs" or parts[:2] == ("hi", "tvs"))
+        block = text_for(markup, tv=parts[0] == "tvs" or parts[:2] == ("hi", "tvs"),
+                         accessory=parts[0] == "accessories" and "earbuds-20" not in parts)
         if "</footer>" in markup:
             head, _, tail = markup.rpartition("</footer>")
             if "As an Amazon Associate" in block:
