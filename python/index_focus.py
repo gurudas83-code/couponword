@@ -323,6 +323,23 @@ def product_forwards(root: Path, phones: list[dict]) -> dict[str, str]:
     return moved
 
 
+# Hindi phone pages Google still knows (28 Dec 2026 export); the phone now has an English page only.
+OLD_HINDI_PHONES = ("google-pixel-7a", "motorola-edge-50-pro", "realme-c83-5g")
+
+
+def forward_old_hindi_phones(root: Path) -> int:
+    """Run last: a forward written earlier would look like a Hindi phone page to the link builders."""
+    from python.site_flow import _write_forward
+    done = 0
+    for name in OLD_HINDI_PHONES:
+        old, new = f"/hi/phones/{name}/", f"/phones/{name}/"
+        if _file(root, new).is_file() and not _file(root, old).is_file():
+            _file(root, old).parent.mkdir(parents=True, exist_ok=True)
+            _write_forward(root, old, new)
+            done += 1
+    return done
+
+
 def move_addresses(root: Path, phones: list[dict]) -> int:
     from python.site_flow import _write_forward
     listings = product_forwards(root, phones)

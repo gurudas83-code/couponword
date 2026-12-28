@@ -17,7 +17,7 @@ class PhonePageConsistencyTests(unittest.TestCase):
         for row in json.loads(FACTS.read_text("utf-8"))["phones"]:
             for prefix in ("", "/hi"):
                 path = PUBLIC / (prefix + row["u"]).strip("/") / "index.html"
-                if "#" not in row["u"] and path.is_file():
+                if "#" not in row["u"] and path.is_file() and 'http-equiv="refresh"' not in path.read_text("utf-8")[:900]:  # a forward is not a phone page
                     cls.pages.append((prefix + row["u"], row, html.unescape(path.read_text("utf-8"))))
 
     def test_every_phone_shows_a_dated_or_launch_price(self):
