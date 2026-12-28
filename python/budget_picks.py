@@ -73,15 +73,15 @@ UNDER_25 = (
     ("Infinix Hot 70 Pro 5G", ("Safer around water", "पानी से ज़्यादा बचाव"),
      ("An IP68 rating for dips as well as rain, with a 6000 mAh battery and 45 W charging.",
       "IP68 रेटिंग, यानी पानी से अच्छा बचाव, साथ में 6000 mAh बैटरी और 45 W चार्जिंग।"),
-     ("you want an AMOLED screen; this one is LCD.", "आपको AMOLED स्क्रीन चाहिए; इसमें LCD है।")),
+     ("you want an AMOLED screen; this one is LCD. The POCO X7 Pro above has AMOLED and is rated IP68 too.", "आपको AMOLED स्क्रीन चाहिए; इसमें LCD है। ऊपर वाले POCO X7 Pro में AMOLED है और उसकी रेटिंग भी IP68 है।")),
     ("realme P4x", ("Big battery with a quick chip", "बड़ी बैटरी, तेज़ चिप"),
      ("7000 mAh battery, 45 W charging and a Dimensity 7400 Ultra chip with a 144 Hz screen.",
       "7000 mAh बैटरी, 45 W चार्जिंग और Dimensity 7400 Ultra चिप, साथ में 144 Hz स्क्रीन।"),
      ("you want an AMOLED screen, or more than the 6 GB of RAM in the version we checked.", "आपको AMOLED स्क्रीन चाहिए, या हमारे देखे वेरिएंट की 6 GB से ज़्यादा RAM।")),
     ("OnePlus N6 5G", ("Largest battery", "सबसे बड़ी बैटरी"),
-     ("8000 mAh, the largest battery on this page, with 45 W charging and an IP65 rating.",
-      "8000 mAh, इस पेज की सबसे बड़ी बैटरी, साथ में 45 W चार्जिंग और IP65 रेटिंग।"),
-     ("you keep many apps open; the version we checked has 4 GB of RAM.", "आप कई ऐप साथ चलाते हैं; हमने जो वेरिएंट देखा उसमें 4 GB RAM है।")),
+     ("8000 mAh, the largest battery of these five, with 45 W charging and an IP65 rating.",
+      "8000 mAh, इन पाँचों में सबसे बड़ी बैटरी, साथ में 45 W चार्जिंग और IP65 रेटिंग।"),
+     ("you keep many apps open or want a sharp screen; the version we checked has 4 GB of RAM and an HD+ (720p) LCD.", "आप कई ऐप साथ चलाते हैं या साफ़ स्क्रीन चाहते हैं; हमारे देखे वेरिएंट में 4 GB RAM और HD+ (720p) LCD है।")),
 )
 COLLEGE = (
     ("Nothing Phone (3a)", ("Lasts the whole degree", "पूरी डिग्री तक चले"),
@@ -128,10 +128,10 @@ PAGES = {
          "पाँच ज़रूरतों के लिए पाँच 5G फ़ोन: AMOLED स्क्रीन, कम रोशनी की फ़ोटो, तेज़ चिप, बड़ी बैटरी और लंबे अपडेट। हर फ़ोन के साथ लिखा है कि किसे नहीं लेना चाहिए।"),
         ("Which 5G phone should you buy under ₹20,000?", "₹20,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
     "/answers/5g-mobile-under-25000/": (25000, UNDER_25,
-        ("5G phones under ₹25,000: 5 picks and who should skip them", "₹25,000 से कम के 5G फ़ोन: 5 पसंद, और किसे नहीं लेना चाहिए"),
+        ("Best 5G mobile phones under ₹25,000 in India: 5 picks compared", "₹25,000 से कम के 5G फ़ोन: 5 पसंद, और किसे नहीं लेना चाहिए"),
         ("Five 5G phones under ₹25,000: an all-rounder, one for games, one for water, one quick with a big battery, one with 8000 mAh. And who should skip each.",
          "₹25,000 से कम के पाँच 5G फ़ोन: सबसे संतुलित, गेम के लिए, पानी से बचाव, तेज़ चिप के साथ बड़ी बैटरी और 8000 mAh बैटरी। साथ में किसे कौन सा नहीं लेना चाहिए।"),
-        ("Which 5G phone should you buy under ₹25,000?", "₹25,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
+        ("Best 5G mobile phones under ₹25,000 in India", "₹25,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": (25000, COLLEGE,
         ("College phones under ₹25,000 with 8 GB RAM: 4 picks", "कॉलेज के लिए ₹25,000 तक के 8 GB RAM फ़ोन: 4 पसंद"),
         ("Four 8 GB RAM phones for college under ₹25,000: one that outlasts the degree, one that saves money, one for long days and one for games.",
@@ -197,7 +197,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         from python import under_25k_5g as five
         links = {name: "/hi" + phones[name]["u"] if hi and "#" not in phones[name]["u"] and _file(root, "/hi" + phones[name]["u"]).is_file() else phones[name]["u"] for name in newest}
         head, note = "सीधा जवाब" if hi else "Short answer", five.note(newest, hi)
-        quick, extra = five.quick_table(newest, links, hi, today), five.bands(links, hi)
+        quick, extra, wait = five.quick_table(newest, links, hi, today), five.specs(phones, newest, links, hi) + five.bands(links, hi), five.buy_or_wait(hi)
     return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{quick}{"".join(cards)}{extra}{wait}</section>'
 
 

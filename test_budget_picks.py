@@ -145,11 +145,17 @@ class Built(unittest.TestCase):
                     self.assertIn(found, phones[name]["s"]["ip"], name)
         for hi in (False, True):
             markup = page("/answers/5g-mobile-under-25000/", hi)
-            for ident in ("picks-compared", "picks-bands", "more-research", "operator-band-check", "answer-compare", "cw-asked"):
+            for ident in ("picks-compared", "picks-bands", "picks-specs", "buy-or-wait", "more-research", "answer-requirements", "cw-asked"):
                 self.assertEqual(markup.count(f'id="{ident}"'), 1, ident)
             self.assertLess(markup.index('id="picks-compared"'), markup.index("data-pick="))
             folded = markup.split('id="more-research"', 1)[1].split('id="cw-asked"', 1)[0]
-            self.assertIn('id="answer-compare"', folded)
+            self.assertIn('id="answer-requirements"', folded)
+            for gone in ("operator-band-check", "answer-compare", "cw-indexed-k14x-launch", "Full sourced specs", "Prepared with AI assistance"):
+                self.assertNotIn(gone, markup)
+            self.assertEqual(re.findall(r'data-pick-spec="([^"]+)"', markup), names)
+            for block in re.findall(r'<section id="cwq-(?:need|brand)">.*?</section>', markup, re.S):
+                for price in re.findall(r"</a> · ₹([\d,]+)", block):
+                    self.assertTrue(18000 <= int(price.replace(",", "")) < 25000, price)
             self.assertNotIn("<details open", folded)
 
 

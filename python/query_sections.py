@@ -128,10 +128,10 @@ def starts(pg: Page, cap: int, test) -> str:
     return none + (pg.t(" It starts with the ", " सबसे सस्ता: ") + pg.row(above[-1]) if above else "")
 
 
-def by_need(pg: Page, cap: int, ident="cwq-need") -> tuple | None:
+def by_need(pg: Page, cap: int, ident="cwq-need", floor=0) -> tuple | None:
     rows = []
     for en, hindi, test, extra in NEEDS:
-        found = pg.under(cap, test=test)
+        found = pg.under(cap, floor, test)
         if "chip" in en:
             found.sort(key=lambda p: (chip_rank(p), p["p"][0]))
         elif "mAh" in en:
@@ -160,10 +160,10 @@ def by_need(pg: Page, cap: int, ident="cwq-need") -> tuple | None:
 BRANDS = ("vivo", "OPPO", "Samsung", "realme", "Redmi", "POCO", "OnePlus", "Motorola", "iQOO", "Infinix", "Nothing", "Lava", "CMF")
 
 
-def by_brand(pg: Page, cap: int, only_ois=False) -> tuple | None:
+def by_brand(pg: Page, cap: int, only_ois=False, floor=0) -> tuple | None:
     rows, five_g = [], cap >= 20000
     for brand in BRANDS:
-        found = [p for p in pg.under(cap, int(cap * .6) if five_g and not only_ois else 0) if p["b"] == brand and (not only_ois or text(p, "ois") == "YES")]
+        found = [p for p in pg.under(cap, floor or (int(cap * .6) if five_g and not only_ois else 0)) if p["b"] == brand and (not only_ois or text(p, "ois") == "YES")]
         if five_g and not only_ois:
             found = [p for p in found if "5G" in p["n"] + text(p, "net")] or found
         if found:
@@ -179,8 +179,8 @@ def by_brand(pg: Page, cap: int, only_ois=False) -> tuple | None:
                    + f'<p><small>{none} {pg.t("Up to three phones a brand, dearest first. Open the phone for its full details and store link.", "हर कंपनी के ज़्यादा से ज़्यादा तीन फ़ोन, महँगा पहले। पूरी जानकारी और दुकान का लिंक फ़ोन के पेज पर है।")}</small></p>')
 
 
-def budget(cap: int):
-    return lambda pg: (by_brand(pg, cap), by_need(pg, cap))
+def budget(cap: int, floor: int = 0):
+    return lambda pg: (by_brand(pg, cap, floor=floor), by_need(pg, cap, floor=floor))
 
 
 def by_budget(pg: Page, ident, title, note, test, order, extra, bands=((0, 15000), (15000, 20000), (20000, 25000), (25000, 30000)), most=3) -> tuple | None:
@@ -581,7 +581,7 @@ def buying(pg):
 
 
 ROUTES = {
-    "/seo/phones-under-10000.html": budget(10000), "/answers/5g-mobile-under-20000/": budget(20000), "/answers/5g-mobile-under-25000/": budget(25000), "/answers/5g-mobile-under-30000/": budget(30000),
+    "/seo/phones-under-10000.html": budget(10000), "/answers/5g-mobile-under-20000/": budget(20000), "/answers/5g-mobile-under-25000/": budget(25000, 18000), "/answers/5g-mobile-under-30000/": budget(30000),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": college, "/answers/camera-mast-hona-chahiye-20k-tak/": camera20, "/answers/camera-sabse-acha-under-30k/": camera30,
     "/answers/galaxy-a36-vs-galaxy-a56/": a36_size, "/compare/": compare, "/tvs/": lambda pg: (tv_budget(pg), tv_ps5(pg)), "/tvs/42-inch/": forty_two, "/tvs/75-inch/": big_brands,
     "/guides/charger-in-box/": in_box,
