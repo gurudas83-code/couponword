@@ -63,10 +63,10 @@ def five_g(root: Path, today=None) -> str:
               "लिस्टिंग में “Locked with Airtel Prepaid” लिखा हो तो रुकें: पहले पूछ लें कि आपका SIM उसमें चलेगा या नहीं।</p></section>")
 
 
-def nearest_5g(today=None) -> str:
-    """The same nearest phone, for the English page's table; blank once its price is a week old."""
+def nearest_5g(today=None, hi: bool = False) -> str:
+    """The same nearest phone for other pages; blank once its price is a week old."""
     name, url, (price, ram, rom, _colour, _store), _facts = NEAR[0]
-    return f'<a href="{url}">{name}</a> · {rupees(price)} <small>{ram}/{rom} GB · 28 Dec</small>' if fresh(SEEN, today) else ""
+    return f'<a href="{url}">{name}</a> · {rupees(price)} <small>{ram}/{rom} GB · {"28 दिसंबर" if hi else "28 Dec"}</small>' if fresh(SEEN, today) else ""
 
 
 def buy_or_wait() -> str:

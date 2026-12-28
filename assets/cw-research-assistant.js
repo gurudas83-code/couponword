@@ -638,4 +638,17 @@
   }
   function reset(){session=null;lastProducts=[];}
   root.CouponWorldAssistant={ask:ask,reset:reset};
+  // A question typed on another page arrives as /#cwAssistant?ask=...
+  function askFromLink(){
+    var found=/^#cwAssistant\?ask=(.+)$/.exec(root.location.hash),question="";
+    if(!found)return;
+    try{question=decodeURIComponent(found[1]).trim().slice(0,240);}catch(e){return;}
+    if(!question)return;
+    root.location.replace("#cwAssistant"); // the homepage box holding the assistant opens on this address
+    for(var box=host;box;box=box.parentElement){if(box.tagName==="DETAILS")box.open=true;}
+    input.value=question;
+    root.setTimeout(function(){host.scrollIntoView();ask(question);},60);
+  }
+  root.addEventListener("hashchange",askFromLink);
+  if(document.readyState==="complete")askFromLink();else root.addEventListener("load",askFromLink);
 }(typeof window!=="undefined"?window:globalThis));
