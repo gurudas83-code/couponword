@@ -36,6 +36,9 @@ T4X = ("vivo T4x 5G", "", [
     listing("vivo India", "8 GB / 128 GB · Pronto Purple", 19499,
             "https://shop.vivo.com/in/product/10303?skuId=19139", condition=OEM_OUT),
 ])
+NOTHING3A = ("Nothing Phone (3a)", "", [
+    listing("Flipkart", "8 GB / 128 GB · White", 24999, "https://www.flipkart.com/nothing-phone-3a-white-128-gb/p/itm49557c5a65f9c", RECHECK),
+])
 P3 = ("realme P3 5G", "", [
     listing("Flipkart", "8 GB / 128 GB · Comet Grey", 16999, CANDIDATES["realme P3 5G"][3][0][3], RECHECK, STOCK),
     amazon("8 GB / 128 GB · Space Silver", AMAZON["realme P3 5G"][1]),
@@ -237,7 +240,7 @@ def publish(output: Path) -> list[str]:
         for route, rows in {
             "compare/index.html": pair,
             "answers/galaxy-a36-vs-galaxy-a56/index.html": pair,
-            "answers/25000-tak-8gb-ram-mobile-college-use/index.html": [P3,T4X,POCO],
+            "answers/25000-tak-8gb-ram-mobile-college-use/index.html": [NOTHING3A,P3,T4X,POCO],
             "answers/5g-mobile-under-20000/index.html": [P3,T4X],
             "tvs/index.html": tv_models(("K-55XR35M2","55C6K","K-55XR80M2")),
         }.items():

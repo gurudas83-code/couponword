@@ -144,6 +144,9 @@ def _body(root: Path, rows: list[dict], hi: bool) -> str:
     buy = []
     for r in no:
         kind = BUY.get(r["phone"]["b"])
+        takes = r["phone"]["s"].get("w")
+        if r["phone"]["b"] == "Samsung" and takes and takes != 45:
+            kind = (f"{num(takes)} W USB-C (PD PPS)",)
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
         buy.append([_link(root, r["phone"], hi), (t("No", "नहीं") if r["state"] == "no" else t("Not on the box list", "लिस्ट में नाम नहीं")) + source(r), advice, _price(r["phone"], hi)])

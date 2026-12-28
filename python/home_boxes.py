@@ -167,7 +167,7 @@ def rebuild(markup: str, phones: list[dict], today: date | None = None) -> str:
                       "How we check") + "</section>")
 
     inside = {
-        "phones": categories + fold("Good phones at each budget", picks) + fold("New and coming soon", new),
+        "phones": categories + links((("/answers/25000-tak-8gb-ram-mobile-college-use/", "Phones for college"),), "Phones by use") + fold("Good phones at each budget", picks) + fold("New and coming soon", new),
         "tvs": tvs + links((("/tvs/how-to-choose/", "What size TV for my room?"),), "TV help"),
         "audio": links((("/accessories/earbuds-20/", "Compare 20 earbuds"), ("/guides/earbuds-buying-guide/", "How to choose earbuds"),
                         ("/accessories/", "Chargers and power banks"), ("/guides/charger-in-box/", "Phones with a charger in the box")), "Earbuds and chargers"),

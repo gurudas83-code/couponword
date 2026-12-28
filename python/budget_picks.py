@@ -86,7 +86,7 @@ COLLEGE = (
     ("Nothing Phone (3a)", ("Lasts the whole degree", "पूरी डिग्री तक चले"),
      ("A degree takes three or four years, and this one gets 6 years of security updates from launch. AMOLED screen and OIS camera for notes on the board.",
       "डिग्री तीन-चार साल की होती है, और इसमें लॉन्च से 6 साल के security update हैं। AMOLED स्क्रीन है, और बोर्ड की फ़ोटो के लिए OIS कैमरा।"),
-     ("₹25,000 has to cover a cover and earphones too.", "₹25,000 में ही कवर और ईयरफ़ोन भी लेने हैं।")),
+     ("you have no fast USB-C charger at home. There is none in the box, and buying one can take the total past ₹25,000.", "घर में तेज़ USB-C चार्जर नहीं है। डिब्बे में चार्जर नहीं आता, और नया लेने पर कुल खर्च ₹25,000 पार हो सकता है।")),
     ("realme P3", ("Save money for other things", "बाकी खर्च के लिए पैसे बचें"),
      ("8 GB of RAM, an AMOLED screen that is easy to read, and a 6000 mAh battery, well under the budget.",
       "8 GB RAM, पढ़ने में आसान AMOLED स्क्रीन और 6000 mAh बैटरी, बजट से काफ़ी कम में।"),
@@ -153,10 +153,10 @@ def seen(key: str) -> tuple:
 
 def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     phones = {p["n"]: p for p in json.loads((root / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
-    n, cards = int(hi), []
+    n, cards, newest = int(hi), [], {}
     for name, role, why, skip in picks:
         key, url = PHONES[name], phones[name]["u"]
-        observed = seen(key)
+        observed = newest[name] = seen(key)
         if observed[0] >= cap * STRETCH.get((cap, name), 1):
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
@@ -176,6 +176,12 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
         note = (f"हर फ़ोन अलग ज़रूरत के लिए है, और {sale} को बिक्री की लिस्ट में था। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद स्पेक्स से है। लिंक से आज का दाम, स्टॉक और विक्रेता देखें और {limit} से कम हो तभी लें।" if hi else
                 f"Each one suits a different need and was still listed for sale on {sale}. We have not used these phones ourselves; the picks come from specifications. Open the link for today’s price, stock and seller, and buy only if it is still under {limit}.")
+    if picks is COLLEGE:  # the answer itself comes first, then how we chose
+        first, cheap = newest["Nothing Phone (3a)"], newest["realme P3"]
+        sale, was = day(min(o[4] for o in newest.values()), hi), sale
+        head = "सीधा जवाब: ये 4 फ़ोन देखें" if hi else "Short answer: our four picks"
+        note = (f"<strong>ज़्यादातर छात्र Nothing Phone (3a) लें।</strong> 8 GB RAM, 128 GB जगह, लॉन्च से 6 साल के अपडेट; {day(first[4], True)} को Flipkart पर ₹{first[0]:,}। पैसे बचाने हैं तो realme P3 (₹{cheap[0]:,}) लें, उसमें भी 8 GB असली RAM है।</p><p>" if hi else
+                f"<strong>For most students: the Nothing Phone (3a).</strong> 8 GB of RAM, 128 GB of storage and 6 years of updates from launch, for ₹{first[0]:,} on Flipkart on {day(first[4], False)}. To save money, take the realme P3 (₹{cheap[0]:,}); it also has 8 GB of physical RAM.</p><p>") + note.replace(was, sale)
     wait = ('<p><a href="/hi/guides/phone-price-now-or-wait/">दाम बढ़ रहे हैं: फ़ोन अभी लें या रुकें?</a></p>' if hi else
             '<p><a href="/guides/phone-price-now-or-wait/">Prices are rising: buy now or wait?</a></p>')
     return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}{wait}</section>'

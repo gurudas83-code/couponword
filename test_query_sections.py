@@ -1,0 +1,83 @@
+"""The added answers fit their budget, stay readable and disappear when prices go stale."""
+import json
+import re
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from python import query_sections as qs
+
+PUBLIC = Path(__file__).resolve().parent / "public"
+READY = (PUBLIC / "data/assistant_knowledge.json").is_file()
+
+
+def page(route):
+    path = PUBLIC / route.strip("/")
+    return (path / "index.html" if route.endswith("/") else path).read_text("utf-8")
+
+
+def block(markup, ident):
+    start = markup.index(f'<section id="{ident}"')
+    return markup[start:markup.index("</section>", start)]
+
+
+@unittest.skipUnless(READY, "build public/ first")
+class QuerySections(unittest.TestCase):
+    def test_no_row_is_above_its_budget(self):
+        for hi in (False, True):
+            pg = qs.Page(PUBLIC, hi, date.today())
+            for cap in (10000, 20000, 25000, 30000):
+                self.assertTrue(all(p["p"][0] < cap for p in pg.under(cap)))
+            for cap, route in ((20000, "/answers/5g-mobile-under-20000/"), (30000, "/answers/5g-mobile-under-30000/")):
+                body = block(page(("/hi" if hi else "") + route), "cwq-brand")
+                prices = [int(x.replace(",", "")) for x in re.findall(r"</a> · ₹([\d,]+)", body)]
+                self.assertTrue(prices and max(prices) < cap, route)
+
+    def test_sold_out_phones_are_never_offered(self):
+        gone = {p["n"] for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"] if p.get("o")}
+        body = block(page("/answers/5g-mobile-under-20000/"), "cwq-brand")
+        self.assertFalse(gone & set(re.findall(r">([^<]+)</a>", body)))
+
+    def test_each_section_once_and_every_jump_lands(self):
+        for route in [*qs.ROUTES, *qs.ENGLISH, *("/hi" + r for r in qs.ROUTES), *qs.HINDI]:
+            markup = page(route)
+            self.assertEqual(markup.count('<div class="cwq">'), 1, route)
+            for ident in re.findall(r'href="#(cwq-[\w-]+)"', markup):
+                self.assertEqual(markup.count(f'id="{ident}"'), 1, f"{route} {ident}")
+
+    def test_ps5_list_is_natively_120_hz(self):
+        pg = qs.Page(PUBLIC, False, date.today())
+        slow = {r["n"] for r in qs.tv_rows(pg) if qs.num_hz(r["hz"]) < 120}
+        self.assertFalse(slow & set(re.findall(r">([^<]+)</a>", block(page("/tvs/"), "cwq-ps5"))))
+
+    def test_stale_prices_leave_no_empty_table(self):
+        later = qs.Page(PUBLIC, True, date.today() + timedelta(400))
+        for build in {**qs.ROUTES, **qs.HINDI}.values():
+            for found in build(later):
+                if found:
+                    self.assertNotIn("<tbody></tbody>", found[2])
+
+    def test_every_oneplus_on_the_charger_page_has_one(self):
+        from python.charger_box_page import collect
+        states = {(r["phone"]["b"], r["state"]) for r in collect(PUBLIC)}
+        for brand in ("OnePlus", "realme", "Redmi", "vivo", "OPPO"):
+            self.assertNotIn((brand, "no"), states)
+
+    def test_the_four_pages_to_lift_answer_first_and_are_linked(self):
+        college = "/answers/25000-tak-8gb-ram-mobile-college-use/"
+        for prefix in ("", "/hi"):
+            markup = page(prefix + college)
+            picks = re.findall(r'data-pick="([^"]+)"', markup)
+            compared = markup.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
+            self.assertEqual(len(picks), 4)
+            self.assertEqual(compared.count('<tr id="'), 4)  # every pick is in the table
+            self.assertIn("Nothing Phone (3a)", compared)
+            for source in ("/", "/answers/", "/answers/5g-mobile-under-25000/", "/phones/nothing-phone-3a/"):
+                self.assertIn(f'href="{prefix}{college}"', page(prefix + source), source)
+            for inch in (42, 75):
+                self.assertIn(f'href="{prefix}/tvs/{inch}-inch/"', page(prefix + "/tvs/tv-size-calculator/"))
+                self.assertIn(f'href="{prefix}/tvs/tv-size-calculator/"', page(f"{prefix}/tvs/{inch}-inch/"))
+
+
+if __name__ == "__main__":
+    unittest.main()
