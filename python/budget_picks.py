@@ -42,7 +42,7 @@ UNDER_20 = (
     ("realme P3", ("AMOLED screen and a big battery", "AMOLED स्क्रीन और बड़ी बैटरी"),
      ("AMOLED 120 Hz screen, Snapdragon 6 Gen 4 chip and a 6000 mAh battery with 45 W charging. The version we checked has 8 GB of RAM.",
       "AMOLED 120 Hz स्क्रीन, Snapdragon 6 Gen 4 चिप और 45 W चार्जिंग वाली 6000 mAh बैटरी। हमने जो वेरिएंट देखा उसमें 8 GB RAM है।"),
-     ("you need a promised number of update years; we could not confirm it for this phone.", "आपको पक्के अपडेट के साल चाहिए; इस फ़ोन के लिए हमें यह पक्का नहीं मिला।")),
+     ("you want security updates past about March 2029; its four years count from the March 2025 launch.", "आपको करीब मार्च 2029 के बाद भी अपडेट चाहिए; इसके चार साल मार्च 2025 के लॉन्च से गिने जाते हैं।")),
     ("POCO M7 Pro 5G", ("Photos in low light", "कम रोशनी में फ़ोटो"),
      ("The 50 MP camera has OIS, which steadies the shot when light is low. You also get an AMOLED screen and 45 W charging.",
       "50 MP कैमरे में OIS है, जो कम रोशनी में हाथ हिलने का असर घटाता है। AMOLED स्क्रीन और 45 W चार्जिंग भी है।"),
@@ -50,7 +50,7 @@ UNDER_20 = (
     ("vivo T4x 5G", ("Quick chip and long battery", "तेज़ चिप और लंबी बैटरी"),
      ("Dimensity 7300 chip, 6500 mAh battery and 44 W charging. Many phones at this price use the slower Dimensity 6300.",
       "Dimensity 7300 चिप, 6500 mAh बैटरी और 44 W चार्जिंग। इस दाम के कई फ़ोन में इससे धीमी Dimensity 6300 मिलती है।"),
-     ("you want an AMOLED screen (this one is LCD) or security updates beyond 3 years.", "आपको AMOLED स्क्रीन चाहिए (इसमें LCD है) या 3 साल से ज़्यादा security update चाहिए।")),
+     ("you want an AMOLED screen (this one is LCD) or security updates past about March 2028.", "आपको AMOLED स्क्रीन चाहिए (इसमें LCD है) या करीब मार्च 2028 के बाद भी security update चाहिए।")),
     ("Samsung Galaxy M17e 5G", ("Long updates with a bigger battery", "लंबे अपडेट, साथ में बड़ी बैटरी"),
      ("Launched with 6 years of security updates, and its 6000 mAh battery is larger than the F16’s below.",
       "लॉन्च से 6 साल के security update, और 6000 mAh की बैटरी नीचे वाले F16 से बड़ी है।"),
@@ -68,7 +68,7 @@ UNDER_25 = (
     ("POCO X7 Pro 5G", ("Games", "गेम"),
      ("Dimensity 8400-Ultra, the fastest chip on this page, with a 6550 mAh battery and 90 W charging.",
       "Dimensity 8400-Ultra, इस पेज की सबसे तेज़ चिप, साथ में 6550 mAh बैटरी और 90 W चार्जिंग।"),
-     ("you want security updates beyond 4 years.", "आपको 4 साल से ज़्यादा security update चाहिए।")),
+     ("you want security updates past about January 2029.", "आपको करीब जनवरी 2029 के बाद भी security update चाहिए।")),
     ("Infinix Hot 70 Pro 5G", ("Safer around water", "पानी से ज़्यादा बचाव"),
      ("An IP68 rating for dips as well as rain, with a 6000 mAh battery and 45 W charging.",
       "IP68 रेटिंग, यानी पानी से अच्छा बचाव, साथ में 6000 mAh बैटरी और 45 W चार्जिंग।"),
@@ -94,7 +94,7 @@ COLLEGE = (
     ("vivo T4x 5G", ("Long days away from a charger", "पूरे दिन चार्जर से दूर"),
      ("6500 mAh battery, a quicker Dimensity 7300 chip and 8 GB of RAM in the version we checked.",
       "6500 mAh बैटरी, तेज़ Dimensity 7300 चिप और हमारे देखे वेरिएंट में 8 GB RAM।"),
-     ("you will keep it past 3 years; its security updates run for 3 years from launch.", "आप इसे 3 साल से ज़्यादा चलाएँगे; इसके security update लॉन्च से 3 साल तक हैं।")),
+     ("your course runs past 2028; its security updates end around March 2028.", "आपका कोर्स 2028 के बाद भी चलेगा; इसके security update करीब मार्च 2028 में ख़त्म हो जाएँगे।")),
     ("POCO X7 Pro 5G", ("Study in the day, games at night", "दिन में पढ़ाई, रात में गेम"),
      ("The fastest chip here (Dimensity 8400-Ultra), 256 GB of storage in the version we checked and 90 W charging between classes.",
       "यहाँ सबसे तेज़ चिप (Dimensity 8400-Ultra), हमारे देखे वेरिएंट में 256 GB जगह और क्लास के बीच 90 W की चार्जिंग।"),
@@ -180,8 +180,8 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
         first, cheap = newest["Nothing Phone (3a)"], newest["realme P3"]
         sale, was = day(min(o[4] for o in newest.values()), hi), sale
         head = "सीधा जवाब: ये 4 फ़ोन देखें" if hi else "Short answer: our four picks"
-        note = (f"<strong>ज़्यादातर छात्र Nothing Phone (3a) लें।</strong> 8 GB RAM, 128 GB जगह, लॉन्च से 6 साल के अपडेट; {day(first[4], True)} को Flipkart पर ₹{first[0]:,}। पैसे बचाने हैं तो realme P3 (₹{cheap[0]:,}) लें, उसमें भी 8 GB असली RAM है।</p><p>" if hi else
-                f"<strong>For most students: the Nothing Phone (3a).</strong> 8 GB of RAM, 128 GB of storage and 6 years of updates from launch, for ₹{first[0]:,} on Flipkart on {day(first[4], False)}. To save money, take the realme P3 (₹{cheap[0]:,}); it also has 8 GB of physical RAM.</p><p>") + note.replace(was, sale)
+        note = (f"<strong>ज़्यादातर छात्र Nothing Phone (3a) लें।</strong> 8 GB RAM, 128 GB जगह और करीब मार्च 2031 तक अपडेट; {day(first[4], True)} को Flipkart पर ₹{first[0]:,}। पैसे बचाने हैं तो realme P3 (₹{cheap[0]:,}) लें, उसमें भी 8 GB असली RAM है।</p><p>" if hi else
+                f"<strong>For most students: the Nothing Phone (3a).</strong> 8 GB of RAM, 128 GB of storage and security updates until about March 2031, for ₹{first[0]:,} on Flipkart on {day(first[4], False)}. To save money, take the realme P3 (₹{cheap[0]:,}); it also has 8 GB of physical RAM.</p><p>") + note.replace(was, sale)
     wait = ('<p><a href="/hi/guides/phone-price-now-or-wait/">दाम बढ़ रहे हैं: फ़ोन अभी लें या रुकें?</a></p>' if hi else
             '<p><a href="/guides/phone-price-now-or-wait/">Prices are rising: buy now or wait?</a></p>')
     return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}{wait}</section>'

@@ -78,6 +78,17 @@ class QuerySections(unittest.TestCase):
                 self.assertIn(f'href="{prefix}/tvs/{inch}-inch/"', page(prefix + "/tvs/tv-size-calculator/"))
                 self.assertIn(f'href="{prefix}/tvs/tv-size-calculator/"', page(f"{prefix}/tvs/{inch}-inch/"))
 
+    def test_college_page_is_one_short_read_with_an_end_date_for_updates(self):
+        for prefix in ("", "/hi"):
+            markup = page(prefix + "/answers/25000-tak-8gb-ram-mobile-college-use/")
+            for gone in ('id="answer-quick"', 'class="amoled-guide"', 'id="cw-front-prices"', 'id="cw-indexed-price-reference"', "₹27,999", "2026-12-23"):
+                self.assertNotIn(gone, markup)
+            self.assertEqual(markup.count('class="cc-upd"'), 4)
+            for year in ("2031", "2029", "2028"):
+                self.assertIn(year, block(markup, "answer-compare"))
+            self.assertEqual(set(re.findall(r'"dateModified": ?"([\d-]+)"', markup)), {"2026-12-28"})
+            self.assertLess(markup.index('id="top-picks"'), markup.index('id="answer-compare"'))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -187,9 +187,9 @@ def college(pg):
     from python.budget_picks import COLLEGE
     picked = {name for name, *_ in COLLEGE}  # the page's own picks lead their budget
     ram = lambda p: re.match(r"(8|12|16) ?GB", p["p"][3] or "")
-    return (by_budget(pg, "cwq-ram", pg.t("8 GB RAM phones by budget: ₹15,000, ₹20,000, ₹25,000, ₹30,000", "8 GB RAM वाले फ़ोन: ₹15,000, ₹20,000, ₹25,000 और ₹30,000 में"),
+    return (by_budget(pg, "cwq-ram", pg.t("8 GB RAM phones by budget: ₹15,000, ₹20,000, ₹25,000", "8 GB RAM वाले फ़ोन: ₹15,000, ₹20,000 और ₹25,000 में"),
                       pg.t("Physical RAM only. “8 GB + 8 GB” in an advert means 8 GB is real and the rest is borrowed from storage.", "सिर्फ़ असली RAM गिनी है। विज्ञापन में “8 GB + 8 GB” लिखा हो तो असली 8 GB ही है, बाकी स्टोरेज से ली जाती है।"),
-                      ram, lambda p: (p["n"] not in picked, p["p"][0]), lambda p: chip(p), most=4),)
+                      ram, lambda p: (p["n"] not in picked, p["p"][0]), lambda p: chip(p), bands=((0, 15000), (15000, 20000), (20000, 25000)), most=4),)
 
 
 def gaming(pg):
@@ -682,4 +682,6 @@ def publish(root: Path, today: date | None = None) -> dict:
         path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
         done[route] = len(blocks)
     link_next(root)
+    from python.college_page import publish as publish_college_page
+    publish_college_page(root, views)
     return done
