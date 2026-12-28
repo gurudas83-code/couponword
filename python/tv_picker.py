@@ -872,6 +872,15 @@ SIZE42_FAQ = (
 )
 
 
+# On a phone the four columns ran off the screen; each store becomes one block instead.
+TABLE42 = ("<style>@media(max-width:640px){#tv42-prices :is(table,tbody,tr,th,td){display:block;width:auto;min-width:0}#tv42-prices thead{display:none}"
+           "#tv42-prices tr{margin:0 0 .8rem;padding:.7rem .9rem;border:1px solid #c9d8e4;border-radius:12px;background:#fff}#tv42-prices :is(th,td){padding:.2rem 0;border:0;white-space:normal}"
+           "#tv42-prices td::before{content:attr(data-l) ': ';font-weight:600}}"
+           "#tv42-form label{display:block;margin-top:.7rem;font-weight:600}#tv42-form br{display:none}"
+           "#tv42-form input{display:block;width:100%;max-width:20rem;min-height:46px;margin:.3rem 0;padding:.55rem .8rem;border:1px solid #8aa1b5;border-radius:10px;font:inherit}"
+           "#tv42-form button{min-height:46px;margin-top:.8rem;white-space:normal}</style>")
+
+
 def compare_42_prices(matches, lang):
     if not any(row.get("code") == "OLED42C6PLA" for row in matches):
         return ""
@@ -880,20 +889,21 @@ def compare_42_prices(matches, lang):
     croma48 = "https://www.croma.com/lg-evo-ai-121-cm-48-inch-3-star-oled-4k-ultra-hd-smart-webos-tv-with-ambient-filmmaker-mode-2026-model-/p/322607"
     croma42c5 = "https://www.croma.com/lg-evo-ai-c5-106-cm-42-inch-oled-4k-ultra-hd-smart-webos-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316884"
     rows = (
-        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", "Lower, but marked unavailable online — store only", "सस्ता, पर ऑनलाइन उपलब्ध नहीं — सिर्फ़ स्टोर पर"),
-        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", "Marked discontinued", "बंद (discontinued) दिखाया"),
-        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", "48-inch listing at a different retailer", "48 इंच की अलग दुकान की लिस्टिंग"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", 19, "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 22, "Lower, but not available for PIN 110001 then", "सस्ता, पर PIN 110001 पर तब उपलब्ध नहीं था"),
+        ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", 19, "Marked discontinued", "बिक्री बंद दिखाई"),
+        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", 19, "The 48-inch size, for comparison", "48 इंच वाला, तुलना के लिए"),
     )
-    when = '<time datetime="2026-12-19">' + T(lang, "19 Dec 2026", "19 दिसंबर 2026") + '</time>'
-    body = "".join(f'<tr data-dated-price-row><th scope="row">{esc(name)}</th><td><a href="{esc(url)}" rel="nofollow">{esc(store)}</a></td>'
-                   f'<td>{esc(price)} · {when}</td><td>{esc(T(lang, en, hi))}</td></tr>'
-                   for name, store, url, price, en, hi in rows)
-    head_row = T(lang, "<tr><th>Model</th><th>Store</th><th>Price</th><th>Note</th></tr>", "<tr><th>मॉडल</th><th>दुकान</th><th>दाम</th><th>नोट</th></tr>")
-    note = T(lang, "Public product pages checked one by one on 19 Dec 2026; not a checkout total and not a live offer. C4 and C3 are older generations: buy only if the seller confirms the exact model code and an India warranty.",
-             "19 दिसंबर 2026 को दुकानों के प्रोडक्ट पेज एक-एक करके देखे; यह चेकआउट का कुल दाम या लाइव ऑफ़र नहीं है। C4 और C3 पुरानी पीढ़ी के हैं — तभी लें जब दुकान सही मॉडल कोड और भारत की वारंटी पक्की करे।")
-    title = T(lang, "Store listings checked on 19 Dec 2026", "19 दिसंबर 2026 को दुकानों पर देखे दाम")
-    return (f'<section><h2>{title}</h2><div class="table-scroll"><table><thead>{head_row}</thead><tbody>{body}</tbody></table></div>'
+    when = lambda d: f'<time datetime="2026-12-{d}">' + T(lang, f"{d} Dec 2026", f"{d} दिसंबर 2026") + '</time>'
+    heads = T(lang, ("Model", "Store", "Price", "Note"), ("मॉडल", "दुकान", "दाम", "नोट"))
+    body = "".join(f'<tr data-dated-price-row><th scope="row">{esc(name)}</th><td data-l="{heads[1]}"><a href="{esc(url)}" rel="nofollow">{esc(store)}</a></td>'
+                   f'<td data-l="{heads[2]}">{esc(price)} · {when(d)}</td><td data-l="{heads[3]}">{esc(T(lang, en, hi))}</td></tr>'
+                   for name, store, url, price, d, en, hi in rows)
+    head_row = "<tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>"
+    note = T(lang, "Read on each store’s own page on the day shown; not a checkout total and not a live offer. C4 and C3 are older generations: buy only if the seller confirms the exact model code and an India warranty.",
+             "हर दाम उस दुकान के पेज पर लिखी तारीख़ को देखा गया। यह चेकआउट का कुल दाम या आज का ऑफ़र नहीं है। C4 और C3 पुरानी पीढ़ी के हैं: तभी लें जब दुकान सही मॉडल कोड और भारत की वारंटी पक्की करे।")
+    title = T(lang, "Prices seen at stores", "दुकानों पर देखे दाम")
+    return (f'{TABLE42}<section id="tv42-prices"><h2>{title}</h2><div class="table-scroll"><table><thead>{head_row}</thead><tbody>{body}</tbody></table></div>'
             f'<p><small>{esc(note)}</small></p></section>')
 
 
@@ -1097,6 +1107,9 @@ def publish_sizes(destination, rows, lang="en"):
             quick = tv_buying_checks.desk() + quick
             title = "42-inch OLED TV in India: desk fit, prices and 48-inch comparison"
             description = "Compare LG 42-inch OLED TVs in India. Check the 42 and 48-inch C6 against your cabinet or desk, then compare dated prices, sound and gaming."
+        if lang == "hi" and size == 42:
+            title = "42 इंच OLED TV: मेज़ पर आएगा या नहीं, दाम और 48 इंच से तुलना"
+            description = "LG के 42 इंच OLED TV: 42 और 48 इंच C6 को अपनी मेज़ या कैबिनेट के नाप से मिलाएँ, फिर तारीख़ वाले दाम, आवाज़ और गेमिंग देखें।"
         if lang == "hi":
             body = (f'<h1>{esc(title)}</h1><p class="byline">TV सूची में कंपनी-स्रोत की सबसे नई जाँच: {esc(latest_check())}</p>'
                     f'<p>{esc(intro)} नीचे {len(matches)} मॉडल हैं; हर जानकारी कंपनी या दुकान के स्रोत से ली गई है, जो पक्की नहीं है वह नहीं दिखाई गई।</p>'

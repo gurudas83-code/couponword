@@ -27,10 +27,12 @@ PHONES = {
     "realme P3": "realme|p3", "POCO M7 Pro 5G": "poco|m7 pro", "vivo T4x 5G": "vivo|t4x 5g", "Samsung Galaxy M17e 5G": "samsung|galaxy m17e 5g",
     "Samsung Galaxy F16 5G": "samsung|galaxy f16 5g", "Nothing Phone (3a)": "nothing|phone 3a", "POCO X7 Pro 5G": "poco|x7 pro", "realme P4x": "realme|p4x",
     "Infinix Hot 70 Pro 5G": "infinix|hot 70 pro 5g", "OnePlus N6 5G": "oneplus|n6 5g", "Lava Bold N2 Lite": "lava|bold n2 lite",
+    "Samsung Galaxy F05": "samsung|galaxy f05", "Redmi A3x": "redmi|a3x",
 }
 # A recorded store price can outlive the stock. Every pick was still listed for
 # sale on this day; check that again before adding a phone or moving the date.
 ON_SALE = "2026-12-23"
+TEN_DAY = "2026-12-28"  # the under-10,000 listings were all opened on this day
 
 # The one pick that is openly above its page's limit.
 STRETCH = {(10000, "Samsung Galaxy F16 5G"): 1.3}
@@ -99,9 +101,17 @@ COLLEGE = (
      ("you do not play games; the realme P3 costs much less.", "आप गेम नहीं खेलते; realme P3 काफ़ी सस्ता है।")),
 )
 UNDER_10 = (
-    ("Lava Bold N2 Lite", ("Within the budget: calls, WhatsApp and UPI", "बजट के अंदर: कॉल, WhatsApp और UPI"),
-     ("A simple phone with a 5000 mAh battery and 64 GB of storage in the version we checked.",
-      "सीधा-सादा फ़ोन, 5000 mAh बैटरी और हमारे देखे वेरिएंट में 64 GB जगह।"),
+    ("Samsung Galaxy F05", ("Least money, for most people", "सबसे कम पैसे में, ज़्यादातर लोगों के लिए"),
+     ("4 GB of RAM, a 5000 mAh battery and 25 W charging, the fastest of the three phones inside this budget. Launched with 4 years of security updates.",
+      "4 GB RAM, 5000 mAh बैटरी और 25 W चार्जिंग, जो बजट के अंदर वाले तीनों फ़ोन में सबसे तेज़ है। लॉन्च से 4 साल के security update।"),
+     ("you need 5G or a lot of space; it is a 4G phone and the version we checked has 64 GB.", "आपको 5G या ज़्यादा जगह चाहिए; यह 4G फ़ोन है और हमारे देखे वेरिएंट में 64 GB है।")),
+    ("Redmi A3x", ("More room for photos and videos", "फ़ोटो और वीडियो के लिए ज़्यादा जगह"),
+     ("128 GB of storage and 4 GB of RAM in the version we checked, with a 5000 mAh battery.",
+      "हमारे देखे वेरिएंट में 128 GB जगह और 4 GB RAM, साथ में 5000 mAh बैटरी।"),
+     ("photos matter to you or you need quick charging; it has an 8 MP camera and 10 W charging.", "फ़ोटो आपके लिए ज़रूरी हैं या जल्दी चार्ज चाहिए; इसमें 8 MP कैमरा और 10 W चार्जिंग है।")),
+    ("Lava Bold N2 Lite", ("The newest Android of the three", "तीनों में सबसे नया Android"),
+     ("Android 15 Go, the light version of Android, with a 5000 mAh battery and 64 GB of storage in the version we checked.",
+      "Android 15 Go, यानी Android का हल्का रूप, साथ में 5000 mAh बैटरी और हमारे देखे वेरिएंट में 64 GB जगह।"),
      ("you use many apps or play games; it has 3 GB of RAM and charges at 10 W.", "आप कई ऐप या गेम चलाते हैं; इसमें 3 GB RAM है और चार्जिंग 10 W की है।")),
     ("Samsung Galaxy F16 5G", ("If you can add about ₹2,500", "अगर करीब ₹2,500 और जोड़ सकें"),
      ("5G, an AMOLED screen and 6 years of security updates from launch. For a phone you will keep for years, this is the better use of money.",
@@ -128,8 +138,8 @@ PAGES = {
         ("Which 8 GB RAM phone is right for college under ₹25,000?", "कॉलेज के लिए ₹25,000 तक कौन सा 8 GB RAM फ़ोन लें?"), r'<section id="answer-checks"'),
     "/seo/phones-under-10000.html": (10000, UNDER_10,
         ("Phones under ₹10,000 in India: what is left, and when to stretch", "₹10,000 से कम के फ़ोन: अब क्या बचा है, और कब बजट बढ़ाएँ"),
-        ("Little is left under ₹10,000 in India. One phone that still fits, and why about ₹2,500 more gets you 5G and six years of updates.",
-         "₹10,000 से कम में अब कम ही फ़ोन बचे हैं। एक फ़ोन जो बजट में आता है, और करीब ₹2,500 जोड़ने पर 5G और छह साल के अपडेट क्यों मिलते हैं।"),
+        ("Three 4G phones that still fit under ₹10,000 in India, who should skip each, and why about ₹2,500 more gets you 5G and six years of updates.",
+         "₹10,000 से कम के तीन 4G फ़ोन, किसे कौन सा नहीं लेना चाहिए, और करीब ₹2,500 जोड़ने पर 5G और छह साल के अपडेट क्यों मिलते हैं।"),
         ("Which phone should you buy under ₹10,000?", "₹10,000 से कम में कौन सा फ़ोन लें?"), r'<section class="decision-support"'),
 }
 
@@ -159,8 +169,9 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     limit, sale = f"₹{cap:,}", day(ON_SALE, hi)
     if cap == 10000:
         head = "सीधी बात" if hi else "The short version"
-        note = (f"₹10,000 से कम में अब कम ही फ़ोन बचे हैं। {sale} को हमें इस बजट में स्टॉक वाला कोई 5G फ़ोन नहीं मिला। पुरानी लिस्टों में जो सस्ते 5G फ़ोन दिखते हैं, उनमें से कई अब बिकते नहीं। नीचे एक फ़ोन बजट के अंदर है और एक थोड़ा ऊपर। हमने इन्हें ख़ुद चलाकर नहीं देखा।" if hi else
-                f"Little is left under ₹10,000. On {sale} we could not find a 5G phone in stock within it, and many cheap 5G phones on older lists are sold out. Below is one phone inside the budget and one just above it. We have not used either ourselves.")
+        seen_day = day(TEN_DAY, hi)
+        note = (f"₹10,000 से कम में अब कम ही फ़ोन बचे हैं, और {seen_day} को इस बजट के जो 5G फ़ोन हमने खोले (Lava Yuva 5G, Infinix Hot 50 5G), वे बिक चुके थे। नीचे तीन 4G फ़ोन बजट के अंदर हैं और एक 5G फ़ोन थोड़ा ऊपर। हमने इन्हें ख़ुद चलाकर नहीं देखा।" if hi else
+                f"Little is left under ₹10,000, and the 5G phones we opened within it on {seen_day} (Lava Yuva 5G, Infinix Hot 50 5G) were sold out. Below are three 4G phones inside the budget and one 5G phone just above it. We have not used them ourselves.")
     else:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
         note = (f"हर फ़ोन अलग ज़रूरत के लिए है, और {sale} को बिक्री की लिस्ट में था। हमने इन्हें ख़ुद चलाकर नहीं देखा; पसंद स्पेक्स से है। लिंक से आज का दाम, स्टॉक और विक्रेता देखें और {limit} से कम हो तभी लें।" if hi else
@@ -172,6 +183,18 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
 
 def _cut(markup: str, pattern: str) -> str:
     return re.sub(pattern, "", markup, count=1, flags=re.S)
+
+
+def plain_ten(markup: str, shown: str) -> str:
+    """The Hindi under-10,000 page in everyday words: its generic checklist had none."""
+    markup = re.sub(r'<p class="byline">.*?</p>', f'<p class="byline">Coupon World · {shown} को जाँचा</p>', markup, count=1, flags=re.S)
+    markup = _cut(markup, r'<aside class="note">.*?</aside>')
+    markup = re.sub(r'<section><h2>खरीद से पहले तीन चरण</h2>.*?</section>', '<section><h2>पैसे देने से पहले</h2><ol>'
+                    '<li>लिस्टिंग में वही RAM और स्टोरेज चुनें जो यहाँ लिखी है। दाम ₹10,000 से ऊपर निकल गया हो तो रुकें।</li>'
+                    '<li>अपना PIN डालकर देखें कि फ़ोन आपके यहाँ पहुँचेगा और वापसी के क्या नियम हैं।</li>'
+                    '<li>बिल पर IMEI नंबर लिखवाएँ। वारंटी में यही काम आता है।</li></ol>'
+                    '<p><a href="/hi/phones/all/">सभी फ़ोन, बजट के हिसाब से देखें</a></p></section>', markup, count=1, flags=re.S)
+    return markup
 
 
 def publish(root: Path) -> int:
@@ -198,10 +221,13 @@ def publish(root: Path) -> int:
                 # Month-old amounts for a phone whose newest price is above the limit.
                 markup = _cut(markup, r'<section class="budget-lanes" aria-labelledby="budget-lanes-title".*?</section>')
                 markup = re.sub(r'<article class="budget-lane-card"(?:(?!</article>).)*Lava Virat V1(?:(?!</article>).)*</article>', "", markup, flags=re.S)
-            shown = day(REVIEWED, hi)
+            reviewed = TEN_DAY if "10000" in route else REVIEWED
+            shown = day(reviewed, hi)
+            if "10000" in route and hi:
+                markup = plain_ten(markup, shown)
             markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?)\d{1,2} [^\s<]+ 20\d\d', lambda m: m.group(1) + shown, markup, count=1, flags=re.S)
-            markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + REVIEWED, markup, count=1, flags=re.S)
-            markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + REVIEWED, markup)
+            markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + reviewed, markup, count=1, flags=re.S)
+            markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + reviewed, markup)
             path.write_text(after_h1(markup, section(root, cap, picks, hi=hi)), "utf-8")
             done += 1
     return done

@@ -30,6 +30,10 @@ NOT_WALL = re.compile(r"data-transfer|quick switch|wireless|magsafe", re.I)
 BANDS = ((0, 15000), (15000, 20000), (20000, 30000), (30000, 10 ** 9))
 TAG = "guru07cc-21"
 # What to buy for a phone sold without one: page of ours if any, and a store search.
+STYLE = ("<style>.pf .pf-table.pf-table{min-width:0;width:100%;table-layout:fixed}.pf .pf-table :is(th,td){white-space:normal;overflow-wrap:break-word}"
+         ".pf .pf-table a{display:inline-block;padding:4px 0}.cb-src{display:block!important;font-size:.86rem;font-weight:400}"
+         "#cb-find{display:block;width:100%;max-width:26rem;min-height:46px;margin-top:.35rem;padding:.6rem .8rem;border:1px solid #8aa1b5;border-radius:10px;font:inherit}"
+         "@media(max-width:600px){.pf .pf-table{font-size:.9rem}.pf .pf-table small{font-size:.8rem}.pf .pf-table :is(th,td){padding:8px 5px}}</style>")
 BUY = {"Apple": ("20 W USB-C", "/accessories/apple-20w-usb-c-adapter/", "Apple+20W+USB-C+power+adapter"),
        "Samsung": ("45 W USB-C (PD PPS)", "", "Samsung+45W+charger"),
        "Google": ("45 W USB-C (PD)", "", "Google+45W+USB-C+charger")}
@@ -106,11 +110,17 @@ def _link(root: Path, phone: dict, hi: bool) -> str:
     return f'<a href="{url}">{esc(phone["n"])}</a>'
 
 
+def short_day(value: str, hi: bool) -> str:
+    """"28 Dec 2026": the full month name made every row three lines taller on a phone."""
+    number, month, year = day(value, hi).split()
+    return f"{number} {month if hi else month[:3]} {year}"
+
+
 def _price(phone: dict, hi: bool) -> str:
     if phone.get("o"):
-        gone = day(phone["o"][1], hi)
+        gone = short_day(phone["o"][1], hi)
         return f'स्टॉक ख़त्म<br><small>{gone}</small>' if hi else f'Sold out<br><small>{gone}</small>'
-    return f'{rupees(phone["p"][0])}<br><small>{day(phone["p"][2], hi)}</small>' if phone.get("p") else "–"
+    return f'{rupees(phone["p"][0])}<br><small>{short_day(phone["p"][2], hi)}</small>' if phone.get("p") else "–"
 
 
 def _table(head: list[str], rows: list[list[str]], label: str) -> str:
@@ -123,21 +133,21 @@ def _body(root: Path, rows: list[dict], hi: bool) -> str:
     t = (lambda en, hin: hin) if hi else (lambda en, hin: en)
     yes = [r for r in rows if r["state"] == "yes"]
     no = [r for r in rows if r["state"] != "yes"]
-    source = lambda r: f'<a href="{esc(r["source"])}" rel="nofollow noopener noreferrer">{esc(host(r["source"]))}</a>'
+    source = lambda r: f'<a class="cb-src" href="{esc(r["source"])}" rel="nofollow noopener noreferrer" title="{esc(host(r["source"]))}" aria-label="{t("Source", "स्रोत")}: {esc(host(r["source"]))}">{t("Source", "स्रोत")}</a>'
     brands = sorted({r["phone"]["b"] for r in no if r["state"] == "no"} & set(BUY))
-    out = t(f'<p class="pf-sum">Of the {len(rows)} phones we checked, {len(yes)} list a charger in the box and {len(no)} do not. None of the iPhones or Google Pixels here list one.</p>',
+    out = STYLE + t(f'<p class="pf-sum">Of the {len(rows)} phones we checked, {len(yes)} list a charger in the box and {len(no)} do not. None of the iPhones or Google Pixels here list one.</p>',
             f'<p class="pf-sum">हमने {len(rows)} फ़ोन की जाँच की। {len(yes)} के डिब्बे की लिस्ट में चार्जर है, {len(no)} में नहीं। यहाँ दिए किसी iPhone या Google Pixel की लिस्ट में चार्जर नहीं है।</p>')
-    out += t("<p>Read from the maker’s India page, or a store or news page where the maker does not say; the source is beside each phone. We have not opened the boxes ourselves. Packs can change by seller, so read “In the box” on the listing before you pay.</p>",
-             "<p>जानकारी कंपनी के भारत वाले पेज से है; जहाँ कंपनी ने नहीं लिखा, वहाँ दुकान या खबर के पेज से। हर फ़ोन के आगे स्रोत दिया है। हमने डिब्बे खुद खोलकर नहीं देखे। पैसे देने से पहले लिस्टिंग में “In the box” ज़रूर पढ़ें।</p>")
+    out += t("<p>Read from the maker’s India page, or a store or news page where the maker does not say; the source link is under each answer. We have not opened the boxes ourselves. Packs can change by seller, so read “In the box” on the listing before you pay.</p>",
+             "<p>जानकारी कंपनी के भारत वाले पेज से है; जहाँ कंपनी ने नहीं लिखा, वहाँ दुकान या खबर के पेज से। हर जवाब के नीचे स्रोत का लिंक है। हमने डिब्बे खुद खोलकर नहीं देखे। पैसे देने से पहले लिस्टिंग में “In the box” ज़रूर पढ़ें।</p>")
     out += (f'<p><label>{t("Find your phone", "अपना फ़ोन खोजें")} <input id="cb-find" type="search" autocomplete="off" placeholder="Galaxy A56, iPhone 16"></label> <span id="cb-none" role="status"></span></p>')
     out += f'<h2>{t("Phones sold without a charger", "इन फ़ोन के साथ चार्जर नहीं मिलता")}</h2>'
     buy = []
     for r in no:
         kind = BUY.get(r["phone"]["b"])
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
-        advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else t("a compatible USB-C charger", "इस फ़ोन से मेल खाता USB-C चार्जर"))
-        buy.append([_link(root, r["phone"], hi), t("No", "नहीं") if r["state"] == "no" else t("Not on the box list", "लिस्ट में नाम नहीं"), advice, _price(r["phone"], hi), source(r)])
-    out += _table([t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे में चार्जर"), t("What to buy", "क्या खरीदें"), t("Price seen", "देखा गया दाम"), t("Source", "स्रोत")], buy, t("Without a charger", "बिना चार्जर"))
+        advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
+        buy.append([_link(root, r["phone"], hi), (t("No", "नहीं") if r["state"] == "no" else t("Not on the box list", "लिस्ट में नाम नहीं")) + source(r), advice, _price(r["phone"], hi)])
+    out += _table([t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे में चार्जर"), t("What to buy", "क्या खरीदें"), t("Price seen", "देखा गया दाम")], buy, t("Without a charger", "बिना चार्जर"))
     links = []
     for brand in brands:
         label, page, query = BUY[brand]
@@ -147,12 +157,12 @@ def _body(root: Path, rows: list[dict], hi: bool) -> str:
             + t("<p>Already own a USB-C Power Delivery charger? It will charge these phones; you need the exact type only for the top speed. For 45 W on the Galaxy A36 and A56, Samsung asks for a PD PPS adapter and a 5 A cable. The Amazon links are affiliate searches, not a tested recommendation.</p>",
                 "<p>घर में USB-C Power Delivery चार्जर है तो उससे भी ये फ़ोन चार्ज होंगे; सही टाइप सिर्फ़ पूरी स्पीड के लिए चाहिए। Galaxy A36 और A56 पर 45 W के लिए PD PPS अडैप्टर और 5 A केबल लगती है। Amazon के लिंक affiliate खोज हैं, जाँचा हुआ सुझाव नहीं।</p>"))
     out += f'<h2>{t("Phones that come with a charger", "इन फ़ोन के डिब्बे में चार्जर मिलता है")}</h2>'
-    head = [t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे का चार्जर"), t("Phone accepts", "फ़ोन लेता है"), t("Price seen", "देखा गया दाम"), t("Source", "स्रोत")]
+    head = [t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे का चार्जर"), t("Phone accepts", "फ़ोन लेता है"), t("Price seen", "देखा गया दाम")]
     unstated = t("Yes, watts not stated", "हाँ, वॉट नहीं लिखा")
 
     def line(r):
         w = r["phone"]["s"].get("w")
-        return [_link(root, r["phone"], hi), f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated, t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", _price(r["phone"], hi), source(r)]
+        return [_link(root, r["phone"], hi), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", _price(r["phone"], hi)]
 
     for low, high in BANDS:
         group = [line(r) for r in yes if r["phone"].get("p") and low <= r["phone"]["p"][0] < high]

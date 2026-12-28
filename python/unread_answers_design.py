@@ -25,6 +25,23 @@ STORES = {
 }
 
 
+# Exact listings opened on the store itself: (what was listed, price INR, in stock, link, day).
+SEEN = {
+    "/accessories/samsung-ep-t2510-25w/": ("EP-T2510N, Black, no cable", 896, True, "https://www.flipkart.com/-/p/-?pid=ACCHYG6CVZEARUWZ", "2026-12-28"),
+    "/accessories/oneplus-buds-3/": ("Metallic Gray", 4299, False, "https://www.flipkart.com/oneplus-buds-3-tws-ear-earbuds-sliding-volume-control-49db-anc-bluetooth-gaming/p/itm3f89e2c2d7b10", "2026-12-28"),
+}
+
+
+def seen_price(route: str) -> str:
+    if route not in SEEN:
+        return ""
+    from python.phone_fact_pages import day
+    what, price, stock, url, when = SEEN[route]
+    link = f'<a href="{escape(url, quote=True)}" rel="sponsored nofollow noopener noreferrer">Flipkart</a>'
+    said = f"<strong>₹{price:,}</strong>" if stock else f"sold out, last listed at ₹{price:,}"
+    return f'<p class="cw-seen">{escape(what)}: {said} · {link} · <time datetime="{when}">{day(when, False)}</time>. Not a live price.</p>'
+
+
 def _plain(name: str) -> str:
     return re.sub(r"[()]", "", name).removesuffix(" 5G").lower()
 
@@ -69,11 +86,11 @@ def _actions(route: str, title: str, target: str, label: str, hi: bool) -> str:
 def _stores(route: str, maker_url: str) -> str:
     query, maker = STORES[route]
     q = quote_plus(query)
-    return ('<section id="stores"><h2>Where to check the price</h2><ul class="cw-stores">'
+    return (f'<section id="stores"><h2>Where to check the price</h2>{seen_price(route)}<ul class="cw-stores">'
             f'<li><a href="{escape(maker_url, quote=True)}" rel="nofollow noopener noreferrer">{maker} page</a></li>'
             f'<li><a href="https://www.amazon.in/s?k={q}&amp;tag={AMAZON_TAG}" rel="sponsored nofollow noopener noreferrer">Search Amazon</a></li>'
             f'<li><a href="https://www.flipkart.com/search?q={q}" rel="sponsored nofollow noopener noreferrer">Search Flipkart</a></li></ul>'
-            f'<p>The Amazon and Flipkart links open a search, not a checked listing. Match the name “{escape(query)}”, the seller and the warranty before you pay.</p></section>')
+            f'<p>The Search buttons open a search, not a checked listing. Match the name “{escape(query)}”, the seller and the warranty before you pay.</p></section>')
 
 
 def _finish(path: Path, markup: str, actions: str) -> None:

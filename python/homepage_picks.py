@@ -33,7 +33,7 @@ TV_PREVIEW_COUNT = 4
 # Exact public listing prices seen on 28 Dec. These are not stock, PIN,
 # checkout, fee or bank-offer checks, and do not enter the API-offer feed.
 HOME_LISTING_DAY = "2026-12-28"
-HOME_LISTING_DAYS = {"samsung|galaxy f05": "2026-12-20"}  # not seen again since
+HOME_LISTING_DAYS = {}  # a listing not seen again on that day keeps its own date here
 HOME_LISTINGS = {
     "samsung|galaxy f05": (6499, 4, 64, "Twilight Blue", "samsung-galaxy-f05-twilight-blue-64-gb/p/itm84a914081ab93", "MOBH4GTXZ9ZRQ3SU"),
     "oneplus|n6 lite": (16985, 4, 64, "Midnight Hype", "oneplus-n6-lite-midnight-hype-64-gb/p/itm5e0f509abf90e", "MOBHRHH6UVYFMRZM"),
