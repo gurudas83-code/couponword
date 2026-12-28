@@ -2081,7 +2081,7 @@
     ]
   },
   "cmf|phone 1": {
-    "source": "https://in.nothing.tech/products/cmf-phone-1",
+    "source": "https://beebom.com/cmf-phone-1-faq/",
     "included": [
       [
         "USB-C to USB-C cable",
@@ -2096,7 +2096,12 @@
         "SIM पिन और सुरक्षा जानकारी"
       ]
     ],
-    "excluded": [],
+    "excluded": [
+      [
+        "Wall charger",
+        "वॉल चार्जर"
+      ]
+    ],
     "options": [],
     "fit_note": [
       "Check for a separately supplied compatible adapter if you do not have one.",
@@ -2262,7 +2267,7 @@
     ]
   },
   "google|pixel 9a": {
-    "source": "https://support.google.com/pixelphone/answer/7158537?hl=en-IN",
+    "source": "https://store.google.com/in/product/pixel_9a?hl=en-IN&pli=1",
     "included": [
       [
         "1 m USB-C to USB-C cable (USB 2.0)",
@@ -2273,7 +2278,12 @@
         "SIM निकालने का पिन"
       ]
     ],
-    "excluded": [],
+    "excluded": [
+      [
+        "45 W USB-C wall charger",
+        "45 W USB-C वॉल चार्जर"
+      ]
+    ],
     "options": [],
     "fit_note": [
       "Check the India charging specifications before choosing a separate adapter.",

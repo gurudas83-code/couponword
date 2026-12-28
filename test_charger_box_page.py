@@ -24,6 +24,8 @@ class Built(unittest.TestCase):
         states = {r["phone"]["n"]: r["state"] for r in rows}
         self.assertEqual(states["Samsung Galaxy A56 5G"], "no")
         self.assertEqual(states["Apple iPhone 16"], "no")
+        for phone in ("Google Pixel 9a", "CMF Phone 1", "Apple iPhone 16e"):
+            self.assertEqual(states[phone], "no")
         self.assertEqual(states["OnePlus 13"], "yes")
         for prefix in ("", "/hi"):
             markup = (PUBLIC / (prefix + ROUTE).strip("/") / "index.html").read_text("utf-8")
