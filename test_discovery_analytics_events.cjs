@@ -63,3 +63,12 @@ assert.equal(perf[0].params.inp_proxy_ms,52);
 assert.equal(perf[0].params.response_end_ms,220);
 assert(!JSON.stringify(perf).includes("query"));
 console.log("PASS anonymized retailer outbound and 4 field-speed signals; no purchase or real-device SLA claim");
+
+documentEvents['cw-guide-result']({detail:'charger_match'});
+documentEvents['cw-guide-result']({detail:'untrusted user text'});
+const guideEvents = events.filter(e=>e.name==='cw_guide_result');
+assert.equal(guideEvents.length,1);
+assert.equal(guideEvents[0].params.action_kind,'charger_match');
+click('/hi/guides/charger-in-box/#box-samsung-galaxy-f05');
+assert(events.some(e=>e.name==='discovery_action'&&e.params.action_kind==='open_buying_guide'));
+assert(!JSON.stringify(events).includes('untrusted user text'));

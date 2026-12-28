@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-STARTER = "/assets/pilot-analytics.js?v=site-20261206"
+STARTER = "/assets/pilot-analytics.js?v=site-20261228"
 GA_CONFIG = re.compile(r"""gtag\(\s*['"]config['"]\s*,\s*['"](G-[A-Z0-9]{6,20})['"]""")
 SCRIPTS = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.I | re.S)
 LEGACY_SRC = re.compile(r"""\bsrc=["'](?:https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+|/assets/(?:pilot|discovery)-analytics\.js(?:\?[^"']*)?)["']""", re.I)

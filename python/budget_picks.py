@@ -12,6 +12,7 @@ import re
 from html import escape
 from pathlib import Path
 
+from python.buyer_tools import budget_tools, price_note
 from python.focus_pages import _file, after_h1, lower_prices, price_heading, retitle
 from python.front_price_photo import photo
 from python.phone_fact_pages import day
@@ -108,7 +109,7 @@ UNDER_10 = (
     ("Redmi A3x", ("More room for photos and videos", "फ़ोटो और वीडियो के लिए ज़्यादा जगह"),
      ("128 GB of storage and 4 GB of RAM in the version we checked, with a 5000 mAh battery.",
       "हमारे देखे वेरिएंट में 128 GB जगह और 4 GB RAM, साथ में 5000 mAh बैटरी।"),
-     ("photos matter to you or you need quick charging; it has an 8 MP camera and 10 W charging.", "फ़ोटो आपके लिए ज़रूरी हैं या जल्दी चार्ज चाहिए; इसमें 8 MP कैमरा और 10 W चार्जिंग है।")),
+     ("photos matter to you or you need quick charging; it has an 8 MP camera and 10 W charging.", "आपको बेहतर कैमरा या तेज़ चार्जिंग चाहिए; इसमें 8 MP कैमरा और 10 W चार्जिंग है।")),
     ("Lava Bold N2 Lite", ("The newest Android of the three", "तीनों में सबसे नया Android"),
      ("Android 15 Go, the light version of Android, with a 5000 mAh battery and 64 GB of storage in the version we checked.",
       "Android 15 Go, यानी Android का हल्का रूप, साथ में 5000 mAh बैटरी और हमारे देखे वेरिएंट में 64 GB जगह।"),
@@ -161,11 +162,12 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
             url = "/hi" + url
+        pack_note = price_note(name, hi) if cap == 10000 and hi else ""
         cards.append(
             f'<article class="cw-pick" data-pick="{escape(name, quote=True)}">{photo(key, name, hindi=hi, root=root)}<p class="cw-role">{escape(role[n])}</p>'
             f'<h3><a href="{escape(url, quote=True)}">{escape(name)}</a></h3>'
             f'<div class="cw-pick-price">{store_cell(observed, hi=hi, key=key, today=today)}<small>{observed[1]}/{observed[2]} GB</small></div>'
-            f'<p>{escape(why[n])}</p><p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
+            f'<p>{escape(why[n])}</p>{pack_note}<p><strong>{"न लें अगर" if hi else "Skip it if"}</strong> {escape(skip[n])}</p></article>')
     limit, sale = f"₹{cap:,}", day(ON_SALE, hi)
     if cap == 10000:
         head = "सीधी बात" if hi else "The short version"
@@ -184,7 +186,11 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
                 f"<strong>For most students: the Nothing Phone (3a).</strong> 8 GB of RAM, 128 GB of storage and security updates until about March 2031, for ₹{first[0]:,} on Flipkart on {day(first[4], False)}. To save money, take the realme P3 (₹{cheap[0]:,}); it also has 8 GB of physical RAM.</p><p>") + note.replace(was, sale)
     wait = ('<p><a href="/hi/guides/phone-price-now-or-wait/">दाम बढ़ रहे हैं: फ़ोन अभी लें या रुकें?</a></p>' if hi else
             '<p><a href="/guides/phone-price-now-or-wait/">Prices are rising: buy now or wait?</a></p>')
-    return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}{wait}</section>'
+    extra = ""
+    if hi and cap == 10000:
+        extra = budget_tools(newest)
+        note += ' <a href="#phone-total">चार्जर सहित कुल खर्च निकालें</a>'
+    return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}{extra}{wait}</section>'
 
 
 def _cut(markup: str, pattern: str) -> str:
@@ -196,7 +202,7 @@ def plain_ten(markup: str, shown: str) -> str:
     markup = re.sub(r'<p class="byline">.*?</p>', f'<p class="byline">Coupon World · {shown} को जाँचा</p>', markup, count=1, flags=re.S)
     markup = _cut(markup, r'<aside class="note">.*?</aside>')
     markup = re.sub(r'<section><h2>खरीद से पहले तीन चरण</h2>.*?</section>', '<section><h2>पैसे देने से पहले</h2><ol>'
-                    '<li>लिस्टिंग में वही RAM और स्टोरेज चुनें जो यहाँ लिखी है। दाम ₹10,000 से ऊपर निकल गया हो तो रुकें।</li>'
+                    '<li>लिस्टिंग में वही RAM और स्टोरेज चुनें जो यहाँ लिखी है। दाम ₹10,000 या उससे ज़्यादा हो तो रुकें।</li>'
                     '<li>अपना PIN डालकर देखें कि फ़ोन आपके यहाँ पहुँचेगा और वापसी के क्या नियम हैं।</li>'
                     '<li>बिल पर IMEI नंबर लिखवाएँ। वारंटी में यही काम आता है।</li></ol>'
                     '<p><a href="/hi/phones/all/">सभी फ़ोन, बजट के हिसाब से देखें</a></p></section>', markup, count=1, flags=re.S)

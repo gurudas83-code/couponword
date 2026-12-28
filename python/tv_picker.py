@@ -1019,6 +1019,8 @@ def desk42_hindi():
       </form>
       <div id="tv42-result" aria-live="polite" aria-atomic="true"></div>
       <p><small>ये सिर्फ़ माप हैं। केबल, वेंटिलेशन, बाहर निकला हिस्सा, मेज़ की वज़न क्षमता और स्टैंड की सुरक्षा अलग से जाँचें। देखने का कोण आराम की गारंटी नहीं है।</small></p>
+      <p id="c6-soundbar"><strong>क्या साउंडबार के बिना काम चलेगा?</strong> दोनों TV पर धीमी बातचीत वाला एक ही सीन उतने वॉल्यूम पर चलाएँ जितना आप घर पर रखते हैं। अपनी सीट से हर बात साफ़ सुनाई दे तो पहले TV के स्पीकर ही इस्तेमाल करें। LG India के मुताबिक <a href="https://www.lg.com/in/tv-soundbars/oled-evo/oled42c6pla/">42 इंच C6 में 20 W और 2.0 चैनल</a> हैं और <a href="https://www.lg.com/in/tv-soundbars/oled-evo/oled48c6pla/">48 इंच C6 में 40 W और 2.2 चैनल</a>। सिर्फ़ वॉट से पता नहीं चलता कि संवाद कितने साफ़ सुनाई देंगे।</p>
+      <p>साउंडबार रखना हो तो देखें कि उससे स्क्रीन का निचला हिस्सा न ढके। दिन में अपनी सीट से खिड़की का प्रतिबिंब भी जाँचें।</p>
       <h3>दुकान में अपना 90 सेकंड का टेस्ट</h3>
       <ol>
         <li><strong>30 सेकंड:</strong> Excel, PDF या कोड रोज़ की स्केलिंग पर खोलकर बीच और किनारे के अक्षर पढ़ें। दिनभर यही काम है तो <a href="https://www.lg.com/in/monitors/uhd-4k-5k/32un650-w/">31.5″ 4K IPS</a> साथ में आज़माएँ; यह PS5 120 Hz की सिफारिश नहीं है।</li>
@@ -1107,6 +1109,9 @@ def publish_sizes(destination, rows, lang="en"):
             quick = tv_buying_checks.desk() + quick
             title = "42-inch OLED TV in India: desk fit, prices and 48-inch comparison"
             description = "Compare LG 42-inch OLED TVs in India. Check the 42 and 48-inch C6 against your cabinet or desk, then compare dated prices, sound and gaming."
+        if size == 42:
+            from python.buyer_tools import tv_cost
+            quick += tv_cost(lang == "hi")
         if lang == "hi" and size == 42:
             title = "42 इंच OLED TV: मेज़ पर आएगा या नहीं, दाम और 48 इंच से तुलना"
             description = "LG के 42 इंच OLED TV: 42 और 48 इंच C6 को अपनी मेज़ या कैबिनेट के नाप से मिलाएँ, फिर तारीख़ वाले दाम, आवाज़ और गेमिंग देखें।"

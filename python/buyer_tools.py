@@ -1,0 +1,106 @@
+"""Small buyer tools. Inputs stay in the browser. No change to the offer/ranking pipeline."""
+from __future__ import annotations
+
+import re
+from datetime import date, timedelta
+from html import escape
+
+from python.tv_retailer_quotes import retailer_quotes
+
+ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=1"><script defer src="/assets/buyer-tools.js?v=1"></script>'
+
+# Reviewed 28 December 2026. A phone's input rating is NOT an adapter rating.
+# Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.
+PACKS = {
+    "Samsung Galaxy F05": ("no", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
+        "Samsung India sells the 25 W adapter separately. Check the cable ends before reusing an adapter.",
+        "Samsung India के मुताबिक 25 W अडैप्टर अलग मिलेगा। पुराने चार्जर के लिए केबल के दोनों सिरे मिलाएँ।"),
+    "Redmi A3x": ("yes", "https://www.mi.com/in/product/redmi-a3x/specs/",
+        "Xiaomi India lists an adapter and USB Type-C cable. The phone supports up to 10 W.",
+        "Xiaomi India की सूची में अडैप्टर और USB Type-C केबल हैं। फ़ोन 10 W तक लेता है।"),
+    "Lava Bold N2 Lite": ("yes", "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
+        "Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
+        "Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
+}
+
+
+def anchor(name):
+    return "box-" + re.sub("[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
+
+
+def box_panel(hi, phones, confirmed):
+    def t(en, hin):
+        return hin if hi else en
+    rest = sorted((p for p in phones if p["n"] not in confirmed), key=lambda p: p["n"])
+    pending = "".join(f'<option value="{escape(p["n"])}"></option>' for p in rest)
+    return (ASSETS + '<div class="cw-buyer" id="box-result" hidden><div id="box-match"></div>'
+            '<div class="cw-inputs">'
+            f'<label>{t("Phone price (₹)", "फ़ोन का दाम (₹)")}<input id="cb-phone" type="number" inputmode="numeric" min="1"></label>'
+            f'<label>{t("Extra adapter / cable (₹)", "अलग अडैप्टर या केबल (₹)")}<input id="cb-extra" min="0" inputmode="numeric" type="number" placeholder="{t("Enter 0 if reusing", "पुराना चले तो 0 भरें")}"></label></div>'
+            '<output id="cb-total" aria-live="polite"></output></div>'
+            f'<datalist id="cb-pending">{pending}</datalist>'
+            + (f'<p class="cw-small">{t(f"All {len(phones)} model names are searchable. For {len(rest)} the pack is still unverified.", f"सभी {len(phones)} मॉडल के नाम खोज सकते हैं। इनमें {len(rest)} के बॉक्स की पुष्टि बाकी है।")}</p>' if rest else ""))
+
+
+def budget_tools(observations):
+    options = []
+    for name, row in observations.items():
+        if name not in PACKS:
+            continue
+        amount, ram, storage, _, checked, *_ = row
+        # An expired observation is never prefilled as a current quote.
+        age = (date.today() - date.fromisoformat(checked)).days
+        preset = str(int(amount)) if 0 <= age <= 7 else ""
+        options.append(f'<option data-amount="{preset}" data-date="{escape(checked)}" data-box="{PACKS[name][0]}" value="{anchor(name)}">{escape(name)} · {ram}/{storage} GB</option>')
+    if not options:
+        return ""
+    return ASSETS + f"""<section class="cw-buyer" id="phone-total">
+<h3>चार्जर और डिलीवरी के बाद ₹10,000 बचेंगे या पार होंगे?</h3>
+<p>बिना कार्ड ऑफ़र और एक्सचेंज का दाम भरें। बैंक की छूट अलग रखें।</p>
+<label>फ़ोन चुनें<select id="bp-model">{''.join(options)}</select></label>
+<p id="bp-proof"></p>
+<div class="cw-inputs">
+<label>फ़ोन (₹)<input id="bp-phone" type="number" inputmode="numeric" min="1"></label>
+<label>अलग चार्जर (₹)<input id="bp-extra" type="number" inputmode="numeric" min="0" placeholder="पुराना चले तो 0"></label>
+<label>डिलीवरी (₹)<input id="bp-delivery" type="number" inputmode="numeric" min="0" placeholder="मुफ़्त हो तो 0"></label>
+</div><output id="bp-total" aria-live="polite"></output>
+<p><a id="bp-link" href="/hi/guides/charger-in-box/">इस फ़ोन के डिब्बे की जानकारी देखें</a></p>
+<details id="4g-or-5g"><summary>माता-पिता, पढ़ाई या वीडियो के लिए कौन सा फ़ोन?</summary>
+<p>कॉल, WhatsApp और UPI के लिए घर पर अपने SIM का 4G नेटवर्क जाँचें। कम खर्च के लिए Galaxy F05 को चार्जर समेत मिलाएँ। पढ़ाई के वीडियो या बहुत फ़ोटो रखनी हों तो Redmi A3x के 128 GB काम आ सकते हैं। ज़्यादा स्टोरेज का मतलब बेहतर कैमरा नहीं है।</p>
+<p>5G ज़रूरी हो तो स्टॉक में मौजूद सही वेरिएंट का कुल दाम देखें। नीचे दिया 5G विकल्प इस बजट से ऊपर है।</p></details>
+</section>"""
+
+
+def price_note(name, hi):
+    if name not in PACKS:
+        return ""
+    prefix = "/hi" if hi else ""
+    label = "डिब्बे की सूची देखें" if hi else "Check box contents"
+    return (f'<p class="cw-pack">{PACKS[name][3 if hi else 2]} '
+            f'<a href="{prefix}/guides/charger-in-box/#{anchor(name)}">{label}</a></p>')
+
+
+def tv_cost(hi):
+    def t(en, hin):
+        return hin if hi else en
+    source = "https://www.samsung.com/in/tvs/uhd-4k-tv/ue81a-43-inch-crystal-4k-uhd-smart-tv-ua43ue81afulxl/"
+    q = retailer_quotes({"code": "UA43UE81AFULXL", "size": 43})
+    price = ""
+    if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):
+        price = (f'<a rel="sponsored nofollow noopener noreferrer" href="{escape(q["flipkart"])}">Flipkart · ₹{q["flipkart_price"]:,} · {q["date"]}</a>. '
+                 + t("Recheck stock for your PIN.", "अपने PIN पर स्टॉक जाँचें।"))
+    d = "/hi" if hi else ""
+    labels = [t("TV (₹)", "TV (₹)"), t("Stand or mount (₹)", "स्टैंड या माउंट (₹)"), t("Installation & delivery (₹)", "फ़िटिंग व डिलीवरी (₹)"), t("Soundbar (₹)", "साउंडबार (₹)")]
+    fields = "".join(f'<label>{label}<input type="number" inputmode="numeric" id="tv-bill-{i}" min="{int(i == 0)}" placeholder="{t("Price", "दाम") if not i else "0"}"></label>' for i, label in enumerate(labels))
+    return ASSETS + f"""<section class="cw-buyer" id="cw-42-compare">
+<h2>{t("42-inch OLED or 43-inch LED for the same space?", "उसी जगह पर 42 इंच OLED लें या 43 इंच LED?")}</h2>
+<p>{t("For DTH and everyday viewing, compare the 43-inch LED first. For a console, check the exact 4K input mode on the 42-inch OLED.", "DTH और रोज़ के कार्यक्रमों के लिए 43 इंच LED से तुलना शुरू करें। गेमिंग के लिए 42 इंच OLED पर सही 4K इनपुट मोड जाँचें।")}</p>
+<p>LG OLED42C6PLA · 93.2 cm<br><a href="{source}">Samsung UA43UE81AFULXL</a> · 96.75 cm<br>{price}</p>
+<p>{t("Between two cabinets 100 cm apart, total width left is 6.8 cm and 3.25 cm respectively, before ventilation. Check the manual and stand separately.", "100 सेमी चौड़ी जगह में क्रम से कुल 6.8 और 3.25 सेमी बचते हैं। ये वेंटिलेशन से पहले के नाप हैं। स्टैंड और हवा की जगह मैनुअल से जाँचें।")}</p>
+<p><a href="{d}/tvs/43-inch/">{t("Compare 43-inch alternatives", "43 इंच के दूसरे मॉडल देखें")}</a></p>
+<details><summary>{t("Try a spreadsheet on 42 and 48 inches", "42 और 48 इंच पर अक्षर कैसे जाँचें?")}</summary>
+<p>{t("Open the same 4K sheet at 100%, 125% and 150% scaling on both screens. Measure 60, 75 and 90 cm from eye to screen. Read the centre and the last column without leaning. Then try subtitles and a dark scene in daylight. This is a shop test you can do, not a hands-on score.", "दोनों स्क्रीन पर एक ही 4K शीट 100%, 125% और 150% स्केलिंग पर खोलें। आँख से स्क्रीन की 60, 75 और 90 सेमी दूरी नापें। बिना झुके बीच और आख़िरी कॉलम पढ़ें। दिन में सबटाइटल और गहरे रंग का सीन भी देखें। यह दुकान में ख़ुद करने का टेस्ट है।")}</p></details>
+<details><summary>{t("What will installation and sound cost in total?", "लगाने और साउंडबार के साथ कितना खर्च होगा?")}</summary>
+<p>{t("Use your checkout quote. Blank extras count as zero. Skip anything bundled with the TV.", "चेकआउट का दाम भरें। खाली अतिरिक्त खर्च शून्य माने जाएँगे। जो चीज़ दाम में शामिल है उसे दोबारा न जोड़ें।")}</p>
+<div class="cw-inputs">{fields}</div><output id="tv-all-in" aria-live="polite"></output></details>
+</section>"""
