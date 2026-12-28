@@ -133,7 +133,7 @@ PAGES = {
          "₹25,000 से कम के पाँच 5G फ़ोन: सबसे संतुलित, गेम के लिए, पानी से बचाव, तेज़ चिप के साथ बड़ी बैटरी और 8000 mAh बैटरी। साथ में किसे कौन सा नहीं लेना चाहिए।"),
         ("Best 5G mobile phones under ₹25,000 in India", "₹25,000 से कम में कौन सा 5G फ़ोन लें?"), r'<section id="answer-requirements"'),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": (25000, COLLEGE,
-        ("College phones under ₹25,000 with 8 GB RAM: 4 picks", "कॉलेज के लिए ₹25,000 तक के 8 GB RAM फ़ोन: 4 पसंद"),
+        ("Best 8 GB RAM phones for college students under ₹25,000", "कॉलेज के लिए ₹25,000 तक के 8 GB RAM फ़ोन: 4 पसंद"),
         ("Four 8 GB RAM phones for college under ₹25,000: one that outlasts the degree, one that saves money, one for long days and one for games.",
          "कॉलेज के लिए ₹25,000 तक के चार 8 GB RAM फ़ोन: जो पूरी डिग्री चले, जो पैसे बचाए, जिसकी बैटरी लंबी चले और जो गेम भी चलाए।"),
         ("Which 8 GB RAM phone is right for college under ₹25,000?", "कॉलेज के लिए ₹25,000 तक कौन सा 8 GB RAM फ़ोन लें?"), r'<section id="answer-checks"'),
