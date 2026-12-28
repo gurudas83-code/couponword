@@ -158,6 +158,30 @@ class Built(unittest.TestCase):
                     self.assertTrue(18000 <= int(price.replace(",", "")) < 25000, price)
             self.assertNotIn("<details open", folded)
 
+    def test_hubs_answer_searched_questions_and_take_new_ones(self):
+        from python import hub_questions as hubs
+        for route in [*hubs.PLACES, "/hi/"]:
+            markup = page(route.removeprefix("/hi") or "/", route.startswith("/hi"))
+            self.assertEqual(markup.count('id="hub-questions"'), 1, route)
+            block = markup.split('id="hub-questions"', 1)[1].split("</section>", 1)[0]
+            asked = re.findall(r"<summary>(.*?)</summary>", block)
+            self.assertGreaterEqual(len(asked), 7, route)
+            self.assertEqual(len(asked), len(set(asked)), route)
+            self.assertTrue(all(q.endswith("?") for q in asked), route)
+            self.assertNotRegex(block, r"<p>\s*</p>|>None<|\bnan\b")
+            self.assertIn("/#cwAssistant?ask=", block)
+            for link in re.findall(r'href="(/[^"#?]*)', block):
+                target = PUBLIC / link.strip("/")
+                self.assertTrue((target / "index.html").is_file() or target.is_file(), f"{route} -> {link}")
+        for route, cap in (("/phones/under-15000/", 15000), ("/seo/phones-under-20000.html", 20000), ("/phones/under-25000/", 25000)):
+            block = page(route, False).split('id="hub-questions"', 1)[1].split("</section>", 1)[0]
+            for answer in re.findall(r"</summary><p>(.*?)</p>", block):
+                inside = answer.split("The cheapest")[0]
+                for price in re.findall(r"</a> · ₹([\d,]+)", inside):
+                    self.assertLess(int(price.replace(",", "")), cap, route)
+        script = (PUBLIC / "assets/cw-research-assistant.js").read_text("utf-8")
+        self.assertIn("askFromLink", script)
+
 
 if __name__ == "__main__":
     unittest.main()
