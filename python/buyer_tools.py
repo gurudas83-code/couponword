@@ -55,9 +55,9 @@ def history(topic, hi):
             low, high = min(prices), max(prices)
             spread = show(low) if low == high else show(low) + " – " + show(high)
             lines.append((f"{window} दिन • {len(hits)} जाँच • " if hi else f"{window} days • {len(hits)} checks • ") + spread)
-        dates = ", ".join(str(d) for d, _ in checks[-6:])
-        blocks.append(f'<p><a rel="nofollow noopener noreferrer" href="{url}">{name}</a><br>' + "<br>".join(lines)
-                      + f'<br><small>{dates}</small></p>')
+        dates = ", ".join(f'<time datetime="{d}">{d}</time>' for d, _ in checks[-6:])
+        blocks.append(f'<table><tr data-dated-price-row><td><a href="{url}" rel="nofollow noopener noreferrer">{name}</a><br>' + "<br>".join(lines)
+                      + f'<br><small>{dates}</small></td></tr></table>')
     if not blocks:
         return ""
     title = "30 और 90 दिन में दर्ज दाम" if hi else "Prices observed over 30 and 90 days"
@@ -135,15 +135,17 @@ def tv_cost(hi):
     q = retailer_quotes({"code": "UA43UE81AFULXL", "size": 43})
     price = ""
     if q.get("flipkart_price") and q.get("available_at_check") is not False and timedelta(0) <= date.today() - date.fromisoformat(q["date"]) <= timedelta(days=7):
-        price = (f'<a rel="sponsored nofollow noopener noreferrer" href="{escape(q["flipkart"])}">Flipkart · ₹{q["flipkart_price"]:,} · {q["date"]}</a>. '
-                 + t("Recheck stock for your PIN.", "अपने PIN पर स्टॉक जाँचें।"))
+        # The same dated row the other TV tables use, so every rupee figure names its store page and day.
+        price = (f'<table><tr data-dated-price-row><td>Samsung UA43UE81AFULXL</td><td><a href="{escape(q["flipkart"])}" rel="sponsored nofollow noopener noreferrer">Flipkart</a> · '
+                 f'₹{q["flipkart_price"]:,} · <time datetime="{q["date"]}">{q["date"]}</time></td></tr></table><p>'
+                 + t("Recheck stock for your PIN.", "अपने PIN पर स्टॉक जाँचें।") + "</p>")
     d = "/hi" if hi else ""
     labels = [t("TV (₹)", "TV (₹)"), t("Stand or mount (₹)", "स्टैंड या माउंट (₹)"), t("Installation & delivery (₹)", "फ़िटिंग व डिलीवरी (₹)"), t("Soundbar (₹)", "साउंडबार (₹)")]
     fields = "".join(f'<label>{label}<input type="number" inputmode="numeric" id="tv-bill-{i}" min="{int(i == 0)}" placeholder="{t("Price", "दाम") if not i else "0"}"></label>' for i, label in enumerate(labels))
     return ASSETS + f"""<section class="cw-buyer" id="cw-42-compare">
 <h2>{t("42-inch OLED or 43-inch LED for the same space?", "उसी जगह पर 42 इंच OLED लें या 43 इंच LED?")}</h2>
 <p>{t("For DTH and everyday viewing, compare the 43-inch LED first. For a console, check the exact 4K input mode on the 42-inch OLED.", "DTH और रोज़ के कार्यक्रमों के लिए 43 इंच LED से तुलना शुरू करें। गेमिंग के लिए 42 इंच OLED पर सही 4K इनपुट मोड जाँचें।")}</p>
-<p>LG OLED42C6PLA · 93.2 cm<br><a href="{source}">Samsung UA43UE81AFULXL</a> · 96.75 cm<br>{price}</p>
+<p>LG OLED42C6PLA · 93.2 cm<br><a href="{source}">Samsung UA43UE81AFULXL</a> · 96.75 cm</p>{price}
 <p>{t("Between two cabinets 100 cm apart, total width left is 6.8 cm and 3.25 cm respectively, before ventilation. Check the manual and stand separately.", "100 सेमी चौड़ी जगह में क्रम से कुल 6.8 और 3.25 सेमी बचते हैं। ये वेंटिलेशन से पहले के नाप हैं। स्टैंड और हवा की जगह मैनुअल से जाँचें।")}</p>
 <p><a href="{d}/tvs/43-inch/">{t("Compare 43-inch alternatives", "43 इंच के दूसरे मॉडल देखें")}</a></p>
 <details><summary>{t("Try a spreadsheet on 42 and 48 inches", "42 और 48 इंच पर अक्षर कैसे जाँचें?")}</summary>

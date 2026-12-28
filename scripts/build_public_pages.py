@@ -951,8 +951,6 @@ def build(output: Path) -> Path:
     print("Hindi homepage budget table:", publish_hindi_home(output))
     from python.page_tidy import publish as tidy_pages
     print("Pages tidied:", tidy_pages(output))
-    from python.index_focus import forward_old_hindi_phones
-    print("Old Hindi phone addresses forwarded:", forward_old_hindi_phones(output))
     _validate_public_content(output)
     return output
 
