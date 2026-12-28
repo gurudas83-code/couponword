@@ -13,7 +13,7 @@ on:
         default: false
   schedule:
     # Rebuild daily at 17:00 IST (11:30 UTC) so prices past their age limit are
-    # hidden. This makes no paid call: the daily Top 30 collection is stopped.
+    # hidden. Only the 6 guides share a 30-call daily budget. Top 30 stays manual.
     - cron: "30 11 * * *"
   push:
     branches:
@@ -62,7 +62,7 @@ jobs:
           COLLECT: ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_top30) }}
         run: |
           args=()
-          # Paid calls run only when the owner starts this workflow by hand and
+          # Top 30 calls run only when the owner starts this workflow by hand and
           # ticks refresh_top30. Pushes and the daily rebuild never collect.
           if [[ "$COLLECT" == "true" ]]; then
             if [[ -z "$QUICKCOMMERCE_API_KEY" ]]; then
@@ -104,6 +104,14 @@ jobs:
         with:
           path: ${{ runner.temp }}/outside-top30-prices.json
           key: outside-top30-prices-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Restore six guides and check up to 30 prices once per IST day
+        env:
+          CW_RUNS_READ_TOKEN: ${{ github.token }}
+          QUICKCOMMERCE_API_KEY: ${{ (github.run_attempt == 1 && (github.event_name == 'schedule' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Enable six-guide daily checks with 30 shared calls')))) && secrets.QUICKCOMMERCE_API_KEY || '' }}
+        run: |
+          python -m unittest -q test_paid_calls_by_hand
+          python scripts/guide_daily.py "$RUNNER_TEMP/six-guide-watch.json"
+          echo "CW_GUIDE_WATCH=$RUNNER_TEMP/six-guide-watch.json" >> "$GITHUB_ENV"
       - name: Build allow-listed public artifact
         env:
           CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
