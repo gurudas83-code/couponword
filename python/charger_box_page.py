@@ -19,7 +19,7 @@ from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from python.buyer_tools import PACKS, anchor, box_panel
+from python.buyer_tools import PACKS, anchor, box_panel, adapter_example
 from python.phone_box_protection import DATA, PRIORITY_BOXES, STANDALONE
 from python.phone_fact_pages import CSS, NS, SITE, _cards, _shell, day, host, num, rupees
 from python.phone_list_facts import _key
@@ -70,7 +70,7 @@ def collect(root: Path) -> list[dict]:
     for phone in phones:
         if phone["n"] in PACKS:
             state, source, *_ = PACKS[phone["n"]]
-            if phone["n"] == "Lava Bold N2 Lite" and phone.get("p") and not phone["p"][3].startswith("3 GB RAM / 64 GB"):
+            if phone["n"] == "Lava Bold N2 Lite" and phone.get("p") and len(phone["p"]) > 3 and not phone["p"][3].startswith("3 GB RAM / 64 GB"):
                 continue
             packs[phone["u"]] = phone, state, "", source
 
@@ -128,6 +128,8 @@ def _price(phone: dict, hi: bool) -> str:
     if phone.get("o"):
         gone = short_day(phone["o"][1], hi)
         return f'स्टॉक ख़त्म<br><small>{gone}</small>' if hi else f'Sold out<br><small>{gone}</small>'
+    if phone.get("p") and not 0 <= (date.today()-date.fromisoformat(phone["p"][2])).days <= 7:
+        return "दाम फिर जाँचें" if hi else "Recheck price"
     return f'{rupees(phone["p"][0])}<br><small>{short_day(phone["p"][2], hi)}</small>' if phone.get("p") else "–"
 
 
@@ -200,6 +202,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
                 'Galaxy A36 और A56 पर 45 W तक की चार्जिंग के लिए '
                 f'<a href="{samsung_45w}">Samsung India का यह USB PD PPS अडैप्टर</a> 5 A केबल के साथ आता है। '
                 'Amazon के एफ़िलिएट लिंक खोज के नतीजे दिखाते हैं। हमने ये चार्जर ख़ुद नहीं आज़माए हैं।</p>'))
+    out += adapter_example(hi)
     out += f'<h2>{t("Phones that come with a charger", "इन फ़ोन के डिब्बे में चार्जर मिलता है")}</h2>'
     head = [t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे का चार्जर"), t("Phone accepts", "फ़ोन लेता है"), t("Price seen", "देखा गया दाम")]
     unstated = t("Yes, watts not stated", "हाँ, वॉट नहीं लिखा")
@@ -208,14 +211,19 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         w = r["phone"]["s"].get("w")
         return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", _price(r["phone"], hi)]
 
+    def current(r):
+        phone = r["phone"]
+        return (phone.get("p") and not phone.get("o") and
+                0 <= (date.today() - date.fromisoformat(phone["p"][2])).days <= 7)
+
     for low, high in BANDS:
-        group = [line(r) for r in yes if r["phone"].get("p") and low <= r["phone"]["p"][0] < high]
+        group = [line(r) for r in yes if current(r) and low <= r["phone"]["p"][0] < high]
         if group:
             name = (t(f"Under {rupees(high)}", f"{rupees(high)} से कम") if not low else t(f"Above {rupees(low)}", f"{rupees(low)} से ऊपर") if high > 10 ** 7 else f"{rupees(low)}–{rupees(high)}")
             out += f"<h3>{name}</h3>" + _table(head, group, name)
-    group = [line(r) for r in yes if not r["phone"].get("p")]
+    group = [line(r) for r in yes if not current(r)]
     if group:
-        name = t("Sold out, or no price on record", "स्टॉक ख़त्म, या दाम दर्ज नहीं")
+        name = t("Sold out or no recent price", "स्टॉक ख़त्म या नया दाम उपलब्ध नहीं")
         out += f"<h3>{name}</h3>" + _table(head, group, name)
     gap = [r for r in yes if r["watts"] and r["phone"]["s"].get("w") and float(r["watts"]) != float(r["phone"]["s"]["w"])]
     out += f'<h2>{t("Common questions", "आम सवाल")}</h2>'

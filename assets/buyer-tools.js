@@ -33,6 +33,7 @@
     function pick() {
       const opt = select.selectedOptions[0];
       const included = opt.dataset.box === 'yes';
+      $('bp-example').hidden = opt.value !== 'box-samsung-galaxy-f05';
       price.value = opt.dataset.amount;
       fee.value = included ? '0' : '';
       delivery.value = '';
@@ -125,7 +126,8 @@
     const active = !!query.value.trim();
     const found = records.filter(r=> !active || (key && matches(r,key,words)));
     const another = active && key ? pending.filter(r=>matches(r,key,words)) : [];
-    const exact = found.find(r => r.key===key) || (key.length>=3 && found.find(r => r.key.endsWith(key)));
+    const precise = found.filter(r => r.key.endsWith(key));
+    const exact = found.find(r => r.key===key) || (key.length>=3 && precise.length===1 ? precise[0] : null);
     const pendingExact = another.find(r=>r.key===key);
     const chosen = active && !pendingExact ? exact || (found.length===1 && !another.length ? found[0] : null) : null;
     records.forEach(r => r.row.hidden = !found.includes(r));

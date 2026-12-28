@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import re
+import json
+from pathlib import Path
 from datetime import date, timedelta
 from html import escape
 
@@ -26,6 +28,51 @@ PACKS = {
 
 def anchor(name):
     return "box-" + re.sub("[^a-z0-9]+", "-", name.lower().replace("+", " plus ")).strip("-")
+
+
+def history(topic, hi):
+    """Never interpolate missing days or merge different variants or merchants."""
+    from python.tv_dated_prices import format_tv_price
+    doc = json.loads((Path(__file__).resolve().parents[1] / "data/guide_price_history.json").read_text("utf-8"))
+    today = date.today()
+    blocks = []
+    for series in doc["series"]:
+        if series["topic"] != topic:
+            continue
+        checks = sorted((date.fromisoformat(d), v) for d, v in series["seen"].items())
+        checks = [(d, v) for d, v in checks if 0 <= (today-d).days < 90]
+        if not checks:
+            continue
+        show = lambda v: "₹" + format_tv_price(v)
+        name = escape(series["item"] + " · " + series["store"])
+        url = escape(series["url"])
+        lines = []
+        for window in (30, 90):
+            hits = [(d, v) for d, v in checks if (today-d).days < window]
+            if not hits:
+                continue
+            prices = [v for d, v in hits]
+            low, high = min(prices), max(prices)
+            spread = show(low) if low == high else show(low) + " – " + show(high)
+            lines.append((f"{window} दिन • {len(hits)} जाँच • " if hi else f"{window} days • {len(hits)} checks • ") + spread)
+        dates = ", ".join(str(d) for d, _ in checks[-6:])
+        blocks.append(f'<p><a rel="nofollow noopener noreferrer" href="{url}">{name}</a><br>' + "<br>".join(lines)
+                      + f'<br><small>{dates}</small></p>')
+    if not blocks:
+        return ""
+    title = "30 और 90 दिन में दर्ज दाम" if hi else "Prices observed over 30 and 90 days"
+    hint = ("सिर्फ़ दर्ज तारीखों के दाम हैं। बिना जाँच वाले दिनों का अनुमान नहीं लगाया है। स्टॉक और आपके PIN का दाम अलग हो सकता है।" if hi else
+            "These ranges use recorded dates only. Missing days are not estimated. Stock and checkout prices can vary.")
+    return f'<details class="cw-history"><summary>{title}</summary><p>{hint}</p>' + "".join(blocks) + "</details>"
+
+
+def adapter_example(hi):
+    if not 0 <= (date.today() - date(2026, 12, 28)).days <= 7:
+        return ""
+    url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
+    link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung EP-T2510NBNGIN</a>'
+    return (f'<p class="cw-small">{link} • 28 दिसंबर 2026 को 25 W USB-C अडैप्टर ₹999 का दिखा। केबल अलग है। अपने फ़ोन का मानक, स्टॉक और डिलीवरी जाँच लें।</p>' if hi else
+            f'<p class="cw-small">{link} • 25 W USB-C adapter listed at ₹999 on 28 Dec 2026. Cable sold separately. Check compatibility, stock and delivery.</p>')
 
 
 def box_panel(hi, phones, confirmed):
@@ -55,10 +102,10 @@ def budget_tools(observations):
     if not options:
         return ""
     return ASSETS + f"""<section class="cw-buyer" id="phone-total">
-<h3>चार्जर और डिलीवरी के बाद ₹10,000 बचेंगे या पार होंगे?</h3>
+<h3>चार्जर और डिलीवरी समेत क्या फ़ोन ₹10,000 से कम है?</h3>
 <p>बिना कार्ड ऑफ़र और एक्सचेंज का दाम भरें। बैंक की छूट अलग रखें।</p>
 <label>फ़ोन चुनें<select id="bp-model">{''.join(options)}</select></label>
-<p id="bp-proof"></p>
+<p id="bp-proof"></p><div id="bp-example">{adapter_example(True)}</div>
 <div class="cw-inputs">
 <label>फ़ोन (₹)<input id="bp-phone" type="number" inputmode="numeric" min="1"></label>
 <label>अलग चार्जर (₹)<input id="bp-extra" type="number" inputmode="numeric" min="0" placeholder="पुराना चले तो 0"></label>
@@ -67,7 +114,8 @@ def budget_tools(observations):
 <p><a id="bp-link" href="/hi/guides/charger-in-box/">इस फ़ोन के डिब्बे की जानकारी देखें</a></p>
 <details id="4g-or-5g"><summary>माता-पिता, पढ़ाई या वीडियो के लिए कौन सा फ़ोन?</summary>
 <p>कॉल, WhatsApp और UPI के लिए घर पर अपने SIM का 4G नेटवर्क जाँचें। कम खर्च के लिए Galaxy F05 को चार्जर समेत मिलाएँ। पढ़ाई के वीडियो या बहुत फ़ोटो रखनी हों तो Redmi A3x के 128 GB काम आ सकते हैं। ज़्यादा स्टोरेज का मतलब बेहतर कैमरा नहीं है।</p>
-<p>5G ज़रूरी हो तो स्टॉक में मौजूद सही वेरिएंट का कुल दाम देखें। नीचे दिया 5G विकल्प इस बजट से ऊपर है।</p></details>
+<p>5G ज़रूरी हो तो स्टॉक में मौजूद सही वेरिएंट का कुल दाम देखें। ऊपर दिया 5G विकल्प इस बजट से ऊपर है।</p></details>
+{history("budget", True)}
 </section>"""
 
 
@@ -103,4 +151,5 @@ def tv_cost(hi):
 <details><summary>{t("What will installation and sound cost in total?", "लगाने और साउंडबार के साथ कितना खर्च होगा?")}</summary>
 <p>{t("Use your checkout quote. Blank extras count as zero. Skip anything bundled with the TV.", "चेकआउट का दाम भरें। खाली अतिरिक्त खर्च शून्य माने जाएँगे। जो चीज़ दाम में शामिल है उसे दोबारा न जोड़ें।")}</p>
 <div class="cw-inputs">{fields}</div><output id="tv-all-in" aria-live="polite"></output></details>
+{history("TV", hi)}
 </section>"""
