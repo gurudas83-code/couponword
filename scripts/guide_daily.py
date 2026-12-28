@@ -350,19 +350,62 @@ def run(path, env=os.environ):
     print("SIX_GUIDE_WATCH", state, json.dumps({k: v for k, v in result.items() if k != "history"}))
 
 
-def render(receipt, topic, hi, at):
-    from python.tv_dated_prices import format_tv_price
+def fresh_rows(receipt, topic, at):
     allowed = {t.label for t in TARGETS if topic in t.topics}
     rows = {}
     for row in receipt["history"]:
-        if row["model"] in allowed:
-            rows[(row["model"], row["store"])] = row
+        stamp = datetime.fromisoformat(row["checked"]).astimezone(IST)
+        if row["model"] in allowed and timedelta(0) <= at - stamp < timedelta(hours=36):
+            key = (row["model"], row["store"])
+            if key not in rows or stamp > datetime.fromisoformat(rows[key]["checked"]):
+                rows[key] = row
+    return rows
+
+
+def apply_budget(markup, receipt, at):
+    """Update exact presets only. Never infer today's stock from yesterday's price."""
+    from python.buyer_tools import anchor
+    rows = fresh_rows(receipt, "budget", at)
+    for target in TARGETS:
+        if "budget" not in target.topics:
+            continue
+        current = [r for r in rows.values() if r["model"] == target.label]
+        if not current:
+            continue
+        choices = [r for r in current if r["stock"] and r["price"] < 10000]
+        best = min(choices, key=lambda r: r["price"]) if choices else None
+        tag = re.compile(r'<option data-amount="[^"]*" data-date="[^"]*"(?=[^>]* value="' +
+                         re.escape(anchor(target.name)) + r'")')
+        amount, source = "", ""
+        if best:
+            amount = str(best["price"])
+            stamp = datetime.fromisoformat(best["checked"]).astimezone(IST)
+            source = f'{best["store"]} · PIN {PIN} · {stamp:%d-%m-%Y %H:%M} IST'
+        markup = tag.sub(lambda _: f'<option data-amount="{amount}" data-date="{source}"', markup)
+        article = f'<article class="cw-pick" data-pick="{target.name}">'
+        if not choices:
+            label = "इस PIN पर जाँची गई दुकानों में ₹10,000 से कम का उपलब्ध दाम नहीं मिला।"
+            # Keep the original dated evidence and links accessible for other PINs.
+            pattern = re.escape(article) + r".*?</article>"
+            markup = re.sub(pattern, lambda m: '<details class="cw-budget-away"><summary>' +
+                            target.name + " · " + label + "</summary>" + m.group() + "</details>",
+                            markup, count=1, flags=re.S)
+        else:
+            label = f'{source} · ₹{int(amount):,} · चार्जर और डिलीवरी अलग जाँचें।'
+            markup = markup.replace(article, article + '<p><strong>' + label + '</strong></p>', 1)
+    if rows:
+        markup = markup.replace("नीचे तीन 4G फ़ोन बजट के अंदर हैं और एक 5G फ़ोन थोड़ा ऊपर।",
+                                "दुकान पर दाम और उपलब्धता बदलती है। चार्जर और डिलीवरी जोड़कर ही बजट जाँचें।")
+    return markup
+
+
+def render(receipt, topic, hi, at):
+    from python.tv_dated_prices import format_tv_price
+    rows = fresh_rows(receipt, topic, at)
     blocks = []
     prices = {}
     for (label, store), row in rows.items():
         stamp = datetime.fromisoformat(row["checked"]).astimezone(IST)
-        if not timedelta(0) <= at - stamp < timedelta(hours=36):
-            continue
         amount = "स्टॉक में नहीं" if hi else "Out of stock"
         if row["stock"]:
             amount = "₹" + format_tv_price(row["price"])
@@ -391,7 +434,7 @@ def render(receipt, topic, hi, at):
             "QuickCommerce observations. Bank offers, trade-ins and delivery are separate. Recheck at the store for your PIN.")
     if topic == "budget":
         picks = [label for label, v in prices.items() if min(v) < 10000]
-        hint += (" ₹10,000 से नीचे मिले फ़ोन दाम — " + ", ".join(picks) + "। चार्जर और डिलीवरी ऊपर जोड़ें।"
+        hint += (" ₹10,000 से नीचे मिले फ़ोन दाम — " + ", ".join(picks) + "। चार्जर और डिलीवरी कुल खर्च में जोड़ें।"
                  if picks else " इन जाँचों में ₹10,000 से कम का उपलब्ध विकल्प नहीं मिला।")
     return ('<details id="six-guide-check" class="cw-history"><summary>' + title + '</summary><p>'
             + escape(hint) + "</p>" + "".join(blocks) + "</details>")
@@ -415,7 +458,20 @@ def publish(output, at=None):
         content = page.read_text("utf-8")
         fragment = render(receipt, topic, name.startswith("hi/"), at)
         if fragment and 'id="six-guide-check"' not in content and "</main>" in content:
-            page.write_text(content.replace("</main>", fragment + "</main>", 1), encoding="utf-8")
+            # Put the evidence beside its decision, not after the page footer.
+            if topic == "budget":
+                content = apply_budget(content, receipt, at)
+            anchor = {
+                "budget": '<section id="top-picks">',
+                "charger": '</datalist>',
+                "size": '<p id="cw-listings" aria-live="polite"></p>',
+                "desk": '<section class="cw-buyer" id="cw-42-compare">',
+            }[topic]
+            if anchor in content:
+                content = content.replace(anchor, anchor + fragment, 1)
+            else:
+                content = content.replace("</main>", fragment + "</main>", 1)
+            page.write_text(content, encoding="utf-8")
             count += 1
     print("SIX_GUIDE_WATCH receipt pages", count)
 

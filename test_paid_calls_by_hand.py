@@ -117,6 +117,43 @@ class SixGuides(unittest.TestCase):
         self.assertFalse(watch.render(r, "budget", True, self.at + timedelta(hours=36)))
         self.assertEqual(r, watch.clean(r, self.at))
         self.assertNotIn("credits_remaining", json.dumps(r))
+        raw = ('<article class="cw-pick" data-pick="Samsung Galaxy F05">link</article>'
+               '<option data-amount="6800" data-date="old" data-box="no" value="box-samsung-galaxy-f05">')
+        fresh = watch.apply_budget(raw, r, self.at)
+        self.assertIn('data-amount="6499"', fresh)
+        self.assertIn("PIN 110001", fresh)
+        for blocked in (dict(stock=False), dict(stock=True, price=10000)):
+            alt = dict(r, history=[dict(r["history"][0], **blocked)])
+            html = watch.apply_budget(raw, alt, self.at)
+            self.assertIn('data-amount=""', html)
+            self.assertIn('cw-budget-away', html)
+            self.assertIn('link</article>', html)
+        self.assertEqual(watch.apply_budget(raw, r, self.at+timedelta(days=2)), raw)
+
+
+    def test_production_placement_is_scoped_and_idempotent(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "data").mkdir()
+            for name in watch.ROUTES:
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text('<main><h1>Test</h1></main>', encoding="utf-8")
+            snapshot = root / "local.json"
+            records = [dict(model=t.label, store="Flipkart", stock=True, checked=self.at.isoformat(),
+                            price=6499 if t.phone else 50000, id=t.phone[-1] if t.phone else "TVDEMO001")
+                       for t in watch.TARGETS if t.name in ("Samsung Galaxy F05", "LG")]
+            snapshot.write_text(json.dumps(dict(day=str(self.at.date()), pin=watch.PIN, state="partial",
+                attempts=len(records), stores=dict(Flipkart=dict(attempts=len(records), priced=len(records),
+                unavailable=0, missed=0, errors=0)), history=records, private="remove")))
+            with patch.dict(watch.os.environ, CW_GUIDE_WATCH=str(snapshot)):
+                watch.publish(root, self.at)
+                watch.publish(root, self.at)
+            for name in watch.ROUTES:
+                content = (root / name).read_text("utf-8")
+                self.assertEqual(content.count('id="six-guide-check"'), 1)
+                self.assertEqual("Galaxy F05" in content, watch.ROUTES[name] in ("budget", "charger"))
+            self.assertNotIn("private", (root / watch.DATA).read_text())
 
 
 if __name__ == "__main__":

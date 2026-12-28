@@ -14,3 +14,10 @@
 #box-match .cb-src{display:inline-block!important;margin-left:8px}
 #box-match p{margin:0 0 10px}#box-match h3{margin:0 0 5px}
 @media(max-width:500px){.cw-buyer .cw-inputs{grid-template-columns:1fr}.cw-buyer{border-radius:12px}}
+
+.cw-buyer table.cw-observed{border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;margin:.7rem 0}
+.cw-buyer .cw-observed :is(th,td){text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:normal;padding:.6rem;border-bottom:1px solid #beded4;font-size:1rem;color:#113a39;background:white}
+.cw-buyer .cw-observed small{font-weight:400}
+#six-guide-check,.cw-budget-away{padding:.8rem;border:1px solid #beded4;border-radius:.6rem;margin:.8rem 0;overflow-wrap:anywhere}
+#six-guide-check summary,.cw-budget-away summary{cursor:pointer;font-weight:700}
+@media(max-width:540px){.cw-buyer table.cw-observed,.cw-buyer .cw-observed :is(tbody,tr,th,td){display:block;box-sizing:border-box;width:100%;min-width:0}.cw-buyer .cw-observed th{border:0;padding-bottom:0}}
