@@ -44,7 +44,7 @@ RECHECKED |= dict.fromkeys((
     'samsung|galaxy a37 5g', 'samsung|galaxy a56 5g', 'samsung|galaxy f16 5g', 'samsung|galaxy f36 5g',
     'samsung|galaxy f70 5g', 'samsung|galaxy f70 pro 5g', 'samsung|galaxy f70e 5g', 'samsung|galaxy m17e 5g', 'samsung|galaxy m47 5g', 'vivo|s2 fe',
     'vivo|t5x 5g', 'vivo|v70 fe', 'vivo|v80', 'vivo|x fold6', 'vivo|x500 pro max', 'xiaomi redmi|redmi 17 5g',
-    'xiaomi redmi|redmi note 17 5g',
+    'xiaomi redmi|redmi note 17 5g', 'samsung|galaxy m14 4g', 'oppo|a38', 'infinix|smart 8 128gb', 'oppo|a17',
 ), "2026-12-28")
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
@@ -176,7 +176,7 @@ CATALOGUE_CHECKS = {
     'samsung|galaxy f05': (6499, 4, 64, 'Twilight Blue', 'MOBH4GTXZ9ZRQ3SU'),
     'samsung|galaxy f16 5g': (12499, 4, 128, 'Bling Black', 'MOBH9ASGZWYBDPUD'),
     'samsung|galaxy m04': (10399, 4, 128, 'Dark Blue', 'MOBGMB5DNAGA9FTR'),
-    'samsung|galaxy m14 4g': (8529, 4, 64, 'Arctic Blue', 'MOBGYYZJ8ZUBWGJH'),
+    'samsung|galaxy m14 4g': (7125, 4, 64, 'Arctic Blue', 'MOBGYYZJ8ZUBWGJH'),
     'realme|c61 6gb ram': (7249, 4, 64, 'Marble Black', 'MOBHFRKRAHPWY9JA'),
     'realme|narzo 80 lite 4g see': (12870, 4, 64, 'Beach Gold', 'MOBHEGXGZDHGFH2P'),
     'realme|p3 ultra': (28999, 8, 256, 'Neptune Blue', 'MOBHAYKEBGFUXNQV'),

@@ -1,0 +1,87 @@
+"""What the Hindi under-10,000 page adds to its picks: a quick table, the truth about 5G, and buy-now-or-wait.
+
+People type "10000 से कम में बेस्ट फ़ोन" and "5G phone under 10000". We found
+no 5G phone we could call in stock inside the budget, so the page says that and
+shows the nearest ones instead of promising a sale price.
+"""
+from __future__ import annotations
+
+import json
+from html import escape
+from pathlib import Path
+
+from python.phone_fact_pages import day, rupees
+from python.under_30k_picks import fresh, store_cell
+
+HISTORY = Path(__file__).resolve().parents[1] / "data/guide_price_history.json"
+SEEN = "2026-12-28"
+FOR = {"Samsung Galaxy F05": ("सबसे कम दाम", "25 W तक चार्जिंग, 4 साल के security update", "अलग लेना होगा"),
+       "Redmi A3x": ("फ़ोटो-वीडियो की जगह", "128 GB जगह, 10 W चार्जिंग", "डिब्बे में"),
+       "Lava Bold N2 Lite": ("नया Android", "Android 15 Go, 3 GB RAM", "डिब्बे में (Nilgiri Blue)"),
+       "Samsung Galaxy F16 5G": ("5G और लंबा साथ", "5G, AMOLED, 6 साल के security update", "")}
+# Listings opened on 28 December 2026: name, page, (price, RAM, storage, colour, store page), main facts.
+NEAR = (("Moto G45 5G", "/phones/under-15000/moto-g45-5g/", (10999, 4, 128, "Brilliant Blue", "https://www.flipkart.com/motorola-g45-5g-brilliant-blue-128-gb/p/itm83cc1cca54e32"),
+         "Snapdragon 6s Gen 3, 5,000 mAh, 120 Hz स्क्रीन"),
+        ("POCO M6 5G", "", (10999, 4, 128, "Galactic Black", "https://www.flipkart.com/poco-m6-5g-galactic-black-128-gb/p/itm7c8342f636e36"),
+         "Dimensity 6100+, 5,000 mAh, 90 Hz स्क्रीन। स्टॉक साफ़ नहीं दिखा, अपने PIN पर देखें"))
+GONE = (("Lava Yuva 5G", "lava|yuva 5g 128gb", "/hi/phones/lava-yuva-5g/", "/phones/lava-yuva-5g/", "UNISOC T750, 5,000 mAh, 50 MP कैमरा"),
+        ("Infinix Hot 50 5G", "infinix|hot 50 5g", "/hi/phones/infinix-hot-50-5g/", "/phones/infinix-hot-50-5g/", "Dimensity 6300, 5,000 mAh, 48 MP कैमरा"))
+
+
+def _table(head, rows) -> str:
+    return ("<table><thead><tr>" + "".join(f'<th scope="col">{h}</th>' for h in head) + "</tr></thead><tbody>"
+            + "".join(f'<tr><th scope="row">{a}</th>' + "".join(f"<td>{c}</td>" for c in rest) + "</tr>" for a, *rest in rows) + "</tbody></table>")
+
+
+def quick_table(newest: dict, links: dict, today=None) -> str:
+    """Takes the place, and the address, of the old one-card price list lower down."""
+    rows = []
+    for name, seen in newest.items():
+        role, main, charger = FOR[name]
+        rows.append((f'<a href="{escape(links[name])}">{escape(name)}</a><br><small>{seen[1]}/{seen[2]} GB</small>',
+                     f'<strong>{role}</strong><br>{main}' + (f'<br><small>चार्जर: {charger}</small>' if charger else ""), store_cell(seen, hi=True, today=today)))
+    return ('<style>#top-picks .cw-dated-store{display:block}#top-picks .cw-pick .cw-dated-store{display:inline-block}</style>'
+            '<section class="cwq ten-table" id="budget-band" tabindex="-1" style="scroll-margin-top:6rem" data-budget-floor="0" data-budget-cap="10000" aria-labelledby="budget-band-title">'
+            '<h2 id="budget-band-title">₹10,000 से कम के फ़ोन की तुलना</h2>' + _table(("फ़ोन", "किसके लिए", "देखा गया दाम"), rows)
+            + "<p><small>आख़िरी फ़ोन बजट से ऊपर है; 5G चाहिए तो उसे देखें।</small></p></section>")
+
+
+def five_g(root: Path, today=None) -> str:
+    from python.phone_public_price_checks import SOLD_OUT, sold_out_on
+    rows = []
+    for name, url, (price, ram, rom, colour, store), facts in NEAR:
+        shown = f'<a href="{url}">{name}</a>' if url else name
+        rows.append((f"{shown}<br><small>{ram}/{rom} GB</small>", facts, store_cell((price, ram, rom, colour, SEEN, "Flipkart", store), hi=True, today=today)))
+    for name, key, hindi, english, facts in GONE:
+        price, ram, rom = SOLD_OUT[key][:3]
+        url = hindi if (root / hindi.strip("/") / "index.html").is_file() else english
+        rows.append((f'<a href="{url}">{name}</a><br><small>{ram}/{rom} GB</small>', facts, f"<strong>बिक चुका था</strong><br><small>{day(sold_out_on(key), True)}। आख़िरी दर्ज दाम {rupees(price)}</small>"))
+    return ('<section class="cwq" id="five-g-under-ten"><h2>क्या ₹10,000 से कम में 5G फ़ोन मिलता है?</h2>'
+            f"<p><strong>{day(SEEN, True)} को हमें ऐसा कोई 5G फ़ोन नहीं मिला जो स्टॉक में हो और बिना ऑफ़र ₹10,000 से कम का हो।</strong> सबसे पास के फ़ोन ये हैं:</p>"
+            + _table(("5G फ़ोन", "मुख्य बातें", "हालत"), rows)
+            + "<p><strong>सेल में देख रहे हैं?</strong> कार्ड की छूट या एक्सचेंज से दाम ₹10,000 के नीचे जा सकता है, पर वह हर किसी को नहीं मिलता। पैसे देने से पहले आख़िरी रकम देखें। "
+              "लिस्टिंग में “Locked with Airtel Prepaid” लिखा हो तो रुकें: पहले पूछ लें कि आपका SIM उसमें चलेगा या नहीं।</p></section>")
+
+
+def nearest_5g(today=None, hi: bool = False) -> str:
+    """The same nearest phone for other pages; blank once its price is a week old."""
+    name, url, (price, ram, rom, _colour, _store), _facts = NEAR[0]
+    return f'<a href="{url}">{name}</a> · {rupees(price)} <small>{ram}/{rom} GB · {"28 दिसंबर" if hi else "28 Dec"}</small>' if fresh(SEEN, today) else ""
+
+
+def buy_or_wait() -> str:
+    series = [s for s in json.loads(HISTORY.read_text("utf-8"))["series"] if s["topic"] == "budget"]
+    days = sorted({d for s in series for d in s["seen"]})
+    steady = all(len(set(s["seen"].values())) == 1 for s in series)
+    from python.price_moves_page import rows
+    moves = rows()
+    dearer = sum(r["now"] > r["launch"] for r in moves)
+    first = f"ऊपर के तीनों 4G फ़ोन के दाम {day(days[0], True)} से {day(days[-1], True)} की हमारी जाँचों में एक जैसे रहे। " if steady and len(series) == 3 else ""
+    return ('<section class="cwq" id="buy-or-wait"><h2>फ़ोन अभी लें या सेल का इंतज़ार करें?</h2>'
+            f"<p><strong>फ़ोन की ज़रूरत अभी है तो ले लें।</strong> {first}जल्दी नहीं है और आपके पास छूट वाला बैंक कार्ड है, तो सेल में आख़िरी रकम मिलाकर देखें।</p>"
+            f'<p>5G फ़ोन के जल्द ₹10,000 से नीचे आने के भरोसे न रुकें: हमने {len(moves)} फ़ोन के लॉन्च और अब के दाम मिलाए, उनमें {dearer} महँगे हो गए। <a href="/hi/guides/phone-price-now-or-wait/">किस फ़ोन का दाम कितना बढ़ा, देखें</a></p></section>')
+
+
+RAM = ('<section><h2>“8 GB RAM” लिखा है, पर असली कितनी है?</h2><p>सस्ते फ़ोन में अक्सर असली और वर्चुअल RAM जोड़कर बड़ा नंबर लिखा जाता है। वर्चुअल RAM फ़ोन की स्टोरेज से बनती है और असली RAM से धीमी होती है। '
+       "लिस्टिंग में 4 GB + 4 GB लिखा हो तो उसे 4 GB ही मानें। इस बजट में कम से कम 4 GB असली RAM लें।</p>"
+       "<p>Flipkart पर Infinix Smart 8 (128 GB) में 8 GB RAM लिखी है और वर्चुअल RAM अलग। पर यह Android 13 Go वाला पुराना फ़ोन है, इसलिए सिर्फ़ RAM देखकर न लें।</p></section>")

@@ -21,7 +21,7 @@ MAX_AGE = 30  # days a seen price may be repeated in these tables
 CSS = """<style>.cwq{font-feature-settings:"calt" 0;margin:26px 0;color:#142d42;line-height:1.6}.cwq>section{margin:0 0 26px;scroll-margin-top:6rem}.cwq h2{font-size:1.28rem;line-height:1.3;margin:0 0 .5rem;color:#10283f}
 .cwq h3{font-size:1.06rem;margin:1.1rem 0 .4rem;color:#10283f}.cwq p{margin:.45rem 0}.cwq a{color:#0b5a8a}.cwq small{color:#465a6d;font-size:.84rem}
 .cwq table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:.95rem}.cwq :is(th,td){padding:.55rem .5rem;border:1px solid #d3dfe9;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;color:#142d42}
-.cwq thead th{background:#eaf1f8}.cwq thead th:first-child{width:30%}.cwq ul,.cwq ol{padding-left:1.25rem}.cwq li{margin:.3rem 0}
+.cwq thead th{background:#eaf1f8}.cwq thead th{width:auto}.cwq thead th:first-child{width:30%}.cwq ul,.cwq ol{padding-left:1.25rem}.cwq li{margin:.3rem 0}
 .cwq-wide{overflow-x:auto}.cwq-wide table{min-width:560px}.cwq-wide td{overflow-wrap:normal}
 .cwq-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.cwq-nav a{padding:.5rem .8rem;border:1px solid #b9cbdc;border-radius:999px;background:#fff;text-decoration:none;font-size:.92rem}</style>"""
 
@@ -60,7 +60,13 @@ class Page:
 
     def memory(self, phone: dict) -> str:
         found = re.findall(r"(\d+) ?(GB|TB)", phone["p"][3] or "")
-        return "/".join(x[0] for x in found) + " GB" if len(found) == 2 else ""
+        if len(found) == 2:
+            return "/".join(x[0] for x in found) + " GB"
+        # Some listings give only the storage; say that much rather than nothing.
+        from python.phone_public_price_checks import CATALOGUE_CHECKS
+        name = phone["n"].lower()
+        size = next((row[2] for key, row in CATALOGUE_CHECKS.items() if row[1] is None and re.sub(r" \d+gb$", "", key.replace("|", " ", 1)) == name), 0)
+        return self.t(f"{size} GB storage", f"{size} GB स्टोरेज") if size else ""
 
     def row(self, phone: dict, extra: str = "") -> str:
         bits = [x for x in (self.memory(phone), extra) if x]
@@ -123,10 +129,10 @@ def starts(pg: Page, cap: int, test) -> str:
     return none + (pg.t(" It starts with the ", " सबसे सस्ता: ") + pg.row(above[-1]) if above else "")
 
 
-def by_need(pg: Page, cap: int, ident="cwq-need") -> tuple | None:
+def by_need(pg: Page, cap: int, ident="cwq-need", floor=0) -> tuple | None:
     rows = []
     for en, hindi, test, extra in NEEDS:
-        found = pg.under(cap, test=test)
+        found = pg.under(cap, floor, test)
         if "chip" in en:
             found.sort(key=lambda p: (chip_rank(p), p["p"][0]))
         elif "mAh" in en:
@@ -138,12 +144,15 @@ def by_need(pg: Page, cap: int, ident="cwq-need") -> tuple | None:
     if not pg.under(cap):
         return None
     money = rupees(cap)
-    if cap <= 10000:  # nothing here has these features: the useful answer is where each one starts
-        return section(ident, pg.t(f"Is there an 8 GB RAM, 7000 mAh, AMOLED or 5G phone under {money}?", f"क्या {money} तक 8 GB RAM, 7000 mAh, AMOLED या 5G फ़ोन मिलता है?"),
+    if cap <= 10000:
+        from python.hindi_under_ten import nearest_5g
+        near = "" if pg.hi else nearest_5g(pg.today)  # the Hindi page has its own 5G section
+        # nothing here has these features: the useful answer is where each one starts
+        return section(ident, pg.t(f"Is there a 7000 mAh, AMOLED or 5G phone under {money}?", f"क्या {money} तक 7000 mAh, AMOLED या IP68 फ़ोन मिलता है?"),
                        pg.t("<p>Not among the phones we could price. This is where each one starts:</p>", "<p>जिन फ़ोन का दाम हमें मिला उनमें नहीं। हर चीज़ इस दाम से शुरू होती है:</p>")
                        + table((pg.t("You want", "क्या चाहिए"), pg.t("Cheapest phone we saw with it", "इसके साथ सबसे सस्ता फ़ोन")),
-                               [(label, pg.row(found[-1])) for label, test in (("5G", lambda p: "5G" in p["n"]), ("8 GB RAM", lambda p: re.match(r"(8|12|16) ?GB", p["p"][3] or "")),
-                                                                              *((pg.t(en, h), t) for en, h, t, _ in NEEDS[:6])) if (found := pg.under(10 ** 7, 0, test))]))
+                               ([("5G", near or pg.row(five[-1]))] if not pg.hi and (five := pg.under(10 ** 7, 0, lambda p: "5G" in p["n"])) else [])
+                               + [(pg.t(en, h), pg.row(found[-1])) for en, h, test, _ in NEEDS[:6] if (found := pg.under(10 ** 7, 0, test))]))
     return section(ident, pg.t(f"Phones under {money} with 256 GB, 7000 mAh, AMOLED or IP68", f"{money} तक: 256 GB, 7000 mAh, AMOLED या IP68 वाला कौन सा फ़ोन?"),
                    table((pg.t("You want", "क्या चाहिए"), pg.t("Phones and the price we saw", "फ़ोन और हमारा देखा दाम")), rows)
                    + f'<p><small>{pg.t("RAM/storage and the day we saw the price are beside each phone. The chip order is our own grouping, not a game test.", "हर फ़ोन के साथ RAM/स्टोरेज और दाम देखने की तारीख़ है। चिप का क्रम हमारा अपना है, गेम टेस्ट नहीं।")}</small></p>')
@@ -152,10 +161,10 @@ def by_need(pg: Page, cap: int, ident="cwq-need") -> tuple | None:
 BRANDS = ("vivo", "OPPO", "Samsung", "realme", "Redmi", "POCO", "OnePlus", "Motorola", "iQOO", "Infinix", "Nothing", "Lava", "CMF")
 
 
-def by_brand(pg: Page, cap: int, only_ois=False) -> tuple | None:
+def by_brand(pg: Page, cap: int, only_ois=False, floor=0) -> tuple | None:
     rows, five_g = [], cap >= 20000
     for brand in BRANDS:
-        found = [p for p in pg.under(cap) if p["b"] == brand and (not only_ois or text(p, "ois") == "YES")]
+        found = [p for p in pg.under(cap, floor or (int(cap * .6) if five_g and not only_ois else 0)) if p["b"] == brand and (not only_ois or text(p, "ois") == "YES")]
         if five_g and not only_ois:
             found = [p for p in found if "5G" in p["n"] + text(p, "net")] or found
         if found:
@@ -171,8 +180,8 @@ def by_brand(pg: Page, cap: int, only_ois=False) -> tuple | None:
                    + f'<p><small>{none} {pg.t("Up to three phones a brand, dearest first. Open the phone for its full details and store link.", "हर कंपनी के ज़्यादा से ज़्यादा तीन फ़ोन, महँगा पहले। पूरी जानकारी और दुकान का लिंक फ़ोन के पेज पर है।")}</small></p>')
 
 
-def budget(cap: int):
-    return lambda pg: (by_brand(pg, cap), by_need(pg, cap))
+def budget(cap: int, floor: int = 0):
+    return lambda pg: (by_brand(pg, cap, floor=floor), by_need(pg, cap, floor=floor))
 
 
 def by_budget(pg: Page, ident, title, note, test, order, extra, bands=((0, 15000), (15000, 20000), (20000, 25000), (25000, 30000)), most=3) -> tuple | None:
@@ -646,7 +655,7 @@ def buying(pg):
 
 
 ROUTES = {
-    "/seo/phones-under-10000.html": budget(10000), "/answers/5g-mobile-under-20000/": budget(20000), "/answers/5g-mobile-under-25000/": budget(25000), "/answers/5g-mobile-under-30000/": budget(30000),
+    "/seo/phones-under-10000.html": budget(10000), "/answers/5g-mobile-under-20000/": budget(20000), "/answers/5g-mobile-under-25000/": budget(25000, 18000), "/answers/5g-mobile-under-30000/": budget(30000),
     "/answers/25000-tak-8gb-ram-mobile-college-use/": college, "/answers/camera-mast-hona-chahiye-20k-tak/": camera20, "/answers/camera-sabse-acha-under-30k/": camera30,
     "/answers/galaxy-a36-vs-galaxy-a56/": a36_size, "/compare/": compare, "/tvs/": lambda pg: (tv_budget(pg), tv_ps5(pg)), "/tvs/42-inch/": forty_two, "/tvs/75-inch/": big_brands,
     "/guides/charger-in-box/": in_box,
