@@ -27,6 +27,24 @@ RECHECKED |= dict.fromkeys((
     'realme|p4s lite', 'redmi|17c 5g', 'samsung|galaxy f70 5g', 'vivo|s2 fe',
     'vivo|v80', 'vivo|x500 pro max',
 ), "2026-12-25")
+# Opened again on Flipkart on 28 Dec 2026.
+RECHECKED |= dict.fromkeys((
+    'apple|iphone 15', 'apple|iphone 15 plus 256gb', 'apple|iphone 16 plus', 'apple|iphone 16 pro max',
+    'apple|iphone 16e 256gb', 'apple|iphone 17 pro', 'apple|iphone 17 pro max', 'apple|iphone 17e 512gb',
+    'apple|iphone 18 pro', 'apple|iphone 18 pro max', 'cmf|phone 1', 'google|pixel 10', 'google|pixel 10a', 'google|pixel 11',
+    'google|pixel 11 pro', 'lava|virat v1', 'infinix|hot 70 pro 5g', 'infinix|note 40 5g', 'infinix|smart 20 4g', 'iqoo|z11 lite 5g',
+    'lava|bold n2 5g', 'lava|bold n2 lite', 'lava|virat v1 5g', 'lava|virat v1 pro 5g', 'motorola|moto g45 5g',
+    'motorola|signature 27', 'nothing|phone 3a', 'oneplus|13', 'oneplus|15r 16gb 512gb', 'oneplus|n6 5g', 'oneplus|n6 lite',
+    'oneplus|n6x 5g', 'oppo|f35 5g', 'oppo|find x10', 'oppo|find x10 pro max', 'oppo|k13 5g', 'oppo|k14x 5g',
+    'page|boltt-ace-5g', 'page|infinix-note-50x-5g', 'page|iqoo-z10-lite-5g', 'page|mivi-one-5g', 'page|moto-g37-power',
+    'page|realme-14x-5g', 'page|redmi-a7-pro-5g', 'poco|c85 5g', 'poco|m7 5g', 'poco|m7 pro', 'poco|x7 pro 5g',
+    'poco|x8 pro max', 'realme|16 5g', 'realme|16t 5g', 'realme|p1 5g', 'realme|p3 ultra', 'realme|p4r 5g', 'realme|p4s lite',
+    'redmi|17c 5g', 'redmi|note 14 5g', 'redmi|redmi note 15 5g', 'samsung|galaxy a27 5g', 'samsung|galaxy a36 5g', 'samsung|galaxy a06 5g',
+    'samsung|galaxy a37 5g', 'samsung|galaxy a56 5g', 'samsung|galaxy f16 5g', 'samsung|galaxy f36 5g',
+    'samsung|galaxy f70 5g', 'samsung|galaxy f70 pro 5g', 'samsung|galaxy f70e 5g', 'samsung|galaxy m17e 5g', 'samsung|galaxy m47 5g', 'vivo|s2 fe',
+    'vivo|t5x 5g', 'vivo|v70 fe', 'vivo|v80', 'vivo|x fold6', 'vivo|x500 pro max', 'xiaomi redmi|redmi 17 5g',
+    'xiaomi redmi|redmi note 17 5g',
+), "2026-12-28")
 # Galaxy A17 5G: Flipkart listed none on 25 Dec 2026, so its 21 Dec amount was removed.
 
 
@@ -46,7 +64,7 @@ CHECKS = {
     'oppo|f35 5g': (42999, 8, 128, 'Wave Blue', 'MOBHRHZHXUBVTAPU'),
     'oppo|f35 pro 5g': (54999, 8, 256, 'Twilight Brown', 'MOBHRHZHDUUEHGGS'),
     'realme|p4s lite': (13999, 4, 64, 'Nebula Black', 'MOBHQZZGSGB5WZP9'),
-    'redmi|17c 5g': (20495, 4, 128, 'Purple Dawn', 'MOBHS2SWVEKBQYQA'),
+    'redmi|17c 5g': (19999, 4, 128, 'Purple Dawn', 'MOBHS2SWVEKBQYQA'),
     'samsung|galaxy f70 5g': (19999, 4, 128, 'Vivid Violet', 'MOBHRV4XYK4GZGHQ'),
     'vivo|s2 fe': (38999, 6, 128, 'Zen White', 'MOBHR8G9NUTWGZ8H'),
     'vivo|v80': (62999, 8, 128, 'Sunrise Anthem', 'MOBHR8J2FRP7VRYG'),
@@ -61,42 +79,39 @@ CATALOGUE_CHECKS = {
     'vivo|y21 5g': (22999, 8, 128, 'Mystic Blue', 'MOBHZF4TY2HHRZNT'),
     'vivo|x300 ultra': (159999, 16, 512, 'Eclipse Black', 'MOBHMKZ8SQQXZSR3'),
     'vivo|v70 elite': (66999, 8, 256, 'Passion Red 2026', 'MOBHZFFHG4XGQQJF'),
-    'vivo|t5x 5g': (34999, 8, 256, 'Cosmic Green', 'MOBHQC8ZYMX7HHC8'),
+    'vivo|t5x 5g': (27999, 6, 128, 'Cosmic Green', 'MOBHQC8ZMRCP62TS'),
     'vivo|t5 pro 5g': (36999, 6, 128, 'Glacier Blue', 'MOBHR8KHZE5GBZYN'),
     'vivo|t5 5g': (49999, 12, 256, 'Royal Bronze', 'MOBHQC8DXH3M8M9G'),
     'tecno|spark 50 5g': (25221, 4, 128, 'Gold', 'MOBHSQ5WGFFRZN8H'),
     'tecno|pova 8 pro 5g': (49999, 8, 256, 'Arc White', 'MOBHQFDZTHKKVGKG'),
     'tecno|pova 8 5g': (29999, 6, 128, '16 Bit White', 'MOBHNR66ZZRFCWSY'),
-    'samsung|galaxy m17e 5g': (16896, 4, 128, 'Blitz Blue', 'MOBHHTAUEZHBNGAQ'),
+    'samsung|galaxy m17e 5g': (16788, 4, 128, 'Blitz Blue', 'MOBHHTAUEZHBNGAQ'),
     'samsung|galaxy m17 5g': (25482, 8, 128, 'Moonlight Silver', 'MOBHGU9DZKPV3UDT'),
     'samsung|galaxy m06 5g': (14935, 4, 64, 'Blazing Black', 'MOBHDEYCZHZJWCNH'),
     'samsung|galaxy f70e 5g': (17999, 4, 128, 'Limelight Green', 'MOBHQGZQZ7SXPAGZ'),
     'samsung|galaxy f70 pro 5g': (41999, 8, 128, 'Alpha Black', 'MOBHZ8YSUXXHYGBR'),
-    'samsung|galaxy f36 5g': (23998, 6, 128, 'Black', 'MOBHMWFXYYAJFTZJ'),
+    'samsung|galaxy f36 5g': (24499, 8, 128, 'Black', 'MOBHMWFXHYJFFFWG'),
     'samsung|galaxy f06 5g': (15999, 6, 128, 'Lit Violet', 'MOBHMGHHQMGZKM5S'),
-    'samsung|galaxy a56 5g': (38490, 8, 256, 'Light Violet', 'MOBHQBEMYH3JXSCX'),
+    'samsung|galaxy a56 5g': (38478, 8, 256, 'Light Violet', 'MOBHQBEMYH3JXSCX'),
     'samsung|galaxy a37 5g': (45999, 8, 128, 'Awesome Charcoal', 'MOBHHENSZADTY7KP'),
     'samsung|galaxy a36 5g': (29999, 8, 128, 'Awesome Lavender', 'MOBHRGKEMKNPSZ8N'),
     'samsung|galaxy a27 5g': (39999, 8, 128, 'Light Green', 'MOBHZB64RAJSFCSY'),
-    'samsung|galaxy a06 5g': (9999, 4, 128, 'Light Gray', 'MOBH9YKVTKYHQGHG'),
-    'redmi|redmi note 15 5g': (22903, 8, 256, 'Mist Purple', 'MOBHJHPUYNVYZDZX'),
-    'redmi|note 13 5g': (17980, 12, 256, 'Arctic White', 'MOBGXYWWRS3CPZVD'),
+    'samsung|galaxy a06 5g': (15195, 4, 64, 'Light Gray', 'MOBH9YKVEHBDSPCF'),
+    'redmi|redmi note 15 5g': (31999, 8, 256, 'Mist Purple', 'MOBHJHPUYNVYZDZX'),
     'realme|p4s 5g': (32999, 8, 128, 'Titanium Gray', 'MOBHPBHATYTBGZXN'),
     'realme|p4r 5g': (20999, 4, 64, 'Lavender Glare', 'MOBHP2V8SRWKXMSF'),
     'realme|p4 lite 5g': (21999, 6, 128, 'Mosaic Green', 'MOBHN7A8YFWPC9ZV'),
     'realme|gt 7': (49999, 12, 512, 'Icesense Black', 'MOBHCZYZJ756E2YU'),
     'realme|16x 5g': (30999, 6, 128, 'Glory White', 'MOBHNVEDZQBZ4SNY'),
-    'poco|x8 pro max': (51999, 12, 256, 'White', 'MOBHMGG5YF569YNY'),
+    'poco|x8 pro max': (48999, 12, 256, 'White', 'MOBHMGG5YF569YNY'),
     'poco|x8 power 5g': (39999, 8, 256, 'Black', 'MOBHQ6XZZQTFHDSX'),
     'poco|x8 5g': (35999, 8, 256, 'Black', 'MOBHQ6XZZZYYKNP7'),
     'poco|m8 power 5g': (27999, 8, 128, 'Black', 'MOBHPCYNSNYCGRDN'),
     'oppo|k14x 5g': (18999, 4, 64, 'Icy Blue', 'MOBHKZF3YEJNPZHZ'),
     'oppo|f33 pro 5g': (39999, 8, 128, 'Starry Blue', 'MOBHM48FZGDYY9D7'),
-    'oppo|a5 5g': (17999, 8, 128, 'Aurora Green', 'MOBHDYAYHR9FYADN'),
-    'oneplus|nord ce4': (19991, 8, 128, 'Dark Chrome', 'MOBGZNH6QUUVZGZN'),
     'oneplus|nord 6': (56998, 12, 256, 'Fresh Mint', 'MOBHMBWWXW6KTQB8'),
-    'oneplus|n6 lite': (16988, 4, 64, 'Midnight Hype', 'MOBHRHH6UVYFMRZM'),
-    'oneplus|n6 5g': (23340, 4, 128, 'Fresh Mint', 'MOBHZVFJZJS8EE7G'),
+    'oneplus|n6 lite': (16985, 4, 64, 'Midnight Hype', 'MOBHRHH6UVYFMRZM'),
+    'oneplus|n6 5g': (23268, 4, 128, 'Fresh Mint', 'MOBHZVFJZJS8EE7G'),
     'apple|iphone 15': (69999, None, 128, 'Blue', 'MOBHQV9YZGYG64U7'),
     'apple|iphone 16 plus': (89900, None, 256, 'Pink', 'MOBH4DQFMHVMB3FH'),
     'apple|iphone 17': (114100, None, 512, 'White', 'MOBHQV9YZWZXBZFU'),
@@ -105,13 +120,10 @@ CATALOGUE_CHECKS = {
     'apple|iphone 18 pro': (164900, None, 256, 'Silver', 'MOBHR2GUZHXFZGRH'),
     'apple|iphone 18 pro max': (204900, None, 512, 'Glacier', 'MOBHQT5JZGAXG2TQ'),
     'cmf|phone 1': (17999, 8, 128, 'Blue', 'MOBHYBQT3GBZFYFG'),
-    'google|pixel 10': (69999, 12, 256, 'Frost', 'MOBHEXHRXDGMF8XZ'),
+    'google|pixel 10': (79999, 12, 256, 'Frost', 'MOBHEXHRXDGMF8XZ'),
     'google|pixel 10a': (55999, 8, 256, 'Obsidian', 'MOBHP6CEGN8H9WD6'),
     'google|pixel 11': (94999, 12, 512, 'Obsidian', 'MOBHPHNVZHMGDVFH'),
     'google|pixel 11 pro': (134999, 16, 512, 'Canyon', 'MOBHPHNVXEDYHHVF'),
-    'infinix|hot 11': (9999, 4, 64, 'Silver Wave', 'MOBG6TKYQMHCSWDF'),
-    'infinix|hot 30i': (8399, 4, 64, 'Diamond White', 'MOBGNPK4PTXGANTP'),
-    'infinix|hot 50 5g': (9999, 4, 128, 'Sleek Black', 'MOBH45GFYZV4QKF7'),
     'infinix|hot 70 pro 5g': (24999, 6, 128, 'Mirage Green', 'MOBHPSCUZT8GSE2R'),
     'infinix|note 40 5g': (19999, 8, 256, 'Ttan Gold', 'MOBHFZREUNJ3ZBER'),
     'infinix|note 40x 5g': (15999, None, 256, 'Lime Green', 'MOBH34XGVBZFTQMU'),
@@ -122,9 +134,7 @@ CATALOGUE_CHECKS = {
     'iqoo|neo 9 pro': (40999, 12, 256, 'Conqueror Black', 'MOBGYQYZJ5GW6JAD'),
     'iqoo|z10x 5g': (26999, 6, 128, 'Ultramarine', 'MOBHBGRM8G8RCGR5'),
     'iqoo|z11 5g': (37948, 8, 128, 'Aurora Green', 'MOBHQHUWZYMTCPHJ'),
-    'iqoo|z11 lite 5g': (16987, 4, 64, 'Solar Flame', 'MOBHRXY3KHERCRN7'),
-    'iqoo|z9 5g': (18951, 8, 256, 'Brushed Green', 'MOBGZYZRNM766B5F'),
-    'iqoo|z9x 5g': (11999, 6, 128, 'Tornado Green', 'MOBHF76GH8XPQB3X'),
+    'iqoo|z11 lite 5g': (16829, 4, 64, 'Solar Flame', 'MOBHRXY3KHERCRN7'),
     'lava|blaze duo 3': (24999, 6, 128, 'Moonlight Black', 'MOBHKSAQRVSJWSHT'),
     'lava|bold n2': (10849, 4, 64, 'Indus Black', 'MOBHR9MQ83TBNHYJ'),
     'lava|bold n2 5g': (14479, 4, 64, 'Billionaire Blue', 'MOBHZ8RGXVQSXUZF'),
@@ -133,7 +143,6 @@ CATALOGUE_CHECKS = {
     'lava|virat v1 5g': (13499, 4, 64, 'Sonar Gold', 'MOBHZGPPZAGBEKG3'),
     'lava|virat v1 pro 5g': (14999, 6, 128, 'Sikkim Midnight', 'MOBHQDFAP3AAZUFG'),
     'lava|yuva 5g 128gb': (8699, 4, 128, 'Mystic Green', 'MOBHFHEZBRZQV34H'),
-    'motorola|edge 60 fusion': (25999, 8, 256, 'PANTONE Zephyr', 'MOBH9ARFURQ8U2ZF'),
     'motorola|edge 70 fusion': (41999, 12, 512, 'Pantone COUNTRY AIR', 'MOBHNSA6ZRCZPWZE'),
     'motorola|edge 70 max': (64999, 12, 256, 'PANTONE Ice Melt', 'MOBHMJQAYGYPFMWX'),
     'motorola|moto g34 5g': (11999, 4, 128, 'Ocean Green', 'MOBGUFK49KDBZUMC'),
@@ -143,23 +152,17 @@ CATALOGUE_CHECKS = {
     'nothing|phone 3a': (24999, 8, 128, 'White', 'MOBH8G3PK4RZFYAA'),
     'nothing|phone 4a pro': (57999, 8, 256, 'Silver', 'MOBHZAWYKXE9XG7T'),
     'nothing|phone 4b': (34999, 8, 128, 'White', 'MOBHZMBDSF3JAFTF'),
-    'oneplus|12': (64990, 16, 512, 'Glacial White', 'MOBHFZFYHN8JHZ6E'),
-    'oneplus|12r': (39000, 8, 128, 'Sunset Dune', 'MOBH3YC4XYK95JYZ'),
     'oneplus|13': (68768, 16, 512, 'Black Eclipse', 'MOBHAXYUZ7QPYKCQ'),
-    'oneplus|nord 5': (30000, 8, 256, 'Phantom Grey', 'MOBHDWVPQXZJEH69'),
     'oppo|a17': (8398, 4, 64, 'Lake Blue', 'MOBGMPHKWBPVCDW6'),
     'oppo|a38': (9999, 4, 128, 'Glowing Gold', 'MOBGT3SHRFF8JBAD'),
     'oppo|a3x 128gb': (8901, 4, 128, 'Nebula Red', 'MOBH5XVQYXQNPZZ9'),
     'oppo|a5x': (9999, 4, 128, 'Laser White', 'MOBHEQNGPNBKGGQD'),
-    'oppo|k13 turbo 5g': (25999, 8, 128, 'White Knight', 'MOBHEP9WZVESSHVP'),
-    'page|ai-plus-nova-2-5g': (14999, 6, 128, 'Blue', 'MOBHKHPYRKWUQAA2'),
-    'page|boltt-ace-5g': (14999, 6, 128, 'Midnight Black', 'MOBHPP59KHGRQGZK'),
+    'page|boltt-ace-5g': (14499, 6, 128, 'Midnight Black', 'MOBHPP59KHGRQGZK'),
     'page|mivi-one-5g': (14999, 4, 128, 'Green', 'MOBHR3ZPGHBTGAUG'),
     'page|moto-g37-power': (21999, 4, 128, 'PANTONE Capri', 'MOBHHVFYHG7QUTDZ'),
     'page|realme-14x-5g': (14999, 6, 128, 'Crystal Black', 'MOBH6YGY3S7ZQHHF'),
-    'page|redmi-a7-pro-5g': (14798, 4, 64, 'Sunset Orange', 'MOBHMJZYNVJ7T2GB'),
-    'poco|c85 5g': (16439, 4, 128, 'Power Black', 'MOBHMGG5DNYPWU9Q'),
-    'poco|f6 5g': (29999, 8, 256, 'Black', 'MOBHYUZGXYPPP4YQ'),
+    'page|redmi-a7-pro-5g': (14743, 4, 64, 'Sunset Orange', 'MOBHMJZYNVJ7T2GB'),
+    'poco|c85 5g': (16320, 4, 128, 'Power Black', 'MOBHMGG5DNYPWU9Q'),
     'poco|m7 5g': (12499, 6, 128, 'Satin Black', 'MOBH9HFJYHYGC9DB'),
     'poco|m7 pro': (14999, 6, 128, 'Lunar Dust', 'MOBH7443YUP5EJXZ'),
     'poco|x6 neo 5g': (13990, 8, 128, 'Horizon Blue', 'MOBH92ADTYRMYYDK'),
@@ -167,14 +170,10 @@ CATALOGUE_CHECKS = {
     'realme|gt 6': (32999, 16, 512, 'Fluid Silver', 'MOBHFGUHE2P2VDMM'),
     'realme|gt 7 pro': (69999, 12, 256, 'Grey', 'MOBH6YFWFBYCGASF'),
     'realme|p1 5g': (13999, 6, 128, 'Feather Blue', 'MOBH4GSKATGPQSAU'),
-    'redmi|13 5g': (13995, 8, 128, 'Black Diamond', 'MOBH45GGMG8SJY2B'),
-    'redmi|15 5g': (26999, 8, 256, 'Sandy Purple', 'MOBHFH95JHYG8ZPN'),
     'redmi|a3': (7749, 4, 128, 'Lake Blue', 'MOBGZF9PUUFNFFFT'),
     'redmi|a3x': (8995, 4, 128, 'Starry White', 'MOBH22XZ9EXWYTKQ'),
-    'redmi|note 13 pro 5g': (19999, 8, 256, 'Scarlet Red', 'MOBH8BW3HTZMERGS'),
     'redmi|note 14 5g': (28000, 8, 256, 'Crimson Art', 'MOBHJH4KYVWVMDKZ'),
     'samsung|galaxy a16 5g': (13047, 6, 128, 'Light Green', 'MOBH92AD5DJ3RM6B'),
-    'samsung|galaxy a35 5g': (20999, 8, 256, 'Awesome Iceblue', 'MOBGYT2HYAAHS3ZR'),
     'samsung|galaxy a55 5g': (31999, 12, 256, 'Awesome Navy', 'MOBGYT2HY8JZCSPW'),
     'samsung|galaxy f05': (6499, 4, 64, 'Twilight Blue', 'MOBH4GTXZ9ZRQ3SU'),
     'samsung|galaxy f16 5g': (12499, 4, 128, 'Bling Black', 'MOBH9ASGZWYBDPUD'),
@@ -188,7 +187,7 @@ CATALOGUE_CHECKS = {
     'redmi|redmi a7': (14999, 3, 64, 'Sky Blue', 'MOBHN3M5ZNWMM7Q8'),
     'samsung|galaxy a07 5g': (17499, 4, 128, 'Light Green', 'MOBHJXB2U5ZJMWZZ'),
     'samsung|galaxy f22': (14999, 4, 64, 'Denim Black', 'MOBG43UGC3PYCBZF'),
-    'samsung|galaxy m47 5g': (27133, 6, 128, 'Blaze Blue', 'MOBHZWBVT3NUCCPP'),
+    'samsung|galaxy m47 5g': (27124, 6, 128, 'Blaze Blue', 'MOBHZWBVT3NUCCPP'),
     'samsung|galaxy m36 5g mobile velvet': (25591, 8, 128, 'Serene Green', 'MOBHEYY2FM76JHHA'),
     'samsung|galaxy s24 5g': (55999, 8, 256, 'Onyx Black', 'MOBHDVFKVGGGHBDX'),
     'samsung|galaxy s24 plus': (59999, 12, 256, 'Onyx Black', 'MOBGX2F3HVJYNHUV'),
@@ -205,8 +204,8 @@ CATALOGUE_CHECKS = {
     'vivo|s2 5g': (42999, 8, 128, 'Silk White', 'MOBHPGG9YF8Q3ZF3'),
     'vivo|x fold6': (219999, 12, 512, 'Nebula Teal', 'MOBHRAZJ2XGRKVYF'),
     'vivo|y31 5g': (26999, 4, 128, 'Diamond Green', 'MOBHFMUHJDKZMEGE'),
-    'xiaomi redmi|redmi 17 5g': (24628, 6, 128, 'Absolute Black', 'MOBHR3Y8ZGDKKBQZ'),
-    'xiaomi redmi|redmi note 17 5g': (26390, 6, 128, 'Dark Night', 'MOBHQ8VUYJKJTRNV'),
+    'xiaomi redmi|redmi 17 5g': (24999, 6, 128, 'Absolute Black', 'MOBHR3Y8ZGDKKBQZ'),
+    'xiaomi redmi|redmi note 17 5g': (26800, 6, 128, 'Dark Night', 'MOBHQ8VUYJKJTRNV'),
     'xiaomi redmi|redmi turbo 5': (44989, 8, 256, 'Nitro Blue', 'MOBHZHQEGZJFKXRX'),
     'xiaomi|14 civi': (54999, 8, 256, 'Matcha Green', 'MOBHFGU7DP9WMCHS'),
     'xiaomi|17 ultra': (127978, 16, 512, 'Black', 'MOBHNYF3FHWFZW9U'),
@@ -219,8 +218,8 @@ CATALOGUE_CHECKS = {
     'iqoo|15': (94990, 16, 512, 'Legend', 'MOBHGFAZNFZNF9XA'),
     'iqoo|15r': (59644, 8, 256, 'Triumph Silver', 'MOBHHY4ADUVBCEEY'),
     'iqoo|z10r': (34990, 8, 128, 'Aquamarine', 'MOBHEHZHBJRZYH5A'),
-    'oneplus|15r 16gb 512gb': (64999, 12, 256, 'Mint Breeze', 'MOBHGUTYS9R3NQRT'),
-    'oneplus|n6x 5g': (18575, 4, 64, 'Ice Blue', 'MOBHPTHNMYMBZBGD'),
+    'oneplus|15r 16gb 512gb': (64899, 12, 256, 'Mint Breeze', 'MOBHGUTYS9R3NQRT'),
+    'oneplus|n6x 5g': (18427, 4, 64, 'Ice Blue', 'MOBHPTHNMYMBZBGD'),
     'oneplus|nord ce 6 5g': (37950, 8, 128, 'Lunar Pearl', 'MOBHN82GBZSGMDE4'),
     'oneplus|nord ce 6 lite 5g': (27978, 6, 128, 'Vivid Mint', 'MOBHN8CVXZNTVTKZ'),
     'oppo|f31': (34999, 8, 128, 'Cloud Green', 'MOBHFKPTY5YHJ2UV'),
@@ -228,7 +227,7 @@ CATALOGUE_CHECKS = {
     'oppo|find x9 5g': (79999, 12, 256, 'Titanium Gray', 'MOBHKZVXT93DXHMP'),
     'oppo|k13 5g': (21999, 8, 128, 'Icy Purple', 'MOBHB392H7TZ4ZKJ'),
     'oppo|reno 11 pro': (44999, 12, 256, 'Rock Grey', 'MOBGWU4CKWXGZFWC'),
-    'page|iqoo-z10-lite-5g': (16348, 4, 64, 'Titanium Blue', 'MOBHJZJAT8ZUFYAG'),
+    'page|iqoo-z10-lite-5g': (16330, 4, 64, 'Titanium Blue', 'MOBHJZJAT8ZUFYAG'),
     'page|oppo-find-x9-ultra': (169999, 12, 512, 'Tundra Umber', 'MOBHN7ZWPSTMNWUR'),
     'page|poco-x8-pro': (39999, 8, 256, 'Black', 'MOBHMGG5WYZAECZY'),
     'page|redmi-note-17-pro-5g': (35999, 8, 128, 'Purple Vibe', 'MOBHRBYZRHJKRGSF'),
@@ -241,6 +240,25 @@ CATALOGUE_CHECKS = {
 # Listings that were sold out when seen. Their last listed amount is history, never a price to buy at.
 SOLD_OUT_ON = "2026-12-25"
 SOLD_OUT = {
+    'redmi|15 5g': (15590, 8, 256, 'Sandy Purple', 'MOBHFH95JHYG8ZPN'),
+    'infinix|hot 11': (9999, 4, 64, 'Silver Wave', 'MOBG6TKYQMHCSWDF'),
+    'infinix|hot 30i': (8399, 4, 64, 'Diamond White', 'MOBGNPK4PTXGANTP'),
+    'infinix|hot 50 5g': (9999, 4, 128, 'Sleek Black', 'MOBH45GFYZV4QKF7'),
+    'oneplus|nord ce4': (19199, 8, 128, 'Dark Chrome', 'MOBGZNH6QUUVZGZN'),
+    'redmi|note 13 pro 5g': (19999, 8, 256, 'Scarlet Red', 'MOBH8BW3HTZMERGS'),
+    'motorola|edge 60 fusion': (25999, 8, 256, 'PANTONE Zephyr', 'MOBH9ARFURQ8U2ZF'),
+    'redmi|note 13 5g': (17980, 12, 256, 'Arctic White', 'MOBGXYWWRS3CPZVD'),
+    'iqoo|z9 5g': (19080, 8, 256, 'Brushed Green', 'MOBGZYZRNM766B5F'),
+    'samsung|galaxy a35 5g': (20999, 8, 256, 'Awesome Iceblue', 'MOBGYT2HYAAHS3ZR'),
+    'oneplus|12': (64990, 16, 512, 'Glacial White', 'MOBHFZFYHN8JHZ6E'),
+    'oneplus|12r': (39000, 8, 128, 'Sunset Dune', 'MOBH3YC4XYK95JYZ'),
+    'iqoo|z9x 5g': (11999, 6, 128, 'Tornado Green', 'MOBHF76GH8XPQB3X'),
+    'page|ai-plus-nova-2-5g': (14999, 6, 128, 'Blue', 'MOBHKHPYRKWUQAA2'),
+    'redmi|13 5g': (13995, 8, 128, 'Black Diamond', 'MOBH45GGMG8SJY2B'),
+    'oppo|a5 5g': (17999, 8, 128, 'Aurora Green', 'MOBHDYAYHR9FYADN'),
+    'poco|f6 5g': (29999, 8, 256, 'Black', 'MOBHYUZGXYPPP4YQ'),
+    'oppo|k13 turbo 5g': (25999, 8, 128, 'White Knight', 'MOBHEP9WZVESSHVP'),
+    'oneplus|nord 5': (30000, 8, 256, 'Phantom Grey', 'MOBHDWVPQXZJEH69'),
     'apple|iphone 11': (43900, None, 64, 'Green', 'MOBFWQ6BHPMG29QM'),
     'apple|iphone se 2022 iphone se 3': (52600, None, 128, 'Midnight', 'MOBGC9K3PXUFPSJG'),
     'infinix|gt 30 pro': (31999, 8, 256, 'Dark Flare', 'MOBHC645WDP8VHJX'),
@@ -258,6 +276,45 @@ SOLD_OUT = {
     'tecno|pova curve 5g': (15999, 6, 128, 'Magic Silver', 'MOBHBYG3VVJCBXGP'),
     'vivo|v40 pro': (49991, 8, 256, 'Ganges Blue', 'MOBH33ZXUGH8SA84'),
 }
+
+# Seen sold out on a later day than SOLD_OUT_ON.
+SOLD_OUT_LATER = dict.fromkeys((
+    'redmi|15 5g',
+    'infinix|hot 11', 'infinix|hot 30i', 'infinix|hot 50 5g', 'oneplus|nord ce4', 'redmi|note 13 pro 5g',
+    'motorola|edge 60 fusion', 'redmi|note 13 5g', 'iqoo|z9 5g', 'samsung|galaxy a35 5g', 'oneplus|12', 'oneplus|12r',
+    'iqoo|z9x 5g', 'page|ai-plus-nova-2-5g', 'redmi|13 5g', 'oppo|a5 5g', 'poco|f6 5g',
+    'oppo|k13 turbo 5g', 'oneplus|nord 5',
+), "2026-12-28")
+
+
+# Other sizes and colours opened on 28 Dec 2026: exact Flipkart PID -> price INR. None means sold out.
+PID_RECHECKED_ON = "2026-12-28"
+PID_RECHECKS = {
+    "MOBHHENSAGYPYZVU": 49999,  # Galaxy A37 5G 8/256 Awesome Charcoal
+    "MOBHZFFHZSHM39S2": 66999,  # vivo V70 Elite 8/256 Authentic Black 2026
+    "MOBH9GQKTSEJGNCA": 15990,  # Galaxy A06 5G 4/64 Black
+    "MOBH9RNG5SA9ADHS": 34188,  # Galaxy A56 5G 8/128 Awesome Olive
+    "MOBHNSAGKCHVH7ST": 9299,  # Lava Bold N2 Lite 3/64 Kolar Gold
+    "MOBHMWFXJ66FCDW5": None,  # Galaxy F36 5G 6/128 Red
+}
+
+
+def recheck_of(pid):
+    """(price or None when sold out, day) for a listing opened again, else None."""
+    if pid in PID_RECHECKS:
+        return PID_RECHECKS[pid], PID_RECHECKED_ON
+    for key, row in (CATALOGUE_CHECKS | CHECKS).items():
+        if row[-1] == pid:
+            return row[0], checked_on(key)
+    for key, row in SOLD_OUT.items():
+        if row[-1] == pid:
+            return None, sold_out_on(key)
+    return None
+
+
+def sold_out_on(key):
+    return SOLD_OUT_LATER.get(key, SOLD_OUT_ON)
+
 
 def get(key):
     return CHECKS.get(key)
@@ -286,4 +343,4 @@ def sold_line(key):
     memory = f"{ram} GB RAM / {storage} GB" if ram is not None else f"{storage} GB storage"
     return (f'<p class="repo-gone">Sold out: last listed at <strong>{inr(price)}</strong> · {memory} · {escape(colour)} · '
             f'<a rel="nofollow noopener noreferrer" href="https://www.flipkart.com/-/p/-?pid={pid}">Flipkart listing</a> · '
-            f'<time datetime="{SOLD_OUT_ON}">25 Dec 2026</time></p>')
+            f'<time datetime="{sold_out_on(key)}">{int(sold_out_on(key)[-2:])} Dec 2026</time></p>')

@@ -25,6 +25,8 @@ REVIEWED = "2026-12-24"
 # Picks changed after the first review: three phones were sold out or far above budget.
 REVISED = dict.fromkeys(("/answers/5000mah-battery-phone-under-20000/", "/answers/6000mah-battery-phone-under-20000/",
                          "/answers/7000mah-battery-phone-under-30000/", "/answers/camera-mast-hona-chahiye-20k-tak/"), "2026-12-25")
+# Redmi Note 15 rose above the budget; the OnePlus Nord CE4, Redmi Note 13 Pro and Edge 60 Fusion were sold out.
+REVISED |= dict.fromkeys(("/answers/camera-mast-hona-chahiye-20k-tak/", "/answers/camera-sabse-acha-under-30k/"), "2026-12-28")
 CSS = """<style>.cw-ua{margin:24px 0}.cw-ua table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;background:#fff;color:#10283a}
 .cw-ua th,.cw-ua td{padding:.55rem .5rem;border:1px solid #d6e4e1;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font-size:.95rem}
 .cw-ua thead th{background:#e8f3f0;color:#10283a}.cw-ua caption{text-align:left;padding:0 0 .5rem;font-size:.9rem}
@@ -34,8 +36,9 @@ KEYS = {**bp.PHONES, "OnePlus N6 Lite": "oneplus|n6 lite",
         "Motorola Edge 60 Fusion": "motorola|edge 60 fusion", "OPPO K13 Turbo 5G": "oppo|k13 turbo 5g", "Samsung Galaxy A36 5G": "samsung|galaxy a36 5g",
         "realme 16 5G": "realme|16 5g", "Redmi Note 13 5G": "redmi|note 13 5g", "vivo T5x 5G": "vivo|t5x 5g",
         "realme P4s 5G": "realme|p4s 5g", "POCO X8 5G": "poco|x8 5g", "vivo T5 Pro 5G": "vivo|t5 pro 5g", "OnePlus Nord 5": "oneplus|nord 5",
-        "Samsung Galaxy A56 5G": "samsung|galaxy a56 5g", "Redmi Note 15 5G": "redmi|redmi note 15 5g", "OnePlus Nord CE4": "oneplus|nord ce4",
-        "Redmi Note 13 Pro 5G": "redmi|note 13 pro 5g", "CMF Phone 1": "cmf|phone 1", "Moto G45 5G": "motorola|moto g45 5g", "POCO F6 5G": "poco|f6 5g"}
+        "Samsung Galaxy A56 5G": "samsung|galaxy a56 5g", "OnePlus Nord CE4": "oneplus|nord ce4",
+        "Redmi Note 13 Pro 5G": "redmi|note 13 pro 5g", "CMF Phone 1": "cmf|phone 1", "Moto G45 5G": "motorola|moto g45 5g", "POCO F6 5G": "poco|f6 5g",
+        "Infinix Note 40 5G": "infinix|note 40 5g", "Samsung Galaxy F70 5G": "samsung|galaxy f70 5g"}
 
 NINE1 = "https://www.91mobiles.com/"
 LAB = {  # 91mobiles' own PCMark run, 100% to 20%, read 24 Dec 2026: minutes, page
@@ -310,13 +313,21 @@ NORD5C = ("OnePlus Nord 5", ("Best all-round, and for selfies", "हर तर�
           ("A 50 MP front camera and a 50 MP main camera with OIS, on a quick Snapdragon 8s Gen 3 chip.",
            "50 MP सेल्फ़ी कैमरा और OIS वाला 50 MP मुख्य कैमरा, तेज़ Snapdragon 8s Gen 3 चिप पर।"),
           ("you want zoom; it has no telephoto camera.", "आपको ज़ूम चाहिए; इसमें टेलीफ़ोटो कैमरा नहीं है।"))
-RN15 = ("Redmi Note 15 5G", ("Daylight photos for less", "कम पैसे में दिन की फ़ोटो"),
-        ("A 108 MP main camera and an 8 MP ultrawide. 91mobiles picks it for daylight shots under ₹30,000.",
-         "108 MP मुख्य कैमरा और 8 MP अल्ट्रावाइड। 91mobiles ने ₹30,000 से कम में दिन की फ़ोटो के लिए इसे चुना है।"),
-        ("most of your photos are at night; that pick is for daylight.", "आप ज़्यादातर रात में फ़ोटो लेते हैं; वह पसंद दिन की रोशनी के लिए है।"))
 X7V = ("POCO X7 Pro 5G", ("Video first", "वीडियो पहले"),
        ("Records 4K at 60 frames a second, has OIS and 256 GB in the version we checked.", "4K वीडियो 60 फ़्रेम पर बनाता है, OIS है और हमारे देखे वेरिएंट में 256 GB जगह।"),
        ("you mostly zoom in for portraits; the Nothing has a real 2× camera.", "आप ज़्यादातर ज़ूम करके पोर्ट्रेट लेते हैं; Nothing में असली 2× कैमरा है।"))
+A36C = ("Samsung Galaxy A36 5G", ("Groups, rain and long updates", "ग्रुप फ़ोटो, बारिश और लंबे अपडेट"),
+        ("A 50 MP main camera with OIS next to an 8 MP ultrawide, an IP67 rating and 6 years of security updates from launch.",
+         "OIS वाले 50 MP मुख्य कैमरे के साथ 8 MP अल्ट्रावाइड, IP67 रेटिंग और लॉन्च से 6 साल के security update।"),
+        ("you want optical zoom; it has no telephoto camera.", "आपको ऑप्टिकल ज़ूम चाहिए; इसमें टेलीफ़ोटो कैमरा नहीं है।"))
+F70C = ("Samsung Galaxy F70 5G", ("Steady shots and long updates", "हाथ हिले तब भी साफ़, और लंबे अपडेट"),
+        ("A 50 MP main camera with OIS, and Samsung India lists security updates until 30 September 2031.",
+         "OIS वाला 50 MP मुख्य कैमरा, और Samsung India ने 30 सितंबर 2031 तक security update बताए हैं।"),
+        ("you shoot groups in small rooms; its ultrawide camera is only 5 MP.", "आप छोटे कमरे में ग्रुप फ़ोटो लेते हैं; इसका अल्ट्रावाइड कैमरा सिर्फ़ 5 MP है।"))
+INF40 = ("Infinix Note 40 5G", ("Cropping in, and room for photos", "बाद में काटना, और फ़ोटो रखने की जगह"),
+         ("A 108 MP main camera with OIS and a 32 MP front camera. The version we checked has 256 GB of storage.",
+          "OIS वाला 108 MP मुख्य कैमरा और 32 MP सेल्फ़ी कैमरा। हमारे देखे वेरिएंट में 256 GB जगह है।"),
+         ("you want an ultrawide camera or long support; Infinix promised only 36 months of security patches.", "आपको अल्ट्रावाइड कैमरा या लंबा सपोर्ट चाहिए; Infinix ने सिर्फ़ 36 महीने के security patch बताए हैं।"))
 CE4C = ("OnePlus Nord CE4", ("Steady shots and group photos", "हाथ हिले तब भी साफ़, और ग्रुप फ़ोटो"),
         ("A 50 MP camera with OIS and an 8 MP ultrawide, so a whole family fits in a small room.", "OIS वाला 50 MP कैमरा और 8 MP अल्ट्रावाइड, यानी छोटे कमरे में पूरा परिवार आ जाए।"),
         ("you want years of updates; it is a 2024 phone, so ask how long support still runs.", "आपको कई साल अपडेट चाहिए; यह 2024 का फ़ोन है, पूछ लें कि अपडेट कब तक हैं।"))
@@ -578,16 +589,16 @@ PAGES.update({
          "अपनी फ़ोटो के हिसाब से चुनें: पोर्ट्रेट, ग्रुप, सेल्फ़ी या सफ़र। ₹40,000 से कम के चार फ़ोन और दुकान पर लेने वाली तीन फ़ोटो।"),
         ("Which camera phone should you buy under ₹40,000?", "₹40,000 से कम में कौन सा कैमरा फ़ोन लें?"),
         ("Start with the OnePlus Nord 5, which readers preferred in a blind photo comparison. For zoom and portraits take the Nothing Phone (3a), which cost less and has a real 2× camera.", "पहले OnePlus Nord 5 देखें, जिसे नाम छुपाकर हुई फ़ोटो तुलना में पाठकों ने ज़्यादा चुना। ज़ूम और पोर्ट्रेट के लिए Nothing Phone (3a) लें, जो सस्ता था और जिसमें असली 2× कैमरा है।")),
-    "/answers/camera-mast-hona-chahiye-20k-tak/": (20000, (M7C, CE4C, RN13P), cam20,
+    "/answers/camera-mast-hona-chahiye-20k-tak/": (20000, (M7C, INF40, F70C), cam20,
         ("Camera phones under ₹20,000 with OIS: 3 picks", "₹20,000 से कम के OIS वाले कैमरा फ़ोन: 3 पसंद"),
         ("Three phones under ₹20,000 whose main camera has OIS, how to check OIS in the shop, and three photos to take before you pay.",
          "₹20,000 से कम के तीन फ़ोन जिनके मुख्य कैमरे में OIS है, दुकान पर OIS कैसे जाँचें, और पैसे देने से पहले कौन सी तीन फ़ोटो लें।"),
         ("Which phone under ₹20,000 takes good photos?", "₹20,000 से कम में अच्छी फ़ोटो किस फ़ोन से आती है?"),
-        ("Look for OIS, not megapixels. The POCO M7 Pro costs least with it and suits daylight photos. The OnePlus Nord CE4 adds an ultrawide camera for group photos in small rooms.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। OnePlus Nord CE4 में ग्रुप फ़ोटो के लिए अल्ट्रावाइड कैमरा भी है।")),
-    "/answers/camera-sabse-acha-under-30k/": (30000, (N3C, RN15, EDGECAM, X7V), cam30,
-        ("Best camera phones under ₹30,000: 4 picks for zoom, day, video", "₹30,000 से कम के अच्छे कैमरा फ़ोन: ज़ूम, दिन, वीडियो की 4 पसंद"),
-        ("Four camera phones under ₹30,000 for zoom, daylight, travel and video, what reviewers found, and three photos to take in the shop.",
-         "₹30,000 से कम के चार कैमरा फ़ोन: ज़ूम, दिन की फ़ोटो, सफ़र और वीडियो के लिए। समीक्षा में क्या निकला और दुकान पर कौन सी तीन फ़ोटो लें।"),
+        ("Look for OIS, not megapixels. The POCO M7 Pro costs least with it and suits daylight photos. The Samsung Galaxy F70 costs more and is promised updates until September 2031.", "मेगापिक्सल नहीं, OIS देखें। सबसे कम दाम में यह POCO M7 Pro में मिलता है। Samsung Galaxy F70 महँगा है, पर उसमें सितंबर 2031 तक अपडेट बताए गए हैं।")),
+    "/answers/camera-sabse-acha-under-30k/": (30000, (N3C, A36C, X7V), cam30,
+        ("Best camera phones under ₹30,000: 3 picks for zoom, groups, video", "₹30,000 से कम के अच्छे कैमरा फ़ोन: ज़ूम, ग्रुप, वीडियो की 3 पसंद"),
+        ("Three camera phones under ₹30,000 for zoom, group photos and video, what reviewers found, and three photos to take in the shop.",
+         "₹30,000 से कम के तीन कैमरा फ़ोन: ज़ूम, ग्रुप फ़ोटो और वीडियो के लिए। समीक्षा में क्या निकला और दुकान पर कौन सी तीन फ़ोटो लें।"),
         ("Which phone has the best camera under ₹30,000?", "₹30,000 से कम में सबसे अच्छा कैमरा किस फ़ोन का है?"),
         ("For most people, the Nothing Phone (3a), because it has a real 2× zoom camera. For 4K video at 60 frames a second, take the POCO X7 Pro instead.", "ज़्यादातर लोगों के लिए Nothing Phone (3a), क्योंकि इसमें असली 2× ज़ूम कैमरा है। 60 फ़्रेम पर 4K वीडियो बनाते हैं तो POCO X7 Pro लें।")),
     "/answers/clean-ui-phone-under-20000/": (20000, (CMF1, G45, F16), clean,

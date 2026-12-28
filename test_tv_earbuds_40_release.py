@@ -103,8 +103,8 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
             self.assertNotIn("₹10,899", html)
             self.assertIn("amazon.in/dp/B0DBHX75C4", html)
             self.assertNotIn("Store links are searches", text_for(html))
-            for store, product, value in (("flipkart", "itmb3b8258254e33", "₹12,999"),
-                                          ("croma", "310642", "₹7,864")):
+            for store, product, value, seen in (("flipkart", "itmb3b8258254e33", "₹12,999", "28 Dec 2026"),
+                                                ("croma", "310642", "₹7,864", "21 Dec 2026")):
                 row = item["retailers"][store]
                 self.assertTrue(row["exact_model_link_verified"])
                 self.assertTrue(row["observation_source_url"].endswith("/p/" + product))
@@ -112,7 +112,7 @@ class WorkbookTvEarbudsRelease(unittest.TestCase):
                 snippet = html.split('href="' + row["retailer_research_url"] + '"', 1)[1].split('<a ', 1)[0]
                 self.assertIn(value, snippet)
                 self.assertIn("Midnight Opus", snippet)
-                self.assertIn("21 Dec 2026", snippet)
+                self.assertIn(seen, snippet)
                 if store == "croma":
                     self.assertIn("no delivery to PIN 400049", snippet)
 

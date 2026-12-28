@@ -113,27 +113,27 @@ class TVPickerRelease(unittest.TestCase):
         from python.tv_dated_prices import format_tv_price, tv_dated_prices
         from python.tv_picker import card
         observed = tv_dated_prices()
-        self.assertEqual(observed["55C6K"]["price"], 60499)
-        self.assertEqual(observed["55C6K"]["date"], "2026-12-24")
+        self.assertEqual(observed["55C6K"]["price"], 61990)
+        self.assertEqual(observed["55C6K"]["date"], "2026-12-28")
         self.assertEqual(observed["OLED55G6PLA"]["price"], 214990)
         self.assertEqual(observed["OLED55G6PLA"]["date"], "2026-12-22")
-        self.assertEqual(observed["OLED55C6PLA"]["price"], 129491)
-        self.assertEqual(observed["32S5K"]["price"], 18571)
+        self.assertEqual(observed["OLED55C6PLA"]["price"], 119990)
+        self.assertEqual(observed["32S5K"]["price"], 19516)
         self.assertNotIn("OLED55C6XLA", observed)
         rows = {row.get("code"): row for row in load_50_rows()}
         priced = card(rows["55C6K"], 0, "en")
-        self.assertIn('data-dated-price="60499"', priced)
-        self.assertIn('datetime="2026-12-24"', priced)
-        self.assertIn("₹1,29,491", card(rows["OLED55C6PLA"], 1, "en"))
+        self.assertIn('data-dated-price="61990"', priced)
+        self.assertIn('datetime="2026-12-28"', priced)
+        self.assertIn("₹1,19,990", card(rows["OLED55C6PLA"], 1, "en"))
         self.assertIn("bright", use_tags(rows["OLED55G6PLA"]))
-        self.assertIn("PIN 110001 · Unavailable then", priced)
+        # Last seen on the public page without a PIN, so no PIN claim is made.
+        self.assertNotIn("PIN 110001", priced)
         self.assertIn("?pid=TVSHCHSGGB8Q5YVW", priced)
         self.assertNotIn("Unavailable then", card(rows["OLED55G6PLA"], 0, "en"))
         for lang, label in (("en", "Unavailable then"), ("hi", "तब उपलब्ध नहीं था")):
             tcl = card(rows["55C6K"], 0, lang, show_store_notes=True)
-            self.assertIn("₹60,499", tcl)
             self.assertIn("₹61,990", tcl)
-            self.assertIn(f"PIN 110001 · {label}", tcl)
+            self.assertNotIn("PIN 110001", tcl)
             self.assertIn(f"PIN 400049 · {label}", tcl)
             sony = card(rows["K-55XR35M2"], 0, lang, show_store_notes=True)
             # Last seen on the public page without a PIN, so no PIN claim is made.
@@ -209,7 +209,7 @@ class TVPickerRelease(unittest.TestCase):
             self.assertIn("eARC", row["hdmi"])
             self.assertIn(width, row["sans_stand"])
             self.assertFalse(native_refresh(row))
-        self.assertEqual(tv_dated_prices()["32HDGQMDDAQ"]["price"], 12999)
+        self.assertEqual(tv_dated_prices()["32HDGQMDDAQ"]["price"], 12399)
         with TemporaryDirectory() as folder:
             root = Path(folder)
             build(root)

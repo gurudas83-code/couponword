@@ -10,6 +10,7 @@ from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote, quote_plus
 
+from python.phone_public_price_checks import SOLD_OUT
 from python.under_30k_picks import amount, pin_note
 
 SITE = "https://coupon-world.in"
@@ -39,6 +40,12 @@ def price_row(name: str, seen: tuple, gaps: dict, hi: bool, today=None, key: str
     from python.phone_fact_pages import day
     price, ram, storage, _colour, when, store, url = seen
     text, memory, gap = amount(seen, today), f"{ram}/{storage} GB", ""
+    if text and key in SOLD_OUT:
+        words = f"स्टॉक ख़त्म · {store}, {day(when, hi)}" if hi else f"Sold out · {store}, {day(when, hi)}"
+        last = f"आख़िरी दाम {text} · {memory}" if hi else f"Last listed at {text} · {memory}"
+        label = f"{store} पर स्टॉक देखें" if hi else f"Check stock on {store}"
+        return (f'<div class="cw-pick-price"><strong>{escape(words)}</strong><small>{escape(last)}</small></div>',
+                f'<a class="cw-buy" href="{escape(url, quote=True)}" rel="sponsored nofollow noreferrer">{escape(label)}</a>')
     row = gaps.get(_plain(name))
     if text and row and (row["memory"], row["now"], row["date"], row["store"]) == (memory, price, when, store):
         change = price - row["launch"]

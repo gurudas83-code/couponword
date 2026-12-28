@@ -107,6 +107,9 @@ def _link(root: Path, phone: dict, hi: bool) -> str:
 
 
 def _price(phone: dict, hi: bool) -> str:
+    if phone.get("o"):
+        gone = day(phone["o"][1], hi)
+        return f'स्टॉक ख़त्म<br><small>{gone}</small>' if hi else f'Sold out<br><small>{gone}</small>'
     return f'{rupees(phone["p"][0])}<br><small>{day(phone["p"][2], hi)}</small>' if phone.get("p") else "–"
 
 
@@ -158,7 +161,7 @@ def _body(root: Path, rows: list[dict], hi: bool) -> str:
             out += f"<h3>{name}</h3>" + _table(head, group, name)
     group = [line(r) for r in yes if not r["phone"].get("p")]
     if group:
-        name = t("No price on record yet", "जिनका दाम अभी दर्ज नहीं")
+        name = t("Sold out, or no price on record", "स्टॉक ख़त्म, या दाम दर्ज नहीं")
         out += f"<h3>{name}</h3>" + _table(head, group, name)
     gap = [r for r in yes if r["watts"] and r["phone"]["s"].get("w") and float(r["watts"]) != float(r["phone"]["s"]["w"])]
     out += f'<h2>{t("Common questions", "आम सवाल")}</h2>'

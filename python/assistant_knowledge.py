@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from python.phone_public_price_checks import SOLD_OUT, sold_out_on
+
 from python.new_phone_intake import launches
 from python.phone_list_facts import _key, complete, feed_rows, hand_checked
 from python.assistant_glossary import DIFFERENCES, SITE, entries as glossary_entries
@@ -150,9 +152,12 @@ def _store_checks() -> dict[str, list]:
     """Dated store checks kept for the 5G answers, so lists and phone pages never show an older amount than those answers."""
     from python.fiveg_30000_evidence import OBSERVED
     saved = json.loads((Path(__file__).resolve().parents[1] / "data/under_30000_store_checks.json").read_text(encoding="utf-8"))
-    away = set(saved["not_at_pin"]["keys"]) | set(saved["unavailable"])
+    missing = saved["not_at_pin"]
+    away = {key for key in missing["keys"] if key not in saved["checks"] or saved["checks"][key]["date"] <= missing["date"]} | set(saved["unavailable"])
     found = {key: [price, "Flipkart", "2026-12-13", f"{ram} GB RAM / {storage} GB"] for key, (price, ram, storage, *_) in OBSERVED.items() if key not in away}
     found |= {key: [c["price"], c["store"], c["date"], f'{c["ram"]} GB RAM / {c["storage"]} GB'] for key, c in saved["checks"].items() if key not in away}
+    for key, c in saved["other_phones"].items():
+        found[key] = [c["price"], c["store"], c["date"], (f'{c["ram"]} GB RAM / ' if c.get("ram") else "") + f'{c["storage"]} GB']
     return found
 
 
@@ -247,6 +252,9 @@ def collect(output: Path) -> dict:
         for other in (shown, checks.get(key)):
             if other and (not price or (other[2], -other[0]) > (price[2], -price[0])):
                 price = other
+        # An amount older than the day the phone was seen sold out is not a price to buy at.
+        if key in SOLD_OUT and (not price or price[2] <= sold_out_on(key)):
+            price, row["o"] = None, [SOLD_OUT[key][0], sold_out_on(key), "{} GB + {} GB".format(*SOLD_OUT[key][1:3]) if SOLD_OUT[key][1] else f"{SOLD_OUT[key][2]} GB"]
         if price:
             row["p"] = price
         if own:
