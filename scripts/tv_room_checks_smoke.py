@@ -100,4 +100,53 @@ def check_room_tools(page, url, width):
         overflow = page.locator(".tv-room").evaluate_all(
             "els => els.filter(e => e.scrollWidth > e.clientWidth + 2).map(e => e.id)")
         assert not overflow, (width, path, overflow)
+    check_six_guides(page, url, width)
     print(f"PASS {width}px TV routes, room geometry, showroom checklist, power costs and comparison")
+
+
+def check_six_guides(page, url, width):
+    for path in ("hi/tvs/42-inch/", "tvs/42-inch/"):
+        page.goto(url + path, wait_until="domcontentloaded")
+        page.locator("#cw-42-compare details:has(#tv-bill-0) > summary").click()
+        page.locator("#tv-bill-0").fill("33000")
+        page.locator("#tv-bill-2").fill("500")
+        assert "33,500" in page.locator("#tv-all-in").inner_text()
+    for path in ("hi/guides/charger-in-box/", "guides/charger-in-box/"):
+        page.goto(url + path, wait_until="domcontentloaded")
+        q = page.locator("#cb-find")
+        for name, hit in (("A-56","A56"), ("A 56","A56"), ("F05", "F05"),
+                          ("Lava Bold N2 Lite", "N2 Lite"), ("रेडमी A3x","A3x"),
+                          ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a")):
+            q.fill(name)
+            assert hit in page.locator("#box-match h3").inner_text(timeout=4000), (path,name)
+        q.fill("unlisted-test-phone")
+        assert not page.locator("#box-result").is_visible()
+        page.goto(url + path + "#box-samsung-galaxy-f05")
+        page.wait_for_selector("#box-match h3", timeout=5000)
+        assert "F05" in page.locator("#box-match h3").inner_text()
+        page.locator("#cb-phone").fill("9499")
+        page.locator("#cb-extra").fill("599")
+        assert "10,098" in page.locator("#cb-total").inner_text()
+    page.goto(url + "hi/seo/phones-under-10000.html", wait_until="domcontentloaded")
+    page.locator("#bp-phone").fill("9499")
+    page.locator("#bp-extra").fill("501")
+    page.locator("#bp-delivery").fill("0")
+    total = page.locator("#bp-total")
+    assert "ठीक ₹10,000" in total.inner_text()
+    page.locator("#bp-extra").fill("500")
+    assert "बजट में" in total.inner_text()
+    page.locator("#bp-delivery").fill("2")
+    assert "ऊपर" in total.inner_text()
+    page.locator("#bp-extra").fill("-1")
+    assert "ऊपर" not in total.inner_text()
+    page.goto(url + "hi/tvs/tv-size-calculator/", wait_until="domcontentloaded")
+    assert "10 फ़ुट पर 65 इंच" in page.locator(".tv-short-answer").inner_text()
+    for feet, inches, diagonal in [(5, 9, 42), (6, 6, 48), (8, 0, 55), (10, 0, 65)]:
+        page.locator("#distance").fill(str(feet))
+        page.locator("#cw-inches").fill(str(inches))
+        assert str(diagonal) in page.locator("#recommended").inner_text()
+    page.locator("#cw-use").select_option("films")
+    assert "75" in page.locator("#tvSizeBadge").inner_text()
+    page.locator("#cw-inches").fill("12")
+    assert not page.locator("#compare-result").is_visible()
+    print(f"PASS {width}px guide costs, aliases, box provenance, deep links and TV alternatives")

@@ -228,7 +228,7 @@ def rebuild_hindi(markup: str, phones: list[dict], root: Path, video: str, today
     hindi_phones = [{**p, "u": "/hi" + p["u"]} if "#" in p["u"] or there("/hi" + p["u"]) else p for p in phones]
 
     inside = {
-        "phones": row([("/hi/phones/all/", f"सभी {total} फ़ोन"), ("/hi/phones/", "स्पेसिफिकेशन वाले फ़ोन"), ("/phones/upcoming-india/", "आने वाले फ़ोन (English)")], "फ़ोन की सूची")
+        "phones": row([("/hi/phones/all/", f"सभी {total} फ़ोन"), ("/hi/seo/phones-under-10000.html", "₹10,000 से कम • चार्जर समेत खर्च"), ("/hi/phones/", "स्पेसिफिकेशन वाले फ़ोन"), ("/phones/upcoming-india/", "आने वाले फ़ोन (English)")], "फ़ोन की सूची")
                   + "<h3>ब्रांड से फ़ोन</h3>" + row([(f"/hi/phones/all/#{a}", f"{n} <small>{c}</small>") for a, n, c in brands], "ब्रांड से फ़ोन"),
         "tvs": lists["टीवी"] + row([("/hi/tvs/42-inch/", "42 इंच"), ("/hi/tvs/75-inch/", "75 इंच")], "और साइज़"),
         "audio": row([("/hi/guides/earbuds-buying-guide/", "ईयरबड्स कैसे चुनें"), ("/hi/guides/charger-in-box/", "किस फ़ोन के डिब्बे में चार्जर है?"),

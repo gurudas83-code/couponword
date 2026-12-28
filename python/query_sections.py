@@ -352,7 +352,7 @@ def tv_ps5(pg):
 
 def size_chart(pg):
     rows = []
-    for inch in (32, 40, 42, 43, 50, 55, 65, 75, 85, 98):
+    for inch in (32, 40, 42, 43, 48, 50, 55, 65, 75, 85, 98):
         wide, high = inch * 0.8716, inch * 0.4903
         rows.append((f"{inch}″", f"{wide * 2.54:.0f} × {high * 2.54:.0f}", f"{wide:.0f} × {high:.0f}", f"{wide / 12:.1f} × {high / 12:.1f}"))
     return section("cwq-chart", pg.t("TV size chart: width and height in cm, inches and feet", "TV की लंबाई-चौड़ाई: cm, इंच और फ़ुट में"),
@@ -627,12 +627,16 @@ def link_next(root: Path) -> int:
             markup = markup[:at] + block + markup[at:]
             path.write_text(markup if ".cwq{" in markup else markup.replace("</head>", CSS + "</head>", 1), "utf-8")
             done += 1
-    # The size calculator answers before it asks for numbers: its own rule, distance x 0.62, nearest common size.
+    # Use the same downward rounding and size list as the actual default calculator.
+    from python.tv_size_calculator import size_for
     for hi in (False, True):
         path = file_of(root, ("/hi" if hi else "") + "/tvs/tv-size-calculator/")
         if path.is_file():
-            short = ("<strong>सीधा जवाब:</strong> 6 फ़ुट दूर बैठते हैं तो 43 इंच, 8 फ़ुट पर 55 इंच, 9 फ़ुट पर 65 इंच और 10 फ़ुट पर 75 इंच। अपने कमरे का नाप नीचे डालें।" if hi else
-                     "<strong>Short answer:</strong> 43 inches if you sit 6 ft away, 55 inches at 8 ft, 65 inches at 9 ft and 75 inches at 10 ft. Enter your own room below.")
+            examples = [6, 8, 9, 10]
+            short = ("<strong>रोज़ के लिए शुरुआती साइज़</strong> • " + ", ".join(
+                f"{ft} फ़ुट पर {size_for(ft)} इंच" for ft in examples) + "। फ़िल्मों के लिए जगह हो तो एक साइज़ बड़ा भी मिलाएँ।" if hi else
+                "<strong>Everyday starting points</strong> • " + ", ".join(
+                f"{size_for(ft)} inches at {ft} ft" for ft in examples) + ". For films, compare the next size if it fits.")
             markup = path.read_text("utf-8")
             path.write_text(markup.replace("</h1>", f'</h1><p class="tv-short-answer">{short}</p>', 1), "utf-8")
     return done
