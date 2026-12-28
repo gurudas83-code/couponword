@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import date
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 from python.phone_fact_pages import chip_name, day, num, rupees
@@ -425,7 +425,16 @@ def genuine(pg):
             section("cwq-45w", "Samsung 45W charger or 25W: which one do you need?",
                     table(("", "25 W · EP-T2510", f"45 W · {t4511}"), (("Best for", "Galaxy phones that stop at 25 W", "A36, A56, S25+, S25 Ultra and other 45 W phones"),
                                                                  ("Cable in the box", "No", "Yes, a 5 A USB-C cable"), ("On a 25 W phone", "Full speed", "Same speed, no gain")))
-                    + "<p>For 45 W you need both the adapter and a cable marked 5 A; with an ordinary 3 A cable the phone charges slower. For the 25 W adapter any good USB-C to USB-C cable will do.</p>"))
+                    + "<p>For 45 W you need both the adapter and a cable marked 5 A; with an ordinary 3 A cable the phone charges slower. For the 25 W adapter any good USB-C to USB-C cable will do.</p>"),
+            section("cwq-models", "EP-T2510N or EP-T2510X: which one comes with a cable?",
+                    table(("Code on the box", "What you get", "Colours"), (("EP-T2510N", "Adapter only, no cable", f'{out("https://www.samsung.com/in/mobile-accessories/25w-power-adapter-black-ep-t2510nbngin/", "Black")}, {out("https://www.samsung.com/in/mobile-accessories/25w-power-adapter-white-ep-t2510nwngin/", "White")}'),
+                                                                        ("EP-T2510X", f'Adapter with a USB-C cable, as {out("https://www.samsung.com/us/mobile-accessories/25w-pd-power-adapter-with-usb-c-cable-white-sku-ep-t2510xwegus/", "Samsung’s own page")} names it', "Check the listing")))
+                    + "<p>Samsung’s India pages we read list the N version. If a store sells the X version, check that the cable is named in the listing. Already have a USB-C to USB-C cable? Buy the N.</p>"),
+            section("cwq-25w-qa", "Samsung 25W charger: common questions",
+                    f"<ul><li><strong>How long does a full charge take?</strong> About 80 to 90 minutes for a 5,000 mAh Galaxy. In GSMArena’s tests on 25 W, the {out('https://www.gsmarena.com/samsung_galaxy_a16_5g-review-2758p3.php', 'Galaxy A16 5G')} took 1 hour 21 minutes and the {out('https://www.gsmarena.com/samsung_galaxy_a35-review-2682p3.php', 'Galaxy A35')} 1 hour 26 minutes.</li>"
+                    "<li><strong>Does a cable come in the box?</strong> Not with the EP-T2510N. You get the adapter and a leaflet.</li>"
+                    f"<li><strong>Will it charge an iPhone?</strong> Yes. {out('https://support.apple.com/en-in/102574', 'Apple')} says a USB-C adapter with USB Power Delivery and at least 18 W fast-charges an iPhone. An iPhone 14 or older needs a USB-C to Lightning cable.</li>"
+                    "<li><strong>OnePlus, realme, OPPO or vivo phone?</strong> It will charge, but may not reach the speed the brand advertises. Use the brand’s own charger for that.</li></ul>"))
 
 
 def type_c(pg):
@@ -455,21 +464,72 @@ EB_PRICES = {"EB01": "OnePlus Nord Buds 3r", "EB05": "OnePlus Nord Buds 4", "EB0
 
 def bud_prices(pg):
     data = json.loads((Path(__file__).resolve().parents[1] / "data/earbud_flipkart_price_rechecks.json").read_text("utf-8"))
-    return {EB_PRICES[k]: (v["price_inr"], v["checked_on"]) for k, v in data.items() if k in EB_PRICES and 0 <= (pg.today - date.fromisoformat(v["checked_on"])).days <= MAX_AGE}
+    recent = lambda seen: 0 <= (pg.today - date.fromisoformat(seen)).days <= MAX_AGE
+    found = {EB_PRICES[k]: (v["price_inr"], v["checked_on"], "Flipkart") for k, v in data.items() if k in EB_PRICES and recent(v["checked_on"])}
+    from python.tv_earbuds_workbook_pages import display_name, load_catalogue
+    for item in load_catalogue()["records"]:  # a dated Croma price where Flipkart has none
+        croma = item["retailers"].get("croma", {}) if item["category"] == "accessories" else {}
+        if croma.get("price_inr") and recent(croma["checked_at"][:10]):
+            found.setdefault(display_name(item), (round(croma["price_inr"]), croma["checked_at"][:10], "Croma"))
+    return found
 
 
-def bud_table(pg, names):
-    prices, rows = bud_prices(pg), []
+def launch_prices() -> dict:
+    """What each pair cost when it reached India, for models with no recent store price on file."""
+    from python.tv_earbuds_workbook_pages import display_name, load_catalogue
+    data = json.loads((Path(__file__).resolve().parents[1] / "data/earbud_launch_prices.json").read_text("utf-8"))
+    return {display_name(x): data[x["id"]] for x in load_catalogue()["records"] if x["id"] in data}
+
+
+def bud_price_cell(name: str, prices: dict, launch: dict, pg) -> str:
+    if name in prices:
+        amount, seen, store = prices[name]
+        return f"{rupees(amount)} <small>{store}, {pg.when(seen)}</small>"
+    if name in launch:
+        row = launch[name]
+        return f'{rupees(row["inr"])} <small>{out(row["source"], row["kind"])}, {date.fromisoformat(row["when"] + "-01"):%b %Y}</small>'
+    return "–"
+
+
+def price_in_table(root: Path, pg) -> int:
+    """A price beside every pair in the all-model table; each says whether it was seen in a store or is the launch price."""
+    path = root / "accessories/earbuds-20/index.html"
+    markup, prices, launch, done = path.read_text("utf-8"), bud_prices(pg), launch_prices(), 0
+    start = markup.index('<table class="cw-earbud-table">')
+    end = markup.index("</table>", start)
+
+    def row(match: re.Match) -> str:
+        nonlocal done
+        cell = bud_price_cell(unescape(match[2]), prices, launch, pg)
+        done += cell != "–"
+        return f"{match[1]}{match[2]}</a></th><td>{cell}</td>"
+
+    grid = re.sub(r'(<tr><th scope="row"><a href="#eb\d\d">)(.*?)</a></th>', row, markup[start:end])
+    grid = grid.replace('<th scope="col">Model</th>', '<th scope="col">Model</th><th scope="col">Price</th>', 1)
+    # realme's India page gives no ANC or IP figure for this pair, so the launch reports are named as the source.
+    blank = r'(<a href="#eb08">.*?</a></th><td>.*?</td>)<td>—</td>((?:<td>—</td>){3})<td>—</td>'
+    grid, filled = re.subn(blank, r"\1<td>Active ANC · up to 55 dB*</td>\2<td>IP55*</td>", grid, count=1)
+    note = ""
+    if filled:
+        note = ('<p class="cw-launch-note"><small>* From launch reports by ' + out(launch["realme Buds Air 8"]["source"], "Digit") + " and "
+                + out("https://gadgets.beebom.com/news/realme-buds-air-8-launched-in-india-key-specs-price-availability", "Beebom") + ", not realme’s India page.</small></p>")
+    after = markup.index("</div>", end) + len("</div>")
+    path.write_text(markup[:start] + grid + markup[end:after] + note + markup[after:], "utf-8")
+    return done
+
+
+def bud_table(pg, names, first=()):
+    prices, launch, rows = bud_prices(pg), launch_prices(), list(first)
     for name in names:
         b = pg.buds.get(name)
         if not b:
             continue
         s = b["s"]
-        price = f"{rupees(prices[name][0])} <small>{pg.when(prices[name][1])}</small>" if name in prices else "–"
+        price = bud_price_cell(name, prices, launch, pg)
         anc = s.get("Claimed ANC depth") or ("No" if "No" in s.get("Noise cancelling (ANC)", "") else "Yes")
         life = f'{s["Earbuds alone, ANC on"]} on' if s.get("Earbuds alone, ANC on") else (s.get("Playback (AAC, 50% volume)", "–").split(" buds")[0].replace("Up to ", "") if "buds only" in s.get("Playback (AAC, 50% volume)", "") else "–")
         rows.append((pg.link(b), price, escape(anc), escape(life), escape(s.get("IP rating", "–").split(" (")[0])))
-    return table(("Earbuds", "Price seen", "Noise cancelling", "One charge, ANC", "Water"), rows)
+    return table(("Earbuds", "Price", "Noise cancelling", "One charge, ANC", "Water"), rows)
 
 
 def buds_pro(pg):
@@ -478,7 +538,7 @@ def buds_pro(pg):
                     "<ul><li><strong>Buds 4 or Nord Buds 4 Pro:</strong> on one charge with noise cancelling, the maker rates both for as long or longer. The Pro 3 adds wireless charging and a voice-pickup sensor for calls. If you do not need those, save the money.</li>"
                     "<li><strong>AirPods 4 with ANC:</strong> the better match for an iPhone. They play for a shorter time on one charge.</li>"
                     "<li><strong>Sony WF-1000XM6:</strong> rated longest here with noise cancelling on, and it supports LDAC.</li></ul>" + bud_table(pg, names)
-                    + "<p><small>Makers’ figures, not our tests. A dash means the maker’s page or a fresh price was not on file.</small></p>"),
+                    + "<p><small>Makers’ figures, not our tests. A dash means the maker’s page does not say.</small></p>"),
             section("cwq-worth", "Are the OnePlus Buds Pro 3 worth buying?",
                     "<p>Yes, if you have an Android phone that supports LHDC and want wireless charging. No, if you use an iPhone, or mainly want long battery life with noise cancelling: a cheaper pair does that as well on paper.</p>"))
 
@@ -486,26 +546,39 @@ def buds_pro(pg):
 def buds_three(pg):
     prices = bud_prices(pg)
     cost = f' It was {rupees(prices["OnePlus Nord Buds 3r"][0])} on Flipkart on {day(prices["OnePlus Nord Buds 3r"][1], False)}.' if "OnePlus Nord Buds 3r" in prices else ""
+    from python.unread_answers_design import SEEN
+    _what, last, stock, _url, when = SEEN["/accessories/oneplus-buds-3/"]
+    three = f'{rupees(last)} <small>Flipkart, {pg.when(when)}</small>' if stock else f'Sold out <small>last {rupees(last)}, Flipkart, {pg.when(when)}</small>'
+    maker = out("https://www.oneplus.com/global/oneplus-buds-3/specs", "OnePlus")
+    gsma = out("https://m.gsmarena.com/oneplus_buds_3_review-amp-61480.php", "GSMArena")
+    arena = out("https://www.fonearena.com/blog/415846/oneplus-buds-3-review-feature-packed-anc-earbuds.html", "FoneArena")
     return (section("cwq-buds3", "OnePlus Buds 3, Nord Buds 3r or Buds 4?",
                     f"<ul><li><strong>Nord Buds 3r</strong> is a different, cheaper model. It has no active noise cancelling, only noise reduction for calls. It is rated IP55.{cost}</li>"
                     "<li><strong>Buds 3</strong> adds real noise cancelling, up to 49 dB claimed.</li><li><strong>Buds 4</strong> is the newer one, with up to 55 dB claimed.</li></ul>"
-                    + bud_table(pg, ("OnePlus Nord Buds 3r", "OnePlus Nord Buds 4", "OnePlus Buds 4 (E513A)", "OnePlus Buds Pro 3"))),
-            section("cwq-buds3-qa", "Waterproof, wireless charging, noise cancelling: quick answers",
-                    "<ul><li><strong>Is the OnePlus Buds 3 waterproof?</strong> No. IP55 covers sweat, rain and dust on the earbuds. Do not swim or shower with them, and keep the case dry.</li>"
+                    + bud_table(pg, ("OnePlus Nord Buds 3r", "OnePlus Nord Buds 4", "OnePlus Buds 4 (E513A)", "OnePlus Buds Pro 3"),
+                                [("<strong>OnePlus Buds 3</strong> (this page)", three, "49 dB", "6.5 h on", "IP55")])),
+            section("cwq-buds3-qa", "Calls, two devices, gaming, water: quick answers",
+                    f"<ul><li><strong>How is the mic on calls?</strong> {maker} lists three microphones in each earbud. {gsma} found voices clear, though not the most natural.</li>"
+                    f"<li><strong>Can it connect to two devices?</strong> Yes, two at once, for example a phone and a laptop. LHDC quality drops while both are connected, {gsma} notes.</li>"
+                    f"<li><strong>Is there a gaming mode?</strong> OnePlus claims a 94 ms delay, but {arena} says that needs a OnePlus phone with game mode on. On another phone, expect more delay in BGMI.</li>"
+                    "<li><strong>Is the OnePlus Buds 3 waterproof?</strong> No. IP55 covers sweat, rain and dust on the earbuds. Do not swim or shower with them, and keep the case dry.</li>"
                     "<li><strong>Does it have wireless charging?</strong> No, only USB-C.</li><li><strong>Does it have noise cancelling?</strong> Yes.</li>"
-                    "<li><strong>Is it worth buying now?</strong> Only well below its launch price, because the newer Buds 4 has stronger claimed noise cancelling.</li></ul>"))
+                    "<li><strong>Is it worth buying now?</strong> Only well below its ₹5,499 launch price. The newer Nord Buds 4 and Buds 4 both claim stronger noise cancelling.</li></ul>"))
 
 
 def earbuds(pg):
     prices = bud_prices(pg)
-    bands = ((0, 2000), (2000, 5000), (5000, 15000))
+    launch = launch_prices()
+    cost = {n: p[0] for n, p in prices.items()} | {n: r["inr"] for n, r in launch.items() if n not in prices}
+    bands = ((0, 2000), (2000, 5000), (5000, 10000), (10000, 0))
     rows = []
     for floor, cap in bands:
-        found = [f"{pg.link(pg.buds[n])} · {rupees(p[0])} <small>{pg.when(p[1])}</small>" for n, p in sorted(prices.items(), key=lambda x: x[1][0]) if floor <= p[0] < cap]
+        found = [f"{pg.link(pg.buds[n])} · {bud_price_cell(n, prices, launch, pg)}" for n, p in sorted(cost.items(), key=lambda x: x[1]) if n in pg.buds and floor <= p and (not cap or p < cap)]
         if found:
-            rows.append((f"Under {rupees(cap)}" if not floor else f"{rupees(floor)}–{rupees(cap)}", "<br>".join(found)))
-    first = section("cwq-budget", "Best earbuds under ₹2,000, ₹5,000 and above: what we could price",
-                    table(("Budget", "Earbuds and the price we saw"), rows) + "<p>Under ₹2,000 do not expect real noise cancelling. The Nord Buds 3r, for example, reduces noise only on calls. On our list active noise cancelling starts at about ₹3,500.</p>") if len(rows) > 1 else None
+            rows.append((f"Under {rupees(cap)}" if not floor else f"{rupees(floor)}–{rupees(cap)}" if cap else f"Above {rupees(floor)}", "<br>".join(found)))
+    first = section("cwq-budget", "Best earbuds under ₹2,000, ₹5,000, ₹10,000 and above",
+                    table(("Budget", "Earbuds and price"), rows) + "<p>A price with a shop name was seen there on that date. “Launch” prices are what the pair cost when it reached India, so today’s price may differ.</p>"
+                    "<p><strong>Noise cancelling under ₹2,000:</strong> the CMF Buds Neo launched at ₹1,999 with it, up to 35 dB claimed. The Nord Buds 3r and Noise ALT Buds(S) reduce noise only on calls.</p>") if len(rows) > 1 else None
     return first, section("cwq-use", "Earbuds for calls, gym, iPhone, sleep and swimming",
                           table(("Use", "What to look for"), (("Calls", "Three microphones per side, or a bone sensor as on the OnePlus Buds Pro 3. Make a test call from a noisy road"),
                                                              ("Gym and running", "IP54 or IP55, and a snug tip. Rinse nothing; wipe sweat off before closing the case"),
@@ -685,6 +758,7 @@ def publish(root: Path, today: date | None = None) -> dict:
         markup = markup[:at] + block + markup[at:]
         path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
         done[route] = len(blocks)
+    done["earbuds priced"] = price_in_table(root, views[False])
     link_next(root)
     from python.college_page import publish as publish_college_page
     publish_college_page(root, views)

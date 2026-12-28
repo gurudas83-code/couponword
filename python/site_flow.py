@@ -434,9 +434,12 @@ def trail(root: Path, route: str, heading: str, brands: dict[str, str]) -> list[
     here = section(route)
     items = [(t("Home", "होम"), "/hi/" if hindi else "/")]
     menu = {k: (n, u) for k, n, u in MENU["hi" if hindi else "en"]}
+    bare = route.removeprefix("/hi")
+    if bare.startswith("/accessories/") and bare != "/accessories/":
+        shelf = "/hi/accessories/" if hindi and _file(root, "/hi/accessories/").is_file() else "/accessories/"
+        items.append((t("Accessories", "एक्सेसरीज़"), shelf))
     if here in menu:
         items.append(menu[here])
-    bare = route.removeprefix("/hi")
     if here == "phones" and bare.startswith(("/phones/", "/products/")) and bare not in ("/phones/", "/phones/all/", "/phones/under-15000/", "/phones/under-25000/", "/phones/new-india-mobiles/", "/phones/upcoming-india/"):
         brand = next((b for b in brands if heading.lower().startswith(b.lower())), None)
         if bare.startswith("/phones/under-15000/"):

@@ -143,7 +143,7 @@ class Built(unittest.TestCase):
         for route in ua.ACCESSORIES:
             markup = page(route)
             self.assertLess(markup.index('id="fit"'), markup.index("maker specifications"))
-            self.assertIn("We have not tested this product ourselves", markup)
+            self.assertIn("We have not tested these products ourselves", markup)
         self.assertIn("40 W or more", page("/accessories/apple-20w-usb-c-adapter/"))
         self.assertIn("74 Wh", page("/accessories/xiaomi-power-bank-4i-20000-33w/"))
 

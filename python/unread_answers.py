@@ -739,8 +739,8 @@ def apple(root: Path) -> tuple:
 
 
 def samsung(root: Path) -> tuple:
-    return ("Samsung 25W charger (EP-T2510): which Galaxy phones suit it?", "Galaxy phones that charge at up to 25W and get full use of the EP-T2510, those that take 45W, and the cable you must add.",
-            "Samsung 25W charger: is it right for your Galaxy?",
+    return ("Samsung 25W charger EP-T2510: phones, price, original or fake", "Which Galaxy phones suit the Samsung EP-T2510 25W charger, 25W against 45W, the price we saw, how long a full charge takes and how to spot a fake.",
+            "Samsung 25W charger (EP-T2510): is it right for your Galaxy?",
             "the right buy if your Galaxy charges at up to 25 W. If yours takes 45 W, this one works but charges slower. No cable comes in the box.",
             f'<h2>Galaxy phones that top out at 25 W</h2><p>A 45 W adapter will not make these faster, so 25 W is all you need.</p>{phone_links(root, 25)}'
             f'<h2>Galaxy phones that take 45 W</h2><p>These charge on 25 W too, only slower at the start.</p>{phone_links(root, 45)}'
@@ -778,9 +778,13 @@ def buds3(root: Path) -> tuple:
     rows = (("OnePlus phone", "Settings are built into the phone. Hi-Res (LHDC) if the phone supports it"), ("Other Android phone", "Features through the HeyMelody app. Hi-Res only if the phone lists LHDC"),
             ("iPhone", "Noise cancelling and sound settings through HeyMelody. No Hi-Res"))
     toms = "https://www.tomsguide.com/reviews/oneplus-buds-3"
-    return ("OnePlus Buds 3: do they work well with iPhone and any Android?", "What the OnePlus Buds 3 do with an iPhone, a OnePlus or another Android phone, how long they last with noise cancelling on, and who should skip them.",
-            "OnePlus Buds 3: do you need a OnePlus phone?",
-            "no. Noise cancelling and the app work on any Android phone or iPhone. Only Hi-Res sound depends on the phone.",
+    _what, last, stock, _url, when = design.SEEN["/accessories/oneplus-buds-3/"]
+    newer = json.loads((Path(__file__).resolve().parents[1] / "data/earbud_flipkart_price_rechecks.json").read_text("utf-8"))["EB05"]
+    sold = "" if stock else f" They were sold out on Flipkart on {day(when, False)}, last listed at ₹{last:,}."
+    instead = f" The newer Nord Buds 4 was ₹{newer['price_inr']:,} on {day(newer['checked_on'], False)} and claims stronger noise cancelling, 52 dB against 49 dB." if newer["price_inr"] < last else ""
+    return ("OnePlus Buds 3 in India: still worth buying? Price, iPhone use", "Should you still buy the OnePlus Buds 3? Last price seen, newer options, use with an iPhone or any Android, battery, call quality and gaming delay.",
+            "OnePlus Buds 3: still worth buying, and do you need a OnePlus phone?",
+            f"you do not need a OnePlus phone; noise cancelling and the app work on any Android phone or iPhone. But this is a January 2024 model.{sold}{instead}",
             '<h2>Find your phone</h2>' + table(("Your phone", "What you get"), rows, f'From {LINK(BUDS3, "OnePlus India")} and {LINK(toms, "Tom’s Guide’s review")}.')
             + '<h2>How long will they play?</h2>' + table(("Use", "Earbuds", "With the case"), (("Noise cancelling off", "10 h", "44 h"), ("Noise cancelling on", "6.5 h", "28 h")), "Rated by OnePlus, not measured by us.")
             + f'<p>Turning on noise cancelling, LHDC and spatial audio together cuts playing time by about 2.5 hours, {LINK("https://www.tomsguide.com/reviews/oneplus-buds-3", "Tom’s Guide found")}. So plan on the noise-cancelling figure, not on 44 hours.</p>'
@@ -808,9 +812,11 @@ def accessories(root: Path) -> int:
         facts = re.search(r'<h2>Specifications and evidence</h2>.*?</dl>\s*<p>.*?</p>', markup, re.S)
         meta = re.search(r'<div class="cr-meta">.*?</div>', markup, re.S)
         end = markup.index("<section><h2>Continue researching</h2>")
-        by = f'<p>We have not tested this product ourselves. Check today’s price and the warranty with the seller. Reviewed <time datetime="{REVIEWED}">{day(REVIEWED, False)}</time>.</p>'
+        seen = "2026-12-28" if route in design.SEEN else REVIEWED
+        by = f'<p>Reviewed <time datetime="{seen}">{day(seen, False)}</time>.</p>'
         block = f'<section class="cw-ua" id="fit">{body}</section>' + facts.group(0).replace("Specifications and evidence", f"{name}: maker specifications") + by
         markup = markup[:meta.start()] + block + markup[end:]
+        markup = re.sub(r'(<figure class="cr-product-art"><img\b[^>]*?) alt=""', lambda m: f'{m.group(1)} alt="Drawing of the product type, not a photo of the {esc(name)}"', markup, count=1)
         path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
     return len(ACCESSORIES)
 
@@ -821,7 +827,7 @@ def related(root: Path) -> int:
         return ["/" + p.relative_to(root).as_posix().removesuffix("index.html") for p in sorted(root.glob(pre + "phones/" + pattern + "/index.html"))]
     plans = [("/accessories/apple-20w-usb-c-adapter/", "Is Apple’s 20W charger enough for your iPhone?", phones("*iphone-*", ""), False),
              ("/accessories/samsung-ep-t2510-25w/", "Which Galaxy phones suit Samsung’s 25W charger?", phones("samsung-galaxy-[amf]*", ""), False),
-             ("/accessories/oneplus-buds-3/", "OnePlus Buds 3: do you need a OnePlus phone?", ["/accessories/earbuds-20/eb12/", "/guides/earbuds-buying-guide/"], False),
+             ("/accessories/oneplus-buds-3/", "OnePlus Buds 3: still worth buying?", ["/accessories/earbuds-20/eb12/", "/guides/earbuds-buying-guide/"], False),
              ("/accessories/xiaomi-power-bank-4i-20000-33w/", "How many charges does a 20,000 mAh power bank give?", phones("redmi-*", "") + ["/guides/charger-in-box/"], False)]
     for route, (_cap, picks, _extra, _t, _d, heads, _s) in PAGES.items():
         for hi in (False, True):
