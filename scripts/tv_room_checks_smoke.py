@@ -107,7 +107,7 @@ def check_room_tools(page, url, width):
 def check_six_guides(page, url, width):
     for path in ("hi/tvs/42-inch/", "tvs/42-inch/"):
         page.goto(url + path, wait_until="domcontentloaded")
-        page.locator("#cw-42-compare summary").last.click()
+        page.locator("#cw-42-compare details:has(#tv-bill-0) > summary").click()
         page.locator("#tv-bill-0").fill("33000")
         page.locator("#tv-bill-2").fill("500")
         assert "33,500" in page.locator("#tv-all-in").inner_text()
