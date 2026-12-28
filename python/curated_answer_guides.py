@@ -214,6 +214,10 @@ DATA = {
          "क्लास, नोट्स, PDF और ब्राउज़र के बीच स्विच करते हैं तो 8 GB असली RAM देखें। 128 GB से शुरू करें। अगर बहुत सारे लेक्चर ऑफलाइन रखते हैं, तो ज़्यादा RAM पर खर्च करने से पहले 256 GB स्टोरेज देखें।"),
         (("Screen for reading", "पढ़ने के लिए स्क्रीन"), ("Physical RAM / storage", "असली RAM / स्टोरेज")),
         (
+            ("nothing", "Longest support, for the whole course", "सबसे लंबा सपोर्ट, पूरी पढ़ाई के लिए",
+             "Six years of security updates from launch, an AMOLED screen and an OIS camera for the board. There is no adapter in the box, so a new one can take the total past ₹25,000.",
+             "लॉन्च से 6 साल के security update, AMOLED स्क्रीन और बोर्ड की फ़ोटो के लिए OIS कैमरा। डिब्बे में अडैप्टर नहीं है; नया लेना पड़ा तो कुल खर्च ₹25,000 पार हो सकता है।",
+             "6.77″ FHD+ AMOLED", "8 GB physical / 128 GB", "8 GB असली / 128 GB"),
             ("p3", "Spend less for reading and notes", "पढ़ाई और नोट्स के लिए कम खर्च",
              "A flat FHD+ AMOLED screen for text and a 45 W adapter included. The checked 128 GB version leaves more room in the budget.",
              "टेक्स्ट के लिए फ्लैट FHD+ AMOLED स्क्रीन और 45 W अडैप्टर साथ। जाँचा गया 128 GB वेरिएंट बजट में ज़्यादा गुंजाइश छोड़ता है।",

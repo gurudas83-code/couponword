@@ -13,7 +13,7 @@ ROUTES = {
     "phone with clean ui under 25000": ("phone-with-clean-ui-under-25000", 2),
     "phone for office use under 25000": ("phone-for-office-use-under-25000", 3),
     "phone for student under 25000": ("phone-for-student-under-25000", 3),
-    '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 3),
+    '25000 tak 8gb ram mobile college use': ('25000-tak-8gb-ram-mobile-college-use', 4),
     'phone for office use under 20000': ('phone-for-office-use-under-20000', 4),
     'phone under 25000 with amoled ois and 8gb ram': ('phone-under-25000-with-amoled-ois-and-8gb-ram', 3),
 }
@@ -108,6 +108,7 @@ class CuratedAnswerTests(unittest.TestCase):
         hi = (PUBLIC / "hi" / base).read_text()
         en = (PUBLIC / base).read_text()
         for key, href, label in (
+            ("nothing", "/hi/phones/nothing-phone-3a/", "Nothing Phone (3a)"),
             ("p3", "https://www.realme.com/in/realme-p3-5g/specs", "realme P3 5G"),
             ("vivo", "/hi/phones/vivo-t4x-5g/", "vivo T4x 5G"),
             ("poco", "/hi/phones/poco-x7-pro/", "POCO X7 Pro"),
