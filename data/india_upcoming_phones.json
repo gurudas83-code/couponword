@@ -50,15 +50,23 @@
       "launch_date": "2026-12-28",
       "launch_label": "India launch 28 Dec 2026",
       "launch_window": "28 Dec 2026",
-      "summary": "Nothing India has announced the Phone (4c) for 28 December. Its teaser shows a white back with a fine dotted texture and two rear cameras.",
+      "summary": "A Nothing phone with a 6.67-inch 120 Hz screen, a 50 MP main camera and a 5200 mAh battery. It launched in India on 28 December 2026.",
       "confirmed": [
         ["Launch date", "28 Dec 2026"],
-        ["Rear cameras", "Two, as shown in the official teaser"],
-        ["Colour shown", "White"]
+        ["Processor", "MediaTek Dimensity 6300"],
+        ["Display", "6.67-inch LCD, 1600 × 720, 120 Hz"],
+        ["Main camera", "50 MP"],
+        ["Front camera", "8 MP"],
+        ["Battery", "5200 mAh"],
+        ["Charging", "18 W wired"],
+        ["Water and dust rating", "IP52"],
+        ["India RAM / storage options", "4 GB + 128 GB"],
+        ["Colours", "White, Black, Blue"]
       ],
-      "pending": "Nothing has not published the processor, display, battery, camera details or memory options yet.",
-      "unknown": ["Processor", "Display", "Camera resolution", "Battery and charging", "India RAM / storage options", "Where to buy", "India price"],
+      "pending": "The specifications are from Nothing India's product page. We show no price until one is checked at a store.",
+      "unknown": [],
       "sources": [
+        ["Nothing India Phone (4c) product page (official)", "https://in.nothing.tech/products/phone-4c?Color=Blue"],
         ["Nothing India teaser with the launch date and design (report)", "https://www.91mobiles.com/hub/nothing-phone-4c-india-launch-december-28/"],
         ["Nothing India teaser wording, colour and cameras (report)", "https://www.businesstoday.in/technology/news/story/nothing-phone-4c-india-launch-confirmed-for-december-28-first-look-reveals-a-new-design-575562-2026-12-24"],
         ["Nothing India launch confirmation (report)", "https://9to5google.com/2026/12/24/nothing-phone-4c-official-teaser-date/"]
