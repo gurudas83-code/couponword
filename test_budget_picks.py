@@ -114,6 +114,44 @@ class Built(unittest.TestCase):
                 for price in re.findall(r"</a> · ₹([\d,]+)", block):
                     self.assertLess(int(price.replace(",", "")), cap, route)
 
+    def test_hindi_under_ten_compares_first_and_is_honest_about_5g(self):
+        from python import hindi_under_ten as ten
+        markup = page("/seo/phones-under-10000.html", True)
+        quick = markup.split('id="budget-band"', 1)[1].split("</section>", 1)[0]
+        self.assertLess(markup.index('id="budget-band"'), markup.index("data-pick="))
+        for name, *_ in picks.UNDER_10:
+            self.assertIn(name, quick)
+        self.assertEqual(markup.count("Kolar Gold"), 0)  # the leftover one-card list
+        phones = {p["n"]: p for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+        for name, _url, (price, *_), _facts in ten.NEAR:
+            self.assertGreaterEqual(price, 10000, name)
+        for name, key, *_ in ten.GONE:
+            self.assertNotIn("p", phones[name], f"{name} has a current price again; move it out of the sold-out rows")
+        for heading in ("क्या ₹10,000 से कम में 5G फ़ोन मिलता है?", "फ़ोन अभी लें या सेल का इंतज़ार करें?"):
+            self.assertEqual(markup.count(heading), 1)
+        self.assertLessEqual(len(re.search(r'<meta name="description" content="([^"]*)"', markup).group(1)), 165)
+
+    def test_under_25k_5g_page_compares_its_own_picks(self):
+        from python import under_25k_5g as five
+        phones = {p["n"]: p for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+        names = [row[0] for row in picks.UNDER_25]
+        self.assertEqual(set(names), set(five.FACTS))
+        self.assertEqual(set(names), set(five.BANDS))
+        for name, (_role, facts, _charger) in five.FACTS.items():
+            for text in facts:
+                for found in re.findall(r"([\d,]{5,}) mAh", text):
+                    self.assertEqual(int(found.replace(",", "")), int(phones[name]["s"]["mah"]), name)
+                for found in re.findall(r"IP\d\d", text):
+                    self.assertIn(found, phones[name]["s"]["ip"], name)
+        for hi in (False, True):
+            markup = page("/answers/5g-mobile-under-25000/", hi)
+            for ident in ("picks-compared", "picks-bands", "more-research", "operator-band-check", "answer-compare", "cw-asked"):
+                self.assertEqual(markup.count(f'id="{ident}"'), 1, ident)
+            self.assertLess(markup.index('id="picks-compared"'), markup.index("data-pick="))
+            folded = markup.split('id="more-research"', 1)[1].split('id="cw-asked"', 1)[0]
+            self.assertIn('id="answer-compare"', folded)
+            self.assertNotIn("<details open", folded)
+
 
 if __name__ == "__main__":
     unittest.main()
