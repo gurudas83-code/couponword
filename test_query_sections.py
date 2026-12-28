@@ -88,6 +88,14 @@ class QuerySections(unittest.TestCase):
                 self.assertIn(year, block(markup, "answer-compare"))
             self.assertEqual(set(re.findall(r'"dateModified": ?"([\d-]+)"', markup)), {"2026-12-28"})
             self.assertLess(markup.index('id="top-picks"'), markup.index('id="answer-compare"'))
+            # One answer under the price heading, the added buyer questions, and each caveat said once.
+            self.assertIn("₹4,000", block(markup, "college-timing"))
+            self.assertEqual(markup.count("/guides/phone-price-now-or-wait/"), 1)
+            asked = re.findall(r"<summary>(.*?)</summary>", block(markup, "cw-asked"))
+            self.assertEqual((len(asked), len(set(asked))), (9, 9))
+            for gone in ("Prepared with AI assistance", "not a hands-on ranking", "हैंड्स-ऑन रैंकिंग"):
+                self.assertNotIn(gone, markup)
+            self.assertEqual(markup.count("As an Amazon Associate"), 1)
 
 
 if __name__ == "__main__":
