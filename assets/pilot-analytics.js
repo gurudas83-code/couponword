@@ -39,9 +39,9 @@
     var page = new URL(window.location.pathname, window.location.origin);
     var supplied = new URLSearchParams(window.location.search);
     var permitted = {
-      utm_source: ['x', 'twitter', 'whatsapp', 'reddit', 'facebook'],
+      utm_source: ['x', 'twitter', 'whatsapp', 'reddit', 'facebook', 'youtube', 'instagram'],
       utm_medium: ['organic_social', 'referral'],
-      utm_campaign: ['price_gap_pilot', 'tv_calculator_pilot']
+      utm_campaign: ['price_gap_pilot', 'tv_calculator_pilot', 'six_guides', 'box_check', 'budget_total']
     };
     Object.keys(permitted).forEach(function (name) {
       var value = supplied.get(name);
@@ -73,7 +73,7 @@
     google.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     document.head.appendChild(google);
     var events = document.createElement('script');
-    events.src = '/assets/discovery-analytics.js?v=site-20261206';
+    events.src = '/assets/discovery-analytics.js?v=site-20261228';
     document.head.appendChild(events);
   }
 

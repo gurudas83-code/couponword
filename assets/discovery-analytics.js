@@ -15,6 +15,7 @@
       ['claude', ['claude.ai']],
       ['google', ['google.com', 'google.co.in']],
       ['bing', ['bing.com']],
+      ['youtube', ['youtube.com', 'youtu.be']],
       ['x', ['x.com', 'twitter.com', 't.co']],
       ['meta_social', ['facebook.com', 'instagram.com', 'threads.net']]
     ];
@@ -26,7 +27,7 @@
   function arrival() {
     var ref = platform(document.referrer);
     var source = new URLSearchParams(window.location.search).get('utm_source');
-    var known = {chatgpt:'chatgpt', 'chatgpt.com':'chatgpt', gemini:'gemini', 'gemini.google.com':'gemini', meta:'meta_ai', 'meta.ai':'meta_ai', perplexity:'perplexity', 'perplexity.ai':'perplexity', copilot:'copilot', claude:'claude', google:'google', bing:'bing', x:'x', twitter:'x', whatsapp:'whatsapp', reddit:'reddit', facebook:'meta_social'};
+    var known = {youtube:'youtube',instagram:'meta_social',chatgpt:'chatgpt', 'chatgpt.com':'chatgpt', gemini:'gemini', 'gemini.google.com':'gemini', meta:'meta_ai', 'meta.ai':'meta_ai', perplexity:'perplexity', 'perplexity.ai':'perplexity', copilot:'copilot', claude:'claude', google:'google', bing:'bing', x:'x', twitter:'x', whatsapp:'whatsapp', reddit:'reddit', facebook:'meta_social'};
     var result = source && known[source.toLowerCase()] || ref;
     try {
       var internal = document.referrer && new URL(document.referrer).origin === window.location.origin;
@@ -89,7 +90,13 @@
   var source = arrival();
   observeVitals(source);
   var path = window.location.pathname;
-  send('discovery_landing', {discovery_source:source, landing_path:path, page_kind:/^\/(?:hi\/)?phones\//.test(path) ? 'phone_specification' : path.indexOf('/seo/') === 0 ? 'phone_guide' : path.indexOf('/guides/') === 0 ? 'guide_collection' : 'research'});
+  // Loaded by pilot-analytics only after consent. Never forward arbitrary event text.
+  const approvedGuideEvents = ['tv_result','tv_preview','tv_total','charger_match','charger_miss','phone_total'];
+  document.addEventListener('cw-guide-result', function (event) {
+    if (approvedGuideEvents.indexOf(event.detail) === -1) return;
+    send('cw_guide_result', {action_kind:event.detail, page_path:path, discovery_source:source});
+  });
+  send('discovery_landing', {discovery_source:source, landing_path:path, page_kind:/^\/(?:hi\/)?phones\//.test(path) ? 'phone_specification' : /^\/(?:hi\/)?seo\//.test(path) ? 'phone_guide' : /^\/(?:hi\/)?guides\//.test(path) ? 'guide_collection' : 'research'});
   document.addEventListener('click', function (event) {
     var anchor = event.target.closest && event.target.closest('a[href]');
     var target = null;
@@ -98,11 +105,12 @@
     }
     var kind = '';
     if (target && target.origin === window.location.origin) {
-      if (target.pathname.indexOf('/phones/') === 0) kind = 'open_phone_specification';
-      else if (target.pathname.indexOf('/seo/') === 0) kind = 'open_guide';
-      else if (target.pathname.indexOf('/compare/') === 0) kind = 'open_compare';
-      else if (target.pathname.indexOf('/guides/') === 0) kind = 'open_buying_guide';
-      else if (target.pathname.indexOf('/accessories/') === 0 || target.pathname.indexOf('/tvs/') === 0) kind = 'open_category';
+      var local = target.pathname.replace(/^\/hi(?=\/)/, '');
+      if (local.indexOf('/phones/') === 0) kind = 'open_phone_specification';
+      else if (local.indexOf('/seo/') === 0) kind = 'open_guide';
+      else if (local.indexOf('/compare/') === 0) kind = 'open_compare';
+      else if (local.indexOf('/guides/') === 0) kind = 'open_buying_guide';
+      else if (local.indexOf('/accessories/') === 0 || local.indexOf('/tvs/') === 0) kind = 'open_category';
       else if (target.pathname === '/' && target.hash === '#mobileResearchSearch') kind = 'start_research';
     } else if (target && ['amazon.in','www.amazon.in','flipkart.com','www.flipkart.com','croma.com','www.croma.com'].includes(target.hostname)) kind = 'retailer_research';
     if (kind && target) send('discovery_action', {discovery_source:source, action_kind:kind, landing_path:path, destination_host:target.hostname, destination_path:kind === 'retailer_research' ? '' : target.pathname});

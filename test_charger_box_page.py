@@ -35,5 +35,43 @@ class Built(unittest.TestCase):
             self.assertIn(f"https://coupon-world.in{prefix}{ROUTE}<", (PUBLIC / "sitemap.xml").read_text("utf-8"))
 
 
+@unittest.skipUnless((PUBLIC / "guides/charger-in-box/index.html").is_file(), "build public/ first")
+class BuyerJourneys(unittest.TestCase):
+    """Run with the scheduled Pages release gate. No network or paid API access."""
+    def test_six_guides(self):
+        from python.buyer_tools import anchor, PACKS
+        from python.tv_size_calculator import size_for
+        from collections import Counter
+        self.assertEqual([size_for(x) for x in (5.75, 6, 6.5, 8, 9, 10, 12)], [42,43,48,55,65,65,85])
+        def page(route):
+            path = PUBLIC / route.strip("/")
+            markup = ((path / "index.html") if route.endswith("/") else path).read_text("utf-8")
+            self.assertEqual(len(re.findall(r"<h1\b", markup)), 1, route)
+            self.assertIn("https://coupon-world.in" + route, markup)
+            self.assertNotIn('name="robots" content="noindex', markup)
+            return markup
+        rows = collect(PUBLIC)
+        stats = Counter(r["state"] for r in rows)
+        names = [anchor(r['phone']['n']) for r in rows]
+        self.assertEqual(len(set(names)), len(names))
+        for prefix in ("", "/hi"):
+            guide = page(prefix + ROUTE)
+            self.assertEqual(guide.count('data-box-state="'), len(rows))
+            for identifier in names:
+                self.assertEqual(guide.count(f'id="{identifier}"'), 1, identifier)
+            self.assertIn('id="cb-pending"', guide)
+            self.assertIn('id="tv-all-in"', page(prefix+"/tvs/42-inch/"))
+            self.assertIn('id="cw-42-compare"', page(prefix+"/tvs/42-inch/"))
+        calc = page("/hi/tvs/tv-size-calculator/")
+        self.assertIn("10 फ़ुट पर 65 इंच", calc)
+        self.assertNotIn("10 फ़ुट पर 75 इंच", calc)
+        budget = page("/hi/seo/phones-under-10000.html")
+        self.assertIn('id="bp-total"', budget)
+        for name in PACKS:
+            self.assertIn(f'/hi{ROUTE}#{anchor(name)}', budget)
+            self.assertIn(anchor(name), names)
+        print("Charger evidence by status:", dict(stats))
+
+
 if __name__ == "__main__":
     unittest.main()
