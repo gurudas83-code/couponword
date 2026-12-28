@@ -78,6 +78,42 @@ class Built(unittest.TestCase):
             self.assertEqual(markup.count('scope="row"'), len(moves.rows()))
             self.assertIn(moves.ROUTE, page("/", hi))
 
+    def test_main_hubs_answer_first_from_the_record(self):
+        from python import main_pages as hubs
+        phones = {p["n"]: p for p in json.loads((PUBLIC / "data/assistant_knowledge.json").read_text("utf-8"))["phones"]}
+        rows = [(name, f"{why} {skip}") for _need, name, why, skip in hubs.UNDER_15 + hubs.UNDER_25] + [(name, f"{why} {skip}") for _cap, name, why, skip in hubs.HINDI]
+        for name, words in rows:
+            spec = phones[name]["s"]
+            for found in re.findall(r"([\d,]{4,}) mAh", words):
+                self.assertEqual(int(found.replace(",", "")), int(spec["mah"]), name)
+            for found in re.findall(r"(\d+) W\b", words):
+                self.assertEqual(int(found), int(spec["w"]), name)
+            for found in re.findall(r"IP\d\d", words):
+                self.assertIn(found, spec["ip"], name)
+            for found in re.findall(r"(?:लॉन्च से (\d) साल)", words):
+                self.assertEqual(int(found), spec["sec"], name)
+            for word, years in (("three", 3), ("four", 4), ("six", 6)):
+                if re.search(rf"{word} years of security", words, re.I):
+                    self.assertEqual(spec["sec"], years, name)
+        for route in ("/phones/", "/phones/all/", "/phones/under-15000/", "/seo/phones-under-20000.html", "/phones/under-25000/", "/tvs/43-inch/", "/tvs/55-inch/"):
+            markup = page(route, False)
+            self.assertEqual(markup.count("<h1"), 1, route)
+            self.assertEqual(markup.count('id="answer-first"'), 1, route)
+            title = re.search(r"<title>(.*?)</title>", markup).group(1)
+            about = re.search(r'<meta name="description" content="([^"]*)"', markup).group(1)
+            self.assertLessEqual(len(title), 65, route)
+            self.assertLessEqual(len(about), 165, route)
+        self.assertIn('id="budget-picks"', page("/", True))
+        twenty = page("/seo/phones-under-20000.html", False)
+        self.assertNotIn("Above ₹15k reference", twenty)
+        self.assertNotIn("POCO X7 Pro", twenty)
+
+    def test_main_hub_prices_stay_inside_their_budget(self):
+        for route, cap in (("/phones/under-15000/", 15000), ("/phones/under-25000/", 25000), ("/seo/phones-under-20000.html", 20000)):
+            for block in re.findall(r'<section id="(?:answer-first|cwq-need|cwq-brand)">.*?</section>', page(route, False), re.S):
+                for price in re.findall(r"</a> · ₹([\d,]+)", block):
+                    self.assertLess(int(price.replace(",", "")), cap, route)
+
 
 if __name__ == "__main__":
     unittest.main()
