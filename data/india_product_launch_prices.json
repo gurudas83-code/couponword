@@ -1311,5 +1311,20 @@
       }
     ],
     "phone_anchor": "motorola-edge-50-ultra"
+  },
+  {
+    "model": "Nothing Phone (4c)",
+    "brand": "News report",
+    "announced": "2026-12-28",
+    "source": "https://www.fonearena.com/blog/499412/nothing-phone-4c-price-india-specifications.html",
+    "routes": [
+      "/phones/nothing-phone-4c/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 23999
+      }
+    ]
   }
 ]
