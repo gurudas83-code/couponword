@@ -138,10 +138,10 @@ PAGES = {
          "कॉलेज के लिए ₹25,000 तक के चार 8 GB RAM फ़ोन: जो पूरी डिग्री चले, जो पैसे बचाए, जिसकी बैटरी लंबी चले और जो गेम भी चलाए।"),
         ("Which 8 GB RAM phone is right for college under ₹25,000?", "कॉलेज के लिए ₹25,000 तक कौन सा 8 GB RAM फ़ोन लें?"), r'<section id="answer-checks"'),
     "/seo/phones-under-10000.html": (10000, UNDER_10,
-        ("Phones under ₹10,000 in India: what is left, and when to stretch", "₹10,000 से कम के फ़ोन: अब क्या बचा है, और कब बजट बढ़ाएँ"),
+        ("Phones under ₹10,000 in India: what is left, and when to stretch", "₹10,000 से कम में बेस्ट फ़ोन: दाम, तुलना और 5G का सच"),
         ("Three 4G phones that still fit under ₹10,000 in India, who should skip each, and why about ₹2,500 more gets you 5G and six years of updates.",
-         "₹10,000 से कम के तीन 4G फ़ोन, किसे कौन सा नहीं लेना चाहिए, और करीब ₹2,500 जोड़ने पर 5G और छह साल के अपडेट क्यों मिलते हैं।"),
-        ("Which phone should you buy under ₹10,000?", "₹10,000 से कम में कौन सा फ़ोन लें?"), r'<section class="decision-support"'),
+         "Samsung Galaxy F05, Redmi A3x और Lava Bold N2 Lite की तुलना: देखा गया दाम, RAM, चार्जर और किसे नहीं लेना चाहिए। साथ में ₹10,000 के आसपास के 5G फ़ोन।"),
+        ("Which phone should you buy under ₹10,000?", "₹10,000 से कम में बेस्ट फ़ोन: कौन सा लें?"), r'<section class="decision-support"'),
 }
 
 
@@ -172,7 +172,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     if cap == 10000:
         head = "सीधी बात" if hi else "The short version"
         seen_day = day(TEN_DAY, hi)
-        note = (f"₹10,000 से कम में अब कम ही फ़ोन बचे हैं, और {seen_day} को इस बजट के जो 5G फ़ोन हमने खोले (Lava Yuva 5G, Infinix Hot 50 5G), वे बिक चुके थे। नीचे तीन 4G फ़ोन बजट के अंदर हैं और एक 5G फ़ोन थोड़ा ऊपर। हमने इन्हें ख़ुद चलाकर नहीं देखा।" if hi else
+        note = (f"<strong>ज़्यादातर लोग Samsung Galaxy F05 लें।</strong> यह बजट का सबसे सस्ता अच्छा विकल्प है, पर इसका चार्जर अलग है और यह 4G फ़ोन है। ज़्यादा जगह चाहिए तो Redmi A3x देखें। दाम और लिस्टिंग {seen_day} को देखे; हमने फ़ोन ख़ुद चलाकर नहीं परखे।" if hi else
                 f"Little is left under ₹10,000, and the 5G phones we opened within it on {seen_day} (Lava Yuva 5G, Infinix Hot 50 5G) were sold out. Below are three 4G phones inside the budget and one 5G phone just above it. We have not used them ourselves.")
     else:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"
@@ -186,11 +186,19 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
                 f"<strong>For most students: the Nothing Phone (3a).</strong> 8 GB of RAM, 128 GB of storage and security updates until about March 2031, for ₹{first[0]:,} on Flipkart on {day(first[4], False)}. To save money, take the realme P3 (₹{cheap[0]:,}); it also has 8 GB of physical RAM.</p><p>") + note.replace(was, sale)
     wait = ('<p><a href="/hi/guides/phone-price-now-or-wait/">दाम बढ़ रहे हैं: फ़ोन अभी लें या रुकें?</a></p>' if hi else
             '<p><a href="/guides/phone-price-now-or-wait/">Prices are rising: buy now or wait?</a></p>')
-    extra = ""
+    extra = quick = ""
     if hi and cap == 10000:
-        extra = budget_tools(newest)
+        from python import hindi_under_ten as ten
+        links = {name: "/hi" + phones[name]["u"] if _file(root, "/hi" + phones[name]["u"].split("#")[0]).is_file() and "#" not in phones[name]["u"] else phones[name]["u"] for name in newest}
+        quick, wait = ten.quick_table(newest, links, today), ""
+        extra = ten.five_g(root, today) + budget_tools(newest) + ten.buy_or_wait()
         note += ' <a href="#phone-total">चार्जर सहित कुल खर्च निकालें</a>'
-    return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{"".join(cards)}{extra}{wait}</section>'
+    if picks is UNDER_25:
+        from python import under_25k_5g as five
+        links = {name: "/hi" + phones[name]["u"] if hi and "#" not in phones[name]["u"] and _file(root, "/hi" + phones[name]["u"]).is_file() else phones[name]["u"] for name in newest}
+        head, note = "सीधा जवाब" if hi else "Short answer", five.note(newest, hi)
+        quick, extra = five.quick_table(newest, links, hi, today), five.bands(links, hi)
+    return CSS + MORE_CSS + f'<section id="top-picks"><h2>{head}</h2><p>{note}</p>{quick}{"".join(cards)}{extra}{wait}</section>'
 
 
 def _cut(markup: str, pattern: str) -> str:
@@ -201,6 +209,12 @@ def plain_ten(markup: str, shown: str) -> str:
     """The Hindi under-10,000 page in everyday words: its generic checklist had none."""
     markup = re.sub(r'<p class="byline">.*?</p>', f'<p class="byline">Coupon World · {shown} को जाँचा</p>', markup, count=1, flags=re.S)
     markup = _cut(markup, r'<aside class="note">.*?</aside>')
+    # One leftover card; the quick table at the top now has this address and every pick.
+    markup = _cut(markup, r'<section class="budget-lanes" id="budget-band".*?</section>')
+    from python.hindi_under_ten import RAM
+    markup, swapped = re.subn(r'<section><h2>“8 GB RAM” लिखा है, पर असली कितनी है\?</h2>.*?</section>', lambda _: RAM, markup, count=1, flags=re.S)
+    if not swapped:
+        raise RuntimeError("The Hindi under-10,000 page changed; review its lower sections")
     markup = re.sub(r'<section><h2>खरीद से पहले तीन चरण</h2>.*?</section>', '<section><h2>पैसे देने से पहले</h2><ol>'
                     '<li>लिस्टिंग में वही RAM और स्टोरेज चुनें जो यहाँ लिखी है। दाम ₹10,000 या उससे ज़्यादा हो तो रुकें।</li>'
                     '<li>अपना PIN डालकर देखें कि फ़ोन आपके यहाँ पहुँचेगा और वापसी के क्या नियम हैं।</li>'
@@ -233,13 +247,18 @@ def publish(root: Path) -> int:
                 # Month-old amounts for a phone whose newest price is above the limit.
                 markup = _cut(markup, r'<section class="budget-lanes" aria-labelledby="budget-lanes-title".*?</section>')
                 markup = re.sub(r'<article class="budget-lane-card"(?:(?!</article>).)*Lava Virat V1(?:(?!</article>).)*</article>', "", markup, flags=re.S)
-            reviewed = TEN_DAY if "10000" in route else REVIEWED
+            reviewed = TEN_DAY if "10000" in route else "2026-12-28" if picks is UNDER_25 else REVIEWED
             shown = day(reviewed, hi)
             if "10000" in route and hi:
                 markup = plain_ten(markup, shown)
             markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?)\d{1,2} [^\s<]+ 20\d\d', lambda m: m.group(1) + shown, markup, count=1, flags=re.S)
             markup = re.sub(r'(<p class="byline">(?:(?!</p>).)*?<time datetime=")[\d-]+', lambda m: m.group(1) + reviewed, markup, count=1, flags=re.S)
             markup = re.sub(r'("dateModified"\s*:\s*")[\d-]+', lambda m: m.group(1) + reviewed, markup)
-            path.write_text(after_h1(markup, section(root, cap, picks, hi=hi)), "utf-8")
+            if "10000" in route and hi:  # the check date belongs beside the headline, not under the tables
+                line = re.search(r'<p class="byline">.*?</p>', markup, re.S).group(0)
+                markup = after_h1(markup.replace(line, "", 1), line + section(root, cap, picks, hi=hi))
+            else:
+                markup = after_h1(markup, section(root, cap, picks, hi=hi))
+            path.write_text(markup, "utf-8")
             done += 1
     return done

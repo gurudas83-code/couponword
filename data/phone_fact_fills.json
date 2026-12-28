@@ -849,6 +849,20 @@
     "source": "https://www.amazon.in/Karbonn-MediaTek-Octa-Core-Processor-Box-ZenZ/dp/B0HMRW4MT9",
     "checked": "2026-12-27"
    }
+  },
+  "Nothing Phone (3a)": {
+   "net": {
+    "value": "5G",
+    "source": "https://in.nothing.tech/products/phone-3a",
+    "checked": "2026-12-28"
+   }
+  },
+  "Infinix Hot 70 Pro 5G": {
+   "sec": {
+    "value": 5,
+    "source": "https://infinixmobiles.in/products/hot-70-pro",
+    "checked": "2026-12-28"
+   }
   }
  },
  "tried": {

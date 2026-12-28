@@ -939,6 +939,9 @@ def build(output: Path) -> Path:
     print("Search questions answered on indexed pages:", publish_query_sections(output))
     from python.main_pages import publish as publish_main_pages
     print("Main hub pages that answer first:", publish_main_pages(output))
+    from python.under_25k_5g import fold as fold_older_research
+    for path, hindi in ((output / "answers/5g-mobile-under-25000/index.html", False), (output / "hi/answers/5g-mobile-under-25000/index.html", True)):
+        path.write_text(fold_older_research(path.read_text("utf-8"), hindi), "utf-8")
     from python.phone_page_consistency import publish as publish_phone_consistency
     print("Phone pages with contradicting lines corrected:", publish_phone_consistency(output))
     # Last: the same short, tap-to-open layout on every phone page.
