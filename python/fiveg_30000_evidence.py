@@ -26,6 +26,27 @@ OBSERVED = {
     "samsung|galaxy m47 5g": (27699, 6, 128, "Rogue Red", "samsung-m47-5g-rogue-red-128-gb/p/itmab3bf5b70cbf3"),
     "samsung|galaxy f70 pro 5g": (37999, 6, 128, "Alpha Black", "samsung-galaxy-f70-pro-5g-alpha-black-128-gb/p/itm37bbb9ed78024"),
 }
+
+
+def newest(key):
+    """(price, RAM, storage, colour, link, YYYY-MM-DD): the 13 Dec row unless a later check is on file."""
+    from python.phone_public_price_checks import CATALOGUE_CHECKS, checked_on
+    from python.under_30k_picks import checked
+    price, ram, storage, colour, path = OBSERVED[key]
+    found = [(price, ram, storage, colour, FLIPKART + path, "2026-12-13")]
+    if later := checked(key):
+        found.append((*later[:4], later[6], later[4]))
+    if key in CATALOGUE_CHECKS:
+        price, ram, storage, colour, pid = CATALOGUE_CHECKS[key]
+        found.append((price, ram, storage, colour, f"https://www.flipkart.com/-/p/-?pid={pid}", checked_on(key)))
+    return max(found, key=lambda row: row[5])
+
+
+def seen_day(value, hi=False):
+    year, month, day = value.split("-")
+    return f"{int(day)} {'दिसंबर' if hi else 'Dec'} {year}"
+
+
 MAKER_EXACT = {
     "samsung|galaxy f16 5g": F16,
     "samsung|galaxy f70e 5g": F70E,
@@ -59,18 +80,17 @@ def hindi_buyer_picks(model_urls=None):
     )
     cards = []
     for key, model, specs, tradeoff in picks:
-        price, ram, storage, colour, path = OBSERVED[key]
+        price, ram, storage, colour, url, _ = newest(key)
         specs = (model_urls or {}).get(key, specs)
-        retailer = (FLIPKART + "realme-narzo-100x-5g-flash-orange-128-gb/p/itm66836fc8ecc5e"
-                    if key == "realme|narzo 100x 5g midnight" else FLIPKART + path)
         cards.append(f'<article><h3>{link(specs, model)}</h3><p><strong>₹{price:,}</strong> · '
                      f'{ram}/{storage} GB · {esc(colour)}</p><p>{esc(tradeoff)}</p>'
-                     + ("" if model_urls else f'<p>{link(retailer, model + " Flipkart पर देखें", retail=True)}</p>')
+                     + ("" if model_urls else f'<p>{link(url, model + " Flipkart पर देखें", retail=True)}</p>')
                      + "</article>")
-    difference = OBSERVED[picks[1][0]][0] - OBSERVED[picks[0][0]][0]
+    difference = newest(picks[1][0])[0] - newest(picks[0][0])[0]
+    day = seen_day(min(newest(key)[5] for key, *_ in picks), True)
     return ('<section class="buyer-decision-rail" style="display:block" aria-label="₹20,000 से ₹30,000 के बीच के विकल्प">'
             f'<h2>इन दो फ़ोनों के दाम में ₹{difference:,} का फ़र्क है</h2>'
-            '<p>13 दिसंबर 2026 को दर्ज Flipkart दाम, अलग शुल्क और डिलीवरी से पहले। '
+            f'<p>{day} को दर्ज Flipkart दाम, अलग शुल्क और डिलीवरी से पहले। '
             'दोनों के exact RAM और स्टोरेज variants अलग हैं—एक की कीमत दूसरे पर लागू न करें। बैटरी क्षमता और चार्जिंग वॉट निर्माता के आँकड़े हैं, हमारे टेस्ट नहीं।</p>'
             + '<div class="amoled-decisions">' + "".join(cards) + '</div>'
             + '<p><strong>कम खर्च करना है?</strong> '
@@ -154,11 +174,10 @@ def quality_ranking(rows, hi, *, name_for, phone_url):
     for rank, card in enumerate(eligible, 1):
         key = card["model_key"]
         score = QUALITY_SCORES[key]
-        observed = OBSERVED[key]
-        price, ram, storage, colour, path = observed
+        price, ram, storage, colour, url, _ = newest(key)
         product = link(phone_url(card), name_for(card)) if phone_url(card) else esc(name_for(card))
         product += f"<br><small>{ram}/{storage} GB · {esc(colour)}</small>"
-        price_link = link(FLIPKART + path, f"₹{price:,} · Flipkart", retail=True)
+        price_link = link(url, f"₹{price:,} · Flipkart", retail=True)
         rating = f"{score['total']:.2f}/10<br><small>confidence: {esc(score['confidence'])}</small>"
         row = [str(rank), product, rating, esc(score["breakdown"]), esc(score["strength"]), esc(score["tradeoff"]), price_link]
         trs.append("<tr>" + "".join(f"<td>{x}</td>" for x in row) + "</tr>")
@@ -175,8 +194,8 @@ def quality_ranking(rows, hi, *, name_for, phone_url):
 def price_cell(card, hi):
     match = OBSERVED.get(card["model_key"])
     if match:
-        price, ram, storage, colour, path = match
-        date, store, url = "13 Dec 2026", "Flipkart", FLIPKART + path
+        price, ram, storage, colour, url, seen = newest(card["model_key"])
+        date, store = seen_day(seen), "Flipkart"
         status = ("फिर जाँचा" if hi else "Rechecked") if price < 30000 else ("इस जाँच में बजट से ऊपर" if hi else "Above budget at check")
     else:
         r = card.get("research_budget_reference") or {}
@@ -229,7 +248,7 @@ def hindi_price_groups(rows):
     for card in rows:
         seen = OBSERVED.get(card["model_key"])
         (older if seen is None else checked if seen[0] < 30000 else above).append(card)
-    return sorted(checked, key=lambda card: OBSERVED[card["model_key"]][0]), older, above
+    return sorted(checked, key=lambda card: newest(card["model_key"])[0]), older, above
 
 
 def hindi_budget_addendum(above, phone_url=None):
@@ -237,8 +256,8 @@ def hindi_budget_addendum(above, phone_url=None):
         return ""
     out = []
     for card in above:
-        price, ram, storage, colour, path = OBSERVED[card["model_key"]]
-        offer = link(FLIPKART + path, f"₹{price:,} · Flipkart", True)
+        price, ram, storage, colour, url, seen = newest(card["model_key"])
+        offer = link(url, f"₹{price:,} · Flipkart", True)
         source = MAKER_EXACT.get(card["model_key"])
         name = card["model_key"].split("|", 1)[1]
         label = "Samsung Galaxy F70 Pro 5G" if card["model_key"] == "samsung|galaxy f70 pro 5g" else name
@@ -247,7 +266,7 @@ def hindi_budget_addendum(above, phone_url=None):
             offer = esc(f"₹{price:,} · Flipkart")
         else:
             model = link(source, label) if source else esc(label)
-        out.append(f"<li>{model} · {ram}/{storage} GB · {esc(colour)}: {offer} (13 दिसंबर 2026)। यह वेरिएंट ₹30,000 से ऊपर था।</li>")
+        out.append(f"<li>{model} · {ram}/{storage} GB · {esc(colour)}: {offer} ({seen_day(seen, True)})। यह वेरिएंट ₹30,000 से ऊपर था।</li>")
     return '<div id="above-budget"><h3>बजट से ऊपर की जाँची गई लिस्टिंग</h3><ul>' + "".join(out) + "</ul></div>"
 
 
@@ -365,7 +384,7 @@ def hindi_model_detail(card, cols, *, spec, maker_url, name_for):
     source_block = f"<h2>स्पेक्स के मूल स्रोत</h2><ul>{sources}</ul>" if sources else ""
     price = price_cell(card, True)
     if key in OBSERVED:
-        purchase = FLIPKART + OBSERVED[key][4]
+        purchase = newest(key)[4]
     else:
         purchase = (card.get("research_budget_reference") or {}).get("source_url")
         parsed = urlsplit(purchase or "")

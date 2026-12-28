@@ -15,7 +15,7 @@ from pathlib import Path
 from python.focus_pages import _file, after_h1, lower_prices, price_heading, retitle
 from python.front_price_photo import photo
 from python.phone_fact_pages import day
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, checked_on
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, SOLD_OUT, checked_on, sold_out_on
 from python.under_30k_picks import CSS, checked, store_cell
 
 REVIEWED = "2026-12-23"
@@ -137,8 +137,8 @@ PAGES = {
 def seen(key: str) -> tuple:
     """(price, RAM, storage, colour, date, store, link) from the newest check on file."""
     own = checked(key)
-    price, ram, storage, colour, pid = (CHECKS.get(key) or CATALOGUE_CHECKS[key]) if not own else (None,) * 5
-    return own or (price, ram, storage, colour.split(" · ")[0], checked_on(key), "Flipkart", f"https://www.flipkart.com/-/p/-?pid={pid}")
+    price, ram, storage, colour, pid = (CHECKS.get(key) or CATALOGUE_CHECKS.get(key) or SOLD_OUT[key]) if not own else (None,) * 5
+    return own or (price, ram, storage, colour.split(" · ")[0], sold_out_on(key) if key in SOLD_OUT else checked_on(key), "Flipkart", f"https://www.flipkart.com/-/p/-?pid={pid}")
 
 
 def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:

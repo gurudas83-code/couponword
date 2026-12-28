@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
+from python.phone_public_price_checks import SOLD_OUT
 from python.intent_engine import parse_query
 from python.affiliate_links import amazon_link
 from python.phone_guides import readable_check_date
@@ -340,14 +341,30 @@ def budget_5g_rows(rows):
         ref=c["research_budget_reference"]
         if key.endswith("galaxy f70 pro") and ref["reference_price_inr"] == 24999:
             continue
+        if c["model_key"] in SOLD_OUT:
+            continue
         models.setdefault(key,_latest_observation(c))
     return sorted(models.values(), key=lambda c: -c["research_budget_reference"]["reference_price_inr"])
 
 
 def _latest_observation(card):
-    """Use the 13 Dec exact-variant recheck so one phone shows one price site-wide."""
-    from python.fiveg_30000_evidence import FLIPKART, OBSERVED
-    ref = card.get("research_budget_reference") or {}
+    """Use the newest exact listing on file so one phone shows one price site-wide."""
+    from python.assistant_knowledge import _store_checks
+    from python.fiveg_30000_evidence import FLIPKART, OBSERVED, newest
+    from python.phone_public_price_checks import CATALOGUE_CHECKS, checked_on
+    ref, key = card.get("research_budget_reference") or {}, card.get("model_key")
+    later = None
+    if key in OBSERVED:
+        price, ram, storage, _, url, seen = newest(key)
+        later = price, ram, storage, seen, url
+    elif key in CATALOGUE_CHECKS:
+        price, ram, storage, _, pid = CATALOGUE_CHECKS[key]
+        later = price, ram, storage, checked_on(key), f"https://www.flipkart.com/-/p/-?pid={pid}"
+    elif (saved := (kept := _store_checks()).get(key) or kept.get(f"{key} 5g")) and saved[1] == "Flipkart":
+        later = saved[0], ref.get("ram_gb"), ref.get("storage_gb"), saved[2], ref.get("source_url")
+    if later and later[3] > (re.search(r"\d{4}-\d{2}-\d{2}", str(ref.get("checked_at") or "")) or [""])[0]:
+        return dict(card, research_budget_reference=dict(ref, reference_price_inr=later[0], ram_gb=later[1], storage_gb=later[2],
+                    checked_at=f"IST {later[3]} 00:00:00", retailer="Flipkart", source_url=later[4]))
     seen = OBSERVED.get(card.get("model_key"))
     if not seen or (seen[1], seen[2]) != (ref.get("ram_gb"), ref.get("storage_gb")):
         return card

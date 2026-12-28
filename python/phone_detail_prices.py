@@ -29,14 +29,14 @@ SECTION = 'id="cw-dated-phone-prices"'
 # Keep the separate date of any older OEM row when adding a retailer check.
 DIRECT_RECHECKS = {
     "samsung-galaxy-f16-5g": (
-        "4 GB / 128 GB · Vibing Blue", 12499,
-        "https://www.flipkart.com/hi/samsung-galaxy-f16-5g-vibing-blue-128-gb/p/itm21ffc210450ff", "2026-12-25"),
+        "4 GB / 128 GB · Bling Black", 12499,
+        "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1", "2026-12-28"),
     "samsung-galaxy-f70e-5g": (
         "4 GB / 128 GB · Spotlight Blue", 17999,
-        "https://1.www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?ov_redirect=true", "2026-12-25"),
+        "https://1.www.flipkart.com/samsung-galaxy-f70e-5g-spotlight-blue-128-gb/p/itmfe8b93b7695f6?ov_redirect=true", "2026-12-28"),
     "vivo-t4x-5g": (
         "8 GB / 128 GB · Pronto Purple", 18999,
-        "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", "2026-12-25"),
+        "https://www.flipkart.com/vivo-t4x-5g-pronto-purple-128-gb/p/itm017656bdd097b", "2026-12-28"),
 }
 
 F16_UPDATE = "https://news.samsung.com/in/samsung-launches-galaxy-f16-5g-with-segment-leading-features-in-india"

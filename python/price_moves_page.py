@@ -20,7 +20,7 @@ from python.indexed_route_prices import CANDIDATES, seen_on
 from python.phone_detail_prices import load as detail_prices
 from python.phone_fact_pages import NS, SITE, _shell, day, host, rupees
 from python.phone_guides import _BUDGET_PUBLIC_CHECKS
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS, checked_on
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKED, CHECKS, checked_on, recheck_of
 from python.product_launch_prices import load_prices
 from python.under_30k_picks import checked
 
@@ -62,7 +62,7 @@ def rows() -> list[dict]:
     a06 = launches["Galaxy A06 5G"]
     price, ram, storage, _colour = _BUDGET_PUBLIC_CHECKS[A06_PID]
     out.append({"name": "Samsung Galaxy A06 5G", "memory": f"{ram}/{storage} GB", "year": 2025, "launch": next(v["inr"] for v in a06["variants"] if _memory(v["label"]) == (ram, storage)),
-                "launch_url": a06["source"], "now": price, "store": "Flipkart", "now_url": f"https://www.flipkart.com/-/p/-?pid={A06_PID}", "date": "2026-12-20"})
+                "launch_url": a06["source"], "now": price, "store": "Flipkart", "now_url": f"https://www.flipkart.com/-/p/-?pid={A06_PID}", "date": recheck_of(A06_PID)[1]})
     for model, (_slug, launch, source, offers) in CANDIDATES.items():
         if model == "Galaxy A36 5G":
             continue

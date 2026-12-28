@@ -26,22 +26,20 @@ def amazon_url(asin):
 
 CANDIDATES = {
     "Galaxy A36 5G": ("samsung-galaxy-a36-5g", 32999, SAMSUNG, (
-        ("Flipkart", "Dark Blue", 29999, "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056"),)),
+        ("Flipkart", "Awesome Lavender", 29999, "https://www.flipkart.com/-/p/-?pid=MOBHRGKEMKNPSZ8N"),)),
     "Galaxy A56 5G": ("samsung-galaxy-a56-5g", 41999, SAMSUNG, (
-        ("Flipkart", "Awesome Olive", 34239, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
+        ("Flipkart", "Awesome Olive", 34188, "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c"),)),
     "vivo T4x 5G": ("vivo-t4x-5g", 14999, VIVO, (
         ("vivo India e-store", "Pronto Purple", 19499, "https://shop.vivo.com/in/product/10303?skuId=19139"),)),
     "realme P3 5G": ("realme-p3-5g", 17999, REALME, (
-        ("Flipkart", "Space Silver", 16999, "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8"),)),
+        ("Flipkart", "Comet Grey", 16999, "https://www.flipkart.com/realme-p3-5g-comet-grey-128-gb/p/itm69060f73d27e8?pid=MOBHAYN57PEGJ98C"),)),
 }
 # Listings seen again after the first check on 21 Dec 2026.
 SEEN_AGAIN = dict.fromkeys((
-    "https://www.flipkart.com/samsung-galaxy-a36-5g-dark-blue-128-gb/p/itm2efbf47502056",
+    "https://www.flipkart.com/-/p/-?pid=MOBHRGKEMKNPSZ8N",
     "https://www.flipkart.com/samsung-galaxy-a56-5g-awesome-olive-128-gb/p/itm81265b7c9602c",
-    "https://www.flipkart.com/realme-p3-5g-space-silver-128-gb/p/itm69060f73d27e8",
-), "2026-12-25")
-SEEN_AGAIN.update(dict.fromkeys((
-    "https://www.flipkart.com/product/p/itmba6549a957d84", "https://www.flipkart.com/product/p/itm09d67ebe5ea27"), "2026-12-24"))
+    "https://www.flipkart.com/realme-p3-5g-comet-grey-128-gb/p/itm69060f73d27e8?pid=MOBHAYN57PEGJ98C",
+    "https://www.flipkart.com/product/p/itmba6549a957d84", "https://www.flipkart.com/product/p/itm09d67ebe5ea27"), "2026-12-28")
 
 
 def seen_on(url):
@@ -198,7 +196,7 @@ def k14x(hindi):
 def tv75(hindi):
     evidence = (
         ("Xiaomi L75MC-IN", (
-            ("Flipkart", 98843, "https://www.flipkart.com/product/p/itmba6549a957d84"),
+            ("Flipkart", 99375, "https://www.flipkart.com/product/p/itmba6549a957d84"),
             ("Xiaomi India", 99999, "https://www.mi.com/in/product/xiaomi-tv-s-mini-led-series/buy/?gid=4224101095"),
         )),
         ("Xiaomi L75MB-APIN", (

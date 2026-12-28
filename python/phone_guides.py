@@ -7,6 +7,7 @@ from math import isfinite
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
+from python.phone_public_price_checks import PID_RECHECKED_ON, recheck_of
 from python.page_feedback import markup as feedback_markup
 from xml.etree import ElementTree as ET
 
@@ -123,14 +124,14 @@ def _observed_phone_rows(destination):
     return observed
 
 
-# Exact Flipkart public base price observations checked 20 December IST.
+# Exact Flipkart public base prices seen on 20 December IST, or on the later day in recheck_of.
 # Used only in dated budget-band cards; never edits the stock/API archive.
 _BUDGET_PUBLIC_CHECKS = {
     "MOBH9AS4FA5RUHSY": (13999, 4, 128, "Lit Violet"),
-    "MOBH9YKVEHBDSPCF": (15232, 4, 64, "Light Gray"),
+    "MOBH9YKVEHBDSPCF": (15195, 4, 64, "Light Gray"),
     "MOBHDEYCZHZJWCNH": (14935, 4, 64, "Blazing Black"),
     "MOBHHH5TUZSFP75H": (17499, 4, 128, "Champagne Gold"),
-    "MOBHHTAUEZHBNGAQ": (16999, 4, 128, "Blitz Blue"),
+    "MOBHHTAUEZHBNGAQ": (16788, 4, 128, "Blitz Blue"),
     "MOBHNSAGKCHVH7ST": (9299, 3, 64, "Kolar Gold"),
     "MOBHPSCQMYZADJ7Z": (14479, 4, 64, "Regal Gold"),
     "MOBHQDF4A4MWA6EE": (10499, 4, 64, "Deccan Grey"),
@@ -149,9 +150,23 @@ def budget_public_price(price, offer, row, link):
     if (not observed or observed.group() > "2026-12-13" or row.get("ram_gb") != ram
             or row.get("storage_gb") != storage or str(row.get("color", "")).casefold() != color.casefold()):
         return price, offer, link
-    original = dict(offer, observed_at="2026-12-20T21:02:00+05:30", price=current)
+    later = recheck_of(sku)
+    original = dict(offer, observed_at=(later[1] if later else "2026-12-20") + "T21:02:00+05:30", price=current)
     original.pop("availability", None)
     return float(current), original, f"https://www.flipkart.com/-/p/-?pid={sku}"
+
+
+def reopened(rows):
+    """The same listings with the price of the day they were opened again; sold-out ones leave the list."""
+    out = []
+    for price, offer, row, card, link in rows:
+        later = recheck_of(str(offer.get("retailer_product_id", "")).strip())
+        if later and later[1] > str(offer.get("observed_at", ""))[:10]:
+            if later[0] is None:
+                continue
+            price, offer = float(later[0]), dict(offer, price=later[0], observed_at=later[1] + "T12:00:00+05:30")
+        out.append((price, offer, row, card, link))
+    return out
 
 
 def budget_band_preview(destination, guide, hindi=False, *, feature_guide=False):
@@ -268,7 +283,7 @@ def budget_lane_widgets(destination, guide, hindi=False):
     budget_match = re.fullmatch(r"phones-under-(\d+)", str(guide.get("slug", "")))
     if budget_match:
         caps = (int(budget_match[1]),)
-    observed = _observed_phone_rows(destination)
+    observed = reopened(_observed_phone_rows(destination))
     guide_slug = str(guide.get("slug", "")).casefold()
     camera_focus = guide_slug == "camera-phone-buying-guide"
     focus_terms = ("gaming", ("chipset", "processor", "snapdragon", "dimensity", "gpu")) if "gaming" in guide_slug else ("camera", ("camera", "ois", "telephoto", "periscope")) if "camera" in guide_slug else ("battery", ("battery", "charging", "mah")) if "battery" in guide_slug or "charging" in guide_slug else ("5g", ("5g", "network")) if "5g" in guide_slug else ("phone", ())
@@ -293,6 +308,8 @@ def budget_lane_widgets(destination, guide, hindi=False):
         elif focus_terms[0] == "camera":
             candidates = [row for row in candidates if relevance(row[3]) > 0]
         candidates = [row for row in candidates if row[3].get("model_key") not in used_model_keys]
+        # A listing opened again lately beats an older one with more matching words.
+        candidates = [row for row in candidates if str(row[1].get("observed_at", ""))[:10] >= PID_RECHECKED_ON] or candidates
         if candidates:
             price, offer, row, card, link = sorted(candidates, key=lambda item: (relevance(item[3]), item[0]), reverse=True)[0]
             if previous_pick == (card.get("model_key"), price):

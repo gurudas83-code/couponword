@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, SOLD_OUT, SOLD_OUT_ON
+from python.phone_public_price_checks import CATALOGUE_CHECKS, CHECKS, SOLD_OUT, sold_out_on
 from python.product_launch_prices import load_prices
 
 # Hindi "not confirmed" label -> the recorded fact that answers it.
@@ -107,7 +107,8 @@ def price_extras(root: Path) -> dict[str, dict]:
         if key in directory:
             result.setdefault(directory[key]["url"], {})["listing"] = (amount, f"https://www.flipkart.com/-/p/-?pid={pid}")
     for key, listing in SOLD_OUT.items():
-        result.setdefault(directory[key]["url"], {})["sold"] = (*listing, SOLD_OUT_ON)
+        if key in directory:
+            result.setdefault(directory[key]["url"], {})["sold"] = (*listing, sold_out_on(key))
     return result
 
 

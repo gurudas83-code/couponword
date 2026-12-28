@@ -5,7 +5,7 @@ import re
 from urllib.parse import urlsplit
 
 from python import under_30k_picks as picks
-from python.fiveg_30000_evidence import FLIPKART, OBSERVED, VERIFIED_CELLS, link
+from python.fiveg_30000_evidence import OBSERVED, VERIFIED_CELLS, link, newest, seen_day
 
 # Editorial chipset classes, not benchmark scores. Everything uses the same
 # thresholds; scores are not inherited from the prior seven-row ranking.
@@ -48,10 +48,8 @@ def price_observation(card):
     if newer:
         return newer
     if key in OBSERVED:
-        amount, ram, storage, colour, path = OBSERVED[key]
-        url = (FLIPKART + "realme-narzo-100x-5g-flash-orange-128-gb/p/itm66836fc8ecc5e"
-               if key == "realme|narzo 100x 5g midnight" else FLIPKART + path)
-        return amount, ram, storage, colour, "13 Dec 2026", "Flipkart", url
+        amount, ram, storage, colour, url, seen = newest(key)
+        return amount, ram, storage, colour, seen_day(seen), "Flipkart", url
     r = card.get("research_budget_reference") or {}
     amount, ram, storage, url = (r.get(x) for x in
                                 ("reference_price_inr", "ram_gb", "storage_gb", "source_url"))

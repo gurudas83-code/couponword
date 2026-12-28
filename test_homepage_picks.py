@@ -157,14 +157,14 @@ class HomepageLayoutTests(HomepagePicksTests):
             "reference_price_inr": 27999, "retailer": "Flipkart", "checked_at": "2026-11-19",
             "ram_gb": 6, "storage_gb": 128}}
         updated = with_exact_home_listing(original)["research_budget_reference"]
-        self.assertEqual(updated["checked_at"], "2026-12-24")
+        self.assertEqual(updated["checked_at"], "2026-12-28")
         self.assertEqual(updated["home_verified_color"], "Cosmic Green")
         self.assertIn("pid=MOBHQC8ZMRCP62TS", updated["home_verified_source"])
         self.assertNotIn("availability", updated)
-        for day, expected in (("2026-12-22", "2026-12-24"), ("2026-12-25", "2026-12-25")):
+        for day, expected in (("2026-12-26", "2026-12-28"), ("2026-12-29", "2026-12-29")):
             dated = {**original, "research_budget_reference": {**original["research_budget_reference"], "checked_at": day}}
             self.assertEqual(with_exact_home_listing(dated)["research_budget_reference"]["checked_at"], expected)
-        for change in ({"checked_at": "2026-12-25"}, {"ram_gb": 8}, {"retailer": "Croma"}):
+        for change in ({"checked_at": "2026-12-29"}, {"ram_gb": 8}, {"retailer": "Croma"}):
             untouched = dict(original, research_budget_reference=dict(original["research_budget_reference"], **change))
             self.assertIs(with_exact_home_listing(untouched), untouched)
 

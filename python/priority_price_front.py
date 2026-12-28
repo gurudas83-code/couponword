@@ -14,12 +14,10 @@ from python.product_store_offer_notes import load as store_notes, notes_html
 CSS = '<link rel="stylesheet" href="/assets/cw-front-prices.css?v=20261225">'
 FRONT = 'id="cw-front-prices"'
 DAY = '2026-12-21'
-RECHECK = '2026-12-25'
-API_DAY = '2026-12-24'
-AWAY = 'Not in stock for PIN 110001 on 24 Dec'
+RECHECK = '2026-12-28'
 STOCK = 'In stock when checked'
 OEM_OUT = 'OEM listing marked out of stock'
-HINDI = {AWAY: 'PIN 110001 पर 24 दिसंबर को स्टॉक नहीं था', STOCK: 'जाँच के समय स्टॉक में था',
+HINDI = {STOCK: 'जाँच के समय स्टॉक में था',
          OEM_OUT: 'कंपनी की लिस्टिंग पर स्टॉक नहीं था'}
 
 # Store label, exact colour/variant, amount, listing URL, check date.
@@ -39,27 +37,27 @@ T4X = ("vivo T4x 5G", "", [
             "https://shop.vivo.com/in/product/10303?skuId=19139", condition=OEM_OUT),
 ])
 P3 = ("realme P3 5G", "", [
-    listing("Flipkart", "8 GB / 128 GB · Space Silver", 16999, CANDIDATES["realme P3 5G"][3][0][3], RECHECK, AWAY),
+    listing("Flipkart", "8 GB / 128 GB · Comet Grey", 16999, CANDIDATES["realme P3 5G"][3][0][3], RECHECK, STOCK),
     amazon("8 GB / 128 GB · Space Silver", AMAZON["realme P3 5G"][1]),
 ])
 NARZO100L = ("realme NARZO 100 Lite 5G", "", [
-    listing("Flipkart", "4 GB / 64 GB · Frost Silver", 15140, "https://www.flipkart.com/-/p/-?pid=MOBHMZ3SPJZGNYQR", RECHECK, "PIN 110001"),
-    listing("Flipkart", "4 GB / 128 GB · Frost Silver", 16670, "https://www.flipkart.com/-/p/-?pid=MOBHMZ3UF6EHPUSW", RECHECK, "PIN 110001"),
+    listing("Flipkart", "4 GB / 64 GB · Frost Silver", 15140, "https://www.flipkart.com/-/p/-?pid=MOBHMZ3SPJZGNYQR", RECHECK),
+    listing("Flipkart", "4 GB / 128 GB · Frost Silver", 16666, "https://www.flipkart.com/-/p/-?pid=MOBHMZ3UF6EHPUSW", RECHECK),
     amazon("4 GB / 128 GB · Frost Silver", "B0GTRHJYYF"),
 ])
 POCO = ("POCO X7 Pro 5G", "", [
     listing("Flipkart", "8 GB / 256 GB · Obsidian Black", 23999,
-            "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb", RECHECK, AWAY),
+            "https://www.flipkart.com/poco-x7-pro-5g-obsidian-black-256-gb/p/itm83a82908d7dbb", RECHECK, STOCK),
     amazon("8 GB / 256 GB · Nebula Green", "B0DT9TGGTT"),
 ])
 M17E = ("Samsung Galaxy M17e 5G", "", [
-    listing("Flipkart", "6 GB / 128 GB · Blitz Blue", 19364,
-            "https://www.flipkart.com/samsung-galaxy-m17e-blitz-blue-128-gb/p/itm673a019f689ae", RECHECK),
+    listing("Flipkart", "4 GB / 128 GB · Blitz Blue", 16788,
+            "https://www.flipkart.com/-/p/-?pid=MOBHHTAUEZHBNGAQ", RECHECK),
     amazon("6 GB / 128 GB · Vibe Violet", "B0GN1NNYXF"),
 ])
 LAVA = ("Lava Bold N2 Lite", "", [
     listing("Flipkart", "3 GB / 64 GB · Kolar Gold", 9299,
-            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", API_DAY),
+            "https://www.flipkart.com/-/p/-?pid=MOBHNSAGKCHVH7ST", RECHECK),
     amazon("3 GB / 64 GB · Kolar Gold", "B0GPXTY8V5"),
 ])
 EB12 = ("OnePlus Buds Pro 3 · Midnight Opus", "", [
