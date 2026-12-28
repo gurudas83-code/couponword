@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from python.index_focus import HELD_FOLDERS, OLD_HINDI_PHONES, SITE, SUCCESSORS, TOPICS, _by_band, _memory, last_changed, releasable
+from python.index_focus import HELD_FOLDERS, SITE, SUCCESSORS, TOPICS, _by_band, _memory, last_changed, releasable
 
 PUBLIC = Path(__file__).resolve().parent / "public"
 
@@ -38,7 +38,7 @@ class Built(unittest.TestCase):
                 self.assertNotEqual(re.search(r"<h2>.*?</h2>", a).group(0), re.search(r"<h2>.*?</h2>", b).group(0))
 
     def test_old_addresses_reach_a_finished_page_in_one_step(self):
-        for old in [*SUCCESSORS, *(f"/hi/phones/{n}/" for n in OLD_HINDI_PHONES)]:
+        for old in SUCCESSORS:
             page = PUBLIC / old.strip("/") / "index.html" if old.endswith("/") else PUBLIC / old.strip("/")
             new = re.search(r'content="0; url=([^"]+)"', page.read_text("utf-8")).group(1)
             self.assertNotIn('http-equiv="refresh"', (PUBLIC / new.strip("/") / "index.html").read_text("utf-8"))
