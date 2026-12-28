@@ -816,7 +816,7 @@ def accessories(root: Path) -> int:
         by = f'<p>Reviewed <time datetime="{seen}">{day(seen, False)}</time>.</p>'
         block = f'<section class="cw-ua" id="fit">{body}</section>' + facts.group(0).replace("Specifications and evidence", f"{name}: maker specifications") + by
         markup = markup[:meta.start()] + block + markup[end:]
-        markup = re.sub(r'(<figure class="cr-product-art"><img\b[^>]*?) alt=""', lambda m: f'{m.group(1)} alt="Drawing of the product type, not a photo of the {esc(name)}"', markup, count=1)
+        markup = re.sub(r'(<figure class="cr-product-art"[^>]*><img\b[^>]*?) alt=""', lambda m: f'{m.group(1)} alt="Drawing of the product type, not a photo of the {esc(name)}"', markup, count=1)
         path.write_text(markup.replace("</head>", CSS + "</head>", 1), "utf-8")
     return len(ACCESSORIES)
 

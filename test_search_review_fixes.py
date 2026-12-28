@@ -56,6 +56,8 @@ class SearchReviewFixes(unittest.TestCase):
             self.assertEqual(crumbs(markup)[:len(trail)], trail)
             self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", markup)[1]), 65)
             self.assertNotIn("No commissioned testing", markup)
+            if "earbuds-20" not in route:
+                self.assertRegex(markup, r'<figure class="cr-product-art"[^>]*><img[^>]* alt="Drawing of [^"]+"')
         self.assertEqual(page("/accessories/oneplus-buds-3/").count("not tested these products"), 1)
 
     def test_every_earbud_has_a_price_that_says_what_it_is(self):
