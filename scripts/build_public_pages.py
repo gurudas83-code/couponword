@@ -951,6 +951,8 @@ def build(output: Path) -> Path:
     print("Hindi homepage budget table:", publish_hindi_home(output))
     from python.page_tidy import publish as tidy_pages
     print("Pages tidied:", tidy_pages(output))
+    from scripts.guide_daily import publish as publish_guide_watch
+    publish_guide_watch(output)
     _validate_public_content(output)
     return output
 

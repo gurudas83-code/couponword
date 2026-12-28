@@ -77,7 +77,12 @@ def collect(root: Path) -> list[dict]:
     for route, note in PRIORITY_BOXES.items():
         add(by_url.get(route), [i[0] for i in note["included"]], [], note["source"])
     exact = {key: route for route, (key, *_rest) in STANDALONE.items()}
-    for key, note in json.loads(DATA.read_text("utf-8")).items():
+    notes = json.loads(DATA.read_text("utf-8"))
+    # Apple India gives the same box contents across iPhone 16e capacities.
+    # Do not infer a match from name prefixes (e.g. Pro vs Pro Max).
+    if notes.get("apple|iphone 16e 256gb") == notes.get("apple|iphone 16e iphone se 4") and "apple|iphone 16e 256gb" in notes:
+        notes.setdefault("apple|iphone 16e", notes["apple|iphone 16e 256gb"])
+    for key, note in notes.items():
         phone = by_url.get(exact.get(key, "")) or by_key.get(_key(key.split("|")[-1] if key.startswith("exact|") else key.replace("|", " ")))
         add(phone, [i[0] for i in note.get("included", [])], [i[0] for i in note.get("excluded", [])], note.get("source"))
     for key, card in _cards(root).items():

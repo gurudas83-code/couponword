@@ -100,6 +100,13 @@ def check_room_tools(page, url, width):
         overflow = page.locator(".tv-room").evaluate_all(
             "els => els.filter(e => e.scrollWidth > e.clientWidth + 2).map(e => e.id)")
         assert not overflow, (width, path, overflow)
+    if width == 390:
+        original = page.viewport_size
+        try:
+            page.set_viewport_size({"width": 360, "height": 800})
+            check_six_guides(page, url, 360)
+        finally:
+            page.set_viewport_size(original)
     check_six_guides(page, url, width)
     print(f"PASS {width}px TV routes, room geometry, showroom checklist, power costs and comparison")
 
@@ -124,6 +131,8 @@ def check_six_guides(page, url, width):
         page.goto(url + path + "#box-samsung-galaxy-f05")
         page.wait_for_selector("#box-match h3", timeout=5000)
         assert "F05" in page.locator("#box-match h3").inner_text()
+        assert page.locator("#box-match a").first.get_attribute("href").startswith("/")
+        assert not page.locator("#box-result").evaluate("el => el.scrollWidth > el.clientWidth + 2")
         page.locator("#cb-phone").fill("9499")
         page.locator("#cb-extra").fill("599")
         assert "10,098" in page.locator("#cb-total").inner_text()
