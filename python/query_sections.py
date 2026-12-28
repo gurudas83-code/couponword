@@ -22,6 +22,7 @@ CSS = """<style>.cwq{font-feature-settings:"calt" 0;margin:26px 0;color:#142d42;
 .cwq h3{font-size:1.06rem;margin:1.1rem 0 .4rem;color:#10283f}.cwq p{margin:.45rem 0}.cwq a{color:#0b5a8a}.cwq small{color:#465a6d;font-size:.84rem}
 .cwq table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:.95rem}.cwq :is(th,td){padding:.55rem .5rem;border:1px solid #d3dfe9;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;color:#142d42}
 .cwq thead th{background:#eaf1f8}.cwq thead th:first-child{width:30%}.cwq ul,.cwq ol{padding-left:1.25rem}.cwq li{margin:.3rem 0}
+.cwq-wide{overflow-x:auto}.cwq-wide table{min-width:560px}.cwq-wide td{overflow-wrap:normal}
 .cwq-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.cwq-nav a{padding:.5rem .8rem;border:1px solid #b9cbdc;border-radius:999px;background:#fff;text-decoration:none;font-size:.92rem}</style>"""
 
 
@@ -529,7 +530,7 @@ def bud_table(pg, names, first=()):
         anc = s.get("Claimed ANC depth") or ("No" if "No" in s.get("Noise cancelling (ANC)", "") else "Yes")
         life = f'{s["Earbuds alone, ANC on"]} on' if s.get("Earbuds alone, ANC on") else (s.get("Playback (AAC, 50% volume)", "–").split(" buds")[0].replace("Up to ", "") if "buds only" in s.get("Playback (AAC, 50% volume)", "") else "–")
         rows.append((pg.link(b), price, escape(anc), escape(life), escape(s.get("IP rating", "–").split(" (")[0])))
-    return table(("Earbuds", "Price", "Noise cancelling", "One charge, ANC", "Water"), rows)
+    return ('<div class="cwq-wide" tabindex="0" role="region" aria-label="Earbuds compared, scroll sideways">' + table(("Earbuds", "Price", "Noise cancelling", "One charge, ANC", "Water"), rows) + "</div>")
 
 
 def buds_pro(pg):
