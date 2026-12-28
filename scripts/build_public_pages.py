@@ -937,6 +937,8 @@ def build(output: Path) -> Path:
     print("Most-searched questions answered:", publish_search_questions(output))
     from python.query_sections import publish as publish_query_sections
     print("Search questions answered on indexed pages:", publish_query_sections(output))
+    from python.main_pages import publish as publish_main_pages
+    print("Main hub pages that answer first:", publish_main_pages(output))
     from python.phone_page_consistency import publish as publish_phone_consistency
     print("Phone pages with contradicting lines corrected:", publish_phone_consistency(output))
     # Last: the same short, tap-to-open layout on every phone page.
@@ -945,6 +947,8 @@ def build(output: Path) -> Path:
     # The homepage in the same tap-to-open boxes, once all its parts are final.
     from python.home_boxes import publish as publish_home_boxes
     print("Homepage boxes:", publish_home_boxes(output))
+    from python.main_pages import publish_hindi_home
+    print("Hindi homepage budget table:", publish_hindi_home(output))
     from python.page_tidy import publish as tidy_pages
     print("Pages tidied:", tidy_pages(output))
     _validate_public_content(output)
