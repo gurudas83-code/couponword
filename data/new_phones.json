@@ -425,51 +425,6 @@
           "https://in.nothing.tech/products/phone-4c?Color=Blue"
         ]
       ]
-    },
-    {
-      "name": "vivo Y32 5G",
-      "brand": "vivo",
-      "maker_url": "https://shop.vivo.com/in/product/10396",
-      "checked_on": "2026-12-29",
-      "specs": {
-        "Processor": "Snapdragon 4 Gen 2",
-        "Display": "6.87-inch LCD, 1592 × 720, 120 Hz",
-        "Battery": "8000 mAh typical",
-        "Main camera": "50 MP",
-        "Rear cameras": "50 MP main + 2 MP",
-        "Front camera": "8 MP",
-        "Wired charging": "44 W",
-        "Ingress protection": "IP68 / IP69",
-        "RAM and storage": "4 GB + 128 GB or 6 GB + 128 GB; microSD card in the second SIM slot",
-        "Network": "5G",
-        "5G bands": "n1/n3/n5/n8/n28B/n38/n40/n41/n66/n77/n78",
-        "Wi-Fi and Bluetooth": "2.4 GHz and 5 GHz Wi-Fi; Bluetooth 5.1",
-        "Fingerprint": "On the side",
-        "Size and weight": "169.55 × 79.20 × 8.69 mm, 229 g (Twilight Purple); 169.55 × 79.20 × 8.79 mm, 230 g (Sunlight Gold)",
-        "Colours": "Twilight Purple, Sunlight Gold",
-        "Software": "OriginOS 6",
-        "In the box": "Phone, charger, USB cable, eject tool, phone case, protective film (applied), warranty card"
-      },
-      "buy": [
-        "You want a very big battery: vivo lists 8000 mAh with 44 W charging, and the charger is in the box.",
-        "You want a large 6.87-inch screen with a 120 Hz refresh rate."
-      ],
-      "skip": [
-        "You want a sharp Full HD screen. This one is 1592 × 720.",
-        "You want an ultrawide or zoom camera. vivo lists a 50 MP main camera and a 2 MP second camera."
-      ],
-      "faqs": [
-        [
-          "Is the charger in the box?",
-          "Yes. vivo India lists the phone, charger, USB cable, a case and an applied screen film.",
-          "https://shop.vivo.com/in/product/10396"
-        ],
-        [
-          "Can I use a memory card?",
-          "Yes. The second slot takes either a nano SIM or a microSD card, so you cannot use two SIMs and a card together.",
-          "https://shop.vivo.com/in/product/10396"
-        ]
-      ]
     }
   ]
 }
