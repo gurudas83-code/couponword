@@ -66,7 +66,7 @@ TARGETS = (
     Target("LG", ("desk", "size"), "OLED42C6PLA"),
     Target("Samsung", ("desk", "size"), "UA43UE81AFULXL"),
     Target("LG", ("desk", "size"), "OLED48C6PLA", "322607"),
-    Target("Samsung 25W", ("charger",), "EP-T2510NBNGIN", "306615"),
+    Target("Samsung 25W", ("charger",), "EP-T251NBNGIN", "306615"),
     Target("LG", ("desk",), "OLED42C54LA"),
     Target("TCL", ("size",), "55C6K"),
     Target("LG", ("size",), "OLED55C6PLA"),
@@ -165,6 +165,8 @@ def identity(target, store, item):
         return False
     code = words(target.code).replace(" ", "")
     title = label + " " + words(item.get("model_code", ""))
+    if target.croma == "306615" and re.search(r"\bep *t\d", title) and code not in title.replace(" ", ""):
+        return False
     if re.search(r"\b" + " *".join(code) + r"\b", title):
         return True
     # Only the two previously reviewed India item IDs may use short Croma titles.

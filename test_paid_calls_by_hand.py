@@ -102,6 +102,13 @@ class SixGuides(unittest.TestCase):
         self.assertFalse(watch.identity(tv, "Amazon", dict(id="ABCD012345", name="LG TV OLED48C6PLA")))
         self.assertFalse(watch.identity(tv, "Amazon", dict(id="ABCD012345", name="LG OLED42C6PLA remote control")))
 
+    def test_croma_adapter_does_not_accept_a_different_model_number(self):
+        target = next(t for t in watch.TARGETS if t.croma == "306615")
+        item = dict(id="306615", name="Samsung 25W Type C Fast Charger Adapter Only PD 3 PPS Black")
+        self.assertTrue(watch.identity(target, "Croma", dict(item, model_code="EP-T251NBNGIN")))
+        self.assertFalse(watch.identity(target, "Croma", dict(item, name=item["name"]+" EP-T2510NBNGIN")))
+        self.assertFalse(watch.identity(target, "Croma", dict(item, id="306616")))
+
     def test_dates_and_visibility(self):
         client = Mock(pincode=watch.PIN)
         t = watch.TARGETS[0]

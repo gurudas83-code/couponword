@@ -74,6 +74,14 @@ def collect(root: Path) -> list[dict]:
                 continue
             packs[phone["u"]] = phone, state, "", source
 
+    # India box lists read 29 Dec 2026. Both list a C-C cable, neither says
+    # whether a wall adapter is included. Never turn that silence into "no".
+    for name, url in (
+        ("Nothing Phone (3a)", "https://in.nothing.tech/products/phone-3a?Colour=Black"),
+        ("Nothing Phone (3a) Pro", "https://in.nothing.tech/products/phone-3a-pro?Colour=Grey"),
+    ):
+        add(by_key.get(_key(name)), ["Nothing Cable (c-c)"], [], url)
+
     for route, note in PRIORITY_BOXES.items():
         add(by_url.get(route), [i[0] for i in note["included"]], [], note["source"])
     exact = {key: route for route, (key, *_rest) in STANDALONE.items()}
@@ -167,6 +175,9 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
             context = ' data-box-pin="110001"'
         info = PACKS.get(phone["n"])
         proof = info[3 if hi else 2] if info else ""
+        if r["state"] == "unlisted" and r["source"].startswith("https://in.nothing.tech/"):
+            proof = t("Nothing India lists a USB-C to USB-C cable. Confirm the adapter for your exact pack.",
+                      "Nothing India ने USB-C से USB-C केबल लिखी है। अपने पैक में अडैप्टर की पुष्टि करें।")
         return (f'<span id="{anchor(phone["n"])}" data-box-state="{r["state"]}" data-box-price="{amount}"{context} '
                 f'data-box-proof="{esc(proof)}" data-box-limit="{esc(phone["s"].get("w") or "")}">'
                 f'{_link(root, phone, hi)}</span>')
@@ -232,11 +243,15 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
 
     def current(r):
         phone = r["phone"]
-        return (phone.get("p") and not phone.get("o") and
-                0 <= (date.today() - date.fromisoformat(phone["p"][2])).days <= 7)
+        if phone["n"] in pins:
+            return pins[phone["n"]][0]
+        if (phone.get("p") and not phone.get("o") and
+                0 <= (date.today() - date.fromisoformat(phone["p"][2])).days <= 7):
+            return phone["p"][0]
+        return ""
 
     for low, high in BANDS:
-        group = [line(r) for r in yes if current(r) and low <= r["phone"]["p"][0] < high]
+        group = [line(r) for r in yes if (amount := current(r)) and low <= amount < high]
         if group:
             name = (t(f"Under {rupees(high)}", f"{rupees(high)} से कम") if not low else t(f"Above {rupees(low)}", f"{rupees(low)} से ऊपर") if high > 10 ** 7 else f"{rupees(low)}–{rupees(high)}")
             out += f"<h3>{name}</h3>" + _table(head, group, name)

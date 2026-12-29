@@ -121,11 +121,14 @@ def check_six_guides(page, url, width):
     for path in ("hi/guides/charger-in-box/", "guides/charger-in-box/"):
         page.goto(url + path, wait_until="domcontentloaded")
         q = page.locator("#cb-find")
-        for name, hit in (("A-56","A56"), ("A 56","A56"), ("F05", "F05"),
+        for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"),
                           ("Lava Bold N2 Lite", "N2 Lite"), ("रेडमी A3x","A3x"),
-                          ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a")):
+                          ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
             q.fill(name)
             assert hit in page.locator("#box-match h3").inner_text(timeout=4000), (path,name)
+            if name.startswith("Nothing"):
+                assert "USB-C" in page.locator("#box-match").inner_text()
+                assert not page.locator("#cb-extra").input_value()
         q.fill("unlisted-test-phone")
         assert not page.locator("#box-result").is_visible()
         page.goto(url + path + "#box-samsung-galaxy-f05")
@@ -143,6 +146,11 @@ def check_six_guides(page, url, width):
     page.goto(url + "hi/seo/phones-under-10000.html", wait_until="domcontentloaded")
     if "PIN 110001" in page.locator("#bp-proof").inner_text():
         assert page.locator("#bp-phone").input_value() == page.locator("#bp-model option:checked").get_attribute("data-amount")
+    for model in ("samsung-galaxy-f05", "redmi-a3x", "lava-bold-n2-lite"):
+        anchor = "box-" + model
+        page.locator("#bp-model").select_option(anchor)
+        assert page.locator("#bp-link").get_attribute("href") == "/hi/guides/charger-in-box/#" + anchor
+    page.locator("#bp-model").select_option("box-samsung-galaxy-f05")
     page.locator("#bp-phone").fill("9499")
     page.locator("#bp-extra").fill("501")
     page.locator("#bp-delivery").fill("0")
@@ -156,12 +164,39 @@ def check_six_guides(page, url, width):
     assert "ऊपर" not in total.inner_text()
     page.goto(url + "hi/tvs/tv-size-calculator/", wait_until="domcontentloaded")
     assert "10 फ़ुट पर 65 इंच" in page.locator(".tv-short-answer").inner_text()
-    for feet, inches, diagonal in [(5, 9, 42), (6, 6, 48), (8, 0, 55), (10, 0, 65)]:
+    from urllib.parse import unquote
+    for feet, inches, diagonal in [(5, 9, 42), (6, 0, 43), (6, 6, 48), (8, 0, 55), (9, 0, 65), (12, 0, 85), (10, 0, 65)]:
         page.locator("#distance").fill(str(feet))
         page.locator("#cw-inches").fill(str(inches))
         assert str(diagonal) in page.locator("#recommended").inner_text()
+        jump = page.locator("#cw-jump").get_attribute("href")
+        if diagonal != 85:
+            dest = "42-inch/#cw-42-compare" if diagonal == 48 else f"{diagonal}-inch/"
+            assert jump == "/hi/tvs/" + dest
     page.locator("#cw-use").select_option("films")
     assert "75" in page.locator("#tvSizeBadge").inner_text()
-    page.locator("#cw-inches").fill("12")
+    assert page.locator("#cw-jump").get_attribute("href") == "/hi/tvs/75-inch/"
+    share = unquote(page.locator("#cw-share").get_attribute("href"))
+    assert "/hi/tvs/tv-size-calculator/?utm_source=whatsapp&utm_medium=share&utm_campaign=tv_calculator_pilot" in share
+    # Constrained wall, impossible fit, room smaller than wall, empty and bad units.
+    wall = page.locator("#wallW")
+    wall.fill("4")
+    assert "32" in page.locator("#tvSizeBadge").inner_text()
+    assert page.locator("#cw-jump").get_attribute("href") == "/hi/tvs/32-inch/"
+    for value in ("3", "20"):
+        wall.fill(value)
+        assert not page.locator("#compare-result").is_visible()
+    wall.fill("10")
+    for distance, inches in [("", "0"), ("10", "12"), ("6.5", "2")]:
+        page.locator("#distance").fill(distance)
+        page.locator("#cw-inches").fill(inches)
+        assert not page.locator("#compare-result").is_visible()
+    page.locator("#distance").fill("10")
+    page.locator("#cw-inches").fill("0")
+    page.locator("#cw-budget").fill("-1")
     assert not page.locator("#compare-result").is_visible()
+    page.locator("#cw-budget").fill("1")
+    assert page.locator("#compare-result").is_visible()
+    assert page.locator("#cw-listings a").count() == 0
+    print(f"PASS {width}px 16 calculator cases, guide destinations and opt-in attribution link")
     print(f"PASS {width}px guide costs, aliases, box provenance, deep links and TV alternatives")

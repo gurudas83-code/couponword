@@ -890,10 +890,10 @@ def compare_42_prices(matches, lang):
     croma42c5 = "https://www.croma.com/lg-evo-ai-c5-106-cm-42-inch-oled-4k-ultra-hd-smart-webos-tv-with-dolby-vision-dolby-atmos-2025-model-/p/316884"
     rows = (
         ("LG OLED evo C6 42 · OLED42C6PLA", "LG India", lg42, "₹1,25,990", 19, "MRP ₹1,39,990; Buy Now shown", "MRP ₹1,39,990; Buy Now दिख रहा था"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 28, "Listing only. The store showed unavailable online.", "दाम दर्ज था। ऑनलाइन स्टॉक उपलब्ध नहीं दिखा।"),
-        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 22, "Lower, but not available for PIN 110001 then", "सस्ता, पर PIN 110001 पर तब उपलब्ध नहीं था"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 29, "Unavailable online. Standard installation and demo were listed as free. Check mount and extras separately.", "ऑनलाइन उपलब्ध नहीं था। सामान्य इंस्टॉलेशन और डेमो मुफ़्त दिखे। माउंट और अतिरिक्त काम का खर्च अलग जाँचें।"),
+        ("LG OLED evo C6 42 · OLED42C6PLA", "Reliance Digital", rd42, "₹1,19,990", 22, "Not available for PIN 110001 then", "PIN 110001 पर तब उपलब्ध नहीं था"),
         ("LG OLED evo C5 42 · OLED42C54LA", "Croma", croma42c5, "—", 19, "Marked discontinued", "बिक्री बंद दिखाई"),
-        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", 28, "The 48-inch size, for comparison", "48 इंच वाला, तुलना के लिए"),
+        ("LG OLED evo C6 48 · OLED48C6PLA", "Croma", croma48, "₹1,07,990", 29, "Not available for PIN 110001. Display price before bank or cart offers.", "PIN 110001 पर उपलब्ध नहीं था। यह बैंक और कार्ट ऑफ़र से पहले का दाम है।"),
     )
     when = lambda d: f'<time datetime="2026-12-{d}">' + T(lang, f"{d} Dec 2026", f"{d} दिसंबर 2026") + '</time>'
     heads = T(lang, ("Model", "Store", "Price", "Note"), ("मॉडल", "दुकान", "दाम", "नोट"))

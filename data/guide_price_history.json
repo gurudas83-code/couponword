@@ -71,6 +71,19 @@
         "2026-12-19": 107990,
         "2026-12-28": 107990
       }
+    },
+    {
+      "topic": "TV",
+      "item": "LG OLED48C6PLA · PIN 110001",
+      "store": "Croma",
+      "id": "322607",
+      "url": "https://www.croma.com/lg-evo-ai-121-cm-48-inch-3-star-oled-4k-ultra-hd-smart-webos-tv-with-ambient-filmmaker-mode-2026-model-/p/322607",
+      "seen": {
+        "2026-12-29": 107990
+      },
+      "availability": {
+        "2026-12-29": "unavailable"
+      }
     }
   ]
 }

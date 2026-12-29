@@ -11,18 +11,18 @@ from python.tv_retailer_quotes import retailer_quotes
 
 ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=2"></script>'
 
-# Reviewed 28 December 2026. A phone's input rating is NOT an adapter rating.
+# Reviewed 29 December 2026. A phone's input rating is NOT an adapter rating.
 # Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.
 PACKS = {
-    "Samsung Galaxy F05": ("no", "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f05-blue-64gb-sm-e055fdbdins/",
-        "Samsung India sells the 25 W adapter separately. Check the cable ends before reusing an adapter.",
-        "Samsung India के मुताबिक 25 W अडैप्टर अलग मिलेगा। पुराने चार्जर के लिए केबल के दोनों सिरे मिलाएँ।"),
+    "Samsung Galaxy F05": ("no", "https://www.samsung.com/in/multistore/in_1001/feature.SM-E055FDBDINS-R/",
+        "29 Dec 2026 · Twilight Blue 4/64 GB. Flipkart lists a USB-C to USB-C cable. Samsung India lists the 25 W adapter separately.",
+        "29 दिसंबर 2026 · Twilight Blue 4/64 GB। Flipkart पर USB-C से USB-C केबल दर्ज है। Samsung India के मुताबिक 25 W अडैप्टर अलग है।"),
     "Redmi A3x": ("yes", "https://www.mi.com/in/product/redmi-a3x/specs/",
-        "Xiaomi India lists an adapter and USB Type-C cable. The phone supports up to 10 W.",
-        "Xiaomi India की सूची में अडैप्टर और USB Type-C केबल हैं। फ़ोन 10 W तक लेता है।"),
+        "29 Dec 2026 · Xiaomi India lists an adapter and USB Type-C cable. The phone supports up to 10 W.",
+        "29 दिसंबर 2026 · Xiaomi India की सूची में अडैप्टर और USB Type-C केबल हैं। फ़ोन 10 W तक लेता है।"),
     "Lava Bold N2 Lite": ("yes", "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
-        "Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
-        "Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
+        "29 Dec 2026 · Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
+        "29 दिसंबर 2026 · Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
 }
 
 
@@ -45,6 +45,8 @@ def history(topic, hi):
             continue
         show = lambda v: "₹" + format_tv_price(v)
         name = escape(series["item"] + " · " + series["store"])
+        if series.get("availability", {}).get(str(checks[-1][0])) == "unavailable":
+            name += " · डिलीवरी उपलब्ध नहीं थी" if hi else " · delivery unavailable at check"
         url = escape(series["url"])
         lines = []
         for window in (30, 90):
@@ -67,12 +69,12 @@ def history(topic, hi):
 
 
 def adapter_example(hi):
-    if not 0 <= (date.today() - date(2026, 12, 28)).days <= 7:
+    if not 0 <= (date.today() - date(2026, 12, 29)).days <= 7:
         return ""
     url = "https://www.croma.com/samsung-25w-type-c-fast-charger-adapter-only-support-pd-3-pps-black-/p/306615"
-    link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung EP-T2510NBNGIN</a>'
-    return (f'<p class="cw-small">{link} • 28 दिसंबर 2026 को 25 W USB-C अडैप्टर ₹999 का दिखा। केबल अलग है। अपने फ़ोन का मानक, स्टॉक और डिलीवरी जाँच लें।</p>' if hi else
-            f'<p class="cw-small">{link} • 25 W USB-C adapter listed at ₹999 on 28 Dec 2026. Cable sold separately. Check compatibility, stock and delivery.</p>')
+    link = f'<a href="{url}" rel="nofollow noopener noreferrer">Croma · Samsung 25 W · 306615</a>'
+    return (f'<p class="cw-small">{link} • 29 दिसंबर 2026 को PIN 110001 पर USB-C PD PPS अडैप्टर ₹999 का दिखा। Croma का मॉडल नंबर EP-T251NBNGIN है। केबल साथ नहीं है। बॉक्स पर मॉडल मिलाएँ और डिलीवरी शुल्क अलग जाँचें।</p>' if hi else
+            f'<p class="cw-small">{link} • Croma listed the USB-C PD PPS adapter as EP-T251NBNGIN at ₹999 for PIN 110001 on 29 Dec 2026. No cable included. Verify the code on the box and check delivery charges.</p>')
 
 
 def box_panel(hi, phones, confirmed):

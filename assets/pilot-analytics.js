@@ -40,7 +40,7 @@
     var supplied = new URLSearchParams(window.location.search);
     var permitted = {
       utm_source: ['x', 'twitter', 'whatsapp', 'reddit', 'facebook', 'youtube', 'instagram'],
-      utm_medium: ['organic_social', 'referral'],
+      utm_medium: ['organic_social', 'referral', 'share'],
       utm_campaign: ['price_gap_pilot', 'tv_calculator_pilot', 'six_guides', 'box_check', 'budget_total']
     };
     Object.keys(permitted).forEach(function (name) {

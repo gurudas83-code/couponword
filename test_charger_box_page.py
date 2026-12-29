@@ -27,6 +27,8 @@ class Built(unittest.TestCase):
         for phone in ("Google Pixel 9a", "CMF Phone 1", "Apple iPhone 16e"):
             self.assertEqual(states[phone], "no")
         self.assertEqual(states["OnePlus 13"], "yes")
+        for name in ("Nothing Phone (3a)", "Nothing Phone (3a) Pro"):
+            self.assertEqual(states[name], "unlisted")
         for prefix in ("", "/hi"):
             markup = (PUBLIC / (prefix + ROUTE).strip("/") / "index.html").read_text("utf-8")
             self.assertNotIn("<!--cb:", markup)
