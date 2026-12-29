@@ -113,8 +113,8 @@ class SearchTrustHygiene(unittest.TestCase):
         for file in canonical_products:
             page = file.read_text(encoding="utf-8")
             canonical = ORIGIN + "/products/" + file.parent.name + "/"
-            forward = re.search(r'http-equiv="refresh" content="0; url=(/phones/[^"#]+)"', page)
-            if forward:  # the phone has a page of its own; the listing leads there
+            forward = re.search(r'http-equiv="refresh" content="0; url=(/[^"#]*)[^"]*"', page)
+            if forward:  # a better page covers it; the listing leads there
                 self.assertNotIn(canonical, indexed)
                 self.assertIn(ORIGIN + forward.group(1), indexed)
                 continue

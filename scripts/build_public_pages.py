@@ -778,6 +778,8 @@ def build(output: Path) -> Path:
     from python.phone_fact_pages import publish_pages as publish_fact_pages, reserve_data_page
     print("Phone pages from complete specifications:", publish_fact_pages(output))
     reserve_data_page(output)
+    from python.iqoo_buyer_pages import publish as publish_iqoo_comparison
+    print("iQOO 15 vs OnePlus 15 comparison pages:", publish_iqoo_comparison(output))
     from python.charger_box_page import reserve as reserve_charger_page
     reserve_charger_page(output)
     from python.price_moves_page import reserve as reserve_price_page
@@ -960,6 +962,14 @@ def build(output: Path) -> Path:
     print("Pages tidied:", tidy_pages(output))
     from scripts.guide_daily import publish as publish_guide_watch
     publish_guide_watch(output)
+    # Weak duplicates forward, thin repeats go, and every indexable page opens with an answer.
+    from python.retired_pages import publish as publish_retired_pages
+    print("Weak pages forwarded:", publish_retired_pages(output))
+    from python.page_slimming import publish as publish_page_slimming
+    print("Repeated lines and page size:", publish_page_slimming(output))
+    from python.answer_first import publish as publish_answers_first
+    print("Direct answers near the top:", publish_answers_first(output))
+    _write_discovery_release_manifest(output)
     _validate_public_content(output)
     return output
 

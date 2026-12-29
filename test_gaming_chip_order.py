@@ -28,6 +28,8 @@ class GamingChipOrderTests(unittest.TestCase):
         for prefix in ("", "hi/"):
             for route in ROUTES:
                 page = Path(f"public/{prefix}answers/{route}/index.html").read_text("utf-8")
+                if 'http-equiv="refresh"' in page:  # retired duplicate, forwards to the kept answer
+                    continue
                 table = page.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
                 self.assertNotIn("Hz के क्रम में", page)
                 ranks = []

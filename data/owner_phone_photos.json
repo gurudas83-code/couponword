@@ -69,12 +69,7 @@
     "height": 1200,
     "name": "realme C83 5G",
     "catalogue_photo": true,
-    "author": "Coupon World (in-store photo, Dec 2026)",
-    "detail_routes": {
-      "/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/": {
-        "replace_img": "../../assets/images/categories/mobiles.svg"
-      }
-    }
+    "author": "Coupon World (in-store photo, Dec 2026)"
   },
   "xiaomi redmi|redmi note 17 5g": {
     "url": "/assets/phone-photos/redmi-note-17-5g-rear.webp",
