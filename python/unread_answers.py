@@ -314,7 +314,7 @@ NORD5C = ("OnePlus Nord 5", ("Best all-round, and for selfies", "हर तर�
            "50 MP सेल्फ़ी कैमरा और OIS वाला 50 MP मुख्य कैमरा, तेज़ Snapdragon 8s Gen 3 चिप पर।"),
           ("you want zoom; it has no telephoto camera.", "आपको ज़ूम चाहिए; इसमें टेलीफ़ोटो कैमरा नहीं है।"))
 X7V = ("POCO X7 Pro 5G", ("Video first", "वीडियो पहले"),
-       ("Records 4K at 60 frames a second, has OIS and 256 GB in the version we checked.", "4K वीडियो 60 फ़्रेम पर बनाता है, OIS है और हमारे देखे वेरिएंट में 256 GB जगह।"),
+       ("Records up to 4K/60 on the rear, not the front. The version we checked has 256 GB of storage.", "पीछे वाला कैमरा 4K/60 तक रिकॉर्ड करता है, सामने वाला नहीं। हमारे देखे वेरिएंट में 256 GB स्टोरेज है।"),
        ("you mostly zoom in for portraits; the Nothing has a real 2× camera.", "आप ज़्यादातर ज़ूम करके पोर्ट्रेट लेते हैं; Nothing में असली 2× कैमरा है।"))
 A36C = ("Samsung Galaxy A36 5G", ("Groups, rain and long updates", "ग्रुप फ़ोटो, बारिश और लंबे अपडेट"),
         ("A 50 MP main camera with OIS next to an 8 MP ultrawide, an IP67 rating and 6 years of security updates from launch.",
@@ -416,15 +416,18 @@ def hours50(hi: bool) -> str:
 
 
 PHOTO_TEST = (
-    '<h2>Three photos to take in the shop</h2><ol><li><strong>A moving hand, indoors.</strong> Ask someone to wave. OIS steadies your hand, not theirs, so this shows what your children’s photos will look like.</li>'
+    '<h2>Three photos to take in the shop</h2><ol><li><strong>A moving hand, indoors.</strong> Take three rear-camera shots at 1× of someone moving, in the same indoor light on each phone. Compare how many faces look sharp. OIS reduces camera shake, not subject blur; night mode may still blur a moving face.</li>'
     '<li><strong>A face with a bright window behind.</strong> The face should stay clear and the window should not turn pure white.</li>'
-    '<li><strong>A price tag from across the shop, at 2×.</strong> Zoom in on the result. If the numbers smear, the zoom is only a crop.</li></ol>'
+    '<li><strong>A price tag from across the shop, at 2×.</strong> Check whether the numbers are readable. That tells you how useful 2× is in that light, not whether it uses a separate lens.</li></ol>'
     '<p>Look at all three on a bigger screen, or send them to your current phone. The shop phone’s own display makes every photo look good.</p>',
-    '<h2>दुकान पर ये तीन फ़ोटो लें</h2><ol><li><strong>कमरे में हिलता हुआ हाथ।</strong> किसी से हाथ हिलाने को कहें। OIS आपका हाथ सँभालता है, सामने वाले का नहीं। बच्चों की फ़ोटो कैसी आएगी, यहीं पता चलेगा।</li>'
+    '<h2>दुकान पर ये तीन फ़ोटो लें</h2><ol><li><strong>कमरे में हिलता हुआ हाथ।</strong> एक ही रोशनी में हर फ़ोन के पीछे वाले कैमरे से 1× पर चलते हुए व्यक्ति की तीन फ़ोटो लें। गिनें कि कितनी फ़ोटो में चेहरा साफ़ है। OIS आपके हाथ का कंपन कम करता है, सामने वाले की हरकत नहीं। नाइट मोड में भी चलता चेहरा धुंधला आ सकता है।</li>'
     '<li><strong>पीछे चमकती खिड़की और सामने चेहरा।</strong> चेहरा साफ़ दिखे और खिड़की पूरी सफ़ेद न हो।</li>'
-    '<li><strong>दूर रखे दाम के टैग की फ़ोटो, 2× पर।</strong> फिर बड़ा करके देखें। अंक फैल जाएँ तो ज़ूम असली नहीं, सिर्फ़ फ़ोटो काटी गई है।</li></ol>'
+    '<li><strong>दूर रखे दाम के टैग की फ़ोटो, 2× पर।</strong> देखें कि अंक पढ़े जाते हैं या नहीं। इससे उस रोशनी में 2× की उपयोगिता पता चलती है, अलग लेंस होना साबित नहीं होता।</li></ol>'
     '<p>तीनों फ़ोटो बड़ी स्क्रीन पर देखें या अपने फ़ोन पर भेज लें। दुकान वाले फ़ोन की अपनी स्क्रीन पर हर फ़ोटो अच्छी लगती है।</p>')
-DCW = "https://www.digitalcameraworld.com/uk/tech/android-phones/nothing-phone-3a-review"
+DCW = "https://www.digitalcameraworld.com/tech/android-phones/nothing-phone-3a-review"
+NOTHING_3A_CAMERA = "https://in.nothing.tech/products/phone-3a"
+POCO_X7_CAMERA = "https://www.mi.com/global/product/poco-x7-pro/specs/"
+SAMSUNG_F70_CAMERA = "https://www.samsung.com/in/smartphones/galaxy-f/galaxy-f70-5g-bold-black-128gb-sm-e176ezkains/"
 CAM91 = NINE1 + "reviews/best-camera-phones-under-rs-30000/"
 
 
@@ -451,11 +454,11 @@ def cam40(hi: bool) -> str:
 def cam30(hi: bool) -> str:
     if hi:
         return ('<h2>समीक्षा करने वालों ने क्या पाया</h2><ul>'
-                f'<li>{LINK(DCW, "Digital Camera World")} के मुताबिक ज़ूम में Nothing Phone (3a), POCO X7 Pro और Motorola Edge 60 से आगे है।</li><li>वीडियो में उलटा है: POCO 4K पर 60 फ़्रेम बनाता है, Nothing नहीं।</li>'
+                f'<li>{LINK(DCW, "Digital Camera World")} को Nothing Phone (3a) का 2× कैमरा उपयोगी लगा। यह तीनों फ़ोन का बराबर परिस्थितियों में किया गया ज़ूम टेस्ट नहीं था। {LINK(NOTHING_3A_CAMERA, "Nothing India")} अलग 2× टेलीफ़ोटो की पुष्टि करता है।</li><li><strong>सेल्फ़ी Reels के लिए 4K/60 चाहिए?</strong> POCO X7 Pro में नहीं। {LINK(POCO_X7_CAMERA, "Xiaomi के स्पेक्स")} में पीछे 4K/60 और सामने अधिकतम 1080p/30 है। अगर सीधे Instagram में शूट करते हैं, वहीं एक छोटा क्लिप बनाकर चेहरा और आवाज़ जाँचें।</li>'
                 f'<li>{LINK(CAM91, "91mobiles")} की दिसंबर की लिस्ट में रात की फ़ोटो के लिए iQOO Z11x है। हमारी पिछली जाँच में उसका 8/256 GB वेरिएंट ₹30,000 से ऊपर था, इसलिए वह यहाँ नहीं है।</li></ul>' + PHOTO_TEST[1]
                 + '<p>बजट कम है? <a href="/hi/answers/camera-mast-hona-chahiye-20k-tak/">₹20,000 से कम के कैमरा फ़ोन</a> देखें।</p>')
     return ('<h2>What reviewers found</h2><ul>'
-            f'<li>{LINK(DCW, "Digital Camera World")} rates the Nothing Phone (3a) above the POCO X7 Pro and Motorola Edge 60 for zoom.</li><li>For video it is the other way round: the POCO records 4K at 60 frames a second and the Nothing does not.</li>'
+            f'<li>{LINK(DCW, "Digital Camera World")} found the Nothing Phone (3a)’s 2× camera useful. This was not a same-scene zoom test of all three phones. {LINK(NOTHING_3A_CAMERA, "Nothing India")} confirms the separate 2× telephoto.</li><li><strong>Need 4K/60 selfie Reels?</strong> Not on the POCO X7 Pro. {LINK(POCO_X7_CAMERA, "Xiaomi’s specs")} list 4K/60 on the rear and a maximum of 1080p/30 on the front. If you shoot inside Instagram, record a short clip in that app to check face exposure and speech.</li>'
             f'<li>{LINK(CAM91, "91mobiles")} picks the iQOO Z11x for night photos in its December list. Its 8/256 GB version was above ₹30,000 when we checked, so it is not on this page.</li></ul>' + PHOTO_TEST[0]
             + '<p>Smaller budget? See <a href="/answers/camera-mast-hona-chahiye-20k-tak/">camera phones under ₹20,000</a>.</p>')
 
@@ -463,10 +466,12 @@ def cam30(hi: bool) -> str:
 def cam20(hi: bool) -> str:
     if hi:
         return ('<h2>50 MP लिखा है, पर OIS है या नहीं?</h2><p>₹20,000 से कम में लगभग हर डिब्बे पर 50 MP लिखा होता है। कम रोशनी में OIS मदद करता है: लेंस आपके हाथ के कंपन को सँभालता है। ऊपर के तीनों फ़ोन में मुख्य कैमरे में OIS है। पर इससे रात की फ़ोटो अच्छी आएगी, इसकी गारंटी नहीं, इसलिए नीचे वाली फ़ोटो ज़रूर लेकर देखें।</p>'
-                '<p><strong>दुकान पर जाँचें:</strong> कैमरा खोलकर 2× करें और हाथ हल्का हिलाएँ। तस्वीर तैरती हुई, धीरे चले तो OIS काम कर रहा है। झटके से हिले तो शायद नहीं है। "EIS" या "AI stabilisation" लिखा हो तो वह OIS नहीं है।</p>' + PHOTO_TEST[1]
+                '<p><strong>दुकान पर जाँचें:</strong> अपने मॉडल के निर्माता की स्पेक शीट में मुख्य कैमरे के सामने OIS देखें। 2× प्रीव्यू हिलाकर OIS की पुष्टि नहीं होती। EIS डिजिटल स्टेबलाइज़ेशन है, OIS का प्रमाण नहीं।</p>'
+                f'<p><strong>Galaxy F70 5G में 4K रिकॉर्डिंग है?</strong> नहीं। {LINK(SAMSUNG_F70_CAMERA, "Samsung India")} के मुताबिक 4 GB / 128 GB मॉडल 1080p/30 तक रिकॉर्ड करता है। 4K वीडियो चला सकता है, लेकिन रिकॉर्ड नहीं करता।</p>' + PHOTO_TEST[1]
                 + '<p>थोड़ा बजट बढ़ा सकते हैं? <a href="/hi/answers/camera-sabse-acha-under-30k/">₹30,000 से कम में असली ज़ूम वाला फ़ोन</a> भी मिलता है।</p>')
     return ('<h2>The box says 50 MP. Does it have OIS?</h2><p>Nearly every box under ₹20,000 says 50 MP. OIS helps in dim light: the lens moves to cancel your hand shake. All three picks above have it on the main camera. It is not a promise of good night photos, though, so take the test shots below.</p>'
-            '<p><strong>Check in the shop:</strong> open the camera, go to 2× and move your hand slightly. If the picture floats and lags a little, OIS is working. If it jerks with your hand, it probably has none. “EIS” or “AI stabilisation” is not OIS.</p>' + PHOTO_TEST[0]
+            '<p><strong>Check in the shop:</strong> check the maker’s specs for OIS on the main camera of the exact model. Moving the 2× preview cannot confirm OIS. EIS is digital stabilisation, not proof of OIS.</p>'
+            f'<p><strong>Does the Galaxy F70 5G record 4K?</strong> No. {LINK(SAMSUNG_F70_CAMERA, "Samsung India")} lists recording up to 1080p/30 on the 4 GB / 128 GB model. It can play 4K video, but it does not record it.</p>' + PHOTO_TEST[0]
             + '<p>Can you spend a little more? Under ₹30,000 you can get <a href="/answers/camera-sabse-acha-under-30k/">a phone with real zoom</a>.</p>')
 
 
@@ -600,7 +605,7 @@ PAGES.update({
         ("Three camera phones under ₹30,000 for zoom, group photos and video, what reviewers found, and three photos to take in the shop.",
          "₹30,000 से कम के तीन कैमरा फ़ोन: ज़ूम, ग्रुप फ़ोटो और वीडियो के लिए। समीक्षा में क्या निकला और दुकान पर कौन सी तीन फ़ोटो लें।"),
         ("Which phone has the best camera under ₹30,000?", "₹30,000 से कम में सबसे अच्छा कैमरा किस फ़ोन का है?"),
-        ("For most people, the Nothing Phone (3a), because it has a real 2× zoom camera. For 4K video at 60 frames a second, take the POCO X7 Pro instead.", "ज़्यादातर लोगों के लिए Nothing Phone (3a), क्योंकि इसमें असली 2× ज़ूम कैमरा है। 60 फ़्रेम पर 4K वीडियो बनाते हैं तो POCO X7 Pro लें।")),
+        ("For most people, the Nothing Phone (3a), because it has a real 2× zoom camera. For 4K/60 from the rear camera, consider the POCO X7 Pro. Its selfie camera stops at 1080p/30.", "ज़्यादातर लोगों के लिए Nothing Phone (3a), क्योंकि इसमें असली 2× ज़ूम कैमरा है। पीछे वाले कैमरे से 4K/60 चाहिए तो POCO X7 Pro देखें। इसका सेल्फ़ी कैमरा 1080p/30 तक है।")),
     "/answers/clean-ui-phone-under-20000/": (20000, (CMF1, G45, F16), clean,
         ("Clean phones under ₹20,000: 3 picks, and how to remove ads", "₹20,000 से कम के साफ़ फ़ोन, और विज्ञापन कैसे हटाएँ"),
         ("Three phones under ₹20,000 with little clutter or long updates, and a ten-minute way to remove extra apps and ads from any phone.",
