@@ -116,7 +116,7 @@ UNDER_10 = (
      ("you use many apps or play games; it has 3 GB of RAM and charges at 10 W.", "आप कई ऐप या गेम चलाते हैं; इसमें 3 GB RAM है और चार्जिंग 10 W की है।")),
     ("Samsung Galaxy F16 5G", ("If you can add about ₹2,500", "अगर करीब ₹2,500 और जोड़ सकें"),
      ("5G, an AMOLED screen and 6 years of security updates from launch. For a phone you will keep for years, this is the better use of money.",
-      "5G, AMOLED स्क्रीन और लॉन्च से 6 साल के security update। फ़ोन कई साल चलाना है तो पैसा यहाँ लगाना बेहतर है।"),
+      "5G, AMOLED स्क्रीन और लॉन्च से 6 साल के security update। यह ₹10,000 से ऊपर का विकल्प है। अपने PIN पर स्टॉक और अडैप्टर की कीमत पहले जाँचें।"),
      ("₹10,000 is your firm limit.", "₹10,000 आपकी पक्की सीमा है।")),
 )
 

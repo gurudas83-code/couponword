@@ -121,11 +121,18 @@ def check_six_guides(page, url, width):
     for path in ("hi/guides/charger-in-box/", "guides/charger-in-box/"):
         page.goto(url + path, wait_until="domcontentloaded")
         q = page.locator("#cb-find")
-        for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"),
+        for name, hit in (("A56","A56"), ("A-56","A56"), ("A 56","A56"), ("F05", "F05"), ("F16 5G", "F16 5G"),
+                          ("Lava Bold N2", "Bold N2"), ("Lava Yuva 5G", "Yuva 5G"),
                           ("Lava Bold N2 Lite", "N2 Lite"), ("रेडमी A3x","A3x"),
                           ("POCO M7 5G","POCO M7 5G"), ("Pixel 9a", "Pixel 9a"), ("Nothing Phone (3a)", "Phone (3a)")):
             q.fill(name)
             assert hit in page.locator("#box-match h3").inner_text(timeout=4000), (path,name)
+            if name == "Lava Bold N2":
+                assert "Indus Black" in page.locator("#box-match").inner_text()
+                assert "Lite" not in page.locator("#box-match h3").inner_text()
+            if name == "F16 5G":
+                assert "Bling Black" in page.locator("#box-match").inner_text()
+                assert not page.locator("#cb-extra").input_value()
             if name.startswith("Nothing"):
                 assert "USB-C" in page.locator("#box-match").inner_text()
                 assert not page.locator("#cb-extra").input_value()

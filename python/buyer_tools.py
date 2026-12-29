@@ -47,6 +47,8 @@ def history(topic, hi):
         name = escape(series["item"] + " · " + series["store"])
         if series.get("availability", {}).get(str(checks[-1][0])) == "unavailable":
             name += " · डिलीवरी उपलब्ध नहीं थी" if hi else " · delivery unavailable at check"
+        if series.get("availability", {}).get(str(checks[-1][0])) == "sold_out":
+            name += " · आख़िरी जाँच में स्टॉक नहीं था" if hi else " · sold out at last check"
         url = escape(series["url"])
         lines = []
         for window in (30, 90):
@@ -122,6 +124,9 @@ def budget_tools(observations):
 
 
 def price_note(name, hi):
+    if name == "Samsung Galaxy F16 5G" and hi:
+        return ('<p class="cw-pack">Bling Black 4/128 GB में केबल दर्ज है। अडैप्टर की पुष्टि करें। '
+                '<a href="/hi/guides/charger-in-box/#box-samsung-galaxy-f16-5g">बॉक्स सूची देखें</a></p>')
     if name not in PACKS:
         return ""
     prefix = "/hi" if hi else ""

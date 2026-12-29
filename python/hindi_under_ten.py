@@ -65,17 +65,39 @@ def quick_table(newest: dict, links: dict, today=None) -> str:
 
 def five_g(root: Path, today=None) -> str:
     from python.phone_public_price_checks import SOLD_OUT, sold_out_on
+    from python.buyer_tools import history
     rows = []
+    checked = {r["url"]: r for r in json.loads(HISTORY.read_text("utf-8"))["series"] if r["topic"] == "5G"}
     for name, url, (price, ram, rom, colour, store), facts in NEAR:
         shown = f'<a href="{url}">{name}</a>' if url else name
-        rows.append((f"{shown}<br><small>{ram}/{rom} GB</small>", facts, store_cell((price, ram, rom, colour, SEEN, "Flipkart", store), hi=True, today=today)))
+        record = checked.get(store, {"seen": {SEEN: price}})
+        observed = max(record["seen"])
+        price = record["seen"][observed]
+        if record.get("availability", {}).get(observed) == "sold_out":
+            offer = (f'<a href="{escape(store)}" rel="sponsored nofollow noreferrer">स्टॉक में नहीं था</a>'
+                     f'<br><small>{day(observed, True)} · आख़िरी दर्ज दाम {rupees(price)}</small>')
+            if name == "POCO M6 5G":
+                facts = "Dimensity 6100+, 5,000 mAh, 90 Hz स्क्रीन। बॉक्स में 10 W चार्जर दर्ज है।"
+        else:
+            offer = store_cell((price, ram, rom, colour, observed, "Flipkart", store), hi=True, today=today)
+            if name == "Moto G45 5G":
+                facts += "। यह 4/128 GB का दाम है। मॉडल पेज पर 8 GB का दाम अलग हो सकता है।"
+        rows.append((f"{shown}<br><small>{ram}/{rom} GB · {colour}</small>", facts, offer))
     for name, key, hindi, english, facts in GONE:
         price, ram, rom = SOLD_OUT[key][:3]
         url = hindi if (root / hindi.strip("/") / "index.html").is_file() else english
-        rows.append((f'<a href="{url}">{name}</a><br><small>{ram}/{rom} GB</small>', facts, f"<strong>बिक चुका था</strong><br><small>{day(sold_out_on(key), True)}। आख़िरी दर्ज दाम {rupees(price)}</small>"))
+        seen = sold_out_on(key)
+        if name == "Lava Yuva 5G" and (ram, rom, SOLD_OUT[key][3]) == (4, 128, "Mystic Green"):
+            series = next(r for r in checked.values() if r["item"].startswith("Lava Yuva 5G ·"))
+            latest = max(series["seen"])
+            if series.get("availability", {}).get(latest) == "sold_out":
+                seen, price = latest, series["seen"][latest]
+            facts += '। <a href="/hi/guides/charger-in-box/#box-lava-yuva-5g">Mystic Green की बॉक्स सूची</a>'
+        rows.append((f'<a href="{url}">{name}</a><br><small>{ram}/{rom} GB</small>', facts, f"<strong>बिक चुका था</strong><br><small>{day(seen, True)}। आख़िरी दर्ज दाम {rupees(price)}</small>"))
     return ('<section class="cwq" id="five-g-under-ten"><h2>क्या ₹10,000 से कम में 5G फ़ोन मिलता है?</h2>'
             f"<p><strong>{day(SEEN, True)} को हमें ऐसा कोई 5G फ़ोन नहीं मिला जो स्टॉक में हो और बिना ऑफ़र ₹10,000 से कम का हो।</strong> सबसे पास के फ़ोन ये हैं:</p>"
             + _table(("5G फ़ोन", "मुख्य बातें", "हालत"), rows)
+            + history("5G", True)
             + "<p><strong>सेल में देख रहे हैं?</strong> कार्ड की छूट या एक्सचेंज से दाम ₹10,000 के नीचे जा सकता है, पर वह हर किसी को नहीं मिलता। पैसे देने से पहले आख़िरी रकम देखें। "
               "लिस्टिंग में “Locked with Airtel Prepaid” लिखा हो तो रुकें: पहले पूछ लें कि आपका SIM उसमें चलेगा या नहीं।</p></section>")
 

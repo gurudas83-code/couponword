@@ -84,6 +84,56 @@
       "availability": {
         "2026-12-29": "unavailable"
       }
+    },
+    {
+      "topic": "5G",
+      "item": "Moto G45 5G · 4/128 GB · Brilliant Blue",
+      "store": "Flipkart",
+      "id": "itm83cc1cca54e32",
+      "url": "https://www.flipkart.com/motorola-g45-5g-brilliant-blue-128-gb/p/itm83cc1cca54e32",
+      "seen": {
+        "2026-12-28": 10999,
+        "2026-12-29": 10999
+      }
+    },
+    {
+      "topic": "5G",
+      "item": "POCO M6 5G · 4/128 GB · Galactic Black",
+      "store": "Flipkart",
+      "id": "itm7c8342f636e36",
+      "url": "https://www.flipkart.com/poco-m6-5g-galactic-black-128-gb/p/itm7c8342f636e36",
+      "seen": {
+        "2026-12-28": 10999,
+        "2026-12-29": 10999
+      },
+      "availability": {
+        "2026-12-29": "sold_out"
+      }
+    },
+    {
+      "topic": "5G",
+      "item": "Lava Yuva 5G · 4/128 GB · Mystic Green",
+      "store": "Flipkart",
+      "id": "itmb4e1b9f316328",
+      "url": "https://www.flipkart.com/lava-yuva-5g-mystic-green-128-gb/p/itmb4e1b9f316328",
+      "seen": {
+        "2026-12-28": 8699,
+        "2026-12-29": 8699
+      },
+      "availability": {
+        "2026-12-29": "sold_out"
+      }
+    },
+    {
+      "topic": "5G",
+      "item": "Samsung Galaxy F16 5G · 4/128 GB · Bling Black",
+      "store": "Flipkart",
+      "id": "MOBH9ASGZWYBDPUD",
+      "url": "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1?pid=MOBH9ASGZWYBDPUD",
+      "seen": {
+        "2026-12-28": 12499,
+        "2026-12-29": 12499
+      }
     }
   ]
 }
