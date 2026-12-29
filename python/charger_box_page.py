@@ -149,20 +149,34 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     yes = [r for r in rows if r["state"] == "yes"]
     no = [r for r in rows if r["state"] == "no"]
     unclear = [r for r in rows if r["state"] == "unlisted"]
+    from scripts.guide_daily import local_phones
+    pins = local_phones(hi)
+
+    def price_cell(phone):
+        return pins[phone["n"]][1] if phone["n"] in pins else _price(phone, hi)
+
     def model(r):
         phone = r["phone"]
         price = phone.get("p")
         age = (date.today() - date.fromisoformat(price[2])).days if price else None
         amount = price[0] if price and not phone.get("o") and 0 <= age <= 7 else ""
+        local = pins.get(phone["n"])
+        context = ""
+        if local:
+            amount = local[0]
+            context = ' data-box-pin="110001"'
         info = PACKS.get(phone["n"])
         proof = info[3 if hi else 2] if info else ""
-        return (f'<span id="{anchor(phone["n"])}" data-box-state="{r["state"]}" data-box-price="{amount}" '
+        return (f'<span id="{anchor(phone["n"])}" data-box-state="{r["state"]}" data-box-price="{amount}"{context} '
                 f'data-box-proof="{esc(proof)}" data-box-limit="{esc(phone["s"].get("w") or "")}">'
                 f'{_link(root, phone, hi)}</span>')
     source = lambda r: f'<a class="cb-src" href="{esc(r["source"])}" rel="nofollow noopener noreferrer" title="{esc(host(r["source"]))}" aria-label="{t("Source", "स्रोत")}: {esc(host(r["source"]))}">{t("Source", "स्रोत")}</a>'
     brands = sorted({r["phone"]["b"] for r in no if r["state"] == "no"} & set(BUY))
-    out = STYLE + t(f'<p class="pf-sum">{len(rows)} phones checked. Charger listed for {len(yes)}, sold separately for {len(no)}. The box lists for {len(unclear)} do not mention it.</p>',
-                    f'<p class="pf-sum">{len(rows)} फ़ोन की जाँच की। {len(yes)} के साथ चार्जर दर्ज है, {len(no)} के साथ अलग लेना होगा। {len(unclear)} की बॉक्स सूची में इसका ज़िक्र नहीं है।</p>')
+    summary = t(f'{len(rows)} phones checked. Charger listed for {len(yes)}, sold separately for {len(no)}.',
+                f'{len(rows)} फ़ोन की जाँच की। {len(yes)} के साथ चार्जर दर्ज है, {len(no)} के साथ अलग लेना होगा।')
+    if unclear:
+        summary += t(f' No mention in {len(unclear)} box lists.', f' {len(unclear)} की बॉक्स सूची में इसका ज़िक्र नहीं है।')
+    out = STYLE + f'<p class="pf-sum">{summary}</p>'
     out += t("<p>Read from the maker’s India page, or a store or news page where the maker does not say; the source link is under each answer. We have not opened the boxes ourselves. Packs can change by seller, so read “In the box” on the listing before you pay.</p>",
              "<p>जानकारी कंपनी के भारत वाले पेज से है; जहाँ कंपनी ने नहीं लिखा, वहाँ दुकान या खबर के पेज से। हर जवाब के नीचे स्रोत का लिंक है। हमने डिब्बे खुद खोलकर नहीं देखे। पैसे देने से पहले लिस्टिंग में “In the box” ज़रूर पढ़ें।</p>")
     out += (f'<p><label>{t("Find your phone", "अपना फ़ोन खोजें")} <input id="cb-find" type="search" autocomplete="off" placeholder="Galaxy A56, iPhone 16"></label> <span id="cb-none" role="status"></span></p>')
@@ -172,7 +186,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         out += f'<h2>{title}</h2>' + _table(
             [t("Phone", "फ़ोन"), t("Box list", "बॉक्स सूची"), t("Phone accepts", "फ़ोन की सीमा"), t("Price seen", "देखा गया दाम")],
             [[model(r), t("Ask seller", "विक्रेता से पूछें") + source(r),
-              f'{num(r["phone"]["s"]["w"])} W' if r["phone"]["s"].get("w") else "—", _price(r["phone"], hi)] for r in unclear], title)
+              f'{num(r["phone"]["s"]["w"])} W' if r["phone"]["s"].get("w") else "—", price_cell(r["phone"])] for r in unclear], title)
     out += f'<h2>{t("Phones sold without a charger", "इन फ़ोन के साथ चार्जर नहीं मिलता")}</h2>'
     buy = []
     for r in no:
@@ -183,7 +197,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
         limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else t("Phone limit unconfirmed", "फ़ोन की सीमा अपुष्ट")
-        buy.append([model(r), t("No", "नहीं") + source(r), f"{advice}<br><small>{limit}</small>", _price(r["phone"], hi)])
+        buy.append([model(r), t("No", "नहीं") + source(r), f"{advice}<br><small>{limit}</small>", price_cell(r["phone"])])
     out += _table([t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे में चार्जर"), t("What to buy", "क्या खरीदें"), t("Price seen", "देखा गया दाम")], buy, t("Without a charger", "बिना चार्जर"))
     links = []
     for brand in brands:
@@ -214,7 +228,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
 
     def line(r):
         w = r["phone"]["s"].get("w")
-        return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", _price(r["phone"], hi)]
+        return [model(r), (f'{t("Yes", "हाँ")}, {r["watts"]} W' if r["watts"] else unstated) + source(r), t(f"up to {num(w)} W", f"{num(w)} W तक") if w else "–", price_cell(r["phone"])]
 
     def current(r):
         phone = r["phone"]

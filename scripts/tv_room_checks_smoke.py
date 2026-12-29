@@ -133,10 +133,16 @@ def check_six_guides(page, url, width):
         assert "F05" in page.locator("#box-match h3").inner_text()
         assert page.locator("#box-match a").first.get_attribute("href").startswith("/")
         assert not page.locator("#box-result").evaluate("el => el.scrollWidth > el.clientWidth + 2")
+        f05 = page.locator("#box-samsung-galaxy-f05")
+        if f05.get_attribute("data-box-pin"):
+            assert "PIN 110001" in page.locator("#box-match").inner_text()
+            assert page.locator("#cb-phone").input_value() == f05.get_attribute("data-box-price")
         page.locator("#cb-phone").fill("9499")
         page.locator("#cb-extra").fill("599")
         assert "10,098" in page.locator("#cb-total").inner_text()
     page.goto(url + "hi/seo/phones-under-10000.html", wait_until="domcontentloaded")
+    if "PIN 110001" in page.locator("#bp-proof").inner_text():
+        assert page.locator("#bp-phone").input_value() == page.locator("#bp-model option:checked").get_attribute("data-amount")
     page.locator("#bp-phone").fill("9499")
     page.locator("#bp-extra").fill("501")
     page.locator("#bp-delivery").fill("0")

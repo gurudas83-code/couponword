@@ -9,7 +9,7 @@ from html import escape
 
 from python.tv_retailer_quotes import retailer_quotes
 
-ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=1"></script>'
+ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defer src="/assets/buyer-tools.js?v=2"></script>'
 
 # Reviewed 28 December 2026. A phone's input rating is NOT an adapter rating.
 # Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.
@@ -54,7 +54,7 @@ def history(topic, hi):
             prices = [v for d, v in hits]
             low, high = min(prices), max(prices)
             spread = show(low) if low == high else show(low) + " – " + show(high)
-            lines.append((f"{window} दिन • {len(hits)} जाँच • " if hi else f"{window} days • {len(hits)} checks • ") + spread)
+            lines.append((f"{window} दिन • {len(hits)} जाँच • " if hi else f"{window} days • {len(hits)} {'check' if len(hits) == 1 else 'checks'} • ") + spread)
         dates = ", ".join(f'<time datetime="{d}">{d}</time>' for d, _ in checks[-6:])
         blocks.append(f'<tr data-dated-price-row><th scope="row"><a href="{url}" rel="nofollow noopener noreferrer">{name}</a>'
                       + f'<br><small>{dates}</small></th><td>' + "<br>".join(lines) + "</td></tr>")

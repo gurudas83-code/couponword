@@ -299,7 +299,8 @@ def clean(raw, at):
         if row["store"] == "Flipkart" and t.phone and row["id"] != t.phone[-1]:
             continue
         stamp = datetime.fromisoformat(row["checked"])
-        if not stamp.tzinfo or stamp > at or not 0 <= (at.date() - stamp.astimezone(IST).date()).days < 90:
+        if (not stamp.tzinfo or stamp > at or stamp.astimezone(IST).date() > day
+                or not 0 <= (at.date() - stamp.astimezone(IST).date()).days < 90):
             continue
         item = {k: row[k] for k in ("model", "store", "id", "stock", "checked")}
         if row["stock"]:
@@ -310,14 +311,42 @@ def clean(raw, at):
     return dict(day=str(day), pin=PIN, state=status, attempts=n, stores=stores, history=history)
 
 
+def restore(path, at, reader=read_json, seed=Path(__file__).with_name("six_guide_receipt_seed.json")):
+    """Recover checked history after a cold CDN or an unrelated Pages build.
+
+    The seed contains public observations from runs 52342933282 and 52390721251.
+    Never add counters across snapshots, or count a cached answer as a new check.
+    """
+    rows = {}
+    latest = {}
+    for source, load in (
+        ("seed", lambda: json.loads(seed.read_text("utf-8"))),
+        ("cache", lambda: json.loads(path.read_text("utf-8"))),
+        ("site", lambda: reader("https://coupon-world.in/" + DATA)),
+    ):
+        try:
+            receipt = clean(load(), at)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            print("SIX_GUIDE_WATCH snapshot unavailable", source)
+            continue
+        if not receipt:
+            continue
+        if (receipt["day"], receipt["attempts"]) > (latest.get("day", ""), latest.get("attempts", 0)):
+            latest = receipt
+        for row in receipt["history"]:
+            checked = datetime.fromisoformat(row["checked"]).astimezone(IST)
+            key = (checked.date(), row["model"], row["store"], row["id"])
+            if key not in rows or checked > datetime.fromisoformat(rows[key]["checked"]):
+                rows[key] = row
+    if latest:
+        latest["history"] = sorted(rows.values(), key=lambda r: datetime.fromisoformat(r["checked"]))
+    return latest
+
+
 def run(path, env=os.environ):
     at = now()
     day = at.date()
-    previous = {}
-    try:
-        previous = clean(read_json("https://coupon-world.in/" + DATA), at)
-    except (OSError, ValueError, KeyError, TypeError):
-        print("SIX_GUIDE_WATCH prior snapshot unavailable")
+    previous = restore(path, at)
     result = previous
     state = "restore_only"
     reservation = path.with_name("six-guide-" + str(day) + ".lock")
@@ -347,7 +376,13 @@ def run(path, env=os.environ):
             return
         result = dict(day=str(day), pin=PIN, attempts=0, stores={}, state=state, history=previous.get("history", []))
     path.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-    print("SIX_GUIDE_WATCH", state, json.dumps({k: v for k, v in result.items() if k != "history"}))
+    counters = {k: v for k, v in result.items() if k != "history"}
+    print("SIX_GUIDE_WATCH", state, json.dumps(counters))
+    if env.get("GITHUB_STEP_SUMMARY"):
+        with Path(env["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
+            print("### SIX_GUIDE_WATCH", state, file=out)
+            print("Receipt totals for its IST day. Restores do not add calls.", file=out)
+            print("\n\n```json", json.dumps(counters, indent=2), "```", sep="\n", file=out)
 
 
 def fresh_rows(receipt, topic, at):
@@ -360,6 +395,37 @@ def fresh_rows(receipt, topic, at):
             if key not in rows or stamp > datetime.fromisoformat(rows[key]["checked"]):
                 rows[key] = row
     return rows
+
+
+def local_phones(hi, path=None, at=None):
+    """Read the same sanitized, dated phone observations for both comparison tables."""
+    path = path or os.getenv("CW_GUIDE_WATCH")
+    if not path:
+        return {}
+    at = at or now()
+    try:
+        receipt = clean(json.loads(Path(path).read_text("utf-8")), at)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+    if not receipt:
+        return {}
+    rows = fresh_rows(receipt, "charger", at)
+    by_name = {}
+    for target in TARGETS:
+        if not target.phone:
+            continue
+        matches = [r for r in rows.values() if r["model"] == target.label]
+        if not matches:
+            continue
+        row = min(matches, key=lambda r: (not r["stock"], r.get("price", 0)))
+        stamp = datetime.fromisoformat(row["checked"]).astimezone(IST)
+        ram, storage, colour, pid = target.phone
+        status = ("स्टॉक में नहीं" if hi else "Out of stock")
+        if row["stock"]:
+            status = f'₹{row["price"]:,}'
+        detail = f'{row["store"]} · PIN {PIN} · {ram}/{storage} GB · {colour} · {stamp:%d-%m-%Y %H:%M} IST'
+        by_name[target.name] = (row.get("price", ""), f'{status}<br><small>{escape(detail)}</small>', pid)
+    return by_name
 
 
 def apply_budget(markup, receipt, at):
@@ -377,6 +443,8 @@ def apply_budget(markup, receipt, at):
         tag = re.compile(r'<option data-amount="[^"]*" data-date="[^"]*"(?=[^>]* value="' +
                          re.escape(anchor(target.name)) + r'")')
         amount, source = "", ""
+        if not best:
+            source = f"PIN {PIN} पर ₹10,000 से कम का उपलब्ध दाम नहीं मिला। "
         if best:
             amount = str(best["price"])
             stamp = datetime.fromisoformat(best["checked"]).astimezone(IST)
@@ -391,7 +459,7 @@ def apply_budget(markup, receipt, at):
                             target.name + " · " + label + "</summary>" + m.group() + "</details>",
                             markup, count=1, flags=re.S)
         else:
-            label = f'{source} · ₹{int(amount):,} · चार्जर और डिलीवरी अलग जाँचें।'
+            label = f'{source} · ₹{int(amount):,} · बजट में रहने के लिए अतिरिक्त खर्च ₹{9999-int(amount):,} तक रखें।'
             markup = markup.replace(article, article + '<p><strong>' + label + '</strong></p>', 1)
     if rows:
         markup = markup.replace("नीचे तीन 4G फ़ोन बजट के अंदर हैं और एक 5G फ़ोन थोड़ा ऊपर।",

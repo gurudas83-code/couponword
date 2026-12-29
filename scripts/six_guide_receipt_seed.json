@@ -1,0 +1,91 @@
+{
+  "day": "2026-12-29",
+  "pin": "110001",
+  "state": "complete",
+  "attempts": 30,
+  "stores": {
+    "Flipkart": {
+      "attempts": 14,
+      "priced": 2,
+      "unavailable": 2,
+      "missed": 10,
+      "errors": 0
+    },
+    "Amazon": {
+      "attempts": 14,
+      "priced": 0,
+      "unavailable": 0,
+      "missed": 14,
+      "errors": 0
+    },
+    "Croma": {
+      "attempts": 2,
+      "priced": 0,
+      "unavailable": 0,
+      "missed": 2,
+      "errors": 0
+    }
+  },
+  "history": [
+    {
+      "model": "Samsung Galaxy F05 · 4/64 GB · Twilight Blue",
+      "store": "Flipkart",
+      "id": "MOBH4GTXZ9ZRQ3SU",
+      "stock": false,
+      "checked": "2026-12-28T17:02:26.569846+00:00"
+    },
+    {
+      "model": "Lava Bold N2 Lite · 3/64 GB · Nilgiri Blue",
+      "store": "Flipkart",
+      "id": "MOBHNSAGMSGG9AN2",
+      "stock": true,
+      "checked": "2026-12-28T17:02:41.767735+00:00",
+      "price": 9299
+    },
+    {
+      "model": "Samsung Galaxy F16 5G · 4/128 GB · Bling Black",
+      "store": "Flipkart",
+      "id": "MOBH9ASGZWYBDPUD",
+      "stock": false,
+      "checked": "2026-12-28T17:03:51.876663+00:00"
+    },
+    {
+      "model": "Samsung Galaxy A56 5G · 8/256 GB · Light Violet",
+      "store": "Flipkart",
+      "id": "MOBHQBEMYH3JXSCX",
+      "stock": true,
+      "checked": "2026-12-28T17:03:57.796057+00:00",
+      "price": 38990
+    },
+    {
+      "model": "Samsung Galaxy F05 · 4/64 GB · Twilight Blue",
+      "store": "Flipkart",
+      "id": "MOBH4GTXZ9ZRQ3SU",
+      "stock": false,
+      "checked": "2026-12-28T21:36:57.383488+00:00"
+    },
+    {
+      "model": "Lava Bold N2 Lite · 3/64 GB · Nilgiri Blue",
+      "store": "Flipkart",
+      "id": "MOBHNSAGMSGG9AN2",
+      "stock": true,
+      "checked": "2026-12-28T21:37:12.157731+00:00",
+      "price": 9299
+    },
+    {
+      "model": "Samsung Galaxy F16 5G · 4/128 GB · Bling Black",
+      "store": "Flipkart",
+      "id": "MOBH9ASGZWYBDPUD",
+      "stock": false,
+      "checked": "2026-12-28T21:38:13.358584+00:00"
+    },
+    {
+      "model": "Samsung Galaxy A56 5G · 8/256 GB · Light Violet",
+      "store": "Flipkart",
+      "id": "MOBHQBEMYH3JXSCX",
+      "stock": true,
+      "checked": "2026-12-28T21:38:18.771904+00:00",
+      "price": 38990
+    }
+  ]
+}

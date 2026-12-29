@@ -157,7 +157,11 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     n, cards, newest = int(hi), [], {}
     for name, role, why, skip in picks:
         key, url = PHONES[name], phones[name]["u"]
-        observed = newest[name] = seen(key)
+        observed = seen(key)
+        if hi and cap == 10000:
+            from python.hindi_under_ten import listing
+            observed = (*observed[:-1], listing(observed[-1]))
+        newest[name] = observed
         if observed[0] >= cap * STRETCH.get((cap, name), 1):
             raise RuntimeError(f"{name} now costs {observed[0]}; it no longer fits under {cap}")
         if hi and "#" not in url and _file(root, "/hi" + url).is_file():
@@ -172,7 +176,7 @@ def section(root: Path, cap: int, picks, *, hi: bool, today=None) -> str:
     if cap == 10000:
         head = "सीधी बात" if hi else "The short version"
         seen_day = day(TEN_DAY, hi)
-        note = (f"<strong>ज़्यादातर लोग Samsung Galaxy F05 लें।</strong> यह बजट का सबसे सस्ता अच्छा विकल्प है, पर इसका चार्जर अलग है और यह 4G फ़ोन है। ज़्यादा जगह चाहिए तो Redmi A3x देखें। दाम और लिस्टिंग {seen_day} को देखे; हमने फ़ोन ख़ुद चलाकर नहीं परखे।" if hi else
+        note = (f"<strong>Samsung Galaxy F05 तभी लें जब आपके PIN पर स्टॉक हो और चार्जर व डिलीवरी समेत कुल ₹10,000 से कम हो।</strong> यह 4G फ़ोन है और अडैप्टर अलग लेना पड़ सकता है। ज़्यादा जगह चाहिए तो Redmi A3x देखें। सामान्य दाम {seen_day} के हैं। PIN की जाँच अलग दिखाई है। हमने फ़ोन ख़ुद चलाकर नहीं परखे।" if hi else
                 f"Little is left under ₹10,000, and the 5G phones we opened within it on {seen_day} (Lava Yuva 5G, Infinix Hot 50 5G) were sold out. Below are three 4G phones inside the budget and one 5G phone just above it. We have not used them ourselves.")
     else:
         head = f"हमारी {len(picks)} पसंद" if hi else f"Our {('four', 'five')[len(picks) - 4]} picks"

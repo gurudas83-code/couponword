@@ -33,17 +33,34 @@ def _table(head, rows) -> str:
             + "".join(f'<tr><th scope="row">{a}</th>' + "".join(f"<td>{c}</td>" for c in rest) + "</tr>" for a, *rest in rows) + "</tbody></table>")
 
 
+def listing(url):
+    """Keep the exact product ID when replacing broken /-/p/- store links."""
+    if not url.startswith("https://www.flipkart.com/-/p/-?pid="):
+        return url
+    pid = url.split("=")[-1]
+    links = {s["id"]: s["url"] for s in json.loads(HISTORY.read_text("utf-8"))["series"]
+             if s["topic"] == "budget" and s["store"] == "Flipkart"}
+    links["MOBH9ASGZWYBDPUD"] = "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1?pid=MOBH9ASGZWYBDPUD"
+    return links.get(pid, url)
+
+
 def quick_table(newest: dict, links: dict, today=None) -> str:
     """Takes the place, and the address, of the old one-card price list lower down."""
+    from scripts.guide_daily import local_phones
+    pins = local_phones(True)
     rows = []
     for name, seen in newest.items():
         role, main, charger = FOR[name]
+        quote = store_cell(seen, hi=True, today=today)
+        if name in pins and seen[-1].endswith("pid=" + pins[name][2]):
+            quote = (f'<strong>{pins[name][1]}</strong><details><summary>सामान्य लिस्टिंग</summary>'
+                     + quote + '</details>')
         rows.append((f'<a href="{escape(links[name])}">{escape(name)}</a><br><small>{seen[1]}/{seen[2]} GB</small>',
-                     f'<strong>{role}</strong><br>{main}' + (f'<br><small>चार्जर: {charger}</small>' if charger else ""), store_cell(seen, hi=True, today=today)))
+                     f'<strong>{role}</strong><br>{main}' + (f'<br><small>चार्जर: {charger}</small>' if charger else ""), quote))
     return ('<style>#top-picks .cw-dated-store{display:block}#top-picks .cw-pick .cw-dated-store{display:inline-block}</style>'
             '<section class="cwq ten-table" id="budget-band" tabindex="-1" style="scroll-margin-top:6rem" data-budget-floor="0" data-budget-cap="10000" aria-labelledby="budget-band-title">'
             '<h2 id="budget-band-title">₹10,000 से कम के फ़ोन की तुलना</h2>' + _table(("फ़ोन", "किसके लिए", "देखा गया दाम"), rows)
-            + "<p><small>आख़िरी फ़ोन बजट से ऊपर है; 5G चाहिए तो उसे देखें।</small></p></section>")
+            + "<p><small>आख़िरी फ़ोन 5G की तुलना के लिए है। उसका दर्ज दाम बजट से ऊपर है।</small></p></section>")
 
 
 def five_g(root: Path, today=None) -> str:
@@ -71,12 +88,12 @@ def nearest_5g(today=None, hi: bool = False) -> str:
 
 def buy_or_wait() -> str:
     series = [s for s in json.loads(HISTORY.read_text("utf-8"))["series"] if s["topic"] == "budget"]
-    days = sorted({d for s in series for d in s["seen"]})
+    days = sorted(set.intersection(*(set(s["seen"]) for s in series))) if series else []
     steady = all(len(set(s["seen"].values())) == 1 for s in series)
     from python.price_moves_page import rows
     moves = rows()
     dearer = sum(r["now"] > r["launch"] for r in moves)
-    first = f"ऊपर के तीनों 4G फ़ोन के दाम {day(days[0], True)} से {day(days[-1], True)} की हमारी जाँचों में एक जैसे रहे। " if steady and len(series) == 3 else ""
+    first = f"ऊपर के तीनों 4G फ़ोन के दाम {day(days[0], True)} से {day(days[-1], True)} की हमारी जाँचों में एक जैसे रहे। " if steady and len(series) == 3 and len(days) >= 2 else ""
     return ('<section class="cwq" id="buy-or-wait"><h2>फ़ोन अभी लें या सेल का इंतज़ार करें?</h2>'
             f"<p><strong>फ़ोन की ज़रूरत अभी है तो ले लें।</strong> {first}जल्दी नहीं है और आपके पास छूट वाला बैंक कार्ड है, तो सेल में आख़िरी रकम मिलाकर देखें।</p>"
             f'<p>5G फ़ोन के जल्द ₹10,000 से नीचे आने के भरोसे न रुकें: हमने {len(moves)} फ़ोन के लॉन्च और अब के दाम मिलाए, उनमें {dearer} महँगे हो गए। <a href="/hi/guides/phone-price-now-or-wait/">किस फ़ोन का दाम कितना बढ़ा, देखें</a></p></section>')
