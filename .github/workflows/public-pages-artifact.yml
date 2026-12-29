@@ -104,6 +104,12 @@ jobs:
         with:
           path: ${{ runner.temp }}/outside-top30-prices.json
           key: outside-top30-prices-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Restore six-guide receipt independently of the public CDN
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/six-guide-watch.json
+          key: cw-six-guides-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cw-six-guides-v1-
       - name: Restore six guides and check up to 30 prices once per IST day
         env:
           CW_RUNS_READ_TOKEN: ${{ github.token }}
@@ -112,6 +118,12 @@ jobs:
           python -m unittest -q test_paid_calls_by_hand
           python scripts/guide_daily.py "$RUNNER_TEMP/six-guide-watch.json"
           echo "CW_GUIDE_WATCH=$RUNNER_TEMP/six-guide-watch.json" >> "$GITHUB_ENV"
+      - name: Preserve the scheduled receipt before building
+        if: github.event_name == 'schedule' && github.run_attempt == 1
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/six-guide-watch.json
+          key: cw-six-guides-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Build allow-listed public artifact
         env:
           CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
@@ -231,6 +243,8 @@ jobs:
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Compare live six-guide receipt and page evidence with this build
+        run: python scripts/verify_six_guide_release.py
       - name: Verify the live Top 30 price snapshot
         if: env.CW_VERIFY_DAILY_REFRESH == 'true'
         run: |

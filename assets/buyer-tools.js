@@ -38,7 +38,7 @@
       fee.value = included ? '0' : '';
       delivery.value = '';
       $('bp-link').href = '/hi/guides/charger-in-box/#' + opt.value;
-      $('bp-proof').textContent = (price.value ? 'दर्ज दाम • '+opt.dataset.date+'। ' : 'अपनी दुकान का दाम भरें। ') +
+      $('bp-proof').textContent = (price.value ? 'दर्ज दाम • '+opt.dataset.date+'। ' : (opt.dataset.date || '') + 'अपनी दुकान का दाम भरें। ') +
         (included ? 'इस पैक में चार्जर दर्ज है।' : 'अडैप्टर अलग है। पुराना काम करे तो 0 भरें।') + ' अपने PIN की डिलीवरी जाँचें।';
       update();
     }
@@ -105,7 +105,11 @@
     const details = document.createElement('p');
     details.textContent = data.boxProof || (data.boxState==='no' ? row.cells[2].childNodes[0].textContent : '');
     if (details.textContent) desc.append(details);
-    if (data.boxPrice) {
+    if (data.boxPin) {
+      const stock = document.createElement('p');
+      stock.textContent = row.cells[3].firstChild.textContent + ' · ' + row.cells[3].querySelector('small').textContent;
+      desc.append(stock);
+    } else if (data.boxPrice) {
       const date = document.createElement('p');
       date.textContent = t('Price seen on ', 'दाम की जाँच • ') + row.cells[3].querySelector('small').textContent;
       desc.append(date);

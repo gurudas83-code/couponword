@@ -6,10 +6,11 @@
       "item": "Samsung Galaxy F05 · 4/64 GB · Twilight Blue",
       "store": "Flipkart",
       "id": "MOBH4GTXZ9ZRQ3SU",
-      "url": "https://www.flipkart.com/-/p/-?pid=MOBH4GTXZ9ZRQ3SU",
+      "url": "https://www.flipkart.com/x/p/itm84a914081ab93?pid=MOBH4GTXZ9ZRQ3SU",
       "seen": {
         "2026-12-21": 6499,
-        "2026-12-28": 6499
+        "2026-12-28": 6499,
+        "2026-12-29": 6499
       }
     },
     {
@@ -17,7 +18,7 @@
       "item": "Redmi A3x · 4/128 GB · Starry White",
       "store": "Flipkart",
       "id": "MOBH22XZ9EXWYTKQ",
-      "url": "https://www.flipkart.com/-/p/-?pid=MOBH22XZ9EXWYTKQ",
+      "url": "https://www.flipkart.com/redmi-a3x-starry-white-128-gb/p/itmae02f9f3f765a?pid=MOBH22XZ9EXWYTKQ",
       "seen": {
         "2026-12-21": 8995,
         "2026-12-28": 8995
@@ -28,11 +29,12 @@
       "item": "Lava Bold N2 Lite · 3/64 GB · Nilgiri Blue",
       "store": "Flipkart",
       "id": "MOBHNSAGMSGG9AN2",
-      "url": "https://www.flipkart.com/-/p/-?pid=MOBHNSAGMSGG9AN2",
+      "url": "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999?pid=MOBHNSAGMSGG9AN2",
       "seen": {
         "2026-12-21": 9299,
         "2026-12-24": 9299,
-        "2026-12-28": 9299
+        "2026-12-28": 9299,
+        "2026-12-29": 9299
       }
     },
     {
@@ -40,11 +42,12 @@
       "item": "Samsung UA43UE81AFULXL",
       "store": "Flipkart",
       "id": "TVSHBCDQGHZKDQHN",
-      "url": "https://www.flipkart.com/-/p/-?pid=TVSHBCDQGHZKDQHN",
+      "url": "https://www.flipkart.com/samsung-crystal-4k-vista-108-cm-43-inch-ultra-hd-4k-led-smart-tizen-tv-upscaling-hdr-10-purcolor-slim-look-knox-security-100-free-channels-voice-ready-smartthings-app-universal-gestures/p/itma6d9638b98c87?pid=TVSHBCDQGHZKDQHN",
       "seen": {
         "2026-12-21": 29990,
         "2026-12-24": 29990,
-        "2026-12-28": 29990
+        "2026-12-28": 29990,
+        "2026-12-29": 29990
       }
     },
     {
@@ -54,7 +57,8 @@
       "id": "10141501",
       "url": "https://www.reliancedigital.in/product/lg-106-cm-42-inches-oled-evo-tv-c6-with-alpha-11-ai-processor-4k-gen3-vrr-165hz-refresh-rate-dolby-vision-atmos-2026-black-oled42c6pla-mq6ji6-10141501",
       "seen": {
-        "2026-12-28": 119990
+        "2026-12-28": 119990,
+        "2026-12-29": 119990
       }
     },
     {
@@ -66,6 +70,19 @@
       "seen": {
         "2026-12-19": 107990,
         "2026-12-28": 107990
+      }
+    },
+    {
+      "topic": "TV",
+      "item": "LG OLED48C6PLA · PIN 110001",
+      "store": "Croma",
+      "id": "322607",
+      "url": "https://www.croma.com/lg-evo-ai-121-cm-48-inch-3-star-oled-4k-ultra-hd-smart-webos-tv-with-ambient-filmmaker-mode-2026-model-/p/322607",
+      "seen": {
+        "2026-12-29": 107990
+      },
+      "availability": {
+        "2026-12-29": "unavailable"
       }
     }
   ]

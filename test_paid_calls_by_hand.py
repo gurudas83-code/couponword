@@ -102,6 +102,13 @@ class SixGuides(unittest.TestCase):
         self.assertFalse(watch.identity(tv, "Amazon", dict(id="ABCD012345", name="LG TV OLED48C6PLA")))
         self.assertFalse(watch.identity(tv, "Amazon", dict(id="ABCD012345", name="LG OLED42C6PLA remote control")))
 
+    def test_croma_adapter_does_not_accept_a_different_model_number(self):
+        target = next(t for t in watch.TARGETS if t.croma == "306615")
+        item = dict(id="306615", name="Samsung 25W Type C Fast Charger Adapter Only PD 3 PPS Black")
+        self.assertTrue(watch.identity(target, "Croma", dict(item, model_code="EP-T251NBNGIN")))
+        self.assertFalse(watch.identity(target, "Croma", dict(item, name=item["name"]+" EP-T2510NBNGIN")))
+        self.assertFalse(watch.identity(target, "Croma", dict(item, id="306616")))
+
     def test_dates_and_visibility(self):
         client = Mock(pincode=watch.PIN)
         t = watch.TARGETS[0]
@@ -130,6 +137,36 @@ class SixGuides(unittest.TestCase):
             self.assertIn('link</article>', html)
         self.assertEqual(watch.apply_budget(raw, r, self.at+timedelta(days=2)), raw)
 
+
+    def test_cold_cdn_and_duplicate_receipts_keep_real_ist_days(self):
+        with TemporaryDirectory() as d:
+            path = Path(d) / "cached.json"
+            def offline(url):
+                raise OSError("offline")
+            seeded = watch.restore(path, self.at, offline)
+            self.assertEqual((seeded["day"], seeded["attempts"], len(seeded["history"])),
+                             ("2026-12-29", 30, 8))
+            path.write_text(json.dumps(seeded))
+            self.assertEqual(watch.restore(path, self.at, lambda url: seeded), seeded)
+            self.assertEqual(watch.restore(path, self.at, offline, Path(d)/"absent"), seeded)
+            self.assertFalse(watch.restore(path, self.at + timedelta(days=90), offline))
+            self.assertFalse(watch.restore(path, self.at - timedelta(days=2), offline))
+            path.write_text("{")
+            self.assertEqual(watch.restore(path, self.at, offline), seeded)
+            self.assertIn("2 checks", watch.render(seeded, "budget", False, self.at))
+
+    def test_stock_price_and_variant_are_consistent_for_both_languages(self):
+        path = Path(watch.__file__).with_name("six_guide_receipt_seed.json")
+        for hi in (False, True):
+            rows = watch.local_phones(hi, path, self.at)
+            self.assertEqual(rows["Samsung Galaxy F05"][0], "")
+            self.assertEqual(rows["Samsung Galaxy F16 5G"][0], "")
+            self.assertIn("स्टॉक में नहीं" if hi else "Out of stock", rows["Samsung Galaxy F05"][1])
+            self.assertEqual(rows["Lava Bold N2 Lite"][0], 9299)
+            self.assertIn("3/64 GB · Nilgiri Blue", rows["Lava Bold N2 Lite"][1])
+            self.assertIn("8/256 GB · Light Violet", rows["Samsung Galaxy A56 5G"][1])
+            self.assertNotIn("Redmi A3x", rows)
+            self.assertFalse(watch.local_phones(hi, path, self.at + timedelta(hours=36)))
 
     def test_production_placement_is_scoped_and_idempotent(self):
         with TemporaryDirectory() as d:

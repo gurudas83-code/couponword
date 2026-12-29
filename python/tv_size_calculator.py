@@ -140,7 +140,7 @@ SCRIPT = r"""<script>
       }
       const note = (HI ? 'मेरी दूरी ' : 'Viewing distance ') + Number(distance.toFixed(3)) + ' '+ft +
         (HI ? ' • सुझाव ' : ' • Suggested ') + size + '″' + (HI ? ' • झलक ' : ' • Preview ') + v +
-        '″ https://coupon-world.in' + (HI?'/hi':'') + '/tvs/tv-size-calculator/';
+        '″ https://coupon-world.in' + (HI?'/hi':'') + '/tvs/tv-size-calculator/?utm_source=whatsapp&utm_medium=share&utm_campaign=tv_calculator_pilot';
       $('cw-share').href='https://wa.me/?text='+encodeURIComponent(note);
     };
     both.onchange = () => { show(); mark('tv_preview'); };
