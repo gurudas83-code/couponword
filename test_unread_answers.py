@@ -123,6 +123,17 @@ class Built(unittest.TestCase):
             for said in re.findall(r"found no (?:result|time)[^.]*", page(route)):
                 self.assertTrue(any(n.removesuffix(" 5G").removeprefix("Samsung ").removeprefix("Galaxy ") in said for n in ua.NOT_TESTED), said)
 
+    def test_water_page_names_the_p3_and_keeps_the_warranty_limit(self):
+        route = "/answers/paani-se-bachne-wala-phone-under-30000/"
+        for hi, warranty in ((False, "not covered by the warranty"), (True, "वारंटी में नहीं आती")):
+            markup = page(route, hi)
+            for text in (warranty, ua.REALME_P3, ua.REALME_14X, "iec.ch/taxonomy/term/914"):
+                self.assertIn(text, markup)
+        self.assertIn("IP66, IP68, IP69", page("/hi/answers/5g-mobile-under-20000/", False))
+        twenty = (PUBLIC / "seo/phones-under-20000.html").read_text("utf-8")
+        self.assertIn("rated IP66, IP68 and IP69 against water", twenty)
+        self.assertIn("warranty does not cover water damage", twenty)
+
     def test_gaming_page_shows_the_fan_comparison_after_its_picks(self):
         for hi in (False, True):
             markup = page("/answers/gaming-phone-under-30000/", hi)
@@ -150,7 +161,7 @@ class Built(unittest.TestCase):
     def test_buying_comes_before_sharing_on_all_twenty_answers(self):
         gaming = "/answers/gaming-phone-under-30000/"
         pages = [("/hi" if hi else "") + r for r in (*ua.PAGES, gaming) for hi in (False, True)] + list(ua.ACCESSORIES)
-        self.assertEqual(len(pages), 36)
+        self.assertEqual(len(pages), 38)
         for route in pages:
             markup = page(route)
             self.assertEqual(markup.count('class="cwg-share"'), 1, route)
