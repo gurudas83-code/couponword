@@ -162,9 +162,28 @@ def short_day(value: str, hi: bool) -> str:
     return f"{number} {month if hi else month[:3]} {year}"
 
 
-def _price(phone: dict, hi: bool) -> str:
+def _sold_out_date(phone, series, today):
+    """Reuse a dated sold-out check only for this exact India pack and retailer URL."""
+    original = phone["o"][1]
+    pack = INDIA_PACKS.get(phone["n"])
+    if not pack or len(phone["o"]) < 3:
+        return original
+    size, colour, *_ = pack[0].split(" · ")
+    if size.replace("/", " GB + ") != phone["o"][2]:
+        return original
+    label = f'{phone["n"]} · {size} · {colour}'
+    for row in series:
+        if (row["topic"], row["store"], row["item"], row["url"]) != ("5G", "Flipkart", label, pack[2]):
+            continue
+        last = max((d for d in row["seen"] if original <= d <= today.isoformat()), default=None)
+        if last and row.get("availability", {}).get(last) == "sold_out":
+            return last
+    return original
+
+
+def _price(phone: dict, hi: bool, series=()) -> str:
     if phone.get("o"):
-        gone = short_day(phone["o"][1], hi)
+        gone = short_day(_sold_out_date(phone, series, date.today()), hi)
         return f'स्टॉक ख़त्म<br><small>{gone}</small>' if hi else f'Sold out<br><small>{gone}</small>'
     if phone.get("p") and not 0 <= (date.today()-date.fromisoformat(phone["p"][2])).days <= 7:
         return "दाम फिर जाँचें" if hi else "Recheck price"
@@ -184,6 +203,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     unclear = [r for r in rows if r["state"] == "unlisted"]
     from scripts.guide_daily import local_phones
     pins = local_phones(hi)
+    history_file = Path(__file__).resolve().parents[1] / "data/guide_price_history.json"
+    series = json.loads(history_file.read_text("utf-8"))["series"]
     notices = {}
     for name in PACKS:
         listing = manual_listing(name)
@@ -201,7 +222,7 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
     def price_cell(phone):
         if phone["n"] in notices:
             return notices[phone["n"]]
-        return pins[phone["n"]][1] if phone["n"] in pins else _price(phone, hi)
+        return pins[phone["n"]][1] if phone["n"] in pins else _price(phone, hi, series)
 
     def model(r):
         phone = r["phone"]
