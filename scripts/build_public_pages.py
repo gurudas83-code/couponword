@@ -775,6 +775,8 @@ def build(output: Path) -> Path:
     publish_x500_iphone_comparison(output)
     from python.new_phone_intake import publish as publish_new_phones
     print("New phones from the intake file:", publish_new_phones(output))
+    from python.new_gadget_intake import publish as publish_new_gadgets
+    print("New TVs and accessories from the intake file:", publish_new_gadgets(output))
     from python.phone_fact_pages import publish_pages as publish_fact_pages, reserve_data_page
     print("Phone pages from complete specifications:", publish_fact_pages(output))
     reserve_data_page(output)
