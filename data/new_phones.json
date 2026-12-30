@@ -475,6 +475,71 @@
           "https://shop.vivo.com/in/product/10396"
         ]
       ]
+    },
+    {
+      "name": "itel A300+",
+      "brand": "itel",
+      "maker_url": "https://www.itel-life.com/products/phone/a-series/a300-plus/spec",
+      "checked_on": "2026-12-30",
+      "specs": {
+        "Processor": "MediaTek Helio G81",
+        "Display": "6.78-inch HD+, 1576 × 720",
+        "Battery": "7000 mAh typical",
+        "Main camera": "13 MP",
+        "Front camera": "8 MP",
+        "Outdoor brightness": "700 nits",
+        "Rear display": "2.01-inch touchscreen for selfie preview, call details, music and notifications",
+        "Wired charging": "22.5 W",
+        "Reverse charging": "5 W",
+        "Ingress protection": "IP65",
+        "RAM and storage": "4 GB + 64 GB",
+        "Memory card slot": "microSD, up to 2 TB",
+        "Wi-Fi and Bluetooth": "Dual-band Wi-Fi; Bluetooth 5.2",
+        "Fingerprint": "On the side",
+        "Audio": "Dual speakers with DTS; FM radio; 3.5 mm headphone jack",
+        "Size and weight": "168.22 × 79.62 × 8.75 mm",
+        "Colours": "Midnight Black, Cherry Red",
+        "Software / security support": "itel OS 15.0 Lite on Android 16 (Go edition)"
+      },
+      "sources": {
+        "Outdoor brightness": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Rear display": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Wired charging": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Reverse charging": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Ingress protection": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "RAM and storage": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Memory card slot": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Wi-Fi and Bluetooth": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Fingerprint": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Audio": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Colours": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+        "Software / security support": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html"
+      },
+      "buy": [
+        "You want a big battery at a low price: itel lists 7000 mAh and puts an 18 W charger in the box.",
+        "You like the second screen: the 2.01-inch touchscreen on the back shows a selfie preview, calls and music."
+      ],
+      "skip": [
+        "You keep many apps open. The India version has 4 GB of RAM and the lighter Go edition of Android.",
+        "You want a sharp Full HD screen. This one is 1576 × 720."
+      ],
+      "faqs": [
+        [
+          "Is the charger in the box?",
+          "Yes. itel says an 18 W charger is in the box. The phone itself supports 22.5 W charging.",
+          "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html"
+        ],
+        [
+          "What does the back screen do?",
+          "It shows a selfie preview from the rear camera, call details, music controls and notifications.",
+          "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html"
+        ],
+        [
+          "Can I add a memory card?",
+          "Yes. itel lists microSD cards of up to 2 TB.",
+          "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html"
+        ]
+      ]
     }
   ]
 }
