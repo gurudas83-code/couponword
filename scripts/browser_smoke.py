@@ -154,6 +154,28 @@ def check_compact_phones(page, url, width):
     print(f"PASS {width}px compact phone pages: overview, prices, every panel and an old deep link")
 
 
+def check_tv_pages(page, url, width):
+    """TV pages as a visitor meets them: closed boxes, one open at a time, the question search and the next TV."""
+    for route in ("tvs/sony-k-43s20-bravia-2/", "hi/tvs/lg-oled55c6pla/", "tvs/sony-k-55xr35m2/", "hi/tvs/tcl-c655-43/"):
+        page.goto(url + route, wait_until="domcontentloaded")
+        page.wait_for_selector(".pc-tap[aria-expanded=false]")
+        assert not page.locator(".pc-panel:visible").count(), (route, width)
+        for box in ("specs", "prices", "advice", "room", "choose", "questions"):
+            tap = page.locator(f'.pc-tap[aria-controls="pc-{box}"]')
+            tap.click()
+            page.locator(f"#pc-{box}").wait_for(state="visible")
+            assert page.locator(".pc-panel:visible").count() == 1, (route, box, width)
+            assert tap.get_attribute("aria-expanded") == "true", (route, box, width)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (route, box, width)
+        page.locator(".tb-find input").fill("ps5")
+        assert 0 < page.locator(".tb-q:visible").count() < page.locator(".tb-q").count(), (route, width)
+        following = page.locator(".tb-ring a").last.get_attribute("href")
+        page.locator(".tb-ring a").last.click()
+        page.wait_for_url("**" + following)
+        assert page.locator(".pc-tap").count() == 6, (following, width)
+    print(f"PASS {width}px TV pages: six boxes, one at a time, question search and the next TV")
+
+
 def check_home_boxes(page, url, width, last="box-hindi", search="#heroSearch"):
     """A homepage as a visitor meets it: search on top, one box open at a time, disclaimer last."""
     page.goto(url, wait_until="domcontentloaded")
@@ -279,6 +301,7 @@ def run(root: Path):
                     gallery.close()
                     page = browser.new_page(viewport={"width": width, "height": 900})
                     check_compact_phones(page, url, width)
+                    check_tv_pages(page, url, width)
                     check_home_boxes(page, url, width)
                     check_home_boxes(page, url + "hi/", width, last="box-video", search=".cwh-find input")
                     visit = page.goto
@@ -968,14 +991,7 @@ def run(root: Path):
                         if category == "accessories":
                             assert page.locator(".cr-detail-facts .cr-fact").count() >= 5
                             assert page.locator('a:has-text("Maker source")').count() >= 5
-                        else:  # TV pages: six boxes, one open at a time, then the question search
-                            for box in ("specs", "prices", "advice", "room", "choose", "questions"):
-                                page.locator(f'.pc-tap[aria-controls="pc-{box}"]').click()
-                                page.locator(f"#pc-{box}").wait_for(state="visible", timeout=5000)
-                                assert page.locator(".pc-panel:visible").count() == 1, (width, box)
-                                assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, (width, box)
-                            page.locator(".tb-find input").fill("ps5")
-                            assert 0 < page.locator(".tb-q:visible").count() < page.locator(".tb-q").count(), width
+                        else:  # the boxes themselves are tried in check_tv_pages
                             assert page.locator("#pc-specs .spec-rows li").count() >= 5
                             assert page.locator('#pc-specs a[title="Maker source"]').count() >= 5
                             assert page.locator(".tb-ring a").count() == 2
