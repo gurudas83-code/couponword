@@ -176,12 +176,15 @@ def audit(root):
             route = category + "/" + item.get("slug", "") + "/"
             page_file = root / route / "index.html"
             require(page_file.is_file(), f"Missing category research route {route}")
-            require("https://coupon-world.in/" + route in sitemap_text, f"Not in sitemap: {route}")
+            # TV model pages are near copies of each other: open to visitors, kept out of Google (python/retired_pages.py).
+            hidden = category == "tvs"
+            require(("https://coupon-world.in/" + route in sitemap_text) != hidden, f"Sitemap entry is wrong: {route}")
             if not page_file.is_file():
                 continue
             page_text = page_file.read_text(encoding="utf-8")
             require(page_text.count("Maker source") >= len(fields), f"Missing per-field sources: {route}")
-            require('name="robots" content="index,follow"' in page_text, f"Category page noindex: {route}")
+            robots = "noindex,follow" if hidden else "index,follow"
+            require(f'name="robots" content="{robots}"' in page_text, f"Category page robots: {route}")
             require('rel="canonical"' in page_text, f"Missing canonical URL: {route}")
             require(not re.search(r'"@type"\s*:\s*"(Product|Offer|AggregateRating)"', page_text),
                     f"Fabricated merchant schema: {route}")

@@ -101,14 +101,16 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(pages),20)
         sitemap={x.text for x in ET.parse(ROOT/'public/sitemap.xml').getroot().iter() if x.tag.endswith('}loc')}
         titles=set()
+        from python.retired_pages import HIDDEN, merged
         for item in pages:
+            if '/seo/'+item['slug']+'.html' in merged():continue
             route='/seo/'+item['slug']+'.html';text=(ROOT/'public'/route.lstrip('/')).read_text(encoding='utf-8');page=Page(text)
             self.assertGreater(len(' '.join(page.text).split()),350)
             self.assertNotIn(item['title'],titles);titles.add(item['title'])
             self.assertEqual(sum(t=='h1' for t,a in page.tags),1)
             canonical=[a['href'] for t,a in page.tags if t=='link' and a.get('rel')=='canonical']
-            self.assertEqual(canonical,['https://coupon-world.in'+route]);self.assertIn(canonical[0],sitemap)
-            self.assertIn('index,follow',text)
+            self.assertEqual(canonical,['https://coupon-world.in'+route]);self.assertIn(canonical[0],sitemap) if not HIDDEN.match(route) else self.assertNotIn(canonical[0],sitemap)
+            self.assertIn('noindex,follow' if HIDDEN.match(route) else 'index,follow',text)
             for tag,a in page.tags:
                 if tag=='a' and a.get('href','').startswith('/'):
                     path=unquote(urlsplit(a['href']).path);target=ROOT/'public'/path.lstrip('/')

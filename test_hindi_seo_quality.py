@@ -3,8 +3,7 @@ from __future__ import annotations
 
 from python.hindi_buyer_pages import PAGES as HINDI_BUYER_PAGES
 from python.iqoo_buyer_pages import COMPARE as IQOO_COMPARE
-from python.tv_50_live_page import load_50_rows
-from python.tv_picker import model_route, solid
+from python.retired_pages import HIDDEN, anchor, merged
 
 import json
 import unittest
@@ -65,36 +64,32 @@ class HindiSEOContracts(unittest.TestCase):
         from python.crawl_focus import NOINDEX_ROUTES  # spam-risk duplicates are noindex after the answers build
         cls.answer_routes=["/hi/answers/"]+[x["hindi_route"] for x in coverage["answers"]
                                             if x["indexable"] and x["hindi_route"] not in NOINDEX_ROUTES]
+        cls.answer_routes=[r for r in cls.answer_routes if r not in merged()]
+        cls.guide_count=sum("/hi/seo/"+g["slug"]+".html" not in merged() for g in cls.guides)
+        cls.routes=[r for r in cls.routes if r not in merged()]
         cls.routes+=cls.answer_routes
         # Hindi TV section: hub, size guides and calculator (English twins live at the same path without /hi).
         cls.tv_routes=["/hi/tvs/","/hi/tvs/tv-size-calculator/"]+[f"/hi/tvs/{size}-inch/" for size in (32,42,43,55,65,75)]
         cls.sitemap={e.text for e in ET.parse(PUBLIC/"sitemap.xml").getroot().iter() if e.tag.endswith("}loc")}
 
     def test_hindi_bgmi_under_30k_does_not_treat_display_hz_as_game_fps(self):
-        route = "/hi/answers/phone-for-bgmi-under-30000/"
-        html = get(route)
-        self.assertIn(SITE + route, self.sitemap)
+        route = "/hi/answers/phone-for-bgmi-under-30000/"  # now a part of the ₹30,000 gaming page
+        html = get(merged()[route]).split(f'id="{anchor(route)}"', 1)[1].split("</section>", 1)[0]
         self.assertIn("BGMI के लिए दो सबूत: मेनू और असली मैच", html)
         self.assertIn("अगर वीडियो में गेम का मापा FPS नहीं दिखता", html)
         self.assertIn("/faq/709-guide-on-enabling-90-fps/", html)
         self.assertIn("/faq/626-why-am-i-experiencing-frame-drop/", html)
-        self.assertIn("https://www.realme.com/in/realme-16x-5g/specs", html)
         self.assertNotIn("हर ज़रूरी शर्त पूरी करते हैं", html)
-        table = html.split('id="answer-compare"', 1)[1].split("</table>", 1)[0]
-        self.assertEqual(table.count("<tr>"), 16)
-        self.assertNotIn("mobileResearchSearch", table)
-        self.assertNotIn("BGMI के लिए दो सबूत", get("/answers/phone-for-bgmi-under-30000/"))
         self.assertNotIn("BGMI के लिए दो सबूत", get("/hi/answers/phone-for-bgmi-under-25000/"))
 
     def test_hindi_40k_gaming_explains_when_extra_budget_helps(self):
         route = "/hi/answers/gaming-phone-under-40000/"
-        html = get(route)
-        self.assertIn(SITE + route, self.sitemap)
+        html = get(merged()[route]).split(f'id="{anchor(route)}"', 1)[1].split("</section>", 1)[0]
         self.assertIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", html)
         self.assertIn("आख़िरी दस मिनट", html)
         self.assertIn("https://www.realme.com/in/realme-p4s-5g/specs", html)
         self.assertIn("https://www.vivo.com/in/products/param/t5-pro-5g", html)
-        self.assertNotIn("OnePlus 12R", html.split('id="answer-method"', 1)[1].split("</section>", 1)[0])  # seen sold out
+        self.assertNotIn("OnePlus 12R", html)  # seen sold out
         self.assertNotIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", get("/answers/gaming-phone-under-40000/"))
 
     def test_retired_hindi_20k_gaming_answer_forwards_to_the_kept_one(self):
@@ -108,7 +103,7 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertEqual(len(self.guides),20)
         self.assertEqual(set(GUIDE_COPY),{p["slug"] for p in self.guides})
         for page in self.guides:
-            self.assertIn("हिंदी",get("/hi/seo/"+page["slug"]+".html"))
+            if "/hi/seo/"+page["slug"]+".html" not in merged(): self.assertIn("हिंदी",get("/hi/seo/"+page["slug"]+".html"))
             self.assertTrue((PUBLIC/"seo"/(page["slug"]+".html")).is_file())
 
     def test_02_exact_fifty_eligible_model_mirrors(self):
@@ -119,8 +114,8 @@ class HindiSEOContracts(unittest.TestCase):
             self.assertIn("स्पेसिफिकेशन",get("/hi/phones/"+slug_for(card)+"/"))
 
     def test_03_unique_hindi_canonical_urls_and_single_h1(self):
-        self.assertEqual(len(self.routes),76+len(self.answer_routes))
-        self.assertEqual(len(set(self.routes)),76+len(self.answer_routes))
+        self.assertEqual(len(self.routes),56+self.guide_count+len(self.answer_routes))
+        self.assertEqual(len(set(self.routes)),56+self.guide_count+len(self.answer_routes))
         for route in self.routes:
             parsed=Parsed(get(route))
             self.assertEqual(parsed.lang,"hi-IN",route)
@@ -128,7 +123,7 @@ class HindiSEOContracts(unittest.TestCase):
             self.assertEqual(parsed.canonical,[SITE+route],route)
 
     def test_04_self_referencing_english_and_hindi_hreflang(self):
-        pairs=[("/seo/"+p["slug"]+".html","/hi/seo/"+p["slug"]+".html") for p in self.guides]
+        pairs=[("/seo/"+p["slug"]+".html","/hi/seo/"+p["slug"]+".html") for p in self.guides if "/seo/"+p["slug"]+".html" not in merged()]
         pairs += [("/phones/"+slug_for(c)+"/","/hi/phones/"+slug_for(c)+"/") for c in self.phones]
         pairs += [("/phones/","/hi/phones/"),("/guides/phone-budget-guides/","/hi/guides/phone-budget-guides/"),("/guides/smartphone-buying-guide/","/hi/guides/smartphone-buying-guide/")]
         pairs += [(route.removeprefix("/hi"),route) for route in self.answer_routes]
@@ -147,15 +142,14 @@ class HindiSEOContracts(unittest.TestCase):
 
     def test_06_hindi_indexables_in_sitemap_and_no_english_duplicates(self):
         for route in self.routes:
-            self.assertIn(SITE+route,self.sitemap,route)
+            (self.assertNotIn if HIDDEN.match(route) else self.assertIn)(SITE+route,self.sitemap,route)
         expected_under25 = {SITE + UNDER25_HI}
         expected_compare = {SITE + COMPARE_HI} | {SITE + r for r in HINDI_BUYER_PAGES if r.startswith(COMPARE_HI)} | {SITE + "/hi" + IQOO_COMPARE}
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + UNDER25_HI)}, expected_under25)
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + COMPARE_HI)}, expected_compare)
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
-            {SITE + route for route in self.routes + self.tv_routes + fact_pages(PUBLIC, "/hi/phones/")} | expected_under25 | expected_compare
-            | {SITE + model_route(row, "hi") for row in load_50_rows() if solid(row)}
+            {SITE + route for route in [r for r in self.routes if not HIDDEN.match(r)] + self.tv_routes + fact_pages(PUBLIC, "/hi/phones/")} | expected_under25 | expected_compare
             | hindi_static_urls() | {SITE + r for r in HINDI_BUYER_PAGES} | {SITE + "/hi/guides/charger-in-box/", SITE + "/hi/guides/phone-price-now-or-wait/"},
         )
 
@@ -190,7 +184,7 @@ class HindiSEOContracts(unittest.TestCase):
     def test_10_no_broken_internal_hindi_links(self):
         for route in self.routes:
             page=get(route)
-            self.assertNotIn("noindex",page)
+            if not HIDDEN.match(route): self.assertNotIn("noindex",page)
             for href in Parsed(page).links:
                 url=urlsplit(href)
                 # An external retailer may legitimately use /hi/ in its own

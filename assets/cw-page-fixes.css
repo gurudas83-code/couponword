@@ -4,3 +4,4 @@
 .cw-once{margin:.8rem 0;padding:.65rem .9rem;border-radius:10px;background:#f3f6fa;color:#3d4b5c;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}
 .repo-owner-photo{margin:.25rem 0}
 .repo-owner-photo img{display:block;width:min(100%,10rem);height:auto}
+.cw-merged{border-top:1px solid #c9d8e4;margin-top:2rem;padding-top:1rem;scroll-margin-top:7rem}
