@@ -965,8 +965,20 @@ def run(root: Path):
                         page.goto(url + category + "/" + (
                             "samsung-ep-t2510-25w" if category == "accessories" else "sony-k-43s20-bravia-2"
                         ) + "/", wait_until="domcontentloaded", timeout=30000)
-                        assert page.locator(".cr-detail-facts .cr-fact").count() >= 5
-                        assert page.locator('a:has-text("Maker source")').count() >= 5
+                        if category == "accessories":
+                            assert page.locator(".cr-detail-facts .cr-fact").count() >= 5
+                            assert page.locator('a:has-text("Maker source")').count() >= 5
+                        else:  # TV pages: six boxes, one open at a time, then the question search
+                            for box in ("specs", "prices", "advice", "room", "choose", "questions"):
+                                page.locator(f'.pc-tap[aria-controls="pc-{box}"]').click()
+                                page.locator(f"#pc-{box}").wait_for(state="visible", timeout=5000)
+                                assert page.locator(".pc-panel:visible").count() == 1, (width, box)
+                                assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, (width, box)
+                            page.locator(".tb-find input").fill("ps5")
+                            assert 0 < page.locator(".tb-q:visible").count() < page.locator(".tb-q").count(), width
+                            assert page.locator("#pc-specs .spec-rows li").count() >= 5
+                            assert page.locator('#pc-specs a[title="Maker source"]').count() >= 5
+                            assert page.locator(".tb-ring a").count() == 2
                         assert page.locator(".purchase-cta, .shop-button").count() == 0
                         cr_width = page.evaluate("document.documentElement.scrollWidth")
                         assert cr_width <= width + 8, (category, width, cr_width)

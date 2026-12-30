@@ -971,7 +971,7 @@ def build(output: Path) -> Path:
     # Last: the same short, tap-to-open layout on every phone page.
     from python.compact_phone_pages import publish as publish_compact_phones
     print("Phone pages in the compact layout:", publish_compact_phones(output))
-    # TV pages with their own buyer file get the same boxes and a link to every other TV.
+    # Every TV page, English and Hindi, gets the same boxes and a link to every other TV.
     from python.tv_buyer_boxes import publish as publish_tv_boxes
     print("TV pages in the box layout:", publish_tv_boxes(output))
     # The homepage in the same tap-to-open boxes, once all its parts are final.

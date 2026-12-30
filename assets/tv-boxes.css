@@ -60,3 +60,13 @@ main.tb-page .pc-panel table:not(.tb-compare) :is(td,th){overflow-wrap:anywhere}
 main.tb-page .pc-panel .tb-compare :is(td,th){min-width:8.4rem}
 main.tb-page .pc-panel .tb-compare tr>:first-child{position:sticky;left:0;min-width:5.8rem}
 main.tb-page .pc-panel table:not(.tb-compare) th{overflow-wrap:normal}
+main.tb-page .pc-facts.pc-n1{grid-template-columns:1fr}
+main.tb-page .tb-kept{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+main.tb-page .tb-kept>section{padding:12px 14px!important;border:1px solid var(--line)!important;border-radius:12px;margin:12px 0}
+main.tb-page .pc-panel #tv-detail-retailers{margin-block:10px!important}
+main.tb-page .pc-panel #tv-detail-retailers .primary{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--blue)!important;color:#fff!important;text-decoration:none}
+main.tb-page .tb-kept>article .hero{background:#f6f9ff!important;color:#0c0d10}
+main.tb-page .tb-kept>article .hero :is(li,div){background:#fff!important;border-color:#cfd9e6!important}
+main.tb-page .tb-kept>article .hero :is(p,small,strong,span,a,li,div,h2){color:#0c0d10!important}
+main.tb-page .tb-kept .cw-launch-price a{color:inherit}
+main.tb-page .c6k-scene span{color:#fff!important}

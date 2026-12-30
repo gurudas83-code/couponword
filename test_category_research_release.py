@@ -108,42 +108,70 @@ class CategoryResearchReleaseTests(unittest.TestCase):
 
 
 class TvBuyerBoxTests(unittest.TestCase):
-    """The LG UT80 page: boxes, questions and a chain that reaches every TV."""
+    """Every TV page: the same boxes in English and Hindi, and a chain that reaches every TV."""
     @classmethod
     def setUpClass(cls):
         from python import tv_buyer_boxes as boxes
-        cls.boxes, cls.ordered = boxes, boxes.catalogue()
-        cls.data = json.loads((boxes.SOURCE / "lg-43ut80506la.json").read_text(encoding="utf-8"))
-        old = '<main><section id="tv-detail-retailers"><a href="https://www.amazon.in/s?k=43UT80506LA">Amazon</a></section></main>'
-        cls.page = boxes.render(cls.data, old)
+        cls.boxes, cls.tvs = boxes, boxes.all_tvs()
+        cls.own = json.loads((boxes.SOURCE / "lg-43ut80506la.json").read_text(encoding="utf-8"))
+        old = '<main><section id="tv-detail-retailers"><p><a href="https://www.amazon.in/s?k=x">Amazon</a></p></section></main>'
+        cls.pages = {(tv["url"], hi): boxes.Render(tv, cls.tvs, hi, "2026-12-30", cls.own if tv["url"] == cls.own["route"] else None).main(old)
+                     for tv in cls.tvs for hi in (False, True)}
 
-    def test_every_tv_is_linked_and_the_chain_returns_to_the_start(self):
-        for tv in self.ordered:
-            if tv["code"] != "43UT80506LA":
-                self.assertIn(f'href="{tv["url"]}"', self.page, tv["name"])
-        self.assertEqual(len({t["url"] for t in self.ordered}), len(self.ordered))
-        self.assertNotIn("/tvs/india-20/", " ".join(t["url"] for t in self.ordered))
-        self.assertIn(self.ordered[-1]["url"], self.boxes.ring(self.ordered, self.ordered[0]["code"]))
-        last = [t for t in self.ordered if t["code"]][-1]
-        self.assertIn(f"of {len(self.ordered)}", self.boxes.ring(self.ordered, last["code"]))
+    def test_every_page_reaches_every_tv_and_the_chain_closes(self):
+        self.assertGreaterEqual(len(self.tvs), 63)
+        for (url, hi), page in self.pages.items():
+            for tv in self.tvs:
+                if tv["url"] != url:
+                    self.assertIn(f'href="{self.boxes.address(tv, hi)}"', page, url)
+        at, seen = self.tvs[0]["url"], []
+        for _ in self.tvs:
+            seen.append(at)
+            at = re.search(r'</span><a href="([^"]+)"><small>Next TV', self.pages[at, False]).group(1)
+        self.assertEqual(at, self.tvs[0]["url"])
+        self.assertEqual(len(set(seen)), len(self.tvs))
 
-    def test_boxes_questions_and_facts(self):
-        for key in ("specs", "prices", "advice", "room", "choose", "questions"):
-            self.assertEqual(self.page.count(f'id="pc-{key}"'), 1)
-        asked = [q for g in self.data["questions"] for q, _ in g["items"]]
-        self.assertGreaterEqual(len(asked), 100)
-        self.assertEqual(len({q.casefold() for q in asked}), len(asked))
-        self.assertNotRegex(self.page, r"\{(?:tv|n|p):")
-        self.assertIn('id="tv-detail-retailers"', self.page)
-        self.assertIn("Not yet verified", self.page)
-        # The older checked record and this page must not disagree.
+    def test_boxes_and_questions_on_every_page(self):
+        for (url, hi), page in self.pages.items():
+            for key in ("overview", "specs", "prices", "advice", "room", "choose", "questions"):
+                self.assertEqual(page.count(f'id="pc-{key}"'), 1, url)
+            asked = re.findall(r'<div class="tb-q"><h4>(.*?)</h4><p>(.*?)</p>', page, re.S)
+            self.assertGreaterEqual(len(asked), 60, url)
+            self.assertEqual(len({q for q, _ in asked}), len(asked), url)
+            self.assertTrue(all(answer.strip() for _, answer in asked), url)
+            self.assertNotRegex(page, r"\{(?:tv|n|p):|\bNone\b", url)
+            self.assertEqual(page.count("<h1"), 1, url)
+            if hi:
+                self.assertTrue(all(re.search("[\u0900-\u097f]", q) for q, _ in asked), url)
+
+    def test_facts_name_their_source(self):
+        from python.tv_facts_page import facts
+        for code, fact in facts().items():
+            self.assertIn(fact["kind"], {"maker", "listing", "record"}, code)
+            self.assertEqual(fact["kind"] != "record", str(fact.get("src", "")).startswith("https://"), code)
+            for box in ("nos", "st", "body"):
+                if box in fact:
+                    self.assertTrue(70 < fact[box][0] < 170 and fact[box][1] > fact[box][2], code)
+        self.assertEqual(facts()["43M70UHMINI"]["w"], 30)  # the maker's page for this size, not the series figure
+
+    def test_older_record_and_page_agree(self):
         record = next(r for r in load_checked_records()["records"] if r["slug"] == "lg-43ut80506la")
-        shown = {a: b for _, rows in self.data["specs"] for a, b in rows}
+        said = {a: b for _, rows in self.own["specs"] for a, b in rows}
         for fact in record["specifications"]:
-            self.assertIn(fact["value"].split(" (")[0].split(",")[0], shown[fact["label"]])
+            self.assertIn(fact["value"].split(" (")[0].split(",")[0], said[fact["label"]])
 
     def test_viewing_angle(self):
-        self.assertAlmostEqual(self.boxes.view(43, 6), 29.2, places=1)
+        from python.tv_facts_page import view
+        self.assertAlmostEqual(view(43, 6), 29.2, places=1)
+
+    def test_parts_written_for_one_tv_are_kept(self):
+        old = ('<main><section class="hero own"><h1>Check the side seat</h1><p>Own words.</p></section><section id="tv-buyer-answers"><h2>Q</h2></section>'
+               '<section id="tv-delivery-slot"><h2>Slot</h2></section><section id="tv-related-models"><h2>Old list</h2></section></main>')
+        kept = self.boxes.earlier(old)
+        self.assertIn("<h2>Check the side seat</h2>", kept["advice"])
+        self.assertIn("tv-buyer-answers", kept["questions"])
+        self.assertIn("tv-delivery-slot", kept["room"])
+        self.assertNotIn("Old list", "".join(kept.values()))
 
 
 if __name__ == "__main__":
