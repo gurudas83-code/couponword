@@ -14,15 +14,15 @@ ASSETS = '<link rel="stylesheet" href="/assets/buyer-tools.css?v=2"><script defe
 # Reviewed 29 December 2026. A phone's input rating is NOT an adapter rating.
 # Lava is the Nilgiri Blue 3/64 pack, not the Kolar Gold listing.
 PACKS = {
-    "Samsung Galaxy F05": ("no", "https://www.samsung.com/in/multistore/in_1001/feature.SM-E055FDBDINS-R/",
-        "29 Dec 2026 · Twilight Blue 4/64 GB. Flipkart lists a USB-C to USB-C cable. Samsung India lists the 25 W adapter separately.",
-        "29 दिसंबर 2026 · Twilight Blue 4/64 GB। Flipkart पर USB-C से USB-C केबल दर्ज है। Samsung India के मुताबिक 25 W अडैप्टर अलग है।"),
+    "Samsung Galaxy F05": ("no", "https://www.flipkart.com/x/p/itm84a914081ab93?pid=MOBH4GTXZ9ZRQ3SU",
+        "30 Dec 2026 · SM-E055FDBDINS · Twilight Blue 4/64 GB. Flipkart lists a USB-C to USB-C cable. Budget separately for a wall adapter. The phone accepts up to 25 W.",
+        "30 दिसंबर 2026 · SM-E055FDBDINS · Twilight Blue 4/64 GB। Flipkart पर USB-C से USB-C केबल दर्ज है। अडैप्टर का खर्च अलग रखें। फ़ोन की सीमा 25 W है।"),
     "Redmi A3x": ("yes", "https://www.mi.com/in/product/redmi-a3x/specs/",
         "29 Dec 2026 · Xiaomi India lists an adapter and USB Type-C cable. The phone supports up to 10 W.",
         "29 दिसंबर 2026 · Xiaomi India की सूची में अडैप्टर और USB Type-C केबल हैं। फ़ोन 10 W तक लेता है।"),
-    "Lava Bold N2 Lite": ("yes", "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999",
-        "29 Dec 2026 · Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
-        "29 दिसंबर 2026 · Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
+    "Lava Bold N2 Lite": ("yes", "https://www.flipkart.com/lava-bold-n2-lite-nilgiri-blue-64-gb/p/itm7556929e81999?pid=MOBHNSAGMSGG9AN2",
+        "30 Dec 2026 · LZG411 · Flipkart lists a charger and Type-C cable for Nilgiri Blue 3/64 GB. Check the pack if the seller or colour differs.",
+        "30 दिसंबर 2026 · LZG411 · Flipkart पर Nilgiri Blue 3/64 GB के साथ चार्जर और Type-C केबल दर्ज हैं। दूसरे रंग या विक्रेता का पैक जाँचें।"),
 }
 
 

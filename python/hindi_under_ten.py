@@ -79,7 +79,7 @@ def quick_table(newest: dict, links: dict, today=None) -> str:
 
 def five_g(root: Path, today=None) -> str:
     from python.phone_public_price_checks import SOLD_OUT, sold_out_on
-    from python.buyer_tools import history
+    from python.buyer_tools import anchor, history
     rows = []
     checked = {r["url"]: r for r in json.loads(HISTORY.read_text("utf-8"))["series"] if r["topic"] == "5G"}
     for name, url, (price, ram, rom, colour, store), facts in NEAR:
@@ -101,12 +101,18 @@ def five_g(root: Path, today=None) -> str:
         price, ram, rom = SOLD_OUT[key][:3]
         url = hindi if (root / hindi.strip("/") / "index.html").is_file() else english
         seen = sold_out_on(key)
-        if name == "Lava Yuva 5G" and (ram, rom, SOLD_OUT[key][3]) == (4, 128, "Mystic Green"):
-            series = next(r for r in checked.values() if r["item"].startswith("Lava Yuva 5G ·"))
-            latest = max(series["seen"])
-            if series.get("availability", {}).get(latest) == "sold_out":
-                seen, price = latest, series["seen"][latest]
-            facts += '। <a href="/hi/guides/charger-in-box/#box-lava-yuva-5g">Mystic Green की बॉक्स सूची</a>'
+        colour, pid = SOLD_OUT[key][3:5]
+        record = next((r for r in checked.values()
+                       if r["item"] == f"{name} · {ram}/{rom} GB · {colour}" and
+                       (r["id"] == pid or (name == "Lava Yuva 5G" and r["id"] == "itmb4e1b9f316328"))), None)
+        if record:
+            latest = max(record["seen"])
+            if latest >= seen and record.get("availability", {}).get(latest) == "sold_out":
+                seen, price = latest, record["seen"][latest]
+                fee = record.get("protect_fees", {}).get(latest)
+                if fee:
+                    facts += f"। अलग {rupees(fee)} फ़ीस के साथ {rupees(price+fee)} बनते, डिलीवरी से पहले ही बजट से ज़्यादा"
+            facts += f'। <a href="/hi/guides/charger-in-box/#{anchor(name)}">{escape(colour)} की बॉक्स सूची</a>'
         rows.append((f'<a href="{url}">{name}</a><br><small>{ram}/{rom} GB</small>', facts, f"<strong>बिक चुका था</strong><br><small>{day(seen, True)}। आख़िरी दर्ज दाम {rupees(price)}</small>"))
     return ('<section class="cwq" id="five-g-under-ten"><h2>क्या ₹10,000 से कम में 5G फ़ोन मिलता है?</h2>'
             f"<p><strong>{day(SEEN, True)} को हमें ऐसा कोई 5G फ़ोन नहीं मिला जो स्टॉक में हो और बिना ऑफ़र ₹10,000 से कम का हो।</strong> सबसे पास के फ़ोन ये हैं:</p>"

@@ -198,6 +198,27 @@
         "2026-12-29": 999,
         "2026-12-30": 999
       }
+    },
+    {
+      "topic": "5G",
+      "item": "Infinix Hot 50 5G · 4/128 GB · Sleek Black",
+      "store": "Flipkart",
+      "id": "MOBH45GFYZV4QKF7",
+      "url": "https://www.flipkart.com/infinix-hot-50-5g-sleek-black-128-gb/p/itm61d8bc127842c?pid=MOBH45GFYZV4QKF7",
+      "seen": {
+        "2026-12-28": 9999,
+        "2026-12-30": 9999
+      },
+      "availability": {
+        "2026-12-28": "sold_out",
+        "2026-12-30": "sold_out"
+      },
+      "protect_fees": {
+        "2026-12-30": 49
+      },
+      "sellers": {
+        "2026-12-30": "mmkekin"
+      }
     }
   ]
 }

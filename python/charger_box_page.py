@@ -58,6 +58,10 @@ def answer(included: list[str], excluded: list[str]) -> tuple[str, str]:
 # The dated India listing applies to this variant only. Keep the non-Lite N2
 # separate from the 3/64 Lite and the 5G edition. No adapter wattage inferred.
 INDIA_PACKS = {
+    "Infinix Hot 50 5G": ("4/128 GB · Sleek Black · X6720", ["Adaptor", "USB Type-C cable"],
+        "https://www.flipkart.com/infinix-hot-50-5g-sleek-black-128-gb/p/itm61d8bc127842c?pid=MOBH45GFYZV4QKF7",
+        "Adapter and USB-C cable listed. Adapter wattage unspecified. This is the 4 GB pack.",
+        "अडैप्टर और USB-C केबल दर्ज हैं। अडैप्टर की क्षमता नहीं लिखी है। यह 4 GB वाला पैक है।"),
     "Samsung Galaxy F16 5G": ("4/128 GB · Bling Black", ["Data Cable (C to C)"],
         "https://www.flipkart.com/samsung-galaxy-f16-5g-bling-black-128-gb/p/itm98473f83de0f1?pid=MOBH9ASGZWYBDPUD",
         "USB-C to USB-C cable listed. Confirm the wall adapter with the seller.",
@@ -216,7 +220,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         proof = info[3 if hi else 2] if info else ""
         pack = INDIA_PACKS.get(phone["n"])
         if pack and r["source"] == pack[2]:
-            proof = f"29 Dec 2026 · {pack[0]} · " + t(pack[3], pack[4])
+            checked = "30 Dec 2026" if phone["n"] in ("Infinix Hot 50 5G", "Samsung Galaxy F16 5G", "Lava Yuva 5G") else "29 Dec 2026"
+            proof = f"{checked} · {pack[0]} · " + t(pack[3], pack[4])
         if r["state"] == "unlisted" and r["source"].startswith("https://in.nothing.tech/"):
             proof = t("Nothing India lists a USB-C to USB-C cable. Confirm the adapter for your exact pack.",
                       "Nothing India ने USB-C से USB-C केबल लिखी है। अपने पैक में अडैप्टर की पुष्टि करें।")
@@ -254,6 +259,8 @@ def _body(root: Path, rows: list[dict], hi: bool, phones=None) -> str:
         lightning = "iPhone SE" in r["phone"]["n"] or re.search(r"iPhone 1[1-4]\b", r["phone"]["n"])
         advice = (t("20 W USB-C adapter; the cable in the box is USB-C to Lightning", "20 W USB-C अडैप्टर; डिब्बे की केबल USB-C से Lightning है") if kind and lightning else kind[0] if kind else (t(f"USB-C charger, up to {num(w)} W", f"USB-C चार्जर, {num(w)} W तक") if (w := r["phone"]["s"].get("w")) else t("USB-C charger for this phone", "इस फ़ोन का USB-C चार्जर")))
         limit = t(f"Phone up to {num(takes)} W", f"फ़ोन {num(takes)} W तक") if takes else t("Phone limit unconfirmed", "फ़ोन की सीमा अपुष्ट")
+        if r["phone"]["n"] == "Samsung Galaxy F05":
+            advice += '<br><a href="https://news.samsung.com/in/samsung-launches-galaxy-f05-with-stylish-leather-pattern-design-and-high-resolution-50-mp-dual-camera-in-india">Samsung India · 25 W</a>'
         buy.append([model(r), t("No", "नहीं") + source(r), f"{advice}<br><small>{limit}</small>", price_cell(r["phone"])])
     out += _table([t("Phone", "फ़ोन"), t("Charger in the box", "डिब्बे में चार्जर"), t("What to buy", "क्या खरीदें"), t("Price seen", "देखा गया दाम")], buy, t("Without a charger", "बिना चार्जर"))
     links = []
