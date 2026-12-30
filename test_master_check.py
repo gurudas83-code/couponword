@@ -37,6 +37,16 @@ class MasterCheckTests(unittest.TestCase):
             page = '<a href="/a/?q=1#z">ok</a><a href="/b/">dead</a><img src="/c.png"><a href="https://coupon-world.in/d/">dead</a>'
             self.assertEqual(len(master.check_links(root, {"/index.html": page})), 3)
 
+    def test_release_markers_are_read_and_checked(self):
+        targets, retired = master.release_markers()
+        self.assertGreater(len(targets), 25)
+        self.assertGreater(len(retired), 5)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "data").mkdir()
+            (root / "data/mobile_query_answer_coverage.json").write_text('{"answers": []}', "utf-8")
+            self.assertGreaterEqual(len(master.check_markers(root)), len(targets))
+
     def test_recheck_ledger_refuses_poor_lines(self):
         good = {"checked": "2026-12-01", "result": "same", "source": "https://maker.com/x"}
         with tempfile.TemporaryDirectory() as folder:

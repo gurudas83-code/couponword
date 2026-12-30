@@ -21,21 +21,22 @@ The page, the hub link and the sitemap entry are made from the entry.
 `python scripts/refresh_queue.py --limit 10` lists the product pages that have waited longest. Each is compared with the maker's India page, and the result goes into `data/page_rechecks.json`. At 10 a day, all 338 products are covered in about 34 days.
 
 ## The master check
-`python scripts/master_check.py` builds the site and runs everything below. A failure in checks 1 to 12 or 14 blocks the change.
+`python scripts/master_check.py` builds the site and runs everything below. A failure in any check except 14 blocks the change.
 
 1. **Data files:** every file opens; every new phone, gadget and recheck entry is complete, has the maker's https page and no future date.
 2. **Build:** the whole site builds.
 3. **Page count and sitemap:** no sudden loss of pages; every sitemap address has a page; no repeats.
 4. **Links, pictures and files:** nothing on our own domain leads nowhere.
 5. **Headings, titles, claims, text and Amazon tag:** one main heading, no repeated title, no made-up urgency, no broken text, our tag on every Amazon link.
-6. **Private files:** none published.
-7. **Public content and budget rules:** `quality_audit.py`.
-8. **Titles, descriptions, canonicals and AI search:** `page_seo_ai_audit.py`.
-9. **Sitemap, robots and homepage:** `quality_gate.py`.
-10. **Research evidence:** `research_quality_gate.py`.
-11. **Release tests:** every Python test named in the release and quality workflows.
-12. **Search, comparison and assistant tests:** every node script named there.
-13. **Older tests outside the release:** shown as a note only; 25 were already failing on 30 December 2026.
-14. **Live site** (daily, or with `--live`): main pages and 30 random addresses open.
+6. **What the release looks for:** the built pages already hold the markers that the release checks on the live site, and retired pages stay gone.
+7. **Private files:** none published.
+8. **Public content and budget rules:** `quality_audit.py`.
+9. **Titles, descriptions, canonicals and AI search:** `page_seo_ai_audit.py`.
+10. **Sitemap, robots and homepage:** `quality_gate.py`.
+11. **Research evidence:** `research_quality_gate.py`.
+12. **Release tests:** every Python test named in the release and quality workflows.
+13. **Search, comparison and assistant tests:** every node script named there.
+14. **Older tests outside the release:** shown as a note only; 25 were already failing on 30 December 2026.
+15. **Live site** (daily, or with `--live`): main pages and 30 random addresses open.
 
-The list for 11 and 12 is read from the workflows, so a new release test joins this check by itself. The browser journey test, `browser-qa.yml`, still runs separately on every change.
+The list for 12 and 13 is read from the workflows, so a new release test joins this check by itself. The browser journey test, `browser-qa.yml`, still runs separately on every change.
