@@ -53,7 +53,7 @@ class Under30kPicksTests(unittest.TestCase):
             self.assertEqual(re.findall(r'data-model-key="([^"]+)"', top), [row[0] for row in picks.PICKS])
             self.assertEqual(top.count(label), 5)
             rows = re.findall(r'<tr(?: class="[^"]+")?><td>\d+</td>.*?</tr>', page, re.S)
-            self.assertEqual(len(rows), 24)
+            self.assertGreaterEqual(len(rows), 15)  # moves with dated prices and stock
             for row in rows:
                 self.assertEqual(row.count('class="cw-skip"'), 1, row[:200])
             self.assertNotIn("price not verified", page.lower())

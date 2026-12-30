@@ -116,7 +116,7 @@ def _ref(card):
     url,retail = r.get("source_url",""),r.get("retailer","")
     # Only exact listing paths; never send store-search/category links as a SKU.
     p = urlsplit(url)
-    exact = ((p.hostname == "www.flipkart.com" and "/p/itm" in p.path)
+    exact = ((p.hostname == "www.flipkart.com" and ("/p/itm" in p.path or p.path == "/-/p/-" and p.query.startswith("pid=MOB")))
         or (p.hostname == "www.reliancedigital.in" and p.path.startswith("/product/"))
         or (p.hostname == "www.amazon.in" and re.search(r"/dp/[A-Z0-9]{10}(?:/|$)",p.path))
         or (p.hostname == "www.croma.com" and re.search(r"/p/\d+(?:/|$)",p.path)))

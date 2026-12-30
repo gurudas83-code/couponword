@@ -56,7 +56,8 @@ def price_observation(card):
     when = re.search(r"\d{4}-\d{2}-\d{2}", r.get("checked_at") or "")
     dest = urlsplit(url or "")
     exact = (
-        (dest.hostname == "www.flipkart.com" and re.search(r"/p/itm[a-z0-9]+/?$", dest.path))
+        (dest.hostname == "www.flipkart.com" and (re.search(r"/p/itm[a-z0-9]+/?$", dest.path)
+                                                  or dest.path == "/-/p/-" and re.fullmatch(r"pid=MOB[A-Z0-9]{13}", dest.query)))
         or (dest.hostname == "www.reliancedigital.in" and dest.path.startswith("/product/"))
         or (dest.hostname == "www.amazon.in" and re.search(r"/dp/[A-Z0-9]{10}(?:/|$)", dest.path))
     )

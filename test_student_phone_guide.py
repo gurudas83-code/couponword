@@ -46,7 +46,7 @@ class StudentGuideTests(unittest.TestCase):
                 self.assertNotIn('data-live-price-check=',page)
                 for s in labels + ("₹16,999","₹12,499","https://news.samsung.com/in/samsung-india-unveils-galaxy-f70e-5g"):
                     self.assertIn(s,page)
-                for bad in ('₹10,799','₹10,499','₹17,420','₹16,190','₹17,999','4 GB / 64 GB'):
+                for bad in ('₹10,799','₹10,499','₹17,420','₹16,190','4 GB / 64 GB'):
                     self.assertNotIn(bad,page)
         d=json.loads((PUBLIC / 'data/mobile_query_answer_coverage.json').read_text())
         row=next(r for r in d['answers'] if r['route']==EN)

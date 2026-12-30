@@ -163,7 +163,7 @@ def _drop(markup: str, opening: str) -> str:
 
 # These described phones the page does not recommend, or repeated the band table above.
 REPLACED = (r'<section id="answer-quick"', r'<section id="operator-band-check"', r'<section class="answer-numbers"', r'<section id="cw-front-prices"', r'<section id="answer-method"',
-            r"<section[^>]*><h2>(?:Full sourced specs for the first|पहले \d+ फोन की पूरी)", r"<section[^>]*><h2>(?:Background sources for this answer|इस जवाब के लिए देखे गए स्रोत)")
+            r"<section[^>]*><h2>(?:Full sourced specs for (?:the first|all|both|this)|(?:पहले|सभी) \d+ फोन की पूरी|(?:दोनों|इस) फोन की पूरी)", r"<section[^>]*><h2>(?:Background sources for this answer|इस जवाब के लिए देखे गए स्रोत)")
 
 
 def tidy(markup: str, hi: bool) -> str:

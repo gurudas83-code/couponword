@@ -293,8 +293,8 @@ DATA = {
              "अलग ऑप्टिकल टेलीफ़ोटो और 8 MP अल्ट्रावाइड। ज़रूरत हो तो अडैप्टर का खर्च जोड़ें।",
              "6.77″ · 2392 × 1080 · 120 Hz", "50 MP OIS · 50 MP 2× tele · 8 MP ultrawide", "50 MP OIS · 50 MP 2× टेली · 8 MP अल्ट्रावाइड"),
         ),
-        (("OIS helps with hand shake; it cannot freeze moving people. Galaxy A36 8/128 was above budget at ₹27,999 when checked. The checked Moto G86 Power showed conflicting availability and is not a main pick.",
-          "OIS हाथ का कंपन कम करता है; चलते लोगों को स्थिर नहीं कर सकता। जाँचा हुआ Galaxy A36 8/128 ₹27,999 पर बजट से ऊपर था। Moto G86 Power की उपलब्धता स्पष्ट नहीं थी, इसलिए मुख्य सूची में नहीं है।"),),
+        (("OIS helps with hand shake; it cannot freeze moving people. Galaxy A36 8/128 was above budget at ₹29,999 on 28 Dec 2026. The checked Moto G86 Power showed conflicting availability and is not a main pick.",
+          "OIS हाथ का कंपन कम करता है; चलते लोगों को स्थिर नहीं कर सकता। Galaxy A36 8/128 28 दिसंबर 2026 को ₹29,999 पर बजट से ऊपर था। Moto G86 Power की उपलब्धता स्पष्ट नहीं थी, इसलिए मुख्य सूची में नहीं है।"),),
     ),
 }
 
