@@ -55,22 +55,16 @@ _HINDI = re.compile(r'<html[^>]+lang="hi', re.I)
 
 
 TV_EN = (
-    '<p class="cw-disclaimer-who">Published by Coupon World, an independent guide for buyers in India. '
-    'We use AI to help prepare pages from linked sources. <a href="/guides/about-coupon-world/">About us and corrections</a></p>'
-    '<p class="cw-disclaimer"><strong>Before you buy:</strong> We have not tested these TVs ourselves. '
-    'Match the exact India model and screen size, and check the stand dimensions, installation terms and warranty. '
-    'Dated prices are not current offers. Store links may open a listing or a search; confirm the price and stock at the store. '
-    'Some links are affiliate links; we may earn a commission at no extra cost to you. '
-    'As an Amazon Associate I earn from qualifying purchases.</p>'
+    '<p class="cw-disclaimer-who">Coupon World is an independent buying guide for India. AI helps prepare our pages. '
+    '<a href="/guides/about-coupon-world/">About us and corrections</a></p>'
+    '<p class="cw-disclaimer">We have not tested these TVs. Check the model, price and warranty at the store. '
+    'Some links earn us a commission. As an Amazon Associate I earn from qualifying purchases.</p>'
 )
 TV_HI = (
-    '<p class="cw-disclaimer-who">Coupon World भारत के खरीदारों के लिए स्वतंत्र गाइड है। दिए गए स्रोतों से जानकारी '
-    'तैयार करने में AI की मदद लेते हैं। <a href="/guides/about-coupon-world/">हमारे बारे में और गलती बताएँ</a></p>'
-    '<p class="cw-disclaimer"><strong>खरीदने से पहले:</strong> हमने ये TV खुद चलाकर नहीं परखे हैं। '
-    'भारत का सही मॉडल और स्क्रीन साइज़ मिलाएँ। स्टैंड का माप, इंस्टॉलेशन की शर्तें और वारंटी भी देखें। '
-    'पुराने दाम आज के ऑफ़र नहीं हैं। दुकान का लिंक प्रोडक्ट या सर्च पेज खोल सकता है; वहीं पर दाम और स्टॉक पक्का करें। '
-    'कुछ लिंक से खरीदने पर हमें कमीशन मिल सकता है, आपको अतिरिक्त पैसा नहीं देना होता। '
-    'As an Amazon Associate I earn from qualifying purchases.</p>'
+    '<p class="cw-disclaimer-who">Coupon World भारत के खरीदारों के लिए स्वतंत्र गाइड है। पेज बनाने में AI की मदद लेते हैं। '
+    '<a href="/guides/about-coupon-world/">हमारे बारे में और गलती बताएँ</a></p>'
+    '<p class="cw-disclaimer">हमने ये TV खुद चलाकर नहीं परखे हैं। मॉडल, दाम और वारंटी दुकान पर मिला लें। '
+    'कुछ लिंक से हमें कमीशन मिलता है। As an Amazon Associate I earn from qualifying purchases.</p>'
 )
 
 

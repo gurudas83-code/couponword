@@ -1,0 +1,1020 @@
+{
+ "code": "43UT80506LA",
+ "route": "/tvs/lg-43ut80506la/",
+ "checked": "2026-12-30",
+ "maker_url": "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/",
+ "name": "LG UT80 43-inch 4K Smart TV",
+ "title": "LG 43UT80506LA (UT80 43-inch 4K TV): buy it or not?",
+ "description": "LG UT80 43-inch 4K TV: best from 5 to 7 ft, 60 Hz, 20 W, webOS with Magic Remote. Specs, space needed, who should skip it and which TV to buy instead.",
+ "line": "43-inch · 4K LED · webOS 24 · 60 Hz",
+ "job": "The LG 43UT80506LA is a 43-inch 4K LED TV for a bedroom or small living room. Sit about 5 to 7 feet away. It runs at 60 Hz, so it is not made for 120 fps gaming.",
+ "tiles": [
+  [
+   "Screen",
+   "43″ 4K",
+   "LED, not QLED"
+  ],
+  [
+   "Distance",
+   "5–7 ft",
+   "Best seat"
+  ],
+  [
+   "Sound",
+   "20 W",
+   "2 speakers"
+  ],
+  [
+   "Gaming",
+   "60 Hz",
+   "Not for 120 fps"
+  ],
+  [
+   "Space",
+   "97 cm",
+   "Body width"
+  ],
+  [
+   "Smart",
+   "webOS 24",
+   "Magic Remote in box"
+  ],
+  [
+   "Ports",
+   "3 HDMI",
+   "2 USB"
+  ],
+  [
+   "Weight",
+   "8.9 kg",
+   "With stand"
+  ]
+ ],
+ "short": {
+  "yes": "Buy it if you sit 5 to 7 ft away and want a 4K LG with the Magic Remote in the box.",
+  "no": "Skip it if you sit 8 ft or farther, want 120 Hz gaming, or want QLED or OLED colour.",
+  "price": "It is a 2024 series. Croma showed it out of stock on 17 November 2026, so compare any offer with the Samsung UE81 43 ({p:UA43UE81AFULXL}) first."
+ },
+ "specs": [
+  [
+   "Picture",
+   [
+    [
+     "Display size",
+     "43 in (108 cm)"
+    ],
+    [
+     "Resolution",
+     "3840 × 2160 (4K UHD)"
+    ],
+    [
+     "Backlight / panel",
+     "Direct backlit 4K UHD LED. Not QLED, Mini LED or OLED"
+    ],
+    [
+     "Native refresh",
+     "60 Hz"
+    ],
+    [
+     "HDR support",
+     "HDR10 / HLG"
+    ],
+    [
+     "Processor",
+     "α5 AI Processor 4K Gen7"
+    ],
+    [
+     "Picture modes",
+     "9, including Filmmaker, Cinema, Sports and Game"
+    ]
+   ]
+  ],
+  [
+   "Sound",
+   [
+    [
+     "Audio output",
+     "20 W, 2.0 channel"
+    ],
+    [
+     "Speaker direction",
+     "Down-firing"
+    ],
+    [
+     "Sound mode",
+     "AI Sound Pro (virtual 9.1.2 up-mix)"
+    ]
+   ]
+  ],
+  [
+   "Smart TV",
+   [
+    [
+     "Platform",
+     "webOS 24"
+    ],
+    [
+     "Software upgrades",
+     "LG’s Re:New programme: 4 upgrades over 5 years"
+    ],
+    [
+     "Remote",
+     "Magic Remote MR24, included"
+    ],
+    [
+     "Phone sharing",
+     "Apple AirPlay 2; LG also mentions Chromecast built-in"
+    ],
+    [
+     "Apps LG names",
+     "Netflix, Prime Video, Disney+ Hotstar, Apple TV, LG Channels"
+    ]
+   ]
+  ],
+  [
+   "Gaming",
+   [
+    [
+     "Low-lag mode",
+     "ALLM and HGiG listed"
+    ],
+    [
+     "Game tools",
+     "Game Optimizer and Game Dashboard"
+    ]
+   ]
+  ],
+  [
+   "Ports and wireless",
+   [
+    [
+     "HDMI inputs",
+     "3, supports eARC and ALLM (eARC on HDMI 2)"
+    ],
+    [
+     "USB",
+     "2 (USB 2.0)"
+    ],
+    [
+     "Digital audio out",
+     "1 optical"
+    ],
+    [
+     "Network",
+     "1 Ethernet port, Wi-Fi 5"
+    ],
+    [
+     "Bluetooth",
+     "5.0"
+    ],
+    [
+     "Broadcast tuners",
+     "DVB-T2/T, DVB-C, DVB-S2/S and analogue"
+    ]
+   ]
+  ],
+  [
+   "Size and fitting",
+   [
+    [
+     "Without stand (W × H × D)",
+     "96.7 × 56.4 × 5.71 cm"
+    ],
+    [
+     "With stand (W × H × D)",
+     "96.7 × 62.1 × 21.6 cm"
+    ],
+    [
+     "Stand width",
+     "80.1 cm"
+    ],
+    [
+     "Weight",
+     "8.8 kg; 8.9 kg with stand"
+    ],
+    [
+     "Wall mount",
+     "VESA 200 × 200 mm"
+    ],
+    [
+     "Carton (W × H × D)",
+     "105.5 × 66 × 14.2 cm"
+    ]
+   ]
+  ],
+  [
+   "Power and box",
+   [
+    [
+     "Power supply",
+     "100–240 V, 50–60 Hz"
+    ],
+    [
+     "Standby",
+     "Under 0.5 W"
+    ],
+    [
+     "Energy rating on LG’s page",
+     "1"
+    ],
+    [
+     "In the box",
+     "Magic Remote MR24, detachable power cable"
+    ]
+   ]
+  ]
+ ],
+ "room": {
+  "body_w": 96.7,
+  "body_h": 56.4,
+  "stand_h": 62.1,
+  "stand_d": 21.6,
+  "feet": 80.1,
+  "depth": 5.71
+ },
+ "compare": [
+  "UA43UE81AFULXL",
+  "K-43S22M2",
+  "L43MB-AFIN",
+  "43QNED70BLA",
+  "UA43M2EHAULXL"
+ ],
+ "quick": [
+  [
+   "Cheaper",
+   "L43MB-AFIN"
+  ],
+  [
+   "Same size",
+   "UA43UE81AFULXL"
+  ],
+  [
+   "Bigger",
+   "55P6L"
+  ],
+  [
+   "Smaller",
+   "UA32H4500FUXXL"
+  ],
+  [
+   "Richer colour",
+   "55E75Q"
+  ],
+  [
+   "Best picture",
+   "OLED55C6PLA"
+  ]
+ ],
+ "needs": [
+  [
+   "I like this TV. What is the closest match?",
+   "{tv:UA43UE81AFULXL}",
+   "Also 43-inch, 4K, 60 Hz, with three HDMI ports and 20 W sound. You get HDR10+ and Tizen in place of webOS."
+  ],
+  [
+   "I have less money, but I need 43 inches",
+   "{tv:L43MB-AFIN}",
+   "The lowest-priced 43-inch TV we had on file on 30 December 2026. It is Full HD, not 4K, and has two HDMI ports. From 6 ft or farther, that is an easy trade."
+  ],
+  [
+   "I want 43 inches with a better backlight",
+   "{tv:43QNED70BLA}",
+   "LG’s QNED Mini LED at the same size, still 60 Hz. Also see {n:UA43M2EHAULXL}, listed by a store as Mini LED."
+  ],
+  [
+   "I want QLED colour at 43 inches",
+   "{tv:43UHDGQMEBNQ}",
+   "4K QLED with Google TV and 30 W sound. {n:VW43AQ3} is also QLED, but Full HD."
+  ],
+  [
+   "I want a Sony at this size",
+   "{tv:K-43S22M2}",
+   "4K, and costlier than the Samsung. {n:K-43S20} is the older Sony with a 50 Hz panel."
+  ],
+  [
+   "My room is small, or I sit 4 to 5 ft away",
+   "{tv:UA32H4500FUXXL}",
+   "A 32-inch TV needs about 72 cm of shelf. It is HD Ready, which suits news, DTH and a child’s room."
+  ],
+  [
+   "Small room and a tight budget",
+   "{tv:32HDGQMDDAQ}",
+   "The lowest price we had on any TV on 30 December 2026. 32-inch QLED, HD Ready, with Google TV."
+  ],
+  [
+   "Small room, but money is no problem",
+   "{tv:OLED42C6PLA}",
+   "A 42-inch OLED: each pixel makes its own light, so blacks look black. It runs at 120 Hz too. It was unavailable at the store when we saw this price."
+  ],
+  [
+   "I want a little bigger",
+   "{tv:QA50QEF1AU}",
+   "50 inches gives about 35% more picture. This one is a 60 Hz QLED. {n:K-50S20} is the Sony option."
+  ],
+  [
+   "I want much bigger for little more money",
+   "{tv:55P6L}",
+   "55 inches gives about 64% more picture. Sit about 7 to 9 ft away and keep 125 cm of wall free."
+  ],
+  [
+   "Bigger, with QLED colour",
+   "{tv:55E75Q}",
+   "55-inch QLED with Dolby Vision. It uses VIDAA, so check your apps first. {n:QA55QEF6AULXL} is the Samsung choice ({p:QA55QEF6AULXL})."
+  ],
+  [
+   "Bigger, with better blacks, without OLED money",
+   "{tv:L55MC-FSMIN}",
+   "Quantum-dot Mini LED at 55 inches. The panel is 60 Hz. {n:L55MC-IN} adds Dolby Vision ({p:L55MC-IN})."
+  ],
+  [
+   "I play on PS5 or Xbox and want 120 fps",
+   "{tv:55C6K}",
+   "TCL India lists 144 Hz for it. {n:K-55XR35M2} is a 120 Hz Sony ({p:K-55XR35M2}). No 43-inch TV on our list has a confirmed 120 Hz panel."
+  ],
+  [
+   "Money is no problem and the room is big enough",
+   "{tv:OLED55C6PLA}",
+   "55-inch OLED, 120 Hz, Dolby Vision. Step up to {n:OLED55G6PLA} ({p:OLED55G6PLA}) or {n:K-55XR80M2} ({p:K-55XR80M2})."
+  ],
+  [
+   "I have a hall and sit 9 to 11 ft away",
+   "{tv:65Q6C}",
+   "65-inch quantum-dot Mini LED, 144 Hz. {n:L65MC-FSMIN} is the Fire TV choice at this size."
+  ],
+  [
+   "I want a home cinema wall",
+   "{tv:L75MB-APIN}",
+   "75-inch 4K QLED for a seat about 11 ft away. {n:75V6B} is the plain LED choice at 75 inches."
+  ]
+ ],
+ "sources": [
+  [
+   "LG India: 43UT80506LA",
+   "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+  ],
+  [
+   "LG India: 43UA82006LA",
+   "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ua82006la/"
+  ],
+  [
+   "LG India: TV warranty and lifespan",
+   "https://www.lg.com/in/magazine/tv-warranty-support-and-lifespan/"
+  ],
+  [
+   "What Hi-Fi?: viewing distance",
+   "https://www.whathifi.com/advice/how-to-calculate-the-right-viewing-distance-for-your-tv"
+  ]
+ ],
+ "questions": [
+  {
+   "title": "Buy it or not",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ],
+    [
+     "LG India: newer UA82",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ua82006la/"
+    ]
+   ],
+   "items": [
+    [
+     "Is the LG 43UT80506LA worth buying?",
+     "Yes for a bedroom or small living room, if the price is close to other 43-inch 4K TVs. It has 4K, three HDMI ports and the Magic Remote in the box. It is not a gaming or cinema TV."
+    ],
+    [
+     "Who should buy the LG UT80 43-inch?",
+     "Someone who sits 5 to 7 ft away, watches DTH, cricket, YouTube and films, and wants an easy pointer remote."
+    ],
+    [
+     "Who should not buy it?",
+     "Anyone who sits 8 ft or farther, wants 120 Hz gaming, needs Dolby Vision, or watches mostly dark films at night."
+    ],
+    [
+     "What are its best points?",
+     "4K at 43 inches, a direct backlight, a Magic Remote included, eARC for a soundbar and LG’s promise of four webOS upgrades over five years."
+    ],
+    [
+     "What are its weak points?",
+     "A 60 Hz panel, 20 W down-firing speakers, plain LED colour, and no Dolby Vision or Dolby Atmos on LG’s specification page."
+    ],
+    [
+     "Is it an old model?",
+     "It is a 2024 series TV running webOS 24. LG India also lists the newer 43UA82006LA with webOS 25."
+    ],
+    [
+     "Should I buy the UT80 or the newer LG UA82?",
+     "The UA82 has a newer processor, webOS 25 and VRR up to 60 Hz. The UT80 has the Magic Remote in the box and two USB ports; the UA82 comes with a standard remote and one USB port. If the price is the same and you do not need those two extras, take the newer one."
+    ],
+    [
+     "Is it good for parents or elderly people?",
+     "The pointer remote and voice search help. Sit with them for the first setup, because the home screen opens to apps and not to a channel list."
+    ],
+    [
+     "Is it good for a bedroom?",
+     "Yes. That is its best use. Most beds are 5 to 7 ft from the wall, which matches a 43-inch 4K screen."
+    ],
+    [
+     "Is it good for a living room?",
+     "Yes if the sofa is within about 7 ft. For a hall with seats at 8 ft or more, look at {tv:55P6L}."
+    ],
+    [
+     "Is it good for a hotel, shop or office?",
+     "It is sold as a home TV. Check first, because LG’s home warranty may not cover commercial use."
+    ],
+    [
+     "Has Coupon World tested this TV?",
+     "No. This page uses LG India’s specifications, dated store prices and simple size calculations. We say so where we could not confirm something."
+    ],
+    [
+     "Should I buy now or wait for a sale?",
+     "Wait only if your present TV works. Republic Day, Independence Day and the festive season usually bring TV offers. Remaining stock of an older series can also run out."
+    ]
+   ]
+  },
+  {
+   "title": "Price and offers",
+   "source": [
+    [
+     "Prices on this site: day and store are shown with each price",
+     null
+    ]
+   ],
+   "items": [
+    [
+     "What is the price of the LG 43UT80506LA in India?",
+     "We have no recent price from a store we could confirm. Croma showed it out of stock on 17 November 2026. Open the store links on this page for today’s price."
+    ],
+    [
+     "What is a fair price for it?",
+     "Compare it with the Samsung UE81 43, a similar 4K TV: {p:UA43UE81AFULXL}. We would not pay much more than that for this older series."
+    ],
+    [
+     "Why do websites show different prices for it?",
+     "Some price-comparison sites keep old figures. Count only the price in the store’s cart, for your PIN code, with a seller and a delivery date."
+    ],
+    [
+     "Is there a coupon code for this TV?",
+     "We have no working code on file. Look for “Bank offers” on the store page and count a discount only when it shows in the order total."
+    ],
+    [
+     "Can I get a 43-inch 4K TV under ₹30,000?",
+     "Yes. We saw {tv:UA43UE81AFULXL}."
+    ],
+    [
+     "Can I get a 43-inch TV under ₹25,000?",
+     "Yes, but in Full HD: {tv:L43MB-AFIN}."
+    ],
+    [
+     "Can I get a 43-inch TV under ₹20,000?",
+     "Not from the models we could price. At that budget, see {tv:32S5K}."
+    ],
+    [
+     "Can I buy it on EMI?",
+     "Stores usually offer EMI on TVs. Check the total you will pay, the processing fee and whether “no-cost” takes away another discount."
+    ],
+    [
+     "Is exchange worth it?",
+     "Compare two totals: the price with exchange, and the price without it plus what a local buyer pays for your old TV."
+    ],
+    [
+     "What extra costs should I plan for?",
+     "Wall bracket, fitting, a longer HDMI cable, a stabiliser if your supply is poor, and a soundbar if you want fuller sound. Ask for each price before you pay."
+    ]
+   ]
+  },
+  {
+   "title": "Screen and picture",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ]
+   ],
+   "items": [
+    [
+     "Is the LG 43UT80506LA a QLED TV?",
+     "No. It is a 4K LED TV with a direct backlight. For QLED at this size, see {n:43UHDGQMEBNQ}."
+    ],
+    [
+     "Is it OLED?",
+     "No. LG’s smallest OLED on our list is 42 inches: {tv:OLED42C6PLA}."
+    ],
+    [
+     "Is it 4K or Full HD?",
+     "4K UHD: 3840 × 2160 pixels, four times as many as Full HD."
+    ],
+    [
+     "Is it Mini LED?",
+     "No. LG lists a direct backlight. {n:43QNED70BLA} is LG’s QNED Mini LED at 43 inches."
+    ],
+    [
+     "What is a direct backlight?",
+     "The lights sit behind the whole screen, not only along the edges. It helps even brightness. It does not mean the TV can dim small areas on its own."
+    ],
+    [
+     "Does it have local dimming?",
+     "LG’s specification page does not list it. Assume it does not. Dark scenes may then look greyish in a dark room."
+    ],
+    [
+     "Does it support HDR?",
+     "Yes: HDR10 and HLG. HDR support means it can read the signal. It does not promise a very bright picture."
+    ],
+    [
+     "Does it have Dolby Vision?",
+     "LG’s page lists HDR10 and HLG, not Dolby Vision. For Dolby Vision at 43 inches, see {n:AR43UDGGU2875BD}."
+    ],
+    [
+     "Does it support HDR10+?",
+     "It is not on LG’s list. {n:UA43UE81AFULXL} lists HDR10+."
+    ],
+    [
+     "What is the refresh rate?",
+     "60 Hz native. That is fine for TV, films, cricket and normal gaming."
+    ],
+    [
+     "Is it good for cricket and sports?",
+     "It has a Sports mode and a 60 Hz panel, which suits normal sports channels. Ask the shop to play a live match and watch the ball as the camera moves."
+    ],
+    [
+     "Will normal DTH channels look good on a 4K TV?",
+     "HD channels will look fine. SD channels will look soft, because the TV must stretch a small picture. From 6 to 7 ft it is less obvious."
+    ],
+    [
+     "Does it make Full HD video 4K?",
+     "It upscales: it fills the 4K screen by calculating the missing pixels. The result is smoother, but it is not real 4K detail."
+    ],
+    [
+     "Is it IPS or VA?",
+     "LG’s India page does not say. In the shop, look at the picture from the side seat, then look at a dark scene from the front."
+    ],
+    [
+     "Which picture mode should I use?",
+     "Start with Filmmaker or Cinema for films, Sports for matches and Game for a console. Use Vivid only in very bright daylight."
+    ],
+    [
+     "Is the picture good in a bright room?",
+     "LG’s page gives no brightness figure. Do not place it opposite a window. For a bright room, a Mini LED such as {n:L55MC-FSMIN} is the safer type."
+    ],
+    [
+     "Is LED or QLED better?",
+     "QLED adds a colour layer, so colours look richer. A plain LED TV costs less. For news, DTH and a bedroom, LED is enough."
+    ],
+    [
+     "Is OLED better than this TV?",
+     "Yes for picture: OLED has much deeper blacks and wide viewing angles. It also costs several times more: {p:OLED55C6PLA} for {n:OLED55C6PLA}."
+    ]
+   ]
+  },
+  {
+   "title": "Size, distance and space",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ],
+    [
+     "What Hi-Fi? distance guide",
+     "https://www.whathifi.com/advice/how-to-calculate-the-right-viewing-distance-for-your-tv"
+    ],
+    [
+     "Our distance figures come from the screen’s width",
+     null
+    ]
+   ],
+   "items": [
+    [
+     "How far should I sit from a 43-inch 4K TV?",
+     "About 5 to 7 ft. Film fans can go as near as about 4.3 ft, which is 1.2 times the screen size."
+    ],
+    [
+     "Is 43 inches enough for 8 feet?",
+     "It works for news and DTH, but the picture fills only about 22° of your view. A 55-inch TV is a better choice at 8 ft."
+    ],
+    [
+     "Is 43 inches enough for 10 feet?",
+     "It will look small, and subtitles become hard to read. Choose 65 inches: {tv:65Q6C}."
+    ],
+    [
+     "Is 43 inches too big for 4 to 5 feet?",
+     "No. At 5 ft it fills about 35° of your view, which is good for films. At 4 ft it can feel large."
+    ],
+    [
+     "Which room size suits this TV?",
+     "A room around 10 × 10 ft or 10 × 12 ft, with the seat 5 to 7 ft from the screen. The seat matters more than the room’s total area."
+    ],
+    [
+     "How wide is a 43-inch TV in feet and cm?",
+     "This TV’s body is 96.7 cm wide, about 3.2 ft. The picture itself is about 95 × 54 cm."
+    ],
+    [
+     "What are its exact dimensions?",
+     "96.7 × 56.4 × 5.71 cm without the stand, and 96.7 × 62.1 × 21.6 cm with it."
+    ],
+    [
+     "How wide should the table be?",
+     "The stand is 80.1 cm wide, so the top must be wider than that. Take 100 cm or more so the TV does not hang over the edges."
+    ],
+    [
+     "How deep should the table be?",
+     "The stand is 21.6 cm deep. Use a table at least 30 cm deep."
+    ],
+    [
+     "Will it fit in my wall cabinet?",
+     "Keep an opening of about 107 cm wide and 67 cm high. That leaves about 5 cm of air on each side and at the top."
+    ],
+    [
+     "How high should I mount it?",
+     "Put the centre of the screen near your eye level when seated, about 100 to 110 cm from the floor. The bottom edge then sits at about 72 to 82 cm."
+    ],
+    [
+     "How high should it be for a bed?",
+     "Higher than for a sofa, tilted down. Lie down first, look straight ahead and mark that point on the wall."
+    ],
+    [
+     "How heavy is it?",
+     "8.8 kg without the stand and 8.9 kg with it."
+    ],
+    [
+     "Which wall bracket fits?",
+     "One with VESA 200 × 200 mm that is rated well above 9 kg."
+    ],
+    [
+     "How thick is it on the wall?",
+     "The TV is 5.71 cm deep. Add the bracket’s own depth."
+    ],
+    [
+     "Will the box fit in a car or lift?",
+     "The carton is 105.5 × 66 × 14.2 cm. Measure the car door or lift, and keep the box upright."
+    ],
+    [
+     "Should I buy 43 or 55 inches?",
+     "Buy 43 if you sit within 7 ft or have less than 125 cm of wall. Otherwise 55 inches gives about 64% more picture: {tv:55P6L}."
+    ],
+    [
+     "Should I buy 43 or 50 inches?",
+     "50 inches gives about 35% more picture and suits 6 to 8 ft. See {n:QA50QEF1AU}."
+    ],
+    [
+     "Should I buy 32 or 43 inches?",
+     "A 43-inch picture is about 81% larger. Choose 32 only for a very small room, a kitchen or a tight budget: {tv:UA32H4500FUXXL}."
+    ]
+   ]
+  },
+  {
+   "title": "Sound",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ]
+   ],
+   "items": [
+    [
+     "How many watts is the sound?",
+     "20 W from a 2.0-channel system."
+    ],
+    [
+     "Is 20 W enough?",
+     "Usually enough for a bedroom at normal volume. In a hall with a fan and kitchen noise, you may want a soundbar."
+    ],
+    [
+     "Does it have Dolby Atmos?",
+     "LG’s specification page does not list Dolby Atmos for this model. It lists AI Sound Pro with a virtual 9.1.2 up-mix, which is a software effect."
+    ],
+    [
+     "Does it have a woofer?",
+     "LG lists only two channels, with no separate woofer."
+    ],
+    [
+     "Do I need a soundbar?",
+     "Not for news and serials. For films and music, yes, it will help more than changing picture settings."
+    ],
+    [
+     "Which port is for a soundbar?",
+     "HDMI 2, which supports eARC. Use the soundbar’s HDMI eARC or ARC port."
+    ],
+    [
+     "Can I connect Bluetooth speakers or earphones?",
+     "Yes, it has Bluetooth 5.0. Sound can come slightly late over Bluetooth, so a cable is better for films."
+    ],
+    [
+     "Can I connect an old home theatre?",
+     "Yes, if it has an optical input. The TV has one optical audio output."
+    ],
+    [
+     "Will a soundbar fit under it?",
+     "The screen’s lower edge is roughly 5 to 6 cm above the table, going by LG’s sizes. A taller bar may cover the bottom of the picture."
+    ],
+    [
+     "How can I make voices clearer?",
+     "Try the clear-voice or news sound mode, and do not push the TV into a corner or deep cabinet."
+    ]
+   ]
+  },
+  {
+   "title": "Gaming and PC",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ]
+   ],
+   "items": [
+    [
+     "Is it good for PS5?",
+     "Yes for normal play in 4K at 60 frames a second. PS5 games will not show their 120 fps modes on it."
+    ],
+    [
+     "Is it good for Xbox?",
+     "Yes at up to 60 frames a second. LG’s page does not list VRR for this model."
+    ],
+    [
+     "Does it support 120 Hz?",
+     "No. The panel is 60 Hz. For 120 Hz or more, see {tv:55C6K}."
+    ],
+    [
+     "Does it have HDMI 2.1?",
+     "LG lists three HDMI inputs with eARC and ALLM, but no 4K 120 Hz input. Do not buy it for HDMI 2.1 gaming."
+    ],
+    [
+     "What does ALLM do?",
+     "It switches the TV to its low-lag Game mode when a console starts. It does not raise the refresh rate."
+    ],
+    [
+     "What is its input lag?",
+     "LG’s India page gives no figure, and we have not measured it. Use Game mode for the quickest response."
+    ],
+    [
+     "Can I play games without a console?",
+     "LG lists cloud services such as GeForce NOW and Xbox. They need fast internet, often a subscription and usually a gamepad. Check that the service works in India."
+    ],
+    [
+     "Can I use it as a computer monitor?",
+     "Yes, over HDMI. At 43 inches 4K gives about 102 pixels per inch, so text stays readable. Sit at least 3 ft away."
+    ],
+    [
+     "Which HDMI port should I use for a console?",
+     "Use HDMI 1 or 3 and keep HDMI 2 free for a soundbar."
+    ],
+    [
+     "Which 43-inch TV is best for gaming?",
+     "No 43-inch TV on our list has a confirmed 120 Hz panel. If the desk is small, {n:OLED42C6PLA} is 42 inches and 120 Hz."
+    ]
+   ]
+  },
+  {
+   "title": "Smart features, apps and remote",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ]
+   ],
+   "items": [
+    [
+     "Is it an Android TV or Google TV?",
+     "Neither. It runs LG’s own webOS 24."
+    ],
+    [
+     "Can I install apps from Google Play?",
+     "No. You use LG’s app store on the TV. If you need Google Play apps, choose a Google TV such as {n:L43MB-AFIN}."
+    ],
+    [
+     "Which apps does it support?",
+     "LG names Netflix, Prime Video, Disney+ Hotstar, Apple TV and LG Channels for this model. Subscriptions are separate."
+    ],
+    [
+     "Will SonyLIV, ZEE5 and JioTV work?",
+     "LG’s product page does not name them. Ask the shop to search the app store on a webOS 24 TV before you pay."
+    ],
+    [
+     "What if an app is missing?",
+     "A streaming stick in an HDMI port adds it. You then use a second remote and one HDMI port."
+    ],
+    [
+     "Does it come with the Magic Remote?",
+     "Yes. LG lists the Magic Remote MR24 in the box. Check that it is there at delivery."
+    ],
+    [
+     "Does it have voice search?",
+     "Yes, through the Magic Remote. LG lists voice recognition."
+    ],
+    [
+     "Does it work with Alexa or Google Assistant?",
+     "LG’s specification list for this model does not name them. Do not buy it for that feature without a demo."
+    ],
+    [
+     "Can I cast from an iPhone?",
+     "Yes. It supports Apple AirPlay 2 and Apple Home."
+    ],
+    [
+     "Can I cast from an Android phone?",
+     "LG’s page mentions Chromecast built-in. Ask for a demo with your own phone, because support can depend on the software version."
+    ],
+    [
+     "For how many years will LG update it?",
+     "LG’s Re:New programme covers four webOS upgrades over five years for this model."
+    ],
+    [
+     "Is webOS slow?",
+     "We have not tested it. Two Australian owners of larger UT80 sizes <a href=\"https://www.productreview.com.au/listings/lg-ut80\" rel=\"nofollow noopener\">gave its software a low score</a> for slow menus. That is a small sample, so try the menus in the shop."
+    ],
+    [
+     "How much RAM and storage does it have?",
+     "LG’s India page does not state either figure."
+    ],
+    [
+     "Does it need the internet?",
+     "No. DTH, cable, USB and HDMI devices work without it. Apps, updates and voice search need it."
+    ],
+    [
+     "What internet speed do I need for 4K?",
+     "<a href=\"https://help.netflix.com/en/node/306\" rel=\"nofollow noopener\">Netflix advises</a> 15 Mbps or more for 4K. Use the Ethernet port if the router is far away."
+    ],
+    [
+     "Can I turn off the home screen at start-up?",
+     "webOS has settings for what opens first. Ask for this during the demo if someone at home only watches channels."
+    ]
+   ]
+  },
+  {
+   "title": "DTH, ports and connections",
+   "source": [
+    [
+     "LG India",
+     "https://www.lg.com/in/tv-soundbars/4k-uhd-tvs/43ut80506la/"
+    ]
+   ],
+   "items": [
+    [
+     "How many HDMI ports does it have?",
+     "Three. A set-top box, a soundbar and a console can all stay connected."
+    ],
+    [
+     "How many USB ports does it have?",
+     "Two, both USB 2.0. They are for a pen drive or hard disk."
+    ],
+    [
+     "Will my Tata Play, Airtel or Dish TV box work?",
+     "Yes. Connect the box by HDMI."
+    ],
+    [
+     "Can I watch channels without a set-top box?",
+     "It has cable, satellite and antenna tuners, so it can receive open channels. Paid DTH and cable packs still need the operator’s box."
+    ],
+    [
+     "Does it have a headphone jack?",
+     "LG’s specification list does not show one. Use Bluetooth earphones or the optical output with an adapter."
+    ],
+    [
+     "Does it have AV ports for an old DVD player?",
+     "LG’s list shows no separate AV input. Check the back panel in the shop, or use an AV-to-HDMI converter."
+    ],
+    [
+     "Can I connect a laptop?",
+     "Yes, with an HDMI cable. A USB-C laptop needs a USB-C to HDMI adapter."
+    ],
+    [
+     "Can it play videos from a pen drive?",
+     "It has two USB ports for this. Some file types may not play, so test one of your own files in the shop."
+    ],
+    [
+     "Does it support 5 GHz Wi-Fi?",
+     "LG lists Wi-Fi 5, which uses the 5 GHz band. An Ethernet port is there too."
+    ],
+    [
+     "Which HDMI cable do I need?",
+     "A normal High Speed HDMI cable handles 4K at 30 Hz; for 4K at 60 Hz buy a <a href=\"https://www.hdmi.org/spec/premiumcable\" rel=\"nofollow noopener\">Premium High Speed</a> cable."
+    ],
+    [
+     "Can I record live TV?",
+     "LG’s India page does not confirm recording. Use your set-top box if it has a recorder."
+    ]
+   ]
+  },
+  {
+   "title": "Compared with other TVs",
+   "source": [
+    [
+     "Our TV list, with sources on each page",
+     "/tvs/"
+    ]
+   ],
+   "items": [
+    [
+     "LG UT80 or Samsung Crystal UE81: which is better?",
+     "They are close: both 43-inch, 4K, 60 Hz and 20 W. LG gives you webOS and a pointer remote. Samsung lists HDR10+ and has a recent price: {tv:UA43UE81AFULXL}."
+    ],
+    [
+     "LG UT80 or Sony BRAVIA 2?",
+     "The older Sony K-43S20 has a 50 Hz panel and Google TV. The newer one is {tv:K-43S22M2}. Choose Sony for Google TV, and LG for the pointer remote."
+    ],
+    [
+     "LG UT80 or Xiaomi A Series 43?",
+     "The Xiaomi costs less but is Full HD with two HDMI ports. The LG is 4K with three."
+    ],
+    [
+     "LG UT80 or LG QNED70 43?",
+     "QNED70 has a Mini LED backlight and webOS 26. Both are 60 Hz and 20 W. Pay more only if you want better picture depth."
+    ],
+    [
+     "LG UT80 or Acer Ultra I 43?",
+     "Both are 4K and 60 Hz. The Acer lists Dolby Vision, Google TV and 30 W sound: {n:AR43UDGGU2875BD}."
+    ],
+    [
+     "LG UT80 or Motorola 43 QLED?",
+     "The Motorola lists QLED, Google TV and 30 W sound: {n:43UHDGQMEBNQ}. The LG has the longer written upgrade promise."
+    ],
+    [
+     "LG UT80 or realme TechLife 43?",
+     "Both are 4K LED and 60 Hz. The realme has Google TV and 30 W sound: {n:43UHDGDRVS3E}."
+    ],
+    [
+     "LG UT80 or Haier M70 43?",
+     "The Haier has Mini LED, Dolby Vision and 50 W sound: {n:43M70UHMINI}. On paper it suits films better, but its 43-inch resolution and refresh rate are not confirmed on our page."
+    ],
+    [
+     "LG UT80 or VW Spectra 43?",
+     "The VW is QLED but Full HD: {n:VW43AQ3}. Sit nearer than 6 ft and the LG’s 4K detail is worth more."
+    ],
+    [
+     "LG UT80 or TCL C655 43?",
+     "TCL sells the C655 as a QLED family: {n:TCL-C655}. TCL’s page covers many sizes, so confirm the features of the 43-inch one."
+    ],
+    [
+     "webOS, Google TV or Tizen?",
+     "Google TV has the widest app choice. webOS and Tizen are simple and run on LG and Samsung TVs. Check that your three main apps are there."
+    ],
+    [
+     "What kind of TVs are people in India buying now?",
+     "QLED made up about 30% of smart-TV shipments in January to March 2026, up from 14% a year earlier, and 55 inches and above reached nearly a third, <a href=\"https://www.editorji.com/amp/tech-news/india-s-tv-market-is-shrinking-but-demand-for-bigger-better-tvs-is-growing-1791192661075\" rel=\"nofollow noopener\">Editorji reported</a>. Plain LED, like this TV, was still the largest group at 63%."
+    ],
+    [
+     "Is a 4K LED TV outdated now?",
+     "No. It remains the usual choice for a bedroom. Pay for QLED, Mini LED or OLED when films, sunlight or gaming matter to you."
+    ]
+   ]
+  },
+  {
+   "title": "Delivery, fitting, warranty and care",
+   "source": [
+    [
+     "LG India: warranty and lifespan",
+     "https://www.lg.com/in/magazine/tv-warranty-support-and-lifespan/"
+    ]
+   ],
+   "items": [
+    [
+     "What is the warranty on this TV?",
+     "LG India says its standard TV warranty is 1 to 2 years, depending on the product and offer. Get the exact term for 43UT80506LA in writing on the bill."
+    ],
+    [
+     "Does the warranty cover a cracked screen?",
+     "Do not count on it. Physical damage is normally outside a maker’s warranty. Open the box in front of the delivery person."
+    ],
+    [
+     "Is installation free?",
+     "It depends on the store and the offer. Ask who will fit it, on which day, and whether the wall bracket costs extra."
+    ],
+    [
+     "What should I check at delivery?",
+     "Match 43UT80506LA on the box and the TV. Look for cracks, turn it on, check for lines or dead pixels, count the ports and find the Magic Remote."
+    ],
+    [
+     "What comes in the box?",
+     "LG lists the Magic Remote MR24 and a detachable power cable. Check that the stand and its screws are there too."
+    ],
+    [
+     "What does the model number mean?",
+     "43 is the screen size, and UT80 is the 2024 4K series. Match every letter, because other regions use different endings."
+    ],
+    [
+     "Do I need a stabiliser?",
+     "LG lists 100 to 240 V input. If your area has sharp voltage jumps, use a surge protector or stabiliser."
+    ],
+    [
+     "How much electricity does it use?",
+     "LG’s India page gives no running figure, only standby under 0.5 W. Read the energy label on the TV in the shop."
+    ],
+    [
+     "How do I clean the screen?",
+     "Switch it off and wipe lightly with a dry, soft microfibre cloth. Do not spray liquid on the screen."
+    ],
+    [
+     "How long will it last?",
+     "LG gives no fixed life for this TV. Lower brightness, open air around it and steady power all help."
+    ],
+    [
+     "Is it safe to buy from an online seller?",
+     "Yes, if the bill carries the seller’s GST number and the full model code. Check the seller’s name, the return rule and that LG accepts the warranty."
+    ],
+    [
+     "Can I return it if I do not like it?",
+     "Many stores only replace a faulty TV. Read the return line on the product page before you pay."
+    ]
+   ]
+  }
+ ]
+}

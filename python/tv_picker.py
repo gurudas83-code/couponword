@@ -765,9 +765,13 @@ def solid(row):
 
 
 def weak_hindi_routes(rows):
-    """Hindi model page with too little sourced detail -> the Hindi page that already compares that TV."""
+    """Hindi model page with too little sourced detail -> the Hindi page that already compares that TV.
+
+    A TV recorded in data/tv_facts.json has a full Hindi page, so it is not forwarded.
+    """
+    from python.tv_facts_page import facts
     return {model_route(row, "hi"): f'/hi/tvs/{row["size"]}-inch/' if int(row["size"]) in SIZE_GUIDES else "/hi/tvs/"
-            for row in rows if not row.get("route") and not solid(row)}
+            for row in rows if not row.get("route") and row.get("code") not in facts() and not solid(row) and row.get("code")}
 
 
 def short_answer(row, lang):
