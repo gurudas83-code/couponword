@@ -677,10 +677,16 @@ CHARGER = ("/guides/charger-in-box/", "Which phones come with a charger?", "क�
 BATTERY = ("/seo/battery-mah-vs-real-runtime.html", "How long does a 5000 mAh battery last?", "5000 mAh बैटरी कितने घंटे चलती है?")
 # Where a reader of one page would want the other next. Both languages, only pages that exist.
 NEXT = {
-    **{r: (COLLEGE_LINK,) for r in ("/answers/5g-mobile-under-25000/", "/phones/nothing-phone-3a/", "/phones/vivo-t4x-5g/", "/phones/poco-x7-pro/", "/phones/realme-p3/",
+    **{r: (COLLEGE_LINK,) for r in ("/phones/nothing-phone-3a/", "/phones/vivo-t4x-5g/", "/phones/poco-x7-pro/", "/phones/realme-p3/",
                                   "/seo/physical-ram-vs-virtual-ram.html", "/seo/128gb-vs-256gb-phone-storage.html")},
     COLLEGE_PAGE: (CHARGER, BATTERY), "/guides/charger-in-box/": (BATTERY,), "/seo/battery-mah-vs-real-runtime.html": (CHARGER,),
     "/tvs/tv-size-calculator/": SIZE_LINKS, "/tvs/42-inch/": (ROOM,), "/tvs/75-inch/": (ROOM,),
+    # The main pages lead to the four we want read most, where the subject is the same.
+    **{f"/answers/5g-mobile-under-{cap}/": (COLLEGE_LINK, CHARGER, BATTERY) for cap in (20000, 25000, 30000)},
+    "/answers/camera-sabse-acha-under-30k/": (COLLEGE_LINK, CHARGER), "/answers/camera-mast-hona-chahiye-20k-tak/": (COLLEGE_LINK, CHARGER),
+    "/answers/galaxy-a36-vs-galaxy-a56/": (CHARGER, BATTERY), "/seo/phones-under-10000.html": (CHARGER, BATTERY), "/seo/gaming-phone-buying-guide.html": (CHARGER, BATTERY),
+    "/compare/": (CHARGER, BATTERY), "/accessories/": (CHARGER, BATTERY), "/accessories/samsung-ep-t2510-25w/": (CHARGER, BATTERY),
+    "/answers/": (CHARGER, BATTERY), "/guides/": (COLLEGE_LINK, CHARGER, BATTERY, ROOM), "/": (ROOM,),
 }
 
 
@@ -695,10 +701,12 @@ def link_next(root: Path) -> int:
             prefix, path = "/hi" if hi else "", file_of(root, ("/hi" if hi else "") + route)
             if not path.is_file():
                 continue
-            found = [f'<a href="{prefix + u}">{escape(hindi if hi else en)}</a>' for u, en, hindi in links if file_of(root, prefix + u).is_file()]
+            markup = path.read_text("utf-8")
+            main = markup[max(markup.find("<main"), 0):]
+            found = [f'<a href="{prefix + u}">{escape(hindi if hi else en)}</a>' for u, en, hindi in links
+                     if file_of(root, prefix + u).is_file() and f'href="{prefix + u}"' not in main]  # once is enough
             if not found:
                 continue
-            markup = path.read_text("utf-8")
             block = f'<div class="cwq cwq-next"><p><strong>{"आगे देखें" if hi else "See next"}:</strong> {" · ".join(found)}</p></div>'
             if 'http-equiv="refresh"' in markup:
                 continue
