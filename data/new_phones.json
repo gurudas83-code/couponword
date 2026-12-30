@@ -425,6 +425,56 @@
           "https://in.nothing.tech/products/phone-4c?Color=Blue"
         ]
       ]
+    },
+    {
+      "name": "vivo Y32 5G",
+      "brand": "vivo",
+      "maker_url": "https://shop.vivo.com/in/product/10396",
+      "checked_on": "2026-12-30",
+      "specs": {
+        "Processor": "Snapdragon 4 Gen 2",
+        "Display": "6.87-inch LCD, 1592 × 720, 120 Hz",
+        "Battery": "8000 mAh typical",
+        "Main camera": "50 MP",
+        "Rear cameras": "50 MP main + 2 MP",
+        "Front camera": "8 MP",
+        "Wired charging": "44 W",
+        "Ingress protection": "IP68 / IP69",
+        "RAM and storage": "4 GB + 128 GB, 6 GB + 128 GB",
+        "SIM": "Dual nano SIM; the second slot takes a SIM or a microSD card",
+        "Network": "5G",
+        "Wi-Fi and Bluetooth": "Dual-band Wi-Fi; Bluetooth 5.1",
+        "Fingerprint": "On the side",
+        "Size and weight": "169.55 × 79.20 × 8.69 mm, 229 g (Twilight Purple); 8.79 mm, 230 g (Sunlight Gold)",
+        "Colours": "Twilight Purple, Sunlight Gold",
+        "Software / security support": "OriginOS 6",
+        "In the box": "Phone, USB cable, charger, eject tool, phone case, protective film (applied), warranty card"
+      },
+      "buy": [
+        "You want a very big battery: vivo lists 8000 mAh with 44 W charging, and a charger in the box.",
+        "You want strong water and dust protection: vivo lists IP68 and IP69."
+      ],
+      "skip": [
+        "You want a sharp Full HD screen. This one is 1592 × 720.",
+        "You want an ultrawide camera. vivo lists a 50 MP main camera and a 2 MP second camera."
+      ],
+      "faqs": [
+        [
+          "Is the charger in the box?",
+          "Yes. vivo India lists the phone, a charger, a USB cable, a case and an applied screen film.",
+          "https://shop.vivo.com/in/product/10396"
+        ],
+        [
+          "Can I add a memory card?",
+          "Yes. The second SIM slot takes either a SIM or a microSD card, not both at once.",
+          "https://shop.vivo.com/in/product/10396"
+        ],
+        [
+          "Which versions are sold in India?",
+          "vivo India lists 4 GB and 6 GB of RAM, both with 128 GB of storage.",
+          "https://shop.vivo.com/in/product/10396"
+        ]
+      ]
     }
   ]
 }

@@ -1326,5 +1326,24 @@
         "inr": 23999
       }
     ]
+  },
+  {
+    "model": "vivo Y32 5G",
+    "brand": "News report",
+    "announced": "2026-12-18",
+    "source": "https://www.91mobiles.com/hub/vivo-y32-5g-launched-india-price-specifications/",
+    "routes": [
+      "/phones/vivo-y32-5g/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 128 GB",
+        "inr": 28999
+      },
+      {
+        "label": "6 GB + 128 GB",
+        "inr": 33499
+      }
+    ]
   }
 ]
