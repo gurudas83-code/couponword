@@ -92,9 +92,9 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertIn(SITE + route, self.sitemap)
         self.assertIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", html)
         self.assertIn("आख़िरी दस मिनट", html)
-        self.assertIn("https://www.oneplus.in/12r/specs", html)
-        self.assertIn("https://www.vivo.com/in/products/param/t5-5g", html)
-        self.assertIn("/phones/oneplus-12r/", html)
+        self.assertIn("https://www.realme.com/in/realme-p4s-5g/specs", html)
+        self.assertIn("https://www.vivo.com/in/products/param/t5-pro-5g", html)
+        self.assertNotIn("OnePlus 12R", html.split('id="answer-method"', 1)[1].split("</section>", 1)[0])  # seen sold out
         self.assertNotIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", get("/answers/gaming-phone-under-40000/"))
 
     def test_retired_hindi_20k_gaming_answer_forwards_to_the_kept_one(self):

@@ -248,9 +248,9 @@ def collect(output: Path) -> dict:
             row["s"] = facts
         price = _price(markup, observations.get(key, []), chooser.get(entry["name"]))
         shown = listed.get(re.sub(r"[^a-z0-9]+", "-", entry["name"].lower().replace("+", " plus ")).strip("-"))
-        # One rule everywhere: the newest check, and the lowest price of that day.
+        # One rule everywhere: the newest check, the lowest price of that day, and its memory version when known.
         for other in (shown, checks.get(key)):
-            if other and (not price or (other[2], -other[0]) > (price[2], -price[0])):
+            if other and (not price or (other[2], -other[0], bool(other[3])) > (price[2], -price[0], bool(price[3]))):
                 price = other
         # An amount older than the day the phone was seen sold out is not a price to buy at.
         if key in SOLD_OUT and (not price or price[2] <= sold_out_on(key)):

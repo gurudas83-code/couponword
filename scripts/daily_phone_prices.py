@@ -999,6 +999,16 @@ def publish(output, snapshot_path=None):
     from scripts.brand_store_price_reviews import load_reviews, render_brand_review
     brand_reviews = load_reviews()
     research = json.loads((ROOT / "data/india_phone_watch_research.json").read_text(encoding="utf-8"))
+    # A later exact listing on file replaces an older hand-saved reference.
+    from python.phone_public_price_checks import CATALOGUE_CHECKS, checked_on
+    for key, entry in research["models"].items():
+        saved = entry.get("reference")
+        key = {"samsung|galaxy m36 5g": "samsung|galaxy m36 5g mobile velvet"}.get(key, key)
+        if saved and key in CATALOGUE_CHECKS and checked_on(key) > saved.get("reviewed_on", research["reviewed_on"]):
+            amount, ram, storage, colour, pid = CATALOGUE_CHECKS[key]
+            entry["reference"] = {"amount": amount, "variant": f"{ram} GB / {storage} GB, {colour}" if ram else f"{storage} GB, {colour}",
+                                  "store": "Flipkart", "reviewed_on": checked_on(key)}
+            entry["listing"] = f"https://www.flipkart.com/-/p/-?pid={pid}"
     spec_reviews = json.loads((ROOT / "data/india_phone_watch_specs.json").read_text(encoding="utf-8"))
     media = {}
     for filename in ("mobile_research_catalogue", "india_sales_eight_research", "india_recent_manufacturer_research"):
