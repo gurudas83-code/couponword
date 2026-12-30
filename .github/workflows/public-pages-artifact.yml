@@ -304,7 +304,7 @@ jobs:
               "/phones/samsung-galaxy-a56-5g/": (b"Manufacturer source", b"cw-disclaimer"),
               "/phones/google-pixel-10/": (b"Google Pixel 10", b"Manufacturer source"),
               "/phones/samsung-galaxy-f05/": (b"4G LTE", b"Manufacturer source"),
-              "/products/oneplus-nord-ce-30/": (b"index,follow", b'rel="canonical" href="https://coupon-world.in/products/oneplus-nord-ce-30/"'),
+              "/products/oneplus-nord-ce-30/": (b"noindex,follow", b'rel="canonical" href="https://coupon-world.in/products/oneplus-nord-ce-30/"'),
               "/google54faf165096b5622.html": (b"google-site-verification: google54faf165096b5622.html",),
               "/accessories/": (b"oneplus-buds-3/", b"Apple 20W USB-C Power Adapter"),
               "/accessories/earbuds-20/": (b"Nord Buds 4 Pro", b"20 wireless earbuds"),
@@ -345,6 +345,9 @@ jobs:
               if row["indexable"]:
                   reviewed_answers.update((row["route"], row["hindi_route"]))
           reviewed_answers -= set(NOINDEX_ROUTES)
+          from python.retired_pages import merged  # questions now answered inside another page
+          moved = merged()
+          reviewed_answers -= set(moved)
           sitemap_urls = {
               element.text
               for element in ET.parse("public/sitemap.xml").getroot().iter()
@@ -366,6 +369,21 @@ jobs:
                           raise RuntimeError("REVIEWED ANSWER FAIL: " + path) from exc
                       time.sleep(5)
 
+          # A merged page must open the page that now holds its answer.
+          for path, target in sorted(moved.items()):
+              assert origin + path not in sitemap_urls, "Merged page still in sitemap: " + path
+              for attempt in range(10):
+                  try:
+                      with urlopen(Request(origin + path, headers={"User-Agent":"CouponWorldReleaseMonitor/1.0"}), timeout=20) as res:
+                          body = res.read()
+                      assert f'content="0; url={target}'.encode() in body, "merged page does not forward to " + target
+                      print("MERGED PAGE PASS:", path, flush=True)
+                      break
+                  except Exception as exc:
+                      if attempt == 9:
+                          raise RuntimeError("MERGED PAGE FAIL: " + path) from exc
+                      time.sleep(5)
+
           # Only truly retired routes should return 404. A historical route
           # revived through the reviewed-answer gate must remain accessible.
           retired = (
@@ -376,7 +394,7 @@ jobs:
               "/seo/best-smartwatch-under-5000.html",
           )
           for path in retired:
-              if path in reviewed_answers:
+              if path in reviewed_answers or path in moved:
                   print("REVIEWED ANSWER EXEMPT FROM RETIREMENT:", path, flush=True)
                   continue
               try:

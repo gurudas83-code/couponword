@@ -104,6 +104,16 @@ class BuiltPages(unittest.TestCase):
             self.assertIn(f"<h2>{heads[int(hi)]}</h2>", part)
             self.assertEqual(re.findall(r'data-pick="([^"]+)"', part), [p[0] for p in picks], old)
 
+    def test_every_reviewed_answer_is_listed_or_merged(self):
+        """The release opens each of these on the live site, so a mismatch has to show up here first."""
+        import json
+        from python.crawl_focus import NOINDEX_ROUTES
+        rows = json.loads((PUBLIC / "data/mobile_query_answer_coverage.json").read_text("utf-8"))["answers"]
+        reviewed = {r for row in rows if row["indexable"] for r in (row["route"], row["hindi_route"])} - set(NOINDEX_ROUTES) - set(merged())
+        for route in reviewed:
+            self.assertIn(f"<loc>{SITE}{route}</loc>", self.sitemap)
+            self.assertIn('<meta name="robots" content="index,follow', self.pages[route])
+
     def test_main_pages_are_not_retired(self):
         """These sit close to the retired ones, so they are named here."""
         for route in ("/answers/camera-mast-hona-chahiye-20k-tak/", "/answers/camera-sabse-acha-under-30k/", "/answers/5g-mobile-under-20000/",
