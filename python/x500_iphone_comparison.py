@@ -41,15 +41,21 @@ small,.fine{color:#667085;font-size:13px}@media(max-width:700px){.wrap{padding:1
 </style>"""
 
 
-def page(title: str, description: str, canonical: str, body: str, schema: dict) -> str:
-    return f"""<!doctype html><html lang="en-IN"><head><meta charset="utf-8">
+def page(title: str, description: str, canonical: str, body: str, schema: dict, *, hi: bool = False, twin: tuple[str, str] | None = None) -> str:
+    """One flagship page. twin is its (English, Hindi) address pair when both exist."""
+    home = SITE + ("/hi" if hi else "")
+    alternates = "" if not twin else "".join(
+        f'<link rel="alternate" hreflang="{lang}" href="{SITE + route}">' for lang, route in (("en-IN", twin[0]), ("hi-IN", twin[1]), ("x-default", twin[0])))
+    menu, note = (("फ़ोन", "तुलना"), "स्पेक्स के साथ उनका स्रोत जुड़ा है; दाम और स्टॉक बदल सकते हैं।") if hi else (("Phones", "Compare"), "Source-linked research; prices and availability can change.")
+    phones = f"{home}/phones/all/" if hi else f"{SITE}/phones/"
+    return f"""<!doctype html><html lang="{"hi-IN" if hi else "en-IN"}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
-<meta name="robots" content="index,follow"><link rel="canonical" href="{e(canonical)}">
+<meta name="robots" content="index,follow"><link rel="canonical" href="{e(canonical)}">{alternates}
 <link rel="stylesheet" href="/assets/cw-spec-sheet.css?v=20261228">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":"))}</script>{STYLE}</head>
-<body><header class="top"><div class="wrap"><a href="{SITE}/">Coupon World</a> · <a href="{SITE}/phones/">Phones</a> · <a href="{SITE}/compare/">Compare</a></div></header>
-<main class="wrap">{body}</main><footer class="wrap"><p><a href="{SITE}/">Coupon World</a> · Source-linked research; prices and availability can change.</p></footer></body></html>"""
+<body><header class="top"><div class="wrap"><a href="{home}/">Coupon World</a> · <a href="{phones}">{menu[0]}</a> · <a href="{home}/compare/">{menu[1]}</a></div></header>
+<main class="wrap">{body}</main><footer class="wrap"><p><a href="{home}/">Coupon World</a> · {note}</p></footer></body></html>"""
 
 
 def vivo_page(destination: Path) -> str:

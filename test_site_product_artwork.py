@@ -79,7 +79,7 @@ class PublicProductArtwork(unittest.TestCase):
                         self.assertTrue((root / path.lstrip("/")).is_file(), path)
                         self.assertNotRegex(content, r'"image"\s*:\s*"(?:https://coupon-world\.in)?' + re.escape(path))
         watch = (root / "seo/india-30-phone-price-watch.html").read_text()
-        self.assertEqual(watch.count(GENERIC_CAPTION), 20)
+        self.assertEqual(watch.count(GENERIC_CAPTION), 1)  # said once for the page; each drawing also says so in its description
         self.assertEqual(watch.count(" model photograph\""), 10)
         site_data = (root / "data/mobile_research_catalogue.json").read_text()
         self.assertNotIn(PHONE_ART, site_data)

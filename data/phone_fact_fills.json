@@ -600,6 +600,11 @@
     "value": "5G",
     "source": "https://www.oneplus.in/15/specs",
     "checked": "2026-12-22"
+   },
+   "ip": {
+    "value": "IP66 / IP68 / IP69 / IP69K",
+    "source": "https://www.croma.com/oneplus-15-5g-12gb-ram-256gb-infinite-black-/p/319449",
+    "checked": "2026-12-29"
    }
   },
   "Infinix Hot 11": {
@@ -891,6 +896,55 @@
     "source": "https://www.realme.com/in/realme-narzo-100x-5g",
     "checked": "2026-12-29"
    }
+  },
+  "iQOO 15": {
+   "hz": {
+    "value": 144,
+    "source": "https://www.iqoo.com/in/products/iqoo15",
+    "checked": "2026-12-29"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.iqoo.com/in/products/iqoo15",
+    "checked": "2026-12-29"
+   },
+   "ip": {
+    "value": "IP68 / IP69",
+    "source": "https://www.iqoo.com/in/products/iqoo15",
+    "checked": "2026-12-29"
+   },
+   "sec": {
+    "value": 7,
+    "source": "https://www.flipkart.com/iqoo-15-5g-alpha-512-gb/p/itm9db365d8009fa",
+    "checked": "2026-12-29"
+   }
+  },
+  "iQOO Neo 9 Pro": {
+   "hz": {
+    "value": 144,
+    "source": "https://www.iqoo.com/in/products/neo9pro",
+    "checked": "2026-12-29"
+   },
+   "front": {
+    "value": 16,
+    "source": "https://shop.iqoo.com/in/product/2054",
+    "checked": "2026-12-29"
+   },
+   "main": {
+    "value": 50,
+    "source": "https://www.iqoo.com/in/products/neo9pro",
+    "checked": "2026-12-29"
+   },
+   "uw": {
+    "value": 8,
+    "source": "https://www.iqoo.com/in/products/neo9pro",
+    "checked": "2026-12-29"
+   },
+   "ois": {
+    "value": "YES",
+    "source": "https://www.iqoo.com/in/products/neo9pro",
+    "checked": "2026-12-29"
+   }
   }
  },
  "tried": {
@@ -901,14 +955,6 @@
   "Nothing Phone (3)": {
    "checked": "2026-12-22",
    "note": "nothing.tech product page does not state wired charging"
-  },
-  "iQOO Neo 9 Pro": {
-   "checked": "2026-12-22",
-   "note": "iqoo.com parameter page does not state refresh rate or front camera"
-  },
-  "iQOO 15": {
-   "checked": "2026-12-22",
-   "note": "iqoo.com parameter page does not state refresh rate"
   },
   "Motorola Edge 50 Ultra": {
    "checked": "2026-12-22",

@@ -278,7 +278,7 @@ def _press_photo(model_key: str) -> str:
 OWNER_CARD_PHOTOS = owner_assets()
 OWNER_PHOTO_DETAIL_LINKS = {
     "oppo|reno16 5g": ("/phones/india-market-demand-q3-2026/oppo-reno16-5g/", "View this phone’s model page"),
-    "realme|c83 5g": ("/products/realme-c83-5g-smartphone-4-64gb-green-4gb-ram-64gb-storage-b0gpwrynm1/", "View the 4 GB / 64 GB product page"),
+    "realme|c83 5g": ("/phones/realme-c83-5g/", "View this phone’s model page"),
 }
 
 

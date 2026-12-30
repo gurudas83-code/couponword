@@ -56,7 +56,7 @@ assert.match(words(ask("iphone 29 ki battery")), /दर्ज नहीं/);
 ["qe", "qh"].forEach((k) => knowledge.general[k].forEach((r) => assert.equal(engine.understand(r[0]).fixed.length, 0, r[0])));
 // A fact printed anywhere on the list of all phones is known to the assistant.
 const list = fs.readFileSync(path.join(root, "phones/all/index.html"), "utf8"), shown = {};
-for (const m of list.matchAll(/<article class="repo-phone"([^>]*)>.*?<h3>(?:<a[^>]*>)?([^<]+)/gs)) shown[m[2].replace(/&amp;/g, "&")] = Object.fromEntries([...m[1].matchAll(/data-(mah|w|hz)="(\d+)"/g)].map((a) => [a[1], a[2]]));
+for (const m of list.matchAll(/<article class="repo-phone"([^>]*)>.*?<h3>(?:<a[^>]*>)?([^<]+)/gs)) shown[m[2].replace(/&amp;/g, "&")] = Object.fromEntries(["mah", "hz", "w"].map((key, i) => [key, (m[1].match(/data-f="([^"]*)"/) || ["", ""])[1].split("|")[i]]).filter((a) => /^\d+$/.test(a[1] || "")));
 [["mah", "ki battery kitni hai", (v) => Number(v).toLocaleString("en-IN")], ["w", "ki charging kitne watt ki hai", (v) => v + " W"], ["hz", "ka refresh rate kitna hai", (v) => v + " Hz"]].forEach(([key, question, value]) =>
   share("known " + key, knowledge.phones.filter((p) => shown[p.n] && shown[p.n][key]), (p) => p.n + " " + question, (a, p) => named(a, p) && words(a).includes(value(shown[p.n][key])), .99));
 // Budget with a measurable wish, cheapest, brand and launch questions are answered from records.

@@ -240,7 +240,9 @@ def run(root: Path):
                 price_note = more_gaming_tvs.locator("article .cw-home-store-evidence").first
                 price_note.locator(":scope > summary").click()
                 assert price_note.get_attribute("open") is not None
-                assert "Bank" in price_note.inner_text()
+                assert "Check price at store" in price_note.inner_text()
+                # What no card can confirm (bank, exchange) is said once, above the cards.
+                assert static_home.locator("main .cw-once", has_text="bank offer or exchange").count() == 1
                 assert static_home.evaluate("document.documentElement.scrollWidth") <= 398
                 static_home.close()
 
@@ -1007,14 +1009,14 @@ def run(root: Path):
                     find_question = page.locator("#cw-answer-query")
                     find_question.wait_for(state="visible", timeout=8000)
                     shown_questions = page.locator("#cw-answer-links li:visible")
-                    assert shown_questions.count() == 48, width
+                    assert shown_questions.count() == 44, width
                     find_question.fill("battery")
-                    assert 0 < shown_questions.count() < 48, width
+                    assert 0 < shown_questions.count() < 44, width
                     find_question.fill("no-such-mobile-question")
                     assert shown_questions.count() == 0
                     assert "No matches" in page.locator("#cw-answer-count").inner_text()
                     find_question.fill("")
-                    assert shown_questions.count() == 48
+                    assert shown_questions.count() == 44
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     # One indexable editorial page lists the 15 added official sources,
                     # rather than manufacturing thin product SEO pages.
@@ -1090,9 +1092,9 @@ def run(root: Path):
                     assert 0 < photo_images.count() < count, width
                     assert photo_images.count() + art_images.count() == count, width
                     art_cards = cards.filter(has=page.locator('img[src$="/original-generic-phone.svg"]'))
-                    assert art_cards.locator("figcaption").all_text_contents() == [
-                        "Illustration · not a photo of this model"
-                    ] * art_images.count(), width
+                    # The note is said once above the cards; each drawing also says so in its description.
+                    assert page.locator(".cw-once", has_text="Illustration · not a photo of this model").count() == 1, width
+                    assert all(alt.startswith("Illustration, not a photo of the ") for alt in art_cards.locator("figure img").evaluate_all("els => els.map(el => el.alt)")), width
                     assert page.locator("#reported-top-five .phone-watch-details h2").all_text_contents() == [
                         "OPPO A6x 5G", "vivo Y11 5G", "vivo Y31 5G", "Apple iPhone 17", "vivo Y21 5G",
                     ], width
@@ -1119,7 +1121,10 @@ def run(root: Path):
                         dialog = card.locator("dialog")
                         assert dialog.is_visible(), width
                         assert dialog.locator(".modal-title").inner_text() == title.inner_text(), width
-                        assert dialog.get_by_role("link", name="Battery source").count() + dialog.get_by_role("link", name="Battery and charging source").count() == 1, width
+                        if card.locator(".phone-watch-allspecs").count():
+                            assert dialog.get_by_role("link", name="Battery source", exact=True).count() + dialog.get_by_role("link", name="Battery and charging source", exact=True).count() == 1, width
+                        else:  # the full sheet is on the phone's own page
+                            assert dialog.locator(".phone-watch-internal-link a").count() == 1, width
                         assert dialog.locator(".phone-watch-store-link").count() == 3, width
                         page.keyboard.press("Escape")
                         assert not dialog.is_visible(), width

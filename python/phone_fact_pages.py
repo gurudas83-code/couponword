@@ -182,6 +182,7 @@ def _photo_html(name: str, photo: dict | None, hi: bool) -> str:
 def publish_pages(root: Path) -> dict:
     """Write the pages, and return how many phones still wait for a figure."""
     from python.assistant_knowledge import _specifications
+    from python.iqoo_buyer_pages import blocks as buyer_blocks, extra_entries
     from python.spec_sheet import render
 
     cards, fills = _cards(root), {_key(n): v for n, v in json.loads(FILLS.read_text("utf-8"))["phones"].items()}
@@ -190,6 +191,7 @@ def publish_pages(root: Path) -> dict:
         if _key(name) not in cards and len(items) >= MIN_FACTS:
             cards[_key(name)] = {"name": name, "brand": name.split()[0], "rows": {}, "photo": None, "launch": None, "checked": [], "keys": []}
     known = _specifications(root)
+    raw = {c["model_key"]: c for c in json.loads((root / "data/mobile_research_catalogue.json").read_text("utf-8"))["model_cards"]}
     feed, checked = feed_rows(root, _key), hand_checked()
     observed = json.loads((root / "data/retailer_price_observations.json").read_text("utf-8"))["models"]
     priced = {_key(k.replace("|", " ")) for k, rows in observed.items() if rows}
@@ -219,7 +221,8 @@ def publish_pages(root: Path) -> dict:
         title, title_hi = _titles(name, facts)
         languages = [False, True] if key in priced else [False]
         for hi in languages:
-            entries = _entries(card, mine, hi)
+            entries = _entries(card, mine, hi) + extra_entries(card["keys"], raw, hi)
+            buying, asking = buyer_blocks(name, hi)
             sources = list(dict.fromkeys(e["source"] for e in entries if e["source"]))
             sheet = render(entries, hi, show_tiles=False, show_badges=False)
             photo = _photo_html(name, card["photo"], hi)
@@ -227,10 +230,10 @@ def publish_pages(root: Path) -> dict:
                     f'<p class="pf-date">Read on the maker’s pages, last on <time datetime="{date}">{day(date)}</time>. We have not used this phone ourselves.</p>')
             heading = title_hi if hi else title
             if hi:
-                body = (f'<h1>{esc(name)}: खरीदने से पहले जान लें</h1><!--pf:answer-->{photo}<!--pf:good--><!--pf:questions--><!--pf:others-->'
+                body = (f'<h1>{esc(name)}: खरीदने से पहले जान लें</h1><!--pf:answer-->{photo}{buying}<!--pf:good-->{asking or "<!--pf:questions-->"}<!--pf:others-->'
                         f'<details class="pf-all"><summary>सारे स्पेसिफिकेशन एक साथ देखें</summary><!--pf:sheet-->{sheet}<!--/pf:sheet--></details>{read}')
             else:
-                body = (f'<h1>{esc(name)} specifications in India</h1><!--pf:answer-->{photo}<!--pf:good--><!--pf:middle-->'
+                body = (f'<h1>{esc(name)} specifications in India</h1><!--pf:answer-->{photo}{buying}<!--pf:good-->{asking}<!--pf:middle-->'
                         f'<h2>Full specifications of the {esc(name)}</h2><!--pf:sheet-->{sheet}<!--/pf:sheet--><!--pf:end-->{read}')
             description = _summary({"n": name, "s": facts}, hi)
             description = description if len(description) <= 158 else re.split(r", (?!.*, )", description[:156])[0] + ("।" if hi else ".")
