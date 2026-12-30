@@ -10,6 +10,7 @@ stop a release always runs here first. The numbered list is in docs/AUTOPILOT.md
 from __future__ import annotations
 
 import argparse
+import ast
 import html
 import json
 import os
@@ -141,6 +142,30 @@ def check_pages(site: dict[str, str]) -> list[str]:
     return problems
 
 
+def release_markers() -> tuple[dict, tuple]:
+    """What the release looks for on the live site after it has been published."""
+    text = (ROOT / ".github/workflows/public-pages-artifact.yml").read_text(encoding="utf-8")
+    def value(name: str, end: str):
+        found = re.search(rf"\n( *){name} = (.*?\n\1{end})", text, re.S)
+        return ast.literal_eval("\n".join(line.strip() for line in found[2].splitlines()))
+    return value("targets", r"\}"), value("retired", r"\)")
+
+
+def check_markers(root: Path) -> list[str]:
+    """The built pages already hold what the release will look for, so it cannot fail after publishing."""
+    targets, retired = release_markers()
+    problems = []
+    for address, markers in targets.items():
+        page = root / address.lstrip("/")
+        page = page / "index.html" if address.endswith("/") else page
+        body = page.read_bytes() if page.is_file() else b""
+        problems += [f"{address}: the release expects {m.decode('utf-8')!r}" for m in markers if m not in body]
+    coverage = json.loads((root / "data/mobile_query_answer_coverage.json").read_text(encoding="utf-8"))
+    answers = {"/answers/", "/hi/answers/"} | {row[k] for row in coverage["answers"] if row["indexable"] for k in ("route", "hindi_route")}
+    problems += [f"{address}: retired, but a page was built" for address in retired if address not in answers and exists(root, address)]
+    return problems
+
+
 def check_private(root: Path) -> list[str]:
     bad = re.compile(r"\.(zip|env|pem|key)$|^\.env|^(secret|credentials|passwords)\.json$", re.I)
     return [str(p.relative_to(root)) for p in root.rglob("*") if p.name.lower() in FORBIDDEN or bad.search(p.name)]
@@ -218,6 +243,7 @@ def main() -> int:
     note("Page count and sitemap", check_size(root, site))
     note("Links, pictures and files", check_links(root, site))
     note("Headings, titles, claims, text and Amazon tag", check_pages(site))
+    note("What the release looks for on the live site", check_markers(root))
     note("No private files", check_private(root))
     for name, command in AUDITS.items():
         ok, reason = run([sys.executable, *command.format(root=root, tmp=tmp).split()])
