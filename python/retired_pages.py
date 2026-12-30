@@ -1,9 +1,12 @@
 """Weak duplicate pages forward to the best page; four sourced old listings become full pages.
 
+On 30 December 2026 the owner asked for fewer pages. Questions that several pages answered
+now have one page each (MERGED): the parts only the old page had move into the kept page, and
+the old address opens that part. Pages in HIDDEN stay on the site but out of Google.
+
 Runs on the finished artifact. Every link on the site, and in the search and assistant
 data, is moved to the new address in the same step, so nobody is sent through a forward.
-The addresses stay reachable as noindex forwards; nothing here goes into the sitemap
-except the four completed listings.
+The addresses stay reachable as noindex forwards; nothing here goes into the sitemap.
 """
 from __future__ import annotations
 
@@ -20,6 +23,37 @@ esc = lambda v: html.escape(str(v), quote=True)
 # ₹20,000 questions whose phone table was 80-90% the same as the kept page.
 SAME_TABLE = {slug: "/answers/5g-mobile-under-20000/" for slug in (
     "gaming-phone-under-20k", "redmi-nahi-chahiye-20k-ke-andar", "fast-charging-phone-under-20000", "120hz-display-phone-under-20000")}
+
+# One question, one page. /answers/camera-mast-hona-chahiye-20k-tak/ stays on purpose.
+# Hindi pages follow the same map.
+MERGED = {
+    "/answers/120hz-amoled-phone-under-25000/": "/answers/120hz-amoled-phone-under-30000/",
+    "/answers/5000mah-battery-phone-under-20000/": "/answers/phone-under-20k-camera-achha-but-battery-more-important/",
+    "/answers/6000mah-battery-phone-under-20000/": "/answers/phone-under-20k-camera-achha-but-battery-more-important/",
+    "/answers/7000mah-battery-phone-under-30000/": "/answers/best-battery-phone-under-35000/",
+    "/answers/best-battery-phone-under-50000/": "/answers/best-battery-phone-under-35000/",
+    "/answers/fast-charging-phone-under-25000/": "/answers/fast-charging-phone-under-30000/",
+    "/answers/gaming-phone-under-40000/": "/answers/gaming-phone-under-30000/",
+    "/answers/phone-for-bgmi-under-30000/": "/answers/gaming-phone-under-30000/",
+    "/answers/ois-camera-phone-under-30000/": "/answers/ois-camera-phone-under-25000/",
+    "/answers/phone-under-25000-with-amoled-ois-and-8gb-ram/": "/answers/ois-camera-phone-under-25000/",
+    "/answers/phone-for-office-use-under-20000/": "/answers/phone-for-office-use-under-25000/",
+    "/answers/phone-for-student-under-25000/": "/answers/25000-tak-8gb-ram-mobile-college-use/",
+    "/answers/samsung-nahi-chahiye-phone-under-20000/": "/answers/5g-mobile-under-20000/",
+    "/answers/samsung-ya-oneplus-phone-under-30000/": "/answers/samsung-only-phone-under-30000/",
+    "/answers/samsung-phone-with-good-camera-and-battery/": "/answers/samsung-only-phone-under-30000/",
+    "/answers/samsung-preferred-but-battery-more-important-under-25k/": "/answers/samsung-phone-under-25000/",
+    "/answers/clean-ui-phone-under-20000/": "/answers/phone-with-clean-ui-under-25000/",
+    "/seo/battery-phone-buying-guide.html": "/seo/battery-mah-vs-real-runtime.html",
+    "/seo/5g-phone-india-checklist.html": "/guides/smartphone-buying-guide/",
+    "/seo/phone-build-reliability-guide.html": "/guides/smartphone-buying-guide/",
+}
+# The /seo/phones-under-N.html pages stay: they are the budget series the home page and the
+# search open, and their price-band tables are on no other page.
+
+# Useful to a visitor, but near copies of each other or not something a buyer searches for.
+HIDDEN = re.compile(r"^/(?:hi/)?(?:tvs/(?!(?:\d+-inch|how-to-choose|tv-size-calculator)/)[^/]+/|products/[^/]+/"
+                    r"|seo/(?:compare-phones-exact-variants|phone-price-stock-verification|phone-research-evidence-method)\.html)$")
 
 # Old one-line shop listings: the last part of the address is enough to name each one.
 EARBUDS, AUDIO, WATCH, OTHER = "/accessories/earbuds-20/", "/guides/earbuds-buying-guide/", "/accessories/", "/accessories/"
@@ -102,11 +136,114 @@ def _listing(root: Path, tail: str) -> str:
     return f"/products/{found[0].name}/"
 
 
+def merged() -> dict[str, str]:
+    return {**MERGED, **{"/hi" + old: "/hi" + new for old, new in MERGED.items()}}
+
+
+def anchor(old: str) -> str:
+    return "from-" + old.rstrip("/").rsplit("/", 1)[-1].removesuffix(".html")
+
+
+# The parts of an answer page that were written for that one question.
+OWN_PARTS = {"top-picks", "answer-extra", "answer-method", "office-call-check", "student-study-faq", "site-data"}
+OWN_CLASSES = {"answer-faq", "amoled-guide"}
+STOCK_TITLES = ("How to decide", "फ़ैसला कैसे करें", "Background sources", "जानकारी कहाँ से ली")
+plain = lambda markup: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())
+
+
+def _sections(markup: str) -> list[str]:
+    out, depth, start = [], 0, 0
+    for tag in re.finditer(r"<(/?)section\b[^>]*>", markup):
+        depth += -1 if tag.group(1) else 1
+        if depth == 1 and not tag.group(1):
+            start = tag.start()
+        elif depth == 0:
+            out.append(markup[start:tag.end()])
+    return out
+
+
+def _part(old: str, markup: str, target: str) -> tuple[str, str]:
+    """The old page's question, short answer and own sections, ready to sit inside the kept page."""
+    main = markup[markup.index("<main"):markup.rindex("</main>")]
+    answer = re.search(r'<p class="cw-answer">.*?</p>', main, re.S) or re.search(r'<section\b[^>]*(?:quick-answer|answer-first)[^>]*>.*?(<p\b.*?</p>)', main, re.S)
+    said = answer.group(answer.lastindex or 0) if answer else ""
+    said = re.sub(r"^<p\b[^>]*>", "<p>", said)
+    body = ""
+    for section in _sections(main):
+        tag = re.match(r"<section\b([^>]*)>", section).group(1)
+        ident = (re.search(r'\bid="([^"]*)"', tag) or ["", ""])[1]
+        classes = set((re.search(r'\bclass="([^"]*)"', tag) or ["", ""])[1].split())
+        title = plain((re.search(r"<h2\b.*?</h2>", section, re.S) or [""])[0])
+        if not (ident in OWN_PARTS or classes & OWN_CLASSES) or title.startswith(STOCK_TITLES):
+            continue
+        # Questions the kept page answers already are not asked twice.
+        section = re.sub(r"<details\b[^>]*>\s*<summary>(.*?)</summary>.*?</details>", lambda m: "" if m.group(1) in target else m.group(0), section, flags=re.S)
+        inner = section[section.index(">") + 1:section.rindex("</section>")]
+        if len(plain(re.sub(r"<h2\b.*?</h2>", "", inner, flags=re.S))) < 40:
+            continue
+        inner = re.sub(r'\s(?:id|aria-labelledby)="[^"]*"', "", inner)
+        inner = re.sub(r"(</?)h([234])\b", lambda m: f"{m.group(1)}h{int(m.group(2)) + 1}", inner)
+        wrap = "cw-merged-picks" if ident == "top-picks" else " ".join(sorted(classes)) or "cw-merged-part"
+        body += f'<div class="{wrap}">{inner}</div>'
+    if not body:
+        return "", ""
+    said, body = (re.sub(r'href="#[^"]*"', f'href="#{anchor(old)}"', x) for x in (said, body))  # the old jumps
+    if re.search(r"in our records|हमारे रिकॉर्ड", said):
+        said = ""  # a count of our records answers nobody
+    styles = "".join(dict.fromkeys(re.sub(r"(\.cw-pick) h3", r"\1 h4", x).replace("#top-picks", ".cw-merged-picks").replace("#answer-extra", ".cw-ua")
+                                   for x in re.findall(r"<style>.*?</style>", markup, re.S) if "#top-picks" in x or ".cw-ua" in x))
+    heading = plain(re.search(r"<h1\b.*?</h1>", main, re.S).group(0))
+    return f'<section class="cw-merged" id="{anchor(old)}"><h2>{html.escape(heading, quote=False)}</h2>{said}{body}</section>', styles
+
+
+def merge(root: Path) -> int:
+    """Move what only the old page said into the page that stays."""
+    for old, new in merged().items():
+        source, path = _file(root, old).read_text("utf-8"), _file(root, new)
+        kept = path.read_text("utf-8")
+        part, styles = _part(old, source, kept)
+        if not part:
+            continue
+        for style in re.findall(r"<style>.*?</style>", styles, re.S):
+            if style not in kept:
+                kept = kept.replace("</head>", style + "</head>", 1)
+        main = kept.rindex("</main>")
+        # Before the closing link lists, after everything that answers the page's own question.
+        spots = [i for i in (kept.find(x, kept.index("<main")) for x in ('<section id="answer-checks"', '<section class="budget-lanes" aria-labelledby', '<aside', '<section class="browse-more"', '<section class="page-feedback"', '<section id="faq"')) if 0 < i < main]
+        at = min(spots) if spots else main
+        path.write_text(kept[:at] + part + kept[at:], "utf-8")
+    return len(merged())
+
+
+def hide(root: Path) -> list[str]:
+    """Keep these pages for visitors, and out of Google and the sitemap."""
+    ET.register_namespace("", NS)
+    tree, hidden = ET.parse(root / "sitemap.xml"), []
+    for node in list(tree.getroot()):
+        route = (node.findtext(f"{{{NS}}}loc") or "").replace(SITE, "", 1)
+        if not HIDDEN.match(route):
+            continue
+        path = _file(root, route)
+        markup = path.read_text("utf-8")
+        fresh, count = re.subn(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex,follow">', markup, count=1)
+        if not count:
+            raise RuntimeError(f"No robots line to change: {route}")
+        path.write_text(fresh, "utf-8")
+        tree.getroot().remove(node)
+        hidden.append(route)
+    tree.write(root / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    return hidden
+
+
 def forwards(root: Path) -> dict[str, str]:
     from python.tv_50_live_page import load_50_rows
     from python.tv_picker import weak_hindi_routes
 
     moved = {}
+    for old, new in merged().items():
+        # Long guides load in pieces, so a jump inside them lands in the wrong place; open those at the top.
+        inside = "/answers/" in new and f'id="{anchor(old)}"' in _file(root, new).read_text("utf-8")
+        moved[old] = f"{new}#{anchor(old)}" if inside else new
     for slug, target in SAME_TABLE.items():
         moved[f"/answers/{slug}/"] = target
         moved[f"/hi/answers/{slug}/"] = "/hi" + target
@@ -180,6 +317,15 @@ def complete(root: Path) -> list[str]:
             ET.SubElement(node, f"{{{NS}}}lastmod").text = d["checked"]
     tree.write(root / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     return done
+
+
+def _prune_sitemap(root: Path, moved: dict[str, str]) -> None:
+    ET.register_namespace("", NS)
+    tree = ET.parse(root / "sitemap.xml")
+    for node in list(tree.getroot()):
+        if (node.findtext(f"{{{NS}}}loc") or "").replace(SITE, "", 1) in moved:
+            tree.getroot().remove(node)
+    tree.write(root / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 
 
 def date_words(day: str) -> str:
@@ -256,6 +402,7 @@ def publish(root: Path) -> dict:
     from python.site_flow import _write_forward
 
     completed = complete(root)
+    merge(root)
     moved = forwards(root)
     for old, new in moved.items():
         target = _file(root, new)
@@ -296,4 +443,9 @@ def publish(root: Path) -> dict:
             json.loads(fresh)
             path.write_text(fresh, "utf-8")
             data += 1
-    return {"forwards": len(moved), "completed": completed, "pages_relinked": changed, "data_files": data}
+    listed = root / "llms.txt"
+    if listed.is_file():
+        lines = listed.read_text("utf-8").splitlines(keepends=True)
+        listed.write_text("".join(x for x in lines if not any(f"{SITE}{old})" in x or x.rstrip().endswith(SITE + old) for old in moved)), "utf-8")
+    _prune_sitemap(root, moved)
+    return {"hidden": len(hide(root)), "forwards": len(moved), "completed": completed, "pages_relinked": changed, "data_files": data}

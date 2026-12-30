@@ -26,7 +26,7 @@ class SearchReviewFixes(unittest.TestCase):
         for prefix in ("", "/hi"):
             hub = page(prefix + "/answers/")
             rows = re.findall(rf'<li[^>]*><a href="({prefix}/answers/[^"/]+/)">([^<]+)</a></li>', hub.split('id="cw-answer-links"' if not prefix else "<h1", 1)[1])
-            self.assertGreaterEqual(len(rows), 40)
+            self.assertGreaterEqual(len(rows), 25)
             for url, label in rows:
                 head = re.sub(r"<[^>]+>", "", re.search(r"<h1\b[^>]*>(.*?)</h1>", page(url), re.S)[1]).strip()
                 self.assertEqual(label, head, url)

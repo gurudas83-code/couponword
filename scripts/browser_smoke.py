@@ -1009,14 +1009,14 @@ def run(root: Path):
                     find_question = page.locator("#cw-answer-query")
                     find_question.wait_for(state="visible", timeout=8000)
                     shown_questions = page.locator("#cw-answer-links li:visible")
-                    assert shown_questions.count() == 44, width
+                    assert shown_questions.count() == 27, width
                     find_question.fill("battery")
-                    assert 0 < shown_questions.count() < 44, width
+                    assert 0 < shown_questions.count() < 27, width
                     find_question.fill("no-such-mobile-question")
                     assert shown_questions.count() == 0
                     assert "No matches" in page.locator("#cw-answer-count").inner_text()
                     find_question.fill("")
-                    assert shown_questions.count() == 44
+                    assert shown_questions.count() == 27
                     assert page.evaluate("document.documentElement.scrollWidth") <= width + 8, width
                     # One indexable editorial page lists the 15 added official sources,
                     # rather than manufacturing thin product SEO pages.

@@ -6,9 +6,12 @@ from datetime import date
 from pathlib import Path
 
 from python import budget_picks, unread_answers as ua, unread_answers_design as design
+from python.retired_pages import merged
 
 PUBLIC = Path(__file__).resolve().parent / "public"
-BUILT = (PUBLIC / "answers/6000mah-battery-phone-under-20000/index.html").is_file()
+BUILT = (PUBLIC / "answers/best-battery-phone-under-35000/index.html").is_file()
+# Questions merged into another page are checked there (test_page_fixes.py).
+KEPT = {route: row for route, row in ua.PAGES.items() if route not in merged()}
 
 
 def page(route, hi=False):
@@ -99,13 +102,13 @@ class Built(unittest.TestCase):
                     self.assertRegex(spec["panel"], "AMOLED|OLED", name)
 
     def test_answer_then_picks_then_the_extra(self):
-        for route, (_cap, picks, _extra, titles, _desc, heads, _short) in ua.PAGES.items():
+        for route, (_cap, picks, _extra, titles, _desc, heads, _short) in KEPT.items():
             for hi in (False, True):
                 markup, n = page(route, hi), int(hi)
                 self.assertIn(f"<title>{titles[n]}</title>", markup)
                 self.assertLessEqual(len(titles[n]), 65)
                 self.assertEqual(re.findall(r"<h1[^>]*>(.*?)</h1>", markup), [heads[n]])
-                self.assertEqual(re.findall(r'data-pick="([^"]+)"', markup), [p[0] for p in picks], route)
+                self.assertEqual(re.findall(r'data-pick="([^"]+)"', markup.split('class="cw-merged"')[0]), [p[0] for p in picks], route)
                 order = [markup.index(f'id="{i}"') for i in ("answer-quick", "top-picks", "answer-extra", "answer-checks")]
                 self.assertEqual(order, sorted(order))
                 self.assertNotIn("in our records", markup.split('id="top-picks"')[0])
@@ -142,7 +145,7 @@ class Built(unittest.TestCase):
                 self.assertIn(value, markup)
 
     def test_every_internal_link_on_these_pages_opens(self):
-        pages = [page(r, hi) for r in ua.PAGES for hi in (False, True)] + [page(r) for r in ua.ACCESSORIES]
+        pages = [page(r, hi) for r in KEPT for hi in (False, True)] + [page(r) for r in ua.ACCESSORIES]
         for markup in pages:
             for link in re.findall(r'href="(/[^"#?]*)"', markup.split("<main", 1)[1].split("</main>", 1)[0]):
                 target = PUBLIC / link.strip("/")
@@ -160,17 +163,17 @@ class Built(unittest.TestCase):
 
     def test_buying_comes_before_sharing_on_all_twenty_answers(self):
         gaming = "/answers/gaming-phone-under-30000/"
-        pages = [("/hi" if hi else "") + r for r in (*ua.PAGES, gaming) for hi in (False, True)] + list(ua.ACCESSORIES)
-        self.assertEqual(len(pages), 38)
+        pages = [("/hi" if hi else "") + r for r in (*KEPT, gaming) for hi in (False, True)] + list(ua.ACCESSORIES)
+        self.assertEqual(len(pages), 2 * len(KEPT) + 2 + len(ua.ACCESSORIES))
         for route in pages:
             markup = page(route)
             self.assertEqual(markup.count('class="cwg-share"'), 1, route)
             self.assertEqual(markup.count('class="cw-go"'), 1, route)
             self.assertLess(markup.index('class="cw-go"'), markup.index('class="cwg-share"'), route)
             self.assertIn(design.SHEET, markup)
-        for route, (_cap, picks, *_rest) in ua.PAGES.items():
+        for route, (_cap, picks, *_rest) in KEPT.items():
             for hi in (False, True):
-                self.assertEqual(page(route, hi).count('class="cw-buy"'), len(picks), route)
+                self.assertEqual(page(route, hi).split('class="cw-merged"')[0].count('class="cw-buy"'), len(picks), route)
         for route in ua.ACCESSORIES:
             self.assertIn("open a search, not a checked listing", page(route))
 
