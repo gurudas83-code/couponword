@@ -28,7 +28,7 @@ const modelLabel = HI ? " मॉडल" : " models";
 const keys = ["distance", "use", "hz", "size", "panel", "room", "budget"];
 const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, "");
 const searchKeys = cards.map(card => normalize(card.querySelector("h3").textContent + " " +
-    (card.querySelector(".tv-model-code")?.textContent || "") + " " + card.querySelector("h3 a").pathname));
+    (card.querySelector(".tv-model-code")?.textContent || "") + " " + (card.querySelector("h3 a")?.pathname || "")));
 const compare = document.querySelector("#tv-compare");
 const bar = document.querySelector("#compare-bar");
 
@@ -82,7 +82,14 @@ function updateCompare() {
     const selected = inputs.flatMap((input, index) => {
         if (!input.checked) return [];
         const card = cards[index];
-        return [{...JSON.parse(card.dataset.compareRecord), name: card.querySelector("h3 a").textContent, amazon: card.querySelector(".buy a").href,
+        // Facts printed on the card are read from it; the attribute holds only the rest.
+        const specs = {Size: card.dataset.size + (HI ? " इंच" : " inch"), Panel: card.querySelector(".tv-thumb i")?.textContent || "",
+            ...JSON.parse(card.dataset.compareRecord || '{"specs":{}}').specs};
+        for (const item of card.querySelectorAll("dl div")) {
+            const key = Object.keys(L.rows).find(name => L.rows[name] === item.querySelector("dt").textContent.trim());
+            if (key && !specs[key]) specs[key] = item.querySelector("dd").textContent.trim();
+        }
+        return [{specs, name: card.querySelector("h3").textContent, amazon: card.querySelector(".buy a").href,
             datedPrice: card.querySelector(".tv-dated-price")?.textContent.trim()}];
     });
     for (const input of inputs) input.disabled = selected.length === 3 && !input.checked;
@@ -171,8 +178,8 @@ for (const card of cards) {
 applyFilters(true);
 const requestedModels = new Set((incomingFilters.get("compare") || "").split(",").slice(0, 3));
 const requestedChoices = cards.filter(card => {
-    const path = card.querySelector("h3 a").pathname.replace(/\/$/, "");
-    return requestedModels.has(path.slice(path.lastIndexOf("/") + 1));
+    const path = (card.querySelector("h3 a")?.pathname || "").replace(/\/$/, "");
+    return path !== "" && requestedModels.has(path.slice(path.lastIndexOf("/") + 1));
 });
 if (requestedChoices.length >= 2) {
     for (const card of requestedChoices) card.querySelector('input[type="checkbox"]').checked = true;

@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 from python.hindi_buyer_pages import PAGES as HINDI_BUYER_PAGES
+from python.iqoo_buyer_pages import COMPARE as IQOO_COMPARE
+from python.tv_50_live_page import load_50_rows
+from python.tv_picker import model_route, solid
 
 import json
 import unittest
@@ -94,17 +97,12 @@ class HindiSEOContracts(unittest.TestCase):
         self.assertIn("/phones/oneplus-12r/", html)
         self.assertNotIn("₹30,000 से ₹40,000: ज़्यादा पैसे कब दें?", get("/answers/gaming-phone-under-40000/"))
 
-    def test_hindi_budget_gaming_explains_hz_without_reindexing(self):
+    def test_retired_hindi_20k_gaming_answer_forwards_to_the_kept_one(self):
         route = "/hi/answers/gaming-phone-under-20k/"
         body = get(route)
-        self.assertIn('<meta name="robots" content="noindex,follow">', body)
+        self.assertIn('content="0; url=/hi/answers/5g-mobile-under-20000/"', body)
+        self.assertIn('content="noindex,follow"', body)
         self.assertNotIn(SITE + route, self.sitemap)
-        self.assertIn("चिपसेट, गेम सेटिंग, फिर Hz", body)
-        self.assertIn("Smooth पर 60 FPS", body)
-        self.assertIn("हमने इन फ़ोनों का FPS नहीं मापा", body)
-        self.assertIn("/hi/phones/realme-p3/", body)
-        self.assertNotIn("सबसे स्मूद स्क्रीन पहले", body)
-        self.assertNotIn("चिपसेट, गेम सेटिंग, फिर Hz", get("/answers/gaming-phone-under-20k/"))
 
     def test_01_exact_twenty_english_topic_mirrors(self):
         self.assertEqual(len(self.guides),20)
@@ -151,12 +149,13 @@ class HindiSEOContracts(unittest.TestCase):
         for route in self.routes:
             self.assertIn(SITE+route,self.sitemap,route)
         expected_under25 = {SITE + UNDER25_HI}
-        expected_compare = {SITE + COMPARE_HI} | {SITE + r for r in HINDI_BUYER_PAGES if r.startswith(COMPARE_HI)}
+        expected_compare = {SITE + COMPARE_HI} | {SITE + r for r in HINDI_BUYER_PAGES if r.startswith(COMPARE_HI)} | {SITE + "/hi" + IQOO_COMPARE}
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + UNDER25_HI)}, expected_under25)
         self.assertEqual({u for u in self.sitemap if u.startswith(SITE + COMPARE_HI)}, expected_compare)
         self.assertEqual(
             {u for u in self.sitemap if u.startswith(SITE + "/hi/")},
             {SITE + route for route in self.routes + self.tv_routes + fact_pages(PUBLIC, "/hi/phones/")} | expected_under25 | expected_compare
+            | {SITE + model_route(row, "hi") for row in load_50_rows() if solid(row)}
             | hindi_static_urls() | {SITE + r for r in HINDI_BUYER_PAGES} | {SITE + "/hi/guides/charger-in-box/", SITE + "/hi/guides/phone-price-now-or-wait/"},
         )
 
@@ -184,7 +183,7 @@ class HindiSEOContracts(unittest.TestCase):
     def test_08_hindi_list_makes_no_ranking_or_live_offer_claim(self):
         page=get("/hi/phones/all/")
         self.assertIn("यह रैंकिंग नहीं है",page)
-        self.assertIn("आज का दाम दुकान पर देखें",page)
+        self.assertEqual(page.count("आख़िरी दाम दुकान पर मिलाएँ"),1)
         self.assertNotIn('"Offer"',page)
         self.assertNotIn("AggregateRating",page)
 

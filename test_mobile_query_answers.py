@@ -53,21 +53,12 @@ class AnswersTests(unittest.TestCase):
         self.assertGreater(len(names), 15)
         self.assertNotIn("more phones also match", archive)
 
-    def test_english_under20k_charging_separates_modes_and_box(self):
-        path = "answers/fast-charging-phone-under-20000/index.html"
-        page = (PUBLIC / path).read_text(encoding="utf-8")
-        section = page.split('id="answer-compare"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(section.count("<table "), 2)
-        picks, archive = section.split('id="charging-more"', 1)
-        self.assertEqual(picks.count('<th scope="row">'), 3)
-        self.assertIn("45 W adapter and USB-C cable listed", picks)
-        self.assertEqual(picks.count("adapter rating not stated"), 2)
-        self.assertEqual(picks.count("33 W PPS; 13.5 W USB-PD"), 2)
-        self.assertGreater(archive.count('<th scope="row">'), 15)
-        self.assertNotIn("more phones also match", archive)
-        self.assertNotIn("Fastest wired charging:", page)
-        self.assertNotIn("the difference is small for most people", page)
-        self.assertNotIn("data-charging-20k", (PUBLIC / "hi" / path).read_text(encoding="utf-8"))
+    def test_retired_20k_answers_forward_to_the_one_kept(self):
+        from python.retired_pages import SAME_TABLE
+        for slug, target in SAME_TABLE.items():
+            for prefix in ("", "/hi"):
+                page = (PUBLIC / f"{prefix}/answers/{slug}/index.html".lstrip("/")).read_text(encoding="utf-8")
+                self.assertIn(f'content="0; url={prefix}{target}"', page)
 
     def test_hindi_samsung_under_30000_explains_exact_series_without_reordering(self):
         slug = "samsung-only-phone-under-30000"
@@ -322,6 +313,8 @@ class AnswersTests(unittest.TestCase):
         parser = Links()
         parser.feed(hub)
         expected = {entry["route"] for entry in coverage["answers"] if entry["indexable"]}
+        from python.retired_pages import SAME_TABLE
+        expected -= {f"/answers/{slug}/" for slug in SAME_TABLE}
         linked = {link for link in parser.links if link and link.startswith("/answers/")}
         self.assertEqual(linked, expected | {"/answers/", "/answers/coverage/"})
         for marker in ('id="cw-answer-links"', 'id="cw-answer-starters"', 'id="answers-method"',

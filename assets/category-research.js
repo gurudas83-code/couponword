@@ -6,7 +6,16 @@
   const grid = document.getElementById("cr-grid");
   if (!source || !grid) return;
   const payload = JSON.parse(source.textContent || "{}");
-  const records = Array.isArray(payload.records) ? payload.records : [];
+  // A long list keeps one copy of each sheet, on its card.
+  const fromCards = () => [...grid.querySelectorAll("[data-model]")].map(card => ({
+    slug: card.dataset.model, brand: card.dataset.brand, model: card.querySelector("h3").textContent.trim(), product_type: card.dataset.type,
+    specifications: [...card.querySelectorAll("dl div")].map(row => {
+      const value = row.querySelector("dd").cloneNode(true), link = value.querySelector("a");
+      if (link) link.remove();
+      return {label: row.querySelector("dt").textContent.trim(), value: value.textContent.trim(), source_url: link ? link.href : ""};
+    })
+  }));
+  const records = payload.from === "cards" ? fromCards() : Array.isArray(payload.records) ? payload.records : [];
   const bySlug = new Map(records.map(record => [record.slug, record]));
   const query = document.getElementById("cr-query");
   const brand = document.getElementById("cr-brand");
@@ -26,7 +35,7 @@
     let visible = 0;
     const phrase = fold(query.value);
     for (const card of grid.querySelectorAll("[data-model]")) {
-      const matches = (!phrase || fold(card.dataset.search).includes(phrase)) &&
+      const matches = (!phrase || fold(card.dataset.search || card.textContent).includes(phrase)) &&
         (!brand.value || card.dataset.brand === brand.value) &&
         (!type.value || card.dataset.type === type.value);
       card.hidden = !matches;

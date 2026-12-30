@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from python.tv_50_live_page import build, load_50_rows
 from python.footer_disclaimer import inject
-from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, related_models, shop_urls, source_kind, store_cta, use_tags
+from python.tv_picker import DISTANCES, detail_page, model_route, native_refresh, related_models, shop_urls, solid, source_kind, store_cta, use_tags
 
 
 class TVPickerRelease(unittest.TestCase):
@@ -142,7 +142,8 @@ class TVPickerRelease(unittest.TestCase):
             self.assertIn("PIN 400049</p>", sony)
         for lang in ("en", "hi"):
             page = detail_page(rows["OLED55G6PLA"], list(rows.values()), "", lang)
-            self.assertIn('name="robots" content="noindex,follow"', page)
+            # A Hindi page with enough sourced facts is indexed; its English twin is not.
+            self.assertIn(f'name="robots" content="{"index" if lang == "hi" else "noindex"},follow"', page)
             self.assertIn("Reflection Free Premium", page)
             self.assertIn("https://www.croma.com/-/p/323185", page)
 
@@ -387,7 +388,7 @@ class TVPickerRelease(unittest.TestCase):
         rows = load_50_rows()
         for row in rows:
             markup = detail_page(row, rows, "")
-            self.assertIn('content="noindex,follow"', markup)
+            self.assertIn(f'content="{"index" if solid(row) else "noindex"},follow"', markup)
             english_markup = detail_page(row, rows, "", "en")
             if row.get("code") == "K-55XR35M2":
                 self.assertNotIn("tv-3d-960.webp", markup)

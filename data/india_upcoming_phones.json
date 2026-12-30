@@ -1,6 +1,69 @@
 {
   "reviewed_on": "2026-12-27",
   "rules": "List a phone only when its manufacturer has confirmed an India launch. 'confirmed' holds only details the manufacturer has confirmed for India. 'global_specs' holds the manufacturer's own published specs for the already-launched global or China model, always labelled as such, because the India model can differ. Price and stock stay 'To be provided soon' until the India launch and a matching in-stock listing are verified. Never add prices, rumours or tipped dates.",
+  "news_rules": "Launch news and leaks, shown in their own section and always labelled 'not confirmed'. One short item per phone: phone, kind (Leak, Teaser or Report), text, source (outlet, page), published (the report's date). Only what a named outlet's page says, opened on the day it is added. No price, no buy link, no specification as a fact. Say so when reports disagree. An item leaves by itself after 45 days, or once the phone joins 'models' with a maker-confirmed India launch.",
+  "news": [
+    {
+      "phone": "realme 17 and 17 Pro",
+      "kind": "Report",
+      "text": "Reports disagree: one expects January 2027, another says February or later. realme has not announced a date for these two.",
+      "source": [
+        "Smartprix",
+        "https://www.smartprix.com/bytes/upcoming-smartphone-launches-in-india-january-2027"
+      ],
+      "published": "2026-12-29"
+    },
+    {
+      "phone": "OnePlus 16R",
+      "kind": "Leak",
+      "text": "Expected in India in early 2027. OnePlus has given no date, and leaked specifications differ from one report to another.",
+      "source": [
+        "My Mobile India",
+        "https://www.mymobileindia.com/upcoming-smartphones-in-january-2027-redmi-note-17-aura-edition-5g-xiaomi-18-pro-iqoo-16-oppo-reno-17-oneplus-16r-and-more/"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "phone": "Samsung Galaxy A18 5G",
+      "kind": "Leak",
+      "text": "Tipped to arrive in early January 2027. Samsung has not confirmed it for India.",
+      "source": [
+        "My Mobile India",
+        "https://www.mymobileindia.com/upcoming-smartphones-in-january-2027-redmi-note-17-aura-edition-5g-xiaomi-18-pro-iqoo-16-oppo-reno-17-oneplus-16r-and-more/"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "phone": "vivo T6x 5G",
+      "kind": "Report",
+      "text": "Reported to have been seen on India’s BIS certification list, a step many phones pass before a launch here. No date yet.",
+      "source": [
+        "My Mobile India",
+        "https://www.mymobileindia.com/upcoming-smartphones-in-january-2027-redmi-note-17-aura-edition-5g-xiaomi-18-pro-iqoo-16-oppo-reno-17-oneplus-16r-and-more/"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "phone": "Samsung Galaxy S27 series",
+      "kind": "Leak",
+      "text": "A leak points to a global launch in the last week of February 2027. Samsung has not announced it, or an India date.",
+      "source": [
+        "TelecomTalk",
+        "https://telecomtalk.info/samsung-galaxy-s27-series-launch-date-leaked/1015622/"
+      ],
+      "published": "2026-12-27"
+    },
+    {
+      "phone": "Motorola Razr Flex 27",
+      "kind": "Report",
+      "text": "This foldable is due to be shown globally on 6 January 2027. Whether and when it comes to India is not confirmed.",
+      "source": [
+        "The Mobile Indian",
+        "https://themobileindian.com/picture-story/smartphones-launching-in-january-2027-motorola-razr-flex-27-iqoo-16-series-and-more"
+      ],
+      "published": "2026-12-25"
+    }
+  ],
   "models": [
     {
       "model_key": "motorola|signature 27",
