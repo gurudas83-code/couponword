@@ -235,12 +235,15 @@ def phone_list(m: str, hi: bool) -> str:
         rows = [(plain(a), b.strip()) for a, b in re.findall(r"<li><span>([^<]*)</span>(.*?)</li>", body, re.S)]
         said = [({"Main camera": "Camera ", "मुख्य कैमरा": "कैमरा "}.get(a, "")) + b.rstrip(".") for a, b in rows if a not in ("Source", "स्रोत")]
         said = said or [plain(b) for b in re.findall(r"<li>((?!<span>).*?)</li>", body, re.S)[:1]]  # "being checked"
+        said = [re.sub(r"^Qualcomm (?=Snapdragon)|(?<=\w) Mobile Platform$", "", x) for x in said]  # the same chip name, said shorter
         facts = f'<p class="repo-facts">{" · ".join(said)}</p>' if said else ""
         body = re.sub(r'<ul class="repo-facts">.*?</ul>', lambda _: facts, body, count=1, flags=re.S)
         body = re.sub(r' · Recorded price only\. Confirm stock, delivery PIN and final total (?:on|at) [^<]*?\.(?=</p>)', "", body)
         body = re.sub(r"। आज का दाम दुकान पर देखें।(?=</p>)", "", body)
         body = re.sub(r' data-cw-dated-phone-price="[^"]*"', "", body)
         body = re.sub(r'<time datetime="[^"]*">([^<]*)</time>', r"\1", body)
+        # The date stands on the card, and the note above the list says that it is not today's price.
+        body = body.replace(" <small>(dated, not today's price)</small>", "").replace("; dated, not today's price)", ")")
         body = body.replace("Sold out: last listed at", "Sold out:").replace("अभी बिक चुका है। पिछली बार लिखा दाम:", "बिक चुका:")
         body = re.sub(r'<a class="repo-open" href="/(?:hi/)?phones/all/#[^"]*">[^<]*</a>', "", body)  # it opened this same card
         if own:  # everything taken off here is on the phone's own page, which the name opens

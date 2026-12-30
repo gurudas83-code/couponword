@@ -1345,5 +1345,20 @@
         "inr": 33499
       }
     ]
+  },
+  {
+    "model": "itel A300+",
+    "brand": "itel India",
+    "announced": "2026-12-10",
+    "source": "https://www.business-standard.com/content/press-releases-ani/itel-a300-debuts-with-7-000mah-battery-dual-display-and-enhanced-durability-at-inr-12-999-126121000570_1.html",
+    "routes": [
+      "/phones/itel-a300-plus/"
+    ],
+    "variants": [
+      {
+        "label": "4 GB + 64 GB",
+        "inr": 12999
+      }
+    ]
   }
 ]
