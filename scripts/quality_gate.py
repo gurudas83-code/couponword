@@ -50,7 +50,7 @@ if sitemap.exists():
         expected_paths = (
             "/seo/phones-under-10000.html", "/seo/phones-under-15000.html",
             "/seo/phones-under-20000.html", "/seo/camera-phone-buying-guide.html",
-            "/seo/gaming-phone-buying-guide.html", "/seo/5g-phone-india-checklist.html",
+            "/seo/gaming-phone-buying-guide.html", "/guides/smartphone-buying-guide/",
             "/compare/",
         )
         urls_present = set(urls)
@@ -71,7 +71,7 @@ if home.exists():
     for route in (
         "/seo/phones-under-10000.html", "/seo/phones-under-15000.html",
         "/seo/phones-under-20000.html", "/seo/camera-phone-buying-guide.html",
-        "/seo/gaming-phone-buying-guide.html", "/seo/5g-phone-india-checklist.html",
+        "/seo/gaming-phone-buying-guide.html", "/guides/smartphone-buying-guide/",
         "/compare/",
     ):
         if 'href="' + route + '"' not in body:

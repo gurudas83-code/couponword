@@ -32,6 +32,8 @@ class Built(unittest.TestCase):
             blocks = []
             for slug in TOPICS:
                 markup = (PUBLIC / f"{prefix}seo/{slug}.html").read_text("utf-8")
+                if 'http-equiv="refresh"' in markup:
+                    continue  # merged into another guide
                 self.assertNotIn('id="budget-lanes-title"', markup, slug)
                 blocks.append(re.search(r'<section class="cw-topic".*?</section>', markup, re.S).group(0))
             for a, b in itertools.combinations(blocks, 2):
