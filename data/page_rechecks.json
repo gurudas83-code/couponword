@@ -1,4 +1,56 @@
 {
   "how_to": "One line for each product page read again against its maker's page. scripts/refresh_queue.py lists the pages that have waited longest. result is 'same' (nothing to change), 'fixed' (a value was corrected in the data file named in note), 'gone' (the maker's page no longer opens) or 'unread' (the maker's page could not be read this time).",
-  "pages": {}
+  "pages": {
+    "/phones/india-market-demand-q3-2026/oppo-reno16-5g/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.oppo.com/in/smartphones/series-reno/reno16/specs/"
+    },
+    "/accessories/apple-20w-usb-c-adapter/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.apple.com/in/shop/product/muvr3hn/a/20w-usb-c-power-adapter",
+      "note": "Specification table matches. The iPhone charging-time table comes from support.apple.com/en-in/102574, which could not be opened this time."
+    },
+    "/phones/india-sales-coverage-2026/redmi-redmi-15a-5g/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.mi.com/in/product/redmi-15a-5g/specs/"
+    },
+    "/phones/india-sales-coverage-2026/redmi-redmi-a7/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.mi.com/in/product/redmi-a7/specs/"
+    },
+    "/tvs/haier-43m70uhmini/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.haier.com/in/about-haier/news/haier-india-introduces-mini-led-m70-series-with-ultra-vivid-picture-quality-and-theatre-like-sound-performance.shtml",
+      "note": "Panel, HDR and sound match. The maker page does not print the model code."
+    },
+    "/phones/india-sales-coverage-2026/samsung-galaxy-a07-5g/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a07-5g-black-128gb-sm-a076bzkbins/",
+      "note": "Memory, cameras, battery, screen and IP rating match. The page read does not state charging watts."
+    },
+    "/phones/india-sales-coverage-2026/samsung-galaxy-a17-5g/": {
+      "checked": "2026-12-30",
+      "result": "same",
+      "source": "https://www.samsung.com/in/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbmins/",
+      "note": "Memory, cameras, battery and screen match. The page read does not state charging watts."
+    },
+    "/accessories/earbuds-20/eb01/": {
+      "checked": "2026-12-30",
+      "result": "unread",
+      "source": "https://www.oneplus.in/oneplus-nord-buds-3r/specs",
+      "note": "Only the page summary could be read: driver, IP55, dual connection, microphones and 54 h match. Noise cancelling, Bluetooth, codecs and earbuds-only hours were not readable."
+    },
+    "/phones/india-market-demand-q3-2026/poco-x8-5g/": {
+      "checked": "2026-12-30",
+      "result": "unread",
+      "source": "https://www.poco.in/product-details/X8",
+      "note": "The India page could not be opened; the global page was not used because its battery differs."
+    }
+  }
 }
